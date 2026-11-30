@@ -1462,6 +1462,87 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext32520 = 833830240;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-309001-Context-329-2-0
+        /// 需要三名可出战的英雄
+        /// </summary>
+        public const int LGCommonTextContext32920 = 1871634911;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309002-Context-330-2-0
+        /// 第{0}路 · 第{1}回合
+        /// {2}
+        /// 英雄生命 {3}　敌方生命 {4}
+        /// </summary>
+        public const int LGCommonTextContext33020 = 1298687336;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309003-Context-331-2-0
+        /// 胜利 · 赢下 {0}/{1} 路
+        /// </summary>
+        public const int LGCommonTextContext33120 = 440931720;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309004-Context-332-2-0
+        /// 战败 · 赢下 {0}/{1} 路
+        /// </summary>
+        public const int LGCommonTextContext33220 = 882164156;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309005-Context-333-2-0
+        /// 返回主城
+        /// </summary>
+        public const int LGCommonTextContext33320 = 1795080924;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309006-Context-334-2-0
+        /// 跳过战报
+        /// </summary>
+        public const int LGCommonTextContext33420 = 2112979256;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309011-Context-335-2-0
+        /// 加伦 对 野猪
+        /// </summary>
+        public const int LGCommonTextContext33520 = 1035116215;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309012-Context-336-2-0
+        /// 凯 对 豺狼弓箭手
+        /// </summary>
+        public const int LGCommonTextContext33620 = 923557463;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309013-Context-337-2-0
+        /// 托比 对 豺狼人霍尔
+        /// </summary>
+        public const int LGCommonTextContext33720 = 1661973111;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309020-Context-338-2-0
+        /// 队{0}
+        /// </summary>
+        public const int LGCommonTextContext33820 = 1136578408;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309022-Context-340-2-0
+        /// 集结通关需至少赢下两路战斗
+        /// </summary>
+        public const int LGCommonTextContext34020 = 1059547101;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309023-Context-341-2-0
+        /// 第{0}波
+        /// </summary>
+        public const int LGCommonTextContext34120 = 833651597;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309025-Context-343-2-0
+        /// 队{0}
+        /// {1}
+        /// 
+        /// 伤害  {2}
+        /// 剩余生命  {3}
+        /// </summary>
+        public const int LGCommonTextContext34320 = 27983741;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309026-Context-344-2-0
+        /// 通关
+        /// </summary>
+        public const int LGCommonTextContext34420 = 466419373;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309027-Context-345-2-0
+        /// 战败
+        /// </summary>
+        public const int LGCommonTextContext34520 = 398166013;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

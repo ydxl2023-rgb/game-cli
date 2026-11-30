@@ -85,7 +85,13 @@ public sealed class UIHome : UIWidget<VMHome>
         foreach (GameObject item in openingHidden)
             item.SetActive(opening.phase == HomeOpeningPhase.AwaitRecruit);
 
-        taskControl.SetActive(opening.phase >= HomeOpeningPhase.FetchWater);
+        taskControl.SetActive(task != null && opening.phase >= HomeOpeningPhase.FetchWater);
+        if (task == null)
+        {
+            vm.TaskProgress = string.Empty;
+            return;
+        }
+
         vm.TaskProgress = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_TASK), task.configuration.ID,
             Config.Excel.propLanguageById(int.Parse(task.configuration.Description)),
             task.progress, task.configuration.FinishValue);

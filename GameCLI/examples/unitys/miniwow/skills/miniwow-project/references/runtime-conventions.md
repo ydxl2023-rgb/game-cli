@@ -25,7 +25,7 @@ OnDetive 取消订阅后调用 UninstallHome，取消初始化协程、关闭所
 |RuntimeManager : XSimpleSingleton|按类型创建、查询、释放 Runtime|替代业务 System、永久保留退出场景|
 |HomeScene/HomeNavigation|序列化场景引用、输入/导航适配|复制实体规则或跨系统访问|
 
-CreateRuntime 复用活动实例；DestroyRuntime 先移出活动注册，再 Shutdown，待 IsStopped 后销毁组件。DontDestroyOnLoad 保障异步清理，不表示返回登录后继续运行。GamePlugin 关闭清理剩余 Runtime。未来 FightRuntime 继承 GameRuntime；目前不预建战斗实现。
+CreateRuntime 复用活动实例；DestroyRuntime 先移出活动注册，再 Shutdown，待 IsStopped 后销毁组件。DontDestroyOnLoad 保障异步清理，不表示返回登录后继续运行。GamePlugin 关闭清理剩余 Runtime。FightRuntime 已继承 GameRuntime，负责战场与播放生命周期，结算和回城按[集结战斗约定](group-battle.md)核对。
 
 扩展 Runtime 时，重写 InitStateMachine 必须先调用基类注册公共状态，再注册业务状态。启动失败、加载中取消及正常退出最终都必须到达 Stopped，否则管理器会永久等待销毁。加载和清理所需场景路径在启动时从配置取得并由 Runtime 持有，不依赖退出时配置表仍可用；验收必须包含失败启动和加载中退出。
 

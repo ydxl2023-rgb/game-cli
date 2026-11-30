@@ -36,6 +36,12 @@ public sealed class HeroCollectionEntity : XEntity
         base.Destroy();
     }
 
+    /// <summary>Gets the owned hero used to freeze battle health.</summary>
+    public HeroEntity Find(int heroId)
+    {
+        return primary.configurationId == heroId ? primary : members.TryGetValue(heroId, out var hero) ? hero : null;
+    }
+
     /// <summary>Checks actual hero ownership rather than task completion or visible models.</summary>
     /// <param name="heroId">Hero configuration identity.</param>
     /// <returns>Whether this hero is in the persistent roster.</returns>
@@ -69,7 +75,7 @@ public sealed class HeroCollectionEntity : XEntity
 
             var data = new HomeVillageSave {
                 heroId = id,
-                healthPercent = definition.InitialHealthPercent,
+                healthPercent = saved.recruit.health.TryGetValue(id, out int hp) ? hp : definition.InitialHealthPercent,
                 heroGold = definition.InitialGold
             };
 

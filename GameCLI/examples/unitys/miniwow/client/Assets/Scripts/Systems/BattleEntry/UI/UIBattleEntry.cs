@@ -3,7 +3,10 @@ using Oathx.Widget;
 /// <summary>Opens original first-stage detail.</summary>
 public sealed class ReqBattleEntryStage : UIRequestEvent { }
 
-/// <summary>Selects the unlocked first stage.</summary>
+/// <summary>Selects a stage for inspection.</summary>
+public sealed class ReqBattleEntrySelect : UIRequestEvent { }
+
+/// <summary>Starts the unlocked first stage.</summary>
 public sealed class ReqBattleEntryGather : UIRequestEvent { }
 
 /// <summary>Closes exploration entry.</summary>
@@ -45,7 +48,7 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     protected override bool Bind()
     {
         vm.StageClick = Send<ReqBattleEntryStage>;
-        vm.SelectClick = Send<ReqBattleEntryGather>;
+        vm.SelectClick = Send<ReqBattleEntrySelect>;
         vm.GatherClick = Send<ReqBattleEntryGather>;
         vm.CloseClick = Send<ReqBattleEntryClose>;
 

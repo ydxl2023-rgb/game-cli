@@ -372,6 +372,23 @@ namespace Config
         public const int TEXT_RECRUIT_RETRY = 308015;
         public const int TEXT_RECRUIT_BROTHER = 308016;
         public const int TEXT_RECRUIT_HORN_NPC = 308017;
+        public const int TEXT_FIGHT_PARTY = 309001;
+        public const int TEXT_FIGHT_TURN = 309002;
+        public const int TEXT_FIGHT_WIN = 309003;
+        public const int TEXT_FIGHT_LOSS = 309004;
+        public const int TEXT_FIGHT_RETURN = 309005;
+        public const int TEXT_FIGHT_SKIP = 309006;
+        public const int TEXT_FIGHT_LANE_ONE = 309011;
+        public const int TEXT_FIGHT_LANE_TWO = 309012;
+        public const int TEXT_FIGHT_LANE_THREE = 309013;
+        public const int TEXT_FIGHT_TEAM = 309020;
+        public const int TEXT_FIGHT_STAGE = 309021;
+        public const int TEXT_FIGHT_HINT = 309022;
+        public const int TEXT_FIGHT_WAVE = 309023;
+        public const int TEXT_FIGHT_SPEED = 309024;
+        public const int TEXT_FIGHT_CARD = 309025;
+        public const int TEXT_FIGHT_CLEARED = 309026;
+        public const int TEXT_FIGHT_FALLEN = 309027;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

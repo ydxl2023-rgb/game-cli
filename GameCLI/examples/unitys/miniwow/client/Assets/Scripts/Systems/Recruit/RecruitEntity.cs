@@ -25,6 +25,9 @@ public sealed class RecruitSave
     public HashSet<int> heroes
     { get; set; } = new HashSet<int>();
 
+    /// <summary>Saved HP overrides for additional heroes, keyed by owned identity.</summary>
+    public Dictionary<int, int> health { get; set; } = new Dictionary<int, int>();
+
     /// <summary>Paid horn interaction awaiting its original movie acknowledgement.</summary>
     public int pendingHorn
     { get; set; }

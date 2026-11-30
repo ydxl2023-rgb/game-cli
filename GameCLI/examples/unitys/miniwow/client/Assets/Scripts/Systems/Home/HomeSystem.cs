@@ -348,7 +348,7 @@ public sealed class HomeSystem : RuntimeSystem
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var village = entity.village;
         var task = tasks.GetTrackedTask();
-        if (entity.opening.phase != HomeOpeningPhase.AwaitRecruit)
+        if (entity.opening.phase != HomeOpeningPhase.AwaitRecruit || task == null)
             return;
 
         if (village.awaitingRecruitmentConfirmation)
@@ -484,7 +484,7 @@ public sealed class HomeSystem : RuntimeSystem
             home.InvalidateOpening(opening, task);
 
         var runtime = GetRuntime();
-        bool villagePanel = opening.phase == HomeOpeningPhase.AwaitRecruit
+        bool villagePanel = task != null && opening.phase == HomeOpeningPhase.AwaitRecruit
             && Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step)
             && (HomeVillageAction)step.Action == HomeVillageAction.Recruit;
         villagePanel |= facilityPages.Count > 0;

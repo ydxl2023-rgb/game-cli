@@ -114,7 +114,7 @@ public sealed class UIHomeOpening : UIWidget<VMHomeOpening>
             portrait.sprite = intro ? priest : phase == HomeOpeningPhase.HotelThanks ? hotelOwner : merchant;
         }
 
-        vm.Objective = GetObjective(opening, task);
+        vm.Objective = task == null ? string.Empty : GetObjective(opening, task);
         if (phase == HomeOpeningPhase.Movie)
         {
             if (videoTexture == null)
@@ -131,7 +131,7 @@ public sealed class UIHomeOpening : UIWidget<VMHomeOpening>
     /// <param name="task">Currently tracked task.</param>
     public void InvalidateVillage(HomeVillageEntity village, TaskEntity task)
     {
-        villageVisible = Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step);
+        villageVisible = Config.Excel.villageTaskConfig.TryGetValue(task?.configuration.ID ?? 0, out var step);
         if (villageVisible && (HomeVillageAction)step.Action != HomeVillageAction.Recruit)
         {
             villageVisible = false;

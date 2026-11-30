@@ -1,0 +1,159 @@
+using System;
+using System.IO;
+using System.Linq;
+using Config;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Oathx.Core;
+using Oathx.Entity;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>Isolated pre-battle fixtures and read-only observations for the editor playthrough.</summary>
+public static class MiniwowFirstBattleProbe
+{
+    private const string backup = "Library/MW024-player-backup.json";
+    private static readonly string villageKey = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
+    private static readonly string openingKey = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening);
+    private static readonly string taskKey = StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
+
+    public static void Backup()
+    {
+        var data = new JObject();
+        foreach (string key in new[] { villageKey, taskKey })
+            if (PlayerPrefs.HasKey(key))
+                data[key] = PlayerPrefs.GetString(key);
+        if (PlayerPrefs.HasKey(openingKey))
+            data[openingKey] = PlayerPrefs.GetInt(openingKey);
+        using (var writer = new StreamWriter(new FileStream(backup, FileMode.CreateNew)))
+            writer.Write(data.ToString());
+    }
+
+    public static void Restore()
+    {
+        var data = JObject.Parse(File.ReadAllText(backup));
+        foreach (string key in new[] { villageKey, taskKey, openingKey })
+        {
+            if (data[key] == null)
+                PlayerPrefs.DeleteKey(key);
+            else if (key == openingKey)
+                PlayerPrefs.SetInt(key, (int)data[key]);
+            else
+                PlayerPrefs.SetString(key, (string)data[key]);
+        }
+
+        PlayerPrefs.Save();
+        File.Delete(backup);
+    }
+
+    /// <summary>Stages only preconditions before login. Battle and reward state start empty.</summary>
+    public static void Prepare(bool healthy)
+    {
+        if (!File.Exists(backup))
+            throw new InvalidOperationException("Preserve the current player before staging a fixture.");
+        var save = new HomeVillageSave {
+            heroId = 125,
+            healthPercent = healthy ? 100 : 15,
+            recruitmentAcknowledged = true,
+            recovery = HeroRecoveryPhase.Complete,
+            innEnergyInitialized = true
+        };
+        save.recruit.heroes.UnionWith(new[] { 129, 133 });
+        save.recruit.health[129] = healthy ? 100 : 40;
+        save.items[70001] = 19000;
+        var tasks = new TaskCollectionSave { chapterId = 1 };
+        foreach (int id in Excel.taskChapterConfig[1].TaskIDs)
+        {
+            bool claimed = id != 60111;
+            tasks.tasks.Add(new TaskReceipt {
+                id = id,
+                status = claimed ? TaskStatus.Claimed : TaskStatus.Active,
+                progress = claimed ? 1 : 0
+            });
+            if (claimed)
+                save.receipts.Add(id);
+        }
+
+        PlayerPrefs.SetString(villageKey, JsonConvert.SerializeObject(save));
+        PlayerPrefs.SetString(taskKey, JsonConvert.SerializeObject(tasks));
+        PlayerPrefs.SetInt(openingKey, (int)HomeOpeningPhase.AwaitRecruit);
+        PlayerPrefs.Save();
+    }
+
+    public static string Snapshot()
+    {
+        var village = XEntityManager.GetSingleton().QueryEntity<HomeEntity>().village.Snapshot();
+        var task = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>().GetTask(60111);
+        var page = UnityEngine.Object.FindObjectOfType<UIFight>();
+        return JsonConvert.SerializeObject(new {
+            stage = village.lastFight?.stageId,
+            wins = village.lastFight?.wins,
+            won = village.lastFight?.won,
+            passed = village.passedStages.Contains(101001),
+            gold = village.items[70001],
+            receipt = village.receipts.Contains(60111),
+            task = task.status.ToString(),
+            fightRuntime = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>() != null,
+            homeReady = RuntimeManager.GetSingleton().QueryRuntime<HomeRuntime>().IsReady(),
+            actors = UnityEngine.Object.FindObjectsOfType<ActorShape>().Length,
+            homePage = UnityEngine.Object.FindObjectOfType<UIHome>() != null,
+            text = page ? page.GetComponentsInChildren<Text>().Select(label => label.text).ToArray() : Array.Empty<string>()
+        });
+    }
+
+    /// <summary>Counts loaded battle scenes and live rooms across session teardown.</summary>
+    /// <returns>Battle scene and lane counts.</returns>
+    public static string BattleObjects()
+    {
+        int scenes = Enumerable.Range(0, UnityEngine.SceneManagement.SceneManager.sceneCount)
+            .Count(index => UnityEngine.SceneManagement.SceneManager.GetSceneAt(index).name.StartsWith("GroupBattle_"));
+        int rooms = UnityEngine.Object.FindObjectsOfType<BattleLaneView>().Length;
+
+        return JsonConvert.SerializeObject(new { scenes, rooms });
+    }
+
+    /// <summary>Records real Game View frames at a fixed cadence for visual review.</summary>
+    public static void Record()
+    {
+        XCoroutine.Run(RecordFrames());
+    }
+
+    private static System.Collections.IEnumerator RecordFrames()
+    {
+        string path = "Library/MW024/frames";
+        Directory.CreateDirectory(path);
+        var screen = RenderTexture.GetTemporary(Screen.width, Screen.height);
+        var reduced = RenderTexture.GetTemporary(432, 768);
+        var frame = new Texture2D(432, 768, TextureFormat.RGB24, false);
+        int index = 0;
+        float end = Time.realtimeSinceStartup + 22f;
+        try
+        {
+            while (Time.realtimeSinceStartup < end)
+            {
+                yield return new WaitForEndOfFrame();
+                ScreenCapture.CaptureScreenshotIntoRenderTexture(screen);
+                var previous = RenderTexture.active;
+                Graphics.Blit(screen, reduced);
+                RenderTexture.active = reduced;
+                frame.ReadPixels(new Rect(0, 0, 432, 768), 0, 0);
+                RenderTexture.active = previous;
+                File.WriteAllBytes(Path.Combine(path, index.ToString("D4") + ".jpg"), frame.EncodeToJPG(87));
+                index++;
+                yield return new WaitForSecondsRealtime(.075f);
+            }
+        }
+        finally
+        {
+            RenderTexture.ReleaseTemporary(reduced);
+            RenderTexture.ReleaseTemporary(screen);
+            UnityEngine.Object.Destroy(frame);
+            File.WriteAllText(Path.Combine(path,"count.txt"),index.ToString());
+        }
+    }
+
+    public static void RepeatClaim()
+    {
+        XPluginUtility.FireEvent(new TaskClaimRequested { taskId = 60111 });
+    }
+}

@@ -79,6 +79,12 @@ public sealed class HomeVillageSave
     public long purchases
     { get; set; }
 
+    /// <summary>Fixed stages passed across all attempts.</summary>
+    public HashSet<int> passedStages { get; set; } = new HashSet<int>();
+
+    /// <summary>Most recent settled local battle.</summary>
+    public FightReport lastFight { get; set; }
+
     /// <summary>Committed purchase quantities by original shop offer ID.</summary>
     public Dictionary<int, long> shopPurchases
     { get; set; } = new Dictionary<int, long>();
@@ -322,6 +328,21 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
         Commit(next);
 
         return ShopPurchaseResult.Success;
+    }
+
+    /// <summary>Persists the report and the monotonic set of cleared stages together.</summary>
+    /// <param name="report">Battle accepted by the runtime.</param>
+    public void SettleFight(FightReport report)
+    {
+        if (state.lastFight?.attemptId == report.attemptId)
+            return;
+
+        var next = Snapshot();
+        next.lastFight = report;
+        if (report.won)
+            next.passedStages.Add(report.stageId);
+
+        Commit(next);
     }
 
     /// <summary>Commits a recruitment intention with inventory and ownership.</summary>

@@ -77,7 +77,7 @@ public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
             service.recoveryPercent, service.seconds, service.price);
         vm.Gold = village.Count(village.configuration.GoldID).ToString();
         vm.Revenue = village.Snapshot().hospitalRevenue.ToString();
-        bool relevant = Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step)
+        bool relevant = task != null && Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step)
             && ((HomeVillageAction)step.Action == HomeVillageAction.Craft
                 || (HomeVillageAction)step.Action == HomeVillageAction.Heal
                 || (HomeVillageAction)step.Action == HomeVillageAction.Repair);

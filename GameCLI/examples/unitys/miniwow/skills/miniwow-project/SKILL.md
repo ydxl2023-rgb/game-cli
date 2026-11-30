@@ -49,6 +49,8 @@ Town 第一阶段已接入，见 [Town 开发与验收记录](../../tools/town/R
 
 ## 按任务读取资料
 
+- **开发、重构或审查集结战斗**：先读 [Miniwow 集结战斗约定](references/group-battle.md)，按 [战斗开发](../../../../../skills/oathx/system/battle/development/SKILL.md) 实施。独立交付验收使用 [战斗验收](../../../../../skills/oathx/system/battle/acceptance/SKILL.md)，同时核对首关条件、原始画面及领取收据。
+
 - **每次 Unity 实现或重构前必读**：[development 源码学习入口](../../../../../skills/oathx/references/development/README.md) 和对应章节；配置/插件任务必读 CONFIGURATION.md。运行 index_sources.py 检查参考源码漂移，核对实际方法，再记录本次沿用机制与产品差异。不能仅凭记忆、旧源码包或索引类名编写代码。
 
 - **理解机制或代码**：先读 [代码研究入口](../../research/code-study/README.md)，再选 [玩法证据](../../research/code-study/GAMEPLAY-STUDY.md) 或 [架构证据](../../research/code-study/ARCHITECTURE-STUDY.md)。需要更早的文本规则时查看 [MECHANICS.md](../../research/MECHANICS.md)。
