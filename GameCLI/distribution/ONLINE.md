@@ -56,6 +56,8 @@ pwsh.exe -File D:\GameCLI\Install-Unity.ps1 -UnityProject D:\Projects\MyGame
 
 发行前已验证独立数据库导入／回读、重复导入、覆盖拒绝、网页接口、新项目保存和预编译代码分析器。验证目标 PostgreSQL 为隔离的 18，源快照为 16.15；接收方 PostgreSQL 16、Unity 编译／Play 与 Codex 登录仍须实际验收。文件一致不等于外部设备运行已经验收。
 
+发布后也已完成真实 GitHub 下载及安装测试，见 [在线安装验证记录](VALIDATION-GITHUB-20261130.md)。
+
 ## 发布者
 
 `Build-GitHubRelease.ps1` 将已校验的内部快照拆成 GitHub 在线组件，并生成 `online-release.json`。只向 Releases 上传六个文件（清单和五个组件）；不再向使用者交付整套离线 ZIP。发布必须使用不可变版本标签，禁止覆盖既有 Release 资源。
