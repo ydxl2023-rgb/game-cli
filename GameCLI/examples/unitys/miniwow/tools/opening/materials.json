@@ -7,7 +7,13 @@
       "file": "../../extracted-resources/fairygui/CommonIcon/big_water.png",
       "path": "Assets/Data/Widgets/Common/Icons/big_water.png",
       "usedBy": [
-        "WaterIcon"
+        "WaterIcon",
+        "RescueWater",
+        "ResourceFly0",
+        "ResourceFly1",
+        "ResourceFly2",
+        "ResourceFly3",
+        "ResourceFly4"
       ]
     },
     {
@@ -23,7 +29,7 @@
       "file": "../../extracted-resources/fairygui/Guide/Images/hub_bg_19.png",
       "path": "Assets/Data/Widgets/Home/Opening/dialogue.png",
       "usedBy": [
-        "DialogueVisible",
+        "DialoguePanel",
         "ConfirmPanel"
       ]
     },
@@ -32,13 +38,75 @@
       "file": "../../extracted-resources/fairygui/Guide/Images/hub_bg_23.png",
       "path": "Assets/Data/Widgets/Home/Opening/button.png",
       "usedBy": [
-        "ContinueClick",
-        "RescueClick",
         "ClaimClick",
         "ConfirmClick",
         "CancelClick",
         "RetryClick",
         "SkipClick"
+      ]
+    },
+    {
+      "id": "ResourceBackground",
+      "file": "../../extracted-resources/fairygui/Building/images/hub_bg_4.png",
+      "path": "Assets/Data/Widgets/Home/Opening/hub_bg_4.png",
+      "usedBy": [
+        "ResourceBackground"
+      ]
+    },
+    {
+      "id": "DialogueSkipClick",
+      "file": "../../extracted-resources/fairygui/Guide/Images/hub_bg_20.png",
+      "path": "Assets/Data/Widgets/Home/Opening/hub_bg_20.png",
+      "usedBy": [
+        "DialogueSkipClick"
+      ]
+    },
+    {
+      "id": "RescueClick",
+      "file": "../../extracted-resources/fairygui/Building/images/hub_bg_4_1.png",
+      "path": "Assets/Data/Widgets/Home/Opening/hub_bg_4_1.png",
+      "usedBy": [
+        "RescueClick"
+      ]
+    },
+    {
+      "id": "NamePanel",
+      "file": "../../extracted-resources/fairygui/Guide/Images/hub_title_1.png",
+      "path": "Assets/Data/Widgets/Home/Opening/hub_title_1.png",
+      "usedBy": [
+        "NamePanel"
+      ]
+    },
+    {
+      "id": "DialogueLine",
+      "file": "../../extracted-resources/fairygui/Guide/Images/hub_line_2.png",
+      "path": "Assets/Data/Widgets/Home/Opening/hub_line_2.png",
+      "usedBy": [
+        "DialogueLine"
+      ]
+    },
+    {
+      "id": "DialogueArrow",
+      "file": "../../extracted-resources/fairygui/Common/images/common_icon_5_1.png",
+      "path": "Assets/Data/Widgets/Home/Opening/common_icon_5_1.png",
+      "usedBy": [
+        "DialogueArrow"
+      ]
+    },
+    {
+      "id": "CountdownBackground",
+      "file": "../../extracted-resources/fairygui/Building/images/guild_icon_3_1.png",
+      "path": "Assets/Data/Widgets/Home/Opening/guild_icon_3_1.png",
+      "usedBy": [
+        "CountdownBackground"
+      ]
+    },
+    {
+      "id": "CountdownFill",
+      "file": "../../extracted-resources/fairygui/Building/images/guild_icon_3_2.png",
+      "path": "Assets/Data/Widgets/Home/Opening/guild_icon_3_2.png",
+      "usedBy": [
+        "CountdownFill"
       ]
     }
   ]

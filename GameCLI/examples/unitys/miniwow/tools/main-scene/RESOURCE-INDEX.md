@@ -297,3 +297,7 @@
 | Object018 | Mesh | [c8a0aaec3400b7186467.asset](../../client/Assets/Data/Scenes/Home/Recovered/c8a0aaec3400b7186467.asset) | Object018 |
 | Object019 | Mesh | [09abae972b34a9e4657c.asset](../../client/Assets/Data/Scenes/Home/Recovered/09abae972b34a9e4657c.asset) | Object019 |
 | Object020 | Mesh | [a988d144bf121b58803e.asset](../../client/Assets/Data/Scenes/Home/Recovered/a988d144bf121b58803e.asset) | Object020 |
+
+## 营火粒子补齐（2026-11-27）
+
+`e_scene_gouhuo_1` 挂点下的原始 Flame / Sparks 已恢复，资源、来源哈希及验收见 [营火恢复记录](../campfire/README.md)。原火焰序列 `fire_03.png` 和火星序列 `t_shapes03.png` 导入 `Assets/Data/Scenes/Home/Campfire/`；原始挂点 TRS 不变。

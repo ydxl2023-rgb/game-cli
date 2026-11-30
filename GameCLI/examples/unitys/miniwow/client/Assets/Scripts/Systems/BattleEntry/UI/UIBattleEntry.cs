@@ -21,8 +21,8 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         vm.DetailTitle = vm.Title;
         vm.StageName = CommonText.Get(definition.NameTextID);
         vm.Description = CommonText.Get(definition.DescriptionTextID);
-        vm.Power = string.Format(CommonText.Get(Config.Excel.TEXT_BATTLE_ENTRY_POWER), definition.RecommendPower);
-        vm.Feedback = CommonText.Get(Config.Excel.TEXT_BATTLE_ENTRY_READY);
+        vm.Power = definition.RecommendPower.ToString();
+        vm.Feedback = string.Empty;
     }
 
     /// <summary>Switches between the map and its stage details.</summary>

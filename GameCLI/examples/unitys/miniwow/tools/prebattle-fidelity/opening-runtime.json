@@ -1,0 +1,1361 @@
+{
+  "checkpoint": "Library/OpeningQA/prebattle-user-20261130-154609.json",
+  "states": [
+    {
+      "phase": "Movie",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [
+        "SkipClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": false,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60001
+    },
+    {
+      "phase": "Introduction",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [
+        "ContinueClick",
+        "DialogueSkipClick"
+      ],
+      "dialogueSkip": true,
+      "taskVisible": false,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60001
+    },
+    {
+      "phase": "FetchWater",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "",
+      "operation": "取水",
+      "cost": "10",
+      "buttons": [
+        "ResourceClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": false,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60001
+    },
+    {
+      "phase": "FetchWater",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "run",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "",
+      "operation": "取水",
+      "cost": "10",
+      "buttons": [
+        "ResourceClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": false,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60001
+    },
+    {
+      "phase": "FetchWater",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "run",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "",
+      "operation": "取水",
+      "cost": "10",
+      "buttons": [
+        "ResourceClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": false,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60001
+    },
+    {
+      "phase": "CarryWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "idle_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 6,
+      "task": 60001
+    },
+    {
+      "phase": "CarryWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "idle_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 6,
+      "task": 60001
+    },
+    {
+      "phase": "CarryWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "run_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 6,
+      "task": 60001
+    },
+    {
+      "phase": "CarryWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "run_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 4,
+      "task": 60001
+    },
+    {
+      "phase": "CarryWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "run_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60001
+    },
+    {
+      "phase": "CarryWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "run_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60001
+    },
+    {
+      "phase": "CarryWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "idle_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [
+        "ResourceClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60001
+    },
+    {
+      "phase": "CarryWater",
+      "water": 10,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60001
+    },
+    {
+      "phase": "CarryWater",
+      "water": 10,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60001
+    },
+    {
+      "phase": "CarryWater",
+      "water": 10,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60001
+    },
+    {
+      "phase": "Thanks",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [
+        "ContinueClick",
+        "DialogueSkipClick"
+      ],
+      "dialogueSkip": true,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60001
+    },
+    {
+      "phase": "Thanks",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救火",
+      "cost": "10",
+      "buttons": [
+        "ContinueClick",
+        "DialogueSkipClick"
+      ],
+      "dialogueSkip": true,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60001
+    },
+    {
+      "phase": "FetchSecondWater",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "",
+      "operation": "取水",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "FetchSecondWater",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "run",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "",
+      "operation": "取水",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "FetchSecondWater",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "",
+      "operation": "取水",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHotelWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "idle_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHotelWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "idle_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHotelWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "run_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHotelWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "run_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHotelWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "run_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHotelWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "run_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHotelWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "run_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHotelWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "run_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHotelWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "idle_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "10",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHotelWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "idle_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "5",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHotelWater",
+      "water": 10,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "idle_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "5",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60002
+    },
+    {
+      "phase": "HotelThanks",
+      "water": 5,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "idle_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "5",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "ContinueClick",
+        "DialogueSkipClick"
+      ],
+      "dialogueSkip": true,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60002
+    },
+    {
+      "phase": "HotelThanks",
+      "water": 5,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "idle_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "5",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "ContinueClick",
+        "DialogueSkipClick"
+      ],
+      "dialogueSkip": true,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHospitalWater",
+      "water": 5,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "idle_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "5",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHospitalWater",
+      "water": 5,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "run_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "5",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHospitalWater",
+      "water": 5,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "run_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "5",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick",
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHospitalWater",
+      "water": 5,
+      "carrying": true,
+      "speed": 4.2,
+      "animation": "idle_water",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "5",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [
+        "ResourceClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHospitalWater",
+      "water": 5,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHospitalWater",
+      "water": 5,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60002
+    },
+    {
+      "phase": "CarryHospitalWater",
+      "water": 5,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60002
+    },
+    {
+      "phase": "SecondClaim",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救火",
+      "cost": "5",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60002
+    },
+    {
+      "phase": "ClearDebris",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "清理",
+      "cost": "",
+      "buttons": [
+        "RescueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60003
+    },
+    {
+      "phase": "ClearDebris",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "清理",
+      "cost": "",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60003
+    },
+    {
+      "phase": "ClearDebris",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "清理",
+      "cost": "",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60003
+    },
+    {
+      "phase": "ClearDebris",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "清理",
+      "cost": "",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60003
+    },
+    {
+      "phase": "ClearDebris",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "清理",
+      "cost": "",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60003
+    },
+    {
+      "phase": "RescuePerson",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "清理",
+      "cost": "",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60003
+    },
+    {
+      "phase": "RescuePerson",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救人",
+      "cost": "",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60003
+    },
+    {
+      "phase": "RescuePerson",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救人",
+      "cost": "",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60003
+    },
+    {
+      "phase": "AwaitRecruit",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救人",
+      "cost": "",
+      "buttons": [
+        "ContinueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60004
+    },
+    {
+      "phase": "AwaitRecruit",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救人",
+      "cost": "",
+      "buttons": [
+        "ContinueClick"
+      ],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60004
+    },
+    {
+      "phase": "AwaitRecruit",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救人",
+      "cost": "",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": true,
+      "recruitmentComplete": true,
+      "perimeterVisible": false,
+      "guideCorners": 0,
+      "task": 60101
+    }
+  ],
+  "console": {
+    "totalCount": 0,
+    "totalEntries": 1,
+    "returnedCount": 0,
+    "type": "error",
+    "search": "",
+    "respondedAtUtc": "2026-11-30T07:46:54.2555498Z",
+    "entries": []
+  },
+  "passed": true
+}

@@ -111,4 +111,28 @@ public partial class VMHomeOpening : VM
     [Binding(typeof(SyncText))]
     string errorText;
 
+    /// <summary>Original operation bubble resource cost or clearing countdown.</summary>
+    [Binding(typeof(SyncText))]
+    string rescueCost;
+
+    /// <summary>Original second-trip well navigation intention.</summary>
+    [Binding]
+    ButtonClick resourceClick;
+
+    /// <summary>Original construction progress visibility.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool countdownVisible;
+
+    /// <summary>Localized remaining construction time.</summary>
+    [Binding(typeof(SyncText))]
+    string countdownLabel;
+
+    /// <summary>Ends the current opening conversation without advancing its typewriter.</summary>
+    [Binding]
+    ButtonClick dialogueSkipClick;
+
+    /// <summary>Shows skipping only for opening conversations, not village transactions.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool dialogueSkipVisible;
+
 }

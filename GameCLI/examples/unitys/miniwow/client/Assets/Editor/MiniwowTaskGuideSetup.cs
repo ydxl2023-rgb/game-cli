@@ -26,16 +26,55 @@ public static class MiniwowTaskGuideSetup
             || EditorApplication.isPlayingOrWillChangePlaymode)
             return;
 
+        string operation = File.ReadAllText(request).Trim();
         File.Delete(request);
         try
         {
-            BindTargets();
+            if (operation == "animation")
+                BindAnimation();
+            else
+                BindTargets();
             File.WriteAllText(directory + "bind-result.json", "{\"ok\":true}");
         }
         catch (System.Exception exception)
         {
             File.WriteAllText(directory + "bind-result.json", exception.ToString());
             Debug.LogException(exception);
+        }
+    }
+
+    /// <summary>Installs the recovered click animation on the shared nested guide prefab.</summary>
+    private static void BindAnimation()
+    {
+        const string path = "Assets/Data/Widgets/Task/UITaskGuideFinger.prefab";
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var animator = root.GetComponent<Animator>();
+            if (!animator)
+                animator = root.AddComponent<Animator>();
+
+            animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
+                "Assets/Data/Widgets/Task/GuideClick.controller");
+            animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            foreach (var graphic in root.GetComponentsInChildren<Graphic>(true))
+                graphic.raycastTarget = false;
+
+            foreach (string name in new[] { "PointRing", "PointGlow" })
+            {
+                var image = root.transform.Find(name).GetComponent<Image>();
+                image.color = name == "PointRing" ? new Color32(255, 181, 23, 0) : new Color32(160, 108, 0, 0);
+                image.rectTransform.anchorMin = Vector2.one * 0.5f;
+                image.rectTransform.anchorMax = Vector2.one * 0.5f;
+                image.rectTransform.anchoredPosition = new Vector2(-0.5f, 0f);
+            }
+
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
         }
     }
 

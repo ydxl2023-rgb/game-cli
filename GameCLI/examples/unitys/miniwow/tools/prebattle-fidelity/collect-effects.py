@@ -1,0 +1,118 @@
+"""Collect the downloaded opening effects and their original dependency data."""
+from pathlib import Path
+import json
+import sys
+import hashlib
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'research/python-libs'))
+import UnityPy
+
+cache = ROOT / 'wxecf0e106809a477d/game-cache/StreamingAssets'
+download = ROOT / 'research/downloaded-bundles'
+assets = ROOT / 'client/Assets/Data/Scenes/Home/Opening/Recovered'
+assets.mkdir(parents=True, exist_ok=True)
+names = ('e_jiaoshui_1', 'e_scene_xinshou_point_1', 'e_guide1_initial_1_fire',
+         'e_scene_jianzhu_fire_auction_1', 'e_scene_jianzhu_fire_hotel_1', 'e_scene_jianzhu_fire_priest_1')
+bundles = [next(download.glob('*' + name + '_*.bundle')) for name in names]
+bundles += [next(cache.glob('assets_data_effects_' + name + '_*.bundle')) for name in ('materials', 'models', 'textures')]
+environment = UnityPy.load(*map(str, bundles))
+imports = {}
+
+
+def record_import(pointer, path, purpose):
+    obj = pointer.deref()
+    imports[path.name] = dict(source_file=obj.assets_file.name, path_id=str(pointer.path_id),
+        type=obj.type.name, destination=path.relative_to(ROOT / 'client').as_posix(),
+        sha256=hashlib.sha256(path.read_bytes()).hexdigest(), purpose=purpose)
+
+
+def native_tree(pointer):
+    obj = pointer.deref()
+    data = obj.read_typetree()
+
+    def versions(value, node):
+        if isinstance(value, dict):
+            if node.m_Version > 1:
+                value['serializedVersion'] = str(node.m_Version)
+            for child in node.m_Children:
+                if child.m_Name in value:
+                    versions(value[child.m_Name], child)
+        elif isinstance(value, list) and node.m_Children:
+            array = node if node.m_Type == 'Array' else node.m_Children[0]
+            item = next(child for child in array.m_Children if child.m_Name == 'data')
+            for entry in value:
+                versions(entry, item)
+
+    versions(data, obj._get_typetree_node())
+    return data
+
+
+def collect(pointer):
+    transform = pointer.read()
+    game_object = transform.m_GameObject.read()
+    result = dict(name=game_object.m_Name, active=game_object.m_IsActive, transform=pointer.read_typetree(), children=[])
+    for component in game_object.m_Component:
+        obj = component.component
+        if obj.type.name == 'ParticleSystem':
+            result['particles'] = native_tree(obj)
+            sprites = []
+            for entry in obj.read().UVModule.sprites:
+                pointer = entry.sprite
+                if not pointer.path_id:
+                    sprites.append(None)
+                    continue
+                sprite = pointer.read()
+                path = assets / ('sprite_' + sprite.m_Name + '.png')
+                sprite.image.save(path)
+                record_import(pointer, path, 'Particle texture-sheet sprite')
+                sprites.append(dict(path=path.relative_to(ROOT / 'client').as_posix(),
+                    path_id=str(pointer.path_id), source_file=pointer.deref().assets_file.name))
+            result['sprites'] = sprites
+        elif obj.type.name == 'ParticleSystemRenderer':
+            result['renderer'] = native_tree(obj)
+            renderer = obj.read()
+            material = renderer.m_Materials[0].read()
+            result['material'] = renderer.m_Materials[0].read_typetree()
+            textures = {}
+            for key, value in material.m_SavedProperties.m_TexEnvs:
+                if value.m_Texture.path_id:
+                    texture = value.m_Texture.read()
+                    path = assets / (texture.m_Name + '.png')
+                    texture.image.save(path)
+                    record_import(value.m_Texture, path, 'Original particle material texture')
+                    textures[key] = path.relative_to(ROOT / 'client').as_posix()
+            result['textures'] = textures
+            if len(renderer.m_Materials) > 1:
+                trail_pointer = renderer.m_Materials[1]
+                trail = trail_pointer.read()
+                trail_textures = {}
+                for key, value in trail.m_SavedProperties.m_TexEnvs:
+                    if value.m_Texture.path_id:
+                        texture = value.m_Texture.read()
+                        path = assets / (texture.m_Name + '.png')
+                        texture.image.save(path)
+                        record_import(value.m_Texture, path, 'Original particle trail material texture')
+                        trail_textures[key] = path.relative_to(ROOT / 'client').as_posix()
+                result['trail'] = dict(material=trail_pointer.read_typetree(), textures=trail_textures)
+            if renderer.m_Mesh.path_id:
+                mesh = renderer.m_Mesh.read()
+                path = assets / (mesh.m_Name + '.obj')
+                path.write_text(mesh.export(), encoding='utf-8')
+                record_import(renderer.m_Mesh, path, 'Original particle mesh')
+                result['mesh'] = path.relative_to(ROOT / 'client').as_posix()
+    result['children'] = [collect(child) for child in transform.m_Children]
+    return result
+
+
+records = []
+for name in names:
+    root = environment.container['assets/data/effects/prefabs/' + name + '.prefab'].read()
+    records.append(collect(root.m_Component[0].component))
+path = ROOT / 'tools/prebattle-fidelity/effects-source.json'
+path.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding='utf-8')
+sources = [dict(path=path.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+           for path in bundles]
+(path.parent / 'effects-imports.json').write_text(json.dumps(dict(bundles=sources,
+    assets=list(imports.values())), indent=2, ensure_ascii=False), encoding='utf-8')
+print(json.dumps(dict(effects=[row['name'] for row in records], dependencies=len(list(assets.iterdir())))))

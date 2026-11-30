@@ -122,7 +122,12 @@ if old_language.exists():
         if languages.get(key) != value:
             if key in language_changes:
                 change = language_changes[key]
-                assert value == change['before'] and languages.get(key) == change['after'], key
+                if 'commonTextId' in change:
+                    replacement = output('CommonText')[str(change['commonTextId'])]['Context']
+                    assert value == change['before'] and replacement == change['after'], key
+                    assert key not in languages, ('Changed language left an obsolete binding', key)
+                else:
+                    assert value == change['before'] and languages.get(key) == change['after'], key
                 continue
             assert key not in languages and value in languages.values(), ('Existing language changed',key)
             retired_language.append(key)

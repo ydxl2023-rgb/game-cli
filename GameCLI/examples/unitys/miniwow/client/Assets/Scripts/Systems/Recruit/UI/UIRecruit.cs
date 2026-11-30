@@ -1,3 +1,4 @@
+using System.Collections;
 using Oathx.Core;
 using Oathx.Widget;
 using UnityEngine;
@@ -5,7 +6,12 @@ using UnityEngine.UI;
 using UnityEngine.Video;
 
 /// <summary>Acknowledges an original conversation line.</summary>
-public sealed class ReqRecruitContinue : UIRequestEvent { }
+public sealed class ReqRecruitContinue : UIRequestEvent
+{
+    /// <summary>Whether the original skip control ends the current conversation.</summary>
+    public bool skip
+    { get; set; }
+}
 
 /// <summary>Closes the recruitment conversation.</summary>
 public sealed class ReqRecruitClose : UIRequestEvent { }
@@ -25,9 +31,32 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
     [SerializeField]
     private RawImage screen;
 
+    /// <summary>Original next-line indicator, shown after text finishes.</summary>
+    [SerializeField]
+    private GameObject arrow;
+
+    /// <summary>Original skip control, hidden while the movie blocks conversation input.</summary>
+    [SerializeField]
+    private GameObject skipButton;
+
+    /// <summary>Portrait whose side follows the original dialogue direction.</summary>
+    [SerializeField]
+    private RectTransform portrait;
+
+    /// <summary>Original global conversation character interval.</summary>
+    [SerializeField]
+    private float characterInterval;
+
+    /// <summary>Owned text reveal operation.</summary>
+    private Coroutine typing;
+
+    /// <summary>Full localized text for the current visible line.</summary>
+    private string fullText;
+
     /// <summary>Stops decoder callbacks before presentation is destroyed.</summary>
     public override void Deactive()
     {
+        StopTyping();
         StopMovie();
 
         base.Deactive();
@@ -37,6 +66,7 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
     /// <param name="model">Released view model.</param>
     public override void Unref(VM model)
     {
+        StopTyping();
         StopMovie();
 
         base.Unref(model);
@@ -46,24 +76,36 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
     /// <param name="row">Current original line.</param>
     public void Invalidate(Config.RecruitDialogue row)
     {
+        StopTyping();
         vm.DialogueVisible = true;
         vm.MovieVisible = false;
         vm.RetryVisible = false;
         vm.Speaker = CommonText.Get(row.SpeakerTextID);
-        vm.Dialogue = CommonText.Get(row.ContentTextID);
+        fullText = CommonText.Get(row.ContentTextID);
+        vm.Dialogue = string.Empty;
         vm.Portrait = row.PortraitPath;
+        portrait.anchoredPosition = new Vector2(row.Direction == 0 ? 247.5f : 832.5f,
+            portrait.anchoredPosition.y);
+        arrow.SetActive(false);
+        skipButton.SetActive(true);
+        typing = StartCoroutine(RevealText());
     }
 
     /// <summary>Displays a rejected whistle operation without completing anything.</summary>
     public void ShowFailure()
     {
-        vm.Dialogue = CommonText.Get(Config.Excel.TEXT_RECRUIT_MISSING);
+        StopTyping();
+        fullText = CommonText.Get(Config.Excel.TEXT_RECRUIT_MISSING);
+        vm.Dialogue = fullText;
+        arrow.SetActive(true);
     }
 
     /// <summary>Plays or retries the paid recruitment movie.</summary>
     public void PlayMovie()
     {
+        StopTyping();
         StopMovie();
+        skipButton.SetActive(false);
         vm.DialogueVisible = false;
         vm.MovieVisible = true;
         vm.RetryVisible = false;
@@ -77,11 +119,60 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
     /// <returns>Whether bindings succeeded.</returns>
     protected override bool Bind()
     {
-        vm.ContinueClick = Send<ReqRecruitContinue>;
-        vm.CloseClick = Send<ReqRecruitClose>;
+        vm.ContinueClick = OnContinueClick;
+        vm.CloseClick = OnSkipClick;
         vm.RetryClick = OnRetry;
 
         return true;
+    }
+
+    /// <summary>Reveals text at the original configured interval.</summary>
+    /// <returns>The page-owned presentation operation.</returns>
+    private IEnumerator RevealText()
+    {
+        for (int count = 1; count <= fullText.Length; count++)
+        {
+            vm.Dialogue = fullText.Substring(0, count);
+
+            yield return new WaitForSecondsRealtime(characterInterval);
+        }
+
+        arrow.SetActive(true);
+        typing = null;
+    }
+
+    /// <summary>Stops only the page's active text reveal.</summary>
+    private void StopTyping()
+    {
+        if (typing != null)
+            StopCoroutine(typing);
+
+        typing = null;
+    }
+
+    /// <summary>Completes the current reveal before advancing to another line.</summary>
+    /// <param name="button">Clicked dialogue surface.</param>
+    /// <returns>Whether this click was handled.</returns>
+    private bool OnContinueClick(Button button)
+    {
+        if (typing != null)
+        {
+            StopTyping();
+            vm.Dialogue = fullText;
+            arrow.SetActive(true);
+
+            return true;
+        }
+
+        return Send<ReqRecruitContinue>(button);
+    }
+
+    /// <summary>Ends this conversation through its existing business completion path.</summary>
+    /// <param name="button">Original skip control.</param>
+    /// <returns>Whether the intention was sent.</returns>
+    private bool OnSkipClick(Button button)
+    {
+        return Send(new ReqRecruitContinue { skip = true });
     }
 
     /// <summary>Reports actual playback completion.</summary>

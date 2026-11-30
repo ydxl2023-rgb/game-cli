@@ -91,4 +91,8 @@ public partial class VMHomeHospital : VM
     [Binding(typeof(SyncVisible))]
     bool emptyVisible;
 
+    /// <summary>Whether the tracked task belongs to this facility.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool taskVisible;
+
 }

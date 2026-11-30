@@ -71,10 +71,13 @@ public static class MiniwowHospitalSetup
     /// <summary>Restores original FairyGUI nine-slice borders on the selected background assets.</summary>
     private static void ImportBorders()
     {
-        var rows = JArray.Parse(File.ReadAllText(toolsPath + "slice-borders.json"));
+        var rows = JArray.Parse(File.ReadAllText("../tools/ui-polish/slice-borders.json"));
         foreach (JObject row in rows)
         {
-            string path = "Assets/Data/Widgets/Hospital/Resources/" + (string)row["name"] + ".png";
+            string path = (string)row["path"];
+            if (!path.StartsWith("Assets/Data/Widgets/Hospital/Resources/", System.StringComparison.Ordinal))
+                continue;
+
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             var border = row["border"];
             importer.spriteBorder = new Vector4((float)border[0], (float)border[1],
@@ -138,6 +141,7 @@ public static class MiniwowHospitalSetup
             binding.FindProperty("materialButton").objectReferenceValue = nodes["CraftClick"].GetComponent<Button>();
             binding.FindProperty("flyingMaterial").objectReferenceValue = nodes["FlyingMaterial"];
             binding.FindProperty("productionTarget").objectReferenceValue = nodes["ProductionTarget"];
+            binding.FindProperty("presentation").objectReferenceValue = MiniwowUiPolishSetup.BindConsumable(root);
             binding.FindProperty("patient").objectReferenceValue = nodes["Patient"].gameObject;
             binding.ApplyModifiedPropertiesWithoutUndo();
             if (!nodes["Room"].GetComponent<RectMask2D>())
@@ -145,9 +149,9 @@ public static class MiniwowHospitalSetup
 
             AddSkeleton(nodes["RoomSpine"], skeleton, new Vector2(1080f, 650f));
             var room = (RectTransform)nodes["RoomSpine"];
-            room.localScale *= 1.2f;
+            room.localScale *= 1.65f;
             var center = new Vector2(540f, -325f);
-            room.anchoredPosition = center + (room.anchoredPosition - center) * 1.2f + Vector2.down * 50f;
+            room.anchoredPosition = center + (room.anchoredPosition - center) * 1.65f + Vector2.down * 206f;
 
             AddSkeleton(nodes["CounterSpine"], skeleton, new Vector2(1080f, 650f));
             var counter = nodes["CounterSpine"].GetComponent<SkeletonGraphic>();
@@ -165,7 +169,7 @@ public static class MiniwowHospitalSetup
             nodes["UpgradeClick"].GetComponent<Button>().interactable = false;
             nodes["AutoCraftClick"].GetComponent<Button>().interactable = false;
             nodes["AutoCraftClick"].GetComponent<Image>().color = new Color(0.25f, 0.25f, 0.25f);
-            nodes["CapacityIcon"].GetComponent<Image>().enabled = false;
+            nodes["CapacityIcon"].GetComponent<Image>().enabled = true;
             nodes["CraftClick"].GetComponent<Image>().color = Color.clear;
             nodes["Title"].GetComponent<Text>().color = new Color(1f, 0.83f, 0.15f);
             nodes["Gem"].GetComponent<Text>().color = Color.white;
@@ -175,6 +179,12 @@ public static class MiniwowHospitalSetup
             var hero = AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>(
                 "Assets/Data/Scenes/Town/Spine/hero_20025/Skeleton.asset");
             AddSkeleton(nodes["Patient"], hero, new Vector2(110f, 125f));
+            foreach (var graphic in root.GetComponentsInChildren<SkeletonGraphic>(true))
+            {
+                graphic.Update(0f);
+                graphic.MatchRectTransformWithBounds();
+            }
+
             PrefabUtility.SaveAsPrefabAsset(root, path);
         }
         finally
@@ -404,7 +414,7 @@ public static class MiniwowHospitalSetup
     /// <param name="root">Generated prefab root.</param>
     private static void ConfigureGraphics(GameObject root)
     {
-        var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf");
+        var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
         foreach (Text text in root.GetComponentsInChildren<Text>(true))
         {
             text.font = font;

@@ -66,8 +66,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: f0261b5b4ae2eb4498743adeb8b3e50d, type: 3}
-    m_FontSize: 36
+    m_Font: {fileID: 12800000, guid: abf46940d0d2f24458e1104e0c89f6b3, type: 3}
+    m_FontSize: 39
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
@@ -320,7 +320,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1891806719393265565}
   - component: {fileID: 556948550419676893}
-  - component: {fileID: 6653630277678985368}
+  - component: {fileID: 3986184172129492730}
   m_Layer: 5
   m_Name: MovieScreen
   m_TagString: Untagged
@@ -355,7 +355,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3044749042315094418}
   m_CullTransparentMesh: 1
---- !u!114 &6653630277678985368
+--- !u!114 &3986184172129492730
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -536,7 +536,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -133.5, y: -139.75}
+  m_AnchoredPosition: {x: -133.5, y: -350.25}
   m_SizeDelta: {x: 249, y: 79.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3692738204987332779
@@ -875,11 +875,11 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: f0261b5b4ae2eb4498743adeb8b3e50d, type: 3}
-    m_FontSize: 32
+    m_FontSize: 48
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 48
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -896,9 +896,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1163655852802542888}
-  - component: {fileID: 8826786351066890598}
-  - component: {fileID: 5690505144262007663}
-  - component: {fileID: 3883285472584628846}
+  - component: {fileID: 2725968711105507010}
+  - component: {fileID: 6147173010989566993}
+  - component: {fileID: 1459755515589220042}
   m_Layer: 5
   m_Name: UIRecruit
   m_TagString: Untagged
@@ -928,7 +928,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &8826786351066890598
+--- !u!114 &2725968711105507010
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -940,9 +940,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6434eae10c8472e429e7a98396fe9c99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  movie: {fileID: 3883285472584628846}
-  screen: {fileID: 6653630277678985368}
---- !u!114 &5690505144262007663
+  movie: {fileID: 1459755515589220042}
+  screen: {fileID: 3986184172129492730}
+  arrow: {fileID: 6813715361102714754}
+  skipButton: {fileID: 5136773621423242226}
+  portrait: {fileID: 2800796396226139451}
+  characterInterval: 0.05
+--- !u!114 &6147173010989566993
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1020,7 +1024,7 @@ MonoBehaviour:
     components:
     - {fileID: 1496372670607206851}
   classGuid: f50e6cb3044780848a63f0b2c0c50931
---- !u!328 &3883285472584628846
+--- !u!328 &1459755515589220042
 VideoPlayer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1334,7 +1338,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8FD4\u56DE"
+  m_Text: "\u8DF3\u8FC7"
 --- !u!1 &9022254258227658074
 GameObject:
   m_ObjectHideFlags: 0

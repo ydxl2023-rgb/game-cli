@@ -61,6 +61,12 @@ namespace Config
         public int Capacity { get; private set; }
 
         /// <summary>
+        /// 原前往引导链
+        /// </summary>
+        [JsonProperty]
+        public int JumpGuideID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeBuildingLevel exists)

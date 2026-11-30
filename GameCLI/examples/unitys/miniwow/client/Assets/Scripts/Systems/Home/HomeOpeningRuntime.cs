@@ -2,6 +2,22 @@ using Oathx.Core;
 using Oathx.Entity;
 using UnityEngine;
 
+/// <summary>Transient presentation stages that precede an opening business commit.</summary>
+public enum HomeOpeningOperationPhase
+{
+    /// <summary>No resource operation is running.</summary>
+    None,
+
+    /// <summary>Water icons are flying from the well to the player.</summary>
+    Receiving,
+
+    /// <summary>Carried water is flying to the target building.</summary>
+    Spending,
+
+    /// <summary>The accepted rescue or clearing operation is playing.</summary>
+    Operating
+}
+
 /// <summary>Executes the configured opening operations against the original navigation and entity position.</summary>
 public sealed class HomeOpeningRuntime
 {
@@ -20,6 +36,25 @@ public sealed class HomeOpeningRuntime
     /// <summary>Whether the user has requested the current operation.</summary>
     private bool rescuing;
 
+    /// <summary>Presentation stage owned by this scene execution.</summary>
+    private HomeOpeningOperationPhase operation;
+
+    /// <summary>Validated actor position retained while an accepted operation finishes.</summary>
+    private Vector3 operationPosition;
+
+    /// <summary>Current displayed path, separate from a user-requested automatic route.</summary>
+    private Vector3[] guideCorners = System.Array.Empty<Vector3>();
+
+    /// <summary>Destination used by the displayed path.</summary>
+    private Vector3 guideTarget;
+
+    /// <summary>Original path recalculation interval accumulated by scene execution.</summary>
+    private float guideElapsed;
+
+    /// <summary>Whether the original spend animation currently owns player movement.</summary>
+    public bool blocksMovement
+    { get { return operation == HomeOpeningOperationPhase.Spending; } }
+
     /// <summary>Creates scene execution without retaining a system reference.</summary>
     /// <param name="context">The authored Home scene.</param>
     public HomeOpeningRuntime(HomeScene context)
@@ -31,7 +66,8 @@ public sealed class HomeOpeningRuntime
     public void Rescue()
     {
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        if (!entity.opening.canOperate && !entity.opening.fetchingWater)
+        if (operation != HomeOpeningOperationPhase.None
+            || (!entity.opening.canOperate && !entity.opening.fetchingWater))
             return;
 
         var target = entity.opening.fetchingWater ? entity.opening.GetWaterPoint() : entity.opening.GetRescuePoint();
@@ -43,63 +79,69 @@ public sealed class HomeOpeningRuntime
     /// <summary>Manual movement cancels navigation without consuming carried water.</summary>
     public void CancelMovement()
     {
-        if (operationElapsed > 0f)
-            XPluginUtility.PostEvent(new HomeOpeningOperationProgress { active = false });
-
         route = null;
         rescuing = false;
-        operationElapsed = 0f;
     }
 
-    /// <summary>Advances native movement and reports completion only after actual rescue.</summary>
+    /// <summary>Advances original resource-flight stages and commits only completed operations.</summary>
     /// <param name="elapsed">Elapsed simulation seconds.</param>
     public void Tick(float elapsed)
     {
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var opening = entity.opening;
         var actor = entity.FindActor(scene.GetPlayerId());
-        if (opening.CollectWater(actor.position))
+        bool waterSpent = operation == HomeOpeningOperationPhase.Operating && opening.rescue.WaterCost > 0;
+        int shownWater = opening.water - (waterSpent ? opening.rescue.WaterCost : 0);
+        actor.SetCarryingResource(shownWater > 0, opening.configuration.CarrySpeedMultiplier);
+        scene.ShowOpening(opening);
+        UpdateGuide(opening, actor.position, elapsed);
+        scene.ShowRescue(waterSpent);
+        scene.ShowClearing(operation == HomeOpeningOperationPhase.Operating
+            && opening.phase == HomeOpeningPhase.ClearDebris);
+        if (operation != HomeOpeningOperationPhase.None)
         {
-            CancelMovement();
-            actor.SetMoveInput(Vector3.zero);
-            XPluginUtility.PostEvent(new HomeOpeningChanged());
+            AdvanceOperation(opening, actor, elapsed);
+
+            return;
         }
 
-        scene.ShowOpening(opening);
-        bool operating = rescuing && opening.CanOperate(actor.position);
-        scene.ShowRescue(operating && opening.carryingWater);
-        scene.ShowClearing(operating && opening.phase == HomeOpeningPhase.ClearDebris);
+        if (opening.CanCollectWater(actor.position))
+        {
+            if (rescuing)
+                actor.SetMoveInput(Vector3.zero);
+
+            CancelMovement();
+            operationPosition = actor.position;
+            operationElapsed = 0f;
+            operation = HomeOpeningOperationPhase.Receiving;
+            XPluginUtility.FireEvent(new HomeOpeningResourceFlight { receiving = true });
+
+            return;
+        }
+
         if (!rescuing)
             return;
 
         if (!opening.CanOperate(actor.position))
         {
-            operationElapsed = 0f;
             Move(actor, elapsed);
 
             return;
         }
 
-        actor.SetMoveInput(Vector3.zero);
-        operationElapsed += elapsed;
-        XPluginUtility.PostEvent(new HomeOpeningOperationProgress {
-            active = true,
-            remaining = Mathf.Max(0f, opening.rescue.DurationSeconds - operationElapsed)
-        });
-        if (operationElapsed < opening.rescue.DurationSeconds)
-            return;
-
-        rescuing = false;
+        operationPosition = actor.position;
         operationElapsed = 0f;
-        if (opening.CompleteOperation(actor.position))
+        actor.SetMoveInput(Vector3.zero);
+        CancelMovement();
+        if (opening.rescue.WaterCost > 0)
         {
-            scene.ShowRescue(false);
-            scene.ShowClearing(false);
-            scene.ShowOpening(opening);
-            if (opening.taskCompleted)
-                ReportCompletion(opening);
-
-            XPluginUtility.PostEvent(new HomeOpeningChanged());
+            operation = HomeOpeningOperationPhase.Spending;
+            actor.Face(scene.GetOpeningResourceTarget());
+            XPluginUtility.FireEvent(new HomeOpeningResourceFlight { receiving = false });
+        }
+        else
+        {
+            operation = HomeOpeningOperationPhase.Operating;
         }
     }
 
@@ -115,6 +157,86 @@ public sealed class HomeOpeningRuntime
 
         if (opening.rescue.AutoClaim != 0)
             XPluginUtility.PostEvent(new TaskClaimRequested { taskId = opening.rescue.TaskID });
+    }
+
+    /// <summary>Advances accepted presentation without allowing a second click to restart it.</summary>
+    /// <param name="opening">Durable opening data.</param>
+    /// <param name="actor">Authoritative player.</param>
+    /// <param name="elapsed">Elapsed simulation seconds.</param>
+    private void AdvanceOperation(HomeOpening opening, ActorEntity actor, float elapsed)
+    {
+        operationElapsed += elapsed;
+        var config = opening.configuration;
+        if (operation == HomeOpeningOperationPhase.Receiving)
+        {
+            if (operationElapsed < config.ResourceFlyCount * config.ResourceFlyInterval)
+                return;
+
+            opening.CollectWater(operationPosition);
+            operation = HomeOpeningOperationPhase.None;
+            XPluginUtility.PostEvent(new HomeOpeningChanged());
+
+            return;
+        }
+
+        if (operation == HomeOpeningOperationPhase.Spending)
+        {
+            actor.SetMoveInput(Vector3.zero);
+            int count = Mathf.Min(config.ResourceFlyCount, opening.rescue.WaterCost);
+            if (operationElapsed < count * config.ResourceFlyInterval + config.ResourceFlyDuration)
+                return;
+
+            operationElapsed = 0f;
+            operation = HomeOpeningOperationPhase.Operating;
+        }
+
+        XPluginUtility.PostEvent(new HomeOpeningOperationProgress {
+            active = true,
+            remaining = Mathf.Max(0f, opening.rescue.DurationSeconds - operationElapsed)
+        });
+        if (operationElapsed < opening.rescue.DurationSeconds)
+            return;
+
+        operation = HomeOpeningOperationPhase.None;
+        if (opening.CompleteOperation(operationPosition))
+        {
+            scene.ShowRescue(false);
+            scene.ShowClearing(false);
+            scene.ShowOpening(opening);
+            if (opening.taskCompleted)
+                ReportCompletion(opening);
+
+            XPluginUtility.PostEvent(new HomeOpeningChanged());
+        }
+    }
+
+    /// <summary>Updates the hint on the original 0.3-second cadence without steering the actor.</summary>
+    /// <param name="opening">Current interaction eligibility.</param>
+    /// <param name="position">Authoritative player position.</param>
+    /// <param name="elapsed">Elapsed scene time.</param>
+    private void UpdateGuide(HomeOpening opening, Vector3 position, float elapsed)
+    {
+        if ((!opening.fetchingWater && !opening.canOperate) || operation != HomeOpeningOperationPhase.None)
+        {
+            guideCorners = System.Array.Empty<Vector3>();
+            scene.ShowOpeningGuide(guideCorners);
+
+            return;
+        }
+
+        Vector3 target = opening.fetchingWater ? opening.GetWaterPoint() : opening.GetRescuePoint();
+        guideElapsed += elapsed;
+        if (guideCorners.Length == 0 || target != guideTarget || guideElapsed >= 0.3f)
+        {
+            guideTarget = target;
+            guideElapsed = 0f;
+            guideCorners = scene.CalculateRoute(target);
+        }
+
+        if (guideCorners.Length > 0)
+            guideCorners[0] = position;
+
+        scene.ShowOpeningGuide(guideCorners);
     }
 
     /// <summary>Feeds the existing ActorEntity movement adapter, never moving its Shape directly.</summary>
@@ -153,5 +275,13 @@ public sealed class HomeOpeningOperationProgress : IEvent
 
     /// <summary>Remaining seconds during the active operation.</summary>
     public float remaining
+    { get; set; }
+}
+
+/// <summary>Starts the original resource flight owned by the opening overlay.</summary>
+public sealed class HomeOpeningResourceFlight : IEvent
+{
+    /// <summary>True for well-to-player collection; false for player-to-building consumption.</summary>
+    public bool receiving
     { get; set; }
 }

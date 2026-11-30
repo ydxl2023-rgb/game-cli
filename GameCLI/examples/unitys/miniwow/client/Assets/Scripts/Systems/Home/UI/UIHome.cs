@@ -52,6 +52,10 @@ public sealed class HomeEntryRequested : IEvent
 [Config("Assets/Data/Widgets/Home/UIHome.prefab", WidgetLayer.center, cacheWidget: false)]
 public sealed class UIHome : UIWidget<VMHome>
 {
+    /// <summary>Original leader plate used to enter settlement progression.</summary>
+    [SerializeField]
+    private Button settlementButton;
+
     /// <summary>Normal HUD hidden during the opening rescue.</summary>
     [SerializeField]
     private GameObject[] openingHidden;
@@ -77,16 +81,27 @@ public sealed class UIHome : UIWidget<VMHome>
         return true;
     }
 
+    /// <summary>Releases the authored leader control with the widget binding.</summary>
+    /// <param name="model">The model being released.</param>
+    public override void Unref(VM model)
+    {
+        settlementButton.onClick.RemoveListener(OnSettlementClick);
+
+        base.Unref(model);
+    }
+
     /// <summary>Displays the authoritative selected task and opening HUD visibility.</summary>
     /// <param name="opening">The opening progress.</param>
     /// <param name="task">The currently tracked task.</param>
-    public void InvalidateOpening(HomeOpening opening, TaskEntity task)
+    /// <param name="recruited">Whether the initial recruitment presentation has completed.</param>
+    public void InvalidateOpening(HomeOpening opening, TaskEntity task, bool recruited)
     {
         foreach (GameObject item in openingHidden)
-            item.SetActive(opening.phase == HomeOpeningPhase.AwaitRecruit);
+            item.SetActive(recruited);
 
-        taskControl.SetActive(opening.phase >= HomeOpeningPhase.FetchWater);
-        vm.TaskProgress = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_TASK), task.configuration.ID,
+        taskControl.SetActive(opening.phase >= HomeOpeningPhase.CarryWater);
+        vm.TaskChapter = task.configuration.Name;
+        vm.TaskProgress = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_TASK),
             Config.Excel.propLanguageById(int.Parse(task.configuration.Description)),
             task.progress, task.configuration.FinishValue);
     }
@@ -199,6 +214,7 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <returns>Whether fixed button intentions were bound.</returns>
     protected override bool Bind()
     {
+        settlementButton.onClick.AddListener(OnSettlementClick);
         vm.MapClick = Send<ReqHomeMap>;
         vm.ReturnClick = Send<ReqHomeCamp>;
         vm.CloseFeedbackClick = button => {
@@ -211,6 +227,12 @@ public sealed class UIHome : UIWidget<VMHome>
         vm.ChatClick = OnChatClick;
 
         return true;
+    }
+
+    /// <summary>Opens the settlement popup from the original leader plate.</summary>
+    private void OnSettlementClick()
+    {
+        Send(new ReqHomeSettlement());
     }
 
     /// <summary>Submits the settings shortcut.</summary>

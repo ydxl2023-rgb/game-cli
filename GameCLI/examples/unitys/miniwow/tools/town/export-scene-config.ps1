@@ -1,3 +1,5 @@
+param([string]$LanguageChanges = "$PSScriptRoot/../blacksmith-ui/language-changes.json")
+
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath("$PSScriptRoot/../..")
 $inputDirectory = Join-Path $root 'client/Library/SceneConfigExport/input'
@@ -26,7 +28,7 @@ $exporter = [IO.Path]::GetFullPath("$root/config/bin/Debug/net8.0/e2cs.exe")
 if ($LASTEXITCODE -ne 0) { throw 'Failed to build the project-local e2cs exporter.' }
 & $exporter -i $inputDirectory -o $outputDirectory -f Config
 if ($LASTEXITCODE -ne 0) { throw 'Scene export failed.' }
-& python -X utf8 "$root/tools/task-config/verify.py" --output $outputDirectory --language-changes "$root/tools/blacksmith-ui/language-changes.json"
+& python -X utf8 "$root/tools/task-config/verify.py" --output $outputDirectory --language-changes $LanguageChanges
 if ($LASTEXITCODE -ne 0) { throw 'Task configuration verification failed; generated files were not installed.' }
 & dotnet run --project "$root/tools/task-config/ExpressionValidation/ExpressionValidation.csproj" -- $root $outputDirectory
 if ($LASTEXITCODE -ne 0) { throw 'Task expression validation failed; generated files were not installed.' }
@@ -48,7 +50,7 @@ foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/Fu
     Copy-Item -LiteralPath "$outputDirectory/csharp/$file" -Destination $target -Force
 }
 $destination = "$root/client/Assets/Data/Jsons/Excels"
-foreach ($name in @('RecruitStep', 'RecruitDialogue', 'RecruitHero', 'BattleEntry')) {
+foreach ($name in @('RecruitStep', 'RecruitDialogue', 'RecruitHero', 'BattleEntry', 'HomeSettlement')) {
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client/${name}Config.cs" -Force
     Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination "$destination/${name}Config.bytes" -Force
 }

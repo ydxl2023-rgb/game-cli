@@ -55,4 +55,8 @@ public partial class VMShop : VM
     [Binding(typeof(SyncVisible))]
     bool tierVisible;
 
+    /// <summary>Whether the tracked task belongs to this facility.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool taskVisible;
+
 }

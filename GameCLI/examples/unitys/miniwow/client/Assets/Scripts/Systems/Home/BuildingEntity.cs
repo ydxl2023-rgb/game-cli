@@ -71,6 +71,39 @@ public sealed class BuildingEntity : XEntity
         return levels.TryGetValue(buildingId, out int level) ? level : 0;
     }
 
+    /// <summary>Resolves the first unmet condition of the next building level.</summary>
+    /// <param name="buildingId">Configured building identity.</param>
+    /// <param name="settlementLevel">Committed village progression level.</param>
+    /// <param name="tasks">Authoritative chapter reward receipts.</param>
+    /// <returns>The unmet configured condition, or null when all conditions are satisfied.</returns>
+    public Config.HomeBuildingCondition GetUpgradeRequirement(int buildingId, int settlementLevel,
+        TaskCollectionEntity tasks)
+    {
+        int nextLevel = buildingId * 1000 + Level(buildingId) + 1;
+        foreach (var condition in Config.Excel.homeBuildingConditionConfig.Values.OrderBy(row => row.ID))
+        {
+            if ((HomeBuildingConditionOwner)condition.OwnerKind != HomeBuildingConditionOwner.Level
+                || condition.OwnerID != nextLevel)
+                continue;
+
+            switch ((HomeBuildingConditionType)condition.Type)
+            {
+                case HomeBuildingConditionType.GuildLevel:
+                    if (settlementLevel < condition.Value)
+                        return condition;
+                    break;
+                case HomeBuildingConditionType.ChapterTask:
+                    if (!tasks.IsClaimed(condition.Value))
+                        return condition;
+                    break;
+                default:
+                    throw new NotSupportedException("Unsupported building upgrade condition: " + condition.Type);
+            }
+        }
+
+        return null;
+    }
+
     /// <summary>Reads first-construction costs from the target level.</summary>
     /// <param name="buildingId">Configured building identity.</param>
     /// <returns>Detached ordered cost rows.</returns>

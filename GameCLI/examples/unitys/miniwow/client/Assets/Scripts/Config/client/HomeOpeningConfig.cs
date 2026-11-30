@@ -91,6 +91,42 @@ namespace Config
         public string VideoPath { get; private set; }
 
         /// <summary>
+        /// CarrySpeedMultiplier
+        /// </summary>
+        [JsonProperty]
+        public float CarrySpeedMultiplier { get; private set; }
+
+        /// <summary>
+        /// ResourceFlyCount
+        /// </summary>
+        [JsonProperty]
+        public int ResourceFlyCount { get; private set; }
+
+        /// <summary>
+        /// ResourceFlyInterval
+        /// </summary>
+        [JsonProperty]
+        public float ResourceFlyInterval { get; private set; }
+
+        /// <summary>
+        /// ResourceFlyDuration
+        /// </summary>
+        [JsonProperty]
+        public float ResourceFlyDuration { get; private set; }
+
+        /// <summary>
+        /// ResourceArcHeight
+        /// </summary>
+        [JsonProperty]
+        public float ResourceArcHeight { get; private set; }
+
+        /// <summary>
+        /// ResourceActorHeight
+        /// </summary>
+        [JsonProperty]
+        public float ResourceActorHeight { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeOpening exists)

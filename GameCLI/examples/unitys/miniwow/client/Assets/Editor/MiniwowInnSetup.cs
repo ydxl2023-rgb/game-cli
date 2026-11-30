@@ -52,10 +52,13 @@ public static class MiniwowInnSetup
     /// <summary>Restores original nine-slice borders before configuring the page images.</summary>
     private static void ImportBorders()
     {
-        var rows = JArray.Parse(File.ReadAllText("../tools/hospital-ui/slice-borders.json"));
+        var rows = JArray.Parse(File.ReadAllText("../tools/ui-polish/slice-borders.json"));
         foreach (JObject row in rows)
         {
-            string path = "Assets/Data/Widgets/Inn/Resources/" + (string)row["name"] + ".png";
+            string path = (string)row["path"];
+            if (!path.StartsWith("Assets/Data/Widgets/Inn/Resources/", System.StringComparison.Ordinal))
+                continue;
+
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             var border = row["border"];
             importer.spriteBorder = new Vector4((float)border[0], (float)border[1],
@@ -95,7 +98,7 @@ public static class MiniwowInnSetup
                 rect.anchoredPosition = new Vector2((float)bounds["x"], 960f - (float)bounds["y"]);
             }
 
-            var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf");
+            var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
             foreach (var text in root.GetComponentsInChildren<Text>(true))
             {
                 text.font = font;
@@ -119,13 +122,20 @@ public static class MiniwowInnSetup
             binding.FindProperty("materialButton").objectReferenceValue = nodes["CraftClick"].GetComponent<Button>();
             binding.FindProperty("flyingMaterial").objectReferenceValue = nodes["FlyingMaterial"];
             binding.FindProperty("productionTarget").objectReferenceValue = nodes["ProductionTarget"];
+            binding.FindProperty("presentation").objectReferenceValue = MiniwowUiPolishSetup.BindConsumable(root);
             binding.ApplyModifiedPropertiesWithoutUndo();
+            var business = (RectTransform)nodes["BusinessVisible"];
+            business.anchorMin = Vector2.zero;
+            business.anchorMax = Vector2.one;
+            business.offsetMin = Vector2.zero;
+            business.offsetMax = Vector2.zero;
+
             if (!nodes["Room"].GetComponent<RectMask2D>())
                 nodes["Room"].gameObject.AddComponent<RectMask2D>();
 
             AddSkeleton(nodes["RoomSpine"], roomData, new Vector2(1080f, 650f));
             var room = (RectTransform)nodes["RoomSpine"];
-            room.localScale *= 1.2f;
+            room.localScale *= 1.65f;
             var roomGraphic = nodes["RoomSpine"].GetComponent<SkeletonGraphic>();
             var background = roomGraphic.Skeleton.Slots.First(slot =>
                 slot.Attachment is Spine.MeshAttachment mesh && mesh.Path == "bg1");

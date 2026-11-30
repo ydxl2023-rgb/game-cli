@@ -12,3 +12,11 @@ foreach ($name in @('UIShopOffer','UIShopPurchase','UIShop')) {
     }
 }
 Set-Content "$PSScriptRoot/bind.request" install
+for ($index = 0; $index -lt 120 -and (Test-Path "$PSScriptRoot/bind.request"); $index++) {
+    Start-Sleep -Milliseconds 500
+}
+if (Test-Path "$PSScriptRoot/bind.request") { throw 'Trading native binding timed out.' }
+$binding = Get-Content "$PSScriptRoot/bind-result.json" -Raw | ConvertFrom-Json
+if (!$binding.ok) { throw 'Trading native binding failed.' }
+Invoke-HospitalBridge @('widget-metadata','UIShop','--vm','VMShop','--prefab','Assets/Data/Widgets/Shop/UIShop.prefab','--dry-run') | Out-Null
+Invoke-HospitalBridge @('widget-metadata','UIShop','--vm','VMShop','--prefab','Assets/Data/Widgets/Shop/UIShop.prefab') | Out-Null

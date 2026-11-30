@@ -14,6 +14,40 @@ using UnityEngine.UI;
 /// <summary>Installs the playable actor using native scene, navigation and prefab APIs.</summary>
 public static class MiniwowPlayerSetup
 {
+    /// <summary>Updates only the existing player visual from the authored Actor configuration.</summary>
+    public static void UpdateModelScale()
+    {
+        var actors = JsonConvert.DeserializeObject<Config.ActorConfig>(
+            File.ReadAllText("Assets/Data/Jsons/Excels/ActorConfig.bytes"));
+        var scenes = JsonConvert.DeserializeObject<Config.SceneConfig>(
+            File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"));
+        var config = actors.data[Config.Excel.ACTOR_TOWN_PLAYER];
+        string path = scenes.data[Config.Excel.SCENE_HOME].Path;
+        var scene = SceneManager.GetSceneByPath(path);
+        bool opened = !scene.isLoaded;
+        if (opened)
+            scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+
+        try
+        {
+            var visual = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<Transform>(true))
+                .Single(node => node.name == "OriginalPlayerVisual");
+            visual.localScale = Vector3.one * config.ModelScale;
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            File.WriteAllText("../tools/player/scale-result.json", JsonConvert.SerializeObject(new {
+                modelScale = config.ModelScale,
+                localScale = new[] { visual.localScale.x, visual.localScale.y, visual.localScale.z }
+            }, Formatting.Indented));
+        }
+        finally
+        {
+            if (opened)
+                EditorSceneManager.CloseScene(scene, true);
+        }
+    }
+
     /// <summary>Installs the configured model, original navigation and imported joystick.</summary>
     public static void Install()
     {

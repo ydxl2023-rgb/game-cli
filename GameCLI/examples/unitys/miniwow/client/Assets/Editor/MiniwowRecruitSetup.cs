@@ -35,6 +35,8 @@ public static class MiniwowRecruitSetup
         {
             if (operation == "scene")
                 InstallScene();
+            else if (operation == "brother")
+                ImportBrotherSkeleton();
             else if (operation == "video")
                 ImportVideo();
             else
@@ -57,6 +59,20 @@ public static class MiniwowRecruitSetup
 
         importer.ClearTargetSettings("Standalone");
         importer.SaveAndReimport();
+    }
+
+    /// <summary>Restores the original recruitment NPC skeleton import scale.</summary>
+    /// <returns>The product-owned skeleton with its source-authored scale.</returns>
+    private static SkeletonDataAsset ImportBrotherSkeleton()
+    {
+        var source = JObject.Parse(File.ReadAllText(
+            "../extracted-resources/assets/data/spines/npc_brother_2/npc_brother_2_skeletondata.asset.json"));
+        var skeleton = MiniwowTownSetup.ImportSkeleton("npc_brother_2");
+        skeleton.scale = (float)source["scale"];
+        skeleton.Clear();
+        EditorUtility.SetDirty(skeleton);
+
+        return skeleton;
     }
 
     /// <summary>Installs actual actors and recovered original navigation destinations.</summary>
@@ -109,7 +125,7 @@ public static class MiniwowRecruitSetup
         }
 
         var brother = nodes.Single(node => node.name == "NPC_brother_2");
-        var brotherData = MiniwowTownSetup.ImportSkeleton("npc_brother_2");
+        var brotherData = ImportBrotherSkeleton();
         var brotherAnimation = brother.GetComponent<SkeletonAnimation>();
         if (!brotherAnimation)
             brotherAnimation = SkeletonAnimation.AddToGameObject(brother.gameObject, brotherData);
@@ -266,6 +282,11 @@ public static class MiniwowRecruitSetup
             var fields = new SerializedObject(widget);
             fields.FindProperty("movie").objectReferenceValue = movie;
             fields.FindProperty("screen").objectReferenceValue = raw;
+            var controls = root.GetComponentsInChildren<Transform>(true).ToDictionary(node => node.name);
+            fields.FindProperty("arrow").objectReferenceValue = controls["Arrow"].gameObject;
+            fields.FindProperty("skipButton").objectReferenceValue = controls["CloseClick"].gameObject;
+            fields.FindProperty("portrait").objectReferenceValue = controls["Portrait"];
+            fields.FindProperty("characterInterval").floatValue = 0.05f;
             fields.ApplyModifiedPropertiesWithoutUndo();
             ConfigureGraphics(root);
             PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -310,6 +331,7 @@ public static class MiniwowRecruitSetup
         try
         {
             ConfigureGraphics(root);
+            MiniwowUiPolishSetup.BindBattle(root);
             BindGuide(root, "StageClick", "Level/ExploreMapPage/BossLayer/101001/Button");
             BindGuide(root, "SelectClick", "Level/BossListPage/List/0");
             PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -327,7 +349,14 @@ public static class MiniwowRecruitSetup
         var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
         foreach (var text in root.GetComponentsInChildren<Text>(true))
         {
-            text.font = font;
+            text.font = text.name == "Dialogue"
+                ? AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf") : font;
+            if (text.name == "Dialogue")
+                text.fontSize = 39;
+
+            if (text.name == "Speaker")
+                text.fontSize = 48;
+
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
             text.verticalOverflow = VerticalWrapMode.Truncate;
             if (text.name == "Dialogue" || text.name == "Description" || text.name == "StageName")

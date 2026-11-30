@@ -158,6 +158,33 @@ public static class MiniwowShopSetup
         {
             ConfigureGraphics(root);
             var nodes = root.GetComponentsInChildren<Transform>(true).ToDictionary(item => item.name);
+            MiniwowUiPolishSetup.BindFacilityTask(root);
+            var definition = JObject.Parse(File.ReadAllText(toolsPath + "UIShop.json"));
+            foreach (string name in new[] { "Room", "Header", "MarketPanel", "SaleTitle", "LeftLine",
+                "RightLine", "TierClick", "LogClick", "Offers", "TierVisible" })
+            {
+                var rect = (RectTransform)nodes[name];
+                var authored = definition.SelectTokens("$..children[*]")
+                    .Single(token => (string)token["name"] == name)["rect"];
+                rect.anchorMin = new Vector2(0f, 0.648f);
+                rect.anchorMax = rect.anchorMin;
+                rect.pivot = new Vector2(0f, 1f);
+                rect.anchoredPosition = new Vector2((float)authored["x"], 845f - (float)authored["y"]);
+                rect.sizeDelta = new Vector2((float)authored["width"], (float)authored["height"]);
+                if (name == "Room")
+                {
+                    rect.anchorMax = Vector2.one;
+                    rect.offsetMin = Vector2.zero;
+                    rect.offsetMax = Vector2.zero;
+                }
+            }
+
+            var market = (RectTransform)nodes["MarketPanel"];
+            market.anchorMin = Vector2.zero;
+            market.anchorMax = new Vector2(1f, 0.648f);
+            market.offsetMin = new Vector2(0f, 165f);
+            market.offsetMax = new Vector2(0f, -80f);
+
             nodes["Gold"].gameObject.SetActive(false);
             nodes["TierVisible"].gameObject.SetActive(false);
             nodes["MarketPanel"].GetComponent<Image>().pixelsPerUnitMultiplier = 0.85f;
@@ -249,6 +276,7 @@ public static class MiniwowShopSetup
 
             if (modal)
             {
+                MiniwowUiPolishSetup.BindPurchase(root);
                 var shade = root.GetComponentsInChildren<Image>(true).Single(image => image.name == "Shade");
                 shade.sprite = null;
                 shade.color = new Color(0f, 0f, 0f, 0.65f);
@@ -265,12 +293,11 @@ public static class MiniwowShopSetup
     /// <summary>Restores original slice borders for the subset of shared images used by trading.</summary>
     private static void ImportBorders()
     {
-        var rows = JArray.Parse(File.ReadAllText("../tools/hospital-ui/slice-borders.json"));
-        rows.Merge(JArray.Parse(File.ReadAllText(toolsPath + "slice-borders.json")));
+        var rows = JArray.Parse(File.ReadAllText("../tools/ui-polish/slice-borders.json"));
         foreach (JObject row in rows)
         {
-            string path = "Assets/Data/Widgets/Shop/Images/" + (string)row["name"] + ".png";
-            if (!File.Exists(path))
+            string path = (string)row["path"];
+            if (!path.StartsWith("Assets/Data/Widgets/Shop/Images/", System.StringComparison.Ordinal))
                 continue;
 
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
@@ -297,13 +324,8 @@ public static class MiniwowShopSetup
         foreach (var graphic in root.GetComponentsInChildren<Graphic>(true))
             graphic.raycastTarget = graphic.GetComponent<Button>() || graphic.name == "Background";
 
-        var buttonFrame = AssetDatabase.LoadAssetAtPath<Sprite>(
-            "Assets/Data/Widgets/Shop/Images/common_bg_11.png");
         foreach (var image in root.GetComponentsInChildren<Image>(true))
         {
-            if (image.sprite && image.sprite.name == "cons_bg_7")
-                image.sprite = buttonFrame;
-
             if (image.sprite && image.sprite.border != Vector4.zero)
                 image.type = Image.Type.Sliced;
         }
@@ -327,7 +349,7 @@ public static class MiniwowShopSetup
         graphic.Initialize(true);
         float[] vertices = null;
         graphic.Skeleton.GetBounds(out float x, out float y, out float width, out float height, ref vertices);
-        float scale = Mathf.Max(1080f / (width * 100f), 730f / (height * 100f));
+        float scale = Mathf.Max(1080f / (width * 100f), 845f / (height * 100f));
         node.localScale = Vector3.one * scale;
         var rect = (RectTransform)node;
         rect.anchorMin = new Vector2(0f, 1f);
@@ -359,10 +381,10 @@ public static class MiniwowShopSetup
         float scale = 210f / (height * 100f);
         node.localScale = Vector3.one * scale;
         var rect = (RectTransform)node;
-        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMin = new Vector2(0f, 0.55f);
         rect.anchorMax = rect.anchorMin;
         rect.anchoredPosition = new Vector2(400f - (x + width * 0.5f) * scale * 100f,
-            -590f - y * scale * 100f);
+            -350f - y * scale * 100f);
     }
 
     /// <summary>Imports the original skeleton, atlas and texture as persistent Unity assets.</summary>

@@ -1,11 +1,26 @@
 using System.Linq;
 using Oathx.Widget;
+using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>Shows explicit material or equipment transaction confirmation.</summary>
 [Config("Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
 {
+    /// <summary>Original whole-item quantity slider.</summary>
+    [SerializeField]
+    private Slider quantitySlider;
+
+    /// <summary>Original maximum affordable quantity control.</summary>
+    [SerializeField]
+    private Button maximumButton;
+
+    /// <summary>Last projected whole-item quantity.</summary>
+    private int displayedQuantity;
+
+    /// <summary>Entity-calculated affordable quantity.</summary>
+    private int maximumQuantity;
+
     /// <summary>Transaction represented by the current confirmation.</summary>
     private BlacksmithAction action;
 
@@ -20,9 +35,15 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
             : saved.blacksmith.shelf.Single(item => item.id == forge.selectedEquipment).recipeId;
         var recipe = Config.Excel.blacksmithRecipeConfig[recipeId];
         vm.Title = CommonText.Get(recipe.NameTextID);
-        vm.Icon = recipe.IconPath;
+        vm.EquipmentIcon = recipe.IconPath;
+        vm.PaperIcon = recipe.IconPath;
         vm.QuantityVisible = action == BlacksmithAction.Forge;
-        vm.Quantity = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_QUANTITY), forge.quantity);
+        vm.Quantity = forge.quantity.ToString();
+        displayedQuantity = forge.quantity;
+        maximumQuantity = forge.GetMaximumQuantity(village);
+        quantitySlider.minValue = 1;
+        quantitySlider.maxValue = Config.Excel.blacksmithSettingConfig[60002].MaxQuantity;
+        quantitySlider.SetValueWithoutNotify(displayedQuantity);
         vm.ConfirmText = action == BlacksmithAction.Forge ? CommonText.Get(Config.Excel.TEXT_BLACKSMITH_CONFIRM)
             : string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_SELL_CONFIRM), recipe.Price);
         vm.Cost = action == BlacksmithAction.Forge ? string.Join("\n",
@@ -31,6 +52,25 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
                     CommonText.Get(Config.Excel.blacksmithMaterialConfig[row.ItemID].NameTextID),
                     village.Count(row.ItemID), (long)row.Amount * forge.quantity)))
             : string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_HERO_GOLD), saved.heroGold);
+        if (vm.Materials == null)
+            vm.Materials = new VList<VMBlacksmithMaterial>();
+
+        var costs = Config.Excel.blacksmithCostConfig.Values.Where(row => row.RecipeID == recipeId).ToArray();
+        for (int index = 0; index < costs.Length; index++)
+        {
+            var cost = costs[index];
+            long required = (long)cost.Amount * forge.quantity;
+            long available = village.Count(cost.ItemID);
+            string color = available >= required ? "#70c210" : "#fd2b2b";
+            var material = index < vm.Materials.Count ? vm.Materials[index] : new VMBlacksmithMaterial();
+            material.Icon = Config.Excel.blacksmithMaterialConfig[cost.ItemID].IconPath;
+            material.Amount = "<color=" + color + ">" + available + "</color>/" + required;
+            if (index == vm.Materials.Count)
+                vm.Materials.Add(material);
+        }
+
+        while (vm.Materials.Count > costs.Length)
+            vm.Materials.RemoveAt(vm.Materials.Count - 1);
     }
 
     /// <summary>Displays a localized rejection without dismissing the confirmation.</summary>
@@ -40,32 +80,39 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
         vm.Feedback = CommonText.Get(textId);
     }
 
+    /// <summary>Releases page-owned quantity callbacks.</summary>
+    /// <param name="model">Released binding model.</param>
+    public override void Unref(VM model)
+    {
+        quantitySlider.onValueChanged.RemoveListener(OnQuantityChanged);
+        maximumButton.onClick.RemoveListener(OnMaximumClick);
+
+        base.Unref(model);
+    }
+
     /// <summary>Binds transaction intentions.</summary>
     /// <returns>Whether bindings succeeded.</returns>
     protected override bool Bind()
     {
-        vm.MinusClick = OnMinusClick;
-        vm.PlusClick = OnPlusClick;
         vm.ConfirmClick = OnConfirmClick;
         vm.CancelClick = Send<ReqBlacksmithCancel>;
+        quantitySlider.onValueChanged.AddListener(OnQuantityChanged);
+        maximumButton.onClick.AddListener(OnMaximumClick);
 
         return true;
     }
 
-    /// <summary>Requests one fewer item.</summary>
-    /// <param name="button">Clicked control.</param>
-    /// <returns>Whether sent.</returns>
-    private bool OnMinusClick(Button button)
+    /// <summary>Requests the selected whole-item quantity.</summary>
+    /// <param name="value">Slider value.</param>
+    private void OnQuantityChanged(float value)
     {
-        return Send(new ReqBlacksmithQuantity { delta = -1 });
+        Send(new ReqBlacksmithQuantity { delta = Mathf.RoundToInt(value) - displayedQuantity });
     }
 
-    /// <summary>Requests one more item.</summary>
-    /// <param name="button">Clicked control.</param>
-    /// <returns>Whether sent.</returns>
-    private bool OnPlusClick(Button button)
+    /// <summary>Requests the original maximum affordable quantity.</summary>
+    private void OnMaximumClick()
     {
-        return Send(new ReqBlacksmithQuantity { delta = 1 });
+        Send(new ReqBlacksmithQuantity { delta = maximumQuantity - displayedQuantity });
     }
 
     /// <summary>Requests the explicitly displayed transaction.</summary>

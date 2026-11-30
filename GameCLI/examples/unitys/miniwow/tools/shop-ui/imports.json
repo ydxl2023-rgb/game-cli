@@ -110,11 +110,11 @@
   },
   {
     "source": "extracted-resources/fairygui/Common/images/common_button_3.png",
-    "sourceAssetID": "363a9ca5de232565e365d284498b5f354fc18c3d834111498db499ca20cc3a5b",
     "destination": "Assets/Data/Widgets/Shop/Images/common_button_3.png",
+    "sourceAssetID": "363a9ca5de232565e365d284498b5f354fc18c3d834111498db499ca20cc3a5b",
     "sha256": "bc5dd181c2e2fcb0cef414f3169de0165a0564b5b06b9a88592606df4f70e32d",
     "uses": [
-      "ClaimClick"
+      "ConfirmClick"
     ]
   },
   {
@@ -137,8 +137,8 @@
   },
   {
     "source": "extracted-resources/fairygui/Common/images/common_bg_21.png",
-    "sourceAssetID": "908e51b9d389743f683609449d30630f064d0064a40c3b2857b9c4f1dd73f9a7",
     "destination": "Assets/Data/Widgets/Shop/Images/common_bg_21.png",
+    "sourceAssetID": "908e51b9d389743f683609449d30630f064d0064a40c3b2857b9c4f1dd73f9a7",
     "sha256": "b820f39f4fd65d1b1f1a0239e5fd7f128509e10f7a80cd8d0d06866688743a1d",
     "uses": [
       "ItemFrame"
@@ -151,15 +151,6 @@
     "sha256": "0252f1bd5d584d0c07ad90bbd70dbbe7bcf3d5066b711ffecba73618aa5d05b4",
     "uses": [
       "TierRibbon"
-    ]
-  },
-  {
-    "source": "extracted-resources/fairygui/Common/images/common_button_3.png",
-    "sourceAssetID": "363a9ca5de232565e365d284498b5f354fc18c3d834111498db499ca20cc3a5b",
-    "destination": "Assets/Data/Widgets/Shop/Images/common_button_3.png",
-    "sha256": "bc5dd181c2e2fcb0cef414f3169de0165a0564b5b06b9a88592606df4f70e32d",
-    "uses": [
-      "SelectClick"
     ]
   },
   {
@@ -250,6 +241,163 @@
     "sha256": "96e9ae5331b78c704d1ab2728e987aed473e5d7b4bf5d2dadf30cc4ebc8e62c8",
     "uses": [
       "Trading room animated interior"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_bg_9_1.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_bg_9_1.png",
+    "sourceAssetID": "e191e1af371130a234cbac12c820cabb9ad15c4aa4dc109c62824aee56bd0a46",
+    "sha256": "55cc7ba568c6ba7af5ade093cf84113adefe4e901ed29290e1aa635247f007da",
+    "uses": [
+      "Panel"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_title_21.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_title_21.png",
+    "sourceAssetID": "54fd18e48906e576853ea0ff374b9813b46f131700e7b692ca9ed0147252a5c5",
+    "sha256": "07cef2324ca50aa49d4561439541198e9cefa12db145f184e6b3df71547ad560",
+    "uses": [
+      "TitleFrame"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_bg_6.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_bg_6.png",
+    "sourceAssetID": "10915d79aeb7853938f353679dcc161f02d1fea17eed21d907a3cff0a974d536",
+    "sha256": "420ea8848e3841c63e83bc46f1ca6ea1e07633df9281ba9bffd5b374f887aa42",
+    "uses": [
+      "ItemPanel",
+      "QuickPanel"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_bg_5.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_bg_5.png",
+    "sourceAssetID": "0105e28e70a31993e3dd42b5bc0f1a865a57acb082814012ccc441d1480f9bf2",
+    "sha256": "bf416ccfe97e4e07f34fe82723ff6909f18140ffb42fe089ef2f128806d41ce3",
+    "uses": [
+      "QuantityBack"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_button_15.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_button_15.png",
+    "sourceAssetID": "1de3e3693ff63b5dacbbc744b3cf67215bc8549d0616dd0830cc51ce810d8ff5",
+    "sha256": "d3b75f6f2df5a755dd8d76c737fdd9d1b9ebbc1cdee76fb6f980aebaa8640e99",
+    "uses": [
+      "MinusClick"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_button_16.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_button_16.png",
+    "sourceAssetID": "b4ba19bf9116458cb732cd9e3a35da770b4dd7e84d7d524e1889768584c16eb5",
+    "sha256": "749783159fb820e17acbf224ea8d492575f05a99933816a64675a51d39eff0ae",
+    "uses": [
+      "PlusClick"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/Slider/shop_bg_4.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/shop_bg_4.png",
+    "sourceAssetID": "7690cd1272e981f6577e343436079ac78c793a883b2453cdd3c9b7c44782e935",
+    "sha256": "1a9610faa456e9c3e6eeec4cf5bfb3b52363755b4fee16ae72315ea4ea21ca5f",
+    "uses": [
+      "SliderBack"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/Slider/shop_bg_3.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/shop_bg_3.png",
+    "sourceAssetID": "0e3749d7c31b3cdee98e8e0341c77f8705f194bc978e8171abd96c15b575a3f2",
+    "sha256": "56fc2571ec8a62e67a8f3b4b783aafe1651fddd7bf78c9ea665ad599f268dea9",
+    "uses": [
+      "SliderFill"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_icon_23.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_icon_23.png",
+    "sourceAssetID": "deb9d35baef60642f529451592e31f2bd850c3947831d5a9e2fc7da9a306d485",
+    "sha256": "53e56987f2721b51215e7a9e2a6bb632983b82baa99d210e653743451d5dde01",
+    "uses": [
+      "SliderHandle"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_button_17.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_button_17.png",
+    "sourceAssetID": "3cc517626f6b49eabda0876fa6c0e3ec2b750bea705ba48863e87a410230640e",
+    "sha256": "76f0183166d7ab3439d709a85cc54d403805f9fa721828f2f4ace8d623f4e155",
+    "uses": [
+      "ResetQuantity",
+      "AddOne",
+      "AddTen"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/CommonIcon/small_gold.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/small_gold.png",
+    "sourceAssetID": "d58b2778fd7dde35c4d662abe8de0f294fd4cb183e2ae72b1db390e8f4902f9c",
+    "sha256": "5f87b0a72f39dfeb5a4a06e0b0be06e4b14a5aa2b71332033f43a545f121a55d",
+    "uses": [
+      "Currency"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_button_1.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_button_1.png",
+    "sourceAssetID": "b634096d2db9b0d4e5ea6a7b06512d3e7c20a5dd72ff22d58c506d07b54a3e1e",
+    "sha256": "003cbf2933c58949154a202f30eeac80f0f34822692e0c48b4acfef242e4f164",
+    "uses": [
+      "CancelClick"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_button_4.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_button_4.png",
+    "sourceAssetID": "f1263a64d44f5bcc59f215be107f63adfe8a7f578f94142e8e564cb73bc1eb0f",
+    "sha256": "f1b0d05755fa7fb00adef0902c8476b88ecba8cdd6216c3d1b80ed5db74b93a8",
+    "uses": [
+      "ConfirmClick"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_bg_13_2.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_bg_13_2.png",
+    "sourceAssetID": "87f1484ae9384decbe7684384d4a6706402fd689e41c9f05f63103911287492e",
+    "sha256": "dcb8dfd48175be7c76510bbaf75237900c5a92a58b5dcf73ea2f4cc52b7e62df",
+    "uses": [
+      "TaskVisible"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/hub_button_14_0.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/hub_button_14_0.png",
+    "sourceAssetID": "05b6f147d02a31a2df4c66a3f50a62275330cb7763c391177cc00c802099c368",
+    "sha256": "275ec2f7b39efed19b90202cfd38384048a414142a013ad4c1a646f03fb8355b",
+    "uses": [
+      "TaskIcon",
+      "CompletedTaskIcon"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_bg_13_4.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_bg_13_4.png",
+    "sourceAssetID": "51c1e54e8bfe2d94a045bc2a3dd063fffe917733218731927f9fb47a7b3a82d1",
+    "sha256": "48b91e3b5c9d8760650ca8c3018b219cd57a22c0b7f20e9769d8a39a9e0f61af",
+    "uses": [
+      "ClaimClick"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_icon_4.png",
+    "destination": "Assets/Data/Widgets/Shop/Images/common_icon_4.png",
+    "sourceAssetID": "8a2a65361d9eb94acfb31074815e9c7ea33e5a536ea91d4f86241ae16bef376b",
+    "sha256": "9056a27075085bce1bc7264ac5a9ce044eabb3b89d708cb28d665642a7f91c7b",
+    "uses": [
+      "TaskCompleteIcon"
     ]
   }
 ]

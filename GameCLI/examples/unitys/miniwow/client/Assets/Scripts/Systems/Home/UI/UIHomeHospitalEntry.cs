@@ -59,6 +59,12 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     /// <summary>Whether construction has committed.</summary>
     private bool built;
 
+    /// <summary>Whether the map covers resident nameplates.</summary>
+    private bool mapVisible;
+
+    /// <summary>Whether an interior page owns the scene presentation.</summary>
+    private bool facilityVisible;
+
     /// <summary>Owned cost-flight presentation.</summary>
     private Coroutine flight;
 
@@ -82,6 +88,20 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     public void BindScene(HomeScene context)
     {
         scene = context;
+    }
+
+    /// <summary>Hides resident titles while the map page is shown.</summary>
+    /// <param name="visible">Whether the map is open.</param>
+    public void ShowMap(bool visible)
+    {
+        mapVisible = visible;
+    }
+
+    /// <summary>Hides resident titles while an interior page is shown.</summary>
+    /// <param name="visible">Whether any facility page is open.</param>
+    public void ShowFacility(bool visible)
+    {
+        facilityVisible = visible;
     }
 
     /// <summary>Displays the actual construction state and configured cost.</summary>
@@ -137,8 +157,9 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         bool visible = available && scene.AcceptsInput() && screen.z > 0f;
         vm.EntryVisible = visible && (!built || nearby);
         scene.ShowHospitalSelection(visible && nearby);
-        buildingTitle.gameObject.SetActive(visible && built);
-        buildingTitle.anchoredPosition = ToLocal(scene.GetHospitalTitleScreenPoint());
+        Vector3 titleScreen = scene.GetHospitalTitleScreenPoint();
+        buildingTitle.gameObject.SetActive(!mapVisible && !facilityVisible && titleScreen.z > 0f);
+        buildingTitle.anchoredPosition = ToLocal(titleScreen);
         RefreshResidentTitles();
         RefreshResidentEntry(merchantEntry, 60019);
         RefreshResidentEntry(forgeEntry, 60002);
@@ -161,7 +182,8 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         {
             Vector3 screen = scene.GetNpcTitleScreenPoint(index);
             var title = residentTitles[index];
-            title.gameObject.SetActive(scene.IsNpcTitleVisible(index) && screen.z > 0f);
+            title.gameObject.SetActive(!mapVisible && !facilityVisible
+                && scene.IsNpcTitleVisible(index) && screen.z > 0f);
             title.anchoredPosition = ToLocal(screen);
         }
     }

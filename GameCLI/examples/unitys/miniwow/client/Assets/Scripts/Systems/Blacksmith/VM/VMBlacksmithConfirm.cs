@@ -3,6 +3,14 @@ using Oathx.Widget;
 /// <summary>Bindings for the forge presentation.</summary>
 public partial class VMBlacksmithConfirm : VM
 {
+    /// <summary>Original ingredient cards supplied by the selected recipe.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMBlacksmithMaterial> materials;
+
+    /// <summary>Original formula item icon.</summary>
+    [Binding(typeof(SyncSprite))]
+    string paperIcon;
+
     /// <summary>Displays or submits title.</summary>
     [Binding(typeof(SyncText))]
     string title;
@@ -23,21 +31,13 @@ public partial class VMBlacksmithConfirm : VM
     [Binding(typeof(SyncText))]
     string confirmText;
 
-    /// <summary>Displays or submits icon.</summary>
+    /// <summary>Displays the resulting equipment icon.</summary>
     [Binding(typeof(SyncSprite))]
-    string icon;
+    string equipmentIcon;
 
     /// <summary>Displays or submits quantityVisible.</summary>
     [Binding(typeof(SyncVisible))]
     bool quantityVisible;
-
-    /// <summary>Displays or submits minusClick.</summary>
-    [Binding]
-    ButtonClick minusClick;
-
-    /// <summary>Displays or submits plusClick.</summary>
-    [Binding]
-    ButtonClick plusClick;
 
     /// <summary>Displays or submits confirmClick.</summary>
     [Binding]

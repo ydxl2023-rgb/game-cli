@@ -77,6 +77,13 @@ public sealed class ActorEntity : XEntity
     /// <summary>Whether initialization completed exactly once.</summary>
     private bool initialized;
 
+    /// <summary>Configured speed before resource carrying applies its movement multiplier.</summary>
+    private float baseMoveSpeed;
+
+    /// <summary>Whether the actor currently carries a resource in both logic and presentation.</summary>
+    public bool carryingResource
+    { get; private set; }
+
     /// <summary>Stable actor instance identifier.</summary>
     public int actorId
     { get; private set; }
@@ -237,7 +244,8 @@ public sealed class ActorEntity : XEntity
         iid = spawn.actorId;
         configId = spawn.configId;
         destinationId = spawn.destinationId;
-        moveSpeed = spawn.moveSpeed;
+        baseMoveSpeed = spawn.moveSpeed;
+        moveSpeed = baseMoveSpeed;
         movement = spawn.movement;
         route = (Vector3[])spawn.route.Clone();
         position = route[0];
@@ -245,6 +253,24 @@ public sealed class ActorEntity : XEntity
         initialized = true;
 
         return true;
+    }
+
+    /// <summary>Applies the configured carrying pose and movement cost without touching the view.</summary>
+    /// <param name="carrying">Whether resources are currently carried.</param>
+    /// <param name="speedMultiplier">Configured movement multiplier while carrying.</param>
+    public void SetCarryingResource(bool carrying, float speedMultiplier)
+    {
+        carryingResource = carrying;
+        moveSpeed = baseMoveSpeed * (carrying ? speedMultiplier : 1f);
+    }
+
+    /// <summary>Faces a world target without starting movement.</summary>
+    /// <param name="target">World position of the interaction target.</param>
+    public void Face(Vector3 target)
+    {
+        Vector3 offset = Vector3.ProjectOnPlane(target - position, Vector3.up);
+        if (offset.sqrMagnitude > 0f)
+            direction = offset.normalized;
     }
 
     /// <summary>Accepts finite horizontal analog intent for a live manually controlled actor.</summary>

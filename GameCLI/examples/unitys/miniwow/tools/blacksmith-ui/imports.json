@@ -32,35 +32,7 @@
     "sourceAssetID": "240bbc46da902e20c8da888ad861b5842fb1d15bc641cf1a28d96d1fde90b506",
     "sha256": "a5e99be93f4a144836426e84aa7845e67c28922bd0a37a303d3a06d0d70c71be",
     "uses": [
-      "RepairClick",
-      "CollectClick",
-      "RecipesClick",
-      "ShelfClick",
-      "HeroClick",
-      "CloseClick"
-    ]
-  },
-  {
-    "source": "extracted-resources/fairygui/Common/images/common_bg_11.png",
-    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_bg_11.png",
-    "sourceAssetID": "240bbc46da902e20c8da888ad861b5842fb1d15bc641cf1a28d96d1fde90b506",
-    "sha256": "a5e99be93f4a144836426e84aa7845e67c28922bd0a37a303d3a06d0d70c71be",
-    "uses": [
-      "Card",
-      "SelectClick"
-    ]
-  },
-  {
-    "source": "extracted-resources/fairygui/Common/images/common_bg_11.png",
-    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_bg_11.png",
-    "sourceAssetID": "240bbc46da902e20c8da888ad861b5842fb1d15bc641cf1a28d96d1fde90b506",
-    "sha256": "a5e99be93f4a144836426e84aa7845e67c28922bd0a37a303d3a06d0d70c71be",
-    "uses": [
-      "Panel",
-      "MinusClick",
-      "PlusClick",
-      "ConfirmClick",
-      "CancelClick"
+      "HeroCard"
     ]
   },
   {
@@ -133,6 +105,247 @@
     "sha256": "56f77831db37425b6e99e32cedab374fd49201afbc150012be9192599efa5965",
     "uses": [
       "BlacksmithMaterial/76002"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Forge/Images/shop_bg_9.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/shop_bg_9.png",
+    "sourceAssetID": "f6b02ce454839b8dccbea00ecdcc15b2b5c571a96d7bf0ac7321c78de245b1da",
+    "sha256": "5080e74cc16882c17a669bc36e592a7da2709c3e337759fc35157ec0fe074aeb",
+    "uses": [
+      "Recommendation"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_bg_8.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_bg_8.png",
+    "sourceAssetID": "9a7a3b9f549d1185a89a3640ab8c7e33f13a635cc2c97fa658111c53a8d5ea17",
+    "sha256": "35881e1265dfa880b26b09f319ff06e3fbc7e1d560070ee5cd2a749f74bbd6ba",
+    "uses": [
+      "CatalogPanel"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/CommonIcon/small_gold.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/small_gold.png",
+    "sourceAssetID": "d58b2778fd7dde35c4d662abe8de0f294fd4cb183e2ae72b1db390e8f4902f9c",
+    "sha256": "5f87b0a72f39dfeb5a4a06e0b0be06e4b14a5aa2b71332033f43a545f121a55d",
+    "uses": [
+      "GoldIcon",
+      "RevenueIcon"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Main/Images/hub_bg_7.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/hub_bg_7.png",
+    "sourceAssetID": "1ef85fe7c56b3a2d346d1834ccadb06a2aae1f0d8482a3feda001754a5b911d8",
+    "sha256": "1c32d0ce86f214288117bd5006939746c347f5620937c5deeed9998850270b6a",
+    "uses": [
+      "Footer"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_button_7.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_button_7.png",
+    "sourceAssetID": "246a21ea35746e6a839da5cc4a53dbb0b110096be673927f28c212fce9df66f9",
+    "sha256": "bb1c9b5e6a62b62ede3f3c12c365a0d94d9d7e4b87f9e34a5b1364c42441cfb9",
+    "uses": [
+      "CloseClick"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/hub_bg_8_0.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/hub_bg_8_0.png",
+    "sourceAssetID": "4dcf8a02e2415b4d63dd2e842651240ba6b220fe52dc46cedba3a7bb7809a679",
+    "sha256": "c919f48c9bec436ac3998aa147b7c0d50ce9eb0256cd53422293a14d6627fcb9",
+    "uses": [
+      "RecipesClick",
+      "ShelfClick",
+      "HeroClick"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/FunctionIcon/FunctionIcon/Function_21.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/Function_21.png",
+    "sourceAssetID": "de22d046f2ad61044df8ffdc85b665fa4d0a33353ed19db1e1d24ac37447207d",
+    "sha256": "863390788dbc02e4a0e163e3eb8ce1fcbaab164ba7fd9a9d308708440b2f4388",
+    "uses": [
+      "RecipeIcon"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/FunctionIcon/FunctionIcon/Function_7.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/Function_7.png",
+    "sourceAssetID": "97f6932ed3a694c70c5dc077e8e536afde4e40c3794d5c741fd1a106db6d0ea1",
+    "sha256": "69e0369493243a90c6ad166b1f78ca0a696204c694252a9281be35475840fd6b",
+    "uses": [
+      "ShelfIcon"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/FunctionIcon/FunctionIcon/Function_1.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/Function_1.png",
+    "sourceAssetID": "d99abfb2491b8a77a1c2b4789960bca10dd716314b149cbea292218a6f80d764",
+    "sha256": "500b45f8e0f1d69e34cc4c425f1e0581e5d8a6af7d37139233eeb4b088711d37",
+    "uses": [
+      "HeroIcon"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_line_2.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_line_2.png",
+    "sourceAssetID": "49cf55f5a3542bb23d02c2d45fd9f89aa535f48a6cacec5466997753cac83429",
+    "sha256": "4593b5479f73ca1461a531e5bc6795f3c70054bac646b32a300ea1877156d4e1",
+    "uses": [
+      "LeftLine",
+      "RightLine"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_bg_11_0.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_bg_11_0.png",
+    "sourceAssetID": "f8990d7ba184b2408cc6fc8005679d1c0e082e999283fd47818864d2cde68e4c",
+    "sha256": "c420f19c6a71e2eb2e6481cdeec3d3773d76fb3657f47d14ca2c0ae21650aeac",
+    "uses": [
+      "SelectClick"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_bg_21.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_bg_21.png",
+    "sourceAssetID": "908e51b9d389743f683609449d30630f064d0064a40c3b2857b9c4f1dd73f9a7",
+    "sha256": "b820f39f4fd65d1b1f1a0239e5fd7f128509e10f7a80cd8d0d06866688743a1d",
+    "uses": [
+      "PaperFrame",
+      "ResultFrame",
+      "ItemFrame",
+      "Frame"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Forge/Images/shop_button_6.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/shop_button_6.png",
+    "sourceAssetID": "bc37470a46a40ba361accf7001b06f9c22e6563b5e4842daed2e460228c1a9fe",
+    "sha256": "9b49447f4528cf1aa7bd19aa45f3f3b9b194eb003f5041d138b5e164413a5297",
+    "uses": [
+      "RecipeIcon"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Forge/Images/shop_button_7.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/shop_button_7.png",
+    "sourceAssetID": "0e5d5d10295c169f592335539adbc1b8d2f6048a485a8c100d9e81c7186ec278",
+    "sha256": "e7b5b8c5f3910a73fbb2e432269626c3865db3849694ccf193ff725d26aebee4",
+    "uses": [
+      "ShelfIcon"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Hero/Imgs/hub_button_4.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/hub_button_4.png",
+    "sourceAssetID": "e86a13dd97a88f025d084eb524a7bac66aaddd4a45bfed3a21c9a46f9f5a2373",
+    "sha256": "3d27e70bf84609c7034f071d22f6163fb7117d39184766c0a24a37db61aa81d0",
+    "uses": [
+      "HeroIcon"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_bg_9_1.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_bg_9_1.png",
+    "sourceAssetID": "e191e1af371130a234cbac12c820cabb9ad15c4aa4dc109c62824aee56bd0a46",
+    "sha256": "55cc7ba568c6ba7af5ade093cf84113adefe4e901ed29290e1aa635247f007da",
+    "uses": [
+      "Panel"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_bg_6.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_bg_6.png",
+    "sourceAssetID": "10915d79aeb7853938f353679dcc161f02d1fea17eed21d907a3cff0a974d536",
+    "sha256": "420ea8848e3841c63e83bc46f1ca6ea1e07633df9281ba9bffd5b374f887aa42",
+    "uses": [
+      "MaterialBack"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_icon_5_1.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_icon_5_1.png",
+    "sourceAssetID": "79ba9d3a4fb03afbfc05816d1cfc80c7e8bade6a0668d6a6910f2ab9c4357e2e",
+    "sha256": "412d348097e6a9f867fd5351a179f3a12c390597133f48aa19a23fe74342ad72",
+    "uses": [
+      "Arrow"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/Slider/shop_bg_4.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/shop_bg_4.png",
+    "sourceAssetID": "7690cd1272e981f6577e343436079ac78c793a883b2453cdd3c9b7c44782e935",
+    "sha256": "1a9610faa456e9c3e6eeec4cf5bfb3b52363755b4fee16ae72315ea4ea21ca5f",
+    "uses": [
+      "SliderBack"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/Slider/shop_bg_3.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/shop_bg_3.png",
+    "sourceAssetID": "0e3749d7c31b3cdee98e8e0341c77f8705f194bc978e8171abd96c15b575a3f2",
+    "sha256": "56fc2571ec8a62e67a8f3b4b783aafe1651fddd7bf78c9ea665ad599f268dea9",
+    "uses": [
+      "SliderFill"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_icon_23.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_icon_23.png",
+    "sourceAssetID": "deb9d35baef60642f529451592e31f2bd850c3947831d5a9e2fc7da9a306d485",
+    "sha256": "53e56987f2721b51215e7a9e2a6bb632983b82baa99d210e653743451d5dde01",
+    "uses": [
+      "SliderHandle"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_button_3.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_button_3.png",
+    "sourceAssetID": "363a9ca5de232565e365d284498b5f354fc18c3d834111498db499ca20cc3a5b",
+    "sha256": "bc5dd181c2e2fcb0cef414f3169de0165a0564b5b06b9a88592606df4f70e32d",
+    "uses": [
+      "ConfirmClick"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_button_17.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_button_17.png",
+    "sourceAssetID": "3cc517626f6b49eabda0876fa6c0e3ec2b750bea705ba48863e87a410230640e",
+    "sha256": "76f0183166d7ab3439d709a85cc54d403805f9fa721828f2f4ace8d623f4e155",
+    "uses": [
+      "MaximumClick"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_button_1.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_button_1.png",
+    "sourceAssetID": "b634096d2db9b0d4e5ea6a7b06512d3e7c20a5dd72ff22d58c506d07b54a3e1e",
+    "sha256": "003cbf2933c58949154a202f30eeac80f0f34822692e0c48b4acfef242e4f164",
+    "uses": [
+      "CancelClick"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_bg_9.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_bg_9.png",
+    "sourceAssetID": "98bf676fe518855832f50a4c836b658c1325159411f15549e9cdc518bfc95c00",
+    "sha256": "8a07e8732866174a72a9eafea6fffc86b50e26daed79ef27141a8e90f4e7cc32",
+    "uses": [
+      "Panel"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_icon_5_5.png",
+    "destination": "Assets/Data/Widgets/Blacksmith/Images/common_icon_5_5.png",
+    "sourceAssetID": "44988a9bcd02be4da4f3e7d6d7844af7169d4718d995f81d020327fc9226aca3",
+    "sha256": "8c705f1f75efd6b926ccfa98efd7c486828547173f728a1ebe88e3b182abfe52",
+    "uses": [
+      "Arrow"
     ]
   }
 ]

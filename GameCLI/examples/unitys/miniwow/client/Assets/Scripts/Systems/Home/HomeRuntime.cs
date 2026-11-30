@@ -98,6 +98,8 @@ public sealed class HomeRuntime : GameRuntime
 
         var entity = GetHomeEntity();
         var actor = entity.FindActor(context.GetPlayerId());
+        if (direction != Vector3.zero && opening.blocksMovement)
+            return false;
 
         if (direction != Vector3.zero)
         {
@@ -135,6 +137,13 @@ public sealed class HomeRuntime : GameRuntime
     /// <summary>Connects the world entry to this runtime's authored scene references.</summary>
     /// <param name="widget">Initialized entry widget.</param>
     public void BindHospitalEntry(UIHomeHospitalEntry widget)
+    {
+        widget.BindScene(context);
+    }
+
+    /// <summary>Supplies original world mounts to the opening presentation.</summary>
+    /// <param name="widget">Initialized opening overlay.</param>
+    public void BindOpening(UIHomeOpening widget)
     {
         widget.BindScene(context);
     }

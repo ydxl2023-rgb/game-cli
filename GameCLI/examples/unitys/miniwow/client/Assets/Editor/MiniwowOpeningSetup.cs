@@ -24,34 +24,8 @@ public static class MiniwowOpeningSetup
         EditorApplication.update += Poll;
     }
 
-    /// <summary>Processes only an explicit installation request in edit mode.</summary>
-    private static void Poll()
-    {
-        string request = toolsPath + "install.request";
-        if (!File.Exists(request) || EditorApplication.isCompiling || EditorApplication.isUpdating
-            || EditorApplication.isPlayingOrWillChangePlaymode)
-            return;
-
-        File.Delete(request);
-        try
-        {
-            BindUI();
-            BindHome();
-            BindScene();
-            File.WriteAllText(toolsPath + "install-result.json", "{\"ok\":true}");
-        }
-        catch (Exception exception)
-        {
-            File.WriteAllText(toolsPath + "install-result.json", new JObject {
-                ["ok"] = false,
-                ["error"] = exception.ToString()
-            }.ToString());
-            Debug.LogException(exception);
-        }
-    }
-
     /// <summary>Binds native video and portraits without runtime object searches.</summary>
-    private static void BindUI()
+    public static void BindUI()
     {
         string merchantPath = "Assets/Data/Widgets/Common/Icons/Conversation_auction.png";
         var importer = (TextureImporter)AssetImporter.GetAtPath(merchantPath);
@@ -102,7 +76,8 @@ public static class MiniwowOpeningSetup
             var movie = root.GetComponent<VideoPlayer>();
             if (!movie)
                 movie = root.AddComponent<VideoPlayer>();
-            var config = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/HomeOpeningConfig.bytes"))["data"]["1"];
+            var tables = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/HomeOpeningConfig.bytes"));
+            var config = tables["data"]["1"];
             movie.clip = AssetDatabase.LoadAssetAtPath<VideoClip>((string)config["VideoPath"]);
             movie.playOnAwake = false;
             movie.isLooping = false;
@@ -129,7 +104,8 @@ public static class MiniwowOpeningSetup
             serialized.FindProperty("portrait").objectReferenceValue = nodes["Portrait"].GetComponent<Image>();
             serialized.FindProperty("priest").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(
                 "Assets/Data/Widgets/Common/Icons/Conversation_priest.png");
-            serialized.FindProperty("merchant").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(merchantPath);
+            serialized.FindProperty("merchant").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<Sprite>(merchantPath);
             serialized.ApplyModifiedPropertiesWithoutUndo();
             foreach (string name in new[] { "ConfirmVisible", "ErrorVisible", "MovieVisible", "DialogueVisible",
                 "ObjectiveVisible", "RescueVisible", "ClaimVisible" })
@@ -145,7 +121,7 @@ public static class MiniwowOpeningSetup
     }
 
     /// <summary>Connects the existing task bar and HUD groups to opening presentation.</summary>
-    private static void BindHome()
+    public static void BindHome()
     {
         const string path = "Assets/Data/Widgets/Home/UIHome.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
@@ -153,19 +129,51 @@ public static class MiniwowOpeningSetup
         {
             var nodes = root.GetComponentsInChildren<Transform>(true);
             var serialized = new SerializedObject(root.GetComponent<UIHome>());
-            string[] hidden = { "Entries", "MapClick", "ChatClick", "RightRail", "BottomPlate" };
+
+            string[] hidden = { "Entries", "MapClick", "ChatClick", "RightRail", "BottomPlate", "Header",
+                "GoldRail", "GemRail", "EnergyRail", "LeaderPlate", "SettingsClick", "PlayerName",
+                "GuildTitle", "PowerIcon", "Power" };
+
             var targets = serialized.FindProperty("openingHidden");
             targets.arraySize = hidden.Length;
             for (int index = 0; index < hidden.Length; index++)
-                targets.GetArrayElementAtIndex(index).objectReferenceValue = nodes.Single(n => n.name == hidden[index]).gameObject;
+                targets.GetArrayElementAtIndex(index).objectReferenceValue =
+                    nodes.Single(n => n.name == hidden[index]).gameObject;
 
-            serialized.FindProperty("taskControl").objectReferenceValue = nodes.Single(n => n.name == "TaskClick").gameObject;
+            serialized.FindProperty("taskControl").objectReferenceValue =
+                nodes.Single(n => n.name == "TaskClick").gameObject;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             PrefabUtility.SaveAsPrefabAsset(root, path);
         }
         finally
         {
             PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    /// <summary>Processes only an explicit installation request in edit mode.</summary>
+    private static void Poll()
+    {
+        string request = toolsPath + "install.request";
+        if (!File.Exists(request) || EditorApplication.isCompiling || EditorApplication.isUpdating
+            || EditorApplication.isPlayingOrWillChangePlaymode)
+            return;
+
+        File.Delete(request);
+        try
+        {
+            BindUI();
+            BindHome();
+            BindScene();
+            File.WriteAllText(toolsPath + "install-result.json", "{\"ok\":true}");
+        }
+        catch (Exception exception)
+        {
+            File.WriteAllText(toolsPath + "install-result.json", new JObject {
+                ["ok"] = false,
+                ["error"] = exception.ToString()
+            }.ToString());
+            Debug.LogException(exception);
         }
     }
 
@@ -251,9 +259,9 @@ public static class MiniwowOpeningSetup
         stream.startColor = stream.endColor = new Color(0.3f, 0.85f, 1f, 0.85f);
         streamObject.SetActive(false);
         var serialized = new SerializedObject(opening);
-        serialized.FindProperty("waterStream").objectReferenceValue = stream;
+        MiniwowOpeningEffectsSetup.Bind(opening.transform, serialized);
         serialized.FindProperty("auctionFire").objectReferenceValue = fire;
-        serialized.FindProperty("destination").objectReferenceValue = marker.transform;
+        serialized.FindProperty("guideRoute").objectReferenceValue = ring;
         serialized.ApplyModifiedPropertiesWithoutUndo();
         serialized = new SerializedObject(home);
         serialized.FindProperty("openingScene").objectReferenceValue = opening;

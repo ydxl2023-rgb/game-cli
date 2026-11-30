@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2138758594875402889}
   - component: {fileID: 1252269946541508717}
   - component: {fileID: 4642396084281501890}
-  - component: {fileID: 2984242178083682463}
+  - component: {fileID: 8631719444220421704}
   m_Layer: 5
   m_Name: SelectClick
   m_TagString: Untagged
@@ -34,7 +34,7 @@ RectTransform:
   m_Children:
   - {fileID: 9108085255585007934}
   - {fileID: 3072010879782951009}
-  - {fileID: 6057106059972087630}
+  - {fileID: 2569550298658185761}
   m_Father: {fileID: 5802902340549767715}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
@@ -124,7 +124,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &2984242178083682463
+--- !u!114 &8631719444220421704
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -137,7 +137,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetKey: Shop/TradeMarketPage/SellItems/0/BuyBtn
-  finger: {fileID: 8321574777612968670}
+  finger: {fileID: 350125823107076017}
 --- !u!1 &1241174790494994877
 GameObject:
   m_ObjectHideFlags: 0
@@ -605,8 +605,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5802902340549767715}
-  - component: {fileID: 1937337261010253178}
-  - component: {fileID: 638277316441102060}
+  - component: {fileID: 7609810412561313720}
+  - component: {fileID: 5219398790595942432}
   m_Layer: 5
   m_Name: UIShopOffer
   m_TagString: Untagged
@@ -643,7 +643,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 260, y: 650}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1937337261010253178
+--- !u!114 &7609810412561313720
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -655,8 +655,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7242972bc9bffc54d9d615928bf68ca6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  guideTarget: {fileID: 2984242178083682463}
---- !u!114 &638277316441102060
+  guideTarget: {fileID: 8631719444220421704}
+--- !u!114 &5219398790595942432
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1100,7 +1100,7 @@ MonoBehaviour:
     m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
---- !u!1001 &7661631170404481353
+--- !u!1001 &2158452701199946790
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1229,13 +1229,13 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d6f1a8b46bafee047b5fe64c2eb8b4a0, type: 3}
---- !u!224 &6057106059972087630 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 4493674517495051783, guid: d6f1a8b46bafee047b5fe64c2eb8b4a0, type: 3}
-  m_PrefabInstance: {fileID: 7661631170404481353}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &8321574777612968670 stripped
+--- !u!1 &350125823107076017 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1814872444775455639, guid: d6f1a8b46bafee047b5fe64c2eb8b4a0, type: 3}
-  m_PrefabInstance: {fileID: 7661631170404481353}
+  m_PrefabInstance: {fileID: 2158452701199946790}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &2569550298658185761 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4493674517495051783, guid: d6f1a8b46bafee047b5fe64c2eb8b4a0, type: 3}
+  m_PrefabInstance: {fileID: 2158452701199946790}
   m_PrefabAsset: {fileID: 0}

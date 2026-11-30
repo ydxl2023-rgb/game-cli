@@ -1,0 +1,429 @@
+{
+  "package": "Consumable",
+  "packageId": "11ubzqaa",
+  "version": 7,
+  "source": "extracted-resources\\assets\\data\\ui\\atlas\\consumable\\consumable_fui.bytes",
+  "sha256": "4ce52d6174ebe09a754fd14cd8fdd4763c3df2b0a0934d61d75a73be61621106",
+  "components": [
+    {
+      "type": 3,
+      "id": "nl42d",
+      "name": "CraftProgressBar",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 257,
+      "height": 25,
+      "extension": 14,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "nl426",
+          "packageId": null,
+          "id": "n0_nl42",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "size": [
+            257,
+            25
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "cons_bg_2",
+          "resolved": "cons_bg_2"
+        },
+        {
+          "type": 0,
+          "sourceId": "nl427",
+          "packageId": null,
+          "id": "n1_nl42",
+          "name": "bar",
+          "x": 0,
+          "y": 0,
+          "size": [
+            257,
+            25
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "cons_bg_3",
+          "resolved": "cons_bg_3"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "nl42i",
+      "name": "Consumable",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 123,
+      "height": 176,
+      "extension": 12,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "kafbbk34cg",
+          "packageId": "g1d8o2bx",
+          "id": "n30_nl42",
+          "name": "n30",
+          "x": 8,
+          "y": 10,
+          "size": [
+            108,
+            108
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "resolved": "common_bg_6_6"
+        },
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n31_nl42",
+          "name": "icon",
+          "x": -4,
+          "y": 0,
+          "size": [
+            131,
+            133
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "resolved": null
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n32_nl42",
+          "name": "title",
+          "x": 10,
+          "y": 85,
+          "size": [
+            103,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "resolved": null
+        },
+        {
+          "type": 0,
+          "sourceId": "q2mybk3400",
+          "packageId": "g1d8o2bx",
+          "id": "n33_nl42",
+          "name": "n33",
+          "x": 12,
+          "y": 133,
+          "size": [
+            129,
+            37
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "resolved": "common_bg_5"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n35_nl42",
+          "name": "price",
+          "x": 36,
+          "y": 131,
+          "size": [
+            76,
+            33
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "resolved": null
+        },
+        {
+          "type": 0,
+          "sourceId": "iefhbk33w3",
+          "packageId": "p5rgfp2d",
+          "id": "n34_nl42",
+          "name": "n34",
+          "x": 0,
+          "y": 128,
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "resolved": "small_gold"
+        },
+        {
+          "type": 0,
+          "sourceId": "bwitbk343d",
+          "packageId": "g1d8o2bx",
+          "id": "n36_nl42",
+          "name": "n36",
+          "x": 54,
+          "y": 179,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "resolved": "common_icon_5_1"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "nl42k",
+      "name": "Material",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 108,
+      "height": 111,
+      "extension": 12,
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "children": [
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n46_nl42",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            108,
+            111
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "resolved": null
+        },
+        {
+          "type": 0,
+          "sourceId": "z4req",
+          "packageId": null,
+          "id": "n47_nl42",
+          "name": "n47",
+          "x": 23,
+          "y": 71,
+          "size": [
+            62,
+            28
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "cons_bg_7",
+          "resolved": "cons_bg_7"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n48_nl42",
+          "name": "title",
+          "x": 21,
+          "y": 68,
+          "size": [
+            69,
+            33
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "resolved": null
+        },
+        {
+          "type": 9,
+          "sourceId": "z4res",
+          "packageId": null,
+          "id": "n50_z4re",
+          "name": "bubble",
+          "x": 0,
+          "y": -65,
+          "size": [
+            108,
+            62
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "BubbleLabel",
+          "resolved": "BubbleLabel"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "ob3zo",
+      "name": "AutoCraftButton",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 127,
+      "height": 38,
+      "extension": 12,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "qbe3bk345t",
+          "packageId": "g1d8o2bx",
+          "id": "n52_ob3z",
+          "name": "n52",
+          "x": 0,
+          "y": 2,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "resolved": "common_bg_14"
+        },
+        {
+          "type": 0,
+          "sourceId": "q2mybk340e",
+          "packageId": "g1d8o2bx",
+          "id": "n53_ob3z",
+          "name": "n53",
+          "x": 4,
+          "y": 0,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "resolved": "common_icon_4"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n54_ob3z",
+          "name": "n54",
+          "x": 43,
+          "y": 4,
+          "size": [
+            84,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "resolved": null
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "type": 0,
+      "id": "nl426",
+      "name": "cons_bg_2",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 257,
+      "height": 25,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "nl427",
+      "name": "cons_bg_3",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 257,
+      "height": 25,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "nl428",
+      "name": "cons_bg_4",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 104,
+      "height": 25,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "nl429",
+      "name": "cons_bg_5",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 104,
+      "height": 25,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "z4rep",
+      "name": "cons_bg_6",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 1080,
+      "height": 102,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "z4req",
+      "name": "cons_bg_7",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 72,
+      "height": 32,
+      "scaleOption": 0
+    }
+  ],
+  "limits": "Base authored properties only. Relations, controller gears, transitions and viewport adaptation are not applied."
+}

@@ -18,7 +18,7 @@ public sealed class ReqHomeVillageAction : UIRequestEvent { }
 
 /// <summary>Displays the original opening movie and entity-owned rescue progress.</summary>
 [Config("Assets/Data/Widgets/Home/UIHomeOpening.prefab", WidgetLayer.dialog, cacheWidget: false)]
-public sealed class UIHomeOpening : UIWidget<VMHomeOpening>
+public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
 {
     /// <summary>Authored player and original video clip reference.</summary>
     [SerializeField]
@@ -31,6 +31,10 @@ public sealed class UIHomeOpening : UIWidget<VMHomeOpening>
     /// <summary>Original priest portrait.</summary>
     [SerializeField]
     private Sprite priest;
+
+    /// <summary>Original water-carrying priest portrait used by the opening conversation.</summary>
+    [SerializeField]
+    private Sprite priestWater;
 
     /// <summary>Original merchant portrait.</summary>
     [SerializeField]
@@ -69,6 +73,9 @@ public sealed class UIHomeOpening : UIWidget<VMHomeOpening>
     /// <summary>Stops decoder callbacks before the widget closes.</summary>
     public override void Deactive()
     {
+        StopTyping();
+        StopResourceFlight();
+        openingScene = null;
         StopMovie();
 
         base.Deactive();
@@ -78,6 +85,9 @@ public sealed class UIHomeOpening : UIWidget<VMHomeOpening>
     /// <param name="model">The view model being released.</param>
     public override void Unref(VM model)
     {
+        StopTyping();
+        StopResourceFlight();
+        openingScene = null;
         StopMovie();
 
         base.Unref(model);
@@ -95,23 +105,33 @@ public sealed class UIHomeOpening : UIWidget<VMHomeOpening>
         vm.MovieVisible = phase == HomeOpeningPhase.Movie;
         vm.DialogueVisible = phase == HomeOpeningPhase.Introduction || phase == HomeOpeningPhase.Thanks
             || phase == HomeOpeningPhase.HotelThanks;
-        vm.ObjectiveVisible = phase >= HomeOpeningPhase.FetchWater && phase < HomeOpeningPhase.AwaitRecruit;
-        vm.RescueVisible = opening.canOperate || phase == HomeOpeningPhase.FetchSecondWater;
-        vm.ClaimVisible = opening.canClaim;
+        vm.DialogueSkipVisible = vm.DialogueVisible;
+        openingData = opening;
+        vm.ObjectiveVisible = opening.fetchingWater || opening.water > 0;
+        vm.RescueVisible = opening.canOperate;
+        vm.ClaimVisible = false;
+        vm.CountdownVisible = false;
+        vm.RescueCost = opening.rescue.WaterCost > 0 ? opening.rescue.WaterCost.ToString() : string.Empty;
         vm.RescueLabel = CommonText.Get(opening.fetchingWater
             ? Config.Excel.TEXT_OPENING_FETCH : opening.rescue.ActionTextID);
         waterIcon.SetActive(phase < HomeOpeningPhase.ClearDebris);
-        vm.WaterCount = phase >= HomeOpeningPhase.ClearDebris ? ""
-            : string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_WATER_COUNT),
-                opening.water, opening.configuration.WaterAmount);
+        resourceButton.interactable = phase == HomeOpeningPhase.FetchSecondWater;
+        resourceButton.targetGraphic.raycastTarget = resourceButton.interactable;
+        operationWater.SetActive(opening.rescue.WaterCost > 0);
+        vm.WaterCount = opening.fetchingWater ? string.Empty : opening.water.ToString();
         if (vm.DialogueVisible)
         {
             bool intro = phase == HomeOpeningPhase.Introduction;
             int dialogueId = intro ? opening.configuration.IntroDialogueID : opening.rescue.DialogueID;
             var dialogue = Config.Excel.openingDialogueConfig[dialogueId];
             vm.Speaker = CommonText.Get(dialogue.SpeakerTextID);
-            vm.Dialogue = CommonText.Get(dialogue.ContentTextID);
-            portrait.sprite = intro ? priest : phase == HomeOpeningPhase.HotelThanks ? hotelOwner : merchant;
+            ShowDialogue(CommonText.Get(dialogue.ContentTextID));
+            portrait.sprite = intro ? priestWater : phase == HomeOpeningPhase.HotelThanks ? hotelOwner : merchant;
+        }
+        else
+        {
+            StopTyping();
+            fullText = null;
         }
 
         vm.Objective = GetObjective(opening, task);
@@ -131,6 +151,7 @@ public sealed class UIHomeOpening : UIWidget<VMHomeOpening>
     /// <param name="task">Currently tracked task.</param>
     public void InvalidateVillage(HomeVillageEntity village, TaskEntity task)
     {
+        vm.DialogueSkipVisible = false;
         villageVisible = Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step);
         if (villageVisible && (HomeVillageAction)step.Action != HomeVillageAction.Recruit)
         {
@@ -176,9 +197,7 @@ public sealed class UIHomeOpening : UIWidget<VMHomeOpening>
                     ? Config.Excel.TEXT_VILLAGE_HEALING : Config.Excel.TEXT_VILLAGE_TRAVELING);
         }
 
-        vm.WaterCount = string.Format(CommonText.Get(Config.Excel.TEXT_VILLAGE_STOCK),
-            village.Count(config.GoldID), village.Count(config.MaterialID), village.Count(village.service.productId));
-        vm.ObjectiveVisible = true;
+        vm.ObjectiveVisible = false;
         vm.Objective = vm.Speaker;
         waterIcon.SetActive(false);
         vm.RescueVisible = false;
@@ -206,14 +225,15 @@ public sealed class UIHomeOpening : UIWidget<VMHomeOpening>
     /// <param name="remaining">Remaining operation seconds.</param>
     public void ShowOperationProgress(HomeOpening opening, bool active, float remaining)
     {
-        bool showWater = !active && opening.phase < HomeOpeningPhase.ClearDebris;
-        waterIcon.SetActive(showWater);
-        if (active)
-            vm.WaterCount = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_COUNTDOWN), remaining);
-        else
-            vm.WaterCount = showWater
-                ? string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_WATER_COUNT),
-                    opening.water, opening.configuration.WaterAmount) : "";
+        vm.CountdownVisible = active && opening.rescue.WaterCost == 0;
+        if (vm.CountdownVisible)
+        {
+            vm.CountdownLabel = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_OPERATION_SECONDS),
+                Mathf.CeilToInt(remaining));
+            countdownFill.fillAmount = 1f - remaining / opening.rescue.DurationSeconds;
+        }
+
+        vm.RescueVisible = !active && opening.canOperate;
     }
 
     /// <summary>Binds named intentions and localized labels.</summary>
@@ -221,7 +241,9 @@ public sealed class UIHomeOpening : UIWidget<VMHomeOpening>
     protected override bool Bind()
     {
         vm.ContinueClick = OnContinue;
+        vm.DialogueSkipClick = OnDialogueSkip;
         vm.RescueClick = Send<ReqHomeOpeningRescue>;
+        vm.ResourceClick = Send<ReqHomeOpeningRescue>;
         vm.ClaimClick = Send<ReqHomeOpeningClaim>;
         vm.SkipClick = OnSkip;
         vm.ConfirmClick = OnConfirm;
@@ -245,8 +267,33 @@ public sealed class UIHomeOpening : UIWidget<VMHomeOpening>
     /// <returns>Whether the UI sender accepted the intention.</returns>
     private bool OnContinue(Button button)
     {
+        if (!villageVisible && Time.unscaledTime < dialogueInputAt)
+            return false;
+
+        if (typing != null)
+        {
+            StopTyping();
+            vm.Dialogue = fullText;
+            dialogueArrow.SetActive(true);
+
+            return true;
+        }
+
         if (villageVisible)
             return Send<ReqHomeVillageAction>(button);
+
+        return Send<ReqHomeOpeningContinue>(button);
+    }
+
+    /// <summary>Ends the current opening conversation after its original entry input delay.</summary>
+    /// <param name="button">The original skip control.</param>
+    /// <returns>Whether the opening accepted the conversation completion intent.</returns>
+    private bool OnDialogueSkip(Button button)
+    {
+        if (Time.unscaledTime < dialogueInputAt)
+            return false;
+
+        StopTyping();
 
         return Send<ReqHomeOpeningContinue>(button);
     }

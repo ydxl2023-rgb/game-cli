@@ -30,291 +30,505 @@
           "children": []
         },
         {
-          "id": "Panel",
-          "name": "Panel",
-          "element": "Image",
+          "id": "PopupContent",
+          "name": "PopupContent",
+          "element": "Container",
           "rect": {
-            "x": 75,
-            "y": 490,
-            "width": 930,
-            "height": 980
-          },
-          "children": []
-        },
-        {
-          "id": "Icon",
-          "name": "Icon",
-          "element": "Image",
-          "rect": {
-            "x": 120,
-            "y": 565,
-            "width": 170,
-            "height": 170
-          },
-          "children": []
-        },
-        {
-          "id": "Name",
-          "name": "Name",
-          "element": "Text",
-          "rect": {
-            "x": 315,
-            "y": 535,
-            "width": 600,
-            "height": 80
-          },
-          "children": [],
-          "text": {
-            "content": "",
-            "fontSize": 42,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
-        },
-        {
-          "id": "Description",
-          "name": "Description",
-          "element": "Text",
-          "rect": {
-            "x": 315,
-            "y": 625,
-            "width": 600,
-            "height": 130
-          },
-          "children": [],
-          "text": {
-            "content": "",
-            "fontSize": 28,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
-        },
-        {
-          "id": "Stock",
-          "name": "Stock",
-          "element": "Text",
-          "rect": {
-            "x": 120,
-            "y": 780,
-            "width": 400,
-            "height": 60
-          },
-          "children": [],
-          "text": {
-            "content": "",
-            "fontSize": 30,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
-        },
-        {
-          "id": "Owned",
-          "name": "Owned",
-          "element": "Text",
-          "rect": {
-            "x": 550,
-            "y": 780,
-            "width": 400,
-            "height": 60
-          },
-          "children": [],
-          "text": {
-            "content": "",
-            "fontSize": 30,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
-        },
-        {
-          "id": "QuantityLabel",
-          "name": "QuantityLabel",
-          "element": "Text",
-          "rect": {
-            "x": 240,
-            "y": 860,
-            "width": 600,
-            "height": 65
-          },
-          "children": [],
-          "text": {
-            "content": "购买数量",
-            "fontSize": 32,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
-        },
-        {
-          "id": "MinusClick",
-          "name": "MinusClick",
-          "element": "Button",
-          "rect": {
-            "x": 210,
-            "y": 950,
-            "width": 130,
-            "height": 90
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
           },
           "children": [
             {
-              "id": "MinusLabel",
-              "name": "MinusLabel",
+              "id": "Panel",
+              "name": "Panel",
+              "element": "Image",
+              "rect": {
+                "x": 31.5,
+                "y": 445.5,
+                "width": 1015.5,
+                "height": 1021.5
+              },
+              "children": []
+            },
+            {
+              "id": "TitleFrame",
+              "name": "TitleFrame",
+              "element": "Image",
+              "rect": {
+                "x": 232.5,
+                "y": 450.0,
+                "width": 612.0,
+                "height": 99.0
+              },
+              "children": []
+            },
+            {
+              "id": "PopupTitle",
+              "name": "PopupTitle",
               "element": "Text",
               "rect": {
-                "x": 210,
-                "y": 950,
-                "width": 130,
-                "height": 90
+                "x": 300.0,
+                "y": 462.0,
+                "width": 480.0,
+                "height": 73.5
               },
               "children": [],
               "text": {
-                "content": "−",
-                "fontSize": 30,
+                "content": "",
+                "fontSize": 48,
                 "alignment": "center",
                 "color": "#3E2C1E"
               }
-            }
-          ]
-        },
-        {
-          "id": "Quantity",
-          "name": "Quantity",
-          "element": "Text",
-          "rect": {
-            "x": 350,
-            "y": 950,
-            "width": 380,
-            "height": 90
-          },
-          "children": [],
-          "text": {
-            "content": "",
-            "fontSize": 40,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
-        },
-        {
-          "id": "PlusClick",
-          "name": "PlusClick",
-          "element": "Button",
-          "rect": {
-            "x": 740,
-            "y": 950,
-            "width": 130,
-            "height": 90
-          },
-          "children": [
+            },
             {
-              "id": "PlusLabel",
-              "name": "PlusLabel",
+              "id": "ItemPanel",
+              "name": "ItemPanel",
+              "element": "Image",
+              "rect": {
+                "x": 163.5,
+                "y": 580.5,
+                "width": 753.0,
+                "height": 306.0
+              },
+              "children": []
+            },
+            {
+              "id": "ItemFrame",
+              "name": "ItemFrame",
+              "element": "Image",
+              "rect": {
+                "x": 178.5,
+                "y": 579.0,
+                "width": 184.5,
+                "height": 189.0
+              },
+              "children": []
+            },
+            {
+              "id": "Icon",
+              "name": "Icon",
+              "element": "Image",
+              "rect": {
+                "x": 178.5,
+                "y": 579.0,
+                "width": 184.5,
+                "height": 189.0
+              },
+              "children": []
+            },
+            {
+              "id": "Name",
+              "name": "Name",
               "element": "Text",
               "rect": {
-                "x": 740,
-                "y": 950,
-                "width": 130,
-                "height": 90
+                "x": 403.5,
+                "y": 580.5,
+                "width": 499.5,
+                "height": 63.0
               },
               "children": [],
               "text": {
-                "content": "+",
-                "fontSize": 30,
+                "content": "",
+                "fontSize": 42,
                 "alignment": "center",
                 "color": "#3E2C1E"
               }
-            }
-          ]
-        },
-        {
-          "id": "Total",
-          "name": "Total",
-          "element": "Text",
-          "rect": {
-            "x": 170,
-            "y": 1070,
-            "width": 740,
-            "height": 80
-          },
-          "children": [],
-          "text": {
-            "content": "",
-            "fontSize": 36,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
-        },
-        {
-          "id": "Feedback",
-          "name": "Feedback",
-          "element": "Text",
-          "rect": {
-            "x": 120,
-            "y": 1160,
-            "width": 840,
-            "height": 90
-          },
-          "children": [],
-          "text": {
-            "content": "",
-            "fontSize": 30,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
-        },
-        {
-          "id": "ConfirmClick",
-          "name": "ConfirmClick",
-          "element": "Button",
-          "rect": {
-            "x": 340,
-            "y": 1270,
-            "width": 400,
-            "height": 90
-          },
-          "children": [
+            },
             {
-              "id": "ConfirmLabel",
-              "name": "ConfirmLabel",
+              "id": "Description",
+              "name": "Description",
               "element": "Text",
               "rect": {
-                "x": 340,
-                "y": 1270,
-                "width": 400,
-                "height": 90
+                "x": 403.5,
+                "y": 655.5,
+                "width": 499.5,
+                "height": 153.0
               },
               "children": [],
               "text": {
-                "content": "确认购买",
-                "fontSize": 30,
+                "content": "",
+                "fontSize": 33,
                 "alignment": "center",
                 "color": "#3E2C1E"
               }
-            }
-          ]
-        },
-        {
-          "id": "CancelClick",
-          "name": "CancelClick",
-          "element": "Button",
-          "rect": {
-            "x": 360,
-            "y": 1400,
-            "width": 360,
-            "height": 70
-          },
-          "children": [
+            },
             {
-              "id": "CancelLabel",
-              "name": "CancelLabel",
+              "id": "QuantityBack",
+              "name": "QuantityBack",
+              "element": "Image",
+              "rect": {
+                "x": 378.0,
+                "y": 810.0,
+                "width": 330.0,
+                "height": 55.5
+              },
+              "children": []
+            },
+            {
+              "id": "QuantityLabel",
+              "name": "QuantityLabel",
               "element": "Text",
               "rect": {
-                "x": 360,
-                "y": 1400,
-                "width": 360,
-                "height": 70
+                "x": 388.5,
+                "y": 804.0,
+                "width": 115.5,
+                "height": 63.0
               },
               "children": [],
               "text": {
-                "content": "取消",
-                "fontSize": 30,
+                "content": "数量",
+                "fontSize": 36,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            },
+            {
+              "id": "Quantity",
+              "name": "Quantity",
+              "element": "Text",
+              "rect": {
+                "x": 504.0,
+                "y": 804.0,
+                "width": 189.0,
+                "height": 63.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 42,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            },
+            {
+              "id": "MinusClick",
+              "name": "MinusClick",
+              "element": "Button",
+              "rect": {
+                "x": 171.0,
+                "y": 901.5,
+                "width": 93.0,
+                "height": 97.5
+              },
+              "children": []
+            },
+            {
+              "id": "PlusClick",
+              "name": "PlusClick",
+              "element": "Button",
+              "rect": {
+                "x": 823.5,
+                "y": 901.5,
+                "width": 93.0,
+                "height": 97.5
+              },
+              "children": []
+            },
+            {
+              "id": "QuantitySlider",
+              "name": "QuantitySlider",
+              "element": "Container",
+              "rect": {
+                "x": 268.5,
+                "y": 903.0,
+                "width": 550.5,
+                "height": 96.0
+              },
+              "children": [
+                {
+                  "id": "SliderBack",
+                  "name": "SliderBack",
+                  "element": "Image",
+                  "rect": {
+                    "x": 268.5,
+                    "y": 933.0,
+                    "width": 550.5,
+                    "height": 36.0
+                  },
+                  "children": []
+                },
+                {
+                  "id": "SliderFillArea",
+                  "name": "SliderFillArea",
+                  "element": "Container",
+                  "rect": {
+                    "x": 268.5,
+                    "y": 936.0,
+                    "width": 550.5,
+                    "height": 30.0
+                  },
+                  "children": [
+                    {
+                      "id": "SliderFill",
+                      "name": "SliderFill",
+                      "element": "Image",
+                      "rect": {
+                        "x": 268.5,
+                        "y": 936.0,
+                        "width": 550.5,
+                        "height": 30.0
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SliderHandleArea",
+                  "name": "SliderHandleArea",
+                  "element": "Container",
+                  "rect": {
+                    "x": 303.0,
+                    "y": 903.0,
+                    "width": 481.5,
+                    "height": 96.0
+                  },
+                  "children": [
+                    {
+                      "id": "SliderHandle",
+                      "name": "SliderHandle",
+                      "element": "Image",
+                      "rect": {
+                        "x": 268.5,
+                        "y": 903.0,
+                        "width": 69.0,
+                        "height": 96.0
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "QuickPanel",
+              "name": "QuickPanel",
+              "element": "Image",
+              "rect": {
+                "x": 163.5,
+                "y": 1017.0,
+                "width": 754.5,
+                "height": 103.5
+              },
+              "children": []
+            },
+            {
+              "id": "ResetQuantity",
+              "name": "ResetQuantity",
+              "element": "Button",
+              "rect": {
+                "x": 271.5,
+                "y": 1030.5,
+                "width": 157.5,
+                "height": 78.0
+              },
+              "children": [
+                {
+                  "id": "ResetLabel",
+                  "name": "ResetLabel",
+                  "element": "Text",
+                  "rect": {
+                    "x": 271.5,
+                    "y": 1030.5,
+                    "width": 157.5,
+                    "height": 78.0
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "重置",
+                    "fontSize": 36,
+                    "alignment": "center",
+                    "color": "#3E2C1E"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "AddOne",
+              "name": "AddOne",
+              "element": "Button",
+              "rect": {
+                "x": 462.0,
+                "y": 1030.5,
+                "width": 157.5,
+                "height": 78.0
+              },
+              "children": [
+                {
+                  "id": "OneLabel",
+                  "name": "OneLabel",
+                  "element": "Text",
+                  "rect": {
+                    "x": 462.0,
+                    "y": 1030.5,
+                    "width": 157.5,
+                    "height": 78.0
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "+1",
+                    "fontSize": 36,
+                    "alignment": "center",
+                    "color": "#3E2C1E"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "AddTen",
+              "name": "AddTen",
+              "element": "Button",
+              "rect": {
+                "x": 652.5,
+                "y": 1030.5,
+                "width": 157.5,
+                "height": 78.0
+              },
+              "children": [
+                {
+                  "id": "TenLabel",
+                  "name": "TenLabel",
+                  "element": "Text",
+                  "rect": {
+                    "x": 652.5,
+                    "y": 1030.5,
+                    "width": 157.5,
+                    "height": 78.0
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "+10",
+                    "fontSize": 36,
+                    "alignment": "center",
+                    "color": "#3E2C1E"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ConfirmClick",
+              "name": "ConfirmClick",
+              "element": "Button",
+              "rect": {
+                "x": 330.0,
+                "y": 1164.0,
+                "width": 420.0,
+                "height": 166.5
+              },
+              "children": [
+                {
+                  "id": "BuyLabel",
+                  "name": "BuyLabel",
+                  "element": "Text",
+                  "rect": {
+                    "x": 382.5,
+                    "y": 1177.5,
+                    "width": 315.0,
+                    "height": 67.5
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 54,
+                    "alignment": "center",
+                    "color": "#3E2C1E"
+                  }
+                },
+                {
+                  "id": "Currency",
+                  "name": "Currency",
+                  "element": "Image",
+                  "rect": {
+                    "x": 475.5,
+                    "y": 1252.5,
+                    "width": 57.0,
+                    "height": 57.0
+                  },
+                  "children": []
+                },
+                {
+                  "id": "Total",
+                  "name": "Total",
+                  "element": "Text",
+                  "rect": {
+                    "x": 540.0,
+                    "y": 1245.0,
+                    "width": 135.0,
+                    "height": 67.5
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 42,
+                    "alignment": "center",
+                    "color": "#3E2C1E"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "Feedback",
+              "name": "Feedback",
+              "element": "Text",
+              "rect": {
+                "x": 163.5,
+                "y": 1350.0,
+                "width": 753.0,
+                "height": 75.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 33,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            },
+            {
+              "id": "CancelClick",
+              "name": "CancelClick",
+              "element": "Button",
+              "rect": {
+                "x": 480.0,
+                "y": 1467.0,
+                "width": 120.0,
+                "height": 127.5
+              },
+              "children": []
+            },
+            {
+              "id": "Stock",
+              "name": "Stock",
+              "element": "Text",
+              "rect": {
+                "x": 0.0,
+                "y": -210.0,
+                "width": 1.5,
+                "height": 1.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 1,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            },
+            {
+              "id": "Owned",
+              "name": "Owned",
+              "element": "Text",
+              "rect": {
+                "x": 0.0,
+                "y": -210.0,
+                "width": 1.5,
+                "height": 1.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 1,
                 "alignment": "center",
                 "color": "#3E2C1E"
               }

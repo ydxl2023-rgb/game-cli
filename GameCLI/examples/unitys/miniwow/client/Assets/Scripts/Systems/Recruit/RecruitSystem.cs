@@ -287,7 +287,7 @@ public sealed class RecruitSystem : RuntimeSystem
         if (!UISystem.GetSingleton().TryGetWidget<UIRecruit>(out var widget))
             return;
 
-        if (recruit.NextDialogue())
+        if (!message.skip && recruit.NextDialogue())
         {
             widget.Invalidate(recruit.GetDialogue());
 

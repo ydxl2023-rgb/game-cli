@@ -37,7 +37,7 @@
             "x": 0,
             "y": 0,
             "width": 1080,
-            "height": 730
+            "height": 845
           },
           "children": [
             {
@@ -108,7 +108,7 @@
           "element": "Image",
           "rect": {
             "x": 0,
-            "y": 650,
+            "y": 845,
             "width": 1080,
             "height": 80
           },
@@ -119,7 +119,7 @@
               "element": "Text",
               "rect": {
                 "x": 20,
-                "y": 657,
+                "y": 852,
                 "width": 500,
                 "height": 60
               },
@@ -139,7 +139,7 @@
           "element": "Image",
           "rect": {
             "x": 0,
-            "y": 730,
+            "y": 925,
             "width": 1080,
             "height": 1025
           },
@@ -151,7 +151,7 @@
           "element": "Text",
           "rect": {
             "x": 405,
-            "y": 765,
+            "y": 960,
             "width": 270,
             "height": 55
           },
@@ -169,7 +169,7 @@
           "element": "Image",
           "rect": {
             "x": 345,
-            "y": 783,
+            "y": 978,
             "width": 90,
             "height": 12
           },
@@ -181,7 +181,7 @@
           "element": "Image",
           "rect": {
             "x": 645,
-            "y": 783,
+            "y": 978,
             "width": 90,
             "height": 12
           },
@@ -193,7 +193,7 @@
           "element": "Button",
           "rect": {
             "x": 465,
-            "y": 823,
+            "y": 1018,
             "width": 150,
             "height": 50
           },
@@ -204,7 +204,7 @@
               "element": "Text",
               "rect": {
                 "x": 475,
-                "y": 826,
+                "y": 1021,
                 "width": 105,
                 "height": 42
               },
@@ -224,7 +224,7 @@
           "element": "Button",
           "rect": {
             "x": 855,
-            "y": 760,
+            "y": 955,
             "width": 100,
             "height": 110
           },
@@ -236,7 +236,7 @@
           "element": "Container",
           "rect": {
             "x": 140,
-            "y": 1000,
+            "y": 1275,
             "width": 800,
             "height": 660
           },
@@ -247,7 +247,7 @@
               "element": "Container",
               "rect": {
                 "x": 140,
-                "y": 1000,
+                "y": 1275,
                 "width": 800,
                 "height": 660
               },
@@ -258,7 +258,7 @@
                   "element": "Container",
                   "rect": {
                     "x": 140,
-                    "y": 1000,
+                    "y": 1275,
                     "width": 800,
                     "height": 660
                   },
@@ -415,7 +415,7 @@
           "element": "Container",
           "rect": {
             "x": 440,
-            "y": 875,
+            "y": 1070,
             "width": 200,
             "height": 65
           },
@@ -426,7 +426,7 @@
               "element": "Button",
               "rect": {
                 "x": 440,
-                "y": 875,
+                "y": 1070,
                 "width": 200,
                 "height": 65
               },
@@ -437,7 +437,7 @@
                   "element": "Text",
                   "rect": {
                     "x": 450,
-                    "y": 880,
+                    "y": 1075,
                     "width": 180,
                     "height": 50
                   },
@@ -454,62 +454,111 @@
           ]
         },
         {
-          "id": "TaskText",
-          "name": "TaskText",
-          "element": "Text",
+          "id": "TaskVisible",
+          "name": "TaskVisible",
+          "element": "Image",
           "rect": {
-            "x": 400,
-            "y": 1815,
-            "width": 640,
-            "height": 50
-          },
-          "children": [],
-          "text": {
-            "content": "",
-            "fontSize": 24,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
-        },
-        {
-          "id": "ClaimVisible",
-          "name": "ClaimVisible",
-          "element": "Container",
-          "rect": {
-            "x": 735,
-            "y": 1855,
-            "width": 280,
-            "height": 55
+            "x": 33,
+            "y": 720,
+            "width": 467.92499999999995,
+            "height": 89.25
           },
           "children": [
             {
-              "id": "ClaimClick",
-              "name": "ClaimClick",
-              "element": "Button",
+              "id": "TaskIcon",
+              "name": "TaskIcon",
+              "element": "Image",
               "rect": {
-                "x": 735,
-                "y": 1855,
-                "width": 280,
-                "height": 55
+                "x": 54.675,
+                "y": 736.575,
+                "width": 45.9,
+                "height": 49.724999999999994
+              },
+              "children": []
+            },
+            {
+              "id": "TaskText",
+              "name": "TaskText",
+              "element": "Text",
+              "rect": {
+                "x": 113.32499999999999,
+                "y": 742.95,
+                "width": 362.09999999999997,
+                "height": 36.974999999999994
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 26,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            },
+            {
+              "id": "ClaimVisible",
+              "name": "ClaimVisible",
+              "element": "Container",
+              "rect": {
+                "x": 33,
+                "y": 720,
+                "width": 467.92499999999995,
+                "height": 89.25
               },
               "children": [
                 {
-                  "id": "ClaimLabel",
-                  "name": "ClaimLabel",
-                  "element": "Text",
+                  "id": "ClaimClick",
+                  "name": "ClaimClick",
+                  "element": "Button",
                   "rect": {
-                    "x": 735,
-                    "y": 1855,
-                    "width": 280,
-                    "height": 55
+                    "x": 33,
+                    "y": 720,
+                    "width": 467.92499999999995,
+                    "height": 89.25
                   },
-                  "children": [],
-                  "text": {
-                    "content": "领取奖励",
-                    "fontSize": 30,
-                    "alignment": "center",
-                    "color": "#3E2C1E"
-                  }
+                  "children": [
+                    {
+                      "id": "ClaimLabel",
+                      "name": "ClaimLabel",
+                      "element": "Text",
+                      "rect": {
+                        "x": 33,
+                        "y": 720,
+                        "width": 1,
+                        "height": 1
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 1,
+                        "alignment": "center",
+                        "color": "#3E2C1E"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "CompletedTaskIcon",
+                  "name": "CompletedTaskIcon",
+                  "element": "Image",
+                  "rect": {
+                    "x": 54.675,
+                    "y": 736.575,
+                    "width": 45.9,
+                    "height": 49.724999999999994
+                  },
+                  "children": []
+                },
+                {
+                  "id": "TaskCompleteIcon",
+                  "name": "TaskCompleteIcon",
+                  "element": "Image",
+                  "rect": {
+                    "x": 66.15,
+                    "y": 753.15,
+                    "width": 47.175,
+                    "height": 39.525
+                  },
+                  "children": []
                 }
               ]
             }

@@ -19,6 +19,7 @@ public sealed class HospitalSystem : RuntimeSystem
         Subscribe<ReqHomeHospitalRepair>(OnHospitalRepair);
         Subscribe<ReqHomeHospitalCraft>(OnHospitalCraft);
         Subscribe<ReqHomeHospitalClose>(OnHospitalClose);
+        Subscribe<HomeMainRequested>(OnMainRequested);
         Subscribe<ReqHomeHospitalClaim>(OnHospitalClaim);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<TaskChanged>(OnTaskChanged);
@@ -235,6 +236,13 @@ public sealed class HospitalSystem : RuntimeSystem
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10006, visible = false });
+    }
+
+    /// <summary>Returns from the hospital when a configured guide requests the village.</summary>
+    /// <param name="message">Return-to-village intention.</param>
+    private void OnMainRequested(HomeMainRequested message)
+    {
+        OnHospitalClose(new ReqHomeHospitalClose());
     }
 
     /// <summary>Claims an already completed task without triggering a business operation.</summary>

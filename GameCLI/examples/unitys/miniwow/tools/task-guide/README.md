@@ -24,3 +24,17 @@ MiniwowTaskGuideProbe.Verify 使用隔离任务和临时 UI 对象，不写玩�
 实际正常登录成功，Launch 已隐藏。点击60105任务条后 CampVisible=true、MapVisible=false，截图确认手指；点击入口401后地图可见，返回可用。任务仍60105 Active，金币18740、草药50、药剂0。规范检查含Task/Editor，独立审查已修复关闭重开生命周期问题。
 
 探索地图仍为旧预览；本次没有实现探索事件、战斗或伪造60105完成。
+
+## 2026-11-30 原作点击动画恢复
+
+问题：此前公共 UITaskGuideFinger 仅包含静态图片，缺少 Animator、点击光圈和光晕。原作 `Zombie/UIGuideFingerView.OnShow` 调用 `animDian.Play(-1, 0, null)`，组件来自 Guide/Components/GuideFinger。
+
+`read-animation.py` 从原 guide_fui.bytes 解码 dian / tuodong 时间轴、三层图像、尺寸、颜色及自定义贝塞尔缓动，保留 SHA256 到 `original-animation.json`。格式按 [FairyGUI Transition.Setup](https://github.com/fairygui/FairyGUI-unity/blob/master/Assets/Scripts/UI/Transition.cs) 和 [ByteBuffer.ReadPath](https://github.com/fairygui/FairyGUI-unity/blob/master/Assets/Scripts/Utils/ByteBuffer.cs) 核对。
+
+本轮接入 dian 点击循环：约 0.916667 秒、手指 1→0.8→1 缩放及位移、圆环扩散、光晕淡出。自定义缓动转换为 240 Hz 采样曲线，并保留关键时间，不声称是原 FGUI 引擎逐浮点复现。tuodong 已解码但未改动现有点击引导语义。两层新增图像为原 ef_tex_aperture_05 / ef_tex_glow_04，没有制作替代美术。
+
+重建依次运行 `read-animation.py`、`build-animation.py`、`install-animation.ps1`，后者使用正式 UGUI 和 Animator CLI dry-run/write；不得以旧 `design.py` 单独覆盖动画版本。Animator 在共享嵌套预制上使用 UnscaledTime，隐藏时停止，重新显示从初始状态播放，所有 Graphic 均不拦截射线。旧页面的手指旋转和尺寸覆盖由动画固定几何曲线统一校正。
+
+`animation-imports.json` 记录三层资源用途及哈希。代码检查的 Find 提示仅存在于编辑器绑定工具和观测探针，无新增业务系统路径查找。
+
+运行验收：`video-guide-animation/result.json` 为 720×1600 真实点击回归，Console 0 error；本轮检查点恢复后停止 Play。`animation-runtime-result.json` 在可见晋升按钮上采集 24 帧，实际手指缩放 0.8–1、光圈透明度 0–1、扩散尺度 0–2.5，未手工采样摆姿。关闭、取消等待、重新打开不复活旧引导均沿用同轮点击回归。两个编辑器文件 CodeVerify 无 error。

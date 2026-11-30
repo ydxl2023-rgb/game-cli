@@ -16,13 +16,5 @@
     "destination": "Assets/Data/Widgets/Common/Icons/Conversation_auction.png",
     "use": "Merchant portrait",
     "sha256": "b16287a8bf3f70920602e97a3a403a4f0b510d1017f23c2db2e1e0c7a32c4e40"
-  },
-  {
-    "source": "extracted-resources\\assets\\data\\audios\\music\\start_game.0.m4a",
-    "destination": "client\\Assets\\Data\\Widgets\\Home\\Opening\\start_game.wav",
-    "use": "Separate original opening music; video has zero audio tracks",
-    "conversion": "ffmpeg m4a to PCM wav, no content editing",
-    "sourceSha256": "2b2c39d0601cee55c1b8aa736ba96f0c37c03beeba21afe4511a4208017b66dd",
-    "sha256": "628f93e75ad21fa21aadcf2a0b0527a7f91ef82fe18a371ae3cc82ad4aa268cf"
   }
 ]

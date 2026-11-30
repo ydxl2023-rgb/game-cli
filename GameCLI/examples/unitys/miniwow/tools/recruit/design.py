@@ -15,7 +15,7 @@ def emit(name,folder,children,assets):
  (O/(name+'.json')).write_text(json.dumps(layout,ensure_ascii=False,indent=2),encoding='utf8');(O/(name+'.materials.json')).write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf8')
 def fg(p,n):return f'extracted-resources/fairygui/{p}/{n}.png'
 dialog=[node('ContinueClick','Button',0,0,1080,1920),node('Portrait','Image',-15,943.5,525,450),node('DialoguePanel','Image',9,1360.5,1062,505.5),node('NamePanel','Image',0,1341,475.5,99),label('Speaker','',60,1353,294,66),node('Line','Image',34.5,1453.5,988.5,33),label('Dialogue','',90,1503,912,283.5,36),node('Arrow','Image',900,1699.5,37.5,34.5)]
-root=[node('DialogueVisible','Container',0,0,1080,1920,dialog),node('MovieVisible','Container',0,0,1080,1920,[node('MovieScreen','Image',0,0,1080,1920),node('RetryVisible','Container',0,0,1080,1920,[node('RetryClick','Button',400,1500,280,80,[label('RetryLabel','重试',400,1500,280,80)])])]),node('CloseClick','Button',822,100,249,79.5,[label('CloseLabel','返回',822,100,249,79.5)])]
+root=[node('DialogueVisible','Container',0,0,1080,1920,dialog),node('MovieVisible','Container',0,0,1080,1920,[node('MovieScreen','Image',0,0,1080,1920),node('RetryVisible','Container',0,0,1080,1920,[node('RetryClick','Button',400,1500,280,80,[label('RetryLabel','重试',400,1500,280,80)])])]),node('CloseClick','Button',822,310.5,249,79.5,[label('CloseLabel','跳过',822,310.5,249,79.5)])]
 emit('UIRecruit','Recruit',root,[(fg('Guide/Images','hub_bg_19'),['DialoguePanel']),(fg('Guide/Images','hub_title_1'),['NamePanel']),(fg('Guide/Images','hub_line_2'),['Line']),(fg('Common/images','common_icon_5_1'),['Arrow'])])
 buttons=[]
 for n,t in [('BrotherClick','对话'),('HornClick','吹哨'),('FirstClick','招募'),('SecondClick','招募')]:

@@ -24,15 +24,17 @@ public sealed class TaskFingerAction : ITaskAction
     /// <summary>Shows the registered target's authored finger.</summary>
     public void Start()
     {
-        target = TaskGuideTarget.Resolve(targetKey);
-        target.Show(this);
+        if (TaskGuideTarget.TryResolve(targetKey, out target))
+            target.Show(this);
+        else
+            TaskGuideTarget.registered += OnTargetRegistered;
     }
 
     /// <summary>Waits for the target's real click or page closure.</summary>
     /// <param name="elapsed">Unused elapsed seconds.</param>
     public void Tick(float elapsed)
     {
-        if (targetClosed || !target || !target.isActiveAndEnabled)
+        if (targetClosed || (target && !target.isActiveAndEnabled))
             Finish(false);
     }
 
@@ -50,6 +52,7 @@ public sealed class TaskFingerAction : ITaskAction
             return;
 
         status = succeeded ? TaskActionStatus.Succeeded : TaskActionStatus.Failed;
+        TaskGuideTarget.registered -= OnTargetRegistered;
         if (target)
             target.Hide(this);
     }
@@ -58,7 +61,21 @@ public sealed class TaskFingerAction : ITaskAction
     public void Cancel()
     {
         status = TaskActionStatus.Cancelled;
+        TaskGuideTarget.registered -= OnTargetRegistered;
         if (target)
             target.Hide(this);
+    }
+
+    /// <summary>Continues the same guide when the requested page finishes loading.</summary>
+    /// <param name="key">The target registered by the newly available page.</param>
+    /// <param name="registered">Its authored guide component.</param>
+    private void OnTargetRegistered(string key, TaskGuideTarget registered)
+    {
+        if (key != targetKey)
+            return;
+
+        TaskGuideTarget.registered -= OnTargetRegistered;
+        target = registered;
+        target.Show(this);
     }
 }

@@ -118,4 +118,9 @@ public partial class VMInn : VM
     /// <summary>Claims an already completed task.</summary>
     [Binding]
     ButtonClick claimClick;
+
+    /// <summary>Whether the tracked task belongs to this facility.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool taskVisible;
+
 }

@@ -43,9 +43,10 @@ for a in manifest['assets']:
   a['id']='ApMaterial_1';a['file']='../../extracted-resources/fairygui/CommonIcon/ApMaterial_1.png';a['path']='Assets/Data/Widgets/Common/Icons/ApMaterial_1.png'
  if a['id']=='HpItem_1':
   a['id']='ApItem_1';a['file']='../../extracted-resources/fairygui/CommonIcon/ApItem_1.png';a['path']='Assets/Data/Widgets/Common/Icons/ApItem_1.png'
- if a['id']=='common_bg_11': a['usedBy']+=['RepairClick','RestClick','ClaimClick']
-manifest['assets']=[a for a in manifest['assets'] if a['id']!='cons_bg_7']
-manifest['assets'].append(dict(id='small_person',file='../../extracted-resources/fairygui/CommonIcon/small_person.png',path='Assets/Data/Widgets/Common/Icons/small_person.png',usedBy=['CapacityIcon']))
+ if a['id']=='common_bg_11': a['usedBy']+=['RepairClick','RestClick']
+for asset in manifest['assets']:
+ if asset['id']=='cons_bg_7': asset['usedBy']=[n for n in asset['usedBy'] if n!='ClaimClick']
+# Capacity icon is inherited from the shared consumable layout.
 for name in ['e_ui_bg_hotel_1','npc_hotel']:
  folder=ROOT/'extracted-resources/assets/data/spines'/name
  dst=ROOT/'client/Assets/Data/Widgets/Inn/Resources'/name;dst.mkdir(parents=True,exist_ok=True)

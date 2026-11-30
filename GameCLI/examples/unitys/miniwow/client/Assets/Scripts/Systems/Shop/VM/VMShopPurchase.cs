@@ -51,4 +51,12 @@ public partial class VMShopPurchase : VM
     [Binding]
     ButtonClick cancelClick;
 
+    /// <summary>Localized purchase confirmation heading.</summary>
+    [Binding(typeof(SyncText))]
+    string popupTitle;
+
+    /// <summary>Localized action above the total price.</summary>
+    [Binding(typeof(SyncText))]
+    string buyLabel;
+
 }

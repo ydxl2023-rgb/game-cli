@@ -58,6 +58,17 @@ public sealed class HomeOpeningScene : MonoBehaviour
     /// <summary>Current authored effect target selected during invalidation.</summary>
     private Transform rescueTarget;
 
+    /// <summary>Original well bubble used as the resource-flight origin.</summary>
+    [SerializeField]
+    private Transform wellBubble;
+
+    /// <summary>Original building operation mounts in rescue configuration order.</summary>
+    [SerializeField]
+    private Transform[] operationBubbles;
+
+    /// <summary>Current operation mount selected from opening configuration.</summary>
+    private Transform operationBubble;
+
     /// <summary>Native smoke presentation using the recovered source texture.</summary>
     [SerializeField]
     private ParticleSystem clearingSmoke;
@@ -74,31 +85,82 @@ public sealed class HomeOpeningScene : MonoBehaviour
     [SerializeField]
     private GameObject auctionFire;
 
-    /// <summary>Water stream shown only during the actual rescue operation.</summary>
+    /// <summary>Original fire perimeter and opening-only scene debris.</summary>
     [SerializeField]
-    private LineRenderer waterStream;
+    private GameObject[] fireAreas;
 
-    /// <summary>World-space destination marker.</summary>
+    /// <summary>Residents revealed by the original transition after the initial rescue.</summary>
     [SerializeField]
-    private Transform destination;
+    private GameObject[] villageResidents;
 
-    /// <summary>Shows the active stream between the player and the auction fire.</summary>
-    /// <param name="active">Whether the rescue is executing.</param>
-    /// <param name="origin">The authoritative player position.</param>
-    public void ShowRescue(bool active, Vector3 origin)
+    /// <summary>Original water effect placed at the building's people bubble.</summary>
+    [SerializeField]
+    private Transform waterEffect;
+
+    /// <summary>All authored water emitters, including the mesh and splash layers.</summary>
+    [SerializeField]
+    private ParticleSystem[] waterParticles;
+
+    /// <summary>Original navigation line, independent from automatic actor movement.</summary>
+    [SerializeField]
+    private LineRenderer guideRoute;
+
+    /// <summary>Original particle marker at the final route corner.</summary>
+    [SerializeField]
+    private ParticleSystem guidePoint;
+
+    /// <summary>Displays the recovered route without using a fabricated destination ring.</summary>
+    /// <param name="corners">Complete route on the original navigation surface.</param>
+    public void ShowGuideRoute(Vector3[] corners)
     {
-        waterStream.gameObject.SetActive(active);
-        if (!active)
+        guideRoute.positionCount = corners.Length;
+        guideRoute.SetPositions(corners);
+        guideRoute.gameObject.SetActive(corners.Length > 1);
+        bool active = corners.Length > 1;
+        guidePoint.gameObject.SetActive(active);
+        if (active)
+        {
+            guidePoint.transform.position = corners[corners.Length - 1];
+            if (!guidePoint.isPlaying)
+                guidePoint.Play();
+        }
+    }
+
+    /// <summary>Returns the original resource source without exposing scene references.</summary>
+    /// <returns>The well resource bubble world position.</returns>
+    public Vector3 GetWaterSource()
+    {
+        return wellBubble.position;
+    }
+
+    /// <summary>Returns the original particle and consumed-resource target.</summary>
+    /// <returns>The current building people-bubble position.</returns>
+    public Vector3 GetResourceTarget()
+    {
+        return rescueTarget.position;
+    }
+
+    /// <summary>Returns the authored operation bubble mount.</summary>
+    /// <returns>The current operation mount world position.</returns>
+    public Vector3 GetOperationPoint()
+    {
+        return operationBubble.position;
+    }
+
+    /// <summary>Plays the original one-shot splash at the rescued building.</summary>
+    /// <param name="active">Whether the rescue is executing.</param>
+    public void ShowRescue(bool active)
+    {
+        if (waterEffect.gameObject.activeSelf == active)
             return;
 
-        Vector3 start = origin + Vector3.up;
-        Vector3 end = rescueTarget.position;
-        for (int index = 0; index < waterStream.positionCount; index++)
+        waterEffect.position = rescueTarget.position;
+        waterEffect.gameObject.SetActive(active);
+        foreach (var particles in waterParticles)
         {
-            float fraction = index / (float)(waterStream.positionCount - 1);
-            Vector3 point = Vector3.Lerp(start, end, fraction);
-            point.y += Mathf.Sin(fraction * Mathf.PI) * 1.2f;
-            waterStream.SetPosition(index, point);
+            particles.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            if (active)
+                particles.Play(false);
         }
     }
 
@@ -129,12 +191,10 @@ public sealed class HomeOpeningScene : MonoBehaviour
         secondFires[0].SetActive(!opening.hotelRescued);
         secondFires[1].SetActive(!opening.hospitalRescued);
         rescueTarget = rescueTargets[opening.rescue.ID - 1];
+        operationBubble = operationBubbles[opening.rescue.ID - 1];
         bool collected = opening.water > 0 || opening.hospitalRescued;
         wellAvailable.SetActive(!collected);
         wellCollected.SetActive(collected);
-        bool water = opening.fetchingWater;
-        destination.gameObject.SetActive(water || opening.canOperate);
-        destination.position = water ? opening.GetWaterPoint() : opening.GetRescuePoint();
     }
 
     /// <summary>Applies business construction after the opening presentation is updated.</summary>
@@ -142,6 +202,12 @@ public sealed class HomeOpeningScene : MonoBehaviour
     /// <param name="village">Actual ownership and construction data.</param>
     public void ShowVillage(HomeOpening opening, HomeVillageEntity village)
     {
+        foreach (var area in fireAreas)
+            area.SetActive(!village.initialRecruitmentComplete);
+
+        foreach (var resident in villageResidents)
+            resident.SetActive(village.initialRecruitmentComplete);
+
         bool forgeBuilt = village.buildings.Level(60002) > 0;
         blacksmithBuilt.SetActive(forgeBuilt);
         blacksmithInitial.SetActive(!forgeBuilt);

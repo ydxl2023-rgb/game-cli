@@ -38,6 +38,7 @@ public sealed class TaskSystem : RuntimeSystem
         Subscribe<TaskClaimRequested>(OnClaim);
         Subscribe<TaskRewardsRegistered>(OnRewardsRegistered);
         Subscribe<TaskGuideRequested>(OnGuide);
+        Subscribe<ContextGuideRequested>(OnContextGuide);
         Subscribe<TaskGuideCancelled>(OnGuideCancelled);
         Subscribe<TaskGuideRetryRequested>(OnGuideRetry);
 
@@ -198,6 +199,14 @@ public sealed class TaskSystem : RuntimeSystem
     {
         guides.Cancel();
         guidedTaskId = 0;
+    }
+
+    /// <summary>Starts an original feature guide without changing the tracked task.</summary>
+    /// <param name="message">Configured feature guide identity.</param>
+    private void OnContextGuide(ContextGuideRequested message)
+    {
+        guidedTaskId = 0;
+        guides.Start(message.guideId);
     }
 
     /// <summary>Rechecks a condition following a business state change.</summary>
