@@ -1,5 +1,7 @@
 # GameCLI UI Studio
 
+对外使用请从 [GitHub 在线安装](../../distribution/ONLINE.md) 进入。在线脚本下载固定 Release 并初始化独立数据库，不复制开发机的 `.env.database`、项目数据或 Unity 会话端点。
+
 独立的 Codex MCP 内嵌网页设计工作台，参考旧 Track 的 stdio、UI resource 与宿主 JSON-RPC 桥接方式。保留旧工程不动，不依赖旧业务数据库或审批流程。
 
 ## 启动

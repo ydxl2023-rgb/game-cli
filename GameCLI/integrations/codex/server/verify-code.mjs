@@ -18,6 +18,8 @@ function execute(args,input=''){
  });
 }
 export async function analyzeCode(files,mode){
+ const packaged=process.env.GAMECLI_CODE_VERIFY_DLL;
+ if(packaged)return JSON.parse(await execute([resolve(packaged)],JSON.stringify({files,mode})));
  await execute(['build',tool,'--configuration','Release','--verbosity','quiet']);
  return JSON.parse(await execute([resolve(tool,'..','bin','Release','net8.0','CodeVerify.dll')],JSON.stringify({files,mode})));
 }
