@@ -14,7 +14,14 @@ public static class MiniwowOpeningEffectsSetup
     /// <summary>Creates persistent prefabs from the downloaded, hash-verified source evidence.</summary>
     public static void Install()
     {
-        var sources = JArray.Parse(File.ReadAllText("../tools/prebattle-fidelity/effects-source.json"));
+        InstallSource("../tools/prebattle-fidelity/effects-source.json");
+    }
+
+    /// <summary>Rebuilds only the explicitly selected effect evidence.</summary>
+    /// <param name="path">Source hierarchy and native particle modules.</param>
+    public static void InstallSource(string path)
+    {
+        var sources = JArray.Parse(File.ReadAllText(path));
         foreach (var source in sources)
         {
             var root = CreateNode(source, null);
@@ -63,6 +70,21 @@ public static class MiniwowOpeningEffectsSetup
         var point = Place("e_scene_xinshou_point_1", parent);
         binding.FindProperty("guidePoint").objectReferenceValue = point.GetComponent<ParticleSystem>();
         BindFires(parent, binding);
+        BindClearing(parent, binding);
+    }
+
+    /// <summary>Replaces the obsolete placeholder with the original world-authored construction effect.</summary>
+    /// <param name="parent">Opening scene owner.</param>
+    /// <param name="binding">Serialized presentation references.</param>
+    public static void BindClearing(Transform parent, SerializedObject binding)
+    {
+        var old = parent.Find("ClearingSmoke");
+        if (old)
+            UnityEngine.Object.DestroyImmediate(old.gameObject);
+
+        var effect = Place("e_jianzhu_jiesuo_priest_smoke_1", parent);
+        effect.transform.position = Vector3.zero;
+        binding.FindProperty("clearingSmoke").objectReferenceValue = effect.GetComponent<ParticleSystem>();
     }
 
     /// <summary>Restores model-owned fire mounts and the original world-space perimeter.</summary>
@@ -146,12 +168,35 @@ public static class MiniwowOpeningEffectsSetup
             BindSprites(particles, source["sprites"]);
             var renderer = node.GetComponent<ParticleSystemRenderer>();
             Overwrite(renderer, source["renderer"]);
-            renderer.sharedMaterial = CreateMaterial(source);
+            renderer.sharedMaterial = source["material"] != null ? CreateMaterial(source) : null;
             if (source["trail"] != null)
                 renderer.trailMaterial = CreateMaterial(source["trail"]);
 
+            if (source["builtinMesh"] != null)
+                renderer.mesh = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
+
             if (source["mesh"] != null)
                 renderer.mesh = AssetDatabase.LoadAllAssetsAtPath((string)source["mesh"]).OfType<Mesh>().Single();
+        }
+
+        if (source["spriteRenderer"] != null)
+        {
+            var spriteData = source["toolSprite"];
+            string path = (string)spriteData["path"];
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = (float)spriteData["pixelsPerUnit"];
+            importer.spritePivot = spriteData["pivot"].ToObject<Vector2>();
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.spriteAlignment = (int)SpriteAlignment.Custom;
+            importer.SetTextureSettings(settings);
+            importer.SaveAndReimport();
+            var renderer = node.AddComponent<SpriteRenderer>();
+            Overwrite(renderer, source["spriteRenderer"]);
+            renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            renderer.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
         }
 
         foreach (var child in source["children"])
@@ -218,11 +263,14 @@ public static class MiniwowOpeningEffectsSetup
         var material = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (!material)
         {
-            material = new Material(Shader.Find(standard ? "Miniwow/RecoveredScene"
+            material = new Material(Shader.Find(standard ? "Particles/Standard Unlit"
                 : "Miniwow/RecoveredOpeningParticle"));
 
             AssetDatabase.CreateAsset(material, path);
         }
+
+        if (standard)
+            material.shader = Shader.Find("Particles/Standard Unlit");
 
         var properties = data["m_SavedProperties"];
         foreach (var pair in properties["m_Floats"])
@@ -253,6 +301,13 @@ public static class MiniwowOpeningEffectsSetup
             var reference = properties["m_TexEnvs"].Single(pair => (string)pair[0] == texture.Name)[1];
             material.SetTextureScale(texture.Name, reference["m_Scale"].ToObject<Vector2>());
             material.SetTextureOffset(texture.Name, reference["m_Offset"].ToObject<Vector2>());
+        }
+
+        if (((string)data["m_Name"]).StartsWith("mat_ui_jiantou_"))
+        {
+            bool additive = material.GetFloat("_BlendModeDst") == 1f;
+            material.SetFloat("_AlphaBlendSrc", additive ? 0f : 1f);
+            material.SetFloat("_AlphaBlendDst", additive ? 1f : 10f);
         }
 
         material.shaderKeywords = data["m_ValidKeywords"].Values<string>().ToArray();

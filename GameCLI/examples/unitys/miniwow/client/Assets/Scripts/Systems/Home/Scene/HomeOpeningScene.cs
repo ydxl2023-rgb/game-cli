@@ -69,7 +69,11 @@ public sealed class HomeOpeningScene : MonoBehaviour
     /// <summary>Current operation mount selected from opening configuration.</summary>
     private Transform operationBubble;
 
-    /// <summary>Native smoke presentation using the recovered source texture.</summary>
+    /// <summary>Independent repair smoke, released after committed construction presentation.</summary>
+    [SerializeField]
+    private GameObject hospitalConstruction;
+
+    /// <summary>Original construction smoke and tool animation hierarchy.</summary>
     [SerializeField]
     private ParticleSystem clearingSmoke;
 
@@ -126,6 +130,26 @@ public sealed class HomeOpeningScene : MonoBehaviour
         }
     }
 
+    /// <summary>Returns the original rescued hero mount for recruitment controls.</summary>
+    /// <returns>The current hero position.</returns>
+    public Vector3 GetHeroPosition()
+    {
+        return garen.transform.position;
+    }
+
+    /// <summary>Displays the original hospital repair while delaying only its model replacement.</summary>
+    /// <param name="active">Whether repair presentation is playing.</param>
+    public void ShowHospitalConstruction(bool active)
+    {
+        hospitalConstruction.SetActive(active);
+        foreach (var particles in hospitalConstruction.GetComponentsInChildren<ParticleSystem>(true))
+        {
+            particles.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            if (active)
+                particles.Play(false);
+        }
+    }
+
     /// <summary>Returns the original resource source without exposing scene references.</summary>
     /// <returns>The well resource bubble world position.</returns>
     public Vector3 GetWaterSource()
@@ -168,10 +192,13 @@ public sealed class HomeOpeningScene : MonoBehaviour
     /// <param name="active">Whether the debris operation is executing.</param>
     public void ShowClearing(bool active)
     {
-        if (active && !clearingSmoke.isPlaying)
-            clearingSmoke.Play();
-        else if (!active && !clearingSmoke.isStopped)
-            clearingSmoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        if (clearingSmoke.gameObject.activeSelf == active)
+            return;
+
+        clearingSmoke.gameObject.SetActive(active);
+        clearingSmoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        if (active)
+            clearingSmoke.Play(true);
     }
 
     /// <summary>Updates presentation from authoritative opening data.</summary>
@@ -220,7 +247,8 @@ public sealed class HomeOpeningScene : MonoBehaviour
                 model.SetActive(false);
         }
 
-        bool built = village.buildings.Level(village.configuration.BuildingID) > 0;
+        bool built = village.buildings.Level(village.configuration.BuildingID) > 0
+            && !hospitalConstruction.activeSelf;
         hospitalBuilt.SetActive(built);
         if (built)
         {

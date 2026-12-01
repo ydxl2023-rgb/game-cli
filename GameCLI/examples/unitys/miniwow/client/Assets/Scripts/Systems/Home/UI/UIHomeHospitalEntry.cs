@@ -50,6 +50,29 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     [SerializeField]
     private Button entryButton;
 
+    /// <summary>Original model construction countdown.</summary>
+    [SerializeField]
+    private GameObject construction;
+
+    /// <summary>Remaining whole seconds of the construction display.</summary>
+    [SerializeField]
+    private Text constructionTime;
+
+    /// <summary>Original progress fill.</summary>
+    [SerializeField]
+    private Image constructionFill;
+
+    /// <summary>Original wounded hero speech balloon.</summary>
+    [SerializeField]
+    private RectTransform patientBubble;
+
+    /// <summary>Localized request to repair the hospital.</summary>
+    [SerializeField]
+    private Text patientText;
+
+    /// <summary>Whether the wounded hero is waiting for hospital treatment.</summary>
+    private bool patientWaiting;
+
     /// <summary>Scene projection adapter supplied by the Home owner.</summary>
     private HomeScene scene;
 
@@ -76,7 +99,10 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
 
         flight = null;
         if (scene)
+        {
             scene.ShowHospitalSelection(false);
+            scene.ShowHospitalConstruction(false);
+        }
 
         scene = null;
 
@@ -112,6 +138,8 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         int id = village.configuration.BuildingID;
         available = village.buildings.IsAvailable(id, tasks);
         built = village.buildings.Level(id) > 0;
+        patientWaiting = village.initialRecruitmentComplete && village.hero.healthPercent < 100;
+        patientText.text = CommonText.Get(Config.Excel.homeOpeningConfig[1].PatientBubbleTextID);
         vm.BuildingName = CommonText.Get(Config.Excel.homeBuildingConfig[id].NpcNameTextID);
         vm.BuiltVisible = built;
         vm.RepairVisible = !built;
@@ -168,11 +196,22 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         {
             StopCoroutine(flight);
             flight = null;
+            scene.ShowHospitalConstruction(false);
+            construction.SetActive(false);
             coin.gameObject.SetActive(false);
             entryButton.interactable = true;
         }
 
         bubble.anchoredPosition = ToLocal(screen);
+        var root = (RectTransform)transform;
+        bubble.localScale = Vector3.one * Mathf.Min(root.rect.width / 1080f, root.rect.height / 2340f);
+        var progress = (RectTransform)construction.transform;
+        progress.localScale = bubble.localScale;
+        progress.anchoredPosition = ToLocal(scene.ProjectOpeningPoint(scene.GetOpeningResourceTarget()));
+        patientBubble.localScale = bubble.localScale;
+        patientBubble.gameObject.SetActive(patientWaiting && !mapVisible && !facilityVisible);
+        patientBubble.anchoredPosition = ToLocal(scene.ProjectOpeningPoint(
+            scene.GetOpeningHeroPosition() + Vector3.up * 2.5f));
     }
 
     /// <summary>Tracks resident titles independently of hospital availability and proximity.</summary>
@@ -253,7 +292,26 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
 
         coin.gameObject.SetActive(false);
         entryButton.interactable = true;
-        flight = null;
         Send(new ReqHomeHospitalRepair());
+        if (built)
+        {
+            construction.SetActive(true);
+            scene.ShowHospitalConstruction(true);
+            float duration = Config.Excel.openingRescueConfig[4].DurationSeconds;
+            elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                constructionTime.text = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_OPERATION_SECONDS),
+                    Mathf.CeilToInt(duration - elapsed));
+                constructionFill.fillAmount = elapsed / duration;
+                yield return null;
+            }
+
+            scene.ShowHospitalConstruction(false);
+            construction.SetActive(false);
+        }
+
+        flight = null;
     }
 }

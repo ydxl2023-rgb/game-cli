@@ -100,21 +100,60 @@ try {
     if ($state.water -ne 0) { throw 'Hospital did not consume the remaining water.' }
     Invoke-Hospital 'Click' '["TaskClick"]' 'MiniwowHomeProbe' | Out-Null
     Wait-Phase 'ClearDebris' | Out-Null
-    Invoke-Hospital 'Click' '["RescueClick"]' 'MiniwowOpeningProbe' | Out-Null
+    Start-Sleep -Seconds 1
+    Invoke-Hospital 'Capture' '[]' 'MiniwowOpeningProbe' | Out-Null
+    Start-Sleep -Milliseconds 300
+    Copy-Item "$hospitalProject/Library/OpeningQA/full-resolution.png" "$PSScriptRoot/clear-runtime.png"
+    Invoke-Hospital 'CaptureClearing' '[]' 'MiniwowPrebattleProbe' | Out-Null
+    Invoke-Hospital 'Click' '["ClearClick"]' 'MiniwowPrebattleProbe' | Out-Null
     Wait-Phase 'RescuePerson' | Out-Null
-    Invoke-Hospital 'Click' '["RescueClick"]' 'MiniwowOpeningProbe' | Out-Null
+    $construction = Get-Content "$PSScriptRoot/clearing-effect-runtime.json" -Raw | ConvertFrom-Json
+    if (!$construction.active -or $construction.particles -eq 0 -or $construction.tools -eq 0) {
+        throw 'Original construction smoke or tools did not render during the operation.'
+    }
+    Start-Sleep -Seconds 1
+    Invoke-Hospital 'Capture' '[]' 'MiniwowOpeningProbe' | Out-Null
+    Start-Sleep -Milliseconds 300
+    Copy-Item "$hospitalProject/Library/OpeningQA/full-resolution.png" "$PSScriptRoot/rescue-runtime.png"
+    Invoke-Hospital 'Click' '["ClearClick"]' 'MiniwowPrebattleProbe' | Out-Null
     $state = Wait-Phase 'AwaitRecruit'
     if ($state.hudVisible) { throw 'HUD appeared before initial recruitment.' }
-    Invoke-Hospital 'Click' '["ContinueClick"]' 'MiniwowPrebattleProbe' | Out-Null
-    $state = Observe
-    if ($state.hudVisible -or $state.recruitmentComplete) { throw 'HUD appeared before recruitment acknowledgment.' }
-    Invoke-Hospital 'Click' '["ContinueClick"]' 'MiniwowPrebattleProbe' | Out-Null
     Start-Sleep -Milliseconds 500
+    Invoke-Hospital 'Capture' '[]' 'MiniwowOpeningProbe' | Out-Null
+    Start-Sleep -Milliseconds 250
+    Copy-Item "$hospitalProject/Library/OpeningQA/full-resolution.png" "$PSScriptRoot/rescued-dialogue-runtime.png"
+    Invoke-Hospital 'Click' '["ContinueClick"]' 'MiniwowPrebattleProbe' | Out-Null
+    Invoke-Hospital 'Click' '["ContinueClick"]' 'MiniwowPrebattleProbe' | Out-Null
+    Invoke-Hospital 'Click' '["RecruitClick"]' 'MiniwowPrebattleProbe' | Out-Null
+    Start-Sleep -Milliseconds 800
+    Invoke-Hospital 'Capture' '[]' 'MiniwowOpeningProbe' | Out-Null
+    Start-Sleep -Milliseconds 250
+    Copy-Item "$hospitalProject/Library/OpeningQA/full-resolution.png" "$PSScriptRoot/recruit-received-runtime.png"
+    Invoke-Hospital 'Click' '["RecruitCloseClick"]' 'MiniwowPrebattleProbe' | Out-Null
+    Start-Sleep -Milliseconds 400
+    Invoke-Hospital 'Click' '["ContinueClick"]' 'MiniwowPrebattleProbe' | Out-Null
+    Invoke-Hospital 'Click' '["ContinueClick"]' 'MiniwowPrebattleProbe' | Out-Null
+    Start-Sleep -Seconds 1
+    Invoke-Hospital 'Capture' '[]' 'MiniwowOpeningProbe' | Out-Null
+    Start-Sleep -Milliseconds 250
+    Copy-Item "$hospitalProject/Library/OpeningQA/full-resolution.png" "$PSScriptRoot/narration-runtime.png"
+    Start-Sleep -Seconds 2
     $state = Observe
     if (!$state.hudVisible -or !$state.recruitmentComplete -or $state.task -ne 60101) {
-        throw 'Acknowledged recruitment did not reveal the HUD and advance to hospital repair.'
+        throw 'Narration did not reveal the HUD and advance to hospital repair.'
     }
     if ($state.perimeterVisible) { throw 'Opening fire perimeter remained after recruitment.' }
+    Invoke-Hospital 'Capture' '[]' 'MiniwowOpeningProbe' | Out-Null
+    Start-Sleep -Milliseconds 250
+    Copy-Item "$hospitalProject/Library/OpeningQA/full-resolution.png" "$PSScriptRoot/hospital-repair-entry-runtime.png"
+    Remove-Item -LiteralPath "$PSScriptRoot/hospital-construction-runtime.json" -ErrorAction SilentlyContinue
+    Invoke-Hospital 'CaptureHospitalRepair' '[]' 'MiniwowPrebattleProbe' | Out-Null
+    Invoke-Hospital 'Click' '["RepairClick"]' 'MiniwowPrebattleProbe' | Out-Null
+    Start-Sleep -Seconds 10
+    $repair = Get-Content "$PSScriptRoot/hospital-construction-runtime.json" -Raw | ConvertFrom-Json
+    if (!$repair.active -or $repair.particles -eq 0 -or !$repair.countdownVisible) {
+        throw 'Hospital repair smoke or countdown is missing.'
+    }
     $titles = [int](Invoke-Hospital 'VisibleResidentTitles' '[]' 'MiniwowPrebattleProbe').data.returnSummary
     if ($titles -lt 1) { throw 'Home resident titles are missing.' }
     foreach ($method in @('ShowMap', 'ShowFacility')) {
@@ -127,6 +166,10 @@ try {
         $restored = [int](Invoke-Hospital 'VisibleResidentTitles' '[]' 'MiniwowPrebattleProbe').data.returnSummary
         if ($restored -lt 1) { throw "Resident titles did not return after $method." }
     }
+    Invoke-Hospital 'VerifyTaskRewards' '[]' 'MiniwowPrebattleProbe' | Out-Null
+    Start-Sleep -Seconds 5
+    $reward = Get-Content "$PSScriptRoot/reward-runtime.json" -Raw | ConvertFrom-Json
+    if (!$reward.passed) { throw 'Mixed reward animation, hidden-page queue or claim idempotency failed.' }
     $errors = Invoke-HospitalBridge @('console','--type','error','--count','20')
     if ($errors.data.totalCount -ne 0) { throw 'Unity reported runtime errors.' }
     @{passed=$true;checkpoint=$checkpoint;states=$evidence;console=$errors.data} |

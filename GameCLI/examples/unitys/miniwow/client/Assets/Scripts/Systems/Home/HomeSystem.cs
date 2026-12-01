@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
@@ -31,6 +31,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HomeOpeningResourceFlight>(OnOpeningResourceFlight);
         Subscribe<HomeOpeningOperationProgress>(OnOpeningOperationProgress);
         Subscribe<TaskChanged>(OnTaskChanged);
+        Subscribe<TaskClaimed>(OnTaskClaimed);
         Subscribe<ReqHomeVillageAction>(OnVillageAction);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<HomeVillageTreatmentProgress>(OnVillageTreatmentProgress);
@@ -385,7 +386,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         else if (Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var purchase)
             && (HomeVillageAction)purchase.Action == HomeVillageAction.Purchase)
         {
-            OpenShop();
+            XPluginUtility.FireEvent(new TaskGuideRequested { taskId = task.configuration.ID });
 
             return;
         }
@@ -488,6 +489,21 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out _))
             RefreshOpening();
+    }
+
+    /// <summary>Displays only newly committed task rewards in the scene.</summary>
+    /// <param name="message">The authoritative claim result.</param>
+    private void OnTaskClaimed(TaskClaimed message)
+    {
+        if (message.result != TaskClaimResult.Claimed)
+            return;
+
+        var configuration = Config.Excel.taskConfig[message.taskId];
+        if (configuration.Rewards.Count == 0)
+            return;
+
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
+            overlay.PlayTaskRewards(configuration);
     }
 
     /// <summary>Projects entity progress to Home without accessing either view model.</summary>
@@ -683,6 +699,9 @@ public sealed partial class HomeSystem : RuntimeSystem
 
         if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry))
             entry.ShowFacility(facilityPages.Count > 0);
+
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
+            overlay.CoverTaskRewards(facilityPages.Count > 0);
 
         if (message.systemId == 10008)
         {

@@ -60,6 +60,10 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     private GameObject[] openingHidden;
 
+    /// <summary>Original highlighted background shown for a completed, unclaimed task.</summary>
+    [SerializeField]
+    private GameObject taskCompleted;
+
     /// <summary>Existing task control revealed after the priest introduction.</summary>
     [SerializeField]
     private GameObject taskControl;
@@ -100,10 +104,16 @@ public sealed class UIHome : UIWidget<VMHome>
             item.SetActive(recruited);
 
         taskControl.SetActive(opening.phase >= HomeOpeningPhase.CarryWater);
+        taskCompleted.SetActive(task.status == TaskStatus.Completed);
         vm.TaskChapter = task.configuration.Name;
         vm.TaskProgress = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_TASK),
             Config.Excel.propLanguageById(int.Parse(task.configuration.Description)),
             task.progress, task.configuration.FinishValue);
+        if (task.status == TaskStatus.Completed)
+        {
+            string progress = "(" + task.progress + "/" + task.configuration.FinishValue + ")";
+            vm.TaskProgress = vm.TaskProgress.Replace(progress, "<color=#4BD52D>" + progress + "</color>");
+        }
     }
 
     /// <summary>Updates existing bindings without rebinding callbacks or list items.</summary>

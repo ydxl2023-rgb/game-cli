@@ -23,6 +23,8 @@ Shader "Miniwow/RecoveredOpeningParticle"
         _IsGenerateAlpha ("Generate alpha", Float) = 0
         _BlendModeSrc ("Source blend", Float) = 5
         _BlendModeDst ("Destination blend", Float) = 10
+        _AlphaBlendSrc ("Alpha source blend", Float) = 5
+        _AlphaBlendDst ("Alpha destination blend", Float) = 10
         _ZTestMode ("Depth test", Float) = 4
         _ZWriteMode ("Depth write", Float) = 0
         _CullMode ("Culling", Float) = 0
@@ -32,7 +34,7 @@ Shader "Miniwow/RecoveredOpeningParticle"
         Tags { "Queue"="Transparent" "RenderType"="Transparent" }
         Pass
         {
-            Blend [_BlendModeSrc] [_BlendModeDst]
+            Blend [_BlendModeSrc] [_BlendModeDst], [_AlphaBlendSrc] [_AlphaBlendDst]
             ZTest [_ZTestMode]
             ZWrite [_ZWriteMode]
             Cull [_CullMode]

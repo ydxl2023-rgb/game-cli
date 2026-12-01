@@ -135,4 +135,23 @@ public partial class VMHomeOpening : VM
     [Binding(typeof(SyncVisible))]
     bool dialogueSkipVisible;
 
+    /// <summary>Original resource-free operation intention.</summary>
+    [Binding]
+    ButtonClick clearClick;
+
+    /// <summary>Localized clearing or rescue caption.</summary>
+    [Binding(typeof(SyncText))]
+    string clearLabel;
+
+    /// <summary>Original instruction beside the operation.</summary>
+    [Binding(typeof(SyncText))]
+    string operationHint;
+
+    /// <summary>Requests receiving the rescued hero from its world button.</summary>
+    [Binding]
+    ButtonClick recruitClick;
+
+    /// <summary>Closes the original obtained-hero presentation.</summary>
+    [Binding]
+    ButtonClick recruitCloseClick;
 }

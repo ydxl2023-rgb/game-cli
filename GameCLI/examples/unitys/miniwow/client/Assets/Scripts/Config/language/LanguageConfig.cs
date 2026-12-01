@@ -2076,6 +2076,62 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext48320 = 818865099;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-30042-Context-486-2-0
+        /// 火是灭了……可病床、药柜和治疗台都毁了。如果不马上修好医院，这些伤员撑不过今晚....
+        /// </summary>
+        public const int LGCommonTextContext48620 = 1808255285;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30043-Context-487-2-0
+        /// 你握紧手中的退伍军饷
+        /// 做出了第一个决定
+        /// </summary>
+        public const int LGCommonTextContext48720 = 710605701;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30044-Context-488-2-0
+        /// 我需要进医院治疗一下！
+        /// </summary>
+        public const int LGCommonTextContext48820 = 1565044777;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30046-Context-490-2-0
+        /// 盾战
+        /// </summary>
+        public const int LGCommonTextContext49020 = 1903462778;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30047-Context-491-2-0
+        /// 点击任意处关闭界面
+        /// </summary>
+        public const int LGCommonTextContext49120 = 1670358534;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30048-Context-492-2-0
+        /// 沉重打击
+        /// </summary>
+        public const int LGCommonTextContext49220 = 618905134;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30049-Context-493-2-0
+        /// 坚韧之心
+        /// </summary>
+        public const int LGCommonTextContext49320 = 823702834;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30050-Context-494-2-0
+        /// 身强体壮
+        /// </summary>
+        public const int LGCommonTextContext49420 = 377513097;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30051-Context-495-2-0
+        /// 1级
+        /// </summary>
+        public const int LGCommonTextContext49520 = 1742957877;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30052-Context-496-2-0
+        /// 2星解锁
+        /// </summary>
+        public const int LGCommonTextContext49620 = 5444241;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30053-Context-497-2-0
+        /// 3星解锁
+        /// </summary>
+        public const int LGCommonTextContext49720 = 1986314165;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

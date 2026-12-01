@@ -127,6 +127,36 @@ namespace Config
         public float ResourceActorHeight { get; private set; }
 
         /// <summary>
+        /// RescuedNameTextID
+        /// </summary>
+        [JsonProperty]
+        public int RescuedNameTextID { get; private set; }
+
+        /// <summary>
+        /// RescuedDialogueTextID
+        /// </summary>
+        [JsonProperty]
+        public int RescuedDialogueTextID { get; private set; }
+
+        /// <summary>
+        /// AfterRecruitTextID
+        /// </summary>
+        [JsonProperty]
+        public int AfterRecruitTextID { get; private set; }
+
+        /// <summary>
+        /// NarrationTextID
+        /// </summary>
+        [JsonProperty]
+        public int NarrationTextID { get; private set; }
+
+        /// <summary>
+        /// PatientBubbleTextID
+        /// </summary>
+        [JsonProperty]
+        public int PatientBubbleTextID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeOpening exists)

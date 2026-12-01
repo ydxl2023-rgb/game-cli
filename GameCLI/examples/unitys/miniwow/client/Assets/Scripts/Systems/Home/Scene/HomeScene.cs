@@ -370,6 +370,20 @@ public sealed class HomeScene : MonoBehaviour
         return openingScene.GetOperationPoint();
     }
 
+    /// <summary>Returns the original rescued hero world position.</summary>
+    /// <returns>The authoritative scene presentation mount.</returns>
+    public Vector3 GetOpeningHeroPosition()
+    {
+        return openingScene.GetHeroPosition();
+    }
+
+    /// <summary>Plays the hospital model repair without changing its entity ownership.</summary>
+    /// <param name="active">Whether construction presentation is active.</param>
+    public void ShowHospitalConstruction(bool active)
+    {
+        openingScene.ShowHospitalConstruction(active);
+    }
+
     /// <summary>Reads the logical player position for moving resource destinations.</summary>
     /// <returns>The current player world position.</returns>
     public Vector3 GetOpeningPlayerPosition()

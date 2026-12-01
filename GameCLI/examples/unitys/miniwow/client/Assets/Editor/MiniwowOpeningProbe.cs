@@ -47,7 +47,8 @@ public static class MiniwowOpeningProbe
             third = tasks.GetTask(60003).status.ToString(),
             hospitalCleared = nodes.Single(item => item.name == "priest_initial_3").gameObject.activeInHierarchy,
             hospitalInitial = nodes.Single(item => item.name == "priest_initial").gameObject.activeInHierarchy,
-            clearingSmoke = nodes.Single(item => item.name == "ClearingSmoke").GetComponent<ParticleSystem>().isPlaying,
+            clearingSmoke = nodes.Single(item => item.name == "e_jianzhu_jiesuo_priest_smoke_1")
+                .GetComponent<ParticleSystem>().isPlaying,
             countdown = Object.FindObjectOfType<UIHomeOpening>().GetComponentsInChildren<Text>(true)
                 .Single(item => item.name == "WaterCount").text,
             hotelDamaged = nodes.Single(item => item.name == "Hotel_initial_1").gameObject.activeInHierarchy,

@@ -1,5 +1,15 @@
 {
-  "checkpoint": "Library/OpeningQA/prebattle-user-20261130-154609.json",
+  "passed": true,
+  "console": {
+    "totalCount": 0,
+    "totalEntries": 1051,
+    "returnedCount": 0,
+    "type": "error",
+    "search": "",
+    "respondedAtUtc": "2026-12-01T03:25:37.6552295Z",
+    "entries": []
+  },
+  "checkpoint": "Library/OpeningQA/prebattle-user-20261201-112423.json",
   "states": [
     {
       "phase": "Movie",
@@ -369,30 +379,6 @@
       "task": 60001
     },
     {
-      "phase": "CarryWater",
-      "water": 10,
-      "carrying": false,
-      "speed": 6.0,
-      "animation": "idle",
-      "animations": [
-        "idle",
-        "idle_water",
-        "run",
-        "run_water"
-      ],
-      "waterText": "0",
-      "operation": "救火",
-      "cost": "10",
-      "buttons": [],
-      "dialogueSkip": false,
-      "taskVisible": true,
-      "hudVisible": false,
-      "recruitmentComplete": false,
-      "perimeterVisible": true,
-      "guideCorners": 0,
-      "task": 60001
-    },
-    {
       "phase": "Thanks",
       "water": 0,
       "carrying": false,
@@ -978,7 +964,7 @@
       "hudVisible": false,
       "recruitmentComplete": false,
       "perimeterVisible": true,
-      "guideCorners": 2,
+      "guideCorners": 0,
       "task": 60002
     },
     {
@@ -1093,7 +1079,7 @@
       "operation": "清理",
       "cost": "",
       "buttons": [
-        "RescueClick"
+        "ClearClick"
       ],
       "dialogueSkip": false,
       "taskVisible": true,
@@ -1212,90 +1198,66 @@
         "run_water"
       ],
       "waterText": "0",
-      "operation": "清理",
-      "cost": "",
-      "buttons": [],
-      "dialogueSkip": false,
-      "taskVisible": true,
-      "hudVisible": false,
-      "recruitmentComplete": false,
-      "perimeterVisible": true,
-      "guideCorners": 0,
-      "task": 60003
-    },
-    {
-      "phase": "RescuePerson",
-      "water": 0,
-      "carrying": false,
-      "speed": 6.0,
-      "animation": "idle",
-      "animations": [
-        "idle",
-        "idle_water",
-        "run",
-        "run_water"
-      ],
-      "waterText": "0",
-      "operation": "救人",
-      "cost": "",
-      "buttons": [],
-      "dialogueSkip": false,
-      "taskVisible": true,
-      "hudVisible": false,
-      "recruitmentComplete": false,
-      "perimeterVisible": true,
-      "guideCorners": 0,
-      "task": 60003
-    },
-    {
-      "phase": "RescuePerson",
-      "water": 0,
-      "carrying": false,
-      "speed": 6.0,
-      "animation": "idle",
-      "animations": [
-        "idle",
-        "idle_water",
-        "run",
-        "run_water"
-      ],
-      "waterText": "0",
-      "operation": "救人",
-      "cost": "",
-      "buttons": [],
-      "dialogueSkip": false,
-      "taskVisible": true,
-      "hudVisible": false,
-      "recruitmentComplete": false,
-      "perimeterVisible": true,
-      "guideCorners": 0,
-      "task": 60003
-    },
-    {
-      "phase": "AwaitRecruit",
-      "water": 0,
-      "carrying": false,
-      "speed": 6.0,
-      "animation": "idle",
-      "animations": [
-        "idle",
-        "idle_water",
-        "run",
-        "run_water"
-      ],
-      "waterText": "0",
       "operation": "救人",
       "cost": "",
       "buttons": [
-        "ContinueClick"
+        "ClearClick"
       ],
       "dialogueSkip": false,
       "taskVisible": true,
       "hudVisible": false,
       "recruitmentComplete": false,
       "perimeterVisible": true,
+      "guideCorners": 2,
+      "task": 60003
+    },
+    {
+      "phase": "RescuePerson",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救人",
+      "cost": "",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
       "guideCorners": 0,
-      "task": 60004
+      "task": 60003
+    },
+    {
+      "phase": "RescuePerson",
+      "water": 0,
+      "carrying": false,
+      "speed": 6.0,
+      "animation": "idle",
+      "animations": [
+        "idle",
+        "idle_water",
+        "run",
+        "run_water"
+      ],
+      "waterText": "0",
+      "operation": "救人",
+      "cost": "",
+      "buttons": [],
+      "dialogueSkip": false,
+      "taskVisible": true,
+      "hudVisible": false,
+      "recruitmentComplete": false,
+      "perimeterVisible": true,
+      "guideCorners": 0,
+      "task": 60003
     },
     {
       "phase": "AwaitRecruit",
@@ -1347,15 +1309,5 @@
       "guideCorners": 0,
       "task": 60101
     }
-  ],
-  "console": {
-    "totalCount": 0,
-    "totalEntries": 1,
-    "returnedCount": 0,
-    "type": "error",
-    "search": "",
-    "respondedAtUtc": "2026-11-30T07:46:54.2555498Z",
-    "entries": []
-  },
-  "passed": true
+  ]
 }

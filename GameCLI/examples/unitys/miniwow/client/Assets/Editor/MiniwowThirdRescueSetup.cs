@@ -74,8 +74,7 @@ public static class MiniwowThirdRescueSetup
         targets.arraySize = 5;
         targets.GetArrayElementAtIndex(3).objectReferenceValue = hospital.Find("PeopleBubble");
         targets.GetArrayElementAtIndex(4).objectReferenceValue = hospital.Find("PeopleBubble");
-        opening.FindProperty("clearingSmoke").objectReferenceValue = CreateSmoke(home.transform,
-            hospital.Find("PeopleBubble").position);
+        MiniwowOpeningEffectsSetup.BindClearing(home.transform, opening);
         opening.ApplyModifiedPropertiesWithoutUndo();
 
         const string widgetPath = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
@@ -98,54 +97,4 @@ public static class MiniwowThirdRescueSetup
         AssetDatabase.SaveAssets();
     }
 
-    /// <summary>Authors a local smoke adaptation with the original recovered smoke texture.</summary>
-    /// <param name="parent">The scene-owned presentation root.</param>
-    /// <param name="position">The original hospital effect anchor.</param>
-    /// <returns>The authored particle system.</returns>
-    private static ParticleSystem CreateSmoke(Transform parent, Vector3 position)
-    {
-        const string texturePath = "Assets/Data/Scenes/Home/Opening/hospital-cleared/smoke.png";
-        File.Copy("../extracted-resources/assets/data/effects/textures/ef_tex_smoke_01.png", texturePath, true);
-        AssetDatabase.ImportAsset(texturePath);
-        const string materialPath = "Assets/Data/Scenes/Home/Opening/hospital-cleared/smoke.mat";
-        var material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
-        if (!material)
-        {
-            material = new Material(Shader.Find("Particles/Standard Unlit"));
-            AssetDatabase.CreateAsset(material, materialPath);
-        }
-
-        material.mainTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
-        material.SetFloat("_Mode", 2);
-        material.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
-        material.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
-        material.SetInt("_ZWrite", 0);
-        material.EnableKeyword("_ALPHABLEND_ON");
-        material.renderQueue = 3000;
-        var existing = parent.Find("ClearingSmoke");
-        if (existing)
-            UnityEngine.Object.DestroyImmediate(existing.gameObject);
-
-        var smoke = new GameObject("ClearingSmoke");
-        smoke.transform.SetParent(parent, false);
-        smoke.transform.position = position;
-        var particles = smoke.AddComponent<ParticleSystem>();
-        particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        var main = particles.main;
-        main.playOnAwake = false;
-        main.loop = true;
-        main.startLifetime = 0.8f;
-        main.startSpeed = 0.5f;
-        main.startSize = 2.5f;
-        main.startColor = new Color(0.8f, 0.72f, 0.6f, 0.65f);
-        var emission = particles.emission;
-        emission.rateOverTime = 12f;
-        var shape = particles.shape;
-        shape.shapeType = ParticleSystemShapeType.Box;
-        shape.scale = new Vector3(4f, 0.5f, 3f);
-        particles.GetComponent<ParticleSystemRenderer>().sharedMaterial = material;
-        EditorUtility.SetDirty(material);
-
-        return particles;
-    }
 }

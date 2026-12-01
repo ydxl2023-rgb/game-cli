@@ -1,0 +1,398 @@
+{
+  "source": "extracted-resources\\assets\\data\\ui\\atlas\\common\\common_fui.bytes",
+  "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202",
+  "component": [
+    {
+      "type": 3,
+      "id": "irqobk34n6",
+      "name": "TaskFinishTips",
+      "sourcePath": "/",
+      "file": null,
+      "exported": true,
+      "width": 720,
+      "height": 1560,
+      "extension": 11,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "n4p3bk34kk",
+          "packageId": null,
+          "id": "n0_irqo",
+          "name": "n0",
+          "x": -191,
+          "y": 41,
+          "size": [
+            1114,
+            253
+          ],
+          "scale": [
+            0.550000011920929,
+            0.550000011920929
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "common_bg_9_4"
+        },
+        {
+          "type": 0,
+          "sourceId": "878fbk34k4",
+          "packageId": null,
+          "id": "n1_irqo",
+          "name": "n1",
+          "x": 69,
+          "y": 99,
+          "size": [
+            140,
+            135
+          ],
+          "scale": [
+            0.699999988079071,
+            0.699999988079071
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "common_bg_11_4",
+          "color": [
+            136,
+            103,
+            74,
+            255
+          ]
+        },
+        {
+          "type": 0,
+          "sourceId": "irqobk34n8",
+          "packageId": null,
+          "id": "n2_irqo",
+          "name": "n2",
+          "x": 95,
+          "y": 123,
+          "size": [
+            86,
+            92
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "hub_button_14"
+        },
+        {
+          "type": 0,
+          "sourceId": "tapbbk34ae",
+          "packageId": null,
+          "id": "n3_irqo",
+          "name": "n3",
+          "x": 587,
+          "y": 148,
+          "size": [
+            47,
+            39
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "common_icon_4_0"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n4_irqo",
+          "name": "title",
+          "x": 185,
+          "y": 123,
+          "size": [
+            350,
+            82
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 24,
+          "fontColor": [
+            255,
+            245,
+            228,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 1,
+          "text": null
+        },
+        {
+          "type": 5,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n6_irqo",
+          "name": "n6",
+          "x": -191,
+          "y": 41,
+          "size": [
+            1114,
+            253
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "name": "in",
+      "options": 2,
+      "auto": false,
+      "times": 1,
+      "delay": 0.0,
+      "items": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 0,
+          "label": null,
+          "start": 1.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 1,
+          "label": null,
+          "start": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 2,
+          "label": null,
+          "start": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 3,
+          "label": null,
+          "start": 1.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 4,
+          "label": null,
+          "start": 0.0
+        },
+        {
+          "kind": 2,
+          "time": 0.0,
+          "target": 0,
+          "label": null,
+          "duration": 0.375,
+          "ease": 26,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": [
+            0.10000000149011612,
+            0.550000011920929
+          ],
+          "end": [
+            0.550000011920929,
+            0.550000011920929
+          ],
+          "path": []
+        },
+        {
+          "kind": 2,
+          "time": 0.0,
+          "target": 3,
+          "label": null,
+          "start": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": 4,
+          "time": 0.2916666865348816,
+          "target": 1,
+          "label": null,
+          "duration": 0.2083333432674408,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 0.0,
+          "end": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 0.2916666865348816,
+          "target": 2,
+          "label": null,
+          "duration": 0.2083333432674408,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 0.0,
+          "end": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 0.375,
+          "target": 4,
+          "label": null,
+          "duration": 0.2083333432674408,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 0.0,
+          "end": 1.0,
+          "path": []
+        },
+        {
+          "kind": 2,
+          "time": 0.5416666865348816,
+          "target": 3,
+          "label": null,
+          "duration": 0.2083333432674408,
+          "ease": 26,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": [
+            0.0,
+            0.0
+          ],
+          "end": [
+            1.0,
+            1.0
+          ],
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.1666667461395264,
+          "target": 2,
+          "label": null,
+          "duration": 0.125,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 1.0,
+          "end": 0.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.1666667461395264,
+          "target": 3,
+          "label": null,
+          "duration": 0.125,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 1.0,
+          "end": 0.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.25,
+          "target": 0,
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 1.0,
+          "end": 0.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.25,
+          "target": 1,
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 1.0,
+          "end": 0.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.25,
+          "target": 4,
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 1.0,
+          "end": 0.0,
+          "path": []
+        },
+        {
+          "kind": 2,
+          "time": 2.25,
+          "target": 0,
+          "label": null,
+          "duration": 0.25,
+          "ease": 25,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": [
+            0.550000011920929,
+            0.550000011920929
+          ],
+          "end": [
+            0.4399999976158142,
+            0.550000011920929
+          ],
+          "path": []
+        }
+      ]
+    }
+  ]
+}

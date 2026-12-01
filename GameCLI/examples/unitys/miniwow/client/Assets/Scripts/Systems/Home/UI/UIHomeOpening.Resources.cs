@@ -32,6 +32,18 @@ public sealed partial class UIHomeOpening
     [SerializeField]
     private Image countdownFill;
 
+    /// <summary>Original gold interaction used by clearing and rescue operations.</summary>
+    [SerializeField]
+    private GameObject dryOperation;
+
+    /// <summary>Resource-cost operation used only for firefighting.</summary>
+    [SerializeField]
+    private GameObject waterOperation;
+
+    /// <summary>Original instruction bubble following the hospital's people mount.</summary>
+    [SerializeField]
+    private RectTransform operationHint;
+
     /// <summary>World projection supplied by the owning Home runtime.</summary>
     private HomeScene openingScene;
 
@@ -94,6 +106,26 @@ public sealed partial class UIHomeOpening
         Place(resourceBubble, resourcePoint);
         resourceBubble.localScale = Vector3.one * (openingData.fetchingWater ? 1.25f : 1f);
         Place(operationBubble, openingScene.GetOpeningOperationPoint());
+        var canvas = (RectTransform)transform;
+        float originalScale = Mathf.Min(canvas.rect.width / 1080f, canvas.rect.height / 2340f);
+        waterOperation.transform.localScale = Vector3.one * originalScale;
+        countdownBubble.localScale = Vector3.one * originalScale;
+        if (recruitButton.gameObject.activeSelf)
+        {
+            Place(recruitButton, openingScene.GetOpeningHeroPosition() + Vector3.up * 2.5f);
+            recruitButton.localScale = Vector3.one * originalScale;
+        }
+        if (dryOperation.activeSelf)
+        {
+            Vector3 origin = openingScene.ProjectOpeningPoint(openingScene.GetOpeningOperationPoint());
+            Vector3 hint = openingScene.ProjectOpeningPoint(openingScene.GetOpeningResourceTarget()
+                + new Vector3(-0.93f, 0f, -2.39f));
+            var root = (RectTransform)transform;
+            float scale = Mathf.Min(root.rect.width / 1080f, root.rect.height / 2340f);
+            dryOperation.transform.localScale = Vector3.one * scale;
+            operationHint.localPosition = new Vector3((hint.x - origin.x) * root.rect.width / Screen.width / scale,
+                (hint.y - origin.y) * root.rect.height / Screen.height / scale, 0f);
+        }
         Place(countdownBubble, openingScene.GetOpeningResourceTarget());
         if (!resourceFlight)
             return;

@@ -1,0 +1,140 @@
+{
+  "source": "extracted-resources\\assets\\data\\ui\\atlas\\building\\building_fui.bytes",
+  "sha256": "ffe81041b7ef035f21c693b59ddc56fbf1eb46555b866089c29a5b7b62ae3561",
+  "component": [
+    {
+      "type": 3,
+      "id": "zc4vbk340i",
+      "name": "PlayerSceneReceiveRewardCom",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": true,
+      "width": 80,
+      "height": 34,
+      "extension": 0,
+      "pivot": [
+        0.5,
+        0.0,
+        true
+      ],
+      "children": [
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n0_zc4v",
+          "name": "title",
+          "x": 0,
+          "y": 0,
+          "size": [
+            80,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 24,
+          "fontColor": [
+            255,
+            245,
+            228,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": null
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "name": "t0",
+      "options": 2,
+      "auto": false,
+      "times": 1,
+      "delay": 0.0,
+      "items": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 0,
+          "label": null,
+          "start": 1.0
+        },
+        {
+          "kind": 0,
+          "time": 0.0,
+          "target": 0,
+          "label": null,
+          "start": {
+            "enabled": [
+              false,
+              true
+            ],
+            "value": [
+              0.0,
+              0.0
+            ],
+            "percent": false
+          }
+        },
+        {
+          "kind": 0,
+          "time": 0.5,
+          "target": 0,
+          "label": null,
+          "duration": 0.5,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": {
+            "enabled": [
+              false,
+              true
+            ],
+            "value": [
+              0.0,
+              0.0
+            ],
+            "percent": false
+          },
+          "end": {
+            "enabled": [
+              false,
+              true
+            ],
+            "value": [
+              0.0,
+              -16.0
+            ],
+            "percent": false
+          },
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 0.7083333730697632,
+          "target": 0,
+          "label": null,
+          "duration": 0.2916666865348816,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 1.0,
+          "end": 0.0,
+          "path": []
+        }
+      ]
+    }
+  ]
+}

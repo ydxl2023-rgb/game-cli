@@ -1,0 +1,906 @@
+{
+  "package": "Hero",
+  "packageId": "e31fc1kb",
+  "version": 7,
+  "source": "extracted-resources\\assets\\data\\ui\\atlas\\hero\\hero_fui.bytes",
+  "sha256": "59b8019f98083562b67d299f2fbca6a8e47a0d27351223631031cf4eb456b182",
+  "components": [
+    {
+      "type": 3,
+      "id": "k25zbk34ey",
+      "name": "NewHeroPage",
+      "sourcePath": "/",
+      "file": null,
+      "exported": true,
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n0_k25z",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n14_lr60",
+          "name": "closeBtn",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 3,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n13_70gk",
+          "name": "effect",
+          "x": 360,
+          "y": 780,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 0,
+          "sourceId": "nve5bk3493",
+          "packageId": "g1d8o2bx",
+          "id": "n1_k25z",
+          "name": "n1",
+          "x": 0,
+          "y": 175,
+          "size": [
+            720,
+            125
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "k25zbk34f0",
+          "packageId": null,
+          "id": "n3_k25z",
+          "name": "n3",
+          "x": 487,
+          "y": 172,
+          "size": [
+            128,
+            53
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_bg_3"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n2_k25z",
+          "name": "nameTxt",
+          "x": 238,
+          "y": 191,
+          "size": [
+            244,
+            54
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 40,
+          "fontColor": [
+            31,
+            24,
+            13,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n4_k25z",
+          "name": "qualityIcon",
+          "x": 242,
+          "y": 273,
+          "size": [
+            236,
+            112
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 0,
+          "sourceId": "siqp1geiv11",
+          "packageId": "g1d8o2bx",
+          "id": "n15_siqp",
+          "name": "n15",
+          "x": 397,
+          "y": 272,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n5_k25z",
+          "name": "starList",
+          "x": 240,
+          "y": 355,
+          "size": [
+            240,
+            40
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "defaultItem": "ui://g1d8o2bxu8iy2f",
+          "listItems": []
+        },
+        {
+          "type": 9,
+          "sourceId": "w6h73h",
+          "packageId": null,
+          "id": "n6_k25z",
+          "name": "tradeLabel",
+          "x": 302,
+          "y": 408,
+          "size": [
+            120,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "sourceName": "HeroTrade"
+        },
+        {
+          "type": 3,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n7_k25z",
+          "name": "spineGraph",
+          "x": 310,
+          "y": 884,
+          "size": [
+            100,
+            100
+          ],
+          "scale": [
+            1.5,
+            1.5
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n10_k25z",
+          "name": "skillList",
+          "x": 19,
+          "y": 1033,
+          "size": [
+            682,
+            198
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "defaultItem": "ui://e31fc1kbk25zbk34f1",
+          "listItems": []
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n11_k25z",
+          "name": "n11",
+          "x": 250,
+          "y": 1330,
+          "size": [
+            220,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 24,
+          "fontColor": [
+            183,
+            178,
+            167,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "点击任意处关闭界面"
+        },
+        {
+          "type": 5,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n12_k25z",
+          "name": "n12",
+          "x": 19,
+          "y": 172,
+          "size": [
+            682,
+            1192
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "type": 0,
+      "id": "878fbk34eb",
+      "name": "hero_bg_21",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 1080,
+      "height": 622,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "878fbk34ed",
+      "name": "hero_bg_19",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 96,
+      "height": 69,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "878fbk34ef",
+      "name": "hero_bg_20",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 95,
+      "height": 125,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "bk9pbk34ha",
+      "name": "hero_bg_29",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 308,
+      "height": 35,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "bk9pbk34hb",
+      "name": "hero_bg_29_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 308,
+      "height": 35,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "bk9pbk34hc",
+      "name": "hero_button_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 59,
+      "height": 56,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "bk9pbk34he",
+      "name": "hero_button_2",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 82,
+      "height": 80,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34d6",
+      "name": "card_1_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 236,
+      "height": 112,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34d8",
+      "name": "card_2_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 236,
+      "height": 112,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34da",
+      "name": "card_3_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 236,
+      "height": 112,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34dc",
+      "name": "card_4_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 236,
+      "height": 112,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34de",
+      "name": "card_5_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 235,
+      "height": 112,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34ds",
+      "name": "hero_bg_8_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 391,
+      "height": 26,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34dt",
+      "name": "hero_bg_8_2",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 391,
+      "height": 26,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34du",
+      "name": "hero_bg_8_3",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 391,
+      "height": 26,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34dz",
+      "name": "hero_bg_16",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 209,
+      "height": 124,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34e4",
+      "name": "hub_bg_8",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 144,
+      "height": 211,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k25zbk34f0",
+      "name": "zhaomu_bg_3",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 128,
+      "height": 53,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k25zbk34f2",
+      "name": "zhaomu_bg_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 720,
+      "height": 1560,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k25zbk34f5",
+      "name": "zhaomu_button_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 99,
+      "height": 29,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k25zbk34f6",
+      "name": "zhaomu_button_2",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 296,
+      "height": 110,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k25zbk34f7",
+      "name": "zhaomu_button_3",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 296,
+      "height": 110,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kfv01geiv02",
+      "name": "hero_bg_31",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 319,
+      "height": 50,
+      "scaleOption": 1,
+      "scale9Grid": [
+        82,
+        40,
+        53,
+        1
+      ]
+    },
+    {
+      "type": 0,
+      "id": "mxzsbk34ei",
+      "name": "hero_bg_22",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 154,
+      "height": 219,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "mxzsbk34er",
+      "name": "hero_bg_23",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 720,
+      "height": 68,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "mya6bk34gd",
+      "name": "zhaomu_bg_16",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 488,
+      "height": 60,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "mya6bk34gf",
+      "name": "zhaomu_bg_18",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 487,
+      "height": 64,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "mya6bk34gg",
+      "name": "zhaomu_bg_19",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 487,
+      "height": 64,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "mya6bk34gh",
+      "name": "zhaomu_bg_20",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 487,
+      "height": 64,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "mya6bk34gi",
+      "name": "zhaomu_bg_21",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 487,
+      "height": 64,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fk",
+      "name": "zhaomu_title_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 648,
+      "height": 67,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fm",
+      "name": "zhaomu_bg_8",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 363,
+      "height": 24,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fn",
+      "name": "zhaomu_bg_9",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 363,
+      "height": 24,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fp",
+      "name": "zhaomu_bg_4",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 683,
+      "height": 716,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fq",
+      "name": "zhaomu_bg_5",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 211,
+      "height": 124,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fr",
+      "name": "zhaomu_bg_7",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 74,
+      "height": 71,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34g2",
+      "name": "zhaomu_bg_10",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 228,
+      "height": 248,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34g3",
+      "name": "zhaomu_bg_11",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 426,
+      "height": 158,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34g4",
+      "name": "zhaomu_line_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 77,
+      "height": 11,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34g8",
+      "name": "zhaomu_bg_6",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 211,
+      "height": 409,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "xm7kbk34go",
+      "name": "hero_icon_6_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 84,
+      "height": 89,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "xm7kbk34gp",
+      "name": "hub_button_4",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 86,
+      "height": 92,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "y07xbk34gv",
+      "name": "zhaomu_bg_20_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 54,
+      "height": 54,
+      "scaleOption": 1,
+      "scale9Grid": [
+        29,
+        13,
+        10,
+        26
+      ]
+    },
+    {
+      "type": 0,
+      "id": "y07xbk34gw",
+      "name": "zhaomu_bg_21_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 54,
+      "height": 54,
+      "scaleOption": 1,
+      "scale9Grid": [
+        29,
+        13,
+        10,
+        26
+      ]
+    },
+    {
+      "type": 0,
+      "id": "y07xbk34gx",
+      "name": "zhaomu_bg_18_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 54,
+      "height": 54,
+      "scaleOption": 1,
+      "scale9Grid": [
+        29,
+        13,
+        10,
+        26
+      ]
+    },
+    {
+      "type": 0,
+      "id": "y07xbk34gy",
+      "name": "zhaomu_bg_19_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 54,
+      "height": 54,
+      "scaleOption": 1,
+      "scale9Grid": [
+        29,
+        13,
+        10,
+        26
+      ]
+    },
+    {
+      "type": 0,
+      "id": "y07xbk34h2",
+      "name": "zhaomu_bg_22",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 257,
+      "height": 25,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "y07xbk34h3",
+      "name": "zhaomu_bg_22_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 257,
+      "height": 25,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k25zbk34f8",
+      "name": "zhaomu_button_4",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": true,
+      "width": 226,
+      "height": 130,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fl",
+      "name": "zhaomu_icon_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": true,
+      "width": 90,
+      "height": 64,
+      "scaleOption": 0
+    }
+  ],
+  "limits": "Base authored properties only. Relations, controller gears, transitions and viewport adaptation are not applied."
+}

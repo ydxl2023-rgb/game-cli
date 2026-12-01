@@ -32,6 +32,7 @@ public static class MiniwowPrebattleSetup
         MiniwowOpeningSetup.BindUI();
         MiniwowOpeningSetup.BindHome();
         BindWidget();
+        InstallClearOperation();
         BindScene();
     }
 
@@ -96,8 +97,16 @@ public static class MiniwowPrebattleSetup
             }
             else
             {
+                string operation = File.ReadAllText(request).Trim();
                 File.Delete(request);
-                Install();
+                if (operation == "smoke")
+                    InstallClearingEffect();
+                else if (operation == "clear")
+                    InstallClearOperation();
+                else if (operation == "widget")
+                    BindWidget();
+                else
+                    Install();
             }
 
             File.WriteAllText("../tools/prebattle-fidelity/install-result.json", "{\"ok\":true}");
@@ -107,6 +116,133 @@ public static class MiniwowPrebattleSetup
             File.WriteAllText("../tools/prebattle-fidelity/install-result.json",
                 JsonConvert.SerializeObject(new { ok = false, error = exception.ToString() }));
             Debug.LogException(exception);
+        }
+    }
+
+    /// <summary>Imports and binds only the original construction effect.</summary>
+    private static void InstallClearingEffect()
+    {
+        MiniwowOpeningEffectsSetup.InstallSource("../tools/prebattle-fidelity/smoke-source.json");
+        const string path = "Assets/Data/Scenes/Home/Opening/Recovered/e_jianzhu_jiesuo_priest_smoke_1.prefab";
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var animator = root.AddComponent<Animator>();
+            animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
+                "Assets/Data/Scenes/Home/Opening/Recovered/Construction.controller");
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        var configuration = JsonConvert.DeserializeObject<Config.SceneConfig>(
+            File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"));
+        string scenePath = configuration.data[Config.Excel.SCENE_HOME].Path;
+        var scene = SceneManager.GetSceneByPath(scenePath);
+        bool opened = !scene.isLoaded;
+        if (opened)
+            scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Additive);
+
+        try
+        {
+            var opening = scene.GetRootGameObjects()
+                .SelectMany(item => item.GetComponentsInChildren<HomeOpeningScene>(true)).Single();
+            var binding = new SerializedObject(opening);
+            MiniwowOpeningEffectsSetup.BindClearing(opening.transform, binding);
+            binding.ApplyModifiedPropertiesWithoutUndo();
+            EditorSceneManager.SaveScene(scene);
+        }
+        finally
+        {
+            if (opened)
+                EditorSceneManager.CloseScene(scene, true);
+        }
+    }
+
+    /// <summary>Composes the original dry-operation bubble without replacing the opening page.</summary>
+    private static void InstallClearOperation()
+    {
+        MiniwowOpeningEffectsSetup.InstallSource("../tools/prebattle-fidelity/arrow-source.json");
+        const string arrowPath = "Assets/Data/Scenes/Home/Opening/Recovered/e_ui_jiantou_1.prefab";
+        var effect = PrefabUtility.LoadPrefabContents(arrowPath);
+        try
+        {
+            var animator = effect.transform.Find("Effect/ui").gameObject.AddComponent<Animator>();
+            animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
+                "Assets/Data/Widgets/Home/Opening/GuideArrow.controller");
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            PrefabUtility.SaveAsPrefabAsset(effect, arrowPath);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(effect);
+        }
+
+        var root = PrefabUtility.LoadPrefabContents(prefabPath);
+        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Home/Opening/UIClearOperation.prefab");
+        try
+        {
+            var operation = root.GetComponentsInChildren<Transform>(true)
+                .Single(node => node.name == "RescueVisible");
+            var old = operation.Find("DryOperation");
+            if (old)
+                UnityEngine.Object.DestroyImmediate(old.gameObject);
+
+            var dry = (RectTransform)source.transform.Find("DryOperation");
+            dry.SetParent(operation, false);
+            dry.anchorMin = new Vector2(0.5f, 1f);
+            dry.anchorMax = dry.anchorMin;
+            dry.pivot = new Vector2(0.5f, 0f);
+            dry.anchoredPosition = Vector2.zero;
+            dry.sizeDelta = new Vector2(117f, 124.5f);
+            var hint = (RectTransform)dry.Find("ClearHint");
+            hint.anchorMin = new Vector2(0.5f, 0f);
+            hint.anchorMax = hint.anchorMin;
+            hint.pivot = new Vector2(1f, 0.45f);
+            var label = hint.GetComponentInChildren<Text>();
+            label.color = new Color32(48, 23, 8, 255);
+            foreach (var text in dry.GetComponentsInChildren<Text>())
+                text.font = AssetDatabase.LoadAssetAtPath<Font>(
+                    "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf");
+
+            var arrowObject = dry.Find("OperationArrow").gameObject;
+            var placeholder = arrowObject.GetComponent<Image>();
+            if (placeholder)
+                UnityEngine.Object.DestroyImmediate(placeholder);
+
+            const string surfaceMaterialPath = "Assets/Data/Widgets/Home/Opening/GuideArrowSurface.mat";
+            var surfaceMaterial = AssetDatabase.LoadAssetAtPath<Material>(surfaceMaterialPath);
+            if (!surfaceMaterial)
+            {
+                surfaceMaterial = new Material(Shader.Find("Spine/SkeletonGraphic"));
+                AssetDatabase.CreateAsset(surfaceMaterial, surfaceMaterialPath);
+            }
+
+            var arrow = arrowObject.AddComponent<HomeOperationArrow>();
+            arrowObject.GetComponent<RawImage>().material = surfaceMaterial;
+            var arrowFields = new SerializedObject(arrow);
+            arrowFields.FindProperty("effectPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/Data/Scenes/Home/Opening/Recovered/e_ui_jiantou_1.prefab");
+            arrowFields.ApplyModifiedPropertiesWithoutUndo();
+            foreach (var graphic in dry.GetComponentsInChildren<Graphic>())
+                graphic.raycastTarget = graphic.GetComponent<Button>();
+
+            var fields = new SerializedObject(root.GetComponent<UIHomeOpening>());
+            fields.FindProperty("dryOperation").objectReferenceValue = dry.gameObject;
+            fields.FindProperty("waterOperation").objectReferenceValue = operation.Find("RescueClick").gameObject;
+            fields.FindProperty("operationHint").objectReferenceValue = hint;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            dry.gameObject.SetActive(false);
+            PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+            PrefabUtility.UnloadPrefabContents(source);
         }
     }
 
@@ -148,7 +284,7 @@ public static class MiniwowPrebattleSetup
                 icon.gameObject.SetActive(false);
             }
 
-            Center((RectTransform)nodes["ObjectiveVisible"], new Vector2(0.5f, 1f));
+            Center((RectTransform)nodes["ObjectiveVisible"], new Vector2(0.48f, 0f));
             Center((RectTransform)nodes["RescueVisible"], new Vector2(0.5f, 1f));
             Center((RectTransform)nodes["CountdownVisible"], new Vector2(0.5f, 0.5f));
             nodes["CountdownVisible"].gameObject.SetActive(false);

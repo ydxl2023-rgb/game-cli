@@ -73,6 +73,8 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
     /// <summary>Stops decoder callbacks before the widget closes.</summary>
     public override void Deactive()
     {
+        StopTaskRewards();
+        StopStory();
         StopTyping();
         StopResourceFlight();
         openingScene = null;
@@ -85,6 +87,8 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
     /// <param name="model">The view model being released.</param>
     public override void Unref(VM model)
     {
+        StopTaskRewards();
+        StopStory();
         StopTyping();
         StopResourceFlight();
         openingScene = null;
@@ -118,6 +122,10 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
         resourceButton.interactable = phase == HomeOpeningPhase.FetchSecondWater;
         resourceButton.targetGraphic.raycastTarget = resourceButton.interactable;
         operationWater.SetActive(opening.rescue.WaterCost > 0);
+        waterOperation.SetActive(opening.rescue.WaterCost > 0);
+        dryOperation.SetActive(opening.rescue.WaterCost == 0);
+        vm.ClearLabel = vm.RescueLabel;
+        vm.OperationHint = CommonText.Get(opening.rescue.ObjectiveTextID);
         vm.WaterCount = opening.fetchingWater ? string.Empty : opening.water.ToString();
         if (vm.DialogueVisible)
         {
@@ -166,42 +174,7 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
         if (!villageVisible)
             return;
 
-        var config = village.configuration;
-        var action = (HomeVillageAction)step.Action;
-        vm.Speaker = CommonText.Get(step.TitleTextID);
-        portrait.sprite = action == HomeVillageAction.Recruit || action == HomeVillageAction.Heal ? garen
-            : action == HomeVillageAction.Purchase ? merchant : priest;
-        vm.Dialogue = string.Format(CommonText.Get(step.DetailTextID),
-            action == HomeVillageAction.Repair ? village.buildings.GetRepairCosts(config.BuildingID)[0].Amount
-                : action == HomeVillageAction.Purchase ? config.PurchasePrice : config.MaterialCost,
-            config.OutputCount);
-        vm.ContinueLabel = CommonText.Get(step.ActionTextID);
-        if (village.awaitingRecruitmentConfirmation)
-        {
-            vm.Dialogue = CommonText.Get(Config.Excel.TEXT_VILLAGE_RECEIVED);
-            vm.ContinueLabel = CommonText.Get(Config.Excel.TEXT_VILLAGE_CLOSE);
-        }
-        else if (task.status == TaskStatus.Completed)
-        {
-            vm.Dialogue = CommonText.Get(Config.Excel.TEXT_VILLAGE_TASK_DONE);
-            vm.ContinueLabel = CommonText.Get(Config.Excel.TEXT_VILLAGE_CLAIM);
-        }
-
-        if (action == HomeVillageAction.Heal)
-        {
-            vm.Dialogue += "\n" + string.Format(CommonText.Get(Config.Excel.TEXT_VILLAGE_HEALTH),
-                village.hero.healthPercent, village.remainingSeconds);
-            continueButton.interactable = task.status == TaskStatus.Completed;
-            if (!continueButton.interactable)
-                vm.ContinueLabel = CommonText.Get(village.recovery == HeroRecoveryPhase.Healing
-                    ? Config.Excel.TEXT_VILLAGE_HEALING : Config.Excel.TEXT_VILLAGE_TRAVELING);
-        }
-
-        vm.ObjectiveVisible = false;
-        vm.Objective = vm.Speaker;
-        waterIcon.SetActive(false);
-        vm.RescueVisible = false;
-        vm.ClaimVisible = false;
+        ShowRecruitment(village);
     }
 
     /// <summary>Updates only the active treatment countdown without rebuilding economic presentation.</summary>
@@ -241,8 +214,11 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
     protected override bool Bind()
     {
         vm.ContinueClick = OnContinue;
+        vm.RecruitClick = OnRecruitClick;
+        vm.RecruitCloseClick = OnRecruitCloseClick;
         vm.DialogueSkipClick = OnDialogueSkip;
         vm.RescueClick = Send<ReqHomeOpeningRescue>;
+        vm.ClearClick = Send<ReqHomeOpeningRescue>;
         vm.ResourceClick = Send<ReqHomeOpeningRescue>;
         vm.ClaimClick = Send<ReqHomeOpeningClaim>;
         vm.SkipClick = OnSkip;
@@ -280,7 +256,7 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
         }
 
         if (villageVisible)
-            return Send<ReqHomeVillageAction>(button);
+            return OnStoryContinue(button);
 
         return Send<ReqHomeOpeningContinue>(button);
     }

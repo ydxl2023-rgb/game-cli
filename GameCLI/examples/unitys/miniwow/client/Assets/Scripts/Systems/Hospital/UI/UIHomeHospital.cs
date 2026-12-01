@@ -40,6 +40,14 @@ public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
     [SerializeField]
     private GameObject patient;
 
+    /// <summary>Authored patient countdown shown only during treatment.</summary>
+    [SerializeField]
+    private GameObject treatmentProgress;
+
+    /// <summary>Remaining treatment fraction below the patient.</summary>
+    [SerializeField]
+    private Image treatmentFill;
+
     /// <summary>Current presentation operation, released when this page closes.</summary>
     private Coroutine production;
 
@@ -98,9 +106,13 @@ public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
     public void ShowTreatment(HomeVillageEntity village)
     {
         patient.SetActive(village.recovery == HeroRecoveryPhase.Healing);
+        treatmentProgress.SetActive(village.recovery == HeroRecoveryPhase.Healing);
         if (village.recovery == HeroRecoveryPhase.Healing)
-            vm.Treatment = string.Format(CommonText.Get(Config.Excel.TEXT_HOSPITAL_TREATING),
-                village.hero.healthPercent, village.remainingSeconds);
+        {
+            vm.Treatment = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_OPERATION_SECONDS),
+                Mathf.CeilToInt(village.remainingSeconds));
+            treatmentFill.fillAmount = village.remainingSeconds / village.service.seconds;
+        }
         else
             vm.Treatment = string.Empty;
     }

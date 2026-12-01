@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -14,6 +14,13 @@ using UnityEngine.UI;
 /// <summary>Records isolated opening playback without overwriting the user's current checkpoint.</summary>
 public static class MiniwowPrebattleProbe
 {
+    /// <summary>Captures the construction presentation after its actual operation begins.</summary>
+    public static void CaptureClearing()
+    {
+        var runtime = UnityEngine.Object.FindObjectOfType<HomeRuntime>();
+        runtime.StartCoroutine(CaptureClearingFrame());
+    }
+
     /// <summary>Reports actual login binding completion without starting the plugin or a session.</summary>
     /// <returns>Whether the normal entry button can be tested.</returns>
     public static bool IsLoginReady()
@@ -85,8 +92,7 @@ public static class MiniwowPrebattleProbe
     /// <param name="name">Visible authored button name.</param>
     public static void Click(string name)
     {
-        var widget = UnityEngine.Object.FindObjectOfType<UIHomeOpening>();
-        var button = widget.GetComponentsInChildren<Button>().Single(item => item.name == name);
+        var button = UnityEngine.Object.FindObjectsOfType<Button>().Single(item => item.name == name);
         var rect = (RectTransform)button.transform;
         var canvas = button.GetComponentInParent<Canvas>();
         var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
@@ -225,6 +231,248 @@ public static class MiniwowPrebattleProbe
                 .GetComponent<LineRenderer>().positionCount,
             task = tasks.GetTrackedTask().configuration.ID
         });
+    }
+
+    /// <summary>Observes hospital repair without changing its state.</summary>
+    public static void CaptureHospitalRepair()
+    {
+        XCoroutine.Run(CaptureHospitalFrame());
+    }
+
+    /// <summary>Exercises a committed mixed reward in the isolated replay session.</summary>
+    public static void VerifyTaskRewards()
+    {
+        XCoroutine.Run(ObserveTaskRewards());
+    }
+
+    /// <summary>Seeds one wounded patient in the separate replay fixture while Login is active.</summary>
+    public static void PreparePatient()
+    {
+        MiniwowUiPolishProbe.UseFixture();
+        string key = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
+        var data = JObject.Parse(PlayerPrefs.GetString(key));
+        data["heroId"] = 125;
+        data["healthPercent"] = 20;
+        data["heroGold"] = 500;
+        data["recovery"] = 0;
+        data["healingEndTicks"] = 0;
+        data["innRestEndTicks"] = 0;
+        data["items"]["77101"] = 10;
+        PlayerPrefs.SetString(key, data.ToString());
+        PlayerPrefs.Save();
+    }
+
+    /// <summary>Observes automatic hospital opening after real patient navigation.</summary>
+    public static void VerifyPatient()
+    {
+        XCoroutine.Run(ObservePatient());
+    }
+
+    /// <summary>Seeds an unpurchased herb task in the isolated replay fixture.</summary>
+    public static void PrepareShopNavigation()
+    {
+        MiniwowUiPolishProbe.UseFixture();
+        string key = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
+        var data = JObject.Parse(PlayerPrefs.GetString(key));
+        data["purchases"] = 0;
+        data["shopPurchases"] = new JObject();
+        PlayerPrefs.SetString(key, data.ToString());
+        PlayerPrefs.Save();
+    }
+
+    /// <summary>Checks purchase navigation through the real task bar intention.</summary>
+    public static void VerifyShopNavigation()
+    {
+        XCoroutine.Run(ObserveShopNavigation());
+    }
+
+    /// <summary>Requires actual movement and arrival before the shop becomes visible.</summary>
+    /// <returns>The bounded shop navigation acceptance routine.</returns>
+    private static IEnumerator ObserveShopNavigation()
+    {
+        MiniwowUiPolishProbe.SelectFixtureTask(60102);
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var scene = UnityEngine.Object.FindObjectOfType<HomeScene>();
+        var player = home.FindActor(scene.GetPlayerId());
+        var route = scene.CalculateResidentRoute(60019);
+        var start = player.position;
+        var target = route.Last();
+        XPluginUtility.FireEvent(new ReqHomeVillageAction());
+        bool deferred = !UnityEngine.Object.FindObjectOfType<UIShop>();
+        float deadline = Time.realtimeSinceStartup + 30f;
+        while (!UnityEngine.Object.FindObjectOfType<UIShop>() && Time.realtimeSinceStartup < deadline)
+            yield return null;
+
+        bool opened = UnityEngine.Object.FindObjectOfType<UIShop>();
+        float distance = Vector3.ProjectOnPlane(player.position - target, Vector3.up).magnitude;
+        bool premature = opened && distance > 0.2f;
+        float traveled = Vector3.Distance(start, player.position);
+        ScreenCapture.CaptureScreenshot("../tools/prebattle-fidelity/shop-navigation.png");
+        File.WriteAllText("../tools/prebattle-fidelity/shop-navigation-result.json",
+            JsonConvert.SerializeObject(new {
+                passed = deferred && opened && !premature && traveled > 1f,
+                deferred,
+                opened,
+                premature,
+                distance,
+                traveled
+            }));
+    }
+
+    /// <summary>Checks the page, countdown, duplicate arrival and noninterrupting close.</summary>
+    /// <returns>The bounded treatment acceptance routine.</returns>
+    private static IEnumerator ObservePatient()
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        MiniwowUiPolishProbe.SelectFixtureTask(60104);
+        float deadline = Time.realtimeSinceStartup + 20f;
+        UIHomeHospital hospital = null;
+        while (!hospital && Time.realtimeSinceStartup < deadline)
+        {
+            hospital = UnityEngine.Object.FindObjectOfType<UIHomeHospital>();
+            yield return null;
+        }
+
+        yield return new WaitForSecondsRealtime(0.3f);
+        var patient = hospital.GetComponentsInChildren<Transform>(true).Single(node => node.name == "Patient");
+        var timer = hospital.GetComponentsInChildren<Text>(true).Single(node => node.name == "Treatment");
+        bool showing = patient.gameObject.activeInHierarchy && timer.gameObject.activeInHierarchy;
+        string time = timer.text;
+        long medicine = home.village.Count(77101);
+        long money = home.village.hero.gold;
+        ScreenCapture.CaptureScreenshot("../tools/prebattle-fidelity/hospital-auto-patient.png");
+        XPluginUtility.FireEvent(new HospitalPatientArrived());
+        yield return new WaitForSecondsRealtime(0.2f);
+        bool chargedOnce = home.village.Count(77101) == medicine && home.village.hero.gold == money;
+        XPluginUtility.FireEvent(new ReqHomeHospitalClose());
+        yield return new WaitForSecondsRealtime(0.3f);
+        bool closed = !UnityEngine.Object.FindObjectOfType<UIHomeHospital>();
+        yield return new WaitForSecondsRealtime(5f);
+        bool healed = home.village.hero.healthPercent == 100;
+        File.WriteAllText("../tools/prebattle-fidelity/hospital-auto-result.json",
+            JsonConvert.SerializeObject(new {
+                passed = showing && closed && healed && chargedOnce && medicine == 9,
+                showing,
+                time,
+                medicine,
+                money,
+                chargedOnce,
+                closed,
+                healed
+            }));
+    }
+
+    /// <summary>Records the active construction effect and countdown.</summary>
+    /// <returns>A bounded observation of the real repair operation.</returns>
+    private static IEnumerator CaptureHospitalFrame()
+    {
+        var opening = UnityEngine.Object.FindObjectOfType<HomeOpeningScene>();
+        var effect = opening.transform.Find("HospitalConstruction");
+        float deadline = Time.realtimeSinceStartup + 15f;
+        while (!effect.gameObject.activeInHierarchy && Time.realtimeSinceStartup < deadline)
+            yield return null;
+
+        yield return new WaitForSecondsRealtime(0.8f);
+        var particles = effect.GetComponentsInChildren<ParticleSystem>();
+        var widget = UnityEngine.Object.FindObjectOfType<UIHomeHospitalEntry>();
+        var timer = widget.GetComponentsInChildren<Text>(true).Single(item => item.name == "ConstructionTime");
+        var evidence = new {
+            active = effect.gameObject.activeInHierarchy,
+            particles = particles.Sum(item => item.particleCount),
+            countdown = timer.text,
+            countdownVisible = timer.gameObject.activeInHierarchy
+        };
+
+        File.WriteAllText("../tools/prebattle-fidelity/hospital-construction-runtime.json",
+            JsonConvert.SerializeObject(evidence));
+        ScreenCapture.CaptureScreenshot("../tools/prebattle-fidelity/hospital-construction-runtime.png");
+    }
+
+    /// <summary>Checks receipt idempotency and captures the real reward presentation.</summary>
+    /// <returns>A bounded reward integration check.</returns>
+    private static IEnumerator ObserveTaskRewards()
+    {
+        const int taskId = 60102;
+        const string output = "../tools/prebattle-fidelity/reward-runtime.json";
+        const string images = "../tools/prebattle-fidelity/reward-frames";
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var task = tasks.GetTask(taskId);
+        var widget = UnityEngine.Object.FindObjectOfType<UIHomeOpening>();
+        var root = widget.GetComponentsInChildren<Transform>(true).Single(item => item.name == "TaskRewards");
+        long gold = home.village.Count(70001);
+        long flowers = home.village.Count(77001);
+        task.Restore(1, TaskStatus.Completed);
+        Directory.CreateDirectory(images);
+        File.Delete(output);
+        widget.CoverTaskRewards(true);
+        XPluginUtility.FireEvent(new TaskClaimRequested { taskId = taskId });
+        yield return new WaitForSecondsRealtime(0.3f);
+        bool hidden = root.GetComponentsInChildren<Image>().Length == 0;
+        widget.CoverTaskRewards(false);
+        var frames = new List<object>();
+        int peak = 0;
+        for (int index = 0; index < 8; index++)
+        {
+            yield return new WaitForSecondsRealtime(0.15f);
+            var icons = root.GetComponentsInChildren<Image>();
+            peak = Mathf.Max(peak, icons.Length);
+            frames.Add(new {
+                frame = index,
+                count = icons.Length,
+                icons = icons.Select(icon => new {
+                    sprite = icon.sprite ? icon.sprite.name : "MISSING",
+                    position = new[] { icon.rectTransform.anchoredPosition.x, icon.rectTransform.anchoredPosition.y },
+                    scale = icon.rectTransform.localScale.x
+                }).ToArray()
+            });
+            ScreenCapture.CaptureScreenshot(images + "/" + index + ".png");
+        }
+
+        yield return new WaitForSecondsRealtime(2f);
+        bool released = root.GetComponentsInChildren<Image>().Length == 0;
+        long grantedGold = home.village.Count(70001);
+        long grantedFlowers = home.village.Count(77001);
+        XPluginUtility.FireEvent(new TaskClaimRequested { taskId = taskId });
+        yield return new WaitForSecondsRealtime(0.3f);
+        bool duplicate = root.GetComponentsInChildren<Image>().Length == 0
+            && home.village.Count(70001) == grantedGold && home.village.Count(77001) == grantedFlowers;
+        var result = new {
+            passed = hidden && released && duplicate && peak == 12
+                && grantedGold - gold == 10 && grantedFlowers - flowers == 50,
+            hidden,
+            released,
+            duplicate,
+            peak,
+            gold = grantedGold - gold,
+            flowers = grantedFlowers - flowers,
+            frames
+        };
+
+        File.WriteAllText(output, JsonConvert.SerializeObject(result));
+    }
+
+    /// <summary>Waits for visible smoke before recording the tool and particle evidence.</summary>
+    /// <returns>The bounded screenshot routine.</returns>
+    private static IEnumerator CaptureClearingFrame()
+    {
+        var effect = Resources.FindObjectsOfTypeAll<ParticleSystem>().Single(item =>
+            item.gameObject.scene.IsValid() && item.name == "e_jianzhu_jiesuo_priest_smoke_1");
+        float deadline = Time.time + 10f;
+        while (!effect.gameObject.activeSelf && Time.time < deadline)
+            yield return null;
+
+        yield return new WaitForSeconds(0.8f);
+        var particles = effect.GetComponentsInChildren<ParticleSystem>();
+        var sprites = effect.GetComponentsInChildren<SpriteRenderer>();
+        var evidence = new {
+            active = effect.gameObject.activeSelf,
+            particles = particles.Sum(item => item.particleCount),
+            tools = sprites.Count(item => item.enabled && item.color.a > 0f)
+        };
+        File.WriteAllText("../tools/prebattle-fidelity/clearing-effect-runtime.json",
+            JsonConvert.SerializeObject(evidence));
+        ScreenCapture.CaptureScreenshot("../tools/prebattle-fidelity/clearing-effect-runtime.png");
     }
 
     /// <summary>Captures rendered water and the live particle counts during the first rescue.</summary>
