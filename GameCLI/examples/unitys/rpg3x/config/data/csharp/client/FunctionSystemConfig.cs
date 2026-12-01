@@ -53,6 +53,8 @@ namespace Config
     public sealed partial class Excel
     {
         public const int SYSTEM_LOGIN = 1;
+        public const int SYSTEM_MASTER = 2;
+        public const int SYSTEM_HOME = 3;
         /// <summary>
         /// config FunctionSystemConfig table
         /// </summary>

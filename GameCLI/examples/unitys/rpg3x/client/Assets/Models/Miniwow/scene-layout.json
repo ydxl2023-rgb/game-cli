@@ -1,0 +1,5550 @@
+{
+  "sourceBlend": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\miniwow\\tools\\blender-main-scene\\miniwow-solid-navigation.blend",
+  "sourceScene": "Miniwow_LockedVolumes",
+  "models": [
+    {
+      "name": "dead_704",
+      "sourceNode": "704",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/dead_704.fbx",
+      "position": [
+        -42.74104309082031,
+        8.544736862182617,
+        18.185028076171875
+      ],
+      "materials": [
+        "Volume_DarkWood"
+      ],
+      "min": [
+        -40.91520309448242,
+        0.16139045357704163,
+        20.044607162475586
+      ],
+      "max": [
+        -34.47566223144531,
+        8.321837425231934,
+        22.087200164794922
+      ],
+      "vertexCount": 74
+    },
+    {
+      "name": "tower_706",
+      "sourceNode": "706",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/tower_706.fbx",
+      "position": [
+        -39.85704803466797,
+        6.113076686859131,
+        11.723979949951172
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood",
+        "Volume_BlueSlate",
+        "Volume_BlueLight",
+        "Volume_Masonry",
+        "Volume_LightStone",
+        "Volume_DeepShade",
+        "Volume_Iron"
+      ],
+      "min": [
+        -43.901729583740234,
+        0.1613926887512207,
+        8.990687370300293
+      ],
+      "max": [
+        -39.23296356201172,
+        11.059563636779785,
+        13.659460067749023
+      ],
+      "vertexCount": 658
+    },
+    {
+      "name": "bush_753",
+      "sourceNode": "753",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_753.fbx",
+      "position": [
+        -45.08848571777344,
+        -0.3051646947860718,
+        9.443611145019531
+      ],
+      "materials": [
+        "Volume_LeafPurple"
+      ],
+      "min": [
+        -45.28009033203125,
+        0.16139055788516998,
+        9.52586841583252
+      ],
+      "max": [
+        -42.1399040222168,
+        2.1126186847686768,
+        12.118351936340332
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "bush_767",
+      "sourceNode": "767",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_767.fbx",
+      "position": [
+        -5.362417221069336,
+        0.6015886068344116,
+        -2.8535079956054688
+      ],
+      "materials": [
+        "Volume_Pine"
+      ],
+      "min": [
+        -6.522577285766602,
+        0.16139215230941772,
+        -3.773833990097046
+      ],
+      "max": [
+        -3.7724835872650146,
+        1.6150158643722534,
+        -1.5034024715423584
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "bush_801",
+      "sourceNode": "801",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_801.fbx",
+      "position": [
+        -25.061477661132812,
+        1.9016985893249512,
+        -18.573638916015625
+      ],
+      "materials": [
+        "Volume_Leaf"
+      ],
+      "min": [
+        -27.809131622314453,
+        0.16139362752437592,
+        -21.056148529052734
+      ],
+      "max": [
+        -24.76881980895996,
+        1.3927028179168701,
+        -18.546117782592773
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "bush_817",
+      "sourceNode": "817",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_817.fbx",
+      "position": [
+        4.915502548217773,
+        -0.02180790901184082,
+        0.39971160888671875
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        3.7641358375549316,
+        0.16139236092567444,
+        -0.4304637908935547
+      ],
+      "max": [
+        7.5574235916137695,
+        1.5774750709533691,
+        2.7173516750335693
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "barrel_820",
+      "sourceNode": "820",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/barrel_820.fbx",
+      "position": [
+        -17.399999618530273,
+        2.167705535888672,
+        15.699999809265137
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_CutWood",
+        "Volume_Iron"
+      ],
+      "min": [
+        -19.494354248046875,
+        0.16139225661754608,
+        13.611181259155273
+      ],
+      "max": [
+        -18.502464294433594,
+        1.0138887166976929,
+        14.603071212768555
+      ],
+      "vertexCount": 312
+    },
+    {
+      "name": "wellrim_822",
+      "sourceNode": "822",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/wellrim_822.fbx",
+      "position": [
+        -16.670303344726562,
+        0.6199989318847656,
+        14.650840759277344
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -18.57526397705078,
+        -0.0895146057009697,
+        12.752067565917969
+      ],
+      "max": [
+        -15.315143585205078,
+        1.078572154045105,
+        16.012189865112305
+      ],
+      "vertexCount": 160
+    },
+    {
+      "name": "grass_823",
+      "sourceNode": "823",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_823.fbx",
+      "position": [
+        -35.75,
+        -0.45999908447265625,
+        1.2699999809265137
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -35.16000747680664,
+        0.16139160096645355,
+        1.7716670036315918
+      ],
+      "max": [
+        -34.040504455566406,
+        0.9602093696594238,
+        2.7959625720977783
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "grass_828",
+      "sourceNode": "828",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_828.fbx",
+      "position": [
+        -33.52000045776367,
+        -0.45999908447265625,
+        27.149999618530273
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -33.0537109375,
+        0.16139300167560577,
+        27.506591796875
+      ],
+      "max": [
+        -31.663394927978516,
+        1.1599360704421997,
+        28.77867317199707
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "grass_830",
+      "sourceNode": "830",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_830.fbx",
+      "position": [
+        -14.580223083496094,
+        0.6060142517089844,
+        13.931251525878906
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -14.696002006530762,
+        0.1613921970129013,
+        13.750991821289062
+      ],
+      "max": [
+        -13.73552131652832,
+        1.0162495374679565,
+        14.629790306091309
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "chest_832",
+      "sourceNode": "832",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/chest_832.fbx",
+      "position": [
+        -17.90937042236328,
+        -0.04113006591796875,
+        16.416175842285156
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_Gold"
+      ],
+      "min": [
+        -18.287565231323242,
+        0.1613921970129013,
+        16.3654842376709
+      ],
+      "max": [
+        -16.02513313293457,
+        1.3685517311096191,
+        18.10944175720215
+      ],
+      "vertexCount": 56
+    },
+    {
+      "name": "planks_834",
+      "sourceNode": "834",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_834.fbx",
+      "position": [
+        -25.64356803894043,
+        0.8819999694824219,
+        21.001798629760742
+      ],
+      "materials": [
+        "Volume_CutWood"
+      ],
+      "min": [
+        -26.340394973754883,
+        0.1613924652338028,
+        19.685317993164062
+      ],
+      "max": [
+        -26.060941696166992,
+        0.49928510189056396,
+        21.20409393310547
+      ],
+      "vertexCount": 8
+    },
+    {
+      "name": "grass_835",
+      "sourceNode": "835",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_835.fbx",
+      "position": [
+        -26.979999542236328,
+        0.07999801635742188,
+        26.079999923706055
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -27.155780792236328,
+        0.1613919734954834,
+        25.777223587036133
+      ],
+      "max": [
+        -25.546175003051758,
+        0.8796176910400391,
+        27.249942779541016
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "rock_837",
+      "sourceNode": "837",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rock_837.fbx",
+      "position": [
+        -32.93535614013672,
+        0.7548215389251709,
+        30.901412963867188
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -34.8410758972168,
+        0.16139334440231323,
+        29.422142028808594
+      ],
+      "max": [
+        -30.97900390625,
+        1.5142656564712524,
+        32.071449279785156
+      ],
+      "vertexCount": 61
+    },
+    {
+      "name": "grass_838",
+      "sourceNode": "838",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_838.fbx",
+      "position": [
+        -15.329999923706055,
+        -0.45999908447265625,
+        27.0
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -14.913179397583008,
+        0.1613922268152237,
+        27.328414916992188
+      ],
+      "max": [
+        -13.824284553527832,
+        0.5738049745559692,
+        28.32276725769043
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "bucket_841",
+      "sourceNode": "841",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/bucket_841.fbx",
+      "position": [
+        -16.68000030517578,
+        1.5499992370605469,
+        15.109999656677246
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_Iron"
+      ],
+      "min": [
+        -18.46595573425293,
+        0.16139212250709534,
+        12.967988014221191
+      ],
+      "max": [
+        -16.971494674682617,
+        1.5838572978973389,
+        14.445769309997559
+      ],
+      "vertexCount": 120
+    },
+    {
+      "name": "bush_842",
+      "sourceNode": "842",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_842.fbx",
+      "position": [
+        -8.273887634277344,
+        0.9691827297210693,
+        45.04350280761719
+      ],
+      "materials": [
+        "Volume_LeafPurple"
+      ],
+      "min": [
+        -9.971356391906738,
+        0.1613936424255371,
+        43.67631912231445
+      ],
+      "max": [
+        -6.184226036071777,
+        2.3590359687805176,
+        46.802913665771484
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "fire_850",
+      "sourceNode": "850",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/fire_850.fbx",
+      "position": [
+        -5.070000171661377,
+        0.6899986267089844,
+        27.420000076293945
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_Fire"
+      ],
+      "min": [
+        -6.291597366333008,
+        0.16139259934425354,
+        26.24131202697754
+      ],
+      "max": [
+        -3.444551944732666,
+        1.7541351318359375,
+        28.99317741394043
+      ],
+      "vertexCount": 346
+    },
+    {
+      "name": "roof_852",
+      "sourceNode": "852",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/roof_852.fbx",
+      "position": [
+        -28.290000915527344,
+        2.2099990844726562,
+        -19.360008239746094
+      ],
+      "materials": [
+        "Volume_CutWood",
+        "Volume_BlueSlate",
+        "Volume_BlueLight"
+      ],
+      "min": [
+        -31.597562789916992,
+        0.08015748113393784,
+        -22.924291610717773
+      ],
+      "max": [
+        -27.17331886291504,
+        2.9451115131378174,
+        -17.981868743896484
+      ],
+      "vertexCount": 816
+    },
+    {
+      "name": "original_terrain_geometry_854_001_854",
+      "sourceNode": "854",
+      "category": "Terrain",
+      "file": "Assets/Models/Miniwow/Terrain/original_terrain_geometry_854_001_854.fbx",
+      "position": [
+        30.729999542236328,
+        0.16199874877929688,
+        55.099998474121094
+      ],
+      "materials": [
+        "Original_New Material_0eea16"
+      ],
+      "min": [
+        -88.48258209228516,
+        -3.0201308727264404,
+        -64.04425048828125
+      ],
+      "max": [
+        92.99491119384766,
+        0.15352195501327515,
+        117.41214752197266
+      ],
+      "vertexCount": 69218
+    },
+    {
+      "name": "sign_855",
+      "sourceNode": "855",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/sign_855.fbx",
+      "position": [
+        -15.140000343322754,
+        1.0499992370605469,
+        28.030000686645508
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_Iron",
+        "Volume_Gold"
+      ],
+      "min": [
+        -15.993236541748047,
+        0.16139307618141174,
+        28.021270751953125
+      ],
+      "max": [
+        -13.350604057312012,
+        2.7873587608337402,
+        28.81597137451172
+      ],
+      "vertexCount": 48
+    },
+    {
+      "name": "grass_858",
+      "sourceNode": "858",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_858.fbx",
+      "position": [
+        9.035896301269531,
+        -0.45999908447265625,
+        25.78876495361328
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        9.511003494262695,
+        0.1613924652338028,
+        26.192476272583008
+      ],
+      "max": [
+        10.442933082580566,
+        0.6379189491271973,
+        27.045150756835938
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "rock_859",
+      "sourceNode": "859",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rock_859.fbx",
+      "position": [
+        -34.026710510253906,
+        2.877002477645874,
+        49.75752258300781
+      ],
+      "materials": [
+        "Volume_Masonry"
+      ],
+      "min": [
+        -39.32514572143555,
+        0.16139209270477295,
+        45.7474250793457
+      ],
+      "max": [
+        -28.319000244140625,
+        5.89508056640625,
+        54.1293830871582
+      ],
+      "vertexCount": 38
+    },
+    {
+      "name": "bush_861",
+      "sourceNode": "861",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_861.fbx",
+      "position": [
+        -6.37397575378418,
+        2.1557748317718506,
+        -8.523223876953125
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -8.949219703674316,
+        0.16139255464076996,
+        -10.838656425476074
+      ],
+      "max": [
+        -0.13295626640319824,
+        8.10567569732666,
+        -2.5420165061950684
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "grass_865",
+      "sourceNode": "865",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_865.fbx",
+      "position": [
+        5.599999904632568,
+        0.220001220703125,
+        30.709999084472656
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        5.238509178161621,
+        0.1613898128271103,
+        30.19791603088379
+      ],
+      "max": [
+        6.670619010925293,
+        0.6727291941642761,
+        31.48967933654785
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "grave_870",
+      "sourceNode": "870",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/grave_870.fbx",
+      "position": [
+        -35.509769439697266,
+        -0.2329205870628357,
+        18.838241577148438
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Masonry"
+      ],
+      "min": [
+        -35.48843765258789,
+        0.16139169037342072,
+        18.492361068725586
+      ],
+      "max": [
+        -34.29970169067383,
+        0.7449020743370056,
+        20.41554832458496
+      ],
+      "vertexCount": 16
+    },
+    {
+      "name": "grass_872",
+      "sourceNode": "872",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_872.fbx",
+      "position": [
+        -38.45000076293945,
+        -0.45999908447265625,
+        8.719999313354492
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -37.59959030151367,
+        0.16139362752437592,
+        9.509674072265625
+      ],
+      "max": [
+        -36.82984161376953,
+        1.337238073348999,
+        10.213964462280273
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "rock_877",
+      "sourceNode": "877",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rock_877.fbx",
+      "position": [
+        8.414680480957031,
+        0.15460944175720215,
+        17.441452026367188
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        4.865241527557373,
+        0.16139274835586548,
+        15.047755241394043
+      ],
+      "max": [
+        15.264791488647461,
+        3.7427563667297363,
+        22.179370880126953
+      ],
+      "vertexCount": 61
+    },
+    {
+      "name": "tree_880",
+      "sourceNode": "880",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_880.fbx",
+      "position": [
+        15.168445587158203,
+        2.509021043777466,
+        16.016399383544922
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        13.572720527648926,
+        0.16139116883277893,
+        15.167503356933594
+      ],
+      "max": [
+        22.136510848999023,
+        10.251355171203613,
+        22.237625122070312
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "wellrim_884",
+      "sourceNode": "884",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/wellrim_884.fbx",
+      "position": [
+        -16.670303344726562,
+        0.6199989318847656,
+        14.650840759277344
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -18.247037887573242,
+        0.3166482150554657,
+        13.12935733795166
+      ],
+      "max": [
+        -16.072357177734375,
+        0.8425299525260925,
+        15.304036140441895
+      ],
+      "vertexCount": 160
+    },
+    {
+      "name": "ironfence_889",
+      "sourceNode": "889",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/ironfence_889.fbx",
+      "position": [
+        -32.79303741455078,
+        -0.08236664533615112,
+        13.088111877441406
+      ],
+      "materials": [
+        "Volume_Iron"
+      ],
+      "min": [
+        -32.60710525512695,
+        0.16139191389083862,
+        13.735434532165527
+      ],
+      "max": [
+        -31.238733291625977,
+        1.7886230945587158,
+        13.940303802490234
+      ],
+      "vertexCount": 52
+    },
+    {
+      "name": "bush_890",
+      "sourceNode": "890",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_890.fbx",
+      "position": [
+        -49.224449157714844,
+        0.422025203704834,
+        -5.065803527832031
+      ],
+      "materials": [
+        "Volume_LeafPurple"
+      ],
+      "min": [
+        -49.71688461303711,
+        0.16139499843120575,
+        -4.9902448654174805
+      ],
+      "max": [
+        -43.203880310058594,
+        6.370405197143555,
+        0.3867819607257843
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "planks_893",
+      "sourceNode": "893",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_893.fbx",
+      "position": [
+        -6.652299880981445,
+        0.04399871826171875,
+        20.097999572753906
+      ],
+      "materials": [
+        "Volume_CutWood"
+      ],
+      "min": [
+        -6.260866641998291,
+        0.16139143705368042,
+        20.20818519592285
+      ],
+      "max": [
+        -6.134027481079102,
+        0.8274369835853577,
+        20.89752769470215
+      ],
+      "vertexCount": 8
+    },
+    {
+      "name": "tree_897",
+      "sourceNode": "897",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_897.fbx",
+      "position": [
+        -24.416763305664062,
+        2.877009630203247,
+        62.03521728515625
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Leaf"
+      ],
+      "min": [
+        -25.16801643371582,
+        0.16139253973960876,
+        61.747314453125
+      ],
+      "max": [
+        -19.855249404907227,
+        9.452717781066895,
+        66.1334457397461
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "tree_899",
+      "sourceNode": "899",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_899.fbx",
+      "position": [
+        -38.75589370727539,
+        2.4482762813568115,
+        43.36100769042969
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -40.90092849731445,
+        0.16139307618141174,
+        41.894081115722656
+      ],
+      "max": [
+        -33.125457763671875,
+        8.239991188049316,
+        48.31338119506836
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "planks_901",
+      "sourceNode": "901",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_901.fbx",
+      "position": [
+        -3.7029998302459717,
+        0.9889984130859375,
+        18.010000228881836
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -3.702514410018921,
+        0.16139130294322968,
+        17.96579360961914
+      ],
+      "max": [
+        -2.7070648670196533,
+        2.6702303886413574,
+        18.97956085205078
+      ],
+      "vertexCount": 48
+    },
+    {
+      "name": "planks_902",
+      "sourceNode": "902",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_902.fbx",
+      "position": [
+        -14.210000991821289,
+        0.667999267578125,
+        25.720001220703125
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -14.337164878845215,
+        0.16139018535614014,
+        25.558712005615234
+      ],
+      "max": [
+        -13.577005386352539,
+        1.5810880661010742,
+        26.332860946655273
+      ],
+      "vertexCount": 48
+    },
+    {
+      "name": "planks_903",
+      "sourceNode": "903",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_903.fbx",
+      "position": [
+        -5.888400077819824,
+        0.0670013427734375,
+        19.290000915527344
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -5.926140785217285,
+        0.16139152646064758,
+        19.128917694091797
+      ],
+      "max": [
+        -4.870097637176514,
+        0.8788422346115112,
+        20.277101516723633
+      ],
+      "vertexCount": 32
+    },
+    {
+      "name": "bush_905",
+      "sourceNode": "905",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_905.fbx",
+      "position": [
+        2.836191177368164,
+        1.051949381828308,
+        45.20793914794922
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        0.7769613265991211,
+        0.1613932102918625,
+        43.445106506347656
+      ],
+      "max": [
+        4.1916022300720215,
+        1.453275442123413,
+        46.2669563293457
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "tree_909",
+      "sourceNode": "909",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_909.fbx",
+      "position": [
+        -40.36260223388672,
+        1.569394588470459,
+        36.32786560058594
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_LeafPurple"
+      ],
+      "min": [
+        -41.24599838256836,
+        0.1613917201757431,
+        36.20672607421875
+      ],
+      "max": [
+        -32.50550079345703,
+        9.952632904052734,
+        43.42273712158203
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "ironfence_910",
+      "sourceNode": "910",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/ironfence_910.fbx",
+      "position": [
+        -36.557403564453125,
+        0.763099193572998,
+        13.545822143554688
+      ],
+      "materials": [
+        "Volume_Iron"
+      ],
+      "min": [
+        -38.099117279052734,
+        0.16139212250709534,
+        13.123705863952637
+      ],
+      "max": [
+        -35.353294372558594,
+        0.9637157320976257,
+        13.630358695983887
+      ],
+      "vertexCount": 52
+    },
+    {
+      "name": "stonewall_913",
+      "sourceNode": "913",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/stonewall_913.fbx",
+      "position": [
+        -27.22022247314453,
+        1.356417179107666,
+        17.017593383789062
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -29.286352157592773,
+        0.16139215230941772,
+        16.561201095581055
+      ],
+      "max": [
+        -26.036697387695312,
+        1.0454033613204956,
+        17.072959899902344
+      ],
+      "vertexCount": 80
+    },
+    {
+      "name": "pillar_914",
+      "sourceNode": "914",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/pillar_914.fbx",
+      "position": [
+        -31.29922103881836,
+        1.5207843780517578,
+        26.131011962890625
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -32.077457427978516,
+        0.16139234602451324,
+        25.06915855407715
+      ],
+      "max": [
+        -31.205013275146484,
+        1.7507883310317993,
+        25.941604614257812
+      ],
+      "vertexCount": 24
+    },
+    {
+      "name": "bush_921",
+      "sourceNode": "921",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_921.fbx",
+      "position": [
+        -42.381107330322266,
+        0.45364224910736084,
+        -6.427314758300781
+      ],
+      "materials": [
+        "Volume_LeafPurple"
+      ],
+      "min": [
+        -44.402854919433594,
+        0.16139240562915802,
+        -7.19674015045166
+      ],
+      "max": [
+        -38.51980209350586,
+        3.5992703437805176,
+        -2.3397915363311768
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "pillar_923",
+      "sourceNode": "923",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/pillar_923.fbx",
+      "position": [
+        -27.43585205078125,
+        0.7502123117446899,
+        14.800270080566406
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -27.79299545288086,
+        0.1613922119140625,
+        14.267910957336426
+      ],
+      "max": [
+        -27.265655517578125,
+        1.1068073511123657,
+        14.79525089263916
+      ],
+      "vertexCount": 24
+    },
+    {
+      "name": "pine_926",
+      "sourceNode": "926",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/pine_926.fbx",
+      "position": [
+        -2.4401378631591797,
+        3.422966241836548,
+        -5.026481628417969
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Leaf"
+      ],
+      "min": [
+        -3.9902455806732178,
+        0.16139233112335205,
+        -6.9592413902282715
+      ],
+      "max": [
+        1.9136282205581665,
+        10.202729225158691,
+        -0.3055238127708435
+      ],
+      "vertexCount": 198
+    },
+    {
+      "name": "rock_935",
+      "sourceNode": "935",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rock_935.fbx",
+      "position": [
+        -9.122711181640625,
+        0.7762575149536133,
+        43.83088684082031
+      ],
+      "materials": [
+        "Volume_Masonry"
+      ],
+      "min": [
+        -10.352052688598633,
+        0.1613929122686386,
+        43.01612854003906
+      ],
+      "max": [
+        -7.878872394561768,
+        1.417397379875183,
+        44.68829345703125
+      ],
+      "vertexCount": 38
+    },
+    {
+      "name": "tree_937",
+      "sourceNode": "937",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_937.fbx",
+      "position": [
+        11.359493255615234,
+        3.3523213863372803,
+        13.581169128417969
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        7.341613292694092,
+        0.1613926887512207,
+        10.44111442565918
+      ],
+      "max": [
+        17.407440185546875,
+        8.512166976928711,
+        18.751293182373047
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "tree_938",
+      "sourceNode": "938",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_938.fbx",
+      "position": [
+        15.480653762817383,
+        4.058769702911377,
+        19.762908935546875
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Leaf"
+      ],
+      "min": [
+        11.601824760437012,
+        0.16139259934425354,
+        16.277454376220703
+      ],
+      "max": [
+        16.112606048583984,
+        4.770902633666992,
+        20.001482009887695
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "planks_942",
+      "sourceNode": "942",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_942.fbx",
+      "position": [
+        -3.6253998279571533,
+        -0.15000152587890625,
+        16.43400001525879
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -3.2806975841522217,
+        0.1613922119140625,
+        16.629913330078125
+      ],
+      "max": [
+        0.032986681908369064,
+        3.1876626014709473,
+        20.004573822021484
+      ],
+      "vertexCount": 48
+    },
+    {
+      "name": "bush_945",
+      "sourceNode": "945",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_945.fbx",
+      "position": [
+        -13.319999694824219,
+        -0.060001373291015625,
+        -19.290000915527344
+      ],
+      "materials": [
+        "Volume_LeafPurple"
+      ],
+      "min": [
+        -13.670417785644531,
+        0.16139137744903564,
+        -19.479869842529297
+      ],
+      "max": [
+        -11.82943058013916,
+        0.9552936553955078,
+        -17.959983825683594
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "rock_950",
+      "sourceNode": "950",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rock_950.fbx",
+      "position": [
+        12.507244110107422,
+        1.8909366130828857,
+        3.1629486083984375
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        5.667446136474609,
+        0.16139227151870728,
+        -2.018312454223633
+      ],
+      "max": [
+        20.636018753051758,
+        5.357151508331299,
+        8.248085021972656
+      ],
+      "vertexCount": 61
+    },
+    {
+      "name": "tree_951",
+      "sourceNode": "951",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_951.fbx",
+      "position": [
+        2.9485859870910645,
+        1.272714376449585,
+        47.96162033081055
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Leaf"
+      ],
+      "min": [
+        1.7691121101379395,
+        0.1613926887512207,
+        47.18449401855469
+      ],
+      "max": [
+        6.382663726806641,
+        4.641784191131592,
+        50.99336624145508
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "bush_954",
+      "sourceNode": "954",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_954.fbx",
+      "position": [
+        -10.790046691894531,
+        0.6090555191040039,
+        41.89070129394531
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -11.958883285522461,
+        0.1613938957452774,
+        40.80213928222656
+      ],
+      "max": [
+        -9.235356330871582,
+        1.5898548364639282,
+        43.365142822265625
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "planks_955",
+      "sourceNode": "955",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_955.fbx",
+      "position": [
+        -21.850000381469727,
+        0.8819999694824219,
+        23.280000686645508
+      ],
+      "materials": [
+        "Volume_CutWood"
+      ],
+      "min": [
+        -22.615644454956055,
+        0.16139160096645355,
+        21.838743209838867
+      ],
+      "max": [
+        -22.263282775878906,
+        0.43519631028175354,
+        23.542362213134766
+      ],
+      "vertexCount": 8
+    },
+    {
+      "name": "post_965",
+      "sourceNode": "965",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/post_965.fbx",
+      "position": [
+        -3.178799867630005,
+        1.23699951171875,
+        15.034000396728516
+      ],
+      "materials": [
+        "Volume_WarmTimber"
+      ],
+      "min": [
+        -3.5043492317199707,
+        0.1613914966583252,
+        14.736024856567383
+      ],
+      "max": [
+        -2.8978774547576904,
+        2.268420696258545,
+        15.287363052368164
+      ],
+      "vertexCount": 8
+    },
+    {
+      "name": "planks_968",
+      "sourceNode": "968",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_968.fbx",
+      "position": [
+        -2.049999952316284,
+        0.11500167846679688,
+        20.450000762939453
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -1.852732539176941,
+        0.1613921821117401,
+        20.469486236572266
+      ],
+      "max": [
+        -0.37093260884284973,
+        1.6917359828948975,
+        22.088865280151367
+      ],
+      "vertexCount": 32
+    },
+    {
+      "name": "grass_972",
+      "sourceNode": "972",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_972.fbx",
+      "position": [
+        14.049999237060547,
+        -0.45999908447265625,
+        22.229999542236328
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        14.6152925491333,
+        0.1613919734954834,
+        22.69892120361328
+      ],
+      "max": [
+        15.83659553527832,
+        1.1236436367034912,
+        23.816362380981445
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "tree_973",
+      "sourceNode": "973",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_973.fbx",
+      "position": [
+        -3.0832910537719727,
+        1.272714376449585,
+        45.6450309753418
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        -3.8163299560546875,
+        0.1613905280828476,
+        45.56501388549805
+      ],
+      "max": [
+        3.671631097793579,
+        8.404806137084961,
+        51.7469482421875
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "bush_974",
+      "sourceNode": "974",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_974.fbx",
+      "position": [
+        -22.03999900817871,
+        -0.45999908447265625,
+        -26.0
+      ],
+      "materials": [
+        "Volume_Leaf"
+      ],
+      "min": [
+        -22.00350570678711,
+        0.16139405965805054,
+        -25.791866302490234
+      ],
+      "max": [
+        -20.075679779052734,
+        1.015842318534851,
+        -24.20028305053711
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "grass_979",
+      "sourceNode": "979",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_979.fbx",
+      "position": [
+        -12.979999542236328,
+        0.25,
+        -13.870000839233398
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -13.209549903869629,
+        0.16139264404773712,
+        -14.202396392822266
+      ],
+      "max": [
+        -11.906195640563965,
+        1.0009102821350098,
+        -13.009881973266602
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "pine_984",
+      "sourceNode": "984",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/pine_984.fbx",
+      "position": [
+        -45.19789123535156,
+        1.8480643033981323,
+        45.28602600097656
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        -46.44963836669922,
+        0.16138963401317596,
+        43.94392776489258
+      ],
+      "max": [
+        -39.057220458984375,
+        9.885825157165527,
+        51.45038604736328
+      ],
+      "vertexCount": 198
+    },
+    {
+      "name": "pillar_992",
+      "sourceNode": "992",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/pillar_992.fbx",
+      "position": [
+        -33.53044891357422,
+        0.763099193572998,
+        13.511909484863281
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -33.705177307128906,
+        0.16139212250709534,
+        12.959781646728516
+      ],
+      "max": [
+        -32.78978729248047,
+        1.578094482421875,
+        13.875171661376953
+      ],
+      "vertexCount": 24
+    },
+    {
+      "name": "rail_994",
+      "sourceNode": "994",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rail_994.fbx",
+      "position": [
+        -51.82035827636719,
+        1.9099998474121094,
+        -0.45568978786468506
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber"
+      ],
+      "min": [
+        -63.200828552246094,
+        -0.1074974462389946,
+        -0.99868243932724
+      ],
+      "max": [
+        -44.458946228027344,
+        2.56103253364563,
+        -0.11000612378120422
+      ],
+      "vertexCount": 130
+    },
+    {
+      "name": "gryphon_995",
+      "sourceNode": "995",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/gryphon_995.fbx",
+      "position": [
+        -27.732173919677734,
+        0.9683505296707153,
+        35.129150390625
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_Gold",
+        "Volume_Feather"
+      ],
+      "min": [
+        -29.52953338623047,
+        0.16139280796051025,
+        33.68793869018555
+      ],
+      "max": [
+        -26.131507873535156,
+        3.6935079097747803,
+        36.586669921875
+      ],
+      "vertexCount": 596
+    },
+    {
+      "name": "pine_1000",
+      "sourceNode": "1000",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/pine_1000.fbx",
+      "position": [
+        -45.334407806396484,
+        1.4970139265060425,
+        24.713146209716797
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        -44.86939239501953,
+        0.16139185428619385,
+        25.11746597290039
+      ],
+      "max": [
+        -39.90351486206055,
+        9.424704551696777,
+        30.159954071044922
+      ],
+      "vertexCount": 198
+    },
+    {
+      "name": "coin_1001",
+      "sourceNode": "1001",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/coin_1001.fbx",
+      "position": [
+        -14.827560424804688,
+        0.6060104370117188,
+        14.608467102050781
+      ],
+      "materials": [
+        "Volume_Gold"
+      ],
+      "min": [
+        -15.387839317321777,
+        0.30365118384361267,
+        14.001493453979492
+      ],
+      "max": [
+        -14.379958152770996,
+        0.8390119075775146,
+        15.152947425842285
+      ],
+      "vertexCount": 64
+    },
+    {
+      "name": "tree_1002",
+      "sourceNode": "1002",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1002.fbx",
+      "position": [
+        -45.803897857666016,
+        1.5918493270874023,
+        -7.5920867919921875
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -47.93332290649414,
+        0.16139152646064758,
+        -8.767134666442871
+      ],
+      "max": [
+        -36.989830017089844,
+        9.6368408203125,
+        0.2676321864128113
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "dead_1003",
+      "sourceNode": "1003",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/dead_1003.fbx",
+      "position": [
+        -70.90524291992188,
+        3.7773165702819824,
+        -11.979537963867188
+      ],
+      "materials": [
+        "Volume_DarkWood"
+      ],
+      "min": [
+        -69.86614227294922,
+        0.1613914668560028,
+        -7.63841438293457
+      ],
+      "max": [
+        -59.9283561706543,
+        18.509645462036133,
+        -4.486194133758545
+      ],
+      "vertexCount": 74
+    },
+    {
+      "name": "grave_1007",
+      "sourceNode": "1007",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/grave_1007.fbx",
+      "position": [
+        -30.861520767211914,
+        -0.07761526107788086,
+        18.797561645507812
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_Masonry"
+      ],
+      "min": [
+        -31.02043914794922,
+        0.16139186918735504,
+        18.3486270904541
+      ],
+      "max": [
+        -29.658796310424805,
+        1.0229957103729248,
+        20.290334701538086
+      ],
+      "vertexCount": 58
+    },
+    {
+      "name": "grass_1009",
+      "sourceNode": "1009",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1009.fbx",
+      "position": [
+        5.320000171661377,
+        -0.45999908447265625,
+        41.310001373291016
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        5.700787544250488,
+        0.16139228641986847,
+        41.57765197753906
+      ],
+      "max": [
+        6.9155659675598145,
+        0.7550127506256104,
+        42.6756706237793
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "ironfence_1010",
+      "sourceNode": "1010",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/ironfence_1010.fbx",
+      "position": [
+        -31.83795738220215,
+        -0.2905377149581909,
+        13.060989379882812
+      ],
+      "materials": [
+        "Volume_Iron"
+      ],
+      "min": [
+        -32.025211334228516,
+        0.16139216721057892,
+        13.216156959533691
+      ],
+      "max": [
+        -30.525142669677734,
+        0.3840654194355011,
+        14.031399726867676
+      ],
+      "vertexCount": 52
+    },
+    {
+      "name": "dead_1011",
+      "sourceNode": "1011",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/dead_1011.fbx",
+      "position": [
+        -34.6256103515625,
+        -2.3618476390838623,
+        25.987468719482422
+      ],
+      "materials": [
+        "Volume_DarkWood"
+      ],
+      "min": [
+        -39.61268997192383,
+        0.1613936424255371,
+        24.059982299804688
+      ],
+      "max": [
+        -32.80586624145508,
+        5.747926712036133,
+        26.219078063964844
+      ],
+      "vertexCount": 74
+    },
+    {
+      "name": "bush_1015",
+      "sourceNode": "1015",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1015.fbx",
+      "position": [
+        9.217742919921875,
+        0.7199628353118896,
+        22.86001968383789
+      ],
+      "materials": [
+        "Volume_Pine"
+      ],
+      "min": [
+        7.674474716186523,
+        0.1613924652338028,
+        21.644920349121094
+      ],
+      "max": [
+        11.4374418258667,
+        2.1503915786743164,
+        24.751564025878906
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "tree_1016",
+      "sourceNode": "1016",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1016.fbx",
+      "position": [
+        -29.953094482421875,
+        3.046232223510742,
+        -27.377639770507812
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        -31.006141662597656,
+        0.16138853132724762,
+        -27.801342010498047
+      ],
+      "max": [
+        -23.78959083557129,
+        11.087148666381836,
+        -21.843477249145508
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "wellroof_1018",
+      "sourceNode": "1018",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/wellroof_1018.fbx",
+      "position": [
+        -17.240449905395508,
+        2.59796142578125,
+        14.123518943786621
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood",
+        "Volume_BlueSlate",
+        "Volume_BlueLight"
+      ],
+      "min": [
+        -18.87737274169922,
+        0.7873857021331787,
+        12.764338493347168
+      ],
+      "max": [
+        -15.954009056091309,
+        3.353398084640503,
+        15.166179656982422
+      ],
+      "vertexCount": 880
+    },
+    {
+      "name": "pillar_1019",
+      "sourceNode": "1019",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/pillar_1019.fbx",
+      "position": [
+        -28.606897354125977,
+        1.3265478610992432,
+        26.019126892089844
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -29.3763370513916,
+        0.16139209270477295,
+        25.007444381713867
+      ],
+      "max": [
+        -28.498001098632812,
+        1.6620851755142212,
+        25.885780334472656
+      ],
+      "vertexCount": 24
+    },
+    {
+      "name": "bush_1021",
+      "sourceNode": "1021",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1021.fbx",
+      "position": [
+        -46.541664123535156,
+        0.2007066011428833,
+        39.55790710449219
+      ],
+      "materials": [
+        "Volume_LeafPurple"
+      ],
+      "min": [
+        -47.86599349975586,
+        0.16138790547847748,
+        38.623268127441406
+      ],
+      "max": [
+        -43.39775466918945,
+        2.2930924892425537,
+        42.31216812133789
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "tree_1028",
+      "sourceNode": "1028",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1028.fbx",
+      "position": [
+        20.632102966308594,
+        1.7142446041107178,
+        10.115646362304688
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        19.68341827392578,
+        0.1613919585943222,
+        9.706902503967285
+      ],
+      "max": [
+        25.874835968017578,
+        7.574905872344971,
+        14.818434715270996
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "tower_1030",
+      "sourceNode": "1030",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/tower_1030.fbx",
+      "position": [
+        -39.23107147216797,
+        6.049842834472656,
+        1.2611160278320312
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood",
+        "Volume_BlueSlate",
+        "Volume_BlueLight",
+        "Volume_Masonry",
+        "Volume_LightStone",
+        "Volume_DeepShade",
+        "Volume_Iron"
+      ],
+      "min": [
+        -43.21189880371094,
+        0.1613926887512207,
+        -1.4083224534988403
+      ],
+      "max": [
+        -38.54312515258789,
+        11.059563636779785,
+        3.2604501247406006
+      ],
+      "vertexCount": 658
+    },
+    {
+      "name": "tree_1031",
+      "sourceNode": "1031",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1031.fbx",
+      "position": [
+        9.548684120178223,
+        2.111621856689453,
+        38.93253707885742
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Leaf"
+      ],
+      "min": [
+        8.386351585388184,
+        0.16139273345470428,
+        38.32603073120117
+      ],
+      "max": [
+        14.759900093078613,
+        8.133072853088379,
+        43.587928771972656
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "grass_1040",
+      "sourceNode": "1040",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1040.fbx",
+      "position": [
+        -31.479999542236328,
+        -0.31999969482421875,
+        43.25
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -31.33112144470215,
+        0.16139240562915802,
+        43.21689987182617
+      ],
+      "max": [
+        -29.786882400512695,
+        0.7264910936355591,
+        44.646602630615234
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "sign_1046",
+      "sourceNode": "1046",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/sign_1046.fbx",
+      "position": [
+        -28.439998626708984,
+        -0.26000213623046875,
+        42.97999954223633
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber"
+      ],
+      "min": [
+        -28.064708709716797,
+        0.16139206290245056,
+        43.7900390625
+      ],
+      "max": [
+        -27.082080841064453,
+        0.9035133719444275,
+        43.900108337402344
+      ],
+      "vertexCount": 64
+    },
+    {
+      "name": "dead_1048",
+      "sourceNode": "1048",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/dead_1048.fbx",
+      "position": [
+        -76.3923110961914,
+        2.9627435207366943,
+        -23.80249786376953
+      ],
+      "materials": [
+        "Volume_DarkWood"
+      ],
+      "min": [
+        -76.18475341796875,
+        0.16138744354248047,
+        -21.453556060791016
+      ],
+      "max": [
+        -69.74003601074219,
+        12.049605369567871,
+        -19.409318923950195
+      ],
+      "vertexCount": 74
+    },
+    {
+      "name": "coin_1051",
+      "sourceNode": "1051",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/coin_1051.fbx",
+      "position": [
+        -14.710243225097656,
+        0.6060218811035156,
+        13.546089172363281
+      ],
+      "materials": [
+        "Volume_Gold"
+      ],
+      "min": [
+        -15.186859130859375,
+        0.3846980631351471,
+        12.968036651611328
+      ],
+      "max": [
+        -14.18625545501709,
+        0.7569674253463745,
+        13.955456733703613
+      ],
+      "vertexCount": 64
+    },
+    {
+      "name": "arch_1055",
+      "sourceNode": "1055",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/arch_1055.fbx",
+      "position": [
+        -41.041954040527344,
+        0.2639404535293579,
+        3.5638351440429688
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -42.393192291259766,
+        -0.16770192980766296,
+        0.1687772423028946
+      ],
+      "max": [
+        -41.28927993774414,
+        4.824667930603027,
+        8.447915077209473
+      ],
+      "vertexCount": 120
+    },
+    {
+      "name": "planks_1057",
+      "sourceNode": "1057",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_1057.fbx",
+      "position": [
+        -24.93356704711914,
+        0.8819999694824219,
+        22.12179946899414
+      ],
+      "materials": [
+        "Volume_CutWood"
+      ],
+      "min": [
+        -25.971588134765625,
+        0.16139109432697296,
+        20.55320167541504
+      ],
+      "max": [
+        -25.133831024169922,
+        0.37641480565071106,
+        22.45212745666504
+      ],
+      "vertexCount": 8
+    },
+    {
+      "name": "dead_1062",
+      "sourceNode": "1062",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/dead_1062.fbx",
+      "position": [
+        -37.5,
+        -0.45999908447265625,
+        14.329999923706055
+      ],
+      "materials": [
+        "Volume_DarkWood"
+      ],
+      "min": [
+        -37.08480453491211,
+        0.16139452159404755,
+        15.251509666442871
+      ],
+      "max": [
+        -35.56101989746094,
+        1.1210256814956665,
+        15.734848022460938
+      ],
+      "vertexCount": 74
+    },
+    {
+      "name": "rock_1064",
+      "sourceNode": "1064",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rock_1064.fbx",
+      "position": [
+        -33.314300537109375,
+        2.8770058155059814,
+        56.98771667480469
+      ],
+      "materials": [
+        "Volume_Masonry"
+      ],
+      "min": [
+        -40.06939697265625,
+        0.16139556467533112,
+        51.98153305053711
+      ],
+      "max": [
+        -25.7189998626709,
+        6.52406120300293,
+        62.739051818847656
+      ],
+      "vertexCount": 38
+    },
+    {
+      "name": "grass_1067",
+      "sourceNode": "1067",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1067.fbx",
+      "position": [
+        0.5249000787734985,
+        -0.45999908447265625,
+        -3.000999927520752
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        0.7667161226272583,
+        0.16139209270477295,
+        -2.9432790279388428
+      ],
+      "max": [
+        2.6336913108825684,
+        0.8342717289924622,
+        -1.263409972190857
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "dead_1068",
+      "sourceNode": "1068",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/dead_1068.fbx",
+      "position": [
+        -43.92594528198242,
+        2.2305150032043457,
+        16.95541763305664
+      ],
+      "materials": [
+        "Volume_DarkWood"
+      ],
+      "min": [
+        -44.444915771484375,
+        0.1613927036523819,
+        17.882001876831055
+      ],
+      "max": [
+        -40.09436798095703,
+        7.231966018676758,
+        19.26197624206543
+      ],
+      "vertexCount": 74
+    },
+    {
+      "name": "tree_1069",
+      "sourceNode": "1069",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1069.fbx",
+      "position": [
+        -1.1288642883300781,
+        2.1557748317718506,
+        -10.583808898925781
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -2.470167398452759,
+        0.16139249503612518,
+        -11.300821304321289
+      ],
+      "max": [
+        4.688466548919678,
+        8.64570140838623,
+        -5.390772342681885
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "bucket_1070",
+      "sourceNode": "1070",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/bucket_1070.fbx",
+      "position": [
+        -16.90999984741211,
+        1.4000015258789062,
+        14.869999885559082
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_Iron"
+      ],
+      "min": [
+        -18.544475555419922,
+        0.16139209270477295,
+        12.879462242126465
+      ],
+      "max": [
+        -17.05001449584961,
+        1.5838571786880493,
+        14.357243537902832
+      ],
+      "vertexCount": 120
+    },
+    {
+      "name": "rock_1071",
+      "sourceNode": "1071",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rock_1071.fbx",
+      "position": [
+        5.21999979019165,
+        0.06999969482421875,
+        44.51000213623047
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        4.450987815856934,
+        0.1613924503326416,
+        44.016273498535156
+      ],
+      "max": [
+        6.933027744293213,
+        0.9907647967338562,
+        45.72288131713867
+      ],
+      "vertexCount": 61
+    },
+    {
+      "name": "stoneblock_1076",
+      "sourceNode": "1076",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/stoneblock_1076.fbx",
+      "position": [
+        -34.53333282470703,
+        0.2866079807281494,
+        13.437324523925781
+      ],
+      "materials": [
+        "Volume_Masonry"
+      ],
+      "min": [
+        -34.43183517456055,
+        0.1613921821117401,
+        13.258776664733887
+      ],
+      "max": [
+        -33.66752624511719,
+        0.4930133521556854,
+        13.75557804107666
+      ],
+      "vertexCount": 8
+    },
+    {
+      "name": "pine_1079",
+      "sourceNode": "1079",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/pine_1079.fbx",
+      "position": [
+        -44.21658706665039,
+        3.5837204456329346,
+        -12.980010986328125
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        -45.1793212890625,
+        0.16139233112335205,
+        -14.019073486328125
+      ],
+      "max": [
+        -38.934661865234375,
+        12.194215774536133,
+        -7.678080081939697
+      ],
+      "vertexCount": 198
+    },
+    {
+      "name": "bush_1080",
+      "sourceNode": "1080",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1080.fbx",
+      "position": [
+        10.110660552978516,
+        1.3494523763656616,
+        43.61566925048828
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        6.985067367553711,
+        0.16139011085033417,
+        40.945064544677734
+      ],
+      "max": [
+        12.548348426818848,
+        2.181067943572998,
+        45.59838104248047
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "crate_1083",
+      "sourceNode": "1083",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/crate_1083.fbx",
+      "position": [
+        -19.760000228881836,
+        0.5099983215332031,
+        44.0099983215332
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -22.258634567260742,
+        0.1613946259021759,
+        42.93064880371094
+      ],
+      "max": [
+        -15.603536605834961,
+        3.4606237411499023,
+        47.8093376159668
+      ],
+      "vertexCount": 312
+    },
+    {
+      "name": "grass_1086",
+      "sourceNode": "1086",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1086.fbx",
+      "position": [
+        -33.189998626708984,
+        -0.45999908447265625,
+        0.43999993801116943
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -32.82355499267578,
+        0.16139264404773712,
+        0.6896316409111023
+      ],
+      "max": [
+        -31.343048095703125,
+        0.9175078868865967,
+        2.044234037399292
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "bush_1088",
+      "sourceNode": "1088",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1088.fbx",
+      "position": [
+        -12.984451293945312,
+        0.6749608516693115,
+        -23.778244018554688
+      ],
+      "materials": [
+        "Volume_Leaf"
+      ],
+      "min": [
+        -14.197307586669922,
+        0.16139230132102966,
+        -24.690595626831055
+      ],
+      "max": [
+        -10.75146484375,
+        2.364912271499634,
+        -21.84576416015625
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "coin_1090",
+      "sourceNode": "1090",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/coin_1090.fbx",
+      "position": [
+        -16.5672607421875,
+        1.493408203125,
+        14.791717529296875
+      ],
+      "materials": [
+        "Volume_Gold"
+      ],
+      "min": [
+        -17.801834106445312,
+        0.803795576095581,
+        13.507394790649414
+      ],
+      "max": [
+        -15.33890151977539,
+        2.3041908740997314,
+        16.18987464904785
+      ],
+      "vertexCount": 192
+    },
+    {
+      "name": "bush_1092",
+      "sourceNode": "1092",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1092.fbx",
+      "position": [
+        -24.340972900390625,
+        1.2264164686203003,
+        53.683349609375
+      ],
+      "materials": [
+        "Volume_LeafPurple"
+      ],
+      "min": [
+        -26.897674560546875,
+        0.16139113903045654,
+        51.486324310302734
+      ],
+      "max": [
+        -22.589336395263672,
+        1.7496147155761719,
+        55.07534408569336
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "tree_1097",
+      "sourceNode": "1097",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1097.fbx",
+      "position": [
+        -17.12042236328125,
+        1.0227473974227905,
+        -19.955276489257812
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        -17.766313552856445,
+        0.1613919883966446,
+        -20.037023544311523
+      ],
+      "max": [
+        -11.297384262084961,
+        7.057532787322998,
+        -14.696383476257324
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "grave_1098",
+      "sourceNode": "1098",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/grave_1098.fbx",
+      "position": [
+        -34.53333282470703,
+        0.14095813035964966,
+        20.794509887695312
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_Masonry"
+      ],
+      "min": [
+        -34.697723388671875,
+        0.1613921821117401,
+        20.322267532348633
+      ],
+      "max": [
+        -33.51081085205078,
+        1.3318849802017212,
+        22.124923706054688
+      ],
+      "vertexCount": 58
+    },
+    {
+      "name": "planks_1099",
+      "sourceNode": "1099",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_1099.fbx",
+      "position": [
+        -15.120000839233398,
+        0.23299789428710938,
+        26.30000114440918
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -15.01190185546875,
+        0.1613929569721222,
+        26.236980438232422
+      ],
+      "max": [
+        -13.390462875366211,
+        2.2146663665771484,
+        28.00895881652832
+      ],
+      "vertexCount": 32
+    },
+    {
+      "name": "grass_1102",
+      "sourceNode": "1102",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1102.fbx",
+      "position": [
+        8.729999542236328,
+        -0.45999908447265625,
+        26.90999984741211
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        9.297940254211426,
+        0.16139215230941772,
+        27.375913619995117
+      ],
+      "max": [
+        10.547965049743652,
+        1.3448779582977295,
+        28.519634246826172
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "tree_1105",
+      "sourceNode": "1105",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1105.fbx",
+      "position": [
+        1.5873527526855469,
+        1.4934794902801514,
+        -7.430488586425781
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        0.8613073229789734,
+        0.16139189898967743,
+        -7.796594619750977
+      ],
+      "max": [
+        4.988677978515625,
+        5.517387866973877,
+        -4.389106273651123
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "tree_1107",
+      "sourceNode": "1107",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1107.fbx",
+      "position": [
+        -40.438323974609375,
+        1.813171148300171,
+        31.21890640258789
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Leaf"
+      ],
+      "min": [
+        -40.538936614990234,
+        0.16138948500156403,
+        31.556833267211914
+      ],
+      "max": [
+        -35.5104866027832,
+        8.3189115524292,
+        35.70823669433594
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "grass_1108",
+      "sourceNode": "1108",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1108.fbx",
+      "position": [
+        -15.030000686645508,
+        -0.45999908447265625,
+        28.90999984741211
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -14.621657371520996,
+        0.16139261424541473,
+        29.223791122436523
+      ],
+      "max": [
+        -13.506965637207031,
+        0.654161274433136,
+        30.23855209350586
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "pine_1109",
+      "sourceNode": "1109",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/pine_1109.fbx",
+      "position": [
+        -72.61805725097656,
+        2.9198710918426514,
+        -27.698013305664062
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Leaf"
+      ],
+      "min": [
+        -74.79192352294922,
+        0.1613929271697998,
+        -29.984769821166992
+      ],
+      "max": [
+        -65.5564193725586,
+        12.396526336669922,
+        -20.60679054260254
+      ],
+      "vertexCount": 198
+    },
+    {
+      "name": "bridge_1114",
+      "sourceNode": "1114",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/bridge_1114.fbx",
+      "position": [
+        -48.15999984741211,
+        1.4970016479492188,
+        4.526899814605713
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -68.24952697753906,
+        -6.256973743438721,
+        -3.4616777896881104
+      ],
+      "max": [
+        -45.00979995727539,
+        2.567715883255005,
+        4.901978015899658
+      ],
+      "vertexCount": 512
+    },
+    {
+      "name": "pine_1116",
+      "sourceNode": "1116",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/pine_1116.fbx",
+      "position": [
+        -39.76762390136719,
+        3.0778493881225586,
+        -19.17279052734375
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        -40.03764724731445,
+        0.16139423847198486,
+        -19.518280029296875
+      ],
+      "max": [
+        -33.86372375488281,
+        12.437767028808594,
+        -13.249114036560059
+      ],
+      "vertexCount": 198
+    },
+    {
+      "name": "grass_1120",
+      "sourceNode": "1120",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1120.fbx",
+      "position": [
+        -36.93000030517578,
+        -0.1100006103515625,
+        10.110000610351562
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -36.810951232910156,
+        0.16139338910579681,
+        10.115506172180176
+      ],
+      "max": [
+        -35.3718147277832,
+        1.2129040956497192,
+        11.432254791259766
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "tree_1125",
+      "sourceNode": "1125",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1125.fbx",
+      "position": [
+        -28.67877197265625,
+        3.141083240509033,
+        -12.421112060546875
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        -31.63419532775879,
+        0.16139449179172516,
+        -14.244071006774902
+      ],
+      "max": [
+        -20.561111450195312,
+        11.24892807006836,
+        -5.435905933380127
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "tree_1126",
+      "sourceNode": "1126",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1126.fbx",
+      "position": [
+        -35.273956298828125,
+        1.5918525457382202,
+        -13.248306274414062
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Leaf"
+      ],
+      "min": [
+        -34.88447570800781,
+        0.1613917499780655,
+        -12.354157447814941
+      ],
+      "max": [
+        -29.097640991210938,
+        9.609825134277344,
+        -7.5766425132751465
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "grave_1133",
+      "sourceNode": "1133",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/grave_1133.fbx",
+      "position": [
+        -29.837617874145508,
+        0.3039349317550659,
+        17.532936096191406
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Masonry"
+      ],
+      "min": [
+        -30.458019256591797,
+        0.16139234602451324,
+        16.56412124633789
+      ],
+      "max": [
+        -29.092376708984375,
+        0.7150244116783142,
+        18.626611709594727
+      ],
+      "vertexCount": 16
+    },
+    {
+      "name": "grass_1136",
+      "sourceNode": "1136",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1136.fbx",
+      "position": [
+        -30.75,
+        -0.45999908447265625,
+        12.709999084472656
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -30.20983123779297,
+        0.16139277815818787,
+        13.150910377502441
+      ],
+      "max": [
+        -28.951871871948242,
+        1.041607141494751,
+        14.301889419555664
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "grass_1137",
+      "sourceNode": "1137",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1137.fbx",
+      "position": [
+        -11.84000015258789,
+        0.5699996948242188,
+        -9.799999237060547
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -12.570252418518066,
+        0.1613929569721222,
+        -10.684182167053223
+      ],
+      "max": [
+        -10.619416236877441,
+        1.2180259227752686,
+        -8.899248123168945
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "sign_1139",
+      "sourceNode": "1139",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/sign_1139.fbx",
+      "position": [
+        -38.33680725097656,
+        2.224191665649414,
+        10.427299499511719
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber"
+      ],
+      "min": [
+        -40.81389236450195,
+        0.16138730943202972,
+        10.100314140319824
+      ],
+      "max": [
+        -37.76449966430664,
+        2.84523606300354,
+        10.44189167022705
+      ],
+      "vertexCount": 64
+    },
+    {
+      "name": "grave_1146",
+      "sourceNode": "1146",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/grave_1146.fbx",
+      "position": [
+        -30.854740142822266,
+        -0.05415987968444824,
+        15.491912841796875
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_Masonry"
+      ],
+      "min": [
+        -31.013853073120117,
+        0.16139215230941772,
+        15.059804916381836
+      ],
+      "max": [
+        -29.732128143310547,
+        0.9724264740943909,
+        16.887548446655273
+      ],
+      "vertexCount": 58
+    },
+    {
+      "name": "dead_1147",
+      "sourceNode": "1147",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/dead_1147.fbx",
+      "position": [
+        -79.87857055664062,
+        6.04954719543457,
+        1.54107666015625
+      ],
+      "materials": [
+        "Volume_DarkWood"
+      ],
+      "min": [
+        -81.71349334716797,
+        0.16139668226242065,
+        3.902297019958496
+      ],
+      "max": [
+        -69.08477783203125,
+        19.79405403137207,
+        7.90806770324707
+      ],
+      "vertexCount": 74
+    },
+    {
+      "name": "coin_1151",
+      "sourceNode": "1151",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/coin_1151.fbx",
+      "position": [
+        -14.761909484863281,
+        0.6060218811035156,
+        16.125633239746094
+      ],
+      "materials": [
+        "Volume_Gold"
+      ],
+      "min": [
+        -15.058900833129883,
+        0.3065212070941925,
+        15.971217155456543
+      ],
+      "max": [
+        -14.257123947143555,
+        1.2422250509262085,
+        16.623920440673828
+      ],
+      "vertexCount": 64
+    },
+    {
+      "name": "bush_1155",
+      "sourceNode": "1155",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1155.fbx",
+      "position": [
+        -36.07878875732422,
+        -0.3051646947860718,
+        -11.549201965332031
+      ],
+      "materials": [
+        "Volume_Leaf"
+      ],
+      "min": [
+        -36.597835540771484,
+        0.16139118373394012,
+        -11.803102493286133
+      ],
+      "max": [
+        -33.55752182006836,
+        1.3926992416381836,
+        -9.293071746826172
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "pine_1159",
+      "sourceNode": "1159",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/pine_1159.fbx",
+      "position": [
+        -13.624526977539062,
+        2.5983290672302246,
+        40.60231018066406
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Leaf"
+      ],
+      "min": [
+        -15.837848663330078,
+        0.16139395534992218,
+        37.87017059326172
+      ],
+      "max": [
+        -10.489798545837402,
+        7.128718852996826,
+        44.11530685424805
+      ],
+      "vertexCount": 198
+    },
+    {
+      "name": "grass_1165",
+      "sourceNode": "1165",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1165.fbx",
+      "position": [
+        -28.43000030517578,
+        -0.45999908447265625,
+        29.01999855041504
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -27.707717895507812,
+        0.16139252483844757,
+        29.66538429260254
+      ],
+      "max": [
+        -26.733060836791992,
+        1.0968343019485474,
+        30.55715560913086
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "tree_1178",
+      "sourceNode": "1178",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1178.fbx",
+      "position": [
+        14.497198104858398,
+        2.3323867321014404,
+        9.637969970703125
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        14.271007537841797,
+        0.1613924354314804,
+        9.989961624145508
+      ],
+      "max": [
+        20.900876998901367,
+        10.7152099609375,
+        15.463470458984375
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "bush_1181",
+      "sourceNode": "1181",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1181.fbx",
+      "position": [
+        -41.40635681152344,
+        -1.0007376670837402,
+        -15.741058349609375
+      ],
+      "materials": [
+        "Volume_Leaf"
+      ],
+      "min": [
+        -41.29230880737305,
+        0.1613936424255371,
+        -13.87867259979248
+      ],
+      "max": [
+        -37.28775405883789,
+        3.099517822265625,
+        -10.572582244873047
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "coin_1184",
+      "sourceNode": "1184",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/coin_1184.fbx",
+      "position": [
+        -15.813312530517578,
+        1.8445396423339844,
+        15.410232543945312
+      ],
+      "materials": [
+        "Volume_Gold"
+      ],
+      "min": [
+        -16.55777931213379,
+        1.400803804397583,
+        14.380413055419922
+      ],
+      "max": [
+        -15.114949226379395,
+        2.299915075302124,
+        16.60722541809082
+      ],
+      "vertexCount": 64
+    },
+    {
+      "name": "coin_1185",
+      "sourceNode": "1185",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/coin_1185.fbx",
+      "position": [
+        -16.651718139648438,
+        1.8499984741210938,
+        15.6470947265625
+      ],
+      "materials": [
+        "Volume_Gold"
+      ],
+      "min": [
+        -17.187992095947266,
+        1.3515115976333618,
+        15.16364574432373
+      ],
+      "max": [
+        -15.832635879516602,
+        2.5720722675323486,
+        16.290647506713867
+      ],
+      "vertexCount": 64
+    },
+    {
+      "name": "grave_1189",
+      "sourceNode": "1189",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/grave_1189.fbx",
+      "position": [
+        -32.37703323364258,
+        0.24931347370147705,
+        17.465133666992188
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Masonry"
+      ],
+      "min": [
+        -32.44916915893555,
+        0.16139347851276398,
+        17.196575164794922
+      ],
+      "max": [
+        -31.82059669494629,
+        0.9841537475585938,
+        18.21800994873047
+      ],
+      "vertexCount": 56
+    },
+    {
+      "name": "coin_1191",
+      "sourceNode": "1191",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/coin_1191.fbx",
+      "position": [
+        -15.646087646484375,
+        0.6060218811035156,
+        16.472015380859375
+      ],
+      "materials": [
+        "Volume_Gold"
+      ],
+      "min": [
+        -15.95644760131836,
+        0.39422670006752014,
+        16.29768180847168
+      ],
+      "max": [
+        -15.300683975219727,
+        0.9160727858543396,
+        16.704692840576172
+      ],
+      "vertexCount": 64
+    },
+    {
+      "name": "ironfence_1196",
+      "sourceNode": "1196",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/ironfence_1196.fbx",
+      "position": [
+        -30.03765106201172,
+        1.730921745300293,
+        25.836044311523438
+      ],
+      "materials": [
+        "Volume_Iron"
+      ],
+      "min": [
+        -32.381832122802734,
+        0.16139142215251923,
+        24.854421615600586
+      ],
+      "max": [
+        -28.620014190673828,
+        1.1448687314987183,
+        25.792997360229492
+      ],
+      "vertexCount": 52
+    },
+    {
+      "name": "grass_1197",
+      "sourceNode": "1197",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1197.fbx",
+      "position": [
+        -23.8799991607666,
+        -0.26000213623046875,
+        -25.790000915527344
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -23.571937561035156,
+        0.16139239072799683,
+        -25.574247360229492
+      ],
+      "max": [
+        -22.402063369750977,
+        0.8204999566078186,
+        -24.503864288330078
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "dead_1201",
+      "sourceNode": "1201",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/dead_1201.fbx",
+      "position": [
+        -68.70738220214844,
+        3.284285545349121,
+        -19.51287841796875
+      ],
+      "materials": [
+        "Volume_DarkWood"
+      ],
+      "min": [
+        -70.14996337890625,
+        0.16138942539691925,
+        -17.396705627441406
+      ],
+      "max": [
+        -59.43949508666992,
+        13.270681381225586,
+        -13.999388694763184
+      ],
+      "vertexCount": 74
+    },
+    {
+      "name": "grass_1203",
+      "sourceNode": "1203",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1203.fbx",
+      "position": [
+        -10.979999542236328,
+        -0.45999908447265625,
+        38.61000061035156
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -10.618651390075684,
+        0.16139064729213715,
+        38.84998321533203
+      ],
+      "max": [
+        -9.298479080200195,
+        0.7553656101226807,
+        40.044498443603516
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "grass_1204",
+      "sourceNode": "1204",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1204.fbx",
+      "position": [
+        -38.13999938964844,
+        -0.45999908447265625,
+        -10.079999923706055
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -37.484439849853516,
+        0.1613917350769043,
+        -9.511247634887695
+      ],
+      "max": [
+        -36.38422775268555,
+        1.1386796236038208,
+        -8.504600524902344
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "bush_1206",
+      "sourceNode": "1206",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1206.fbx",
+      "position": [
+        -35.855224609375,
+        0.2639404535293579,
+        31.554256439208984
+      ],
+      "materials": [
+        "Volume_LeafPurple"
+      ],
+      "min": [
+        -37.19844436645508,
+        0.16139225661754608,
+        30.752473831176758
+      ],
+      "max": [
+        -33.62483596801758,
+        1.473748803138733,
+        33.24323654174805
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "grave_1207",
+      "sourceNode": "1207",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/grave_1207.fbx",
+      "position": [
+        -34.309566497802734,
+        0.0018137097358703613,
+        15.291877746582031
+      ],
+      "materials": [
+        "Volume_Masonry"
+      ],
+      "min": [
+        -34.31438446044922,
+        0.16139301657676697,
+        15.784605026245117
+      ],
+      "max": [
+        -33.00893783569336,
+        1.3182319402694702,
+        16.094995498657227
+      ],
+      "vertexCount": 40
+    },
+    {
+      "name": "pine_1214",
+      "sourceNode": "1214",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/pine_1214.fbx",
+      "position": [
+        -37.733177185058594,
+        2.3506593704223633,
+        -27.377647399902344
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        -40.89543151855469,
+        0.16139264404773712,
+        -30.66610336303711
+      ],
+      "max": [
+        -30.571557998657227,
+        10.881795883178711,
+        -20.182964324951172
+      ],
+      "vertexCount": 198
+    },
+    {
+      "name": "grass_1217",
+      "sourceNode": "1217",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1217.fbx",
+      "position": [
+        -8.25,
+        0.3800010681152344,
+        -3.4200000762939453
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -8.5295991897583,
+        0.1613917350769043,
+        -3.774918556213379
+      ],
+      "max": [
+        -7.542215347290039,
+        0.9225974082946777,
+        -2.871504783630371
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "dead_1221",
+      "sourceNode": "1221",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/dead_1221.fbx",
+      "position": [
+        -66.26700592041016,
+        5.599388122558594,
+        8.786430358886719
+      ],
+      "materials": [
+        "Volume_DarkWood"
+      ],
+      "min": [
+        -71.46060943603516,
+        0.16139468550682068,
+        8.057373046875
+      ],
+      "max": [
+        -58.02406692504883,
+        12.915008544921875,
+        12.31938362121582
+      ],
+      "vertexCount": 74
+    },
+    {
+      "name": "rock_1232",
+      "sourceNode": "1232",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rock_1232.fbx",
+      "position": [
+        -29.09000015258789,
+        -0.6100006103515625,
+        -8.870000839233398
+      ],
+      "materials": [
+        "Volume_Masonry"
+      ],
+      "min": [
+        -28.758678436279297,
+        0.1613924503326416,
+        -8.32542610168457
+      ],
+      "max": [
+        -26.95167350769043,
+        1.062072515487671,
+        -6.953556537628174
+      ],
+      "vertexCount": 38
+    },
+    {
+      "name": "planks_1237",
+      "sourceNode": "1237",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_1237.fbx",
+      "position": [
+        -23.020000457763672,
+        0.8819999694824219,
+        24.0
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -24.000417709350586,
+        0.1613907366991043,
+        22.856353759765625
+      ],
+      "max": [
+        -22.27413558959961,
+        1.2702585458755493,
+        24.685543060302734
+      ],
+      "vertexCount": 32
+    },
+    {
+      "name": "grass_1245",
+      "sourceNode": "1245",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1245.fbx",
+      "position": [
+        -8.90999984741211,
+        -0.45999908447265625,
+        39.6400032043457
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -8.561616897583008,
+        0.1613909900188446,
+        39.85997772216797
+      ],
+      "max": [
+        -7.2104692459106445,
+        0.8977015018463135,
+        41.07930374145508
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "pine_1248",
+      "sourceNode": "1248",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/pine_1248.fbx",
+      "position": [
+        -80.3181381225586,
+        4.72050666809082,
+        8.589378356933594
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        -85.24178314208984,
+        0.16139636933803558,
+        3.5458309650421143
+      ],
+      "max": [
+        -75.43047332763672,
+        11.406460762023926,
+        13.508496284484863
+      ],
+      "vertexCount": 198
+    },
+    {
+      "name": "grass_1255",
+      "sourceNode": "1255",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1255.fbx",
+      "position": [
+        -30.799999237060547,
+        -0.45999908447265625,
+        26.399999618530273
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -30.312320709228516,
+        0.16139104962348938,
+        26.779396057128906
+      ],
+      "max": [
+        -28.93985939025879,
+        1.0350226163864136,
+        28.035144805908203
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "grass_1256",
+      "sourceNode": "1256",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1256.fbx",
+      "position": [
+        -9.899999618530273,
+        -0.45999908447265625,
+        36.2400016784668
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -9.54707145690918,
+        0.1613931953907013,
+        36.47868728637695
+      ],
+      "max": [
+        -8.1443452835083,
+        0.6939638257026672,
+        37.7572135925293
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "grave_1259",
+      "sourceNode": "1259",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/grave_1259.fbx",
+      "position": [
+        -35.51655197143555,
+        0.3408545255661011,
+        17.465133666992188
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Masonry"
+      ],
+      "min": [
+        -35.86383819580078,
+        0.16139428317546844,
+        16.796491622924805
+      ],
+      "max": [
+        -34.835453033447266,
+        1.1071937084197998,
+        18.467620849609375
+      ],
+      "vertexCount": 56
+    },
+    {
+      "name": "grass_1264",
+      "sourceNode": "1264",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1264.fbx",
+      "position": [
+        -34.290000915527344,
+        0.009998321533203125,
+        41.28000259399414
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -34.036041259765625,
+        0.1613943725824356,
+        41.447120666503906
+      ],
+      "max": [
+        -32.93523406982422,
+        1.62079656124115,
+        42.45431137084961
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "pine_1265",
+      "sourceNode": "1265",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/pine_1265.fbx",
+      "position": [
+        -81.03054809570312,
+        3.99167799949646,
+        -22.589889526367188
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Leaf"
+      ],
+      "min": [
+        -82.51941680908203,
+        0.16139447689056396,
+        -24.174869537353516
+      ],
+      "max": [
+        -74.6561279296875,
+        13.938314437866211,
+        -16.190282821655273
+      ],
+      "vertexCount": 198
+    },
+    {
+      "name": "planks_1270",
+      "sourceNode": "1270",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_1270.fbx",
+      "position": [
+        -13.140000343322754,
+        0.4679985046386719,
+        24.380001068115234
+      ],
+      "materials": [
+        "Volume_CutWood"
+      ],
+      "min": [
+        -13.297769546508789,
+        0.16139043867588043,
+        23.877906799316406
+      ],
+      "max": [
+        -13.142481803894043,
+        0.615925133228302,
+        24.721864700317383
+      ],
+      "vertexCount": 8
+    },
+    {
+      "name": "tree_1272",
+      "sourceNode": "1272",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1272.fbx",
+      "position": [
+        -31.495697021484375,
+        5.733673572540283,
+        -15.148605346679688
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_LeafPurple"
+      ],
+      "min": [
+        -37.612972259521484,
+        0.16139081120491028,
+        -20.49430274963379
+      ],
+      "max": [
+        -28.7655086517334,
+        7.955443859100342,
+        -13.189984321594238
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "dead_1274",
+      "sourceNode": "1274",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/dead_1274.fbx",
+      "position": [
+        -81.60653686523438,
+        4.570453643798828,
+        -16.163040161132812
+      ],
+      "materials": [
+        "Volume_DarkWood"
+      ],
+      "min": [
+        -82.56422424316406,
+        0.16139152646064758,
+        -13.853952407836914
+      ],
+      "max": [
+        -72.73253631591797,
+        16.031633377075195,
+        -10.73538589477539
+      ],
+      "vertexCount": 74
+    },
+    {
+      "name": "tower_1277",
+      "sourceNode": "1277",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/tower_1277.fbx",
+      "position": [
+        -32.488914489746094,
+        4.750758171081543,
+        40.44870376586914
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood",
+        "Volume_BlueSlate",
+        "Volume_BlueLight",
+        "Volume_Masonry",
+        "Volume_LightStone",
+        "Volume_DeepShade",
+        "Volume_Iron"
+      ],
+      "min": [
+        -33.22294616699219,
+        0.1613912433385849,
+        38.232669830322266
+      ],
+      "max": [
+        -29.92523956298828,
+        10.378586769104004,
+        41.53038024902344
+      ],
+      "vertexCount": 658
+    },
+    {
+      "name": "grass_1279",
+      "sourceNode": "1279",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1279.fbx",
+      "position": [
+        -30.40999984741211,
+        -0.3600006103515625,
+        30.10999870300293
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -30.189350128173828,
+        0.16139155626296997,
+        30.193517684936523
+      ],
+      "max": [
+        -28.45131492614746,
+        1.3690937757492065,
+        31.78374481201172
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "bush_1283",
+      "sourceNode": "1283",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1283.fbx",
+      "position": [
+        -40.67082977294922,
+        2.0218429565429688,
+        13.9998779296875
+      ],
+      "materials": [
+        "Volume_LeafPurple"
+      ],
+      "min": [
+        -43.21237564086914,
+        0.16139300167560577,
+        11.732198715209961
+      ],
+      "max": [
+        -40.07218933105469,
+        2.112621307373047,
+        14.324681282043457
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "tree_1284",
+      "sourceNode": "1284",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/tree_1284.fbx",
+      "position": [
+        -25.64453887939453,
+        2.469712257385254,
+        49.98487854003906
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        -27.648557662963867,
+        0.1613951176404953,
+        48.63282012939453
+      ],
+      "max": [
+        -20.172964096069336,
+        8.267681121826172,
+        54.80454635620117
+      ],
+      "vertexCount": 2146
+    },
+    {
+      "name": "rock_1285",
+      "sourceNode": "1285",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rock_1285.fbx",
+      "position": [
+        -51.306419372558594,
+        5.363590717315674,
+        54.51701354980469
+      ],
+      "materials": [
+        "Volume_Masonry"
+      ],
+      "min": [
+        -52.034236907958984,
+        0.16138817369937897,
+        56.26175308227539
+      ],
+      "max": [
+        -30.911380767822266,
+        29.843820571899414,
+        72.3482894897461
+      ],
+      "vertexCount": 38
+    },
+    {
+      "name": "gryphon_1286",
+      "sourceNode": "1286",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/gryphon_1286.fbx",
+      "position": [
+        -29.72573471069336,
+        0.8929140567779541,
+        40.014732360839844
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_Gold",
+        "Volume_Feather"
+      ],
+      "min": [
+        -31.338478088378906,
+        0.1613917052745819,
+        38.540000915527344
+      ],
+      "max": [
+        -28.100343704223633,
+        3.794154167175293,
+        41.71669006347656
+      ],
+      "vertexCount": 596
+    },
+    {
+      "name": "bush_1288",
+      "sourceNode": "1288",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1288.fbx",
+      "position": [
+        -32.43467712402344,
+        1.4970139265060425,
+        45.92952346801758
+      ],
+      "materials": [
+        "Volume_LeafPurple"
+      ],
+      "min": [
+        -34.9337158203125,
+        0.16139374673366547,
+        43.76838302612305
+      ],
+      "max": [
+        -31.059398651123047,
+        1.9410711526870728,
+        46.966949462890625
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "pine_1289",
+      "sourceNode": "1289",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/pine_1289.fbx",
+      "position": [
+        -18.707748413085938,
+        1.497017502784729,
+        -26.8187255859375
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Pine"
+      ],
+      "min": [
+        -18.995956420898438,
+        0.16139113903045654,
+        -27.180227279663086
+      ],
+      "max": [
+        -13.0000638961792,
+        9.304086685180664,
+        -21.091838836669922
+      ],
+      "vertexCount": 198
+    },
+    {
+      "name": "crate_1295",
+      "sourceNode": "1295",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/crate_1295.fbx",
+      "position": [
+        -3.507499933242798,
+        0.37599945068359375,
+        19.618000030517578
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -3.8959593772888184,
+        0.16139155626296997,
+        19.089908599853516
+      ],
+      "max": [
+        -2.6265370845794678,
+        1.0783071517944336,
+        20.63860511779785
+      ],
+      "vertexCount": 104
+    },
+    {
+      "name": "pillar_1297",
+      "sourceNode": "1297",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/pillar_1297.fbx",
+      "position": [
+        -35.15885925292969,
+        0.8516905307769775,
+        13.586502075195312
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -35.226985931396484,
+        0.16139213740825653,
+        13.124091148376465
+      ],
+      "max": [
+        -34.277015686035156,
+        2.1959826946258545,
+        14.074061393737793
+      ],
+      "vertexCount": 24
+    },
+    {
+      "name": "grass_1303",
+      "sourceNode": "1303",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1303.fbx",
+      "position": [
+        1.5199999809265137,
+        -0.45999908447265625,
+        33.52000045776367
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        1.9506490230560303,
+        0.16139216721057892,
+        33.86825180053711
+      ],
+      "max": [
+        2.9692625999450684,
+        0.5476807951927185,
+        34.79866027832031
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "rail_1304",
+      "sourceNode": "1304",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rail_1304.fbx",
+      "position": [
+        -55.45000076293945,
+        1.0200004577636719,
+        8.729999542236328
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber"
+      ],
+      "min": [
+        -64.58621215820312,
+        -1.4149978160858154,
+        7.887221813201904
+      ],
+      "max": [
+        -44.95846176147461,
+        2.021911382675171,
+        8.815126419067383
+      ],
+      "vertexCount": 130
+    },
+    {
+      "name": "grass_1310",
+      "sourceNode": "1310",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/grass_1310.fbx",
+      "position": [
+        -14.144067764282227,
+        -0.060001373291015625,
+        -18.07912826538086
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -14.006197929382324,
+        0.16139096021652222,
+        -18.027307510375977
+      ],
+      "max": [
+        -12.943892478942871,
+        0.8187182545661926,
+        -17.05534553527832
+      ],
+      "vertexCount": 30
+    },
+    {
+      "name": "bush_1317",
+      "sourceNode": "1317",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1317.fbx",
+      "position": [
+        -11.790451049804688,
+        0.8620021343231201,
+        44.46751403808594
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        -13.762152671813965,
+        0.16139370203018188,
+        42.8575325012207
+      ],
+      "max": [
+        -9.614554405212402,
+        2.0046846866607666,
+        46.28172302246094
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "dead_1319",
+      "sourceNode": "1319",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/dead_1319.fbx",
+      "position": [
+        -40.33100891113281,
+        2.3822762966156006,
+        15.001453399658203
+      ],
+      "materials": [
+        "Volume_DarkWood"
+      ],
+      "min": [
+        -41.34521484375,
+        0.16138847172260284,
+        15.616947174072266
+      ],
+      "max": [
+        -36.440467834472656,
+        7.053015232086182,
+        17.172712326049805
+      ],
+      "vertexCount": 74
+    },
+    {
+      "name": "bush_1322",
+      "sourceNode": "1322",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1322.fbx",
+      "position": [
+        16.38606071472168,
+        -0.02180790901184082,
+        20.356101989746094
+      ],
+      "materials": [
+        "Volume_LeafOchre"
+      ],
+      "min": [
+        15.234696388244629,
+        0.16139152646064758,
+        19.525930404663086
+      ],
+      "max": [
+        19.027982711791992,
+        1.5774743556976318,
+        22.67374610900879
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "bush_1324",
+      "sourceNode": "1324",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/bush_1324.fbx",
+      "position": [
+        10.931769371032715,
+        0.9626277685165405,
+        33.65932846069336
+      ],
+      "materials": [
+        "Volume_Pine"
+      ],
+      "min": [
+        8.450279235839844,
+        0.1613895744085312,
+        31.807762145996094
+      ],
+      "max": [
+        13.05330753326416,
+        1.6704210042953491,
+        35.15095138549805
+      ],
+      "vertexCount": 2084
+    },
+    {
+      "name": "rock_1327",
+      "sourceNode": "1327",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rock_1327.fbx",
+      "position": [
+        14.35647201538086,
+        2.877023696899414,
+        -21.725906372070312
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        6.075573444366455,
+        0.16139152646064758,
+        -28.266395568847656
+      ],
+      "max": [
+        20.9329776763916,
+        4.544011116027832,
+        -17.61235809326172
+      ],
+      "vertexCount": 61
+    },
+    {
+      "name": "grave_1329",
+      "sourceNode": "1329",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/grave_1329.fbx",
+      "position": [
+        -31.566726684570312,
+        0.46111440658569336,
+        22.303241729736328
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_Masonry"
+      ],
+      "min": [
+        -32.338687896728516,
+        0.16138945519924164,
+        21.031030654907227
+      ],
+      "max": [
+        -30.737850189208984,
+        1.1473466157913208,
+        23.63239097595215
+      ],
+      "vertexCount": 56
+    },
+    {
+      "name": "dead_1332",
+      "sourceNode": "1332",
+      "category": "Vegetation",
+      "file": "Assets/Models/Miniwow/Vegetation/dead_1332.fbx",
+      "position": [
+        -45.20026779174805,
+        1.497017502784729,
+        19.392284393310547
+      ],
+      "materials": [
+        "Volume_DarkWood"
+      ],
+      "min": [
+        -44.901824951171875,
+        0.16139282286167145,
+        21.448251724243164
+      ],
+      "max": [
+        -39.61238098144531,
+        8.235525131225586,
+        23.126039505004883
+      ],
+      "vertexCount": 74
+    },
+    {
+      "name": "forgebase_building-60002-39e3cc643c9f9b0e5f63",
+      "sourceNode": "building-60002-39e3cc643c9f9b0e5f63",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/forgebase_building-60002-39e3cc643c9f9b0e5f63.fbx",
+      "position": [
+        5.510000228881836,
+        1.5999984741210938,
+        24.04199981689453
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        2.5009167194366455,
+        0.16139228641986847,
+        20.803312301635742
+      ],
+      "max": [
+        7.205442428588867,
+        1.8947426080703735,
+        25.50783920288086
+      ],
+      "vertexCount": 192
+    },
+    {
+      "name": "planks_building-60002-b7518b48efd9358c709d",
+      "sourceNode": "building-60002-b7518b48efd9358c709d",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_building-60002-b7518b48efd9358c709d.fbx",
+      "position": [
+        8.095670700073242,
+        2.3499984741210938,
+        26.052547454833984
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        6.144269943237305,
+        0.1613922268152237,
+        22.4005069732666
+      ],
+      "max": [
+        10.69775676727295,
+        5.079442501068115,
+        27.37676429748535
+      ],
+      "vertexCount": 32
+    },
+    {
+      "name": "planks_building-60002-1a5c7778382899dd0dd5",
+      "sourceNode": "building-60002-1a5c7778382899dd0dd5",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_building-60002-1a5c7778382899dd0dd5.fbx",
+      "position": [
+        4.019999980926514,
+        0.3380012512207031,
+        25.780000686645508
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        3.7806906700134277,
+        0.16139250993728638,
+        25.039182662963867
+      ],
+      "max": [
+        7.026329517364502,
+        3.2139346599578857,
+        28.586164474487305
+      ],
+      "vertexCount": 32
+    },
+    {
+      "name": "rubble_building-60003-83a4ac9a4dcd4df8bae3",
+      "sourceNode": "building-60003-83a4ac9a4dcd4df8bae3",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rubble_building-60003-83a4ac9a4dcd4df8bae3.fbx",
+      "position": [
+        -0.4319891929626465,
+        1.0999984741210938,
+        41.466270446777344
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_CutWood",
+        "Volume_BlueSlate"
+      ],
+      "min": [
+        -3.441328525543213,
+        0.16139216721057892,
+        39.38512420654297
+      ],
+      "max": [
+        2.4342477321624756,
+        3.1073362827301025,
+        44.79301071166992
+      ],
+      "vertexCount": 96
+    },
+    {
+      "name": "rubble_building-60003-91fdb2e08ea33a311b4e",
+      "sourceNode": "building-60003-91fdb2e08ea33a311b4e",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rubble_building-60003-91fdb2e08ea33a311b4e.fbx",
+      "position": [
+        1.6100000143051147,
+        1.1059989929199219,
+        39.43000030517578
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood",
+        "Volume_Iron"
+      ],
+      "min": [
+        1.0332868099212646,
+        0.1613929122686386,
+        38.08839797973633
+      ],
+      "max": [
+        4.515316009521484,
+        3.2151503562927246,
+        41.7202033996582
+      ],
+      "vertexCount": 408
+    },
+    {
+      "name": "rubble_building-60016-6034b8473a1e7dfc69d3",
+      "sourceNode": "building-60016-6034b8473a1e7dfc69d3",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rubble_building-60016-6034b8473a1e7dfc69d3.fbx",
+      "position": [
+        -13.770000457763672,
+        0.7779998779296875,
+        34.099998474121094
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_CutWood",
+        "Volume_Canvas"
+      ],
+      "min": [
+        -15.442377090454102,
+        0.16139210760593414,
+        31.819766998291016
+      ],
+      "max": [
+        -9.926905632019043,
+        2.5400795936584473,
+        36.520809173583984
+      ],
+      "vertexCount": 96
+    },
+    {
+      "name": "planks_building-60016-8cbe24a6440401e860ff",
+      "sourceNode": "building-60016-8cbe24a6440401e860ff",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_building-60016-8cbe24a6440401e860ff.fbx",
+      "position": [
+        -13.79693603515625,
+        0.5159988403320312,
+        37.77360916137695
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -14.108377456665039,
+        0.1613921821117401,
+        37.271690368652344
+      ],
+      "max": [
+        -12.48803424835205,
+        1.8002033233642578,
+        39.04247283935547
+      ],
+      "vertexCount": 32
+    },
+    {
+      "name": "crate_building-60016-df1535f4ecce76f277e3",
+      "sourceNode": "building-60016-df1535f4ecce76f277e3",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/crate_building-60016-df1535f4ecce76f277e3.fbx",
+      "position": [
+        -15.109999656677246,
+        0.7779998779296875,
+        36.7599983215332
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -15.868683815002441,
+        0.16139180958271027,
+        35.86722946166992
+      ],
+      "max": [
+        -14.658833503723145,
+        1.0888091325759888,
+        37.34324645996094
+      ],
+      "vertexCount": 104
+    },
+    {
+      "name": "post_building-60016-7a5d8386eb5bb53559f3",
+      "sourceNode": "building-60016-7a5d8386eb5bb53559f3",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/post_building-60016-7a5d8386eb5bb53559f3.fbx",
+      "position": [
+        -14.710000038146973,
+        1.5800018310546875,
+        33.02000045776367
+      ],
+      "materials": [
+        "Volume_WarmTimber"
+      ],
+      "min": [
+        -15.563285827636719,
+        0.16139109432697296,
+        32.191192626953125
+      ],
+      "max": [
+        -15.00541877746582,
+        1.8597925901412964,
+        32.698341369628906
+      ],
+      "vertexCount": 8
+    },
+    {
+      "name": "planks_building-60016-35e5792bfb144b03268d",
+      "sourceNode": "building-60016-35e5792bfb144b03268d",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_building-60016-35e5792bfb144b03268d.fbx",
+      "position": [
+        -15.59000015258789,
+        1.5600013732910156,
+        35.0
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -15.827716827392578,
+        0.16138947010040283,
+        34.673484802246094
+      ],
+      "max": [
+        -14.819197654724121,
+        2.614732027053833,
+        35.7005615234375
+      ],
+      "vertexCount": 48
+    },
+    {
+      "name": "inn_building-60017-a9475773f2cb3492caff",
+      "sourceNode": "building-60017-a9475773f2cb3492caff",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/inn_building-60017-a9475773f2cb3492caff.fbx",
+      "position": [
+        -15.479999542236328,
+        4.462001800537109,
+        -9.319999694824219
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood",
+        "Volume_BlueSlate",
+        "Volume_BlueLight",
+        "Volume_Masonry",
+        "Volume_LightStone",
+        "Volume_DeepShade",
+        "Volume_Iron"
+      ],
+      "min": [
+        -21.30678939819336,
+        0.1613924205303192,
+        -14.838345527648926
+      ],
+      "max": [
+        -11.941346168518066,
+        7.331329345703125,
+        -4.012473106384277
+      ],
+      "vertexCount": 4004
+    },
+    {
+      "name": "chimney_building-60017-37daaa8d0562a4745c99",
+      "sourceNode": "building-60017-37daaa8d0562a4745c99",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/chimney_building-60017-37daaa8d0562a4745c99.fbx",
+      "position": [
+        -18.18000030517578,
+        6.159999847412109,
+        -14.75
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone",
+        "Volume_DeepShade"
+      ],
+      "min": [
+        -18.536439895629883,
+        4.398772239685059,
+        -15.3803071975708
+      ],
+      "max": [
+        -16.93566131591797,
+        6.294044017791748,
+        -13.779526710510254
+      ],
+      "vertexCount": 24
+    },
+    {
+      "name": "planks_building-60018-238bced5e925fb835ced",
+      "sourceNode": "building-60018-238bced5e925fb835ced",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_building-60018-238bced5e925fb835ced.fbx",
+      "position": [
+        -35.56999969482422,
+        2.1100006103515625,
+        -6.989999771118164
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -36.33163833618164,
+        0.16139163076877594,
+        -7.840036869049072
+      ],
+      "max": [
+        -34.35196304321289,
+        4.246623992919922,
+        -5.823935508728027
+      ],
+      "vertexCount": 48
+    },
+    {
+      "name": "tent_building-60018-f7fdfe66a4d7d11f467f",
+      "sourceNode": "building-60018-f7fdfe66a4d7d11f467f",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/tent_building-60018-f7fdfe66a4d7d11f467f.fbx",
+      "position": [
+        -33.055999755859375,
+        0.5730018615722656,
+        -4.057299613952637
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood",
+        "Volume_Canvas"
+      ],
+      "min": [
+        -36.49319076538086,
+        0.16139213740825653,
+        -8.612848281860352
+      ],
+      "max": [
+        -29.493581771850586,
+        3.704951047897339,
+        -1.5811713933944702
+      ],
+      "vertexCount": 392
+    },
+    {
+      "name": "bench_building-60018-79966ccad841f4306df5",
+      "sourceNode": "building-60018-79966ccad841f4306df5",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/bench_building-60018-79966ccad841f4306df5.fbx",
+      "position": [
+        -34.98500061035156,
+        0.5730018615722656,
+        -1.6835495233535767
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber"
+      ],
+      "min": [
+        -35.06686019897461,
+        0.16139213740825653,
+        -1.3473520278930664
+      ],
+      "max": [
+        -30.32767677307129,
+        1.8639014959335327,
+        0.8642671704292297
+      ],
+      "vertexCount": 32
+    },
+    {
+      "name": "rope_building-60018-72ffdfbcab735b6a8cda",
+      "sourceNode": "building-60018-72ffdfbcab735b6a8cda",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rope_building-60018-72ffdfbcab735b6a8cda.fbx",
+      "position": [
+        -37.67100143432617,
+        0.5730018615722656,
+        -2.7460994720458984
+      ],
+      "materials": [
+        "Volume_WarmTimber"
+      ],
+      "min": [
+        -40.96595764160156,
+        -1.4664809703826904,
+        -3.8523435592651367
+      ],
+      "max": [
+        -34.58294677734375,
+        0.2074728012084961,
+        -2.0976014137268066
+      ],
+      "vertexCount": 144
+    },
+    {
+      "name": "rope_building-60018-89a8e3c249aefb38b3ab",
+      "sourceNode": "building-60018-89a8e3c249aefb38b3ab",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rope_building-60018-89a8e3c249aefb38b3ab.fbx",
+      "position": [
+        -31.75200080871582,
+        -0.5740013122558594,
+        -2.6600000858306885
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_BlueSlate"
+      ],
+      "min": [
+        -33.628074645996094,
+        -1.7928416728973389,
+        -1.473827600479126
+      ],
+      "max": [
+        -28.96406364440918,
+        2.034759283065796,
+        -1.3129366636276245
+      ],
+      "vertexCount": 152
+    },
+    {
+      "name": "planks_building-60018-7a60d9bf4bfbb83d795e",
+      "sourceNode": "building-60018-7a60d9bf4bfbb83d795e",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_building-60018-7a60d9bf4bfbb83d795e.fbx",
+      "position": [
+        -31.091001510620117,
+        -1.167999267578125,
+        -8.563798904418945
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -29.085002899169922,
+        0.16139228641986847,
+        -7.283607006072998
+      ],
+      "max": [
+        -26.479942321777344,
+        3.938462495803833,
+        -4.436679363250732
+      ],
+      "vertexCount": 32
+    },
+    {
+      "name": "post_building-60018-0b88936457875b595641",
+      "sourceNode": "building-60018-0b88936457875b595641",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/post_building-60018-0b88936457875b595641.fbx",
+      "position": [
+        -37.053001403808594,
+        0.5730018615722656,
+        -1.945845603942871
+      ],
+      "materials": [
+        "Volume_WarmTimber"
+      ],
+      "min": [
+        -36.9299201965332,
+        0.16139158606529236,
+        -1.805104374885559
+      ],
+      "max": [
+        -36.00590896606445,
+        2.241697072982788,
+        -0.9650937914848328
+      ],
+      "vertexCount": 8
+    },
+    {
+      "name": "pavilion_building-60019-6ee9c9e9301a0aa97d23",
+      "sourceNode": "building-60019-6ee9c9e9301a0aa97d23",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/pavilion_building-60019-6ee9c9e9301a0aa97d23.fbx",
+      "position": [
+        -1.2100000381469727,
+        3.5600013732910156,
+        8.25
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood",
+        "Volume_BlueSlate",
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -5.9661760330200195,
+        0.16139182448387146,
+        3.8898823261260986
+      ],
+      "max": [
+        0.6927950382232666,
+        6.185847282409668,
+        10.324224472045898
+      ],
+      "vertexCount": 508
+    },
+    {
+      "name": "planks_building-60019-8414896418effa0392c0",
+      "sourceNode": "building-60019-8414896418effa0392c0",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_building-60019-8414896418effa0392c0.fbx",
+      "position": [
+        -3.4130001068115234,
+        0.8370018005371094,
+        10.017200469970703
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -3.7221508026123047,
+        0.16139191389083862,
+        9.431708335876465
+      ],
+      "max": [
+        -0.051763325929641724,
+        3.3135530948638916,
+        13.44287395477295
+      ],
+      "vertexCount": 32
+    },
+    {
+      "name": "pit_building-60019-f02c3e38ee4df66b0154",
+      "sourceNode": "building-60019-f02c3e38ee4df66b0154",
+      "category": "Buildings",
+      "file": "Assets/Models/Miniwow/Buildings/pit_building-60019-f02c3e38ee4df66b0154.fbx",
+      "position": [
+        -1.244800090789795,
+        -0.13899993896484375,
+        6.452700138092041
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone",
+        "Volume_DeepShade"
+      ],
+      "min": [
+        -7.232618808746338,
+        -0.1390227973461151,
+        2.951809883117676
+      ],
+      "max": [
+        5.041421413421631,
+        2.479302167892456,
+        13.492616653442383
+      ],
+      "vertexCount": 232
+    },
+    {
+      "name": "crossbeam_building-60019-94ea41fdf0458d8a9b3f",
+      "sourceNode": "building-60019-94ea41fdf0458d8a9b3f",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/crossbeam_building-60019-94ea41fdf0458d8a9b3f.fbx",
+      "position": [
+        1.473787546157837,
+        0.4399986267089844,
+        -1.2822206020355225
+      ],
+      "materials": [
+        "Volume_Iron"
+      ],
+      "min": [
+        0.3068045377731323,
+        0.16139203310012817,
+        -1.2470461130142212
+      ],
+      "max": [
+        3.414029359817505,
+        2.0286970138549805,
+        -0.6256008744239807
+      ],
+      "vertexCount": 32
+    },
+    {
+      "name": "rubble_building-60019-6526ccafcc55f392629d",
+      "sourceNode": "building-60019-6526ccafcc55f392629d",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/rubble_building-60019-6526ccafcc55f392629d.fbx",
+      "position": [
+        -0.10054469108581543,
+        0.18799972534179688,
+        -1.9340901374816895
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        -1.5081465244293213,
+        0.1613922268152237,
+        -3.389432430267334
+      ],
+      "max": [
+        3.0846076011657715,
+        2.117844343185425,
+        1.1235110759735107
+      ],
+      "vertexCount": 200
+    },
+    {
+      "name": "barrel_building-60019-39feeffcf5ed53f0e61d",
+      "sourceNode": "building-60019-39feeffcf5ed53f0e61d",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/barrel_building-60019-39feeffcf5ed53f0e61d.fbx",
+      "position": [
+        0.5979999303817749,
+        0.21699905395507812,
+        1.2615001201629639
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_CutWood",
+        "Volume_Iron"
+      ],
+      "min": [
+        0.4370388984680176,
+        0.16139209270477295,
+        1.1708406209945679
+      ],
+      "max": [
+        1.984724521636963,
+        1.5560215711593628,
+        2.7185258865356445
+      ],
+      "vertexCount": 312
+    },
+    {
+      "name": "barrel_building-60019-d105610b96f02f43a602",
+      "sourceNode": "building-60019-d105610b96f02f43a602",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/barrel_building-60019-d105610b96f02f43a602.fbx",
+      "position": [
+        0.05000000074505806,
+        0.6539993286132812,
+        6.619999885559082
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_Iron"
+      ],
+      "min": [
+        -0.5090519189834595,
+        0.1613922268152237,
+        6.060952663421631
+      ],
+      "max": [
+        1.6138726472854614,
+        2.141627311706543,
+        8.183877944946289
+      ],
+      "vertexCount": 288
+    },
+    {
+      "name": "barrel_building-60019-44897e6a3886551cff23",
+      "sourceNode": "building-60019-44897e6a3886551cff23",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/barrel_building-60019-44897e6a3886551cff23.fbx",
+      "position": [
+        1.0499999523162842,
+        -0.13899993896484375,
+        7.329999923706055
+      ],
+      "materials": [
+        "Volume_WarmTimber",
+        "Volume_CutWood",
+        "Volume_Iron"
+      ],
+      "min": [
+        1.386299729347229,
+        0.16139183938503265,
+        7.666302680969238
+      ],
+      "max": [
+        3.423161745071411,
+        2.243633508682251,
+        9.703164100646973
+      ],
+      "vertexCount": 312
+    },
+    {
+      "name": "planks_building-60019-a3f4dc509a422f394921",
+      "sourceNode": "building-60019-a3f4dc509a422f394921",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/planks_building-60019-a3f4dc509a422f394921.fbx",
+      "position": [
+        4.088600158691406,
+        -0.13899993896484375,
+        3.1936001777648926
+      ],
+      "materials": [
+        "Volume_CutWood"
+      ],
+      "min": [
+        4.369737148284912,
+        0.16139182448387146,
+        2.8290417194366455
+      ],
+      "max": [
+        4.678420543670654,
+        0.42306530475616455,
+        4.429117202758789
+      ],
+      "vertexCount": 8
+    },
+    {
+      "name": "crate_building-60019-795b9a92eb0d888711f7",
+      "sourceNode": "building-60019-795b9a92eb0d888711f7",
+      "category": "Props",
+      "file": "Assets/Models/Miniwow/Props/crate_building-60019-795b9a92eb0d888711f7.fbx",
+      "position": [
+        1.7999999523162842,
+        -0.13899993896484375,
+        9.601999282836914
+      ],
+      "materials": [
+        "Volume_DarkWood",
+        "Volume_WarmTimber",
+        "Volume_CutWood"
+      ],
+      "min": [
+        1.2982689142227173,
+        0.16139207780361176,
+        9.737082481384277
+      ],
+      "max": [
+        5.437228679656982,
+        3.0665907859802246,
+        12.662735939025879
+      ],
+      "vertexCount": 312
+    },
+    {
+      "name": "cliff_1087",
+      "sourceNode": "1087",
+      "category": "Terrain",
+      "file": "Assets/Models/Miniwow/Terrain/cliff_1087.fbx",
+      "position": [
+        -45.012847900390625,
+        0.4190216064453125,
+        32.460472106933594
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -129.90196228027344,
+        -39.22145080566406,
+        -51.20356750488281
+      ],
+      "max": [
+        -53.26398468017578,
+        0.5438849925994873,
+        71.4327163696289
+      ],
+      "vertexCount": 136
+    },
+    {
+      "name": "rock_1262",
+      "sourceNode": "1262",
+      "category": "Terrain",
+      "file": "Assets/Models/Miniwow/Terrain/rock_1262.fbx",
+      "position": [
+        -14.761348724365234,
+        2.8770341873168945,
+        -48.50944519042969
+      ],
+      "materials": [
+        "Volume_Masonry",
+        "Volume_LightStone"
+      ],
+      "min": [
+        -43.29819107055664,
+        -6.422194004058838,
+        -84.80921173095703
+      ],
+      "max": [
+        11.538399696350098,
+        12.176185607910156,
+        -27.771236419677734
+      ],
+      "vertexCount": 14
+    }
+  ],
+  "materials": [
+    {
+      "name": "Volume_DarkWood",
+      "color": [
+        0.09000000357627869,
+        0.03500000014901161,
+        0.01600000075995922,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_WarmTimber",
+      "color": [
+        0.23000000417232513,
+        0.10000000149011612,
+        0.035999998450279236,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_CutWood",
+      "color": [
+        0.38999998569488525,
+        0.20999999344348907,
+        0.07999999821186066,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_BlueSlate",
+      "color": [
+        0.04500000178813934,
+        0.11999999731779099,
+        0.27000001072883606,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_BlueLight",
+      "color": [
+        0.09000000357627869,
+        0.23000000417232513,
+        0.44999998807907104,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_Masonry",
+      "color": [
+        0.1899999976158142,
+        0.1599999964237213,
+        0.1899999976158142,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_LightStone",
+      "color": [
+        0.33000001311302185,
+        0.27000001072883606,
+        0.23999999463558197,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_DeepShade",
+      "color": [
+        0.02199999988079071,
+        0.01600000075995922,
+        0.014000000432133675,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_Iron",
+      "color": [
+        0.06499999761581421,
+        0.05999999865889549,
+        0.07500000298023224,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_LeafPurple",
+      "color": [
+        0.10999999940395355,
+        0.07500000298023224,
+        0.15000000596046448,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_Pine",
+      "color": [
+        0.04500000178813934,
+        0.09000000357627869,
+        0.08500000089406967,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_Leaf",
+      "color": [
+        0.07000000029802322,
+        0.11999999731779099,
+        0.05999999865889549,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_LeafOchre",
+      "color": [
+        0.18000000715255737,
+        0.17000000178813934,
+        0.05999999865889549,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_Gold",
+      "color": [
+        0.800000011920929,
+        0.4300000071525574,
+        0.054999999701976776,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_Fire",
+      "color": [
+        0.949999988079071,
+        0.25,
+        0.03500000014901161,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Original_New Material_0eea16",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Assets/Models/Miniwow/Textures/Original_New_Material_0eea16.png",
+      "unlit": true,
+      "roughness": 1
+    },
+    {
+      "name": "Volume_Feather",
+      "color": [
+        0.6299999952316284,
+        0.5699999928474426,
+        0.4000000059604645,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "Volume_Canvas",
+      "color": [
+        0.46000000834465027,
+        0.3100000023841858,
+        0.1599999964237213,
+        1.0
+      ],
+      "texture": "",
+      "unlit": false,
+      "roughness": 0.8600000143051147
+    }
+  ],
+  "camera": {
+    "position": [
+      74.67647552490234,
+      92.77222442626953,
+      108.67649841308594
+    ],
+    "forward": [
+      -0.5792280435562134,
+      -0.5735763907432556,
+      -0.5792280435562134
+    ],
+    "up": [
+      -0.40557968616485596,
+      0.8191521763801575,
+      -0.4055798053741455
+    ],
+    "verticalSize": 37.1875,
+    "referenceAspect": 1.1428571428571428
+  },
+  "limitations": [
+    "Source reconstruction retains documented silhouette and decorative navigation overlap limitations.",
+    "No new obstacle colliders or navigation bake are created."
+  ]
+}

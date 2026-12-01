@@ -53,3 +53,21 @@ Agent 配置已安装到 `C:/Users/Administrator/.codex/skills/rpg3x-migration`�
 
 用户明确要求登录UI优化为 **1080×1920竖屏**，覆盖此前横版要求。当前预制布局、完整背景、CanvasScaler、Game View、Player默认方向及UIStudio revision9已同步。交付与复验见 `../runs/20261201-login-portrait/`；不要回退运行历史横版生成脚本。
 竖屏切片独立验收已通过，截图为 runs/20261201-login-portrait/acceptance/closed.png；当前1080×1920为已验证UI基准，Unity已退出Play，Console零错误。
+
+## Miniwow 实模主场景（2026-12-01）
+
+用户单独授权将已制作的 Blender 实模拆分为 FBX，导入 rpg3x 并建立游戏主场景。已在 `client/Assets/Models/Miniwow/` 按 Buildings、Vegetation、Props、Terrain 分类导出 205 个 FBX（204 个可见实体加地形），附布局清单、18 个共享材质及地表纹理。
+
+`client/Assets/Scenes/Home.unity` 是独立的主场景美术基础，包含模型实例、正交相机、灯光和 PlayerSpawn；构建列表保留 App 为首场景并追加 Home。用户随后要求将 Main 改名为 Home，已通过 Unity 资产移动保留原 GUID，并同步生成工具的输出路径；此前验收报告中的 Main 为历史名称。本次未接入登录后的场景切换、角色控制或战斗，不推进 M1/M2。没有为装饰物生成碰撞体或重新烘焙导航。原 Blender 造型及装饰物与导航重叠的已知限制仍然有效。
+
+沿用 `Rpg3xIntegration.Configure` 的 Unity EditorSceneManager、AssetDatabase、PrefabUtility 原生资产制作方式；本次是 FBX 模型实例与场景制作，不修改 UI prefab，也不改 GamePlugin 的启动装配。`Rpg3xMainSceneBuilder.Build` 提供显式重建菜单；仅存在 `Library/MiniwowScene.request` 时才自动处理一次请求。输出固定场景路径属于编辑器制作目的地，不是业务运行时硬编码加载路径。
+
+导入误差和运行截图见 `runs/20261201-main-scene/`。源码漂移检查559文件无变化。静态检查保留原始结果：新增编辑器代码的 OX027 为场景制作输出路径人工复核项；已有 Login/生成配置代码问题不在本次资产导入中修改。
+
+## Login → Home 与原作相机（2026-12-01）
+
+最新切片状态为 accepted（Unity Editor 本地范围），独立验收结果见 `runs/20261201-home-entry/independent-acceptance.json`。现有登录按钮通过 LoginEntity → LoginSystem → 常驻 Master → HomeSystem 进入本地主城；场景与系统来自 Excel。Home 真正就绪后才关闭 Login/Launch，失败保留重试；连续点击、返回、异步加载中取消及重入均有运行证据。
+
+Home 的历史正交总览已替换为原作透视相机：35°/-135°、FOV25、原145.9焦点投影距离、裁面0.3/200；补偿导入高度偏移，支持有界拖动和缩放。独立复核确认205模型的位置和布局未变。1080×1920截图与完整运行用例在 `runs/20261201-home-entry/`，源码0规范错误、架构0问题，4项人工复核保留原报告。
+
+完整行为映射、复现和边界见 `modules/home-entry/README.md`。这是 Editor Local 主城入口，不是真实在线认证；Player 配置与资源打包、手机触摸实机、角色/导航/战斗仍未完成，不推进M1/M2整体状态。

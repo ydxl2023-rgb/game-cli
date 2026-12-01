@@ -108,7 +108,7 @@ public class GamePlugin : XPlugin
         }
 
         if (Excel.commonTextConfig == null || Excel.languageConfig == null
-            || Excel.loginServerConfig == null || Excel.functionSystemConfig == null)
+            || Excel.loginServerConfig == null || Excel.functionSystemConfig == null || Excel.sceneConfig == null)
             throw new InvalidOperationException("Required configuration is missing.");
 #else
         throw new NotSupportedException("Player configuration packaging has not been configured.");

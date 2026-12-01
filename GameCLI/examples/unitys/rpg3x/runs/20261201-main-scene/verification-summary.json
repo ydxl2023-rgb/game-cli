@@ -1,0 +1,23 @@
+{
+  "status": "self-tested",
+  "delivery": "205 FBX assets, 18 shared URP materials, Main.unity visual scene",
+  "sourceDrift": {
+    "files": 559,
+    "changed": 0
+  },
+  "verification": [
+    "Unity compilation completed",
+    "Play Mode rendered at 1080x1920 and 1600x1400",
+    "205 world mesh bounds matched Blender within 0.000015259 scene units",
+    "Ground alpha clipping corrected and visually rechecked",
+    "Independent static asset/reference acceptance passed"
+  ],
+  "scope": "Standalone visual main scene. Existing App/Login startup preserved. No login transition, player control, obstacle generation, or navigation rebake.",
+  "staticReview": {
+    "editorOX027": "Reviewed: fixed editor authoring destination, not runtime business scene loading. Raw analyzer finding retained.",
+    "existingRuntimeFindings": "Raw source-only run includes generated Config files and existing Login findings; not introduced or changed by this asset task.",
+    "architecture": "No reported cross-system dependencies."
+  },
+  "mechanism": "Rpg3xIntegration.Configure -> reuse Unity EditorSceneManager/AssetDatabase/PrefabUtility asset-authoring APIs. Exported FBX layout supplies placement; no parallel gameplay/resource framework introduced.",
+  "modelLimitations": "Original reconstruction silhouette and decorative navigation overlaps remain as previously reported."
+}

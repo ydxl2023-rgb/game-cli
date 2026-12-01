@@ -9,6 +9,9 @@ public partial class LoginEntity : XEntity
     /// <summary>Owned server definitions, independent of page lifetime.</summary>
     private List<ServerEntry> servers = new List<ServerEntry>();
 
+    /// <summary>Whether an accepted local scene entry is still in progress.</summary>
+    public bool enteringHome { get; private set; }
+
     /// <summary>Number of configured local servers.</summary>
     public int serverCount
     {
@@ -114,7 +117,7 @@ public partial class LoginEntity : XEntity
     {
         var entry = servers.Find(item => item.id == selectedServer);
 
-        return entry != null && entry.state != ServerState.Maintenance;
+        return !enteringHome && entry != null && entry.state != ServerState.Maintenance;
     }
 
     /// <summary>Update and persist the selected server.</summary>
@@ -122,7 +125,7 @@ public partial class LoginEntity : XEntity
     /// <returns>True when a positive server identifier has been saved.</returns>
     public bool SelectServer(int serverId)
     {
-        if (serverId <= 0 || !servers.Exists(entry => entry.id == serverId))
+        if (enteringHome || serverId <= 0 || !servers.Exists(entry => entry.id == serverId))
             return false;
 
         selectedServer = serverId;
@@ -146,6 +149,30 @@ public partial class LoginEntity : XEntity
         PlayerPrefs.Save();
 
         return true;
+    }
+
+    /// <summary>Accept one local entry while locking the selected server.</summary>
+    /// <returns>True when the local entry may start.</returns>
+    public bool BeginHomeEntry()
+    {
+        if (!CanEnter())
+            return false;
+
+        enteringHome = true;
+        messageId = Config.Excel.LOGIN_HOME_LOADING;
+
+        return true;
+    }
+
+    /// <summary>Release the entry lock and optionally record a completed local scene visit.</summary>
+    /// <param name="succeeded">Whether the Home scene became ready.</param>
+    /// <param name="failed">Whether loading failed and should display a retry message.</param>
+    public void EndHomeEntry(bool succeeded, bool failed)
+    {
+        enteringHome = false;
+        messageId = failed ? Config.Excel.LOGIN_HOME_FAILED : Config.Excel.LOGIN_PREVIEW;
+        if (succeeded)
+            RecordLoginServer();
     }
 
     /// <summary>Record a pending product operation without changing account state.</summary>

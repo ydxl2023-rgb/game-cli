@@ -60,6 +60,8 @@ namespace Config
         public const int LOGIN_FEATURE_PENDING = 1009;
         public const int LOGIN_PREVIEW = 1010;
         public const int LOGIN_NOTICE_PENDING = 1011;
+        public const int LOGIN_HOME_LOADING = 1012;
+        public const int LOGIN_HOME_FAILED = 1013;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

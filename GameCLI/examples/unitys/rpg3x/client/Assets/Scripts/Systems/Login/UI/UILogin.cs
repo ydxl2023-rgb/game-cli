@@ -14,20 +14,6 @@ public class UILogin : UIWidget<VMLogin>
     /// <summary>Detached catalog identifiers matching displayed option indices.</summary>
     private readonly List<int> serverIds = new List<int>();
 
-    /// <summary>Connect the two legacy interactions.</summary>
-    /// <returns>True when required references are available.</returns>
-    protected override bool Bind()
-    {
-        if (!serverDropdown)
-            return false;
-
-        vm.EnterClick = Send<ReqLoginEnterGame>;
-        serverDropdown.onValueChanged.RemoveListener(OnServerChanged);
-        serverDropdown.onValueChanged.AddListener(OnServerChanged);
-
-        return true;
-    }
-
     /// <summary>Release the native dropdown listener when its VM is released.</summary>
     /// <param name="refVM">View model being released.</param>
     public override void Unref(VM refVM)
@@ -65,9 +51,24 @@ public class UILogin : UIWidget<VMLogin>
         serverDropdown.options = options;
         serverDropdown.SetValueWithoutNotify(selectedIndex);
         serverDropdown.RefreshShownValue();
+        serverDropdown.interactable = !entity.enteringHome;
         vm.CanEnter = entity.CanEnter();
         vm.Message = entity.messageId == Config.Excel.LOGIN_PREVIEW
             ? string.Empty : CommonText.Get(entity.messageId);
+
+        return true;
+    }
+
+    /// <summary>Connect the two legacy interactions.</summary>
+    /// <returns>True when required references are available.</returns>
+    protected override bool Bind()
+    {
+        if (!serverDropdown)
+            return false;
+
+        vm.EnterClick = Send<ReqLoginEnterGame>;
+        serverDropdown.onValueChanged.RemoveListener(OnServerChanged);
+        serverDropdown.onValueChanged.AddListener(OnServerChanged);
 
         return true;
     }

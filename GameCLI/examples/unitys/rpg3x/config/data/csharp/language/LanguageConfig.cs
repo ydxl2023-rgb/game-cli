@@ -112,6 +112,16 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext1620 = 1995673592;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-1012-Context-17-2-0
+        /// 正在进入主城…
+        /// </summary>
+        public const int LGCommonTextContext1720 = 1705444980;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1013-Context-18-2-0
+        /// 主城加载失败，请重试
+        /// </summary>
+        public const int LGCommonTextContext1820 = 430109668;
+        /// <summary>
         /// LG-LoginServerConfig-LoginServer-1-Name-3-2-0
         /// 1 区 · 本地演示
         /// </summary>

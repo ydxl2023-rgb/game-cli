@@ -12,6 +12,8 @@ public class LoginSystem : RuntimeSystem
     {
         Subscribe<ReqLoginEnterGame>(OnEnterGame);
         Subscribe<ReqLoginSelectServer>(OnSelectServer);
+        Subscribe<HomeReady>(OnHomeReady);
+        Subscribe<LoginEntryReset>(OnEntryReset);
 
         return InstallLogin();
     }
@@ -20,6 +22,9 @@ public class LoginSystem : RuntimeSystem
     public override void OnDetive()
     {
         UnsubscribeAll();
+        var entity = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
+        if (entity)
+            entity.EndHomeEntry(false, false);
 
         UninstallLogin();
     }
@@ -74,13 +79,37 @@ public class LoginSystem : RuntimeSystem
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
     }
 
-    /// <summary>Report pending authentication without publishing success.</summary>
+    /// <summary>Request a local scene visit without publishing online authentication.</summary>
     /// <param name="request">Entry intent.</param>
     private void OnEnterGame(ReqLoginEnterGame request)
     {
         var entity = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
-        if (entity && entity.CanEnter())
-            ShowPending(Config.Excel.LOGIN_AUTH_PENDING);
+        if (entity && entity.BeginHomeEntry())
+        {
+            ShowPending(Config.Excel.LOGIN_HOME_LOADING);
+            XPluginUtility.FireEvent(new LocalHomeEntryRequested());
+        }
+    }
+
+    /// <summary>Record the selected local server only after scene readiness.</summary>
+    /// <param name="result">Home readiness notification.</param>
+    private void OnHomeReady(HomeReady result)
+    {
+        var entity = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
+        if (entity && entity.enteringHome)
+            entity.EndHomeEntry(true, false);
+    }
+
+    /// <summary>Restore the entry controls after a failed or canceled transition.</summary>
+    /// <param name="result">Transition result.</param>
+    private void OnEntryReset(LoginEntryReset result)
+    {
+        var entity = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
+        if (entity)
+        {
+            entity.EndHomeEntry(false, result.failed);
+            ShowPending(entity.messageId);
+        }
     }
 
     /// <summary>Persist a valid selected server and refresh the login page.</summary>

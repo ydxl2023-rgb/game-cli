@@ -1,6 +1,6 @@
 using Oathx.Widget;
 
-/// <summary>Bindings for the legacy login page adapted to landscape.</summary>
+/// <summary>Bindings for the legacy login page adapted to portrait.</summary>
 public partial class VMLogin : VM
 {
     /// <summary>Submit the selected server.</summary>
