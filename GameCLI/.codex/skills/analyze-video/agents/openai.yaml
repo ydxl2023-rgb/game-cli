@@ -1,0 +1,7 @@
+interface:
+  display_name: "视频分析"
+  short_description: "分析视频时自动使用，以聚合图分析内容、运动与 UI 动效"
+  default_prompt: "使用 $analyze-video 快速分析本地视频中的画面变化或 UI 动效。"
+
+policy:
+  allow_implicit_invocation: true
