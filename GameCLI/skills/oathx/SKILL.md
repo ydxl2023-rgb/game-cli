@@ -12,6 +12,7 @@ description: 整理和使用 com.oathx.* Unity 框架的开发规范，按框架
 | 目录 | 适用任务 |
 | --- | --- |
 | [system-development](system-development/SKILL.md) | 独立 agent 将标准模板适配为具体产品系统的共享开发流程 |
+| [rpg3x-migration](rpg3x-migration/SKILL.md) | rpg3x 旧 Lua DEMO 的 UI/玩法迁移到当前 C# 框架，先本地运行再接服务端 |
 | [framework](framework/SKILL.md) | 一次性建立开发环境：包安装、CLI、生成器、最小启动与验收 |
 | [practice](practice/SKILL.md) | 从 development 初始化无业务系统的干净工程，用于 GameCLI 实践与测试 |
 | [core](core/SKILL.md) | XApp、插件、系统生命周期与事件 |

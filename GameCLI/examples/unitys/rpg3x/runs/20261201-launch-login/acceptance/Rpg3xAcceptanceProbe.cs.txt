@@ -1,0 +1,157 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Newtonsoft.Json;
+using Oathx.Core;
+using Oathx.Entity;
+using Oathx.Widget;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+public static class Rpg3xAcceptanceProbe
+{
+    private static string PathOf(Transform value)
+    {
+        return value.parent ? PathOf(value.parent) + "/" + value.name : value.name;
+    }
+    private static T[] Scene<T>() where T : Component
+    {
+        return Resources.FindObjectsOfTypeAll<T>().Where(x => x.gameObject.scene.IsValid()).ToArray();
+    }
+    private static object Hit(Button button)
+    {
+        var rect = button.transform as RectTransform;
+        Vector3[] corners = new Vector3[4];
+        rect.GetWorldCorners(corners);
+        Vector2 position = RectTransformUtility.WorldToScreenPoint(null, (corners[0]+corners[2])/2);
+        var data = new PointerEventData(EventSystem.current) { position = position };
+        var hits = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(data, hits);
+        var top = hits.Count == 0 ? null : hits[0].gameObject;
+        var handler = top ? ExecuteEvents.GetEventHandler<IPointerClickHandler>(top) : null;
+        return new { path=PathOf(button.transform), position=new[]{position.x,position.y}, top=top?PathOf(top.transform):null,
+            handler=handler?PathOf(handler.transform):null, matches=handler==button.gameObject,
+            interactable=button.IsInteractable() };
+    }
+    public static string State()
+    {
+        var e=XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
+        var login=Scene<UILogin>().Where(x=>x.gameObject.activeInHierarchy).ToArray();
+        var selector=Scene<UIServerSelect>().Where(x=>x.gameObject.activeInHierarchy).ToArray();
+        return JsonConvert.SerializeObject(new {screen=new[]{Screen.width,Screen.height},loginCount=login.Length,
+            selectorCount=selector.Length,selected=e.selectedServer,recent=e.recentServer,pid=e.pid,canEnter=e.CanEnter(),
+            message=CommonText.Get(e.messageId),serverCount=e.serverCount,
+            launch=Scene<XLauncher>().Select(x=>new{path=PathOf(x.transform),active=x.gameObject.activeSelf}),
+            texts=Scene<Text>().Where(x=>x.gameObject.activeInHierarchy).Select(x=>new{path=PathOf(x.transform),text=x.text}),
+            buttons=Scene<Button>().Where(x=>x.gameObject.activeInHierarchy).Select(Hit)});
+    }
+    public static string Click(string path)
+    {
+        var button=Scene<Button>().Single(x=>x.gameObject.activeInHierarchy && (PathOf(x.transform)==path||x.name==path|| (path.StartsWith("text:") && x.GetComponentsInChildren<Text>().Any(t=>t.text==path.Substring(5)))));
+        var rect=button.transform as RectTransform;Vector3[] corners=new Vector3[4];rect.GetWorldCorners(corners);
+        var data=new PointerEventData(EventSystem.current){position=RectTransformUtility.WorldToScreenPoint(null,(corners[0]+corners[2])/2),button=PointerEventData.InputButton.Left};
+        var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);
+        var handler=hits.Count==0?null:ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject);
+        if(handler!=button.gameObject)throw new InvalidOperationException("Pointer blocked: "+JsonConvert.SerializeObject(Hit(button)));
+        ExecuteEvents.Execute(handler,data,ExecuteEvents.pointerDownHandler);
+        ExecuteEvents.Execute(handler,data,ExecuteEvents.pointerUpHandler);
+        ExecuteEvents.Execute(handler,data,ExecuteEvents.pointerClickHandler);
+        return JsonConvert.SerializeObject(Hit(button));
+    }
+    public static string Lifecycle(string action)
+    {
+        var system=XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<LoginSystem>();
+        if(action=="deactivate")system.Detive();
+        else if(action=="activate")system.Active();
+        else throw new ArgumentException(action);
+        return State();
+    }
+    public static string RefreshTwice()
+    {
+        var e=XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
+        var widget=Scene<UILogin>().Single(x=>x.gameObject.activeInHierarchy);
+        widget.Invalidate(e);widget.Invalidate(e);
+        return State();
+    }
+    public static string EntityIntegrity()
+    {
+        var e=XEntityManager.GetSingleton().QueryEntity<LoginEntity>();var selected=e.selectedServer;
+        var list=e.GetServers();var original=list[0].name;list[0].name="mutated snapshot";
+        var current=e.GetSelectedServer();if(current!=null)current.name="mutated selection snapshot";
+        bool rejected=!e.SetServers(new[]{new ServerEntry{id=1,name="a",state=ServerState.Normal},new ServerEntry{id=1,name="b",state=ServerState.Normal}});
+        return JsonConvert.SerializeObject(new{snapshotDetached=e.GetServers()[0].name==original,
+            selectionDetached=e.GetSelectedServer().name!="mutated selection snapshot",rejected,
+            invalidSelectionRejected=!e.SelectServer(-1),selectionUnchanged=e.selectedServer==selected,count=e.serverCount});
+    }
+    public static string Launch(string operation,string number)
+    {
+        var view=Scene<XLauncher>().Single();
+        if(operation=="loading")view.ShowLoading();
+        else if(operation=="update")view.ShowUpdate();
+        else if(operation=="hide")view.Hide();
+        else if(operation=="show")view.Show();
+        else if(operation=="background")view.ShowBackground();
+        if(number!="")view.UpdateProgress(number=="NaN"?float.NaN:float.Parse(number,System.Globalization.CultureInfo.InvariantCulture),"Acceptance");
+        Func<string,object> field=name=>typeof(XLauncher).GetField(name,BindingFlags.Instance|BindingFlags.NonPublic).GetValue(view);
+        var fill=(RectTransform)field("fill");var handle=(RectTransform)field("handle");
+        return JsonConvert.SerializeObject(new{active=view.gameObject.activeSelf,loading=((GameObject)field("loading")).activeSelf,
+            update=((GameObject)field("update")).activeSelf,loadingText=((Text)field("loadingText")).text,
+            downloadText=((Text)field("downloadText")).text,fillMin=new[]{fill.anchorMin.x,fill.anchorMin.y},fillMax=new[]{fill.anchorMax.x,fill.anchorMax.y},
+            fillOffsetMin=new[]{fill.offsetMin.x,fill.offsetMin.y},fillOffsetMax=new[]{fill.offsetMax.x,fill.offsetMax.y},handleMin=new[]{handle.anchorMin.x,handle.anchorMin.y},handleMax=new[]{handle.anchorMax.x,handle.anchorMax.y},
+            handlePosition=new[]{handle.anchoredPosition.x,handle.anchoredPosition.y}});
+    }
+    public static string Screenshot(string filename)
+    {
+        string path=System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath,"../../runs/20261201-launch-login/acceptance/",filename));
+        ScreenCapture.CaptureScreenshot(path,1);
+        return path;
+    }
+
+    public static string InFlightStop()
+    {
+        var system=XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<LoginSystem>();
+        system.Detive();system.Active();system.Detive();
+        return State();
+    }
+    public static string ClickFraction(string name,float x,float y)
+    {
+        var b=Scene<Button>().Single(v=>v.gameObject.activeInHierarchy&&v.name==name);
+        Vector3[] c=new Vector3[4];((RectTransform)b.transform).GetWorldCorners(c);
+        var world=c[0]+(c[2]-c[0]);world.x=c[0].x+(c[2].x-c[0].x)*x;world.y=c[0].y+(c[2].y-c[0].y)*y;
+        var d=new PointerEventData(EventSystem.current){position=RectTransformUtility.WorldToScreenPoint(null,world),button=PointerEventData.InputButton.Left};
+        var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(d,hits);
+        var handler=hits.Count==0?null:ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject);
+        bool matches=handler==b.gameObject;
+        if(matches){ExecuteEvents.Execute(handler,d,ExecuteEvents.pointerDownHandler);ExecuteEvents.Execute(handler,d,ExecuteEvents.pointerUpHandler);ExecuteEvents.Execute(handler,d,ExecuteEvents.pointerClickHandler);}
+        return JsonConvert.SerializeObject(new{name,x,y,matches,top=hits.Count==0?null:PathOf(hits[0].gameObject.transform),message=CommonText.Get(XEntityManager.GetSingleton().QueryEntity<LoginEntity>().messageId)});
+    }
+    public static string ScrollServers(float amount)
+    {
+        var t=Scene<RectTransform>().Single(x=>x.gameObject.activeInHierarchy&&PathOf(x).EndsWith("ServerInfoGroup/Viewport"));
+        Vector3[] c=new Vector3[4];t.GetWorldCorners(c);
+        var d=new PointerEventData(EventSystem.current){position=RectTransformUtility.WorldToScreenPoint(null,(c[0]+c[2])/2),scrollDelta=new Vector2(0,amount)};
+        var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(d,hits);
+        var target=hits.First().gameObject;var handler=ExecuteEvents.GetEventHandler<IScrollHandler>(target);
+        ExecuteEvents.ExecuteHierarchy(target,d,ExecuteEvents.scrollHandler);
+        return JsonConvert.SerializeObject(new{target=PathOf(target.transform),handler=handler?PathOf(handler.transform):null});
+    }
+    public static string Diagnostics()
+    {
+        var system=XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<LoginSystem>();
+        var listeners=(System.Collections.IDictionary)typeof(XEventModule).GetField("listeners",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(system);
+        var counts=new List<object>();
+        foreach(System.Collections.DictionaryEntry entry in listeners)
+        {
+            var list=(System.Collections.ICollection)entry.Value.GetType().GetProperty("events").GetValue(entry.Value);
+            counts.Add(new{type=entry.Key,count=list.Count});
+        }
+        var app=Scene<XApp>().Single();var launch=(XLauncher)typeof(XApp).GetField("launcher",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(app);
+        var rt=(RectTransform)launch.transform;
+        return JsonConvert.SerializeObject(new{listeners=counts,launchReference=PathOf(launch.transform),
+            rootMin=new[]{rt.anchorMin.x,rt.anchorMin.y},rootMax=new[]{rt.anchorMax.x,rt.anchorMax.y},
+            animators=Scene<Animator>().Where(x=>x.gameObject.activeInHierarchy).Select(x=>new{path=PathOf(x.transform),enabled=x.enabled,
+                state=x.GetCurrentAnimatorStateInfo(0).fullPathHash,time=x.GetCurrentAnimatorStateInfo(0).normalizedTime})});
+    }
+}

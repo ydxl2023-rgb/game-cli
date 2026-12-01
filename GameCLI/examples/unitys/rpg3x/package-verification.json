@@ -1,0 +1,23 @@
+{
+  "verifiedSourceFiles": 719,
+  "targetDifferences": [
+    {
+      "sha256": "cf2ba6afd6853ca593a5fc6abf6ac3275b73d68c74bc5863792a01e3da61d613",
+      "path": "client/LocalPackages/com.oathx.core/Runtime\\XApp.cs"
+    },
+    {
+      "sha256": "351ea8d83b64fbaab71e4b28913aad96bc4910416af36776518f64c349663750",
+      "path": "client/LocalPackages/com.oathx.core/Runtime\\XEventModule.cs"
+    },
+    {
+      "sha256": "de1d97242c97a20d8868698d10435161d4e0146db3ccad74d2a8b8b768587fed",
+      "path": "client/LocalPackages/com.oathx.widget/Editor\\WidgetMetadataPrefabGenerator.cs"
+    }
+  ],
+  "sourceChangesSinceSnapshot": [],
+  "reasons": [
+    "Skip unconfigured tracking service registration.",
+    "Guard TMP-only metadata type with !USE_OLD_TEXT.",
+    "Make XEventModule.Active idempotent for repeated activation."
+  ]
+}

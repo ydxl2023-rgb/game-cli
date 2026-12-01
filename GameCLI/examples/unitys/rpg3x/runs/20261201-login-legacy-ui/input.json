@@ -1,0 +1,735 @@
+{
+  "root": "T1T1Login0",
+  "design": {
+    "schemaVersion": 1,
+    "rootId": "Canvas",
+    "name": "Rpg3x Legacy Login Landscape",
+    "width": 1920,
+    "height": 1080,
+    "nodes": [
+      {
+        "id": "T1T1Login0",
+        "parent": null,
+        "name": "Login",
+        "type": "Container",
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "color": "#ffffff",
+        "text": "",
+        "fontSize": 30,
+        "active": true,
+        "surface": "transparent",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 1,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "id": "LegacyBackground",
+        "parent": "T1T1Login0",
+        "name": "Background",
+        "type": "Image",
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "color": "#ffffff",
+        "text": "",
+        "fontSize": 30,
+        "active": true,
+        "image": "6943ff4fc029ffb78c811383e0159bb7ab673063946028ac41dd335128ffd9b5",
+        "imageFit": "cover",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 1920,
+            "y": 1080
+          }
+        },
+        "uvRect": {
+          "x": 0,
+          "y": 0.341796875,
+          "width": 1,
+          "height": 0.31640625
+        }
+      },
+      {
+        "id": "LegacyLogo",
+        "parent": "T1T1Login0",
+        "name": "Logo",
+        "type": "Image",
+        "x": 615,
+        "y": 55,
+        "width": 690,
+        "height": 194,
+        "color": "#ffffff",
+        "text": "",
+        "fontSize": 30,
+        "active": true,
+        "image": "a89a416baceab792da9ef26b6cd259844f227f6196b997c371c7f4f2ee32416f",
+        "imageFit": "contain",
+        "animationHost": true,
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "anchoredPosition": {
+            "x": 960,
+            "y": -152
+          },
+          "sizeDelta": {
+            "x": 690,
+            "y": 194
+          }
+        }
+      },
+      {
+        "id": "ServerTitle",
+        "parent": "T1T1Login0",
+        "name": "ServerTitle",
+        "type": "Text",
+        "x": 650,
+        "y": 712,
+        "width": 170,
+        "height": 64,
+        "color": "#74ff00",
+        "text": "服务器",
+        "fontSize": 32,
+        "active": true,
+        "textAlign": "right",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 650,
+            "y": -712
+          },
+          "sizeDelta": {
+            "x": 170,
+            "y": 64
+          }
+        }
+      },
+      {
+        "id": "ServerDropdown",
+        "parent": "T1T1Login0",
+        "name": "ServerDropdown",
+        "type": "Image",
+        "x": 850,
+        "y": 712,
+        "width": 420,
+        "height": 64,
+        "color": "#ffffff",
+        "text": "",
+        "fontSize": 30,
+        "active": true,
+        "image": "249375fb25c3b7858d99ad9a5f3149c293fadf13ed4530889d05421c5bba8075",
+        "imageFit": "100% 100%",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 850,
+            "y": -712
+          },
+          "sizeDelta": {
+            "x": 420,
+            "y": 64
+          }
+        }
+      },
+      {
+        "id": "ServerCaption",
+        "parent": "ServerDropdown",
+        "name": "Label",
+        "type": "Text",
+        "x": 14,
+        "y": 0,
+        "width": 348,
+        "height": 64,
+        "color": "#ffffff",
+        "text": "",
+        "fontSize": 30,
+        "active": true,
+        "textAlign": "center",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 14,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 348,
+            "y": 64
+          }
+        }
+      },
+      {
+        "id": "ServerArrow",
+        "parent": "ServerDropdown",
+        "name": "Arrow",
+        "type": "Text",
+        "x": 370,
+        "y": 4,
+        "width": 42,
+        "height": 56,
+        "color": "#ffffff",
+        "text": "▼",
+        "fontSize": 24,
+        "active": true,
+        "textAlign": "center",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 370,
+            "y": -4
+          },
+          "sizeDelta": {
+            "x": 42,
+            "y": 56
+          }
+        }
+      },
+      {
+        "id": "ServerTemplate",
+        "parent": "ServerDropdown",
+        "name": "Template",
+        "type": "Container",
+        "x": 0,
+        "y": -308,
+        "width": 420,
+        "height": 300,
+        "color": "#ffffff",
+        "text": "",
+        "fontSize": 30,
+        "active": false,
+        "surface": "transparent",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 1,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 8
+          },
+          "sizeDelta": {
+            "x": 0,
+            "y": 300
+          }
+        }
+      },
+      {
+        "id": "ServerViewport",
+        "parent": "ServerTemplate",
+        "name": "Viewport",
+        "type": "Container",
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 300,
+        "color": "#ffffff",
+        "text": "",
+        "fontSize": 30,
+        "active": true,
+        "surface": "transparent",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 420,
+            "y": 300
+          }
+        }
+      },
+      {
+        "id": "ServerContent",
+        "parent": "ServerViewport",
+        "name": "Content",
+        "type": "Container",
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 50,
+        "color": "#ffffff",
+        "text": "",
+        "fontSize": 30,
+        "active": true,
+        "surface": "transparent",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 1,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 0,
+            "y": 50
+          }
+        }
+      },
+      {
+        "id": "ServerItem",
+        "parent": "ServerContent",
+        "name": "Item",
+        "type": "Container",
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 50,
+        "color": "#ffffff",
+        "text": "",
+        "fontSize": 30,
+        "active": true,
+        "surface": "transparent",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0.5
+          },
+          "anchorMax": {
+            "x": 1,
+            "y": 0.5
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 0,
+            "y": 50
+          }
+        }
+      },
+      {
+        "id": "ServerItemBg",
+        "parent": "ServerItem",
+        "name": "ItemBackground",
+        "type": "Image",
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 50,
+        "color": "#ffffff",
+        "text": "",
+        "fontSize": 30,
+        "active": true,
+        "image": "5819ab5933c72c4de2c1cb839db4df61d5ec0e8bec06df1833ff479b2cf7cd65",
+        "imageFit": "100% 100%",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 420,
+            "y": 50
+          }
+        }
+      },
+      {
+        "id": "ServerItemText",
+        "parent": "ServerItem",
+        "name": "ItemLabel",
+        "type": "Text",
+        "x": 12,
+        "y": 0,
+        "width": 396,
+        "height": 50,
+        "color": "#ffffff",
+        "text": "服务器",
+        "fontSize": 28,
+        "active": true,
+        "textAlign": "center",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 12,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 396,
+            "y": 50
+          }
+        }
+      },
+      {
+        "id": "LegacyEnter",
+        "parent": "T1T1Login0",
+        "name": "Enter",
+        "type": "Button",
+        "x": 790,
+        "y": 842,
+        "width": 340,
+        "height": 110,
+        "color": "#ffffff",
+        "text": "",
+        "fontSize": 30,
+        "active": true,
+        "image": "31aa0729d5d2bb0ec35b3aba11382f8c6616ac2d529003f148a77da0d89272f3",
+        "imageFit": "100% 100%",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 790,
+            "y": -842
+          },
+          "sizeDelta": {
+            "x": 340,
+            "y": 110
+          }
+        }
+      },
+      {
+        "id": "LegacyEnterText",
+        "parent": "LegacyEnter",
+        "name": "Text",
+        "type": "Text",
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 110,
+        "color": "#ffffff",
+        "text": "登录",
+        "fontSize": 38,
+        "active": true,
+        "textAlign": "center",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 340,
+            "y": 110
+          }
+        }
+      },
+      {
+        "id": "LoginMessage",
+        "parent": "T1T1Login0",
+        "name": "Message",
+        "type": "Text",
+        "x": 300,
+        "y": 1002,
+        "width": 1320,
+        "height": 40,
+        "color": "#ffffff",
+        "text": "",
+        "fontSize": 24,
+        "active": true,
+        "textAlign": "center",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 300,
+            "y": -1002
+          },
+          "sizeDelta": {
+            "x": 1320,
+            "y": 40
+          }
+        }
+      }
+    ],
+    "animations": [
+      {
+        "id": "LegacyLogoIdle",
+        "hostNodeId": "LegacyLogo",
+        "clip": {
+          "name": "LegacyLogoIdle",
+          "curves": [
+            {
+              "targetNodeId": "LegacyLogo",
+              "component": "UnityEngine.RectTransform",
+              "property": "m_AnchoredPosition.x",
+              "sourcePath": "",
+              "preWrapMode": 2,
+              "postWrapMode": 2,
+              "keys": [
+                {
+                  "time": 0,
+                  "value": 960,
+                  "inTangent": 0,
+                  "outTangent": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334,
+                  "sourceTangentMode": 136
+                },
+                {
+                  "time": 1.8333334,
+                  "value": 960,
+                  "inTangent": 0,
+                  "outTangent": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334,
+                  "sourceTangentMode": 136
+                },
+                {
+                  "time": 3,
+                  "value": 960,
+                  "inTangent": 0,
+                  "outTangent": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334,
+                  "sourceTangentMode": 136
+                }
+              ]
+            },
+            {
+              "targetNodeId": "LegacyLogo",
+              "component": "UnityEngine.RectTransform",
+              "property": "m_AnchoredPosition.y",
+              "sourcePath": "",
+              "preWrapMode": 2,
+              "postWrapMode": 2,
+              "keys": [
+                {
+                  "time": 0,
+                  "value": -152,
+                  "inTangent": 0,
+                  "outTangent": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334,
+                  "sourceTangentMode": 136
+                },
+                {
+                  "time": 1.8333334,
+                  "value": -169.76469999999995,
+                  "inTangent": 0,
+                  "outTangent": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334,
+                  "sourceTangentMode": 136
+                },
+                {
+                  "time": 2.5333333,
+                  "value": -157.57000000000005,
+                  "inTangent": 15.226894,
+                  "outTangent": 15.226894,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334,
+                  "sourceTangentMode": 136
+                },
+                {
+                  "time": 3,
+                  "value": -152,
+                  "inTangent": 0,
+                  "outTangent": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334,
+                  "sourceTangentMode": 136
+                }
+              ]
+            }
+          ],
+          "loopTime": true,
+          "startTime": 0,
+          "stopTime": 3,
+          "wrapMode": 0,
+          "frameRate": 30
+        },
+        "state": {
+          "name": "LegacyLogoIdle",
+          "speed": 1,
+          "default": true,
+          "cycleOffset": 0,
+          "writeDefaultValues": true
+        }
+      }
+    ]
+  }
+}

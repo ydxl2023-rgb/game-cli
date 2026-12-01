@@ -1,0 +1,2947 @@
+{
+  "baseline": "development current working tree",
+  "unity": "2022.3.62f2",
+  "bridgeSource": "G:\\gameai\\ugame-ai-cli\\app\\client\\LocalPackages\\com.oathx.unitycli",
+  "packages": [
+    {
+      "package": "com.oathx.avatar",
+      "source": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.avatar",
+      "svnInfo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<info>\n<entry\n   path=\"GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.avatar\"\n   revision=\"123\"\n   kind=\"dir\">\n<url>svn://gitee.com/oathxv/com.oathx.avatar/branches/gamecli</url>\n<relative-url>^/</relative-url>\n<repository>\n<root>svn://gitee.com/oathxv/com.oathx.avatar/branches/gamecli</root>\n<uuid>f2c6aabb-5984-8c15-ba83-1531a1ab18a0</uuid>\n</repository>\n<wc-info>\n<wcroot-abspath>G:/Works/GameCLI/GameCLI/examples/unitys/development/client/LocalPackages/com.oathx.avatar</wcroot-abspath>\n<schedule>normal</schedule>\n<depth>infinity</depth>\n</wc-info>\n<commit\n   revision=\"123\">\n<author>\u95c8\u6395\uff5e &lt;382508429@qq.com&gt;</author>\n<date>2026-10-07T18:06:40.000000Z</date>\n</commit>\n</entry>\n</info>\n",
+      "svnStatus": "",
+      "files": [
+        {
+          "path": "Editor.meta",
+          "sha256": "7dbec6d7bf14328406a7fb63d3d232f17975c2091f457c184e9bb6f971cbdb76"
+        },
+        {
+          "path": "package.json",
+          "sha256": "a8dc7028e588b2b0f5a79e2c5509479d07e83de42eb554cacf8d9570e7de21f8"
+        },
+        {
+          "path": "package.json.meta",
+          "sha256": "0b0d42840c3f08c55d177af5ce71779c69fe013cf909e5fb7dd31a3834ba5c87"
+        },
+        {
+          "path": "README.en.md",
+          "sha256": "761d273ae438c74ab9154174edc247d75480bc1ae5acc12727bf53f08e8d12b9"
+        },
+        {
+          "path": "README.en.md.meta",
+          "sha256": "afd4a389470da7cd512681a6b3596a1a25bfa9a1b641185447ed493a483c03e1"
+        },
+        {
+          "path": "README.md",
+          "sha256": "60dc944e520eebd157170f64d6eeb3606e41a9a9e534a50ae9b1d32bea646c25"
+        },
+        {
+          "path": "README.md.meta",
+          "sha256": "9cbb2f152f1b4919297c056f02b891b2621c2ebbe23f396706aca367cafc63f5"
+        },
+        {
+          "path": "Runtime.meta",
+          "sha256": "a9edda398b5930d9fb1bbf40306e5a03a4ee4133ab9289faf4f38bc9cf82ecc8"
+        },
+        {
+          "path": "Editor\\oathx.avatar.editor.asmdef",
+          "sha256": "edf987878b9d95da48e37d753ed164f0221f99a870d9dbdc30d7dcfd104ba393"
+        },
+        {
+          "path": "Editor\\oathx.avatar.editor.asmdef.meta",
+          "sha256": "7642193b41c3ea26c76a3e627b70a183996b76027100186cb1a924fa739e5eda"
+        },
+        {
+          "path": "Editor\\Postprocessor.meta",
+          "sha256": "a86b8110f61ab9488c726a76577d9eeff4248bb4eafa0b7c4eac97faff0c6676"
+        },
+        {
+          "path": "Editor\\Tables.meta",
+          "sha256": "9011ce143660ed79acd4c288454bd57c67baeefbbd50a3eb5ffcab40d203b43c"
+        },
+        {
+          "path": "Editor\\XAvatarUtility.cs",
+          "sha256": "8ad62cd3159903bf82a6e32fea5a0ef11d6d58858cbc6a37f70f50ef9c08b104"
+        },
+        {
+          "path": "Editor\\XAvatarUtility.cs.meta",
+          "sha256": "03781dbda954a5bd357cc95d220030b7317d4ebbf8a104a8a62056aa4bfe9af1"
+        },
+        {
+          "path": "Runtime\\Avatar.meta",
+          "sha256": "d2aeddfbe678d5de4e90243f2c8719061d7fc89d58229db84a7db603ae3156d1"
+        },
+        {
+          "path": "Runtime\\Bullet.meta",
+          "sha256": "e7f5e267014cc0bfe69cc9fe27fcc008edb4a60ad6401ed4e48d6095e3ba527c"
+        },
+        {
+          "path": "Runtime\\Effect.meta",
+          "sha256": "a186468978ca1786c5ceec8391255afaba361736ab0a043a1f43d830399efd6d"
+        },
+        {
+          "path": "Runtime\\oathx.avatar.asmdef",
+          "sha256": "89738dcfdebf379223794103e62a98c9dccca0f78484580a51a7ae8387c8457a"
+        },
+        {
+          "path": "Runtime\\oathx.avatar.asmdef.meta",
+          "sha256": "1259e528c759b08dc25392d5d7f29c2ea451c604d1baefa26276d9a79310d2b0"
+        },
+        {
+          "path": "Editor\\Postprocessor\\XAvatarFBXMaterialEditor.cs",
+          "sha256": "b8949c803345a99186561a235a7cbf354862f160dff73712f809f314a9774086"
+        },
+        {
+          "path": "Editor\\Postprocessor\\XAvatarFBXMaterialEditor.cs.meta",
+          "sha256": "7df0ae3202cc0eb9d1f837da10d09837212c82986b245cf8f0d13a4e8735ad71"
+        },
+        {
+          "path": "Editor\\Postprocessor\\XAvatorFBXPostprocessor.cs",
+          "sha256": "768e9444b31b6f22463535bc04185986dd859ae38ac55152314159b664ced454"
+        },
+        {
+          "path": "Editor\\Postprocessor\\XAvatorFBXPostprocessor.cs.meta",
+          "sha256": "e21de788715de49dbf708d8108a5e4747c28e5876613f68ea822fcf983e11e58"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarAnimationClipInfoProperties.cs",
+          "sha256": "4a93aa4ac1947ab15e5d3e364e3122bccd90372ff1c9881887ddb8e5f5d9824e"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarAnimationClipInfoProperties.cs.meta",
+          "sha256": "945a65eba361e812a0b16daf4cd4f438a20523012c183b16e00e65b0b58310c0"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarAnimationClipTab.cs",
+          "sha256": "e3a8627d074ff255f3554a2b3912b047c313a2168676f2f3a12b119cc65f0481"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarAnimationClipTab.cs.meta",
+          "sha256": "5d9b80480c512e22c4cce114f852928d6aac68c79c4d871606b3efc38c930918"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarEditorSetting.cs",
+          "sha256": "a006e5468d60fcc53d5deaa482ebeb9495d430f1d6a164f1eaad363763cb2546"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarEditorSetting.cs.meta",
+          "sha256": "ab55f8610b8100010472c3d110197f236946817e7b2dc97a4cd8fc55758406db"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarInspectorSettingWindow.cs",
+          "sha256": "1e208d613ff1a7cefa0a1bcc1ae1bdb843dde67e8a4c8ebf6f09149a7f53b1ce"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarInspectorSettingWindow.cs.meta",
+          "sha256": "9a561e8f5a1ede598b57a3cd75d3596008662fbd07593a482c215b711f623243"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarInspectorWindow.cs",
+          "sha256": "488ad8fdea0513970c166c27440af00e50b8c66e4de5881b075169882b8bd040"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarInspectorWindow.cs.meta",
+          "sha256": "1a00b1a83841bafd72d95e520f03c678ea783ec93237a2c87bede9d5722179c1"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarPartTreeView.cs",
+          "sha256": "c702038bea6357bedbd89302eea859b5528dbb957fb2e0229ee450533be20757"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarPartTreeView.cs.meta",
+          "sha256": "b5c79cbe1cd7c4e5da827ea3866fb50129f0eac76e9c1715727e28b5d42ff228"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarTabPage.cs",
+          "sha256": "24e3be9ce429d19c2ecdf890ec4b9fcf25771b4793caac19bcc2126b75cc6dda"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarTabPage.cs.meta",
+          "sha256": "4e7bad2e5652bf3c4f620d63518221f08f2d7d159a94672adf6b305914d83398"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarTreeView.cs",
+          "sha256": "77c007d85b5b4dec237ca9768d82200f51138d389461992cc48d428f4bbef6ae"
+        },
+        {
+          "path": "Editor\\Tables\\XAvatarTreeView.cs.meta",
+          "sha256": "889e841a493e22ca4b1b97fd453925740bc0ae76947554f3a2a020a7fbc439da"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarActor.cs",
+          "sha256": "ebab48afeeb3db5f0c53df8a20222efc9f01af497c98b89d9194a8dc1191ac0b"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarActor.cs.meta",
+          "sha256": "45ced03eabf3690092dfc9558e12636260354a818701bdfd6f7aa7f7d57bb796"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarAttach.cs",
+          "sha256": "7275ff8e0bea82f9b67f4844678a043f6a11efe5f123bb14f30406e121c9e7ec"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarAttach.cs.meta",
+          "sha256": "75c07b2c5c7a388c2fcc5260145e2e2a883b29e7d41c721500aa2dce4a9b0459"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarAttachElement.cs",
+          "sha256": "db978c7ca2b01e10134b6c6ded6a2128e7e78a09cb600930b4459e77a1a134cb"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarAttachElement.cs.meta",
+          "sha256": "ca9e9669bbcc85332fa28d004644e01acb06c2cf0e8fe6e035f98d886fe438b1"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarAttackFrame.cs",
+          "sha256": "22a92f8f76ffe21096a2a4bf13ef47cccd3cd83f05c554a7fa060369b8f7be89"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarAttackFrame.cs.meta",
+          "sha256": "32b1a58efd7ecf6a0acf77fc5e4c32f93911db7c63c3dc3d6dbec4d68de242cd"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarCoreCoroutine.cs",
+          "sha256": "abe1f767886ef432873be9608e940df4e9dab2c996f5163303a5ff2202172021"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarCoreCoroutine.cs.meta",
+          "sha256": "f7f0614b6e283b1252e7c18f1d087e052555fc9a0bafd777874750096a26f0c5"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarCoroutine.cs",
+          "sha256": "13730138f441f20501b55ae87579405f081e8f79a9851625df0e586be6ee72ec"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarCoroutine.cs.meta",
+          "sha256": "776aa0e0d86965dbb20cc5ce19ac0865c253a8d45667940e1c33211ec9556296"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarElement.cs",
+          "sha256": "82b5a2cf727008e2c4088f1e454a8bab15fb8205cc9c625a6ae38a1d369543ef"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarElement.cs.meta",
+          "sha256": "ff73d8f258b76f2ccc4b697de0c0213e46c332375592509efa06085943f96065"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarHuman.cs",
+          "sha256": "72b3f8d944b4315f68f778e348132cd3b6e1bf80ef4ef7435eed776fdd62a954"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarHuman.cs.meta",
+          "sha256": "01fd9bf12c932b647b9139ea81666e06010b32b28be78b33b006fd7bc23a8c4c"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarMoveCurve.cs",
+          "sha256": "eee37cfa72c6df90b695ad64b9192b1fe3d8e987095926d065018fc786cd400a"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarMoveCurve.cs.meta",
+          "sha256": "9426f3becc992c3b9e13a2f986ef06a44258daa99d3e8c5acf42e114172b6565"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarObject.cs",
+          "sha256": "12291c5bbfc48ffa0fc0425b02a41d4a1c267c768b30d6066cb7c3167aa95e79"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarObject.cs.meta",
+          "sha256": "e3855191198fee39075419271201be73f30feaf95320b5093f344bdd16350b30"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarPreload.cs",
+          "sha256": "4cc1a178bec9926b41de29b248f9641f8753c5adae96cd1ff2c81e0f065052a9"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarPreload.cs.meta",
+          "sha256": "0922f2b5c0d74134a70575b5800eb8569b47000bafce007091c394de57e406d5"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarRenderer.cs",
+          "sha256": "cf74ea7ab41a29aa8bdd38d54fa300ed058509228fdf03516df060511a21403f"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarRenderer.cs.meta",
+          "sha256": "a73a8088754bbe42224e7fd4519f2d52cce6a90c5f2f57a8e04a7385bdc3194e"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarRenderSetting.cs",
+          "sha256": "c31585f4b6d55098dcc4aba9b677ab31b399419f780c573e63dad465cfc8c9e4"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarRenderSetting.cs.meta",
+          "sha256": "57ed9ad422238fa361d871f93de45a88ca7081c85b231619507beb7398209041"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarSolidShadow.cs",
+          "sha256": "7f25125798977055430d4175120bd2c8752f77c7dabee78101f2d18efa46dcdd"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarSolidShadow.cs.meta",
+          "sha256": "ca4eda90d5f5218dd81d588be8762a5e9dc6cc079ace1e12e01960bb8b4a0a11"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarSystem.cs",
+          "sha256": "610ad9b53fe68f2a17d144c0bf5dde12c51bcfcb7b4ada5238d57ac153d6c1eb"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarSystem.cs.meta",
+          "sha256": "52fa094af02fec2d92b64b1dda02a273f5a117502103d6e1830733fc5d26bf2a"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarWarnFrameObject.cs",
+          "sha256": "53f903db5e57c75156d9ff7787d659654e776506d91e409cf71ad77988292313"
+        },
+        {
+          "path": "Runtime\\Avatar\\XAvatarWarnFrameObject.cs.meta",
+          "sha256": "31ae62b2f2579acc9fc02c9c50b3cc54fde75cda00ef6a69bb58af5e23e6e126"
+        },
+        {
+          "path": "Runtime\\Bullet\\XBulletComponent.cs",
+          "sha256": "178420ee23adb748556b45558af2ecd9dbb8672691e68695e159dabc7fa6529c"
+        },
+        {
+          "path": "Runtime\\Bullet\\XBulletComponent.cs.meta",
+          "sha256": "972903f5de994476c91e12489b9bcfe33f027fc08f5d87f4ca387b6ba736fd27"
+        },
+        {
+          "path": "Runtime\\Bullet\\XBulletManager.cs",
+          "sha256": "98faefa430fc39a8664859f536a9266dd3341253eba25aaed98dc0c506fe5c38"
+        },
+        {
+          "path": "Runtime\\Bullet\\XBulletManager.cs.meta",
+          "sha256": "7d696e9dba8ec17e6bbda8d051253f530a6053f2407000f248814281dc148c12"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectComponent.cs",
+          "sha256": "86025fee421fe78809515b68cde7fc188579f519f259de2757f9d2f8bb1325cc"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectComponent.cs.meta",
+          "sha256": "75c62e0d9952e8602f2af1b43b4f159cc6ffbde80b7dfb722dda23efa0e56823"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectConfigObject.cs",
+          "sha256": "f9ed833e22e5ce4d26d0199cd2eb15b25fd734edbcacd5df1c4b5b73d5842a78"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectConfigObject.cs.meta",
+          "sha256": "ac0b5958bf4ca5b1802870e6d9014682ea9f1eee14eb6264404326bfba87cf56"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectCoreCoroutine.cs",
+          "sha256": "933909c5ab7b5b93999beebadf459754eb0123404679bdd0774c674567c83f09"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectCoreCoroutine.cs.meta",
+          "sha256": "8ec9705b4247cc4cae4b23f084e040e1454e9a1ed16beebf2377382afd21f5cd"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectCoroutine.cs",
+          "sha256": "e7fb6a44baaae3e6178fb301c783c15b284d80dceac8e375a65ac41528904025"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectCoroutine.cs.meta",
+          "sha256": "15d13d2dd9083ace7bd7e9ea49348286386458a7dd52a9712c6578a78ed944f5"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectLineRender.cs",
+          "sha256": "fe9cf0163a77f781add605ae56b5ffd6c55f2f91bfcf06114d45f7e4005821cc"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectLineRender.cs.meta",
+          "sha256": "a4dfb644cf8ed1e3f12f9db2ff91fa4100368ae356ffb3c6cbcf13931bc8c9be"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectManager.cs",
+          "sha256": "749784e2eaf1ad2d7a8a0508f56f093ff10e52d24d480d4054a10efee8386299"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectManager.cs.meta",
+          "sha256": "42e8c92a1d8f3beff6b4be2baecbe295169618f0b9325d58742eaf6c327f1b90"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectPixelateImage.cs",
+          "sha256": "b02de50d98c15c37acafa6320a9e468bf4c64b8534b9cae80ba61c63c496ba00"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectPixelateImage.cs.meta",
+          "sha256": "a02c03e8abd79b52e48a3db31008fbc8459acdbab203f6aa7e3115bb28047876"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectSkinConfigObject.cs",
+          "sha256": "b3d129ac6d41d0f713286af9e59d8ab0241b81959242f7446d9d5537ed824b93"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectSkinConfigObject.cs.meta",
+          "sha256": "ee397c34dcd7f7efd76827c180af10cc749d19ee9df66e5190fc1ed55376c157"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectSkinMaterialCurve.cs",
+          "sha256": "6049bf3f9153e7e388bead1dee70bbbc502c038d0db0f7a11428ad6fb06f3c0d"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectSkinMaterialCurve.cs.meta",
+          "sha256": "a851b65d265c11c28d1f05182e57f9c82dc1f8a7e6306870c1d3836ee123e2b8"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectSpriteComponent.cs",
+          "sha256": "58b691cbae5179138fb6ea9b4099e0521a6e8bf7c324d510d99594cc96e4c4b5"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectSpriteComponent.cs.meta",
+          "sha256": "7b7306394fd03779177f2ea689c487747d99b4a64502e1bad37fa62b7b48b21f"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectUtility.cs",
+          "sha256": "bdde22de97f48679b3272993b437cbe17653beffd9c7d7456f96751ecddacb11"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectUtility.cs.meta",
+          "sha256": "cd93bc585970ab414d711a66169edf0b1224029faeb2355cc4bc4218ca40d19d"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectUVChainRender.cs",
+          "sha256": "46caa0590998c47d10fa35c9ce785af5e58847ddd33cc2b4fe291856dfe61a15"
+        },
+        {
+          "path": "Runtime\\Effect\\XEffectUVChainRender.cs.meta",
+          "sha256": "e6390b24b3977b7be51d9244fd07deddd494afdee1ee5756b92ca6ea67eeb70a"
+        }
+      ]
+    },
+    {
+      "package": "com.oathx.bundle",
+      "source": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.bundle",
+      "svnInfo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<info>\n<entry\n   path=\"GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.bundle\"\n   revision=\"237\"\n   kind=\"dir\">\n<url>svn://gitee.com/oathxv/com.oathx.bundle/branches/gamecli</url>\n<relative-url>^/</relative-url>\n<repository>\n<root>svn://gitee.com/oathxv/com.oathx.bundle/branches/gamecli</root>\n<uuid>b0af93d7-347e-5b55-17df-ac1194a23adb</uuid>\n</repository>\n<wc-info>\n<wcroot-abspath>G:/Works/GameCLI/GameCLI/examples/unitys/development/client/LocalPackages/com.oathx.bundle</wcroot-abspath>\n<schedule>normal</schedule>\n<depth>infinity</depth>\n</wc-info>\n<commit\n   revision=\"237\">\n<author>\u95c8\u6395\uff5e &lt;382508429@qq.com&gt;</author>\n<date>2026-11-09T10:22:51.000000Z</date>\n</commit>\n</entry>\n</info>\n",
+      "svnStatus": "",
+      "files": [
+        {
+          "path": "Editor.meta",
+          "sha256": "da192421a27d56d730370d9cffbd807a7ffbd0b3171e3234061402b5590eeb92"
+        },
+        {
+          "path": "package.json",
+          "sha256": "aa20bd8594734836fa6bbf41aa001b2400bd9a01ee9af5647b18d3a20a10edf9"
+        },
+        {
+          "path": "package.json.meta",
+          "sha256": "a8231f604aeef7dac72fc48794e8c45f2c4b5e0bf1f2675328085b3b4f83dfaa"
+        },
+        {
+          "path": "README.en.md",
+          "sha256": "735b3bf9af3057fd6fbdf0bbc3e0a522faf5ef168342f3e3d8a3d9e0f3523638"
+        },
+        {
+          "path": "README.en.md.meta",
+          "sha256": "0378b3c2719e1cc5b64352149d6f1b29ffe4b3d701269fc8dd8d2ee1aed3b764"
+        },
+        {
+          "path": "README.md",
+          "sha256": "a024fc0325813574720f490b6d7dde42fa68b9e21653f8c4e3e570768fc4a790"
+        },
+        {
+          "path": "README.md.meta",
+          "sha256": "491111b3cbc675cf8e9cf734ec9fd02bff4b8c32e03c4a8e8bebe4aad387dc83"
+        },
+        {
+          "path": "Runtime.meta",
+          "sha256": "ff4a95ba0e07ce958d1f8b48e0a2afd63832763b5f35864421483efa73c1fed7"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor.meta",
+          "sha256": "a873d0f5ed18fc6574f3d3674905dffe0dd92b1bcb3d8ee057e4f03405b9ac05"
+        },
+        {
+          "path": "Editor\\com.oathx.bundle.editor.asmdef",
+          "sha256": "e2c73721697af07817ef3d34d1cc4b93d66bf4b715753f21654d777005ab4ec4"
+        },
+        {
+          "path": "Editor\\com.oathx.bundle.editor.asmdef.meta",
+          "sha256": "d3b3752061bbe3aec98cad1c586c009a44422c3ec6f72d07173a14bad8f9d8b3"
+        },
+        {
+          "path": "Runtime\\Bundle.meta",
+          "sha256": "a57946be933cbf0a2d38b634e35a2031381a53c9ce19ce1e14da5ce05243467e"
+        },
+        {
+          "path": "Runtime\\com.oathx.bundle.asmdef",
+          "sha256": "c23363f4263cf94a5bfa7b1509c105dce4ae01790fe7db17670687eeb73544bf"
+        },
+        {
+          "path": "Runtime\\com.oathx.bundle.asmdef.meta",
+          "sha256": "4b5740d27ba5bc4a3a35e2b3d77a922dbba002a5e474096f7d9052567ad31c29"
+        },
+        {
+          "path": "Runtime\\Hotfix.meta",
+          "sha256": "3bdd2e20266b300592442ae96a1eec81a948a73f7d0d46051a0681cb58a32cdf"
+        },
+        {
+          "path": "Runtime\\XRes.cs",
+          "sha256": "4a8608668d54b2cec4f147250b52e50e88d6e211f2006c73e87b4d87de69f0ba"
+        },
+        {
+          "path": "Runtime\\XRes.cs.meta",
+          "sha256": "d1ecef113c0c65d1cfb248e446a7e3bdd1b6c03adff121e49ce0e936cc26c3ac"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\AssetTreeView.cs",
+          "sha256": "ac1c967a5a2b0402db06be4540480ad35165617df44cf9125d8829730042f945"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\AssetTreeView.cs.meta",
+          "sha256": "4be5fbafdeeea588dac1f8e2b5c95ad1dbea7eb22b54ce525bbb43bc7e670768"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BuildInfo.cs",
+          "sha256": "4cdecda82a4e1961e46c5385b40db4475f0bf6e44de45e4270b9c05be7a3c43e"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BuildInfo.cs.meta",
+          "sha256": "eef79e8715f36ef48f1e31bbba315b8f9ce8b914d0050e809c2e098e9406d8b1"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleAnalysisEditor.cs",
+          "sha256": "a7b72f72829d7b2c6b1232a68fbdaa992fe046536e6eb5a86d20e656bd436610"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleAnalysisEditor.cs.meta",
+          "sha256": "0232f7a0b2efc6c7decb4db7e61ed37514066035cfa1a510fe030f52ecab6bf3"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleBuilderEditor.cs",
+          "sha256": "9c7786ac4c3982745b2d7b879ae07b7b6b237be388e72a9f48a7774c30d0402a"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleBuilderEditor.cs.meta",
+          "sha256": "f7382d487c0dd6a011ca2f6ed17e62f8ba9d61951a64b0a5b2353d66768d0758"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleConfigureEditor.cs",
+          "sha256": "714e3a730cd81df8e2b3aa6a48f2d8be8fcc43aa0200e8ab8eb38d9e64229842"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleConfigureEditor.cs.meta",
+          "sha256": "e93ef6864b7265b73e941104ba7121ec9bf0bb4146d3ab94570832c88c403f7c"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleDependencyCollector.cs",
+          "sha256": "f8b9a5e6620bf5305bf8e997aa6efb0e2bfc55069e37fc1d5ecc123dc59bda17"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleDependencyCollector.cs.meta",
+          "sha256": "e1a0ffacd6330e4fdd2e4cccb24f74d82fcba7b228030a5c61292fb3e35adc62"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleDisplayState.cs",
+          "sha256": "7ebd2ca4535f6b9cd950656677a51295e633299a137be0a8e936bcf99efefe2d"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleDisplayState.cs.meta",
+          "sha256": "d7e1fb5ae89e2ffef71717fa78ff5e67c066d9aa43d2c86b5a1f67e3627b491d"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleEditor.cs",
+          "sha256": "7ed72d64f2a5f743a01d5215f91ebd56d794f302f5369137618a30a28aa5b4fa"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleEditor.cs.meta",
+          "sha256": "c5c63798a05ce915607d64eea3a40f849134390fcf82f1de50c221e0a3130a67"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleMessage.cs",
+          "sha256": "9a23e36a0df97eb18769066527b648e70d7c69417fbb3068dc02b325f4fa5d50"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleMessage.cs.meta",
+          "sha256": "7a4859c73e18d6ecf41eac83e5b35ed086317455c1b2dad0f56be48c1d1fe31e"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleTreeView.cs",
+          "sha256": "cde944a3761e1fc125efb7fb4d97f238faf88edf7b41a5903b3e91c4bb1f1066"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\BundleTreeView.cs.meta",
+          "sha256": "333ecfe99b2adbdb39eac2e4959acc9d00354f4f137543a6e6fef991dc51659d"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\DetailsTreeView.cs",
+          "sha256": "0f4bc93ded7b0a94d890d3435a1d43539393beb6cedd455b2ceb5ada2bc6e45b"
+        },
+        {
+          "path": "Editor\\AssetBundleEditor\\DetailsTreeView.cs.meta",
+          "sha256": "57a12919f274eb8b87baf9eaa6907d5278c5556c5ffc8795ce7397e00c64db49"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundle.cs",
+          "sha256": "6a2300e905e319c848696c0bbe2c21fd93d27b2b073a41b1fa63fc0abe3fc6f1"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundle.cs.meta",
+          "sha256": "4b3226cdd837d74d5b746a832e2354cf695f6c2212675be20bf4b460962908c3"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundleAssetBuffer.cs",
+          "sha256": "f97a5eea9496da9c63aa84909bfa8691e739bc451c53f5a057f744e54339f68f"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundleAssetBuffer.cs.meta",
+          "sha256": "f2c20a1a6da54ed9b9b3750ec17b4d640236d1deb61bd53dac3e78e4725e273c"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundleCoreCoroutine.cs",
+          "sha256": "89fa0447c25caf22a56678661642decb5a1632034f69d8c613367995e0bc3ab3"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundleCoreCoroutine.cs.meta",
+          "sha256": "ca6314444783084ebb957cbf38954de9547a23d8b18cec9e6fc3a6750e720c71"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundleCoroutine.cs",
+          "sha256": "7e18d9306ea1ed4fc5f2cc332f635942e7da34c94e60a140470b225c659ea2d5"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundleCoroutine.cs.meta",
+          "sha256": "57363bdbbb53cf2790258b637625858306fea710a96a2d15e17de8d8d247518f"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundleCrc32.cs",
+          "sha256": "cf4592600d0e3c353d2dde3af54a8352707c32c4c428e64f78bb34c99e9bad6c"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundleCrc32.cs.meta",
+          "sha256": "de6611c0449294ae2eae6397c1b2c2195aa8ca3e6fd306834efa7bc78f72e7d0"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundleManager.cs",
+          "sha256": "cf6577309e6a872319acd76215922ecc1f8998a76a57cfde54884accd3930bf6"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundleManager.cs.meta",
+          "sha256": "a980ce0efac892cf4aea286814d346cf5f25034b6e3ca37f7f36aece783a0551"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundleSheet.cs",
+          "sha256": "ae88b8db19d15b05b317892d4748d2fcbda842976e2729edfdf4b87238fd828e"
+        },
+        {
+          "path": "Runtime\\Bundle\\XBundleSheet.cs.meta",
+          "sha256": "254238d43a619dbbcf6852ec928b55f2ec516f1ea6bf4f20f2bffa495f03de57"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Impl.meta",
+          "sha256": "8b14bf20bf1303d4c358ccc0e3472bdcae6f00e08265788339867395d8c00391"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Interface.meta",
+          "sha256": "5e30064becb39246d729b40c9179932ce5987415cd0f601ed6cf8fbc96eb3a79"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Impl\\XHotfixConfig.cs",
+          "sha256": "1de6f72e8819bcc5f4f691b1b765893eac9bac5c25ae7c5444393209840ecc9c"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Impl\\XHotfixConfig.cs.meta",
+          "sha256": "8488127391746f2e1284482b93d6068804648637ca040226787992719de20f43"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Impl\\XHotfixDownloader.cs",
+          "sha256": "7a7a8bd5bf572f022c687eaa9a295feada571b6a9ab7a727494c5a0d223fd854"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Impl\\XHotfixDownloader.cs.meta",
+          "sha256": "fcbc5cc00a7b3bb3c061221ac23bf3433cf0687409f01c1a4703a41bbb7a75c6"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Impl\\XHotfixRetryPolicy.cs",
+          "sha256": "68fadddffcbf8143c1f105252f55e416f1e60af9fd52cf1c0d50ba05de6ee03f"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Impl\\XHotfixRetryPolicy.cs.meta",
+          "sha256": "554f9b01031c0cbf9a3624fcc5079dc4f24ea29c34698a6569eaad367c744001"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Impl\\XHotfixUtility.cs",
+          "sha256": "f0301cdd838e33874c997053d7018c10e5f50302416ebecd7aef5d351c93dae3"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Impl\\XHotfixUtility.cs.meta",
+          "sha256": "2b805f09c78c70eaffaea00ae6e923f4065196e275548dbdebb051d5a51505d7"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Impl\\XHotfixVersion.cs",
+          "sha256": "c7a775adf4d06258ce822d590f0c656c421b19a3b12ab93b9be427101b3cd461"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Impl\\XHotfixVersion.cs.meta",
+          "sha256": "aac926a67d0264215b74a538a82150cbdd84032a22b61288befb41dd06a2e550"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Interface\\IAssetsCacher.cs",
+          "sha256": "233ea7c82e210d67b66bca03b200a65cd19e0dfbc1d91e73e1534b9667207888"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Interface\\IAssetsCacher.cs.meta",
+          "sha256": "7a47190f9df28c195086e1776ae2c988e63be1f2faa0052148e48af60d120d26"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Interface\\IHotfixWindow.cs",
+          "sha256": "0bcee81f3498fa5e0ef4179e769482dd7a80dbe30c760314e7db74888aad4acb"
+        },
+        {
+          "path": "Runtime\\Hotfix\\Interface\\IHotfixWindow.cs.meta",
+          "sha256": "d6095b0697a317893891a9ea2d83e643450f81da60aea5305f2e49a721de7874"
+        }
+      ]
+    },
+    {
+      "package": "com.oathx.core",
+      "source": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.core",
+      "svnInfo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<info>\n<entry\n   revision=\"45\"\n   kind=\"dir\"\n   path=\"GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.core\">\n<url>svn://gitee.com/oathxv/com.oathx.core/branches/gamecli</url>\n<relative-url>^/</relative-url>\n<repository>\n<root>svn://gitee.com/oathxv/com.oathx.core/branches/gamecli</root>\n<uuid>eaee97c7-e8d1-5aa7-a3a0-0925f68fdd19</uuid>\n</repository>\n<wc-info>\n<wcroot-abspath>G:/Works/GameCLI/GameCLI/examples/unitys/development/client/LocalPackages/com.oathx.core</wcroot-abspath>\n<schedule>normal</schedule>\n<depth>infinity</depth>\n</wc-info>\n<commit\n   revision=\"45\">\n<author>\u95c8\u6395\uff5e &lt;382508429@qq.com&gt;</author>\n<date>2026-10-22T16:59:47.000000Z</date>\n</commit>\n</entry>\n</info>\n",
+      "svnStatus": "",
+      "files": [
+        {
+          "path": "Eidtor.meta",
+          "sha256": "e46d65227ac46a30ebd02f315f6f3f1a48039c5516e0aaed8adff433428c892a"
+        },
+        {
+          "path": "package.json",
+          "sha256": "00eda9eb24ca15165828595049b184b7085125ab09f497b3aaa74d6e53213bc9"
+        },
+        {
+          "path": "package.json.meta",
+          "sha256": "3c7f1346d0e4fce96cc54bf91f28cc81761e2fee0e2e1469172f12d2b5f74bf3"
+        },
+        {
+          "path": "README.en.md",
+          "sha256": "7a8543c4a38ca13d9031ef635f0142f70b3b2f1cc0e1a9687f2df34769a09507"
+        },
+        {
+          "path": "README.en.md.meta",
+          "sha256": "13a4214e7294f56a43ac59b9550ca07f7e7bb0b0970bea000598d96c7eee3b1d"
+        },
+        {
+          "path": "README.md",
+          "sha256": "9a8618757386a55d2df5d214bfdf1d73721def13731c5d077579f57a61f3b821"
+        },
+        {
+          "path": "README.md.meta",
+          "sha256": "f7b676e7e01b1a33acef033a08fdcc95036233133d4923c9372a54ceb18fa6e6"
+        },
+        {
+          "path": "Runtime.meta",
+          "sha256": "e84773e624fda7a88612a4b25ba9988ae595746faa27885605fb6e457b3c9ba5"
+        },
+        {
+          "path": "Eidtor\\com.oathx.core.editor.asmdef",
+          "sha256": "441f0959956a1ae66abf0507b78ce863492bde43d6f8b149bba794b6616b1361"
+        },
+        {
+          "path": "Eidtor\\com.oathx.core.editor.asmdef.meta",
+          "sha256": "9fdb82b217e33513115f80867f95327486b6de7773b447bb683c4936a30998e2"
+        },
+        {
+          "path": "Eidtor\\XAppEditor.cs",
+          "sha256": "98c13fb2d6600d22c0d6a11b8db498e7a32be26c6e878b1cdd9898610bfe4bcc"
+        },
+        {
+          "path": "Eidtor\\XAppEditor.cs.meta",
+          "sha256": "9006155e16646bf8b4e3f7532ec00128def9f287cb12ebcc22b4a9c170e23580"
+        },
+        {
+          "path": "Runtime\\com.oathx.core.asmdef",
+          "sha256": "d970bbbe56737dd2e37a27ec4162c6e9fae85f0671e34c34f1e1d934281ffd8a"
+        },
+        {
+          "path": "Runtime\\com.oathx.core.asmdef.meta",
+          "sha256": "9d2fe1fb29157e51626c1fc83f8e39bd0cb52f9fac848362fb17dac8a14b3273"
+        },
+        {
+          "path": "Runtime\\Machine.meta",
+          "sha256": "b5362bfe9bf4d0b2977b9d02585545a4232aca4c0ad27f8c4aad3806ebc4f62e"
+        },
+        {
+          "path": "Runtime\\Sdk.meta",
+          "sha256": "75296e73c767cf56265f220844ca5957625d202611b53b9637c66a12ad272c14"
+        },
+        {
+          "path": "Runtime\\XActionStateMachine.cs",
+          "sha256": "73363859ce1f4278ca5316d59056db4dfec19bb3b4b0aceaaa99282afda5a6e4"
+        },
+        {
+          "path": "Runtime\\XActionStateMachine.cs.meta",
+          "sha256": "ee22d8ca7cd90ae4808231cc8534f874420fa0f568669e456871c116d19bc5a0"
+        },
+        {
+          "path": "Runtime\\XApp.cs",
+          "sha256": "c16008ea15819ed6f25c3009333e19cac7c2241208ab9c46933deaad0cb7a84d"
+        },
+        {
+          "path": "Runtime\\XApp.cs.meta",
+          "sha256": "ce5a0ba75e4727429fc6346b23a9b1c4f798c630dcc09a28be4411cc77ebc490"
+        },
+        {
+          "path": "Runtime\\XAppConfigure.cs",
+          "sha256": "aea9b6bb6d7ba3413178467cfc60c34c0ff718732e4d7bed03054a3854b09031"
+        },
+        {
+          "path": "Runtime\\XAppConfigure.cs.meta",
+          "sha256": "e5654a3faac77bb6888882359bd6617d96f9bb138b967c398863e812c1791a91"
+        },
+        {
+          "path": "Runtime\\XAssemblyHelper.cs",
+          "sha256": "693910cef09a64b02c36d9e3e5eac665c161846fb0828face0c327aab9015c54"
+        },
+        {
+          "path": "Runtime\\XAssemblyHelper.cs.meta",
+          "sha256": "5bee2dc2cc1ebd9770e68d88a7f98be77b2a68b7ac8086f5dc42e9978cf0dc22"
+        },
+        {
+          "path": "Runtime\\XBootstartup.cs",
+          "sha256": "533f6a1319288c80360d379686a09f9b7328171a236d4581827250ba116ac1e8"
+        },
+        {
+          "path": "Runtime\\XBootstartup.cs.meta",
+          "sha256": "14867355fecc2b720122101b179dbfb63c0d06d5adf8d942c77d4c103fe02a53"
+        },
+        {
+          "path": "Runtime\\XCoreCoroutine.cs",
+          "sha256": "eec89c2fe520ddc44748adf1f91a90fb7db3c0b898835eb027a7e6b19c40d1b1"
+        },
+        {
+          "path": "Runtime\\XCoreCoroutine.cs.meta",
+          "sha256": "b1228737f4b69227b6370ac0618eae2ce060c65f953995b18388f45b5926cbb5"
+        },
+        {
+          "path": "Runtime\\XCoroutine.cs",
+          "sha256": "e9e3be819fbf4f3484a27d7938af892dbdbbc8ca2528e403cc308d85ed5276b7"
+        },
+        {
+          "path": "Runtime\\XCoroutine.cs.meta",
+          "sha256": "c3bae2b84b57f4cd10eceba26c77d007adac6d821b283184005c1df2bd3b7053"
+        },
+        {
+          "path": "Runtime\\XEventDispatcher.cs",
+          "sha256": "3a444f2303013acbb0b3fc0a0b5a3f15c78fce13310bcce7fbdcb879a7917579"
+        },
+        {
+          "path": "Runtime\\XEventDispatcher.cs.meta",
+          "sha256": "ba1376bab9978a52b0510141026076f512a4abdbab502c05520894ef9df54f92"
+        },
+        {
+          "path": "Runtime\\XEventModule.cs",
+          "sha256": "bf77d79f77b5ce560a0f9f2029259fb8a880d5bfad6b388cc860a0398ed46b8f"
+        },
+        {
+          "path": "Runtime\\XEventModule.cs.meta",
+          "sha256": "f7f4189645c43b357fc5bf12a3e5b9d33c128873ea3adc3e31e92efc703440c0"
+        },
+        {
+          "path": "Runtime\\XHotfixBox.cs",
+          "sha256": "f109a19c08d2fa22a8cb29305223cd7e23f5c8879e13c01b9fa13e2fad555911"
+        },
+        {
+          "path": "Runtime\\XHotfixBox.cs.meta",
+          "sha256": "60e1083b23d87a173856bd2d768e8b8f9fe760eb0b86a59a7b033889d1f12434"
+        },
+        {
+          "path": "Runtime\\XLauncher.cs",
+          "sha256": "729facc8a28ed78b8d88946bf4ad888016e8696482d48b0df18139e69c59e506"
+        },
+        {
+          "path": "Runtime\\XLauncher.cs.meta",
+          "sha256": "168a3bd393b164cb2b38ae607647cdcbb8ae7463f3d743665c258c22f1afc152"
+        },
+        {
+          "path": "Runtime\\XMonoSingleton.cs",
+          "sha256": "52c6a4d3b34748fe5641d1fcde2629f48b0735c8ecc05b731980c6ec2a70e49f"
+        },
+        {
+          "path": "Runtime\\XMonoSingleton.cs.meta",
+          "sha256": "f4e468eea2bc7b6b0059034f02afecf8d68ae044e87f62e8fed416c5f2b32b9d"
+        },
+        {
+          "path": "Runtime\\XPlugin.cs",
+          "sha256": "28afc1bab54a3b0ef99885bfe70b0824c54c6de81eed762e3271b2c238522494"
+        },
+        {
+          "path": "Runtime\\XPlugin.cs.meta",
+          "sha256": "33ebb2b0a833b7b3346e919237126893e12c2d18d21d987b835fefce0b0bcbf0"
+        },
+        {
+          "path": "Runtime\\XPluginManager.cs",
+          "sha256": "967a22fbbe67798239979b403e7b7c9b7b88ff53b30f980be4d8247ffe073fa4"
+        },
+        {
+          "path": "Runtime\\XPluginManager.cs.meta",
+          "sha256": "6c8e163e7726c6cf9be215cfc123627eab029f9cdff8a55301460ce66b2066e6"
+        },
+        {
+          "path": "Runtime\\XSimpleSingleton.cs",
+          "sha256": "a3c5839c29f5223e67dbc58547c30af12cfd508a053882cac050507f7c17f36c"
+        },
+        {
+          "path": "Runtime\\XSimpleSingleton.cs.meta",
+          "sha256": "113200031c7173208edc1de1d2520b90d1d662dd3cbaa09e33c7bd3550d6f430"
+        },
+        {
+          "path": "Runtime\\XTimer.cs",
+          "sha256": "7a39d41e042663c2788e672963f1ee459f4b4f31e316a0358d529b4d97c60018"
+        },
+        {
+          "path": "Runtime\\XTimer.cs.meta",
+          "sha256": "075bcd672cca2cf707156639474a8fae0fd2ba9c6c783606eb91f3e2efb698a8"
+        },
+        {
+          "path": "Runtime\\Machine\\AIState.cs",
+          "sha256": "a7472dd7e6c6d6b39c8e9ac3a106c68a70f82ebd3fde6629123c0a758b9190e1"
+        },
+        {
+          "path": "Runtime\\Machine\\AIState.cs.meta",
+          "sha256": "01c94dd55eedfb8d2d663a0ecc76da234a9c1beb90d1cbac776be059ffed66f4"
+        },
+        {
+          "path": "Runtime\\Machine\\AIStateMachine.cs",
+          "sha256": "53990bd621f2abcda99d96703e171701b26b1de893c68a30395c5053c5eda9fc"
+        },
+        {
+          "path": "Runtime\\Machine\\AIStateMachine.cs.meta",
+          "sha256": "c7c0c269d89d2f1d89f6db2e95347894993c5213148284a28a692469307bc476"
+        },
+        {
+          "path": "Runtime\\Sdk\\XAppActivity.cs",
+          "sha256": "628371c772de2b24e496e49ad0c556fdc74c01079763cf0ac35f3ee54569f4cc"
+        },
+        {
+          "path": "Runtime\\Sdk\\XAppActivity.cs.meta",
+          "sha256": "e9f443a27aeb39f71a18329523d33f9cf8febcd166e3dd193fb79ffe65f313d6"
+        },
+        {
+          "path": "Runtime\\Sdk\\XAppEmail.cs",
+          "sha256": "7472b351f51ed24fe4170d310f34ffd9c3557fe19f322bb2a4e03ea6bffafe13"
+        },
+        {
+          "path": "Runtime\\Sdk\\XAppEmail.cs.meta",
+          "sha256": "e8591be431da57ac03d26dffb9db20065036505cfc2132ed19058808321aa4c0"
+        },
+        {
+          "path": "Runtime\\Sdk\\XAppProduct.cs",
+          "sha256": "41c54fe80e01feaa2c84335b59e9e9506936c42fd597602ef68b963de58f8f2d"
+        },
+        {
+          "path": "Runtime\\Sdk\\XAppProduct.cs.meta",
+          "sha256": "f818c5c70f3abb87595d9f25f947c53de008cdf0a691f373218e335651c0127e"
+        },
+        {
+          "path": "Runtime\\Sdk\\XAppSdk.cs",
+          "sha256": "56d9aabcfffd06b60bbc85bf109044a1437a655c2c3e6804a6a822f551b47752"
+        },
+        {
+          "path": "Runtime\\Sdk\\XAppSdk.cs.meta",
+          "sha256": "95d0d0ad3ecb6e322e4dfaa44edb37387199d41733a1a6668aba0022a1bafbde"
+        },
+        {
+          "path": "Runtime\\Sdk\\XAppTracking.cs",
+          "sha256": "89be240b114e96c6c71c40a0d80827c0aeed88c4195ed30000ae7eb86da5c55d"
+        },
+        {
+          "path": "Runtime\\Sdk\\XAppTracking.cs.meta",
+          "sha256": "d15df1675c705ad720c2ea06754dd9dba0ce1019959358b2fb1fa2c748afc6ad"
+        }
+      ]
+    },
+    {
+      "package": "com.oathx.entity",
+      "source": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.entity",
+      "svnInfo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<info>\n<entry\n   path=\"GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.entity\"\n   revision=\"31\"\n   kind=\"dir\">\n<url>svn://gitee.com/oathxv/com.oathx.entity/branches/gamecli</url>\n<relative-url>^/</relative-url>\n<repository>\n<root>svn://gitee.com/oathxv/com.oathx.entity/branches/gamecli</root>\n<uuid>fa9e3105-6d6e-0cd6-738a-af59d2c1c7c9</uuid>\n</repository>\n<wc-info>\n<wcroot-abspath>G:/Works/GameCLI/GameCLI/examples/unitys/development/client/LocalPackages/com.oathx.entity</wcroot-abspath>\n<schedule>normal</schedule>\n<depth>infinity</depth>\n</wc-info>\n<commit\n   revision=\"31\">\n<author>\u95c8\u6395\uff5e &lt;382508429@qq.com&gt;</author>\n<date>2026-10-12T02:00:55.000000Z</date>\n</commit>\n</entry>\n</info>\n",
+      "svnStatus": "",
+      "files": [
+        {
+          "path": "Editor.meta",
+          "sha256": "77c49bc416c040c63ab94b1b50e294dcbb1b2d02c8788be90e3199522a95c319"
+        },
+        {
+          "path": "package.json",
+          "sha256": "bd9621dc64242a22dddfb49e4bb28e5c6a39b0f3971cb4d635a949289705f460"
+        },
+        {
+          "path": "package.json.meta",
+          "sha256": "8ee9e6a2f686a7fc3fe829ad22a2e49ae28e190fb1252a5dafe414080ac2615c"
+        },
+        {
+          "path": "README.en.md",
+          "sha256": "d3a34def5e50a27bc407e7012784f284293aff192bc783cd9e78179cf9f0554a"
+        },
+        {
+          "path": "README.en.md.meta",
+          "sha256": "3dca94a10023744ac7923b5de291804b2e72d5560599c8808b38af6cda2cc262"
+        },
+        {
+          "path": "README.md",
+          "sha256": "c49679628dfa097e7375396c6d1004c580b87c020d90992e104842cd6307427b"
+        },
+        {
+          "path": "README.md.meta",
+          "sha256": "6667698822868e2ca67be39deabcaf3adcd2b0f51c6dab63fd1910971f95aa75"
+        },
+        {
+          "path": "Runtime.meta",
+          "sha256": "de09235853057af79eae684a78bc359f3b6c66edc1678f5ff059907f0c4263db"
+        },
+        {
+          "path": ".gitee\\ISSUE_TEMPLATE.zh-CN.md",
+          "sha256": "8961036397465316d54cbe74f84188c0c434173f7cc2c53c0c5d5622a18e757f"
+        },
+        {
+          "path": ".gitee\\PULL_REQUEST_TEMPLATE.zh-CN.md",
+          "sha256": "83edb6c23a421c99f1d9fe7d4cb12d919eda149ce4da4d9c940b9c1f65ad3aa2"
+        },
+        {
+          "path": "Editor\\Entity.Editor.asmdef",
+          "sha256": "8e08ce89b700ffec943381f8e93010f2dae319e6a68151d35ee61f9cc62b814e"
+        },
+        {
+          "path": "Editor\\Entity.Editor.asmdef.meta",
+          "sha256": "de73d1ef420696389b00f5e3e6be64f2d7f0a2169db6c6baa6c90f677efab78a"
+        },
+        {
+          "path": "Editor\\XEntityAttrTreeView.cs",
+          "sha256": "af231c9d17b4958009c91874290773ff192fec4fdd860a37ad1743d909bc2ad8"
+        },
+        {
+          "path": "Editor\\XEntityAttrTreeView.cs.meta",
+          "sha256": "2d93f965046703481eab2b223570ff1e910653eb5a1e82a170cc75a38147aaf3"
+        },
+        {
+          "path": "Editor\\XEntityEditorWindow.cs",
+          "sha256": "a7d2f586df352415e12b4aaa843c0f2a13601484ff91b3f567124b42d8209fce"
+        },
+        {
+          "path": "Editor\\XEntityEditorWindow.cs.meta",
+          "sha256": "82d8913dfc7c54bf5cba35828ef552ec2ef4da64a497cfc7e8478b880ba1ed33"
+        },
+        {
+          "path": "Editor\\XEntityTreeView.cs",
+          "sha256": "5b70bfdb14b7beebebe30ce093b7468268b94305f5fa149c9dfde8f3c70ddca4"
+        },
+        {
+          "path": "Editor\\XEntityTreeView.cs.meta",
+          "sha256": "6611cd04ff5297d28dff31d03b54a617a5828e65bef1c552b498dfa2fae983a0"
+        },
+        {
+          "path": "Runtime\\Entity.asmdef",
+          "sha256": "a1841826e777b22c0279962e64ab7f0754068637eec2a1efbb8e95fe6b7dc8c0"
+        },
+        {
+          "path": "Runtime\\Entity.asmdef.meta",
+          "sha256": "960764b8d1150d17c18472280ccfb0cf48167381256bb051b08a17d22780d2e0"
+        },
+        {
+          "path": "Runtime\\XEntity.cs",
+          "sha256": "5a40d398c5f57a782dabfca9fe3ab9f5fccd2eea68465b41976a393a94ec5f0c"
+        },
+        {
+          "path": "Runtime\\XEntity.cs.meta",
+          "sha256": "1733ca4ddc4623d49bff65684767bd2cbc4f66a5b317a252bc97e42e09938e93"
+        },
+        {
+          "path": "Runtime\\XEntityManager.cs",
+          "sha256": "bdb6dc4b786b0be664e4a1904498f14524342abb413d4d3bc45f0bf2a715922e"
+        },
+        {
+          "path": "Runtime\\XEntityManager.cs.meta",
+          "sha256": "bac52ac9d71f0e0f8a4e47ff4e264f5b97ee392d4cb78961daeaca86b12ef249"
+        },
+        {
+          "path": "Runtime\\XNumerical.cs",
+          "sha256": "eecc0bc4d1305a57a1791cffd25ac2717a38b34555d33cc29d0a1d452866823d"
+        },
+        {
+          "path": "Runtime\\XNumerical.cs.meta",
+          "sha256": "ca49f6f5aebfbd2a83ca8907f78f7c0f6737abc6022750e5dbabeb37ef909a8a"
+        }
+      ]
+    },
+    {
+      "package": "com.oathx.rpc",
+      "source": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.rpc",
+      "svnInfo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<info>\n<entry\n   revision=\"77\"\n   kind=\"dir\"\n   path=\"GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.rpc\">\n<url>svn://gitee.com/oathxv/com.oathx.rpc/branches/gamecli</url>\n<relative-url>^/</relative-url>\n<repository>\n<root>svn://gitee.com/oathxv/com.oathx.rpc/branches/gamecli</root>\n<uuid>47275d10-6717-ec97-9732-454b9f963256</uuid>\n</repository>\n<wc-info>\n<wcroot-abspath>G:/Works/GameCLI/GameCLI/examples/unitys/development/client/LocalPackages/com.oathx.rpc</wcroot-abspath>\n<schedule>normal</schedule>\n<depth>infinity</depth>\n</wc-info>\n<commit\n   revision=\"77\">\n<author>oathxv &lt;409361656@qq.com&gt;</author>\n<date>2026-04-01T09:57:10.000000Z</date>\n</commit>\n</entry>\n</info>\n",
+      "svnStatus": "",
+      "files": [
+        {
+          "path": "Editor.meta",
+          "sha256": "a45299481e7df080ccd30a978ad469645fd462aab1b5abef36f98ae5f10c4859"
+        },
+        {
+          "path": "package.json",
+          "sha256": "2006f4be2b8dbfa53b7ffbe6dfa2abb36fc3b9cb782f5b84816b19dedfb2b215"
+        },
+        {
+          "path": "package.json.meta",
+          "sha256": "6002e9f35c92fb845b8eefdf761e96ec8153610cb3800d7731fae72758c43457"
+        },
+        {
+          "path": "Plugins.meta",
+          "sha256": "1c389221f7d30ffb4996478bc048e30f5ce0630b1218fa5a23c9a36132cc5f53"
+        },
+        {
+          "path": "README.en.md",
+          "sha256": "28e51e9b4d8b9fba82bcdeb61e5e0213385cc3b5f25d96c9b637ec69d10d12d6"
+        },
+        {
+          "path": "README.en.md.meta",
+          "sha256": "b95c6370c57a1eb5fa74610359c6b21768ad770ff8e7939e289fbf6ebdf16b2f"
+        },
+        {
+          "path": "README.md",
+          "sha256": "3aec2ea3ff861dadb14be4ac4e90858fedc128a06b8bbc33e8ee5b61b6415230"
+        },
+        {
+          "path": "README.md.meta",
+          "sha256": "ba8a01bb671218fdb04c3ed4343942abafe57487c973e995113b472924856c12"
+        },
+        {
+          "path": "readme.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "readme.txt.meta",
+          "sha256": "93aef8cb218183e5fdddfaf4cc2a7bc6a66f61a0d54cb324f2fe896ae2e95cf5"
+        },
+        {
+          "path": "Runtime.meta",
+          "sha256": "ffd91b2ea185de58a3ad848d8012ed7bb1915023ecb4ffdc3c1067031d43c30c"
+        },
+        {
+          "path": "Editor\\com.oathx.rpc.editor.asmdef",
+          "sha256": "f8a6fd7242e85e72a9739c58223d7feeff7f95ef3065db16d73a635302982ecc"
+        },
+        {
+          "path": "Editor\\com.oathx.rpc.editor.asmdef.meta",
+          "sha256": "c1b1e1b636358cd8f8f5036a6b6dcff5b85495310594176b6fad83f43d3a07f7"
+        },
+        {
+          "path": "Editor\\Inspector.meta",
+          "sha256": "fdf3b2812ba350db086581c747cd2a5065527d667ee3f5e5aa2289581c4cca76"
+        },
+        {
+          "path": "Editor\\RpcTreeView.meta",
+          "sha256": "8eeab4e74e175f7bce346a0f798f7bae2ee8f3a753dce88015cd21ce36d7e495"
+        },
+        {
+          "path": "Editor\\Settings.meta",
+          "sha256": "778cf1d84c8ef606f247e0d87639b25b1f90f729938f72231b7d6a99745d1a0c"
+        },
+        {
+          "path": "Editor\\XRpcInject.cs",
+          "sha256": "a3941b683f5ba0328bb241b7494e77209c0dbbb1c4dae14fdb70352ad97372b1"
+        },
+        {
+          "path": "Editor\\XRpcInject.cs.meta",
+          "sha256": "1f3c32a1242b06d42c7940db4ff044fd4a2d319a4a89c87a5757fac5a2d4e262"
+        },
+        {
+          "path": "Plugins\\WebGL.meta",
+          "sha256": "c4a067555968a0ea88be85e6bbe99325699e26f55ebf08e9f2b31f30f64d7e0d"
+        },
+        {
+          "path": "Runtime\\com.oathx.rpc.asmdef",
+          "sha256": "b799fb38778476d36fe69e195ad80a7da8c129328bb03b6f37608240151fd314"
+        },
+        {
+          "path": "Runtime\\com.oathx.rpc.asmdef.meta",
+          "sha256": "5deca76afc87ce7dd5afb08737cea893ac3b32e3fc91a51e00f338af918246f9"
+        },
+        {
+          "path": "Runtime\\Http.meta",
+          "sha256": "5c2865302b8b3fbf2a475d14d789cea67e8d30dad3185551d07a859ab588f99f"
+        },
+        {
+          "path": "Runtime\\INetParser.cs",
+          "sha256": "bd9b7dbcfe3fef5c4363331eb648e9439dda07e50e6a57cca3d9f12db13749d6"
+        },
+        {
+          "path": "Runtime\\INetParser.cs.meta",
+          "sha256": "da16fe11294a1b241338c48e6f460f86cafd2dcc70e16dae24ec0156ba42f71a"
+        },
+        {
+          "path": "Runtime\\Tcp.meta",
+          "sha256": "da90c0bfd5802b0c5b61f054316c8c2c0d6bc9b815141ca7839de5bdcfabde72"
+        },
+        {
+          "path": "Runtime\\Utility.meta",
+          "sha256": "955e12164e2dd0ccfbf13554d050081ecd9b2e58b54e5300326e5774b1f516ac"
+        },
+        {
+          "path": "Runtime\\Web.meta",
+          "sha256": "0612214b5d738c7d5ead0e04bc7c0c4ff2d6bc26a3e4c19ebb767004773720d7"
+        },
+        {
+          "path": "Runtime\\XNetDefaultProtocol.cs",
+          "sha256": "f6cf19d1a9f7b9ba7f34aa4f810078a9ab8ba11d79675124439f2064a9d2b41a"
+        },
+        {
+          "path": "Runtime\\XNetDefaultProtocol.cs.meta",
+          "sha256": "2a60ce5e3cab1f2ba76bb3129a78d44a2d5c6b62762d61bcf838e6ba899af1e1"
+        },
+        {
+          "path": "Runtime\\XNetInternalParser.cs",
+          "sha256": "8b846a8157c29e7128b790b68ee607b7bf57fabf65a818d031c382a8db3697a2"
+        },
+        {
+          "path": "Runtime\\XNetInternalParser.cs.meta",
+          "sha256": "7ffa861bce8b2a432a80a4fa4c2a44ab3f2fb81967fe9dda5c74efe57a6fe800"
+        },
+        {
+          "path": "Runtime\\XNetPacket.cs",
+          "sha256": "bcbc104c9a465e77033af41a4c7ff8565f1c48c6e830141067f8be77582690c8"
+        },
+        {
+          "path": "Runtime\\XNetPacket.cs.meta",
+          "sha256": "57bdf13fffb86d2dc3b85b3fee40af6e16cc481f5459f8d0226acf34787fd323"
+        },
+        {
+          "path": "Runtime\\XNetRpc.cs",
+          "sha256": "4c5de3d7719e238c8f5c29ce31927a18ea6bac2ba2e36d53458d66db900ab217"
+        },
+        {
+          "path": "Runtime\\XNetRpc.cs.meta",
+          "sha256": "743c9d74017d9aefa7aae3292d2378d16813ff288f24b946feae09c0bdb7c76c"
+        },
+        {
+          "path": "Runtime\\XNetSession.cs",
+          "sha256": "ce7ecf2a7509fb30a881c1dcc6f102883f0c16e92fbbe8dac898d2e5b6fc23e2"
+        },
+        {
+          "path": "Runtime\\XNetSession.cs.meta",
+          "sha256": "54e2622ad4bb2d35036e62cdc1cfcb107ef59fadb7165eaab9566abd685161b8"
+        },
+        {
+          "path": "Editor\\Inspector\\Http.meta",
+          "sha256": "638aa4dc89a89262b052d78fa8272b543443df4f3dee6d1e44dbbe65efb8817a"
+        },
+        {
+          "path": "Editor\\Inspector\\Tcp.meta",
+          "sha256": "5e4944e86bddb28507ed3b069106fd733ff937d3f9c2ede5f3f23ba3bd43db60"
+        },
+        {
+          "path": "Editor\\Inspector\\Web.meta",
+          "sha256": "df3f5044db477a54057386e9f9f667bf64ca6e81e23a8268f8305cec813eb530"
+        },
+        {
+          "path": "Editor\\Inspector\\XRpcEditorMethod.cs",
+          "sha256": "4c59a72aeb8b09b77918b05454d17e860e3cbc2ab5bb18e8e8ba0fb64033eab3"
+        },
+        {
+          "path": "Editor\\Inspector\\XRpcEditorMethod.cs.meta",
+          "sha256": "b43be4c952e3360d447132ed52ea18d9b008021147f00fc2caaa1edf4205c228"
+        },
+        {
+          "path": "Editor\\Inspector\\XRpcInspectorWindow.cs",
+          "sha256": "f7e56064b69803646f23e9fb610c6578dc65e448ea258d06d47d8e61e2196881"
+        },
+        {
+          "path": "Editor\\Inspector\\XRpcInspectorWindow.cs.meta",
+          "sha256": "91cbc6aca7cfb47a01476440be93270e8c061a31dc15c975bdd1bcdf7347cb3a"
+        },
+        {
+          "path": "Editor\\Inspector\\XRpcMultiColumnHeader.cs",
+          "sha256": "a18899a49ec15ced78b98ae1598b17d1cebf2fd7152d604da67883f30e26a8ec"
+        },
+        {
+          "path": "Editor\\Inspector\\XRpcMultiColumnHeader.cs.meta",
+          "sha256": "e89ab884cb803dc00bcc5e7c5ec35748663a49bc3f2ea4a31d7a120aede67765"
+        },
+        {
+          "path": "Editor\\Inspector\\XRpcTable.cs",
+          "sha256": "4d0baf8d164ebaff80427f2281a258599ed34b061bf393061b082565966f8512"
+        },
+        {
+          "path": "Editor\\Inspector\\XRpcTable.cs.meta",
+          "sha256": "174566953276f8bfb2f9a440068ba8936bbd4789add6389cd60805c4cf4c0e20"
+        },
+        {
+          "path": "Editor\\Inspector\\XRpcTrackLog.cs",
+          "sha256": "2f971a3e1dc7e8db54b4336ca42eafb0f1b0fb6915d107467014c4f8c018c926"
+        },
+        {
+          "path": "Editor\\Inspector\\XRpcTrackLog.cs.meta",
+          "sha256": "4ae2960538b44a75977d32ad88e86453b2ac7c5c7609220ad336a0be866e96bd"
+        },
+        {
+          "path": "Editor\\Inspector\\XRpcTreeView.cs",
+          "sha256": "f975ebb9cc0f6020ed7047446894b9c55e8e583706c5277c5128fa69b094b5f0"
+        },
+        {
+          "path": "Editor\\Inspector\\XRpcTreeView.cs.meta",
+          "sha256": "309ffb0f756dc5c952c8a2afcc81d3b33ac0f7dfb0c56e128f5bec315ae4f9b3"
+        },
+        {
+          "path": "Editor\\RpcTreeView\\XRpcTreeModel.cs",
+          "sha256": "afddd6c52f40990028f30948bf21b06d504fe704399e3d266b9f0cf2939794bb"
+        },
+        {
+          "path": "Editor\\RpcTreeView\\XRpcTreeModel.cs.meta",
+          "sha256": "074b5ee12d18cc49939cf36e2ce0589436525da58a216d5374184a223a564905"
+        },
+        {
+          "path": "Editor\\RpcTreeView\\XRpcTreeUtility.cs",
+          "sha256": "30d236752fd124a3018448be1588302e5de0130750fc6bebf283f34067cd6460"
+        },
+        {
+          "path": "Editor\\RpcTreeView\\XRpcTreeUtility.cs.meta",
+          "sha256": "e30d9e869c60248b809d55d3a69cb685bea1d05ad4de57a5e3207d3878d941fc"
+        },
+        {
+          "path": "Editor\\RpcTreeView\\XRpcTreeView.cs",
+          "sha256": "72f78848357f39d7fe22dc589a294b18d899fa0547dd8392aa22aaa50b9f1f60"
+        },
+        {
+          "path": "Editor\\RpcTreeView\\XRpcTreeView.cs.meta",
+          "sha256": "93e9ecaf921101a1578c3bc182502199968ffcab7673a439f52e974f52227120"
+        },
+        {
+          "path": "Editor\\RpcTreeView\\XRpcTreeViewItem.cs",
+          "sha256": "ba7bda99f5fe2ac80c1cf065014c810f81d2a41507c816537dfe40962091a461"
+        },
+        {
+          "path": "Editor\\RpcTreeView\\XRpcTreeViewItem.cs.meta",
+          "sha256": "fbb1cca51721defb06ec75542dc5d93b88bbd0cacd1df10212ed6371a58a9ddb"
+        },
+        {
+          "path": "Editor\\Settings\\XNetRpcSettingInspector.cs",
+          "sha256": "d5ce7007308ff7a85a9b3a7de6f5e9023beece8fcfbeefa24da962f133273228"
+        },
+        {
+          "path": "Editor\\Settings\\XNetRpcSettingInspector.cs.meta",
+          "sha256": "9917e519a165842edf33713c040004f28d25c75363e782db30c4cc767f93e9d7"
+        },
+        {
+          "path": "Editor\\Settings\\XNetRpcSettings.cs",
+          "sha256": "4840bb86ce69453bb2776911ada794bcb888ebe1493a96b0dd3fa642dd4fe62f"
+        },
+        {
+          "path": "Editor\\Settings\\XNetRpcSettings.cs.meta",
+          "sha256": "42db950270f04c0f1ba688e70fea3f5bf52483b5cb5d848be29a191410764417"
+        },
+        {
+          "path": "Editor\\Inspector\\Http\\XRpcHttpTable.cs",
+          "sha256": "e37a3801a075c743181f11d5f4a458bb0e88d8173f193bf5219050c703eb9051"
+        },
+        {
+          "path": "Editor\\Inspector\\Http\\XRpcHttpTable.cs.meta",
+          "sha256": "12aa36280c77746229720f7915a0fef40cad1213881a51f8709a70b29ada4e6b"
+        },
+        {
+          "path": "Editor\\Inspector\\Tcp\\XRpcTcpTable.cs",
+          "sha256": "954f18373483c6e874a3b7c961844d84343ade5c9ba1f87904167f56a1d01365"
+        },
+        {
+          "path": "Editor\\Inspector\\Tcp\\XRpcTcpTable.cs.meta",
+          "sha256": "b6e83c177cbb782f70797dfbb8cf9e2e8bf940f0a77a8f100cd49f02c2f2dd88"
+        },
+        {
+          "path": "Editor\\Inspector\\Web\\XRpcWebTable.cs",
+          "sha256": "f61224dfad04c4f778eb83b10bc833cd14381e45a4d280d9cca1a64bf49e8275"
+        },
+        {
+          "path": "Editor\\Inspector\\Web\\XRpcWebTable.cs.meta",
+          "sha256": "7ca9ae9d4340c20fd1ecc8a4e86e225b838d9ddfa097346b77c60ab55e17a74a"
+        },
+        {
+          "path": "Plugins\\WebGL\\WebSocket.jslib",
+          "sha256": "67b38824def3472d23e3a4329472e6c7505a0123a96c1c8972eb8a7a0f78c342"
+        },
+        {
+          "path": "Plugins\\WebGL\\WebSocket.jslib.meta",
+          "sha256": "f50fc848aca1b4ff16d90138e7012e88a38ba600b334fd5ce5f3aa126fe5eb3c"
+        },
+        {
+          "path": "Runtime\\Http\\XHttp.cs",
+          "sha256": "488715c91531850804d11cc36b300fe6a282b518e968e657c19a7722795937b9"
+        },
+        {
+          "path": "Runtime\\Http\\XHttp.cs.meta",
+          "sha256": "b441c65ccd47b7599bc389445f9a3bae1b09d6155481f58a9c9a8971844d3cfe"
+        },
+        {
+          "path": "Runtime\\Http\\XHttpSession.cs",
+          "sha256": "349ea8c3e80f4b63d8cfc604198f6b925fed4938a6ee035d28809bb44ee9174b"
+        },
+        {
+          "path": "Runtime\\Http\\XHttpSession.cs.meta",
+          "sha256": "7a550c35d13a336610743c2d57e7e048050370ceccd280851e5892fffca78780"
+        },
+        {
+          "path": "Runtime\\Http\\XHttpSessionFactory.cs",
+          "sha256": "2439bce8dbc16d8bb7e9c849c66308ed226f571afe6ea6eae37ef6bb401c741f"
+        },
+        {
+          "path": "Runtime\\Http\\XHttpSessionFactory.cs.meta",
+          "sha256": "e1866aa02e083bfe7a31ac881cabe7e9816ae79d85d673fd6bd78d180b934baa"
+        },
+        {
+          "path": "Runtime\\Tcp\\XTcpSession.cs",
+          "sha256": "07474395856e175b426a7b8779b8f779c96b43f816bad064bfdbe468307556b4"
+        },
+        {
+          "path": "Runtime\\Tcp\\XTcpSession.cs.meta",
+          "sha256": "590ae01146df702d61f232ac786dc55ff8c416ef1e171178619659a290dc628a"
+        },
+        {
+          "path": "Runtime\\Tcp\\XTcpSessionFactory.cs",
+          "sha256": "244717e5fa03aee4916bda0865d30e72c4d4f33149b37f9a790960a7333bbaf4"
+        },
+        {
+          "path": "Runtime\\Tcp\\XTcpSessionFactory.cs.meta",
+          "sha256": "1ef3c7a12dbdf941deacf600c8e0e371b3b158213849f04a84625b85504f5a60"
+        },
+        {
+          "path": "Runtime\\Utility\\XNetAnalytics.cs",
+          "sha256": "c7e9cf8860fb9e524626c5356a01d35ce1f0008e5870af435c8f4acb16aa09f7"
+        },
+        {
+          "path": "Runtime\\Utility\\XNetAnalytics.cs.meta",
+          "sha256": "89f08c1d363a55b31c09f785724397e34c2b7fee566cecdd82ef800832eac1dd"
+        },
+        {
+          "path": "Runtime\\Utility\\XNetCoreCoroutine.cs",
+          "sha256": "541a96bc38908032165250a0db06c1adb7625ddd1abf0d2e4680c31368a45c36"
+        },
+        {
+          "path": "Runtime\\Utility\\XNetCoreCoroutine.cs.meta",
+          "sha256": "67f80ad3c1bb3bf02432bb3501252e94f3e16b5f2b3ac4cbcb8912140089a24d"
+        },
+        {
+          "path": "Runtime\\Utility\\XNetCoroutine.cs",
+          "sha256": "73fee5cb68c9cf5a3104caba68ec4ac381e87f57a8bb0da1393cf28ba9fdf108"
+        },
+        {
+          "path": "Runtime\\Utility\\XNetCoroutine.cs.meta",
+          "sha256": "98172c3ec1b8c9fd5e98013b85018a96984dc319727e4f93c6cca2bca5aff1d0"
+        },
+        {
+          "path": "Runtime\\Utility\\XNetMessageQueue.cs",
+          "sha256": "53f51d94a4b98303b280ec3bb65e028102dc3d2a0566a429061018e80da6529d"
+        },
+        {
+          "path": "Runtime\\Utility\\XNetMessageQueue.cs.meta",
+          "sha256": "1e47d85b10c459dfd41f3be47295b4a2ff1b974f3daed731f0ca4d4660cebd09"
+        },
+        {
+          "path": "Runtime\\Utility\\XNetUtility.cs",
+          "sha256": "59bf4fc7ed9b38ff0df8c1952fd95defba289fe32c8ce66e20f396c80447c22f"
+        },
+        {
+          "path": "Runtime\\Utility\\XNetUtility.cs.meta",
+          "sha256": "7236d40df4b1c9e7023090c9f96e66dad4a441d40e6302c29ccc2171e23ab8e8"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket.meta",
+          "sha256": "2fbf3e014b6f31e1e631488714eefb5b34a40bd7b2d4dc7a3baf418f2ab63113"
+        },
+        {
+          "path": "Runtime\\Web\\XWebSession.cs",
+          "sha256": "5f643a4c1ed68a2162b6e03d976d029903d61febe06e9f98a0b8aab751a46368"
+        },
+        {
+          "path": "Runtime\\Web\\XWebSession.cs.meta",
+          "sha256": "d28aa8b947ad258f581be3c0b327620dcf8bf12d042437a08ac842024f4d0653"
+        },
+        {
+          "path": "Runtime\\Web\\XWebSessionFactory.cs",
+          "sha256": "7e0c8691ab92c2a6c07c113c51dbda8d8a98aba51bc9cc25145d10d3e8c886d8"
+        },
+        {
+          "path": "Runtime\\Web\\XWebSessionFactory.cs.meta",
+          "sha256": "9dd67b2618c0991329868786e572a65d21a6a5ef4e44083d502c6dfec00fb685"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core.meta",
+          "sha256": "e6853309e92262c231b892bf7f6ddb6c29bce28e64216ff16dde578ce9a75b37"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Implementation.meta",
+          "sha256": "d57e3909e1d1b430aeb90745c2d013d518cf7b778d10b0969971a7e813125093"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\CloseEventArgs.cs",
+          "sha256": "96c4ca1a166027b870823d987d409e287eadc79a5cf4b5202e6d58bbcaf52cce"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\CloseEventArgs.cs.meta",
+          "sha256": "67f1d48470b52093be15a273f393cc0985264d3244bd84fb5bb65e02db9bc442"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\CloseStatusCode.cs",
+          "sha256": "580774c01eb2153db27c32c062449d8f067e7284df099ece6f7fbcf88b874b17"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\CloseStatusCode.cs.meta",
+          "sha256": "d73c14c402677cdbc0964b2f9e8d47182c11d7adfe80b596380cdb4d5bb210a4"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\ErrorEventArgs.cs",
+          "sha256": "6c71bf996ac0d7868ad4cfa5ef8af246fbd43a42f60f012e06e891a48c893a9c"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\ErrorEventArgs.cs.meta",
+          "sha256": "94898b8f1ff141749c634e6b948e4f08dd4ddf0ae02c0b99ce3ac1ba488e7b26"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\IWebSocket.cs",
+          "sha256": "8990292caa348b7251d2de18f69d560a2a159ce9058d682ecdfd4e62c2ad4417"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\IWebSocket.cs.meta",
+          "sha256": "baba7fdc4a999c7b5ca1fb36565421a65834c19b2d533c2fa3c9d7a718f5a310"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\MessageEventArgs.cs",
+          "sha256": "47387765dccbd2b1ff13447434988e61a103221f78e4fc3ec6f323a26fd5b1ae"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\MessageEventArgs.cs.meta",
+          "sha256": "f21d3d251cbdf9591374e2c4080d8e05f51c7a912b127a7376ef489c57db9395"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\Opcode.cs",
+          "sha256": "a2d0e026ccc73a2d16644db13158287f2699c7bd1aebef1017d5d0d3fd8e7751"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\Opcode.cs.meta",
+          "sha256": "5e3e1a28296ebb8a310ee09746f90bb1748612d5966b92627f8f3f65a2611962"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\OpenEventArgs.cs",
+          "sha256": "d186345279e9d44a2dc2943e2cc8918aee9038d857d3e2754b3ebec41b24b1e1"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\OpenEventArgs.cs.meta",
+          "sha256": "091306f3f6a5e45b7177ce551d0ba7a1572be3f406164338da56fecb1c3ddf91"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\Settings.cs",
+          "sha256": "ae90598ecdb378a550d0b3047c13157957e72379ce594acd1bccbc837ca08e09"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\Settings.cs.meta",
+          "sha256": "b34b8045e9866a3f4e63bfe34e1b7504d3f2087e6d80f492ec77df730bdf556f"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\WebSocketState.cs",
+          "sha256": "b8fa94dab84e7af08c5e837cbea55138e71f0f3e3fb55e26ee254315f01b03d5"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Core\\WebSocketState.cs.meta",
+          "sha256": "a5bc9a9cbe96dd3ffd1c957e280c2ca85e31c987b9218e27e1708ce537232671"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Implementation\\NoWebGL.meta",
+          "sha256": "a52d9850c0e7835669474d90df3cbf9c98e981bc2b1c45b2e1f18ad26ab4dee5"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Implementation\\WebGL.meta",
+          "sha256": "d3abb8e1d8d23f30a548f13d1329997c3256764446b2fe3ab938ddd6b0950fed"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Implementation\\NoWebGL\\WebSocket.cs",
+          "sha256": "7582a44adea1ec365b941ba56452bf88e87251a12cc61a2301f6a105e61d93ae"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Implementation\\NoWebGL\\WebSocket.cs.meta",
+          "sha256": "e9d4db568cfaf05f327c5553a047033c8f11c6b5d2d6e72e1c8af1361a1b2db0"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Implementation\\NoWebGL\\WebSocketManager.cs",
+          "sha256": "100a928d55b89d0177c18f3ca7d5ac7ea1d8726dc139dfd06665df34264bb8a9"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Implementation\\NoWebGL\\WebSocketManager.cs.meta",
+          "sha256": "4202d8ab8d90534117d364c32c6f5ca73603f74cfc9dd426cfb0fa6305fef7e7"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Implementation\\WebGL\\WebSocket.cs",
+          "sha256": "caaef5ef9fa963939148bc4a455730ea5e9bb8f27cb35e82f684f5bdda247ce3"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Implementation\\WebGL\\WebSocket.cs.meta",
+          "sha256": "fd8d20dfa6be6bde5dcc1956a790eaf953d696c617a37542ae5c36461b49e2ce"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Implementation\\WebGL\\WebSocketManager.cs",
+          "sha256": "3646c8097770afc9f5e806b22ca2ecee323aa923a82dfd062eeca430ba25ff19"
+        },
+        {
+          "path": "Runtime\\Web\\WebSocket\\Implementation\\WebGL\\WebSocketManager.cs.meta",
+          "sha256": "57cb80ee98cb3ff6ba495f9e0f9e36808a19c7211b242741175f8938b2984a30"
+        }
+      ]
+    },
+    {
+      "package": "com.oathx.widget",
+      "source": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget",
+      "svnInfo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<info>\n<entry\n   kind=\"dir\"\n   path=\"GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget\"\n   revision=\"72\">\n<url>svn://gitee.com/oathxv/com.oathx.widget/branches/gamecli</url>\n<relative-url>^/</relative-url>\n<repository>\n<root>svn://gitee.com/oathxv/com.oathx.widget/branches/gamecli</root>\n<uuid>d814b1aa-cc27-e5f0-d479-49aabae28e21</uuid>\n</repository>\n<wc-info>\n<wcroot-abspath>G:/Works/GameCLI/GameCLI/examples/unitys/development/client/LocalPackages/com.oathx.widget</wcroot-abspath>\n<schedule>normal</schedule>\n<depth>infinity</depth>\n</wc-info>\n<commit\n   revision=\"72\">\n<author>\u95c8\u6395\uff5e &lt;382508429@qq.com&gt;</author>\n<date>2026-10-15T11:22:26.000000Z</date>\n</commit>\n</entry>\n</info>\n",
+      "svnStatus": "M       GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget\\Editor\\WidgetMetadataInspector.cs\nM       GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget\\Runtime\\Metadata\\MetadataSyncFactory.cs\n?       GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget\\Runtime\\ResourceManager\\IUIEventSender.cs\n?       GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget\\Runtime\\ResourceManager\\IUIEventSender.cs.meta\nM       GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget\\Runtime\\ResourceManager\\UIResourceManager.cs\nM       GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget\\Runtime\\UIWidget.cs\n",
+      "files": [
+        {
+          "path": "Editor.meta",
+          "sha256": "97d8d3172f9d8b1e53cf9d3b532ae313d43756b21f5e8b09a5dc9ff7f332a135"
+        },
+        {
+          "path": "package.json",
+          "sha256": "214a8b3cb3928ee674801bffbf875ba6e5066fc044fe8d5126f5cbfad6fa70b9"
+        },
+        {
+          "path": "package.json.meta",
+          "sha256": "5759e2377b6734dc851e6263d1e2f25db9a190594df87f6938c82fb93c6b0625"
+        },
+        {
+          "path": "README.en.md",
+          "sha256": "29b077c2baa685ef60af7093c97575ad248075a6bfac6060896fb7046dd220e1"
+        },
+        {
+          "path": "README.en.md.meta",
+          "sha256": "731424c00d6fa61b37ee83d909bc53ae3faffe3f642ee05827369789e2f02085"
+        },
+        {
+          "path": "README.md",
+          "sha256": "dce00384098b1d37d7681d77d68243796b85e296d4d7b2fa9bf2cd2b2e5822d2"
+        },
+        {
+          "path": "README.md.meta",
+          "sha256": "efa6fcf11f9ce6798a53a7bd07f8b844989b1d7980485b9d5fe97b232d030905"
+        },
+        {
+          "path": "Runtime.meta",
+          "sha256": "4f4131ac48dc23afe13c60ee43954fe07e645eae5276a816df9a41753d8e77b8"
+        },
+        {
+          "path": ".gitee\\ISSUE_TEMPLATE.zh-CN.md",
+          "sha256": "8961036397465316d54cbe74f84188c0c434173f7cc2c53c0c5d5622a18e757f"
+        },
+        {
+          "path": ".gitee\\PULL_REQUEST_TEMPLATE.zh-CN.md",
+          "sha256": "83edb6c23a421c99f1d9fe7d4cb12d919eda149ce4da4d9c940b9c1f65ad3aa2"
+        },
+        {
+          "path": "Editor\\oathx.widget.editor.asmdef",
+          "sha256": "a2f5a5591d19f52427e3a06d600e84f1d9c0ceee3a89dcb2e05d530b8e6a6047"
+        },
+        {
+          "path": "Editor\\oathx.widget.editor.asmdef.meta",
+          "sha256": "bdad744de63d5bcbe3ef6cf2908dd1fcf2f397e4dd4d3f488daec16d87d23eb9"
+        },
+        {
+          "path": "Editor\\WidgetHelper.cs",
+          "sha256": "25c6c7639ad05999f39a985e85cf2fb896ecacc4187571f4bb8e1d494f749602"
+        },
+        {
+          "path": "Editor\\WidgetHelper.cs.meta",
+          "sha256": "4b6e7bf8e02db069a74c7f1de8cdffd179b72a16dda8ef69e507fe6edca6ab6c"
+        },
+        {
+          "path": "Editor\\WidgetInject.cs",
+          "sha256": "29ff061ace044ac29e397d133d2e812cee7eff3d8e1d16d3430a9ff7ac0524e0"
+        },
+        {
+          "path": "Editor\\WidgetInject.cs.meta",
+          "sha256": "babcf281b6fd0b350716f421228eed566cdd24e87541f2aee12f883cba9a194b"
+        },
+        {
+          "path": "Editor\\WidgetInspector.cs",
+          "sha256": "6afd46757722da338386b2c09d8c388caefd1a4a49b8a71fbcea19d3ae04be14"
+        },
+        {
+          "path": "Editor\\WidgetInspector.cs.meta",
+          "sha256": "ac33d09957ff6d650e923873bc2dc85fcb2bc5dc63ec201d7e21a4874652bd06"
+        },
+        {
+          "path": "Editor\\WidgetMetadataInspector.cs",
+          "sha256": "bfd830c44a43b07d92581fc69053e9ae3e79bc57dc21285a54d6d85eab0b7072"
+        },
+        {
+          "path": "Editor\\WidgetMetadataInspector.cs.meta",
+          "sha256": "8c3fdaa1e4c408716e2b22f207b5eb351a004e073948a69924f43cdea3e872d3"
+        },
+        {
+          "path": "Editor\\WidgetMetadataPrefabGenerator.cs",
+          "sha256": "9def0ddb6583715818f10f44fcbe773477a71e79bed060047c389efe48a453cf"
+        },
+        {
+          "path": "Editor\\WidgetMetadataPrefabGenerator.cs.meta",
+          "sha256": "be5efe89b2e9b1cde3f1818d07f636a52141a3ccf7aafa00f1e343cabbbc939f"
+        },
+        {
+          "path": "Editor\\WidgetRoslynAnalyzerLabeler.cs",
+          "sha256": "4c0a6546ccb2e983d38fd1fb5654ee0ac21c2a48cd074f4d88b2a9ff7c122e72"
+        },
+        {
+          "path": "Editor\\WidgetRoslynAnalyzerLabeler.cs.meta",
+          "sha256": "f92468f9cd5accd9f1fded16c0009a851354b08b315743f9f5834a9895bd3f75"
+        },
+        {
+          "path": "Editor\\WidgetSettingInspector.cs",
+          "sha256": "e8e8c7ba58ec4d3721d15f55628a853a9e43aac8f1c66a967d8782a6a23d6066"
+        },
+        {
+          "path": "Editor\\WidgetSettingInspector.cs.meta",
+          "sha256": "5fad0c8345a73654a5822de733b193b0a2403404ea9f06fa3f14ea2f102a3da9"
+        },
+        {
+          "path": "Editor\\WidgetSettings.cs",
+          "sha256": "522d5a680dfe9bc7c48d63604596948706601e51c76bb9ac6b3bb0bab5bd9f30"
+        },
+        {
+          "path": "Editor\\WidgetSettings.cs.meta",
+          "sha256": "29d6fc1c978d643710bc7c9c0f3d0a8bc30efe5905204f289b2af4a5e1c37fee"
+        },
+        {
+          "path": "Runtime\\IWidget.cs",
+          "sha256": "d256ee0af13ce4c92d249d03189c6fdec4593be994b9a8f372e5bbdfa60de21f"
+        },
+        {
+          "path": "Runtime\\IWidget.cs.meta",
+          "sha256": "49964490f015e17bcbe0f90c8d60ad6a8f7a46ff845a7ac342bc455f47e5ec8d"
+        },
+        {
+          "path": "Runtime\\Metadata.meta",
+          "sha256": "2e9d69a4eb7f178e4f40fd242cf5137b2fe008e37f1390999e08bc862db45bc0"
+        },
+        {
+          "path": "Runtime\\oathx.widget.asmdef",
+          "sha256": "fd8dee34c50b9fe2ff69225fe41a1514774c21291add76b95acb09928e877d5c"
+        },
+        {
+          "path": "Runtime\\oathx.widget.asmdef.meta",
+          "sha256": "06b734fbccdc6bc6cd5304b722002b0be7026812f687a00f269ff74c4f210816"
+        },
+        {
+          "path": "Runtime\\ResourceManager.meta",
+          "sha256": "a36705ac9794f07d9986555cdcce45f31182c674b09b46da93e5e9eb86022b79"
+        },
+        {
+          "path": "Runtime\\UIWidget.cs",
+          "sha256": "9e68c8cad4021eaf93f79f3fe105a15028a9d48d744cc467d2960ef43acaa6b7"
+        },
+        {
+          "path": "Runtime\\UIWidget.cs.meta",
+          "sha256": "8dd16a92d6003584f6c0a234c98a92251b5b7faf0aa6dd33651bb0841eec6496"
+        },
+        {
+          "path": "WidgetGenerator~\\WidgetGenerator.meta",
+          "sha256": "c4dc23274dd29ceee3c4dc397e2a1b5fbef8d8b1d9d522a73dd6cc4d35f6dcdd"
+        },
+        {
+          "path": "WidgetGenerator~\\WidgetGenerator.sln",
+          "sha256": "71abe500fe275b772dda299bbfe7aadbf300dd7bf329674a74e3051486a2cfda"
+        },
+        {
+          "path": "WidgetGenerator~\\WidgetGenerator.sln.meta",
+          "sha256": "fa5767c9566ef9a65791250ba4651ff8585ef4d74e2985375c1b47b7e127f3f3"
+        },
+        {
+          "path": "Runtime\\Metadata\\Metadata.cs",
+          "sha256": "4b0132aa77e8ffac20bb04e1733f059f4257e9aa41f7d39e0b70145d5967ab5f"
+        },
+        {
+          "path": "Runtime\\Metadata\\Metadata.cs.meta",
+          "sha256": "eb5113b9327bf3af1788d2bc18f2b2c0d3c83555f7e342d08432681061a64ffe"
+        },
+        {
+          "path": "Runtime\\Metadata\\MetadataSyncFactory.cs",
+          "sha256": "1286f0c54b58a71be7d670d74d4b9f915487b91d2a1972dbdfff34dc794a1118"
+        },
+        {
+          "path": "Runtime\\Metadata\\MetadataSyncFactory.cs.meta",
+          "sha256": "8ae14cb8a6fc64caed98a5207df4a2ec21700612eeeb68fcda0d1256f1c11fb8"
+        },
+        {
+          "path": "Runtime\\ResourceManager\\IUIEventSender.cs",
+          "sha256": "80c7d484d938afdfbd49cb7c1b3dd53dc838a21efd96eb02a64917857c8694de"
+        },
+        {
+          "path": "Runtime\\ResourceManager\\IUIEventSender.cs.meta",
+          "sha256": "e0ea5c9b192034ab51477b37436f57197a7a882b9d3fca3512ebd8e98c7cb23e"
+        },
+        {
+          "path": "Runtime\\ResourceManager\\UICoreCoroutine.cs",
+          "sha256": "a7ccf8b5d10ca6b66d7a5e7308fc696299ea050269b36b0d346354efe4504c1a"
+        },
+        {
+          "path": "Runtime\\ResourceManager\\UICoreCoroutine.cs.meta",
+          "sha256": "3a8f5fc20017f4e896a947ffce12952e35f70c0479bdeb79d1b10f61d6afa9c1"
+        },
+        {
+          "path": "Runtime\\ResourceManager\\UICoroutine.cs",
+          "sha256": "f2c360d09d887ae372cc3429d328d22ca90441a857c9fe9fff1adfbeabbf97e6"
+        },
+        {
+          "path": "Runtime\\ResourceManager\\UICoroutine.cs.meta",
+          "sha256": "cb8fca31c1fd650adf215e88a7e0a158019cb9bf10672db17b3e2372206b64a4"
+        },
+        {
+          "path": "Runtime\\ResourceManager\\UILoader.cs",
+          "sha256": "20ac8a17600d2fcfe45d68791c3c6c80437f207dfe1a6cc4852d97d83b7d7df4"
+        },
+        {
+          "path": "Runtime\\ResourceManager\\UILoader.cs.meta",
+          "sha256": "4ba6c9ec9d4183b5d8ad376fb1a8ad4972e99ad81d83610eafeeda1dba8a09bc"
+        },
+        {
+          "path": "Runtime\\ResourceManager\\UIResourceManager.cs",
+          "sha256": "bcce860abd0dcfd6a711438e2d77a10e37e6df2444d2fd4e23be1cd2f69cafd1"
+        },
+        {
+          "path": "Runtime\\ResourceManager\\UIResourceManager.cs.meta",
+          "sha256": "a8ebcce355ec70806cc4038149fe1852ae7dd9b87512c82ac3d304ad2cadf649"
+        },
+        {
+          "path": "WidgetGenerator~\\WidgetGenerator\\WidgetGenerator.cs",
+          "sha256": "805e4fd1efd92451bcea4784a5fd57d31ca05bc835ae635f398f0da3352b6d1c"
+        },
+        {
+          "path": "WidgetGenerator~\\WidgetGenerator\\WidgetGenerator.cs.meta",
+          "sha256": "472f1d6ff1b8006230c49656225e13bb66dacd51994f7cda0c7ae70a1005f3cc"
+        },
+        {
+          "path": "WidgetGenerator~\\WidgetGenerator\\WidgetGenerator.csproj",
+          "sha256": "e9e58db2869a248de656505545eb2ce1e6977965fe8a6b537e83051743767dde"
+        },
+        {
+          "path": "WidgetGenerator~\\WidgetGenerator\\WidgetGenerator.csproj.meta",
+          "sha256": "1951935ac79e4a3ad1f42601e4b9ca04eff56bd4a80620220005778bb3b1fd46"
+        }
+      ]
+    },
+    {
+      "package": "com.oathx.widget.extension",
+      "source": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget.extension",
+      "svnInfo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<info>\n<entry\n   path=\"GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget.extension\"\n   revision=\"28\"\n   kind=\"dir\">\n<url>svn://gitee.com/oathxv/com.oathx.widget.extension/branches/gamecli</url>\n<relative-url>^/</relative-url>\n<repository>\n<root>svn://gitee.com/oathxv/com.oathx.widget.extension/branches/gamecli</root>\n<uuid>1b64a81a-c146-fd29-5bea-107bdae14089</uuid>\n</repository>\n<wc-info>\n<wcroot-abspath>G:/Works/GameCLI/GameCLI/examples/unitys/development/client/LocalPackages/com.oathx.widget.extension</wcroot-abspath>\n<schedule>normal</schedule>\n<depth>infinity</depth>\n</wc-info>\n<commit\n   revision=\"28\">\n<author>\u95c8\u6395\uff5e &lt;382508429@qq.com&gt;</author>\n<date>2026-10-12T02:02:02.000000Z</date>\n</commit>\n</entry>\n</info>\n",
+      "svnStatus": "M       GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget.extension\\Runtime\\Scripts\\Components\\FancyAnimatorViewCell.cs\nM       GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget.extension\\Runtime\\Scripts\\Components\\FancyGridScrollViewCell.cs\nM       GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget.extension\\Runtime\\Scripts\\Components\\FancyViewCell.cs\nM       GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.oathx.widget.extension\\Runtime\\Scripts\\UISystem.cs\n",
+      "files": [
+        {
+          "path": "Editor.meta",
+          "sha256": "29a25a848a1b12e73438662908d71dc13be38fe51272289cd67bac61fceecce3"
+        },
+        {
+          "path": "package.json",
+          "sha256": "014a92e54e518920c1f300f11dc2af5175891883ff9dcfee5db05b52808b51a9"
+        },
+        {
+          "path": "package.json.meta",
+          "sha256": "ff0c65e45d1b1a17afb4424150c5a1fb18b735167fb0f3da8cb0cd76ea9c2ec2"
+        },
+        {
+          "path": "README.en.md",
+          "sha256": "1b7dde431b46132b80135dbab0bfb9928eb48ebb383dafaf7c97ea5ebfa5667c"
+        },
+        {
+          "path": "README.en.md.meta",
+          "sha256": "481f635042ac1bed6912a2cfa4a5766a4e743a6edcf1335743e9232c6a96ad3a"
+        },
+        {
+          "path": "README.md",
+          "sha256": "622844a70bc5a1aa22852c632af7884419626fecb5efb9eb93013f873444c997"
+        },
+        {
+          "path": "README.md.meta",
+          "sha256": "81cb6bfc5e91d7b64267586003312466b53de41c37a728c37f28ad1a15dbe95e"
+        },
+        {
+          "path": "Runtime.meta",
+          "sha256": "39eac95eb097fe3b883bfe2e60af3cb21ec7f68d847918360550e1d596f9ea0c"
+        },
+        {
+          "path": "Editor\\FancyScrollView.meta",
+          "sha256": "73ea54105ca04efac55a9fc3b52e02fefed5bd58637d64ce941460f8ee459c57"
+        },
+        {
+          "path": "Editor\\oathx.widget.extension.editor.asmdef",
+          "sha256": "623bafc0acdc8b83e55e889f802ee832558a6e3e1cc3d43de2ce7de777a72a69"
+        },
+        {
+          "path": "Editor\\oathx.widget.extension.editor.asmdef.meta",
+          "sha256": "7b6a5acc3c6be59c3fed3b71e4f414f44e7c6962d0e63a462990a6d6596edaca"
+        },
+        {
+          "path": "Runtime\\Dependencies.meta",
+          "sha256": "a470a7fbed282a15b870ddda07899ede3421471fecea1b8f43a4b62405940edb"
+        },
+        {
+          "path": "Runtime\\oathx.widget.extension.asmdef",
+          "sha256": "d4ab98732032094e84e93e24df2a5c2a9c76da42810a48489b763863d41d2618"
+        },
+        {
+          "path": "Runtime\\oathx.widget.extension.asmdef.meta",
+          "sha256": "e55b6f8fea194bf7c9f67acbfe3e4d66b55607b7c688ef5ca25bc8001fa4d647"
+        },
+        {
+          "path": "Runtime\\Scripts.meta",
+          "sha256": "d4ee672f54de52442c43ad8d9aaccc26ee541755f33cd62c5463911dddaf32b4"
+        },
+        {
+          "path": "Editor\\FancyScrollView\\ScrollerEditor.cs",
+          "sha256": "2fbf3a9dfae8c046b669fb8cebacc71b6bdaf76e0f3acbb56b806aa59f94c0d9"
+        },
+        {
+          "path": "Editor\\FancyScrollView\\ScrollerEditor.cs.meta",
+          "sha256": "93cd10fbc20d8b21fa35977f3b104cfdd211b18b34ec2e006e9baa3190194efd"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime.meta",
+          "sha256": "ed685eb1c85cc47c6aa1b644098f8deffa2de982a314f4a859f8ca7561e68c15"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components.meta",
+          "sha256": "e26e57d48e4362c31ac726592965742dcc794da74f1171eb46380d6d81154add"
+        },
+        {
+          "path": "Runtime\\Scripts\\Syncs.meta",
+          "sha256": "31a1a3113b8f6d8ec92b2d00952e03be801a01d9264f2856eba14ad13cb85a31"
+        },
+        {
+          "path": "Runtime\\Scripts\\UISystem.cs",
+          "sha256": "de43f35930d36403294421dc66bd63e486167283f442605b0ac67d1462a85e80"
+        },
+        {
+          "path": "Runtime\\Scripts\\UISystem.cs.meta",
+          "sha256": "152e575b550b50096615ca2b09cacca201e8e3d5d8652de7db332abcc4be043b"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView.meta",
+          "sha256": "3938191f2a5d4c11265cfe17f511c7b46a2574f25da9f7a5b8e444ee9e034694"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Core.meta",
+          "sha256": "96212dfd2bf70282d771eb3e8fafa70831f28c58ca8be68d167e985f35bf2e56"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView.meta",
+          "sha256": "fdef7f65b91bc2a81df22d8f13d220a412cef73220fb7007466253fe18468610"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Scroller.meta",
+          "sha256": "43c8c2716e0e4d148917f2ee07fe396c24bd40f8ce64ebc9959ba934d9c6b071"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\ScrollRect.meta",
+          "sha256": "420142a65a7bc971a869c5f60fa8433fb707e70476b4b645b9969330ba0f95d8"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Core\\FancyCell.cs",
+          "sha256": "a604e8f27d5359a9d777591e038e12040f6a0e683e4123aea614dbc872a06547"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Core\\FancyCell.cs.meta",
+          "sha256": "06bb5f0974c43c7f7d820009c01d5e25a46e127a19752223b9f09aca42e67b2d"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Core\\FancyScrollView.cs",
+          "sha256": "b234c29f7061a7261625bfdc4743d148fdab0a203b183f3b732774577961a78a"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Core\\FancyScrollView.cs.meta",
+          "sha256": "798e51f8eee4507b898ef32720c2092a92c6334531f8188c8624e54837eb275f"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView\\FancyCellGroup.cs",
+          "sha256": "d52e76ad592453c53f0d61fc028e0e56e8ecb859e5a3e9a02876ab86b93fbbf9"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView\\FancyCellGroup.cs.meta",
+          "sha256": "87358f545b64d3fd43ba8b16f3f4ca9c7f4162db54b722e124d173347f8ccc9e"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView\\FancyGridView.cs",
+          "sha256": "9ad8103134d29b7599455253bedb99d7bc9e4fb191f828ba7f30013b238464a7"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView\\FancyGridView.cs.meta",
+          "sha256": "46290be2af6e799802068bd3711a40c0eeeb4a74ebacc5b9c7ffedaf3c4f89fd"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView\\FancyGridViewCell.cs",
+          "sha256": "91cb47a1140045a0ed6937b021878524e45dc2b2707ac67ad23294c5c6557592"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView\\FancyGridViewCell.cs.meta",
+          "sha256": "866404314cfe059576c242825f8a145f45d4fa4f7d9af7d3df48c41cc1e9b8ef"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView\\FancyGridViewContext.cs",
+          "sha256": "1053f4294f9725d8502728f749be3bfd153aef85300e99d77555516f51f2079d"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView\\FancyGridViewContext.cs.meta",
+          "sha256": "6c69a1a29ae532014401044be795d4e1c39b842a5d2cc314e37ab0a2c9691c3f"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView\\IFancyCellGroupContext.cs",
+          "sha256": "6716152b530a9e2d2528fa8a9f18d4306d412e1aa9b316ed69337d59a52bd82f"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView\\IFancyCellGroupContext.cs.meta",
+          "sha256": "9c4c37df084c07b2951875ab43a079f095d6afef760bcdedd61711dc0a397b9f"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView\\IFancyGridViewContext.cs",
+          "sha256": "ea33ff7958047b59bd0be64a314e5b1d4a88593c235da33d911c36c6a01b940a"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\GridView\\IFancyGridViewContext.cs.meta",
+          "sha256": "e8b9c82770682fddb0a889f364d5d58f637785d3e6972d7fe46c393323f96513"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Scroller\\EasingCore.cs",
+          "sha256": "031d020638970ad763dcfab90fcd37d53e112aeede7a46e36b167e77a0831310"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Scroller\\EasingCore.cs.meta",
+          "sha256": "b713d7c242e0fceb6a144e3bba080a58fda0aa531190bff5e19ae7c8adcb5611"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Scroller\\MovementDirection.cs",
+          "sha256": "50c827503f1cf43ce7d354f7e4605f6f6491329a4a80498f3ed92a9d474618aa"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Scroller\\MovementDirection.cs.meta",
+          "sha256": "f5102e1253246acf7fdba86f7cf54a6ee5247c04da16889800c4a5373012bd68"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Scroller\\MovementType.cs",
+          "sha256": "4cd4bd9ab71ca4e7c53cf4549cc67ec4c261a3f97679a53c5e455d5e643d2a6c"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Scroller\\MovementType.cs.meta",
+          "sha256": "2b611c6df9d99b0e9b95fd165cd842ae958f51131c792a5046cb553bba3f9289"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Scroller\\ScrollDirection.cs",
+          "sha256": "5be7b2ff2f522dcea81524e080f0b800b60eb5f4763994caddec38eede3c432a"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Scroller\\ScrollDirection.cs.meta",
+          "sha256": "63c9ed154d769dde01e17c253a10dc73d2ee6a761ba21f4410ea33aadd66a65d"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Scroller\\Scroller.cs",
+          "sha256": "ff3d8a19b5439c0c2f4b0191b922b2a5fa99709781340def73fafe1c73f34fa9"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\Scroller\\Scroller.cs.meta",
+          "sha256": "6ae964921d73c2cc8fedbbe6aaa735e12a3b778411b0862ceefaa2957b91beea"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\ScrollRect\\FancyScrollRect.cs",
+          "sha256": "6295db4c5c56fa494e5798da6f221cbd360ffa7bc10a12ebc2baa9dc980e3d24"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\ScrollRect\\FancyScrollRect.cs.meta",
+          "sha256": "4edcee42655b7c6012c608717e9847b7f6f6a8f58ffea17f5def15cab522653c"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\ScrollRect\\FancyScrollRectCell.cs",
+          "sha256": "88654e1bf29992c158acbef896f770bcc6100ee27589f446c7b85c9c15a5951e"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\ScrollRect\\FancyScrollRectCell.cs.meta",
+          "sha256": "740ce966c4688af6b761fbada82b0b738b6b922a9012ec3b820cdb97c6fd0f76"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\ScrollRect\\FancyScrollRectContext.cs",
+          "sha256": "df676d278f7129c66760bea472a6d4497ddb809b762cc324e74fd78785f2f767"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\ScrollRect\\FancyScrollRectContext.cs.meta",
+          "sha256": "8044d1131577685fda65a1e7be1b6ddc7a103fa05c8d5b46fe65eb3f426f2189"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\ScrollRect\\IFancyScrollRectContext.cs",
+          "sha256": "b82b390c1420f4ea21628e2cf91ac829b2508d1afd09dc226f0de04f589b40cc"
+        },
+        {
+          "path": "Runtime\\Dependencies\\Runtime\\FancyScrollView\\ScrollRect\\IFancyScrollRectContext.cs.meta",
+          "sha256": "8a71f402f262cc8dd264dbd1cde3937c39226ad053d9c43703c9bd8f5516f790"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components\\FancyAnimatorView.cs",
+          "sha256": "0b5763a15b696c1bf6e8c392b8bc76e4a2ad328d43bb7400a5a7c25063f20b9a"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components\\FancyAnimatorView.cs.meta",
+          "sha256": "ae781a6d7e329255b06f853123a4062a03ca25a98f828bcd983664366b8aced3"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components\\FancyAnimatorViewCell.cs",
+          "sha256": "ad5a955d4a374150441b522042c6da27ea028c8de03081af26cb075fc530e4cb"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components\\FancyAnimatorViewCell.cs.meta",
+          "sha256": "28e8816c41efe7744c156187c673c9802db060ae3d476cd743e25e8dd3a1b334"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components\\FancyGridScrollView.cs",
+          "sha256": "343868e5bd297fdc8d08aa8fd7ceacfb58c6ba0ebfb73ddff6b26e8a80eaae9d"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components\\FancyGridScrollView.cs.meta",
+          "sha256": "e574ebb930d2a81dd73323ae0d97decf023b549a8d584f766e845e1b583821fc"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components\\FancyGridScrollViewCell.cs",
+          "sha256": "b5e855ca2b54431c9e4240a751dacbeb8b8eea7584aa66a5877f523634ee0564"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components\\FancyGridScrollViewCell.cs.meta",
+          "sha256": "657f275008270920e4fd573bbc3be067514a543764012efd6298340010d11253"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components\\FancyView.cs",
+          "sha256": "1ea03de3ecfe49865da0e10c7a86bf20725de72538ca2e6dddb959c2fca812a8"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components\\FancyView.cs.meta",
+          "sha256": "0a549bd88c753b0c1c87938cd73e7aff8511561914d9a4f77e2f271ea1837dc0"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components\\FancyViewCell.cs",
+          "sha256": "7e3751a0308741a865c8a25b3b85b3b41009d442a23017a222e3c708ba994518"
+        },
+        {
+          "path": "Runtime\\Scripts\\Components\\FancyViewCell.cs.meta",
+          "sha256": "41984385911e4e390c46d3fcfd627bcea132bf1ce93ccd012de373d00eda5a12"
+        },
+        {
+          "path": "Runtime\\Scripts\\Syncs\\SyncFancyAnimatorView.cs",
+          "sha256": "edb14d01756ed51396ea51a74993b609e4dee3665afa4da44295387cd75aa80e"
+        },
+        {
+          "path": "Runtime\\Scripts\\Syncs\\SyncFancyAnimatorView.cs.meta",
+          "sha256": "dee3c1fa515e761ae26677ad9e3b137d22c32581e07d0559f4ec27ab8685d86b"
+        },
+        {
+          "path": "Runtime\\Scripts\\Syncs\\SyncFancyGridScrollView.cs",
+          "sha256": "65697bcfe3f30f04903bea264f76e832dd20ed8844ff0048493195d513a19d8f"
+        },
+        {
+          "path": "Runtime\\Scripts\\Syncs\\SyncFancyGridScrollView.cs.meta",
+          "sha256": "d360c07531937cb8bb798c4d0b498295e670880af4d6b87ba65142b6291df595"
+        },
+        {
+          "path": "Runtime\\Scripts\\Syncs\\SyncFancyView.cs",
+          "sha256": "62007a085b017671dd2d11f49b098b793a00a5df48bc2537ce5545be79c01037"
+        },
+        {
+          "path": "Runtime\\Scripts\\Syncs\\SyncFancyView.cs.meta",
+          "sha256": "b8a0fb055fd31963377a077a4d521f8b258d69e836925150ad4d33a219b3814f"
+        }
+      ]
+    },
+    {
+      "package": "com.unity.ai.navigation@1.1.6",
+      "source": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\development\\client\\LocalPackages\\com.unity.ai.navigation@1.1.6",
+      "svnInfo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<info>\n",
+      "svnStatus": "",
+      "files": [
+        {
+          "path": ".signature",
+          "sha256": "98c2e57d1cf7c28e4ef1489b8ae2304173246419d7f95260504b5c719db7625f"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "sha256": "1d7d4117a1ccc9d0e9730773f97b5659a70e78dacbbe4a86baae73aba28f881a"
+        },
+        {
+          "path": "CHANGELOG.md.meta",
+          "sha256": "9abe5c8e384db86e678d95a684be88c37803a9a54cb05d7a0ac35be11e1793f5"
+        },
+        {
+          "path": "Editor.meta",
+          "sha256": "dbd67145ca6aa00cd37491020cc2d881d24a83dc64a6c61d1828112590e1ff16"
+        },
+        {
+          "path": "EditorResources.meta",
+          "sha256": "e65a1f5e4a141d9986b66011f017c0a9895b2f7d38937fc606ef0e65908b2ac0"
+        },
+        {
+          "path": "Gizmos.meta",
+          "sha256": "d147ccd3a34dfe4f37d5f39e3a992c4cedd5386342418fdaa5264981029d4a2f"
+        },
+        {
+          "path": "LICENSE.md",
+          "sha256": "2b2113e0522b3eaa9e701d70956f9affaccac7e79d99b6029903bcec7139590e"
+        },
+        {
+          "path": "LICENSE.md.meta",
+          "sha256": "8088412e316205be422bd61202a44ca9ac5b68e9a075fd026aa03f47c149c6ea"
+        },
+        {
+          "path": "package.json",
+          "sha256": "61b6749313e375807349c1ed364c2bf5951cb9f6779119f5d0ddd413b642236e"
+        },
+        {
+          "path": "package.json.meta",
+          "sha256": "c1c31d4ba99110a5414bf2524ffe5567254be0027fddf9487a54987e23d180e5"
+        },
+        {
+          "path": "README.md",
+          "sha256": "fea09355b88f5c7596c58e8ff5032e3362112137e8924b59340edc34674652ee"
+        },
+        {
+          "path": "README.md.meta",
+          "sha256": "1c1c030723c480c6366c619245b1ac309669166a3656e5cfdac687ff8070381d"
+        },
+        {
+          "path": "Runtime.meta",
+          "sha256": "0dbe9183cc689ef2b208aeb18d4f11fe93d3557064797269f8fafb581249f3e0"
+        },
+        {
+          "path": "Tests.meta",
+          "sha256": "885e70644496dc96443f609d0048eeee8a00ee3e7aab5562abc2f80e828f55f9"
+        },
+        {
+          "path": "ValidationExceptions.json",
+          "sha256": "d7eb01dad5f7695303c1d4a6aad520673c2812b52042cca3186bcb4f22081e83"
+        },
+        {
+          "path": "ValidationExceptions.json.meta",
+          "sha256": "223aabc42a5ef6b24a548508a90322a1cd1ec8aa55f3eae529dbcaff9b44823f"
+        },
+        {
+          "path": "Editor\\AssemblyInfo.cs",
+          "sha256": "0a7b09da7d2c8f6487e99901f16a506e1be4f1aeb14b4034f846921bba80d9db"
+        },
+        {
+          "path": "Editor\\AssemblyInfo.cs.meta",
+          "sha256": "53ed7cbb5be310d6cfbaa9d7b4c76f220c1f1a18f7c77a0ce804d9f6f0034dae"
+        },
+        {
+          "path": "Editor\\ConversionSystem.meta",
+          "sha256": "cd6806dc271fda9ec9a1c1f29d445f74ee02b2a5e732719f70d343b8c4081ef3"
+        },
+        {
+          "path": "Editor\\NavigationOverlay.cs",
+          "sha256": "d052f07f1c8c593f7d2dcfe800d05ad9d0f90bc9adf8394760272e7e0f154eae"
+        },
+        {
+          "path": "Editor\\NavigationOverlay.cs.meta",
+          "sha256": "53caf6cefea766abe91448ce4b815eb8fe2b189e983fcd23fb4a713326349220"
+        },
+        {
+          "path": "Editor\\NavigationPreferences.cs",
+          "sha256": "f95ea038d8615d202a0eb6ff3e54140c84b7c0876045caf7ffea569e97b4556f"
+        },
+        {
+          "path": "Editor\\NavigationPreferences.cs.meta",
+          "sha256": "f01f409206ce8059c42c96ef86d594d83bbc9ada475b47b2120e68ecd62b059d"
+        },
+        {
+          "path": "Editor\\NavigationWindow.cs",
+          "sha256": "f721d0c7f2ce9efa5b316ad0a140a374fc43bc8d2a316e4fd677890e35fd1e30"
+        },
+        {
+          "path": "Editor\\NavigationWindow.cs.meta",
+          "sha256": "2295f8ec35147c1060ff69d4c1c8d736c2f3ece8a25f40a2936e1cfd999b2961"
+        },
+        {
+          "path": "Editor\\NavMeshAssetManager.cs",
+          "sha256": "e1f98fb194b8289d1c76b2066ea086fd430a7ab85c0f525fd6ab1cd8b711c70c"
+        },
+        {
+          "path": "Editor\\NavMeshAssetManager.cs.meta",
+          "sha256": "46c1c70d2546db2eb2c8b881b2848a14dc1896bad45c024db2cba5456bacee77"
+        },
+        {
+          "path": "Editor\\NavMeshComponentsGUIUtility.cs",
+          "sha256": "042825039131730ee49a2b2daba18e58cf6061fc3c1e7793f68e71e8a1d4cf4c"
+        },
+        {
+          "path": "Editor\\NavMeshComponentsGUIUtility.cs.meta",
+          "sha256": "af1d3439aee82ff66aeb4abcd9dd7a49c1f5c386881a354aba0b75a094b83635"
+        },
+        {
+          "path": "Editor\\NavMeshLinkEditor.cs",
+          "sha256": "98784b0caea539b1e8c47284228fcf26559760f46cac350fa827713866aafb59"
+        },
+        {
+          "path": "Editor\\NavMeshLinkEditor.cs.meta",
+          "sha256": "d9be456a696191eeec0204c3047703475c8e283574fe3e9ece148abf0cdbe46a"
+        },
+        {
+          "path": "Editor\\NavMeshModifierEditor.cs",
+          "sha256": "b11107e06fe306cf849ff770749bb6ea109c1ae88d747b93c9aba0f0eccfd895"
+        },
+        {
+          "path": "Editor\\NavMeshModifierEditor.cs.meta",
+          "sha256": "5c225f5d0e2a517cfbdce06e5d8c72b477b8df2da00568ab2c5029415adba87a"
+        },
+        {
+          "path": "Editor\\NavMeshModifierVolumeEditor.cs",
+          "sha256": "52995c18692861f5f9c3a9e801fc3ba15095fc32b8f0be40a0c3b74e95d1468b"
+        },
+        {
+          "path": "Editor\\NavMeshModifierVolumeEditor.cs.meta",
+          "sha256": "73fc3f1d77dd0831896a0bef565cc1ec5e4a3fba06199316ce741187ec1dce6d"
+        },
+        {
+          "path": "Editor\\NavMeshSurfaceEditor.cs",
+          "sha256": "e1f8fb292875bbed58a7c9d5609b429c76a93288c3ca03a4a67f4ae76b6aaf0f"
+        },
+        {
+          "path": "Editor\\NavMeshSurfaceEditor.cs.meta",
+          "sha256": "adfc8baa84d56f79c3ce14df7ec97aa1d125e910c0f1ba92ecbc0a7d252a2e33"
+        },
+        {
+          "path": "Editor\\ObsoleteNavigationWindowMenuEntry.cs",
+          "sha256": "a256d6a43c9f4f8e53a377287b7f7db0e5b4d046c84e310e2de9581b7f297aa7"
+        },
+        {
+          "path": "Editor\\ObsoleteNavigationWindowMenuEntry.cs.meta",
+          "sha256": "7353c6492d566437ad9936a87f09de162abebb6367920ae8180b945f732c67ea"
+        },
+        {
+          "path": "Editor\\Unity.AI.Navigation.Editor.asmdef",
+          "sha256": "e06cc9c073a79cec7ff3fccdd8e7a6ed2dc0bf71812ff5291a5ddddc89f58242"
+        },
+        {
+          "path": "Editor\\Unity.AI.Navigation.Editor.asmdef.meta",
+          "sha256": "a6ccc02574183f6a5bcb74c6f83762e407796c3c133c0081cddc29b5080afd4e"
+        },
+        {
+          "path": "Editor\\Updater.meta",
+          "sha256": "9b2efa959a8c77fa0a327ae7bd86525b53169a3a2c7d51f357a5e3e2972c0cad"
+        },
+        {
+          "path": "EditorResources\\d_NavigationWindowIcon.png",
+          "sha256": "347ae5f54be7fb189d21782085f5a535c36c20d2e589d397e6566778af846f2b"
+        },
+        {
+          "path": "EditorResources\\d_NavigationWindowIcon.png.meta",
+          "sha256": "1b15863e01914c663bfbb2ce8585624d51e709d48c7483830d6f28fd5d5d6902"
+        },
+        {
+          "path": "EditorResources\\NavigationWindowIcon.png",
+          "sha256": "f1b7321b37dd81ae3e1d5c744c18cee3acab14a24d0a4c783309efba952c17a9"
+        },
+        {
+          "path": "EditorResources\\NavigationWindowIcon.png.meta",
+          "sha256": "75de459b452ed5e1a0415630b8923f90051b1b82dc2cc2c445299c08a9acf518"
+        },
+        {
+          "path": "EditorResources\\Overlay.meta",
+          "sha256": "f3c83a4ba287f37b89bc921bf034f1c9b5b6ef4e21be0f59df92c375ecd3429c"
+        },
+        {
+          "path": "Gizmos\\NavMeshLink Icon.png",
+          "sha256": "7803278f0476b26538fafe61244381162a35fc3398afd350fe41c9a274a91b50"
+        },
+        {
+          "path": "Gizmos\\NavMeshLink Icon.png.meta",
+          "sha256": "56fc70d06c189b05a6abb9b2f6c0f1273c63f451d3995df66ed2fadde91ac682"
+        },
+        {
+          "path": "Gizmos\\NavMeshModifier Icon.png",
+          "sha256": "27a57463c177043a65285d9e5ead29463e2489a0d74030c46c97dc0410c9c654"
+        },
+        {
+          "path": "Gizmos\\NavMeshModifier Icon.png.meta",
+          "sha256": "88bbfd73374b5ed81741a0e15bd9436d4a4cd8b3db7472f9837623cfd0e83dcd"
+        },
+        {
+          "path": "Gizmos\\NavMeshModifierVolume Icon.png",
+          "sha256": "7b386763e2c881044491d2f89aa3247f76a538d286f388237bea5c2411a0830e"
+        },
+        {
+          "path": "Gizmos\\NavMeshModifierVolume Icon.png.meta",
+          "sha256": "41d38753a4a7da628c8589dc37cff88aded6c252a7d3f91c149811f1d134132a"
+        },
+        {
+          "path": "Gizmos\\NavMeshSurface Icon.png",
+          "sha256": "13a0de8956d8aa4e8ed4a9fdeb31d66a1467686ba84af9f781cb4a805d7af909"
+        },
+        {
+          "path": "Gizmos\\NavMeshSurface Icon.png.meta",
+          "sha256": "0370fb07843ff8a221007826aa493825445096233686dcae03614ae3581cc023"
+        },
+        {
+          "path": "Runtime\\HelpUrls.cs",
+          "sha256": "a25ba148fb502e523b42199e41ef03831fe7d67bf54b94e14cb2d37b57c6680d"
+        },
+        {
+          "path": "Runtime\\HelpUrls.cs.meta",
+          "sha256": "1c9564255dc55b470cdf747a480d22c68b24fc80eb09f88a6b8466488649a123"
+        },
+        {
+          "path": "Runtime\\NavMeshLink.cs",
+          "sha256": "10e178defbee3b83f2dd2ceeb7acb6ed73afefd616acfed483d5bae1a9982500"
+        },
+        {
+          "path": "Runtime\\NavMeshLink.cs.meta",
+          "sha256": "715f2243d051465adefcc2290d88fc19a7cdf186646fb00a7945a8fc795f5ee8"
+        },
+        {
+          "path": "Runtime\\NavMeshModifier.cs",
+          "sha256": "9b94567aab5090c44dbc96be421dcaa20176ffcac6b05e246a7ff52956772997"
+        },
+        {
+          "path": "Runtime\\NavMeshModifier.cs.meta",
+          "sha256": "f2fd17a1c6274520fc1da22d643eb10f012f417c23129c7977e0eec29aa0b8fb"
+        },
+        {
+          "path": "Runtime\\NavMeshModifierVolume.cs",
+          "sha256": "91696f8696cd950f17bfacbdc74696d8218cc139c73f5663b6565d3f3553c849"
+        },
+        {
+          "path": "Runtime\\NavMeshModifierVolume.cs.meta",
+          "sha256": "60a0feb81a19bd6a0759cbb0c5f6f0cc6688db462347bf7840a61174003a75dd"
+        },
+        {
+          "path": "Runtime\\NavMeshSurface.cs",
+          "sha256": "f85277b64b83736b2259565fe0ac56db0bc5765947264eb59f850e6b26aaa99a"
+        },
+        {
+          "path": "Runtime\\NavMeshSurface.cs.meta",
+          "sha256": "640f9617b8b1a45dc39d1da006394a2e27cbe960360865cde477945d251047e4"
+        },
+        {
+          "path": "Runtime\\Unity.AI.Navigation.asmdef",
+          "sha256": "757399b804a117dc5b7627bb115080bb0f5f1ff2d4d6ea34a5fe7920d34de1b0"
+        },
+        {
+          "path": "Runtime\\Unity.AI.Navigation.asmdef.meta",
+          "sha256": "92e5f79c17030f41088628ee1225b337c9ad347cca8a7843944e91da46612981"
+        },
+        {
+          "path": "Tests\\Editor.meta",
+          "sha256": "86eb1f17349b9578f50087b122a533696536b2806ff66507a7dc3ab184d2c062"
+        },
+        {
+          "path": "Tests\\Runtime.meta",
+          "sha256": "e221d163a424ba8ba2220d28a8c2e6a078decfb1bac349dfe2fadb5a3687c97a"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\AssemblyInfo.cs",
+          "sha256": "185528d134c7ee7409181c1897a4f859f36ab9452d8fabc9e6e94259cc12d3a2"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\AssemblyInfo.cs.meta",
+          "sha256": "de23bda515d6272df537660412f3c078a8368c1e739ad94dfef7fad37b5e74f8"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\ConverterItemDescriptor.cs",
+          "sha256": "abcb06a2a6f3ea1e2284e94364145fb42d66c4e4c5e0746d297a5cfede0ebcaf"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\ConverterItemDescriptor.cs.meta",
+          "sha256": "1c41328bcd6b2b83fb198d2feea3f7d2d887be36e0e27ba94ad0f25143426b7f"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\ConverterItemInfo.cs",
+          "sha256": "6a61b9adec7ed42e773e868d2eea7ec00dba81c543f55553311ba55615ce35ac"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\ConverterItemInfo.cs.meta",
+          "sha256": "368d462486e4f80654c9c7834735122986b076bd5afaf32421d2c1af21adc807"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\converter_editor.uss",
+          "sha256": "3360109f0cff2f2c32685ddaafe071c5800f150c3e1167927f992c01b92baae4"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\converter_editor.uss.meta",
+          "sha256": "b6de5fe00fe933b4052e470c71d3788c5313a2f4a554260c415bc8ee17426220"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\converter_editor.uxml",
+          "sha256": "524b2611e01fcda18a6d35b3e4b8ffc674f1a29cdf03e8564b33d5ffd3ec7f26"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\converter_editor.uxml.meta",
+          "sha256": "d1019684eea032c2a0584d98cfa0d0ab6dfa8a12eaec17ab062fd010754a0227"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\converter_widget.uss",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\converter_widget.uss.meta",
+          "sha256": "5922bc03fe34033c5b107465e00a5621bd1e7534b574ea21b6202897d628803f"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\converter_widget.uxml",
+          "sha256": "e68db73d79a283b570d05c79dfcae46f49324b4ac365dc44a37b249da4519d3d"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\converter_widget.uxml.meta",
+          "sha256": "832f1ff2e0ec956ba33e8185fa7d680c5f93327bf5c6f53182a70e8e7e6d41e2"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\converter_widget_item.uxml",
+          "sha256": "a4b1a09eb4290fa04088771bfbf8c508aa050c58cde00afb95b62e3677fc9f89"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\converter_widget_item.uxml.meta",
+          "sha256": "b59d324c975f2c62a768c9d48477c5eedbb929a6292cfe4e53f3d58f7f946c77"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\EditorStyles.cs",
+          "sha256": "12de204edf5b655964bc271c137e02fc55b83be1fd98b6227fca45fec050d12a"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\EditorStyles.cs.meta",
+          "sha256": "5d8423197eab556683690f3d3255457e779a737c4acb37969659f7c51f6f4739"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\InitializeConverterContext.cs",
+          "sha256": "e5164d439caeb49d3a1c8dd3a61cb35205192526d86d9df1e33194ab68cd56f2"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\InitializeConverterContext.cs.meta",
+          "sha256": "b49a3d07a4d18aa182ff6bc3002bc3cadad6fc0b6c41f41092545d36daeb0c6e"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\RunItemContext.cs",
+          "sha256": "04c06411f50852d09db8471f4c96d34dc3478e308e3d827cfbf727bb0faf5675"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\RunItemContext.cs.meta",
+          "sha256": "046395987b50af17cee7fb4721c7afb52020cdaca8e920aae1f85ef540481c08"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\SystemConverter.cs",
+          "sha256": "7fe4516df5263b6c0e8eb394a127c06def0777ed9aabf096f33cb14b0cc67b3a"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\SystemConverter.cs.meta",
+          "sha256": "0691e6873c18bea6f4b9b01f31d2a0197a929ff621bd53120a2c90c665bb6a23"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\SystemConverterContainer.cs",
+          "sha256": "1eee874d991ecf76b58eb924f1e3424aa44f5a9cf6871196bcdb48ee802d8ab9"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\SystemConverterContainer.cs.meta",
+          "sha256": "2c3896f5b8690e2dab5fde4dc268d75202644a781cbaf64249a21b518bb50a66"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\SystemConvertersEditor.cs",
+          "sha256": "4be2290b440b71b97924b730954da14886bd94fdd77e7b21a5460fa50faa5602"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\SystemConvertersEditor.cs.meta",
+          "sha256": "8f394a181e2fb191f13a107977d85dbf0adaeab54355ba7ba257f1bc1582edfb"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\Unity.AI.Navigation.Editor.ConversionSystem.asmdef",
+          "sha256": "0658b08a008bbeea54661e42bca03968516e949ce8a27e636b48232ce7297780"
+        },
+        {
+          "path": "Editor\\ConversionSystem\\Unity.AI.Navigation.Editor.ConversionSystem.asmdef.meta",
+          "sha256": "99cac73ab38fc74d3e831dc00eb2e5db8a410fef33d65b77d22f4775cbbd68a4"
+        },
+        {
+          "path": "Editor\\Updater\\AssemblyInfo.cs",
+          "sha256": "ec64f33bd899fe123b5ad7feb435b743285e195e02ee4ede2a4454efb75bbdfa"
+        },
+        {
+          "path": "Editor\\Updater\\AssemblyInfo.cs.meta",
+          "sha256": "b26a438f98357b1f77da7327184c71ba5c86e575cee6b95aa9b727ff3afdfb92"
+        },
+        {
+          "path": "Editor\\Updater\\BuiltInToNavMeshSurfaceConverterContainer.cs",
+          "sha256": "3315c9f87bffb3cc84392c9031b5f19193f7fc74e9ef5bc6bbc22948449e2100"
+        },
+        {
+          "path": "Editor\\Updater\\BuiltInToNavMeshSurfaceConverterContainer.cs.meta",
+          "sha256": "1e4220835f8ee79d8be9478e3555793bfcf10ef54764f8b31ef1a9d11cbf4260"
+        },
+        {
+          "path": "Editor\\Updater\\NavMeshSceneConverter.cs",
+          "sha256": "7ff0433837b8f73514037969f8a4812689dc350e96b5e33561e719643f61bd36"
+        },
+        {
+          "path": "Editor\\Updater\\NavMeshSceneConverter.cs.meta",
+          "sha256": "13c24016435d73ee11fcdc3477b63b4d1fc5801366c9655457f7e88c85a0be37"
+        },
+        {
+          "path": "Editor\\Updater\\NavMeshUpdaterEditor.cs",
+          "sha256": "fd72e56db4769e35b051fe3a7caced9b9b1736008f8f22a4f623789de8929f91"
+        },
+        {
+          "path": "Editor\\Updater\\NavMeshUpdaterEditor.cs.meta",
+          "sha256": "64bf5871c5b790a08f23da4a366fe37e44e2608172a96264dae49b494d1a01ee"
+        },
+        {
+          "path": "Editor\\Updater\\NavMeshUpdaterUtility.cs",
+          "sha256": "f409c4b41b447edf5b1785d18156c08b8526280fd101d0fa317aaf1794a87b0c"
+        },
+        {
+          "path": "Editor\\Updater\\NavMeshUpdaterUtility.cs.meta",
+          "sha256": "367bb55daa15398d96df075c9794b9d3de51dca9a0cd807b4f9fe2627ea257b5"
+        },
+        {
+          "path": "Editor\\Updater\\Unity.AI.Navigation.Updater.asmdef",
+          "sha256": "4f2fc9c6c5b0eb5d83c2f80e749b7a28e431eb81a53a7d0cb1f9a1e37516910b"
+        },
+        {
+          "path": "Editor\\Updater\\Unity.AI.Navigation.Updater.asmdef.meta",
+          "sha256": "e64298948ccf63aa88e8f53cfc817f61fed43b9ee077d9decb2a0a001c76f531"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On.png",
+          "sha256": "1096d5f73cc06581c48ccebe6035ddac3a2fc98373db652c35222c80665f97ee"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On.png.meta",
+          "sha256": "12b6b462d2276f5bfdfd5ab37cde62077915199184dd04693e2e614fc7e2aae7"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On@128.png",
+          "sha256": "a2a670804c5f08b3700de603f9fa6ba771b48355f74b417ad1f133d1ec4fcade"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On@128.png.meta",
+          "sha256": "eb7c513c19fdb2a56cff329c945425618c95bd64ad67ef013e53a4e3e4a6e430"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On@16.png",
+          "sha256": "1096d5f73cc06581c48ccebe6035ddac3a2fc98373db652c35222c80665f97ee"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On@16.png.meta",
+          "sha256": "0f6b08caf851bbdb8a99d6475ffb96d7693e4acd63a43b7555a994832a0fc958"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On@256.png",
+          "sha256": "6cd80654610e5d213d4a5ff2a2d56febc2c7ceded01fb62ebd537120d704b60b"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On@256.png.meta",
+          "sha256": "5347615416125ffbacc0e237e55696bda1f87226b3da7989c6ab5ab4af30549a"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On@2x.png",
+          "sha256": "eb61e1f68bf569ea71e9e09e2635e5672efe91393321320ea43c1d51a444bf39"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On@2x.png.meta",
+          "sha256": "23abfb2b460b7346835eeef70ed6fc61ef41277c02e58c3b80c02142d917e3f4"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On@32.png",
+          "sha256": "eb61e1f68bf569ea71e9e09e2635e5672efe91393321320ea43c1d51a444bf39"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On@32.png.meta",
+          "sha256": "0507eb71eba91bbe298ca129808021b2fc2b309c126e8a82ffe0d3c4d29082a5"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On@64.png",
+          "sha256": "ff128a1c5bca5ad53bfa09c7331661167ad59e63b4aafcd8e493b0ba9be43e20"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay On@64.png.meta",
+          "sha256": "cc8f56dc47769570f6bf99140156de47dadf9898c260b7ca6683fb46f76a5e37"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay.png",
+          "sha256": "f8aba6e6f2c0536c9c9f4c8b6f160299b70a8adeb66e4ee1f3414a2c9d8579d0"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay.png.meta",
+          "sha256": "d4d11ba02bea04235c6b582a15b4d8c8d1bb66e2280eca6d520787b432d90e9f"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay@128.png",
+          "sha256": "f11f03af0d596b47cc75f792c25a5760d388da3a6bade7bbe3971d4804ddcc8e"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay@128.png.meta",
+          "sha256": "8cbff6b9f6066474318a268b93772a48b29d7ca1554cb55ddcfc2070bb5c6706"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay@16.png",
+          "sha256": "f8aba6e6f2c0536c9c9f4c8b6f160299b70a8adeb66e4ee1f3414a2c9d8579d0"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay@16.png.meta",
+          "sha256": "c6ddb7b794bdd8c1784ab89cfd6c380ae58610a222916f1bbb87ba9ee1e4c1a6"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay@256.png",
+          "sha256": "a2b58e189b555a7380531a4510f57f1ed3f62ac71793f8f84284818c33cd6e40"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay@256.png.meta",
+          "sha256": "3a354acf507e77be70f76d48cfee64874a62bce543756285b4e6be6e96169ce7"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay@2x.png",
+          "sha256": "fbc3bf67ba224795952d2c122e3c2405aa9893696a7d240a2497ea13657006ba"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay@2x.png.meta",
+          "sha256": "b426f22264f909457f9d06d2011ec0b83d631e877492e93faf513e3751d27ad5"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay@32.png",
+          "sha256": "fbc3bf67ba224795952d2c122e3c2405aa9893696a7d240a2497ea13657006ba"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay@32.png.meta",
+          "sha256": "546a5f917e8aa01fbf3f383f7bf2788864ca583c28872f20e222c56236dcd8d8"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay@64.png",
+          "sha256": "2852cec1d473525c31365456f148fbc98c8237793d8a360bf3567914e26fcb00"
+        },
+        {
+          "path": "EditorResources\\Overlay\\d_NavigationOverlay@64.png.meta",
+          "sha256": "e5a6454e98b03f4149f26f10bf2ccb27e1df0e82d889f3248f343448a34d137d"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On.png",
+          "sha256": "1096d5f73cc06581c48ccebe6035ddac3a2fc98373db652c35222c80665f97ee"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On.png.meta",
+          "sha256": "806969953a4e41dcbbed6ea165f6bf7081d2c0ef861bb4c9d3fc97f4d87272da"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On@128.png",
+          "sha256": "a2a670804c5f08b3700de603f9fa6ba771b48355f74b417ad1f133d1ec4fcade"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On@128.png.meta",
+          "sha256": "a58f0e0ca4d416658b0f178b917a770c0f5826d02361205938870216c05c4bfe"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On@16.png",
+          "sha256": "1096d5f73cc06581c48ccebe6035ddac3a2fc98373db652c35222c80665f97ee"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On@16.png.meta",
+          "sha256": "51494f9717f3d2cb99f7c88a77cc13158a0369b428aea19e83277ceced9898ed"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On@256.png",
+          "sha256": "6cd80654610e5d213d4a5ff2a2d56febc2c7ceded01fb62ebd537120d704b60b"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On@256.png.meta",
+          "sha256": "822ef77b31e2570161029037026d627ac72474c6cb984ac7f83104edf97e07bb"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On@2x.png",
+          "sha256": "eb61e1f68bf569ea71e9e09e2635e5672efe91393321320ea43c1d51a444bf39"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On@2x.png.meta",
+          "sha256": "ce6a730c04b752c147f67e9b4984b7ad6a538b90dce03075e08fd3f910945d4b"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On@32.png",
+          "sha256": "eb61e1f68bf569ea71e9e09e2635e5672efe91393321320ea43c1d51a444bf39"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On@32.png.meta",
+          "sha256": "aa87ffa144d2d59b0d99fb69b408dfa746de6bef6377408b5062acc637edfac4"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On@64.png",
+          "sha256": "ff128a1c5bca5ad53bfa09c7331661167ad59e63b4aafcd8e493b0ba9be43e20"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay On@64.png.meta",
+          "sha256": "97ca95b2b9c5f4b122c6b2e8a89fd7b39066a34d2108740df244401a7b6650f3"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay.png",
+          "sha256": "7edea805037d59378607ac04a234d4a20ea4f172e3d15b5d95fc87c4dd8a6968"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay.png.meta",
+          "sha256": "dca64ec7be2fa193cd4c2d9b66658a05b0b09ecec99103023879591369f64b43"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay@128.png",
+          "sha256": "e9327a28375a7be946483f5c4c94f6f059403b4454bb4a49e208cc7eb725c3c8"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay@128.png.meta",
+          "sha256": "63819b0fa7264733323acb7a39850bb9b30f521c57968ad3a0527932bfbe2af7"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay@16.png",
+          "sha256": "7edea805037d59378607ac04a234d4a20ea4f172e3d15b5d95fc87c4dd8a6968"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay@16.png.meta",
+          "sha256": "e7d79661366524baf77ec456feda96aef15cb2192e13e3bc114802449478e46c"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay@256.png",
+          "sha256": "c1ebc5e7f593e17b65e8ba68e6b5775105de077fc2c62d1e4f52067dc819687d"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay@256.png.meta",
+          "sha256": "97e09c0b1c4fd6e3ad99d3d84f65b9f6f4c8b4922a99f787d4e900f548cdcd96"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay@2x.png",
+          "sha256": "33315c3f7ee5b19e6da39219e093009398cdd02a3366f3e2e204043c83770979"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay@2x.png.meta",
+          "sha256": "23594368a05221592eab99b51ccee71a852d61de0bc2698a05b0b0404dd0c6da"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay@32.png",
+          "sha256": "33315c3f7ee5b19e6da39219e093009398cdd02a3366f3e2e204043c83770979"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay@32.png.meta",
+          "sha256": "09d28a561c46007fee8b95cd6e44d1896c4ab1e6e75f47b808b84e7f223e84de"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay@64.png",
+          "sha256": "88155a984bceeb33d4090d00fe47bad4c10efac411cb5ec247b82b4deb20cc44"
+        },
+        {
+          "path": "EditorResources\\Overlay\\NavigationOverlay@64.png.meta",
+          "sha256": "7898aea5727d28bf277cd718196b4c99d3dc32fac2266b76b7af57a8256017bb"
+        },
+        {
+          "path": "Tests\\Editor\\Converter.meta",
+          "sha256": "fba35aa8b4117f666155bdd821bacfa9190d9c9ac5b604a1bcaf8d804bd8dd10"
+        },
+        {
+          "path": "Tests\\Editor\\NavigationPresenceInMenus.cs",
+          "sha256": "0ecec54343b67b1b15d1de4db2e03573e77ac73577891c05010639dbd8158f8c"
+        },
+        {
+          "path": "Tests\\Editor\\NavigationPresenceInMenus.cs.meta",
+          "sha256": "99072e7292d4904cef58487e766b4c6d94659218abbc3abe336247e80fa4e312"
+        },
+        {
+          "path": "Tests\\Editor\\NavMeshLinkEditorTests.cs",
+          "sha256": "44299f5809e34e2b3511778a3547011d2e39f00a568991287cfcab5dafd54758"
+        },
+        {
+          "path": "Tests\\Editor\\NavMeshLinkEditorTests.cs.meta",
+          "sha256": "6e17749efc34bffabc7318f6eedcb23eab8d18268e1838cefd869895161035a4"
+        },
+        {
+          "path": "Tests\\Editor\\NavMeshModifierVolumeInPrefabTests.cs",
+          "sha256": "c14aecd0a1703a69284dd90164b2b82c3499e6d7211a5a0cbb9c6148fdda490a"
+        },
+        {
+          "path": "Tests\\Editor\\NavMeshModifierVolumeInPrefabTests.cs.meta",
+          "sha256": "f77b76af943e258d161fd327f15506cfbafecabab8558518786a2ffdce61b06f"
+        },
+        {
+          "path": "Tests\\Editor\\NavMeshSurfaceInPrefabTests.cs",
+          "sha256": "ec66cfb38ce859e614d75453022f1c7f4f5d98dd7084dfed0ad2713ac4a3e103"
+        },
+        {
+          "path": "Tests\\Editor\\NavMeshSurfaceInPrefabTests.cs.meta",
+          "sha256": "99a63a9769909e9746f12158404dfa2a25044d74cfcb10ba335216c32055835c"
+        },
+        {
+          "path": "Tests\\Editor\\NavMeshSurfaceInPrefabVariantTests.cs",
+          "sha256": "50e178c3f60b1106c198b5f3d57456146037926dd494a4b0d49ca5bc8056f4b9"
+        },
+        {
+          "path": "Tests\\Editor\\NavMeshSurfaceInPrefabVariantTests.cs.meta",
+          "sha256": "973b10aa72de7ff4dff9b441345ef70a2f181a318cd5a15320a3054435fcca35"
+        },
+        {
+          "path": "Tests\\Editor\\PrefabSavingUtil.cs",
+          "sha256": "831bc7def199f232bf6e4c15f359be437f7ccfcc069b6932da2b46267a2b0582"
+        },
+        {
+          "path": "Tests\\Editor\\PrefabSavingUtil.cs.meta",
+          "sha256": "568ba288619da18de7bf08deced46f29f1bd6f1da6fbbfa93d95ebb0fb77ceee"
+        },
+        {
+          "path": "Tests\\Editor\\PrefabStageAutoSavingUtil.cs",
+          "sha256": "830a6152d644b3d29dd1b7b4f45253f4902e4bd5304275399e3e2882b252c087"
+        },
+        {
+          "path": "Tests\\Editor\\PrefabStageAutoSavingUtil.cs.meta",
+          "sha256": "35670d8a33949d854ab99ec1944c8c1a9d8644ac0ca87c007a789a5c999e5186"
+        },
+        {
+          "path": "Tests\\Editor\\TestUtility.cs",
+          "sha256": "371c7f2a36055caa9e33275b806739bc987db48a7aecbaa28cead15262df7202"
+        },
+        {
+          "path": "Tests\\Editor\\TestUtility.cs.meta",
+          "sha256": "7aeb2c009beac1ab7cb9cf65ed7d7bdeb45065902685656ab08ca168c82f8631"
+        },
+        {
+          "path": "Tests\\Editor\\Unity.AI.Navigation.Editor.Tests.asmdef",
+          "sha256": "3ba28e2f3b7db9104f8df3764b4bd05a7f17a095f74fc5d3468d45d4621521c9"
+        },
+        {
+          "path": "Tests\\Editor\\Unity.AI.Navigation.Editor.Tests.asmdef.meta",
+          "sha256": "e86c5473da241f5ad354b45aba826f2e97e4358d1a234aefb803da1df81180e5"
+        },
+        {
+          "path": "Tests\\Runtime\\NavMeshSurfaceAgentTests.cs",
+          "sha256": "3c797a9e30844e41e3076765fd1ba775d08effab251245e46d545b73f30ce3a3"
+        },
+        {
+          "path": "Tests\\Runtime\\NavMeshSurfaceAgentTests.cs.meta",
+          "sha256": "08e04d2a0e12c30941f320057d27d28f218b84cd1c40a41b39d2de37262d542b"
+        },
+        {
+          "path": "Tests\\Runtime\\NavMeshSurfaceLinkTests.cs",
+          "sha256": "891a0e6b38b145af303d01c4c78e9c20f6bc620b9ef4dd66c0907a002197992a"
+        },
+        {
+          "path": "Tests\\Runtime\\NavMeshSurfaceLinkTests.cs.meta",
+          "sha256": "2a91264c45744c5434a163d1700acca64518830af80863ad125409f633840aaa"
+        },
+        {
+          "path": "Tests\\Runtime\\NavMeshSurfaceModifierTests.cs",
+          "sha256": "3a4b9a6166b88f92d343f06c15316289438ff8138c199bd766953a455b04c43c"
+        },
+        {
+          "path": "Tests\\Runtime\\NavMeshSurfaceModifierTests.cs.meta",
+          "sha256": "8c83c3805c7880fa57f6b5a1540b03650329aa1db887c1b3d839fdf6ea81f0d7"
+        },
+        {
+          "path": "Tests\\Runtime\\NavMeshSurfaceModifierVolumeTests.cs",
+          "sha256": "cdff09b30ac202e05ffa9c8bb999e9dc1e438e799da3d1eeef61749374d80e98"
+        },
+        {
+          "path": "Tests\\Runtime\\NavMeshSurfaceModifierVolumeTests.cs.meta",
+          "sha256": "b6206cb4a1a557d5026b933d5be608a3c0b9d2f2c239ee00612445ade86f8e7a"
+        },
+        {
+          "path": "Tests\\Runtime\\NavMeshSurfaceTests.cs",
+          "sha256": "27d5e68515337246fd6a2442a6b772eefabf6e2c56872ad2f4ecb42a513728fe"
+        },
+        {
+          "path": "Tests\\Runtime\\NavMeshSurfaceTests.cs.meta",
+          "sha256": "cc4fc7b1b0f283c1818347f0f1a7ff7e642c7edeff49849700d812d27a663f0a"
+        },
+        {
+          "path": "Tests\\Runtime\\Unity.AI.Navigation.Tests.asmdef",
+          "sha256": "45a18fd969178b629123e63f05888a9e26a946257d5e11606392c1767f9e7f46"
+        },
+        {
+          "path": "Tests\\Runtime\\Unity.AI.Navigation.Tests.asmdef.meta",
+          "sha256": "f62794b86b714050f3c355be9bc04245fdafaf13bb7e6a16edaa4d176813a345"
+        },
+        {
+          "path": "Tests\\Editor\\Converter\\ConverterTests.cs",
+          "sha256": "42052bd895ff9cbeae471014b3f0fe0320df44e117cd2ebfc3294dfee1c6a60f"
+        },
+        {
+          "path": "Tests\\Editor\\Converter\\ConverterTests.cs.meta",
+          "sha256": "885e590e053a902e4387d1e979850d84619be107e72bb069db8718192866c1a4"
+        }
+      ]
+    }
+  ]
+}
