@@ -177,11 +177,11 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     /// <summary>Tracks the original world anchor while the camera follows the player.</summary>
     private void LateUpdate()
     {
-        if (!scene)
+        if (!vm || !scene)
             return;
 
         Vector3 screen = scene.GetHospitalScreenPoint();
-        bool nearby = scene.IsPlayerAtHospital();
+        bool nearby = scene.AcceptsInput() && scene.IsPlayerAtHospital();
         bool visible = available && scene.AcceptsInput() && screen.z > 0f;
         vm.EntryVisible = visible && (!built || nearby);
         scene.ShowHospitalSelection(visible && nearby);

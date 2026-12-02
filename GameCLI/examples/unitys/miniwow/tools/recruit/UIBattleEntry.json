@@ -3,7 +3,7 @@
   "uiName": "UIBattleEntry",
   "referenceResolution": {
     "width": 1080,
-    "height": 1920
+    "height": 2400
   },
   "nodes": [
     {
@@ -14,7 +14,7 @@
         "x": 0,
         "y": 0,
         "width": 1080,
-        "height": 1920
+        "height": 2400
       },
       "children": [
         {
@@ -25,7 +25,7 @@
             "x": 0,
             "y": 0,
             "width": 1080,
-            "height": 1920
+            "height": 2400
           },
           "children": [
             {
@@ -33,10 +33,22 @@
               "name": "MapBackground",
               "element": "Image",
               "rect": {
-                "x": 0,
+                "x": -270,
                 "y": 0,
-                "width": 1080,
-                "height": 1920
+                "width": 1620,
+                "height": 2340
+              },
+              "children": []
+            },
+            {
+              "id": "MapTitleBacking",
+              "name": "MapTitleBacking",
+              "element": "Image",
+              "rect": {
+                "x": 180,
+                "y": 145,
+                "width": 720,
+                "height": 100
               },
               "children": []
             },
@@ -63,10 +75,10 @@
               "name": "StageClick",
               "element": "Button",
               "rect": {
-                "x": 730.5,
-                "y": 814.5,
+                "x": 612,
+                "y": 500,
                 "width": 210,
-                "height": 183
+                "height": 280
               },
               "children": [
                 {
@@ -74,9 +86,9 @@
                   "name": "BossIcon",
                   "element": "Image",
                   "rect": {
-                    "x": 763.5,
-                    "y": 840,
-                    "width": 139.5,
+                    "x": 645,
+                    "y": 502,
+                    "width": 140,
                     "height": 141
                   },
                   "children": []
@@ -88,8 +100,8 @@
               "name": "MapName",
               "element": "Text",
               "rect": {
-                "x": 756,
-                "y": 985,
+                "x": 640,
+                "y": 645,
                 "width": 156,
                 "height": 44
               },
@@ -98,6 +110,464 @@
                 "content": "霍尔山",
                 "fontSize": 32,
                 "color": "#F6E6C5",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "MapGlow",
+              "name": "MapGlow",
+              "element": "Image",
+              "rect": {
+                "x": 390,
+                "y": 900,
+                "width": 285,
+                "height": 180
+              },
+              "children": []
+            },
+            {
+              "id": "PlayerMarker",
+              "name": "PlayerMarker",
+              "element": "Image",
+              "rect": {
+                "x": 465,
+                "y": 924,
+                "width": 115,
+                "height": 115
+              },
+              "children": []
+            },
+            {
+              "id": "MapControlsVisible",
+              "name": "MapControlsVisible",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 2400
+              },
+              "children": [
+                {
+                  "id": "AreaLandscape",
+                  "name": "AreaLandscape",
+                  "element": "Image",
+                  "rect": {
+                    "x": 0.0,
+                    "y": 1650.0,
+                    "width": 1080.0,
+                    "height": 247.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "DispatchBar",
+                  "name": "DispatchBar",
+                  "element": "Image",
+                  "rect": {
+                    "x": 0.0,
+                    "y": 1890.0,
+                    "width": 1080.0,
+                    "height": 510.0
+                  },
+                  "children": []
+                },
+                {
+                  "id": "RegionLabel",
+                  "name": "RegionLabel",
+                  "element": "Image",
+                  "rect": {
+                    "x": 365,
+                    "y": 2215,
+                    "width": 350,
+                    "height": 130
+                  },
+                  "children": [
+                    {
+                      "id": "RegionText",
+                      "name": "RegionText",
+                      "element": "Text",
+                      "rect": {
+                        "x": 375,
+                        "y": 2235,
+                        "width": 330,
+                        "height": 85
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "地区切换",
+                        "fontSize": 48,
+                        "color": "#F6E6C5",
+                        "alignment": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "CloseClick",
+                  "name": "CloseClick",
+                  "element": "Button",
+                  "rect": {
+                    "x": 3,
+                    "y": 2260,
+                    "width": 174,
+                    "height": 144
+                  },
+                  "children": []
+                },
+                {
+                  "id": "QueueCircle0",
+                  "name": "QueueCircle0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 60,
+                    "y": 1970,
+                    "width": 140,
+                    "height": 140
+                  },
+                  "children": []
+                },
+                {
+                  "id": "QueueCircle1",
+                  "name": "QueueCircle1",
+                  "element": "Image",
+                  "rect": {
+                    "x": 220,
+                    "y": 1970,
+                    "width": 140,
+                    "height": 140
+                  },
+                  "children": []
+                },
+                {
+                  "id": "QueueCircle2",
+                  "name": "QueueCircle2",
+                  "element": "Image",
+                  "rect": {
+                    "x": 380,
+                    "y": 1970,
+                    "width": 140,
+                    "height": 140
+                  },
+                  "children": []
+                },
+                {
+                  "id": "QueueEmpty2",
+                  "name": "QueueEmpty2",
+                  "element": "Image",
+                  "rect": {
+                    "x": 392,
+                    "y": 1982,
+                    "width": 116,
+                    "height": 116
+                  },
+                  "children": []
+                },
+                {
+                  "id": "QueueCircle3",
+                  "name": "QueueCircle3",
+                  "element": "Image",
+                  "rect": {
+                    "x": 540,
+                    "y": 1970,
+                    "width": 140,
+                    "height": 140
+                  },
+                  "children": []
+                },
+                {
+                  "id": "QueueEmpty3",
+                  "name": "QueueEmpty3",
+                  "element": "Image",
+                  "rect": {
+                    "x": 552,
+                    "y": 1982,
+                    "width": 116,
+                    "height": 116
+                  },
+                  "children": []
+                },
+                {
+                  "id": "QueueCircle4",
+                  "name": "QueueCircle4",
+                  "element": "Image",
+                  "rect": {
+                    "x": 700,
+                    "y": 1970,
+                    "width": 140,
+                    "height": 140
+                  },
+                  "children": []
+                },
+                {
+                  "id": "QueueEmpty4",
+                  "name": "QueueEmpty4",
+                  "element": "Image",
+                  "rect": {
+                    "x": 712,
+                    "y": 1982,
+                    "width": 116,
+                    "height": 116
+                  },
+                  "children": []
+                },
+                {
+                  "id": "QueueCircle5",
+                  "name": "QueueCircle5",
+                  "element": "Image",
+                  "rect": {
+                    "x": 860,
+                    "y": 1970,
+                    "width": 140,
+                    "height": 140
+                  },
+                  "children": []
+                },
+                {
+                  "id": "QueueEmpty5",
+                  "name": "QueueEmpty5",
+                  "element": "Image",
+                  "rect": {
+                    "x": 872,
+                    "y": 1982,
+                    "width": 116,
+                    "height": 116
+                  },
+                  "children": []
+                },
+                {
+                  "id": "RestBoard",
+                  "name": "RestBoard",
+                  "element": "Image",
+                  "rect": {
+                    "x": 360,
+                    "y": 1680,
+                    "width": 360,
+                    "height": 210
+                  },
+                  "children": []
+                },
+                {
+                  "id": "RestCaption",
+                  "name": "RestCaption",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 390,
+                    "y": 1730,
+                    "width": 300,
+                    "height": 85
+                  },
+                  "text": {
+                    "content": "回城休息中...",
+                    "fontSize": 34,
+                    "color": "#F6E6C5",
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "id": "FirstCompanion",
+                  "name": "FirstCompanion",
+                  "element": "Image",
+                  "rect": {
+                    "x": 70,
+                    "y": 1980,
+                    "width": 130,
+                    "height": 130
+                  },
+                  "children": []
+                },
+                {
+                  "id": "SecondCompanion",
+                  "name": "SecondCompanion",
+                  "element": "Image",
+                  "rect": {
+                    "x": 233,
+                    "y": 1980,
+                    "width": 130,
+                    "height": 130
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "MapTaskBacking",
+              "name": "MapTaskBacking",
+              "element": "Image",
+              "rect": {
+                "x": 33,
+                "y": 1460,
+                "width": 455,
+                "height": 105
+              },
+              "children": []
+            },
+            {
+              "id": "MapTaskIcon",
+              "name": "MapTaskIcon",
+              "element": "Image",
+              "rect": {
+                "x": 47,
+                "y": 1475,
+                "width": 65,
+                "height": 70
+              },
+              "children": []
+            },
+            {
+              "id": "MapTaskText",
+              "name": "MapTaskText",
+              "element": "Text",
+              "children": [],
+              "rect": {
+                "x": 116,
+                "y": 1475,
+                "width": 355,
+                "height": 70
+              },
+              "text": {
+                "content": "",
+                "fontSize": 28,
+                "color": "#33291C",
+                "alignment": "left"
+              }
+            },
+            {
+              "id": "DropFrame0",
+              "name": "DropFrame0",
+              "element": "Image",
+              "rect": {
+                "x": 15,
+                "y": 700,
+                "width": 85,
+                "height": 85
+              },
+              "children": []
+            },
+            {
+              "id": "FirstDrop",
+              "name": "FirstDrop",
+              "element": "Image",
+              "rect": {
+                "x": 23,
+                "y": 708,
+                "width": 69,
+                "height": 69
+              },
+              "children": []
+            },
+            {
+              "id": "DropFrame1",
+              "name": "DropFrame1",
+              "element": "Image",
+              "rect": {
+                "x": 15,
+                "y": 795,
+                "width": 85,
+                "height": 85
+              },
+              "children": []
+            },
+            {
+              "id": "SecondDrop",
+              "name": "SecondDrop",
+              "element": "Image",
+              "rect": {
+                "x": 23,
+                "y": 803,
+                "width": 69,
+                "height": 69
+              },
+              "children": []
+            },
+            {
+              "id": "DropFrame2",
+              "name": "DropFrame2",
+              "element": "Image",
+              "rect": {
+                "x": 15,
+                "y": 890,
+                "width": 85,
+                "height": 85
+              },
+              "children": []
+            },
+            {
+              "id": "ThirdDrop",
+              "name": "ThirdDrop",
+              "element": "Image",
+              "rect": {
+                "x": 23,
+                "y": 898,
+                "width": 69,
+                "height": 69
+              },
+              "children": []
+            },
+            {
+              "id": "DropCaption",
+              "name": "DropCaption",
+              "element": "Image",
+              "rect": {
+                "x": 16,
+                "y": 650,
+                "width": 88,
+                "height": 38
+              },
+              "children": []
+            },
+            {
+              "id": "MapResourceBacking",
+              "name": "MapResourceBacking",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 64.5,
+                "y": 277.5,
+                "width": 202.5,
+                "height": 64.5
+              }
+            },
+            {
+              "id": "MapResourceIcon",
+              "name": "MapResourceIcon",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 45.0,
+                "y": 271.5,
+                "width": 63.0,
+                "height": 63.0
+              }
+            },
+            {
+              "id": "MapResourcePlus",
+              "name": "MapResourcePlus",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 82.5,
+                "y": 309.0,
+                "width": 33.0,
+                "height": 33.0
+              }
+            },
+            {
+              "id": "MapResource",
+              "name": "MapResource",
+              "element": "Text",
+              "children": [],
+              "rect": {
+                "x": 115.5,
+                "y": 277.5,
+                "width": 135.0,
+                "height": 64.5
+              },
+              "text": {
+                "content": "",
+                "fontSize": 39,
+                "color": "#FFFFFF",
                 "alignment": "center"
               }
             }
@@ -111,18 +581,30 @@
             "x": 0,
             "y": 0,
             "width": 1080,
-            "height": 1920
+            "height": 2400
           },
           "children": [
+            {
+              "id": "DetailDim",
+              "name": "DetailDim",
+              "element": "Image",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 2400
+              },
+              "children": []
+            },
             {
               "id": "Panel",
               "name": "Panel",
               "element": "Image",
               "rect": {
                 "x": 31.5,
-                "y": 79.5,
-                "width": 1014,
-                "height": 1750
+                "y": 319.5,
+                "width": 1014.0,
+                "height": 1770.0
               },
               "children": []
             },
@@ -131,16 +613,16 @@
               "name": "DetailTitle",
               "element": "Text",
               "rect": {
-                "x": 402,
-                "y": 106.5,
-                "width": 276,
+                "x": 345.0,
+                "y": 346.5,
+                "width": 390.0,
                 "height": 73.5
               },
               "children": [],
               "text": {
                 "content": "",
-                "fontSize": 42,
-                "color": "#F6E6C5",
+                "fontSize": 48,
+                "color": "#FFDC27",
                 "alignment": "center"
               }
             },
@@ -150,9 +632,9 @@
               "element": "Image",
               "rect": {
                 "x": 97.5,
-                "y": 228,
-                "width": 887,
-                "height": 187
+                "y": 468.0,
+                "width": 886.8,
+                "height": 187.2
               },
               "children": []
             },
@@ -162,14 +644,14 @@
               "element": "Text",
               "rect": {
                 "x": 118.5,
-                "y": 243,
+                "y": 483.0,
                 "width": 841.5,
-                "height": 123
+                "height": 123.0
               },
               "children": [],
               "text": {
                 "content": "",
-                "fontSize": 25,
+                "fontSize": 30,
                 "color": "#F6E6C5",
                 "alignment": "center"
               }
@@ -180,26 +662,81 @@
               "element": "Image",
               "rect": {
                 "x": 94.5,
-                "y": 463.5,
-                "width": 888,
-                "height": 1323
+                "y": 703.5,
+                "width": 888.0,
+                "height": 1323.0
               },
               "children": []
+            },
+            {
+              "id": "SelectBacking",
+              "name": "SelectBacking",
+              "element": "Image",
+              "rect": {
+                "x": 202.5,
+                "y": 742.5,
+                "width": 673.5,
+                "height": 147.0
+              },
+              "children": []
+            },
+            {
+              "id": "SelectClick",
+              "name": "SelectClick",
+              "element": "Button",
+              "rect": {
+                "x": 184.5,
+                "y": 726.0,
+                "width": 706.5,
+                "height": 180.0
+              },
+              "children": [
+                {
+                  "id": "StageName",
+                  "name": "StageName",
+                  "element": "Text",
+                  "rect": {
+                    "x": 375.0,
+                    "y": 771.0,
+                    "width": 285.0,
+                    "height": 73.5
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 54,
+                    "color": "#7B3D16",
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "id": "NewStageVisible",
+                  "name": "NewStageVisible",
+                  "element": "Image",
+                  "rect": {
+                    "x": 685.5,
+                    "y": 778.5,
+                    "width": 81.0,
+                    "height": 81.0
+                  },
+                  "children": []
+                }
+              ]
             },
             {
               "id": "Power",
               "name": "Power",
               "element": "Text",
               "rect": {
-                "x": 571.5,
-                "y": 1525.5,
-                "width": 280,
-                "height": 44
+                "x": 394.5,
+                "y": 1765.5,
+                "width": 126.0,
+                "height": 43.5
               },
               "children": [],
               "text": {
                 "content": "",
-                "fontSize": 32,
+                "fontSize": 30,
                 "color": "#F6E6C5",
                 "alignment": "center"
               }
@@ -209,10 +746,10 @@
               "name": "GatherClick",
               "element": "Button",
               "rect": {
-                "x": 282,
-                "y": 1570.5,
+                "x": 282.0,
+                "y": 1810.5,
                 "width": 514.5,
-                "height": 186
+                "height": 186.0
               },
               "children": [
                 {
@@ -221,14 +758,14 @@
                   "element": "Text",
                   "rect": {
                     "x": 424.5,
-                    "y": 1615.5,
-                    "width": 222,
+                    "y": 1855.5,
+                    "width": 222.0,
                     "height": 73.5
                   },
                   "children": [],
                   "text": {
-                    "content": "集结",
-                    "fontSize": 48,
+                    "content": "前往集结",
+                    "fontSize": 54,
                     "color": "#F6E6C5",
                     "alignment": "center"
                   }
@@ -236,788 +773,406 @@
               ]
             },
             {
-              "id": "StageScroll",
-              "name": "StageScroll",
-              "element": "Container",
+              "id": "LockedStage1",
+              "name": "LockedStage1",
+              "element": "Image",
               "rect": {
-                "x": 109.5,
-                "y": 486,
-                "width": 853.5,
-                "height": 838.5
+                "x": 202.5,
+                "y": 904.5,
+                "width": 673.5,
+                "height": 147.0
               },
               "children": [
                 {
-                  "id": "StageViewport",
-                  "name": "StageViewport",
-                  "element": "Container",
+                  "id": "LockedName1",
+                  "name": "LockedName1",
+                  "element": "Text",
                   "rect": {
-                    "x": 109.5,
-                    "y": 486,
-                    "width": 853.5,
-                    "height": 838.5
+                    "x": 375.0,
+                    "y": 933.0,
+                    "width": 330.0,
+                    "height": 73.5
                   },
-                  "children": [
-                    {
-                      "id": "StageContent",
-                      "name": "StageContent",
-                      "element": "Container",
-                      "rect": {
-                        "x": 109.5,
-                        "y": 486,
-                        "width": 853.5,
-                        "height": 2232
-                      },
-                      "children": [
-                        {
-                          "id": "SelectClick",
-                          "name": "SelectClick",
-                          "element": "Button",
-                          "rect": {
-                            "x": 109.5,
-                            "y": 486,
-                            "width": 853.5,
-                            "height": 180
-                          },
-                          "children": [
-                            {
-                              "id": "StageBack101001",
-                              "name": "StageBack101001",
-                              "element": "Image",
-                              "rect": {
-                                "x": 202.5,
-                                "y": 502.5,
-                                "width": 673.5,
-                                "height": 147
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "StageName",
-                              "name": "StageName",
-                              "element": "Text",
-                              "rect": {
-                                "x": 330,
-                                "y": 531,
-                                "width": 450,
-                                "height": 73.5
-                              },
-                              "children": [],
-                              "text": {
-                                "content": "1.山脚",
-                                "fontSize": 36,
-                                "alignment": "center",
-                                "color": "#3E2C1E"
-                              }
-                            },
-                            {
-                              "id": "SelectedFrame",
-                              "name": "SelectedFrame",
-                              "element": "Image",
-                              "rect": {
-                                "x": 184.5,
-                                "y": 486,
-                                "width": 706.5,
-                                "height": 180
-                              },
-                              "children": []
-                            }
-                          ]
-                        },
-                        {
-                          "id": "Stage101002",
-                          "name": "Stage101002",
-                          "element": "Container",
-                          "rect": {
-                            "x": 109.5,
-                            "y": 672,
-                            "width": 853.5,
-                            "height": 180
-                          },
-                          "children": [
-                            {
-                              "id": "StageBack101002",
-                              "name": "StageBack101002",
-                              "element": "Image",
-                              "rect": {
-                                "x": 202.5,
-                                "y": 688.5,
-                                "width": 673.5,
-                                "height": 147
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "StageTitle101002",
-                              "name": "StageTitle101002",
-                              "element": "Text",
-                              "rect": {
-                                "x": 330,
-                                "y": 717,
-                                "width": 450,
-                                "height": 73.5
-                              },
-                              "children": [],
-                              "text": {
-                                "content": "2.旧山道",
-                                "fontSize": 36,
-                                "alignment": "center",
-                                "color": "#3E2C1E"
-                              }
-                            },
-                            {
-                              "id": "StageLock101002",
-                              "name": "StageLock101002",
-                              "element": "Image",
-                              "rect": {
-                                "x": 702,
-                                "y": 724.5,
-                                "width": 40.5,
-                                "height": 58.5
-                              },
-                              "children": []
-                            }
-                          ]
-                        },
-                        {
-                          "id": "Stage101003",
-                          "name": "Stage101003",
-                          "element": "Container",
-                          "rect": {
-                            "x": 109.5,
-                            "y": 858,
-                            "width": 853.5,
-                            "height": 180
-                          },
-                          "children": [
-                            {
-                              "id": "StageBack101003",
-                              "name": "StageBack101003",
-                              "element": "Image",
-                              "rect": {
-                                "x": 202.5,
-                                "y": 874.5,
-                                "width": 673.5,
-                                "height": 147
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "StageTitle101003",
-                              "name": "StageTitle101003",
-                              "element": "Text",
-                              "rect": {
-                                "x": 330,
-                                "y": 903,
-                                "width": 450,
-                                "height": 73.5
-                              },
-                              "children": [],
-                              "text": {
-                                "content": "3.碎石坡",
-                                "fontSize": 36,
-                                "alignment": "center",
-                                "color": "#3E2C1E"
-                              }
-                            },
-                            {
-                              "id": "StageLock101003",
-                              "name": "StageLock101003",
-                              "element": "Image",
-                              "rect": {
-                                "x": 702,
-                                "y": 910.5,
-                                "width": 40.5,
-                                "height": 58.5
-                              },
-                              "children": []
-                            }
-                          ]
-                        },
-                        {
-                          "id": "Stage101004",
-                          "name": "Stage101004",
-                          "element": "Container",
-                          "rect": {
-                            "x": 109.5,
-                            "y": 1044,
-                            "width": 853.5,
-                            "height": 180
-                          },
-                          "children": [
-                            {
-                              "id": "StageBack101004",
-                              "name": "StageBack101004",
-                              "element": "Image",
-                              "rect": {
-                                "x": 202.5,
-                                "y": 1060.5,
-                                "width": 673.5,
-                                "height": 147
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "StageTitle101004",
-                              "name": "StageTitle101004",
-                              "element": "Text",
-                              "rect": {
-                                "x": 330,
-                                "y": 1089,
-                                "width": 450,
-                                "height": 73.5
-                              },
-                              "children": [],
-                              "text": {
-                                "content": "4.林间岔路",
-                                "fontSize": 36,
-                                "alignment": "center",
-                                "color": "#3E2C1E"
-                              }
-                            },
-                            {
-                              "id": "StageLock101004",
-                              "name": "StageLock101004",
-                              "element": "Image",
-                              "rect": {
-                                "x": 702,
-                                "y": 1096.5,
-                                "width": 40.5,
-                                "height": 58.5
-                              },
-                              "children": []
-                            }
-                          ]
-                        },
-                        {
-                          "id": "Stage101005",
-                          "name": "Stage101005",
-                          "element": "Container",
-                          "rect": {
-                            "x": 109.5,
-                            "y": 1230,
-                            "width": 853.5,
-                            "height": 180
-                          },
-                          "children": [
-                            {
-                              "id": "StageBack101005",
-                              "name": "StageBack101005",
-                              "element": "Image",
-                              "rect": {
-                                "x": 202.5,
-                                "y": 1246.5,
-                                "width": 673.5,
-                                "height": 147
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "StageTitle101005",
-                              "name": "StageTitle101005",
-                              "element": "Text",
-                              "rect": {
-                                "x": 330,
-                                "y": 1275,
-                                "width": 450,
-                                "height": 73.5
-                              },
-                              "children": [],
-                              "text": {
-                                "content": "5.半山营地",
-                                "fontSize": 36,
-                                "alignment": "center",
-                                "color": "#3E2C1E"
-                              }
-                            },
-                            {
-                              "id": "StageLock101005",
-                              "name": "StageLock101005",
-                              "element": "Image",
-                              "rect": {
-                                "x": 702,
-                                "y": 1282.5,
-                                "width": 40.5,
-                                "height": 58.5
-                              },
-                              "children": []
-                            }
-                          ]
-                        },
-                        {
-                          "id": "Stage101006",
-                          "name": "Stage101006",
-                          "element": "Container",
-                          "rect": {
-                            "x": 109.5,
-                            "y": 1416,
-                            "width": 853.5,
-                            "height": 180
-                          },
-                          "children": [
-                            {
-                              "id": "StageBack101006",
-                              "name": "StageBack101006",
-                              "element": "Image",
-                              "rect": {
-                                "x": 202.5,
-                                "y": 1432.5,
-                                "width": 673.5,
-                                "height": 147
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "StageTitle101006",
-                              "name": "StageTitle101006",
-                              "element": "Text",
-                              "rect": {
-                                "x": 330,
-                                "y": 1461,
-                                "width": 450,
-                                "height": 73.5
-                              },
-                              "children": [],
-                              "text": {
-                                "content": "6.断桥",
-                                "fontSize": 36,
-                                "alignment": "center",
-                                "color": "#3E2C1E"
-                              }
-                            },
-                            {
-                              "id": "StageLock101006",
-                              "name": "StageLock101006",
-                              "element": "Image",
-                              "rect": {
-                                "x": 702,
-                                "y": 1468.5,
-                                "width": 40.5,
-                                "height": 58.5
-                              },
-                              "children": []
-                            }
-                          ]
-                        },
-                        {
-                          "id": "Stage101007",
-                          "name": "Stage101007",
-                          "element": "Container",
-                          "rect": {
-                            "x": 109.5,
-                            "y": 1602,
-                            "width": 853.5,
-                            "height": 180
-                          },
-                          "children": [
-                            {
-                              "id": "StageBack101007",
-                              "name": "StageBack101007",
-                              "element": "Image",
-                              "rect": {
-                                "x": 202.5,
-                                "y": 1618.5,
-                                "width": 673.5,
-                                "height": 147
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "StageTitle101007",
-                              "name": "StageTitle101007",
-                              "element": "Text",
-                              "rect": {
-                                "x": 330,
-                                "y": 1647,
-                                "width": 450,
-                                "height": 73.5
-                              },
-                              "children": [],
-                              "text": {
-                                "content": "7.兽群巢穴",
-                                "fontSize": 36,
-                                "alignment": "center",
-                                "color": "#3E2C1E"
-                              }
-                            },
-                            {
-                              "id": "StageLock101007",
-                              "name": "StageLock101007",
-                              "element": "Image",
-                              "rect": {
-                                "x": 702,
-                                "y": 1654.5,
-                                "width": 40.5,
-                                "height": 58.5
-                              },
-                              "children": []
-                            }
-                          ]
-                        },
-                        {
-                          "id": "Stage101008",
-                          "name": "Stage101008",
-                          "element": "Container",
-                          "rect": {
-                            "x": 109.5,
-                            "y": 1788,
-                            "width": 853.5,
-                            "height": 180
-                          },
-                          "children": [
-                            {
-                              "id": "StageBack101008",
-                              "name": "StageBack101008",
-                              "element": "Image",
-                              "rect": {
-                                "x": 202.5,
-                                "y": 1804.5,
-                                "width": 673.5,
-                                "height": 147
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "StageTitle101008",
-                              "name": "StageTitle101008",
-                              "element": "Text",
-                              "rect": {
-                                "x": 330,
-                                "y": 1833,
-                                "width": 450,
-                                "height": 73.5
-                              },
-                              "children": [],
-                              "text": {
-                                "content": "8.蛛网密林",
-                                "fontSize": 36,
-                                "alignment": "center",
-                                "color": "#3E2C1E"
-                              }
-                            },
-                            {
-                              "id": "StageLock101008",
-                              "name": "StageLock101008",
-                              "element": "Image",
-                              "rect": {
-                                "x": 702,
-                                "y": 1840.5,
-                                "width": 40.5,
-                                "height": 58.5
-                              },
-                              "children": []
-                            }
-                          ]
-                        },
-                        {
-                          "id": "Stage101009",
-                          "name": "Stage101009",
-                          "element": "Container",
-                          "rect": {
-                            "x": 109.5,
-                            "y": 1974,
-                            "width": 853.5,
-                            "height": 180
-                          },
-                          "children": [
-                            {
-                              "id": "StageBack101009",
-                              "name": "StageBack101009",
-                              "element": "Image",
-                              "rect": {
-                                "x": 202.5,
-                                "y": 1990.5,
-                                "width": 673.5,
-                                "height": 147
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "StageTitle101009",
-                              "name": "StageTitle101009",
-                              "element": "Text",
-                              "rect": {
-                                "x": 330,
-                                "y": 2019,
-                                "width": 450,
-                                "height": 73.5
-                              },
-                              "children": [],
-                              "text": {
-                                "content": "9.豺狼人哨站",
-                                "fontSize": 36,
-                                "alignment": "center",
-                                "color": "#3E2C1E"
-                              }
-                            },
-                            {
-                              "id": "StageLock101009",
-                              "name": "StageLock101009",
-                              "element": "Image",
-                              "rect": {
-                                "x": 702,
-                                "y": 2026.5,
-                                "width": 40.5,
-                                "height": 58.5
-                              },
-                              "children": []
-                            }
-                          ]
-                        },
-                        {
-                          "id": "Stage101010",
-                          "name": "Stage101010",
-                          "element": "Container",
-                          "rect": {
-                            "x": 109.5,
-                            "y": 2160,
-                            "width": 853.5,
-                            "height": 180
-                          },
-                          "children": [
-                            {
-                              "id": "StageBack101010",
-                              "name": "StageBack101010",
-                              "element": "Image",
-                              "rect": {
-                                "x": 202.5,
-                                "y": 2176.5,
-                                "width": 673.5,
-                                "height": 147
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "StageTitle101010",
-                              "name": "StageTitle101010",
-                              "element": "Text",
-                              "rect": {
-                                "x": 330,
-                                "y": 2205,
-                                "width": 450,
-                                "height": 73.5
-                              },
-                              "children": [],
-                              "text": {
-                                "content": "10.山腰废墟",
-                                "fontSize": 36,
-                                "alignment": "center",
-                                "color": "#3E2C1E"
-                              }
-                            },
-                            {
-                              "id": "StageLock101010",
-                              "name": "StageLock101010",
-                              "element": "Image",
-                              "rect": {
-                                "x": 702,
-                                "y": 2212.5,
-                                "width": 40.5,
-                                "height": 58.5
-                              },
-                              "children": []
-                            }
-                          ]
-                        },
-                        {
-                          "id": "Stage101011",
-                          "name": "Stage101011",
-                          "element": "Container",
-                          "rect": {
-                            "x": 109.5,
-                            "y": 2346,
-                            "width": 853.5,
-                            "height": 180
-                          },
-                          "children": [
-                            {
-                              "id": "StageBack101011",
-                              "name": "StageBack101011",
-                              "element": "Image",
-                              "rect": {
-                                "x": 202.5,
-                                "y": 2362.5,
-                                "width": 673.5,
-                                "height": 147
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "StageTitle101011",
-                              "name": "StageTitle101011",
-                              "element": "Text",
-                              "rect": {
-                                "x": 330,
-                                "y": 2391,
-                                "width": 450,
-                                "height": 73.5
-                              },
-                              "children": [],
-                              "text": {
-                                "content": "11.风暴山径",
-                                "fontSize": 36,
-                                "alignment": "center",
-                                "color": "#3E2C1E"
-                              }
-                            },
-                            {
-                              "id": "StageLock101011",
-                              "name": "StageLock101011",
-                              "element": "Image",
-                              "rect": {
-                                "x": 702,
-                                "y": 2398.5,
-                                "width": 40.5,
-                                "height": 58.5
-                              },
-                              "children": []
-                            }
-                          ]
-                        },
-                        {
-                          "id": "Stage101012",
-                          "name": "Stage101012",
-                          "element": "Container",
-                          "rect": {
-                            "x": 109.5,
-                            "y": 2532,
-                            "width": 853.5,
-                            "height": 180
-                          },
-                          "children": [
-                            {
-                              "id": "StageBack101012",
-                              "name": "StageBack101012",
-                              "element": "Image",
-                              "rect": {
-                                "x": 202.5,
-                                "y": 2548.5,
-                                "width": 673.5,
-                                "height": 147
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "StageTitle101012",
-                              "name": "StageTitle101012",
-                              "element": "Text",
-                              "rect": {
-                                "x": 330,
-                                "y": 2577,
-                                "width": 450,
-                                "height": 73.5
-                              },
-                              "children": [],
-                              "text": {
-                                "content": "12.山顶集结地",
-                                "fontSize": 36,
-                                "alignment": "center",
-                                "color": "#3E2C1E"
-                              }
-                            },
-                            {
-                              "id": "StageLock101012",
-                              "name": "StageLock101012",
-                              "element": "Image",
-                              "rect": {
-                                "x": 702,
-                                "y": 2584.5,
-                                "width": 40.5,
-                                "height": 58.5
-                              },
-                              "children": []
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
+                  "children": [],
+                  "text": {
+                    "content": "2.旧山道",
+                    "fontSize": 54,
+                    "color": "#4E3C2C",
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "id": "StageLock1",
+                  "name": "StageLock1",
+                  "element": "Image",
+                  "rect": {
+                    "x": 702.0,
+                    "y": 942.0,
+                    "width": 48.0,
+                    "height": 57.0
+                  },
+                  "children": []
                 }
               ]
             },
             {
-              "id": "Rewards",
-              "name": "Rewards",
-              "element": "Container",
+              "id": "LockedStage2",
+              "name": "LockedStage2",
+              "element": "Image",
               "rect": {
-                "x": 327,
-                "y": 1366.5,
-                "width": 570,
-                "height": 130
+                "x": 202.5,
+                "y": 1066.5,
+                "width": 673.5,
+                "height": 147.0
               },
               "children": [
                 {
-                  "id": "RewardFrame",
-                  "name": "RewardFrame",
-                  "element": "Image",
+                  "id": "LockedName2",
+                  "name": "LockedName2",
+                  "element": "Text",
                   "rect": {
-                    "x": 327,
-                    "y": 1366.5,
-                    "width": 127,
-                    "height": 130
+                    "x": 375.0,
+                    "y": 1095.0,
+                    "width": 330.0,
+                    "height": 73.5
                   },
-                  "children": []
+                  "children": [],
+                  "text": {
+                    "content": "3.碎石坡",
+                    "fontSize": 54,
+                    "color": "#4E3C2C",
+                    "alignment": "center"
+                  }
                 },
                 {
-                  "id": "RewardIcon",
-                  "name": "RewardIcon",
+                  "id": "StageLock2",
+                  "name": "StageLock2",
                   "element": "Image",
                   "rect": {
-                    "x": 327,
-                    "y": 1366.5,
-                    "width": 127,
-                    "height": 130
+                    "x": 702.0,
+                    "y": 1104.0,
+                    "width": 48.0,
+                    "height": 57.0
                   },
                   "children": []
+                }
+              ]
+            },
+            {
+              "id": "LockedStage3",
+              "name": "LockedStage3",
+              "element": "Image",
+              "rect": {
+                "x": 202.5,
+                "y": 1228.5,
+                "width": 673.5,
+                "height": 147.0
+              },
+              "children": [
+                {
+                  "id": "LockedName3",
+                  "name": "LockedName3",
+                  "element": "Text",
+                  "rect": {
+                    "x": 375.0,
+                    "y": 1257.0,
+                    "width": 330.0,
+                    "height": 73.5
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "4.林间岔路",
+                    "fontSize": 54,
+                    "color": "#4E3C2C",
+                    "alignment": "center"
+                  }
                 },
+                {
+                  "id": "StageLock3",
+                  "name": "StageLock3",
+                  "element": "Image",
+                  "rect": {
+                    "x": 702.0,
+                    "y": 1266.0,
+                    "width": 48.0,
+                    "height": 57.0
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "LockedStage4",
+              "name": "LockedStage4",
+              "element": "Image",
+              "rect": {
+                "x": 202.5,
+                "y": 1390.5,
+                "width": 673.5,
+                "height": 147.0
+              },
+              "children": [
+                {
+                  "id": "LockedName4",
+                  "name": "LockedName4",
+                  "element": "Text",
+                  "rect": {
+                    "x": 375.0,
+                    "y": 1419.0,
+                    "width": 330.0,
+                    "height": 73.5
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "5.半山营地",
+                    "fontSize": 54,
+                    "color": "#4E3C2C",
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "id": "StageLock4",
+                  "name": "StageLock4",
+                  "element": "Image",
+                  "rect": {
+                    "x": 702.0,
+                    "y": 1428.0,
+                    "width": 48.0,
+                    "height": 57.0
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "PreviewFrame",
+              "name": "PreviewFrame",
+              "element": "Image",
+              "rect": {
+                "x": 327.0,
+                "y": 1606.5,
+                "width": 130.5,
+                "height": 130.5
+              },
+              "children": []
+            },
+            {
+              "id": "RewardPreview",
+              "name": "RewardPreview",
+              "element": "Image",
+              "rect": {
+                "x": 337.5,
+                "y": 1617.0,
+                "width": 109.5,
+                "height": 109.5
+              },
+              "children": [
                 {
                   "id": "RewardCount",
                   "name": "RewardCount",
                   "element": "Text",
                   "rect": {
-                    "x": 337,
-                    "y": 1450,
-                    "width": 107,
-                    "height": 40
+                    "x": 412.5,
+                    "y": 1695.0,
+                    "width": 37.5,
+                    "height": 37.5
                   },
                   "children": [],
                   "text": {
                     "content": "3",
-                    "fontSize": 27,
-                    "alignment": "center",
-                    "color": "#3E2C1E"
+                    "fontSize": 29,
+                    "color": "#F6E6C5",
+                    "alignment": "center"
                   }
                 }
               ]
             },
             {
-              "id": "RewardLabel",
-              "name": "RewardLabel",
-              "element": "Text",
+              "id": "StageBackClick",
+              "name": "StageBackClick",
+              "element": "Button",
               "rect": {
-                "x": 150,
-                "y": 1390,
-                "width": 160,
-                "height": 50
+                "x": 480.0,
+                "y": 2106.0,
+                "width": 120.0,
+                "height": 127.5
               },
+              "children": []
+            },
+            {
+              "id": "FirstClearBadge",
+              "name": "FirstClearBadge",
+              "element": "Image",
+              "rect": {
+                "x": 184.5,
+                "y": 1612.5,
+                "width": 126.0,
+                "height": 126.0
+              },
+              "children": []
+            },
+            {
+              "id": "FirstClearCaption",
+              "name": "FirstClearCaption",
+              "element": "Text",
               "children": [],
+              "rect": {
+                "x": 207.0,
+                "y": 1623.0,
+                "width": 81.0,
+                "height": 102.0
+              },
               "text": {
-                "content": "掉落",
-                "fontSize": 28,
-                "alignment": "center",
-                "color": "#3E2C1E"
+                "content": "首通\n奖励",
+                "fontSize": 33,
+                "color": "#F6E6C5",
+                "alignment": "center"
               }
             },
             {
-              "id": "PowerIcon",
-              "name": "PowerIcon",
+              "id": "DescriptionSource",
+              "name": "DescriptionSource",
+              "element": "Text",
+              "children": [],
+              "rect": {
+                "x": 375.0,
+                "y": 591.0,
+                "width": 574.5,
+                "height": 43.5
+              },
+              "text": {
+                "content": "",
+                "fontSize": 30,
+                "color": "#3E2C1E",
+                "alignment": "right"
+              }
+            },
+            {
+              "id": "PowerNumber",
+              "name": "PowerNumber",
+              "element": "Text",
+              "children": [],
+              "rect": {
+                "x": 571.5,
+                "y": 1765.5,
+                "width": 121.5,
+                "height": 43.5
+              },
+              "text": {
+                "content": "",
+                "fontSize": 30,
+                "color": "#F6E6C5",
+                "alignment": "left"
+              }
+            },
+            {
+              "id": "RecommendPowerIcon",
+              "name": "RecommendPowerIcon",
               "element": "Image",
               "rect": {
                 "x": 523.5,
-                "y": 1527,
-                "width": 40,
-                "height": 40
+                "y": 1767.0,
+                "width": 43.5,
+                "height": 42.0
               },
               "children": []
+            },
+            {
+              "id": "FourthStageDropFrame",
+              "name": "FourthStageDropFrame",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 109.5,
+                "y": 1242.0,
+                "width": 112.5,
+                "height": 112.5
+              }
+            },
+            {
+              "id": "FourthStageDrop",
+              "name": "FourthStageDrop",
+              "element": "Button",
+              "children": [],
+              "rect": {
+                "x": 118.5,
+                "y": 1251.0,
+                "width": 94.5,
+                "height": 94.5
+              }
+            },
+            {
+              "id": "DropTipVisible",
+              "name": "DropTipVisible",
+              "element": "Container",
+              "children": [
+                {
+                  "id": "DropTipBacking",
+                  "name": "DropTipBacking",
+                  "element": "Image",
+                  "children": [],
+                  "rect": {
+                    "x": 120.0,
+                    "y": 900.0,
+                    "width": 840.0,
+                    "height": 450.0
+                  }
+                },
+                {
+                  "id": "DropTipTitle",
+                  "name": "DropTipTitle",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 165.0,
+                    "y": 930.0,
+                    "width": 750.0,
+                    "height": 90.0
+                  },
+                  "text": {
+                    "content": "新生之证",
+                    "fontSize": 54,
+                    "color": "#F6E6C5",
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "id": "DropTipDescription",
+                  "name": "DropTipDescription",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 180.0,
+                    "y": 1050.0,
+                    "width": 720.0,
+                    "height": 240.0
+                  },
+                  "text": {
+                    "content": "开拓新生平原的证明，通关霍尔山集结获取。用于提升新生平原地图的探索等级，提升地图出现稀有副本的概率",
+                    "fontSize": 36,
+                    "color": "#F6E6C5",
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "id": "DropTipClose",
+                  "name": "DropTipClose",
+                  "element": "Button",
+                  "children": [],
+                  "rect": {
+                    "x": 879.0,
+                    "y": 930.0,
+                    "width": 66.0,
+                    "height": 66.0
+                  }
+                }
+              ],
+              "rect": {
+                "x": 120.0,
+                "y": 900.0,
+                "width": 840.0,
+                "height": 450.0
+              }
             }
           ]
         },
@@ -1026,10 +1181,10 @@
           "name": "Feedback",
           "element": "Text",
           "rect": {
-            "x": 100,
-            "y": 1780,
-            "width": 880,
-            "height": 75
+            "x": 150,
+            "y": 2300,
+            "width": 780,
+            "height": 55
           },
           "children": [],
           "text": {
@@ -1038,18 +1193,6 @@
             "color": "#F6E6C5",
             "alignment": "center"
           }
-        },
-        {
-          "id": "CloseClick",
-          "name": "CloseClick",
-          "element": "Button",
-          "rect": {
-            "x": 3,
-            "y": 1780,
-            "width": 174,
-            "height": 144
-          },
-          "children": []
         }
       ]
     }

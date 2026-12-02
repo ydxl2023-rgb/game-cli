@@ -21,6 +21,8 @@ Copy-Item -LiteralPath "$root/config/propShop.xlsx" -Destination "$inputDirector
 Copy-Item -LiteralPath "$root/config/propBlacksmith.xlsx" -Destination "$inputDirectory/propBlacksmith.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propVillage.xlsx" -Destination "$inputDirectory/propVillage.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propExplore.xlsx" -Destination "$inputDirectory/propExplore.xlsx" -Force
+Copy-Item -LiteralPath "$root/config/propExploreDispatch.xlsx" -Destination "$inputDirectory/propExploreDispatch.xlsx" -Force
+Copy-Item -LiteralPath "$root/config/propFight.xlsx" -Destination "$inputDirectory/propFight.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propRecruit.xlsx" -Destination "$inputDirectory/propRecruit.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propOpening.xlsx" -Destination "$inputDirectory/propOpening.xlsx" -Force
 $exporter = [IO.Path]::GetFullPath("$root/config/bin/Debug/net8.0/e2cs.exe")
@@ -40,6 +42,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Trading configuration verification failed.' }
 if ($LASTEXITCODE -ne 0) { throw 'Blacksmith configuration verification failed.' }
 & python -X utf8 "$root/tools/explore/verify.py" --output $outputDirectory
 if ($LASTEXITCODE -ne 0) { throw 'Exploration configuration verification failed.' }
+& python -X utf8 "$root/tools/first-battle/fidelity/dispatch-source/verify.py" --output $outputDirectory
+if ($LASTEXITCODE -ne 0) { throw 'Multi-hero exploration configuration verification failed.' }
 & python -X utf8 "$root/tools/recruit/verify.py" --output $outputDirectory
 if ($LASTEXITCODE -ne 0) { throw 'Recruitment configuration verification failed.' }
 $table = Get-Content -Raw "$outputDirectory/json/SceneConfig.bytes" | ConvertFrom-Json
@@ -50,12 +54,16 @@ foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/Fu
     Copy-Item -LiteralPath "$outputDirectory/csharp/$file" -Destination $target -Force
 }
 $destination = "$root/client/Assets/Data/Jsons/Excels"
-foreach ($name in @('RecruitStep', 'RecruitDialogue', 'RecruitHero', 'BattleEntry', 'HomeSettlement')) {
+foreach ($name in @('RecruitStep', 'RecruitDialogue', 'RecruitHero', 'BattleEntry', 'FightLane', 'FightRule', 'FightWave', 'FightModel', 'FightPlay', 'HomeSettlement')) {
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client/${name}Config.cs" -Force
     Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination "$destination/${name}Config.bytes" -Force
 }
 Copy-Item -LiteralPath "$outputDirectory/csharp/client/ExploreJourneyConfig.cs" -Destination "$root/client/Assets/Scripts/Config/client/ExploreJourneyConfig.cs" -Force
 Copy-Item -LiteralPath "$outputDirectory/json/ExploreJourneyConfig.bytes" -Destination "$destination/ExploreJourneyConfig.bytes" -Force
+foreach ($name in @('ExploreDispatchSetting', 'ExploreDispatchHero', 'ExploreDispatchEvent')) {
+    Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client/${name}Config.cs" -Force
+    Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination "$destination/${name}Config.bytes" -Force
+}
 foreach ($name in @('ShopGoods', 'ShopSetting', 'BlacksmithSetting', 'BlacksmithRecipe', 'BlacksmithCost', 'BlacksmithMaterial', 'BlacksmithHero')) {
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client/${name}Config.cs" -Force
     Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination "$destination/${name}Config.bytes" -Force

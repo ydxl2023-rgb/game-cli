@@ -529,10 +529,11 @@ namespace Oathx.Bundle.Editor
             AssetDatabase.Refresh();
 
             // if current build target group not match, switch it
-            var curTargetgroup = EditorUserBuildSettings.selectedBuildTargetGroup;
-            if (curTargetgroup != BuildPipeline.GetBuildTargetGroup(buildInfo.buildTarget))
+            if (EditorUserBuildSettings.activeBuildTarget != buildInfo.buildTarget)
             {
-                EditorUserBuildSettings.SwitchActiveBuildTarget(EditorUserBuildSettings.selectedBuildTargetGroup, buildInfo.buildTarget);
+                var targetGroup = BuildPipeline.GetBuildTargetGroup(buildInfo.buildTarget);
+                if (!EditorUserBuildSettings.SwitchActiveBuildTarget(targetGroup, buildInfo.buildTarget))
+                    throw new UnityEditor.Build.BuildFailedException("Could not switch the player build target.");
             }
 
             // get extension name
@@ -574,7 +575,9 @@ namespace Oathx.Bundle.Editor
                 playerOptions.assetBundleManifestPath = manifestPath;
             }
 
-            BuildPipeline.BuildPlayer(playerOptions);
+            var report = BuildPipeline.BuildPlayer(playerOptions);
+            if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+                throw new UnityEditor.Build.BuildFailedException("Player build failed: " + report.summary.result);
 
             return outputFile;
         }

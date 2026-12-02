@@ -287,6 +287,10 @@
         [
           "DescriptionTextID",
           "int"
+        ],
+        [
+          "PartyActionCharges",
+          "int"
         ]
       ],
       "rows": [
@@ -298,7 +302,8 @@
           370,
           308001,
           308002,
-          308003
+          308003,
+          3
         ]
       ]
     }
@@ -448,6 +453,31 @@
       308017,
       "TEXT_RECRUIT_HORN_NPC",
       "狮鹫管理员"
+    ],
+    [
+      309201,
+      "TEXT_FIGHT_EDIT_TEAM",
+      "点击英雄编辑队伍  剩余：<color=#FFE34D>{0}次</color>"
+    ],
+    [
+      309202,
+      "TEXT_FIGHT_SWAP",
+      "交换"
+    ],
+    [
+      309203,
+      "TEXT_FIGHT_REPLACE",
+      "替换"
+    ],
+    [
+      309204,
+      "TEXT_FIGHT_HEALTH",
+      "生命：{0}%"
+    ],
+    [
+      309205,
+      "TEXT_FIGHT_NO_SWAPS",
+      "没有行动次数"
     ]
   ],
   "sources": [

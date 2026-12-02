@@ -1,0 +1,5 @@
+UnityEngine.MissingComponentException: There is no 'CanvasGroup' attached to the "BossHud0" game object, but a script is trying to access it.
+You probably need to add a CanvasGroup to the game object "BossHud0". Or your script needs to check if the component is attached before using it.
+  at (wrapper managed-to-native) UnityEngine.CanvasGroup.set_alpha(UnityEngine.CanvasGroup,single)
+  at MiniwowBattleRouteSetup.Install (System.Boolean dryRun) [0x00465] in D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\client\Assets\Editor\MiniwowBattleRouteSetup.cs:89 
+  at MiniwowBattleSceneSetup.Check () [0x0036e] in D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\client\Assets\Editor\MiniwowBattleSceneSetup.cs:117 

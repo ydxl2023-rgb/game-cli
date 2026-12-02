@@ -1,0 +1,220 @@
+{
+  "dryRun": true,
+  "over": {
+    "name": "over",
+    "options": 0,
+    "auto": false,
+    "times": 1,
+    "delay": 0.0,
+    "items": [
+      {
+        "kind": 4,
+        "time": 0.0,
+        "target": 13,
+        "name": "n184",
+        "label": null,
+        "value": 0.0
+      },
+      {
+        "kind": 4,
+        "time": 0.0,
+        "target": 14,
+        "name": "n185",
+        "label": null,
+        "value": 0.0
+      },
+      {
+        "kind": 4,
+        "time": 0.0,
+        "target": 12,
+        "name": "n186",
+        "label": null,
+        "duration": 0.5,
+        "ease": 5,
+        "repeat": 0,
+        "yoyo": false,
+        "endLabel": null,
+        "from": 0.0,
+        "to": 1.0,
+        "path": []
+      },
+      {
+        "kind": 4,
+        "time": 0.5,
+        "target": 13,
+        "name": "n184",
+        "label": null,
+        "duration": 0.25,
+        "ease": 5,
+        "repeat": 0,
+        "yoyo": false,
+        "endLabel": null,
+        "from": 0.0,
+        "to": 1.0,
+        "path": []
+      },
+      {
+        "kind": 4,
+        "time": 0.5,
+        "target": 14,
+        "name": "n185",
+        "label": null,
+        "duration": 0.25,
+        "ease": 5,
+        "repeat": 0,
+        "yoyo": false,
+        "endLabel": null,
+        "from": 0.0,
+        "to": 1.0,
+        "path": []
+      }
+    ]
+  },
+  "boss": {
+    "name": "boss",
+    "options": 0,
+    "auto": false,
+    "times": 1,
+    "delay": 0.0,
+    "items": [
+      {
+        "kind": 4,
+        "time": 0.0,
+        "target": 5,
+        "name": "bossHpCom",
+        "label": null,
+        "duration": 0.25,
+        "ease": 5,
+        "repeat": 0,
+        "yoyo": false,
+        "endLabel": null,
+        "from": 0.0,
+        "to": 1.0,
+        "path": []
+      }
+    ]
+  },
+  "shade": {
+    "name": "n186",
+    "id": "n186_gbud",
+    "type": 1,
+    "lineSize": 0,
+    "lineColor": [
+      0,
+      0,
+      0,
+      255
+    ],
+    "fillColor": [
+      0,
+      0,
+      0,
+      153
+    ],
+    "rounded": false,
+    "rawGraphFieldsHex": "0100000000000000ff0000009900"
+  },
+  "parallax": {
+    "sourceRoomPrefab": "extracted-resources/assets/data/models/room/map_0.prefab.json",
+    "sourceRoomPrefabSha256": "e8b49558980b13bb1e02d9fb16c5eae28dfcc5d43047c0a4de104933868a41d4",
+    "groups": [
+      {
+        "index": 0,
+        "meshNames": [
+          "Object002",
+          "Object005"
+        ],
+        "effectiveNextRoomMoveX": -5
+      },
+      {
+        "index": 1,
+        "meshNames": [
+          "Object003"
+        ],
+        "effectiveNextRoomMoveX": -4
+      },
+      {
+        "index": 2,
+        "meshNames": [
+          "Object004"
+        ],
+        "effectiveNextRoomMoveX": -3
+      }
+    ],
+    "sourceDuration": 1.5,
+    "firstTeamDistance": 5,
+    "firstTeamDuration": 2,
+    "currentFirstHeroDistance": 2.8,
+    "currentFirstEnemyDistance": 3.2,
+    "sourceStartRoomOffsetRange": [
+      -10,
+      -5
+    ],
+    "currentRoomOffset": "index*-2.3; all4planes move together at0.7world units per battle second"
+  },
+  "progress": {
+    "package": "e7vj4cmj",
+    "id": "iefhh",
+    "name": "FightProgressCom",
+    "width": 138,
+    "height": 10,
+    "extension": 12,
+    "children": [
+      {
+        "kind": 4,
+        "source": null,
+        "package": "e7vj4cmj",
+        "id": "n150_iefh",
+        "name": "n150",
+        "x": 2,
+        "y": 0,
+        "size": [
+          136,
+          10
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "loader": {
+          "url": "ui://e7vj4cmjiefh8",
+          "align": 0,
+          "vertical": 0,
+          "fill": 4,
+          "shrink": false,
+          "auto": false
+        },
+        "gears": [
+          {
+            "kind": 7,
+            "controller": 0,
+            "values": {
+              "1": "ui://e7vj4cmjiefh9"
+            },
+            "default": "ui://e7vj4cmjiefh8"
+          }
+        ]
+      }
+    ],
+    "controllers": [
+      {
+        "name": "button",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "up"
+          ],
+          [
+            "1",
+            "down"
+          ]
+        ]
+      }
+    ],
+    "transitions": [],
+    "relations": []
+  }
+}

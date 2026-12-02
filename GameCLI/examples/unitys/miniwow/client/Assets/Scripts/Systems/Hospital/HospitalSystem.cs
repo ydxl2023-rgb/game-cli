@@ -130,7 +130,7 @@ public sealed class HospitalSystem : RuntimeSystem
         while (true)
         {
             var task = tasks.GetTrackedTask();
-            if (village.recovery == HeroRecoveryPhase.Idle
+            if (task != null && village.recovery == HeroRecoveryPhase.Idle
                 && Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step)
                 && (HomeVillageAction)step.Action == HomeVillageAction.Heal
                 && village.Execute(step.ID, tasks))
@@ -263,7 +263,7 @@ public sealed class HospitalSystem : RuntimeSystem
     {
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var task = tasks.GetTrackedTask();
-        if (task.status == TaskStatus.Completed)
+        if (task != null && task.status == TaskStatus.Completed)
             XPluginUtility.FireEvent(new TaskClaimRequested { taskId = task.configuration.ID });
     }
 

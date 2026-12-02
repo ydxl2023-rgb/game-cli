@@ -37,6 +37,8 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HomeVillageTreatmentProgress>(OnVillageTreatmentProgress);
         Subscribe<ReqHomeResidentVisit>(OnResidentVisit);
         Subscribe<HomeFacilityPresentationChanged>(OnFacilityPresentationChanged);
+        Subscribe<BattleGatheringStarted>(OnBattleGatheringStarted);
+        Subscribe<BattleGatheringReady>(OnBattleGatheringReady);
         Subscribe<HospitalNavigationRequested>(OnHospitalNavigation);
         Subscribe<HomeSessionRequested>(OnSessionRequested);
         Subscribe<HospitalRepairPresentationRequested>(OnHospitalRepairPresentation);
@@ -362,7 +364,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var village = entity.village;
         var task = tasks.GetTrackedTask();
-        if (entity.opening.phase != HomeOpeningPhase.AwaitRecruit)
+        if (entity.opening.phase != HomeOpeningPhase.AwaitRecruit || task == null)
             return;
 
         if (village.awaitingRecruitmentConfirmation)
@@ -522,7 +524,7 @@ public sealed partial class HomeSystem : RuntimeSystem
             home.InvalidateOpening(opening, task, entity.village.initialRecruitmentComplete);
 
         var runtime = GetRuntime();
-        bool villagePanel = opening.phase == HomeOpeningPhase.AwaitRecruit
+        bool villagePanel = task != null && opening.phase == HomeOpeningPhase.AwaitRecruit
             && Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step)
             && (HomeVillageAction)step.Action == HomeVillageAction.Recruit;
         villagePanel |= facilityPages.Count > 0;
@@ -707,11 +709,31 @@ public sealed partial class HomeSystem : RuntimeSystem
         {
             var runtime = GetRuntime();
             runtime.FocusFacility(message.visible ? 60002 : 0);
-            if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
-                home.ShowFacility(message.visible);
         }
+        if (message.systemId == 10011 && !message.visible)
+            GetRuntime().FocusGathering(false);
+
+        if ((message.systemId == 10008 || message.systemId == 10011)
+            && UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
+            home.ShowFacility(facilityPages.Count > 0);
 
         RefreshOpening();
+    }
+
+    /// <summary>Starts camp framing when deployment replaces map selection.</summary>
+    /// <param name="message">Current deployment start notification.</param>
+    private void OnBattleGatheringStarted(BattleGatheringStarted message)
+    {
+        if (facilityPages.Contains(10011))
+            GetRuntime().FocusGathering(true);
+    }
+
+    /// <summary>Moves the same camp camera closer after all heroes arrive.</summary>
+    /// <param name="message">Current deployment completion notification.</param>
+    private void OnBattleGatheringReady(BattleGatheringReady message)
+    {
+        if (facilityPages.Contains(10011))
+            GetRuntime().FinishGathering();
     }
 
     /// <summary>Executes only scene navigation on behalf of the hospital.</summary>

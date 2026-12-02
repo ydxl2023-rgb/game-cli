@@ -1,0 +1,610 @@
+{
+  "scope": "Original package geometry/controllers/gears; no Unity changes or acceptance claim",
+  "packages": {
+    "g1d8o2bx": {
+      "name": "Common",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    "p760cg09": {
+      "name": "Level",
+      "sha256": "5b2bc1aee0248fcc90a3576d53896b22a63029246c4fe02193b79e1674456e03"
+    },
+    "vl61mvdh": {
+      "name": "Building",
+      "sha256": "ffe81041b7ef035f21c693b59ddc56fbf1eb46555b866089c29a5b7b62ae3561"
+    },
+    "e7vj4cmj": {
+      "name": "GroupBattle",
+      "sha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a"
+    },
+    "1pyb9685": {
+      "name": "Main",
+      "sha256": "af11117d9e7d9e92566ae7724989bba9e5c92fed569cbd751dd3026526c6cf5d"
+    }
+  },
+  "components": [
+    {
+      "package": "vl61mvdh",
+      "id": "e37rbk340z",
+      "name": "BuildingResTipsBubble",
+      "width": 101,
+      "height": 111,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "lnczbk33z1",
+          "package": "vl61mvdh",
+          "id": "n0_e37r",
+          "name": "n0",
+          "x": 34,
+          "y": 11,
+          "sourceName": "hub_bg_4",
+          "sourceSize": [
+            98,
+            100
+          ],
+          "size": [
+            98,
+            100
+          ],
+          "scale": [
+            0.8999999761581421,
+            0.8999999761581421
+          ],
+          "pivot": [
+            0.1599999964237213,
+            1.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": -30.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "vl61mvdh",
+          "id": "n2_e37r",
+          "name": "Icon",
+          "x": 12,
+          "y": 10,
+          "size": [
+            154,
+            157
+          ],
+          "scale": [
+            0.5,
+            0.5
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 1,
+              "controller": 0
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "vl61mvdh",
+          "id": "n3_e37r",
+          "name": "Count",
+          "x": 28,
+          "y": 69,
+          "size": [
+            43,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              81,
+              223,
+              37,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                13,
+                55,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "vl61mvdh",
+          "id": "n4_pfmi",
+          "name": "Button",
+          "x": 9,
+          "y": 12,
+          "size": [
+            84,
+            77
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "HideResCount",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "CanClick",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": [],
+      "rootGeometry": {
+        "size": [
+          101,
+          111
+        ],
+        "limits": null,
+        "serializedPivot": true,
+        "pivot": [
+          0.47999998927116394,
+          1.0
+        ],
+        "pivotAsAnchor": true,
+        "parsedBlock0Hex": "000000650000006f00013ef5c28f3f80000001",
+        "componentRawSha256": "52f3342d4c30fc2d08563d46674b705501d4a1f7837ae033c7c4a5766a494d5f"
+      }
+    },
+    {
+      "package": "vl61mvdh",
+      "id": "i60bbk340o",
+      "name": "BuildingPeopleBubble",
+      "width": 263,
+      "height": 69,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "i60bbk340q",
+          "package": "vl61mvdh",
+          "id": "n2_i60b",
+          "name": "n2",
+          "x": 11,
+          "y": 14,
+          "sourceName": "hub_bg_26",
+          "sourceSize": [
+            201,
+            40
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "vl61mvdh",
+          "id": "n0_i60b",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "size": [
+            86,
+            92
+          ],
+          "scale": [
+            0.75,
+            0.75
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": "ui://vl61mvdhi60bbk340r",
+            "align": 0,
+            "vertical": 0,
+            "fill": 1,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "1": "ui://vl61mvdhi60bbk340r"
+              },
+              "default": "ui://14pwp6qnqz08x"
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "vl61mvdh",
+          "id": "n3_i60b",
+          "name": "txt",
+          "x": 76,
+          "y": 17,
+          "size": [
+            81,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 24,
+            "color": [
+              234,
+              218,
+              193,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "type",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": [],
+      "rootGeometry": {
+        "size": [
+          263,
+          69
+        ],
+        "limits": null,
+        "serializedPivot": true,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "pivotAsAnchor": true,
+        "parsedBlock0Hex": "000001070000004500013f0000003f00000001",
+        "componentRawSha256": "26aa1867a2161f019e9c5318f86717e7dcb0217944165919bfa6af7958ef5ffa"
+      }
+    },
+    {
+      "package": "vl61mvdh",
+      "id": "q63lbk33zk",
+      "name": "BuildingTitleBubble",
+      "width": 100,
+      "height": 29,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 6,
+          "source": null,
+          "package": "vl61mvdh",
+          "id": "n0_q63l",
+          "name": "title",
+          "x": 4,
+          "y": -2,
+          "size": [
+            92,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 22,
+            "color": [
+              83,
+              228,
+              37,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                33,
+                53,
+                27,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "旅店老板",
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "Hide",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": [],
+      "rootGeometry": {
+        "size": [
+          100,
+          29
+        ],
+        "limits": null,
+        "serializedPivot": true,
+        "pivot": [
+          0.5,
+          1.0
+        ],
+        "pivotAsAnchor": true,
+        "parsedBlock0Hex": "000000640000001d00013f0000003f80000001",
+        "componentRawSha256": "e3957d981e4603ebaf545a9456db388df7ab5ff095bb69142f1223b64e53ca57"
+      }
+    }
+  ],
+  "sourceHashes": {
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/BaseBuildingController.cs": "b65559d54d901d0c528e1753d9f5aa83ec6e37a97c5840891a2073451a184178",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/UIGatherHeroView.cs": "9c2ee1778a2776d58c132d4bd25cf16c6d2d5a72a5813b559532679627e57ad0",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/UIMainView.cs": "823b796d011a18cea0f3964dc62076046dadbd00163e3b783c74b32448236bdf",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/UIMountCom.cs": "0fb5ab12da83c7be5b51127ad30ea63faa6fe2877bac70789ed6227376df219b",
+    "tools/main-scene/scene.json": "2ee42ba4f4e64dcfddea8df668b1be45d4a032f7c328c1d374f71b6dbbaa3c0a",
+    "client/Assets/Scripts/Systems/Home/UI/UIHomeHospitalEntry.cs": "199f261e436a395f6ede69c8fb6e14416dca072c4519dcf393e2eef7bb831446",
+    "client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs": "0e02b98cc87b6c0e52e2c50512f86935c2c643971d6009e9641a02175b11ae3c",
+    "client/Assets/Scripts/Systems/Home/VM/VMHomeHospitalEntry.cs": "10f0b87cb41ad07c6d29ce17a23ecf58eee54d9a6f1e78869da8bbb1ec8e0ec2",
+    "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs": "3c2852d1064c6ecb00e8c0b6951b422dad2b5993fa9db6841ac307110199d085",
+    "client/Assets/Scripts/Systems/Home/HeroEntity.cs": "d0f543cce6c879ffbe8ecf797d45f2980eac2bf7b1949516f2280a410353b003",
+    "tools/first-battle/fidelity/goal-progress19/video-review/full-frame-000251155ms.png": "645ebc8564852b6dc678bfe09163df843fac4dfc7aefcc3097b7b2c994d29633",
+    "tools/first-battle/fidelity/goal-progress19/video-review/full-frame-000252218ms.png": "ff367226993a5a438587e8dbcb93df4b253cf7ef1a1c284a66b6a5426c2e9cf4",
+    "tools/first-battle/fidelity/acceptance/independent-final19-native-presentation/strong-1x/gathering-native1080.png": "22bf46b083de034b008342a0bee3678308eeb119ee83477033af9d2672efd54b",
+    "tools/first-battle/fidelity/acceptance/independent-final19-native-presentation/strong-1x/gathering-derived720.png": "691ff18202bacba311ec072b3066f6759b51988a57a13bf311f41795559c9cd5"
+  },
+  "hospitalMounts": [
+    {
+      "id": "931",
+      "sourceGameObjectId": "512",
+      "name": "Bubble",
+      "active": true,
+      "layer": 0,
+      "parent": "849",
+      "position": {
+        "x": -26.639999389648438,
+        "y": 38.400001525878906,
+        "z": -2.2699999809265137
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "omittedComponents": []
+    },
+    {
+      "id": "1132",
+      "sourceGameObjectId": "154",
+      "name": "EntranceBubble",
+      "active": true,
+      "layer": 0,
+      "parent": "849",
+      "position": {
+        "x": -26.639999389648438,
+        "y": 38.900001525878906,
+        "z": -2.2699999809265137
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "omittedComponents": []
+    },
+    {
+      "id": "1243",
+      "sourceGameObjectId": "427",
+      "name": "PeopleBubble",
+      "active": true,
+      "layer": 0,
+      "parent": "849",
+      "position": {
+        "x": -33.220001220703125,
+        "y": 37.0099983215332,
+        "z": -3.009999990463257
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "omittedComponents": []
+    }
+  ]
+}
