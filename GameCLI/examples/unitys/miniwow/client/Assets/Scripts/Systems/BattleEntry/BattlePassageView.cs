@@ -738,8 +738,13 @@ public sealed class BattlePassageView : MonoBehaviour
         }
         float panelProgress = Mathf.Clamp01(gatherTime / .53333336f);
         float panelEase = QuadOut(panelProgress);
-        ((RectTransform)panel.transform).anchoredPosition =
-            panelPosition + Vector2.down * (867f * (1 - panelEase));
+        var panelRect = (RectTransform)panel.transform;
+        var panelParent = (RectTransform)panelRect.parent;
+        var viewport = (RectTransform)transform;
+        Vector3 visibleBottom = panelParent.InverseTransformPoint(viewport.TransformPoint(viewport.rect.min));
+        float bottomInset = Mathf.Max(0, visibleBottom.y - panelParent.rect.yMin);
+        panelRect.anchoredPosition = panelPosition + Vector2.up * bottomInset
+            + Vector2.down * (867f * (1 - panelEase));
         status.transform.localScale = Vector3.one * HeaderEntranceScale(
             Mathf.Clamp01((gatherTime - .6f) / .33333334f));
         back.transform.localScale = Vector3.one * Mathf.Max(0,
@@ -831,6 +836,48 @@ public sealed class BattlePassageView : MonoBehaviour
         lanes.SetActive(true);
         foreach (var detail in routeDetails) detail.SetActive(true);
         StartCoroutine(RevealLoadedBattle());
+    }
+
+    /// <summary>Keeps each original announcement, Boss meter and outcome in its displayed room.</summary>
+    /// <param name="index">Visible lane index.</param>
+    /// <param name="surface">Actual camera strip owned by the fight widget.</param>
+    internal void FitBattleLane(int index, RectTransform surface)
+    {
+        var overlay = (RectTransform)bossBars[index].transform.parent;
+        overlay.SetParent(surface, false);
+        overlay.anchorMin = Vector2.zero;
+        overlay.anchorMax = Vector2.one;
+        overlay.offsetMin = overlay.offsetMax = Vector2.zero;
+        var detail = (RectTransform)routeDetails[index].transform;
+        detail.SetParent(overlay, false);
+        detail.anchorMin = detail.anchorMax = new Vector2(0, 1);
+        detail.anchoredPosition = new Vector2(130, -100);
+    }
+
+    /// <summary>Places the original detail control wholly inside the real safe viewport.</summary>
+    /// <param name="safe">Safe rectangle in the full-screen widget coordinate space.</param>
+    internal void FitBattleControls(Rect safe)
+    {
+        var viewport = (RectTransform)lanes.transform;
+        viewport.anchorMin = Vector2.zero;
+        viewport.anchorMax = Vector2.one;
+        viewport.offsetMin = viewport.offsetMax = Vector2.zero;
+        var button = (RectTransform)detailToggle.transform;
+        button.anchorMin = button.anchorMax = new Vector2(.5f, .5f);
+        button.localPosition = new Vector3(safe.xMin + 80, safe.yMin + 83);
+    }
+
+    /// <summary>Aligns settlement labels and rewards with the uniformly fitted original card artwork.</summary>
+    /// <param name="topCenter">World position of the fitted artwork's top center.</param>
+    /// <param name="scale">Uniform scale preserving the original graphic proportions.</param>
+    internal void FitOutcomeViewport(Vector3 topCenter, float scale)
+    {
+        var rectangle = (RectTransform)outcome.transform;
+        rectangle.anchorMin = rectangle.anchorMax = new Vector2(.5f, 1);
+        rectangle.pivot = new Vector2(.5f, 1);
+        rectangle.sizeDelta = new Vector2(1080, 2400);
+        rectangle.localScale = Vector3.one * scale;
+        rectangle.position = topCenter;
     }
 
     /// <summary>Checks whether the current deployment still permits source hero operations.</summary>

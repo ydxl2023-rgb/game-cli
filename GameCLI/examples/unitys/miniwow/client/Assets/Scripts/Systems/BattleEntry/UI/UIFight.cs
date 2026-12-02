@@ -27,6 +27,14 @@ public sealed class UIFight : UIWidget<VMFight>
     [SerializeField]
     private RawImage[] surfaces;
 
+    /// <summary>Original edge shades paired with their room surfaces.</summary>
+    [SerializeField]
+    private RectTransform[] laneVignettes;
+
+    /// <summary>Battle instruction above the reserved control area.</summary>
+    [SerializeField]
+    private RectTransform battleHint;
+
     /// <summary>Hero skeletons in lane order.</summary>
     [SerializeField]
     private SkeletonDataAsset[] heroes;
@@ -177,6 +185,7 @@ public sealed class UIFight : UIWidget<VMFight>
         foreach (var item in fallen) item.SetActive(false);
         overview.SetActive(false);
         passage.EnterBattle();
+        FitBattleViewport();
         vm.Report = CommonText.Get(Config.Excel.TEXT_FIGHT_HINT);
     }
 
@@ -232,6 +241,7 @@ public sealed class UIFight : UIWidget<VMFight>
         continueLabel.GetComponent<Text>().fontSize = 59;
         vm.Report = string.Empty;
         vm.ContinueLabel = CommonText.Get(Config.Excel.TEXT_FIGHT_RETURN_TOWN);
+        FitResultViewport();
     }
 
     /// <summary>Connects the continuation control.</summary>
@@ -241,5 +251,66 @@ public sealed class UIFight : UIWidget<VMFight>
         vm.ContinueClick = Send<ReqFightContinue>;
 
         return true;
+    }
+
+    /// <summary>Reads the device safe area in the actual full-screen widget coordinate space.</summary>
+    /// <returns>Visible safe rectangle in canvas units.</returns>
+    private Rect SafeViewport()
+    {
+        Canvas.ForceUpdateCanvases();
+        var viewport = (RectTransform)transform;
+        var canvas = GetComponentInParent<Canvas>();
+        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport, Screen.safeArea.min,
+            camera, out var minimum);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport, Screen.safeArea.max,
+            camera, out var maximum);
+
+        return Rect.MinMaxRect(minimum.x, minimum.y, maximum.x, maximum.y);
+    }
+
+    /// <summary>Fits three unchanged camera strips above a dedicated instruction and control area.</summary>
+    private void FitBattleViewport()
+    {
+        Rect safe = SafeViewport();
+        float scale = Mathf.Min(safe.width / 1080f, (safe.height - 264f - 32f) / (3f * 568.2857f));
+        float height = 568.2857f * scale;
+        for (int i = 0; i < surfaces.Length; i++)
+        {
+            var surface = surfaces[i].rectTransform;
+            surface.anchorMin = surface.anchorMax = new Vector2(.5f, .5f);
+            surface.pivot = new Vector2(.5f, .5f);
+            surface.sizeDelta = new Vector2(1080, 568.2857f);
+            surface.localScale = Vector3.one * scale;
+            surface.localPosition = new Vector3(safe.center.x, safe.yMax - 24 - height * (i + .5f) - 16 * i);
+            var shade = laneVignettes[i];
+            shade.SetParent(surface, false);
+            shade.anchorMin = Vector2.zero;
+            shade.anchorMax = Vector2.one;
+            shade.offsetMin = shade.offsetMax = Vector2.zero;
+            shade.SetAsFirstSibling();
+            passage.FitBattleLane(i, surface);
+        }
+        battleHint.anchorMin = battleHint.anchorMax = new Vector2(.5f, .5f);
+        battleHint.localPosition = new Vector3(safe.center.x, safe.yMin + 170);
+        continueButton.anchorMin = continueButton.anchorMax = new Vector2(.5f, .5f);
+        continueButton.localPosition = new Vector3(safe.xMax - 142, safe.yMin + 83);
+        passage.FitBattleControls(safe);
+    }
+
+    /// <summary>Fits the original settlement artwork and cards above an unobstructed return action.</summary>
+    private void FitResultViewport()
+    {
+        Rect safe = SafeViewport();
+        float scale = Mathf.Min(safe.width / 1080f, (safe.height - 240f) / 1900f);
+        var rectangle = (RectTransform)overview.transform;
+        rectangle.anchorMin = rectangle.anchorMax = new Vector2(.5f, 1);
+        rectangle.pivot = new Vector2(.5f, 1);
+        rectangle.sizeDelta = new Vector2(1080, 2400);
+        rectangle.localScale = Vector3.one * scale;
+        rectangle.position = transform.TransformPoint(new Vector3(safe.center.x, safe.yMax - 24));
+        passage.FitOutcomeViewport(rectangle.position, scale);
+        continueButton.anchorMin = continueButton.anchorMax = new Vector2(.5f, .5f);
+        continueButton.localPosition = new Vector3(safe.center.x, safe.yMin + 120);
     }
 }
