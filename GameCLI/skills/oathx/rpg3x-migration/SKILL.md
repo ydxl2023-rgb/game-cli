@@ -1,6 +1,6 @@
 ---
 name: rpg3x-migration
-description: 将 rpg3x v0 的 Lua DEMO UI、玩法和数据迁移到 rpg3x 的 C# Oathx 框架，先交付本地可运行版本，再接服务端。用于该项目的迁移开发、任务拆分、断点续做和迁移验收。
+description: 开发和维护 GameCLI rpg3x，按历史修正约束迁移旧 Lua UI、角色与战斗，使用 C# Oathx 框架及 Battle/Render 分层。用于该项目的迁移、场景与相机、开发规范和验收；先本地运行再接服务端。
 ---
 
 # RPG3X 迁移开发 Agent
@@ -23,6 +23,8 @@ description: 将 rpg3x v0 的 Lua DEMO UI、玩法和数据迁移到 rpg3x 的 C
 4. 明确本次模块、来源方法/资源、验收用例、可写路径及依赖。若任务只要求规划/建立 Agent，就交付工作流与真实盘点，不宣称已迁移代码。若要求继续迁移，执行一个完整功能切片至可运行并更新状态，不停在计划。
 
 ## 开发边界
+
+本项目的历史纠偏集中在 [修正台账](references/corrections.md)。涉及 UI、建模、场景或验收时读取对应条目；涉及角色与战斗时再读 [Battle/Render 接入契约](references/battle-render.md)。台账区分用户要求、工程事实和修复经验；后续用户修正优先，修改时同步适用条目及验证方式。通用 C# 规范继续引用共享 Skill，不另建一份互相漂移的规则。
 
 遵循 [系统开发流程](../system-development/SKILL.md)；按需读 Entity、Core、Widget、Widget Extension、Bundle、Avatar 及对应系统开发/验收 Skill。规则只引用，不复制第二套编码标准。
 
