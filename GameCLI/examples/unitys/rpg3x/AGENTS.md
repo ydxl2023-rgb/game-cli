@@ -1,5 +1,7 @@
 # Rpg3x
 
+Rpg3x development uses the [migration development Skill](../../../skills/oathx/rpg3x-migration/SKILL.md). For UI, scene and validation work, read its [historical corrections](../../../skills/oathx/rpg3x-migration/references/corrections.md). For character/combat work, also read its [Battle/Render contract](../../../skills/oathx/rpg3x-migration/references/battle-render.md). These distinguish confirmed product requirements from current implementation facts.
+
 Follow [GameCLI instructions](../../../AGENTS.md) and [Oathx development rules](../../../skills/oathx/development-rules/SKILL.md).
 
 The Unity project is `client/` (Unity 2022.3.62f2). Launch and Login are the current implemented baseline. The user has now authorized product migration from the Lua DEMO at `D:/Works/rpg3x/master/v0`, preserving its UI and gameplay using C# and the current framework. The confirmed direction is a working local version first, server integration later.
