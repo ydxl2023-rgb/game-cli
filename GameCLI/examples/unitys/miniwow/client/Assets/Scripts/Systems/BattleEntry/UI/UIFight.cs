@@ -115,6 +115,15 @@ public sealed class UIFight : UIWidget<VMFight>
     [SerializeField]
     private GameObject[] fightContents;
 
+    /// <summary>Room cameras whose projection follows the displayed strip ratio.</summary>
+    private readonly BattleLaneView[] cameraRooms = new BattleLaneView[3];
+
+    /// <summary>Last full-screen widget size used to arrange the current presentation.</summary>
+    private Vector2 previousViewportSize;
+
+    /// <summary>Last device safe area used to position the current actions.</summary>
+    private Rect previousSafeArea;
+
     /// <summary>Returns the authored group battle overlay.</summary>
     /// <returns>The group battle overlay.</returns>
     internal BattlePassageView Passage()
@@ -154,6 +163,7 @@ public sealed class UIFight : UIWidget<VMFight>
     /// <param name="lane">Instantiated room owned by this fight.</param>
     internal void AttachIndicators(int index, BattleLaneView lane)
     {
+        cameraRooms[index] = lane;
         lane.AttachIndicators(indicators, surfaces[index].rectTransform, encounter =>
         {
             UpdateLane(index, encounter);
@@ -231,9 +241,6 @@ public sealed class UIFight : UIWidget<VMFight>
             outcomes[i].gameObject.SetActive(false);
         }
         continueButton.GetComponent<Image>().sprite = returnSprite;
-        continueButton.anchorMin = continueButton.anchorMax = new Vector2(.5f,.15525f);
-        continueButton.pivot = new Vector2(.5f,.5f);
-        continueButton.anchoredPosition = Vector2.zero;
         continueButton.sizeDelta = new Vector2(357,141.525f);
         continueLabel.anchorMin = Vector2.zero;
         continueLabel.anchorMax = Vector2.one;
@@ -257,32 +264,41 @@ public sealed class UIFight : UIWidget<VMFight>
     /// <returns>Visible safe rectangle in canvas units.</returns>
     private Rect SafeViewport()
     {
-        Canvas.ForceUpdateCanvases();
         var viewport = (RectTransform)transform;
-        var canvas = GetComponentInParent<Canvas>();
-        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport, Screen.safeArea.min,
-            camera, out var minimum);
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport, Screen.safeArea.max,
-            camera, out var maximum);
+        Rect area = Screen.safeArea;
+        var minimum = new Vector2(area.xMin / Screen.width, area.yMin / Screen.height);
+        var maximum = new Vector2(area.xMax / Screen.width, area.yMax / Screen.height);
+        Vector2 lower = viewport.rect.min + Vector2.Scale(minimum, viewport.rect.size);
+        Vector2 upper = viewport.rect.min + Vector2.Scale(maximum, viewport.rect.size);
 
-        return Rect.MinMaxRect(minimum.x, minimum.y, maximum.x, maximum.y);
+        return Rect.MinMaxRect(lower.x, lower.y, upper.x, upper.y);
     }
 
-    /// <summary>Fits three unchanged camera strips above a dedicated instruction and control area.</summary>
+    /// <summary>Projects the original world strips through the current portrait camera dimensions.</summary>
     private void FitBattleViewport()
     {
-        Rect safe = SafeViewport();
-        float scale = Mathf.Min(safe.width / 1080f, (safe.height - 264f - 32f) / (3f * 568.2857f));
-        float height = 568.2857f * scale;
+        FitBattleViewport(SafeViewport());
+    }
+
+    /// <summary>Arranges the original camera projection and safe controls in the current widget.</summary>
+    /// <param name="safe">Safe control rectangle in the full-screen widget coordinate space.</param>
+    private void FitBattleViewport(Rect safe)
+    {
+        var viewport = (RectTransform)transform;
+        float aspect = viewport.rect.width / viewport.rect.height;
+        float cameraSize = 10.5f * Mathf.Max(1, (720f / 1560f) / aspect);
+        float units = viewport.rect.height / (cameraSize * 2);
+        float height = 5.1f * units;
         for (int i = 0; i < surfaces.Length; i++)
         {
             var surface = surfaces[i].rectTransform;
             surface.anchorMin = surface.anchorMax = new Vector2(.5f, .5f);
             surface.pivot = new Vector2(.5f, .5f);
-            surface.sizeDelta = new Vector2(1080, 568.2857f);
-            surface.localScale = Vector3.one * scale;
-            surface.localPosition = new Vector3(safe.center.x, safe.yMax - 24 - height * (i + .5f) - 16 * i);
+            surface.sizeDelta = new Vector2(viewport.rect.width, height);
+            surface.localScale = Vector3.one;
+            surface.localPosition = new Vector3(viewport.rect.center.x,
+                viewport.rect.center.y + (1 - i) * 5.36f * units);
+            if (cameraRooms[i]) cameraRooms[i].ResizeViewport(surface.rect.width / surface.rect.height);
             var shade = laneVignettes[i];
             shade.SetParent(surface, false);
             shade.anchorMin = Vector2.zero;
@@ -298,19 +314,33 @@ public sealed class UIFight : UIWidget<VMFight>
         passage.FitBattleControls(safe);
     }
 
-    /// <summary>Fits the original settlement artwork and cards above an unobstructed return action.</summary>
+    /// <summary>Keeps the return action on the safe bottom edge of the authored responsive settlement.</summary>
     private void FitResultViewport()
     {
-        Rect safe = SafeViewport();
-        float scale = Mathf.Min(safe.width / 1080f, (safe.height - 240f) / 1900f);
-        var rectangle = (RectTransform)overview.transform;
-        rectangle.anchorMin = rectangle.anchorMax = new Vector2(.5f, 1);
-        rectangle.pivot = new Vector2(.5f, 1);
-        rectangle.sizeDelta = new Vector2(1080, 2400);
-        rectangle.localScale = Vector3.one * scale;
-        rectangle.position = transform.TransformPoint(new Vector3(safe.center.x, safe.yMax - 24));
-        passage.FitOutcomeViewport(rectangle.position, scale);
+        FitResultViewport(SafeViewport());
+    }
+
+    /// <summary>Places the result action inside the same safe rectangle as the page content.</summary>
+    /// <param name="safe">Safe control rectangle in the full-screen widget coordinate space.</param>
+    private void FitResultViewport(Rect safe)
+    {
         continueButton.anchorMin = continueButton.anchorMax = new Vector2(.5f, .5f);
-        continueButton.localPosition = new Vector3(safe.center.x, safe.yMin + 120);
+        continueButton.localPosition = new Vector3(safe.center.x, safe.yMin + 80);
+    }
+
+    /// <summary>Rebuilds only after an actual viewport change while the corresponding UI state is visible.</summary>
+    private void LateUpdate()
+    {
+        var viewport = (RectTransform)transform;
+        if (viewport.rect.size == previousViewportSize && Screen.safeArea == previousSafeArea)
+            return;
+
+        previousViewportSize = viewport.rect.size;
+        previousSafeArea = Screen.safeArea;
+        if (viewport.rect.width <= 0 || viewport.rect.height <= 0)
+            return;
+
+        if (overview.activeSelf) FitResultViewport();
+        else if (surfaces[0].gameObject.activeSelf) FitBattleViewport();
     }
 }

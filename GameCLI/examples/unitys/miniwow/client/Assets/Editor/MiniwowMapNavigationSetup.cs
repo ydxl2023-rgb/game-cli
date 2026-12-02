@@ -38,12 +38,12 @@ public static class MiniwowMapNavigationSetup
             {
                 var close = root.GetComponentsInChildren<RectTransform>(true)
                     .Single(item => item.name == "CloseClick");
-                var widget = root.GetComponent<UIBattleEntry>();
-                var data = new SerializedObject(widget);
-                data.FindProperty("mapViewport").objectReferenceValue = root.GetComponent<RectTransform>();
-                data.FindProperty("mapCloseControl").objectReferenceValue = close;
-                data.FindProperty("mapCloseInset").vector2Value = new Vector2(90, 220);
-                data.ApplyModifiedPropertiesWithoutUndo();
+                var controls = (RectTransform)close.parent;
+                controls.anchorMin = Vector2.zero;
+                controls.anchorMax = Vector2.one;
+                controls.offsetMin = controls.offsetMax = Vector2.zero;
+                close.anchorMin = close.anchorMax = Vector2.zero;
+                close.anchoredPosition = new Vector2(90, 106.5f);
                 if (!dryRun)
                     PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
 

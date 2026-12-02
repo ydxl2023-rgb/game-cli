@@ -31,7 +31,6 @@ public static class BattlePassageAnimationNames
 /// <summary>Shows village deployment, room announcements and the return journey.</summary>
 public sealed class BattlePassageView : MonoBehaviour
 {
-
     /// <summary>Gather for this battle presentation.</summary>
     [SerializeField]
     private GameObject gather;
@@ -740,12 +739,7 @@ public sealed class BattlePassageView : MonoBehaviour
         float panelProgress = Mathf.Clamp01(gatherTime / .53333336f);
         float panelEase = QuadOut(panelProgress);
         var panelRect = (RectTransform)panel.transform;
-        var panelParent = (RectTransform)panelRect.parent;
-        var viewport = (RectTransform)transform;
-        Vector3 visibleBottom = panelParent.InverseTransformPoint(viewport.TransformPoint(viewport.rect.min));
-        float bottomInset = Mathf.Max(0, visibleBottom.y - panelParent.rect.yMin);
-        panelRect.anchoredPosition = panelPosition + Vector2.up * bottomInset
-            + Vector2.down * (867f * (1 - panelEase));
+        panelRect.anchoredPosition = panelPosition + Vector2.down * (867f * (1 - panelEase));
         status.transform.localScale = Vector3.one * HeaderEntranceScale(
             Mathf.Clamp01((gatherTime - .6f) / .33333334f));
         back.transform.localScale = Vector3.one * Mathf.Max(0,
@@ -866,19 +860,6 @@ public sealed class BattlePassageView : MonoBehaviour
         var button = (RectTransform)detailToggle.transform;
         button.anchorMin = button.anchorMax = new Vector2(.5f, .5f);
         button.localPosition = new Vector3(safe.xMin + 80, safe.yMin + 83);
-    }
-
-    /// <summary>Aligns settlement labels and rewards with the uniformly fitted original card artwork.</summary>
-    /// <param name="topCenter">World position of the fitted artwork's top center.</param>
-    /// <param name="scale">Uniform scale preserving the original graphic proportions.</param>
-    internal void FitOutcomeViewport(Vector3 topCenter, float scale)
-    {
-        var rectangle = (RectTransform)outcome.transform;
-        rectangle.anchorMin = rectangle.anchorMax = new Vector2(.5f, 1);
-        rectangle.pivot = new Vector2(.5f, 1);
-        rectangle.sizeDelta = new Vector2(1080, 2400);
-        rectangle.localScale = Vector3.one * scale;
-        rectangle.position = topCenter;
     }
 
     /// <summary>Checks whether the current deployment still permits source hero operations.</summary>

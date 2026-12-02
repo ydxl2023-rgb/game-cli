@@ -712,6 +712,7 @@ GameObject:
   - component: {fileID: 3692093217406210798}
   - component: {fileID: 1690905408903709803}
   - component: {fileID: 2627271294878146752}
+  - component: {fileID: 8589748391809749196}
   m_Layer: 5
   m_Name: UIShop
   m_TagString: Untagged
@@ -878,6 +879,58 @@ MonoBehaviour:
     components:
     - {fileID: 2616113662185424700}
   classGuid: a7027e7348d2d1f46a459942456d66da
+--- !u!114 &8589748391809749196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818405290524729159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1204f7469c42f7547a76a4603ee4c2da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  regions:
+  - target: {fileID: 8079939774595491760}
+    minimum: {x: 0.5, y: 0}
+    maximum: {x: 0.5, y: 0}
+  - target: {fileID: 4515549997193031058}
+    minimum: {x: 0.5, y: 0}
+    maximum: {x: 0.5, y: 0}
+  - target: {fileID: 5636294692708102130}
+    minimum: {x: 0, y: 1}
+    maximum: {x: 0, y: 1}
+  - target: {fileID: 3095203326207193977}
+    minimum: {x: 0, y: 0.648}
+    maximum: {x: 0, y: 0.648}
+  - target: {fileID: 1982321219419508735}
+    minimum: {x: 0, y: 0.648}
+    maximum: {x: 0, y: 0.648}
+  - target: {fileID: 4957865104879540315}
+    minimum: {x: 0, y: 0.648}
+    maximum: {x: 0, y: 0.648}
+  - target: {fileID: 8191733532267698378}
+    minimum: {x: 0, y: 0}
+    maximum: {x: 1, y: 0.648}
+  - target: {fileID: 7793442071652525267}
+    minimum: {x: 0, y: 0}
+    maximum: {x: 0, y: 0.648}
+  - target: {fileID: 6896664766732494117}
+    minimum: {x: 0, y: 0.648}
+    maximum: {x: 0, y: 0.648}
+  - target: {fileID: 8802449206002083143}
+    minimum: {x: 0, y: 0.648}
+    maximum: {x: 0, y: 0.648}
+  - target: {fileID: 2616113662185424700}
+    minimum: {x: 0, y: 0.648}
+    maximum: {x: 0, y: 0.648}
+  - target: {fileID: 4042809874641708676}
+    minimum: {x: 0, y: 0.648}
+    maximum: {x: 0, y: 0.648}
+  - target: {fileID: 602929743812285815}
+    minimum: {x: 0, y: 0.648}
+    maximum: {x: 0, y: 0.648}
 --- !u!1 &1867268618118347542
 GameObject:
   m_ObjectHideFlags: 0
@@ -2150,6 +2203,7 @@ GameObject:
   - component: {fileID: 8306958439607739669}
   - component: {fileID: 5481169177834199249}
   - component: {fileID: 1454538485788473494}
+  - component: {fileID: 6957587410392019004}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -2171,10 +2225,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3692093217406210798}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1080, y: 1920}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5481169177834199249
 CanvasRenderer:
@@ -2214,6 +2268,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6957587410392019004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5100558736669916252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AspectMode: 4
+  m_AspectRatio: 5.1798563
 --- !u!1 &5561212719047690304
 GameObject:
   m_ObjectHideFlags: 0
@@ -2404,10 +2472,10 @@ RectTransform:
   - {fileID: 1280316778864029636}
   m_Father: {fileID: 3692093217406210798}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.648}
+  m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0.648}
   m_AnchoredPosition: {x: 140, y: -430}
-  m_SizeDelta: {x: 800, y: 660}
+  m_SizeDelta: {x: 800, y: -680.16}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1351192979838838584
 MonoBehaviour:

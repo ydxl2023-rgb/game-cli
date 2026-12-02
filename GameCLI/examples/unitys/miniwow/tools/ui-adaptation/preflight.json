@@ -1,0 +1,1927 @@
+[
+  {
+    "path": "client/Assets/Data/Widgets/Actor/UIActorJoystick.prefab",
+    "nodes": [
+      {
+        "name": "Direction",
+        "parent": "UIActorJoystick",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 55.5, y: 300}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "Stick",
+        "parent": "UIActorJoystick",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: -1.5, y: 511.5}",
+        "m_SizeDelta": "{x: 321, y: 321}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UIActorJoystick",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab",
+    "nodes": [
+      {
+        "name": "StageVisible",
+        "parent": "UIBattleEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 2400}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UIBattleEntry",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "MapVisible",
+        "parent": "UIBattleEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 2400}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Feedback",
+        "parent": "UIBattleEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 72.5}",
+        "m_SizeDelta": "{x: 780, y: 55}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/BattleEntry/UIBattlePassage.prefab",
+    "nodes": [
+      {
+        "name": "LaneOverlays",
+        "parent": "UIBattlePassage",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 2400}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "ReturnLoading",
+        "parent": "UIBattlePassage",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 2400}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "OutcomeDetails",
+        "parent": "UIBattlePassage",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 2400}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "AlternativeSprites",
+        "parent": "UIBattlePassage",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 0.5, y: -0.5}",
+        "m_SizeDelta": "{x: 1, y: 1}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Iris",
+        "parent": "UIBattlePassage",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Gather",
+        "parent": "UIBattlePassage",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 2400}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UIBattlePassage",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Statistics",
+        "parent": "UIBattlePassage",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 2400}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/BattleEntry/UIFight.prefab",
+    "nodes": [
+      {
+        "name": "Surface1",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 1}",
+        "m_AnchorMax": "{x: 0.5, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: -602.74286}",
+        "m_SizeDelta": "{x: 1080, y: 568.2857}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Backdrop",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 300, y: 400}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Overview",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 2400}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Report",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 257.5}",
+        "m_SizeDelta": "{x: 760, y: 65}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "ContinueClick",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 1, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 0}",
+        "m_AnchoredPosition": "{x: -142, y: 158.5}",
+        "m_SizeDelta": "{x: 126, y: 123}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "LaneVignette0",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 1}",
+        "m_AnchorMax": "{x: 0.5, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: -602.74286}",
+        "m_SizeDelta": "{x: 1080, y: 568.2857}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "BattleNumberLayer",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Fallen3",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0.5, y: 619.5}",
+        "m_SizeDelta": "{x: 579, y: 123}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Surface2",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 1}",
+        "m_AnchorMax": "{x: 0.5, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: -1200}",
+        "m_SizeDelta": "{x: 1080, y: 568.2857}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Cleared2",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0.5, y: 19.5}",
+        "m_SizeDelta": "{x: 579, y: 123}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "LaneVignette1",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 1}",
+        "m_AnchorMax": "{x: 0.5, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: -1200}",
+        "m_SizeDelta": "{x: 1080, y: 568.2857}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UIFight",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Surface3",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 1}",
+        "m_AnchorMax": "{x: 0.5, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: -1797.2572}",
+        "m_SizeDelta": "{x: 1080, y: 568.2857}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Fallen1",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 1}",
+        "m_AnchorMax": "{x: 0.5, y: 1}",
+        "m_AnchoredPosition": "{x: 0.5, y: -580.5}",
+        "m_SizeDelta": "{x: 579, y: 123}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Cleared3",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0.5, y: 619.5}",
+        "m_SizeDelta": "{x: 579, y: 123}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Fallen2",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0.5, y: 19.5}",
+        "m_SizeDelta": "{x: 579, y: 123}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Cleared1",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 1}",
+        "m_AnchorMax": "{x: 0.5, y: 1}",
+        "m_AnchoredPosition": "{x: 0.5, y: -580.5}",
+        "m_SizeDelta": "{x: 579, y: 123}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "LaneVignette2",
+        "parent": "UIFight",
+        "m_AnchorMin": "{x: 0.5, y: 1}",
+        "m_AnchorMax": "{x: 0.5, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: -1797.2572}",
+        "m_SizeDelta": "{x: 1080, y: 568.2857}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab",
+    "nodes": [
+      {
+        "name": "HeroVisible",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 34.5, y: -1043.5}",
+        "m_SizeDelta": "{x: 1012.5, y: 711.5}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "GoldIcon",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 25, y: -145}",
+        "m_SizeDelta": "{x: 45, y: 45}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Background",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: -650}",
+        "m_SizeDelta": "{x: 0, y: -650}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "CatalogVisible",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: -964}",
+        "m_SizeDelta": "{x: 1080, y: 791}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "RecipesClick",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 0, y: 0}",
+        "m_AnchoredPosition": "{x: 175.5, y: 165}",
+        "m_SizeDelta": "{x: 172.5, y: 165}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Recommendation",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: -730}",
+        "m_SizeDelta": "{x: 1080, y: 234}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "HeroClick",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 0, y: 0}",
+        "m_AnchoredPosition": "{x: 550.5, y: 165}",
+        "m_SizeDelta": "{x: 172.5, y: 165}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "UIBlacksmith",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Header",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: -650}",
+        "m_SizeDelta": "{x: 1080, y: 80}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Feedback",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 0, y: 0}",
+        "m_AnchoredPosition": "{x: 100, y: 230}",
+        "m_SizeDelta": "{x: 880, y: 55}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "RepairVisible",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 80, y: -900}",
+        "m_SizeDelta": "{x: 920, y: 240}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "InputBlock",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "ShelfClick",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 0, y: 0}",
+        "m_AnchoredPosition": "{x: 363, y: 165}",
+        "m_SizeDelta": "{x: 172.5, y: 165}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Footer",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 0, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 165}",
+        "m_SizeDelta": "{x: 1080, y: 165}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Gold",
+        "parent": "UIBlacksmith",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 72, y: -142}",
+        "m_SizeDelta": "{x: 160, y: 48}",
+        "m_Pivot": "{x: 0, y: 1}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab",
+    "nodes": [
+      {
+        "name": "EquipmentIcon",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 640.5, y: 541.5}",
+        "m_SizeDelta": "{x: 210, y: 210}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "MaterialTitle",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 110, y: 240}",
+        "m_SizeDelta": "{x: 861, y: 64.5}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "MaterialBack",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 96, y: 252}",
+        "m_SizeDelta": "{x: 888, y: 378}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "ResultFrame",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 628.5, y: 549}",
+        "m_SizeDelta": "{x: 231, y: 235.5}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Title",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 570, y: 300}",
+        "m_SizeDelta": "{x: 350, y: 60}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Cost",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 960}",
+        "m_SizeDelta": "{x: 1, y: 1}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "CancelClick",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 481.5, y: -678}",
+        "m_SizeDelta": "{x: 120, y: 127.5}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "ConfirmClick",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 330, y: -399}",
+        "m_SizeDelta": "{x: 420, y: 166.5}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Panel",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 33, y: 717}",
+        "m_SizeDelta": "{x: 1014, y: 1378.5}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Arrow",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 513, y: 463.5}",
+        "m_SizeDelta": "{x: 55.5, y: 96}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Feedback",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 130, y: -345}",
+        "m_SizeDelta": "{x: 820, y: 70}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "PaperFrame",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 195, y: 549}",
+        "m_SizeDelta": "{x: 231, y: 235.5}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "PaperIcon",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 208.5, y: 541.5}",
+        "m_SizeDelta": "{x: 210, y: 210}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "PopupTitle",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 330, y: 690}",
+        "m_SizeDelta": "{x: 420, y: 73.5}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "QuantityVisible",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 87, y: -140}",
+        "m_SizeDelta": "{x: 880, y: 200}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Shade",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Materials",
+        "parent": "UIBlacksmithConfirm",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 115.5, y: 225}",
+        "m_SizeDelta": "{x: 847.5, y: 319.5}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "UIBlacksmithConfirm",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/GameCLISetup/Dialog.prefab",
+    "nodes": [
+      {
+        "name": "Mask",
+        "parent": "Dialog",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Dialog",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Panel",
+        "parent": "Dialog",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 130, y: -720}",
+        "m_SizeDelta": "{x: 820, y: 480}",
+        "m_Pivot": "{x: 0, y: 1}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Home/HomeEnvironment.prefab",
+    "nodes": [
+      {
+        "name": "HomeEnvironment",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "CampBackground",
+        "parent": "HomeEnvironment",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 0, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0, y: 1}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Home/UIHome.prefab",
+    "nodes": [
+      {
+        "name": "SafeArea",
+        "parent": "UIHome",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UIHome",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab",
+    "nodes": [
+      {
+        "name": "BuildingName",
+        "parent": "UIHomeHospitalEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: -854}",
+        "m_SizeDelta": "{x: 170, y: 38}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "Coin",
+        "parent": "UIHomeHospitalEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: -7.5, y: 27.5}",
+        "m_SizeDelta": "{x: 65, y: 65}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "AuctionTitle",
+        "parent": "UIHomeHospitalEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: -854}",
+        "m_SizeDelta": "{x: 170, y: 38}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "EntryVisible",
+        "parent": "UIHomeHospitalEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: -790}",
+        "m_SizeDelta": "{x: 260, y: 180}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "HotelEntry",
+        "parent": "UIHomeHospitalEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: -739}",
+        "m_SizeDelta": "{x: 96, y: 102}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "Construction",
+        "parent": "UIHomeHospitalEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 20}",
+        "m_SizeDelta": "{x: 220.5, y: 33}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "MerchantEntry",
+        "parent": "UIHomeHospitalEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: -739}",
+        "m_SizeDelta": "{x: 96, y: 102}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "HotelTitle",
+        "parent": "UIHomeHospitalEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: -854}",
+        "m_SizeDelta": "{x: 170, y: 38}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "PatientBubble",
+        "parent": "UIHomeHospitalEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 195, y: -40}",
+        "m_SizeDelta": "{x: 390, y: 80}",
+        "m_Pivot": "{x: 0.52, y: 0}"
+      },
+      {
+        "name": "ForgeTitle",
+        "parent": "UIHomeHospitalEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: -854}",
+        "m_SizeDelta": "{x: 170, y: 38}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "ForgeEntry",
+        "parent": "UIHomeHospitalEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: -739}",
+        "m_SizeDelta": "{x: 96, y: 102}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "UIHomeHospitalEntry",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+    "nodes": [
+      {
+        "name": "NarrationBackground",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "RecruitPresentation",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "ResourceFly0",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 75, y: 75}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "TaskRewards",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "ResourceFly2",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 75, y: 75}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "DialogueVisible",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "ConfirmVisible",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "MovieVisible",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "ClaimVisible",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 590}",
+        "m_SizeDelta": "{x: 560, y: 100}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "CountdownVisible",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 220.5, y: 33}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UIHomeOpening",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "RecruitButton",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 117, y: 124.5}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "ResourceFly3",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 75, y: 75}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "ResourceFly1",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 75, y: 75}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "ObjectiveVisible",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 121.2, y: 133.2}",
+        "m_Pivot": "{x: 0.48, y: 0}"
+      },
+      {
+        "name": "RescueVisible",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 235.5, y: 159}",
+        "m_Pivot": "{x: 0.5, y: 1}"
+      },
+      {
+        "name": "ResourceFly4",
+        "parent": "UIHomeOpening",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 75, y: 75}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Home/UIHomeRecruitEntry.prefab",
+    "nodes": [
+      {
+        "name": "SecondClick",
+        "parent": "UIHomeRecruitEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 58.5, y: -57.75}",
+        "m_SizeDelta": "{x: 117, y: 115.5}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "FirstClick",
+        "parent": "UIHomeRecruitEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 58.5, y: -57.75}",
+        "m_SizeDelta": "{x: 117, y: 115.5}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "HornClick",
+        "parent": "UIHomeRecruitEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 58.5, y: -57.75}",
+        "m_SizeDelta": "{x: 117, y: 115.5}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "UIHomeRecruitEntry",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "BrotherClick",
+        "parent": "UIHomeRecruitEntry",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 58.5, y: -57.75}",
+        "m_SizeDelta": "{x: 117, y: 115.5}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Home/UIHomeSettlement.prefab",
+    "nodes": [
+      {
+        "name": "PopupContent",
+        "parent": "UIHomeSettlement",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UIHomeSettlement",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Shade",
+        "parent": "UIHomeSettlement",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Hospital/UIHomeHospital.prefab",
+    "nodes": [
+      {
+        "name": "Information",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "CraftHint",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 212.5}",
+        "m_SizeDelta": "{x: 680, y: 45}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "ProductPanel",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 27, y: -382}",
+        "m_SizeDelta": "{x: 1020, y: 350}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "MaterialPanel",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 409.5}",
+        "m_SizeDelta": "{x: 1080, y: 125}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "PageBase",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "GemIcon",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 256, y: -166}",
+        "m_SizeDelta": "{x: 42, y: 42}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "BonusPanel",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 31.5, y: -105}",
+        "m_SizeDelta": "{x: 1014, y: 270}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "InfoClick",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 1, y: 1}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: -76.5, y: -180.25}",
+        "m_SizeDelta": "{x: 66, y: 70.5}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Gold",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 137, y: -166}",
+        "m_SizeDelta": "{x: 130, y: 48}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "FlyingMaterial",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: -13, y: 330}",
+        "m_SizeDelta": "{x: 90, y: 90}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "GoldIcon",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 47.5, y: -167.5}",
+        "m_SizeDelta": "{x: 45, y: 45}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UIHomeHospital",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "ProductDetails",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: -2.5, y: 507.5}",
+        "m_SizeDelta": "{x: 835, y: 175}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "TaskVisible",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 33, y: 125}",
+        "m_SizeDelta": "{x: 467.925, y: 89.25}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "TreatmentProgress",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 820, y: -590}",
+        "m_SizeDelta": "{x: 150, y: 33}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Header",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 80}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Footer",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 82.5}",
+        "m_SizeDelta": "{x: 1080, y: 165}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Room",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "PageBackground",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Gem",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 345, y: -166}",
+        "m_SizeDelta": "{x: 130, y: 48}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Feedback",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 185}",
+        "m_SizeDelta": "{x: 740, y: 40}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "CraftProgress",
+        "parent": "UIHomeHospital",
+        "m_AnchorMin": "{x: 0.5, y: 1}",
+        "m_AnchorMax": "{x: 0.5, y: 1}",
+        "m_AnchoredPosition": "{x: 0.75, y: -290.25}",
+        "m_SizeDelta": "{x: 385.5, y: 37.5}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Inn/UIInn.prefab",
+    "nodes": [
+      {
+        "name": "Gold",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 137, y: -166}",
+        "m_SizeDelta": "{x: 130, y: 48}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "InfoClick",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 1, y: 1}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: -76.5, y: -180.25}",
+        "m_SizeDelta": "{x: 66, y: 70.5}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Footer",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 82.5}",
+        "m_SizeDelta": "{x: 1080, y: 165}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "BusinessVisible",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Gem",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 345, y: -166}",
+        "m_SizeDelta": "{x: 130, y: 48}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UIInn",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Information",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Feedback",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 185}",
+        "m_SizeDelta": "{x: 740, y: 40}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "RepairVisible",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 100, y: 10}",
+        "m_SizeDelta": "{x: 880, y: 400}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Room",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "GemIcon",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 256, y: -166}",
+        "m_SizeDelta": "{x: 42, y: 42}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "TaskVisible",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 33, y: 125}",
+        "m_SizeDelta": "{x: 467.925, y: 89.25}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Energy",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 250, y: -480}",
+        "m_SizeDelta": "{x: 580, y: 45}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "ProductDetails",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: -2.5, y: 507.5}",
+        "m_SizeDelta": "{x: 835, y: 175}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Header",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 80}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "PageBase",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "CraftProgress",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0.5, y: 1}",
+        "m_AnchorMax": "{x: 0.5, y: 1}",
+        "m_AnchoredPosition": "{x: 0.75, y: -290.25}",
+        "m_SizeDelta": "{x: 385.5, y: 37.5}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "RestVisible",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 0.5}",
+        "m_AnchorMax": "{x: 0, y: 0.5}",
+        "m_AnchoredPosition": "{x: 230, y: -340}",
+        "m_SizeDelta": "{x: 620, y: 100}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "GoldIcon",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 47.5, y: -167.5}",
+        "m_SizeDelta": "{x: 45, y: 45}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "PageBackground",
+        "parent": "UIInn",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Launch/Launch.prefab",
+    "nodes": [
+      {
+        "name": "Update",
+        "parent": "Launch",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "Launch",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Loading",
+        "parent": "Launch",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0}"
+      },
+      {
+        "name": "Artwork",
+        "parent": "Launch",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 0, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 1}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Login/UILogin.prefab",
+    "nodes": [
+      {
+        "name": "EntryPanel",
+        "parent": "UILogin",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Background",
+        "parent": "UILogin",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 0, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UILogin",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Recruit/UIRecruit.prefab",
+    "nodes": [
+      {
+        "name": "DialogueVisible",
+        "parent": "UIRecruit",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "CloseClick",
+        "parent": "UIRecruit",
+        "m_AnchorMin": "{x: 1, y: 1}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: -133.5, y: -350.25}",
+        "m_SizeDelta": "{x: 249, y: 79.5}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "MovieVisible",
+        "parent": "UIRecruit",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UIRecruit",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Shop/UIShop.prefab",
+    "nodes": [
+      {
+        "name": "MarketPanel",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 0.648}",
+        "m_AnchoredPosition": "{x: 0, y: -80}",
+        "m_SizeDelta": "{x: 0, y: -245}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "LogClick",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 855, y: -110}",
+        "m_SizeDelta": "{x: 100, y: 110}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "RightLine",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 645, y: -133}",
+        "m_SizeDelta": "{x: 90, y: 12}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Header",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 80}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "UIShop",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Room",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Feedback",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 227.5}",
+        "m_SizeDelta": "{x: 760, y: 45}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Gold",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 0.5, y: -0.5}",
+        "m_SizeDelta": "{x: 1, y: 1}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "LeftLine",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 345, y: -133}",
+        "m_SizeDelta": "{x: 90, y: 12}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "SaleTitle",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 405, y: -115}",
+        "m_SizeDelta": "{x: 270, y: 55}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Background",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Offers",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 140, y: -430}",
+        "m_SizeDelta": "{x: 800, y: 660}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "Footer",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0.5, y: 0}",
+        "m_AnchorMax": "{x: 0.5, y: 0}",
+        "m_AnchoredPosition": "{x: 0, y: 82.5}",
+        "m_SizeDelta": "{x: 1080, y: 165}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "TierClick",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 465, y: -173}",
+        "m_SizeDelta": "{x: 150, y: 50}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "TaskVisible",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 33, y: 125}",
+        "m_SizeDelta": "{x: 467.925, y: 89.25}",
+        "m_Pivot": "{x: 0, y: 1}"
+      },
+      {
+        "name": "TierVisible",
+        "parent": "UIShop",
+        "m_AnchorMin": "{x: 0, y: 0.648}",
+        "m_AnchorMax": "{x: 0, y: 0.648}",
+        "m_AnchoredPosition": "{x: 440, y: -225}",
+        "m_SizeDelta": "{x: 200, y: 65}",
+        "m_Pivot": "{x: 0, y: 1}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Shop/UIShopPurchase.prefab",
+    "nodes": [
+      {
+        "name": "UIShopPurchase",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Shade",
+        "parent": "UIShopPurchase",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "PopupContent",
+        "parent": "UIShopPurchase",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Task/UITaskFinish.prefab",
+    "nodes": [
+      {
+        "name": "Scroll",
+        "parent": "UITaskFinish",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UITaskFinish",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Task/UITaskGuideFinger.prefab",
+    "nodes": [
+      {
+        "name": "PointRing",
+        "parent": "UITaskGuideFinger",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: -0.5, y: 0}",
+        "m_SizeDelta": "{x: 109, y: 108}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UITaskGuideFinger",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Finger",
+        "parent": "UITaskGuideFinger",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 120, y: 120}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "PointGlow",
+        "parent": "UITaskGuideFinger",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: -0.5, y: 0}",
+        "m_SizeDelta": "{x: 109, y: 108}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Home/Opening/UIClearOperation.prefab",
+    "nodes": [
+      {
+        "name": "UIClearOperation",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "DryOperation",
+        "parent": "UIClearOperation",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 58.5, y: -62.25}",
+        "m_SizeDelta": "{x: 117, y: 124.5}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Home/Story/UIHomeStory.prefab",
+    "nodes": [
+      {
+        "name": "TaskCompleted",
+        "parent": "UIHomeStory",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 342, y: -64.5}",
+        "m_SizeDelta": "{x: 510, y: 93}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "NarrationBackground",
+        "parent": "UIHomeStory",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "RecruitPresentation",
+        "parent": "UIHomeStory",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "TaskRewards",
+        "parent": "UIHomeStory",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 1080, y: 1920}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "RecruitButton",
+        "parent": "UIHomeStory",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 58.5, y: -62.25}",
+        "m_SizeDelta": "{x: 117, y: 124.5}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "UIHomeStory",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "Construction",
+        "parent": "UIHomeStory",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 110.25, y: -16.5}",
+        "m_SizeDelta": "{x: 220.5, y: 33}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "PatientBubble",
+        "parent": "UIHomeStory",
+        "m_AnchorMin": "{x: 0, y: 1}",
+        "m_AnchorMax": "{x: 0, y: 1}",
+        "m_AnchoredPosition": "{x: 195, y: -40}",
+        "m_SizeDelta": "{x: 390, y: 80}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Home/TaskBar/UIHomeTaskBar.prefab",
+    "nodes": [
+      {
+        "name": "UIHomeTaskBar",
+        "parent": null,
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      {
+        "name": "TaskClick",
+        "parent": "UIHomeTaskBar",
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 0, y: 0}",
+        "m_AnchoredPosition": "{x: 298.5, y: 285.5}",
+        "m_SizeDelta": "{x: 597, y: 129}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      }
+    ]
+  }
+]

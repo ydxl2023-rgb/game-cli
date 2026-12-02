@@ -81,18 +81,6 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     [SerializeField]
     private float mapTaskGutter;
 
-    /// <summary>Actual page viewport, independent from the taller original map artwork.</summary>
-    [SerializeField]
-    private RectTransform mapViewport;
-
-    /// <summary>Existing VM-bound map return control kept inside the visible viewport.</summary>
-    [SerializeField]
-    private RectTransform mapCloseControl;
-
-    /// <summary>Authored navigation inset below the map resource header.</summary>
-    [SerializeField]
-    private Vector2 mapCloseInset;
-
     /// <summary>Configuration key of the visible stage.</summary>
     private int displayedStage;
 
@@ -267,15 +255,9 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         return Config.Excel.blacksmithMaterialConfig[id].IconPath;
     }
 
-    /// <summary>Fits return navigation to the viewport and preserves the source task text-width relation.</summary>
+    /// <summary>Preserves the source task text-width relation independently of viewport positioning.</summary>
     private void LateUpdate()
     {
-        var parent = (RectTransform)mapCloseControl.parent;
-        Vector3 topLeft = parent.InverseTransformPoint(mapViewport.TransformPoint(
-            new Vector3(mapViewport.rect.xMin, mapViewport.rect.yMax)));
-        mapCloseControl.anchoredPosition = (Vector2)topLeft - parent.rect.min
-            + new Vector2(mapCloseInset.x, -mapCloseInset.y);
-
         if (!mapTaskRoot.gameObject.activeSelf)
             return;
 

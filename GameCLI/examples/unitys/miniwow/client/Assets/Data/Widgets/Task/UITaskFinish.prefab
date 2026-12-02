@@ -36,10 +36,10 @@ RectTransform:
   - {fileID: 5690409691290871617}
   m_Father: {fileID: 5304350241108792347}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1080, y: 1920}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &7005690182565357475
 Animator:
@@ -73,6 +73,7 @@ GameObject:
   - component: {fileID: 5304350241108792347}
   - component: {fileID: 5645153486902043197}
   - component: {fileID: 8417391263649348381}
+  - component: {fileID: 5067618759104223670}
   m_Layer: 5
   m_Name: UITaskFinish
   m_TagString: Untagged
@@ -135,6 +136,22 @@ MonoBehaviour:
     components:
     - {fileID: 8810296883857697136}
   classGuid: b75f7c936be8450428d6bc68d4cefb34
+--- !u!114 &5067618759104223670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124339037072729262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1204f7469c42f7547a76a4603ee4c2da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  regions:
+  - target: {fileID: 6894762327043663596}
+    minimum: {x: 0, y: 0}
+    maximum: {x: 1, y: 1}
 --- !u!1 &1364608020967020252
 GameObject:
   m_ObjectHideFlags: 0

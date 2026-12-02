@@ -405,6 +405,22 @@ public sealed class BattleLaneView : MonoBehaviour
         return target;
     }
 
+    /// <summary>Matches this room's projection and render target to its current UI strip.</summary>
+    /// <param name="aspect">Actual width divided by height of the displayed strip.</param>
+    public void ResizeViewport(float aspect)
+    {
+        laneCamera.aspect = aspect;
+        int height = Mathf.Max(1, Mathf.RoundToInt(1080 / aspect));
+        if (target.height != height)
+        {
+            laneCamera.targetTexture = null;
+            target.Release();
+            target.height = height;
+            target.Create();
+            laneCamera.targetTexture = target;
+        }
+    }
+
     /// <summary>Advances movement and recorded attacks.</summary>
     /// <param name="dt">Elapsed playback time.</param>
     /// <param name="elapsed">Frame time in seconds.</param>

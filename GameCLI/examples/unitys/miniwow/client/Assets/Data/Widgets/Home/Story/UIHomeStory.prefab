@@ -718,10 +718,10 @@ RectTransform:
   - {fileID: 6954966939803655206}
   m_Father: {fileID: 3746936673811344939}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1080, y: 1920}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1726731811831514556
 CanvasRenderer:
@@ -1593,10 +1593,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1793042908474125672}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1080, y: 1920}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7472889527364249629
 CanvasRenderer:
@@ -1959,6 +1959,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3746936673811344939}
+  - component: {fileID: 260500259775464158}
   m_Layer: 5
   m_Name: UIHomeStory
   m_TagString: Untagged
@@ -1992,6 +1993,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &260500259775464158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5647033572487395015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1204f7469c42f7547a76a4603ee4c2da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  regions:
+  - target: {fileID: 2303441384707682745}
+    minimum: {x: 0, y: 1}
+    maximum: {x: 0, y: 1}
+  - target: {fileID: 4472842049580735734}
+    minimum: {x: 0, y: 1}
+    maximum: {x: 0, y: 1}
+  - target: {fileID: 7112227584662918853}
+    minimum: {x: 0, y: 1}
+    maximum: {x: 0, y: 1}
+  - target: {fileID: 1793042908474125672}
+    minimum: {x: 0, y: 0}
+    maximum: {x: 1, y: 1}
+  - target: {fileID: 229284293007861458}
+    minimum: {x: 0, y: 1}
+    maximum: {x: 0, y: 1}
+  - target: {fileID: 5106306063884510854}
+    minimum: {x: 0.5, y: 0.5}
+    maximum: {x: 0.5, y: 0.5}
 --- !u!1 &5795504722521413171
 GameObject:
   m_ObjectHideFlags: 0

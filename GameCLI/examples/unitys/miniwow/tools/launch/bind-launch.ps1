@@ -33,6 +33,7 @@ foreach ($label in @('Loading/LoadingText','Loading/LoadingPercent','Loading/Tip
     Invoke-Bridge @('modify','--asset',$prefab,'--path',"Launch/$label",'--component','Text','--property','m_FontData.m_Font','--value',$font)
 }
 Invoke-Bridge @('save')
+& (Join-Path $PSScriptRoot 'adapt-layout.ps1')
 $evidence | ConvertTo-Json -Depth 30 | Set-Content (Join-Path $PSScriptRoot 'binding-evidence.json') -Encoding utf8
 Set-Content (Join-Path $PSScriptRoot 'install.request') 'Install verified Miniwow Launch'
 Write-Output 'Launch prefab fields and font bound; scene installation requested.'
