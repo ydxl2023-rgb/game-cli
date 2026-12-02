@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "scope": "Editor-only local Login -> Home scene handoff and source-camera controller slice. Independent static and persisted runtime-evidence review; implementing agent operated Unity. Not a Player/product release acceptance.",
+  "checks": {
+    "realLoginButtonRoute": "passed: test dispatches pointer clicks to the bound Enter Button",
+    "maintenanceRejection": "passed",
+    "rapid20Clicks": "passed: exactly App+Home, Login closed; verification code asserts one enabled main camera and audio listener",
+    "failedSceneRetry": "passed: temporary in-memory invalid config path, Login remains and unlocks, configuration restored",
+    "cancelBeforeModuleCreation": "passed",
+    "cancelDuringLoad": "passed: operationExists=true and operationDone=false at Return; no Home remains afterwards",
+    "reentryAfterCleanup": "passed",
+    "cameraZoomAndPanLimits": "passed: 100..180 distance, 45-unit pan, orientation preserved, reset to initial pose",
+    "cameraSourceSettings": "passed: perspective FOV25, pitch35 yaw-135, distance145.9, focus projection with -35 import offset; saved near/far0.3/200 HDRfalse source-gray background",
+    "layout": "passed: all 205 FBX instance positions match manifest within 0.0001",
+    "console": "passed: zero errors in Play and after exit",
+    "finalEditorState": "passed: isPlaying=false, isPlayingOrWillChangePlaymode=false",
+    "code": "passed with 4 retained review findings; zero errors",
+    "architecture": "passed: no reported issues"
+  },
+  "resolvedFindings": [
+    "Early cancel no longer creates Home solely for cleanup.",
+    "Home lifecycle uses paired installation methods.",
+    "Login entity lookup separated from mutation.",
+    "Pinch retains initial UI touch ownership.",
+    "Source camera clip/HDR/background parameters restored."
+  ],
+  "reviewFindings": [
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 1,
+      "rule": "OX017",
+      "severity": "review",
+      "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+    },
+    {
+      "file": "Assets/Scripts/Systems/CommonText.cs",
+      "line": 20,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/StorageKey.cs",
+      "line": 18,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Login/LoginEntity.cs",
+      "line": 65,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    }
+  ],
+  "reviewDisposition": {
+    "OX017": "Player branch inspected: explicitly throws because Player configuration packaging is not implemented; limitation retained.",
+    "OX020": "CommonText optional arguments and Login catalog atomic validation have defined null outcomes; StorageKey required-selector validation is unchanged baseline and retained as review, not silently removed."
+  },
+  "notCovered": [
+    "Physical mobile touch gestures and device performance",
+    "Player build, config packaging and release behavior",
+    "Network authentication, gameplay, persistent player progression",
+    "Independent full runtime re-execution by reviewer; reviewed raw evidence from implementing agent",
+    "Plugin hot-restart during a pending load outside the normal App lifecycle"
+  ],
+  "runtimeCaseRecordCount": 9,
+  "evidenceSha256": {
+    "runtime-verification.json": "6bee62aeb1d66497e6307967cbbfc2465554c10f40f9384b15c449b1bece2f27",
+    "runtime-cases.json": "fd504e63fcd82626590543c1d1e23f229fe84b0e0c0183c9e791d12977f377a3",
+    "code-report.json": "e076c6099d7cfa3643585da87c94949e03b7360ab13d3534128124eda7b4322d",
+    "architecture-report.json": "12d5bbe4abedb62148b7ca1a45cf17baed0332854937290868f6ddad42bad1e2",
+    "console-errors-play.json": "aafc4506ca866e713f02c024bce50ba5895df25e38129a458a51589d4eb53d66",
+    "console-errors-exit.json": "d8d641b80a1c578f40114a1ccc78f07cecc241e7cf4e11e8f687ab79b5bec18b",
+    "exit-status.json": "77f3912624a15fa5ae25853b1c179bc3f951c0b3822b5646028241fd9046579d",
+    "home-portrait.png": "84f31fa9514997d8b9532e298b32593ac3d67484daa727c935785b5219867899"
+  },
+  "reviewedFileSha256": {
+    "client/Assets/Scripts/Systems/Home/HomeCamera.cs": "331fde321c9127ae56bf06ea5f946e8a3d3eb9b074a396500a239d73bdce1a14",
+    "client/Assets/Scripts/Systems/Home/HomeSystem.cs": "c5752b61c418e597a1db11d4bb439941705fdfe265f629d8560875486e097d66",
+    "client/Assets/Scripts/Systems/Master/MasterSystem.cs": "ff5114304611040c57ec589b5e0c27c18326ddac8eb095c6333d97aeb17a5ae4",
+    "client/Assets/Scripts/Systems/Common/HomeEvents.cs": "19b8624dccd997b945871afc67a896031e5bb94f0a01e98f0684fdaa5c71cdf5",
+    "client/Assets/Scripts/Systems/Login/LoginSystem.cs": "a48ec8a2c83e43492acc7039b54d9130679f1878e834d7fb1d6f4198fefc3a4b",
+    "client/Assets/Scripts/Systems/Login/LoginEntity.cs": "2846ddc768cae41918fb6cb597207283df9eb70559d28dbce79024dfe2d7d5dd",
+    "client/Assets/Scripts/Systems/Login/UI/UILogin.cs": "e2de32627c66fd3161606742192754f507616d842b8609a6a2886a07915bc430",
+    "client/Assets/Scripts/GamePlugin.cs": "87ab4b4e90d817c2306a0a49c8554efa7b5ffa573533bdf01301d103e30af9a7",
+    "client/Assets/Editor/Rpg3xHomeSetup.cs": "4b2e979417680bb73a1f55c232876e327050909cddbbf62132859083164a324f",
+    "client/Assets/Editor/Rpg3xHomeVerification.cs": "da95f33585a27262e211781f99c4ae9c2ea9e2da0afff4b128b9eae034b7188e",
+    "client/Assets/Scenes/Home.unity": "03f5659b8b024eeddf752a872617286b18a1697bc3da3d8d285b3d756ec51db0",
+    "client/ProjectSettings/EditorBuildSettings.asset": "e42079f6de99b7bdc96bab923b60189b171cf1c4df131f963841740ae5dadb9b",
+    "client/Assets/Data/Jsons/Excels/SceneConfig.bytes": "7b90b55a00fe15590f21ddeef47a36db2fc22fd4c13ddfb2a25eea9e442dab0d",
+    "client/Assets/Data/Jsons/Excels/FunctionSystemConfig.bytes": "4d78d29bf5ea0dae78751df5a7f0963f4648ab56568a734ffe2da80709abeaa2"
+  }
+}

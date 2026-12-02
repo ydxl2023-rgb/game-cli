@@ -1,0 +1,749 @@
+{
+  "package": "Consumable",
+  "packageId": "11ubzqaa",
+  "version": 7,
+  "source": "extracted-resources\\assets\\data\\ui\\atlas\\consumable\\consumable_fui.bytes",
+  "sha256": "4ce52d6174ebe09a754fd14cd8fdd4763c3df2b0a0934d61d75a73be61621106",
+  "components": [
+    {
+      "type": 3,
+      "id": "nl42c",
+      "name": "ConsumableShopPage",
+      "sourcePath": "/",
+      "file": null,
+      "exported": true,
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "type": 9,
+          "sourceId": "nl42l",
+          "packageId": null,
+          "id": "n0_nl42",
+          "name": "scene",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            590
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "ShopScene"
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n1_nl42",
+          "name": "resList",
+          "x": 26,
+          "y": 111,
+          "size": [
+            308,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "defaultItem": "ui://g1d8o2bxq4ovbk34az",
+          "listItems": [
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "sourceId": "nl42d",
+          "packageId": null,
+          "id": "n2_nl42",
+          "name": "craftBar",
+          "x": 232,
+          "y": 181,
+          "size": [
+            257,
+            25
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "CraftProgressBar"
+        },
+        {
+          "type": 9,
+          "sourceId": "nl422z",
+          "packageId": "g1d8o2bx",
+          "id": "n10_nl42",
+          "name": "panel",
+          "x": 0,
+          "y": 437,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "a1zxbk34cy",
+          "packageId": "g1d8o2bx",
+          "id": "n11_nl42",
+          "name": "n11",
+          "x": 21,
+          "y": 627,
+          "size": [
+            676,
+            140
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 9,
+          "sourceId": "nl42h",
+          "packageId": null,
+          "id": "n12_nl42",
+          "name": "addGold",
+          "x": 39,
+          "y": 638,
+          "size": [
+            126,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "Addition"
+        },
+        {
+          "type": 9,
+          "sourceId": "nl42h",
+          "packageId": null,
+          "id": "n18_nl42",
+          "name": "addTime",
+          "x": 265,
+          "y": 638,
+          "size": [
+            126,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "Addition"
+        },
+        {
+          "type": 9,
+          "sourceId": "nl42h",
+          "packageId": null,
+          "id": "n19_nl42",
+          "name": "addPeople",
+          "x": 491,
+          "y": 638,
+          "size": [
+            126,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "Addition"
+        },
+        {
+          "type": 0,
+          "sourceId": "q2mybk340f",
+          "packageId": "g1d8o2bx",
+          "id": "n20_nl42",
+          "name": "n20",
+          "x": 29,
+          "y": 696,
+          "size": [
+            656,
+            3
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            145,
+            115,
+            80,
+            255
+          ]
+        },
+        {
+          "type": 0,
+          "sourceId": "lhvtbk33wz",
+          "packageId": "g1d8o2bx",
+          "id": "n21_nl42",
+          "name": "n21",
+          "x": 52,
+          "y": 725,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            124,
+            94,
+            59,
+            255
+          ]
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n22_nl42",
+          "name": "upgradeEffect",
+          "x": 76,
+          "y": 715,
+          "size": [
+            247,
+            32
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 22,
+          "fontColor": [
+            44,
+            34,
+            23,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 0,
+          "sourceId": "a1zxbk34cy",
+          "packageId": "g1d8o2bx",
+          "id": "n37_nl42",
+          "name": "n37",
+          "x": 21,
+          "y": 980,
+          "size": [
+            676,
+            158
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n38_nl42",
+          "name": "consumableName",
+          "x": 50,
+          "y": 1025,
+          "size": [
+            100,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 24,
+          "fontColor": [
+            44,
+            34,
+            23,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n41_nl42",
+          "name": "consumableDesc",
+          "x": 52,
+          "y": 1065,
+          "size": [
+            629,
+            69
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "defaultItem": "ui://11ubzqaanl42j",
+          "listItems": []
+        },
+        {
+          "type": 5,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n42_nl42",
+          "name": "detailGroup",
+          "x": 21,
+          "y": 980,
+          "size": [
+            676,
+            158
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "lhvtbk33wv",
+          "packageId": "g1d8o2bx",
+          "id": "n25_nl42",
+          "name": "n25",
+          "x": 18,
+          "y": 777,
+          "size": [
+            680,
+            243
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "nve5bk3495",
+          "packageId": "g1d8o2bx",
+          "id": "n23_nl42",
+          "name": "n23",
+          "x": 15,
+          "y": 775,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n24_nl42",
+          "name": "n24",
+          "x": 40,
+          "y": 781,
+          "size": [
+            44,
+            29
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 20,
+          "fontColor": [
+            255,
+            245,
+            228,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "成品"
+        },
+        {
+          "type": 0,
+          "sourceId": "d23kbk34g5",
+          "packageId": "g1d8o2bx",
+          "id": "n26_nl42",
+          "name": "n26",
+          "x": 170,
+          "y": 885,
+          "size": [
+            33,
+            11
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            171,
+            145,
+            105,
+            255
+          ]
+        },
+        {
+          "type": 0,
+          "sourceId": "d23kbk34g5",
+          "packageId": "g1d8o2bx",
+          "id": "n27_nl42",
+          "name": "n27",
+          "x": 515,
+          "y": 885,
+          "size": [
+            33,
+            11
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            171,
+            145,
+            105,
+            255
+          ]
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n28_nl42",
+          "name": "n28",
+          "x": 225,
+          "y": 872,
+          "size": [
+            268,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 24,
+          "fontColor": [
+            140,
+            111,
+            79,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "没有商品了，请尽快制作"
+        },
+        {
+          "type": 5,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n29_nl42",
+          "name": "emptyGroup",
+          "x": 170,
+          "y": 872,
+          "size": [
+            377,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n36_nl42",
+          "name": "consumableList",
+          "x": 35,
+          "y": 835,
+          "size": [
+            759,
+            176
+          ],
+          "scale": [
+            0.8500000238418579,
+            0.8500000238418579
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "defaultItem": "ui://11ubzqaanl42i",
+          "listItems": []
+        },
+        {
+          "type": 9,
+          "sourceId": "ob3zo",
+          "packageId": null,
+          "id": "n52_ob3z",
+          "name": "autoCraftBtn",
+          "x": 546,
+          "y": 787,
+          "size": [
+            127,
+            38
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "AutoCraftButton"
+        },
+        {
+          "type": 5,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n50_nl42",
+          "name": "n0",
+          "x": 15,
+          "y": 627,
+          "size": [
+            779,
+            511
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "z4rep",
+          "packageId": null,
+          "id": "n43_nl42",
+          "name": "n43",
+          "x": -180,
+          "y": 1244,
+          "size": [
+            1080,
+            102
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "cons_bg_6"
+        },
+        {
+          "type": 0,
+          "sourceId": "nve5bk3495",
+          "packageId": "g1d8o2bx",
+          "id": "n44_nl42",
+          "name": "n44",
+          "x": 16,
+          "y": 1219,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n45_nl42",
+          "name": "n45",
+          "x": 33,
+          "y": 1225,
+          "size": [
+            64,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 20,
+          "fontColor": [
+            255,
+            245,
+            228,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": "原材料"
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n49_nl42",
+          "name": "materialList",
+          "x": 0,
+          "y": 1245,
+          "size": [
+            710,
+            104
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "defaultItem": "ui://11ubzqaanl42k",
+          "listItems": []
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n51_qljj",
+          "name": "n51",
+          "x": 258,
+          "y": 1370,
+          "size": [
+            204,
+            29
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "FangZhengLanTing",
+          "fontSize": 20,
+          "fontColor": [
+            96,
+            39,
+            6,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "点击材料即可开始生产"
+        },
+        {
+          "type": 9,
+          "sourceId": "stj74y",
+          "packageId": "g1d8o2bx",
+          "id": "n53_cpyn",
+          "name": "infoBtn",
+          "x": 647,
+          "y": 110,
+          "size": [
+            44,
+            47
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "buttonOverrides": [
+            null,
+            null,
+            "ui://g1d8o2bxbwitbk343a",
+            null
+          ]
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "type": 0,
+      "id": "nl426",
+      "name": "cons_bg_2",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 257,
+      "height": 25,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "nl427",
+      "name": "cons_bg_3",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 257,
+      "height": 25,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "nl428",
+      "name": "cons_bg_4",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 104,
+      "height": 25,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "nl429",
+      "name": "cons_bg_5",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 104,
+      "height": 25,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "z4rep",
+      "name": "cons_bg_6",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 1080,
+      "height": 102,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "z4req",
+      "name": "cons_bg_7",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 72,
+      "height": 32,
+      "scaleOption": 0
+    }
+  ],
+  "limits": "Base authored properties only. Relations, controller gears, transitions and viewport adaptation are not applied."
+}

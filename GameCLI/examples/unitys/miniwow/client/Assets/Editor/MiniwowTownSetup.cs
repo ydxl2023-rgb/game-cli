@@ -36,6 +36,8 @@ public static class MiniwowTownSetup
                 EditorSceneManager.OpenScene(JsonConvert.DeserializeObject<Config.SceneConfig>(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes")).data[Config.Excel.SCENE_APP].Path);
             else if (action == "original-navigation")
                 MiniwowOriginalNavigation.Import();
+            else if (action == "player-scale")
+                MiniwowPlayerSetup.UpdateModelScale();
             else if (action == "player")
                 MiniwowPlayerSetup.Install();
             else if (action == "login")

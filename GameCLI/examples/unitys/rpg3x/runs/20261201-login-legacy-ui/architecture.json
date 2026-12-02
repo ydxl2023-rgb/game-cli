@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "gamecli-architecture-verification/1",
+  "projectId": "p-5ad999ec-60a7-4ffe-865d-68eee8a5c6c9",
+  "unityProjectId": "f07967e6-d02e-446b-a1da-374ec97b101c",
+  "policy": "oathx-architecture/1",
+  "issues": [],
+  "statistics": {
+    "files": 15,
+    "systems": 1
+  },
+  "status": "passed",
+  "passed": true,
+  "excluded": [],
+  "limitations": [
+    "Source-symbol analysis without Unity assemblies; compilation and runtime behavior require separate verification.",
+    "All handwritten Assets/Scripts sources supply context; Systems/<module> defines the enforced ownership boundary. Composition outside Systems is outside this rule.",
+    "Generated code, interface indirection and arbitrary reflection/dynamic dispatch are not fully covered. Only active default preprocessor branches are analyzed."
+  ],
+  "sources": [
+    {
+      "path": "Assets/Scripts/Config/client/CommonTextConfig.cs",
+      "sha256": "44ba027ef869000d2f089b3ee920805c9f1ffde00f6a238a639e63ddc07e0b80"
+    },
+    {
+      "path": "Assets/Scripts/Config/client/ExcelEnumDefine.cs",
+      "sha256": "c1ee07f2c1718c9124d300057c33bc333c849ab53282cb269afd1ecfa4745f9e"
+    },
+    {
+      "path": "Assets/Scripts/Config/client/FunctionSystemConfig.cs",
+      "sha256": "c10f9f7cee6ae8af54e06b9e75ba8faa7ca2a0de08c59b189603e6f8fab487da"
+    },
+    {
+      "path": "Assets/Scripts/Config/client/LoginServerConfig.cs",
+      "sha256": "57405fa7849857e0e27ffd4e57d1b8851b9221abb3b86a044292bb88273acc32"
+    },
+    {
+      "path": "Assets/Scripts/Config/common/Excel.cs",
+      "sha256": "862d05bcfb5199a595900103f6857ec47e22ca8b2aa7ac15b7b40b346662deed"
+    },
+    {
+      "path": "Assets/Scripts/Config/language/LanguageConfig.cs",
+      "sha256": "0dfb151d90d6d05922cb0d0c90424dfb6a38f27572656e11b0197ce522bec0dd"
+    },
+    {
+      "path": "Assets/Scripts/GamePlugin.cs",
+      "sha256": "a79936ca25b6cf3f14c264d2041ebf6dd4cb7ce593eb008c5ef35350abfad663"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Common/UI/UIRequestEvent.cs",
+      "sha256": "79f11d54028a32dddb36b85f59ea5d443d0360161b56bef1ec36049a288fec82"
+    },
+    {
+      "path": "Assets/Scripts/Systems/CommonText.cs",
+      "sha256": "bb28cbfab19e0962c8b163a924d69849a8a1842249478c2f2216d33b5ff1a836"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Login/LoginEntity.cs",
+      "sha256": "cd6abf57d78d632df02dfaa5d01bd475420a869c036af3f39ac4161b1e636d3f"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Login/LoginSystem.cs",
+      "sha256": "a848b37674d635cf6e39dcf2831fc411857d8b4f798cd951fe22af75592c408e"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Login/UI/UILogin.cs",
+      "sha256": "ee6dc654050675aa787d5a6b563a130c5fed01439b4b0234a95b63907d805e8c"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Login/VM/VMLogin.cs",
+      "sha256": "89e0ee0522f4bf7dd1aebcf2b5ebcc7f73b34f0d1df1ca10b9c1f1188a0ad99d"
+    },
+    {
+      "path": "Assets/Scripts/Systems/RuntimeSystem.cs",
+      "sha256": "b4886d03ac16da0afb9d9b1355ec889a2146e7463eb86eef4af7d7f78cbaf3e7"
+    },
+    {
+      "path": "Assets/Scripts/Systems/StorageKey.cs",
+      "sha256": "06d7bcae58a748035f7037bfe968a1f5b238a702b5824ffe6ebc998f1f91b39d"
+    }
+  ],
+  "evidenceDirectory": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\Library\\GameCLI\\Verify\\e13fc526-db90-42d2-9a72-b1e2b9c0a549"
+}

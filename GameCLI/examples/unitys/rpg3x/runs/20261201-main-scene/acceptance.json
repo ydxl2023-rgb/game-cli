@@ -1,0 +1,22 @@
+{
+  "status": "static-pass",
+  "scope": "Independent read-only FBX/scene/material/reference and authoring-code review; Unity runtime controlled by parent agent.",
+  "fbxFiles": 205,
+  "layoutRecords": 205,
+  "scenePrefabInstances": 205,
+  "materialAssets": 18,
+  "textureAssets": [
+    "Assets/Models/Miniwow/Textures/Original_New_Material_0eea16.png"
+  ],
+  "maxWorldBoundsErrorReported": 1.52587891e-05,
+  "issues": [],
+  "observations": [
+    "BuildSettings preserves App first and adds Main enabled.",
+    "205 individual FBX assets are referenced by Main scene.",
+    "No collision/nav rebake is introduced.",
+    "OX027 on editor output scenePath is not a business runtime scene-loading violation.",
+    "World-bounds comparison cannot alone prove matching geometry orientation for centered symmetric bounds; render comparison is still required.",
+    "No login-to-main transition or gameplay is implemented by this scene authoring change."
+  ],
+  "reviewedCodeSha256": "71391472657f323079a6ccab103810173cf86ff2be7d4fbb9244ece0a623206a"
+}

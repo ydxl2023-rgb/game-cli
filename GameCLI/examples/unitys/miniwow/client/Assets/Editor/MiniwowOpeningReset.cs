@@ -45,10 +45,18 @@ public static class MiniwowOpeningReset
     /// <summary>Uses the configured App scene to rebuild entities through the normal startup path.</summary>
     private static void OpenFreshSession()
     {
-        MiniwowOpeningProbe.ResetLocalSave();
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
 
         string json = File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes");
         var scenes = JsonConvert.DeserializeObject<Config.SceneConfig>(json);
+        const string backupDirectory = "Library/OpeningQA/ResetBackups";
+        Directory.CreateDirectory(backupDirectory);
+        string backup = Path.Combine(backupDirectory,
+            System.DateTime.Now.ToString("yyyyMMdd-HHmmss-fffffff") + ".json");
+        MiniwowPrebattleProbe.PrepareReplay(backup);
+        MiniwowOpeningProbe.ResetLocalSave();
+
         EditorSceneManager.OpenScene(scenes.data[Config.Excel.SCENE_APP].Path);
         EditorApplication.EnterPlaymode();
     }

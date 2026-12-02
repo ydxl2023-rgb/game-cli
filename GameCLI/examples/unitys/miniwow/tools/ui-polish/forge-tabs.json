@@ -1,0 +1,483 @@
+{
+  "package": "Forge",
+  "packageId": "yn8tfz1x",
+  "version": 7,
+  "source": "extracted-resources\\assets\\data\\ui\\atlas\\forge\\forge_fui.bytes",
+  "sha256": "782bcef87bcc585a262f8f6d36dd03bdc90f2b1b6787c7a659e092788471be1b",
+  "components": [
+    {
+      "type": 3,
+      "id": "kzmrd",
+      "name": "EquipmentShopPage",
+      "sourcePath": "/",
+      "file": null,
+      "exported": true,
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "type": 9,
+          "sourceId": "nl422z",
+          "packageId": "g1d8o2bx",
+          "id": "n40_nl42",
+          "name": "panel",
+          "x": 0,
+          "y": 437,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 9,
+          "sourceId": "hdeibk34j9",
+          "packageId": null,
+          "id": "n41_uxwm",
+          "name": "recommendCom",
+          "x": 0,
+          "y": 597,
+          "size": [
+            720,
+            156
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "ShopRecommendCom"
+        },
+        {
+          "type": 9,
+          "sourceId": "kzmr1f",
+          "packageId": null,
+          "id": "n19_kzmr",
+          "name": "paperCom",
+          "x": 0,
+          "y": 755,
+          "size": [
+            720,
+            666
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "ShopPaperCom"
+        },
+        {
+          "type": 9,
+          "sourceId": "kzmr1m",
+          "packageId": null,
+          "id": "n37_kzmr",
+          "name": "shelfCom",
+          "x": 0,
+          "y": 753,
+          "size": [
+            720,
+            666
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "ShopShelfCom"
+        },
+        {
+          "type": 9,
+          "sourceId": "kzmr1p",
+          "packageId": null,
+          "id": "n38_kzmr",
+          "name": "heroCom",
+          "x": 0,
+          "y": 755,
+          "size": [
+            720,
+            666
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "ShopHeroCom"
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n33_kzmr",
+          "name": "pageList",
+          "x": 117,
+          "y": 1422,
+          "size": [
+            576,
+            138
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "defaultItem": "ui://g1d8o2bxy54f1d",
+          "listItems": [
+            {
+              "url": null,
+              "title": "图纸",
+              "selectedTitle": null,
+              "icon": "ui://yn8tfz1xkzmrh",
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": "货架",
+              "selectedTitle": null,
+              "icon": "ui://yn8tfz1xkzmrg",
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": "交易",
+              "selectedTitle": null,
+              "icon": "ui://yn8tfz1xkzmr1j",
+              "selectedIcon": null,
+              "name": null
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "sourceId": "p6hibk348j",
+          "packageId": "g1d8o2bx",
+          "id": "n42_uxwm",
+          "name": "recommendHero",
+          "x": 355,
+          "y": 1370,
+          "scale": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "type": 0,
+      "id": "hdeibk34j6",
+      "name": "shop_bg_9",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 576,
+      "height": 156,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "hdeibk34j7",
+      "name": "shop_title_6",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 170,
+      "height": 59,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "hdeibk34j8",
+      "name": "shop_title_7",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 170,
+      "height": 59,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "hj0jbk34jl",
+      "name": "shop_button_3_0",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 137,
+      "height": 53,
+      "scaleOption": 1,
+      "scale9Grid": [
+        86,
+        13,
+        5,
+        26
+      ]
+    },
+    {
+      "type": 0,
+      "id": "hjkabk34ja",
+      "name": "shop_icon_13",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 97,
+      "height": 96,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "i60bbk34jq",
+      "name": "shop_title_8",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 89,
+      "height": 28,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmr16",
+      "name": "hub_bg_2",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 37,
+      "height": 36,
+      "scaleOption": 1,
+      "scale9Grid": [
+        9,
+        9,
+        18,
+        18
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmr19",
+      "name": "shop_button_2_1",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 127,
+      "height": 43,
+      "scaleOption": 1,
+      "scale9Grid": [
+        60,
+        9,
+        7,
+        20
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmr1a",
+      "name": "shop_button_2_2",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 127,
+      "height": 43,
+      "scaleOption": 1,
+      "scale9Grid": [
+        60,
+        10,
+        7,
+        20
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmr1j",
+      "name": "hub_button_4",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 86,
+      "height": 92,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmr22",
+      "name": "hero_bg_9",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 597,
+      "height": 599,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmr27",
+      "name": "common_bg_14",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 46,
+      "height": 46,
+      "scaleOption": 1,
+      "scale9Grid": [
+        17,
+        15,
+        4,
+        7
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmrg",
+      "name": "shop_button_7",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 86,
+      "height": 92,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmrh",
+      "name": "shop_button_6",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 86,
+      "height": 92,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmrj",
+      "name": "shop_button_4",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 127,
+      "height": 43,
+      "scaleOption": 1,
+      "scale9Grid": [
+        55,
+        10,
+        11,
+        20
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmrk",
+      "name": "shop_button_3",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 137,
+      "height": 53,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmrl",
+      "name": "shop_button_2",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 127,
+      "height": 43,
+      "scaleOption": 1,
+      "scale9Grid": [
+        58,
+        10,
+        35,
+        20
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmro",
+      "name": "shop_bg_7",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 97,
+      "height": 41,
+      "scaleOption": 1,
+      "scale9Grid": [
+        47,
+        9,
+        4,
+        20
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmrr",
+      "name": "shop_bg_5",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 81,
+      "height": 81,
+      "scaleOption": 1,
+      "scale9Grid": [
+        37,
+        33,
+        5,
+        6
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmry",
+      "name": "shop_icon_9",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 42,
+      "height": 42,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmrz",
+      "name": "shop_icon_8",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 42,
+      "height": 42,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "ml7jbk34jd",
+      "name": "shop_bg_11",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 328,
+      "height": 37,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "ml7jbk34je",
+      "name": "shop_bg_10",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 328,
+      "height": 37,
+      "scaleOption": 0
+    }
+  ],
+  "limits": "Base authored properties only. Relations, controller gears, transitions and viewport adaptation are not applied."
+}

@@ -1,6 +1,8 @@
 using System.Collections;
 using Oathx.Core;
 using Oathx.Entity;
+using Oathx.Widget;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>Stable numeric configuration keys used at task system boundaries.</summary>
@@ -16,6 +18,9 @@ public static class TaskConfigurationIds
 /// <summary>Coordinates task requests, entity rules and owned guide presentation through events.</summary>
 public sealed class TaskSystem : RuntimeSystem
 {
+    /// <summary>Completions received before the announcement widget is ready.</summary>
+    private readonly Queue<int> announcements = new Queue<int>();
+
     /// <summary>Presentation execution owned by this installed system.</summary>
     private TaskGuideRunner guides;
 
@@ -38,6 +43,7 @@ public sealed class TaskSystem : RuntimeSystem
         Subscribe<TaskClaimRequested>(OnClaim);
         Subscribe<TaskRewardsRegistered>(OnRewardsRegistered);
         Subscribe<TaskGuideRequested>(OnGuide);
+        Subscribe<ContextGuideRequested>(OnContextGuide);
         Subscribe<TaskGuideCancelled>(OnGuideCancelled);
         Subscribe<TaskGuideRetryRequested>(OnGuideRetry);
 
@@ -66,6 +72,7 @@ public sealed class TaskSystem : RuntimeSystem
             collection.OpenChapter(settings.InitialChapterID);
         }
 
+        UISystem.GetSingleton().OpenWidget<UITaskFinish>(OnAnnouncementsOpened);
         guides = new TaskGuideRunner(Config.Excel.taskGuideConfig);
         guideClock = XCoroutine.Run(UpdateGuides());
 
@@ -81,10 +88,21 @@ public sealed class TaskSystem : RuntimeSystem
             guideClock = null;
         }
 
+        announcements.Clear();
+        System.Type[] widgets = { typeof(UITaskFinish) };
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         guides?.Clear();
         guides = null;
         rewards = null;
         guidedTaskId = 0;
+    }
+
+    /// <summary>Delivers only completion events received during this system lifetime.</summary>
+    /// <param name="widget">Loaded announcement widget.</param>
+    private void OnAnnouncementsOpened(UITaskFinish widget)
+    {
+        while (announcements.Count > 0)
+            widget.Show(announcements.Dequeue());
     }
 
     /// <summary>Ticks presentation without polling task completion rules.</summary>
@@ -144,6 +162,15 @@ public sealed class TaskSystem : RuntimeSystem
                 continue;
 
             changed = true;
+            if (task.status == TaskStatus.Completed)
+            {
+                var ui = UISystem.GetSingleton();
+                if (ui.TryGetWidget<UITaskFinish>(out var announcement))
+                    announcement.Show(task.configuration.ID);
+                else
+                    announcements.Enqueue(task.configuration.ID);
+            }
+
             if (task.status == TaskStatus.Completed && guidedTaskId == task.configuration.ID)
             {
                 guides.Cancel();
@@ -198,6 +225,14 @@ public sealed class TaskSystem : RuntimeSystem
     {
         guides.Cancel();
         guidedTaskId = 0;
+    }
+
+    /// <summary>Starts an original feature guide without changing the tracked task.</summary>
+    /// <param name="message">Configured feature guide identity.</param>
+    private void OnContextGuide(ContextGuideRequested message)
+    {
+        guidedTaskId = 0;
+        guides.Start(message.guideId);
     }
 
     /// <summary>Rechecks a condition following a business state change.</summary>

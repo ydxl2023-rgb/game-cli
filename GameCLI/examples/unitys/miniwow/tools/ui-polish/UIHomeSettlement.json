@@ -1,0 +1,592 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIHomeSettlement",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "UIHomeSettlement",
+      "name": "UIHomeSettlement",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      "children": [
+        {
+          "id": "Shade",
+          "name": "Shade",
+          "element": "Image",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "children": []
+        },
+        {
+          "id": "PopupContent",
+          "name": "PopupContent",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "children": [
+            {
+              "id": "Panel",
+              "name": "Panel",
+              "element": "Image",
+              "rect": {
+                "x": 51,
+                "y": 78,
+                "width": 978,
+                "height": 1735.5
+              },
+              "children": []
+            },
+            {
+              "id": "Title",
+              "name": "Title",
+              "element": "Text",
+              "rect": {
+                "x": 350,
+                "y": 111,
+                "width": 380,
+                "height": 74
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 54,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            },
+            {
+              "id": "RankBack",
+              "name": "RankBack",
+              "element": "Image",
+              "rect": {
+                "x": 96,
+                "y": 214.5,
+                "width": 894,
+                "height": 454.5
+              },
+              "children": []
+            },
+            {
+              "id": "Arrow",
+              "name": "Arrow",
+              "element": "Image",
+              "rect": {
+                "x": 517.5,
+                "y": 399,
+                "width": 46.5,
+                "height": 81
+              },
+              "children": []
+            },
+            {
+              "id": "CurrentRank",
+              "name": "CurrentRank",
+              "element": "Image",
+              "rect": {
+                "x": 162,
+                "y": 291,
+                "width": 318,
+                "height": 318
+              },
+              "children": []
+            },
+            {
+              "id": "CurrentLevel",
+              "name": "CurrentLevel",
+              "element": "Image",
+              "rect": {
+                "x": 270,
+                "y": 406.5,
+                "width": 99,
+                "height": 100.5
+              },
+              "children": []
+            },
+            {
+              "id": "CurrentNameBack",
+              "name": "CurrentNameBack",
+              "element": "Image",
+              "rect": {
+                "x": 156,
+                "y": 636,
+                "width": 325.5,
+                "height": 84
+              },
+              "children": []
+            },
+            {
+              "id": "CurrentName",
+              "name": "CurrentName",
+              "element": "Image",
+              "rect": {
+                "x": 184.5,
+                "y": 654,
+                "width": 268.5,
+                "height": 48
+              },
+              "children": []
+            },
+            {
+              "id": "NextVisible",
+              "name": "NextVisible",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 1920
+              },
+              "children": [
+                {
+                  "id": "NextRank",
+                  "name": "NextRank",
+                  "element": "Image",
+                  "rect": {
+                    "x": 598.5,
+                    "y": 291,
+                    "width": 318,
+                    "height": 318
+                  },
+                  "children": []
+                },
+                {
+                  "id": "NextLevel",
+                  "name": "NextLevel",
+                  "element": "Image",
+                  "rect": {
+                    "x": 708,
+                    "y": 406.5,
+                    "width": 99,
+                    "height": 100.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "NextNameBack",
+                  "name": "NextNameBack",
+                  "element": "Image",
+                  "rect": {
+                    "x": 595.5,
+                    "y": 636,
+                    "width": 325.5,
+                    "height": 84
+                  },
+                  "children": []
+                },
+                {
+                  "id": "NextName",
+                  "name": "NextName",
+                  "element": "Image",
+                  "rect": {
+                    "x": 631.5,
+                    "y": 654,
+                    "width": 268.5,
+                    "height": 48
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DetailsBack",
+              "name": "DetailsBack",
+              "element": "Image",
+              "rect": {
+                "x": 103.5,
+                "y": 750,
+                "width": 873,
+                "height": 823.5
+              },
+              "children": []
+            },
+            {
+              "id": "PreviewBack",
+              "name": "PreviewBack",
+              "element": "Image",
+              "rect": {
+                "x": 117,
+                "y": 762,
+                "width": 844.5,
+                "height": 66
+              },
+              "children": []
+            },
+            {
+              "id": "PreviewTitle",
+              "name": "PreviewTitle",
+              "element": "Text",
+              "rect": {
+                "x": 400,
+                "y": 757.5,
+                "width": 280,
+                "height": 63
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 42,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            },
+            {
+              "id": "RequirementsBack",
+              "name": "RequirementsBack",
+              "element": "Image",
+              "rect": {
+                "x": 117,
+                "y": 1213.5,
+                "width": 844.5,
+                "height": 66
+              },
+              "children": []
+            },
+            {
+              "id": "RequirementsTitle",
+              "name": "RequirementsTitle",
+              "element": "Text",
+              "rect": {
+                "x": 400,
+                "y": 1209,
+                "width": 280,
+                "height": 63
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 42,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            },
+            {
+              "id": "Requirement",
+              "name": "Requirement",
+              "element": "Text",
+              "rect": {
+                "x": 147,
+                "y": 1320,
+                "width": 710,
+                "height": 75
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            },
+            {
+              "id": "RequirementMet",
+              "name": "RequirementMet",
+              "element": "Container",
+              "rect": {
+                "x": 855,
+                "y": 1320,
+                "width": 79.5,
+                "height": 60
+              },
+              "children": [
+                {
+                  "id": "Check",
+                  "name": "Check",
+                  "element": "Image",
+                  "rect": {
+                    "x": 855,
+                    "y": 1320,
+                    "width": 79.5,
+                    "height": 60
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UpgradeClick",
+              "name": "UpgradeClick",
+              "element": "Button",
+              "rect": {
+                "x": 327,
+                "y": 1593,
+                "width": 420,
+                "height": 166.5
+              },
+              "children": [
+                {
+                  "id": "UpgradeLabel",
+                  "name": "UpgradeLabel",
+                  "element": "Text",
+                  "rect": {
+                    "x": 350,
+                    "y": 1610,
+                    "width": 374,
+                    "height": 65
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 54,
+                    "alignment": "center",
+                    "color": "#FFF5E4"
+                  }
+                },
+                {
+                  "id": "GoldIcon",
+                  "name": "GoldIcon",
+                  "element": "Image",
+                  "rect": {
+                    "x": 451.5,
+                    "y": 1680,
+                    "width": 57,
+                    "height": 57
+                  },
+                  "children": []
+                },
+                {
+                  "id": "Cost",
+                  "name": "Cost",
+                  "element": "Text",
+                  "rect": {
+                    "x": 513,
+                    "y": 1674,
+                    "width": 160,
+                    "height": 66
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 42,
+                    "alignment": "center",
+                    "color": "#FFF5E4"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "Feedback",
+              "name": "Feedback",
+              "element": "Text",
+              "rect": {
+                "x": 150,
+                "y": 1770,
+                "width": 780,
+                "height": 55
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            },
+            {
+              "id": "CloseClick",
+              "name": "CloseClick",
+              "element": "Button",
+              "rect": {
+                "x": 480,
+                "y": 1872,
+                "width": 120,
+                "height": 127.5
+              },
+              "children": []
+            },
+            {
+              "id": "Benefit1Back",
+              "name": "Benefit1Back",
+              "element": "Image",
+              "rect": {
+                "x": 120,
+                "y": 846,
+                "width": 270,
+                "height": 348
+              },
+              "children": []
+            },
+            {
+              "id": "Benefit1Decor",
+              "name": "Benefit1Decor",
+              "element": "Image",
+              "rect": {
+                "x": 153,
+                "y": 879,
+                "width": 204,
+                "height": 204
+              },
+              "children": []
+            },
+            {
+              "id": "Benefit1Icon",
+              "name": "Benefit1Icon",
+              "element": "Image",
+              "rect": {
+                "x": 192,
+                "y": 907.5,
+                "width": 129,
+                "height": 138
+              },
+              "children": []
+            },
+            {
+              "id": "Benefit1Text",
+              "name": "Benefit1Text",
+              "element": "Text",
+              "rect": {
+                "x": 135,
+                "y": 1110,
+                "width": 240,
+                "height": 60
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 33,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            },
+            {
+              "id": "Benefit2Back",
+              "name": "Benefit2Back",
+              "element": "Image",
+              "rect": {
+                "x": 402,
+                "y": 846,
+                "width": 270,
+                "height": 348
+              },
+              "children": []
+            },
+            {
+              "id": "Benefit2Decor",
+              "name": "Benefit2Decor",
+              "element": "Image",
+              "rect": {
+                "x": 435,
+                "y": 879,
+                "width": 204,
+                "height": 204
+              },
+              "children": []
+            },
+            {
+              "id": "Benefit2Icon",
+              "name": "Benefit2Icon",
+              "element": "Image",
+              "rect": {
+                "x": 474,
+                "y": 907.5,
+                "width": 129,
+                "height": 138
+              },
+              "children": []
+            },
+            {
+              "id": "Benefit2Text",
+              "name": "Benefit2Text",
+              "element": "Text",
+              "rect": {
+                "x": 417,
+                "y": 1110,
+                "width": 240,
+                "height": 60
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 33,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            },
+            {
+              "id": "Benefit3Visible",
+              "name": "Benefit3Visible",
+              "element": "Container",
+              "rect": {
+                "x": 684,
+                "y": 846,
+                "width": 270,
+                "height": 348
+              },
+              "children": [
+                {
+                  "id": "Benefit3Back",
+                  "name": "Benefit3Back",
+                  "element": "Image",
+                  "rect": {
+                    "x": 684,
+                    "y": 846,
+                    "width": 270,
+                    "height": 348
+                  },
+                  "children": []
+                },
+                {
+                  "id": "Benefit3Decor",
+                  "name": "Benefit3Decor",
+                  "element": "Image",
+                  "rect": {
+                    "x": 717,
+                    "y": 879,
+                    "width": 204,
+                    "height": 204
+                  },
+                  "children": []
+                },
+                {
+                  "id": "Benefit3Icon",
+                  "name": "Benefit3Icon",
+                  "element": "Image",
+                  "rect": {
+                    "x": 756,
+                    "y": 907.5,
+                    "width": 129,
+                    "height": 138
+                  },
+                  "children": []
+                },
+                {
+                  "id": "Benefit3Text",
+                  "name": "Benefit3Text",
+                  "element": "Text",
+                  "rect": {
+                    "x": 699,
+                    "y": 1110,
+                    "width": 240,
+                    "height": 60
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 33,
+                    "alignment": "center",
+                    "color": "#FFF5E4"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

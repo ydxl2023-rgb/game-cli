@@ -18,6 +18,18 @@
       },
       "children": [
         {
+          "id": "PageBase",
+          "name": "PageBase",
+          "element": "Image",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "children": []
+        },
+        {
           "id": "PageBackground",
           "name": "PageBackground",
           "element": "Image",
@@ -37,7 +49,7 @@
             "x": 0,
             "y": 0,
             "width": 1080,
-            "height": 650
+            "height": 845
           },
           "children": [
             {
@@ -106,7 +118,7 @@
               "element": "Text",
               "rect": {
                 "x": 450,
-                "y": 245,
+                "y": 350,
                 "width": 180,
                 "height": 35
               },
@@ -204,7 +216,7 @@
           "element": "Image",
           "rect": {
             "x": 0,
-            "y": 650,
+            "y": 845,
             "width": 1080,
             "height": 80
           },
@@ -215,7 +227,7 @@
               "element": "Text",
               "rect": {
                 "x": 15,
-                "y": 660,
+                "y": 855,
                 "width": 300,
                 "height": 55
               },
@@ -223,51 +235,113 @@
               "text": {
                 "content": "",
                 "fontSize": 36,
-                "alignment": "center",
+                "alignment": "left",
                 "color": "#F7E7C4"
               }
             },
             {
-              "id": "RevenueIcon",
-              "name": "RevenueIcon",
-              "element": "Image",
+              "id": "UpgradeAvailable",
+              "name": "UpgradeAvailable",
+              "element": "Container",
               "rect": {
-                "x": 690,
-                "y": 667,
-                "width": 48,
-                "height": 48
+                "x": 0,
+                "y": 845,
+                "width": 1080,
+                "height": 80
               },
-              "children": []
+              "children": [
+                {
+                  "id": "RevenueIcon",
+                  "name": "RevenueIcon",
+                  "element": "Image",
+                  "rect": {
+                    "x": 690,
+                    "y": 862,
+                    "width": 48,
+                    "height": 48
+                  },
+                  "children": []
+                },
+                {
+                  "id": "Revenue",
+                  "name": "Revenue",
+                  "element": "Text",
+                  "rect": {
+                    "x": 742,
+                    "y": 859,
+                    "width": 145,
+                    "height": 50
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 28,
+                    "alignment": "center",
+                    "color": "#F7E7C4"
+                  }
+                },
+                {
+                  "id": "UpgradeClick",
+                  "name": "UpgradeClick",
+                  "element": "Button",
+                  "rect": {
+                    "x": 900,
+                    "y": 853,
+                    "width": 155,
+                    "height": 65
+                  },
+                  "children": []
+                }
+              ]
             },
             {
-              "id": "Revenue",
-              "name": "Revenue",
+              "id": "UpgradeRequirement",
+              "name": "UpgradeRequirement",
               "element": "Text",
               "rect": {
-                "x": 742,
-                "y": 664,
-                "width": 145,
-                "height": 50
+                "x": 463.5,
+                "y": 860,
+                "width": 417,
+                "height": 64
               },
               "children": [],
               "text": {
                 "content": "",
-                "fontSize": 28,
+                "fontSize": 33,
                 "alignment": "center",
-                "color": "#F7E7C4"
+                "color": "#3E2C1E"
               }
             },
             {
-              "id": "UpgradeClick",
-              "name": "UpgradeClick",
+              "id": "UpgradeGo",
+              "name": "UpgradeGo",
               "element": "Button",
               "rect": {
-                "x": 900,
-                "y": 658,
-                "width": 155,
-                "height": 65
+                "x": 907.5,
+                "y": 851,
+                "width": 135,
+                "height": 84
               },
-              "children": []
+              "children": [
+                {
+                  "id": "GoLabel",
+                  "name": "GoLabel",
+                  "element": "Text",
+                  "rect": {
+                    "x": 907.5,
+                    "y": 851,
+                    "width": 135,
+                    "height": 84
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 51,
+                    "alignment": "center",
+                    "color": "#3E2C1E"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -276,10 +350,10 @@
           "name": "BonusPanel",
           "element": "Image",
           "rect": {
-            "x": 125,
-            "y": 780,
-            "width": 830,
-            "height": 175
+            "x": 31.5,
+            "y": 950,
+            "width": 1014,
+            "height": 270
           },
           "children": [
             {
@@ -287,10 +361,10 @@
               "name": "PriceIcon",
               "element": "Image",
               "rect": {
-                "x": 145,
-                "y": 790,
-                "width": 55,
-                "height": 55
+                "x": 60,
+                "y": 1020,
+                "width": 72,
+                "height": 72
               },
               "children": []
             },
@@ -299,16 +373,16 @@
               "name": "PriceBonus",
               "element": "Text",
               "rect": {
-                "x": 205,
-                "y": 792,
-                "width": 150,
-                "height": 50
+                "x": 145.5,
+                "y": 1035,
+                "width": 135,
+                "height": 48
               },
               "children": [],
               "text": {
                 "content": "",
-                "fontSize": 27,
-                "alignment": "center",
+                "fontSize": 33,
+                "alignment": "left",
                 "color": "#392B20"
               }
             },
@@ -317,10 +391,10 @@
               "name": "TimeIcon",
               "element": "Image",
               "rect": {
-                "x": 430,
-                "y": 790,
-                "width": 55,
-                "height": 55
+                "x": 397.5,
+                "y": 1020,
+                "width": 72,
+                "height": 72
               },
               "children": []
             },
@@ -329,16 +403,16 @@
               "name": "TimeBonus",
               "element": "Text",
               "rect": {
-                "x": 490,
-                "y": 792,
-                "width": 140,
-                "height": 50
+                "x": 483,
+                "y": 1035,
+                "width": 135,
+                "height": 48
               },
               "children": [],
               "text": {
                 "content": "",
-                "fontSize": 27,
-                "alignment": "center",
+                "fontSize": 33,
+                "alignment": "left",
                 "color": "#392B20"
               }
             },
@@ -347,10 +421,10 @@
               "name": "CapacityIcon",
               "element": "Image",
               "rect": {
-                "x": 715,
-                "y": 790,
-                "width": 55,
-                "height": 55
+                "x": 736.5,
+                "y": 1020,
+                "width": 72,
+                "height": 72
               },
               "children": []
             },
@@ -359,16 +433,16 @@
               "name": "CapacityBonus",
               "element": "Text",
               "rect": {
-                "x": 775,
-                "y": 792,
-                "width": 120,
-                "height": 50
+                "x": 822,
+                "y": 1035,
+                "width": 135,
+                "height": 48
               },
               "children": [],
               "text": {
                 "content": "",
-                "fontSize": 27,
-                "alignment": "center",
+                "fontSize": 33,
+                "alignment": "left",
                 "color": "#392B20"
               }
             },
@@ -377,18 +451,54 @@
               "name": "UpgradeHint",
               "element": "Text",
               "rect": {
-                "x": 155,
-                "y": 880,
-                "width": 735,
-                "height": 45
+                "x": 114,
+                "y": 1140,
+                "width": 800,
+                "height": 48
               },
               "children": [],
               "text": {
                 "content": "提升等级可增加经营收益",
                 "fontSize": 25,
-                "alignment": "center",
+                "alignment": "left",
                 "color": "#725939"
               }
+            },
+            {
+              "id": "PriceIncrease",
+              "name": "PriceIncrease",
+              "element": "Image",
+              "rect": {
+                "x": 91.5,
+                "y": 1053,
+                "width": 39,
+                "height": 43.5
+              },
+              "children": []
+            },
+            {
+              "id": "CapacityIncrease",
+              "name": "CapacityIncrease",
+              "element": "Image",
+              "rect": {
+                "x": 775.5,
+                "y": 1057.5,
+                "width": 28.5,
+                "height": 31.5
+              },
+              "children": []
+            },
+            {
+              "id": "BonusDivider",
+              "name": "BonusDivider",
+              "element": "Image",
+              "rect": {
+                "x": 45,
+                "y": 1100,
+                "width": 990,
+                "height": 4
+              },
+              "children": []
             }
           ]
         },
@@ -397,10 +507,10 @@
           "name": "ProductPanel",
           "element": "Image",
           "rect": {
-            "x": 120,
-            "y": 960,
-            "width": 835,
-            "height": 290
+            "x": 27,
+            "y": 1227,
+            "width": 1020,
+            "height": 350
           },
           "children": [
             {
@@ -408,8 +518,8 @@
               "name": "ProductTab",
               "element": "Image",
               "rect": {
-                "x": 115,
-                "y": 950,
+                "x": 22.5,
+                "y": 1217,
                 "width": 115,
                 "height": 55
               },
@@ -420,8 +530,8 @@
               "name": "ProductTitle",
               "element": "Text",
               "rect": {
-                "x": 120,
-                "y": 957,
+                "x": 30,
+                "y": 1224,
                 "width": 105,
                 "height": 40
               },
@@ -438,8 +548,8 @@
               "name": "AutoCraftClick",
               "element": "Button",
               "rect": {
-                "x": 770,
-                "y": 975,
+                "x": 819,
+                "y": 1242,
                 "width": 42,
                 "height": 42
               },
@@ -450,8 +560,8 @@
               "name": "AutoLabel",
               "element": "Text",
               "rect": {
-                "x": 815,
-                "y": 975,
+                "x": 870,
+                "y": 1242,
                 "width": 135,
                 "height": 42
               },
@@ -469,7 +579,7 @@
               "element": "Container",
               "rect": {
                 "x": 220,
-                "y": 1075,
+                "y": 1342,
                 "width": 635,
                 "height": 75
               },
@@ -479,9 +589,9 @@
                   "name": "EmptyText",
                   "element": "Text",
                   "rect": {
-                    "x": 230,
-                    "y": 1085,
-                    "width": 615,
+                    "x": 355,
+                    "y": 1352,
+                    "width": 380,
                     "height": 55
                   },
                   "children": [],
@@ -491,6 +601,30 @@
                     "alignment": "center",
                     "color": "#725939"
                   }
+                },
+                {
+                  "id": "EmptyLeft",
+                  "name": "EmptyLeft",
+                  "element": "Image",
+                  "rect": {
+                    "x": 300,
+                    "y": 1369,
+                    "width": 40,
+                    "height": 12
+                  },
+                  "children": []
+                },
+                {
+                  "id": "EmptyRight",
+                  "name": "EmptyRight",
+                  "element": "Image",
+                  "rect": {
+                    "x": 740,
+                    "y": 1369,
+                    "width": 40,
+                    "height": 12
+                  },
+                  "children": []
                 }
               ]
             },
@@ -499,77 +633,108 @@
               "name": "ProductsVisible",
               "element": "Container",
               "rect": {
-                "x": 150,
-                "y": 1030,
-                "width": 765,
-                "height": 190
+                "x": 27,
+                "y": 1297,
+                "width": 1020,
+                "height": 264
               },
               "children": [
                 {
-                  "id": "ProductIcon",
-                  "name": "ProductIcon",
-                  "element": "Image",
+                  "id": "ProductClick",
+                  "name": "ProductClick",
+                  "element": "Button",
                   "rect": {
-                    "x": 170,
-                    "y": 1040,
-                    "width": 125,
-                    "height": 140
+                    "x": 475.0,
+                    "y": 1326.0,
+                    "width": 129.15,
+                    "height": 184.79999999999998
                   },
-                  "children": []
-                },
-                {
-                  "id": "ProductName",
-                  "name": "ProductName",
-                  "element": "Text",
-                  "rect": {
-                    "x": 325,
-                    "y": 1020,
-                    "width": 560,
-                    "height": 55
-                  },
-                  "children": [],
-                  "text": {
-                    "content": "",
-                    "fontSize": 29,
-                    "alignment": "center",
-                    "color": "#392B20"
-                  }
-                },
-                {
-                  "id": "ProductStock",
-                  "name": "ProductStock",
-                  "element": "Text",
-                  "rect": {
-                    "x": 325,
-                    "y": 1080,
-                    "width": 560,
-                    "height": 45
-                  },
-                  "children": [],
-                  "text": {
-                    "content": "",
-                    "fontSize": 25,
-                    "alignment": "center",
-                    "color": "#392B20"
-                  }
-                },
-                {
-                  "id": "Detail",
-                  "name": "Detail",
-                  "element": "Text",
-                  "rect": {
-                    "x": 315,
-                    "y": 1125,
-                    "width": 585,
-                    "height": 80
-                  },
-                  "children": [],
-                  "text": {
-                    "content": "",
-                    "fontSize": 22,
-                    "alignment": "center",
-                    "color": "#392B20"
-                  }
+                  "children": [
+                    {
+                      "id": "ProductFrame",
+                      "name": "ProductFrame",
+                      "element": "Image",
+                      "rect": {
+                        "x": 483.4,
+                        "y": 1336.5,
+                        "width": 113.39999999999999,
+                        "height": 113.39999999999999
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "ProductIcon",
+                      "name": "ProductIcon",
+                      "element": "Image",
+                      "rect": {
+                        "x": 470.8,
+                        "y": 1326.0,
+                        "width": 137.54999999999998,
+                        "height": 139.64999999999998
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "ProductStock",
+                      "name": "ProductStock",
+                      "element": "Text",
+                      "rect": {
+                        "x": 485.5,
+                        "y": 1414.9,
+                        "width": 108.14999999999999,
+                        "height": 35.699999999999996
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 24,
+                        "alignment": "center",
+                        "color": "#3E2C1E"
+                      }
+                    },
+                    {
+                      "id": "ProductPriceBack",
+                      "name": "ProductPriceBack",
+                      "element": "Image",
+                      "rect": {
+                        "x": 487.6,
+                        "y": 1465.3,
+                        "width": 135.45,
+                        "height": 38.849999999999994
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "ProductCurrency",
+                      "name": "ProductCurrency",
+                      "element": "Image",
+                      "rect": {
+                        "x": 475.0,
+                        "y": 1460.4,
+                        "width": 33.599999999999994,
+                        "height": 33.599999999999994
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "ProductPrice",
+                      "name": "ProductPrice",
+                      "element": "Text",
+                      "rect": {
+                        "x": 512.8,
+                        "y": 1463.2,
+                        "width": 79.8,
+                        "height": 34.65
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 24,
+                        "alignment": "center",
+                        "color": "#3E2C1E"
+                      }
+                    }
+                  ]
                 }
               ]
             }
@@ -581,7 +746,7 @@
           "element": "Image",
           "rect": {
             "x": 0,
-            "y": 1535,
+            "y": 1448,
             "width": 1080,
             "height": 125
           },
@@ -591,8 +756,8 @@
               "name": "MaterialTab",
               "element": "Image",
               "rect": {
-                "x": 120,
-                "y": 1510,
+                "x": 24,
+                "y": 1423,
                 "width": 125,
                 "height": 55
               },
@@ -603,8 +768,8 @@
               "name": "MaterialTitle",
               "element": "Text",
               "rect": {
-                "x": 125,
-                "y": 1517,
+                "x": 32,
+                "y": 1430,
                 "width": 115,
                 "height": 40
               },
@@ -622,7 +787,7 @@
               "element": "Button",
               "rect": {
                 "x": 465,
-                "y": 1545,
+                "y": 1458,
                 "width": 150,
                 "height": 115
               },
@@ -633,9 +798,21 @@
                   "element": "Image",
                   "rect": {
                     "x": 482,
-                    "y": 1545,
+                    "y": 1458,
                     "width": 110,
                     "height": 90
+                  },
+                  "children": []
+                },
+                {
+                  "id": "MaterialCountBack",
+                  "name": "MaterialCountBack",
+                  "element": "Image",
+                  "rect": {
+                    "x": 492,
+                    "y": 1533,
+                    "width": 95,
+                    "height": 35
                   },
                   "children": []
                 },
@@ -645,7 +822,7 @@
                   "element": "Text",
                   "rect": {
                     "x": 492,
-                    "y": 1620,
+                    "y": 1533,
                     "width": 95,
                     "height": 35
                   },
@@ -731,23 +908,243 @@
                 "height": 95
               },
               "children": []
+            }
+          ]
+        },
+        {
+          "id": "ProductDetails",
+          "name": "ProductDetails",
+          "element": "Image",
+          "rect": {
+            "x": 120,
+            "y": 1325,
+            "width": 835,
+            "height": 175
+          },
+          "children": [
+            {
+              "id": "ProductName",
+              "name": "ProductName",
+              "element": "Text",
+              "rect": {
+                "x": 150,
+                "y": 1340,
+                "width": 760,
+                "height": 45
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            },
+            {
+              "id": "Detail",
+              "name": "Detail",
+              "element": "Text",
+              "rect": {
+                "x": 150,
+                "y": 1385,
+                "width": 760,
+                "height": 100
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 27,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            }
+          ]
+        },
+        {
+          "id": "CraftProgress",
+          "name": "CraftProgress",
+          "element": "Image",
+          "rect": {
+            "x": 348,
+            "y": 271.5,
+            "width": 385.5,
+            "height": 37.5
+          },
+          "children": [
+            {
+              "id": "CraftFill",
+              "name": "CraftFill",
+              "element": "Image",
+              "rect": {
+                "x": 351,
+                "y": 274.5,
+                "width": 379.5,
+                "height": 31.5
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "InfoClick",
+          "name": "InfoClick",
+          "element": "Button",
+          "rect": {
+            "x": 970.5,
+            "y": 145,
+            "width": 66,
+            "height": 70.5
+          },
+          "children": []
+        },
+        {
+          "id": "Information",
+          "name": "Information",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "children": [
+            {
+              "id": "InfoShade",
+              "name": "InfoShade",
+              "element": "Image",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 1920
+              },
+              "children": []
+            },
+            {
+              "id": "InfoPanel",
+              "name": "InfoPanel",
+              "element": "Image",
+              "rect": {
+                "x": 31.5,
+                "y": 319.5,
+                "width": 1015.5,
+                "height": 1218
+              },
+              "children": []
+            },
+            {
+              "id": "InfoTitleBack",
+              "name": "InfoTitleBack",
+              "element": "Image",
+              "rect": {
+                "x": 232.5,
+                "y": 324,
+                "width": 612,
+                "height": 99
+              },
+              "children": []
+            },
+            {
+              "id": "InfoTitle",
+              "name": "InfoTitle",
+              "element": "Text",
+              "rect": {
+                "x": 260,
+                "y": 331.5,
+                "width": 560,
+                "height": 73.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 42,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            },
+            {
+              "id": "InfoBody",
+              "name": "InfoBody",
+              "element": "Image",
+              "rect": {
+                "x": 168,
+                "y": 463.5,
+                "width": 742.5,
+                "height": 925.5
+              },
+              "children": []
+            },
+            {
+              "id": "InfoText",
+              "name": "InfoText",
+              "element": "Text",
+              "rect": {
+                "x": 198,
+                "y": 484.5,
+                "width": 699,
+                "height": 885
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 32,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            },
+            {
+              "id": "InfoCloseClick",
+              "name": "InfoCloseClick",
+              "element": "Button",
+              "rect": {
+                "x": 480,
+                "y": 1536,
+                "width": 120,
+                "height": 127.5
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "TaskVisible",
+          "name": "TaskVisible",
+          "element": "Image",
+          "rect": {
+            "x": 33,
+            "y": 720,
+            "width": 467.92499999999995,
+            "height": 89.25
+          },
+          "children": [
+            {
+              "id": "TaskIcon",
+              "name": "TaskIcon",
+              "element": "Image",
+              "rect": {
+                "x": 54.675,
+                "y": 736.575,
+                "width": 45.9,
+                "height": 49.724999999999994
+              },
+              "children": []
             },
             {
               "id": "TaskText",
               "name": "TaskText",
               "element": "Text",
               "rect": {
-                "x": 160,
-                "y": 1775,
-                "width": 730,
-                "height": 50
+                "x": 113.32499999999999,
+                "y": 742.95,
+                "width": 362.09999999999997,
+                "height": 36.974999999999994
               },
               "children": [],
               "text": {
                 "content": "",
-                "fontSize": 24,
+                "fontSize": 26,
                 "alignment": "center",
-                "color": "#392B20"
+                "color": "#3E2C1E"
               }
             },
             {
@@ -755,10 +1152,10 @@
               "name": "ClaimVisible",
               "element": "Container",
               "rect": {
-                "x": 725,
-                "y": 1840,
-                "width": 300,
-                "height": 65
+                "x": 33,
+                "y": 720,
+                "width": 467.92499999999995,
+                "height": 89.25
               },
               "children": [
                 {
@@ -766,10 +1163,10 @@
                   "name": "ClaimClick",
                   "element": "Button",
                   "rect": {
-                    "x": 725,
-                    "y": 1840,
-                    "width": 300,
-                    "height": 65
+                    "x": 33,
+                    "y": 720,
+                    "width": 467.92499999999995,
+                    "height": 89.25
                   },
                   "children": [
                     {
@@ -777,20 +1174,44 @@
                       "name": "ClaimLabel",
                       "element": "Text",
                       "rect": {
-                        "x": 725,
-                        "y": 1840,
-                        "width": 300,
-                        "height": 65
+                        "x": 33,
+                        "y": 720,
+                        "width": 1,
+                        "height": 1
                       },
                       "children": [],
                       "text": {
-                        "content": "领取奖励",
-                        "fontSize": 32,
+                        "content": "",
+                        "fontSize": 1,
                         "alignment": "center",
-                        "color": "#392B20"
+                        "color": "#3E2C1E"
                       }
                     }
                   ]
+                },
+                {
+                  "id": "CompletedTaskIcon",
+                  "name": "CompletedTaskIcon",
+                  "element": "Image",
+                  "rect": {
+                    "x": 54.675,
+                    "y": 736.575,
+                    "width": 45.9,
+                    "height": 49.724999999999994
+                  },
+                  "children": []
+                },
+                {
+                  "id": "TaskCompleteIcon",
+                  "name": "TaskCompleteIcon",
+                  "element": "Image",
+                  "rect": {
+                    "x": 66.15,
+                    "y": 753.15,
+                    "width": 47.175,
+                    "height": 39.525
+                  },
+                  "children": []
                 }
               ]
             }

@@ -1,0 +1,21 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+using Oathx.Core;
+using Oathx.Entity;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+public static class LegacyAcceptanceProbe {
+ static T[] All<T>() where T:Component {return Resources.FindObjectsOfTypeAll<T>().Where(x=>x.gameObject.scene.IsValid()&&x.gameObject.activeInHierarchy).ToArray();}
+ static string Path(Transform t){return t.parent?Path(t.parent)+"/"+t.name:t.name;}
+ static Vector2 Center(Component c){var r=(RectTransform)c.transform;var v=new Vector3[4];r.GetWorldCorners(v);return RectTransformUtility.WorldToScreenPoint(null,(v[0]+v[2])/2);}
+ public static string State(){var e=XEntityManager.GetSingleton().QueryEntity<LoginEntity>();return JsonConvert.SerializeObject(new{frame=Time.frameCount,screen=new[]{Screen.width,Screen.height},views=All<UILogin>().Length,selected=e.selectedServer,recent=e.recentServer,pid=e.pid,canEnter=e.CanEnter(),buttons=All<Button>().Select(x=>new{name=x.name,path=Path(x.transform),interactable=x.IsInteractable()}),dropdowns=All<Dropdown>().Select(x=>new{value=x.value,caption=x.captionText.text,count=x.options.Count}),toggles=All<Toggle>().Select(x=>new{name=x.name,label=x.GetComponentInChildren<Text>().text,center=new[]{Center(x).x,Center(x).y}}),texts=All<Text>().Select(x=>new{name=x.name,text=x.text})});}
+ public static string Click(string target){Component c=All<Selectable>().Single(x=>x.name==target);var data=new PointerEventData(EventSystem.current){position=target=="Blocker"?new Vector2(100,100):Center(c),button=PointerEventData.InputButton.Left};var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);var top=hits.Count>0?hits[0].gameObject:null;var h=top?ExecuteEvents.GetEventHandler<IPointerClickHandler>(top):null;if(h!=c.gameObject)throw new Exception("Blocked "+target+" by "+(top?Path(top.transform):"none"));ExecuteEvents.Execute(h,data,ExecuteEvents.pointerDownHandler);ExecuteEvents.Execute(h,data,ExecuteEvents.pointerUpHandler);ExecuteEvents.Execute(h,data,ExecuteEvents.pointerClickHandler);return JsonConvert.SerializeObject(new{target,top=Path(top.transform),matched=true});}
+ public static string Scroll(string amount){var s=All<ScrollRect>().Single();var data=new PointerEventData(EventSystem.current){position=Center(s.viewport),scrollDelta=new Vector2(0,float.Parse(amount))};var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);var h=hits.Count>0?ExecuteEvents.GetEventHandler<IScrollHandler>(hits[0].gameObject):null;if(h!=s.gameObject)throw new Exception("scroll blocked");ExecuteEvents.Execute(h,data,ExecuteEvents.scrollHandler);return State();}
+ public static string Life(string action){var s=XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<LoginSystem>();if(action=="off")s.Detive();else if(action=="cycle"){s.Detive();s.Active();s.Detive();}else s.Active();return State();}
+ public static string Screenshot(string name){string path=System.IO.Path.GetFullPath(Application.dataPath+"/../../runs/20261201-login-portrait/acceptance/"+name);ScreenCapture.CaptureScreenshot(path,1);return path;}
+}
+
+

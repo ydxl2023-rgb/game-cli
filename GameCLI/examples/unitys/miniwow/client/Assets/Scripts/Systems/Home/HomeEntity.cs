@@ -227,7 +227,11 @@ public sealed class HomeEntity : XEntity
         if (state == null)
             throw new InvalidOperationException("Home configuration is not initialized.");
 
-        return JsonConvert.DeserializeObject<HomeSnapshot>(JsonConvert.SerializeObject(state));
+        var snapshot = JsonConvert.DeserializeObject<HomeSnapshot>(JsonConvert.SerializeObject(state));
+        var settlement = Config.Excel.homeSettlementConfig[village.settlementLevel];
+        snapshot.profile.guildTitle = CommonText.Get(settlement.NameTextID);
+
+        return snapshot;
     }
 
     /// <summary>Rechecks visibility and unlock state at click time.</summary>

@@ -1,3 +1,4 @@
+using Oathx.Entity;
 using System.Collections;
 using Oathx.Widget;
 using UnityEngine;
@@ -19,6 +20,10 @@ public sealed class ReqHomeHospitalClaim : UIRequestEvent { }
 [Config("Assets/Data/Widgets/Hospital/UIHomeHospital.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
 {
+    /// <summary>Original shared product and progress presentation.</summary>
+    [SerializeField]
+    private ConsumablePagePresentation presentation;
+
     /// <summary>Authored material button disabled during its production presentation.</summary>
     [SerializeField]
     private Button materialButton;
@@ -34,6 +39,14 @@ public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
     /// <summary>Authored patient display hidden when no hero is in treatment.</summary>
     [SerializeField]
     private GameObject patient;
+
+    /// <summary>Authored patient countdown shown only during treatment.</summary>
+    [SerializeField]
+    private GameObject treatmentProgress;
+
+    /// <summary>Remaining treatment fraction below the patient.</summary>
+    [SerializeField]
+    private Image treatmentFill;
 
     /// <summary>Current presentation operation, released when this page closes.</summary>
     private Coroutine production;
@@ -64,8 +77,7 @@ public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
         vm.ProductName = CommonText.Get(item.NameTextID);
         vm.ProductIcon = item.IconPath;
         vm.MaterialIcon = material.IconPath;
-        vm.ProductStock = string.Format(CommonText.Get(Config.Excel.TEXT_HOSPITAL_STOCK),
-            village.Count(service.productId));
+        vm.ProductStock = village.Count(service.productId).ToString();
         vm.MaterialStock = village.Count(service.materialId).ToString();
         vm.Gem = gems.ToString();
         vm.PriceBonus = "+" + level.PricePercent + "%";
@@ -76,13 +88,15 @@ public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
         vm.Detail = string.Format(CommonText.Get(Config.Excel.TEXT_HOSPITAL_DETAIL),
             service.recoveryPercent, service.seconds, service.price);
         vm.Gold = village.Count(village.configuration.GoldID).ToString();
-        vm.Revenue = village.Snapshot().hospitalRevenue.ToString();
-        bool relevant = task != null && Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step)
-            && ((HomeVillageAction)step.Action == HomeVillageAction.Craft
-                || (HomeVillageAction)step.Action == HomeVillageAction.Heal
-                || (HomeVillageAction)step.Action == HomeVillageAction.Repair);
+        presentation.Invalidate(level.ID, village.Count(service.productId), service.price);
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        presentation.InvalidateUpgrade(village, tasks, level);
+        bool relevant = task != null && task.configuration.TaskBuildingType == Config.ETaskBuildingType.Hospital;
+        vm.TaskVisible = relevant;
         vm.TaskText = relevant
-            ? Config.Excel.propLanguageById(int.Parse(task.configuration.Description)) : string.Empty;
+            ? string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_TASK),
+                Config.Excel.propLanguageById(int.Parse(task.configuration.Description)),
+                task.progress, task.configuration.FinishValue) : string.Empty;
         vm.ClaimVisible = relevant && task.status == TaskStatus.Completed;
         ShowTreatment(village);
     }
@@ -92,9 +106,13 @@ public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
     public void ShowTreatment(HomeVillageEntity village)
     {
         patient.SetActive(village.recovery == HeroRecoveryPhase.Healing);
+        treatmentProgress.SetActive(village.recovery == HeroRecoveryPhase.Healing);
         if (village.recovery == HeroRecoveryPhase.Healing)
-            vm.Treatment = string.Format(CommonText.Get(Config.Excel.TEXT_HOSPITAL_TREATING),
-                village.hero.healthPercent, village.remainingSeconds);
+        {
+            vm.Treatment = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_OPERATION_SECONDS),
+                Mathf.CeilToInt(village.remainingSeconds));
+            treatmentFill.fillAmount = village.remainingSeconds / village.service.seconds;
+        }
         else
             vm.Treatment = string.Empty;
     }
@@ -133,6 +151,7 @@ public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
     private IEnumerator AnimateProduction(Config.HomeHospitalSetting setting)
     {
         materialButton.interactable = false;
+        vm.Feedback = string.Empty;
         flyingMaterial.gameObject.SetActive(true);
         Vector3 start = materialButton.transform.position;
         Vector3 target = productionTarget.position;
@@ -140,15 +159,15 @@ public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
         while (elapsed < setting.CraftSeconds)
         {
             elapsed += Time.unscaledDeltaTime;
+            presentation.ShowProgress(1f - elapsed / setting.CraftSeconds);
             flyingMaterial.position = Vector3.Lerp(start, target, elapsed / setting.FlightSeconds);
             flyingMaterial.gameObject.SetActive(elapsed < setting.FlightSeconds);
-            vm.Feedback = string.Format(CommonText.Get(Config.Excel.TEXT_HOSPITAL_CRAFTING),
-                Mathf.Max(0f, setting.CraftSeconds - elapsed));
 
             yield return null;
         }
 
         vm.Feedback = string.Empty;
+        presentation.ShowProgress(0f);
         materialButton.interactable = true;
         production = null;
     }

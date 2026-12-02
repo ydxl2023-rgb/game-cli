@@ -111,4 +111,47 @@ public partial class VMHomeOpening : VM
     [Binding(typeof(SyncText))]
     string errorText;
 
+    /// <summary>Original operation bubble resource cost or clearing countdown.</summary>
+    [Binding(typeof(SyncText))]
+    string rescueCost;
+
+    /// <summary>Original second-trip well navigation intention.</summary>
+    [Binding]
+    ButtonClick resourceClick;
+
+    /// <summary>Original construction progress visibility.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool countdownVisible;
+
+    /// <summary>Localized remaining construction time.</summary>
+    [Binding(typeof(SyncText))]
+    string countdownLabel;
+
+    /// <summary>Ends the current opening conversation without advancing its typewriter.</summary>
+    [Binding]
+    ButtonClick dialogueSkipClick;
+
+    /// <summary>Shows skipping only for opening conversations, not village transactions.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool dialogueSkipVisible;
+
+    /// <summary>Original resource-free operation intention.</summary>
+    [Binding]
+    ButtonClick clearClick;
+
+    /// <summary>Localized clearing or rescue caption.</summary>
+    [Binding(typeof(SyncText))]
+    string clearLabel;
+
+    /// <summary>Original instruction beside the operation.</summary>
+    [Binding(typeof(SyncText))]
+    string operationHint;
+
+    /// <summary>Requests receiving the rescued hero from its world button.</summary>
+    [Binding]
+    ButtonClick recruitClick;
+
+    /// <summary>Closes the original obtained-hero presentation.</summary>
+    [Binding]
+    ButtonClick recruitCloseClick;
 }

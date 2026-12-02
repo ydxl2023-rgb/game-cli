@@ -147,11 +147,6 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext2320 = 1555936888;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-30018-Context-24-2-0
-        /// 任务 {0} · {1} ({2}/{3})
-        /// </summary>
-        public const int LGCommonTextContext2420 = 1562945626;
-        /// <summary>
         /// LG-CommonTextConfig-CommonText-30019-Context-25-2-0
         /// 旅店老板
         /// </summary>
@@ -643,7 +638,7 @@ namespace Config
         public const int LGCommonTextContext13620 = 622195466;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-30322-Context-141-2-0
-        /// 确认购买
+        /// 确定购买
         /// </summary>
         public const int LGCommonTextContext14120 = 537071148;
         /// <summary>
@@ -1463,240 +1458,910 @@ namespace Config
         public const int LGCommonTextContext32520 = 833830240;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-309001-Context-329-2-0
-        /// 需要三名可出战的英雄
+        /// 升级效果: 商品售价+{0}%
         /// </summary>
         public const int LGCommonTextContext32920 = 1871634911;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-309002-Context-330-2-0
-        /// 第{0}路 · 第{1}回合
-        /// {2}
-        /// 英雄生命 {3}　敌方生命 {4}
+        /// 升级效果: 使用时间-{0}s
         /// </summary>
         public const int LGCommonTextContext33020 = 1298687336;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-309003-Context-331-2-0
-        /// 胜利 · 赢下 {0}/{1} 路
+        /// 升级效果: 容纳人数+{0}
         /// </summary>
         public const int LGCommonTextContext33120 = 440931720;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-309004-Context-332-2-0
-        /// 战败 · 赢下 {0}/{1} 路
+        /// 已满级
         /// </summary>
         public const int LGCommonTextContext33220 = 882164156;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-309005-Context-333-2-0
-        /// 返回主城
+        /// 消耗品说明
         /// </summary>
         public const int LGCommonTextContext33320 = 1795080924;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-309006-Context-334-2-0
-        /// 跳过战报
+        /// 1、旅店店主和牧师能够消耗材料来制造回复道具；
+        /// 2、旅店店主制造的是回复行动力的道具，牧师制造的是回复血量的道具；
+        /// 3、制造所需的原料可以在探索中获取，或在商人处购买；
+        /// 4、英雄缺少行动力和血量时会自动来到店铺进行补充；
+        /// 5、商品缺货时，英雄会等待补货，请及时补充原料；
         /// </summary>
         public const int LGCommonTextContext33420 = 2112979256;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309011-Context-335-2-0
+        /// LG-CommonTextConfig-CommonText-309007-Context-335-2-0
+        /// 可打造配方
+        /// </summary>
+        public const int LGCommonTextContext33520 = 1332742040;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309008-Context-336-2-0
+        /// 库存装备
+        /// </summary>
+        public const int LGCommonTextContext33620 = 72058708;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309101-Context-338-2-0
+        /// 临时营地I
+        /// </summary>
+        public const int LGCommonTextContext33820 = 26387526;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309102-Context-339-2-0
+        /// 临时营地II
+        /// </summary>
+        public const int LGCommonTextContext33920 = 1901014264;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309103-Context-340-2-0
+        /// 临时营地III
+        /// </summary>
+        public const int LGCommonTextContext34020 = 2035515411;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309104-Context-341-2-0
+        /// 初级村庄I
+        /// </summary>
+        public const int LGCommonTextContext34120 = 617023321;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309105-Context-342-2-0
+        /// 初级村庄II
+        /// </summary>
+        public const int LGCommonTextContext34220 = 1068179371;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309106-Context-343-2-0
+        /// 初级村庄III
+        /// </summary>
+        public const int LGCommonTextContext34320 = 971497997;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309107-Context-344-2-0
+        /// 中级村庄I
+        /// </summary>
+        public const int LGCommonTextContext34420 = 1062778363;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309108-Context-345-2-0
+        /// 中级村庄II
+        /// </summary>
+        public const int LGCommonTextContext34520 = 590413937;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309109-Context-346-2-0
+        /// 中级村庄III
+        /// </summary>
+        public const int LGCommonTextContext34620 = 1112189507;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309110-Context-347-2-0
+        /// 高级村庄I
+        /// </summary>
+        public const int LGCommonTextContext34720 = 363393934;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309111-Context-348-2-0
+        /// 高级村庄II
+        /// </summary>
+        public const int LGCommonTextContext34820 = 2130361612;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309112-Context-349-2-0
+        /// 高级村庄III
+        /// </summary>
+        public const int LGCommonTextContext34920 = 302258902;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309113-Context-350-2-0
+        /// 高级村庄IV
+        /// </summary>
+        public const int LGCommonTextContext35020 = 81856731;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309114-Context-351-2-0
+        /// 高级村庄V
+        /// </summary>
+        public const int LGCommonTextContext35120 = 28989713;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309115-Context-352-2-0
+        /// 高级村庄VI
+        /// </summary>
+        public const int LGCommonTextContext35220 = 1664427919;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309116-Context-353-2-0
+        /// 高级村庄VII
+        /// </summary>
+        public const int LGCommonTextContext35320 = 185000833;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309117-Context-354-2-0
+        /// 高级村庄VIII
+        /// </summary>
+        public const int LGCommonTextContext35420 = 1875940011;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309118-Context-355-2-0
+        /// 高级村庄IX
+        /// </summary>
+        public const int LGCommonTextContext35520 = 1713949185;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309119-Context-356-2-0
+        /// 高级村庄X
+        /// </summary>
+        public const int LGCommonTextContext35620 = 1548309815;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309120-Context-357-2-0
+        /// 无畏要塞I
+        /// </summary>
+        public const int LGCommonTextContext35720 = 696425484;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309121-Context-358-2-0
+        /// 无畏要塞II
+        /// </summary>
+        public const int LGCommonTextContext35820 = 2126773250;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309122-Context-359-2-0
+        /// 无畏要塞III
+        /// </summary>
+        public const int LGCommonTextContext35920 = 1758208640;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309123-Context-360-2-0
+        /// 无畏要塞IV
+        /// </summary>
+        public const int LGCommonTextContext36020 = 742775851;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309124-Context-361-2-0
+        /// 无畏要塞V
+        /// </summary>
+        public const int LGCommonTextContext36120 = 721859341;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309125-Context-362-2-0
+        /// 无畏要塞VI
+        /// </summary>
+        public const int LGCommonTextContext36220 = 1643791043;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309126-Context-363-2-0
+        /// 无畏要塞VII
+        /// </summary>
+        public const int LGCommonTextContext36320 = 1328181537;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309127-Context-364-2-0
+        /// 无畏要塞VIII
+        /// </summary>
+        public const int LGCommonTextContext36420 = 1506339963;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309128-Context-365-2-0
+        /// 无畏要塞IX
+        /// </summary>
+        public const int LGCommonTextContext36520 = 546978405;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309129-Context-366-2-0
+        /// 无畏要塞X
+        /// </summary>
+        public const int LGCommonTextContext36620 = 398513635;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309130-Context-367-2-0
+        /// 暴风之城I
+        /// </summary>
+        public const int LGCommonTextContext36720 = 870013810;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309131-Context-368-2-0
+        /// 暴风之城II
+        /// </summary>
+        public const int LGCommonTextContext36820 = 687667324;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309132-Context-369-2-0
+        /// 暴风之城III
+        /// </summary>
+        public const int LGCommonTextContext36920 = 1812419018;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309133-Context-370-2-0
+        /// 暴风之城IV
+        /// </summary>
+        public const int LGCommonTextContext37020 = 654006587;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309134-Context-371-2-0
+        /// 暴风之城V
+        /// </summary>
+        public const int LGCommonTextContext37120 = 651661837;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309135-Context-372-2-0
+        /// 暴风之城VI
+        /// </summary>
+        public const int LGCommonTextContext37220 = 1661621327;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309136-Context-373-2-0
+        /// 暴风之城VII
+        /// </summary>
+        public const int LGCommonTextContext37320 = 783163733;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309137-Context-374-2-0
+        /// 暴风之城VIII
+        /// </summary>
+        public const int LGCommonTextContext37420 = 583047387;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309138-Context-375-2-0
+        /// 暴风之城IX
+        /// </summary>
+        public const int LGCommonTextContext37520 = 2079018005;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309139-Context-376-2-0
+        /// 暴风之城X
+        /// </summary>
+        public const int LGCommonTextContext37620 = 873026423;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309150-Context-377-2-0
+        /// 升级条件: &lt;color=#FD2B2B&gt;村庄达到{0}&lt;/color&gt;
+        /// </summary>
+        public const int LGCommonTextContext37720 = 618478369;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309151-Context-378-2-0
+        /// 前往
+        /// </summary>
+        public const int LGCommonTextContext37820 = 827358951;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309152-Context-379-2-0
+        /// 获取途径
+        /// </summary>
+        public const int LGCommonTextContext37920 = 885712869;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309203-Context-380-2-0
+        /// 村庄容纳6人
+        /// </summary>
+        public const int LGCommonTextContext38020 = 1658896054;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309204-Context-381-2-0
+        /// 英雄开放12级
+        /// </summary>
+        public const int LGCommonTextContext38120 = 1008938936;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309205-Context-382-2-0
+        /// 税收升至21%
+        /// </summary>
+        public const int LGCommonTextContext38220 = 333421886;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309206-Context-383-2-0
+        /// 村庄容纳7人
+        /// </summary>
+        public const int LGCommonTextContext38320 = 658223372;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309207-Context-384-2-0
+        /// 英雄开放15级
+        /// </summary>
+        public const int LGCommonTextContext38420 = 247276166;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309208-Context-385-2-0
+        /// 税收升至22%
+        /// </summary>
+        public const int LGCommonTextContext38520 = 978367144;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309209-Context-386-2-0
+        /// 村庄容纳9人
+        /// </summary>
+        public const int LGCommonTextContext38620 = 785622814;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309210-Context-387-2-0
+        /// 英雄开放18级
+        /// </summary>
+        public const int LGCommonTextContext38720 = 606726459;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309211-Context-388-2-0
+        /// 税收升至23%
+        /// </summary>
+        public const int LGCommonTextContext38820 = 1457235493;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309212-Context-389-2-0
+        /// 村庄容纳10人
+        /// </summary>
+        public const int LGCommonTextContext38920 = 1446583067;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309213-Context-390-2-0
+        /// 英雄开放22级
+        /// </summary>
+        public const int LGCommonTextContext39020 = 1833722286;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309214-Context-391-2-0
+        /// 税收升至24%
+        /// </summary>
+        public const int LGCommonTextContext39120 = 575775888;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309215-Context-392-2-0
+        /// 村庄容纳11人
+        /// </summary>
+        public const int LGCommonTextContext39220 = 606110738;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309216-Context-393-2-0
+        /// 英雄开放25级
+        /// </summary>
+        public const int LGCommonTextContext39320 = 1519030416;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309217-Context-394-2-0
+        /// 税收升至25%
+        /// </summary>
+        public const int LGCommonTextContext39420 = 1698981590;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309218-Context-395-2-0
+        /// 村庄容纳12人
+        /// </summary>
+        public const int LGCommonTextContext39520 = 670959672;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309219-Context-396-2-0
+        /// 英雄开放28级
+        /// </summary>
+        public const int LGCommonTextContext39620 = 982594658;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309220-Context-397-2-0
+        /// 税收升至26%
+        /// </summary>
+        public const int LGCommonTextContext39720 = 1402561769;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309221-Context-398-2-0
+        /// 村庄容纳13人
+        /// </summary>
+        public const int LGCommonTextContext39820 = 432962051;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309222-Context-399-2-0
+        /// 英雄开放32级
+        /// </summary>
+        public const int LGCommonTextContext39920 = 1847082429;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309223-Context-400-2-0
+        /// 税收升至27%
+        /// </summary>
+        public const int LGCommonTextContext40020 = 11355625;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309224-Context-401-2-0
+        /// 村庄容纳14人
+        /// </summary>
+        public const int LGCommonTextContext40120 = 109164347;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309225-Context-402-2-0
+        /// 英雄开放35级
+        /// </summary>
+        public const int LGCommonTextContext40220 = 1005730873;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309226-Context-403-2-0
+        /// 税收升至28%
+        /// </summary>
+        public const int LGCommonTextContext40320 = 2057474927;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309227-Context-404-2-0
+        /// 村庄容纳15人
+        /// </summary>
+        public const int LGCommonTextContext40420 = 1560079841;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309228-Context-405-2-0
+        /// 英雄开放38级
+        /// </summary>
+        public const int LGCommonTextContext40520 = 2111509027;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309229-Context-406-2-0
+        /// 税收提升至29%
+        /// </summary>
+        public const int LGCommonTextContext40620 = 435093313;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309230-Context-407-2-0
+        /// 英雄开放42级
+        /// </summary>
+        public const int LGCommonTextContext40720 = 565872100;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309231-Context-408-2-0
+        /// 税收升至30%
+        /// </summary>
+        public const int LGCommonTextContext40820 = 1561063582;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309232-Context-409-2-0
+        /// 商店新增商品
+        /// </summary>
+        public const int LGCommonTextContext40920 = 45035980;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309233-Context-410-2-0
+        /// 英雄开放45级
+        /// </summary>
+        public const int LGCommonTextContext41020 = 643082553;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309234-Context-411-2-0
+        /// 税收升至31%
+        /// </summary>
+        public const int LGCommonTextContext41120 = 1719807307;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309236-Context-413-2-0
+        /// 英雄开放48级
+        /// </summary>
+        public const int LGCommonTextContext41320 = 1385346299;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309237-Context-414-2-0
+        /// 税收升至32%
+        /// </summary>
+        public const int LGCommonTextContext41420 = 1055679537;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309239-Context-416-2-0
+        /// 英雄开放52级
+        /// </summary>
+        public const int LGCommonTextContext41620 = 277796221;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309240-Context-417-2-0
+        /// 税收升至33%
+        /// </summary>
+        public const int LGCommonTextContext41720 = 1842154366;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309242-Context-419-2-0
+        /// 英雄开放55级
+        /// </summary>
+        public const int LGCommonTextContext41920 = 479092914;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309243-Context-420-2-0
+        /// 税收升至34%
+        /// </summary>
+        public const int LGCommonTextContext42020 = 397143201;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309245-Context-422-2-0
+        /// 英雄开放58级
+        /// </summary>
+        public const int LGCommonTextContext42220 = 1869242689;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309246-Context-423-2-0
+        /// 税收升至35%
+        /// </summary>
+        public const int LGCommonTextContext42320 = 2050977811;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309248-Context-425-2-0
+        /// 英雄开放60级
+        /// </summary>
+        public const int LGCommonTextContext42520 = 1935355975;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309249-Context-426-2-0
+        /// 税收升至36%
+        /// </summary>
+        public const int LGCommonTextContext42620 = 1784081377;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309251-Context-428-2-0
+        /// 税收升至37%
+        /// </summary>
+        public const int LGCommonTextContext42820 = 1985137998;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309254-Context-430-2-0
+        /// 税收升至38%
+        /// </summary>
+        public const int LGCommonTextContext43020 = 1851954764;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309257-Context-432-2-0
+        /// 税收升至39%
+        /// </summary>
+        public const int LGCommonTextContext43220 = 223875191;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309260-Context-434-2-0
+        /// 税收升至40%
+        /// </summary>
+        public const int LGCommonTextContext43420 = 451010163;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309263-Context-436-2-0
+        /// 税收升至41%
+        /// </summary>
+        public const int LGCommonTextContext43620 = 729366456;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309266-Context-438-2-0
+        /// 税收升至42%
+        /// </summary>
+        public const int LGCommonTextContext43820 = 1070611321;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309269-Context-440-2-0
+        /// 税收升至43%
+        /// </summary>
+        public const int LGCommonTextContext44020 = 1540230967;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309272-Context-442-2-0
+        /// 税收升至44%
+        /// </summary>
+        public const int LGCommonTextContext44220 = 1563702733;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309275-Context-444-2-0
+        /// 税收升至45%
+        /// </summary>
+        public const int LGCommonTextContext44420 = 433311462;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309278-Context-446-2-0
+        /// 税收升至46%
+        /// </summary>
+        public const int LGCommonTextContext44620 = 1460938015;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309281-Context-448-2-0
+        /// 税收升至47%
+        /// </summary>
+        public const int LGCommonTextContext44820 = 1404814989;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309284-Context-450-2-0
+        /// 税收升至48%
+        /// </summary>
+        public const int LGCommonTextContext45020 = 709929283;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309287-Context-452-2-0
+        /// 税收升至49%
+        /// </summary>
+        public const int LGCommonTextContext45220 = 682879868;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309290-Context-454-2-0
+        /// 税收升至50%
+        /// </summary>
+        public const int LGCommonTextContext45420 = 1011377310;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309293-Context-456-2-0
+        /// 税收升至51%
+        /// </summary>
+        public const int LGCommonTextContext45620 = 1495664989;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309296-Context-458-2-0
+        /// 税收升至52%
+        /// </summary>
+        public const int LGCommonTextContext45820 = 259844720;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309299-Context-460-2-0
+        /// 税收升至53%
+        /// </summary>
+        public const int LGCommonTextContext46020 = 117686614;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309302-Context-462-2-0
+        /// 税收升至54%
+        /// </summary>
+        public const int LGCommonTextContext46220 = 1836239019;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309305-Context-464-2-0
+        /// 税收升至55%
+        /// </summary>
+        public const int LGCommonTextContext46420 = 185899712;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309308-Context-466-2-0
+        /// 税收升至56%
+        /// </summary>
+        public const int LGCommonTextContext46620 = 2023879969;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309311-Context-468-2-0
+        /// 税收升至57%
+        /// </summary>
+        public const int LGCommonTextContext46820 = 487945265;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309314-Context-470-2-0
+        /// 税收升至58%
+        /// </summary>
+        public const int LGCommonTextContext47020 = 2032468947;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309153-Context-475-2-0
+        /// 村庄晋升
+        /// </summary>
+        public const int LGCommonTextContext47520 = 348525075;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309154-Context-476-2-0
+        /// 晋升预览
+        /// </summary>
+        public const int LGCommonTextContext47620 = 1599294375;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309155-Context-477-2-0
+        /// 晋升条件
+        /// </summary>
+        public const int LGCommonTextContext47720 = 916990495;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309156-Context-478-2-0
+        /// 晋升
+        /// </summary>
+        public const int LGCommonTextContext47820 = 861623411;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309157-Context-479-2-0
+        /// 完成章节任务{0}
+        /// </summary>
+        public const int LGCommonTextContext47920 = 1941004803;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309158-Context-480-2-0
+        /// 通关关卡{0}
+        /// </summary>
+        public const int LGCommonTextContext48020 = 182666942;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309159-Context-481-2-0
+        /// 条件未达成
+        /// </summary>
+        public const int LGCommonTextContext48120 = 1062365094;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309160-Context-482-2-0
+        /// 金币不足，请前往税收获取
+        /// </summary>
+        public const int LGCommonTextContext48220 = 1271764115;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309161-Context-483-2-0
+        /// 升级条件: &lt;color=#FD2B2B&gt;完成章节任务{0}&lt;/color&gt;
+        /// </summary>
+        public const int LGCommonTextContext48320 = 818865099;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30042-Context-486-2-0
+        /// 火是灭了……可病床、药柜和治疗台都毁了。如果不马上修好医院，这些伤员撑不过今晚....
+        /// </summary>
+        public const int LGCommonTextContext48620 = 1808255285;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30043-Context-487-2-0
+        /// 你握紧手中的退伍军饷
+        /// 做出了第一个决定
+        /// </summary>
+        public const int LGCommonTextContext48720 = 710605701;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30044-Context-488-2-0
+        /// 我需要进医院治疗一下！
+        /// </summary>
+        public const int LGCommonTextContext48820 = 1565044777;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30046-Context-490-2-0
+        /// 盾战
+        /// </summary>
+        public const int LGCommonTextContext49020 = 1903462778;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30047-Context-491-2-0
+        /// 点击任意处关闭界面
+        /// </summary>
+        public const int LGCommonTextContext49120 = 1670358534;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30048-Context-492-2-0
+        /// 沉重打击
+        /// </summary>
+        public const int LGCommonTextContext49220 = 618905134;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30049-Context-493-2-0
+        /// 坚韧之心
+        /// </summary>
+        public const int LGCommonTextContext49320 = 823702834;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30050-Context-494-2-0
+        /// 身强体壮
+        /// </summary>
+        public const int LGCommonTextContext49420 = 377513097;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30051-Context-495-2-0
+        /// 1级
+        /// </summary>
+        public const int LGCommonTextContext49520 = 1742957877;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30052-Context-496-2-0
+        /// 2星解锁
+        /// </summary>
+        public const int LGCommonTextContext49620 = 5444241;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30053-Context-497-2-0
+        /// 3星解锁
+        /// </summary>
+        public const int LGCommonTextContext49720 = 1986314165;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319001-Context-498-2-0
+        /// 需要三名可出战的英雄
+        /// </summary>
+        public const int LGCommonTextContext49820 = 1705161669;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319002-Context-499-2-0
+        /// 第{0}路 · 第{1}回合
+        /// {2}
+        /// 英雄生命 {3}　敌方生命 {4}
+        /// </summary>
+        public const int LGCommonTextContext49920 = 1509404155;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319003-Context-500-2-0
+        /// 胜利 · 赢下 {0}/{1} 路
+        /// </summary>
+        public const int LGCommonTextContext50020 = 654421013;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319004-Context-501-2-0
+        /// 战败 · 赢下 {0}/{1} 路
+        /// </summary>
+        public const int LGCommonTextContext50120 = 1010794087;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319005-Context-502-2-0
+        /// 返回主城
+        /// </summary>
+        public const int LGCommonTextContext50220 = 1738831093;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319006-Context-503-2-0
+        /// 跳过战报
+        /// </summary>
+        public const int LGCommonTextContext50320 = 1532626499;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319011-Context-504-2-0
         /// 加伦 对 野猪
         /// </summary>
-        public const int LGCommonTextContext33520 = 1035116215;
+        public const int LGCommonTextContext50420 = 1694150738;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309012-Context-336-2-0
+        /// LG-CommonTextConfig-CommonText-319012-Context-505-2-0
         /// 凯 对 豺狼弓箭手
         /// </summary>
-        public const int LGCommonTextContext33620 = 923557463;
+        public const int LGCommonTextContext50520 = 1960058608;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309013-Context-337-2-0
+        /// LG-CommonTextConfig-CommonText-319013-Context-506-2-0
         /// 托比 对 豺狼人霍尔
         /// </summary>
-        public const int LGCommonTextContext33720 = 1661973111;
+        public const int LGCommonTextContext50620 = 456460974;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309020-Context-338-2-0
+        /// LG-CommonTextConfig-CommonText-319020-Context-507-2-0
         /// 队{0}
         /// </summary>
-        public const int LGCommonTextContext33820 = 1136578408;
+        public const int LGCommonTextContext50720 = 1829876823;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309022-Context-340-2-0
+        /// LG-CommonTextConfig-CommonText-319022-Context-509-2-0
         /// 集结通关需至少赢下两路战斗
         /// </summary>
-        public const int LGCommonTextContext34020 = 1059547101;
+        public const int LGCommonTextContext50920 = 781370319;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309023-Context-341-2-0
+        /// LG-CommonTextConfig-CommonText-319023-Context-510-2-0
         /// 第{0}波
         /// </summary>
-        public const int LGCommonTextContext34120 = 833651597;
+        public const int LGCommonTextContext51020 = 1930816810;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309025-Context-343-2-0
+        /// LG-CommonTextConfig-CommonText-319025-Context-512-2-0
         /// 队{0}
         /// {1}
         /// 
         /// 伤害  {2}
         /// 剩余生命  {3}
         /// </summary>
-        public const int LGCommonTextContext34320 = 27983741;
+        public const int LGCommonTextContext51220 = 1443354014;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309026-Context-344-2-0
+        /// LG-CommonTextConfig-CommonText-319026-Context-513-2-0
         /// 通关
         /// </summary>
-        public const int LGCommonTextContext34420 = 466419373;
+        public const int LGCommonTextContext51320 = 1135744068;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309027-Context-345-2-0
+        /// LG-CommonTextConfig-CommonText-319027-Context-514-2-0
         /// 战败
         /// </summary>
-        public const int LGCommonTextContext34520 = 398166013;
+        public const int LGCommonTextContext51420 = 489638602;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309100-Context-346-2-0
+        /// LG-CommonTextConfig-CommonText-319100-Context-515-2-0
         /// 成员集结中…
         /// </summary>
-        public const int LGCommonTextContext34620 = 1719854080;
+        public const int LGCommonTextContext51520 = 1867723245;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309101-Context-347-2-0
+        /// LG-CommonTextConfig-CommonText-319101-Context-516-2-0
         /// 冲冲冲
         /// </summary>
-        public const int LGCommonTextContext34720 = 2074927056;
+        public const int LGCommonTextContext51620 = 999623075;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309102-Context-348-2-0
+        /// LG-CommonTextConfig-CommonText-319102-Context-517-2-0
         /// 首领来袭
         /// </summary>
-        public const int LGCommonTextContext34820 = 1108222624;
+        public const int LGCommonTextContext51720 = 1185870677;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309103-Context-349-2-0
+        /// LG-CommonTextConfig-CommonText-319103-Context-518-2-0
         /// 豺狼人霍尔
         /// </summary>
-        public const int LGCommonTextContext34920 = 653027472;
+        public const int LGCommonTextContext51820 = 290341167;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309104-Context-350-2-0
+        /// LG-CommonTextConfig-CommonText-319104-Context-519-2-0
         /// 怒火连斩
         /// </summary>
-        public const int LGCommonTextContext35020 = 1633714443;
+        public const int LGCommonTextContext51920 = 1049521701;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309105-Context-351-2-0
+        /// LG-CommonTextConfig-CommonText-319105-Context-520-2-0
         /// 闪避
         /// </summary>
-        public const int LGCommonTextContext35120 = 1700622479;
+        public const int LGCommonTextContext52020 = 1919013062;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309106-Context-352-2-0
+        /// LG-CommonTextConfig-CommonText-319106-Context-521-2-0
         /// 任务成功
         /// </summary>
-        public const int LGCommonTextContext35220 = 905128139;
+        public const int LGCommonTextContext52120 = 77893456;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309107-Context-353-2-0
+        /// LG-CommonTextConfig-CommonText-319107-Context-522-2-0
         /// 任务失败
         /// </summary>
-        public const int LGCommonTextContext35320 = 1301312223;
+        public const int LGCommonTextContext52220 = 972476122;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309109-Context-355-2-0
+        /// LG-CommonTextConfig-CommonText-319109-Context-524-2-0
         /// 载入中...
         /// </summary>
-        public const int LGCommonTextContext35520 = 209878511;
+        public const int LGCommonTextContext52420 = 1724793238;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309110-Context-356-2-0
+        /// LG-CommonTextConfig-CommonText-319110-Context-525-2-0
         /// 通关奖励
         /// </summary>
-        public const int LGCommonTextContext35620 = 1359396528;
+        public const int LGCommonTextContext52520 = 1553748263;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309111-Context-357-2-0
+        /// LG-CommonTextConfig-CommonText-319111-Context-526-2-0
         /// 队伍{0}
         /// </summary>
-        public const int LGCommonTextContext35720 = 964766020;
+        public const int LGCommonTextContext52620 = 1700499425;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309112-Context-358-2-0
+        /// LG-CommonTextConfig-CommonText-319112-Context-527-2-0
         /// 通关霍尔山1.山脚
         /// </summary>
-        public const int LGCommonTextContext35820 = 1298575020;
+        public const int LGCommonTextContext52720 = 1621203307;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309113-Context-359-2-0
+        /// LG-CommonTextConfig-CommonText-319113-Context-528-2-0
         /// 任务奖励
         /// </summary>
-        public const int LGCommonTextContext35920 = 1130628264;
+        public const int LGCommonTextContext52820 = 1364221209;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309114-Context-360-2-0
+        /// LG-CommonTextConfig-CommonText-319114-Context-529-2-0
         /// 成员集结完成，准备出发
         /// </summary>
-        public const int LGCommonTextContext36020 = 2070068345;
+        public const int LGCommonTextContext52920 = 1523833871;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309120-Context-361-2-0
+        /// LG-CommonTextConfig-CommonText-319120-Context-530-2-0
         /// &lt;瞬影连击&gt;
         /// </summary>
-        public const int LGCommonTextContext36120 = 622513849;
+        public const int LGCommonTextContext53020 = 868501570;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309121-Context-362-2-0
+        /// LG-CommonTextConfig-CommonText-319121-Context-531-2-0
         /// 连击率提升
         /// </summary>
-        public const int LGCommonTextContext36220 = 613578751;
+        public const int LGCommonTextContext53120 = 473164170;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309122-Context-363-2-0
+        /// LG-CommonTextConfig-CommonText-319122-Context-532-2-0
         /// {0}坦克  {1}输出  0治疗
         /// </summary>
-        public const int LGCommonTextContext36320 = 1093309501;
+        public const int LGCommonTextContext53220 = 1551677778;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309123-Context-364-2-0
+        /// LG-CommonTextConfig-CommonText-319123-Context-533-2-0
         /// &lt;沉重打击&gt;
         /// </summary>
-        public const int LGCommonTextContext36420 = 1079678943;
+        public const int LGCommonTextContext53320 = 1674337386;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309124-Context-365-2-0
+        /// LG-CommonTextConfig-CommonText-319124-Context-534-2-0
         /// &lt;整装速射&gt;
         /// </summary>
-        public const int LGCommonTextContext36520 = 1786282009;
+        public const int LGCommonTextContext53420 = 2071917290;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309125-Context-366-2-0
+        /// LG-CommonTextConfig-CommonText-319125-Context-535-2-0
         /// 新生平原
         /// </summary>
-        public const int LGCommonTextContext36620 = 356745463;
+        public const int LGCommonTextContext53520 = 1072589234;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309127-Context-368-2-0
+        /// LG-CommonTextConfig-CommonText-319127-Context-537-2-0
         /// 斯坦恩村临时守备令
         /// </summary>
-        public const int LGCommonTextContext36820 = 1174608167;
+        public const int LGCommonTextContext53720 = 881634578;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309128-Context-369-2-0
+        /// LG-CommonTextConfig-CommonText-319128-Context-538-2-0
         /// ——斯坦恩村临时守备令
         /// </summary>
-        public const int LGCommonTextContext36920 = 1064241273;
+        public const int LGCommonTextContext53820 = 272406418;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309201-Context-372-2-0
+        /// LG-CommonTextConfig-CommonText-319201-Context-541-2-0
         /// 点击英雄编辑队伍  剩余：&lt;color=#FFE34D&gt;{0}次&lt;/color&gt;
         /// </summary>
-        public const int LGCommonTextContext37220 = 858721725;
+        public const int LGCommonTextContext54120 = 1079674030;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309202-Context-373-2-0
+        /// LG-CommonTextConfig-CommonText-319202-Context-542-2-0
         /// 交换
         /// </summary>
-        public const int LGCommonTextContext37320 = 998142591;
+        public const int LGCommonTextContext54220 = 436722154;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309203-Context-374-2-0
+        /// LG-CommonTextConfig-CommonText-319203-Context-543-2-0
         /// 替换
         /// </summary>
-        public const int LGCommonTextContext37420 = 1523099337;
+        public const int LGCommonTextContext54320 = 1545376786;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309204-Context-375-2-0
+        /// LG-CommonTextConfig-CommonText-319204-Context-544-2-0
         /// 生命：{0}%
         /// </summary>
-        public const int LGCommonTextContext37520 = 1856594231;
+        public const int LGCommonTextContext54420 = 2134998814;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309205-Context-376-2-0
+        /// LG-CommonTextConfig-CommonText-319205-Context-545-2-0
         /// 没有行动次数
         /// </summary>
-        public const int LGCommonTextContext37620 = 2056117341;
+        public const int LGCommonTextContext54520 = 93900326;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309131-Context-377-2-0
+        /// LG-CommonTextConfig-CommonText-319131-Context-546-2-0
         /// {0}级
         /// </summary>
-        public const int LGCommonTextContext37720 = 1881784116;
+        public const int LGCommonTextContext54620 = 1402246381;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309133-Context-379-2-0
+        /// LG-CommonTextConfig-CommonText-319133-Context-548-2-0
         /// 瞬影连击
         /// </summary>
-        public const int LGCommonTextContext37920 = 1702726536;
+        public const int LGCommonTextContext54820 = 659446573;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-309134-Context-380-2-0
-        /// 沉重打击
-        /// </summary>
-        public const int LGCommonTextContext38020 = 40114689;
-        /// <summary>
-        /// LG-CommonTextConfig-CommonText-309135-Context-381-2-0
+        /// LG-CommonTextConfig-CommonText-319135-Context-550-2-0
         /// 整装速射
         /// </summary>
-        public const int LGCommonTextContext38120 = 1076797825;
+        public const int LGCommonTextContext55020 = 1007819858;
         /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录

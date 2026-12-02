@@ -1,5 +1,9 @@
 [
   {
+    "arguments": [
+      "asset",
+      "refresh"
+    ],
     "result": {
       "ok": true,
       "status": "completed",
@@ -11,20 +15,20 @@
         "filter": "",
         "totalMatched": 0,
         "returnedCount": 0,
-        "respondedAtUtc": "2026-11-26T06:06:41.4513245Z",
+        "respondedAtUtc": "2026-11-30T06:40:40.8190351Z",
         "assets": []
       },
       "error": {
         "code": "",
         "message": ""
       }
-    },
-    "arguments": [
-      "asset",
-      "refresh"
-    ]
+    }
   },
   {
+    "arguments": [
+      "compile",
+      "--wait"
+    ],
     "result": {
       "ok": true,
       "status": "completed",
@@ -32,19 +36,27 @@
       "data": {
         "waited": true,
         "isCompiling": false,
-        "respondedAtUtc": "2026-11-26T06:06:47.4584388Z"
+        "respondedAtUtc": "2026-11-30T06:40:50.2301013Z"
       },
       "error": {
         "code": "",
         "message": ""
       }
-    },
-    "arguments": [
-      "compile",
-      "--wait"
-    ]
+    }
   },
   {
+    "arguments": [
+      "ugui",
+      "UIHomeOpening",
+      "--json",
+      "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\miniwow\\tools\\opening/ui.json",
+      "--manifest",
+      "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\miniwow\\tools\\opening/materials.json",
+      "--prefab",
+      "Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+      "--dry-run",
+      "--no-scene-replace"
+    ],
     "result": {
       "ok": true,
       "status": "validated",
@@ -57,18 +69,20 @@
         "assetsFolder": "Assets/Data/Widgets/Common/Icons",
         "dryRun": true,
         "sceneInstanceReplaced": false,
-        "nodeCount": 32,
+        "nodeCount": 51,
         "assetsCopied": 0,
         "spritesReferenced": 0,
         "issues": [],
         "message": "ugui dry-run passed",
-        "respondedAtUtc": "2026-11-26T06:06:48.2458189Z"
+        "respondedAtUtc": "2026-11-30T06:40:50.785671Z"
       },
       "error": {
         "code": "",
         "message": ""
       }
-    },
+    }
+  },
+  {
     "arguments": [
       "ugui",
       "UIHomeOpening",
@@ -78,15 +92,12 @@
       "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\miniwow\\tools\\opening/materials.json",
       "--prefab",
       "Assets/Data/Widgets/Home/UIHomeOpening.prefab",
-      "--dry-run",
       "--no-scene-replace"
-    ]
-  },
-  {
+    ],
     "result": {
       "ok": true,
       "status": "completed",
-      "message": "Created prefab Assets/Data/Widgets/Home/UIHomeOpening.prefab from ../tools/opening/ui.json (32 node(s), 4 asset(s)).",
+      "message": "Created prefab Assets/Data/Widgets/Home/UIHomeOpening.prefab from ../tools/opening/ui.json (51 node(s), 12 asset(s)).",
       "data": {
         "uiName": "UIHomeOpening",
         "jsonFile": "../tools/opening/ui.json",
@@ -95,52 +106,20 @@
         "assetsFolder": "Assets/Data/Widgets/Common/Icons",
         "dryRun": false,
         "sceneInstanceReplaced": false,
-        "nodeCount": 32,
-        "assetsCopied": 4,
-        "spritesReferenced": 19,
+        "nodeCount": 51,
+        "assetsCopied": 12,
+        "spritesReferenced": 49,
         "issues": [],
-        "message": "Created prefab Assets/Data/Widgets/Home/UIHomeOpening.prefab from ../tools/opening/ui.json (32 node(s), 4 asset(s)).",
-        "respondedAtUtc": "2026-11-26T06:06:48.843421Z"
+        "message": "Created prefab Assets/Data/Widgets/Home/UIHomeOpening.prefab from ../tools/opening/ui.json (51 node(s), 12 asset(s)).",
+        "respondedAtUtc": "2026-11-30T06:40:51.5457414Z"
       },
       "error": {
         "code": "",
         "message": ""
       }
-    },
-    "arguments": [
-      "ugui",
-      "UIHomeOpening",
-      "--json",
-      "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\miniwow\\tools\\opening/ui.json",
-      "--manifest",
-      "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\miniwow\\tools\\opening/materials.json",
-      "--prefab",
-      "Assets/Data/Widgets/Home/UIHomeOpening.prefab",
-      "--no-scene-replace"
-    ]
+    }
   },
   {
-    "result": {
-      "ok": true,
-      "status": "completed",
-      "message": "component added",
-      "data": {
-        "action": "add",
-        "assetPath": "Assets/Data/Widgets/Home/UIHomeOpening.prefab",
-        "instanceId": 1003948,
-        "objectPath": "UIHomeOpening",
-        "requestedComponent": "UIHomeOpening",
-        "resolvedComponent": "UIHomeOpening",
-        "componentInstanceId": -773094,
-        "added": true,
-        "removed": false,
-        "respondedAtUtc": "2026-11-26T06:06:49.0031972Z"
-      },
-      "error": {
-        "code": "",
-        "message": ""
-      }
-    },
     "arguments": [
       "components",
       "add",
@@ -150,9 +129,39 @@
       "UIHomeOpening",
       "--component",
       "UIHomeOpening"
-    ]
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component added",
+      "data": {
+        "action": "add",
+        "assetPath": "Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+        "instanceId": 54974,
+        "objectPath": "UIHomeOpening",
+        "requestedComponent": "UIHomeOpening",
+        "resolvedComponent": "UIHomeOpening",
+        "componentInstanceId": -47412,
+        "added": true,
+        "removed": false,
+        "respondedAtUtc": "2026-11-30T06:40:51.7790422Z"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
   },
   {
+    "arguments": [
+      "widget-metadata",
+      "UIHomeOpening",
+      "--vm",
+      "VMHomeOpening",
+      "--prefab",
+      "Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+      "--dry-run"
+    ],
     "result": {
       "ok": true,
       "status": "dry-run",
@@ -163,26 +172,25 @@
         "prefabPath": "Assets/Data/Widgets/Home/UIHomeOpening.prefab",
         "dryRun": true,
         "metadataAdded": true,
-        "fieldCount": 27,
-        "boundTargetCount": 27,
+        "fieldCount": 33,
+        "boundTargetCount": 33,
         "issues": []
       },
       "error": {
         "code": "",
         "message": ""
       }
-    },
+    }
+  },
+  {
     "arguments": [
       "widget-metadata",
       "UIHomeOpening",
       "--vm",
       "VMHomeOpening",
       "--prefab",
-      "Assets/Data/Widgets/Home/UIHomeOpening.prefab",
-      "--dry-run"
-    ]
-  },
-  {
+      "Assets/Data/Widgets/Home/UIHomeOpening.prefab"
+    ],
     "result": {
       "ok": true,
       "status": "generated",
@@ -193,22 +201,14 @@
         "prefabPath": "Assets/Data/Widgets/Home/UIHomeOpening.prefab",
         "dryRun": false,
         "metadataAdded": true,
-        "fieldCount": 27,
-        "boundTargetCount": 27,
+        "fieldCount": 33,
+        "boundTargetCount": 33,
         "issues": []
       },
       "error": {
         "code": "",
         "message": ""
       }
-    },
-    "arguments": [
-      "widget-metadata",
-      "UIHomeOpening",
-      "--vm",
-      "VMHomeOpening",
-      "--prefab",
-      "Assets/Data/Widgets/Home/UIHomeOpening.prefab"
-    ]
+    }
   }
 ]

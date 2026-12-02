@@ -1,3 +1,4 @@
+using Oathx.Entity;
 using System;
 using System.Linq;
 using System.Collections;
@@ -24,6 +25,10 @@ public sealed class ReqInnClaim : UIRequestEvent { }
 [Config("Assets/Data/Widgets/Inn/UIInn.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIInn : UIWidget<VMInn>
 {
+    /// <summary>Original shared product and progress presentation.</summary>
+    [SerializeField]
+    private ConsumablePagePresentation presentation;
+
     /// <summary>Authored material control disabled during the production presentation.</summary>
     [SerializeField]
     private Button materialButton;
@@ -66,22 +71,26 @@ public sealed class UIInn : UIWidget<VMInn>
         vm.Title = string.Format(CommonText.Get(Config.Excel.TEXT_INN_LEVEL), levelNumber);
         vm.Gold = village.Count(village.configuration.GoldID).ToString();
         vm.Gem = home.Snapshot().profile.gem.ToString();
-        vm.Revenue = state.innRevenue.ToString();
+        presentation.Invalidate(level.ID, village.Count(service.productId), service.price);
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        presentation.InvalidateUpgrade(village, tasks, level);
         vm.RepairVisible = levelNumber == 0;
         vm.BusinessVisible = levelNumber > 0;
-        vm.RestVisible = levelNumber > 0;
+        vm.RestVisible = levelNumber > 0 && state.energyPercent < 100 && state.innRestEndTicks == 0;
         vm.Patient = state.innRestEndTicks != 0;
         bool relevant = task != null && task.configuration.TaskBuildingType == Config.ETaskBuildingType.Hotel;
+        vm.TaskVisible = relevant;
         vm.TaskText = relevant
-            ? Config.Excel.propLanguageById(int.Parse(task.configuration.Description)) : string.Empty;
+            ? string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_TASK),
+                Config.Excel.propLanguageById(int.Parse(task.configuration.Description)),
+                task.progress, task.configuration.FinishValue) : string.Empty;
         vm.ClaimVisible = relevant && task.status == TaskStatus.Completed;
         vm.RepairCost = string.Format(CommonText.Get(Config.Excel.TEXT_INN_REPAIR),
             village.buildings.GetRepairCosts(inn.buildingId).Sum(row => row.Amount));
         vm.ProductName = CommonText.Get(product.NameTextID);
         vm.ProductIcon = product.IconPath;
         vm.MaterialIcon = material.IconPath;
-        vm.ProductStock = string.Format(CommonText.Get(Config.Excel.TEXT_HOSPITAL_STOCK),
-            village.Count(service.productId));
+        vm.ProductStock = village.Count(service.productId).ToString();
         vm.MaterialStock = village.Count(service.materialId).ToString();
         vm.ProductsVisible = village.Count(service.productId) > 0;
         vm.EmptyVisible = !vm.ProductsVisible;
@@ -91,7 +100,7 @@ public sealed class UIInn : UIWidget<VMInn>
         vm.Detail = string.Format(CommonText.Get(Config.Excel.TEXT_INN_DETAIL),
             service.recoveryPercent, service.seconds, service.price);
         vm.Energy = state.innRestEndTicks == 0
-            ? string.Format(CommonText.Get(Config.Excel.TEXT_INN_ENERGY), state.energyPercent)
+            ? string.Empty
             : string.Format(CommonText.Get(Config.Excel.TEXT_INN_RESTING),
                 Math.Max(0, (state.innRestEndTicks - DateTime.UtcNow.Ticks) / (double)TimeSpan.TicksPerSecond));
     }
@@ -128,21 +137,22 @@ public sealed class UIInn : UIWidget<VMInn>
     private IEnumerator AnimateProduction()
     {
         materialButton.interactable = false;
+        vm.Feedback = string.Empty;
         float elapsed = 0f;
         float seconds = Config.Excel.homeInnSettingConfig[60017].CraftSeconds;
         Vector3 start = materialButton.transform.position;
         while (elapsed < seconds)
         {
             elapsed += Time.unscaledDeltaTime;
+            presentation.ShowProgress(1f - elapsed / seconds);
             flyingMaterial.gameObject.SetActive(elapsed < 0.5f);
             flyingMaterial.position = Vector3.Lerp(start, productionTarget.position, elapsed / 0.5f);
-            vm.Feedback = string.Format(CommonText.Get(Config.Excel.TEXT_HOSPITAL_CRAFTING),
-                Mathf.Max(0f, seconds - elapsed));
 
             yield return null;
         }
 
-        vm.Feedback = CommonText.Get(Config.Excel.TEXT_INN_CRAFTED);
+        vm.Feedback = string.Empty;
+        presentation.ShowProgress(0f);
         materialButton.interactable = true;
         production = null;
     }

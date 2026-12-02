@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
@@ -8,7 +8,7 @@ using UnityEngine;
 public sealed class HomeReady : IEvent { }
 
 /// <summary>Owns the Home page and its scene runtime.</summary>
-public sealed class HomeSystem : RuntimeSystem
+public sealed partial class HomeSystem : RuntimeSystem
 {
     /// <summary>Facility pages currently owning scene input.</summary>
     private readonly System.Collections.Generic.HashSet<int> facilityPages =
@@ -28,8 +28,10 @@ public sealed class HomeSystem : RuntimeSystem
         Subscribe<ReqHomeOpeningRescue>(OnOpeningRescue);
         Subscribe<ReqHomeOpeningClaim>(OnOpeningClaim);
         Subscribe<HomeOpeningChanged>(OnOpeningChanged);
+        Subscribe<HomeOpeningResourceFlight>(OnOpeningResourceFlight);
         Subscribe<HomeOpeningOperationProgress>(OnOpeningOperationProgress);
         Subscribe<TaskChanged>(OnTaskChanged);
+        Subscribe<TaskClaimed>(OnTaskClaimed);
         Subscribe<ReqHomeVillageAction>(OnVillageAction);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<HomeVillageTreatmentProgress>(OnVillageTreatmentProgress);
@@ -52,6 +54,10 @@ public sealed class HomeSystem : RuntimeSystem
         Subscribe<HomeManualMovementStarted>(OnManualMovementStarted);
         Subscribe<HomeResidentNavigationRequested>(OnResidentNavigationRequested);
         Subscribe<HomeResidentNavigationCancelled>(OnResidentNavigationCancelled);
+        Subscribe<ReqHomeSettlement>(OnSettlement);
+        Subscribe<ReqHomeSettlementClose>(OnSettlementClose);
+        Subscribe<ReqHomeSettlementUpgrade>(OnSettlementUpgrade);
+        Subscribe<HomeBuildingUpgradeRequested>(OnBuildingUpgrade);
 
         return InstallHome();
     }
@@ -94,7 +100,11 @@ public sealed class HomeSystem : RuntimeSystem
         var runtime = GetRuntime();
         bool changed = widget.ShowMap(visible);
         if (changed)
+        {
             runtime.SetInputEnabled(!visible);
+            if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry))
+                entry.ShowMap(visible);
+        }
 
         return changed;
     }
@@ -189,6 +199,7 @@ public sealed class HomeSystem : RuntimeSystem
             residentGuide.Complete(false);
 
         residentGuide = null;
+        XPluginUtility.FireEvent(new TaskGuideCancelled());
         XPluginUtility.FireEvent(new HomeSessionClosing());
         facilityPages.Clear();
         XPluginUtility.FireEvent(new TaskRewardsRegistered { receiver = null });
@@ -202,7 +213,8 @@ public sealed class HomeSystem : RuntimeSystem
             typeof(UIHome),
             typeof(UIHomeOpening),
             typeof(UIHomeHospitalEntry),
-            typeof(UIHomeRecruitEntry)
+            typeof(UIHomeRecruitEntry),
+            typeof(UIHomeSettlement)
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
@@ -255,6 +267,8 @@ public sealed class HomeSystem : RuntimeSystem
     /// <param name="widget">The initialized opening overlay.</param>
     private void OnOpeningOpened(UIHomeOpening widget)
     {
+        var runtime = GetRuntime();
+        runtime.BindOpening(widget);
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         entity.opening.Reconcile(tasks);
@@ -374,7 +388,7 @@ public sealed class HomeSystem : RuntimeSystem
         else if (Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var purchase)
             && (HomeVillageAction)purchase.Action == HomeVillageAction.Purchase)
         {
-            OpenShop();
+            XPluginUtility.FireEvent(new TaskGuideRequested { taskId = task.configuration.ID });
 
             return;
         }
@@ -433,7 +447,7 @@ public sealed class HomeSystem : RuntimeSystem
             snapshot.profile.energy, snapshot.profile.energyLimit);
         Refresh();
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
-            home.InvalidateOpening(entity.opening, tasks.GetTrackedTask());
+            home.InvalidateOpening(entity.opening, tasks.GetTrackedTask(), entity.village.initialRecruitmentComplete);
 
         if (entity.opening.phase == HomeOpeningPhase.AwaitRecruit
             && UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
@@ -462,12 +476,36 @@ public sealed class HomeSystem : RuntimeSystem
         RefreshOpening();
     }
 
+    /// <summary>Routes resource presentation without exposing a view to the logical actor.</summary>
+    /// <param name="message">Original collection or consumption flight.</param>
+    private void OnOpeningResourceFlight(HomeOpeningResourceFlight message)
+    {
+        var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var widget))
+            widget.PlayResourceFlight(entity.opening, message.receiving);
+    }
+
     /// <summary>Refreshes after the task system commits progress or a claim.</summary>
     /// <param name="message">The committed task change.</param>
     private void OnTaskChanged(TaskChanged message)
     {
         if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out _))
             RefreshOpening();
+    }
+
+    /// <summary>Displays only newly committed task rewards in the scene.</summary>
+    /// <param name="message">The authoritative claim result.</param>
+    private void OnTaskClaimed(TaskClaimed message)
+    {
+        if (message.result != TaskClaimResult.Claimed)
+            return;
+
+        var configuration = Config.Excel.taskConfig[message.taskId];
+        if (configuration.Rewards.Count == 0)
+            return;
+
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
+            overlay.PlayTaskRewards(configuration);
     }
 
     /// <summary>Projects entity progress to Home without accessing either view model.</summary>
@@ -483,7 +521,7 @@ public sealed class HomeSystem : RuntimeSystem
             overlay.Invalidate(opening, task);
 
         if (ui.TryGetWidget<UIHome>(out var home))
-            home.InvalidateOpening(opening, task);
+            home.InvalidateOpening(opening, task, entity.village.initialRecruitmentComplete);
 
         var runtime = GetRuntime();
         bool villagePanel = task != null && opening.phase == HomeOpeningPhase.AwaitRecruit
@@ -529,6 +567,15 @@ public sealed class HomeSystem : RuntimeSystem
     /// <param name="message">Task-owned presentation handle and numeric building identity.</param>
     private void OnTaskPresentation(TaskPresentationRequested message)
     {
+        if (message.action.operation == TaskPresentation.ShowMain)
+        {
+            XPluginUtility.FireEvent(new HomeMainRequested());
+            message.accepted = true;
+            message.action.Complete(true);
+
+            return;
+        }
+
         if (message.action.operation != TaskPresentation.Navigate)
             return;
 
@@ -651,6 +698,12 @@ public sealed class HomeSystem : RuntimeSystem
             facilityPages.Add(message.systemId);
         else
             facilityPages.Remove(message.systemId);
+
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry))
+            entry.ShowFacility(facilityPages.Count > 0);
+
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
+            overlay.CoverTaskRewards(facilityPages.Count > 0);
 
         if (message.systemId == 10008)
         {

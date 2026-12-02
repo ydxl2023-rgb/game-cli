@@ -34,18 +34,30 @@
           "name": "Gold",
           "element": "Text",
           "rect": {
-            "x": 30,
-            "y": 60,
-            "width": 500,
-            "height": 70
+            "x": 72,
+            "y": 142,
+            "width": 160,
+            "height": 48
           },
           "children": [],
           "text": {
             "content": "",
-            "fontSize": 32,
+            "fontSize": 28,
             "alignment": "center",
-            "color": "#3E2C1E"
+            "color": "#F7E7C4"
           }
+        },
+        {
+          "id": "GoldIcon",
+          "name": "GoldIcon",
+          "element": "Image",
+          "rect": {
+            "x": 25,
+            "y": 145,
+            "width": 45,
+            "height": 45
+          },
+          "children": []
         },
         {
           "id": "Background",
@@ -53,9 +65,9 @@
           "element": "Image",
           "rect": {
             "x": 0,
-            "y": 570,
+            "y": 650,
             "width": 1080,
-            "height": 1350
+            "height": 1270
           },
           "children": []
         },
@@ -65,9 +77,9 @@
           "element": "Image",
           "rect": {
             "x": 0,
-            "y": 570,
+            "y": 650,
             "width": 1080,
-            "height": 95
+            "height": 80
           },
           "children": [
             {
@@ -75,82 +87,236 @@
               "name": "Title",
               "element": "Text",
               "rect": {
-                "x": 30,
-                "y": 570,
-                "width": 1020,
-                "height": 95
+                "x": 20,
+                "y": 657,
+                "width": 500,
+                "height": 60
               },
               "children": [],
               "text": {
                 "content": "铁匠铺",
-                "fontSize": 42,
-                "alignment": "center",
-                "color": "#3E2C1E"
+                "fontSize": 36,
+                "alignment": "left",
+                "color": "#FFDC00"
               }
+            },
+            {
+              "id": "CollectClick",
+              "name": "CollectClick",
+              "element": "Button",
+              "rect": {
+                "x": 690,
+                "y": 662,
+                "width": 190,
+                "height": 55
+              },
+              "children": [
+                {
+                  "id": "RevenueIcon",
+                  "name": "RevenueIcon",
+                  "element": "Image",
+                  "rect": {
+                    "x": 690,
+                    "y": 667,
+                    "width": 48,
+                    "height": 48
+                  },
+                  "children": []
+                },
+                {
+                  "id": "Revenue",
+                  "name": "Revenue",
+                  "element": "Text",
+                  "rect": {
+                    "x": 742,
+                    "y": 664,
+                    "width": 135,
+                    "height": 50
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 28,
+                    "alignment": "center",
+                    "color": "#F7E7C4"
+                  }
+                }
+              ]
             }
           ]
         },
         {
-          "id": "LocalRule",
-          "name": "LocalRule",
-          "element": "Text",
+          "id": "Recommendation",
+          "name": "Recommendation",
+          "element": "Image",
           "rect": {
-            "x": 30,
-            "y": 680,
-            "width": 1020,
-            "height": 55
+            "x": 0,
+            "y": 730,
+            "width": 1080,
+            "height": 234
           },
-          "children": [],
-          "text": {
-            "content": "首级武器 · 打造并出售给英雄",
-            "fontSize": 28,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
+          "children": []
         },
         {
-          "id": "Revenue",
-          "name": "Revenue",
-          "element": "Text",
+          "id": "CatalogVisible",
+          "name": "CatalogVisible",
+          "element": "Container",
           "rect": {
-            "x": 30,
-            "y": 750,
-            "width": 620,
-            "height": 65
-          },
-          "children": [],
-          "text": {
-            "content": "",
-            "fontSize": 32,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
-        },
-        {
-          "id": "CollectClick",
-          "name": "CollectClick",
-          "element": "Button",
-          "rect": {
-            "x": 700,
-            "y": 745,
-            "width": 330,
-            "height": 75
+            "x": 0,
+            "y": 964,
+            "width": 1080,
+            "height": 791
           },
           "children": [
             {
-              "id": "CollectLabel",
-              "name": "CollectLabel",
+              "id": "CatalogPanel",
+              "name": "CatalogPanel",
+              "element": "Image",
+              "rect": {
+                "x": 34.5,
+                "y": 1043.5,
+                "width": 1012.5,
+                "height": 711.5
+              },
+              "children": []
+            },
+            {
+              "id": "CatalogTitle",
+              "name": "CatalogTitle",
               "element": "Text",
               "rect": {
-                "x": 700,
-                "y": 745,
-                "width": 330,
-                "height": 75
+                "x": 426,
+                "y": 964,
+                "width": 231,
+                "height": 63
               },
               "children": [],
               "text": {
-                "content": "收取收入",
-                "fontSize": 30,
+                "content": "",
+                "fontSize": 36,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            },
+            {
+              "id": "LeftLine",
+              "name": "LeftLine",
+              "element": "Image",
+              "rect": {
+                "x": 279,
+                "y": 991,
+                "width": 114,
+                "height": 22.5
+              },
+              "children": []
+            },
+            {
+              "id": "RightLine",
+              "name": "RightLine",
+              "element": "Image",
+              "rect": {
+                "x": 687,
+                "y": 991,
+                "width": 114,
+                "height": 22.5
+              },
+              "children": []
+            },
+            {
+              "id": "Entries",
+              "name": "Entries",
+              "element": "Container",
+              "rect": {
+                "x": 52.5,
+                "y": 1058.5,
+                "width": 984,
+                "height": 685
+              },
+              "children": [
+                {
+                  "id": "Viewport",
+                  "name": "Viewport",
+                  "element": "Container",
+                  "rect": {
+                    "x": 52.5,
+                    "y": 1058.5,
+                    "width": 984,
+                    "height": 685
+                  },
+                  "children": [
+                    {
+                      "id": "Content",
+                      "name": "Content",
+                      "element": "Container",
+                      "rect": {
+                        "x": 52.5,
+                        "y": 1058.5,
+                        "width": 984,
+                        "height": 685
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HeroVisible",
+          "name": "HeroVisible",
+          "element": "Container",
+          "rect": {
+            "x": 34.5,
+            "y": 1043.5,
+            "width": 1012.5,
+            "height": 711.5
+          },
+          "children": [
+            {
+              "id": "HeroCard",
+              "name": "HeroCard",
+              "element": "Image",
+              "rect": {
+                "x": 52.5,
+                "y": 1058.5,
+                "width": 979.5,
+                "height": 241.5
+              },
+              "children": []
+            },
+            {
+              "id": "HeroText",
+              "name": "HeroText",
+              "element": "Text",
+              "rect": {
+                "x": 260,
+                "y": 1080,
+                "width": 710,
+                "height": 70
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 40,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            },
+            {
+              "id": "EquipmentText",
+              "name": "EquipmentText",
+              "element": "Text",
+              "rect": {
+                "x": 260,
+                "y": 1170,
+                "width": 710,
+                "height": 80
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36,
                 "alignment": "center",
                 "color": "#3E2C1E"
               }
@@ -202,114 +368,14 @@
           ]
         },
         {
-          "id": "CatalogVisible",
-          "name": "CatalogVisible",
-          "element": "Container",
-          "rect": {
-            "x": 30,
-            "y": 860,
-            "width": 1020,
-            "height": 750
-          },
-          "children": [
-            {
-              "id": "Entries",
-              "name": "Entries",
-              "element": "Container",
-              "rect": {
-                "x": 30,
-                "y": 860,
-                "width": 1020,
-                "height": 750
-              },
-              "children": [
-                {
-                  "id": "Viewport",
-                  "name": "Viewport",
-                  "element": "Container",
-                  "rect": {
-                    "x": 30,
-                    "y": 860,
-                    "width": 1020,
-                    "height": 750
-                  },
-                  "children": [
-                    {
-                      "id": "Content",
-                      "name": "Content",
-                      "element": "Container",
-                      "rect": {
-                        "x": 30,
-                        "y": 860,
-                        "width": 1020,
-                        "height": 750
-                      },
-                      "children": []
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "HeroVisible",
-          "name": "HeroVisible",
-          "element": "Container",
-          "rect": {
-            "x": 30,
-            "y": 860,
-            "width": 1020,
-            "height": 750
-          },
-          "children": [
-            {
-              "id": "HeroText",
-              "name": "HeroText",
-              "element": "Text",
-              "rect": {
-                "x": 60,
-                "y": 940,
-                "width": 960,
-                "height": 180
-              },
-              "children": [],
-              "text": {
-                "content": "",
-                "fontSize": 40,
-                "alignment": "center",
-                "color": "#3E2C1E"
-              }
-            },
-            {
-              "id": "EquipmentText",
-              "name": "EquipmentText",
-              "element": "Text",
-              "rect": {
-                "x": 60,
-                "y": 1170,
-                "width": 960,
-                "height": 160
-              },
-              "children": [],
-              "text": {
-                "content": "",
-                "fontSize": 36,
-                "alignment": "center",
-                "color": "#3E2C1E"
-              }
-            }
-          ]
-        },
-        {
           "id": "Feedback",
           "name": "Feedback",
           "element": "Text",
           "rect": {
-            "x": 30,
-            "y": 1630,
-            "width": 1020,
-            "height": 90
+            "x": 100,
+            "y": 1690,
+            "width": 880,
+            "height": 55
           },
           "children": [],
           "text": {
@@ -320,32 +386,69 @@
           }
         },
         {
+          "id": "Footer",
+          "name": "Footer",
+          "element": "Image",
+          "rect": {
+            "x": 0,
+            "y": 1755,
+            "width": 1080,
+            "height": 165
+          },
+          "children": [
+            {
+              "id": "CloseClick",
+              "name": "CloseClick",
+              "element": "Button",
+              "rect": {
+                "x": 20,
+                "y": 1780,
+                "width": 110,
+                "height": 95
+              },
+              "children": []
+            }
+          ]
+        },
+        {
           "id": "RecipesClick",
           "name": "RecipesClick",
           "element": "Button",
           "rect": {
-            "x": 40,
-            "y": 1740,
-            "width": 310,
-            "height": 80
+            "x": 175.5,
+            "y": 1755,
+            "width": 172.5,
+            "height": 165
           },
           "children": [
+            {
+              "id": "RecipeIcon",
+              "name": "RecipeIcon",
+              "element": "Image",
+              "rect": {
+                "x": 213,
+                "y": 1767,
+                "width": 90,
+                "height": 96
+              },
+              "children": []
+            },
             {
               "id": "RecipesLabel",
               "name": "RecipesLabel",
               "element": "Text",
               "rect": {
-                "x": 40,
-                "y": 1740,
-                "width": 310,
-                "height": 80
+                "x": 183,
+                "y": 1860,
+                "width": 157.5,
+                "height": 54
               },
               "children": [],
               "text": {
-                "content": "配方",
-                "fontSize": 30,
+                "content": "图纸",
+                "fontSize": 28,
                 "alignment": "center",
-                "color": "#3E2C1E"
+                "color": "#F7E7C4"
               }
             }
           ]
@@ -355,28 +458,40 @@
           "name": "ShelfClick",
           "element": "Button",
           "rect": {
-            "x": 385,
-            "y": 1740,
-            "width": 310,
-            "height": 80
+            "x": 363,
+            "y": 1755,
+            "width": 172.5,
+            "height": 165
           },
           "children": [
+            {
+              "id": "ShelfIcon",
+              "name": "ShelfIcon",
+              "element": "Image",
+              "rect": {
+                "x": 400.5,
+                "y": 1767,
+                "width": 90,
+                "height": 96
+              },
+              "children": []
+            },
             {
               "id": "ShelfLabel",
               "name": "ShelfLabel",
               "element": "Text",
               "rect": {
-                "x": 385,
-                "y": 1740,
-                "width": 310,
-                "height": 80
+                "x": 370.5,
+                "y": 1860,
+                "width": 157.5,
+                "height": 54
               },
               "children": [],
               "text": {
                 "content": "货架",
-                "fontSize": 30,
+                "fontSize": 28,
                 "alignment": "center",
-                "color": "#3E2C1E"
+                "color": "#F7E7C4"
               }
             }
           ]
@@ -386,73 +501,41 @@
           "name": "HeroClick",
           "element": "Button",
           "rect": {
-            "x": 730,
-            "y": 1740,
-            "width": 310,
-            "height": 80
+            "x": 550.5,
+            "y": 1755,
+            "width": 172.5,
+            "height": 165
           },
           "children": [
+            {
+              "id": "HeroIcon",
+              "name": "HeroIcon",
+              "element": "Image",
+              "rect": {
+                "x": 588,
+                "y": 1767,
+                "width": 90,
+                "height": 96
+              },
+              "children": []
+            },
             {
               "id": "HeroLabel",
               "name": "HeroLabel",
               "element": "Text",
               "rect": {
-                "x": 730,
-                "y": 1740,
-                "width": 310,
-                "height": 80
+                "x": 558,
+                "y": 1860,
+                "width": 157.5,
+                "height": 54
               },
               "children": [],
               "text": {
-                "content": "英雄",
-                "fontSize": 30,
+                "content": "交易",
+                "fontSize": 28,
                 "alignment": "center",
-                "color": "#3E2C1E"
+                "color": "#F7E7C4"
               }
-            }
-          ]
-        },
-        {
-          "id": "Footer",
-          "name": "Footer",
-          "element": "Image",
-          "rect": {
-            "x": 0,
-            "y": 1840,
-            "width": 1080,
-            "height": 80
-          },
-          "children": [
-            {
-              "id": "CloseClick",
-              "name": "CloseClick",
-              "element": "Button",
-              "rect": {
-                "x": 25,
-                "y": 1845,
-                "width": 330,
-                "height": 70
-              },
-              "children": [
-                {
-                  "id": "CloseLabel",
-                  "name": "CloseLabel",
-                  "element": "Text",
-                  "rect": {
-                    "x": 25,
-                    "y": 1845,
-                    "width": 330,
-                    "height": 70
-                  },
-                  "children": [],
-                  "text": {
-                    "content": "返回村庄",
-                    "fontSize": 30,
-                    "alignment": "center",
-                    "color": "#3E2C1E"
-                  }
-                }
-              ]
             }
           ]
         }

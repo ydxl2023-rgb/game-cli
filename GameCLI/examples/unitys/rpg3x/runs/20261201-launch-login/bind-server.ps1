@@ -1,0 +1,5 @@
+$cli='G:/gameai/ugame-ai-cli/app/client/Library/UnityCLI/UnityCLI.exe'
+$project='G:/Works/GameCLI/GameCLI/examples/unitys/rpg3x/client'
+& $cli --project $project --format json modify --asset Assets/Data/Widgets/ServerSelect/ServerSelect.prefab --path 'ServerSelect/TopZhuangShi/ServerChooseNode/ServerSelectBg/ServerItem' --component Metadata --property classGuid --value '513278cbfd1961843b6dc9cea022567e'
+& $cli --project $project --format json modify --asset Assets/Data/Widgets/ServerSelect/ServerSelect.prefab --path 'ServerSelect' --component Metadata --property classGuid --value '172d706881fed5644b371af46e1e00b5'
+& $cli --project $project --format json modify --asset Assets/Data/Widgets/ServerSelect/ServerSelect.prefab --path 'ServerSelect/TopZhuangShi/ServerChooseNode/ServerSelectBg/GridCell' --component Metadata --property classGuid --value 'b111eca48cf127b41ab62d6e130eeb76'

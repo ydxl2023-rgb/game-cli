@@ -399,7 +399,7 @@ add(items,operation,"OperatedLevel","Text",(133,504,70,70),"",16,"#FFFFFF")
 add(items,operation,"OperatedHealth","Text",box(detail['attrList1'],base),"",24,"#E3D7B6")
 operation_texts=read(ROOT/'client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes')['data']
 operation_language=read(ROOT/'client/Assets/Data/Jsons/Excels/LanguageConfig.bytes')['data']
-for name,key,text_id in (("HeroSwap","swapBtn",309202),("HeroReplace","kickBtn",309203)):
+for name,key,text_id in (("HeroSwap","swapBtn",319202),("HeroReplace","kickBtn",319203)):
     b=box(detail[key],base)
     button=add(items,operation,name,"Button",b)
     art(manifest,"operate_button_"+name,"Common/images/common_button_2.png",[name],"../../../")

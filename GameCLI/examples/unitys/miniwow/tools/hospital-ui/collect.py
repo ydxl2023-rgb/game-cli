@@ -38,9 +38,9 @@ def collect():
         ['ID','int','原等级ID'], ['BuildingID','int','建筑ID'], ['Level','int','等级'],
         ['Power','int','战力'], ['Model','string','原始建成模型路径'], ['BuildSeconds','int','建造时间'],
         ['PricePercent','int','服务价格加成百分比'], ['CutSeconds','int','使用时间减少秒数'],
-        ['Capacity','int','同时消费人数']
+        ['Capacity','int','同时消费人数'], ['JumpGuideID','int','原前往引导链']
     ], [[row['ID'],60018,row['Level'],row['BuildingPower'],row['ModelPath'],row['BuildingUpNeedTime'],
-         row['Effect']['PricePct'],row['Effect']['CutCdSec'],row['Effect']['PeopleNum']] for row in levels])
+         row['Effect']['PricePct'],row['Effect']['CutCdSec'],row['Effect']['PeopleNum'],row['JumpType']] for row in levels])
     sheet('HomeBuildingCost', [
         ['ID','int','等级ID乘10加费用序号'], ['LevelID','int','目标等级ID'],
         ['ItemID','int','消耗物品'], ['Amount','int','数量']

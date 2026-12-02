@@ -30,6 +30,7 @@ public static class MiniwowBlacksmithSetup
         try
         {
             ImportSprites();
+            Configure("Assets/Data/Widgets/Common/Micros/UIBlacksmithMaterial.prefab", false, true);
             Configure("Assets/Data/Widgets/Common/Micros/UIBlacksmithEntry.prefab", false, true);
             Configure("Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab", true, false);
             Configure("Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab", false, false);
@@ -48,14 +49,14 @@ public static class MiniwowBlacksmithSetup
     private static void ImportSprites()
     {
         var rows = JArray.Parse(File.ReadAllText(toolsPath + "imports.json"));
-        var borders = JArray.Parse(File.ReadAllText("../tools/hospital-ui/slice-borders.json"));
+        var borders = JArray.Parse(File.ReadAllText("../tools/ui-polish/slice-borders.json"));
         foreach (string path in rows.Select(row => (string)row["destination"]).Distinct())
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
             importer.mipmapEnabled = false;
-            var border = borders.FirstOrDefault(row => (string)row["name"] == Path.GetFileNameWithoutExtension(path));
+            var border = borders.FirstOrDefault(row => (string)row["path"] == path);
             if (border != null)
             {
                 var values = border["border"];
@@ -79,6 +80,11 @@ public static class MiniwowBlacksmithSetup
             foreach (var graphic in root.GetComponentsInChildren<Graphic>(true))
                 graphic.raycastTarget = graphic.GetComponent<Button>();
 
+            var font = AssetDatabase.LoadAssetAtPath<Font>(
+                "Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
+            foreach (var text in root.GetComponentsInChildren<Text>(true))
+                text.font = font;
+
             foreach (var image in root.GetComponentsInChildren<Image>(true))
             {
                 if (image.sprite && image.sprite.border != Vector4.zero)
@@ -91,7 +97,19 @@ public static class MiniwowBlacksmithSetup
                 rect.anchorMin = new Vector2(0f, 1f);
                 rect.anchorMax = rect.anchorMin;
                 rect.pivot = new Vector2(0.5f, 0.5f);
-                rect.sizeDelta = new Vector2(1020f, 195f);
+                rect.sizeDelta = root.name == "UIBlacksmithMaterial"
+                    ? new Vector2(181.5f, 319.5f) : new Vector2(235.5f, 337.5f);
+                var regular = AssetDatabase.LoadAssetAtPath<Font>(
+                    "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf");
+                foreach (var text in root.GetComponentsInChildren<Text>(true))
+                {
+                    text.font = regular;
+                    if (root.name == "UIBlacksmithMaterial")
+                    {
+                        text.fontSize = 30;
+                        text.color = new Color32(255, 245, 228, 255);
+                    }
+                }
                 rect.localScale = Vector3.one;
             }
             else
@@ -108,6 +126,8 @@ public static class MiniwowBlacksmithSetup
                 shade.rectTransform.offsetMax = Vector2.zero;
                 if (!modal)
                     BindList(root);
+                else
+                    MiniwowUiPolishSetup.BindForge(root);
             }
 
             PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -147,7 +167,7 @@ public static class MiniwowBlacksmithSetup
                 rect.anchorMin = Vector2.zero;
                 rect.anchorMax = Vector2.one;
                 rect.offsetMin = Vector2.zero;
-                rect.offsetMax = new Vector2(0f, -570f);
+                rect.offsetMax = new Vector2(0f, -650f);
             }
         }
     }
@@ -179,15 +199,18 @@ public static class MiniwowBlacksmithSetup
 
         image.color = Color.clear;
         image.raycastTarget = true;
-        var layout = content.GetComponent<VerticalLayoutGroup>();
-        if (!layout)
-            layout = content.gameObject.AddComponent<VerticalLayoutGroup>();
+        var oldLayout = content.GetComponent<VerticalLayoutGroup>();
+        if (oldLayout)
+            UnityEngine.Object.DestroyImmediate(oldLayout);
 
-        layout.spacing = 12f;
-        layout.childControlHeight = false;
-        layout.childControlWidth = false;
-        layout.childForceExpandHeight = false;
-        layout.childForceExpandWidth = false;
+        var layout = content.GetComponent<GridLayoutGroup>();
+        if (!layout)
+            layout = content.gameObject.AddComponent<GridLayoutGroup>();
+
+        layout.cellSize = new Vector2(235.5f, 337.5f);
+        layout.spacing = new Vector2(14f, 12f);
+        layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        layout.constraintCount = 4;
         content.anchorMin = new Vector2(0f, 1f);
         content.anchorMax = new Vector2(1f, 1f);
         content.pivot = new Vector2(0.5f, 1f);
@@ -205,6 +228,7 @@ public static class MiniwowBlacksmithSetup
         template.SetActive(false);
         var gold = nodes["Gold"].GetComponent<Text>();
         gold.color = new Color32(247, 231, 196, 255);
-        nodes["Title"].GetComponent<Text>().color = gold.color;
+        nodes["Title"].GetComponent<Text>().color = new Color32(255, 220, 0, 255);
+        nodes["CollectClick"].GetComponent<Image>().color = Color.clear;
     }
 }

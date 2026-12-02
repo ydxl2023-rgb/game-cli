@@ -22,6 +22,18 @@ public sealed class TaskGuideTarget : MonoBehaviour
     /// <summary>The presentation currently waiting for this button.</summary>
     private TaskFingerAction action;
 
+    /// <summary>Announces an authored target when its asynchronously loaded page becomes available.</summary>
+    public static event Action<string, TaskGuideTarget> registered;
+
+    /// <summary>Checks whether the requested page has registered its authored target.</summary>
+    /// <param name="key">Configured target token.</param>
+    /// <param name="target">The available target.</param>
+    /// <returns>Whether the target is currently registered.</returns>
+    public static bool TryResolve(string key, out TaskGuideTarget target)
+    {
+        return targets.TryGetValue(key, out target);
+    }
+
     /// <summary>Resolves a visible target without searching scene paths.</summary>
     /// <param name="key">Configured target token.</param>
     /// <returns>The currently registered target.</returns>
@@ -71,6 +83,7 @@ public sealed class TaskGuideTarget : MonoBehaviour
         targets.Add(targetKey, this);
         finger.SetActive(false);
         GetComponent<Button>().onClick.AddListener(OnClicked);
+        registered?.Invoke(targetKey, this);
     }
 
     /// <summary>Unregisters closed targets and releases any pending presentation.</summary>

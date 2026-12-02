@@ -1,0 +1,13 @@
+using Oathx.Widget;
+
+/// <summary>Original forging material card projected from a configured recipe cost.</summary>
+public partial class VMBlacksmithMaterial : VM
+{
+    /// <summary>Original material sprite path.</summary>
+    [Binding(typeof(SyncSprite))]
+    string icon;
+
+    /// <summary>Available and required quantities.</summary>
+    [Binding(typeof(SyncText))]
+    string amount;
+}

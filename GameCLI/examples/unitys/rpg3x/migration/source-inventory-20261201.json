@@ -1,0 +1,1447 @@
+{
+  "schemaVersion": 1,
+  "source": "D:\\Works\\rpg3x\\master\\v0",
+  "unityVersion": "m_EditorVersion: 2021.3.43f1",
+  "scope": "File inventory only; not a behavioral or runtime audit. No source writes.",
+  "counts": {
+    "lua": 120,
+    "bridge": 82,
+    "tables": 30,
+    "widgetPrefabs": 45,
+    "artWidgetPrefabs": 0,
+    "scenes": 7
+  },
+  "groups": {
+    "lua": [
+      {
+        "path": "programmer/code/Scripts/Application.lua",
+        "bytes": 1540,
+        "sha256": "ac37bd14bd815347c8c812aa9c496cfe267edf154da1332ecf3331f03a409a2c"
+      },
+      {
+        "path": "programmer/code/Scripts/EditorApplication.lua",
+        "bytes": 463,
+        "sha256": "2a2abb71694a9d57ede1a56a6d2aa434814184a921f67723bd217fc257044898"
+      },
+      {
+        "path": "programmer/code/Scripts/requires.lua",
+        "bytes": 3890,
+        "sha256": "36e30314a6e3532d8850bb1aa7984484ab13ebaeec0737f9c8ca41d9812971b8"
+      },
+      {
+        "path": "programmer/code/Scripts/Admin/XAdmin.lua",
+        "bytes": 2787,
+        "sha256": "f9f0921ac1505250f4bf1754b5aaa18344e35d11ae5d2718e205017080de18b6"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XAttribute.lua",
+        "bytes": 6866,
+        "sha256": "0b31951934b8e9cbf186db469ad6c430ba60df3e6d4fff95fb1c9c3f6b801741"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XClass.lua",
+        "bytes": 2818,
+        "sha256": "ed0d7d8a7c7795f181941d7d800c0a3765caae70e72bb7b9469af1bfddd9ac57"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XCorePlugin.lua",
+        "bytes": 1384,
+        "sha256": "8c6d9b28b8eb5339e81da2bb7b141b952c5a50d4971e38e5ae309739b95b357a"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XCoroutineWrap.lua",
+        "bytes": 521,
+        "sha256": "d8c4e758b377cc454ac74e97955c262a1c99e965b41e331e0c4c82b57d65ad33"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XEntity.lua",
+        "bytes": 3033,
+        "sha256": "9629dc5bff216ab8d82f4f9510104202d76557c6583c2d53f4b191e293b0eaec"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XEntityComponent.lua",
+        "bytes": 1435,
+        "sha256": "fb2a63863edc2f9af6bd64f3b0a1bf7d5a30a03f52fdba62cca91ba415e4246f"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XEntityManager.lua",
+        "bytes": 936,
+        "sha256": "26a7b872e56c70959685d4e6647c4f970ebdb7535b7fa3df0f71fbd8db9e3419"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XEventDispatch.lua",
+        "bytes": 4686,
+        "sha256": "5a3089180ca0762c5dc370cd2b81844cfb48c3d95567669319343789bf5561b1"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XEventManager.lua",
+        "bytes": 2754,
+        "sha256": "d8df3b9d19eb0d914a0ab28e082a16dfbbbddf019427ce040b02fe5b2a92b717"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XEventModule.lua",
+        "bytes": 2445,
+        "sha256": "c71fe5bd49ac4164f3bfc52e5c53584980e72c623bb08c6c2c98a5ebbe063e8c"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XGlobalFunc.lua",
+        "bytes": 5714,
+        "sha256": "a1ecab46a28623c447570a73c965010098cbe8e616be310b99a745804ffbf175"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XLog.lua",
+        "bytes": 3076,
+        "sha256": "32d14f5449a579a26ee05789f73b51981b639b5ff8e99bd3bf3c0ddbf6de8df3"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XLuaBehaviour.lua",
+        "bytes": 252,
+        "sha256": "fd5656389dfe352fda1e1574d1a89af14eec1948204e16585fb76d9b2c17d3f3"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XPluginManager.lua",
+        "bytes": 1903,
+        "sha256": "aeed767e2cfdfe555f170e9a2824a0856fe4a81b0343fec67a39924be520c415"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XRandom.lua",
+        "bytes": 1000,
+        "sha256": "fb1bb7ad67fdb821c7421f6b636079d8c9ac44f8a5ced0674d89ea53deaadf7c"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XRootContext.lua",
+        "bytes": 3524,
+        "sha256": "e7d7a54a8649beb86c399f5dfe1a6df11e2419358aae5766359248b19febc10e"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XStateMachine.lua",
+        "bytes": 3406,
+        "sha256": "07ec9a244e4ce2daf79900b2844f2caba8a9affa2290e96d39280d6d644c6aad"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XValue.lua",
+        "bytes": 1358,
+        "sha256": "a329e52eba78421c99a6c3b245d7d21f17076c45dd9db3f99f0985495abeecbb"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XWebRpc.lua",
+        "bytes": 3726,
+        "sha256": "aa07091cb25aa4fbc80abfd60c6570c6566836f712403807b5d9cb177141c122"
+      },
+      {
+        "path": "programmer/code/Scripts/Core/XYieldStateMachine.lua",
+        "bytes": 8445,
+        "sha256": "0a172245e28570834666cfaa886036d8259bcdadfeec03897e96aade550c0227"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/resmng.lua",
+        "bytes": 11304,
+        "sha256": "f12b71483eed89145c81ccfa7db5e4f5bdccb32ab049005989a20ee6b81d0ffe"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/AI/XAIActor.lua",
+        "bytes": 11344,
+        "sha256": "3a86c8a24d332aef3199d16ee2cdfb1a7c819166b93534c1e6b0cef44f56953e"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/AI/XAIEnemy.lua",
+        "bytes": 289,
+        "sha256": "d5d98eed820407f33a6ced2ca639398715af4237ac94a9f330c926a21759f651"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/AI/XAIInput.lua",
+        "bytes": 4914,
+        "sha256": "d63f6acb7e535147e849355569a27572802824ae8e52e4c7b56f98c70f372d57"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/AI/XAIInteractive.lua",
+        "bytes": 441,
+        "sha256": "e2718ac98f77672dac8ea65040af78d3b73d9321aa95fad457a9baf55dc76dd4"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/AI/XAIPastor.lua",
+        "bytes": 292,
+        "sha256": "7c50cd0b15ced4829b3e54c203f582ddfc753226369d2877c766be34c404f7eb"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/AI/XAIPet.lua",
+        "bytes": 1942,
+        "sha256": "2b256e3aebce93703ccf5841fec5c4ba75770f5cdbb7b6773406ab11a4456926"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/AI/XAIPlayer.lua",
+        "bytes": 294,
+        "sha256": "a64cc9dfd3bc04adb42d11aca7c1e3b3c13853bca6782db7f7503b65798432a7"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/AI/XInput.lua",
+        "bytes": 3747,
+        "sha256": "91b898e0171befb0d73f8201dc04c41ecf78688cf4afd7bdc0f28263f3099ec4"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Common/XAttrCalculator.lua",
+        "bytes": 1823,
+        "sha256": "7f23e74f6e5ced216d366792e2ed3d9a239d404257700f3c240f9fbe0f551b8f"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Common/XBattleEffect.lua",
+        "bytes": 20454,
+        "sha256": "db26c268501b2e3e40266e86f7be046ca5a9057635121a24e4b177da9b78b50a"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Common/XBuffFactory.lua",
+        "bytes": 2162,
+        "sha256": "c75feec074330fcf0d19062c0fd2a5a049ee1cb868dc1dfbd7238fc708c5027c"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Common/XCondition.lua",
+        "bytes": 879,
+        "sha256": "9c7d2b1832708d9be0290b5e320ba8b81b0c278362b0bb5f22691f4e7d8aef28"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Common/XDamageEvent.lua",
+        "bytes": 1297,
+        "sha256": "706b779add735c588fa24f6a69dd1c34dba6e6c90d07886557063b9ef811aa3f"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Common/XItemFactory.lua",
+        "bytes": 13341,
+        "sha256": "ba0a1e0d1cfdb01c72e07f2bc3a6c19797b4a936ce56e2c140bfdbf2a8b56a30"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Common/XShapeFactory.lua",
+        "bytes": 1839,
+        "sha256": "79e7dfff071995df006f8b13dd5b715a51c906c403c6104382b491b382bc6fc3"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Common/XTalentEffect.lua",
+        "bytes": 1014,
+        "sha256": "3283b54d29f004f30ec77cd5b5f59ad7528a1f72fce4e86c06710038ed0ed701"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XBagEntity.lua",
+        "bytes": 13824,
+        "sha256": "e140a1782950aaec9a8a5a02816c9e3cfa2c921d4461f393bf59268eaee093c2"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XBuffEntity.lua",
+        "bytes": 3775,
+        "sha256": "a9c0a584f6590757abe5b79cd64150390360bca79bb19b8b6a1279d47a18cb25"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XBuffGroupEntity.lua",
+        "bytes": 5457,
+        "sha256": "13119716a8356aaf517b3d128c0c82ae92f9853343509c77b719b502b34c020e"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XChallengeEntity.lua",
+        "bytes": 1040,
+        "sha256": "9b62c27da8e1eddfb1d032c3129e10a9e83af1685bb895ed3383c17008f2c37c"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XCharacterEntity.lua",
+        "bytes": 598,
+        "sha256": "65719da50755688ce6f8e22790ddd05951bd8326b426746f61ac596058885fab"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XComplexBuffEntity.lua",
+        "bytes": 381,
+        "sha256": "57f3e1b956f6e59580956f71e8a85c3ff695c33c793f1abf52e646da1c1cec8e"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XCopyEntity.lua",
+        "bytes": 430,
+        "sha256": "40569bf945a996424148bada902ca12ea9730449f76e2583db72cc22b806f976"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XDropEntity.lua",
+        "bytes": 3600,
+        "sha256": "f75ce02fe388b2e9be90ffbd14b10d953d54a434d61ef30a76e42ba4895417d6"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XFightEntity.lua",
+        "bytes": 9779,
+        "sha256": "611ca28e6c76ccd18b18d5ddbac5340a26f2f04b528dd62733e08587155c6e24"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XGuideEntity.lua",
+        "bytes": 943,
+        "sha256": "94b31a1c79d847ed4175bfca2ecd87ccad357291106418056c329715b9600a39"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XHeroEntity.lua",
+        "bytes": 4179,
+        "sha256": "e0b46a9cff6fe1aaa99f0ee867b6bab62a378f06f2aa1f4eb4208e38721b5437"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XInteractiveEntity.lua",
+        "bytes": 397,
+        "sha256": "376dd2ff1d72f5151fc25bffeea76a404c2fd6dfe844fcc19a6ca00f1a565958"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XItemEntity.lua",
+        "bytes": 8140,
+        "sha256": "fcc00fe95f96ef61b5ddadeb48005667312c340d7881f5e0fbe5301bd57fd130"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XMasterEntity.lua",
+        "bytes": 12452,
+        "sha256": "f4448c8c6252deada6e1ff7b00d3c20460d652acbd91e9f1411fcc170512fb19"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XMonsterEntity.lua",
+        "bytes": 953,
+        "sha256": "4918e5b54694b139ec023810622ba2bf0b41cfab29d6bae9bfc6d54c7ee3419b"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XMysteryShopEntity.lua",
+        "bytes": 1145,
+        "sha256": "a8ed57cccdaf3247028109806fd035635667ad564d02382ce4ad701d2ce817e2"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XPetEntity.lua",
+        "bytes": 1086,
+        "sha256": "a2abc36b633841e3d95dffb5ac024cdf4928ed2f12e94ef94b689bfb6c88ef48"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XPlayerEntity.lua",
+        "bytes": 696,
+        "sha256": "30a305fec5fa50e3ae0046532cc1ead936b6f976fd8bdffd583e8b7949cd7549"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XShopEntity.lua",
+        "bytes": 5928,
+        "sha256": "4f4229152ec245b8f36d205f44ac42484c0dfdd942f8eec7342940a6f3c836be"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XSkillEntity.lua",
+        "bytes": 11779,
+        "sha256": "4a24bc9a4e7d0eca473a147e6cfb8ef9cad5e5172852888738c6932aa13ca29f"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XTalentEntity.lua",
+        "bytes": 774,
+        "sha256": "6e735e532c57dee95db41a551c5e9bff125e9d3655623ab2f2f0398136668775"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Entity/XUnitEntity.lua",
+        "bytes": 39982,
+        "sha256": "1746a576dd7b3a135fd5894a7e991f6156125cca384f7d7181eb10af4ebcf89e"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Fight/XFightChallenge.lua",
+        "bytes": 5114,
+        "sha256": "ee292350fada8251af4662d1ecb0d9c09b10220be11e3202f0f3b7380bbb0820"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Fight/XFightCopy.lua",
+        "bytes": 5086,
+        "sha256": "aca6fee62c6a728c18d06dee74f844c3efac5117c2145fed954a745b9374ac35"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Fight/XFightEndless.lua",
+        "bytes": 9156,
+        "sha256": "3fe46d36434885957ebb78f1f9b672672bfc6b40f1bc31e35074769845f3619c"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Fight/XFightLogic.lua",
+        "bytes": 32493,
+        "sha256": "d4e6f3f35c91cf54df1c8ad4dee9941ad043905e090b0eafeec401dcc81eb9bd"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Fight/XFightManager.lua",
+        "bytes": 853,
+        "sha256": "91ea9813fa8594173b47d68de069f9cd87966398df50d8e470ba6fa4566ddf5f"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Fight/XFightPrefabManager.lua",
+        "bytes": 4378,
+        "sha256": "46c643e566f2888b2d55be723f630044c6db2bc5b3428f4fbad8ec6239ad2ab5"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Fight/XGenerator.lua",
+        "bytes": 6684,
+        "sha256": "4cbece80fcc45ce7067a6a33c3f8eea0bb26c9dbad8316e744c67debab10ccf4"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Fight/XGeneratorManager.lua",
+        "bytes": 1219,
+        "sha256": "18324e038339b45e1716957a3aede26234ef02ff067b816ccaded9ad0ad493f7"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Fight/XInteractiveShape.lua",
+        "bytes": 532,
+        "sha256": "eebe50f93494a53038b633cd468c8b9f0747ef82b04c75209a059757c1106a4c"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Fight/XMoveShape.lua",
+        "bytes": 18057,
+        "sha256": "f264c239e43ce0fafaa8502c758f9a5c23ebf05b0c5a71d49d701286de7da2d3"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Fight/XPetShape.lua",
+        "bytes": 621,
+        "sha256": "a4e6c4a7a3b973d50a78ca2bd6c9552ce0b93c642a4ed76d46ffed058b463f1b"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/Fight/XUnitShape.lua",
+        "bytes": 31023,
+        "sha256": "58db29ced836b15da9ba414b1caebcbdf86e6a57b2ca46c23b91b28eaded8de4"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/System/XControllerSystem.lua",
+        "bytes": 811,
+        "sha256": "264f093846f2b2ef8bb7d0f902a90d76facd7395c1cbca514f7a59424e1406a8"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/System/XFightSystem.lua",
+        "bytes": 17458,
+        "sha256": "eb5997df507f70d64c6215d6450d26425277ebb25b34f26cc21532d0f02a9397"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/System/XGuideSystem.lua",
+        "bytes": 7563,
+        "sha256": "99f265c3fa40cdbe1f73c9bb5fa310230f7c36cc9dde940eaf2f4f512c1b0da0"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/System/XLoginSystem.lua",
+        "bytes": 3564,
+        "sha256": "068ca5b017a24090d71eb33a1f1ca626d46d42636b528517e0e2be156b694488"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/System/XRemindSystem.lua",
+        "bytes": 5134,
+        "sha256": "2c0b184db7f94b17758b8d8f5e23f95ea5ab63b5b9d5bd7ef62a7e0e9194eb98"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIBuffAward.lua",
+        "bytes": 3675,
+        "sha256": "bca78b208cf20304ce3231bb68ba5e33e3b8d7664d303dfad7ccc01f2a94e930"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIChallenge.lua",
+        "bytes": 2599,
+        "sha256": "7f30734ab8dbad7ec3efa89797d7ef415552f4543823298788126f19989f81dd"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIChallengeResult.lua",
+        "bytes": 1044,
+        "sha256": "98eea6c1e384338430a226a9654d620359d0a894717e08d0dd25e9e41f70aa8b"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UICharacter.lua",
+        "bytes": 5459,
+        "sha256": "400bc8bdc8d9a0f657c07474f5c4f25b4312688d7e883ea7973a18c71c366921"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UICharacterBag.lua",
+        "bytes": 19944,
+        "sha256": "bf4bbb1ec8b4da01850da00fb603b411c4a21d5baf46f03bbaa5b1fca2953741"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UICharacterInfo.lua",
+        "bytes": 9489,
+        "sha256": "bfea3a78eba2418c2ed135f6309372e8eaceb4f4ec703380eda75ded210b6785"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIConfigure.lua",
+        "bytes": 6499,
+        "sha256": "c67e619aeb3af4a2fc3124f7e1f4d31dbbb412f55b4eadea97800c7afca6ac2e"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UICopy.lua",
+        "bytes": 6807,
+        "sha256": "9b85cceca03ff4c229c3c59d78a0d4b72e0ffb8c8036f9a76fe134850ceb6052"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UICurrency.lua",
+        "bytes": 3240,
+        "sha256": "66bd9050140508185ddd443147bd24738c5a95aa6211c7fd191b09295c6768c0"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIDamageShow.lua",
+        "bytes": 6070,
+        "sha256": "4cb5368d72c0bc18b907450c12f6be185993a37a6229ab11943b19d929056f8f"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIDamageText.lua",
+        "bytes": 5872,
+        "sha256": "3250b0b6387c3d74499b4634b3bd342134cf369a5da0ca8f2c1dcd32944b2c47"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIEndless.lua",
+        "bytes": 12369,
+        "sha256": "d807e617e44edd06904de77b1c8593c98d31faccf516d6a00c98653c7033814e"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIFight.lua",
+        "bytes": 2576,
+        "sha256": "2650c3f0cb4f41f385391e415233d8939a46f162611db71564b4e60dc10f6e7b"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIFightCopy.lua",
+        "bytes": 3316,
+        "sha256": "febf31dd10b113da0fef321c8bc2848b07f653aea85d963efaa82ab83bf56e77"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIGuide.lua",
+        "bytes": 1586,
+        "sha256": "855d2c965839cc8745f744a5db533c466768c71e2bfd850f0a975a1b98f2766c"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIHealthBar.lua",
+        "bytes": 4062,
+        "sha256": "d104610eacb3582b35099acc0ee1f5fed0571f3622734a630c61bb0f8d61ab84"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIHeroSlot.lua",
+        "bytes": 1486,
+        "sha256": "3abe1422d6869c87127c20abb4755ce19a014ceba7ddd5a8aa64be7b8a039f62"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UILoading.lua",
+        "bytes": 278,
+        "sha256": "e9810e5611aab5cc61bd8d43db27075f6a856ccda73095d55f550a3be12b6b17"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UILogin.lua",
+        "bytes": 2141,
+        "sha256": "13dce0f2805ddd7f7fc702a2d0da6c8f065a9d0a483b8fa464a7c38266b68e7d"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UILottery.lua",
+        "bytes": 2129,
+        "sha256": "682828fae1a05c27317fb0cc0e4b0b7d4f75d6116570a26ddd69b36919da3508"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIMatch.lua",
+        "bytes": 1927,
+        "sha256": "4051b46ac69f6a329c8eb1cbc6fbc1fcf66e8da242b5a49beda52b69e0b14676"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIMatching.lua",
+        "bytes": 3300,
+        "sha256": "0cfc60ab8f61af35ef9990474c29970bf2a780bf85a1b9301a37532ea7275bab"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIMessageBox.lua",
+        "bytes": 1923,
+        "sha256": "a852e3c42e25b589aa2a77925efff40b0242aa2f1ec9a0359fa3c24503fbc0ad"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIModel.lua",
+        "bytes": 3562,
+        "sha256": "c52151f9d5824f9565d5986f50ef1fbbade75c5cb942d4d53535f97e0d1c10f4"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIMysteryShop.lua",
+        "bytes": 4953,
+        "sha256": "3bdfe37641e9e2c33e53f5cd0d0b0313d532547062fa4e846239536114e1e0b0"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIPrompt.lua",
+        "bytes": 2263,
+        "sha256": "26d1a63dc94e0748d96b0eeaf80b991cccb3350f7e45215fc8eb67e2fb3bb74c"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UISetting.lua",
+        "bytes": 1996,
+        "sha256": "7d79be2f84c99c72e28e2ba5bae6ebb327c92f48e203ece8bbfb73bd0e2e2e50"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIShop.lua",
+        "bytes": 17906,
+        "sha256": "9fbd207544dfd8a3dc1fb5a7a805b869810d2ab337af9272e9f1e59c508e4bdf"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIShopGetBox.lua",
+        "bytes": 8189,
+        "sha256": "46a543cc39c9651b4374b0fd3fbfb1f70d76d031f0cbf64ac4f5845eac092685"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIShopSlot.lua",
+        "bytes": 550,
+        "sha256": "0908921a638120770413a16c9124eec3e27199d80d1fe8995d76a98580975bc2"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIShopTenBox.lua",
+        "bytes": 3049,
+        "sha256": "de5835f1ddc10cd979eabd5bb1d1a8a8c821c897bb8a0b482f98c7eae6830c36"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UISkill.lua",
+        "bytes": 4377,
+        "sha256": "72b471a3b0d7fddc3c313b3f309c644a11ee2ef24bf7ca9ad483240d94daa264"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UISkillPage.lua",
+        "bytes": 4387,
+        "sha256": "9786ce635f1602321b59e2900eec4cb1e3a4293993990b73f2bc9a9698c51de7"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UISlot.lua",
+        "bytes": 6835,
+        "sha256": "7deacd52359ab08c008c30ebe8b7cce5ea8f04a818a14128b2dc9d17d8faa50c"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UISystem.lua",
+        "bytes": 12527,
+        "sha256": "b3fde8180d6b042a9400f55f4801addd9a2005bb4743261f5e53376c1fe5b4f8"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UITalentPage.lua",
+        "bytes": 4611,
+        "sha256": "1da194959e8b2331eb7714d1b57aae7428ca703c40cfc6ff427507df1148cec9"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UITooltip.lua",
+        "bytes": 11245,
+        "sha256": "30964a980db2340a7a4bda46f9ddcd1f4409248791a62550d563d306723f8362"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIUnlockHero.lua",
+        "bytes": 6008,
+        "sha256": "6c22e7ad50f27a52fd5a217056b337385b47e4da132dcbec658f6317187cf2aa"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIWait.lua",
+        "bytes": 269,
+        "sha256": "63c4eb8d1dc55b0b304b2a4e6f86bba1e15d46bdb96636a6fcbbac9ef5a5c3b4"
+      },
+      {
+        "path": "programmer/code/Scripts/Game/UI/UIWidget.lua",
+        "bytes": 14477,
+        "sha256": "a5935e1f78e256e8434e2a8bf997b66f7bd20ae491e087cc87b0548ac3c411ca"
+      }
+    ],
+    "bridge": [
+      {
+        "path": "programmer/code/Sources/XApp.cs",
+        "bytes": 9813,
+        "sha256": "8e43e1818a6dfda94137f94d3cb11926cc546378d4062b590e341e2e8c54d181"
+      },
+      {
+        "path": "programmer/code/Sources/XAppConfig.cs",
+        "bytes": 4278,
+        "sha256": "3a3d09f8d3d47fb2c7a742f3e85f0c4838cf0169ae144eb5d13fee9d3bfa461e"
+      },
+      {
+        "path": "programmer/code/Sources/XAppDemo.cs",
+        "bytes": 508,
+        "sha256": "0a942863b16304f01c3230bb250bc4af80f89270723cfd3906892ce9d918066b"
+      },
+      {
+        "path": "programmer/code/Sources/XAppVersion.cs",
+        "bytes": 201,
+        "sha256": "50e525a158f78f9b807140a0217fa1de34c9c89963afbd02afaf96b517511eb5"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XAudioComponent.cs",
+        "bytes": 221,
+        "sha256": "77b76c1be61cf3452b6b7b98c72abdbb63d0a44d47637d906c29d4048d4edc71"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XAudioManager.cs",
+        "bytes": 6903,
+        "sha256": "0fa0d91ff158a4838ab34ef2716817def638ae4f97c0155a962bbb26a4eee4c7"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XBufferAsset.cs",
+        "bytes": 451,
+        "sha256": "cc001a0138c2673d2db2a1905988b756f8025872c4c4c5843ceddf960e86da84"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XBytecodeBigFileBufferAsset.cs",
+        "bytes": 2791,
+        "sha256": "bd53d5d9b648a51bbb1e28d43a569e0f734c087eb4df47badcf83b87f4f36abe"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XBytecodeFilePicker.cs",
+        "bytes": 2896,
+        "sha256": "a8b3e716f2e25203a194b41122cb4652e54af183c13df0b81cda282805244341"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XCoreCoroutine.cs",
+        "bytes": 98,
+        "sha256": "c5570ba1d92c87721c62312cb3fbc91e376c625096b6b2d4dd27a2cd37b8c74c"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XCoroutine.cs",
+        "bytes": 1118,
+        "sha256": "f990bbd81b41f61b5f5cdb39f7024739aa8d18ffb8f0594f622f74c450cd9b29"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XHotfix.cs",
+        "bytes": 33352,
+        "sha256": "19a508ccc8ca8e6ba9a7600c29e7e9ae21b8ade94276614bb6ff3386cdd0eaf4"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XLuaScript.cs",
+        "bytes": 9770,
+        "sha256": "6ad8c1bb000427d6440d5917dc7ace0deb9eaf7ef6b6ab0762edd88b3f605e11"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XMoveCurve.cs",
+        "bytes": 215,
+        "sha256": "edce857815a7a3357de7f375afee82f21b5806f2a533dfe24dbbbde968c7d30a"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XPrefs.cs",
+        "bytes": 3676,
+        "sha256": "f94819e4dfcac1a630f452d68f2a2fc4a572528b2b1880bdd9493344f3ee88bc"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XRandomLoopOffset.cs",
+        "bytes": 500,
+        "sha256": "9e388cde92670c5e96adef18455ebed8b2a24fee74f76f456e876f7bbb14bdf0"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XRangeCheck.cs",
+        "bytes": 8966,
+        "sha256": "0bac1914f3cc400d24213e286c30502a87c60095f899aa8c5964ab39a26fab69"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XShowFps.cs",
+        "bytes": 734,
+        "sha256": "aaa53df6364ff332a3f8b9fe3b04b6708efda20a67981e19e3cdb2c7c3c479b9"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XStaticDOTween.cs",
+        "bytes": 33217,
+        "sha256": "a829b764c030a753662553bf412c4a39eb14bd395113b355888ea1306845137e"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XAvatar/XAvatarAttachElement.cs",
+        "bytes": 471,
+        "sha256": "af85d0ee521eb190f1c05d1807f5e99822fc62587b1efc4a8bd3a8517c25898e"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XAvatar/XAvatarBoneNog.cs",
+        "bytes": 836,
+        "sha256": "1004bf4d0f3452cde3c3b1ab169a099414a305b6c9fb33da0992a422d95d488a"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XAvatar/XAvatarBuilder.cs",
+        "bytes": 15919,
+        "sha256": "6cd4e032839c24de62691942322f271e050de2a9e2e7f0409ed4e3af21e4fba7"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XAvatar/XAvatarElement.cs",
+        "bytes": 2023,
+        "sha256": "d02ed818a6d401ec65cdd7d0b2c5e7fa11714800880753f2df059bd39537f01b"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XAvatar/XAvatarRenderer.cs",
+        "bytes": 349,
+        "sha256": "b7e9259c999758bd0833d0c47d57d80c34dbf0f5fc0f7cca140968437c984a1a"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XAvatar/XAvatarSolidShadow.cs",
+        "bytes": 510,
+        "sha256": "35d1782edc3eba6ea893f69efb826558808f9f25c603d9dd35432dcda6c93882"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XAvatar/XAvatarSystem.cs",
+        "bytes": 14204,
+        "sha256": "b5dcdaece395f350a636c343ce541ab12145858fc89d1694685f46a64c1841a3"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XAvatar/XAvaterConfigure.cs",
+        "bytes": 825,
+        "sha256": "dd18ef25cbaeccd13eb19e2c89008e804ff6d899b0b1d8b437f38fb63a7a8656"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XEffect/XBulletComponent.cs",
+        "bytes": 4113,
+        "sha256": "5b153d98159f58afb79349234bcd73acaed215abbfe9a6d44a95f6a6d690194d"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XEffect/XBulletManager.cs",
+        "bytes": 5634,
+        "sha256": "09e24d6681eb0863f829069071173e12ec3292fd3d0714a968b270dfd87f8458"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XEffect/XEffectComponent.cs",
+        "bytes": 7684,
+        "sha256": "efdb4dfb6a9e2b4baad8540580942d2a59ef617cd42b947d4150ed8c81b3f160"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XEffect/XEffectConfigObject.cs",
+        "bytes": 586,
+        "sha256": "276de53b5d2eb7bbf2fe95293d4e43b47343317290ae1dc700428c1e66eedc69"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XEffect/XEffectLineRender.cs",
+        "bytes": 3023,
+        "sha256": "0293d0122730ca6fcd98336026b9675ff6fef0eef1cbdecaccbe793d88582f96"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XEffect/XEffectManager.cs",
+        "bytes": 17588,
+        "sha256": "1ee9d6ef40912d2eb8a0bf4dc6cef928ed9635698f69c08472ad71c0703f9d41"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XEffect/XEffectSkinConfigObject.cs",
+        "bytes": 488,
+        "sha256": "f0b6a462f08660ee20e4e41796762d19509bc0689bbfbc2fdd049179b46e1c56"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XEffect/XEffectSkinMaterialCurve.cs",
+        "bytes": 2955,
+        "sha256": "996d0a45ee54b871e427bfa3665e3f77afef72c5d9017cfc2b255a91ebe0b1fa"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XEffect/XEffectSpriteComponent.cs",
+        "bytes": 1083,
+        "sha256": "3431fe43565055bf1f3e123690948473bc6c341a2226741a75ca09bba25406f4"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XEffect/XEffectUVChainRender.cs",
+        "bytes": 3209,
+        "sha256": "da2e30fe306c2676837804f17453c88007534e810e390b8710897925cc885a1d"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XEffect/XPixelateImageEffect.cs",
+        "bytes": 444,
+        "sha256": "dd0758d10b07c4b5ea8ef786efe162e6538152619e3d203b80fd63cd0d3a4d0e"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XEffect/XStaticEffect.cs",
+        "bytes": 3371,
+        "sha256": "08928f5b9f27f09473fc1944d66b0f1a1fb0c2affbdf174e0ec06c00af459816"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XRes/XBundleManager.cs",
+        "bytes": 14460,
+        "sha256": "632f1fbfb1477fadd173a236ad4ae844a532b500df0559443614cb71e92f0fb2"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XRes/XPreBreakingWindow.cs",
+        "bytes": 1617,
+        "sha256": "0427c0b57182b792b1496b6465e4d51eec9676dff716b8af7414f5d3423e0eee"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XRes/XRes.cs",
+        "bytes": 22337,
+        "sha256": "03b29a91730c59e0ed36693c0381fd7fe769c2cb6659bb64c6f51abf5a0c234a"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XRes/XResourceSheet.cs",
+        "bytes": 28745,
+        "sha256": "2b1180809f9c3c7fe7f265a3a54428266f98d372945046f8e77ea4f012b53be8"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XScriptable/XAttackFrameObject.cs",
+        "bytes": 1978,
+        "sha256": "35e07dc9745d8b197fcbad8e84ed950ecb258ab40b188de099aa11ec9d1db7af"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XScriptable/XAttackWarnFrameObject.cs",
+        "bytes": 413,
+        "sha256": "6e5c61e75e66f2a6f99f3f988ec070620214aebd4156bb9ce25c19c1fbd6f35e"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XScrollPool/GridScrollPool.cs",
+        "bytes": 14091,
+        "sha256": "44048c6bd41e87d353435970f19898fc91838f5786b5be9b85d460e9bbe1ddb0"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XScrollPool/HorizontalScrollPool.cs",
+        "bytes": 12264,
+        "sha256": "0eee021c4b96cf60b605f2990fd0e02e269bed994d8bfa3f30a4cd606f271550"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XScrollPool/ScrollPool.cs",
+        "bytes": 13255,
+        "sha256": "dbf9ae142bffc23eafa46076df2de51d4ee3bd2fa9cc6b5a9bb93f0c3a41be88"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XScrollPool/ScrollPoolObj.cs",
+        "bytes": 1664,
+        "sha256": "db8abfb0585a95587656612fcbe6e5e5a1f4596681ee1703b8f81e6e963ded60"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XScrollPool/ScrollRectHelper.cs",
+        "bytes": 432,
+        "sha256": "ba6ca0b83a529264c560a2a12b3b7332e3658e1cf761c622abfbe3ee649cc172"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XScrollPool/VerticalScrollPool.cs",
+        "bytes": 12317,
+        "sha256": "9138da1d4266ef3cef67cfe0b3c5cd1ec8855b34051d76bbb5446e27e8e121e2"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XUI/XUIAlphaTwinkle.cs",
+        "bytes": 1108,
+        "sha256": "2cf6977e238045639616fcf8be992f622123ad74fa418c59ee7f828bcae248af"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XUI/XUIDragMe.cs",
+        "bytes": 4109,
+        "sha256": "ed24ef5f452b0cc16311118eb350bb3399e78a141a0fc58056c0e04487b87acd"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XUI/XUIDropMe.cs",
+        "bytes": 1906,
+        "sha256": "33fbf941cf3c77bb68a01ce090a990c2dd4b0a145cd6f0637bf65a734a18225b"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XUI/XUIEventTriggerListener.cs",
+        "bytes": 3615,
+        "sha256": "ebec393f31052dc38c940e9d970e34fcdd77f31b04b2612e9aacf474fa9c004e"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XUI/XUIJoystick.cs",
+        "bytes": 4720,
+        "sha256": "f3be35acc21cac2c87f74410389378bca2c4290b504603b2372802233ef44d1a"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XUI/XUIPlayAdSimulate.cs",
+        "bytes": 1219,
+        "sha256": "39c18d9fef61ea08ee91f47c308403e1de427da6b10a8fafea511ca8917d1d32"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XUI/XUIPolygon.cs",
+        "bytes": 2403,
+        "sha256": "86f3a13190a445a3a721f9c889608ef9ee73d6d0fc6f188b30b16fabc0f98f96"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XUI/XUIRadarChartLine.cs",
+        "bytes": 4918,
+        "sha256": "f9e825b1bcdde7bab343077f513e5aabbe4942e6b0fbd8fa6fb93ebec986653b"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XUI/XUIRadarChartPolygon.cs",
+        "bytes": 2032,
+        "sha256": "e793ad83ce186c62d304cab8c6ca1c5b93ac013bb4460fe143d5e8bd46239a54"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XUnit/XActorComponent.cs",
+        "bytes": 19634,
+        "sha256": "73aaddbdd42bd75ce2d924e6889eebf9a1cec1f7caf5fc0a1bac1649e6a6be31"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XUnit/XActorPreload.cs",
+        "bytes": 198,
+        "sha256": "7575c2ed459feee04d062fda0df77b4d86def8c635d656d8c8a7c87bdbb1e6ff"
+      },
+      {
+        "path": "programmer/code/Sources/Core/XUnit/XHumanComponent.cs",
+        "bytes": 174,
+        "sha256": "9e13ef7d10f9fc2e4c7224e4a4acb308d5c071f093fab29e4bd45f96518a4906"
+      },
+      {
+        "path": "programmer/code/Sources/Game/XBootstrap.cs",
+        "bytes": 1314,
+        "sha256": "e40fb3b3debfec51f2f53d903d67dbad655af4ef47a1a3dda2b900bd8c000210"
+      },
+      {
+        "path": "programmer/code/Sources/Game/XSceneRoot.cs",
+        "bytes": 7427,
+        "sha256": "03f0ad722dad24bfe8870437840bd386b4d38ad1538bc8f8cceec3ab6cb3c2c5"
+      },
+      {
+        "path": "programmer/code/Sources/Game/Generator/XLevelBorn.cs",
+        "bytes": 426,
+        "sha256": "9a252daa250100180295c21c1ad53b48291a23b58523dfef485f7438922e0c15"
+      },
+      {
+        "path": "programmer/code/Sources/Game/Generator/XLevelEnemy.cs",
+        "bytes": 400,
+        "sha256": "5a43050e413c657d3a7c8d3e987a87f41a0fc7afb73ef0bb0b3f1841461b1337"
+      },
+      {
+        "path": "programmer/code/Sources/Game/Generator/XLevelEvent.cs",
+        "bytes": 1516,
+        "sha256": "283218b1981a0b9c96f72f3cb2e94e1e9f192af2c3b4dbd7ff42bbd271aa8f49"
+      },
+      {
+        "path": "programmer/code/Sources/Game/Generator/XLevelGenerator.cs",
+        "bytes": 1051,
+        "sha256": "8905d467f5899f80e1819d67620e59ce2bf3a504ad59ee1de4d3774f520f63cc"
+      },
+      {
+        "path": "programmer/code/Sources/Game/Generator/XLevelUnit.cs",
+        "bytes": 262,
+        "sha256": "c82eccc2a54b977c5aedf78a2d1cb44884adb865faae574beeec0dc5af0bee4e"
+      },
+      {
+        "path": "programmer/code/Sources/Game/Trail/XSpline.cs",
+        "bytes": 6266,
+        "sha256": "a2a9d925d99cc61d549538ba1e7336b82fe09746af3ed27ddaf804989d325a39"
+      },
+      {
+        "path": "programmer/code/Sources/Game/Trail/XSplineControlPoint.cs",
+        "bytes": 2159,
+        "sha256": "15433839b9755c149ee3c74f34ca0b7851e7be91e77f3d49fa6b66da36f98dbf"
+      },
+      {
+        "path": "programmer/code/Sources/Game/Trail/XVertexPool.cs",
+        "bytes": 6851,
+        "sha256": "2055a0e6454e94391e817be8edb8255706b7c26b5edc1b80bcb7f16c067ef4d6"
+      },
+      {
+        "path": "programmer/code/Sources/Game/Trail/XWeaponTrail.cs",
+        "bytes": 10627,
+        "sha256": "7935de5ba8547f8972e2f53e9a04ecd8d0e422fa3310729f406d65cfd4c51780"
+      },
+      {
+        "path": "programmer/code/Sources/Net/Http/XHttp.cs",
+        "bytes": 5106,
+        "sha256": "a47998144db3983e3cbaead954fdb37ccc96f8fc02802cc78d60350e383c92d6"
+      },
+      {
+        "path": "programmer/code/Sources/Third/XStaticBluredScreen.cs",
+        "bytes": 10692,
+        "sha256": "34e668894369a0bd4340701cd2b74b8d8232a29d122e746ffd141cdb58020e88"
+      },
+      {
+        "path": "programmer/code/Sources/Third/XStaticBluredScreenLayer.cs",
+        "bytes": 1023,
+        "sha256": "7f857076e8976adc3b4880d64e80eef01b48b28fb9a21edb50cb3e1cb1b76d8f"
+      },
+      {
+        "path": "programmer/code/Sources/Utility/XCrc32.cs",
+        "bytes": 6867,
+        "sha256": "47b9f9d51c04bcf6de56e78689a2b8002bd6bf00cf3847ca0bf0bf5fed3181ea"
+      },
+      {
+        "path": "programmer/code/Sources/Utility/XDownloader.cs",
+        "bytes": 3315,
+        "sha256": "319f239cdc5fbe3189a6b8d2d5ef06953724b5672f2a645a3c9b4120d59e09e2"
+      },
+      {
+        "path": "programmer/code/Sources/Utility/XRotating.cs",
+        "bytes": 827,
+        "sha256": "e6cda47cb4fa8d423d6e4753e4f116d553a0953d23e1ae02b2332a1747599555"
+      },
+      {
+        "path": "programmer/code/Sources/Utility/XTransformer.cs",
+        "bytes": 2796,
+        "sha256": "7f8c9a42bbfed5834d499149ae28a6dd98439504cc2c43edfd4d557709c52e99"
+      },
+      {
+        "path": "programmer/code/Sources/Utility/XUtility.cs",
+        "bytes": 6259,
+        "sha256": "bddb8a46a9686f8352ca152cc6c796776f7a81b58ee3aa713ba03f33ed719fc4"
+      }
+    ],
+    "tables": [
+      {
+        "path": "design/config/propAI.xls",
+        "bytes": 23552,
+        "sha256": "a409f69340bf2ea3d2e5174e0dddeb367e2358809dc5f68daa039dc3aae1043c"
+      },
+      {
+        "path": "design/config/propAttr.xls",
+        "bytes": 233472,
+        "sha256": "d6cc3a6a4e1c31ccc3fc0e02aa58c0057f21d688d31a0476cb8e77781183f1bf"
+      },
+      {
+        "path": "design/config/propAttrFactor.xls",
+        "bytes": 41984,
+        "sha256": "5cc78cfaa33f2d01c786a89074f2b101e3a410ae16a35b1d18edb3e487c57759"
+      },
+      {
+        "path": "design/config/propBuff.xls",
+        "bytes": 37376,
+        "sha256": "eb4d1349c31500873ebbae74407145d36449e0c8d862d823b1e539dbc4964a6d"
+      },
+      {
+        "path": "design/config/propChapter.xls",
+        "bytes": 26112,
+        "sha256": "43199a07bcd761fd15f5763ab273863e0949ce2a68d3fd9239e6b1b554c74ed1"
+      },
+      {
+        "path": "design/config/propCharacter.xls",
+        "bytes": 40448,
+        "sha256": "d7881a24ee3d3f6d84e814cac91b679269a1868480233d1f551250b0050ba06a"
+      },
+      {
+        "path": "design/config/propConst.xls",
+        "bytes": 30720,
+        "sha256": "4a7d8e345a9e55b9c103655bb00ce2e95f86b3610047359eadc50311cd57c71a"
+      },
+      {
+        "path": "design/config/propCopy.xls",
+        "bytes": 25600,
+        "sha256": "c19ab837456fb344eee1afb8e58e1c95e2183223bfe4170a31df8d026006ecf1"
+      },
+      {
+        "path": "design/config/propDropOut.xls",
+        "bytes": 44032,
+        "sha256": "ca781c00a160df14aa2384f44360db0a9d95c889b212500e3759e392999078dd"
+      },
+      {
+        "path": "design/config/propEquipEntry.xls",
+        "bytes": 139264,
+        "sha256": "73b4dc32b96da12d4d9977c6b63247b7c4cdcdc3163bf6b0eed509fbc02b9376"
+      },
+      {
+        "path": "design/config/propEquipMainAttr.xls",
+        "bytes": 349184,
+        "sha256": "643602adfca649a93070db8e2c0cd4970acd0bc1f824370ea5c47c890238a930"
+      },
+      {
+        "path": "design/config/propEquipQualityRatio.xls",
+        "bytes": 30208,
+        "sha256": "e4f008015705ca40d77e2f8c81ab0b0da1d7b566a297b89e6bdb3a968e39bee5"
+      },
+      {
+        "path": "design/config/propGuide.xls",
+        "bytes": 32768,
+        "sha256": "2cceb161b8b2694a9adc23e006b07977f5b013cdda0e6d9951239be783a568b7"
+      },
+      {
+        "path": "design/config/propItem.xls",
+        "bytes": 1061888,
+        "sha256": "188d5b72444c90716c4e9e99dd7451d739141ba754ab9cf482bb0ef3611f18ee"
+      },
+      {
+        "path": "design/config/propLanguage.xls",
+        "bytes": 100352,
+        "sha256": "cf515f77d7a351230f1f0671f79b84cf7af92a3c2d84577ced37bcdc6c69be63"
+      },
+      {
+        "path": "design/config/propLevel.xls",
+        "bytes": 27136,
+        "sha256": "8844cac6e9dfa0c7ff55d726a0b930a433c93d9aa1ce6c06520fe04d24dbd418"
+      },
+      {
+        "path": "design/config/propLocal.xls",
+        "bytes": 29184,
+        "sha256": "de4d88ea2559312b065e3b52db415f6177e1ab7c8ab98340c2a87f3889b7273f"
+      },
+      {
+        "path": "design/config/propMysteryShop.xls",
+        "bytes": 29184,
+        "sha256": "a1fee7a344bfd41746ade84ebac8742e248a334db2007e848d18f351fe340dbe"
+      },
+      {
+        "path": "design/config/propMysteryShopItem.xls",
+        "bytes": 393728,
+        "sha256": "e72edce145330828434d61e614fd9c575f21d0fbddfd3d5ddb54a724ab1d4efb"
+      },
+      {
+        "path": "design/config/propPlayMode.xls",
+        "bytes": 24576,
+        "sha256": "28ee478e407f7ff6e73654c72f5ace50d0e1d5a5b4d1faffd3cfea854bbb0fe7"
+      },
+      {
+        "path": "design/config/propRemind.xls",
+        "bytes": 28672,
+        "sha256": "6180f12f4504cda6d703a2af158f4f6ad6ce13d3b1bdb09510544b7e25ad5bba"
+      },
+      {
+        "path": "design/config/propScene.xls",
+        "bytes": 24576,
+        "sha256": "2b74320774274ba0c0d824b5619d7ef31b916ab58b58079eba1a83899b3596dc"
+      },
+      {
+        "path": "design/config/propShop.xls",
+        "bytes": 28672,
+        "sha256": "905af41950a37dfaf302774a620bfec3ab0d5c02326c53ddc27bde61b93c5f58"
+      },
+      {
+        "path": "design/config/propShopBox.xls",
+        "bytes": 31232,
+        "sha256": "a87b70ed019c057918f3846107e61d3d19e9ee67f0234c29dc3e8a85acec7f69"
+      },
+      {
+        "path": "design/config/propSkill.xls",
+        "bytes": 38400,
+        "sha256": "d43d603f7060c3b28b9629902ee35f2bda3e8c3da962a3d68d27f7271c1c330b"
+      },
+      {
+        "path": "design/config/propSkillAttr.xls",
+        "bytes": 126464,
+        "sha256": "c61aef5a361b7d4054368a1d9bcc6c2ad068565d10d3a708fd52c81e5d8c7022"
+      },
+      {
+        "path": "design/config/propSystem.xls",
+        "bytes": 29696,
+        "sha256": "556052a2680da43fe4e5b8ef79b62ceae5e568f46de98be8d8abe10feedf90e6"
+      },
+      {
+        "path": "design/config/propTalent.xls",
+        "bytes": 30208,
+        "sha256": "094defca39123fa1aaa380b0cae1de032e44bb11820042f5fa2758011bfecbf1"
+      },
+      {
+        "path": "design/config/propTalentAttr.xls",
+        "bytes": 35328,
+        "sha256": "c07a5141cca8c697e0b0755f06c5716424fa29c8b3d00b2dc534451a29f0b5b2"
+      },
+      {
+        "path": "design/config/propTask.xls",
+        "bytes": 24064,
+        "sha256": "2b8d631f60f35f15a42ffc8701b462f72b8bcd698b49c89e015c1a5afc86c8cf"
+      }
+    ],
+    "widgetPrefabs": [
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIBackground.prefab",
+        "bytes": 6512,
+        "sha256": "c6ea7065cd3f3099fd5a19ff968f8516f8e975711e4c7e4620568c4575a37e51"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIBuffAward.prefab",
+        "bytes": 121821,
+        "sha256": "6888ce0822ce671c051cfeccc7985c146206bf50672e19c326cc023928efbda1"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIChallenge.prefab",
+        "bytes": 46824,
+        "sha256": "b85c459591145c06e47b976f6973f59cc8792b38b5a8592545f346cffe1694fb"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIChallengeResult.prefab",
+        "bytes": 139797,
+        "sha256": "9a4ba22291b02ca592287baa8297a06241af19a9c43c0cbbed380ccbe127472d"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UICharacter.prefab",
+        "bytes": 57006,
+        "sha256": "3eb52f430dfcb409a6bf75b589eece43fa2a97fc0d229eadd22c26ca276fd5db"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UICopy.prefab",
+        "bytes": 42523,
+        "sha256": "6790834c81d4aa04dab9e6a275a3984ebc7996c5f6cdcea6714b5a31307e43de"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UICurrency.prefab",
+        "bytes": 4919,
+        "sha256": "ec8fb8a77e5742bdfdda56adf177ffb238f9116a7809354ea81184979bd0b4d1"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIEndless.prefab",
+        "bytes": 157799,
+        "sha256": "07d32d0759d007f09a175ee253d23f85fc340a44febe9d8709e73d0315af3122"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIFight.prefab",
+        "bytes": 62062,
+        "sha256": "0a9bb17799804e4aca09d3a97cb79a85d631f65aec19710f39b0a5580c5855e4"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIFightCopy.prefab",
+        "bytes": 54050,
+        "sha256": "125ed18999056437fdfb85e990ff61c54f4b8b5d56876e5e5fdf39a0a355a306"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIGuide.prefab",
+        "bytes": 11346,
+        "sha256": "3baa96860a7a6372ac88ae99901fdabbf46046d3168b9fba124fdc6d98174df2"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UILoading.prefab",
+        "bytes": 10513,
+        "sha256": "23b2e29a52fd8c31f145fc6b1419db43b5d562517e5d25245684e237f4bffd19"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UILogin.prefab",
+        "bytes": 38396,
+        "sha256": "29965cb1a626809688b4e3ff826fea30d2dec9adb91b25c01210f8b62d84bf6b"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UILottery.prefab",
+        "bytes": 114497,
+        "sha256": "ad2f92e952de9453b24cce07945c15b0eaf94bc4430fa5a7f52c85bc69e473b5"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIMatch.prefab",
+        "bytes": 56485,
+        "sha256": "9683024cc603f45ce377356aabc83c0a489dfd3a4ebfc96f02d8c0e18ab26c19"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIMatching.prefab",
+        "bytes": 37900,
+        "sha256": "f4454105814a870c977ee92d663425947a1bf3ad46e166355ea14bae160bbafd"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIMessageBox.prefab",
+        "bytes": 26968,
+        "sha256": "c7333e17f89196110a9db0b25582692cbaf5cd1cc936207565e46f4195661f17"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIMysteryShop.prefab",
+        "bytes": 98062,
+        "sha256": "8917cde2fe82cc023a35748324628bce5d17de37a042c16709556b6522ff0259"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIPlayAdSimulate.prefab",
+        "bytes": 16172,
+        "sha256": "34e2a5cbd0cc2c3a91126b5130657c908e7c55201cc1133ee1a8b432d51cf83a"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIPrompt.prefab",
+        "bytes": 6680,
+        "sha256": "331ac77df42ff24803dfdb399e6184f2b5b17f13bb33fe0bcd0b789d8cbb8ddf"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UISetting.prefab",
+        "bytes": 33086,
+        "sha256": "24f6aefef5a2590d8599175c88728df200485238f13af2cfcbfadd48ab25437a"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIShop.prefab",
+        "bytes": 192181,
+        "sha256": "9e0b0ceff64fb2335f9d8511c995a5b0bdfa43af809eee80177e22925e6b7150"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIShopGetBox.prefab",
+        "bytes": 145743,
+        "sha256": "f28799a8e7ddff1faeed08905b6c200ffd3db5e52f837a6a7969f4c678f41dfc"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIShopTenBox.prefab",
+        "bytes": 217471,
+        "sha256": "a17158571d321a33d00d6d4e7fba6bbea87cace4d226caeb1fcc237328db34f7"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UISkill.prefab",
+        "bytes": 274193,
+        "sha256": "f1b907ad017c1ea64110a53c346e5d6c6ab9e4d8fbc4ecae92f6bc75ac55ec62"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UITalent.prefab",
+        "bytes": 165472,
+        "sha256": "d59ebd9d780c10db8ba442004fddd8ef3c45a420623deefd1d7488b10d7e3586"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UITooltip.prefab",
+        "bytes": 70418,
+        "sha256": "2458fa72a3ab60baa596b43551903cb78665e33400acd2487afdd9366b9b2443"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIUnlockHero.prefab",
+        "bytes": 65156,
+        "sha256": "baa61edeb1b9a1f92cc52975f8f1bd8c412aa18b3e835bf433dff4b446c68ea8"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIWait.prefab",
+        "bytes": 126375,
+        "sha256": "589eb89c4776322affa3793f47ae5c1d37eb0bf9fa4b260f68048627af0fd08f"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/UIWorld.prefab",
+        "bytes": 85266,
+        "sha256": "715dbd4ab958a8f618326e737ba5fa0561b584c2220370c81222786c3c320966"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Day/Day1.prefab",
+        "bytes": 124417,
+        "sha256": "4087a1ee5d36419579c61a35733a764a612e7c86fb4d0fa9b19deaed1efdd5af"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Msic/BossHealthBar.prefab",
+        "bytes": 9219,
+        "sha256": "bcdfbb5a95e97bffb2a905ccddd42ecf3ddbdbd93b8e125a2c5a2d0b1342335b"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Msic/Character.prefab",
+        "bytes": 231350,
+        "sha256": "b4ea7fe67fe9e4c6372854a2bff8486f09f4ce4b22025d039821d1f89ff82f6d"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Msic/HealthBar.prefab",
+        "bytes": 13530,
+        "sha256": "79d4d52c77c2907212b55a2b3a8aafaffe0c506ed4230a21cf5fce2db1cfa899"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Msic/Hero.prefab",
+        "bytes": 19788,
+        "sha256": "dfc51bf53e01ba5d2b2f1c144fe9c29032f0fc031c808688f9d2c79941bbba03"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Msic/Lottery.prefab",
+        "bytes": 7727,
+        "sha256": "5c1505311e6353ee45a73e0e7ec2b9db2efac73ccd6ccafaaf93ab2dabf20746"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Msic/Model.prefab",
+        "bytes": 15183,
+        "sha256": "b63f32131b14bb58be061603605f4f7361e0cc60692f8a65f1af6fcdb9024ce0"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Msic/MonsterHealthBar.prefab",
+        "bytes": 9267,
+        "sha256": "3f4fe4a08a316c36d7724d8e7220448745bf130015b3f10c6879f4ad5a91b59a"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Msic/PetHealthBar.prefab",
+        "bytes": 13657,
+        "sha256": "a572c50edd1ac4a1f008bf27cc18e820612023b2b25a56881de727259b6b8e2e"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Msic/Remind.prefab",
+        "bytes": 2155,
+        "sha256": "1cdc17c16fa2deb89824e0ebcc4d5a76b9faafb6aac89971bf3d5d74c034b428"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Msic/ShopSlot.prefab",
+        "bytes": 21370,
+        "sha256": "036e8b355acec069cdcfa0985d25f801b9e5027e040771c595e097af9cfdbfaa"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Msic/Slot.prefab",
+        "bytes": 23631,
+        "sha256": "f699da9a630d692bc2cf41a58e3d2a7052646c8329e44a4accc9ba3ed18c06ed"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Msic/TalentSlot.prefab",
+        "bytes": 19345,
+        "sha256": "916bd340f8b058170e98f8e5d4040fe057a89ed7455dff4c434c4167f006caee"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Pages/Bag.prefab",
+        "bytes": 141943,
+        "sha256": "46505489d4042702f70498851cb8e80c59e98006b7aa19552473a844d59ca47b"
+      },
+      {
+        "path": "client/client/Assets/Resources/Widgets/Pages/Workshop.prefab",
+        "bytes": 135572,
+        "sha256": "ee8165fa7f1fe41cd942005461ad22434ef72840607152cfd1fa1a974d4a76c1"
+      }
+    ],
+    "artWidgetPrefabs": [],
+    "scenes": [
+      {
+        "path": "client/client/Assets/Scenes/App.unity",
+        "bytes": 45710,
+        "sha256": "8852aed59e0ca8fbb33b3ea3c234ac98a3f2247d65c54ae96b45e1a56828c693"
+      },
+      {
+        "path": "client/client/Assets/Scenes/Home.unity",
+        "bytes": 9981,
+        "sha256": "b5767c27c4b0561bac36269a5bbc56673d4ec53739b09f214abbb70b2e7f01f9"
+      },
+      {
+        "path": "client/client/Assets/Scenes/SampleScene.unity",
+        "bytes": 12193,
+        "sha256": "38649cf49494d05857139f113fce9f87715509d6c8355aa0bdda7928f92be2aa"
+      },
+      {
+        "path": "client/client/Assets/Scenes/Levels/1001.unity",
+        "bytes": 353592,
+        "sha256": "bf5a95c62c15b3a28c52d2de147080996f79a3827a21e203280b08d66228c49d"
+      },
+      {
+        "path": "client/client/Assets/Scenes/Levels/1002.unity",
+        "bytes": 33373,
+        "sha256": "19aae4b2fcaad13210c0336bafd0264dc4e7e808d3c57945b0235ad669f18d27"
+      },
+      {
+        "path": "client/client/Assets/Scenes/Levels/2001.unity",
+        "bytes": 25318,
+        "sha256": "48b3ee28d3c544bc17f156b14c662feaeec56694f66c4aae76c0c0f132a6b128"
+      },
+      {
+        "path": "client/client/Assets/Scenes/Levels/3001.unity",
+        "bytes": 63931,
+        "sha256": "11cbccfe6fa6f022767dddbc07ef40913024edc405bb6fab6110c66cecb00325"
+      }
+    ]
+  }
+}

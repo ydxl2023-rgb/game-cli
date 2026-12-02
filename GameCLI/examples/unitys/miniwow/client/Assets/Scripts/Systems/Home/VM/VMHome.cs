@@ -78,4 +78,8 @@ public partial class VMHome : VM
     /// <summary>Requests village chat.</summary>
     [Binding]
     ButtonClick chatClick;
+
+    /// <summary>Original chapter task number from the task configuration.</summary>
+    [Binding(typeof(SyncText))]
+    string taskChapter;
 }

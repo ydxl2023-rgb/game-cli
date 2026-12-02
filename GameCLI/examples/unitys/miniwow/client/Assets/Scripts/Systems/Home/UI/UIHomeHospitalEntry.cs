@@ -50,6 +50,29 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     [SerializeField]
     private Button entryButton;
 
+    /// <summary>Original model construction countdown.</summary>
+    [SerializeField]
+    private GameObject construction;
+
+    /// <summary>Remaining whole seconds of the construction display.</summary>
+    [SerializeField]
+    private Text constructionTime;
+
+    /// <summary>Original progress fill.</summary>
+    [SerializeField]
+    private Image constructionFill;
+
+    /// <summary>Original wounded hero speech balloon.</summary>
+    [SerializeField]
+    private RectTransform patientBubble;
+
+    /// <summary>Localized request to repair the hospital.</summary>
+    [SerializeField]
+    private Text patientText;
+
+    /// <summary>Whether the wounded hero is waiting for hospital treatment.</summary>
+    private bool patientWaiting;
+
     /// <summary>Scene projection adapter supplied by the Home owner.</summary>
     private HomeScene scene;
 
@@ -58,6 +81,12 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
 
     /// <summary>Whether construction has committed.</summary>
     private bool built;
+
+    /// <summary>Whether the map covers resident nameplates.</summary>
+    private bool mapVisible;
+
+    /// <summary>Whether an interior page owns the scene presentation.</summary>
+    private bool facilityVisible;
 
     /// <summary>Owned cost-flight presentation.</summary>
     private Coroutine flight;
@@ -70,7 +99,10 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
 
         flight = null;
         if (scene)
+        {
             scene.ShowHospitalSelection(false);
+            scene.ShowHospitalConstruction(false);
+        }
 
         scene = null;
 
@@ -84,6 +116,20 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         scene = context;
     }
 
+    /// <summary>Hides resident titles while the map page is shown.</summary>
+    /// <param name="visible">Whether the map is open.</param>
+    public void ShowMap(bool visible)
+    {
+        mapVisible = visible;
+    }
+
+    /// <summary>Hides resident titles while an interior page is shown.</summary>
+    /// <param name="visible">Whether any facility page is open.</param>
+    public void ShowFacility(bool visible)
+    {
+        facilityVisible = visible;
+    }
+
     /// <summary>Displays the actual construction state and configured cost.</summary>
     /// <param name="village">Authoritative village state.</param>
     /// <param name="tasks">Feature prerequisite data.</param>
@@ -92,6 +138,8 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         int id = village.configuration.BuildingID;
         available = village.buildings.IsAvailable(id, tasks);
         built = village.buildings.Level(id) > 0;
+        patientWaiting = village.initialRecruitmentComplete && village.hero.healthPercent < 100;
+        patientText.text = CommonText.Get(Config.Excel.homeOpeningConfig[1].PatientBubbleTextID);
         vm.BuildingName = CommonText.Get(Config.Excel.homeBuildingConfig[id].NpcNameTextID);
         vm.BuiltVisible = built;
         vm.RepairVisible = !built;
@@ -137,8 +185,9 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         bool visible = available && scene.AcceptsInput() && screen.z > 0f;
         vm.EntryVisible = visible && (!built || nearby);
         scene.ShowHospitalSelection(visible && nearby);
-        buildingTitle.gameObject.SetActive(visible && built);
-        buildingTitle.anchoredPosition = ToLocal(scene.GetHospitalTitleScreenPoint());
+        Vector3 titleScreen = scene.GetHospitalTitleScreenPoint();
+        buildingTitle.gameObject.SetActive(!mapVisible && !facilityVisible && titleScreen.z > 0f);
+        buildingTitle.anchoredPosition = ToLocal(titleScreen);
         RefreshResidentTitles();
         RefreshResidentEntry(merchantEntry, 60019);
         RefreshResidentEntry(forgeEntry, 60002);
@@ -147,11 +196,22 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         {
             StopCoroutine(flight);
             flight = null;
+            scene.ShowHospitalConstruction(false);
+            construction.SetActive(false);
             coin.gameObject.SetActive(false);
             entryButton.interactable = true;
         }
 
         bubble.anchoredPosition = ToLocal(screen);
+        var root = (RectTransform)transform;
+        bubble.localScale = Vector3.one * Mathf.Min(root.rect.width / 1080f, root.rect.height / 2340f);
+        var progress = (RectTransform)construction.transform;
+        progress.localScale = bubble.localScale;
+        progress.anchoredPosition = ToLocal(scene.ProjectOpeningPoint(scene.GetOpeningResourceTarget()));
+        patientBubble.localScale = bubble.localScale;
+        patientBubble.gameObject.SetActive(patientWaiting && !mapVisible && !facilityVisible);
+        patientBubble.anchoredPosition = ToLocal(scene.ProjectOpeningPoint(
+            scene.GetOpeningHeroPosition() + Vector3.up * 2.5f));
     }
 
     /// <summary>Tracks resident titles independently of hospital availability and proximity.</summary>
@@ -161,7 +221,8 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         {
             Vector3 screen = scene.GetNpcTitleScreenPoint(index);
             var title = residentTitles[index];
-            title.gameObject.SetActive(scene.IsNpcTitleVisible(index) && screen.z > 0f);
+            title.gameObject.SetActive(!mapVisible && !facilityVisible
+                && scene.IsNpcTitleVisible(index) && screen.z > 0f);
             title.anchoredPosition = ToLocal(screen);
         }
     }
@@ -231,7 +292,26 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
 
         coin.gameObject.SetActive(false);
         entryButton.interactable = true;
-        flight = null;
         Send(new ReqHomeHospitalRepair());
+        if (built)
+        {
+            construction.SetActive(true);
+            scene.ShowHospitalConstruction(true);
+            float duration = Config.Excel.openingRescueConfig[4].DurationSeconds;
+            elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                constructionTime.text = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_OPERATION_SECONDS),
+                    Mathf.CeilToInt(duration - elapsed));
+                constructionFill.fillAmount = elapsed / duration;
+                yield return null;
+            }
+
+            scene.ShowHospitalConstruction(false);
+            construction.SetActive(false);
+        }
+
+        flight = null;
     }
 }

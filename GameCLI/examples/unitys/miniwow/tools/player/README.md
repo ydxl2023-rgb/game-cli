@@ -67,3 +67,9 @@ HomeScene 初始化不再从场景中已有镜头位置猜测跟随偏移，而�
 当前玩家 MoveSpeed=6，通过 propActor.xlsx 源表 dry-run/set 后正式导表；原作静态代码为9，6是用户反馈后的本项目手感调校，不改写原作证据。实际Unity计时2.283706秒、水平位移13.702249，测得6.000004单位/秒；松手停止通过。
 
 摇杆满速手势恢复原48源单位×1080/720=72画布单位，不再乘外观缩放0.8。帽子在Stick本地用delta显示、随父节点缩放，仅影响外观；归一化输入仍按原手势半径计算。上一节将输入半径随外观缩小的写法已被本节替代，防止原有拖动距离更早达到满速。跨UI持续捕获回归通过。
+
+## 恢复原作玩家比例（2026-11-27）
+
+上述 ModelScale=1.5 的历史屏幕占比调校现已撤销。按最新还原要求恢复 BuildingPlayer.InitModel 中的 1.89；role_01 的 SkeletonData.scale 保持原始 0.01。源表 propActor.xlsx/Actor/L4、导出的 ActorConfig 和场景 OriginalPlayerVisual 同步为 1.89。相较旧值增加26%，与井边 NPC 使用的 0.018 骨骼导入比例是两个独立参数，不能混用。
+
+MiniwowTownSetup 新增 player-scale 请求，仅按配置同步玩家显示节点并保存 Home 场景，不重建玩家、导航、摇杆或NPC。完整安装仍从相同配置读取 ModelScale。此次未改 MoveSpeed=6、摇杆半径48、任务或库存存档。

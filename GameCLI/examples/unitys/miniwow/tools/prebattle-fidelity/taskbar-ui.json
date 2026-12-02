@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIHomeTaskBar",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "UIHomeTaskBar",
+      "name": "UIHomeTaskBar",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      "children": [
+        {
+          "id": "TaskClick",
+          "name": "TaskClick",
+          "element": "Button",
+          "rect": {
+            "x": 0,
+            "y": 1570,
+            "width": 597,
+            "height": 129
+          },
+          "children": [
+            {
+              "id": "TaskBackground",
+              "name": "TaskBackground",
+              "element": "Image",
+              "rect": {
+                "x": 87,
+                "y": 1588,
+                "width": 510,
+                "height": 93
+              },
+              "children": []
+            },
+            {
+              "id": "TaskIcon",
+              "name": "TaskIcon",
+              "element": "Image",
+              "rect": {
+                "x": 21,
+                "y": 1570,
+                "width": 129,
+                "height": 129
+              },
+              "children": []
+            },
+            {
+              "id": "TaskChapterPlate",
+              "name": "TaskChapterPlate",
+              "element": "Image",
+              "rect": {
+                "x": 16.5,
+                "y": 1660,
+                "width": 138,
+                "height": 40.5
+              },
+              "children": []
+            },
+            {
+              "id": "TaskChapter",
+              "name": "TaskChapter",
+              "element": "Text",
+              "rect": {
+                "x": 52.5,
+                "y": 1657,
+                "width": 64.5,
+                "height": 43.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            },
+            {
+              "id": "TaskProgress",
+              "name": "TaskProgress",
+              "element": "Text",
+              "rect": {
+                "x": 162,
+                "y": 1613.5,
+                "width": 420,
+                "height": 43.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30,
+                "alignment": "left",
+                "color": "#FFF5E4"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

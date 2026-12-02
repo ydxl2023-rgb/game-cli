@@ -97,6 +97,14 @@ public sealed class TaskGuideCancelled : IEvent
 {
 }
 
+/// <summary>Starts a configured contextual guide independently of task ownership.</summary>
+public sealed class ContextGuideRequested : IEvent
+{
+    /// <summary>Guide-chain identity from the requesting feature's configuration.</summary>
+    public int guideId
+    { get; set; }
+}
+
 /// <summary>Rechecks a blocked guide condition after business state changes.</summary>
 public sealed class TaskGuideRetryRequested : IEvent
 {

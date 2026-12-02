@@ -93,6 +93,18 @@ public sealed class BlacksmithEntity : XEntity
             .OrderBy(row => row.ID).ToArray();
     }
 
+    /// <summary>Calculates the original maximum shortcut from recipe costs and available inventory.</summary>
+    /// <param name="village">Committed ingredient inventory.</param>
+    /// <returns>Maximum selectable quantity, keeping one selectable when materials are missing.</returns>
+    public int GetMaximumQuantity(HomeVillageEntity village)
+    {
+        long maximum = Config.Excel.blacksmithSettingConfig[60002].MaxQuantity;
+        foreach (var cost in Config.Excel.blacksmithCostConfig.Values.Where(row => row.RecipeID == selectedRecipe))
+            maximum = Math.Min(maximum, village.Count(cost.ItemID) / cost.Amount);
+
+        return (int)Math.Max(1, maximum);
+    }
+
     /// <summary>Selects a recipe without spending resources.</summary>
     /// <param name="id">Configured recipe identity.</param>
     public void SelectRecipe(int id)

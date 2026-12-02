@@ -30,17 +30,17 @@ def invoke(action, arguments, dry=False):
     return value
 
 
-changes = [('309120', '瞬影连击'), ('309123', '沉重打击'), ('309124', '整装速射')]
+changes = [('319120', '瞬影连击'), ('319123', '沉重打击'), ('319124', '整装速射')]
 for key, text in changes:
     invoke('row', ['--key-field', 'NumID', '--key', key])
     invoke('set', ['--key-field', 'NumID', '--key', key, '--field', 'Context', '--value', text], True)
-new_row = json.dumps({'ID': 'TEXT_FIGHT_SKILL_NAME_FORMAT', 'NumID': 309132, 'Context': '<{0}>'}, ensure_ascii=False)
+new_row = json.dumps({'ID': 'TEXT_FIGHT_SKILL_NAME_FORMAT', 'NumID': 319132, 'Context': '<{0}>'}, ensure_ascii=False)
 invoke('insert', ['--values-json', new_row], True)
 for key, text in changes:
     invoke('set', ['--key-field', 'NumID', '--key', key, '--field', 'Context', '--value', text])
 invoke('insert', ['--values-json', new_row])
 result = {'beforeSha256': hashlib.sha256(backup.read_bytes()).hexdigest(),
-          'afterSha256': hashlib.sha256(source.read_bytes()).hexdigest(), 'formatID': 309132,
+          'afterSha256': hashlib.sha256(source.read_bytes()).hexdigest(), 'formatID': 319132,
           'changedNames': [key for key, _ in changes], 'exportPending': True}
 (HERE / 'config-result.json').write_text(json.dumps(result, indent=2), encoding='utf8')
 print(json.dumps(result))

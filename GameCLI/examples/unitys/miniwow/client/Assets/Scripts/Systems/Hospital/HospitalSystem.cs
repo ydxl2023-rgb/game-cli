@@ -19,6 +19,7 @@ public sealed class HospitalSystem : RuntimeSystem
         Subscribe<ReqHomeHospitalRepair>(OnHospitalRepair);
         Subscribe<ReqHomeHospitalCraft>(OnHospitalCraft);
         Subscribe<ReqHomeHospitalClose>(OnHospitalClose);
+        Subscribe<HomeMainRequested>(OnMainRequested);
         Subscribe<ReqHomeHospitalClaim>(OnHospitalClaim);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<TaskChanged>(OnTaskChanged);
@@ -101,7 +102,10 @@ public sealed class HospitalSystem : RuntimeSystem
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         if (home.village.BeginHealing())
+        {
             XPluginUtility.FireEvent(new HomeVillageChanged());
+            OpenHospital();
+        }
     }
 
     /// <summary>Projects shared committed data into the owned page.</summary>
@@ -166,11 +170,9 @@ public sealed class HospitalSystem : RuntimeSystem
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var village = entity.village;
         int id = village.configuration.BuildingID;
-        var ui = UISystem.GetSingleton();
         if (village.buildings.Level(id) > 0)
         {
-            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10006, visible = true });
-            ui.OpenWidget<UIHomeHospital>(OnHospitalOpened);
+            OpenHospital();
 
             return;
         }
@@ -193,6 +195,17 @@ public sealed class HospitalSystem : RuntimeSystem
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         if (entity.village.Execute(HomeVillageAction.Repair, tasks))
             XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
+    /// <summary>Opens or refreshes the owned hospital page after entry or treatment begins.</summary>
+    private void OpenHospital()
+    {
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10006, visible = true });
+        var ui = UISystem.GetSingleton();
+        if (ui.TryGetWidget<UIHomeHospital>(out var hospital))
+            OnHospitalOpened(hospital);
+        else
+            ui.OpenWidget<UIHomeHospital>(OnHospitalOpened);
     }
 
     /// <summary>Initializes the production page from actual village data.</summary>
@@ -235,6 +248,13 @@ public sealed class HospitalSystem : RuntimeSystem
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10006, visible = false });
+    }
+
+    /// <summary>Returns from the hospital when a configured guide requests the village.</summary>
+    /// <param name="message">Return-to-village intention.</param>
+    private void OnMainRequested(HomeMainRequested message)
+    {
+        OnHospitalClose(new ReqHomeHospitalClose());
     }
 
     /// <summary>Claims an already completed task without triggering a business operation.</summary>

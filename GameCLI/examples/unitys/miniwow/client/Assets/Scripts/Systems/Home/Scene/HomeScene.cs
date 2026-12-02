@@ -452,11 +452,68 @@ public sealed class HomeScene : MonoBehaviour
         openingScene.Invalidate(opening);
     }
 
-    /// <summary>Displays the active water stream from the current player.</summary>
+    /// <summary>Displays the original route independently of player movement intentions.</summary>
+    /// <param name="corners">Current native navigation corners.</param>
+    public void ShowOpeningGuide(Vector3[] corners)
+    {
+        openingScene.ShowGuideRoute(corners);
+    }
+
+    /// <summary>Projects an opening world point using the active scene camera.</summary>
+    /// <param name="point">Authoritative or authored world point.</param>
+    /// <returns>The corresponding screen coordinates.</returns>
+    public Vector3 ProjectOpeningPoint(Vector3 point)
+    {
+        return sceneCamera.WorldToScreenPoint(point);
+    }
+
+    /// <summary>Reads the well's original resource mount.</summary>
+    /// <returns>The resource origin world position.</returns>
+    public Vector3 GetOpeningWaterSource()
+    {
+        return openingScene.GetWaterSource();
+    }
+
+    /// <summary>Reads the current rescue resource target.</summary>
+    /// <returns>The building people-bubble world position.</returns>
+    public Vector3 GetOpeningResourceTarget()
+    {
+        return openingScene.GetResourceTarget();
+    }
+
+    /// <summary>Reads the current rescue interaction mount.</summary>
+    /// <returns>The operation bubble world position.</returns>
+    public Vector3 GetOpeningOperationPoint()
+    {
+        return openingScene.GetOperationPoint();
+    }
+
+    /// <summary>Returns the original rescued hero world position.</summary>
+    /// <returns>The authoritative scene presentation mount.</returns>
+    public Vector3 GetOpeningHeroPosition()
+    {
+        return openingScene.GetHeroPosition();
+    }
+
+    /// <summary>Plays the hospital model repair without changing its entity ownership.</summary>
+    /// <param name="active">Whether construction presentation is active.</param>
+    public void ShowHospitalConstruction(bool active)
+    {
+        openingScene.ShowHospitalConstruction(active);
+    }
+
+    /// <summary>Reads the logical player position for moving resource destinations.</summary>
+    /// <returns>The current player world position.</returns>
+    public Vector3 GetOpeningPlayerPosition()
+    {
+        return player.position;
+    }
+
+    /// <summary>Displays the original water effect at the current rescue target.</summary>
     /// <param name="active">Whether water is being applied.</param>
     public void ShowRescue(bool active)
     {
-        openingScene.ShowRescue(active, player.position);
+        openingScene.ShowRescue(active);
     }
 
     /// <summary>Displays the owned debris dust only while clearing is actually executing.</summary>
@@ -628,12 +685,12 @@ public sealed class HomeScene : MonoBehaviour
         return sceneCamera.WorldToScreenPoint(npcSelections[index].GetTitlePosition());
     }
 
-    /// <summary>Applies scene interaction and resident visibility to a title.</summary>
+    /// <summary>Displays a resident title independently of input and building availability.</summary>
     /// <param name="index">Resident index in the authored scene bindings.</param>
     /// <returns>Whether the resident title may be shown.</returns>
     public bool IsNpcTitleVisible(int index)
     {
-        return inputEnabled && npcSelections[index].IsVisible();
+        return npcSelections[index].IsVisible();
     }
 
     /// <summary>Projects an original building entrance button independently of its title.</summary>

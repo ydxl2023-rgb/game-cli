@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Newtonsoft.Json;
 using Oathx.Entity;
 using UnityEngine;
@@ -35,6 +36,10 @@ public enum HeroRecoveryPhase
 /// <summary>Atomic local save for village costs, results and reward receipts.</summary>
 public sealed class HomeVillageSave
 {
+    /// <summary>Original settlement progression level; zero denotes saves written before settlement support.</summary>
+    public int settlementLevel
+    { get; set; }
+
     /// <summary>Recruitment ownership and interaction receipts.</summary>
     public RecruitSave recruit
     { get; set; } = new RecruitSave();
@@ -178,6 +183,10 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public bool awaitingRecruitmentConfirmation
     { get { return state.heroId != 0 && !state.recruitmentAcknowledged; } }
 
+    /// <summary>Whether the rescued hero has been received and its presentation acknowledged.</summary>
+    public bool initialRecruitmentComplete
+    { get { return state.heroId != 0 && state.recruitmentAcknowledged; } }
+
     /// <summary>Remaining real-time treatment duration.</summary>
     public float remainingSeconds
     { get { return hero.remainingSeconds; } }
@@ -189,6 +198,10 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <summary>Current configured hospital medicine and service values.</summary>
     public HomeHospitalService service
     { get { return buildings.GetService(configuration.BuildingID); } }
+
+    /// <summary>Reads the original settlement level without allocating a save snapshot.</summary>
+    public int settlementLevel
+    { get { return state.settlementLevel; } }
 
     /// <summary>Restores local transactions or starts with the existing Home-configured balance.</summary>
     /// <param name="initialGold">Existing product Home configuration balance.</param>
@@ -203,6 +216,13 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
 
         buildings = new BuildingEntity(state.buildings);
         heroes = new HeroCollectionEntity(state);
+        if (state.settlementLevel == 0)
+        {
+            var next = Snapshot();
+            next.settlementLevel = Config.Excel.homeSettlementConfig.Keys.Min();
+            Commit(next);
+        }
+
         if (!state.innEnergyInitialized)
         {
             var next = Snapshot();
@@ -273,6 +293,68 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (!explore.ArriveDispatch(next, heroId, dispatchId, phase, DateTime.UtcNow.Ticks))
             return false;
 
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Checks the next settlement's chapter requirement against committed task receipts.</summary>
+    /// <param name="tasks">Current chapter task data.</param>
+    /// <returns>Whether all currently supported prerequisites have been fulfilled.</returns>
+    public bool CanUpgradeSettlement(TaskCollectionEntity tasks)
+    {
+        if (!Config.Excel.homeSettlementConfig.TryGetValue(state.settlementLevel + 1, out var next))
+            return false;
+
+        // Battle victories are not produced by the prebattle demo; selection is not a victory receipt.
+        if (next.RequiredBossID != 0)
+            return false;
+
+        return next.RequiredTaskID == 0 || tasks.IsClaimed(next.RequiredTaskID);
+    }
+
+    /// <summary>Commits the original settlement cost and level in one save transaction.</summary>
+    /// <param name="tasks">Authoritative chapter receipts.</param>
+    /// <returns>Zero on success, otherwise the localized rejection.</returns>
+    public int UpgradeSettlement(TaskCollectionEntity tasks)
+    {
+        if (!CanUpgradeSettlement(tasks))
+            return Config.Excel.TEXT_SETTLEMENT_UNMET;
+
+        var definition = Config.Excel.homeSettlementConfig[state.settlementLevel + 1];
+        if (Count(definition.CostItemID) < definition.Cost)
+            return Config.Excel.TEXT_SETTLEMENT_GOLD;
+
+        var next = Snapshot();
+        next.items[definition.CostItemID] -= definition.Cost;
+        next.settlementLevel = definition.ID;
+        Commit(next);
+
+        return 0;
+    }
+
+    /// <summary>Commits an available building upgrade with its original costs.</summary>
+    /// <param name="buildingId">The building being upgraded.</param>
+    /// <param name="tasks">Authoritative task receipts.</param>
+    /// <returns>Whether the upgrade was committed.</returns>
+    public bool UpgradeBuilding(int buildingId, TaskCollectionEntity tasks)
+    {
+        if (buildings.GetUpgradeRequirement(buildingId, state.settlementLevel, tasks) != null)
+            return false;
+
+        int target = buildingId * 1000 + buildings.Level(buildingId) + 1;
+        if (!Config.Excel.homeBuildingLevelConfig.ContainsKey(target))
+            return false;
+
+        var costs = Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == target).ToArray();
+        if (costs.Any(row => Count(row.ItemID) < row.Amount))
+            return false;
+
+        var next = Snapshot();
+        foreach (var cost in costs)
+            next.items[cost.ItemID] -= cost.Amount;
+
+        next.buildings[buildingId]++;
         Commit(next);
 
         return true;

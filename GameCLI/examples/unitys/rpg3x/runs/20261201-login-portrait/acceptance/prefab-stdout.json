@@ -1,0 +1,576 @@
+{
+  "schemaVersion": "gamecli-prefab-verification/1",
+  "projectId": "p-5ad999ec-60a7-4ffe-865d-68eee8a5c6c9",
+  "prefabId": "T1T1Login0",
+  "projectVersion": 9,
+  "unityProjectId": "f07967e6-d02e-446b-a1da-374ec97b101c",
+  "assetPath": "Assets/Data/Widgets/Login/Login.prefab",
+  "baselineSha256": "22802f828ed29f855011ba9cb9f03b8199973ae1606a23cd3bf51794101adf43",
+  "unitySourceRevision": "e1ad44aa52f5a8014704af48d6f92eb2",
+  "policy": "studio-prefab/3",
+  "tolerance": 0.0001,
+  "status": "failed",
+  "passed": false,
+  "differences": [
+    {
+      "node": "0:Login/3:ServerDropdown",
+      "property": "raycastTarget",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "node": "0:Login/3:ServerDropdown/2:Template/0:Viewport/0:Content/0:Item/0:ItemBackground",
+      "property": "raycastTarget",
+      "expected": false,
+      "actual": true
+    }
+  ],
+  "unverified": [
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root",
+        "code": "unsupported-component",
+        "type": "Oathx.Widget.Metadata"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root",
+        "code": "unsupported-component",
+        "type": "UILogin"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/0",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.RawImage",
+        "property": "m_Texture",
+        "valueType": "ObjectReference"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/0",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.RawImage",
+        "property": "m_UVRect",
+        "valueType": "Rect"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/1",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Sprite",
+        "valueType": "ObjectReference"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/1",
+        "code": "unsupported-component",
+        "type": "UnityEngine.Animator"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/2",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "valueType": "ObjectReference"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/3",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Sprite",
+        "valueType": "ObjectReference"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/3/0",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "valueType": "ObjectReference"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/3/1",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "valueType": "ObjectReference"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/3/2/0",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.RectMask2D",
+        "property": "m_Softness",
+        "valueType": "Vector2Int"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/3/2/0/0/0/0",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Sprite",
+        "valueType": "ObjectReference"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/3/2/0/0/0/1",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "valueType": "ObjectReference"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/4",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Sprite",
+        "valueType": "ObjectReference"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/4/0",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "valueType": "ObjectReference"
+      }
+    },
+    {
+      "code": "unity-export-diagnostic",
+      "detail": {
+        "nodeId": "root/5",
+        "code": "unsupported-property",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "valueType": "ObjectReference"
+      }
+    },
+    {
+      "code": "animation-evidence-unavailable",
+      "message": "当前 Unity 导出器不提供完整 Animator 曲线证据，禁止判定动画一致。"
+    },
+    {
+      "node": "0:Login",
+      "code": "script-binding-contract-unavailable",
+      "message": "已检查可读取的 VM/Metadata 静态一致性；源码包不包含产品预期目标映射，不能证明绑定到了设计指定的节点。"
+    },
+    {
+      "node": "0:Login/0:Background",
+      "code": "resource-hash-unavailable",
+      "expected": "6943ff4fc029ffb78c811383e0159bb7ab673063946028ac41dd335128ffd9b5"
+    },
+    {
+      "node": "0:Login/0:Background",
+      "code": "unsupported-design-feature",
+      "message": "该节点包含当前比较适配器尚未覆盖的设计属性。"
+    },
+    {
+      "node": "0:Login/1:Logo",
+      "code": "resource-hash-unavailable",
+      "expected": "a89a416baceab792da9ef26b6cd259844f227f6196b997c371c7f4f2ee32416f"
+    },
+    {
+      "node": "0:Login/1:Logo",
+      "code": "unsupported-design-feature",
+      "message": "该节点包含当前比较适配器尚未覆盖的设计属性。"
+    },
+    {
+      "node": "0:Login/2:ServerTitle",
+      "code": "font-contract-unavailable",
+      "message": "项目设计尚无可比较的字体资源身份。"
+    },
+    {
+      "node": "0:Login/3:ServerDropdown",
+      "code": "undeclared-component",
+      "component": "UnityEngine.UI.Dropdown"
+    },
+    {
+      "node": "0:Login/3:ServerDropdown",
+      "code": "resource-hash-unavailable",
+      "expected": "249375fb25c3b7858d99ad9a5f3149c293fadf13ed4530889d05421c5bba8075"
+    },
+    {
+      "node": "0:Login/3:ServerDropdown/0:Label",
+      "code": "font-contract-unavailable",
+      "message": "项目设计尚无可比较的字体资源身份。"
+    },
+    {
+      "node": "0:Login/3:ServerDropdown/1:Arrow",
+      "code": "font-contract-unavailable",
+      "message": "项目设计尚无可比较的字体资源身份。"
+    },
+    {
+      "node": "0:Login/3:ServerDropdown/2:Template",
+      "code": "undeclared-component",
+      "component": "UnityEngine.UI.ScrollRect"
+    },
+    {
+      "node": "0:Login/3:ServerDropdown/2:Template/0:Viewport",
+      "code": "undeclared-component",
+      "component": "UnityEngine.UI.RectMask2D"
+    },
+    {
+      "node": "0:Login/3:ServerDropdown/2:Template/0:Viewport/0:Content/0:Item",
+      "code": "undeclared-component",
+      "component": "UnityEngine.UI.Toggle"
+    },
+    {
+      "node": "0:Login/3:ServerDropdown/2:Template/0:Viewport/0:Content/0:Item/0:ItemBackground",
+      "code": "resource-hash-unavailable",
+      "expected": "5819ab5933c72c4de2c1cb839db4df61d5ec0e8bec06df1833ff479b2cf7cd65"
+    },
+    {
+      "node": "0:Login/3:ServerDropdown/2:Template/0:Viewport/0:Content/0:Item/1:ItemLabel",
+      "code": "font-contract-unavailable",
+      "message": "项目设计尚无可比较的字体资源身份。"
+    },
+    {
+      "node": "0:Login/4:Enter",
+      "code": "resource-hash-unavailable",
+      "expected": "31aa0729d5d2bb0ec35b3aba11382f8c6616ac2d529003f148a77da0d89272f3"
+    },
+    {
+      "node": "0:Login/4:Enter/0:Text",
+      "code": "font-contract-unavailable",
+      "message": "项目设计尚无可比较的字体资源身份。"
+    },
+    {
+      "node": "0:Login/5:Message",
+      "code": "font-contract-unavailable",
+      "message": "项目设计尚无可比较的字体资源身份。"
+    }
+  ],
+  "bindings": {
+    "policy": "oathx-widget-bindings/1",
+    "status": "passed",
+    "passed": true,
+    "widgets": 1,
+    "fields": 3,
+    "differences": [],
+    "unverified": [],
+    "limitations": [
+      "Static compiled-contract integrity only; intended product target mapping and runtime updates/callbacks are not verified.",
+      "Generated field order follows compiled declaration order; inherited VM contracts are incomplete."
+    ]
+  },
+  "renderOrder": {
+    "status": "passed",
+    "passed": true,
+    "errors": [],
+    "warnings": []
+  },
+  "renderEvidence": [
+    {
+      "id": "root",
+      "name": "Login",
+      "parentId": null,
+      "siblingIndex": 0,
+      "active": true,
+      "graphics": [],
+      "canvases": []
+    },
+    {
+      "id": "root/0",
+      "name": "Background",
+      "parentId": "root",
+      "siblingIndex": 0,
+      "active": true,
+      "graphics": [
+        {
+          "type": "UnityEngine.UI.RawImage",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raycastTarget": false,
+          "enabled": true
+        }
+      ],
+      "canvases": []
+    },
+    {
+      "id": "root/1",
+      "name": "Logo",
+      "parentId": "root",
+      "siblingIndex": 1,
+      "active": true,
+      "graphics": [
+        {
+          "type": "UnityEngine.UI.Image",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raycastTarget": false,
+          "enabled": true
+        }
+      ],
+      "canvases": []
+    },
+    {
+      "id": "root/2",
+      "name": "ServerTitle",
+      "parentId": "root",
+      "siblingIndex": 2,
+      "active": true,
+      "graphics": [
+        {
+          "type": "UnityEngine.UI.Text",
+          "color": [
+            0.454901963,
+            1,
+            0,
+            1
+          ],
+          "raycastTarget": false,
+          "enabled": true
+        }
+      ],
+      "canvases": []
+    },
+    {
+      "id": "root/3",
+      "name": "ServerDropdown",
+      "parentId": "root",
+      "siblingIndex": 3,
+      "active": true,
+      "graphics": [
+        {
+          "type": "UnityEngine.UI.Image",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raycastTarget": true,
+          "enabled": true
+        }
+      ],
+      "canvases": []
+    },
+    {
+      "id": "root/3/0",
+      "name": "Label",
+      "parentId": "root/3",
+      "siblingIndex": 0,
+      "active": true,
+      "graphics": [
+        {
+          "type": "UnityEngine.UI.Text",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raycastTarget": false,
+          "enabled": true
+        }
+      ],
+      "canvases": []
+    },
+    {
+      "id": "root/3/1",
+      "name": "Arrow",
+      "parentId": "root/3",
+      "siblingIndex": 1,
+      "active": true,
+      "graphics": [
+        {
+          "type": "UnityEngine.UI.Text",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raycastTarget": false,
+          "enabled": true
+        }
+      ],
+      "canvases": []
+    },
+    {
+      "id": "root/3/2",
+      "name": "Template",
+      "parentId": "root/3",
+      "siblingIndex": 2,
+      "active": false,
+      "graphics": [],
+      "canvases": []
+    },
+    {
+      "id": "root/3/2/0",
+      "name": "Viewport",
+      "parentId": "root/3/2",
+      "siblingIndex": 0,
+      "active": true,
+      "graphics": [],
+      "canvases": []
+    },
+    {
+      "id": "root/3/2/0/0",
+      "name": "Content",
+      "parentId": "root/3/2/0",
+      "siblingIndex": 0,
+      "active": true,
+      "graphics": [],
+      "canvases": []
+    },
+    {
+      "id": "root/3/2/0/0/0",
+      "name": "Item",
+      "parentId": "root/3/2/0/0",
+      "siblingIndex": 0,
+      "active": true,
+      "graphics": [],
+      "canvases": []
+    },
+    {
+      "id": "root/3/2/0/0/0/0",
+      "name": "ItemBackground",
+      "parentId": "root/3/2/0/0/0",
+      "siblingIndex": 0,
+      "active": true,
+      "graphics": [
+        {
+          "type": "UnityEngine.UI.Image",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raycastTarget": true,
+          "enabled": true
+        }
+      ],
+      "canvases": []
+    },
+    {
+      "id": "root/3/2/0/0/0/1",
+      "name": "ItemLabel",
+      "parentId": "root/3/2/0/0/0",
+      "siblingIndex": 1,
+      "active": true,
+      "graphics": [
+        {
+          "type": "UnityEngine.UI.Text",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raycastTarget": false,
+          "enabled": true
+        }
+      ],
+      "canvases": []
+    },
+    {
+      "id": "root/4",
+      "name": "Enter",
+      "parentId": "root",
+      "siblingIndex": 4,
+      "active": true,
+      "graphics": [
+        {
+          "type": "UnityEngine.UI.Image",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raycastTarget": true,
+          "enabled": true
+        }
+      ],
+      "canvases": []
+    },
+    {
+      "id": "root/4/0",
+      "name": "Text",
+      "parentId": "root/4",
+      "siblingIndex": 0,
+      "active": true,
+      "graphics": [
+        {
+          "type": "UnityEngine.UI.Text",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raycastTarget": false,
+          "enabled": true
+        }
+      ],
+      "canvases": []
+    },
+    {
+      "id": "root/5",
+      "name": "Message",
+      "parentId": "root",
+      "siblingIndex": 5,
+      "active": true,
+      "graphics": [
+        {
+          "type": "UnityEngine.UI.Text",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raycastTarget": false,
+          "enabled": true
+        }
+      ],
+      "canvases": []
+    }
+  ],
+  "evidenceDirectory": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\Library\\GameCLI\\Verify\\9c2373fb-2273-4ec7-a03d-6392478ad001"
+}

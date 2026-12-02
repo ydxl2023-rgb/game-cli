@@ -1,0 +1,996 @@
+[
+  {
+    "id": "1476233961551877897",
+    "name": "background",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211867563221853
+        },
+        "m_AnchorMin": {
+          "x": 0,
+          "y": 0
+        },
+        "m_AnchorMax": {
+          "x": 1,
+          "y": 1
+        },
+        "m_AnchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "m_SizeDelta": {
+          "x": 0,
+          "y": 0
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "type": 3
+        },
+        "m_Color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "m_Sprite": {
+          "fileID": 21300000,
+          "guid": "9744ed147e7da034e9dc550652ee8d59",
+          "type": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "7264211866534381759",
+    "name": "Label",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211868347288738
+        },
+        "m_AnchorMin": {
+          "x": 0,
+          "y": 0
+        },
+        "m_AnchorMax": {
+          "x": 1,
+          "y": 1
+        },
+        "m_AnchoredPosition": {
+          "x": -7.5,
+          "y": -0.5
+        },
+        "m_SizeDelta": {
+          "x": -35,
+          "y": -13
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "5f7201a12d95ffc409449d95f23cf332",
+          "type": 3
+        },
+        "m_Color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "m_FontData": {
+          "m_Font": {
+            "fileID": 10102,
+            "guid": "0000000000000000e000000000000000",
+            "type": 0
+          },
+          "m_FontSize": 30,
+          "m_FontStyle": 0,
+          "m_BestFit": 0,
+          "m_MinSize": 2,
+          "m_MaxSize": 60,
+          "m_Alignment": 4,
+          "m_AlignByGeometry": 0,
+          "m_RichText": 0,
+          "m_HorizontalOverflow": 0,
+          "m_VerticalOverflow": 0,
+          "m_LineSpacing": 1
+        },
+        "m_Text": "单机"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "e19747de3f5aca642ab2be37e372fb86",
+          "type": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "7264211866587736354",
+    "name": "Item Background",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211868533456978
+        },
+        "m_AnchorMin": {
+          "x": 0,
+          "y": 0
+        },
+        "m_AnchorMax": {
+          "x": 1,
+          "y": 1
+        },
+        "m_AnchoredPosition": {
+          "x": 0,
+          "y": -0.5
+        },
+        "m_SizeDelta": {
+          "x": 0,
+          "y": 0
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "type": 3
+        },
+        "m_Color": {
+          "r": 0.9607843,
+          "g": 0.9607843,
+          "b": 0.9607843,
+          "a": 1
+        },
+        "m_Sprite": {
+          "fileID": 21300000,
+          "guid": "b591c129f512f374b87d7537a2a765c1",
+          "type": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "7264211866616577823",
+    "name": "Viewport",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211868241222499
+        },
+        "m_AnchorMin": {
+          "x": 0,
+          "y": 0
+        },
+        "m_AnchorMax": {
+          "x": 1,
+          "y": 1
+        },
+        "m_AnchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "m_SizeDelta": {
+          "x": -17,
+          "y": 0
+        },
+        "m_Pivot": {
+          "x": 0,
+          "y": 1
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "type": 3
+        },
+        "m_Color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "m_Sprite": {
+          "fileID": 10917,
+          "guid": "0000000000000000f000000000000000",
+          "type": 0
+        }
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "31a19414c41e5ae4aae2af33fee712f6",
+          "type": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "7264211866774130095",
+    "name": "Item Label",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211868533456978
+        },
+        "m_AnchorMin": {
+          "x": 0,
+          "y": 0
+        },
+        "m_AnchorMax": {
+          "x": 1,
+          "y": 1
+        },
+        "m_AnchoredPosition": {
+          "x": -0.80000305,
+          "y": -0.20000076
+        },
+        "m_SizeDelta": {
+          "x": -88.4,
+          "y": -3
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "5f7201a12d95ffc409449d95f23cf332",
+          "type": 3
+        },
+        "m_Color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "m_FontData": {
+          "m_Font": {
+            "fileID": 10102,
+            "guid": "0000000000000000e000000000000000",
+            "type": 0
+          },
+          "m_FontSize": 24,
+          "m_FontStyle": 0,
+          "m_BestFit": 0,
+          "m_MinSize": 2,
+          "m_MaxSize": 40,
+          "m_Alignment": 4,
+          "m_AlignByGeometry": 0,
+          "m_RichText": 1,
+          "m_HorizontalOverflow": 0,
+          "m_VerticalOverflow": 0,
+          "m_LineSpacing": 1
+        },
+        "m_Text": "Option A"
+      }
+    ]
+  },
+  {
+    "id": "7264211867130012727",
+    "name": "Arrow",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211868347288738
+        },
+        "m_AnchorMin": {
+          "x": 1,
+          "y": 0.5
+        },
+        "m_AnchorMax": {
+          "x": 1,
+          "y": 0.5
+        },
+        "m_AnchoredPosition": {
+          "x": -22,
+          "y": 0
+        },
+        "m_SizeDelta": {
+          "x": 60,
+          "y": 60
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "type": 3
+        },
+        "m_Color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "m_Sprite": {
+          "fileID": 10901,
+          "guid": "0000000000000000f000000000000000",
+          "type": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "7264211867563221854",
+    "name": "UILogin",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 0
+        },
+        "m_AnchorMin": {
+          "x": 0,
+          "y": 0
+        },
+        "m_AnchorMax": {
+          "x": 1,
+          "y": 1
+        },
+        "m_AnchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "m_SizeDelta": {
+          "x": 0,
+          "y": 0
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "type": 3
+        },
+        "m_Color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "m_Sprite": {
+          "fileID": 21300000,
+          "guid": "b9364885b79179c439558b6a24505372",
+          "type": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "7264211867829895210",
+    "name": "UL_LOGIN",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211867563221853
+        },
+        "m_AnchorMin": {
+          "x": 0.5,
+          "y": 0
+        },
+        "m_AnchorMax": {
+          "x": 0.5,
+          "y": 0
+        },
+        "m_AnchoredPosition": {
+          "x": 10.422302,
+          "y": 276.5
+        },
+        "m_SizeDelta": {
+          "x": 186,
+          "y": 66
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "type": 3
+        },
+        "m_Color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "m_Sprite": {
+          "fileID": 21300000,
+          "guid": "b6fb5d6ca8d1f7c4c841f1381e8d43f7",
+          "type": 3
+        }
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "4e29b1a8efbd4b44bb3f3716e73f07ff",
+          "type": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "7264211867843566994",
+    "name": "Content",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211866616577822
+        },
+        "m_AnchorMin": {
+          "x": 0,
+          "y": 1
+        },
+        "m_AnchorMax": {
+          "x": 1,
+          "y": 1
+        },
+        "m_AnchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "m_SizeDelta": {
+          "x": 0,
+          "y": 72.3
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "7264211868184735391",
+    "name": "server",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211867563221853
+        },
+        "m_AnchorMin": {
+          "x": 0.5,
+          "y": 0
+        },
+        "m_AnchorMax": {
+          "x": 0.5,
+          "y": 0
+        },
+        "m_AnchoredPosition": {
+          "x": -234,
+          "y": 405
+        },
+        "m_SizeDelta": {
+          "x": 160,
+          "y": 51.48999
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "5f7201a12d95ffc409449d95f23cf332",
+          "type": 3
+        },
+        "m_Color": {
+          "r": 0.45475698,
+          "g": 1,
+          "b": 0,
+          "a": 1
+        },
+        "m_FontData": {
+          "m_Font": {
+            "fileID": 10102,
+            "guid": "0000000000000000e000000000000000",
+            "type": 0
+          },
+          "m_FontSize": 30,
+          "m_FontStyle": 0,
+          "m_BestFit": 0,
+          "m_MinSize": 2,
+          "m_MaxSize": 40,
+          "m_Alignment": 5,
+          "m_AlignByGeometry": 0,
+          "m_RichText": 1,
+          "m_HorizontalOverflow": 0,
+          "m_VerticalOverflow": 0,
+          "m_LineSpacing": 1
+        },
+        "m_Text": "服务器"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "e19747de3f5aca642ab2be37e372fb86",
+          "type": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "7264211868241222500",
+    "name": "Template",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211868347288738
+        },
+        "m_AnchorMin": {
+          "x": 0,
+          "y": 0
+        },
+        "m_AnchorMax": {
+          "x": 1,
+          "y": 0
+        },
+        "m_AnchoredPosition": {
+          "x": 0,
+          "y": 2
+        },
+        "m_SizeDelta": {
+          "x": 0,
+          "y": 500
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 1
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "1aa08ab6e0800fa44ae55d278d1423e3",
+          "type": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "7264211868347288739",
+    "name": "UL_SERVERLIST",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211868184735390
+        },
+        "m_AnchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "m_AnchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "m_AnchoredPosition": {
+          "x": 246,
+          "y": 0
+        },
+        "m_SizeDelta": {
+          "x": 300,
+          "y": 50
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "type": 3
+        },
+        "m_Color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "m_Sprite": {
+          "fileID": 21300000,
+          "guid": "e3abc43ed4fa14e4882af30f598343b7",
+          "type": 3
+        }
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "0d0b652f32a2cc243917e4028fa0f046",
+          "type": 3
+        },
+        "m_Options": {
+          "m_Options": [
+            {
+              "m_Text": "单机",
+              "m_Image": {
+                "fileID": 0
+              }
+            },
+            {
+              "m_Text": "内测",
+              "m_Image": {
+                "fileID": 0
+              }
+            },
+            {
+              "m_Text": "测试",
+              "m_Image": {
+                "fileID": 0
+              }
+            },
+            {
+              "m_Text": "发布",
+              "m_Image": {
+                "fileID": 0
+              }
+            },
+            {
+              "m_Text": "体验",
+              "m_Image": {
+                "fileID": 0
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "7264211868517280178",
+    "name": "Text",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211867829895209
+        },
+        "m_AnchorMin": {
+          "x": 0,
+          "y": 0
+        },
+        "m_AnchorMax": {
+          "x": 1,
+          "y": 1
+        },
+        "m_AnchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "m_SizeDelta": {
+          "x": 0,
+          "y": 0
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "5f7201a12d95ffc409449d95f23cf332",
+          "type": 3
+        },
+        "m_Color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "m_FontData": {
+          "m_Font": {
+            "fileID": 10102,
+            "guid": "0000000000000000e000000000000000",
+            "type": 0
+          },
+          "m_FontSize": 36,
+          "m_FontStyle": 0,
+          "m_BestFit": 0,
+          "m_MinSize": 2,
+          "m_MaxSize": 40,
+          "m_Alignment": 4,
+          "m_AlignByGeometry": 0,
+          "m_RichText": 1,
+          "m_HorizontalOverflow": 0,
+          "m_VerticalOverflow": 0,
+          "m_LineSpacing": 1
+        },
+        "m_Text": "登录"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "e19747de3f5aca642ab2be37e372fb86",
+          "type": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "7264211868533456979",
+    "name": "Item",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211867843566993
+        },
+        "m_AnchorMin": {
+          "x": 0,
+          "y": 1
+        },
+        "m_AnchorMax": {
+          "x": 0,
+          "y": 1
+        },
+        "m_AnchoredPosition": {
+          "x": 141.5,
+          "y": -38.65
+        },
+        "m_SizeDelta": {
+          "x": 283,
+          "y": 67.3
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "9085046f02f69544eb97fd06b6048fe2",
+          "type": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "8091132635724940691",
+    "name": "logo",
+    "active": 1,
+    "components": [
+      {
+        "kind": "RectTransform",
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Father": {
+          "fileID": 7264211867563221853
+        },
+        "m_AnchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "m_AnchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "m_AnchoredPosition": {
+          "x": 0,
+          "y": 731
+        },
+        "m_SizeDelta": {
+          "x": 920,
+          "y": 259
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "kind": "CanvasRenderer"
+      },
+      {
+        "kind": "MonoBehaviour",
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "type": 3
+        },
+        "m_Color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "m_Sprite": {
+          "fileID": 21300000,
+          "guid": "94c86b3609d5e2f43be3be2e338f97fe",
+          "type": 3
+        }
+      },
+      {
+        "kind": "Animator"
+      }
+    ]
+  }
+]

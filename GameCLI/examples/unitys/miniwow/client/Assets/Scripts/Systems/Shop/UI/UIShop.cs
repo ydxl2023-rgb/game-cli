@@ -60,10 +60,11 @@ public sealed class UIShop : UIWidget<VMShop>
         vm.Gold = string.Format(CommonText.Get(Config.Excel.TEXT_TRADE_GOLD),
             inventory.Count(inventory.configuration.GoldID));
         bool relevant = shop.IsTaskRelevant(task);
+        vm.TaskVisible = relevant;
         vm.TaskText = relevant
-            ? string.Format(CommonText.Get(Config.Excel.TEXT_TRADE_TASK),
-                Config.Excel.propLanguageById(int.Parse(task.configuration.Description)))
-            : string.Empty;
+            ? string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_TASK),
+                Config.Excel.propLanguageById(int.Parse(task.configuration.Description)),
+                task.progress, task.configuration.FinishValue) : string.Empty;
         vm.ClaimVisible = relevant && task.status == TaskStatus.Completed;
     }
 

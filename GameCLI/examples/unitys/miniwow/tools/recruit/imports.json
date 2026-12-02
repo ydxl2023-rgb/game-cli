@@ -52,7 +52,22 @@
   {
     "source": "extracted-resources/fairygui/Level/images/expl_bg_2.png",
     "destination": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_2.png",
-    "sha256": "3062a1f2da6d0f89d5b9eabeee2bd7cb35fc783160da482cb2d4b40aadfe274c"
+    "sourceAssetID": "75e7cf12a7f44daa93855922c4198438df230f5fe0d8e09c351f40dbc533a06d",
+    "sha256": "3062a1f2da6d0f89d5b9eabeee2bd7cb35fc783160da482cb2d4b40aadfe274c",
+    "uses": [
+      "StageBack101001",
+      "StageBack101002",
+      "StageBack101003",
+      "StageBack101004",
+      "StageBack101005",
+      "StageBack101006",
+      "StageBack101007",
+      "StageBack101008",
+      "StageBack101009",
+      "StageBack101010",
+      "StageBack101011",
+      "StageBack101012"
+    ]
   },
   {
     "source": "extracted-resources/fairygui/Common/images/common_button_14.png",
@@ -133,5 +148,60 @@
     "source": "extracted-resources/videos/heroDrawVideo_34aeceff07f6c349f270a3b7f9211481.mp4",
     "destination": "Assets/Data/Widgets/Recruit/heroDrawVideo.mp4",
     "sha256": "35dfe233271b9b7d85c54d48e56d505485f76b5835136c16f0bb435858d9d761"
+  },
+  {
+    "source": "extracted-resources/fairygui/Level/images/expl_bg_4.png",
+    "destination": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_4.png",
+    "sourceAssetID": "b73ce2b9e06c92c6ba967a4c1bc1949e67c52a319098b94adb665faf52436c56",
+    "sha256": "5dd7e4761a2bd00e76e1b763d95808c1308f80168dea183ddb74f75d63ead3ed",
+    "uses": [
+      "SelectedFrame"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_icon_16.png",
+    "destination": "Assets/Data/Widgets/BattleEntry/Images/common_icon_16.png",
+    "sourceAssetID": "7d34cc6239cf1bddabd4505753f2c71e93db76688ae7af8bd3fe7f4aee9883c8",
+    "sha256": "1d17419b1d4cb346517216a4f3c64eab34312162eb3b68abbff84f5b77a5717a",
+    "uses": [
+      "StageLock101002",
+      "StageLock101003",
+      "StageLock101004",
+      "StageLock101005",
+      "StageLock101006",
+      "StageLock101007",
+      "StageLock101008",
+      "StageLock101009",
+      "StageLock101010",
+      "StageLock101011",
+      "StageLock101012"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_bg_23.png",
+    "destination": "Assets/Data/Widgets/BattleEntry/Images/common_bg_23.png",
+    "sourceAssetID": "968eecef103f54149e6d9c2d0eb57cc08bab9abe87878a7c60dcb195794c502d",
+    "sha256": "9812462f749afcece1310b33f8d7aadbc43a0a55f4e38d29263f1704d028ae88",
+    "uses": [
+      "RewardFrame"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/CommonIcon/big_whistle.png",
+    "destination": "Assets/Data/Widgets/BattleEntry/Images/big_whistle.png",
+    "sourceAssetID": "2b73acb9d95d08d7d9a324cebd83c8e6b673cea6fd970b8fc5a73332654edf6f",
+    "sha256": "5c6f79b90cbfa5688de8b41383f786c771285ad17e86148b8031548f61e54d20",
+    "uses": [
+      "RewardIcon"
+    ]
+  },
+  {
+    "source": "extracted-resources/fairygui/Common/images/common_icon_19.png",
+    "destination": "Assets/Data/Widgets/BattleEntry/Images/common_icon_19.png",
+    "sourceAssetID": "686e013975b90e4034f77e7f64b313442d83a5101a612e34e86bf2721375d793",
+    "sha256": "9df35876176a8eafac415d093dbb97d159f0e002f44a1e081da661a225989b3b",
+    "uses": [
+      "PowerIcon"
+    ]
   }
 ]

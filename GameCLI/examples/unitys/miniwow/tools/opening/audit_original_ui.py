@@ -51,6 +51,21 @@ def package(file, names):
             if node['sourceId'] in items:node['sourceName']=items[node['sourceId']]['name']
             if node['type']==9 and c.seek(begin,6) and c.read('B')==12:
                 node['buttonOverrides']=[c.s() for _ in range(4)]
+            if node['type']==0 and c.seek(begin,5) and c.read('B'):
+                node['color']=[c.read('B') for _ in range(4)]
+            if node['type'] in [6,7,8] and c.seek(begin,5):
+                node['font']=c.s();node['fontSize']=c.read('H')
+                node['fontColor']=[c.read('B') for _ in range(4)]
+                node['textAlign']=c.read('B');node['verticalAlign']=c.read('B')
+                if c.seek(begin,6):node['text']=c.s()
+            if node['type']==10 and c.seek(begin,8):
+                node['defaultItem']=c.s()
+                node['listItems']=[]
+                for _ in range(c.read('H')):
+                    item_length=c.read('H');item_end=c.pos+item_length
+                    node['listItems'].append(dict(zip(
+                        ['url','title','selectedTitle','icon','selectedIcon','name'],[c.s() for _ in range(6)])))
+                    c.pos=item_end
             children.append(node);c.pos=end
         result.append(dict(**item,children=children))
     return dict(package=package_name,packageId=package_id,version=version,source=str(file.relative_to(root)),sha256=hashlib.sha256(data).hexdigest(),components=result,images=[i for i in items.values() if i['type']==0],limits='Base authored properties only. Relations, controller gears, transitions and viewport adaptation are not applied.')

@@ -48,3 +48,9 @@
 6. `MiniwowRecruitProbe.VerifyRules` 为隔离规则验收；`PrepareReplay` 要求本轮不可覆盖的用户检查点，不能用于开发者日常篡改用户进度。
 
 运行原始证据归档为本目录 `runtime-evidence.jsonl`。2026-11-27 已完成本轮“60106至首战入口可选”的连续验收，详见 [验收记录](ACCEPTANCE.md)。战斗执行与原作全量视觉还原不在该通过结论内。
+
+## 井边雷恩尺寸修复（2026-11-27）
+
+NPC_brother_2 的原始 SkeletonData.scale 为 0.018，旧导入保留 Spine 默认 0.01，导致显示尺寸只有原作的 55.56%。现通过 MiniwowRecruitSetup.ImportBrotherSkeleton 读取原始 SkeletonData JSON 恢复缩放；实际 Skeleton.asset 已由 Unity 原生 API 保存为 0.018。场景 Transform 仍为原始 1，未放大建筑、交互节点或其他角色，也未修改任务存档。资源依据与 SHA256 见 brother-scale-source.json。
+
+完整 scene 重建自动应用此修复；已有工程可在编辑模式写入 recruit-setup.request=brother 单独更新该骨骼，避免重建整个场景。原生导入结果 ok=true，Unity Console error=0；本次未重新运行任务流程。

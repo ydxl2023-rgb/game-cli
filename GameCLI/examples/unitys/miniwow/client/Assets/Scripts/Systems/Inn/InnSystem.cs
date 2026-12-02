@@ -19,6 +19,7 @@ public sealed class InnSystem : RuntimeSystem
     {
         Subscribe<InnOpenRequested>(OnOpen);
         Subscribe<ReqInnClose>(OnClose);
+        Subscribe<HomeMainRequested>(OnMainRequested);
         Subscribe<ReqInnRepair>(OnRepair);
         Subscribe<ReqInnCraft>(OnCraft);
         Subscribe<ReqInnRest>(OnRest);
@@ -334,6 +335,13 @@ public sealed class InnSystem : RuntimeSystem
     private void OnClose(ReqInnClose message)
     {
         CloseInn();
+    }
+
+    /// <summary>Returns from the inn when a configured guide requests the village.</summary>
+    /// <param name="message">Return-to-village intention.</param>
+    private void OnMainRequested(HomeMainRequested message)
+    {
+        OnClose(new ReqInnClose());
     }
 
     /// <summary>Releases the page and its scene input ownership.</summary>

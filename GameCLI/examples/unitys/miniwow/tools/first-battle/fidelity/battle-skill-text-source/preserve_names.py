@@ -27,9 +27,9 @@ def invoke(file, sheet, action, arguments, dry=False):
         raise RuntimeError(value)
 
 
-changes = [('309120', '瞬影连击', 2002901, 'TEXT_FIGHT_KAI_SKILL_NAME', 309133),
-           ('309123', '沉重打击', 2002501, 'TEXT_FIGHT_GALEN_SKILL_NAME', 309134),
-           ('309124', '整装速射', 2003301, 'TEXT_FIGHT_TOBY_SKILL_NAME', 309135)]
+changes = [('319120', '瞬影连击', 2002901, 'TEXT_FIGHT_KAI_SKILL_NAME', 319133),
+           ('319123', '沉重打击', 2002501, 'TEXT_FIGHT_GALEN_SKILL_NAME', 319134),
+           ('319124', '整装速射', 2003301, 'TEXT_FIGHT_TOBY_SKILL_NAME', 319135)]
 for dry in (True, False):
     for old_key, text, play, name, identity in changes:
         invoke('propCommonText.xlsx', 'CommonText', 'set',

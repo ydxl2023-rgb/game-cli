@@ -16,7 +16,7 @@ def extend(sheets, languages, unresolved):
     item_ids=set()
     for r in levels:
         e=r['Effect']
-        tables['HomeBuildingLevel'].append([r['ID'],60017,r['Level'],r['BuildingPower'],r['ModelPath'],r['BuildingUpNeedTime'],e['PricePct'],e['CutCdSec'],e['PeopleNum']])
+        tables['HomeBuildingLevel'].append([r['ID'],60017,r['Level'],r['BuildingPower'],r['ModelPath'],r['BuildingUpNeedTime'],e['PricePct'],e['CutCdSec'],e['PeopleNum'],r['JumpType']])
         for i,c in enumerate(r['BuildingUpCost'],1):
             tables['HomeBuildingCost'].append([r['ID']*10+i,r['ID'],c['Id'],c['Num']]); item_ids.add(c['Id'])
         for i,c in enumerate(r['BuildingUpCondition'],1):

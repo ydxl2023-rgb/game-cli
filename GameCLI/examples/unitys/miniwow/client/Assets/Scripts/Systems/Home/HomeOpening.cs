@@ -176,9 +176,7 @@ public sealed class HomeOpening
     /// <returns>Whether water was collected.</returns>
     public bool CollectWater(Vector3 position)
     {
-        var center = new Vector3(configuration.WaterX, configuration.WaterY, configuration.WaterZ);
-        var size = new Vector3(configuration.WaterSizeX, configuration.WaterSizeY, configuration.WaterSizeZ);
-        if (!fetchingWater || !new Bounds(center, size).Contains(position))
+        if (!CanCollectWater(position))
             return false;
 
         water = configuration.WaterAmount;
@@ -186,6 +184,17 @@ public sealed class HomeOpening
             ? HomeOpeningPhase.CarryWater : HomeOpeningPhase.CarryHotelWater);
 
         return true;
+    }
+
+    /// <summary>Checks the source volume without committing before the receive presentation finishes.</summary>
+    /// <param name="position">Authoritative actor position.</param>
+    /// <returns>Whether water collection can begin.</returns>
+    public bool CanCollectWater(Vector3 position)
+    {
+        var center = new Vector3(configuration.WaterX, configuration.WaterY, configuration.WaterZ);
+        var size = new Vector3(configuration.WaterSizeX, configuration.WaterSizeY, configuration.WaterSizeZ);
+
+        return fetchingWater && new Bounds(center, size).Contains(position);
     }
 
     /// <summary>Checks the actual arrival position and water cost before rescue.</summary>

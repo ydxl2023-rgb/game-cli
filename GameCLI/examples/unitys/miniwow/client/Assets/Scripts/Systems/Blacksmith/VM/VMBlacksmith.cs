@@ -7,6 +7,10 @@ public partial class VMBlacksmith : VM
     [Binding(typeof(SyncScrollRect))]
     VList<VMBlacksmithEntry> entries;
 
+    /// <summary>Original heading for the selected recipe or equipment collection.</summary>
+    [Binding(typeof(SyncText))]
+    string catalogTitle;
+
     /// <summary>Displays or submits gold.</summary>
     [Binding(typeof(SyncText))]
     string gold;

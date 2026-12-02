@@ -66,13 +66,14 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
     {
         var saved = village.Snapshot();
         var setting = Config.Excel.blacksmithSettingConfig[60002];
-        vm.Gold = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_GOLD),
-            village.Count(setting.RepairCurrencyID));
+        vm.Gold = village.Count(setting.RepairCurrencyID).ToString();
         vm.RepairText = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_REPAIR), setting.RepairCost);
         vm.RepairVisible = village.buildings.Level(setting.ID) == 0;
         vm.CatalogVisible = !vm.RepairVisible && tab != 2;
         vm.HeroVisible = !vm.RepairVisible && tab == 2;
-        vm.Revenue = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_REVENUE), saved.blacksmith.revenue);
+        vm.Revenue = saved.blacksmith.revenue.ToString();
+        vm.CatalogTitle = CommonText.Get(tab == 0 ? Config.Excel.TEXT_BLACKSMITH_PAPER_LIST
+            : Config.Excel.TEXT_BLACKSMITH_EQUIPMENT_LIST);
         var entries = new VList<VMBlacksmithEntry>();
         if (tab == 0)
         {

@@ -1,0 +1,143 @@
+{
+  "source": "extracted-resources\\assets\\data\\ui\\atlas\\guide\\guide_fui.bytes",
+  "sha256": "f562fd772ecbe3b9e859f6d707666de172defedcbc2f6cb271c80211cb0404cb",
+  "component": [
+    {
+      "type": 3,
+      "id": "p9qem",
+      "name": "GuideTranslateScenePage",
+      "sourcePath": "/",
+      "file": null,
+      "exported": true,
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "type": 3,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n0_p9qe",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n1_p9qe",
+          "name": "n1",
+          "x": 163,
+          "y": 732,
+          "size": [
+            394,
+            96
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 36,
+          "fontColor": [
+            227,
+            215,
+            182,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": "你握紧手中的退伍军饷\n做出了第一个决定"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "name": "t0",
+      "options": 0,
+      "auto": false,
+      "times": 1,
+      "delay": 0.0,
+      "items": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 0,
+          "label": null,
+          "duration": 0.5,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 0.0,
+          "end": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 1,
+          "label": null,
+          "start": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.5,
+          "target": 1,
+          "label": null,
+          "duration": 0.5,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 0.0,
+          "end": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.5,
+          "target": 0,
+          "label": null,
+          "duration": 0.5,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 1.0,
+          "end": 0.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.5,
+          "target": 1,
+          "label": null,
+          "duration": 0.5,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 1.0,
+          "end": 0.0,
+          "path": []
+        }
+      ]
+    }
+  ]
+}

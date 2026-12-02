@@ -91,6 +91,72 @@ namespace Config
         public string VideoPath { get; private set; }
 
         /// <summary>
+        /// CarrySpeedMultiplier
+        /// </summary>
+        [JsonProperty]
+        public float CarrySpeedMultiplier { get; private set; }
+
+        /// <summary>
+        /// ResourceFlyCount
+        /// </summary>
+        [JsonProperty]
+        public int ResourceFlyCount { get; private set; }
+
+        /// <summary>
+        /// ResourceFlyInterval
+        /// </summary>
+        [JsonProperty]
+        public float ResourceFlyInterval { get; private set; }
+
+        /// <summary>
+        /// ResourceFlyDuration
+        /// </summary>
+        [JsonProperty]
+        public float ResourceFlyDuration { get; private set; }
+
+        /// <summary>
+        /// ResourceArcHeight
+        /// </summary>
+        [JsonProperty]
+        public float ResourceArcHeight { get; private set; }
+
+        /// <summary>
+        /// ResourceActorHeight
+        /// </summary>
+        [JsonProperty]
+        public float ResourceActorHeight { get; private set; }
+
+        /// <summary>
+        /// RescuedNameTextID
+        /// </summary>
+        [JsonProperty]
+        public int RescuedNameTextID { get; private set; }
+
+        /// <summary>
+        /// RescuedDialogueTextID
+        /// </summary>
+        [JsonProperty]
+        public int RescuedDialogueTextID { get; private set; }
+
+        /// <summary>
+        /// AfterRecruitTextID
+        /// </summary>
+        [JsonProperty]
+        public int AfterRecruitTextID { get; private set; }
+
+        /// <summary>
+        /// NarrationTextID
+        /// </summary>
+        [JsonProperty]
+        public int NarrationTextID { get; private set; }
+
+        /// <summary>
+        /// PatientBubbleTextID
+        /// </summary>
+        [JsonProperty]
+        public int PatientBubbleTextID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeOpening exists)

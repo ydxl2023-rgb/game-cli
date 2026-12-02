@@ -11,6 +11,13 @@ const sheet = workbook.worksheets.add('HomeOpening');
 sheet.getRange('A1:N4').values = [columns.map(c=>c[0]),columns.map(c=>c[0]),columns.map(c=>c[1]),[1,60001,60002,83011,10,-17.23,35.3,14.68,7,1,6,1.2,3042,'Assets/Data/Widgets/Home/Opening/startVideo.mp4']];
 sheet.getRange('A1:N3').format.fill='#DCE6F1';
 sheet.getRange('A:N').format.columnWidth=20;
+const presentationColumns = ['CarrySpeedMultiplier','ResourceFlyCount','ResourceFlyInterval',
+    'ResourceFlyDuration','ResourceArcHeight','ResourceActorHeight'];
+sheet.getRange('O1:T4').values = [presentationColumns,presentationColumns,
+    ['float','int','float','float','float','float'],[0.7,5,0.1,0.25,2,1]];
+sheet.getRange('O1:T3').format.fill='#DCE6F1';
+sheet.getRange('O:T').format.columnWidth=26;
+sheet.getRange('O1:T3').format.wrapText=true;
 const dialogue = workbook.worksheets.add('OpeningDialogue');
 dialogue.getRange('A1:C6').values = [
  ['ID','SpeakerTextID','ContentTextID'], ['ID','SpeakerTextID','ContentTextID'],
@@ -45,7 +52,7 @@ const additions=[
  [30013,'TEXT_OPENING_RETRY','重试'],[30014,'TEXT_OPENING_PRIEST','牧师'],[30015,'TEXT_OPENING_MERCHANT','商人'],
  [30016,'TEXT_OPENING_INTRO','火还没灭！村子到处都有人被困。先去水井打水救他们出来！'],
  [30017,'TEXT_OPENING_THANKS','货架还在，账册也没烧完。等我好好整理一下，英雄们带回来的东西就有地方卖了。'],
- [30018,'TEXT_OPENING_TASK','任务 {0} · {1} ({2}/{3})'],
+ [30018,'TEXT_OPENING_TASK','{0} ({1}/{2})'],
  [30019,'TEXT_OPENING_HOTEL_OWNER','旅店老板'],
  [30020,'TEXT_OPENING_HOTEL_THANKS','十分感谢你，这边剩下的就交给我吧，修整一下旅店就能恢复给大家做饭了。\n你先去隔壁看看，那边也需要帮忙。'],
  [30021,'TEXT_OPENING_HOTEL_FIRE','前往旅店，使用 {0} 份水救火'],
@@ -55,7 +62,8 @@ const additions=[
  [30026,'TEXT_OPENING_CLEAR_HINT','点击清理倒塌的横梁'],
  [30027,'TEXT_OPENING_SAVE_HINT','点击救出困住的人'],
  [30028,'TEXT_OPENING_COUNTDOWN','剩余 {0:0.0} 秒'],
- [30029,'TEXT_OPENING_AUTOMATIC_CLAIM','救援完成，正在领取任务']
+ [30029,'TEXT_OPENING_AUTOMATIC_CLAIM','救援完成，正在领取任务'],
+ [30030,'TEXT_OPENING_OPERATION_SECONDS','{0}s']
 ];
 for(const [id,alias,content] of additions){
  let i=rows.findIndex(r=>r[1]===id);

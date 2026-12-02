@@ -13,6 +13,22 @@ public static class ActorAnimationNames
 
     /// <summary>Original player locomotion animation.</summary>
     public const string run = "run";
+
+    /// <summary>Original stationary water-carrying pose.</summary>
+    public const string idleWater = "idle_water";
+
+    /// <summary>Original water-carrying locomotion.</summary>
+    public const string runWater = "run_water";
+}
+
+/// <summary>Carrying presentation states layered over authoritative locomotion.</summary>
+public enum ActorCarryState
+{
+    /// <summary>Stationary while carrying a resource.</summary>
+    Idle,
+
+    /// <summary>Moving while carrying a resource.</summary>
+    Moving
 }
 
 /// <summary>Projects an actor entity into a Transform and Spine animation without mutating its data.</summary>
@@ -93,9 +109,14 @@ public class ActorShape : XActionStateMachine
         if (!actor || !animationView || animationView.Skeleton == null || !sceneCamera)
             return false;
 
+        System.Enum next = actor.phase;
+        if (actor.carryingResource && actor.phase != ActorPhase.Stopped)
+            next = actor.phase == ActorPhase.Moving || actor.phase == ActorPhase.Returning
+                ? ActorCarryState.Moving : ActorCarryState.Idle;
+
         ActionState current = GetCurrentState();
-        if (current == null || !current.state.Equals(actor.phase))
-            SetState(actor.phase);
+        if (current == null || !current.state.Equals(next))
+            SetState(next);
 
         if (actor.phase == ActorPhase.Stopped)
             return false;
@@ -129,6 +150,20 @@ public class ActorShape : XActionStateMachine
         AddState(ActorPhase.Waiting, EnterIdle);
         AddState(ActorPhase.Returning, EnterMoving);
         AddState(ActorPhase.Stopped, EnterStopped);
+        AddState(ActorCarryState.Idle, EnterCarryIdle);
+        AddState(ActorCarryState.Moving, EnterCarryMoving);
+    }
+
+    /// <summary>Enters the original stationary carrying animation.</summary>
+    private void EnterCarryIdle()
+    {
+        animationView.AnimationState.SetAnimation(0, ActorAnimationNames.idleWater, true);
+    }
+
+    /// <summary>Enters the original carrying locomotion animation.</summary>
+    private void EnterCarryMoving()
+    {
+        animationView.AnimationState.SetAnimation(0, ActorAnimationNames.runWater, true);
     }
 
     /// <summary>Starts the stationary animation once on state entry.</summary>
