@@ -10,7 +10,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>Records actual combat tracks and per-slot color trajectories without changing battle or saves.</summary>
-public static class MW024HitReactionProbe
+public static class MiniwowBattleHitReactionProbe
 {
     /// <summary>Actual per-frame observations from room actors.</summary>
     private static JArray frames;

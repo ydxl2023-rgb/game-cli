@@ -13,13 +13,13 @@ using UnityEngine.AI;
 
 /// <summary>Measures original camp anchors and native model sizes without entering Play or reading saves.</summary>
 [InitializeOnLoad]
-public static class MW024GatherGeometry
+public static class MiniwowBattleGatheringGeometry
 {
     /// <summary>Explicit editor-only inspection request.</summary>
     private const string request = "Library/MW024/gather-geometry.request";
 
     /// <summary>Registers the edit-mode measurement worker.</summary>
-    static MW024GatherGeometry()
+    static MiniwowBattleGatheringGeometry()
     {
         EditorApplication.update += InspectRequested;
     }
@@ -52,7 +52,7 @@ public static class MW024GatherGeometry
     {
         var document = JObject.Parse(File.ReadAllText("../tools/main-scene/scene.json"));
         var nodes = document["nodes"].Cast<JObject>().ToDictionary(node => (string)node["id"]);
-        var root = new GameObject("MW024ReadOnlyGeometry");
+        var root = new GameObject("BattleGatheringGeometryRoot");
         var navigation = AssetDatabase.LoadAssetAtPath<NavMeshData>(
             "Assets/Data/Scenes/Town/OriginalTownNavigation.asset");
         NavMeshDataInstance registration = NavMesh.AddNavMeshData(navigation);
@@ -234,7 +234,7 @@ public static class MW024GatherGeometry
         string before = RegistryFingerprint();
         var fields = typeof(Config.Excel).GetFields().Where(field => field.IsPublic && field.IsStatic
             && field.IsInitOnly).ToDictionary(field => field, field => field.GetValue(null));
-        var root = new GameObject("MW024MotionPreview") { hideFlags = HideFlags.HideAndDontSave };
+        var root = new GameObject("BattleGatheringMotionPreview") { hideFlags = HideFlags.HideAndDontSave };
         var cameraObject = new GameObject("ReadOnlyCampCamera");
         cameraObject.transform.SetParent(root.transform, false);
         var camera = cameraObject.AddComponent<Camera>();

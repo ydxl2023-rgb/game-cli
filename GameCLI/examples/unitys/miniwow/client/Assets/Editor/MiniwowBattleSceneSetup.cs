@@ -127,7 +127,7 @@ public static class MiniwowBattleSceneSetup
             }
             if (operation == "battle-numbers-audit")
             {
-                File.WriteAllText(result, MW024BattleNumberProbe.AuditAssets());
+                File.WriteAllText(result, MiniwowBattleNumberProbe.AuditAssets());
                 return;
             }
             if (operation == "room-flow-audit")

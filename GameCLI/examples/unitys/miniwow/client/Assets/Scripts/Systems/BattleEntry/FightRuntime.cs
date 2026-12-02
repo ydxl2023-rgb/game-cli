@@ -21,6 +21,9 @@ public sealed class FightRuntime : GameRuntime
     /// <summary>Settled battle data for presentation.</summary>
     private FightReport report;
 
+    /// <summary>Detached completion notice used only to authenticate this runtime's synchronous notification.</summary>
+    private FightReport completionNotice;
+
     /// <summary>Scene containing the instantiated rooms.</summary>
     private Scene battlefield;
 
@@ -55,8 +58,9 @@ public sealed class FightRuntime : GameRuntime
     /// <param name="battle">Calculated attempt.</param>
     public void Prepare(FightReport battle)
     {
-        report = battle;
-        deployment = new BattleDeploymentEntity(battle);
+        report = battle.CapturePlayback();
+        report.inputs = battle.inputs?.Capture();
+        deployment = new BattleDeploymentEntity(report);
     }
 
     /// <summary>Receives the current Home scene's camera and detached gathering points.</summary>
@@ -121,7 +125,27 @@ public sealed class FightRuntime : GameRuntime
     /// <returns>Whether the current runtime has completed this report.</returns>
     public bool HasFinished(FightReport candidate)
     {
-        return finished && ReferenceEquals(report, candidate);
+        return finished && completionNotice != null && ReferenceEquals(completionNotice, candidate);
+    }
+
+    /// <summary>Provides authoritative completed data without trusting mutable notification payloads.</summary>
+    /// <param name="candidate">Notice delivered by this runtime's completion event.</param>
+    /// <returns>A detached completed report, or null when the notice does not belong to this runtime.</returns>
+    public FightReport CaptureFinishedReport(FightReport candidate)
+    {
+        return HasFinished(candidate) ? report.Capture() : null;
+    }
+
+    /// <summary>Displays the accepted settlement after its owning entity has committed it.</summary>
+    /// <param name="settled">Detached report returned from the settlement transaction.</param>
+    /// <param name="task">Current task state after completion was reported.</param>
+    public void PresentSettlement(FightReport settled, TaskEntity task)
+    {
+        if (!finished || settled.attemptId != report.attemptId)
+            throw new System.InvalidOperationException("Settlement does not belong to the completed battle.");
+
+        report.rewardCount = settled.rewardCount;
+        screen.ShowResult(settled.Capture(), task);
     }
 
     /// <summary>Loads a fresh battle screen for this runtime.</summary>
@@ -198,11 +222,8 @@ public sealed class FightRuntime : GameRuntime
         if (allFinished)
         {
             finished = true;
-            XPluginUtility.FireEvent(new FightFinished { report = report });
-            var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-            var definition = Config.Excel.battleEntryConfig[report.stageId];
-            var task = tasks.GetTask(definition.TutorialTaskID);
-            screen.ShowResult(report, task);
+            completionNotice = report.Capture();
+            XPluginUtility.FireEvent(new FightFinished { report = completionNotice });
         }
     }
 
@@ -216,6 +237,7 @@ public sealed class FightRuntime : GameRuntime
         UISystem.GetSingleton().CloseWidget(typeof(UIFight), immediate: true);
         screen = null;
         report = null;
+        completionNotice = null;
         lanes = null;
         if (battlefield.IsValid() && battlefield.isLoaded)
             unloading = SceneManager.UnloadSceneAsync(battlefield);

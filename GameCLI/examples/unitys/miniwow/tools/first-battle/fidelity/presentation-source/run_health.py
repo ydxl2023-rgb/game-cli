@@ -27,7 +27,7 @@ def guard():
 
 
 def snapshot():
-    return json.loads(r.call('MW024HitReactionProbe', 'Snapshot'))
+    return json.loads(r.call('MiniwowBattleHitReactionProbe', 'Snapshot'))
 
 
 def shot(name):
@@ -65,9 +65,9 @@ checkpoint = json.loads(r.probe('Backup'))
 r.save('backup', checkpoint)
 try:
     r.probe('Prepare', False)
-    capture = r.CLIENT / r.call('MW024VisualCapture', 'Begin')
+    capture = r.CLIENT / r.call('MiniwowBattleVisualCapture', 'Begin')
     (HERE / 'source.txt').write_text(str(capture), encoding='utf8')
-    r.call('MW024HitReactionProbe', 'Begin')
+    r.call('MiniwowBattleHitReactionProbe', 'Begin')
     r.call('MiniwowTaskProbe', 'EnterGame')
     time.sleep(3)
     baseline = r.observe('town-baseline')
@@ -107,7 +107,7 @@ try:
         raise RuntimeError('An actual native health death fade was not observed')
     r.save('actual-native-death-fade-before-close', before)
     old_ids = {room['id'] for room in before['rooms']}
-    closed = json.loads(r.call('MW024RoomFlowProbe', 'RememberAndClose'))
+    closed = json.loads(r.call('MiniwowBattleRoomFlowProbe', 'RememberAndClose'))
     r.save('synchronous-native-close', closed)
     assert all(not tween['active'] for tween in closed['after']['oldTweens']), closed
     assert all(not item['active'] and not item['attached'] and not item['hasModelRoot']
@@ -116,7 +116,7 @@ try:
     r.select()
     fresh = r.depart()
     assert fresh['active'] != old['active']
-    r.call('MW024RoomFlowProbe', 'LateNotifications')
+    r.call('MiniwowBattleRoomFlowProbe', 'LateNotifications')
     time.sleep(2)
     frame = snapshot()
     actual = r.observe('fresh-after-old-notifications-twice')
@@ -143,14 +143,14 @@ try:
         raise RuntimeError('An actual native Boss progress tween was not observed')
     r.save('actual-native-boss-progress-before-close', before)
     old_ids = {room['id'] for room in before['rooms']}
-    closed = json.loads(r.call('MW024RoomFlowProbe', 'RememberAndClose'))
+    closed = json.loads(r.call('MiniwowBattleRoomFlowProbe', 'RememberAndClose'))
     r.save('boss-progress-synchronous-native-close', closed)
     assert all(not tween['active'] for tween in closed['after']['oldTweens']), closed
     r.town(baseline)
     r.select()
     fresh = r.depart()
     assert fresh['active'] != old['active']
-    r.call('MW024RoomFlowProbe', 'LateNotifications')
+    r.call('MiniwowBattleRoomFlowProbe', 'LateNotifications')
     time.sleep(2)
     frame = snapshot()
     actual = r.observe('boss-close-fresh-after-old-notifications-twice')
@@ -168,7 +168,7 @@ try:
 finally:
     try:
         try:
-            audit = json.loads(r.call('MW024HitReactionProbe', 'End', 'health19-weak'))
+            audit = json.loads(r.call('MiniwowBattleHitReactionProbe', 'End', 'health19-weak'))
             shutil.copyfile(r.CLIENT / audit['path'], HERE / 'raw-actor-frames.json')
         finally:
             if capture:

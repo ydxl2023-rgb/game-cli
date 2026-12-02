@@ -37,15 +37,15 @@ r.call('MiniwowHomeProbe', 'SetResolution', 1080, 2400)
 checkpoint = json.loads(r.probe('Backup'))
 r.save('backup', checkpoint)
 try:
-    r.call('MW024ExploreDispatchProbe', 'Prepare')
-    capture = r.CLIENT / r.call('MW024VisualCapture', 'Begin')
+    r.call('MiniwowExploreDispatchProbe', 'Prepare')
+    capture = r.CLIENT / r.call('MiniwowBattleVisualCapture', 'Begin')
     (HERE / 'source.txt').write_text(str(capture), encoding='utf8')
-    r.call('MW024HitReactionProbe', 'Begin')
+    r.call('MiniwowBattleHitReactionProbe', 'Begin')
     r.call('MiniwowTaskProbe', 'EnterGame')
     time.sleep(2)
     deadline = time.monotonic() + 65
     while time.monotonic() < deadline:
-        actual = json.loads(r.call('MW024ExploreDispatchProbe', 'Snapshot'))
+        actual = json.loads(r.call('MiniwowExploreDispatchProbe', 'Snapshot'))
         if len(actual['actual']) == 3:
             break
         time.sleep(.4)
@@ -97,7 +97,7 @@ try:
 finally:
     try:
         try:
-            audit = json.loads(r.call('MW024HitReactionProbe', 'End', 'entrance-' + str(SPEED) + 'x'))
+            audit = json.loads(r.call('MiniwowBattleHitReactionProbe', 'End', 'entrance-' + str(SPEED) + 'x'))
             shutil.copyfile(r.CLIENT / audit['path'], HERE / 'raw-actor-frames.json')
         finally:
             if capture:

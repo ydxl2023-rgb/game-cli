@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Newtonsoft.Json;
 
 /// <summary>Persistent outcome and ordered HP changes for one local attempt.</summary>
 public sealed class FightReport
@@ -31,6 +32,9 @@ public sealed class FightReport
     /// <summary>Quantity of stage items granted with this first clear.</summary>
     public int rewardCount { get; set; }
 
+    /// <summary>First-clear item and quantity frozen when this attempt was resolved.</summary>
+    public FightReward firstClearReward { get; set; }
+
     /// <summary>Ordered attacks for playback.</summary>
     public List<FightAction> actions { get; set; } = new List<FightAction>();
 
@@ -39,6 +43,50 @@ public sealed class FightReport
 
     /// <summary>Frozen room formations in display order.</summary>
     public List<FightLane> formation { get; set; } = new List<FightLane>();
+
+    /// <summary>Copies persistent report data without sharing mutable lists or configuration objects.</summary>
+    /// <returns>A detached report suitable for notification or persistence.</returns>
+    public FightReport Capture()
+    {
+        return JsonConvert.DeserializeObject<FightReport>(JsonConvert.SerializeObject(this));
+    }
+
+    /// <summary>Copies playback data and explicitly migrates choreography missing from legacy archives.</summary>
+    /// <returns>An owned playback snapshot with resolved choreography for every action.</returns>
+    public FightReport CapturePlayback()
+    {
+        var snapshot = Capture();
+        var ordered = snapshot.formation.SelectMany(lane => lane.encounters)
+            .SelectMany(encounter => encounter.rounds).SelectMany(round => round.actions);
+        foreach (var action in ordered)
+        {
+            if (action.playback != null)
+                continue;
+
+            if (snapshot.formatVersion >= 4)
+                throw new InvalidOperationException("Battle report is missing frozen playback data.");
+
+            // Earlier formats did not record choreography. Import it once at this explicit legacy boundary.
+            int modelId = snapshot.formation.SelectMany(lane => new[] { lane.hero }
+                .Concat(lane.encounters.SelectMany(encounter => encounter.enemies)))
+                .First(participant => participant.instanceId == action.casterId).modelId;
+            int playId = action.playId != 0 ? action.playId : Config.Excel.fightModelConfig[modelId].AttackPlayID;
+            action.playback = JsonConvert.DeserializeObject<Config.FightPlay>(
+                JsonConvert.SerializeObject(Config.Excel.fightPlayConfig[playId]));
+        }
+
+        return snapshot;
+    }
+}
+
+/// <summary>Detached first-clear reward carried by a resolved battle.</summary>
+public sealed class FightReward
+{
+    /// <summary>Frozen inventory item key.</summary>
+    public int itemId { get; set; }
+
+    /// <summary>Frozen quantity granted once on the first clear.</summary>
+    public int amount { get; set; }
 }
 
 /// <summary>One lane with a frozen hero and ordered encounters.</summary>
@@ -176,6 +224,9 @@ public static class FightResolver
     {
         var rule = inputs.rule;
         var lanes = inputs.lanes;
+        if (rule.RewardItemID <= 0 || rule.RewardAmount < 0)
+            throw new InvalidOperationException("Invalid battle reward configuration.");
+
         if (lanes.Length < rule.WinsNeeded
             || lanes.Any(row => row.EnemyHP <= 0 || row.HeroDamage <= 0 || row.EnemyDamage <= 0))
             throw new InvalidOperationException("Invalid battle lane configuration.");
@@ -190,7 +241,11 @@ public static class FightResolver
             attemptId = Guid.NewGuid().ToString("N"),
             stageId = stageId,
             ruleVersion = rule.Version,
-            formatVersion = 3,
+            formatVersion = 4,
+            firstClearReward = new FightReward {
+                itemId = rule.RewardItemID,
+                amount = rule.RewardAmount
+            },
             lanes = lanes.Length
         };
 
@@ -311,6 +366,12 @@ public static class FightResolver
         }
 
         report.won = report.wins >= rule.WinsNeeded;
+        foreach (var action in report.formation.SelectMany(lane => lane.encounters)
+            .SelectMany(encounter => encounter.rounds).SelectMany(turn => turn.actions))
+        {
+            action.playback = JsonConvert.DeserializeObject<Config.FightPlay>(
+                JsonConvert.SerializeObject(inputs.plays[action.playId]));
+        }
 
         return report;
     }
@@ -321,6 +382,9 @@ public sealed class FightAction
 {
     /// <summary>Original playback configuration key.</summary>
     public int playId { get; set; }
+
+    /// <summary>Choreography frozen with the action, independent of subsequently installed configuration.</summary>
+    public Config.FightPlay playback { get; set; }
 
     /// <summary>Actor performing this action.</summary>
     public int casterId { get; set; }

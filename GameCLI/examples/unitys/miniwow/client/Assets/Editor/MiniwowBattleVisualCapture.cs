@@ -6,7 +6,7 @@ using Oathx.Core;
 using UnityEngine;
 
 /// <summary>Records consecutive rendered Game View frames with their realtime timestamps.</summary>
-public static class MW024VisualCapture
+public static class MiniwowBattleVisualCapture
 {
     private static bool recording;
     private static string directory;

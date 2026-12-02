@@ -7,7 +7,7 @@ using Oathx.Entity;
 using UnityEngine;
 
 /// <summary>Verifies real multi-hero dispatch ownership and retains actual scene observations.</summary>
-public static class MW024ExploreDispatchProbe
+public static class MiniwowExploreDispatchProbe
 {
     /// <summary>Stages actual source-capacity energy before login using the existing protected fixture owner.</summary>
     public static void Prepare()

@@ -45,9 +45,9 @@ checkpoint = json.loads(r.probe('Backup'))
 r.save('backup', checkpoint)
 try:
     r.probe('Prepare', True)
-    capture = r.CLIENT / r.call('MW024VisualCapture', 'Begin')
+    capture = r.CLIENT / r.call('MiniwowBattleVisualCapture', 'Begin')
     (HERE / 'source.txt').write_text(str(capture), encoding='utf8')
-    r.call('MW024HitReactionProbe', 'Begin')
+    r.call('MiniwowBattleHitReactionProbe', 'Begin')
     r.call('MiniwowTaskProbe', 'EnterGame')
     time.sleep(3)
     baseline = r.observe('town-baseline')
@@ -57,7 +57,7 @@ try:
         r.click('ContinueClick', retry=True)
         deadline = time.monotonic() + 100
         while time.monotonic() < deadline:
-            frame = json.loads(r.call('MW024HitReactionProbe', 'Snapshot'))
+            frame = json.loads(r.call('MiniwowBattleHitReactionProbe', 'Snapshot'))
             if matches(frame, phase):
                 break
             time.sleep(.025)
@@ -65,22 +65,22 @@ try:
             raise RuntimeError('Actual source phase not observed: ' + phase)
         r.save(phase + '-before-close', frame)
         old_room_ids = {room['id'] for room in frame['rooms']}
-        closed = json.loads(r.call('MW024RoomFlowProbe', 'RememberAndClose'))
+        closed = json.loads(r.call('MiniwowBattleRoomFlowProbe', 'RememberAndClose'))
         r.save(phase + '-synchronous-close', closed)
         assert any(t['active'] for t in closed['before']['oldTweens'])
         assert all(not t['active'] for t in closed['after']['oldTweens']), closed
         assert all(room['closed'] for room in closed['after']['oldRooms']), closed
         r.town(baseline)
-        retired = json.loads(r.call('MW024RoomFlowProbe', 'RetiredState'))
+        retired = json.loads(r.call('MiniwowBattleRoomFlowProbe', 'RetiredState'))
         r.save(phase + '-retired-native-state', retired)
         assert all(not t['active'] for t in retired['oldTweens']), retired
         r.select()
         fresh = r.depart()
         assert fresh['active'] != current['active']
-        late = json.loads(r.call('MW024RoomFlowProbe', 'LateNotifications'))
+        late = json.loads(r.call('MiniwowBattleRoomFlowProbe', 'LateNotifications'))
         r.save(phase + '-old-notifications-twice', late)
         time.sleep(1.5)
-        after = json.loads(r.call('MW024HitReactionProbe', 'Snapshot'))
+        after = json.loads(r.call('MiniwowBattleHitReactionProbe', 'Snapshot'))
         actual = r.observe(phase + '-fresh-after-wait')
         assert not old_room_ids.intersection(room['id'] for room in after['rooms'])
         assert actual['active'] == fresh['active'] and actual['current'] and actual['rooms'] == 3
@@ -97,7 +97,7 @@ try:
 finally:
     try:
         try:
-            audit = json.loads(r.call('MW024HitReactionProbe', 'End', 'final17-room-boundaries'))
+            audit = json.loads(r.call('MiniwowBattleHitReactionProbe', 'End', 'final17-room-boundaries'))
             shutil.copyfile(r.CLIENT / audit['path'], HERE / 'raw-actor-frames.json')
         finally:
             if capture:

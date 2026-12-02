@@ -23,9 +23,9 @@ checkpoint = json.loads(r.probe('Backup'))
 r.save('backup', checkpoint)
 try:
     r.probe('Prepare', True)
-    capture = r.CLIENT / r.call('MW024VisualCapture', 'Begin')
+    capture = r.CLIENT / r.call('MiniwowBattleVisualCapture', 'Begin')
     (HERE / 'source.txt').write_text(str(capture), encoding='utf8')
-    r.call('MW024HitReactionProbe', 'Begin')
+    r.call('MiniwowBattleHitReactionProbe', 'Begin')
     r.call('MiniwowTaskProbe', 'EnterGame')
     time.sleep(3)
     baseline = r.observe('town-baseline')
@@ -34,7 +34,7 @@ try:
     for phase in ('hidden', 'birth'):
         deadline = time.monotonic() + 110
         while time.monotonic() < deadline:
-            frame = json.loads(r.call('MW024HitReactionProbe', 'Snapshot'))
+            frame = json.loads(r.call('MiniwowBattleHitReactionProbe', 'Snapshot'))
             bosses = [actor for actor in frame.get('actors', []) if '/moster_3_chailangren/' in actor['model']]
             if any((not actor['renderer'] and actor['track'] != 'death') if phase == 'hidden'
                    else actor['renderer'] and actor['track'] == 'birth' for actor in bosses):
@@ -51,7 +51,7 @@ try:
         fresh = r.depart()
         assert fresh['active'] != current['active']
         time.sleep(2)
-        after = json.loads(r.call('MW024HitReactionProbe', 'Snapshot'))
+        after = json.loads(r.call('MiniwowBattleHitReactionProbe', 'Snapshot'))
         assert not any(actor['id'] in old_actor_ids for actor in after['actors'])
         assert not any(room['id'] in old_room_ids for room in after['rooms'])
         actual = r.observe()
@@ -71,7 +71,7 @@ try:
 finally:
     try:
         try:
-            audit = json.loads(r.call('MW024HitReactionProbe', 'End', 'birth-boundary'))
+            audit = json.loads(r.call('MiniwowBattleHitReactionProbe', 'End', 'birth-boundary'))
             shutil.copyfile(r.CLIENT / audit['path'], HERE / 'raw-actor-frames.json')
         finally:
             if capture:

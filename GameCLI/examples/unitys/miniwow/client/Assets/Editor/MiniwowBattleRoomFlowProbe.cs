@@ -7,7 +7,7 @@ using Oathx.Core;
 using UnityEngine;
 
 /// <summary>Observes cancellation of actual room sequences and reissues explicitly retired notifications.</summary>
-public static class MW024RoomFlowProbe
+public static class MiniwowBattleRoomFlowProbe
 {
     /// <summary>Actual room-owned tweens captured before their owner closes.</summary>
     private static Tween[] retiredTweens;
@@ -67,7 +67,7 @@ public static class MW024RoomFlowProbe
             XPluginUtility.FireEvent(new FightClosed { owner = retiredRuntime });
         }
 
-        return MW024IndependentProbe.Observe();
+        return MiniwowBattleSessionProbe.Observe();
     }
 
     /// <summary>Reads cancellation without synthetic completion or manually advancing global tweens.</summary>

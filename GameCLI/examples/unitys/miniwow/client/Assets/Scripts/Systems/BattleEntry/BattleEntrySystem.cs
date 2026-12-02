@@ -194,8 +194,23 @@ public sealed class BattleEntrySystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var village = home.village;
         var runtime = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
-        if (runtime && runtime.HasFinished(message.report) && village.SettleFight(message.report) && message.report.won)
-            ReportPassed(message.report.stageId);
+        if (!runtime)
+            return;
+
+        var completed = runtime.CaptureFinishedReport(message.report);
+        if (completed == null)
+            return;
+
+        bool committed = village.SettleFight(completed);
+        if (!committed)
+            completed.rewardCount = 0;
+        if (committed && completed.won)
+            ReportPassed(completed.stageId);
+
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var definition = Config.Excel.battleEntryConfig[completed.stageId];
+        var task = tasks.GetTask(definition.TutorialTaskID);
+        runtime.PresentSettlement(completed, task);
     }
 
     /// <summary>Replays durable stage progress after login.</summary>

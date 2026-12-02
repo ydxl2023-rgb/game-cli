@@ -38,6 +38,24 @@ internal sealed class FightRuleSnapshot
         plays = Copy(Config.Excel.fightPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
     }
 
+    /// <summary>Copies frozen inputs without reading subsequently installed configuration.</summary>
+    /// <param name="original">Previously captured match inputs.</param>
+    private FightRuleSnapshot(FightRuleSnapshot original)
+    {
+        rule = Copy(original.rule);
+        lanes = Copy(original.lanes);
+        waves = Copy(original.waves);
+        models = Copy(original.models.ToDictionary(pair => pair.Key, pair => pair.Value));
+        plays = Copy(original.plays.ToDictionary(pair => pair.Key, pair => pair.Value));
+    }
+
+    /// <summary>Creates independent calculation inputs for a new owner of the same attempt.</summary>
+    /// <returns>A detached copy of the original configuration snapshot.</returns>
+    internal FightRuleSnapshot Capture()
+    {
+        return new FightRuleSnapshot(this);
+    }
+
     /// <summary>Uses generated JSON contracts to copy nested mutable configuration lists.</summary>
     /// <typeparam name="T">Actual generated configuration type.</typeparam>
     /// <param name="value">Current configuration input.</param>

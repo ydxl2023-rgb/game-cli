@@ -6,30 +6,31 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
 
+/// <summary>Spine animation names used by battle deployment and passage presentation.</summary>
+public static class BattlePassageAnimationNames
+{
+    /// <summary>Running clip.</summary>
+    public const string run = "run";
+
+    /// <summary>Resting clip.</summary>
+    public const string idle = "idle";
+
+    /// <summary>Portal conjuring lead-in.</summary>
+    public const string skillStart = "skill_start";
+
+    /// <summary>Portal conjuring loop.</summary>
+    public const string skill = "skill";
+
+    /// <summary>Original departure jump.</summary>
+    public const string jump = "jump";
+
+    /// <summary>Boss announcement clip.</summary>
+    public const string animation = "animation";
+}
+
 /// <summary>Shows village deployment, room announcements and the return journey.</summary>
 public sealed class BattlePassageView : MonoBehaviour
 {
-    /// <summary>Original Spine playback names.</summary>
-    private static class Anim
-    {
-        /// <summary>Running clip.</summary>
-        public const string run = "run";
-
-        /// <summary>Resting clip.</summary>
-        public const string idle = "idle";
-
-        /// <summary>Portal conjuring lead-in.</summary>
-        public const string skillStart = "skill_start";
-
-        /// <summary>Portal conjuring loop.</summary>
-        public const string skill = "skill";
-
-        /// <summary>Original departure jump.</summary>
-        public const string jump = "jump";
-
-        /// <summary>Boss announcement clip.</summary>
-        public const string animation = "animation";
-    }
 
     /// <summary>Gather for this battle presentation.</summary>
     [SerializeField]
@@ -598,7 +599,7 @@ public sealed class BattlePassageView : MonoBehaviour
         caster.transform.rotation = scene.caster.rotation;
         caster.transform.localScale = scene.caster.lossyScale;
         mage = SkeletonAnimation.AddToGameObject(caster, mageModel);
-        mage.AnimationState.SetAnimation(0, Anim.idle, true);
+        mage.AnimationState.SetAnimation(0, BattlePassageAnimationNames.idle, true);
         mage.Update(0);
         statistics.SetActive(false);
         statisticsClose.onClick.AddListener(() => statistics.SetActive(false));
@@ -690,7 +691,7 @@ public sealed class BattlePassageView : MonoBehaviour
             visual.transform.SetParent(actor.transform, false);
             visual.transform.localScale = Vector3.one * gatheringPartScales[index];
             var shape = SkeletonAnimation.AddToGameObject(visual, model);
-            shape.AnimationState.SetAnimation(0, Anim.run, true);
+            shape.AnimationState.SetAnimation(0, BattlePassageAnimationNames.run, true);
             shape.AnimationState.TimeScale = 2f;
             shape.Update(0);
             marchers[i] = shape;
@@ -791,7 +792,7 @@ public sealed class BattlePassageView : MonoBehaviour
                     shape.Skeleton.ScaleX = 1f;
                     gatheringCards[i].color = gatheringHeaders[i].color = Color.white;
                     shape.AnimationState.TimeScale = 1f;
-                    shape.AnimationState.SetAnimation(0,Anim.idle,true);
+                    shape.AnimationState.SetAnimation(0,BattlePassageAnimationNames.idle,true);
                 }
             }
             nativeHealth[i].SetActive(shape.transform.parent.gameObject.activeSelf);
@@ -810,9 +811,9 @@ public sealed class BattlePassageView : MonoBehaviour
             gatherReady();
             if (!portalEffect && portalLeadIn <= 0)
             {
-                var casting = mage.AnimationState.SetAnimation(0, Anim.skillStart, false);
+                var casting = mage.AnimationState.SetAnimation(0, BattlePassageAnimationNames.skillStart, false);
                 portalLeadIn = casting.Animation.Duration;
-                mage.AnimationState.AddAnimation(0, Anim.skill, true, 0);
+                mage.AnimationState.AddAnimation(0, BattlePassageAnimationNames.skill, true, 0);
             }
             depart.gameObject.SetActive(true);
         }
@@ -921,7 +922,7 @@ public sealed class BattlePassageView : MonoBehaviour
             SetGatheringRoute(i, ground.position);
             if (origin != i)
             {
-                marchers[i].AnimationState.SetAnimation(0, Anim.run, true);
+                marchers[i].AnimationState.SetAnimation(0, BattlePassageAnimationNames.run, true);
                 marchers[i].AnimationState.TimeScale = 2f;
             }
             int portrait = Array.IndexOf(portraitKeys, member.modelId);
@@ -971,7 +972,7 @@ public sealed class BattlePassageView : MonoBehaviour
         banner.transform.localRotation = Quaternion.identity;
         banner.transform.localScale = Vector3.one
             * (bossAnnouncementCanvasScale / banner.canvas.referencePixelsPerUnit);
-        banner.AnimationState.SetAnimation(0, Anim.animation, false);
+        banner.AnimationState.SetAnimation(0, BattlePassageAnimationNames.animation, false);
         banner.Update(0);
     }
 
@@ -1308,10 +1309,10 @@ public sealed class BattlePassageView : MonoBehaviour
         for (int index = 0; index < marchers.Length; index++)
         {
             var shape = marchers[index];
-            var jump = shape.AnimationState.SetAnimation(0, Anim.jump, false);
+            var jump = shape.AnimationState.SetAnimation(0, BattlePassageAnimationNames.jump, false);
             jump.TimeScale = 1.5f;
             yield return new WaitForSeconds(1f / 3f);
-            shape.AnimationState.SetAnimation(0, Anim.run, true);
+            shape.AnimationState.SetAnimation(0, BattlePassageAnimationNames.run, true);
             shape.AnimationState.TimeScale = 2f;
             SetGatheringRoute(index, gatheringScene.entrance);
             departureRunning[index] = true;

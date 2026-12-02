@@ -63,7 +63,7 @@ namespace Oathx.Widget
         /// <summary>Request adapter installed for the current UI session.</summary>
         private UISender sender;
 
-        private readonly Dictionary<string, bool> loading = new Dictionary<string, bool>();
+        private readonly Dictionary<string, object> loading = new Dictionary<string, object>();
 
         /// <summary>
         /// cache callbacks
@@ -93,6 +93,8 @@ namespace Oathx.Widget
         public void Shutdown()
         {
             sender = null;
+            loading.Clear();
+            callbacks.Clear();
             if (cacher != null)
                 cacher.Clear();
         }
@@ -144,136 +146,121 @@ namespace Oathx.Widget
         /// <returns></returns>
         public bool LoadAsync<T>(string path, System.Action<Object> done) where T : Object
         {
-            string address = path.ToLower();
+            return BeginLoad(path, done, (address, complete) => loader.LoadAsync<T>(address, complete));
+        }
+
+        /// <summary>Loads an asset by runtime type and reports both success and failure.</summary>
+        /// <param name="path">Resource path.</param>
+        /// <param name="type">Requested Unity asset type.</param>
+        /// <param name="done">Completion callback, receiving null on failure.</param>
+        /// <returns>Whether a new load was accepted or a cached asset was available.</returns>
+        public bool LoadAsync(string path, System.Type type, System.Action<Object> done)
+        {
+            return BeginLoad(path, done, (address, complete) => loader.LoadAsync(address, type, complete));
+        }
+
+        /// <summary>Coalesces one resource request while retaining every waiting consumer.</summary>
+        /// <param name="path">Resource path before normalization.</param>
+        /// <param name="done">Consumer notified exactly once unless the manager is shut down.</param>
+        /// <param name="start">Existing loader overload used to start this request.</param>
+        /// <returns>False when this consumer joined an existing load.</returns>
+        private bool BeginLoad(string path, System.Action<Object> done,
+            System.Func<string, System.Action<Object>, Coroutine> start)
+        {
+            string address = path.ToLowerInvariant();
             if (loading.ContainsKey(address))
             {
-                if (!callbacks.TryGetValue(address, out var actions))
-                {
-                    actions = new List<System.Action<Object>>();
-                    callbacks.Add(address, actions);
-                }
+                callbacks[address].Add(done);
 
-                actions.Add(done);
                 return false;
             }
 
-            if (cacher != null)
+            var asset = cacher != null ? cacher.Find(address) : null;
+            if (asset != null)
             {
-                var asset = cacher.Find(address);
-                if (asset != null)
-                {
-                    done.Invoke(asset.obj);
+                asset.Ref();
+                Notify(done, asset.obj);
 
-                    int count = asset.Ref();
-#if UNITY_EDITOR
-                    Debug.Log($"Load resource {typeof(T).Name} : {path} ref {count}");
-#endif
-                    return true;
-                }
+                return true;
             }
-            
-            loading.Add(address, true);
 
-            loader.LoadAsync<T>(address, (Object obj) => {
-                if (loading.ContainsKey(address))
-                    loading.Remove(address);
-
-                if (obj)
-                {
-                    done?.Invoke(obj);
-
-                    if (callbacks.TryGetValue(address, out var actions))
-                    {
-                        foreach (var action in actions)
-                        {
-                            if (action != null)
-                            {
-                                action.Invoke(obj);
-                            }
-                        }
-
-                        callbacks.Remove(address);
-                    }
-
-                    if (cacher != null)
-                        cacher.Add(address, obj);
-                }
-                else
-                {
-                   Debug.LogError($"Can't load {typeof(T).Name} {address}");
-                }
-            });
+            var request = new object();
+            loading.Add(address, request);
+            callbacks.Add(address, new List<System.Action<Object>> { done });
+            UICoroutine.Run(LoadResource(address, request, start));
 
             return true;
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="path"></param>
-        /// <param name="type"></param>
-        /// <param name="done"></param>
-        /// <returns></returns>
-        public bool LoadAsync(string path, System.Type type, System.Action<Object> done)
+        /// <summary>Observes loader termination even when its failure path never invokes a callback.</summary>
+        /// <param name="address">Normalized resource address.</param>
+        /// <param name="request">Identity owned by this coalesced load.</param>
+        /// <param name="start">Existing resource loader operation.</param>
+        /// <returns>The resource loading continuation.</returns>
+        private IEnumerator LoadResource(string address, object request,
+            System.Func<string, System.Action<Object>, Coroutine> start)
         {
-            string address = path.ToLower();
-            if (loading.ContainsKey(address))
+            bool completed = false;
+            Coroutine operation = null;
+            try
             {
-                if (!callbacks.TryGetValue(address, out var actions))
-                {
-                    actions = new List<System.Action<Object>>();
-                    callbacks.Add(address, actions);
-                }
-
-                actions.Add(done);
-                return false;
+                operation = start(address, OnLoaded);
             }
-
-            var asset = cacher.Find(address);
-            if (asset != null)
+            catch (System.Exception error)
             {
-                done.Invoke(asset.obj);
-
-                int count = asset.Ref();
-#if UNITY_EDITOR
-                Debug.Log($"Load resource type {type.Name} : {path} ref count {count}");
-#endif
-                return true;
+                Debug.LogException(error);
             }
-            
-            loading.Add(address, true);
+            if (!completed && operation != null)
+                yield return operation;
+            if (!completed)
+                OnLoaded(null);
 
-            loader.LoadAsync(address, type, (Object obj) => {
-                if (loading.ContainsKey(address))
-                    loading.Remove(address);
+            /// <summary>Delivers one terminal result for this loader operation.</summary>
+            /// <param name="value">Loaded asset, or null for failure.</param>
+            void OnLoaded(Object value)
+            {
+                if (completed)
+                    return;
 
-                if (obj)
-                {
-                    done?.Invoke(obj);
+                completed = true;
+                CompleteLoad(address, request, value);
+            }
+        }
 
-                    if (callbacks.TryGetValue(address, out var actions))
-                    {
-                        foreach (var action in actions)
-                        {
-                            if (action != null)
-                            {
-                                action.Invoke(obj);
-                            }
-                        }
+        /// <summary>Removes pending state before notifying consumers so retries can start immediately.</summary>
+        /// <param name="address">Normalized resource address.</param>
+        /// <param name="request">Identity that must still own this address.</param>
+        /// <param name="value">Loaded asset or null on failure.</param>
+        private void CompleteLoad(string address, object request, Object value)
+        {
+            if (!loading.TryGetValue(address, out var current) || !ReferenceEquals(current, request))
+                return;
 
-                        callbacks.Remove(address);
-                    }
+            var waiting = callbacks[address].ToArray();
+            loading.Remove(address);
+            callbacks.Remove(address);
+            if (value && cacher != null)
+                cacher.Add(address, value);
+            if (!value)
+                Debug.LogError("Unable to load UI resource: " + address);
 
-                    if (cacher != null)
-                        cacher.Add(address, obj);
-                }
-                else
-                {
-                    Debug.LogError($"Can't load {type.Name} {address}");
-                }
-            });
+            foreach (var callback in waiting)
+                Notify(callback, value);
+        }
 
-            return true;
+        /// <summary>Isolates consumer exceptions so another queued completion cannot be lost.</summary>
+        /// <param name="callback">One waiting consumer.</param>
+        /// <param name="value">Terminal resource result.</param>
+        private static void Notify(System.Action<Object> callback, Object value)
+        {
+            try
+            {
+                callback?.Invoke(value);
+            }
+            catch (System.Exception error)
+            {
+                Debug.LogException(error);
+            }
         }
     }
 }

@@ -5,7 +5,59 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {analyzeCode,collectCode,collectStyleCode} from '../server/verify-code.mjs';
+import {analyzeCode,collectCode,collectStyleCode,collectAssetNaming,verifyCode} from '../server/verify-code.mjs';
+
+test('OX031 checks asset names and declared types without matching comments, strings or technical names',async()=>{
+ const cases=[
+  ['Assets/Editor/MW024Capture.cs','class BattleCapture {}',1],
+  ['Assets/Editor/BattleCapture.cs','#if UNITY_EDITOR\nclass MW024Capture {}\n#endif',1],
+  ['Assets/Shaders/TASK-123-Health.shader','Shader "Battle/Health" {}',1],
+  ['Assets/Icons/BUG42Health.png','',1],
+  ['Assets/Editor/Types.cs','class Tools { record MW024Record; struct TASK123State {} interface BUG42Contract {} enum ISSUE51Phase {} delegate void TICKET12Callback(); }',5],
+  ['Assets/Editor/BattleProbe.cs','class BattleProbe { string note = "class MW024Fake {}"; /* class MW024Other {} */ }',0],
+  ['Assets/Scripts/UI3DView.cs','class UI3DView { struct Vector3 {} }',0],
+  ['Assets/Shaders/WorldHealthProgress.shader','Shader "Miniwow/WorldProgress" {}',0],
+  ['Assets/Textures/battle-4.png','',0],
+  ['Assets/Textures/hero_20075_01.png','',0],
+  ['Assets/Models/Cone001_27d7b3bd1b88.obj','',0],
+  ['Assets/Icons/HpMaterial_2.png','',0],
+  ['Assets/Editor/mw024-capture.cs','class BattleCapture {}',1],
+  ['Assets/Editor/ABC-123-Capture.cs','class BattleCapture {}',1],
+  ['Assets/Editor/TASK_123Capture.cs','class BattleCapture {}',1]
+ ];
+ const report=await analyzeCode(cases.map(([path,content])=>({path,content})),'naming');
+ assert.ok(report.issues.every(issue=>issue.rule==='OX031'&&issue.severity==='error'));
+ for(const [path,,count] of cases)assert.equal(report.issues.filter(issue=>issue.file===path).length,count,path);
+});
+
+test('system verification still enforces editor and shader names without applying runtime style rules to tools',async()=>{
+ const project=await mkdtemp(join(tmpdir(),'gamecli-asset-naming-'));
+ try{
+  const fixtures={
+   'Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs':'/// <summary>Battle entry data.</summary>\npublic class BattleEntryEntity {}',
+   'Assets/Editor/MW024Capture.cs':'class MW024Capture {}',
+   'Assets/Shaders/MW024Health.shader':'Shader "Battle/Health" {}',
+   'Assets/Plugins/MW024External.cs':'class MW024External {}',
+   'Assets/Scripts/Config/MW024Config.cs':'class MW024Config {}',
+   'Assets/Editor/MW024Generated.g.cs':'class MW024Generated {}'
+  };
+  for(const [label,content] of Object.entries(fixtures)){
+   const path=join(project,label);
+   await mkdir(join(path,'..'),{recursive:true});await writeFile(path,content);
+  }
+  const naming=await collectAssetNaming(project);
+  assert.equal(naming.files.length,3);
+  assert.ok(naming.excluded.includes('Assets/Plugins/'));
+  assert.ok(naming.excluded.includes('Assets/Scripts/Config/'));
+  const report=await verifyCode({projectId:'fixture',system:'BattleEntry'},
+   {unityBindings:{requireBinding:async()=>({path:project,unityProjectId:'fixture-unity'})}});
+  assert.equal(report.status,'failed');
+  assert.equal(report.namingScope,'project-owned-assets-including-editor');
+  assert.equal(report.issues.filter(issue=>issue.rule==='OX031').length,3);
+  assert.ok(!report.issues.some(issue=>issue.rule==='OX005'));
+  assert.ok(report.namingSources.some(source=>source.path==='Assets/Shaders/MW024Health.shader'));
+ }finally{await rm(project,{recursive:true,force:true});}
+});
 
 test('confirmed lifecycle, events, routes, scenes and animation conventions have bounded checks',async()=>{
  const cases=[
@@ -120,9 +172,9 @@ test('multiline initialized locals require separation on both sides, including c
   ['nested-lambda',wrap(`Register();\nSystem.Action callback = () => {\n${initializer}\n};\nRegister();`),0],
  ];
  const report=await analyzeCode(cases.map(([name,content])=>({path:name+'.cs',content})));
- assert.equal(report.policy,'oathx-code/9');
+ assert.equal(report.policy,'oathx-code/10');
  assert.match(report.policySha256,/^[a-f0-9]{64}$/);
- assert.equal(report.rules.length,31);
+ assert.equal(report.rules.length,32);
  for(const [name,,expected] of cases)assert.equal(report.issues.filter(i=>i.file===name+'.cs'&&i.rule==='OX018').length,expected,name);
 });
 

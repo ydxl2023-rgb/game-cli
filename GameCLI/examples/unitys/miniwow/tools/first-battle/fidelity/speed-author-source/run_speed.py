@@ -37,15 +37,15 @@ r.call('MiniwowHomeProbe', 'SetResolution', 1080, 2400)
 checkpoint = json.loads(r.probe('Backup'))
 r.save('backup', checkpoint)
 try:
-    r.call('MW024ExploreDispatchProbe', 'Prepare')
-    capture = r.CLIENT / r.call('MW024VisualCapture', 'Begin')
+    r.call('MiniwowExploreDispatchProbe', 'Prepare')
+    capture = r.CLIENT / r.call('MiniwowBattleVisualCapture', 'Begin')
     (HERE / 'source.txt').write_text(str(capture), encoding='utf8')
-    r.call('MW024HitReactionProbe', 'Begin')
+    r.call('MiniwowBattleHitReactionProbe', 'Begin')
     r.call('MiniwowTaskProbe', 'EnterGame')
     time.sleep(2)
     deadline = time.monotonic() + 65
     while time.monotonic() < deadline:
-        actual = json.loads(r.call('MW024ExploreDispatchProbe', 'Snapshot'))
+        actual = json.loads(r.call('MiniwowExploreDispatchProbe', 'Snapshot'))
         if len(actual['actual']) == 3:
             break
         time.sleep(.4)
@@ -69,7 +69,7 @@ try:
     for phase in ('entry', 'action', 'clear', 'jump', 'birth', 'exit'):
         deadline = time.monotonic() + 100
         while time.monotonic() < deadline:
-            frame = json.loads(r.call('MW024HitReactionProbe', 'Snapshot'))
+            frame = json.loads(r.call('MiniwowBattleHitReactionProbe', 'Snapshot'))
             matched = False
             for room in frame.get('rooms', []):
                 actors = [actor for actor in frame['actors'] if actor['room'] == room['id']]
@@ -96,7 +96,7 @@ try:
         else:
             raise RuntimeError('Actual speed phase not observed: ' + phase)
         r.save(phase + '-before-control', frame)
-        changed = json.loads(r.call('MW024SpeedProbe', 'ClickAndRead'))
+        changed = json.loads(r.call('MiniwowBattleSpeedProbe', 'ClickAndRead'))
         r.save(phase + '-same-frame-control', changed)
         before = changed['before']
         after = changed['after']
@@ -140,7 +140,7 @@ try:
 finally:
     try:
         try:
-            audit = json.loads(r.call('MW024HitReactionProbe', 'End', 'mixed-speed-author18'))
+            audit = json.loads(r.call('MiniwowBattleHitReactionProbe', 'End', 'mixed-speed-author18'))
             shutil.copyfile(r.CLIENT / audit['path'], HERE / 'raw-actor-frames.json')
         finally:
             if capture:

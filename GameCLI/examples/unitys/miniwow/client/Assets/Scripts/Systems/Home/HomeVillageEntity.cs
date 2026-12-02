@@ -477,25 +477,35 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <summary>Persists the report and the monotonic set of cleared stages together.</summary>
     /// <param name="report">Battle accepted by the runtime.</param>
     /// <returns>Whether this previously uncommitted attempt was persisted.</returns>
-    /// <returns>Whether this previously uncommitted attempt was persisted.</returns>
     public bool SettleFight(FightReport report)
     {
         if (state.lastFight?.attemptId == report.attemptId || state.fightReceipts.Contains(report.attemptId))
             return false;
 
+        var settled = report.Capture();
+        if (string.IsNullOrWhiteSpace(settled.attemptId) || settled.stageId <= 0)
+            throw new InvalidOperationException("A battle settlement requires a valid attempt and stage.");
+
+        bool firstClear = settled.won && !state.passedStages.Contains(settled.stageId);
+        var reward = settled.firstClearReward;
+        if (firstClear && (reward == null || reward.itemId <= 0 || reward.amount < 0))
+            throw new InvalidOperationException("First-clear settlement requires a frozen valid reward.");
+
+        settled.rewardCount = 0;
         var next = Snapshot();
         if (state.lastFight != null)
             next.fightReceipts.Add(state.lastFight.attemptId);
-        next.fightReceipts.Add(report.attemptId);
-        next.lastFight = report;
-        if (report.won && next.passedStages.Add(report.stageId)
-            && Config.Excel.fightRuleConfig.TryGetValue(report.stageId, out var rule))
+        next.fightReceipts.Add(settled.attemptId);
+        next.lastFight = settled;
+        if (firstClear)
         {
-            Add(next, rule.RewardItemID, rule.RewardAmount);
-            report.rewardCount = rule.RewardAmount;
+            Add(next, reward.itemId, reward.amount);
+            next.passedStages.Add(settled.stageId);
+            settled.rewardCount = reward.amount;
         }
 
         Commit(next);
+        report.rewardCount = settled.rewardCount;
 
         return true;
     }

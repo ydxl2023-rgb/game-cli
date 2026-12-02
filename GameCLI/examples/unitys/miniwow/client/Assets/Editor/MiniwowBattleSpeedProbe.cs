@@ -6,7 +6,7 @@ using Spine.Unity;
 using UnityEngine;
 
 /// <summary>Reads speed propagation synchronously around the actual raycast-checked UI control.</summary>
-public static class MW024SpeedProbe
+public static class MiniwowBattleSpeedProbe
 {
     /// <summary>Clicks the real speed control and reads every current owner before another game frame.</summary>
     /// <returns>Actual before/after owner speed, unchanged frame and animation track clocks.</returns>

@@ -467,9 +467,11 @@ public sealed class BattleLaneView : MonoBehaviour
         }
         playing = action;
         striker = actors[action.casterId];
-        int id = action.playId != 0
-            ? action.playId : Config.Excel.fightModelConfig[modelKeys[action.casterId]].AttackPlayID;
-        choreography = Config.Excel.fightPlayConfig[id];
+        choreography = action.playback;
+        if (choreography == null)
+            throw new System.InvalidOperationException("Battle action requires frozen playback data.");
+
+        int id = choreography.ID;
         effectIndex = System.Array.IndexOf(effectKeys, id);
         if (choreography.NameTextID != 0)
             ShowNumber(action.casterId, BattleNumberKind.SkillName,

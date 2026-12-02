@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>Read-only diagnostics for deployment ownership and independent profession controls.</summary>
-public static class MW024ExactProbe
+public static class MiniwowBattleDeploymentProbe
 {
     /// <summary>Captures active party views and the original portal caster separately.</summary>
     /// <returns>Native view identities and renderer state, without changing player data.</returns>

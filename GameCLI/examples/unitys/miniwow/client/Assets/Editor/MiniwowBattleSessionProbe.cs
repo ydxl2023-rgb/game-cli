@@ -11,7 +11,7 @@ using Spine.Unity;
 using UnityEngine;
 
 /// <summary>Independent, editor-only verification against actual room and save objects.</summary>
-public static class MW024IndependentProbe
+public static class MiniwowBattleSessionProbe
 {
     private const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
     private static FightReport first;

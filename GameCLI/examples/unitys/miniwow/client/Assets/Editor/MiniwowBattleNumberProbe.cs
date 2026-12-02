@@ -8,7 +8,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>Retains actual native component, mesh-size and UI-clock observations without changing saves.</summary>
-public static class MW024BattleNumberProbe
+public static class MiniwowBattleNumberProbe
 {
     /// <summary>Private presentation state read for independent offline comparisons.</summary>
     private const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
@@ -110,7 +110,7 @@ public static class MW024BattleNumberProbe
         retiredIds = UnityEngine.Object.FindObjectsOfType<BattleNumberIndicator>(true)
             .Select(item => item.GetInstanceID()).ToArray();
         Showcase();
-        MW024IndependentProbe.Close();
+        MiniwowBattleSessionProbe.Close();
 
         return new JObject { ["retiredIds"] = new JArray(retiredIds),
             ["pendingShowsQueuedBeforeSynchronousClose"] = 3 }.ToString();
