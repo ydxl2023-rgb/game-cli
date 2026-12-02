@@ -65,6 +65,46 @@ public sealed class HomeScene : MonoBehaviour
     /// <summary>Optional facility framing while an interior page owns the camera.</summary>
     private Vector3? facilityCameraPosition;
 
+    /// <summary>Original first-battle camera focus and zoom.</summary>
+    [SerializeField]
+    private Vector4 gatheringFocus;
+
+    /// <summary>Original scene-authored party circle centers.</summary>
+    [SerializeField]
+    private Transform[] gatheringPoints;
+
+    /// <summary>Original destination behind the battle portal.</summary>
+    [SerializeField]
+    private Transform gatheringEntrance;
+
+    /// <summary>Original arrival mount on the portal side of town.</summary>
+    [SerializeField]
+    private Transform gatheringTransfer;
+
+    /// <summary>Original scene mount of the portal caster.</summary>
+    [SerializeField]
+    private Transform gatheringMage;
+
+    /// <summary>Original world anchor projected by the screen-focus transition.</summary>
+    [SerializeField]
+    private Transform gatheringScreenFocus;
+
+    /// <summary>Whether group-battle deployment currently owns party rendering.</summary>
+    private bool gatheringPresentation;
+
+    /// <summary>Camera zoom restored when the group-battle presentation closes.</summary>
+    private float previousGatheringZoom;
+
+    /// <summary>Original wide deployment zoom before all heroes arrive.</summary>
+    [SerializeField]
+    private float gatheringWideZoom = 160f;
+
+    /// <summary>Current deployment camera zoom destination.</summary>
+    private float gatheringZoom;
+
+    /// <summary>Source camera speed multiplied by five during interpolation.</summary>
+    private float gatheringCameraSpeed;
+
     /// <summary>Whether an accepted gesture owns the joystick.</summary>
     private bool gestureActive;
 
@@ -143,6 +183,54 @@ public sealed class HomeScene : MonoBehaviour
         facilityCameraPosition = sceneCamera.transform.parent.position + focus - framed;
     }
 
+    /// <summary>Frames the original camp gathering point while the battle entrance owns the view.</summary>
+    /// <param name="visible">Whether gathering owns the camera.</param>
+    public void FocusGathering(bool visible)
+    {
+        gatheringPresentation = visible;
+        foreach (var binding in actors)
+            binding.ShowOutsideGathering(!visible, visitorId);
+
+        if (!visible)
+        {
+            facilityCameraPosition = null;
+            if (previousGatheringZoom > 0)
+                sceneCamera.transform.localPosition = new Vector3(0, 0, -previousGatheringZoom);
+            previousGatheringZoom = 0;
+
+            return;
+        }
+        previousGatheringZoom = -sceneCamera.transform.localPosition.z;
+        Vector3 focus = new Vector3(gatheringFocus.x, gatheringFocus.y, gatheringFocus.z);
+        Vector3 forward = sceneCamera.transform.forward;
+        facilityCameraPosition = focus - forward * (focus.y / forward.y);
+        gatheringZoom = gatheringWideZoom;
+        gatheringCameraSpeed = 1f;
+        var points = new Vector3[gatheringPoints.Length];
+        for (int index = 0; index < points.Length; index++)
+            points[index] = gatheringPoints[index].position;
+
+        Oathx.Core.XPluginUtility.FireEvent(new BattleGatheringSceneAvailable {
+            camera = sceneCamera,
+            points = points,
+            entrance = gatheringEntrance.position,
+            transfer = gatheringTransfer.position,
+            caster = gatheringMage.localToWorldMatrix,
+            screenFocus = gatheringScreenFocus.position,
+            readyCameraPosition = facilityCameraPosition.Value - forward * gatheringFocus.w
+        });
+    }
+
+    /// <summary>Uses the original ready focus after the last hero reaches its gathering point.</summary>
+    public void FinishGathering()
+    {
+        if (!gatheringPresentation)
+            return;
+
+        gatheringZoom = gatheringFocus.w;
+        gatheringCameraSpeed = .75f;
+    }
+
     /// <summary>Validates scene bindings and initializes the scene visitor.</summary>
     /// <param name="system">The explicit scene lifecycle owner.</param>
     /// <param name="entity">The initialized logical actor collection.</param>
@@ -155,6 +243,13 @@ public sealed class HomeScene : MonoBehaviour
             || !cameraControls
             || !buildingCollider
             || !visitorCollider
+            || !gatheringEntrance
+            || !gatheringTransfer
+            || !gatheringMage
+            || !gatheringScreenFocus
+            || gatheringPoints == null
+            || gatheringPoints.Length != 3
+            || System.Array.Exists(gatheringPoints, point => !point)
             || buildingId <= 0
             || !entity.FindActor(visitorId)
             || actors == null)
@@ -216,6 +311,7 @@ public sealed class HomeScene : MonoBehaviour
         var definitions = new ActorSpawn[actors.Length];
         var home = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var village = home.village;
+        var dispatched = village.CaptureDispatches();
         for (int index = 0; index < actors.Length; index++)
         {
             ActorSpawn spawn = actors[index]?.CreateDefinition();
@@ -278,6 +374,28 @@ public sealed class HomeScene : MonoBehaviour
                     spawn.route = new[] { new Vector3(recruit.EndX, recruit.EndY, recruit.EndZ) };
             }
 
+            foreach (var hero in dispatched)
+            {
+                var dispatchDefinition = Config.Excel.exploreDispatchHeroConfig[hero.heroId];
+                if (spawn.actorId != dispatchDefinition.ActorID
+                    || hero.phase == ExploreDispatchPhase.Home || hero.phase == ExploreDispatchPhase.Departing)
+                    continue;
+
+                var setting = Config.Excel.exploreDispatchSettingConfig[1];
+                var target = new Vector3(setting.ExitX, setting.ExitY, setting.ExitZ);
+
+                var filter = new NavMeshQueryFilter
+                {
+                    agentTypeID = config.AgentTypeId,
+                    areaMask = NavMesh.AllAreas
+                };
+
+                if (!NavMesh.SamplePosition(target, out var exit, 3f, filter))
+                    throw new System.InvalidOperationException(
+                        "A restored dispatch exit is outside original navigation.");
+
+                spawn.route = new[] { exit.position };
+            }
             definitions[index] = spawn;
         }
 
@@ -642,11 +760,21 @@ public sealed class HomeScene : MonoBehaviour
         if (!player || player.phase == ActorPhase.Stopped || !sceneCamera || playerConfig == null)
             return;
 
+        foreach (var binding in actors)
+            binding.ShowOutsideGathering(!gatheringPresentation, visitorId);
+
         Transform handle = sceneCamera.transform.parent;
+        float follow = gatheringPresentation ? gatheringCameraSpeed * 5f * Time.deltaTime
+            : 1f - Mathf.Exp(-playerConfig.FollowRate * Time.deltaTime);
         handle.position = Vector3.Lerp(
             handle.position,
             facilityCameraPosition ?? player.position + cameraOffset,
-            1f - Mathf.Exp(-playerConfig.FollowRate * Time.deltaTime));
+            follow);
+        if (gatheringPresentation)
+        {
+            float zoom = Mathf.Lerp(-sceneCamera.transform.localPosition.z, gatheringZoom, follow);
+            sceneCamera.transform.localPosition = new Vector3(0, 0, -zoom);
+        }
         joystick.Follow(player.position, sceneCamera);
         foreach (var selection in npcSelections)
             selection.Refresh(player.position, playerConfig.AgentRadius, playerConfig.AgentHeight, inputEnabled);
@@ -763,6 +891,15 @@ public sealed class TownActorBinding
     public bool Bind(HomeEntity entity)
     {
         return shape && shape.Bind(entity.FindActor(actorId));
+    }
+
+    /// <summary>Gives party rendering to deployment while preserving native actor updates.</summary>
+    /// <param name="visible">Whether the world presentation owns the party.</param>
+    /// <param name="gatheringActorId">The original visitor instance representing the first hero.</param>
+    public void ShowOutsideGathering(bool visible, int gatheringActorId)
+    {
+        if (actorId == gatheringActorId || Config.Excel.fightModelConfig.ContainsKey(configId))
+            shape.SetPresentationVisible(visible);
     }
 
     /// <summary>Clears only the presentation binding.</summary>

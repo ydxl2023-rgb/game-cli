@@ -37,6 +37,8 @@ public sealed class HeroCollectionEntity : XEntity
     }
 
     /// <summary>Gets the owned hero used to freeze battle health.</summary>
+    /// <param name="heroId">Owned hero configuration key.</param>
+    /// <returns>The owned hero, or null when the roster has no matching instance.</returns>
     public HeroEntity Find(int heroId)
     {
         return primary.configurationId == heroId ? primary : members.TryGetValue(heroId, out var hero) ? hero : null;

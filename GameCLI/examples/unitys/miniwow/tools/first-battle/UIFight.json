@@ -3,7 +3,7 @@
   "uiName": "UIFight",
   "referenceResolution": {
     "width": 1080,
-    "height": 1920
+    "height": 2400
   },
   "nodes": [
     {
@@ -14,7 +14,7 @@
         "x": 0,
         "y": 0,
         "width": 1080,
-        "height": 1920
+        "height": 2400
       },
       "children": [
         {
@@ -25,7 +25,7 @@
             "x": 0,
             "y": 0,
             "width": 1080,
-            "height": 1920
+            "height": 2400
           },
           "children": []
         },
@@ -35,11 +35,23 @@
           "element": "Container",
           "rect": {
             "x": 0,
-            "y": 140,
+            "y": 315,
             "width": 1080,
-            "height": 512
+            "height": 570
           },
           "children": []
+        },
+        {
+          "id": "LaneVignette0",
+          "name": "LaneVignette0",
+          "element": "Image",
+          "children": [],
+          "rect": {
+            "x": 0,
+            "y": 315,
+            "width": 1080,
+            "height": 570
+          }
         },
         {
           "id": "TeamPlate1",
@@ -47,8 +59,8 @@
           "element": "Image",
           "rect": {
             "x": 0,
-            "y": 140,
-            "width": 350,
+            "y": 315,
+            "width": 357,
             "height": 60
           },
           "children": []
@@ -58,17 +70,17 @@
           "name": "Team1",
           "element": "Text",
           "rect": {
-            "x": 3,
-            "y": 140,
-            "width": 104,
-            "height": 55
+            "x": 9,
+            "y": 315,
+            "width": 65,
+            "height": 60
           },
           "children": [],
           "text": {
             "content": "",
             "fontSize": 32,
             "color": "#FFF0D6",
-            "alignment": "center"
+            "alignment": "left"
           }
         },
         {
@@ -76,10 +88,10 @@
           "name": "StagePlate1",
           "element": "Image",
           "rect": {
-            "x": 838,
-            "y": 140,
-            "width": 242,
-            "height": 60
+            "x": 849,
+            "y": 315,
+            "width": 231,
+            "height": 67
           },
           "children": []
         },
@@ -88,10 +100,10 @@
           "name": "Stage1",
           "element": "Text",
           "rect": {
-            "x": 841,
-            "y": 140,
-            "width": 233,
-            "height": 55
+            "x": 855,
+            "y": 321,
+            "width": 215,
+            "height": 48
           },
           "children": [],
           "text": {
@@ -106,10 +118,10 @@
           "name": "Track1",
           "element": "Image",
           "rect": {
-            "x": 225,
-            "y": 629,
-            "width": 630,
-            "height": 13
+            "x": 227,
+            "y": 865,
+            "width": 197,
+            "height": 10
           },
           "children": []
         },
@@ -118,10 +130,10 @@
           "name": "Progress1",
           "element": "Image",
           "rect": {
-            "x": 225,
-            "y": 629,
-            "width": 630,
-            "height": 13
+            "x": 227,
+            "y": 865,
+            "width": 197,
+            "height": 10
           },
           "children": []
         },
@@ -131,11 +143,23 @@
           "element": "Container",
           "rect": {
             "x": 0,
-            "y": 666,
+            "y": 915,
             "width": 1080,
-            "height": 512
+            "height": 570
           },
           "children": []
+        },
+        {
+          "id": "LaneVignette1",
+          "name": "LaneVignette1",
+          "element": "Image",
+          "children": [],
+          "rect": {
+            "x": 0,
+            "y": 915,
+            "width": 1080,
+            "height": 570
+          }
         },
         {
           "id": "TeamPlate2",
@@ -143,8 +167,8 @@
           "element": "Image",
           "rect": {
             "x": 0,
-            "y": 666,
-            "width": 350,
+            "y": 915,
+            "width": 357,
             "height": 60
           },
           "children": []
@@ -154,17 +178,17 @@
           "name": "Team2",
           "element": "Text",
           "rect": {
-            "x": 3,
-            "y": 666,
-            "width": 104,
-            "height": 55
+            "x": 9,
+            "y": 915,
+            "width": 65,
+            "height": 60
           },
           "children": [],
           "text": {
             "content": "",
             "fontSize": 32,
             "color": "#FFF0D6",
-            "alignment": "center"
+            "alignment": "left"
           }
         },
         {
@@ -172,10 +196,10 @@
           "name": "StagePlate2",
           "element": "Image",
           "rect": {
-            "x": 838,
-            "y": 666,
-            "width": 242,
-            "height": 60
+            "x": 849,
+            "y": 915,
+            "width": 231,
+            "height": 67
           },
           "children": []
         },
@@ -184,10 +208,10 @@
           "name": "Stage2",
           "element": "Text",
           "rect": {
-            "x": 841,
-            "y": 666,
-            "width": 233,
-            "height": 55
+            "x": 855,
+            "y": 921,
+            "width": 215,
+            "height": 48
           },
           "children": [],
           "text": {
@@ -202,10 +226,10 @@
           "name": "Track2",
           "element": "Image",
           "rect": {
-            "x": 225,
-            "y": 1155,
-            "width": 630,
-            "height": 13
+            "x": 227,
+            "y": 1465,
+            "width": 197,
+            "height": 10
           },
           "children": []
         },
@@ -214,10 +238,10 @@
           "name": "Progress2",
           "element": "Image",
           "rect": {
-            "x": 225,
-            "y": 1155,
-            "width": 630,
-            "height": 13
+            "x": 227,
+            "y": 1465,
+            "width": 197,
+            "height": 10
           },
           "children": []
         },
@@ -227,11 +251,23 @@
           "element": "Container",
           "rect": {
             "x": 0,
-            "y": 1192,
+            "y": 1515,
             "width": 1080,
-            "height": 512
+            "height": 570
           },
           "children": []
+        },
+        {
+          "id": "LaneVignette2",
+          "name": "LaneVignette2",
+          "element": "Image",
+          "children": [],
+          "rect": {
+            "x": 0,
+            "y": 1515,
+            "width": 1080,
+            "height": 570
+          }
         },
         {
           "id": "TeamPlate3",
@@ -239,8 +275,8 @@
           "element": "Image",
           "rect": {
             "x": 0,
-            "y": 1192,
-            "width": 350,
+            "y": 1515,
+            "width": 357,
             "height": 60
           },
           "children": []
@@ -250,17 +286,17 @@
           "name": "Team3",
           "element": "Text",
           "rect": {
-            "x": 3,
-            "y": 1192,
-            "width": 104,
-            "height": 55
+            "x": 9,
+            "y": 1515,
+            "width": 65,
+            "height": 60
           },
           "children": [],
           "text": {
             "content": "",
             "fontSize": 32,
             "color": "#FFF0D6",
-            "alignment": "center"
+            "alignment": "left"
           }
         },
         {
@@ -268,10 +304,10 @@
           "name": "StagePlate3",
           "element": "Image",
           "rect": {
-            "x": 838,
-            "y": 1192,
-            "width": 242,
-            "height": 60
+            "x": 849,
+            "y": 1515,
+            "width": 231,
+            "height": 67
           },
           "children": []
         },
@@ -280,10 +316,10 @@
           "name": "Stage3",
           "element": "Text",
           "rect": {
-            "x": 841,
-            "y": 1192,
-            "width": 233,
-            "height": 55
+            "x": 855,
+            "y": 1521,
+            "width": 215,
+            "height": 48
           },
           "children": [],
           "text": {
@@ -298,10 +334,10 @@
           "name": "Track3",
           "element": "Image",
           "rect": {
-            "x": 225,
-            "y": 1681,
-            "width": 630,
-            "height": 13
+            "x": 227,
+            "y": 2065,
+            "width": 197,
+            "height": 10
           },
           "children": []
         },
@@ -310,10 +346,10 @@
           "name": "Progress3",
           "element": "Image",
           "rect": {
-            "x": 225,
-            "y": 1681,
-            "width": 630,
-            "height": 13
+            "x": 227,
+            "y": 2065,
+            "width": 197,
+            "height": 10
           },
           "children": []
         },
@@ -322,10 +358,10 @@
           "name": "Cleared1",
           "element": "Image",
           "rect": {
-            "x": 210,
-            "y": 333,
-            "width": 660,
-            "height": 126
+            "x": 251,
+            "y": 519,
+            "width": 579,
+            "height": 123
           },
           "children": []
         },
@@ -334,10 +370,10 @@
           "name": "Fallen1",
           "element": "Image",
           "rect": {
-            "x": 210,
-            "y": 333,
-            "width": 660,
-            "height": 126
+            "x": 251,
+            "y": 519,
+            "width": 579,
+            "height": 123
           },
           "children": []
         },
@@ -346,10 +382,10 @@
           "name": "Cleared2",
           "element": "Image",
           "rect": {
-            "x": 210,
-            "y": 859,
-            "width": 660,
-            "height": 126
+            "x": 251,
+            "y": 1119,
+            "width": 579,
+            "height": 123
           },
           "children": []
         },
@@ -358,10 +394,10 @@
           "name": "Fallen2",
           "element": "Image",
           "rect": {
-            "x": 210,
-            "y": 859,
-            "width": 660,
-            "height": 126
+            "x": 251,
+            "y": 1119,
+            "width": 579,
+            "height": 123
           },
           "children": []
         },
@@ -370,10 +406,10 @@
           "name": "Cleared3",
           "element": "Image",
           "rect": {
-            "x": 210,
-            "y": 1385,
-            "width": 660,
-            "height": 126
+            "x": 251,
+            "y": 1719,
+            "width": 579,
+            "height": 123
           },
           "children": []
         },
@@ -382,10 +418,10 @@
           "name": "Fallen3",
           "element": "Image",
           "rect": {
-            "x": 210,
-            "y": 1385,
-            "width": 660,
-            "height": 126
+            "x": 251,
+            "y": 1719,
+            "width": 579,
+            "height": 123
           },
           "children": []
         },
@@ -397,7 +433,7 @@
             "x": 0,
             "y": 0,
             "width": 1080,
-            "height": 1920
+            "height": 2400
           },
           "children": [
             {
@@ -408,7 +444,7 @@
                 "x": 0,
                 "y": 0,
                 "width": 1080,
-                "height": 1920
+                "height": 2400
               },
               "children": []
             },
@@ -417,10 +453,10 @@
               "name": "ResultPanel",
               "element": "Image",
               "rect": {
-                "x": 0,
-                "y": 300,
-                "width": 1080,
-                "height": 1350
+                "x": 0.0,
+                "y": 525.0,
+                "width": 1080.0,
+                "height": 1369.5
               },
               "children": []
             },
@@ -429,10 +465,10 @@
               "name": "PanelHead",
               "element": "Image",
               "rect": {
-                "x": 0,
-                "y": 295,
-                "width": 1080,
-                "height": 340
+                "x": 0.0,
+                "y": 519.0,
+                "width": 1080.0,
+                "height": 424.5
               },
               "children": []
             },
@@ -441,10 +477,10 @@
               "name": "Heading",
               "element": "Image",
               "rect": {
-                "x": 80,
-                "y": 230,
-                "width": 920,
-                "height": 200
+                "x": 2.25,
+                "y": 30.0,
+                "width": 1075.5,
+                "height": 447.0
               },
               "children": []
             },
@@ -467,26 +503,26 @@
               }
             },
             {
-              "id": "Card1",
-              "name": "Card1",
-              "element": "Image",
-              "rect": {
-                "x": 58,
-                "y": 695,
-                "width": 311,
-                "height": 735
-              },
-              "children": []
-            },
-            {
               "id": "Portrait1",
               "name": "Portrait1",
               "element": "Image",
               "rect": {
-                "x": 105,
-                "y": 563,
-                "width": 214,
-                "height": 214
+                "x": 53.1,
+                "y": 689.7,
+                "width": 280.8,
+                "height": 321.6
+              },
+              "children": []
+            },
+            {
+              "id": "Card1",
+              "name": "Card1",
+              "element": "Image",
+              "rect": {
+                "x": 22.5,
+                "y": 864.0,
+                "width": 342.0,
+                "height": 714.0
               },
               "children": []
             },
@@ -509,26 +545,26 @@
               }
             },
             {
-              "id": "Card2",
-              "name": "Card2",
-              "element": "Image",
-              "rect": {
-                "x": 384,
-                "y": 695,
-                "width": 311,
-                "height": 735
-              },
-              "children": []
-            },
-            {
               "id": "Portrait2",
               "name": "Portrait2",
               "element": "Image",
               "rect": {
-                "x": 431,
-                "y": 563,
-                "width": 214,
-                "height": 214
+                "x": 399.6,
+                "y": 689.7,
+                "width": 280.8,
+                "height": 321.6
+              },
+              "children": []
+            },
+            {
+              "id": "Card2",
+              "name": "Card2",
+              "element": "Image",
+              "rect": {
+                "x": 369.0,
+                "y": 864.0,
+                "width": 342.0,
+                "height": 714.0
               },
               "children": []
             },
@@ -551,26 +587,26 @@
               }
             },
             {
-              "id": "Card3",
-              "name": "Card3",
-              "element": "Image",
-              "rect": {
-                "x": 710,
-                "y": 695,
-                "width": 311,
-                "height": 735
-              },
-              "children": []
-            },
-            {
               "id": "Portrait3",
               "name": "Portrait3",
               "element": "Image",
               "rect": {
-                "x": 757,
-                "y": 563,
-                "width": 214,
-                "height": 214
+                "x": 746.1,
+                "y": 689.7,
+                "width": 280.8,
+                "height": 321.6
+              },
+              "children": []
+            },
+            {
+              "id": "Card3",
+              "name": "Card3",
+              "element": "Image",
+              "rect": {
+                "x": 715.5,
+                "y": 864.0,
+                "width": 342.0,
+                "height": 714.0
               },
               "children": []
             },
@@ -599,10 +635,10 @@
           "name": "Report",
           "element": "Text",
           "rect": {
-            "x": 85,
-            "y": 1714,
-            "width": 910,
-            "height": 73
+            "x": 160,
+            "y": 2110,
+            "width": 760,
+            "height": 65
           },
           "children": [],
           "text": {
@@ -617,10 +653,10 @@
           "name": "ContinueClick",
           "element": "Button",
           "rect": {
-            "x": 914,
-            "y": 1710,
-            "width": 115,
-            "height": 115
+            "x": 875,
+            "y": 2180,
+            "width": 126,
+            "height": 123
           },
           "children": [
             {
@@ -628,9 +664,9 @@
               "name": "ContinueLabel",
               "element": "Text",
               "rect": {
-                "x": 908,
-                "y": 1729,
-                "width": 127,
+                "x": 875,
+                "y": 2200,
+                "width": 126,
                 "height": 65
               },
               "children": [],
@@ -642,6 +678,204 @@
               }
             }
           ]
+        },
+        {
+          "id": "CombatPower1",
+          "name": "CombatPower1",
+          "element": "Text",
+          "rect": {
+            "x": 130,
+            "y": 309,
+            "width": 150,
+            "height": 63
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 42,
+            "color": "#FFCF49",
+            "alignment": "left"
+          }
+        },
+        {
+          "id": "CombatPower2",
+          "name": "CombatPower2",
+          "element": "Text",
+          "rect": {
+            "x": 130,
+            "y": 909,
+            "width": 150,
+            "height": 63
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 42,
+            "color": "#FFCF49",
+            "alignment": "left"
+          }
+        },
+        {
+          "id": "CombatPower3",
+          "name": "CombatPower3",
+          "element": "Text",
+          "rect": {
+            "x": 130,
+            "y": 1509,
+            "width": 150,
+            "height": 63
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 42,
+            "color": "#FFCF49",
+            "alignment": "left"
+          }
+        },
+        {
+          "id": "Track1Part2",
+          "name": "Track1Part2",
+          "element": "Image",
+          "rect": {
+            "x": 442,
+            "y": 865,
+            "width": 197,
+            "height": 10
+          },
+          "children": []
+        },
+        {
+          "id": "Progress1Part2",
+          "name": "Progress1Part2",
+          "element": "Image",
+          "rect": {
+            "x": 442,
+            "y": 865,
+            "width": 197,
+            "height": 10
+          },
+          "children": []
+        },
+        {
+          "id": "Track1Part3",
+          "name": "Track1Part3",
+          "element": "Image",
+          "rect": {
+            "x": 657,
+            "y": 865,
+            "width": 197,
+            "height": 10
+          },
+          "children": []
+        },
+        {
+          "id": "Progress1Part3",
+          "name": "Progress1Part3",
+          "element": "Image",
+          "rect": {
+            "x": 657,
+            "y": 865,
+            "width": 197,
+            "height": 10
+          },
+          "children": []
+        },
+        {
+          "id": "Track2Part2",
+          "name": "Track2Part2",
+          "element": "Image",
+          "rect": {
+            "x": 442,
+            "y": 1465,
+            "width": 197,
+            "height": 10
+          },
+          "children": []
+        },
+        {
+          "id": "Progress2Part2",
+          "name": "Progress2Part2",
+          "element": "Image",
+          "rect": {
+            "x": 442,
+            "y": 1465,
+            "width": 197,
+            "height": 10
+          },
+          "children": []
+        },
+        {
+          "id": "Track2Part3",
+          "name": "Track2Part3",
+          "element": "Image",
+          "rect": {
+            "x": 657,
+            "y": 1465,
+            "width": 197,
+            "height": 10
+          },
+          "children": []
+        },
+        {
+          "id": "Progress2Part3",
+          "name": "Progress2Part3",
+          "element": "Image",
+          "rect": {
+            "x": 657,
+            "y": 1465,
+            "width": 197,
+            "height": 10
+          },
+          "children": []
+        },
+        {
+          "id": "Track3Part2",
+          "name": "Track3Part2",
+          "element": "Image",
+          "rect": {
+            "x": 442,
+            "y": 2065,
+            "width": 197,
+            "height": 10
+          },
+          "children": []
+        },
+        {
+          "id": "Progress3Part2",
+          "name": "Progress3Part2",
+          "element": "Image",
+          "rect": {
+            "x": 442,
+            "y": 2065,
+            "width": 197,
+            "height": 10
+          },
+          "children": []
+        },
+        {
+          "id": "Track3Part3",
+          "name": "Track3Part3",
+          "element": "Image",
+          "rect": {
+            "x": 657,
+            "y": 2065,
+            "width": 197,
+            "height": 10
+          },
+          "children": []
+        },
+        {
+          "id": "Progress3Part3",
+          "name": "Progress3Part3",
+          "element": "Image",
+          "rect": {
+            "x": 657,
+            "y": 2065,
+            "width": 197,
+            "height": 10
+          },
+          "children": []
         }
       ]
     }

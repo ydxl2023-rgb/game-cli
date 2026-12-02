@@ -5,6 +5,11 @@ using System.Linq;
 /// <summary>Persistent outcome and ordered HP changes for one local attempt.</summary>
 public sealed class FightReport
 {
+    /// <summary>Nonpersistent frozen calculation inputs used only by pre-departure edits.</summary>
+    [Newtonsoft.Json.JsonIgnore]
+    internal FightRuleSnapshot inputs
+    { get; set; }
+
     /// <summary>Unique identity of this attempt.</summary>
     public string attemptId { get; set; }
 
@@ -23,46 +28,227 @@ public sealed class FightReport
     /// <summary>Whether the configured victory threshold was met.</summary>
     public bool won { get; set; }
 
+    /// <summary>Quantity of stage items granted with this first clear.</summary>
+    public int rewardCount { get; set; }
+
     /// <summary>Ordered attacks for playback.</summary>
     public List<FightAction> actions { get; set; } = new List<FightAction>();
 
-    /// <summary>Resolves a frozen party against the product's versioned lane configuration.</summary>
-    /// <param name="stageId">Selected stage configuration ID.</param>
-    /// <param name="party">Owned hero roster.</param>
-    /// <returns>Calculated result, or null for an unavailable roster.</returns>
-    public static FightReport Resolve(int stageId, HeroCollectionEntity party)
+    /// <summary>Missing in legacy flat reports.</summary>
+    public int formatVersion { get; set; }
+
+    /// <summary>Frozen room formations in display order.</summary>
+    public List<FightLane> formation { get; set; } = new List<FightLane>();
+}
+
+/// <summary>One lane with a frozen hero and ordered encounters.</summary>
+public sealed class FightLane
+{
+    /// <summary>Lane configuration key.</summary>
+    public int id { get; set; }
+
+    /// <summary>One-based sequence number.</summary>
+    public int number { get; set; }
+
+    /// <summary>One-based visible room position.</summary>
+    public int displayOrder { get; set; }
+
+    /// <summary>Local inter-action hold calibrated against the reference route.</summary>
+    public float actionGap { get; set; }
+
+    /// <summary>Local hold between boss actions, frozen with the report.</summary>
+    public float bossActionGap { get; set; }
+
+    /// <summary>Frozen allied participant.</summary>
+    public FightParticipant hero { get; set; }
+
+    /// <summary>Ordered encounters for this lane.</summary>
+    public List<FightEncounter> encounters { get; set; } = new List<FightEncounter>();
+}
+
+/// <summary>Battle-local identity, authored model and initial health.</summary>
+public sealed class FightParticipant
+{
+    /// <summary>Unique participant key within the battle.</summary>
+    public int instanceId { get; set; }
+
+    /// <summary>Configuration key used to bind the model.</summary>
+    public int modelId { get; set; }
+
+    /// <summary>Formation power at deployment.</summary>
+    public int power { get; set; }
+
+    /// <summary>Frozen participant level in the local rules.</summary>
+    public int level { get; set; }
+
+    /// <summary>Original hero trade classification.</summary>
+    public int tradeType { get; set; }
+
+    /// <summary>Authored visible height frozen for this participant.</summary>
+    public float displayHeight { get; set; }
+
+    /// <summary>Frozen source boss classification; absent in reports authored before this presentation field.</summary>
+    public bool? isBoss { get; set; }
+
+    /// <summary>Original formation column, absent in earlier snapshots.</summary>
+    public int? column { get; set; }
+
+    /// <summary>Original elite artwork classification, absent in earlier snapshots.</summary>
+    public bool? isElite { get; set; }
+
+    /// <summary>Recorded health in local rule units.</summary>
+    public int health { get; set; }
+
+    /// <summary>Frozen health ceiling, absent in earlier reports that stored only opening current health.</summary>
+    public int? maxHealth { get; set; }
+}
+
+/// <summary>One room formation and its round sequence.</summary>
+public sealed class FightEncounter
+{
+    /// <summary>Wave configuration key.</summary>
+    public int waveId { get; set; }
+
+    /// <summary>Frozen enemy formation in slot order.</summary>
+    public FightParticipant[] enemies { get; set; }
+
+    /// <summary>Ordered rounds for the encounter.</summary>
+    public List<FightRound> rounds { get; set; } = new List<FightRound>();
+}
+
+/// <summary>Ordered attacks in one round.</summary>
+public sealed class FightRound
+{
+    /// <summary>One-based sequence number.</summary>
+    public int number { get; set; }
+
+    /// <summary>Ordered actions for this round.</summary>
+    public List<FightAction> actions { get; set; } = new List<FightAction>();
+}
+
+/// <summary>Ordered targets of a single damage or healing effect.</summary>
+public sealed class FightEffect
+{
+    /// <summary>Target outcomes in application order.</summary>
+    public List<FightTarget> targets { get; set; } = new List<FightTarget>();
+}
+
+/// <summary>Signed health change and resulting health of one target.</summary>
+public sealed class FightTarget
+{
+    /// <summary>Recorded dodge with zero effective damage.</summary>
+    public bool evaded { get; set; }
+
+    /// <summary>Unique participant key within the battle.</summary>
+    public int instanceId { get; set; }
+
+    /// <summary>Signed health change.</summary>
+    public int delta { get; set; }
+
+    /// <summary>Formation power at deployment.</summary>
+    public int power { get; set; }
+
+    /// <summary>Authored visible height frozen for this participant.</summary>
+    public float displayHeight { get; set; }
+
+    /// <summary>Recorded health in local rule units.</summary>
+    public int health { get; set; }
+}
+
+/// <summary>Generates the versioned local report before presentation starts.</summary>
+public static class FightResolver
+{
+    /// <summary>Calculates the local battle using versioned lane and wave rules.</summary>
+    /// <param name="stageId">Selected stage configuration.</param>
+    /// <param name="party">Eligible heroes in lane order.</param>
+    /// <returns>Computed battle snapshot.</returns>
+    public static FightReport Resolve(int stageId, HeroEntity[] party)
     {
-        var rule = Config.Excel.fightRuleConfig[stageId];
-        var lanes = Config.Excel.fightLaneConfig.Values
-            .Where(row => row.StageID == stageId).OrderBy(row => row.Lane).ToArray();
+        return Resolve(stageId, party, new FightRuleSnapshot(stageId));
+    }
+
+    /// <summary>Resolves an edited party with the same detached inputs as its original match.</summary>
+    /// <param name="stageId">Selected stage.</param>
+    /// <param name="party">Eligible participants in the new lane order.</param>
+    /// <param name="inputs">Already frozen match calculation inputs.</param>
+    /// <returns>Recalculated result with unchanged configuration provenance.</returns>
+    internal static FightReport Resolve(int stageId, HeroEntity[] party, FightRuleSnapshot inputs)
+    {
+        var rule = inputs.rule;
+        var lanes = inputs.lanes;
         if (lanes.Length < rule.WinsNeeded
             || lanes.Any(row => row.EnemyHP <= 0 || row.HeroDamage <= 0 || row.EnemyDamage <= 0))
             throw new InvalidOperationException("Invalid battle lane configuration.");
 
-        var waves = Config.Excel.fightWaveConfig.Values
-            .Where(row => row.StageID == stageId).OrderBy(row => row.Wave).ToArray();
+        var waves = inputs.waves;
         if (waves.Length == 0 || waves.Any(row => row.DamageDivisor <= 0 || row.Monsters.Count == 0
             || row.Health.Count != row.Monsters.Count || row.Health.Any(value => value <= 0)))
             throw new InvalidOperationException("Invalid wave configuration.");
 
         var report = new FightReport {
+            inputs = inputs,
             attemptId = Guid.NewGuid().ToString("N"),
             stageId = stageId,
             ruleVersion = rule.Version,
+            formatVersion = 3,
             lanes = lanes.Length
         };
 
-        foreach (var lane in lanes)
+        var instanceKeys = party.Select(hero => hero.configurationId).OrderBy(id => id).ToArray();
+        int enemyId = 0;
+        for (int i = 0; i < lanes.Length; i++)
         {
-            var hero = party.Find(lane.HeroID);
-            if (hero == null || hero.healthPercent <= 0 || hero.recovery == HeroRecoveryPhase.Healing)
-                return null;
+            var lane = lanes[i];
+            var hero = party[i];
 
-            int hp = hero.healthPercent;
+            var participant = new FightParticipant {
+                instanceId = Array.IndexOf(instanceKeys, hero.configurationId) + 1,
+                modelId = hero.configurationId,
+                level = inputs.models[hero.configurationId].Level,
+                displayHeight = inputs.models[hero.configurationId].DisplayHeight,
+                isBoss = false,
+                column = inputs.models[hero.configurationId].Column,
+                isElite = false,
+                power = inputs.models[hero.configurationId].Power,
+                tradeType = inputs.models[hero.configurationId].TradeType,
+                health = hero.healthPercent,
+                maxHealth = 100
+            };
+
+            var path = new FightLane {
+                id = lane.ID,
+                number = lane.Lane,
+                displayOrder = lane.DisplayOrder,
+                actionGap = lane.ActionGap,
+                bossActionGap = lane.BossActionGap,
+                hero = participant
+            };
+
+            report.formation.Add(path);
+            int hp = participant.health;
             int round = 0;
             foreach (var wave in waves)
             {
+                var lineups = new[] { wave.Monsters, wave.MiddleMonsters, wave.LowerMonsters };
+                var models = lineups[lane.DisplayOrder - 1];
+
+                var encounter = new FightEncounter {
+                    waveId = wave.ID,
+                    enemies = models.Select((model, slot) => new FightParticipant {
+                        instanceId = --enemyId,
+                        modelId = model,
+                        displayHeight = inputs.models[model].DisplayHeight,
+                        isBoss = inputs.models[model].IsBoss,
+                        column = inputs.models[model].Column,
+                        isElite = inputs.models[model].IsElite,
+                        health = wave.Health[slot],
+                        maxHealth = wave.Health[slot]
+                    }).ToArray()
+                };
+
+                path.encounters.Add(encounter);
                 var remaining = wave.Health.ToArray();
+                int retaliation = 0;
                 for (int slot = 0; slot < remaining.Length && hp > 0; slot++)
                 {
                     while (remaining[slot] > 0 && hp > 0)
@@ -70,16 +256,49 @@ public sealed class FightReport
                         round++;
                         int damage = Math.Min(remaining[slot], lane.HeroDamage);
                         remaining[slot] -= damage;
-                        report.actions.Add(new FightAction(lane.ID, round, true, damage, hp,
-                            remaining[slot], wave.ID, slot));
+                        var turn = new FightRound { number = round };
+                        encounter.rounds.Add(turn);
+                        var heroModel = inputs.models[hero.configurationId];
+                        bool useSkill = heroModel.SkillPlayID != 0 && heroModel.SkillRounds > 0
+                            && (round - 1 - heroModel.InitialSkillRound) % heroModel.SkillRounds == 0;
+                        if (useSkill && heroModel.SkillSelf != 0)
+                        {
+                            var ability = new FightAction(lane.ID, round, true, 0, hp,
+                                remaining[slot] + damage, wave.ID, slot);
+                            ability.playId = heroModel.SkillPlayID;
+                            ability.Record(participant.instanceId, participant.instanceId, hp);
+                            turn.actions.Add(ability);
+                        }
+                        if (round == 2 && i == 2)
+                        {
+                            var dodge = new FightAction(lane.ID, round, true, 0, hp,
+                                remaining[slot] + damage, wave.ID, slot);
+                            dodge.playId = inputs.models[hero.configurationId].AttackPlayID;
+                            dodge.Record(participant.instanceId, encounter.enemies[slot].instanceId,
+                                remaining[slot] + damage);
+                            dodge.effects[0].targets[0].evaded = true;
+                            turn.actions.Add(dodge);
+                        }
+                        var strike = new FightAction(lane.ID, round, true, damage, hp, remaining[slot], wave.ID, slot);
+                        strike.playId = useSkill && heroModel.SkillSelf == 0
+                            ? heroModel.SkillPlayID : heroModel.AttackPlayID;
+                        strike.Record(participant.instanceId, encounter.enemies[slot].instanceId, remaining[slot]);
+                        turn.actions.Add(strike);
                         int counter = Array.FindIndex(remaining, value => value > 0);
                         if (counter < 0)
                             break;
 
                         damage = Math.Min(hp, Math.Max(1, lane.EnemyDamage / wave.DamageDivisor));
                         hp -= damage;
-                        report.actions.Add(new FightAction(lane.ID, round, false, damage, hp,
-                            remaining[counter], wave.ID, counter));
+                        var reply = new FightAction(lane.ID, round, false, damage, hp, remaining[counter],
+                            wave.ID, counter);
+                        var model = inputs.models[encounter.enemies[counter].modelId];
+                        retaliation++;
+                        reply.playId = model.SkillPlayID != 0 && retaliation % 2 == 1
+                            ? model.SkillPlayID : model.AttackPlayID;
+                        int hits = inputs.plays[reply.playId].HitTimes.Count;
+                        reply.Record(encounter.enemies[counter].instanceId, participant.instanceId, hp, hits);
+                        turn.actions.Add(reply);
                     }
                 }
 
@@ -100,6 +319,15 @@ public sealed class FightReport
 /// <summary>One attack and its post-action state. The lane definition identifies both combatants.</summary>
 public sealed class FightAction
 {
+    /// <summary>Original playback configuration key.</summary>
+    public int playId { get; set; }
+
+    /// <summary>Actor performing this action.</summary>
+    public int casterId { get; set; }
+
+    /// <summary>Effects and targets in application order.</summary>
+    public List<FightEffect> effects { get; set; } = new List<FightEffect>();
+
     /// <summary>Lane configuration ID.</summary>
     public int laneId { get; }
 
@@ -144,5 +372,28 @@ public sealed class FightAction
         this.damage = damage;
         this.heroHp = heroHp;
         this.enemyHp = enemyHp;
+    }
+
+    /// <summary>Records the single-target basic attack used by rule v2.</summary>
+    /// <param name="actor">Attacker instance key.</param>
+    /// <param name="target">Target instance key.</param>
+    /// <param name="remaining">Post-hit health.</param>
+    /// <param name="hits">Number of configured hit points.</param>
+    internal void Record(int actor, int target, int remaining, int hits = 1)
+    {
+        casterId = actor;
+        int previous = 0;
+        for (int i = 1; i <= hits; i++)
+        {
+            int accumulated = damage * i / hits;
+            var effect = new FightEffect();
+            effect.targets.Add(new FightTarget {
+                instanceId = target,
+                delta = previous - accumulated,
+                health = remaining + damage - accumulated
+            });
+            effects.Add(effect);
+            previous = accumulated;
+        }
     }
 }

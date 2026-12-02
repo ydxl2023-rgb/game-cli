@@ -82,6 +82,9 @@ public sealed class HomeVillageSave
     /// <summary>Fixed stages passed across all attempts.</summary>
     public HashSet<int> passedStages { get; set; } = new HashSet<int>();
 
+    /// <summary>Previously committed battle attempts.</summary>
+    public HashSet<string> fightReceipts { get; set; } = new HashSet<string>();
+
     /// <summary>Most recent settled local battle.</summary>
     public FightReport lastFight { get; set; }
 
@@ -216,6 +219,65 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
         return JsonConvert.DeserializeObject<HomeVillageSave>(JsonConvert.SerializeObject(state));
     }
 
+    /// <summary>Reads real dispatch routes without cloning the unrelated full battle report every world frame.</summary>
+    /// <returns>Detached per-hero dispatch records.</returns>
+    public ExploreDispatchSave[] CaptureDispatches()
+    {
+        if (state.explore.dispatches == null)
+            return Array.Empty<ExploreDispatchSave>();
+
+        return JsonConvert.DeserializeObject<ExploreDispatchSave[]>(
+            JsonConvert.SerializeObject(state.explore.dispatches.Values));
+    }
+
+    /// <summary>Checks whether a real map instance currently owns a hero's village presentation.</summary>
+    /// <param name="heroId">Owned hero identity.</param>
+    /// <returns>Whether this hero is absent from the village or owned by gathering.</returns>
+    public bool IsDispatchHidden(int heroId)
+    {
+        if (state.explore.dispatches == null || !state.explore.dispatches.TryGetValue(heroId, out var hero))
+            return false;
+
+        return hero.phase == ExploreDispatchPhase.Moving || hero.phase == ExploreDispatchPhase.Executing
+            || hero.phase == ExploreDispatchPhase.LeavingMap || hero.phase == ExploreDispatchPhase.Suspended;
+    }
+
+    /// <summary>Commits actual dispatch transitions with energy and absolute event observations.</summary>
+    /// <param name="explore">Existing exploration rule owner.</param>
+    /// <param name="paused">Whether a live battle owns these heroes.</param>
+    /// <returns>Whether a real dispatch transaction was committed.</returns>
+    public bool AdvanceDispatches(ExploreEntity explore, bool paused)
+    {
+        long now = DateTime.UtcNow.Ticks;
+        if (!explore.NeedsDispatchUpdate(state, paused, now))
+            return false;
+
+        var next = Snapshot();
+        if (!explore.AdvanceDispatches(next, paused, now))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Commits a current dispatch's actual world arrival once.</summary>
+    /// <param name="explore">Existing exploration rule owner.</param>
+    /// <param name="heroId">Actually arrived hero identity.</param>
+    /// <param name="dispatchId">Departure identity frozen before navigation.</param>
+    /// <param name="phase">Expected route-owning phase.</param>
+    /// <returns>Whether the current dispatch accepted this arrival.</returns>
+    public bool ArriveDispatch(ExploreEntity explore, int heroId, string dispatchId, ExploreDispatchPhase phase)
+    {
+        var next = Snapshot();
+        if (!explore.ArriveDispatch(next, heroId, dispatchId, phase, DateTime.UtcNow.Ticks))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
     /// <summary>Reads current inventory independently of purchase and production counters.</summary>
     /// <param name="itemId">Configured item ID.</param>
     /// <returns>Current quantity, or zero for an unowned item.</returns>
@@ -332,17 +394,28 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
 
     /// <summary>Persists the report and the monotonic set of cleared stages together.</summary>
     /// <param name="report">Battle accepted by the runtime.</param>
-    public void SettleFight(FightReport report)
+    /// <returns>Whether this previously uncommitted attempt was persisted.</returns>
+    /// <returns>Whether this previously uncommitted attempt was persisted.</returns>
+    public bool SettleFight(FightReport report)
     {
-        if (state.lastFight?.attemptId == report.attemptId)
-            return;
+        if (state.lastFight?.attemptId == report.attemptId || state.fightReceipts.Contains(report.attemptId))
+            return false;
 
         var next = Snapshot();
+        if (state.lastFight != null)
+            next.fightReceipts.Add(state.lastFight.attemptId);
+        next.fightReceipts.Add(report.attemptId);
         next.lastFight = report;
-        if (report.won)
-            next.passedStages.Add(report.stageId);
+        if (report.won && next.passedStages.Add(report.stageId)
+            && Config.Excel.fightRuleConfig.TryGetValue(report.stageId, out var rule))
+        {
+            Add(next, rule.RewardItemID, rule.RewardAmount);
+            report.rewardCount = rule.RewardAmount;
+        }
 
         Commit(next);
+
+        return true;
     }
 
     /// <summary>Commits a recruitment intention with inventory and ownership.</summary>

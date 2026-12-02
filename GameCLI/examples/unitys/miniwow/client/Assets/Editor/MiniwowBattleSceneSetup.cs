@@ -24,10 +24,168 @@ public static class MiniwowBattleSceneSetup
     {
         if (!File.Exists(request) || EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
             return;
+        string operation;
+        try
+        {
+            operation = File.ReadAllText(request).Trim();
+        }
+        catch (IOException exception) when ((exception.HResult & 0xffff) == 32)
+        {
+            // An external writer still owns the request. Retry after it closes its handle.
+            return;
+        }
+        bool hudOnly = operation == "hud" || operation == "strict-assets";
         File.Delete(request);
         try
         {
-            Build();
+            if (operation == "hud-plan" || operation == "full-plan")
+            {
+                File.WriteAllText(result, Newtonsoft.Json.JsonConvert.SerializeObject(new
+                {
+                    operation,
+                    prefab = page,
+                    room = folder + "map_0.prefab",
+                    replacesRoom = operation == "full-plan",
+                    preservesExistingOverlay = true,
+                    routeAfterHudSave = Newtonsoft.Json.Linq.JObject.Parse(MiniwowBattleRouteSetup.Install(true))
+                }));
+                return;
+            }
+            if (operation == "clear-console")
+            {
+                typeof(Editor).Assembly.GetType("UnityEditor.LogEntries").GetMethod("Clear",
+                    System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public
+                    | System.Reflection.BindingFlags.NonPublic).Invoke(null, null);
+                File.WriteAllText(result, "ok");
+                return;
+            }
+            if (operation == "presentation-plan" || operation == "presentation-native")
+            {
+                File.WriteAllText(result, MiniwowBattlePresentationSetup.Install(operation == "presentation-plan"));
+                return;
+            }
+            if (operation == "exit-for-prefs-guard")
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes();
+                AssetDatabase.SaveAssets();
+                File.WriteAllText(result, "exit-for-prefs-guard");
+                EditorApplication.quitting += () => File.WriteAllText(result, "editor-quitting-for-prefs-guard");
+                EditorApplication.Exit(0);
+                return;
+            }
+            if (operation == "preview-portal")
+            {
+                MiniwowBattleFidelitySetup.PreviewPortal();
+                File.WriteAllText(result, "ok");
+                return;
+            }
+            if (operation == "map-motion")
+            {
+                MiniwowBattleMapSetup.Install();
+                File.WriteAllText(result, "ok");
+                return;
+            }
+            if (operation == "result-native-plan" || operation == "result-native")
+            {
+                File.WriteAllText(result, MiniwowBattleResultSetup.Install(operation == "result-native-plan"));
+                return;
+            }
+            if (operation == "map-cell-plan" || operation == "map-cell")
+            {
+                File.WriteAllText(result, MiniwowBattleMapCellSetup.Install(operation == "map-cell-plan"));
+                return;
+            }
+            if (operation == "map-explorer-plan" || operation == "map-explorer")
+            {
+                File.WriteAllText(result, MiniwowBattleMapExplorerSetup.Install(operation == "map-explorer-plan"));
+                return;
+            }
+            if (operation == "map-star-icons-plan" || operation == "map-star-icons")
+            {
+                File.WriteAllText(result, MiniwowBattleMapSetup.MoveStarIcons(operation == "map-star-icons-plan"));
+                return;
+            }
+            if (operation == "map-task-plan" || operation == "map-task")
+            {
+                File.WriteAllText(result, MiniwowBattleMapTaskSetup.Install(operation == "map-task-plan"));
+                return;
+            }
+            if (operation == "map-reward-plan" || operation == "map-reward")
+            {
+                File.WriteAllText(result, MiniwowBattleMapRewardSetup.Install(operation == "map-reward-plan"));
+                return;
+            }
+            if (operation == "transition-native-plan" || operation == "transition-native")
+            {
+                File.WriteAllText(result, MiniwowBattleTransitionSetup.Install(operation == "transition-native-plan"));
+                return;
+            }
+            if (operation == "battle-numbers-plan" || operation == "battle-numbers")
+            {
+                File.WriteAllText(result, MiniwowBattleNumberSetup.Install(operation == "battle-numbers-plan"));
+                return;
+            }
+            if (operation == "battle-numbers-audit")
+            {
+                File.WriteAllText(result, MW024BattleNumberProbe.AuditAssets());
+                return;
+            }
+            if (operation == "room-flow-audit")
+            {
+                File.WriteAllText(result, MiniwowBattleRouteSetup.Audit());
+                return;
+            }
+            if (operation == "room-flow-plan" || operation == "room-flow")
+            {
+                File.WriteAllText(result, MiniwowBattleRouteSetup.Install(operation == "room-flow-plan"));
+                return;
+            }
+            if (operation == "map-source-preview")
+            {
+                MiniwowBattleMapSetup.RestoreMapShader();
+                MiniwowBattleMapSetup.PreviewSourceLandscape();
+                File.WriteAllText(result, "ok");
+                return;
+            }
+            if (operation == "map-audit")
+            {
+                MiniwowBattleMapSetup.Audit();
+                File.WriteAllText(result, "ok");
+                return;
+            }
+            if (operation == "portal-source")
+            {
+                MiniwowBattleFidelitySetup.RestorePortalShader();
+                File.WriteAllText(result, "ok");
+                return;
+            }
+            if (operation == "preview-impact")
+            {
+                MiniwowBattleFidelitySetup.PreviewImpacts();
+                File.WriteAllText(result, "ok");
+                return;
+            }
+            if (operation == "open-app")
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/App.unity");
+                File.WriteAllText(result, "ok");
+                return;
+            }
+            if (operation == "gather-camera")
+            {
+                MiniwowBattleFidelitySetup.BindGatheringCamera();
+                File.WriteAllText(result, "ok");
+                return;
+            }
+            if (operation == "strict-assets")
+            {
+                MiniwowBattleFidelitySetup.RestoreEffects();
+                MiniwowBattleFidelitySetup.BuildChoreographyEffects();
+                MiniwowBattleFidelitySetup.BindGatheringCamera();
+                MiniwowBattleFidelitySetup.BakeMapLandscape();
+            }
+            if (hudOnly) BindHud();
+            else Build();
             AssetDatabase.SaveAssets();
             File.WriteAllText(result,"ok");
         }
@@ -60,13 +218,6 @@ public static class MiniwowBattleSceneSetup
             data.FindProperty("laneCamera").objectReferenceValue = camera;
             var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(folder+"battle-4.png");
             ImportRoom(room,texture);
-            var barPath=folder+"HealthPixel.png";
-            var importer=(TextureImporter)AssetImporter.GetAtPath(barPath);
-            importer.textureType=TextureImporterType.Sprite;
-            importer.spriteImportMode=SpriteImportMode.Single;
-            importer.spritePixelsPerUnit=8;
-            importer.SaveAndReimport();
-            data.FindProperty("barSprite").objectReferenceValue=AssetDatabase.LoadAssetAtPath<Sprite>(barPath);
             var ids = new[] {30001,30005,30006,50001};
             var models = new[] {"moster_1_yezhu","moster_33_heilang","moster_5_chailangren","moster_3_chailangren"};
             var idsProp = data.FindProperty("monsterIds");
@@ -78,17 +229,39 @@ public static class MiniwowBattleSceneSetup
                 modelsProp.GetArrayElementAtIndex(i).objectReferenceValue=ImportModel(models[i]);
             }
             data.ApplyModifiedPropertiesWithoutUndo();
+            MiniwowBattleRouteSetup.ApplyRoom(root);
             PrefabUtility.SaveAsPrefabAsset(root,folder+"map_0.prefab");
         }
         finally { UnityEngine.Object.DestroyImmediate(root); }
 
+        BindHud();
+        MiniwowBattleNumberSetup.Install(false);
+    }
+
+    /// <summary>Refreshes authored model keys and HUD bindings without rebuilding the rooms.</summary>
+    public static void BindHud()
+    {
         var hud = PrefabUtility.LoadPrefabContents(page);
         try
         {
             var data = new SerializedObject(hud.GetComponent<UIFight>());
             data.FindProperty("room").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(
                 folder+"map_0.prefab").GetComponent<BattleLaneView>();
-            var nodes = hud.GetComponentsInChildren<Transform>(true).ToDictionary(t=>t.name);
+            var nodes = hud.GetComponentsInChildren<Transform>(true)
+                .GroupBy(node => node.name).ToDictionary(group => group.Key, group => group.First());
+            var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
+            foreach (var text in hud.GetComponentsInChildren<Text>(true))
+                text.font = font;
+            foreach (var image in hud.GetComponentsInChildren<Image>(true))
+            {
+                image.preserveAspect = false;
+                if (image.sprite && image.sprite.border.sqrMagnitude > 0)
+                {
+                    image.type = Image.Type.Sliced;
+                    image.pixelsPerUnitMultiplier = 2f / 3f;
+                }
+            }
+
             var backdrop=nodes["Backdrop"].GetComponent<Image>();
             backdrop.sprite=null;
             backdrop.color=new Color(.185f,.148f,.122f,1);
@@ -102,12 +275,21 @@ public static class MiniwowBattleSceneSetup
             data.FindProperty("returnSprite").objectReferenceValue=AssetDatabase.LoadAssetAtPath<Sprite>(
                 "Assets/Data/Widgets/Shop/Images/common_button_3.png");
             nodes["ContinueLabel"].GetComponent<Text>().color=Color.white;
-            nodes["SummaryBacking"].GetComponent<Image>().color=new Color(.12f,.085f,.06f,.99f);
+            nodes["SummaryBacking"].GetComponent<Image>().color = Color.black;
             data.FindProperty("overview").objectReferenceValue=nodes["Overview"].gameObject;
             data.FindProperty("title").objectReferenceValue=nodes["SummaryTitle"].GetComponent<Text>();
             data.FindProperty("continueButton").objectReferenceValue=nodes["ContinueClick"].GetComponent<RectTransform>();
             data.FindProperty("continueLabel").objectReferenceValue=nodes["ContinueLabel"].GetComponent<RectTransform>();
+            var powerFields = data.FindProperty("combatPowers");
+            powerFields.arraySize = 3;
+            for (int i = 0; i < 3; i++)
+                powerFields.GetArrayElementAtIndex(i).objectReferenceValue = nodes["CombatPower"+(i+1)].GetComponent<Text>();
+            var keys = new[] { 125, 129, 133 };
+            var keyField = data.FindProperty("heroIds");
+            keyField.arraySize = keys.Length;
             var models = new[] {"hero_20025","hero_20029","hero_20033"};
+            data.FindProperty("middleProgress").arraySize = 3;
+            data.FindProperty("bossProgress").arraySize = 3;
             for(int i=0;i<3;i++)
             {
                 string suffix=(i+1).ToString();
@@ -125,13 +307,26 @@ public static class MiniwowBattleSceneSetup
                 progress.type=Image.Type.Filled;
                 progress.fillMethod=Image.FillMethod.Horizontal;
                 Set(data,"progressBars",i,progress);
+                var middle = nodes["Progress"+suffix+"Part2"].GetComponent<Image>();
+                middle.type = Image.Type.Filled;
+                middle.fillMethod = Image.FillMethod.Horizontal;
+                Set(data,"middleProgress",i,middle);
+                var boss = nodes["Progress"+suffix+"Part3"].GetComponent<Image>();
+                boss.type = Image.Type.Filled;
+                boss.fillMethod = Image.FillMethod.Horizontal;
+                Set(data,"bossProgress",i,boss);
+                keyField.GetArrayElementAtIndex(i).intValue = keys[i];
                 Set(data,"heroes",i,AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>(
                     "Assets/Data/Scenes/Town/Spine/"+models[i]+"/Skeleton.asset"));
             }
+            MiniwowBattlePassageSetup.Install(hud,data);
             data.ApplyModifiedPropertiesWithoutUndo();
+            if (File.Exists("Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.prefab"))
+                MiniwowBattleNumberSetup.Apply(hud);
             PrefabUtility.SaveAsPrefabAsset(hud,page);
         }
         finally { PrefabUtility.UnloadPrefabContents(hud); }
+        MiniwowBattleRouteSetup.Install(false);
     }
 
     private static void Set(SerializedObject data,string name,int index,UnityEngine.Object value)
@@ -142,7 +337,7 @@ public static class MiniwowBattleSceneSetup
         field.GetArrayElementAtIndex(index).objectReferenceValue=value;
     }
 
-    private static SkeletonDataAsset ImportModel(string name)
+    internal static SkeletonDataAsset ImportModel(string name)
     {
         string prefix=folder+name+"/";
         var asset=AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>(prefix+"Skeleton.asset");

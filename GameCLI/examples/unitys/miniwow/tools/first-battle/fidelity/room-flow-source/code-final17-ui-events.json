@@ -1,0 +1,785 @@
+{
+  "schemaVersion": "gamecli-code-verification/1",
+  "projectId": "p-fac9bb57-0a72-4db3-9f48-7d42e95f37a3",
+  "unityProjectId": "83c29c9f-21c1-4597-9691-6707ca146fa7",
+  "system": null,
+  "scope": "project-handwritten",
+  "status": "passed",
+  "passed": true,
+  "policy": "oathx-code/9",
+  "policySha256": "440a4b74b9193bd746a992a35a7a3a4413111fd95c7d709d553824b253d21634",
+  "rules": [
+    {
+      "id": "CS_PARSE",
+      "severity": "error",
+      "description": "C# 语法必须可解析"
+    },
+    {
+      "id": "OX001",
+      "severity": "error",
+      "description": "命名：camelCase / PascalCase"
+    },
+    {
+      "id": "OX002",
+      "severity": "error",
+      "description": "禁止表达式体"
+    },
+    {
+      "id": "OX003",
+      "severity": "error",
+      "description": "SerializeField 私有字段"
+    },
+    {
+      "id": "OX004",
+      "severity": "error",
+      "description": "Binding 独占一行"
+    },
+    {
+      "id": "OX005",
+      "severity": "error",
+      "description": "英文 XML summary"
+    },
+    {
+      "id": "OX006",
+      "severity": "error",
+      "description": "参数与返回值注释"
+    },
+    {
+      "id": "OX007",
+      "severity": "error",
+      "description": "成员声明顺序"
+    },
+    {
+      "id": "OX008",
+      "severity": "error",
+      "description": "成员注释前空行"
+    },
+    {
+      "id": "OX009",
+      "severity": "error",
+      "description": "VM / UI 目录"
+    },
+    {
+      "id": "OX010",
+      "severity": "error",
+      "description": "处理与 return 分组"
+    },
+    {
+      "id": "OX011",
+      "severity": "error",
+      "description": "默认参数禁止中文"
+    },
+    {
+      "id": "OX012",
+      "severity": "error",
+      "description": "OpenWidget 显式回调"
+    },
+    {
+      "id": "OX013",
+      "severity": "error",
+      "description": "CloseWidget 局部 widgets 数组"
+    },
+    {
+      "id": "OX014",
+      "severity": "error",
+      "description": "持久化键生成"
+    },
+    {
+      "id": "OX015",
+      "severity": "review",
+      "description": "运行时 UI 查找人工复核"
+    },
+    {
+      "id": "OX016",
+      "severity": "review",
+      "description": "中文文案归属人工复核"
+    },
+    {
+      "id": "OX017",
+      "severity": "review",
+      "description": "未激活预处理分支人工复核"
+    },
+    {
+      "id": "OX018",
+      "severity": "error",
+      "description": "多行对象或数组初始化局部声明前后空行"
+    },
+    {
+      "id": "OX019",
+      "severity": "error",
+      "description": "代码行不得超过配置列宽；长条件、参数和调用链换行"
+    },
+    {
+      "id": "OX020",
+      "severity": "review",
+      "description": "复核方法参数判空后直接返回或抛出 ArgumentNullException 的分支，包括 || 条件；仅保留有实际语义的判空"
+    },
+    {
+      "id": "OX021",
+      "severity": "error",
+      "description": "OnActive 禁止以 IsActive 或随生命周期翻转的字段重复拦截激活"
+    },
+    {
+      "id": "OX022",
+      "severity": "error",
+      "description": "Subscribe 事件回调必须直接传入 On 加 PascalCase 名称的方法组，禁止匿名回调"
+    },
+    {
+      "id": "OX023",
+      "severity": "error",
+      "description": "QueryEntity<T>() 结果先赋给局部变量，再访问成员或传给其他方法"
+    },
+    {
+      "id": "OX024",
+      "severity": "error",
+      "description": "应用事件统一使用 XPluginUtility，禁止直接 DispatchEvent"
+    },
+    {
+      "id": "OX025",
+      "severity": "review",
+      "description": "固定业务 route 的字符串比较应改为枚举，协议文本由人工分类"
+    },
+    {
+      "id": "OX026",
+      "severity": "error",
+      "description": "系统启动封装到带业务名的安装方法，禁止直接运行协程或隐藏 Install/Uninstall"
+    },
+    {
+      "id": "OX027",
+      "severity": "error",
+      "description": "场景资产路径必须读取配置表，不在业务代码硬编码"
+    },
+    {
+      "id": "OX028",
+      "severity": "review",
+      "description": "动画名使用类前常量类型，复核 SetAnimation/FindAnimation 字面量"
+    },
+    {
+      "id": "OX029",
+      "severity": "error",
+      "description": "每条字段或局部变量声明只允许一个变量"
+    },
+    {
+      "id": "OX030",
+      "severity": "review",
+      "description": "复核业务系统 generation/requestedActive 等重复生命周期字段"
+    }
+  ],
+  "issues": [
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 353,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 1,
+      "rule": "OX017",
+      "severity": "review",
+      "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Actor/ActorEntity.cs",
+      "line": 213,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/HomeEntity.cs",
+      "line": 258,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+      "line": 240,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+      "line": 253,
+      "rule": "OX016",
+      "severity": "review",
+      "message": "Review text ownership: fixed UI text belongs in propCommonText; dynamic content/logs need classification."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "line": 127,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    }
+  ],
+  "statistics": {
+    "files": 112,
+    "lines": 19371,
+    "blankLines": 3220,
+    "commentLines": 3530,
+    "members": 2401,
+    "documentedMembers": 2401,
+    "blankLineRate": 0.16622786639822415,
+    "commentLineRate": 0.1822311703061277,
+    "documentedMemberRate": 1
+  },
+  "excluded": [
+    "Assets/Scripts/Config/client/ActorConfig.cs",
+    "Assets/Scripts/Config/client/BattleEntryConfig.cs",
+    "Assets/Scripts/Config/client/BlacksmithCostConfig.cs",
+    "Assets/Scripts/Config/client/BlacksmithHeroConfig.cs",
+    "Assets/Scripts/Config/client/BlacksmithMaterialConfig.cs",
+    "Assets/Scripts/Config/client/BlacksmithRecipeConfig.cs",
+    "Assets/Scripts/Config/client/BlacksmithSettingConfig.cs",
+    "Assets/Scripts/Config/client/CommonTextConfig.cs",
+    "Assets/Scripts/Config/client/ExcelEnumDefine.cs",
+    "Assets/Scripts/Config/client/ExploreDispatchEventConfig.cs",
+    "Assets/Scripts/Config/client/ExploreDispatchHeroConfig.cs",
+    "Assets/Scripts/Config/client/ExploreDispatchSettingConfig.cs",
+    "Assets/Scripts/Config/client/ExploreJourneyConfig.cs",
+    "Assets/Scripts/Config/client/FightLaneConfig.cs",
+    "Assets/Scripts/Config/client/FightModelConfig.cs",
+    "Assets/Scripts/Config/client/FightPlayConfig.cs",
+    "Assets/Scripts/Config/client/FightRuleConfig.cs",
+    "Assets/Scripts/Config/client/FightWaveConfig.cs",
+    "Assets/Scripts/Config/client/FunctionSystemConfig.cs",
+    "Assets/Scripts/Config/client/HomeBuildingConditionConfig.cs",
+    "Assets/Scripts/Config/client/HomeBuildingConfig.cs",
+    "Assets/Scripts/Config/client/HomeBuildingCostConfig.cs",
+    "Assets/Scripts/Config/client/HomeBuildingGoodsConfig.cs",
+    "Assets/Scripts/Config/client/HomeBuildingItemConfig.cs",
+    "Assets/Scripts/Config/client/HomeBuildingLevelConfig.cs",
+    "Assets/Scripts/Config/client/HomeHospitalSettingConfig.cs",
+    "Assets/Scripts/Config/client/HomeInnSettingConfig.cs",
+    "Assets/Scripts/Config/client/HomeOpeningConfig.cs",
+    "Assets/Scripts/Config/client/OpeningDialogueConfig.cs",
+    "Assets/Scripts/Config/client/OpeningRescueConfig.cs",
+    "Assets/Scripts/Config/client/RecruitDialogueConfig.cs",
+    "Assets/Scripts/Config/client/RecruitHeroConfig.cs",
+    "Assets/Scripts/Config/client/RecruitStepConfig.cs",
+    "Assets/Scripts/Config/client/SceneConfig.cs",
+    "Assets/Scripts/Config/client/ShopGoodsConfig.cs",
+    "Assets/Scripts/Config/client/ShopSettingConfig.cs",
+    "Assets/Scripts/Config/client/TaskChapterConfig.cs",
+    "Assets/Scripts/Config/client/TaskConfig.cs",
+    "Assets/Scripts/Config/client/TaskGuideConfig.cs",
+    "Assets/Scripts/Config/client/TaskSettingConfig.cs",
+    "Assets/Scripts/Config/client/TaskUnlockConfig.cs",
+    "Assets/Scripts/Config/client/VillageSettingConfig.cs",
+    "Assets/Scripts/Config/client/VillageTaskConfig.cs",
+    "Assets/Scripts/Config/common/Excel.cs",
+    "Assets/Scripts/Config/language/LanguageConfig.cs"
+  ],
+  "reviewRequired": [
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 353,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 1,
+      "rule": "OX017",
+      "severity": "review",
+      "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Actor/ActorEntity.cs",
+      "line": 213,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/HomeEntity.cs",
+      "line": 258,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+      "line": 240,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+      "line": 253,
+      "rule": "OX016",
+      "severity": "review",
+      "message": "Review text ownership: fixed UI text belongs in propCommonText; dynamic content/logs need classification."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "line": 127,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    }
+  ],
+  "limitations": [
+    "Syntax checks only; Unity compilation and business behavior are not verified.",
+    "Multiline initialized local boundaries, member spacing and return spacing are checked; other functional grouping, comment meaning, VM/entity null guards and framework lifecycle ownership require review.",
+    "Assets/Scripts/Config is the generated Excel directory and is excluded from project style checks; inspect excluded paths.",
+    "Only active default preprocessor branches and direct base-class declarations are analyzed."
+  ],
+  "sources": [
+    {
+      "path": "Assets/Scripts/GamePlugin.cs",
+      "sha256": "4bf8271297e3f09205af25e468d654111ffbdd281d7e1b6d2f6151af96cda41b"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Actor/ActorConfiguration.cs",
+      "sha256": "f2e9232d43438a37592d1293c32631b9f1e60a21de2c6b8bc831d967b1b47f57"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Actor/ActorEntity.cs",
+      "sha256": "32275e289234313912c8574d7df2acccddbb950eb3fa3fc61e6f688f4ba5a2c5"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Actor/ActorJoystick.cs",
+      "sha256": "8a51c413eb3ae6ebaada699d12fbb91232aa5aa0df95ba2a08a3acdae2f32b89"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Actor/ActorShape.cs",
+      "sha256": "4e7eba98c451e2ba869ddd139862a08e159ad5245682bc2a0b33347922a78e35"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleBitmapText.cs",
+      "sha256": "d37d2eb76930165f22a9b4a59eeeb6ad4c4e1d18dff268920cc528d750a39d63"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleDeploymentEntity.cs",
+      "sha256": "2e0d0d6cd68cf959dd82f0e6bd35b4b1f5a3e3a8ea9ff620a39376779bf3212d"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleDynamicText.cs",
+      "sha256": "0542a630c358d45747a8a8d11e0f440f60ab4787f221f3ac1ca9b9e71c6495e6"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleEffectView.cs",
+      "sha256": "a59280fd08bdf598acd9fe88f5be5407f0c98bcb4abf4b41ba29224473088ec9"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs",
+      "sha256": "b277f61627d155ebf9ccbd4008d8fcb5c18c2aac3c1d318f51c7769581118c48"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs",
+      "sha256": "209a2c67b8af6ec0a656204a7496fc9e0e3a4717215443317a88d016be7af00b"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleGatheringHealth.cs",
+      "sha256": "0176800fe1c3d6b839fe92198f37c4e4ada9bb46d5501c8a644ff287ed4e01d0"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleLaneView.cs",
+      "sha256": "be5c4ae1f7923fb994fee78916f155a2befc81913794f5fb361010abeb6011dd"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleMapCellView.cs",
+      "sha256": "de04475d899866ab1d8b28b44dea606ec77d16731308be3f1627f4329418bdf1"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleMapExplorerView.cs",
+      "sha256": "48d70308aa838d52ece37af547686cce84a83a41aeadc34e8253ea5f3fd9759b"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleMapRewardView.cs",
+      "sha256": "21bbf2b0b590819131f20402b1f91c9d944ad545a6f561cf8e2ad7bd829dbc73"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleMapRosterSelection.cs",
+      "sha256": "472cece0713389f931b2b6bb14698000c22777385f95ebfcefa13514ea456fad"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleMapRosterView.cs",
+      "sha256": "71086ba54f165fa21bb140aab1a34c5456d8c3abde35f7d11cdc5eb7a2edc57e"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleNumberIndicator.cs",
+      "sha256": "4bddcb62a87abd98224ec1d3d38cb60af264f7cf06b319e67ad08bf85dae1cee"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleNumberPresenter.cs",
+      "sha256": "a4a85cb39d65efd29a7d59614a45320881783b618bc1ef81457fc42714c82976"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs",
+      "sha256": "142599b75cda9914a790575af0267b561d12c7a461c5df5bbc962cc20bdbbea6"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+      "sha256": "70518b36e6d5d293c38a89e1c192f08d0307f371be26d2012c948b0ddf2e5e9d"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/FightRuleSnapshot.cs",
+      "sha256": "1f377c97a89558be8936910658f70a2680327c1808390ee00cf65e17b8cd7b0e"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/FightRuntime.cs",
+      "sha256": "35c6279b03f774b18a02b6375e8a8d8b11bbb287582f4fb04a970c00a83be706"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/UI/UIBattleEntry.cs",
+      "sha256": "94919b94f4f8b133aad5efb42add3a66138c0cb0090a0fae30d2f76674f6aabf"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs",
+      "sha256": "884b7994f556ce5f345eb568aa7d3401207043b7f7c33283468cf35b8304db3b"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/VM/VMBattleEntry.cs",
+      "sha256": "ef365c1fdf6ccf534a985b6a5acb74674f710b09080609cda0bc91769408b1a2"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/VM/VMFight.cs",
+      "sha256": "7aad66f9d3abe187f7c688d7804d3a612f3070d0618b1f583e0ddeea2e6775f5"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs",
+      "sha256": "008ee31587353aa86918c84c6374a01bf17665461d1517cd9479cca1da335ae7"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+      "sha256": "9677c93ad124d122081acba4480d19c99fda76cbc4444b67bf380768a4980d92"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs",
+      "sha256": "1907db4f346798a2363e9cf6c7c6ae211adb9879bb024e4897fcfd9eebf9f00e"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs",
+      "sha256": "fc07c01803f2c14a3ab10af559b09be1c5c179143666bf6bbdbd04c9d6a740d5"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithEntry.cs",
+      "sha256": "ef6edf95c20b14e045e245bcb737b13edcd7095423de459bb49b05be9c5c233d"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmith.cs",
+      "sha256": "7603b99fbffc147a43ee6b1e03d55fe5d32d75be3b5cb83c08134d2615f50e26"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithConfirm.cs",
+      "sha256": "9f46306d461d98a4bc529116673bb7fbb5c3ca839df514f54e3e5f7193977e29"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithEntry.cs",
+      "sha256": "294ee7798ac74fd2c8810d4fa0a50d6ed61d51384be80174eb071770e5cbcaaa"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Common/HomeFacilityEvents.cs",
+      "sha256": "5751f9e62c1ed9428f40d96ac1a833b50f87b215f1039c188f249b67444066bb"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Common/UI/UIRequestEvent.cs",
+      "sha256": "74a88539ab4e6821990aad94c3cd08cf2f87dafcf1e7f30d43670e51fec6a3ce"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Common/Utility/CommonText.cs",
+      "sha256": "32e827ea1aeb2c2aa6b5ede3eacbe83960149cf55514b3168730aaf35a6514e3"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Common/Utility/StorageKey.cs",
+      "sha256": "4d9d3992809fda276444804306a4ae44eb8afd59dbc12fd96a243d1c23120bd9"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Explore/ExploreDispatchRules.cs",
+      "sha256": "7a220dc8057ed9627f0ba2cc45cd6e0180594babfa8f887f788270709814ec3b"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Explore/ExploreDispatchSave.cs",
+      "sha256": "3abb86320543d5cddce35457d9bf4d9c68bffee0d37c2870d4238635ddc45152"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Explore/ExploreEntity.cs",
+      "sha256": "8e4a4e3b7aa8455d80910ff04a195f25bef86c5f64f8e7f4ddb26df7e4648c2b"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Explore/ExploreMapHeroSnapshot.cs",
+      "sha256": "896bef1ec85e68439545de4e839b96f30a502158501e7c1e42814cea7967e6da"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Explore/ExploreSystem.cs",
+      "sha256": "3636f23176433e74852e97c99dd93960cfb39a25997ec018daeb99454170ea45"
+    },
+    {
+      "path": "Assets/Scripts/Systems/GameRuntime.cs",
+      "sha256": "1c688c42e973266a81eb8d3726ade391e79af30668d231119d3e49297790c58f"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/BuildingEntity.cs",
+      "sha256": "a3712572de4b7a5971902bc18edf9ef8a8c64b9fcb629a208b1ce72cc8aea813"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/Common/HomeSafeArea.cs",
+      "sha256": "05b271f8d6537f4d8cae44fc59a1294e9a7214dba0715c897cf623c89c1311e4"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/Common/HomeSceneCamera.cs",
+      "sha256": "5e11c849331ae4f52c93ef85d37d4888d4bd3821ec02ca274ac7537043d8521b"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/HeroCollectionEntity.cs",
+      "sha256": "1038dac5cbf8eca16bbdf9078b028f2bf85846df60e72a05dbf5a8fc6b4bb7fd"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/HeroEntity.cs",
+      "sha256": "d0f543cce6c879ffbe8ecf797d45f2980eac2bf7b1949516f2280a410353b003"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/HomeEntity.cs",
+      "sha256": "f6706b8a2eeb8ba28ff62e5d7efe3705c7144db9ee0972b3eb09d93b727ab742"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs",
+      "sha256": "6def580e82ff69b4d7010ea72f696f53a0985d9c57f8168357b2937a2eba3cb6"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/HomeOpening.cs",
+      "sha256": "781f5656d8b799ce144b72fd6332e2a87cd079c5cc1c1d330f44a11d0197c9e6"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/HomeOpeningRuntime.cs",
+      "sha256": "77979cc680b99438d13adaa5484f01b74ab2763b2af31f33745e6271066b5197"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/HomeRecruitRuntime.cs",
+      "sha256": "2136b1d7de444d7157e870e6dd508700fd2b019c6fed1a22c23eae6360b4ad4f"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/HomeRuntime.cs",
+      "sha256": "1e5dad0b9574e812e7c5dead3192c8cb1f88259da09b0773bb8bd39671b34c3c"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "sha256": "c3cf3fb6dd3be0b73525feb084da1aa8a9ccd7e2abe00eb2226c8df64af53442"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "sha256": "3c2852d1064c6ecb00e8c0b6951b422dad2b5993fa9db6841ac307110199d085"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/HomeVillageRuntime.cs",
+      "sha256": "0392273e70a67589b1b0870c24494e8f490c172d79ca5717a2eb7cfc1cd9c333"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/Scene/HomeNavigation.cs",
+      "sha256": "766ed61de727d23f4c0045756f848cdcba3a2e1881983c5dc6102b6d0e05b546"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/Scene/HomeNpcSelection.cs",
+      "sha256": "713224d615f309e1f34733213f96d17471ecd68a832833f045cd569559378629"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/Scene/HomeOpeningScene.cs",
+      "sha256": "d36d080c9bce3b0d08a90c7529348a6adc8e3a3c33619dd425307a49d8f38fd8"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/Scene/HomeRecruitScene.cs",
+      "sha256": "b4def8a8eb4ccd32a085c8b58caf609f782ac8021144d174495533c27c7c28f9"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/Scene/HomeResidentNavigationRequested.cs",
+      "sha256": "113615c00aaa22a639ffc90075feadcf4ba112b249d35d61a9fa3354e19c2edd"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+      "sha256": "0e02b98cc87b6c0e52e2c50512f86935c2c643971d6009e9641a02175b11ae3c"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+      "sha256": "dbfbe01e35542554f5620abb42992d78de40ebc24d2b2e00b154cb3a0a33d046"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/UI/UIHomeEntry.cs",
+      "sha256": "64d3148d98a1fa15a61a51dea7342d363ed5f418d29db26beddd89b00de23028"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/UI/UIHomeHospitalEntry.cs",
+      "sha256": "199f261e436a395f6ede69c8fb6e14416dca072c4519dcf393e2eef7bb831446"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.cs",
+      "sha256": "71fc135e747e97086b46d2b25f229def8110496fdccc00e5f312dbe41e7b7efa"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/UI/UIHomeRecruitEntry.cs",
+      "sha256": "cf67c6d00eca2a8b8ca689b5311b8614b07017f8bc1ed30c5cf964130d0ca3a7"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/VM/VMHome.cs",
+      "sha256": "d55e1d6b6ea0782526063ec24b783a499fd0d4e67ea4e0d0b85adebaddfde693"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/VM/VMHomeEntry.cs",
+      "sha256": "71c47985b237a925b1f0747354afe8af105df416e589d1bd67a89c9133b778e8"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/VM/VMHomeHospitalEntry.cs",
+      "sha256": "10f0b87cb41ad07c6d29ce17a23ecf58eee54d9a6f1e78869da8bbb1ec8e0ec2"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/VM/VMHomeOpening.cs",
+      "sha256": "d6c349e49f44fd513da34a88daa224c79c07d2160e82f8b38d790017f312128b"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/VM/VMHomeRecruitEntry.cs",
+      "sha256": "21d29f7582843a24c1096338c0ccc145086eaf97472474cf3a861ee00614812e"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Hospital/HospitalSystem.cs",
+      "sha256": "f17e57fd5c794c5bc6b0c0843b36de57009811b3ed1786e3219eeeac32785981"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Hospital/UI/UIHomeHospital.cs",
+      "sha256": "0b7b30ce3ed43ffc2ee9fe182a67788dad02ea10a419b50c70f9922a23ae67e9"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Hospital/VM/VMHomeHospital.cs",
+      "sha256": "e2283c13233eead1b5f2491805775e08418874623998cff720723a05bbfaa356"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Inn/InnEntity.cs",
+      "sha256": "39b8e468de7f6c477fc2a4f2f7bcdc853adf13d93a2db71f4d037ee2c91dd717"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Inn/InnEvents.cs",
+      "sha256": "2872658359bfd2f42cc0d94fbb05911de87c0b379065f095bd8feaa605178218"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Inn/InnSystem.cs",
+      "sha256": "013ad6186510c9bca75bbe3e64738fa896117511ecd89e216b92404053ff5497"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Inn/UI/UIInn.cs",
+      "sha256": "ae24dfe41a84a63744e0ff4b9a1ebbc8618e9f879cc5bbc3d39d69386e28eecb"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Inn/VM/VMInn.cs",
+      "sha256": "cba5d9aa9b2d3cc392599cc560a1658d8c3e324a041f40d545d8e07c1001d247"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Login/LoginEntity.cs",
+      "sha256": "c2621d468a9f3915211967a604f021f118236f4954c1e0b7dd705df6eeb9411e"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Login/LoginSystem.cs",
+      "sha256": "4089cc759d900a3fcfbe96a75f3e91e071b169c2c5ae99170fb21d069204cae5"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Login/UI/UILogin.cs",
+      "sha256": "03ac2a4fe493e17a808ea936de2b400d4c06f0fc5e6be039ad284e8b9de415b4"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Login/VM/VMLogin.cs",
+      "sha256": "e8ac61be8b3077a918934892bcea390533ca750043fcb6840cce36859af7c4de"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Master/MasterEntity.cs",
+      "sha256": "64544dda5193e3bd2e86b0d88001bea069e63bdac44162097f97afeea5aae44c"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Master/MasterSystem.cs",
+      "sha256": "fca9b680d4e87501e3fbcbd1f0650c0f9710c2540f53da5fd4445975753faa81"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Recruit/RecruitEntity.cs",
+      "sha256": "90e053ac0de93d4cd2b48103205ab8e3eb6025731224f29009b0b3a6cd5ee97c"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Recruit/RecruitSystem.cs",
+      "sha256": "a7e0c4a746b13ba0643595de38fbc35bcd6f6e633f9fcb47aa110737dff7e794"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Recruit/UI/UIRecruit.cs",
+      "sha256": "c6cbb2503b56495b6a0e1573c10288393c169fda8f4a3e6a21ab8a08384f1431"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Recruit/VM/VMRecruit.cs",
+      "sha256": "72160eac42c2d79c4f2d0c88790df8ff4e954b0fa83b752f54309e3d71e0f776"
+    },
+    {
+      "path": "Assets/Scripts/Systems/RuntimeManager.cs",
+      "sha256": "49809a3d622fe11e5e67a94b246cda29c2399efd3f1082256f853f9a89396a09"
+    },
+    {
+      "path": "Assets/Scripts/Systems/RuntimeSystem.cs",
+      "sha256": "0dc6418182430c87dbbf37dbc94a15f6a83317c8b4a0e3b181dd5db2cf4f11c9"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Shop/ShopEntity.cs",
+      "sha256": "ae0232bc73c12072051ea1f794b20236b12d9489e1aec6f5fde0c2967a122a89"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Shop/ShopSystem.cs",
+      "sha256": "3097dab4d6e29344cf0d94ec31462c499807f1687dea3cc581610a1b699ae1b4"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Shop/UI/UIShop.cs",
+      "sha256": "0f0f310d7e42c3ffe65a8a17c2c4d0fef3b5914b75cd380a6f4c3a25469e899a"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Shop/UI/UIShopOffer.cs",
+      "sha256": "1baf023d2baf23495b560cdd268a5fc7862e283724c44ff5535174d8690dba3a"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Shop/UI/UIShopPurchase.cs",
+      "sha256": "0fd6ea80234adc447fea103b40d50ddaeaed5fca9961d5b2c97983f8fd9a03d1"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Shop/VM/VMShop.cs",
+      "sha256": "6e39b9dc58616ea018b9b87248cb2eb684980c616da29ae106ac9fec4ecae277"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Shop/VM/VMShopOffer.cs",
+      "sha256": "cbd114415490bb8092ccde2dc83c034ae6caa192990d5422cbd4794d41bf645c"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Shop/VM/VMShopPurchase.cs",
+      "sha256": "8da7a79ab378d8f2348b5c037a779425c9cb12610f5bbb10834fbdd2e68e12ef"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Task/ITaskAction.cs",
+      "sha256": "7d4e70aed1312c331581b8fb383b7f5b9a8cf31380eab1ecebbad2036cbf7df3"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Task/TaskCollectionEntity.cs",
+      "sha256": "4d8e894d205015cc8d049e8a22cfa2e347fbd21360dd0879889b0d578ed4b848"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "sha256": "56ff1f03647e30ee951810503e87246b17b8de8057abebb9e5c0209bb9a18eea"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Task/TaskEvents.cs",
+      "sha256": "8737dc17b43108c1c7e4d320e9598afe510911f20385346f2173e59ff65ed2be"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Task/TaskFingerAction.cs",
+      "sha256": "3c9d2adc109a18ea5413bd90222b3d669ea8f85de9ba0fc568554a5dbe4b3150"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Task/TaskGuideRunner.cs",
+      "sha256": "a0d1e3514e8051face67dcd56cac280d02fa7a87e80780347115aa1616c53c8c"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Task/TaskGuideTarget.cs",
+      "sha256": "93e122abadc2e42870511880300f085fa030a685db7cc1dfe732e5e73bac1a55"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Task/TaskSystem.cs",
+      "sha256": "b101658f2617d8862e730a200c9ce5bbc97525e7b523d49c25bc787206ecb313"
+    }
+  ],
+  "evidenceDirectory": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Verify\\676b722f-ad95-49cb-a1ac-602f382364ec"
+}

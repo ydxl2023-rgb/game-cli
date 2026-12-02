@@ -1,0 +1,2084 @@
+{
+  "scope": "Offline original-prefab/source audit only; no delivery edits or Unity commands",
+  "sources": [
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Dungeon/GroupBattleController.cs",
+      "sha256": "22bffb8c792af7b36774fa645cbc28e653e187e57e55256fbe57dab0817cc0b2"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Dungeon/GroupBattleGameMode.cs",
+      "sha256": "90ed84b280a0f3923abaddeef4998d0d90d87476e348633e9f07ca3de123243c"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Dungeon/UIGroupBattleCom.cs",
+      "sha256": "a3777beac9672c7d0106210441e76b15007af8eab2647312eefc70543e00aa33"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Battle/CharacterTeam.cs",
+      "sha256": "54133ab1c247b9f61f2c74d03e0d822b757b4b0ce1c01a68d2e9cef7264fe736"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Battle/BattleGroupBossEntity.cs",
+      "sha256": "b57d791695deeef2498d9424ea5bfa332c86a03cc3dbef55b72310156a9e8321"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Battle/BattleCharacterEntity.cs",
+      "sha256": "50f276ac540a2a8f255cba1d4bbb5cc6e5879b38e530b2f34b6daea9a3c13b31"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/ModelTools.cs",
+      "sha256": "3e104cc851e438204e8c192a936672b49f8803dc7b2257d81e3937a85d8ee1c9"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIBattleCharacterAttr.cs",
+      "sha256": "47e2e45707c2dc8a891a0ad391e7f82d998c2c6eff293b27f27e6806ba9961a4"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIUtils.cs",
+      "sha256": "58cfd98ebcbaa0de8716d2422710567e5eba80ef4a0a2e6fd7fb2db467fad03a"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleLaneView.cs",
+      "sha256": "8ab9e49d5ebd37a809c90b7579338d831d51d184deaa9452db49778bf45e819e"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs",
+      "sha256": "96891797891b667415e61dc7affe04f25707f7001283d1198488b814fa2b2c3d"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs",
+      "sha256": "f910826a6927ccb44a512c84b5b163693cb42c27b01f4fd71ae125cb04bb2d45"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightModelConfig.bytes",
+      "sha256": "4999a2fe5ae2fa0e35540a6f0c76dd01370e20af95aa9ec1f613a9d2b1bfd52b"
+    }
+  ],
+  "boundsReaderSha256": "abfa82cea19be16ef450aca489906c339644b77289b6b548dabc65c03d44d290",
+  "models": [
+    {
+      "prefab": "extracted-resources/assets/data/spines/hero_20025/hero_20025.prefab.json",
+      "prefabSha256": "4873fb5678bbe940586aaa61298a7f82f228650ffdeb230e6a6a2e47135eb479",
+      "nodes": [
+        {
+          "path": "/hero_20025",
+          "name": "hero_20025",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20025/_subassets/Transform/-7660740511942747058__63d1a7151a56.json",
+          "transformSha256": "8b3761be3ca0750f1e5a3b1943aa026e5f74f55739b6cff423664514d992883a"
+        },
+        {
+          "path": "/hero_20025/Spine GameObject (hero_20025)",
+          "name": "Spine GameObject (hero_20025)",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0529999732971191,
+            "y": 1.0529999732971191,
+            "z": 1.0529999732971191
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20025/_subassets/Transform/885427710406991911__2f0f19bc8c13.json",
+          "transformSha256": "9ef57a72746d3527582edd0f857a9ee6ab791183a2326d43afb80134fa38db88"
+        },
+        {
+          "path": "/hero_20025/HP",
+          "name": "HP",
+          "position": {
+            "x": 0.0,
+            "y": -0.07999999821186066,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20025/_subassets/Transform/1981211766851114223__b82470ab9d55.json",
+          "transformSha256": "f14b85ec13a7049f6bb7cc8c2e6fe876a4f731dddb9a57eda7769dcc3383492c"
+        },
+        {
+          "path": "/hero_20025/Text",
+          "name": "Text",
+          "position": {
+            "x": 0.0,
+            "y": 1.399999976158142,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20025/_subassets/Transform/6974061564229499432__a2a964fb435b.json",
+          "transformSha256": "42a70d9179e9f13097812e4cb512b36d69623da30492574522c648c56b365f2b"
+        },
+        {
+          "path": "/hero_20025/hit_1",
+          "name": "hit_1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20025/_subassets/Transform/-6745039963073107151__be7aa81179c4.json",
+          "transformSha256": "0921d4da64eb3d238007b010bb568af8324cd05939813130f1e98ad98af3f13b"
+        },
+        {
+          "path": "/hero_20025/hit_2",
+          "name": "hit_2",
+          "position": {
+            "x": 0.0,
+            "y": 0.5,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20025/_subassets/Transform/-6316754720938977555__af353333f367.json",
+          "transformSha256": "7c5f4371c737a733aefdfda86c69a1f35bdd02ca36defd5a38f62cea0dbcc09c"
+        },
+        {
+          "path": "/hero_20025/hit_3",
+          "name": "hit_3",
+          "position": {
+            "x": 0.0,
+            "y": 0.75,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20025/_subassets/Transform/929078419305762056__08be54f8a6b2.json",
+          "transformSha256": "2f89a07a3079947e1770da840141f8128b519799334f4c763412d85a823dd54c"
+        }
+      ],
+      "modelId": 125,
+      "model": "hero_20025",
+      "skeletonBounds": [
+        -0.3788331,
+        -0.147097,
+        0.8302587,
+        1.2186562
+      ],
+      "skeletonDataScale": 0.01,
+      "originalPartMesh": {
+        "path": "/hero_20025/Spine GameObject (hero_20025)",
+        "name": "Spine GameObject (hero_20025)",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0529999732971191,
+          "y": 1.0529999732971191,
+          "z": 1.0529999732971191
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/spines/hero_20025/_subassets/Transform/885427710406991911__2f0f19bc8c13.json",
+        "transformSha256": "9ef57a72746d3527582edd0f857a9ee6ab791183a2326d43afb80134fa38db88"
+      },
+      "prefabScaledSetupHeight": 1.2832449460583688,
+      "currentConfiguredHeight": 1.3,
+      "currentToPrefabHeightRatio": 1.0130567854508965,
+      "externalModelGroupFinalScaleProven": false,
+      "birthClip": null
+    },
+    {
+      "prefab": "extracted-resources/assets/data/spines/hero_20029/hero_20029.prefab.json",
+      "prefabSha256": "678670b9aef072e6714aa4a45e5b713934eedc5d9844a95e04a1e3dd6fbd8889",
+      "nodes": [
+        {
+          "path": "/hero_20029",
+          "name": "hero_20029",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20029/_subassets/Transform/-8010253026595654252__63d0c70ccc9d.json",
+          "transformSha256": "2901266dbf5de4e55d42ddcc3505381e07aeeb0f19734a874f75cd0ac731d231"
+        },
+        {
+          "path": "/hero_20029/hero_20029",
+          "name": "hero_20029",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20029/_subassets/Transform/324120580236710229__5836e6bb1ab6.json",
+          "transformSha256": "d87c0398eef1e196b0b15226a7474f05318aaac9acc587da67dd3afa0f3b3396"
+        },
+        {
+          "path": "/hero_20029/HP",
+          "name": "HP",
+          "position": {
+            "x": 0.0,
+            "y": -0.07999999821186066,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20029/_subassets/Transform/-3718566661913814095__ab4fc255d927.json",
+          "transformSha256": "e61790c6042522a7411cec3dae63d1e2dbe83962ee76d904df0c116a9884de0b"
+        },
+        {
+          "path": "/hero_20029/Text",
+          "name": "Text",
+          "position": {
+            "x": 0.0,
+            "y": 1.399999976158142,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20029/_subassets/Transform/-4856063857773209765__22e41176cf2b.json",
+          "transformSha256": "d240784c09501f735e9dc61461ef0658cbc70678886c0c8bf4ce5b9b60ee44b0"
+        },
+        {
+          "path": "/hero_20029/hit_1",
+          "name": "hit_1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20029/_subassets/Transform/-4163040220027773212__6e44cc223784.json",
+          "transformSha256": "54cceb1fd7a56a69f792b3d6c3aa354e30de39669e9dcc2ea5017f7b7b50568a"
+        },
+        {
+          "path": "/hero_20029/hit_2",
+          "name": "hit_2",
+          "position": {
+            "x": 0.0,
+            "y": 0.5,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20029/_subassets/Transform/1499719870043811358__c08f8a45db8f.json",
+          "transformSha256": "bc2fdbaac665da964002a41b95f247ffc0744408bd5a1e167608fdaa0758e083"
+        },
+        {
+          "path": "/hero_20029/hit_3",
+          "name": "hit_3",
+          "position": {
+            "x": 0.0,
+            "y": 0.75,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20029/_subassets/Transform/-5107348597635354216__206e10b8c31d.json",
+          "transformSha256": "e8111e0f0192bd4abd7720170288ec4c9a0efd7d5ed88b7f2e948caa3626b219"
+        }
+      ],
+      "modelId": 129,
+      "model": "hero_20029",
+      "skeletonBounds": [
+        -0.48679808,
+        -0.18901868,
+        1.1797333,
+        1.3154848
+      ],
+      "skeletonDataScale": 0.01,
+      "originalPartMesh": {
+        "path": "/hero_20029/hero_20029",
+        "name": "hero_20029",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/spines/hero_20029/_subassets/Transform/324120580236710229__5836e6bb1ab6.json",
+        "transformSha256": "d87c0398eef1e196b0b15226a7474f05318aaac9acc587da67dd3afa0f3b3396"
+      },
+      "prefabScaledSetupHeight": 1.3154848,
+      "currentConfiguredHeight": 1.3,
+      "currentToPrefabHeightRatio": 0.9882288263612017,
+      "externalModelGroupFinalScaleProven": false,
+      "birthClip": null
+    },
+    {
+      "prefab": "extracted-resources/assets/data/spines/hero_20033/hero_20033.prefab.json",
+      "prefabSha256": "901f9633d0d50ea314c25aa2d946631448e19d02aa0e7987f8208db3168766e5",
+      "nodes": [
+        {
+          "path": "/hero_20033",
+          "name": "hero_20033",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20033/_subassets/Transform/-2135498712461982724__548f74fed45a.json",
+          "transformSha256": "d9062ac81a27720582a177713851d73e0a08d20ea4eb14507843f404d08909a6"
+        },
+        {
+          "path": "/hero_20033/hero_20033",
+          "name": "hero_20033",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20033/_subassets/Transform/582657794212107306__7818094c299c.json",
+          "transformSha256": "1cdd0e7e4b50ca9d1a0c233cac9153a47f0b5a37e16d6ac47f0300960b68da1a"
+        },
+        {
+          "path": "/hero_20033/HP",
+          "name": "HP",
+          "position": {
+            "x": 0.0,
+            "y": -0.07999999821186066,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20033/_subassets/Transform/-1583836446498095247__7967d8650c97.json",
+          "transformSha256": "b92bae9407b05cbb77e33e4f9b28c2593e5082296d5230cfeced1cc8d6fd03c5"
+        },
+        {
+          "path": "/hero_20033/Text",
+          "name": "Text",
+          "position": {
+            "x": 0.0,
+            "y": 1.399999976158142,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20033/_subassets/Transform/8019260434941959850__2d42530c2740.json",
+          "transformSha256": "890a885c792b42edfab27cefa40bd25042a5e696d1305a525bb08541564c3090"
+        },
+        {
+          "path": "/hero_20033/hit_1",
+          "name": "hit_1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20033/_subassets/Transform/7197355628390940800__e986f7682380.json",
+          "transformSha256": "1c92ca6f5d8f3bbb2f63c1926f37b925a5adfce1e8e48d79d75205be4251e161"
+        },
+        {
+          "path": "/hero_20033/hit_2",
+          "name": "hit_2",
+          "position": {
+            "x": 0.0,
+            "y": 0.5,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20033/_subassets/Transform/2745737306791010565__0eb1cb1bad45.json",
+          "transformSha256": "295ddc0293af76fd3926f9a9735d38f2f122a38ce8c5f834a4bc022398acb2a0"
+        },
+        {
+          "path": "/hero_20033/hit_3",
+          "name": "hit_3",
+          "position": {
+            "x": 0.0,
+            "y": 0.75,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/hero_20033/_subassets/Transform/1614510565056807139__f8be67c39f06.json",
+          "transformSha256": "ca9f2c21b6e2d38dd2375d4da2816033576c6e365c6a826cdba4044ec756b65d"
+        }
+      ],
+      "modelId": 133,
+      "model": "hero_20033",
+      "skeletonBounds": [
+        -0.40624702,
+        -0.14026144,
+        1.0329939,
+        1.2238617
+      ],
+      "skeletonDataScale": 0.01,
+      "originalPartMesh": {
+        "path": "/hero_20033/hero_20033",
+        "name": "hero_20033",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/spines/hero_20033/_subassets/Transform/582657794212107306__7818094c299c.json",
+        "transformSha256": "1cdd0e7e4b50ca9d1a0c233cac9153a47f0b5a37e16d6ac47f0300960b68da1a"
+      },
+      "prefabScaledSetupHeight": 1.2238617,
+      "currentConfiguredHeight": 1.3,
+      "currentToPrefabHeightRatio": 1.0622115227562068,
+      "externalModelGroupFinalScaleProven": false,
+      "birthClip": null
+    },
+    {
+      "prefab": "extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.prefab.json",
+      "prefabSha256": "bb010c5cfd03a9e25aaa73490f8820e9052e5fb6765c05c0b306409654213d67",
+      "nodes": [
+        {
+          "path": "/moster_1_yezhu",
+          "name": "moster_1_yezhu",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_1_yezhu/_subassets/Transform/-4928028025463555462__89d6e21a537e.json",
+          "transformSha256": "2335f790b8bf4c42e5ebf8f0e3c724424a7c865809ddb2b1b80d21925fb458fd"
+        },
+        {
+          "path": "/moster_1_yezhu/moster_1_yezhu",
+          "name": "moster_1_yezhu",
+          "position": {
+            "x": 0.0,
+            "y": -0.009999999776482582,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_1_yezhu/_subassets/Transform/-4504170755181537589__398a4519baa6.json",
+          "transformSha256": "fb10eebaf961f2ee2436ef4b5a7715a0465700deafd16e3a4bc3d4ddefa6e4c3"
+        },
+        {
+          "path": "/moster_1_yezhu/shadow",
+          "name": "shadow",
+          "position": {
+            "x": 0.03500000014901161,
+            "y": -0.01600000075995922,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 0.6726749539375305,
+            "y": 4.204219818115234,
+            "z": 0.6726749539375305
+          },
+          "rotation": {
+            "x": 0.6087613701820374,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.7933533787727356
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_1_yezhu/_subassets/Transform/8231998435285766815__61859dec393c.json",
+          "transformSha256": "c23392ab82e6741d99ad6722fb43cda2d74d9ae3337b1866bc9c09dc53db07d7"
+        },
+        {
+          "path": "/moster_1_yezhu/HP",
+          "name": "HP",
+          "position": {
+            "x": 0.0,
+            "y": -0.07999999821186066,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_1_yezhu/_subassets/Transform/8873015738592131778__79d3ed40a9eb.json",
+          "transformSha256": "c77359d162049c079012684fd5e9fbd6e0a48ea1b218faf9ead727ee8cb45e22"
+        },
+        {
+          "path": "/moster_1_yezhu/Text",
+          "name": "Text",
+          "position": {
+            "x": 0.0,
+            "y": 1.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_1_yezhu/_subassets/Transform/-6451149138234775693__bca7c360d471.json",
+          "transformSha256": "2be210fdc406cf2bdb408355ebfd4783045f374dac765f50135b44ec1325d75f"
+        },
+        {
+          "path": "/moster_1_yezhu/hit_1",
+          "name": "hit_1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_1_yezhu/_subassets/Transform/-5794965649233060969__e2f68d14f251.json",
+          "transformSha256": "67870b069fc6eb0fe3fd1412e3d5f735a3ebdff8f432287fa7efe79fc1723a9e"
+        },
+        {
+          "path": "/moster_1_yezhu/hit_2",
+          "name": "hit_2",
+          "position": {
+            "x": 0.0,
+            "y": 0.289000004529953,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_1_yezhu/_subassets/Transform/7856311463594461330__ad3680164dd3.json",
+          "transformSha256": "b5d111e7affcad8eec69c116cbf20a16eff6a83bd4cae711c6bf1721087aecc1"
+        },
+        {
+          "path": "/moster_1_yezhu/hit_3",
+          "name": "hit_3",
+          "position": {
+            "x": 0.0,
+            "y": 0.5879999995231628,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_1_yezhu/_subassets/Transform/2670251735968226788__3623319fe446.json",
+          "transformSha256": "6119c19547ef9abb17d040ca773980618baaa4063d5256cf8c39759aa4bda20f"
+        }
+      ],
+      "modelId": 30001,
+      "model": "moster_1_yezhu",
+      "skeletonBounds": [
+        -0.6313626,
+        -0.13582928,
+        1.1759815,
+        0.9197272
+      ],
+      "skeletonDataScale": 0.01,
+      "originalPartMesh": {
+        "path": "/moster_1_yezhu/moster_1_yezhu",
+        "name": "moster_1_yezhu",
+        "position": {
+          "x": 0.0,
+          "y": -0.009999999776482582,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/spines/moster_1_yezhu/_subassets/Transform/-4504170755181537589__398a4519baa6.json",
+        "transformSha256": "fb10eebaf961f2ee2436ef4b5a7715a0465700deafd16e3a4bc3d4ddefa6e4c3"
+      },
+      "prefabScaledSetupHeight": 0.9197272,
+      "currentConfiguredHeight": 0.78,
+      "currentToPrefabHeightRatio": 0.848077560389646,
+      "externalModelGroupFinalScaleProven": false,
+      "birthClip": null
+    },
+    {
+      "prefab": "extracted-resources/assets/data/spines/moster_33_heilang/moster_33_heilang.prefab.json",
+      "prefabSha256": "a38396fb8e3e0f1e1c07f6449781f491baacad29cdd29e07add8afc007c6322b",
+      "nodes": [
+        {
+          "path": "/moster_33_heilang",
+          "name": "moster_33_heilang",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_33_heilang/_subassets/Transform/2992011311257471903__4dda423710f3.json",
+          "transformSha256": "59058ce535a5632bbe9ceeaa9b81a8340d753a567b3382a526d06f1b9dee200f"
+        },
+        {
+          "path": "/moster_33_heilang/moster_33_heilang",
+          "name": "moster_33_heilang",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_33_heilang/_subassets/Transform/-6791728358010762295__ffadb411d9d2.json",
+          "transformSha256": "1670d06b2e19bd504524713d5b8b210ed7f876a9829063afa2436c3e91e2ddcb"
+        },
+        {
+          "path": "/moster_33_heilang/shadow",
+          "name": "shadow",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_33_heilang/_subassets/Transform/-6040865119672791634__bb896070af18.json",
+          "transformSha256": "5919e46b99e59a92979c5a2b54ce945e5e982c08d97b79c0b167805f82411a1f"
+        },
+        {
+          "path": "/moster_33_heilang/HP",
+          "name": "HP",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_33_heilang/_subassets/Transform/435741951347544666__8a6deac08d13.json",
+          "transformSha256": "dc8a3474f215220358590fac4338138faee7f461369c9d5801b92779c62c65c3"
+        },
+        {
+          "path": "/moster_33_heilang/Text",
+          "name": "Text",
+          "position": {
+            "x": 0.03799999877810478,
+            "y": 1.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_33_heilang/_subassets/Transform/8470109304977959126__01a3fbfb686a.json",
+          "transformSha256": "d7fa2b65bdc3b780a559ba93323d6a16a152b6ba6ffee068d20f39c7f7a95777"
+        },
+        {
+          "path": "/moster_33_heilang/hit_1",
+          "name": "hit_1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_33_heilang/_subassets/Transform/7554512453307386698__f8e6b209fd09.json",
+          "transformSha256": "15edf65dce3dd3d30c395c9df6927e399d54fe18469e9df9098ce91ecb89078c"
+        },
+        {
+          "path": "/moster_33_heilang/hit_2",
+          "name": "hit_2",
+          "position": {
+            "x": 0.029999999329447746,
+            "y": 0.3700000047683716,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_33_heilang/_subassets/Transform/5672854167235978600__a02c3c1ae25a.json",
+          "transformSha256": "218ede4cb98a93a1ecff8d5848298ca6c7996792d483151b67b7763b0e10ac05"
+        },
+        {
+          "path": "/moster_33_heilang/hit_3",
+          "name": "hit_3",
+          "position": {
+            "x": 0.3499999940395355,
+            "y": 0.3199999928474426,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_33_heilang/_subassets/Transform/5337657955603949262__71afb8628a0e.json",
+          "transformSha256": "3232f7dea3c61c52c44986ba7309c7ad9684f8df79df9f778411311bb3098a90"
+        }
+      ],
+      "modelId": 30005,
+      "model": "moster_33_heilang",
+      "skeletonBounds": [
+        -0.5940455,
+        -0.01493102,
+        1.0626185,
+        0.71602166
+      ],
+      "skeletonDataScale": 0.01,
+      "originalPartMesh": {
+        "path": "/moster_33_heilang/moster_33_heilang",
+        "name": "moster_33_heilang",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/spines/moster_33_heilang/_subassets/Transform/-6791728358010762295__ffadb411d9d2.json",
+        "transformSha256": "1670d06b2e19bd504524713d5b8b210ed7f876a9829063afa2436c3e91e2ddcb"
+      },
+      "prefabScaledSetupHeight": 0.71602166,
+      "currentConfiguredHeight": 0.67,
+      "currentToPrefabHeightRatio": 0.9357258829292958,
+      "externalModelGroupFinalScaleProven": false,
+      "birthClip": null
+    },
+    {
+      "prefab": "extracted-resources/assets/data/spines/moster_5_chailangren/moster_5_chailangren.prefab.json",
+      "prefabSha256": "2f9f83e03074ac59f527c5775be1bd9052b12d3c837742950be0b3d9be626696",
+      "nodes": [
+        {
+          "path": "/moster_5_chailangren",
+          "name": "moster_5_chailangren",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_5_chailangren/_subassets/Transform/8154975300894605457__d4637992dd13.json",
+          "transformSha256": "f9cd04e5055e0f6ad131e11ed502514dfc3cc3ae5d38b1ea9f74c461b916cb5a"
+        },
+        {
+          "path": "/moster_5_chailangren/moster_5_chailangren",
+          "name": "moster_5_chailangren",
+          "position": {
+            "x": 0.032999999821186066,
+            "y": -0.014999999664723873,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_5_chailangren/_subassets/Transform/6515497457685498060__5e9ee9d634b2.json",
+          "transformSha256": "730ed7749534e36236c67e3ffb49b1b1c9724dabd2edf69caa488ecbc4dd19c2"
+        },
+        {
+          "path": "/moster_5_chailangren/shadow",
+          "name": "shadow",
+          "position": {
+            "x": 0.0020000000949949026,
+            "y": -0.01600000075995922,
+            "z": -0.0
+          },
+          "scale": {
+            "x": 0.877336859703064,
+            "y": 5.483356475830078,
+            "z": 0.877336859703064
+          },
+          "rotation": {
+            "x": 0.6087613701820374,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.7933533787727356
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_5_chailangren/_subassets/Transform/7894490535854287415__e5c7470c3e69.json",
+          "transformSha256": "43fc1497c8e0fa74ffb5a7969fccb8206b1cdc32781a3767956a6b606a321c8a"
+        },
+        {
+          "path": "/moster_5_chailangren/HP",
+          "name": "HP",
+          "position": {
+            "x": 0.0,
+            "y": -0.07999999821186066,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_5_chailangren/_subassets/Transform/-5270560851255314717__563576fc1d6b.json",
+          "transformSha256": "7dedffa4ae1f22d4ac965bd533f1765bd59f12ba3fb5f508f83d138fac955870"
+        },
+        {
+          "path": "/moster_5_chailangren/Text",
+          "name": "Text",
+          "position": {
+            "x": 0.09200000017881393,
+            "y": 1.2999999523162842,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_5_chailangren/_subassets/Transform/7566711954227814806__92648563f863.json",
+          "transformSha256": "7a93e9a399f289a08b053f6b7637b7b08195b421581b5ad619eed21b02305a2b"
+        },
+        {
+          "path": "/moster_5_chailangren/hit_1",
+          "name": "hit_1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_5_chailangren/_subassets/Transform/-5422777721163871683__8037a444034f.json",
+          "transformSha256": "039c57ba878f6a7ea7df81a69842a1eb77fc4f8c589a8a722f69c2bf7d888772"
+        },
+        {
+          "path": "/moster_5_chailangren/hit_2",
+          "name": "hit_2",
+          "position": {
+            "x": 0.054999999701976776,
+            "y": 0.5299999713897705,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_5_chailangren/_subassets/Transform/8037792239621934108__84d9a85478e5.json",
+          "transformSha256": "beb913f52a802bf7932aed3c7dbcf87dfc6fe3ded23b649787e940d7515456b2"
+        },
+        {
+          "path": "/moster_5_chailangren/hit_3",
+          "name": "hit_3",
+          "position": {
+            "x": 0.09300000220537186,
+            "y": 0.9340000152587891,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_5_chailangren/_subassets/Transform/-7518749383220476890__86376a22fdff.json",
+          "transformSha256": "ffeacf54e7c1c4e27f31a372563e538b03592af7e490da389c38c8498f6ca221"
+        }
+      ],
+      "modelId": 30006,
+      "model": "moster_5_chailangren",
+      "skeletonBounds": [
+        -0.485753,
+        -0.13859999,
+        1.2449123,
+        1.21166
+      ],
+      "skeletonDataScale": 0.01,
+      "originalPartMesh": {
+        "path": "/moster_5_chailangren/moster_5_chailangren",
+        "name": "moster_5_chailangren",
+        "position": {
+          "x": 0.032999999821186066,
+          "y": -0.014999999664723873,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/spines/moster_5_chailangren/_subassets/Transform/6515497457685498060__5e9ee9d634b2.json",
+        "transformSha256": "730ed7749534e36236c67e3ffb49b1b1c9724dabd2edf69caa488ecbc4dd19c2"
+      },
+      "prefabScaledSetupHeight": 1.21166,
+      "currentConfiguredHeight": 0.78,
+      "currentToPrefabHeightRatio": 0.6437449449515541,
+      "externalModelGroupFinalScaleProven": false,
+      "birthClip": null
+    },
+    {
+      "prefab": "extracted-resources/assets/data/spines/moster_3_chailangren/moster_3_chailangren.prefab.json",
+      "prefabSha256": "fe91ccb1ac7519cd94ec25fe765ca56820cf220238d8bc20e8a97988deb8603b",
+      "nodes": [
+        {
+          "path": "/moster_3_chailangren",
+          "name": "moster_3_chailangren",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_3_chailangren/_subassets/Transform/-7296540183067683322__bcda7986d544.json",
+          "transformSha256": "9406245ee8b8e124ae0aaa17b7ae3b7606d973653784078af0689f9c61647f7d"
+        },
+        {
+          "path": "/moster_3_chailangren/moster_3_chailangren",
+          "name": "moster_3_chailangren",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 0.8999999761581421,
+            "y": 0.8999999761581421,
+            "z": 0.8999999761581421
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_3_chailangren/_subassets/Transform/-3872475437460478227__8028db4de289.json",
+          "transformSha256": "9e12456d127bd87e4405e1f4213946f7b5391f3291a88cf5a2cef2aa366c0f46"
+        },
+        {
+          "path": "/moster_3_chailangren/shadow",
+          "name": "shadow",
+          "position": {
+            "x": 0.010999999940395355,
+            "y": -0.01600000075995922,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 0.9757058024406433,
+            "y": 6.098162651062012,
+            "z": 0.9757058024406433
+          },
+          "rotation": {
+            "x": 0.6087613701820374,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.7933533787727356
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_3_chailangren/_subassets/Transform/-739803219593372296__038b2c5c9fcb.json",
+          "transformSha256": "40fb46a004cb5929b4e29c074c0412680bbbb7a2727a8feae8c7f9a5a7f045e0"
+        },
+        {
+          "path": "/moster_3_chailangren/HP",
+          "name": "HP",
+          "position": {
+            "x": 0.0,
+            "y": -0.07999999821186066,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_3_chailangren/_subassets/Transform/3695543156833079038__d71afc133472.json",
+          "transformSha256": "66d8c371e7c8f0df8d8d12f654d4e90eb9de7f4a62a1ae40600e66e30a37ced2"
+        },
+        {
+          "path": "/moster_3_chailangren/Text",
+          "name": "Text",
+          "position": {
+            "x": 0.0,
+            "y": 1.399999976158142,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_3_chailangren/_subassets/Transform/-636392044720760289__c305610c4ef9.json",
+          "transformSha256": "107f823aa50cad01dbef7c5c5427cfe3292860a78a904fbb4b175b226f875f73"
+        },
+        {
+          "path": "/moster_3_chailangren/hit_1",
+          "name": "hit_1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_3_chailangren/_subassets/Transform/4523330770368669365__1930eb56b595.json",
+          "transformSha256": "048962c3beef9107892d4769ee3388a0696007d54c1e3565b75ae3f2478de7d0"
+        },
+        {
+          "path": "/moster_3_chailangren/hit_2",
+          "name": "hit_2",
+          "position": {
+            "x": 0.0,
+            "y": 0.5730000138282776,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_3_chailangren/_subassets/Transform/-9100587877647877405__d0cf01163811.json",
+          "transformSha256": "91a4649289087d5f767be28c10a01e713806c5f0e26b17d974c3309116aadf1b"
+        },
+        {
+          "path": "/moster_3_chailangren/hit_3",
+          "name": "hit_3",
+          "position": {
+            "x": 0.0,
+            "y": 1.1239999532699585,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_3_chailangren/_subassets/Transform/2379992502190817232__3b7e214179fc.json",
+          "transformSha256": "e1747a1246bbdd2e37f80eb75577537bfb1d868bd1634dd81e024f97934c2dc8"
+        }
+      ],
+      "modelId": 50001,
+      "model": "moster_3_chailangren",
+      "skeletonBounds": [
+        -0.7275999,
+        -0.21420002,
+        2.0787625,
+        1.8413622
+      ],
+      "skeletonDataScale": 0.0085,
+      "originalPartMesh": {
+        "path": "/moster_3_chailangren/moster_3_chailangren",
+        "name": "moster_3_chailangren",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 0.8999999761581421,
+          "y": 0.8999999761581421,
+          "z": 0.8999999761581421
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/spines/moster_3_chailangren/_subassets/Transform/-3872475437460478227__8028db4de289.json",
+        "transformSha256": "9e12456d127bd87e4405e1f4213946f7b5391f3291a88cf5a2cef2aa366c0f46"
+      },
+      "prefabScaledSetupHeight": 1.6572259360985042,
+      "currentConfiguredHeight": 1.45,
+      "currentToPrefabHeightRatio": 0.8749561350781401,
+      "externalModelGroupFinalScaleProven": false,
+      "birthClip": {
+        "name": "birth",
+        "duration": 0.6
+      }
+    },
+    {
+      "prefab": "extracted-resources/assets/data/spines/moster_37_zhizhu/moster_37_zhizhu.prefab.json",
+      "prefabSha256": "4a7d1990cf67b694d65cb6fbf42c98eb61d19a0656cea1e69ada6d8290eacfde",
+      "nodes": [
+        {
+          "path": "/moster_37_zhizhu",
+          "name": "moster_37_zhizhu",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_37_zhizhu/_subassets/Transform/3690642328283116986__cf01cd344f5b.json",
+          "transformSha256": "9b081c6332359135906f018feebe6a3ec400e39bcba1e1020f1efa4bd8d31c25"
+        },
+        {
+          "path": "/moster_37_zhizhu/moster_37_zhizhu",
+          "name": "moster_37_zhizhu",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 0.8500000238418579,
+            "y": 0.8500000238418579,
+            "z": 0.8500000238418579
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_37_zhizhu/_subassets/Transform/-614327225672469882__cc135747348e.json",
+          "transformSha256": "b1aec2952f250e2e14058710f7250e44f98ca5875f63e90695a3bf29eb78b455"
+        },
+        {
+          "path": "/moster_37_zhizhu/shadow",
+          "name": "shadow",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_37_zhizhu/_subassets/Transform/-9130527181287538125__b20ce7ce645a.json",
+          "transformSha256": "151f711237dc50a4189b01482d831585f80a247d83c9dd40787aa2c95e82e5cf"
+        },
+        {
+          "path": "/moster_37_zhizhu/HP",
+          "name": "HP",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_37_zhizhu/_subassets/Transform/4947658552901745791__edda14c80919.json",
+          "transformSha256": "2d3fe6ff8225505e8d733f583669af96c3890fff57278e93bba7a6f3075458e0"
+        },
+        {
+          "path": "/moster_37_zhizhu/Text",
+          "name": "Text",
+          "position": {
+            "x": 0.03799999877810478,
+            "y": 1.2899999618530273,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_37_zhizhu/_subassets/Transform/-4162287297812499741__8914aec97d6a.json",
+          "transformSha256": "1c45293df386089e00c63284f72972f9910757dfefda2cab104afc9ad053dafa"
+        },
+        {
+          "path": "/moster_37_zhizhu/hit_1",
+          "name": "hit_1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_37_zhizhu/_subassets/Transform/4708394303908546428__d30a6addc77b.json",
+          "transformSha256": "a01fd9e2cb1c7430c82c0e894ad33f20bd221ffc43ec91f788a75c76cd6d203c"
+        },
+        {
+          "path": "/moster_37_zhizhu/hit_2",
+          "name": "hit_2",
+          "position": {
+            "x": -0.14000000059604645,
+            "y": 0.5400000214576721,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_37_zhizhu/_subassets/Transform/-5485482738035472117__e1e8ef567518.json",
+          "transformSha256": "4fbc6268aa9a243c3c26fb623550bc9d064de742b2bfff4d5976e73c846f59b3"
+        },
+        {
+          "path": "/moster_37_zhizhu/hit_3",
+          "name": "hit_3",
+          "position": {
+            "x": 0.14000000059604645,
+            "y": 0.41999998688697815,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "transformSource": "extracted-resources/assets/data/spines/moster_37_zhizhu/_subassets/Transform/-6034330178067275489__b1ed71575b50.json",
+          "transformSha256": "150e41d4eb0401ccea798585ffb4114a7baf30ca3d9944c93b45d267f74aaf45"
+        }
+      ],
+      "modelId": 30003,
+      "model": "moster_37_zhizhu",
+      "skeletonBounds": [
+        -0.7790508,
+        -0.1621866,
+        1.5865114,
+        1.0810713
+      ],
+      "skeletonDataScale": 0.01,
+      "originalPartMesh": {
+        "path": "/moster_37_zhizhu/moster_37_zhizhu",
+        "name": "moster_37_zhizhu",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 0.8500000238418579,
+          "y": 0.8500000238418579,
+          "z": 0.8500000238418579
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/spines/moster_37_zhizhu/_subassets/Transform/-614327225672469882__cc135747348e.json",
+        "transformSha256": "b1aec2952f250e2e14058710f7250e44f98ca5875f63e90695a3bf29eb78b455"
+      },
+      "prefabScaledSetupHeight": 0.9189106307747484,
+      "currentConfiguredHeight": 0.62,
+      "currentToPrefabHeightRatio": 0.6747119678844807,
+      "externalModelGroupFinalScaleProven": false,
+      "birthClip": null
+    }
+  ],
+  "room": {
+    "prefab": "extracted-resources/assets/data/models/room/map_0.prefab.json",
+    "prefabSha256": "e8b49558980b13bb1e02d9fb16c5eae28dfcc5d43047c0a4de104933868a41d4",
+    "nodes": [
+      {
+        "path": "/map_0",
+        "name": "map_0",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/4217282647370771328__fb11413da15b.json",
+        "transformSha256": "db8536b79c5757028b08c177522d0b3a6f9b895ed48a109ce6509f77c35a99aa"
+      },
+      {
+        "path": "/map_0/rooms",
+        "name": "rooms",
+        "position": {
+          "x": 0.0,
+          "y": -0.7799999117851257,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/-3296892849960417494__66451dfc0880.json",
+        "transformSha256": "5c0c5c53a10556d9c7670f9017d23015646977ed0af2e531e5b62fab1e3fff59"
+      },
+      {
+        "path": "/map_0/rooms/0",
+        "name": "0",
+        "position": {
+          "x": 0.0,
+          "y": 5.360000133514404,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/-8859780203661332620__63bd41569b23.json",
+        "transformSha256": "91abc485ba323cb7b4ff4d09992aed225c812d7ccb196332fbbc3d8e85b91303"
+      },
+      {
+        "path": "/map_0/rooms/0/Object002",
+        "name": "Object002",
+        "position": {
+          "x": 92.69039916992188,
+          "y": -5.196700096130371,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 2.002552032470703,
+          "y": 2.216116428375244,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 1.0,
+          "z": -0.0,
+          "w": 0.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/-5061718788025506065__725d2df0a3e6.json",
+        "transformSha256": "8a1bd9e3e0bff338ec67f2ce16b4df939e9853e801652e8291fc752f13dc0434"
+      },
+      {
+        "path": "/map_0/rooms/0/Object005",
+        "name": "Object005",
+        "position": {
+          "x": 92.6759033203125,
+          "y": -7.840000152587891,
+          "z": -8.0
+        },
+        "scale": {
+          "x": 2.003024101257324,
+          "y": 1.4644677639007568,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 1.0,
+          "z": -0.0,
+          "w": 0.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/985032285912842684__354904ee170b.json",
+        "transformSha256": "9987d909525a120f0079e7f47a94e8a5ff91126c1d3416918edbedb668790a89"
+      },
+      {
+        "path": "/map_0/rooms/1",
+        "name": "1",
+        "position": {
+          "x": 0.0,
+          "y": 5.360000133514404,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/-600752510704050324__ea2494d7905c.json",
+        "transformSha256": "eac729963b348bede0f34c2c2604a83fcee87761924962a6598eebd98a6df2d8"
+      },
+      {
+        "path": "/map_0/rooms/1/Object003",
+        "name": "Object003",
+        "position": {
+          "x": 92.68939971923828,
+          "y": -4.617000102996826,
+          "z": 2.650000810623169
+        },
+        "scale": {
+          "x": 2.001532554626465,
+          "y": 1.529607892036438,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 1.0,
+          "z": -0.0,
+          "w": 0.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/3688182083797629837__e0e8e406a7cf.json",
+        "transformSha256": "1d35cff8faf22ccc4142b1fc4a5363c58cc62a807b21a3b5ffec74256d5512a8"
+      },
+      {
+        "path": "/map_0/rooms/2",
+        "name": "2",
+        "position": {
+          "x": 0.0,
+          "y": 5.360000133514404,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/6301408285436444886__2820b4b2bf86.json",
+        "transformSha256": "c3012597153c5ec2c07b1cd40faac816ea33a197528c81a25e612849742b0d3b"
+      },
+      {
+        "path": "/map_0/rooms/2/Object004",
+        "name": "Object004",
+        "position": {
+          "x": 92.67449951171875,
+          "y": -5.638999938964844,
+          "z": 5.760000705718994
+        },
+        "scale": {
+          "x": 2.002317190170288,
+          "y": 2.182115077972412,
+          "z": 1.7867006063461304
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 1.0,
+          "z": -0.0,
+          "w": 0.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/2497055016036061762__3b6834bf0163.json",
+        "transformSha256": "6afaa246815ec7e1a802e5db650ce11fea7552fb8b5f01409b2fa526e1fd6487"
+      },
+      {
+        "path": "/map_0/team_0",
+        "name": "team_0",
+        "position": {
+          "x": -5.199999809265137,
+          "y": -1.6799999475479126,
+          "z": -1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/592508215435235529__3857ae611def.json",
+        "transformSha256": "888c9155ea486829e2e0e94b3f3bc898a4432ae400fa5242fc646db4530a4183"
+      },
+      {
+        "path": "/map_0/team_1",
+        "name": "team_1",
+        "position": {
+          "x": -3.200000047683716,
+          "y": -1.6799999475479126,
+          "z": -1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 1.0,
+          "z": -0.0,
+          "w": 0.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/7191696374493776649__95900f5a2e57.json",
+        "transformSha256": "efd55e219ba06ea9c8dbd3f59a77156fb08cfb093a693c105db8b0dc2f9e4ed5"
+      },
+      {
+        "path": "/map_0/up",
+        "name": "up",
+        "position": {
+          "x": 0.0,
+          "y": 2.4769999980926514,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/8473832106890975814__542609feb5f3.json",
+        "transformSha256": "4cf67c6e0c0befc3263d418d596d232c0cd278dc58b71ab7ddd3ac0ae72273ae"
+      },
+      {
+        "path": "/map_0/down",
+        "name": "down",
+        "position": {
+          "x": 0.0,
+          "y": -2.4019999504089355,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "transformSource": "extracted-resources/assets/data/models/room/_subassets/Transform/-5272895221052741884__b43a35233b7e.json",
+        "transformSha256": "5cd45799806b29baac8573cc22c48e1bafdca27d5186aa7f9b69ff2d2c4a850a"
+      }
+    ]
+  },
+  "sourceTeam": {
+    "individualSpacing": 0.61,
+    "columnSpacingDifferentRow": 0.1,
+    "columnSpacingSameRow": 0.35,
+    "singleX": -1.22,
+    "singleYRange": [
+      0.3,
+      0.38
+    ],
+    "topYRange": [
+      0.66,
+      0.7
+    ],
+    "bottomY": 0,
+    "sourceRandomSequenceRecovered": false
+  },
+  "sourceTransitions": {
+    "firstWalk": {
+      "distance": 5,
+      "duration": 2,
+      "hold": 1
+    },
+    "nextRoom": {
+      "distance": 5,
+      "duration": 1.5,
+      "hold": 0.5
+    },
+    "bossBirth": {
+      "hiddenBattleSeconds": 1,
+      "nativeClipSeconds": 0.6,
+      "joinedToNextRoom": true
+    },
+    "announcement": {
+      "uiDelaySeconds": 1.5,
+      "source": "UIGroupBattleCom.ToNextFight GTween",
+      "currentDelayUsesBattleSpeed": true
+    }
+  },
+  "sourceSmallBars": {
+    "mount": "Text+(0,-.2,0)",
+    "healthTweenUISeconds": 0.1,
+    "marchFadeUISeconds": 0.3,
+    "deathCelebrateFadeUISeconds": 0.5,
+    "sourceIsProjectedUI": true,
+    "currentIsWorldSprite": true
+  },
+  "doesNotProve": [
+    "Missing ModelGroup.AddPartModel external body",
+    "Original camera/device/render metadata and random draw sequence",
+    "Original video pixel identity or final Unity behavior after a correction"
+  ]
+}

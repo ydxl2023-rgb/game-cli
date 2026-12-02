@@ -89,6 +89,7 @@ public sealed class UIHome : UIWidget<VMHome>
         if (task == null)
         {
             vm.TaskProgress = string.Empty;
+
             return;
         }
 

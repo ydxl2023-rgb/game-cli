@@ -79,6 +79,13 @@ public class ActorShape : XActionStateMachine
             animationView.AnimationState.ClearTracks();
     }
 
+    /// <summary>Transfers rendering ownership without stopping the actor's logical state.</summary>
+    /// <param name="visible">Whether this world presentation currently owns the actor image.</param>
+    public void SetPresentationVisible(bool visible)
+    {
+        animationView.GetComponent<MeshRenderer>().enabled = visible;
+    }
+
     /// <summary>Refreshes rendering from the latest authoritative entity state.</summary>
     /// <returns>Whether a live actor was presented.</returns>
     public bool Refresh()

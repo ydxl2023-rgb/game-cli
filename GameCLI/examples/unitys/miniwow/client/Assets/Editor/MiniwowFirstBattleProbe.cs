@@ -17,20 +17,56 @@ public static class MiniwowFirstBattleProbe
     private static readonly string openingKey = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening);
     private static readonly string taskKey = StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
 
-    public static void Backup()
+    public static string GatherGraphics()
     {
-        var data = new JObject();
-        foreach (string key in new[] { villageKey, taskKey })
-            if (PlayerPrefs.HasKey(key))
-                data[key] = PlayerPrefs.GetString(key);
-        if (PlayerPrefs.HasKey(openingKey))
-            data[openingKey] = PlayerPrefs.GetInt(openingKey);
-        using (var writer = new StreamWriter(new FileStream(backup, FileMode.CreateNew)))
-            writer.Write(data.ToString());
+        var images = UnityEngine.Object.FindObjectsOfType<Graphic>().Where(g => g.isActiveAndEnabled)
+            .Select(g => new { name=g.name, parent=g.transform.parent.name, size=g.rectTransform.rect.size.ToString(),
+                kind=g.GetType().Name, color=g.color.ToString(), alpha=g.canvasRenderer.GetInheritedAlpha(),
+                pos=g.transform.position.ToString(), scale=g.transform.lossyScale.ToString() });
+        var cameras = Camera.allCameras.Select(c=> new {c.name, c.depth, pos=c.transform.position.ToString()});
+        return JsonConvert.SerializeObject(new {images,cameras});
     }
 
+    public static string Diagnose()
+    {
+        return JsonConvert.SerializeObject(new {
+            playing = Application.isPlaying,
+            paused = UnityEditor.EditorApplication.isPaused,
+            scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().path,
+            launch = XApp.GetSingleton() != null,
+            chapters = Excel.taskChapterConfig?.Count,
+            roots = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects().Select(o => o.name)
+        });
+    }
+
+    /// <summary>Preserves an immutable original and returns its same-call fingerprint.</summary>
+    /// <returns>Archive path and the exact fingerprint captured with the backup.</returns>
+    public static string Backup()
+    {
+        var data = ReadPlayerPreferences();
+        string text = data.ToString();
+        using (var writer = new StreamWriter(new FileStream(backup, FileMode.CreateNew)))
+            writer.Write(text);
+        string folder = "Library/MW024PlayerBackups/" + Guid.NewGuid().ToString("N");
+        Directory.CreateDirectory(folder);
+        string archive = folder + "/original.json";
+        using (var writer = new StreamWriter(new FileStream(archive, FileMode.CreateNew)))
+            writer.Write(text);
+        string fingerprint = JsonConvert.SerializeObject(new[] { villageKey, taskKey, openingKey }.Select(key => new {
+            key,
+            present = data[key] != null,
+            sha = Hash128.Compute(key == openingKey ? ((int?)data[key] ?? 0).ToString()
+                : (string)data[key] ?? string.Empty).ToString()
+        }));
+        File.WriteAllText(folder + "/fingerprint.json", fingerprint);
+
+        return JsonConvert.SerializeObject(new { archive, fingerprint });
+    }
+
+    /// <summary>Freezes the live fixture before restoring and retaining the exact original.</summary>
     public static void Restore()
     {
+        UnityEditor.EditorApplication.isPaused = true;
         var data = JObject.Parse(File.ReadAllText(backup));
         foreach (string key in new[] { villageKey, taskKey, openingKey })
         {
@@ -43,7 +79,12 @@ public static class MiniwowFirstBattleProbe
         }
 
         PlayerPrefs.Save();
-        File.Delete(backup);
+        if (!JToken.DeepEquals(data, ReadPlayerPreferences()))
+            throw new InvalidOperationException("Original player preferences did not restore; backup retained.");
+
+        string folder = "Library/MW024PlayerBackups/" + Guid.NewGuid().ToString("N");
+        Directory.CreateDirectory(folder);
+        File.Move(backup, folder + "/restored-original.json");
     }
 
     /// <summary>Stages only preconditions before login. Battle and reward state start empty.</summary>
@@ -58,9 +99,12 @@ public static class MiniwowFirstBattleProbe
             recovery = HeroRecoveryPhase.Complete,
             innEnergyInitialized = true
         };
+        save.buildings[60018] = 1;
         save.recruit.heroes.UnionWith(new[] { 129, 133 });
         save.recruit.health[129] = healthy ? 100 : 40;
         save.items[70001] = 19000;
+        var entryDefinition = Config.Excel.battleEntryConfig.Values.Single();
+        save.items[entryDefinition.MapResourceItemID] = entryDefinition.MapResourceLimit;
         var tasks = new TaskCollectionSave { chapterId = 1 };
         foreach (int id in Excel.taskChapterConfig[1].TaskIDs)
         {
@@ -78,6 +122,17 @@ public static class MiniwowFirstBattleProbe
         PlayerPrefs.SetString(taskKey, JsonConvert.SerializeObject(tasks));
         PlayerPrefs.SetInt(openingKey, (int)HomeOpeningPhase.AwaitRecruit);
         PlayerPrefs.Save();
+    }
+
+    /// <summary>Captures actual roster and ordered battle data from the committed village.</summary>
+    public static string Report()
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var roster = home.village.heroes;
+        return JsonConvert.SerializeObject(new {
+            heroes = roster.GetHeroIds().Select(id => new { id, hp = roster.Find(id).healthPercent }),
+            battle = home.village.Snapshot().lastFight
+        });
     }
 
     public static string Snapshot()
@@ -118,6 +173,26 @@ public static class MiniwowFirstBattleProbe
         XCoroutine.Run(RecordFrames());
     }
 
+    /// <summary>Repeats the real task claim intention without fabricating a reward.</summary>
+    public static void RepeatClaim()
+    {
+        XPluginUtility.FireEvent(new TaskClaimRequested { taskId = 60111 });
+    }
+
+    /// <summary>Reads one main-thread snapshot without waiting for another editor frame.</summary>
+    /// <returns>Exact present values for the three player preference fields.</returns>
+    private static JObject ReadPlayerPreferences()
+    {
+        var data = new JObject();
+        foreach (string key in new[] { villageKey, taskKey })
+            if (PlayerPrefs.HasKey(key))
+                data[key] = PlayerPrefs.GetString(key);
+        if (PlayerPrefs.HasKey(openingKey))
+            data[openingKey] = PlayerPrefs.GetInt(openingKey);
+
+        return data;
+    }
+
     private static System.Collections.IEnumerator RecordFrames()
     {
         string path = "Library/MW024/frames";
@@ -152,8 +227,5 @@ public static class MiniwowFirstBattleProbe
         }
     }
 
-    public static void RepeatClaim()
-    {
-        XPluginUtility.FireEvent(new TaskClaimRequested { taskId = 60111 });
-    }
+
 }

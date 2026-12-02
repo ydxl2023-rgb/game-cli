@@ -25,6 +25,18 @@ namespace Config
         public int WinsNeeded { get; private set; }
 
         /// <summary>
+        /// RewardItemID
+        /// </summary>
+        [JsonProperty]
+        public int RewardItemID { get; private set; }
+
+        /// <summary>
+        /// RewardAmount
+        /// </summary>
+        [JsonProperty]
+        public int RewardAmount { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightRule exists)

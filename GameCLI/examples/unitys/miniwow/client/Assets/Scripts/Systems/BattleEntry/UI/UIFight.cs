@@ -7,6 +7,14 @@ using UnityEngine.UI;
 /// <summary>Requests a speed change or departure from battle.</summary>
 public sealed class ReqFightContinue : UIRequestEvent { }
 
+/// <summary>Requests a source-style party exchange for the selected deployment member.</summary>
+public sealed class ReqFightSwap : UIRequestEvent
+{
+    /// <summary>Owned hero model selected in the original detail popup.</summary>
+    public int modelId
+    { get; set; }
+}
+
 /// <summary>Displays the three live room cameras in the group battle HUD.</summary>
 [Config("Assets/Data/Widgets/BattleEntry/UIFight.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIFight : UIWidget<VMFight>
@@ -23,9 +31,17 @@ public sealed class UIFight : UIWidget<VMFight>
     [SerializeField]
     private SkeletonDataAsset[] heroes;
 
+    /// <summary>Hero configuration keys paired with authored models.</summary>
+    [SerializeField]
+    private int[] heroIds;
+
     /// <summary>Team headers.</summary>
     [SerializeField]
     private Text[] teams;
+
+    /// <summary>Frozen combat power displayed beside each team header.</summary>
+    [SerializeField]
+    private Text[] combatPowers;
 
     /// <summary>Stage headers.</summary>
     [SerializeField]
@@ -34,6 +50,10 @@ public sealed class UIFight : UIWidget<VMFight>
     /// <summary>Team overview panel.</summary>
     [SerializeField]
     private GameObject overview;
+
+    /// <summary>Existing scene-colored background retained beneath the original result shade.</summary>
+    [SerializeField]
+    private GameObject resultUnderlay;
 
     /// <summary>Result heading.</summary>
     [SerializeField]
@@ -51,6 +71,14 @@ public sealed class UIFight : UIWidget<VMFight>
     [SerializeField]
     private GameObject[] fallen;
 
+    /// <summary>Second encounter progress in each route.</summary>
+    [SerializeField]
+    private Image[] middleProgress;
+
+    /// <summary>Final encounter progress in each route.</summary>
+    [SerializeField]
+    private Image[] bossProgress;
+
     /// <summary>Continuation control.</summary>
     [SerializeField]
     private RectTransform continueButton;
@@ -67,23 +95,75 @@ public sealed class UIFight : UIWidget<VMFight>
     [SerializeField]
     private Image[] progressBars;
 
-    /// <summary>Supplies the authored room and hero assets for this layout.</summary>
-    /// <param name="template">Room prefab.</param>
-    /// <param name="models">Hero skeletons in display order.</param>
-    internal void GetRoomAssets(out BattleLaneView template, out SkeletonDataAsset[] models)
+    /// <summary>Village, result and loading presentations.</summary>
+    [SerializeField]
+    private BattlePassageView passage;
+
+    /// <summary>Original projected number components owned and cleared with this page.</summary>
+    [SerializeField]
+    private BattleNumberPresenter indicators;
+
+    /// <summary>Existing battle layout hidden during village deployment.</summary>
+    [SerializeField]
+    private GameObject[] fightContents;
+
+    /// <summary>Returns the authored group battle overlay.</summary>
+    /// <returns>The group battle overlay.</returns>
+    internal BattlePassageView Passage()
     {
-        template = room;
-        models = heroes;
+        return passage;
+    }
+
+    /// <summary>Opens deployment with the frozen formation.</summary>
+    /// <param name="report">Frozen encounter and settlement data.</param>
+    /// <param name="cancel">Callback that abandons deployment.</param>
+    /// <param name="ready">Callback after every deployed hero reaches its point.</param>
+    /// <param name="scene">Borrowed camp projection and detached original authoring points.</param>
+    internal void Assemble(FightReport report, System.Action cancel, System.Action ready,
+        BattleGatheringSceneAvailable scene)
+    {
+        foreach (var item in fightContents) item.SetActive(false);
+        passage.Assemble(this, report, cancel, ready, scene);
+    }
+
+    /// <summary>Authored lane template.</summary>
+    /// <returns>Room template bound in the HUD prefab.</returns>
+    internal BattleLaneView GetRoom()
+    {
+        return room;
+    }
+
+    /// <summary>Looks up the authored hero model by configuration key.</summary>
+    /// <param name="id">Hero model configuration key.</param>
+    /// <returns>Authored hero skeleton.</returns>
+    internal SkeletonDataAsset FindModel(int id)
+    {
+        return heroes[System.Array.IndexOf(heroIds, id)];
+    }
+
+    /// <summary>Connects the room's private camera projection to its authored surface.</summary>
+    /// <param name="index">Authored surface index.</param>
+    /// <param name="lane">Instantiated room owned by this fight.</param>
+    internal void AttachIndicators(int index, BattleLaneView lane)
+    {
+        lane.AttachIndicators(indicators, surfaces[index].rectTransform, encounter =>
+        {
+            UpdateLane(index, encounter);
+            passage.BeginEncounter(index, lane.bossPresent);
+        }, won => passage.EndRoute(index, won), (current, maximum, attaching) =>
+            passage.UpdateBossHealth(index, current, maximum, attaching));
     }
 
     /// <summary>Connects a room camera and labels its lane.</summary>
     /// <param name="index">Display index.</param>
     /// <param name="laneNumber">Configured team number.</param>
     /// <param name="texture">Live camera output.</param>
-    internal void ShowLane(int index, int laneNumber, RenderTexture texture)
+    /// <param name="power">Frozen team combat power.</param>
+    internal void ShowLane(int index, int laneNumber, int power, RenderTexture texture)
     {
         surfaces[index].texture = texture;
         teams[index].text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_TEAM), laneNumber);
+        combatPowers[index].text = power.ToString();
         stages[index].text = CommonText.Get(Config.Excel.TEXT_FIGHT_STAGE);
         cleared[index].SetActive(false);
         fallen[index].SetActive(false);
@@ -92,23 +172,22 @@ public sealed class UIFight : UIWidget<VMFight>
     /// <summary>Displays the opening battle HUD.</summary>
     internal void Begin()
     {
+        foreach (var item in fightContents) item.SetActive(true);
+        foreach (var item in cleared) item.SetActive(false);
+        foreach (var item in fallen) item.SetActive(false);
         overview.SetActive(false);
+        passage.EnterBattle();
         vm.Report = CommonText.Get(Config.Excel.TEXT_FIGHT_HINT);
     }
 
-    /// <summary>Displays the progress and outcome for one lane.</summary>
+    /// <summary>Selects the source encounter segment without cumulative action filling.</summary>
     /// <param name="index">Display index.</param>
-    /// <param name="progress">Fraction played.</param>
-    /// <param name="finished">Whether the final action has played.</param>
-    /// <param name="survived">Whether the hero survived.</param>
-    internal void UpdateLane(int index, float progress, bool finished, bool survived)
+    /// <param name="encounter">Zero-based selected encounter.</param>
+    internal void UpdateLane(int index, int encounter)
     {
-        progressBars[index].fillAmount = progress;
-        if (finished)
-        {
-            cleared[index].SetActive(survived);
-            fallen[index].SetActive(!survived);
-        }
+        progressBars[index].fillAmount = encounter == 0 ? 1 : 0;
+        middleProgress[index].fillAmount = encounter == 1 ? 1 : 0;
+        bossProgress[index].fillAmount = encounter == 2 ? 1 : 0;
     }
 
     /// <summary>Displays the current playback multiplier.</summary>
@@ -120,30 +199,39 @@ public sealed class UIFight : UIWidget<VMFight>
 
     /// <summary>Displays the final team overview.</summary>
     /// <param name="report">Calculated local combat result.</param>
-    internal void ShowResult(FightReport report)
+    /// <param name="task">Actual issued task after the accepted settlement.</param>
+    internal void ShowResult(FightReport report, TaskEntity task)
     {
+        indicators.Clear();
         int textId = report.won ? Config.Excel.TEXT_FIGHT_WIN : Config.Excel.TEXT_FIGHT_LOSS;
+        foreach (var item in fightContents) item.SetActive(false);
+        continueButton.gameObject.SetActive(true);
+        resultUnderlay.SetActive(true);
         overview.SetActive(true);
-        title.text = string.Format(CommonText.Get(textId), report.wins, report.lanes);
+        title.text = string.Empty;
+        passage.ShowOutcome(report, task);
         for (int i = 0; i < outcomes.Length; i++)
         {
-            var actions = report.actions.Where(action => Config.Excel.fightLaneConfig[action.laneId].Lane == i+1);
+            var actions = report.formation[i].encounters.SelectMany(room => room.rounds)
+                .SelectMany(round => round.actions);
             int remainingHp = actions.Last().heroHp;
             int laneText = remainingHp > 0 ? Config.Excel.TEXT_FIGHT_CLEARED : Config.Excel.TEXT_FIGHT_FALLEN;
             outcomes[i].text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_CARD),
                 i+1, CommonText.Get(laneText),
                 actions.Where(action => action.heroAttacked).Sum(action => action.damage), remainingHp);
+            outcomes[i].gameObject.SetActive(false);
         }
         continueButton.GetComponent<Image>().sprite = returnSprite;
-        continueButton.anchorMin = continueButton.anchorMax = new Vector2(.5f,.17f);
+        continueButton.anchorMin = continueButton.anchorMax = new Vector2(.5f,.15525f);
         continueButton.pivot = new Vector2(.5f,.5f);
         continueButton.anchoredPosition = Vector2.zero;
-        continueButton.sizeDelta = new Vector2(335,108);
+        continueButton.sizeDelta = new Vector2(357,141.525f);
         continueLabel.anchorMin = Vector2.zero;
         continueLabel.anchorMax = Vector2.one;
         continueLabel.offsetMin = continueLabel.offsetMax = Vector2.zero;
+        continueLabel.GetComponent<Text>().fontSize = 59;
         vm.Report = string.Empty;
-        vm.ContinueLabel = CommonText.Get(Config.Excel.TEXT_FIGHT_RETURN);
+        vm.ContinueLabel = CommonText.Get(Config.Excel.TEXT_FIGHT_RETURN_TOWN);
     }
 
     /// <summary>Connects the continuation control.</summary>

@@ -43,6 +43,18 @@ namespace Config
         public int DamageDivisor { get; private set; }
 
         /// <summary>
+        /// MiddleMonsters
+        /// </summary>
+        [JsonProperty]
+        public List<int> MiddleMonsters { get; private set; }
+
+        /// <summary>
+        /// LowerMonsters
+        /// </summary>
+        [JsonProperty]
+        public List<int> LowerMonsters { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightWave exists)

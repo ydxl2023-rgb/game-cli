@@ -310,6 +310,26 @@ public static class MiniwowRecruitSetup
         try
         {
             ConfigureGraphics(root);
+            foreach (var image in root.GetComponentsInChildren<Image>(true))
+            {
+                if (image.name.StartsWith("LockedStage"))
+                    image.color = Color.white;
+                if (image.name == "FirstClearBadge")
+                    image.color = new Color32(195,167,131,255);
+                if (image.name == "DetailDim")
+                    image.color = new Color(0, 0, 0, .65f);
+                if (image.name == "FirstDrop" || image.name == "SecondDrop" || image.name == "ThirdDrop")
+                    image.color = Color.white;
+                if (image.name == "MapBackground" || image.name == "AreaLandscape" || image.name == "DispatchBar"
+                    || image.name == "MapTaskBacking" || image.name == "RestBoard")
+                    image.preserveAspect = false;
+            }
+            var signature = root.GetComponentsInChildren<Text>(true)
+                .Single(text => text.name == "DescriptionSource");
+            signature.horizontalOverflow = HorizontalWrapMode.Overflow;
+            var firstClear = root.GetComponentsInChildren<Text>(true)
+                .Single(text => text.name == "FirstClearCaption");
+            firstClear.verticalOverflow = VerticalWrapMode.Overflow;
             BindGuide(root, "StageClick", "Level/ExploreMapPage/BossLayer/101001/Button");
             BindGuide(root, "SelectClick", "Level/BossListPage/List/0");
             PrefabUtility.SaveAsPrefabAsset(root, path);

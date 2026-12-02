@@ -389,6 +389,42 @@ namespace Config
         public const int TEXT_FIGHT_CARD = 309025;
         public const int TEXT_FIGHT_CLEARED = 309026;
         public const int TEXT_FIGHT_FALLEN = 309027;
+        public const int TEXT_FIGHT_GATHERING = 309100;
+        public const int TEXT_FIGHT_DEPART = 309101;
+        public const int TEXT_FIGHT_BOSS_ALERT = 309102;
+        public const int TEXT_FIGHT_BOSS_NAME = 309103;
+        public const int TEXT_FIGHT_CLEAVE = 309104;
+        public const int TEXT_FIGHT_DODGE = 309105;
+        public const int TEXT_FIGHT_LANE_SUCCESS = 309106;
+        public const int TEXT_FIGHT_LANE_FAILURE = 309107;
+        public const int TEXT_FIGHT_RETURN_TOWN = 309108;
+        public const int TEXT_FIGHT_RETURN_LOAD = 309109;
+        public const int TEXT_FIGHT_CLEAR_REWARD = 309110;
+        public const int TEXT_FIGHT_TEAM_HEADER = 309111;
+        public const int TEXT_FIGHT_FIRST_CLEAR = 309112;
+        public const int TEXT_FIGHT_REWARD_TASK = 309113;
+        public const int TEXT_FIGHT_GATHER_TITLE = 309114;
+        public const int TEXT_FIGHT_KAI_SKILL = 309120;
+        public const int TEXT_FIGHT_COMBO_BUFF = 309121;
+        public const int TEXT_FIGHT_TRADE_COUNTS = 309122;
+        public const int TEXT_FIGHT_GALEN_SKILL = 309123;
+        public const int TEXT_FIGHT_TOBY_SKILL = 309124;
+        public const int TEXT_BATTLE_AREA_PLAIN = 309125;
+        public const int TEXT_BATTLE_MAP_TASK = 309126;
+        public const int TEXT_BATTLE_AREA_ORDER = 309127;
+        public const int TEXT_BATTLE_AREA_SIGNATURE = 309128;
+        public const int TEXT_BATTLE_MAP_RESOURCE = 309129;
+        public const int TEXT_FIGHT_PROFESSION_COUNT = 309130;
+        public const int TEXT_FIGHT_EDIT_TEAM = 309201;
+        public const int TEXT_FIGHT_SWAP = 309202;
+        public const int TEXT_FIGHT_REPLACE = 309203;
+        public const int TEXT_FIGHT_HEALTH = 309204;
+        public const int TEXT_FIGHT_NO_SWAPS = 309205;
+        public const int TEXT_BATTLE_MAP_ITEM_LEVEL = 309131;
+        public const int TEXT_FIGHT_SKILL_NAME_FORMAT = 309132;
+        public const int TEXT_FIGHT_KAI_SKILL_NAME = 309133;
+        public const int TEXT_FIGHT_GALEN_SKILL_NAME = 309134;
+        public const int TEXT_FIGHT_TOBY_SKILL_NAME = 309135;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

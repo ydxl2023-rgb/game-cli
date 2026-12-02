@@ -61,6 +61,24 @@ namespace Config
         public int NameTextID { get; private set; }
 
         /// <summary>
+        /// DisplayOrder
+        /// </summary>
+        [JsonProperty]
+        public int DisplayOrder { get; private set; }
+
+        /// <summary>
+        /// ActionGap
+        /// </summary>
+        [JsonProperty]
+        public float ActionGap { get; private set; }
+
+        /// <summary>
+        /// BossActionGap
+        /// </summary>
+        [JsonProperty]
+        public float BossActionGap { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightLane exists)
