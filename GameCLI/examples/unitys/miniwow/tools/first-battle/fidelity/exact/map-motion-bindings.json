@@ -1,0 +1,117 @@
+{
+  "source": "ExploreMapPage.anim",
+  "bound": [
+    {
+      "source": "MapTitle",
+      "target": "MapVisible/Title",
+      "tracks": 2
+    },
+    {
+      "source": "DispatchList",
+      "target": "MapVisible/MapControlsVisible/MapMotion_DispatchList",
+      "tracks": 4
+    },
+    {
+      "source": "EventCom",
+      "target": "MapVisible/MapControlsVisible/MapMotion_EventCom",
+      "tracks": 2
+    },
+    {
+      "source": "HeroLayer",
+      "target": "MapVisible/MapMotion_HeroLayer",
+      "tracks": 3
+    },
+    {
+      "source": "BG",
+      "target": "MapVisible/MapBackground",
+      "tracks": 3
+    },
+    {
+      "source": "n66",
+      "target": "MapVisible/MapControlsVisible/DispatchBar",
+      "tracks": 4
+    },
+    {
+      "source": "ResList",
+      "target": "MapVisible/MapMotion_ResList",
+      "tracks": 2
+    },
+    {
+      "source": "TaskCom",
+      "target": "MapVisible/MapMotion_TaskCom",
+      "tracks": 4
+    },
+    {
+      "source": "ShotBg",
+      "target": "MapVisible/MapTownSnapshot",
+      "tracks": 4
+    },
+    {
+      "source": "n13",
+      "target": "MapVisible/MapTitleBacking",
+      "tracks": 3
+    },
+    {
+      "source": "BossLayer",
+      "target": "MapVisible/MapMotion_BossLayer",
+      "tracks": 1
+    },
+    {
+      "source": "SwitchMapBtn",
+      "target": "MapVisible/MapControlsVisible/RegionLabel",
+      "tracks": 2
+    },
+    {
+      "source": "CloseBtn",
+      "target": "MapVisible/MapControlsVisible/CloseClick",
+      "tracks": 3
+    },
+    {
+      "source": "n62",
+      "target": "MapVisible/MapMotion_n62",
+      "tracks": 2
+    }
+  ],
+  "absent": [
+    {
+      "name": "BulletScreenLayer",
+      "reason": "No product control displayed"
+    },
+    {
+      "name": "UnlockTips",
+      "reason": "No product control displayed"
+    },
+    {
+      "name": "n71",
+      "reason": "No product control displayed"
+    },
+    {
+      "name": "n72",
+      "reason": "No product control displayed"
+    },
+    {
+      "name": "ExploreLevelBtn",
+      "reason": "No product control displayed"
+    },
+    {
+      "name": "n60",
+      "reason": "No product control displayed"
+    },
+    {
+      "name": "UnlockJumpButton",
+      "reason": "No product control displayed"
+    },
+    {
+      "name": "UnlockButton",
+      "reason": "No product control displayed"
+    },
+    {
+      "name": "TipsBubble",
+      "reason": "No product control displayed"
+    },
+    {
+      "name": "SearchBtn",
+      "reason": "No product control displayed"
+    }
+  ]
+}

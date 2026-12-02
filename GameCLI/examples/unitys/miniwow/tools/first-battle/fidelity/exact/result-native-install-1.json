@@ -1,0 +1,272 @@
+{
+  "dryRun": false,
+  "source": [
+    {
+      "name": "Common",
+      "path": "extracted-resources/assets/data/ui/atlas/common/common_fui.bytes",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    {
+      "name": "GroupBattle",
+      "path": "extracted-resources/assets/data/ui/atlas/groupbattle/groupbattle_fui.bytes",
+      "sha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a"
+    },
+    {
+      "name": "Loading",
+      "path": "extracted-resources/assets/data/ui/atlas/loading/loading_fui.bytes",
+      "sha256": "81bfc1c8e280c3f2801e05a77687c19c4b987a34a7d111d70f95eb75fa203cd6"
+    }
+  ],
+  "moves": [
+    {
+      "previous": "Assets/Data/Widgets/BattleEntry/Images/common_bg_24.png",
+      "destination": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+      "guid": "d060d5ac8726f334ba26b25b41a7da0d"
+    },
+    {
+      "previous": "Assets/Data/Widgets/BattleEntry/Images/big_whistle.png",
+      "destination": "Assets/Data/Widgets/Common/Icons/big_whistle.png",
+      "guid": "bb9d8ede482539c4db13ced4bca5c1bf"
+    }
+  ],
+  "pages": [
+    {
+      "page": "Assets/Data/Widgets/BattleEntry/UIBattlePassage.prefab",
+      "nodes": [
+        {
+          "name": "RewardDivider",
+          "position": [
+            177.0,
+            -1627.5
+          ],
+          "size": [
+            16.5,
+            192.0
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "sprite": "Assets/Data/Widgets/BattleEntry/Images/fight_line_1.png",
+          "font": null,
+          "fontSize": 0,
+          "color": "FFFFFFFF"
+        },
+        {
+          "name": "RewardCaption",
+          "position": [
+            85.5,
+            -1683.0
+          ],
+          "size": [
+            73.5,
+            90.0
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "sprite": null,
+          "font": "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf",
+          "fontSize": 33,
+          "color": "EAD8BAFF"
+        },
+        {
+          "name": "RewardItem",
+          "position": [
+            234.0,
+            -1650.0
+          ],
+          "size": [
+            231.0,
+            235.5
+          ],
+          "scale": [
+            0.6,
+            0.6
+          ],
+          "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+          "font": null,
+          "fontSize": 0,
+          "color": "FFFFFFFF"
+        },
+        {
+          "name": "Whistle",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            231.0,
+            235.5
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "sprite": "Assets/Data/Widgets/Common/Icons/big_whistle.png",
+          "font": null,
+          "fontSize": 0,
+          "color": "FFFFFFFF"
+        },
+        {
+          "name": "RewardQuantity",
+          "position": [
+            24.0,
+            -154.5
+          ],
+          "size": [
+            183.0,
+            63.0
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "sprite": null,
+          "font": "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf",
+          "fontSize": 45,
+          "color": "FFFFFFFF"
+        },
+        {
+          "name": "LoadingLabel",
+          "position": [
+            258.0,
+            -1914.0
+          ],
+          "size": [
+            562.5,
+            238.5
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "sprite": null,
+          "font": "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf",
+          "fontSize": 60,
+          "color": "FFFFFFFF"
+        }
+      ]
+    },
+    {
+      "page": "Assets/Data/Widgets/BattleEntry/UIFight.prefab",
+      "nodes": [
+        {
+          "name": "RewardDivider",
+          "position": [
+            177.0,
+            -1627.5
+          ],
+          "size": [
+            16.5,
+            192.0
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "sprite": "Assets/Data/Widgets/BattleEntry/Images/fight_line_1.png",
+          "font": null,
+          "fontSize": 0,
+          "color": "FFFFFFFF"
+        },
+        {
+          "name": "RewardCaption",
+          "position": [
+            85.5,
+            -1683.0
+          ],
+          "size": [
+            73.5,
+            90.0
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "sprite": null,
+          "font": "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf",
+          "fontSize": 33,
+          "color": "EAD8BAFF"
+        },
+        {
+          "name": "RewardItem",
+          "position": [
+            234.0,
+            -1650.0
+          ],
+          "size": [
+            231.0,
+            235.5
+          ],
+          "scale": [
+            0.6,
+            0.6
+          ],
+          "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+          "font": null,
+          "fontSize": 0,
+          "color": "FFFFFFFF"
+        },
+        {
+          "name": "Whistle",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            231.0,
+            235.5
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "sprite": "Assets/Data/Widgets/Common/Icons/big_whistle.png",
+          "font": null,
+          "fontSize": 0,
+          "color": "FFFFFFFF"
+        },
+        {
+          "name": "RewardQuantity",
+          "position": [
+            24.0,
+            -154.5
+          ],
+          "size": [
+            183.0,
+            63.0
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "sprite": null,
+          "font": "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf",
+          "fontSize": 45,
+          "color": "FFFFFFFF"
+        },
+        {
+          "name": "LoadingLabel",
+          "position": [
+            258.0,
+            -1914.0
+          ],
+          "size": [
+            562.5,
+            238.5
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "sprite": null,
+          "font": "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf",
+          "fontSize": 60,
+          "color": "FFFFFFFF"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "args": [
+    ".codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+    "-loglevel",
+    "warning",
+    "-y",
+    "-ss",
+    "240",
+    "-i",
+    "D:/sv_client/参考视频.mp4",
+    "-t",
+    "70",
+    "-vf",
+    "fps=1,scale=144:320,tile=10x7",
+    "-frames:v",
+    "1",
+    "examples\\unitys\\miniwow\\tools\\first-battle\\fidelity\\acceptance\\independent-final2\\reference-240-310-contact.jpg"
+  ],
+  "returnCode": 0,
+  "stdout": "",
+  "stderr": "[mjpeg @ 0000021cf7830480] bitrate tolerance 4000000 too small for bitrate 200000, overriding\n[image2 @ 0000021cf7ab5a40] The specified filename 'examples\\unitys\\miniwow\\tools\\first-battle\\fidelity\\acceptance\\independent-final2\\reference-240-310-contact.jpg' does not contain an image sequence pattern or a pattern is invalid.\n[image2 @ 0000021cf7ab5a40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.\n"
+}

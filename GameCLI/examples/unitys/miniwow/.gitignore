@@ -112,3 +112,51 @@ __pycache__/
 /tools/expression-tests/obj/
 /tools/task-config/ExpressionValidation/bin/
 /tools/task-config/ExpressionValidation/obj/
+
+# Android package, generated bundle index and staged AssetBundles
+/client/Android/
+/client/Assets/Resources/xbundlesheet.bytes
+/client/Assets/Resources/xbundlesheet.bytes.meta
+/client/Assets/StreamingAssets.meta
+/client/Assets/StreamingAssets/[0-9]*
+/client/Assets/StreamingAssets/miniwow_*
+/client/UIAdaptationScreenshots/
+
+# Local Android diagnosis captures, save checkpoints and source snapshots
+/tools/android-build/before/
+/tools/android-build/**/*.before.cs
+/tools/android-build/**/*.before.prefab
+/tools/android-build/**/*.diff
+/tools/android-build/**/*.png
+/tools/android-build/**/*.apk
+/tools/android-build/**/*.xml
+/tools/android-build/**/*-logcat.txt
+/tools/android-build/**/*-command.json
+/tools/android-build/**/user-checkpoint-decoded.json
+
+# Reproducible full-resolution UI previews; committed contact sheets and reports remain visible
+/tools/ui-adaptation/before/
+/tools/ui-adaptation/layout-repair-before/
+/tools/ui-adaptation/after/*.png
+/tools/ui-adaptation/after-safe/*.png
+/tools/ui-adaptation/repair-after/*.png
+/tools/ui-adaptation/repair-after-safe/*.png
+!/tools/ui-adaptation/repair-after/*-contact.png
+!/tools/ui-adaptation/repair-after-safe/*-contact.png
+/tools/ui-adaptation/error.txt
+/tools/ui-adaptation/preview-harness-first-error.txt
+/tools/ui-adaptation/*-cli.txt
+!/tools/ui-adaptation/*-completed-cli.txt
+/tools/launch/portrait-preview-result.json
+/tools/launch/responsive-20261202/Launch.before.prefab.txt
+
+# Historical first-battle captures, extracted frames and frozen input archives
+/tools/first-battle/fidelity/**/*.zip
+/tools/first-battle/fidelity/**/*.mp4
+/tools/first-battle/fidelity/**/*.jsonl
+/tools/first-battle/fidelity/**/video/
+/tools/first-battle/fidelity/**/*.before.xlsx
+/tools/first-battle/fidelity/goal-progress19/video-review/
+/tools/first-battle/fidelity/strict/**/*.jpg
+/tools/first-battle/mw024/**/*.jsonl
+/tools/first-battle/mw024/**/*.png
