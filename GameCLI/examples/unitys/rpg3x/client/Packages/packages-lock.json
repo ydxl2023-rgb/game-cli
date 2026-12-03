@@ -26,6 +26,20 @@
       "source": "local",
       "dependencies": {}
     },
+    "com.oathx.maths": {
+      "version": "file:../LocalPackages/com.oathx.maths",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
+    "com.oathx.pathfinder": {
+      "version": "file:../LocalPackages/com.oathx.pathfinder",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.oathx.maths": "0.1.0"
+      }
+    },
     "com.oathx.rpc": {
       "version": "file:../LocalPackages/com.oathx.rpc",
       "depth": 0,

@@ -1,0 +1,38 @@
+using System;
+using System.IO;
+using UnityEngine;
+using UnityEditor;
+using Oathx.Pathfinder;
+using Oathx.Battle.Maths;
+[InitializeOnLoad]
+public static class FormationProbe
+{
+ static FormationProbe(){EditorApplication.update+=Run;}
+ static void Check(bool value,string message){if(!value)throw new Exception(message);}
+ static void Run()
+ {
+  const string marker="Library/FormationProbe.request";
+  if(!File.Exists(marker)||EditorApplication.isCompiling)return;
+  File.Delete(marker);
+  try
+  {
+   var walk=new bool[128*128];Array.Fill(walk,true);
+   var map=new GridMap(128,128,f64.One,F64Vector3D.Zero,walk,new f64[walk.Length],f64.One,true);
+   var nav=new PathfinderService(map);
+   foreach(FormationShape shape in Enum.GetValues(typeof(FormationShape)))
+   {
+    var options=new FormationOptions{shape=shape,nodeCount=20};
+    var nodes=nav.GetFormationContour(new Vector3(64.5f,9,64.5f),options);
+    Check(nodes.Count==20&&nodes[0].status==FormationNodeStatus.Walkable,"sample count");
+    Check(nav.TryAddAgent(1,nodes[0].navigationPosition,f64.FromInt(4)),"register slot");
+    Check(nav.TrySetDestination(1,nodes[10].cell),"target slot");
+    for(int i=0;i<600;i++)nav.Update(f64.Ratio(1,30),2);
+    Check(!nav.HasDestination(1),"reach slot");nav.RemoveAgent(1);
+   }
+   bool invalid=false;try{nav.GetFormationContour(new Vector3(float.NaN,0,0));}catch(ArgumentOutOfRangeException){invalid=true;}
+   Check(invalid,"Unity coordinate validation");
+   File.WriteAllText("../runs/20261203-formation-contour/unity-results.txt","PASS four Unity Vector3 contours, 80 retained slots, registration and arrival at formation slots, invalid coordinates");
+  }
+  catch(Exception e){File.WriteAllText("Library/FormationProbe.error.txt",e.ToString());}
+ }
+}

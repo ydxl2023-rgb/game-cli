@@ -71,3 +71,27 @@ Agent 配置已安装到 `C:/Users/Administrator/.codex/skills/rpg3x-migration`�
 Home 的历史正交总览已替换为原作透视相机：35°/-135°、FOV25、原145.9焦点投影距离、裁面0.3/200；补偿导入高度偏移，支持有界拖动和缩放。独立复核确认205模型的位置和布局未变。1080×1920截图与完整运行用例在 `runs/20261201-home-entry/`，源码0规范错误、架构0问题，4项人工复核保留原报告。
 
 完整行为映射、复现和边界见 `modules/home-entry/README.md`。这是 Editor Local 主城入口，不是真实在线认证；Player 配置与资源打包、手机触摸实机、角色/导航/战斗仍未完成，不推进M1/M2整体状态。
+
+## 动态导航切片（2026-12-03）
+
+com.oathx.pathfinder 已加入 DynamicGrid 动态阻挡、路径失效保留目标重算、GridCrowd 格子预约/侧让与轮转搜索预算；纯C#回归和Unity32角色两种地图600步验收通过，均零重叠/阻挡违规。500x500平均1.688ms/P95 11.146ms/最大20.238ms，仅调度计时；不是连续RVO或无死锁保证，尚未接入Battle角色。详见 runs/20261203-dynamic-pathfinder/README.md。
+
+## 路径离墙与平滑切片（2026-12-03）
+
+状态accepted（独立规则验收及Editor运行范围）。GridClearance软墙距代价与GridCrowd保守平地直线简化已接入性能场景，保留逐格原始路径及整段动态预约；窄路不硬封，坡面回退逐格。Unity32角色600步，64/500地图均0重叠0阻挡违规，跳过913/895中间点。性能与边界见 runs/20261203-path-smoothing/README.md；不代表Battle业务或Player发布验收。
+
+## 全面导航性能基线（2026-12-03）
+
+完成64组19200查询、19组13800多角色tick、6组Unity动态测试及保存的Level0资产查询，通行/重叠违规均0。512密集拥堵明显超预算（Unity128图P95约51ms），平滑增加分配和预约成本；开阔图Standard快于分层。Level0保存资产仍是全平全通行，不代表隆起地形。未改算法，完整数据与边界见 runs/20261203-pathfinder-full-performance/README.md。
+
+## 寻路统一入口（2026-12-03）
+
+PathfinderService为唯一公开运行操作入口，底层搜索/阻挡/角色/平滑类全部internal，业务仅获取只读角色状态。Sample和Editor调用已迁移；独立程序集封装测试、停止/恢复/移除/安全阻挡测试及Unity避让600步、独立32角色运行通过。见 runs/20261203-pathfinder-facade/README.md。
+
+## 寻路坐标便捷重载（2026-12-03）
+
+PathfinderService新增GridCell/定点世界坐标与TryFindPath、TryAddAgent、TrySetDestination等重载，Unity适配提供Vector3与float速度。外部入口保持统一，失败保留状态、越界不夹取，角色仍取格中心。外部程序集回归、Unity真实Vector3测试、独立审查、规范检查通过，见 runs/20261203-pathfinder-overloads/README.md。
+
+## 编队轮廓采样（2026-12-03）
+
+PathfinderService.GetFormationContour支持圆/凹五角星/梯形/三角形，固定点几何、保角点与有序槽位，标记阻挡/越界/同格并区分精确轮廓和格中心。纯C#、独立验收及Unity Vector3到达槽位测试通过。当前仅轮廓节点，不负责填充或角色匹配；见 runs/20261203-formation-contour/README.md。

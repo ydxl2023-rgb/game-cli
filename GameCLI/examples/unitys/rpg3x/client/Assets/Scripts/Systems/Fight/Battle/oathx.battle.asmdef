@@ -1,6 +1,10 @@
 {
-    "name": "oathx.battle",
-    "rootNamespace": "Oathx.Battle",
-    "noEngineReferences": true,
-    "overrideReferences": true
+  "name": "oathx.battle",
+  "rootNamespace": "Oathx.Battle",
+  "noEngineReferences": true,
+  "overrideReferences": true,
+  "references": [
+    "oathx.maths",
+    "oathx.pathfinder"
+  ]
 }
