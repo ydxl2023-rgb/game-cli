@@ -181,6 +181,9 @@ public static class HomeAssetsSetup
     /// <returns>Grid measurements and nearest valid source spawn.</returns>
     private static object BakeGrid()
     {
+        if (AssetDatabase.LoadAssetAtPath<UnityEngine.Object>("Assets/Data/Navigation/HomeBakeProfile.asset"))
+            return HomeTerrainSetup.BakeNavigation();
+
         var data = JObject.Parse(File.ReadAllText("Assets/Editor/HomeSource/navigation.json"));
         var vertices = data["vertices"].Select(v => new Vector3((float)v["x"], (float)v["y"] - 35f,
             (float)v["z"])).ToArray();
