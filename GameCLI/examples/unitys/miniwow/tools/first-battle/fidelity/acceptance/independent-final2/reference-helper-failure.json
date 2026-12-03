@@ -1,0 +1,5 @@
+{
+  "command": "analyze-video.ps1 -Action scan -Depth deep -Mode ui-motion -Video D:/sv_client/参考视频.mp4",
+  "failure": "FFmpeg did not produce atlas tile #23 at 00:09:02.934",
+  "fallback": "Local FFmpeg targeted 240–310 aggregate retained with actual args/output; exact source 244 full frame reused from parent same-session analyze-video evidence."
+}

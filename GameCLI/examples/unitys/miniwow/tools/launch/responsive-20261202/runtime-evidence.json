@@ -1,0 +1,99 @@
+[
+  {
+    "arguments": [
+      "call",
+      "--invoke-type",
+      "MiniwowHomeProbe",
+      "--invoke-member",
+      "SetResolution",
+      "--args-json",
+      "[1080,1920]"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "reflection call completed",
+      "data": {
+        "invokeType": "MiniwowHomeProbe",
+        "invokeMember": "SetResolution",
+        "resolvedMember": "SetResolution",
+        "returnIsVoid": true,
+        "returnType": "System.Void",
+        "returnSummary": "",
+        "respondedAtUtc": "2026-12-02T03:44:50.9627753Z"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "arguments": [
+      "call",
+      "--invoke-type",
+      "Oathx.Core.XLauncher",
+      "--invoke-member",
+      "Show"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "reflection call completed",
+      "data": {
+        "invokeType": "Oathx.Core.XLauncher",
+        "invokeMember": "Show",
+        "resolvedMember": "Show",
+        "returnIsVoid": true,
+        "returnType": "System.Void",
+        "returnSummary": "",
+        "respondedAtUtc": "2026-12-02T03:44:51.3258016Z"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "arguments": [
+      "call",
+      "--invoke-type",
+      "Oathx.Core.XLauncher",
+      "--invoke-member",
+      "ShowLoading",
+      "--args-json",
+      "[\"Loading...\"]"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "reflection call completed",
+      "data": {
+        "invokeType": "Oathx.Core.XLauncher",
+        "invokeMember": "ShowLoading",
+        "resolvedMember": "ShowLoading",
+        "returnIsVoid": true,
+        "returnType": "System.Void",
+        "returnSummary": "",
+        "respondedAtUtc": "2026-12-02T03:44:51.4071888Z"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "arguments": [
+      "call",
+      "--invoke-type",
+      "Oathx.Core.XLauncher",
+      "--invoke-member",
+      "UpdateProgress",
+      "--args-json",
+      "[0.375,\"Loading...\"]"
+    ],
+    "result": null
+  }
+]

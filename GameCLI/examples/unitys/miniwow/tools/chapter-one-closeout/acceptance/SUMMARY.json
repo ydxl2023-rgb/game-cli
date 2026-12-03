@@ -1,0 +1,1118 @@
+{
+  "schemaVersion": "miniwow-independent-acceptance/1",
+  "reviewedAt": "2026-12-03T03:34:55.155757+08:00",
+  "reviewer": "/root/acceptance",
+  "implementer": "/root",
+  "status": "passed",
+  "acceptedWithinAuthorizedScope": true,
+  "requiredFailed": [],
+  "requiredIncomplete": [],
+  "tasks": {
+    "MW-024": {
+      "status": "passed",
+      "requirements": [
+        "reward83010",
+        "strongweak",
+        "contracts",
+        "boundaries",
+        "health-close",
+        "loading",
+        "model",
+        "legacy",
+        "aba",
+        "swapped",
+        "multi1",
+        "multi2",
+        "historical-base",
+        "current1",
+        "current2",
+        "old-strong1",
+        "old-strong2",
+        "old-weak1",
+        "old-weak2",
+        "same-input-speeds",
+        "viewport-1920-full",
+        "viewport-1920-safe",
+        "viewport-2160-full",
+        "viewport-2160-safe",
+        "viewport-2340-full",
+        "viewport-2340-safe",
+        "viewport-2400-full",
+        "viewport-2400-safe",
+        "viewport-audit",
+        "marker-authoring",
+        "patient1",
+        "late-entry",
+        "native-final",
+        "save-integrity"
+      ]
+    },
+    "MW-015": {
+      "status": "passed",
+      "requirements": [
+        "fresh18",
+        "opening",
+        "save-integrity"
+      ]
+    },
+    "MW-017": {
+      "status": "passed",
+      "requirements": [
+        "features",
+        "save-integrity"
+      ]
+    },
+    "MW-025": {
+      "status": "passed",
+      "requirements": [
+        "fresh18",
+        "reward83010",
+        "viewport-1920-full",
+        "viewport-1920-safe",
+        "viewport-2160-full",
+        "viewport-2160-safe",
+        "viewport-2340-full",
+        "viewport-2340-safe",
+        "viewport-2400-full",
+        "viewport-2400-safe",
+        "viewport-audit",
+        "patient1",
+        "economy",
+        "static",
+        "native-final",
+        "save-integrity"
+      ]
+    }
+  },
+  "project": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+    "projectId": "p-fac9bb57-0a72-4db3-9f48-7d42e95f37a3",
+    "unityProjectId": "83c29c9f-21c1-4597-9691-6707ca146fa7",
+    "editorPid": 66324
+  },
+  "candidate": {
+    "path": "../candidate-reward-repaired.json",
+    "files": 5290,
+    "sha256": "6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829"
+  },
+  "currentUserProtection": {
+    "namespace": "GameCLI/Miniwow",
+    "archiveSha256": "ebcf493b53daae801f8412944e06aa8e6b2eb882fa86150820f5398a1d22d965",
+    "completedProtectionCases": 48,
+    "allRestored": true,
+    "bothFinalPlayFlagsFalse": true,
+    "finalFrozenChanges": 0
+  },
+  "static": {
+    "codePassed": true,
+    "issueSeverityCounts": {
+      "review": 7
+    },
+    "architecturePassed": true,
+    "manualReviewReference": "STATIC-REVIEW.md",
+    "sourceDrift": "stale; baseline not refreshed"
+  },
+  "requiredChecks": [
+    {
+      "id": "fresh18",
+      "tasks": [
+        "MW-015",
+        "MW-025"
+      ],
+      "requirement": "同一全新档自然完成18项、首战、手领400及完整重启后章界60212",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-fresh-01/scoped-result.json",
+          "sha256": "d49fde00f519a879251774a204bccde573a91c45db4845e55b5a8b61b502f100"
+        },
+        {
+          "path": "final-fresh-01/natural-final.json",
+          "sha256": "58fd53a0ff6848a6bc0c748940e4864619e64564354564e8cb77d6894e9c71a5"
+        },
+        {
+          "path": "final-fresh-01/natural-economy-audit.json",
+          "sha256": "64a090048df169c4875110df28541548e2332c557cf7096c311ed939715a28f1"
+        }
+      ]
+    },
+    {
+      "id": "reward83010",
+      "tasks": [
+        "MW-024",
+        "MW-025"
+      ],
+      "requirement": "60106原生图标、本地化奖励标题与83010一次发放",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "reward-claim-independent-01/scoped-result.json",
+          "sha256": "67a53d9cafee3082ef92e81baf7d7e3760ebcbe52b15f4c3e9de95e71de6bdb0"
+        },
+        {
+          "path": "reward-repaired-static-audit.json",
+          "sha256": "15d1d0d67b5d665b3267d85e5ee0779331f16caf28076e166fb061385088f453"
+        }
+      ],
+      "note": "定向保留完成未领取检查点，不冒称第二次完整新档。完整新档另有fresh18。"
+    },
+    {
+      "id": "features",
+      "tasks": [
+        "MW-017"
+      ],
+      "requirement": "领取前后条件、直接意图、可见/锁定组合、未实现反馈和完整重登",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-01/features/scoped-result.json",
+          "sha256": "4e5cc1b276aa9e7b8994309791e1a006851b22329334389fda2f7df74001f064"
+        }
+      ]
+    },
+    {
+      "id": "opening",
+      "tasks": [
+        "MW-015"
+      ],
+      "requirement": "真实自然结束、跳过暂停/取消继续、prepare跳过/返回、释放与旧已领章迁移",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-01/opening/scoped-result.json",
+          "sha256": "54efdcd8fe2544791ab75a19b344f4bd04e46d9c0845a29f3fb548aa20c92e74"
+        },
+        {
+          "path": "final-suite-01/opening/prepare-skip-result.json",
+          "sha256": "e4fd89a62826753926965ccdabf0c64191acff54b418431353bcfb20b71a1bc3"
+        },
+        {
+          "path": "final-suite-01/opening/prepare-return-result.json",
+          "sha256": "e4fd89a62826753926965ccdabf0c64191acff54b418431353bcfb20b71a1bc3"
+        },
+        {
+          "path": "final-suite-01/opening/skip-cancel-paused-music.json",
+          "sha256": "916c89043da0ca0150417d2b7487dae52e67bb2033b9a6d07ea39aa5dac088d2"
+        },
+        {
+          "path": "final-suite-01/opening/skip-cancel-resumed-music.json",
+          "sha256": "6975406a3f42659546474f1fd3d2913cef9c2245c6f6f06bc9358d1d4ef65e5a"
+        }
+      ],
+      "note": "音乐播放/样本位置来自实际API观测，不是听觉音质验收。自然流程和多点完整Play恢复见fresh18及原生lifecycle。"
+    },
+    {
+      "id": "strongweak",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "强3胜65/58/44、弱1胜0/0/44、重复/迟到通知、弱队重试、19000→手领19400一次",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-01/strong-weak/scoped-result.json",
+          "sha256": "d9bf012a4248103deb578c57f40144acc42dc3c860f00d471d111d298943d5ac"
+        }
+      ]
+    },
+    {
+      "id": "contracts",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "缺员/重复/未拥有/治疗拒绝、不可变输入、资源契约、真实无回调失败和重试",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-01/contracts/scoped-result.json",
+          "sha256": "e0b1ebde65b693b8d05be4c50c29f311ce63e37aa9a5754897ac1ab408267f22"
+        }
+      ]
+    },
+    {
+      "id": "boundaries",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "真实clear/jump/exit/hidden/birth关闭、旧tween/回调释放、新owner重进",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-02/boundaries/scoped-result.json",
+          "sha256": "d62ba3b32df3c03ad6e6233ab589ec996733be9db983bac48e7dea28a69de7a0"
+        }
+      ]
+    },
+    {
+      "id": "health-close",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "真实死亡淡出和Boss血条过渡中关闭、旧tween终止与重进",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-02/health/scoped-result.json",
+          "sha256": "33f1a8dc229f31ccfb17efb5bb31b14f29e5159137a23fc9f90e7c2143f4f2cd"
+        }
+      ]
+    },
+    {
+      "id": "loading",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "真实UI加载中退出立即重进，旧回调不覆盖新场",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-02/loading/scoped-result.json",
+          "sha256": "7a6bfdff1a99a05fbd34773d8a7c9cd451ad24b1944ca7c9439404fafadf28fd"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "真实模型绑定失败清理及正常重试",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-02/model/scoped-result.json",
+          "sha256": "3257599528176fcde278ebf2da8ee36e21aa3270041083152ff05b5ff1950e2e"
+        }
+      ]
+    },
+    {
+      "id": "legacy",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "旧flat存档首次明确初始化、二次字节不变、真实登录/重复领取/完整重启19400不增",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-04/legacy/scoped-result.json",
+          "sha256": "3c3033a4fb3c00a2df86f60aff58efa0131a2b56e3c2d45bb6f2d179996e2741"
+        }
+      ]
+    },
+    {
+      "id": "aba",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "A/B结算→迟到A→完整重启→仍B→迟到A→手领400一次",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-03/aba/scoped-result.json",
+          "sha256": "8517c4f975b65d638ae798fd366971ea216d1e64a1286eef229d56982c9c5ff5"
+        }
+      ]
+    },
+    {
+      "id": "swapped",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "实际换位/多效果或旧format3的动作身份、分组、目标、生命上限、源房间和速度/血条",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-02/swapped1/scoped-result.json",
+          "sha256": "f9d67f071889753a8cd3275fb41138a12f10e52751aa23a4a97b4b527decdb88"
+        },
+        {
+          "path": "final-suite-02/swapped1/swapped-1x/ordered-playback-audit.json",
+          "sha256": "58421ae0ac846de0f6e2f4a5d0cfe1dcf3bf653b78056a4cdb99d3a5611df55b"
+        },
+        {
+          "path": "final-suite-02/swapped1/swapped-1x/independent-source-room-flow.json",
+          "sha256": "671a167eccc06dfc32127fa3a0d45d0cb76016e1107656ea94b086884ef32515"
+        },
+        {
+          "path": "final-suite-02/swapped1/swapped-1x/independent-per-frame-speed.json",
+          "sha256": "9e33acf695daf3e36c0d0d0242b148a8c7b9a6cb8342ee12f9cf32dec6578a41"
+        },
+        {
+          "path": "final-suite-02/swapped1/swapped-1x/independent-native-health-comparison.json",
+          "sha256": "a086a1a07209d27787622198d2b685d655d160c9657068cf56a5a5f4aad192cb"
+        },
+        {
+          "path": "final-suite-02/swapped1/swapped-1x/hit-source-comparison.json",
+          "sha256": "e1325e67e2ed86eac464570ff5eecc61389403a7b8272aae3beaeb059ed54e9f"
+        },
+        {
+          "path": "final-suite-02/swapped1/swapped-1x/actual-caster-track-audit.json",
+          "sha256": "6d4be7ab4e89c268ba2fa0d56e23aa00ada103117ac39edce0cbd82611f458b7"
+        }
+      ],
+      "note": "observer10此处warning采样为0，未计入warning通过；实际非零warning由current1/2与all-optional-absent兼容矩阵补齐。multi明确为当前resolver导出的两目标伤害后单体治疗的合成测试。"
+    },
+    {
+      "id": "multi1",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "实际换位/多效果或旧format3的动作身份、分组、目标、生命上限、源房间和速度/血条",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-02/multi1/scoped-result.json",
+          "sha256": "20203c4191b610aa9ab39ed920ef19115a60b75d5cd25df564b506b052d40b58"
+        },
+        {
+          "path": "final-suite-02/multi1/multi-1x/ordered-playback-audit.json",
+          "sha256": "dde9db26be2750fa5a178996819e44ab60142995c772c311e7d4f180df43f8d9"
+        },
+        {
+          "path": "final-suite-02/multi1/multi-1x/independent-source-room-flow.json",
+          "sha256": "2abeb3fba6796bc0005f4f85f97fdd1276af2388ed6e135a879ac9b19f5e310f"
+        },
+        {
+          "path": "final-suite-02/multi1/multi-1x/independent-per-frame-speed.json",
+          "sha256": "2e60c56f6784fdb91b017aabc09d15e2f7c4b56c648dc21d7de7e4cb86b9866c"
+        },
+        {
+          "path": "final-suite-02/multi1/multi-1x/independent-native-health-comparison.json",
+          "sha256": "2f7681412836c8ee77ef7e8d99e868a37a6f413e6a6cb3f83891e7b70e8b9490"
+        },
+        {
+          "path": "final-suite-02/multi1/multi-1x/hit-source-comparison.json",
+          "sha256": "18a16c6c099d1b60c61d9a0bcf16fdaa07d6eda84bf2d698a2ac0ee5189b4e60"
+        },
+        {
+          "path": "final-suite-02/multi1/multi-1x/actual-caster-track-audit.json",
+          "sha256": "65ffc6a45dba38f2649d8aaf92f7c67a5e19cb6c8828a4cb1d9d909643bfefd9"
+        }
+      ],
+      "note": "observer10此处warning采样为0，未计入warning通过；实际非零warning由current1/2与all-optional-absent兼容矩阵补齐。multi明确为当前resolver导出的两目标伤害后单体治疗的合成测试。"
+    },
+    {
+      "id": "multi2",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "实际换位/多效果或旧format3的动作身份、分组、目标、生命上限、源房间和速度/血条",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-02/multi2/scoped-result.json",
+          "sha256": "8d29f33b3163617168d6c45e3b8a113e314fe573e069898015d4042b1f070e82"
+        },
+        {
+          "path": "final-suite-02/multi2/multi-2x/ordered-playback-audit.json",
+          "sha256": "f8b71bc7b9e33377ee19aad68b23817d7d36745798cd4e61f674c9a5bb384edf"
+        },
+        {
+          "path": "final-suite-02/multi2/multi-2x/independent-source-room-flow.json",
+          "sha256": "c4fd10b88093e277aca70fbf702b808a2302272f93d3b60bb389c0be35457a53"
+        },
+        {
+          "path": "final-suite-02/multi2/multi-2x/independent-per-frame-speed.json",
+          "sha256": "f0d7e1b074887d958b62f57f490c777e94acd68d7a78694f343fc607fb42d8de"
+        },
+        {
+          "path": "final-suite-02/multi2/multi-2x/independent-native-health-comparison.json",
+          "sha256": "a805be316a80b23b9704d8b7b279edabeee155900dd3e8f435975a5f1c4e2fdc"
+        },
+        {
+          "path": "final-suite-02/multi2/multi-2x/hit-source-comparison.json",
+          "sha256": "1bc673669b41074d463597e4001e7cbb6846b3abb97c3af437dfdfb591cb3c20"
+        },
+        {
+          "path": "final-suite-02/multi2/multi-2x/actual-caster-track-audit.json",
+          "sha256": "6a2c0fbb1b411a79396e382076dd2b5e1158976c0542280c19a23ae111b46ebe"
+        }
+      ],
+      "note": "observer10此处warning采样为0，未计入warning通过；实际非零warning由current1/2与all-optional-absent兼容矩阵补齐。multi明确为当前resolver导出的两目标伤害后单体治疗的合成测试。"
+    },
+    {
+      "id": "historical-base",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "实际换位/多效果或旧format3的动作身份、分组、目标、生命上限、源房间和速度/血条",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-02/historical/scoped-result.json",
+          "sha256": "7e990fa88d7b0d55f61cc23fb324647912d32796c8af5d128ce5c6a65f428e13"
+        },
+        {
+          "path": "final-suite-02/historical/historical-1x/ordered-playback-audit.json",
+          "sha256": "3f9ee2e8919d6948e3665e1230ee719003e0952c9d257f2406af4a1fe4dadafc"
+        },
+        {
+          "path": "final-suite-02/historical/historical-1x/independent-source-room-flow.json",
+          "sha256": "3f2fe390dbc49c5f3e5d34827ae2dc8320a25b72d4136437f56e04c5705679fe"
+        },
+        {
+          "path": "final-suite-02/historical/historical-1x/independent-per-frame-speed.json",
+          "sha256": "1fa6fb011e32909d90fc6ba7eb5c2bff7a932e416ac0a0472082c4aecf3b2b05"
+        },
+        {
+          "path": "final-suite-02/historical/historical-1x/independent-native-health-comparison.json",
+          "sha256": "9ec560ee9a80636461cc6e9caee6c58deddc88c105a4d44ef66f8f8c6ebb11ea"
+        },
+        {
+          "path": "final-suite-02/historical/historical-1x/hit-source-comparison.json",
+          "sha256": "4d4bba844918db0173a9278b8d8d68c931741393bbba4fab7656d25e936f2a1b"
+        },
+        {
+          "path": "final-suite-02/historical/historical-1x/actual-caster-track-audit.json",
+          "sha256": "7e19613beb429bc1fef4a1f6e5c889b31f7a641065343d98d43c6f20d20d2777"
+        }
+      ],
+      "note": "observer10此处warning采样为0，未计入warning通过；实际非零warning由current1/2与all-optional-absent兼容矩阵补齐。multi明确为当前resolver导出的两目标伤害后单体治疗的合成测试。"
+    },
+    {
+      "id": "current1",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "当前/旧format3缺可选字段的强弱队1x/2x实际播放和原始二进制pose/动画/命中/速度/血条审计",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-03/current1/scoped-result.json",
+          "sha256": "79fc9aaf62eda1b5acfb5c850ded9665fc23d984136eed91dbbda6a0d74ebd28"
+        },
+        {
+          "path": "final-suite-03/current1/current-1x/offline-result.json",
+          "sha256": "6a66eb4481bd807fa5359bde575335c0455cdbd83a3c1c314e93796a4a6ebac8"
+        },
+        {
+          "path": "final-suite-03/current1/current-1x/independent-warning-comparison.json",
+          "sha256": "b2a5d595664413136e96c4a1f15ae8404d64443f9b8149a2263fcff6c7fd0db7"
+        },
+        {
+          "path": "final-suite-03/current1/current-1x/hit-source-comparison.json",
+          "sha256": "63a259e68557df211172bb0a0ac613ac597c282fe592250e60568ff456986148"
+        },
+        {
+          "path": "final-suite-03/current1/current-1x/actual-caster-track-audit.json",
+          "sha256": "dde3847ce47197f17208641000911d2fa9c299b5095d486a0d4e9fd163ac0911"
+        }
+      ]
+    },
+    {
+      "id": "current2",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "当前/旧format3缺可选字段的强弱队1x/2x实际播放和原始二进制pose/动画/命中/速度/血条审计",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-03/current2/scoped-result.json",
+          "sha256": "47cced066ff65e8d8676f49ab81622d58c428285a838efc5acf36eb9c97cbadc"
+        },
+        {
+          "path": "final-suite-03/current2/current-2x/offline-result.json",
+          "sha256": "6a66eb4481bd807fa5359bde575335c0455cdbd83a3c1c314e93796a4a6ebac8"
+        },
+        {
+          "path": "final-suite-03/current2/current-2x/independent-warning-comparison.json",
+          "sha256": "647c03ea00269f93d34a41a76c38cf42470468640e45d913f4ffb2cacccddcba"
+        },
+        {
+          "path": "final-suite-03/current2/current-2x/hit-source-comparison.json",
+          "sha256": "056d946560ef0fe309c1d903d5890eb43621fd4012332da3d35f60e6ff36f02c"
+        },
+        {
+          "path": "final-suite-03/current2/current-2x/actual-caster-track-audit.json",
+          "sha256": "b3184b819e2de3889ad96d2554d92c584c60e2e7e1848e47eafc84a9e165860c"
+        }
+      ]
+    },
+    {
+      "id": "old-strong1",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "当前/旧format3缺可选字段的强弱队1x/2x实际播放和原始二进制pose/动画/命中/速度/血条审计",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "historical-strong-absent-1x-independent/scoped-result.json",
+          "sha256": "8e677fe9cce138f100c75cf471cfadca586f005c665e49af5e05a99d779eeb78"
+        },
+        {
+          "path": "historical-strong-absent-1x-independent/historical-absent-1x/offline-result.json",
+          "sha256": "6a66eb4481bd807fa5359bde575335c0455cdbd83a3c1c314e93796a4a6ebac8"
+        },
+        {
+          "path": "historical-strong-absent-1x-independent/historical-absent-1x/independent-warning-comparison.json",
+          "sha256": "9729374b512a9f73d7e4c51e6d7e6adff2d31d1436f1037a9a0f67d0a4db5a0c"
+        },
+        {
+          "path": "historical-strong-absent-1x-independent/historical-absent-1x/hit-source-comparison.json",
+          "sha256": "5a4933da6f415d2a26070e674d3ca21565272bdf9745fe15682f3cbea7255423"
+        },
+        {
+          "path": "historical-strong-absent-1x-independent/historical-absent-1x/actual-caster-track-audit.json",
+          "sha256": "2d3ca674e7cf2a42dd449dd187f6214e954feacd61f9fe9dfcfd4bf4807db52e"
+        }
+      ]
+    },
+    {
+      "id": "old-strong2",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "当前/旧format3缺可选字段的强弱队1x/2x实际播放和原始二进制pose/动画/命中/速度/血条审计",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-compat-01/historical2/scoped-result.json",
+          "sha256": "eb587941025e1565ed88a5f73fb8aa41405b5742198ec66e22030a359ac8d826"
+        },
+        {
+          "path": "final-compat-01/historical2/historical-absent-2x/offline-result.json",
+          "sha256": "6a66eb4481bd807fa5359bde575335c0455cdbd83a3c1c314e93796a4a6ebac8"
+        },
+        {
+          "path": "final-compat-01/historical2/historical-absent-2x/independent-warning-comparison.json",
+          "sha256": "5cedf94d27cf3d1470f316987379933dcffbdd226e6f46c554bcea135b1fe9d7"
+        },
+        {
+          "path": "final-compat-01/historical2/historical-absent-2x/hit-source-comparison.json",
+          "sha256": "f99528406f0e2d9cb8dc357b4ff1e60bf73a83e79b0ba741c01ae6457daf3047"
+        },
+        {
+          "path": "final-compat-01/historical2/historical-absent-2x/actual-caster-track-audit.json",
+          "sha256": "feee40cc66753108dd62d6195eb2d73c47d4cb6a89ccecbc4de94e01a548b710"
+        }
+      ]
+    },
+    {
+      "id": "old-weak1",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "当前/旧format3缺可选字段的强弱队1x/2x实际播放和原始二进制pose/动画/命中/速度/血条审计",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-compat-01/historicalweak1/scoped-result.json",
+          "sha256": "fb216b44f2a8282e526d8b17892bda3f78da56ff3a885f6b4acfceb196bb064e"
+        },
+        {
+          "path": "final-compat-01/historicalweak1/historical-weak-absent-1x/offline-result.json",
+          "sha256": "6a66eb4481bd807fa5359bde575335c0455cdbd83a3c1c314e93796a4a6ebac8"
+        },
+        {
+          "path": "final-compat-01/historicalweak1/historical-weak-absent-1x/independent-warning-comparison.json",
+          "sha256": "6a6a30c4d455754f96ae030502d6fad297c41b81ae0cff8542494321d1cdfd3f"
+        },
+        {
+          "path": "final-compat-01/historicalweak1/historical-weak-absent-1x/hit-source-comparison.json",
+          "sha256": "7e77147d7382bed68552c4b335903a63fc18989c782df931258bb18b99cd3616"
+        },
+        {
+          "path": "final-compat-01/historicalweak1/historical-weak-absent-1x/actual-caster-track-audit.json",
+          "sha256": "42e65dc1132dbff9513016234932c6d9bc5aad2a01e7c6c124763adcbfa34332"
+        }
+      ]
+    },
+    {
+      "id": "old-weak2",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "当前/旧format3缺可选字段的强弱队1x/2x实际播放和原始二进制pose/动画/命中/速度/血条审计",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-compat-01/historicalweak2/scoped-result.json",
+          "sha256": "e806d746a0045707d69dce5d507cf2305fbd20849cfd8b74e42da794a335fb21"
+        },
+        {
+          "path": "final-compat-01/historicalweak2/historical-weak-absent-2x/offline-result.json",
+          "sha256": "6a66eb4481bd807fa5359bde575335c0455cdbd83a3c1c314e93796a4a6ebac8"
+        },
+        {
+          "path": "final-compat-01/historicalweak2/historical-weak-absent-2x/independent-warning-comparison.json",
+          "sha256": "21396694ff802acbffb91437b29d081911c5f1f563c6279db89efea2d4cf9ae9"
+        },
+        {
+          "path": "final-compat-01/historicalweak2/historical-weak-absent-2x/hit-source-comparison.json",
+          "sha256": "be4f8e84699e46af6e7a2dbd35c640b39f26d96ead84f7cc91a5b03001168fa6"
+        },
+        {
+          "path": "final-compat-01/historicalweak2/historical-weak-absent-2x/actual-caster-track-audit.json",
+          "sha256": "06c93f221970dcb26b947f45879ffacac0f3de49fd3406ebae373a48015659d4"
+        }
+      ]
+    },
+    {
+      "id": "same-input-speeds",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "当前、多效果和旧强弱四组完整战报在两速率逐字段一致",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-03/current-speed-input-comparison.json",
+          "sha256": "a1017e2b158fec99248384611ab36b067f755d2706b1dc80a360272e0fb81eff"
+        },
+        {
+          "path": "final-suite-02/multi-speed-input-comparison.json",
+          "sha256": "e84bbe5bbcf19b356e671fa9663d465cae1facee03969e04d882c2d7441b4ca3"
+        },
+        {
+          "path": "final-compat-01/strong-speed-input-comparison.json",
+          "sha256": "7dcf9a53d6528a56281eb84142565120041683a437b32aa797eb6f4fe8292771"
+        },
+        {
+          "path": "final-compat-01/weak-speed-input-comparison.json",
+          "sha256": "005f9049f543d6f0b9a0895aca54935a77f5738d4255c7be79d2a7ff443ef4e6"
+        }
+      ]
+    },
+    {
+      "id": "viewport-1920-full",
+      "tasks": [
+        "MW-024",
+        "MW-025"
+      ],
+      "requirement": "1080×1920全屏实际地图至通关回城",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-05/viewport-1920-full/scoped-result.json",
+          "sha256": "9c44489382864c08d72f2c70335af643d42adbfa3f6226c2c7454d684c44dd03"
+        }
+      ]
+    },
+    {
+      "id": "viewport-1920-safe",
+      "tasks": [
+        "MW-024",
+        "MW-025"
+      ],
+      "requirement": "1080×1920模拟top96/bottom64安全区实际地图至通关回城",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-05/viewport-1920-safe/scoped-result.json",
+          "sha256": "db4fc09290a7966d681ca25785ad9d23b24ddf90e25eeca59afb360ef315ceb3"
+        }
+      ]
+    },
+    {
+      "id": "viewport-2160-full",
+      "tasks": [
+        "MW-024",
+        "MW-025"
+      ],
+      "requirement": "1080×2160全屏实际地图至通关回城",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-05/viewport-2160-full/scoped-result.json",
+          "sha256": "bd630280e2f0f41264966a5e893d5824f2ba01dfb4b8f5c5a39aabf9d9c6a70f"
+        }
+      ]
+    },
+    {
+      "id": "viewport-2160-safe",
+      "tasks": [
+        "MW-024",
+        "MW-025"
+      ],
+      "requirement": "1080×2160模拟top96/bottom64安全区实际地图至通关回城",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-05/viewport-2160-safe/scoped-result.json",
+          "sha256": "aa4379e9a91990a0601dc9caab55fcb628773e6b7626978f90d34109501e6fe7"
+        }
+      ]
+    },
+    {
+      "id": "viewport-2340-full",
+      "tasks": [
+        "MW-024",
+        "MW-025"
+      ],
+      "requirement": "1080×2340全屏实际地图至通关回城",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-05/viewport-2340-full/scoped-result.json",
+          "sha256": "57d11b309c774af358d67945c0c268a5511bf08f15c056bc9c4ac00b1af2b165"
+        }
+      ]
+    },
+    {
+      "id": "viewport-2340-safe",
+      "tasks": [
+        "MW-024",
+        "MW-025"
+      ],
+      "requirement": "1080×2340模拟top96/bottom64安全区实际地图至通关回城",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-05/viewport-2340-safe/scoped-result.json",
+          "sha256": "71dfd503269aa5267be95125e9f39d2d3d8265be0da3817e1b470b8af486c5fe"
+        }
+      ]
+    },
+    {
+      "id": "viewport-2400-full",
+      "tasks": [
+        "MW-024",
+        "MW-025"
+      ],
+      "requirement": "1080×2400全屏实际地图至通关回城",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-05/viewport-2400-full/scoped-result.json",
+          "sha256": "7af256b7171b7d6cc1c71c256d26105f57cd06760aa63e591186c5016565e894"
+        }
+      ]
+    },
+    {
+      "id": "viewport-2400-safe",
+      "tasks": [
+        "MW-024",
+        "MW-025"
+      ],
+      "requirement": "1080×2400模拟top96/bottom64安全区实际地图至通关回城",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-05/viewport-2400-safe/scoped-result.json",
+          "sha256": "da6cd64a864b79d8bbbddaba3595a2d0c1768494a9b04123ee6f5785096a9bde"
+        }
+      ]
+    },
+    {
+      "id": "viewport-audit",
+      "tasks": [
+        "MW-024",
+        "MW-025"
+      ],
+      "requirement": "32张当前原生PNG尺寸/来源、实际marker状态与命中、四张聚合图可见布局复核",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-viewports-audit/marker-and-source-audit.json",
+          "sha256": "fe905e36a92036b1df543e27aafd7b4223a6831818f0960dd784a82da5dd6205"
+        },
+        {
+          "path": "final-viewports-audit/visual-review.json",
+          "sha256": "a277279a12fdbce79d232b82dfc2f3fc43e88a3f88838311b95f7a70cd4818fc"
+        }
+      ]
+    },
+    {
+      "id": "marker-authoring",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "官方marker-only dry-run和两次apply，所有5290哈希不变；全医院制作开发原始证据独立复核",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-suite-05/marker-authoring/scoped-result.json",
+          "sha256": "45221d832037f48e63aabac3b0f94b7623802af703f09d0cbccd0b7ad51b1361"
+        },
+        {
+          "path": "developer-authoring-evidence/review.json",
+          "sha256": "14e543ce3252478656240070b316207893d526ef3282979c16469ad82417437d"
+        }
+      ],
+      "note": "完整医院重建为开发实际执行，当前reviewer没有声称独立全量重建或辅助节点ID字节稳定。"
+    },
+    {
+      "id": "patient1",
+      "tasks": [
+        "MW-024",
+        "MW-025"
+      ],
+      "requirement": "实际Healing2、真实Close回镇人数1/收入50可见，治疗中完整重启无二次扣费",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "real-treatment-independent-01/scoped-result.json",
+          "sha256": "17c17e755e717aebe4efaee37c52856b190384b1bb25eeb4277182c569708a03"
+        },
+        {
+          "path": "real-treatment-independent-01/actual-patient-markers.json",
+          "sha256": "96a3500f820ee9993b53f374b8fbdfef957ce69afe899ae3bd8a8990ffa30b0e"
+        },
+        {
+          "path": "real-treatment-independent-01/actual-healing-before-stop.json",
+          "sha256": "96a3500f820ee9993b53f374b8fbdfef957ce69afe899ae3bd8a8990ffa30b0e"
+        }
+      ],
+      "note": "从自然实跑快照明确重建隔离偏好，非 untouched原始偏好，非另一轮完整新档。"
+    },
+    {
+      "id": "late-entry",
+      "tasks": [
+        "MW-024"
+      ],
+      "requirement": "真实Map先开、hospital entry后bind，cover flag和实际绘制后marker全隐藏",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "late-entry-independent-02/actual-late-window-result.json",
+          "sha256": "3c9d7f0cae0ca1e729aee49298fe421f367df5ee004d560f81efb5a8d7d0e88a"
+        },
+        {
+          "path": "late-entry-independent-02/actual-render-boundary-audit.json",
+          "sha256": "6c16d5eeeb00fc15264d752ba5bc77db3250534188adeec1ffde2c30cb7cd65a"
+        }
+      ],
+      "note": "1个pre-LateUpdate active样本已带cover flag；158个WaitForEndOfFrame bound/map样本均隐藏。旧pre-LateUpdate失败和frame57GPU证据保留。"
+    },
+    {
+      "id": "economy",
+      "tasks": [
+        "MW-025"
+      ],
+      "requirement": "导出表逐项库存/英雄金币/收入/拥有者/收据对账及章界无额外奖励",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-fresh-01/natural-economy-audit.json",
+          "sha256": "64a090048df169c4875110df28541548e2332c557cf7096c311ed939715a28f1"
+        }
+      ]
+    },
+    {
+      "id": "static",
+      "tasks": [
+        "MW-025"
+      ],
+      "requirement": "官方代码与架构检查、当前源SHA复核及7项人工审查边界",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "reward-code-report.json",
+          "sha256": "81420830f26e691f53793a7ac8493f998fc0752cb8db8bdbfa82174cae341b3a"
+        },
+        {
+          "path": "reward-architecture-report.json",
+          "sha256": "280d4e87dffa71758f5ce8334bf7189ae6a1cc99ccb37b747f91e7aaf02c0183"
+        },
+        {
+          "path": "final-static-source-match.json",
+          "sha256": "eb68c9dd312fe2a0ad6378485fe780d88cffe28bbc16514f9bf0917e89e6d929"
+        },
+        {
+          "path": "reference-source-drift.json",
+          "sha256": "d79a7eda2f037d751bb5698019d7d7c45d89d6da4e8466f5d3d19e35e7b1828a"
+        }
+      ],
+      "note": "129手写文件/175上下文源、11系统；source drift stale未刷新基线；source inventory不是完整源码阅读。"
+    },
+    {
+      "id": "native-final",
+      "tasks": [
+        "MW-024",
+        "MW-025"
+      ],
+      "requirement": "官方compile--wait、32原生prefab引用/脚本与5Metadata校验、Console0、Play停止",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-verification-01/compile.json",
+          "sha256": "f8e04e53ec7e3dfd25cd336b0b4f56aaf3a64ea8ca7780773271075cf7dd241f"
+        },
+        {
+          "path": "final-verification-02/native-prefab-summary.json",
+          "sha256": "a9175b13dd6a25a3b85bfb338868fb0b0b0bded0c88c2dc6cc7b04d3d8f833aa"
+        },
+        {
+          "path": "final-verification-02/metadata-summary.json",
+          "sha256": "33b3b88121fed04afffe3833568aa5d1762d00aa13d0db8366e99923d3d02667"
+        },
+        {
+          "path": "final-verification-02/scoped-result.json",
+          "sha256": "a4a61d22f1d7c0b1316c3dd939acb3ed381694a9abcbd9469432d94a2abe85a5"
+        },
+        {
+          "path": "final-verification-02/stopped.json",
+          "sha256": "e0687538783622b9dbc59a844d49cc4de99d0e8554a1170da7a6e522dc06b250"
+        }
+      ]
+    },
+    {
+      "id": "save-integrity",
+      "tasks": [
+        "MW-024",
+        "MW-015",
+        "MW-017",
+        "MW-025"
+      ],
+      "requirement": "当前原用户48轮typed/native精确恢复、5290冻结无漂移及最终只读核验后原生一致",
+      "status": "passed",
+      "required": true,
+      "evidence": [
+        {
+          "path": "final-integrity-audit.json",
+          "sha256": "46f507deadda74be4411f6362203a8a08d49cb224467e2ec3dc5830913b4e2c5"
+        },
+        {
+          "path": "final-verification-02/native-after.json",
+          "sha256": "8369a4f636128f7c9f6e0b9f81987a94a658f6c5ddf096378819aad07aff5715"
+        },
+        {
+          "path": "final-verification-02/frozen-after.json",
+          "sha256": "6a8149d1e96e361af1a60cc066fe1bcbc64217062cc2c5c05329016574973fce"
+        }
+      ]
+    }
+  ],
+  "scopeLimits": [
+    {
+      "status": "not-applicable",
+      "required": false,
+      "item": "完整原作服务器、全部VFX/shader、整片视频像素/外部引擎内部实现同一性",
+      "reason": "本轮为首章本地产品交付。实际已恢复素材/原生动画/选定pose与source-clock检查有明确范围。"
+    },
+    {
+      "status": "not-applicable",
+      "required": false,
+      "item": "Android实体设备/Player打包运行",
+      "reason": "本轮Editor真实运行及模拟安全区；没有据此声称设备验收。"
+    },
+    {
+      "status": "not-applicable",
+      "required": false,
+      "item": "历史49841原账号精确找回",
+      "reason": "仍未恢复。本轮保护的实际GameCLI/Miniwow当前用户与该历史账号区分。"
+    },
+    {
+      "status": "not-applicable",
+      "required": false,
+      "item": "MW-026第二章玩法",
+      "reason": "到chapter2/tracked60212边界停止，不执行第二章业务。"
+    },
+    {
+      "status": "not-applicable",
+      "required": false,
+      "item": "reviewer本轮全量医院重建重复字节同一性",
+      "reason": "仅官方marker-only是reviewer实际重复；完整医院制作是开发实跑原文的独立复核，辅助节点ID重建已声明。"
+    }
+  ],
+  "supersededCurrentAttempts": [
+    {
+      "path": "final-suite-01/swapped1",
+      "status": "incomplete/superseded",
+      "required": false,
+      "qualification": {
+        "path": "final-suite-01/swapped1/qualification.json",
+        "sha256": "e7050a996e487f39a867eaee3151c4e21d5bcbe4186b81051521819ff7443ac8"
+      }
+    },
+    {
+      "path": "final-suite-02/legacy",
+      "status": "incomplete/superseded",
+      "required": false,
+      "qualification": {
+        "path": "final-suite-02/legacy/qualification.json",
+        "sha256": "66b333b0655d14d5905bb54bc4f92f945508b180906499e580f7da4c4a56c15a"
+      }
+    },
+    {
+      "path": "final-suite-03/viewport-1920-safe",
+      "status": "incomplete/superseded",
+      "required": false,
+      "qualification": {
+        "path": "final-suite-03/viewport-1920-safe/qualification.json",
+        "sha256": "56c197b1ced1df31c891d893d38ca4e12adf12bf0024c6bebe06f1a27658c883"
+      }
+    },
+    {
+      "path": "late-entry-independent-01",
+      "status": "incomplete/superseded",
+      "required": false,
+      "qualification": {
+        "path": "late-entry-independent-01/qualification.json",
+        "sha256": "181201c3b1fa47a4d9a7ea7f13113860694aabcf2d2382b0a6f2f163268cdb79"
+      }
+    },
+    {
+      "path": "final-verification-01",
+      "status": "incomplete/superseded",
+      "required": false,
+      "qualification": {
+        "path": "final-verification-01/qualification.json",
+        "sha256": "518d5eb316bfe42c2e4407f0adc6161e0979bc5d1038ceac3251ef6773890483"
+      }
+    },
+    {
+      "path": "final-suite-04/viewport-1920-full",
+      "status": "incomplete/superseded",
+      "required": false,
+      "reason": "gathering实际Screen938×307，未作为布局结论；原样保留。连续原生尺寸诊断及final-suite05全部原生PNG尺寸已独立通过，未声称找到这一瞬间的根因。"
+    }
+  ],
+  "rejectedCandidates": [
+    {
+      "sha256": "5afb1d091599d53199d2a34d163647d3efcc0c0eb0a5fef0defe80a12675bc91",
+      "defect": "A01 resident60021/60004 missing binding",
+      "status": "failed/repaired-current"
+    },
+    {
+      "sha256": "7b6aad8d29247d92759090fbeb0885919734c65cb721f19379cb0a9aa4b8b9ca",
+      "defect": "A02 reward83010 sprite/definition absent",
+      "status": "failed/repaired-current"
+    }
+  ],
+  "handoff": {
+    "unityReturnedToRoot": true,
+    "furtherReviewerUnityCallsPlanned": false,
+    "goalOrDatabaseChangedByReviewer": false
+  }
+}

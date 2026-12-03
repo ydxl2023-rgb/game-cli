@@ -15,6 +15,12 @@ if (input.Mode == "architecture")
     return;
 }
 var policy = RulePolicy.Load();
+if (input.Mode == "naming")
+{
+    Console.WriteLine(JsonSerializer.Serialize(new { issues = AssetNamingAnalyzer.Analyze(input.Files).Select(policy.Apply) },
+        new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase }));
+    return;
+}
 var issues = new List<Issue>();
 int lines = 0, blanks = 0, comments = 0, members = 0, documented = 0;
 foreach (var file in input.Files)

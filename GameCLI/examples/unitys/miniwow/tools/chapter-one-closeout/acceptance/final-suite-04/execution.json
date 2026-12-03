@@ -1,0 +1,50 @@
+[
+  {
+    "case": "legacy",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\run_extended_battle.py",
+      "--manifest",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\candidate-reward-repaired.json",
+      "--manifest-sha",
+      "6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829",
+      "--protection",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\active-protection.json",
+      "--execute",
+      "--output",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\final-suite-04\\legacy",
+      "--observer",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\compiled-battle-13\\BattleAcceptanceObservers.dll",
+      "--case",
+      "legacy"
+    ],
+    "started": "2026-12-02T18:34:47.859020+00:00",
+    "status": "command-completed",
+    "exit": 0,
+    "ended": "2026-12-02T18:36:15.408369+00:00"
+  },
+  {
+    "case": "viewport-1920-full",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\run_viewports.py",
+      "--manifest",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\candidate-reward-repaired.json",
+      "--manifest-sha",
+      "6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829",
+      "--protection",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\active-protection.json",
+      "--execute",
+      "--output",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\final-suite-04\\viewport-1920-full",
+      "--observer",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\compiled-battle-13\\BattleAcceptanceObservers.dll",
+      "--height",
+      "1920"
+    ],
+    "started": "2026-12-02T18:36:15.408999+00:00",
+    "status": "failed",
+    "exit": 1,
+    "ended": "2026-12-02T18:37:07.120735+00:00"
+  }
+]

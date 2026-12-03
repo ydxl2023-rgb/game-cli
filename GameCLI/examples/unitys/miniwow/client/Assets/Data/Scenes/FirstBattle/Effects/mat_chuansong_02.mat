@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: mat_chuansong_02
+  m_Shader: {fileID: 4800000, guid: c668c735301be8c4da99bf1eab9f8c35, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - MAINROTATION
+  - MAINUVANI
+  - MASKALPHACHANNEL
+  - MASKTWOALPHACHANNEL
+  - _MASKCOUNT_TWO
+  - _RIMLIGHT_NONE
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 9c238e241981c8b49b22becd4750829f, type: 3}
+        m_Scale: {x: 3, y: 1.5}
+        m_Offset: {x: 0, y: 0}
+    - _Tex2:
+        m_Texture: {fileID: 2800000, guid: e91ae3144e1f0e948b67ec8fc52f7e57, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: -0.22}
+    - _Tex3:
+        m_Texture: {fileID: 2800000, guid: 4187f37970e09814392e69bf63977a9f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AllPower: 1
+    - _BlendModeDst: 1
+    - _BlendModeSrc: 5
+    - _CullMode: 0
+    - _IsGenerateAlpha: 0
+    - _MaskCount: 2
+    - _MaskPower: 1
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _ZTestMode: 4
+    - _ZWriteMode: 0
+    m_Colors:
+    - _AddColor: {r: 2, g: 2, b: 2, a: 1}
+    - _AddColor2: {r: 0.7490196, g: 0.7490196, b: 0.7490196, a: 1}
+    - _AddColor3: {r: 2, g: 2, b: 2, a: 1}
+    - _Ani: {r: 1, g: 1, b: -0.2, a: -2.63}
+    - _Ani2: {r: 1, g: 1, b: -1, a: 0}
+    - _MainRotate: {r: 35, g: 0, b: 0, a: 0}
+    - _MaskRotate: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []

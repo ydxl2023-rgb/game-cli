@@ -1,0 +1,339 @@
+{
+  "package": "g1d8o2bx",
+  "id": "ichk1geiuw4",
+  "name": "TaskCom",
+  "width": 367,
+  "height": 70,
+  "extension": 0,
+  "children": [
+    {
+      "kind": 0,
+      "source": "m407bk34q2",
+      "package": "g1d8o2bx",
+      "id": "n40_ichk",
+      "name": "n40",
+      "x": 0,
+      "y": 0,
+      "sourceName": "common_bg_13_2",
+      "sourceSize": [
+        70,
+        70
+      ],
+      "size": [
+        367,
+        70
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [
+        {
+          "target": -1,
+          "kinds": [
+            [
+              14,
+              false
+            ],
+            [
+              15,
+              false
+            ]
+          ]
+        }
+      ],
+      "flip": 0,
+      "gears": [
+        {
+          "kind": 0,
+          "controller": 0,
+          "pages": [
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": 0,
+      "source": "ichk1geiuw5",
+      "package": "g1d8o2bx",
+      "id": "n43_ichk",
+      "name": "n43",
+      "x": 0,
+      "y": 0,
+      "sourceName": "common_bg_13_4",
+      "sourceSize": [
+        70,
+        70
+      ],
+      "size": [
+        367,
+        70
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [
+        {
+          "target": -1,
+          "kinds": [
+            [
+              14,
+              false
+            ],
+            [
+              15,
+              false
+            ]
+          ]
+        }
+      ],
+      "flip": 0,
+      "gears": [
+        {
+          "kind": 0,
+          "controller": 0,
+          "pages": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": 0,
+      "source": "ichk1geiuw3",
+      "package": "g1d8o2bx",
+      "id": "n41_ichk",
+      "name": "n41",
+      "x": 17,
+      "y": 13,
+      "sourceName": "hub_button_14_0",
+      "sourceSize": [
+        36,
+        39
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [],
+      "imageColor": [
+        165,
+        146,
+        111,
+        255
+      ],
+      "flip": 0,
+      "gears": [
+        {
+          "kind": 4,
+          "controller": 0,
+          "values": {
+            "1": {
+              "color": [
+                162,
+                124,
+                58,
+                255
+              ],
+              "outline": [
+                0,
+                0,
+                0,
+                255
+              ]
+            }
+          },
+          "default": {
+            "color": [
+              165,
+              146,
+              111,
+              255
+            ],
+            "outline": [
+              0,
+              0,
+              0,
+              255
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "kind": 6,
+      "source": null,
+      "package": "g1d8o2bx",
+      "id": "n42_ichk",
+      "name": "title",
+      "x": 63,
+      "y": 18,
+      "size": [
+        284,
+        29
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [],
+      "textFormat": {
+        "font": null,
+        "size": 20,
+        "color": [
+          39,
+          19,
+          12,
+          255
+        ],
+        "align": 0,
+        "vertical": 0,
+        "lineSpacing": 3,
+        "letterSpacing": 0,
+        "ubb": false,
+        "auto": 1,
+        "underline": false,
+        "italic": false,
+        "bold": false,
+        "single": false
+      },
+      "text": null,
+      "gears": []
+    },
+    {
+      "kind": 0,
+      "source": "q2mybk340e",
+      "package": "g1d8o2bx",
+      "id": "n44_ichk",
+      "name": "n44",
+      "x": 26,
+      "y": 26,
+      "sourceName": "common_icon_4",
+      "sourceSize": [
+        37,
+        31
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [],
+      "flip": 0,
+      "gears": [
+        {
+          "kind": 0,
+          "controller": 0,
+          "pages": [
+            "1"
+          ]
+        }
+      ]
+    }
+  ],
+  "controllers": [
+    {
+      "name": "state",
+      "autoRadio": false,
+      "pages": [
+        [
+          "0",
+          ""
+        ],
+        [
+          "1",
+          ""
+        ]
+      ]
+    }
+  ],
+  "transitions": [],
+  "relations": [
+    {
+      "target": 3,
+      "kinds": [
+        [
+          19,
+          false
+        ]
+      ]
+    }
+  ],
+  "rootPivot": [
+    0,
+    0,
+    false
+  ],
+  "imageStates": [
+    {
+      "kind": 0,
+      "id": "ichk1geiuw3",
+      "name": "hub_button_14_0",
+      "source": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 36,
+      "height": 39,
+      "version": 7,
+      "package": "g1d8o2bx",
+      "scaleOption": 0
+    },
+    {
+      "kind": 0,
+      "id": "ichk1geiuw5",
+      "name": "common_bg_13_4",
+      "source": "/images/",
+      "file": null,
+      "exported": true,
+      "width": 70,
+      "height": 70,
+      "version": 7,
+      "package": "g1d8o2bx",
+      "scaleOption": 1,
+      "scale9Grid": [
+        34,
+        32,
+        3,
+        6
+      ]
+    },
+    {
+      "kind": 0,
+      "id": "m407bk34q2",
+      "name": "common_bg_13_2",
+      "source": "/images/",
+      "file": null,
+      "exported": true,
+      "width": 70,
+      "height": 70,
+      "version": 7,
+      "package": "g1d8o2bx",
+      "scaleOption": 1,
+      "scale9Grid": [
+        34,
+        31,
+        3,
+        5
+      ]
+    },
+    {
+      "kind": 0,
+      "id": "q2mybk340e",
+      "name": "common_icon_4",
+      "source": "/images/",
+      "file": null,
+      "exported": true,
+      "width": 37,
+      "height": 31,
+      "version": 7,
+      "package": "g1d8o2bx",
+      "scaleOption": 0
+    }
+  ]
+}

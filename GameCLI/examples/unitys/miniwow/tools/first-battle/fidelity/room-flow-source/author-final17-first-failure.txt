@@ -1,0 +1,5 @@
+System.ArgumentException: Object at index 0 is null
+  at (wrapper managed-to-native) UnityEditor.SerializedObject.InternalCreate(UnityEngine.Object[],UnityEngine.Object)
+  at UnityEditor.SerializedObject..ctor (UnityEngine.Object obj) [0x00008] in <1378b88fef4c46d398a0261fcd723ab7>:0 
+  at MiniwowBattleRouteSetup.Install (System.Boolean dryRun) [0x0029a] in D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\client\Assets\Editor\MiniwowBattleRouteSetup.cs:70 
+  at MiniwowBattleSceneSetup.Check () [0x0036e] in D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\client\Assets\Editor\MiniwowBattleSceneSetup.cs:117 

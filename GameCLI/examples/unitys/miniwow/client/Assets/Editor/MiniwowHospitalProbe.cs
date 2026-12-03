@@ -90,6 +90,15 @@ public static class MiniwowHospitalProbe
     {
         var button = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
             .Single(item => item.name == name);
+
+        return ClickButton(button);
+    }
+
+    /// <summary>Raycasts and presses an explicitly identified active button.</summary>
+    /// <param name="button">The actual authored target.</param>
+    /// <returns>Whether the button accepted the click.</returns>
+    public static bool ClickButton(Button button)
+    {
         if (!button.interactable)
             return false;
 
@@ -107,7 +116,7 @@ public static class MiniwowHospitalProbe
         EventSystem.current.RaycastAll(pointer, hits);
         if (hits.Count == 0
             || ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != button.gameObject)
-            throw new InvalidOperationException("Hospital button is obscured: " + name);
+            throw new InvalidOperationException("Hospital button is obscured: " + button.name);
 
         ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerDownHandler);
         ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerUpHandler);

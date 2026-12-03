@@ -9,6 +9,62 @@ using UnityEngine.UI;
 /// <summary>Checks configuration reuse without changing player persistence.</summary>
 public static class MiniwowTaskGuideProbe
 {
+    /// <summary>Presses the actual registered guide target after checking the UI raycast.</summary>
+    /// <param name="key">Original configured target token.</param>
+    /// <returns>Whether the original target accepted the pointer events.</returns>
+    public static bool ClickGuide(string key)
+    {
+        var target = TaskGuideTarget.Resolve(key);
+
+        return MiniwowHospitalProbe.ClickButton(target.GetComponent<Button>());
+    }
+
+    /// <summary>Reads the live guide cursor and registered targets without changing presentation.</summary>
+    /// <returns>The guide node and action state.</returns>
+    public static string InspectLive()
+    {
+        var plugin = Oathx.Core.XPluginManager.GetSingleton().QueryPlugin<GamePlugin>();
+        var system = plugin.Query<TaskSystem>();
+        var runner = (TaskGuideRunner)typeof(TaskSystem).GetField("guides",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(system);
+        var action = (ITaskAction)typeof(TaskGuideRunner).GetField("action",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(runner);
+        return JsonConvert.SerializeObject(new {
+            runner.nodeId, state = action?.status.ToString(), kind = action?.GetType().Name
+        });
+    }
+
+    /// <summary>Checks the click that hides its own page before the guide observer runs.</summary>
+    /// <returns>The action state after the real button invocation and closure tick.</returns>
+    public static string VerifyClosingClick()
+    {
+        var root = new GameObject("ClosingGuideProbe", typeof(RectTransform));
+        root.SetActive(false);
+        try
+        {
+            var button = root.AddComponent<Button>();
+            button.onClick.AddListener(() => root.SetActive(false));
+            var target = root.AddComponent<TaskGuideTarget>();
+            var finger = new GameObject("Finger");
+            finger.transform.SetParent(root.transform);
+            var serialized = new SerializedObject(target);
+            serialized.FindProperty("targetKey").stringValue = "ClosingGuideProbe";
+            serialized.FindProperty("finger").objectReferenceValue = finger;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            root.SetActive(true);
+            var action = new TaskFingerAction("ClosingGuideProbe");
+            action.Start();
+            button.onClick.Invoke();
+            action.Tick(0);
+
+            return action.status.ToString();
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(root);
+        }
+    }
+
     /// <summary>Tests two task definitions, different targets and actual guide cancellation.</summary>
     /// <returns>The verified generic behavior.</returns>
     public static string Verify()

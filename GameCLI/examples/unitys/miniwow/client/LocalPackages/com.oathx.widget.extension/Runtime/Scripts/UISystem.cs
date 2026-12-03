@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Oathx.Widget;
@@ -496,7 +496,11 @@ namespace Oathx.Widget
 
                         loadingMap.Remove(widgetName);
                         if (!prefab || !parent)
+                        {
+                            complete?.Invoke(null);
+
                             return;
+                        }
 
                         T widget = CreateWidget<T>(widgetName, path, prefab as GameObject, setting, parent);
 #if UNITY_EDITOR
@@ -538,7 +542,11 @@ namespace Oathx.Widget
 
                         loadingMap.Remove(widgetName);
                         if (!prefab || !parent)
+                        {
+                            complete?.Invoke(null);
+
                             return;
+                        }
 
                         IWidget widget = CreateWidget(widgetType, path, prefab as GameObject, setting, parent);
 #if UNITY_EDITOR

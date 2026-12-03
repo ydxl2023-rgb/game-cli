@@ -15,6 +15,9 @@ public static class MiniwowLaunchSetup
     /// <summary>Explicit request file written by the project installation tool.</summary>
     private const string RequestPath = "../tools/launch/install.request";
 
+    /// <summary>Requests only the portrait preview without reinstalling the scene.</summary>
+    private const string previewRequestPath = "../tools/launch/portrait-preview.request";
+
     /// <summary>Registers a request-driven editor installation callback.</summary>
     static MiniwowLaunchSetup()
     {
@@ -24,6 +27,18 @@ public static class MiniwowLaunchSetup
     /// <summary>Installs only when the user-authorized request exists.</summary>
     private static void Poll()
     {
+        if (File.Exists(previewRequestPath)
+            && !EditorApplication.isCompiling
+            && !EditorApplication.isUpdating
+            && !EditorApplication.isPlayingOrWillChangePlaymode
+            && !BuildPipeline.isBuildingPlayer)
+        {
+            File.Delete(previewRequestPath);
+            SetGameView();
+            File.WriteAllText("../tools/launch/portrait-preview-result.json",
+                "{\"ok\":true,\"resolution\":[1080,1920]}");
+        }
+
         if (!File.Exists(RequestPath) || EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
         {
             return;
@@ -87,7 +102,7 @@ public static class MiniwowLaunchSetup
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1080f, 1920f);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-            scaler.matchWidthOrHeight = 0.5f;
+            scaler.matchWidthOrHeight = 0f;
         }
 
         PlayerSettings.defaultScreenWidth = 1080;
@@ -109,7 +124,7 @@ public static class MiniwowLaunchSetup
         Type sizesType = assembly.GetType("UnityEditor.GameViewSizes");
         Type singleton = typeof(ScriptableSingleton<>).MakeGenericType(sizesType);
         object sizes = singleton.GetProperty("instance", BindingFlags.Public | BindingFlags.Static).GetValue(null);
-        object group = sizesType.GetMethod("GetGroup").Invoke(sizes, new object[] { 0 });
+        object group = sizesType.GetProperty("currentGroup").GetValue(sizes);
         Type groupType = group.GetType();
         int count = (int)groupType.GetMethod("GetTotalCount").Invoke(group, null);
         Type sizeType = assembly.GetType("UnityEditor.GameViewSize");

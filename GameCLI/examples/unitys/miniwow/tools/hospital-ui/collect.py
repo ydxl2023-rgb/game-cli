@@ -20,6 +20,8 @@ def collect():
     item_ids = {cost['Id'] for level in levels for cost in level['BuildingUpCost']}
     item_ids.update(good[field] for level in levels for good in level['Effect']['Goods']
                     for field in ('Craft', 'Cost'))
+    # The existing shared item display table also supplies first-chapter task reward presentation.
+    item_ids.add(83010)
     items = [row for row in read('tbitem') if row['Id'] in item_ids]
     assert len(items) == len(item_ids)
     sheets = []

@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "gamecli-code-verification/1",
+  "projectId": "p-fac9bb57-0a72-4db3-9f48-7d42e95f37a3",
+  "unityProjectId": "83c29c9f-21c1-4597-9691-6707ca146fa7",
+  "system": "BattleEntry",
+  "scope": "system-and-shared",
+  "status": "passed",
+  "passed": true,
+  "policy": "oathx-code/9",
+  "policySha256": "440a4b74b9193bd746a992a35a7a3a4413111fd95c7d709d553824b253d21634",
+  "rules": [
+    {
+      "id": "CS_PARSE",
+      "severity": "error",
+      "description": "C# 语法必须可解析"
+    },
+    {
+      "id": "OX001",
+      "severity": "error",
+      "description": "命名：camelCase / PascalCase"
+    },
+    {
+      "id": "OX002",
+      "severity": "error",
+      "description": "禁止表达式体"
+    },
+    {
+      "id": "OX003",
+      "severity": "error",
+      "description": "SerializeField 私有字段"
+    },
+    {
+      "id": "OX004",
+      "severity": "error",
+      "description": "Binding 独占一行"
+    },
+    {
+      "id": "OX005",
+      "severity": "error",
+      "description": "英文 XML summary"
+    },
+    {
+      "id": "OX006",
+      "severity": "error",
+      "description": "参数与返回值注释"
+    },
+    {
+      "id": "OX007",
+      "severity": "error",
+      "description": "成员声明顺序"
+    },
+    {
+      "id": "OX008",
+      "severity": "error",
+      "description": "成员注释前空行"
+    },
+    {
+      "id": "OX009",
+      "severity": "error",
+      "description": "VM / UI 目录"
+    },
+    {
+      "id": "OX010",
+      "severity": "error",
+      "description": "处理与 return 分组"
+    },
+    {
+      "id": "OX011",
+      "severity": "error",
+      "description": "默认参数禁止中文"
+    },
+    {
+      "id": "OX012",
+      "severity": "error",
+      "description": "OpenWidget 显式回调"
+    },
+    {
+      "id": "OX013",
+      "severity": "error",
+      "description": "CloseWidget 局部 widgets 数组"
+    },
+    {
+      "id": "OX014",
+      "severity": "error",
+      "description": "持久化键生成"
+    },
+    {
+      "id": "OX015",
+      "severity": "review",
+      "description": "运行时 UI 查找人工复核"
+    },
+    {
+      "id": "OX016",
+      "severity": "review",
+      "description": "中文文案归属人工复核"
+    },
+    {
+      "id": "OX017",
+      "severity": "review",
+      "description": "未激活预处理分支人工复核"
+    },
+    {
+      "id": "OX018",
+      "severity": "error",
+      "description": "多行对象或数组初始化局部声明前后空行"
+    },
+    {
+      "id": "OX019",
+      "severity": "error",
+      "description": "代码行不得超过配置列宽；长条件、参数和调用链换行"
+    },
+    {
+      "id": "OX020",
+      "severity": "review",
+      "description": "复核方法参数判空后直接返回或抛出 ArgumentNullException 的分支，包括 || 条件；仅保留有实际语义的判空"
+    },
+    {
+      "id": "OX021",
+      "severity": "error",
+      "description": "OnActive 禁止以 IsActive 或随生命周期翻转的字段重复拦截激活"
+    },
+    {
+      "id": "OX022",
+      "severity": "error",
+      "description": "Subscribe 事件回调必须直接传入 On 加 PascalCase 名称的方法组，禁止匿名回调"
+    },
+    {
+      "id": "OX023",
+      "severity": "error",
+      "description": "QueryEntity<T>() 结果先赋给局部变量，再访问成员或传给其他方法"
+    },
+    {
+      "id": "OX024",
+      "severity": "error",
+      "description": "应用事件统一使用 XPluginUtility，禁止直接 DispatchEvent"
+    },
+    {
+      "id": "OX025",
+      "severity": "review",
+      "description": "固定业务 route 的字符串比较应改为枚举，协议文本由人工分类"
+    },
+    {
+      "id": "OX026",
+      "severity": "error",
+      "description": "系统启动封装到带业务名的安装方法，禁止直接运行协程或隐藏 Install/Uninstall"
+    },
+    {
+      "id": "OX027",
+      "severity": "error",
+      "description": "场景资产路径必须读取配置表，不在业务代码硬编码"
+    },
+    {
+      "id": "OX028",
+      "severity": "review",
+      "description": "动画名使用类前常量类型，复核 SetAnimation/FindAnimation 字面量"
+    },
+    {
+      "id": "OX029",
+      "severity": "error",
+      "description": "每条字段或局部变量声明只允许一个变量"
+    },
+    {
+      "id": "OX030",
+      "severity": "review",
+      "description": "复核业务系统 generation/requestedActive 等重复生命周期字段"
+    }
+  ],
+  "issues": [
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 353,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 1,
+      "rule": "OX017",
+      "severity": "review",
+      "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+    }
+  ],
+  "statistics": {
+    "files": 16,
+    "lines": 4123,
+    "blankLines": 642,
+    "commentLines": 742,
+    "members": 506,
+    "documentedMembers": 506,
+    "blankLineRate": 0.15571186029590103,
+    "commentLineRate": 0.1799660441426146,
+    "documentedMemberRate": 1
+  },
+  "excluded": [],
+  "reviewRequired": [
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 353,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 1,
+      "rule": "OX017",
+      "severity": "review",
+      "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+    }
+  ],
+  "limitations": [
+    "Syntax checks only; Unity compilation and business behavior are not verified.",
+    "Multiline initialized local boundaries, member spacing and return spacing are checked; other functional grouping, comment meaning, VM/entity null guards and framework lifecycle ownership require review.",
+    "Assets/Scripts/Config is the generated Excel directory and is excluded from project style checks; inspect excluded paths.",
+    "Only active default preprocessor branches and direct base-class declarations are analyzed."
+  ],
+  "sources": [
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleDeploymentEntity.cs",
+      "sha256": "2e0d0d6cd68cf959dd82f0e6bd35b4b1f5a3e3a8ea9ff620a39376779bf3212d"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleEffectView.cs",
+      "sha256": "a59280fd08bdf598acd9fe88f5be5407f0c98bcb4abf4b41ba29224473088ec9"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs",
+      "sha256": "b277f61627d155ebf9ccbd4008d8fcb5c18c2aac3c1d318f51c7769581118c48"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs",
+      "sha256": "249db8b0ce945c2226808da81424c1f9421abd4db9dca193ecedb19c53f86ac9"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleGatheringHealth.cs",
+      "sha256": "0176800fe1c3d6b839fe92198f37c4e4ada9bb46d5501c8a644ff287ed4e01d0"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleLaneView.cs",
+      "sha256": "3601e44b33628a4cb37ff7ec678a6ca62fa25f53298f11245a36accceaaa5090"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs",
+      "sha256": "871d95fbe614dc89f7c1cc1ad2c623a3caa306d987e5abe55454c2d9f6f57133"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+      "sha256": "aecaac5cade4870b6f8ef05f76206e7b21eda84c109819c05bad6bc519617691"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/FightRuleSnapshot.cs",
+      "sha256": "1f377c97a89558be8936910658f70a2680327c1808390ee00cf65e17b8cd7b0e"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/FightRuntime.cs",
+      "sha256": "f5c90954dddab5c90f883e7522e5cec42ce57c3dfd10b32c4954f4204c696a8c"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/UI/UIBattleEntry.cs",
+      "sha256": "5652f8ee835243fff57a27ef6de465ee6c766fd05732505d3342621d291c02e3"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs",
+      "sha256": "aaeea7885bdde5c121f3800d138a7b2c56a554c92243c8b50132ce4dfb6b9c5b"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/VM/VMBattleEntry.cs",
+      "sha256": "ef365c1fdf6ccf534a985b6a5acb74674f710b09080609cda0bc91769408b1a2"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/VM/VMFight.cs",
+      "sha256": "7aad66f9d3abe187f7c688d7804d3a612f3070d0618b1f583e0ddeea2e6775f5"
+    },
+    {
+      "path": "Assets/Scripts/GamePlugin.cs",
+      "sha256": "4bf8271297e3f09205af25e468d654111ffbdd281d7e1b6d2f6151af96cda41b"
+    },
+    {
+      "path": "Assets/Scripts/Systems/RuntimeSystem.cs",
+      "sha256": "0dc6418182430c87dbbf37dbc94a15f6a83317c8b4a0e3b181dd5db2cf4f11c9"
+    }
+  ],
+  "evidenceDirectory": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Verify\\288a7296-7d60-458b-9627-9005194a68d6"
+}

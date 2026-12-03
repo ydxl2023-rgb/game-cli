@@ -1,0 +1,10 @@
+{
+  "status": "incomplete-safe-area-simulation",
+  "actualObservation": "ContinueClick bounds y21.5..144.5, actual Editor Screen.safeArea full screen. The harness expected a simulated bottom64 inset.",
+  "omittedSimulationBranch": "Observer12 applied SafeAreaLayout and HomeSafeArea but did not call the actual UIFight.FitBattleViewport(Rect)/FitResultViewport(Rect) overload used for simulated insets by the existing native preview.",
+  "reference": "MiniwowUiAdaptationSetup preview around lines657-675 and UIFight safe-rectangle overloads.",
+  "correction": "Observer13 invokes the existing exact Rect overload for the visible actual battle/result state. It does not manually move a control, save an asset, change Screen.safeArea or alter business state.",
+  "consoleErrors": 0,
+  "restoration": "Original typed/native values restored, both Play flags false,5290 frozen files unchanged.",
+  "rerun": "final-suite-04 viewport cases"
+}

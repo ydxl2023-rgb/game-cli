@@ -1,5 +1,5 @@
 {
-  "version": "oathx-code/9",
+  "version": "oathx-code/10",
   "rules": [
     {
       "id": "CS_PARSE",
@@ -155,6 +155,11 @@
       "id": "OX030",
       "severity": "review",
       "description": "复核业务系统 generation/requestedActive 等重复生命周期字段"
+    },
+    {
+      "id": "OX031",
+      "severity": "error",
+      "description": "自有资产文件和 C# 类型按职责命名，禁止工单编号前缀；覆盖 Editor、探针和 Shader 文件"
     }
   ],
   "initializerSpacing": {

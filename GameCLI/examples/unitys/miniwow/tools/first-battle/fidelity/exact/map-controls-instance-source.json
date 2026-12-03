@@ -1,0 +1,96 @@
+{
+  "CloseBtn": {
+    "kind": 9,
+    "source": "kjuqbk33x2",
+    "package": "g1d8o2bx",
+    "id": "n2_hvsz",
+    "name": "CloseBtn",
+    "x": 2,
+    "y": 1441,
+    "sourceName": "BackButton",
+    "sourceSize": [
+      116,
+      96
+    ],
+    "scale": [
+      0.699999988079071,
+      0.699999988079071
+    ],
+    "alpha": 1.0,
+    "rotation": 0.0,
+    "visible": true,
+    "touchable": true,
+    "gray": false,
+    "relations": [
+      {
+        "target": -1,
+        "kinds": [
+          [
+            0,
+            false
+          ],
+          [
+            13,
+            false
+          ]
+        ]
+      }
+    ],
+    "gears": [],
+    "pageController": -1,
+    "controllerOverrides": {},
+    "propertyOverrides": []
+  },
+  "SwitchMapBtn": {
+    "kind": 9,
+    "source": "lhvtbk33ws",
+    "package": "g1d8o2bx",
+    "id": "n47_n4p3",
+    "name": "SwitchMapBtn",
+    "x": 220,
+    "y": 1425,
+    "sourceName": "CommonButtonBig",
+    "sourceSize": [
+      280,
+      111
+    ],
+    "scale": [
+      0.8500000238418579,
+      0.8500000238418579
+    ],
+    "alpha": 1.0,
+    "rotation": 0.0,
+    "visible": true,
+    "touchable": true,
+    "gray": false,
+    "relations": [
+      {
+        "target": -1,
+        "kinds": [
+          [
+            3,
+            false
+          ],
+          [
+            13,
+            false
+          ]
+        ]
+      }
+    ],
+    "gears": [
+      {
+        "kind": 0,
+        "controller": 0,
+        "pages": [
+          "1"
+        ]
+      }
+    ],
+    "pageController": -1,
+    "controllerOverrides": {
+      "color": "2"
+    },
+    "propertyOverrides": []
+  }
+}

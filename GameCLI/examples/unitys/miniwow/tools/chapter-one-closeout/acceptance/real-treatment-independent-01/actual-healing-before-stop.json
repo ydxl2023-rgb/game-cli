@@ -1,0 +1,355 @@
+{
+  "chapter": 1,
+  "tracked": 60104,
+  "status": "Active",
+  "phase": "AwaitRecruit",
+  "water": 0,
+  "save": {
+    "settlementLevel": 1,
+    "recruit": {
+      "completed": [],
+      "heroes": [],
+      "health": {},
+      "pendingHorn": 0
+    },
+    "explore": {
+      "journeyId": 0,
+      "phase": 0,
+      "endTicks": 0,
+      "counts": {},
+      "completed": []
+    },
+    "blacksmith": {
+      "nextId": 1,
+      "shelf": [],
+      "equipped": {},
+      "forged": {},
+      "sold": {},
+      "revenue": 0
+    },
+    "items": {
+      "70001": 18730,
+      "77001": 50,
+      "77101": 0
+    },
+    "buildings": {
+      "60018": 1
+    },
+    "receipts": [
+      60101,
+      60102,
+      60103
+    ],
+    "heroId": 125,
+    "healthPercent": 20,
+    "heroGold": 499950,
+    "recruitmentAcknowledged": true,
+    "purchases": 1,
+    "passedStages": [],
+    "fightReceipts": [],
+    "lastFight": null,
+    "shopPurchases": {
+      "6001": 1
+    },
+    "crafts": 1,
+    "recovery": 2,
+    "healingEndTicks": 639318351706816095,
+    "hospitalRevenue": 50,
+    "innEnergyInitialized": true,
+    "innMeals": 0,
+    "energyPercent": 0,
+    "innRestEndTicks": 0,
+    "innCrafts": 0,
+    "innRevenue": 0,
+    "questValue": 0
+  },
+  "tasks": [
+    {
+      "id": 60001,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60002,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60003,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60004,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60101,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60102,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60103,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60104,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60105,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60106,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60112,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60113,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60114,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60107,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60108,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60109,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60110,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60111,
+      "status": "Active",
+      "progress": 0
+    }
+  ],
+  "hospitalAvailable": true,
+  "innAvailable": true,
+  "input": true,
+  "markers": [
+    {
+      "name": "buildingTitle",
+      "active": true,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "graphics": [
+        {
+          "name": "BuildingName",
+          "raycastTarget": false,
+          "text": "牧师"
+        }
+      ]
+    },
+    {
+      "name": "hospitalPeople",
+      "active": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "graphics": [
+        {
+          "name": "HospitalPeoplen2",
+          "raycastTarget": false,
+          "text": null
+        },
+        {
+          "name": "HospitalPeoplen0",
+          "raycastTarget": false,
+          "text": null
+        },
+        {
+          "name": "HospitalPeopleCount",
+          "raycastTarget": false,
+          "text": "人数: 1"
+        }
+      ]
+    },
+    {
+      "name": "hospitalRevenue",
+      "active": true,
+      "pivot": [
+        0.48,
+        0.0
+      ],
+      "graphics": [
+        {
+          "name": "HospitalRevenuen0",
+          "raycastTarget": false,
+          "text": null
+        },
+        {
+          "name": "HospitalRevenueIcon",
+          "raycastTarget": false,
+          "text": null
+        },
+        {
+          "name": "HospitalRevenueCount",
+          "raycastTarget": false,
+          "text": "50"
+        }
+      ]
+    }
+  ],
+  "buttons": [
+    {
+      "name": "MapClick",
+      "interactable": true,
+      "parent": "CampVisible"
+    },
+    {
+      "name": "ChatClick",
+      "interactable": true,
+      "parent": "CampVisible"
+    },
+    {
+      "name": "TaskClick",
+      "interactable": true,
+      "parent": "CampVisible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "SettingsClick",
+      "interactable": true,
+      "parent": "CampVisible"
+    },
+    {
+      "name": "LeaderPlate",
+      "interactable": true,
+      "parent": "CampVisible"
+    }
+  ],
+  "texts": [
+    {
+      "name": "TaskProgress",
+      "text": "等待加伦疗伤 (0/1)"
+    },
+    {
+      "name": "TaskChapter",
+      "text": "1-8"
+    }
+  ]
+}

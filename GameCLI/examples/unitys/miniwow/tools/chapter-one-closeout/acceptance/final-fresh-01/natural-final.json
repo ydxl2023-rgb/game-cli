@@ -1,0 +1,3237 @@
+{
+  "chapter": 2,
+  "tracked": 60212,
+  "status": "Active",
+  "phase": "AwaitRecruit",
+  "water": 0,
+  "save": {
+    "settlementLevel": 1,
+    "recruit": {
+      "completed": [
+        60106,
+        60112,
+        60113,
+        60114
+      ],
+      "heroes": [
+        129,
+        133
+      ],
+      "health": {},
+      "pendingHorn": 0
+    },
+    "explore": {
+      "dispatches": {
+        "125": {
+          "heroId": 125,
+          "dispatchId": "fa9eb4768d2041a18e2e276cb363015e",
+          "areaId": 1,
+          "phase": 1,
+          "stamina": 5,
+          "staminaCapacity": 5,
+          "eventId": 0,
+          "eventState": 0,
+          "pendingStamina": 0,
+          "seed": -1047975576,
+          "sequence": 0,
+          "startedTicks": 639318297025430574,
+          "endTicks": 0,
+          "startX": 0.0,
+          "startY": 0.0,
+          "controlX": 0.0,
+          "controlY": 0.0,
+          "targetX": 0.0,
+          "targetY": 0.0
+        },
+        "129": {
+          "heroId": 129,
+          "dispatchId": "7719ace38b0f4e6b814a720961a28663",
+          "areaId": 1,
+          "phase": 1,
+          "stamina": 5,
+          "staminaCapacity": 5,
+          "eventId": 0,
+          "eventState": 0,
+          "pendingStamina": 0,
+          "seed": 1914677497,
+          "sequence": 0,
+          "startedTicks": 639318297025430574,
+          "endTicks": 0,
+          "startX": 0.0,
+          "startY": 0.0,
+          "controlX": 0.0,
+          "controlY": 0.0,
+          "targetX": 0.0,
+          "targetY": 0.0
+        },
+        "133": {
+          "heroId": 133,
+          "dispatchId": "a49a4b3b436347d68809dba1ff28cb16",
+          "areaId": 1,
+          "phase": 1,
+          "stamina": 5,
+          "staminaCapacity": 5,
+          "eventId": 0,
+          "eventState": 0,
+          "pendingStamina": 0,
+          "seed": 910569176,
+          "sequence": 0,
+          "startedTicks": 639318297025430574,
+          "endTicks": 0,
+          "startX": 0.0,
+          "startY": 0.0,
+          "controlX": 0.0,
+          "controlY": 0.0,
+          "targetX": 0.0,
+          "targetY": 0.0
+        }
+      },
+      "journeyId": 1,
+      "phase": 5,
+      "endTicks": 0,
+      "counts": {
+        "4": 1
+      },
+      "completed": [
+        1
+      ]
+    },
+    "blacksmith": {
+      "nextId": 1,
+      "shelf": [],
+      "equipped": {},
+      "forged": {},
+      "sold": {},
+      "revenue": 0
+    },
+    "items": {
+      "70001": 19110,
+      "77001": 50,
+      "77101": 0,
+      "83010": 0,
+      "77011": 50,
+      "77111": 0,
+      "81001": 3
+    },
+    "buildings": {
+      "60018": 1,
+      "60017": 1
+    },
+    "receipts": [
+      60101,
+      60102,
+      60103,
+      60104,
+      60105,
+      60106,
+      60112,
+      60113,
+      60114,
+      60107,
+      60108,
+      60109,
+      60110,
+      60111
+    ],
+    "heroId": 125,
+    "healthPercent": 100,
+    "heroGold": 499933,
+    "recruitmentAcknowledged": true,
+    "purchases": 1,
+    "passedStages": [
+      101001
+    ],
+    "fightReceipts": [
+      "77491814f6ed4804a643d2985a8a0032"
+    ],
+    "lastFight": {
+      "attemptId": "77491814f6ed4804a643d2985a8a0032",
+      "stageId": 101001,
+      "ruleVersion": 2,
+      "wins": 3,
+      "lanes": 3,
+      "won": true,
+      "rewardCount": 3,
+      "firstClearReward": {
+        "itemId": 81001,
+        "amount": 3
+      },
+      "actions": [],
+      "formatVersion": 4,
+      "formation": [
+        {
+          "id": 1,
+          "number": 1,
+          "displayOrder": 3,
+          "actionGap": 0.337,
+          "bossActionGap": 2.3,
+          "hero": {
+            "instanceId": 1,
+            "modelId": 125,
+            "power": 499,
+            "level": 1,
+            "tradeType": 0,
+            "displayHeight": 1.3,
+            "isBoss": false,
+            "column": 0,
+            "isElite": false,
+            "health": 100,
+            "maxHealth": 100
+          },
+          "encounters": [
+            {
+              "waveId": 1,
+              "enemies": [
+                {
+                  "instanceId": -1,
+                  "modelId": 30005,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.67,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                },
+                {
+                  "instanceId": -2,
+                  "modelId": 30003,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.62,
+                  "isBoss": false,
+                  "column": 1,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                },
+                {
+                  "instanceId": -3,
+                  "modelId": 30005,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.67,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                }
+              ],
+              "rounds": [
+                {
+                  "number": 1,
+                  "actions": [
+                    {
+                      "playId": 2002501,
+                      "playback": {
+                        "ID": 2002501,
+                        "Clip": "attack",
+                        "Duration": 0.533,
+                        "HitTimes": [
+                          0.3
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.15,
+                        "Projectile": 0,
+                        "NameTextID": 319134
+                      },
+                      "casterId": 1,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -1,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 1,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 1,
+                      "slot": 0,
+                      "heroHp": 100,
+                      "enemyHp": 0
+                    },
+                    {
+                      "playId": 30026,
+                      "playback": {
+                        "ID": 30026,
+                        "Clip": "attack",
+                        "Duration": 0.333,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.1,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": -2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 1,
+                              "delta": -5,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 95
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 1,
+                      "heroAttacked": false,
+                      "damage": 5,
+                      "waveId": 1,
+                      "slot": 1,
+                      "heroHp": 95,
+                      "enemyHp": 20
+                    }
+                  ]
+                },
+                {
+                  "number": 2,
+                  "actions": [
+                    {
+                      "playId": 20001,
+                      "playback": {
+                        "ID": 20001,
+                        "Clip": "attack",
+                        "Duration": 0.533,
+                        "HitTimes": [
+                          0.3
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.15,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 1,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -2,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 2,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 1,
+                      "slot": 1,
+                      "heroHp": 95,
+                      "enemyHp": 0
+                    },
+                    {
+                      "playId": 30030,
+                      "playback": {
+                        "ID": 30030,
+                        "Clip": "attack",
+                        "Duration": 0.5,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.15,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": -3,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 1,
+                              "delta": -5,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 90
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 2,
+                      "heroAttacked": false,
+                      "damage": 5,
+                      "waveId": 1,
+                      "slot": 2,
+                      "heroHp": 90,
+                      "enemyHp": 20
+                    }
+                  ]
+                },
+                {
+                  "number": 3,
+                  "actions": [
+                    {
+                      "playId": 20001,
+                      "playback": {
+                        "ID": 20001,
+                        "Clip": "attack",
+                        "Duration": 0.533,
+                        "HitTimes": [
+                          0.3
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.15,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 1,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -3,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 3,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 1,
+                      "slot": 2,
+                      "heroHp": 90,
+                      "enemyHp": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "waveId": 2,
+              "enemies": [
+                {
+                  "instanceId": -4,
+                  "modelId": 30005,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.67,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                },
+                {
+                  "instanceId": -5,
+                  "modelId": 30006,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.78,
+                  "isBoss": false,
+                  "column": 2,
+                  "isElite": true,
+                  "health": 32,
+                  "maxHealth": 32
+                },
+                {
+                  "instanceId": -6,
+                  "modelId": 30003,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.62,
+                  "isBoss": false,
+                  "column": 1,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                }
+              ],
+              "rounds": [
+                {
+                  "number": 4,
+                  "actions": [
+                    {
+                      "playId": 2002501,
+                      "playback": {
+                        "ID": 2002501,
+                        "Clip": "attack",
+                        "Duration": 0.533,
+                        "HitTimes": [
+                          0.3
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.15,
+                        "Projectile": 0,
+                        "NameTextID": 319134
+                      },
+                      "casterId": 1,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -4,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 4,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 2,
+                      "slot": 0,
+                      "heroHp": 90,
+                      "enemyHp": 0
+                    },
+                    {
+                      "playId": 30044,
+                      "playback": {
+                        "ID": 30044,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.6
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": -5,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 1,
+                              "delta": -5,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 85
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 4,
+                      "heroAttacked": false,
+                      "damage": 5,
+                      "waveId": 2,
+                      "slot": 1,
+                      "heroHp": 85,
+                      "enemyHp": 32
+                    }
+                  ]
+                },
+                {
+                  "number": 5,
+                  "actions": [
+                    {
+                      "playId": 20001,
+                      "playback": {
+                        "ID": 20001,
+                        "Clip": "attack",
+                        "Duration": 0.533,
+                        "HitTimes": [
+                          0.3
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.15,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 1,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -5,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 12
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 5,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 2,
+                      "slot": 1,
+                      "heroHp": 85,
+                      "enemyHp": 12
+                    },
+                    {
+                      "playId": 30044,
+                      "playback": {
+                        "ID": 30044,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.6
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": -5,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 1,
+                              "delta": -5,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 80
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 5,
+                      "heroAttacked": false,
+                      "damage": 5,
+                      "waveId": 2,
+                      "slot": 1,
+                      "heroHp": 80,
+                      "enemyHp": 12
+                    }
+                  ]
+                },
+                {
+                  "number": 6,
+                  "actions": [
+                    {
+                      "playId": 20001,
+                      "playback": {
+                        "ID": 20001,
+                        "Clip": "attack",
+                        "Duration": 0.533,
+                        "HitTimes": [
+                          0.3
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.15,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 1,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -5,
+                              "delta": -12,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 6,
+                      "heroAttacked": true,
+                      "damage": 12,
+                      "waveId": 2,
+                      "slot": 1,
+                      "heroHp": 80,
+                      "enemyHp": 0
+                    },
+                    {
+                      "playId": 30026,
+                      "playback": {
+                        "ID": 30026,
+                        "Clip": "attack",
+                        "Duration": 0.333,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.1,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": -6,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 1,
+                              "delta": -5,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 75
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 6,
+                      "heroAttacked": false,
+                      "damage": 5,
+                      "waveId": 2,
+                      "slot": 2,
+                      "heroHp": 75,
+                      "enemyHp": 20
+                    }
+                  ]
+                },
+                {
+                  "number": 7,
+                  "actions": [
+                    {
+                      "playId": 2002501,
+                      "playback": {
+                        "ID": 2002501,
+                        "Clip": "attack",
+                        "Duration": 0.533,
+                        "HitTimes": [
+                          0.3
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.15,
+                        "Projectile": 0,
+                        "NameTextID": 319134
+                      },
+                      "casterId": 1,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -6,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 7,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 2,
+                      "slot": 2,
+                      "heroHp": 75,
+                      "enemyHp": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "waveId": 3,
+              "enemies": [
+                {
+                  "instanceId": -7,
+                  "modelId": 50001,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 1.45,
+                  "isBoss": true,
+                  "column": 1,
+                  "isElite": false,
+                  "health": 60,
+                  "maxHealth": 60
+                }
+              ],
+              "rounds": [
+                {
+                  "number": 8,
+                  "actions": [
+                    {
+                      "playId": 20001,
+                      "playback": {
+                        "ID": 20001,
+                        "Clip": "attack",
+                        "Duration": 0.533,
+                        "HitTimes": [
+                          0.3
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.15,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 1,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -7,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 40
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 8,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 75,
+                      "enemyHp": 40
+                    },
+                    {
+                      "playId": 8000001,
+                      "playback": {
+                        "ID": 8000001,
+                        "Clip": "skill",
+                        "Duration": 2.133,
+                        "HitTimes": [
+                          0.2,
+                          0.5,
+                          1.7
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.6,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 319104
+                      },
+                      "casterId": -7,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 1,
+                              "delta": -1,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 74
+                            }
+                          ]
+                        },
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 1,
+                              "delta": -2,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 72
+                            }
+                          ]
+                        },
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 1,
+                              "delta": -2,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 70
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 8,
+                      "heroAttacked": false,
+                      "damage": 5,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 70,
+                      "enemyHp": 40
+                    }
+                  ]
+                },
+                {
+                  "number": 9,
+                  "actions": [
+                    {
+                      "playId": 20001,
+                      "playback": {
+                        "ID": 20001,
+                        "Clip": "attack",
+                        "Duration": 0.533,
+                        "HitTimes": [
+                          0.3
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.15,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 1,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -7,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 20
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 9,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 70,
+                      "enemyHp": 20
+                    },
+                    {
+                      "playId": 30003,
+                      "playback": {
+                        "ID": 30003,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": -7,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 1,
+                              "delta": -5,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 65
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 9,
+                      "heroAttacked": false,
+                      "damage": 5,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 65,
+                      "enemyHp": 20
+                    }
+                  ]
+                },
+                {
+                  "number": 10,
+                  "actions": [
+                    {
+                      "playId": 2002501,
+                      "playback": {
+                        "ID": 2002501,
+                        "Clip": "attack",
+                        "Duration": 0.533,
+                        "HitTimes": [
+                          0.3
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.15,
+                        "Projectile": 0,
+                        "NameTextID": 319134
+                      },
+                      "casterId": 1,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -7,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 1,
+                      "round": 10,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 65,
+                      "enemyHp": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "number": 2,
+          "displayOrder": 1,
+          "actionGap": 0.0,
+          "bossActionGap": 1.15,
+          "hero": {
+            "instanceId": 2,
+            "modelId": 129,
+            "power": 508,
+            "level": 1,
+            "tradeType": 1,
+            "displayHeight": 1.3,
+            "isBoss": false,
+            "column": 1,
+            "isElite": false,
+            "health": 100,
+            "maxHealth": 100
+          },
+          "encounters": [
+            {
+              "waveId": 1,
+              "enemies": [
+                {
+                  "instanceId": -8,
+                  "modelId": 30005,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.67,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                },
+                {
+                  "instanceId": -9,
+                  "modelId": 30001,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.78,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                },
+                {
+                  "instanceId": -10,
+                  "modelId": 30001,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.78,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                }
+              ],
+              "rounds": [
+                {
+                  "number": 1,
+                  "actions": [
+                    {
+                      "playId": 2002901,
+                      "playback": {
+                        "ID": 2002901,
+                        "Clip": "skill",
+                        "Duration": 0.63,
+                        "HitTimes": [
+                          0.0
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.2,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 319133
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": 0,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 100
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 1,
+                      "heroAttacked": true,
+                      "damage": 0,
+                      "waveId": 1,
+                      "slot": 0,
+                      "heroHp": 100,
+                      "enemyHp": 20
+                    },
+                    {
+                      "playId": 30012,
+                      "playback": {
+                        "ID": 30012,
+                        "Clip": "attack",
+                        "Duration": 0.667,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.25,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -8,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 1,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 1,
+                      "slot": 0,
+                      "heroHp": 100,
+                      "enemyHp": 0
+                    },
+                    {
+                      "playId": 30001,
+                      "playback": {
+                        "ID": 30001,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": -9,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": -6,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 94
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 1,
+                      "heroAttacked": false,
+                      "damage": 6,
+                      "waveId": 1,
+                      "slot": 1,
+                      "heroHp": 94,
+                      "enemyHp": 20
+                    }
+                  ]
+                },
+                {
+                  "number": 2,
+                  "actions": [
+                    {
+                      "playId": 30012,
+                      "playback": {
+                        "ID": 30012,
+                        "Clip": "attack",
+                        "Duration": 0.667,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.25,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -9,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 2,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 1,
+                      "slot": 1,
+                      "heroHp": 94,
+                      "enemyHp": 0
+                    },
+                    {
+                      "playId": 30001,
+                      "playback": {
+                        "ID": 30001,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": -10,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": -6,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 88
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 2,
+                      "heroAttacked": false,
+                      "damage": 6,
+                      "waveId": 1,
+                      "slot": 2,
+                      "heroHp": 88,
+                      "enemyHp": 20
+                    }
+                  ]
+                },
+                {
+                  "number": 3,
+                  "actions": [
+                    {
+                      "playId": 30012,
+                      "playback": {
+                        "ID": 30012,
+                        "Clip": "attack",
+                        "Duration": 0.667,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.25,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -10,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 3,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 1,
+                      "slot": 2,
+                      "heroHp": 88,
+                      "enemyHp": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "waveId": 2,
+              "enemies": [
+                {
+                  "instanceId": -11,
+                  "modelId": 30005,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.67,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                },
+                {
+                  "instanceId": -12,
+                  "modelId": 30006,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.78,
+                  "isBoss": false,
+                  "column": 2,
+                  "isElite": true,
+                  "health": 32,
+                  "maxHealth": 32
+                },
+                {
+                  "instanceId": -13,
+                  "modelId": 30001,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.78,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                }
+              ],
+              "rounds": [
+                {
+                  "number": 4,
+                  "actions": [
+                    {
+                      "playId": 2002901,
+                      "playback": {
+                        "ID": 2002901,
+                        "Clip": "skill",
+                        "Duration": 0.63,
+                        "HitTimes": [
+                          0.0
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.2,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 319133
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": 0,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 88
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 4,
+                      "heroAttacked": true,
+                      "damage": 0,
+                      "waveId": 2,
+                      "slot": 0,
+                      "heroHp": 88,
+                      "enemyHp": 20
+                    },
+                    {
+                      "playId": 30012,
+                      "playback": {
+                        "ID": 30012,
+                        "Clip": "attack",
+                        "Duration": 0.667,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.25,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -11,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 4,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 2,
+                      "slot": 0,
+                      "heroHp": 88,
+                      "enemyHp": 0
+                    },
+                    {
+                      "playId": 30044,
+                      "playback": {
+                        "ID": 30044,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.6
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": -12,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": -6,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 82
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 4,
+                      "heroAttacked": false,
+                      "damage": 6,
+                      "waveId": 2,
+                      "slot": 1,
+                      "heroHp": 82,
+                      "enemyHp": 32
+                    }
+                  ]
+                },
+                {
+                  "number": 5,
+                  "actions": [
+                    {
+                      "playId": 30012,
+                      "playback": {
+                        "ID": 30012,
+                        "Clip": "attack",
+                        "Duration": 0.667,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.25,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -12,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 12
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 5,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 2,
+                      "slot": 1,
+                      "heroHp": 82,
+                      "enemyHp": 12
+                    },
+                    {
+                      "playId": 30044,
+                      "playback": {
+                        "ID": 30044,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.6
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": -12,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": -6,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 76
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 5,
+                      "heroAttacked": false,
+                      "damage": 6,
+                      "waveId": 2,
+                      "slot": 1,
+                      "heroHp": 76,
+                      "enemyHp": 12
+                    }
+                  ]
+                },
+                {
+                  "number": 6,
+                  "actions": [
+                    {
+                      "playId": 30012,
+                      "playback": {
+                        "ID": 30012,
+                        "Clip": "attack",
+                        "Duration": 0.667,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.25,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -12,
+                              "delta": -12,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 6,
+                      "heroAttacked": true,
+                      "damage": 12,
+                      "waveId": 2,
+                      "slot": 1,
+                      "heroHp": 76,
+                      "enemyHp": 0
+                    },
+                    {
+                      "playId": 30001,
+                      "playback": {
+                        "ID": 30001,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": -13,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": -6,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 70
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 6,
+                      "heroAttacked": false,
+                      "damage": 6,
+                      "waveId": 2,
+                      "slot": 2,
+                      "heroHp": 70,
+                      "enemyHp": 20
+                    }
+                  ]
+                },
+                {
+                  "number": 7,
+                  "actions": [
+                    {
+                      "playId": 2002901,
+                      "playback": {
+                        "ID": 2002901,
+                        "Clip": "skill",
+                        "Duration": 0.63,
+                        "HitTimes": [
+                          0.0
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.2,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 319133
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": 0,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 70
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 7,
+                      "heroAttacked": true,
+                      "damage": 0,
+                      "waveId": 2,
+                      "slot": 2,
+                      "heroHp": 70,
+                      "enemyHp": 20
+                    },
+                    {
+                      "playId": 30012,
+                      "playback": {
+                        "ID": 30012,
+                        "Clip": "attack",
+                        "Duration": 0.667,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.25,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -13,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 7,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 2,
+                      "slot": 2,
+                      "heroHp": 70,
+                      "enemyHp": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "waveId": 3,
+              "enemies": [
+                {
+                  "instanceId": -14,
+                  "modelId": 50001,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 1.45,
+                  "isBoss": true,
+                  "column": 1,
+                  "isElite": false,
+                  "health": 60,
+                  "maxHealth": 60
+                }
+              ],
+              "rounds": [
+                {
+                  "number": 8,
+                  "actions": [
+                    {
+                      "playId": 30012,
+                      "playback": {
+                        "ID": 30012,
+                        "Clip": "attack",
+                        "Duration": 0.667,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.25,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -14,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 40
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 8,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 70,
+                      "enemyHp": 40
+                    },
+                    {
+                      "playId": 8000001,
+                      "playback": {
+                        "ID": 8000001,
+                        "Clip": "skill",
+                        "Duration": 2.133,
+                        "HitTimes": [
+                          0.2,
+                          0.5,
+                          1.7
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.6,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 319104
+                      },
+                      "casterId": -14,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": -2,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 68
+                            }
+                          ]
+                        },
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": -2,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 66
+                            }
+                          ]
+                        },
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": -2,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 64
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 8,
+                      "heroAttacked": false,
+                      "damage": 6,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 64,
+                      "enemyHp": 40
+                    }
+                  ]
+                },
+                {
+                  "number": 9,
+                  "actions": [
+                    {
+                      "playId": 30012,
+                      "playback": {
+                        "ID": 30012,
+                        "Clip": "attack",
+                        "Duration": 0.667,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.25,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -14,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 20
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 9,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 64,
+                      "enemyHp": 20
+                    },
+                    {
+                      "playId": 30003,
+                      "playback": {
+                        "ID": 30003,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": -14,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": -6,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 58
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 9,
+                      "heroAttacked": false,
+                      "damage": 6,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 58,
+                      "enemyHp": 20
+                    }
+                  ]
+                },
+                {
+                  "number": 10,
+                  "actions": [
+                    {
+                      "playId": 2002901,
+                      "playback": {
+                        "ID": 2002901,
+                        "Clip": "skill",
+                        "Duration": 0.63,
+                        "HitTimes": [
+                          0.0
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.2,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 319133
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 2,
+                              "delta": 0,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 58
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 10,
+                      "heroAttacked": true,
+                      "damage": 0,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 58,
+                      "enemyHp": 20
+                    },
+                    {
+                      "playId": 30012,
+                      "playback": {
+                        "ID": 30012,
+                        "Clip": "attack",
+                        "Duration": 0.667,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.25,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": 2,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -14,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 2,
+                      "round": 10,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 58,
+                      "enemyHp": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "number": 3,
+          "displayOrder": 2,
+          "actionGap": 0.615,
+          "bossActionGap": 0.615,
+          "hero": {
+            "instanceId": 3,
+            "modelId": 133,
+            "power": 522,
+            "level": 1,
+            "tradeType": 2,
+            "displayHeight": 1.3,
+            "isBoss": false,
+            "column": 1,
+            "isElite": false,
+            "health": 100,
+            "maxHealth": 100
+          },
+          "encounters": [
+            {
+              "waveId": 1,
+              "enemies": [
+                {
+                  "instanceId": -15,
+                  "modelId": 30005,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.67,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                },
+                {
+                  "instanceId": -16,
+                  "modelId": 30005,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.67,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                },
+                {
+                  "instanceId": -17,
+                  "modelId": 30001,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.78,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                }
+              ],
+              "rounds": [
+                {
+                  "number": 1,
+                  "actions": [
+                    {
+                      "playId": 2003301,
+                      "playback": {
+                        "ID": 2003301,
+                        "Clip": "skill",
+                        "Duration": 0.867,
+                        "HitTimes": [
+                          0.933
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.4,
+                        "CastDelay": 0.6,
+                        "Projectile": 1,
+                        "NameTextID": 319135
+                      },
+                      "casterId": 3,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -15,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 1,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 1,
+                      "slot": 0,
+                      "heroHp": 100,
+                      "enemyHp": 0
+                    },
+                    {
+                      "playId": 30030,
+                      "playback": {
+                        "ID": 30030,
+                        "Clip": "attack",
+                        "Duration": 0.5,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.15,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": -16,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 3,
+                              "delta": -8,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 92
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 1,
+                      "heroAttacked": false,
+                      "damage": 8,
+                      "waveId": 1,
+                      "slot": 1,
+                      "heroHp": 92,
+                      "enemyHp": 20
+                    }
+                  ]
+                },
+                {
+                  "number": 2,
+                  "actions": [
+                    {
+                      "playId": 30018,
+                      "playback": {
+                        "ID": 30018,
+                        "Clip": "attack",
+                        "Duration": 0.433,
+                        "HitTimes": [
+                          0.333
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.4,
+                        "CastDelay": 0.05,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": 3,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": true,
+                              "instanceId": -16,
+                              "delta": 0,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 20
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 2,
+                      "heroAttacked": true,
+                      "damage": 0,
+                      "waveId": 1,
+                      "slot": 1,
+                      "heroHp": 92,
+                      "enemyHp": 20
+                    },
+                    {
+                      "playId": 30018,
+                      "playback": {
+                        "ID": 30018,
+                        "Clip": "attack",
+                        "Duration": 0.433,
+                        "HitTimes": [
+                          0.333
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.4,
+                        "CastDelay": 0.05,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": 3,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -16,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 2,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 1,
+                      "slot": 1,
+                      "heroHp": 92,
+                      "enemyHp": 0
+                    },
+                    {
+                      "playId": 30001,
+                      "playback": {
+                        "ID": 30001,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": -17,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 3,
+                              "delta": -8,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 84
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 2,
+                      "heroAttacked": false,
+                      "damage": 8,
+                      "waveId": 1,
+                      "slot": 2,
+                      "heroHp": 84,
+                      "enemyHp": 20
+                    }
+                  ]
+                },
+                {
+                  "number": 3,
+                  "actions": [
+                    {
+                      "playId": 30018,
+                      "playback": {
+                        "ID": 30018,
+                        "Clip": "attack",
+                        "Duration": 0.433,
+                        "HitTimes": [
+                          0.333
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.4,
+                        "CastDelay": 0.05,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": 3,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -17,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 3,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 1,
+                      "slot": 2,
+                      "heroHp": 84,
+                      "enemyHp": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "waveId": 2,
+              "enemies": [
+                {
+                  "instanceId": -18,
+                  "modelId": 30005,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.67,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                },
+                {
+                  "instanceId": -19,
+                  "modelId": 30006,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.78,
+                  "isBoss": false,
+                  "column": 2,
+                  "isElite": true,
+                  "health": 32,
+                  "maxHealth": 32
+                },
+                {
+                  "instanceId": -20,
+                  "modelId": 30001,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 0.78,
+                  "isBoss": false,
+                  "column": 0,
+                  "isElite": false,
+                  "health": 20,
+                  "maxHealth": 20
+                }
+              ],
+              "rounds": [
+                {
+                  "number": 4,
+                  "actions": [
+                    {
+                      "playId": 2003301,
+                      "playback": {
+                        "ID": 2003301,
+                        "Clip": "skill",
+                        "Duration": 0.867,
+                        "HitTimes": [
+                          0.933
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.4,
+                        "CastDelay": 0.6,
+                        "Projectile": 1,
+                        "NameTextID": 319135
+                      },
+                      "casterId": 3,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -18,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 4,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 2,
+                      "slot": 0,
+                      "heroHp": 84,
+                      "enemyHp": 0
+                    },
+                    {
+                      "playId": 30044,
+                      "playback": {
+                        "ID": 30044,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.6
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": -19,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 3,
+                              "delta": -8,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 76
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 4,
+                      "heroAttacked": false,
+                      "damage": 8,
+                      "waveId": 2,
+                      "slot": 1,
+                      "heroHp": 76,
+                      "enemyHp": 32
+                    }
+                  ]
+                },
+                {
+                  "number": 5,
+                  "actions": [
+                    {
+                      "playId": 30018,
+                      "playback": {
+                        "ID": 30018,
+                        "Clip": "attack",
+                        "Duration": 0.433,
+                        "HitTimes": [
+                          0.333
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.4,
+                        "CastDelay": 0.05,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": 3,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -19,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 12
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 5,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 2,
+                      "slot": 1,
+                      "heroHp": 76,
+                      "enemyHp": 12
+                    },
+                    {
+                      "playId": 30044,
+                      "playback": {
+                        "ID": 30044,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.6
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": -19,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 3,
+                              "delta": -8,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 68
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 5,
+                      "heroAttacked": false,
+                      "damage": 8,
+                      "waveId": 2,
+                      "slot": 1,
+                      "heroHp": 68,
+                      "enemyHp": 12
+                    }
+                  ]
+                },
+                {
+                  "number": 6,
+                  "actions": [
+                    {
+                      "playId": 30018,
+                      "playback": {
+                        "ID": 30018,
+                        "Clip": "attack",
+                        "Duration": 0.433,
+                        "HitTimes": [
+                          0.333
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.4,
+                        "CastDelay": 0.05,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": 3,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -19,
+                              "delta": -12,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 6,
+                      "heroAttacked": true,
+                      "damage": 12,
+                      "waveId": 2,
+                      "slot": 1,
+                      "heroHp": 68,
+                      "enemyHp": 0
+                    },
+                    {
+                      "playId": 30001,
+                      "playback": {
+                        "ID": 30001,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": -20,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 3,
+                              "delta": -8,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 60
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 6,
+                      "heroAttacked": false,
+                      "damage": 8,
+                      "waveId": 2,
+                      "slot": 2,
+                      "heroHp": 60,
+                      "enemyHp": 20
+                    }
+                  ]
+                },
+                {
+                  "number": 7,
+                  "actions": [
+                    {
+                      "playId": 2003301,
+                      "playback": {
+                        "ID": 2003301,
+                        "Clip": "skill",
+                        "Duration": 0.867,
+                        "HitTimes": [
+                          0.933
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.4,
+                        "CastDelay": 0.6,
+                        "Projectile": 1,
+                        "NameTextID": 319135
+                      },
+                      "casterId": 3,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -20,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 7,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 2,
+                      "slot": 2,
+                      "heroHp": 60,
+                      "enemyHp": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "waveId": 3,
+              "enemies": [
+                {
+                  "instanceId": -21,
+                  "modelId": 50001,
+                  "power": 0,
+                  "level": 0,
+                  "tradeType": 0,
+                  "displayHeight": 1.45,
+                  "isBoss": true,
+                  "column": 1,
+                  "isElite": false,
+                  "health": 60,
+                  "maxHealth": 60
+                }
+              ],
+              "rounds": [
+                {
+                  "number": 8,
+                  "actions": [
+                    {
+                      "playId": 30018,
+                      "playback": {
+                        "ID": 30018,
+                        "Clip": "attack",
+                        "Duration": 0.433,
+                        "HitTimes": [
+                          0.333
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.4,
+                        "CastDelay": 0.05,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": 3,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -21,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 40
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 8,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 60,
+                      "enemyHp": 40
+                    },
+                    {
+                      "playId": 8000001,
+                      "playback": {
+                        "ID": 8000001,
+                        "Clip": "skill",
+                        "Duration": 2.133,
+                        "HitTimes": [
+                          0.2,
+                          0.5,
+                          1.7
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.6,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 319104
+                      },
+                      "casterId": -21,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 3,
+                              "delta": -2,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 58
+                            }
+                          ]
+                        },
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 3,
+                              "delta": -3,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 55
+                            }
+                          ]
+                        },
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 3,
+                              "delta": -3,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 52
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 8,
+                      "heroAttacked": false,
+                      "damage": 8,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 52,
+                      "enemyHp": 40
+                    }
+                  ]
+                },
+                {
+                  "number": 9,
+                  "actions": [
+                    {
+                      "playId": 30018,
+                      "playback": {
+                        "ID": 30018,
+                        "Clip": "attack",
+                        "Duration": 0.433,
+                        "HitTimes": [
+                          0.333
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.4,
+                        "CastDelay": 0.05,
+                        "Projectile": 1,
+                        "NameTextID": 0
+                      },
+                      "casterId": 3,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -21,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 20
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 9,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 52,
+                      "enemyHp": 20
+                    },
+                    {
+                      "playId": 30003,
+                      "playback": {
+                        "ID": 30003,
+                        "Clip": "attack",
+                        "Duration": 0.4,
+                        "HitTimes": [
+                          0.1
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.3,
+                        "CastDelay": 0.0,
+                        "Projectile": 0,
+                        "NameTextID": 0
+                      },
+                      "casterId": -21,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": 3,
+                              "delta": -8,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 44
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 9,
+                      "heroAttacked": false,
+                      "damage": 8,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 44,
+                      "enemyHp": 20
+                    }
+                  ]
+                },
+                {
+                  "number": 10,
+                  "actions": [
+                    {
+                      "playId": 2003301,
+                      "playback": {
+                        "ID": 2003301,
+                        "Clip": "skill",
+                        "Duration": 0.867,
+                        "HitTimes": [
+                          0.933
+                        ],
+                        "DamageDelay": 0.0,
+                        "AdditionalTime": 0.4,
+                        "CastDelay": 0.6,
+                        "Projectile": 1,
+                        "NameTextID": 319135
+                      },
+                      "casterId": 3,
+                      "effects": [
+                        {
+                          "targets": [
+                            {
+                              "evaded": false,
+                              "instanceId": -21,
+                              "delta": -20,
+                              "power": 0,
+                              "displayHeight": 0.0,
+                              "health": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "laneId": 3,
+                      "round": 10,
+                      "heroAttacked": true,
+                      "damage": 20,
+                      "waveId": 3,
+                      "slot": 0,
+                      "heroHp": 44,
+                      "enemyHp": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shopPurchases": {
+      "6001": 1,
+      "6006": 1
+    },
+    "crafts": 1,
+    "recovery": 3,
+    "healingEndTicks": 639318291568031008,
+    "hospitalRevenue": 50,
+    "innEnergyInitialized": true,
+    "innMeals": 1,
+    "energyPercent": 100,
+    "innRestEndTicks": 0,
+    "innCrafts": 1,
+    "innRevenue": 17,
+    "questValue": 0
+  },
+  "tasks": [
+    {
+      "id": 60212,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60217,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60218,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60219,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60220,
+      "status": "Active",
+      "progress": 0
+    },
+    {
+      "id": 60001,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60002,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60003,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60004,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60101,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60102,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60103,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60104,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60105,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60106,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60112,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60113,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60114,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60107,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60108,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60109,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60110,
+      "status": "Claimed",
+      "progress": 1
+    },
+    {
+      "id": 60111,
+      "status": "Claimed",
+      "progress": 1
+    }
+  ],
+  "hospitalAvailable": true,
+  "innAvailable": true,
+  "input": false,
+  "markers": null,
+  "buttons": [
+    {
+      "name": "ChatClick",
+      "interactable": true,
+      "parent": "CampVisible"
+    },
+    {
+      "name": "TaskClick",
+      "interactable": true,
+      "parent": "CampVisible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "OpenClick",
+      "interactable": true,
+      "parent": "Visible"
+    },
+    {
+      "name": "SettingsClick",
+      "interactable": true,
+      "parent": "CampVisible"
+    },
+    {
+      "name": "LeaderPlate",
+      "interactable": true,
+      "parent": "CampVisible"
+    }
+  ],
+  "texts": [
+    {
+      "name": "TaskProgress",
+      "text": "装备蓝色品质的人数（1/3）"
+    },
+    {
+      "name": "TaskChapter",
+      "text": ""
+    }
+  ]
+}

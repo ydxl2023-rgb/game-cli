@@ -1,0 +1,8 @@
+{
+  "status": "incomplete-count-comparator",
+  "completedActualChecks": "Official compile --wait completed,32 native recursive prefab inspections all valid with no missing script/reference, first Metadata validator had no issues.",
+  "originalAssertion": "Incorrectly compared boundTargetCount26 with metadataCount13.",
+  "actualContract": "UnityCliWidgetMetadataValidationService.ReadReferenceArray counts both targets and components. Native UIHomeHospitalEntry has13 fields and26 nonnull references; this differs from the authoring generator's field-target count.",
+  "continuation": "final-verification-02 reuses completed current-source compile/32-asset checks and the actual valid first Metadata result by recorded SHA, executes the remaining four native Metadata inspections, then Console/stopped/native/frozen checks. No passed check was rerun.",
+  "productDefectEstablished": false
+}

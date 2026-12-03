@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import hashlib
 import sys
+import argparse
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'research/python-libs'))
@@ -11,6 +12,10 @@ from PIL import Image
 OUT = Path(__file__).resolve().parent
 ASSETS = OUT / 'assets'
 ASSETS.mkdir(exist_ok=True)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--layout-only', action='store_true',
+                    help='Reuse and hash-verify the existing extracted PNGs and provenance manifest.')
+options = parser.parse_args()
 source = ROOT / 'research/code-study/packages/members/__WITHOUT_MULTI_PLUGINCODE__/images/background.jpg'
 sources = {'background': source,
            'track': ROOT / 'extracted-resources/fairygui/FirstPackage/images/Login_bg_3.png',
@@ -18,7 +23,15 @@ sources = {'background': source,
 assets = {}
 names = {}
 manifest = []
-for name, path in sources.items():
+if options.layout_only:
+    manifest = json.loads((OUT / 'asset-manifest.json').read_text('utf-8'))
+    for entry in manifest:
+        data = (ASSETS / entry['file']).read_bytes()
+        if hashlib.sha256(data).hexdigest() != entry['assetId']:
+            raise ValueError('Cached launch asset hash mismatch: ' + entry['name'])
+        assets[entry['name']] = entry['assetId']
+        names[entry['assetId']] = entry['name'] + '.png'
+for name, path in ([] if options.layout_only else sources.items()):
     # Format conversion only; artwork is retained without repainting.
     import io
     buffer = io.BytesIO()
@@ -47,11 +60,16 @@ root = node('MiniwowLaunch','Launch',None,'Container',0,0,1080,1920,
             templateSourceId='SvStart', templateSourceVersion=7)
 root['rectTransform'] = dict(anchorMin=dict(x=0,y=0),anchorMax=dict(x=1,y=1),
     pivot=dict(x=.5,y=.5),anchoredPosition=dict(x=0,y=0),sizeDelta=dict(x=0,y=0))
-node('LaunchArtwork','Artwork','MiniwowLaunch','Image',0,0,1080,1920,
-     image=assets['background'],imageFit='cover',uvRect=dict(x=0,y=280/1560,width=1,height=1280/1560))
+artwork = node('LaunchArtwork','Artwork','MiniwowLaunch','Image',0,0,1080,2340,
+     image=assets['background'],imageFit='cover',uvRect=dict(x=0,y=0,width=1,height=1))
+artwork['rectTransform'] = dict(anchorMin=dict(x=.5,y=1),anchorMax=dict(x=.5,y=1),
+    pivot=dict(x=.5,y=1),anchoredPosition=dict(x=0,y=0),sizeDelta=dict(x=1080,y=2340))
+# adapt-layout.ps1 adds the native EnvelopeParent fitter after UGUI generation.
 for mode in ['Loading','Update']:
     panel=node(mode,mode,'MiniwowLaunch','Container',0,0,1080,1920)
     panel['active']=mode=='Loading'
+    panel['rectTransform'] = dict(anchorMin=dict(x=.5,y=0),anchorMax=dict(x=.5,y=0),
+        pivot=dict(x=.5,y=0),anchoredPosition=dict(x=0,y=0),sizeDelta=dict(x=1080,y=1920))
     # Keep bottom feedback away from the hero group and viewport edges.
     node(mode+'Text',mode+'Text',mode,'Text',140,1590,800,54,
          text='正在准备冒险' if mode=='Loading' else '正在加载资源',fontSize=32,textAlign='center')

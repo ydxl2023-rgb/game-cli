@@ -1973,7 +1973,7 @@ RectTransform:
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1386384564141902905
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2255,6 +2255,7 @@ GameObject:
   - component: {fileID: 7967254726932442857}
   - component: {fileID: 3731833024075244940}
   - component: {fileID: 9068017118004593229}
+  - component: {fileID: 5186616419138840164}
   m_Layer: 5
   m_Name: UIBlacksmithConfirm
   m_TagString: Untagged
@@ -2404,6 +2405,67 @@ MonoBehaviour:
     components:
     - {fileID: 2555877870652938583}
   classGuid: 2c7d217d1146bd340b913cb64df63c11
+--- !u!114 &5186616419138840164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9112637308073746297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1204f7469c42f7547a76a4603ee4c2da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  regions:
+  - target: {fileID: 1297196343799025551}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 1245415064824067748}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 6999185864409036428}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 4233428972075428864}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 355275142149438942}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 5016147837999477448}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 8879216059501582158}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 271588481375154073}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 4844877737303451152}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 3591235343930462667}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 2243914220705606051}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 8904514462947295265}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 5626281938683374392}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 6516127389872253538}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 5807533313118719767}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
+  - target: {fileID: 4794577288584200715}
+    minimum: {x: 0, y: 0.5}
+    maximum: {x: 0, y: 0.5}
 --- !u!1001 &3665628641280699264
 PrefabInstance:
   m_ObjectHideFlags: 0

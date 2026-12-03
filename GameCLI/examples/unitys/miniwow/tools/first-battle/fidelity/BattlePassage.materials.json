@@ -1,0 +1,580 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIBattlePassage",
+  "assets": [
+    {
+      "id": "expl_bg_35",
+      "file": "../../../extracted-resources/assets/data/effects/textures/expl_bg_35.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_35.png",
+      "usedBy": [
+        "Circle1",
+        "Circle2",
+        "Circle3"
+      ]
+    },
+    {
+      "id": "expl_bg_35_1",
+      "file": "../../../extracted-resources/assets/data/effects/textures/expl_bg_35_1.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_35_1.png",
+      "usedBy": [
+        "CircleLabel1"
+      ]
+    },
+    {
+      "id": "expl_bg_35_2",
+      "file": "../../../extracted-resources/assets/data/effects/textures/expl_bg_35_2.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_35_2.png",
+      "usedBy": [
+        "CircleLabel2"
+      ]
+    },
+    {
+      "id": "expl_bg_35_3",
+      "file": "../../../extracted-resources/assets/data/effects/textures/expl_bg_35_3.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_35_3.png",
+      "usedBy": [
+        "CircleLabel3"
+      ]
+    },
+    {
+      "id": "portal_ring_twisty",
+      "file": "../../../extracted-resources/assets/data/effects/textures/portal_ring_twisty.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/portal_ring_twisty.png",
+      "usedBy": [
+        "Portal"
+      ]
+    },
+    {
+      "id": "common_bg_9_0",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_bg_9_0.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_9_0.png",
+      "usedBy": [
+        "GatherBacking"
+      ]
+    },
+    {
+      "id": "common_bg_8",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_bg_8.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_8.png",
+      "usedBy": [
+        "GatherCard0",
+        "GatherCard1",
+        "GatherCard2"
+      ]
+    },
+    {
+      "id": "common_title_17",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_title_17.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_title_17.png",
+      "usedBy": [
+        "GatherHeader0",
+        "GatherHeader1",
+        "GatherHeader2"
+      ]
+    },
+    {
+      "id": "expl_bg_38",
+      "file": "../../../extracted-resources/fairygui/GroupBattle/Imgs/expl_bg_38.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_38.png",
+      "usedBy": [
+        "Slot0_0",
+        "Slot0_1",
+        "Slot0_2",
+        "Slot0_3",
+        "Slot0_4",
+        "Slot0_5",
+        "Slot1_0",
+        "Slot1_1",
+        "Slot1_2",
+        "Slot1_3",
+        "Slot1_4",
+        "Slot1_5",
+        "Slot2_0",
+        "Slot2_1",
+        "Slot2_2",
+        "Slot2_3",
+        "Slot2_4",
+        "Slot2_5",
+        "ResultSlot0_0",
+        "ResultSlot0_1",
+        "ResultSlot0_2",
+        "ResultSlot0_3",
+        "ResultSlot0_4",
+        "ResultSlot1_0",
+        "ResultSlot1_1",
+        "ResultSlot1_2",
+        "ResultSlot1_3",
+        "ResultSlot1_4",
+        "ResultSlot2_0",
+        "ResultSlot2_1",
+        "ResultSlot2_2",
+        "ResultSlot2_3",
+        "ResultSlot2_4"
+      ]
+    },
+    {
+      "id": "hero_head_20025",
+      "file": "../../../extracted-resources/fairygui/CharacterIcon/HeroHead/hero_head_20025.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hero_head_20025.png",
+      "usedBy": [
+        "Member0",
+        "Member1",
+        "Member2",
+        "ResultMember0",
+        "ResultMember1",
+        "ResultMember2"
+      ]
+    },
+    {
+      "id": "common_icon_19",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_icon_19.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_icon_19.png",
+      "usedBy": [
+        "GatherPowerIcon0",
+        "GatherPowerIcon1",
+        "GatherPowerIcon2",
+        "ResultPowerIcon0",
+        "ResultPowerIcon1",
+        "ResultPowerIcon2"
+      ]
+    },
+    {
+      "id": "jijie_button_1",
+      "file": "../../../extracted-resources/fairygui/Building/images/jijie_button_1.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/jijie_button_1.png",
+      "usedBy": [
+        "DepartClick"
+      ]
+    },
+    {
+      "id": "common_button_7",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_button_7.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_button_7.png",
+      "usedBy": [
+        "GatherBack"
+      ]
+    },
+    {
+      "id": "fight_bg_1",
+      "file": "../../../extracted-resources/fairygui/GroupBattle/Imgs/fight_bg_1.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/fight_bg_1.png",
+      "usedBy": [
+        "BossTrack0",
+        "BossTrack1",
+        "BossTrack2"
+      ]
+    },
+    {
+      "id": "fight_bg_2",
+      "file": "../../../extracted-resources/fairygui/GroupBattle/Imgs/fight_bg_2.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/fight_bg_2.png",
+      "usedBy": [
+        "BossFill0",
+        "BossFill1",
+        "BossFill2"
+      ]
+    },
+    {
+      "id": "expl_bg_23",
+      "file": "../../../extracted-resources/fairygui/GroupBattle/Imgs/expl_bg_23.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_23.png",
+      "usedBy": [
+        "BossFace0",
+        "BossFace1",
+        "BossFace2"
+      ]
+    },
+    {
+      "id": "monster_head_3",
+      "file": "../../../extracted-resources/fairygui/CharacterIcon/MonsterHead/monster_head_3.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/monster_head_3.png",
+      "usedBy": [
+        "BossPortrait0",
+        "BossPortrait1",
+        "BossPortrait2"
+      ]
+    },
+    {
+      "id": "common_title_21",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_title_21.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_title_21.png",
+      "usedBy": [
+        "RedStrip0",
+        "RedStrip1",
+        "RedStrip2"
+      ]
+    },
+    {
+      "id": "expl_bg_69",
+      "file": "../../../extracted-resources/fairygui/GroupBattle/Imgs/expl_bg_69.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_69.png",
+      "usedBy": [
+        "ResultSeal0",
+        "ResultSeal1",
+        "ResultSeal2",
+        "CardSeal0",
+        "CardSeal1",
+        "CardSeal2"
+      ]
+    },
+    {
+      "id": "common_bg_9_4",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_bg_9_4.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_9_4.png",
+      "usedBy": [
+        "Scroll"
+      ]
+    },
+    {
+      "id": "common_title_10",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_title_14.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_title_14.png",
+      "usedBy": [
+        "TitleRibbon"
+      ]
+    },
+    {
+      "id": "common_title_14_14",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_title_14_14.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_title_14_14.png",
+      "usedBy": [
+        "GroupSeal"
+      ]
+    },
+    {
+      "id": "common_button_10_7",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_button_10_7.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_button_10_7.png",
+      "usedBy": [
+        "StatsClick0",
+        "StatsClick1",
+        "StatsClick2"
+      ]
+    },
+    {
+      "id": "common_bg_24",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_bg_24.png",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+      "usedBy": [
+        "RewardItem"
+      ]
+    },
+    {
+      "id": "big_whistle",
+      "file": "exact/result-native-assets/big_whistle.png",
+      "path": "Assets/Data/Widgets/Common/Icons/big_whistle.png",
+      "usedBy": [
+        "Whistle"
+      ]
+    },
+    {
+      "id": "common_bg_9",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_bg_9.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_9.png",
+      "usedBy": [
+        "StatsBacking"
+      ]
+    },
+    {
+      "id": "n205",
+      "file": "../../../extracted-resources/fairygui/GroupBattle/Imgs/n205.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/n205.png",
+      "usedBy": [
+        "StatsClose"
+      ]
+    },
+    {
+      "id": "common_title_14_15",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_title_14_15.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_title_14_15.png",
+      "usedBy": [
+        "Alternate0"
+      ]
+    },
+    {
+      "id": "common_button_2",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_button_2.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_button_2.png",
+      "usedBy": [
+        "Alternate1"
+      ]
+    },
+    {
+      "id": "003",
+      "file": "../../../extracted-resources/assets/data/ui/background/003.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/003.png",
+      "usedBy": [
+        "ReturnArt"
+      ]
+    },
+    {
+      "id": "route_health_back",
+      "file": "../../../extracted-resources/fairygui/GroupBattle/Imgs/fight_bg_1.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/fight_bg_1.png",
+      "usedBy": [
+        "RouteHealthBack0",
+        "RouteHealthBack1",
+        "RouteHealthBack2"
+      ]
+    },
+    {
+      "id": "route_health",
+      "file": "../../../extracted-resources/fairygui/Level/images/expl_bg_52.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_52.png",
+      "usedBy": [
+        "RouteHealth0",
+        "RouteHealth1",
+        "RouteHealth2"
+      ]
+    },
+    {
+      "id": "detail_drawer",
+      "file": "../../../extracted-resources/fairygui/GroupBattle/Imgs/expl_bg_49.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_49.png",
+      "usedBy": [
+        "DetailToggle"
+      ]
+    },
+    {
+      "id": "detail_arrow",
+      "file": "../../../extracted-resources/fairygui/GroupBattle/Imgs/expl_bg_49_0.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_49_0.png",
+      "usedBy": [
+        "DetailArrow"
+      ]
+    },
+    {
+      "id": "profession_cell",
+      "file": "../../../extracted-resources/fairygui/Building/images/expl_bg_64.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_64.png",
+      "usedBy": [
+        "GatherProfessionCell0_0",
+        "GatherProfessionCell0_1",
+        "GatherProfessionCell0_2",
+        "GatherProfessionCell1_0",
+        "GatherProfessionCell1_1",
+        "GatherProfessionCell1_2",
+        "GatherProfessionCell2_0",
+        "GatherProfessionCell2_1",
+        "GatherProfessionCell2_2"
+      ]
+    },
+    {
+      "id": "active_profession",
+      "file": "../../../extracted-resources/fairygui/Building/images/expl_bg_65.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_65.png",
+      "usedBy": []
+    },
+    {
+      "id": "exact_gather_glow",
+      "file": "../../../extracted-resources/fairygui/Building/images/expl_bg_66.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_66.png",
+      "usedBy": [
+        "GatherPowerGlow0",
+        "GatherPowerGlow1",
+        "GatherPowerGlow2"
+      ]
+    },
+    {
+      "id": "exact_portal_name",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_title_25_0.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_title_25_0.png",
+      "usedBy": [
+        "PortalNameBacking"
+      ]
+    },
+    {
+      "id": "exact_result_glow",
+      "file": "../../../extracted-resources/fairygui/GroupBattle/Imgs/expl_bg_66.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_66.png",
+      "usedBy": [
+        "ResultPowerGlow0",
+        "ResultPowerGlow1",
+        "ResultPowerGlow2"
+      ]
+    },
+    {
+      "id": "hero_20025_body",
+      "file": "strict/../exact/hero_20025_padded.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hero_20025_body.png",
+      "usedBy": []
+    },
+    {
+      "id": "hero_20029_body",
+      "file": "strict/../exact/hero_20029_padded.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hero_20029_body.png",
+      "usedBy": []
+    },
+    {
+      "id": "hero_20033_body",
+      "file": "strict/../exact/hero_20033_padded.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hero_20033_body.png",
+      "usedBy": []
+    },
+    {
+      "id": "exact_quest_check",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_icon_4_0.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_icon_4_0.png",
+      "usedBy": [
+        "QuestCheck"
+      ]
+    },
+    {
+      "id": "exact_quest_icon",
+      "file": "../../../extracted-resources/fairygui/Common/images/hub_button_14.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hub_button_14.png",
+      "usedBy": [
+        "QuestIcon"
+      ]
+    },
+    {
+      "id": "exact_head_frame",
+      "file": "exact/hero_head_frame_native.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hero_head_frame_native.png",
+      "usedBy": [
+        "GatherHeadFrame0",
+        "GatherHeadFrame1",
+        "GatherHeadFrame2",
+        "ResultHeadFrame0",
+        "ResultHeadFrame1",
+        "ResultHeadFrame2"
+      ]
+    },
+    {
+      "id": "exact_level_shield",
+      "file": "../../../extracted-resources/fairygui/Building/images/jijie_icon_6.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/jijie_icon_6.png",
+      "usedBy": [
+        "GatherLevelShield0",
+        "GatherLevelShield1",
+        "GatherLevelShield2",
+        "ResultLevelShield0",
+        "ResultLevelShield1",
+        "ResultLevelShield2"
+      ]
+    },
+    {
+      "id": "exact_result_profession",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_bg_6_6.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_6_6.png",
+      "usedBy": [
+        "ResultProfessionCell0_0",
+        "ResultProfessionCell0_1",
+        "ResultProfessionCell0_2",
+        "ResultProfessionCell1_0",
+        "ResultProfessionCell1_1",
+        "ResultProfessionCell1_2",
+        "ResultProfessionCell2_0",
+        "ResultProfessionCell2_1",
+        "ResultProfessionCell2_2"
+      ]
+    },
+    {
+      "id": "exact_quest_badge",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_bg_11_4.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_11_4.png",
+      "usedBy": [
+        "QuestBadge"
+      ]
+    },
+    {
+      "id": "hero_head_20025_native",
+      "usedBy": [],
+      "file": "exact/hero_head_20025_native.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hero_head_20025_native.png"
+    },
+    {
+      "id": "hero_head_20029_native",
+      "usedBy": [],
+      "file": "exact/hero_head_20029_native.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hero_head_20029_native.png"
+    },
+    {
+      "id": "hero_head_20033_native",
+      "usedBy": [],
+      "file": "exact/hero_head_20033_native.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hero_head_20033_native.png"
+    },
+    {
+      "id": "operate_common_bg_15",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_bg_15.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_15.png",
+      "usedBy": [
+        "HeroOperation_n0"
+      ]
+    },
+    {
+      "id": "operate_jijie_bg_4",
+      "file": "../../../extracted-resources/fairygui/Common/images/jijie_bg_4.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/jijie_bg_4.png",
+      "usedBy": [
+        "HeroOperation_n5"
+      ]
+    },
+    {
+      "id": "operate_common_icon_19",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_icon_19.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_icon_19.png",
+      "usedBy": [
+        "HeroOperation_n4"
+      ]
+    },
+    {
+      "id": "operate_common_bg_6",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_bg_6.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_6.png",
+      "usedBy": [
+        "HeroOperation_n16",
+        "HeroOperation_n18"
+      ]
+    },
+    {
+      "id": "operate_common_line_1",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_line_1.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_line_1.png",
+      "usedBy": [
+        "HeroOperation_n19"
+      ]
+    },
+    {
+      "id": "operate_jijie_bg_8",
+      "file": "../../../extracted-resources/fairygui/Common/images/jijie_bg_8.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/jijie_bg_8.png",
+      "usedBy": [
+        "HeroOperation_n34"
+      ]
+    },
+    {
+      "id": "operate_button_HeroSwap",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_button_2.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_button_2.png",
+      "usedBy": [
+        "HeroSwap"
+      ]
+    },
+    {
+      "id": "operate_button_HeroReplace",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_button_2.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_button_2.png",
+      "usedBy": [
+        "HeroReplace"
+      ]
+    },
+    {
+      "id": "native_reward_divider",
+      "file": "../../../extracted-resources/fairygui/GroupBattle/Imgs/fight_line_1.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/fight_line_1.png",
+      "usedBy": [
+        "RewardDivider"
+      ]
+    },
+    {
+      "id": "native_reward_backing",
+      "file": "../../../extracted-resources/fairygui/Common/images/common_bg_6.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_6.png",
+      "usedBy": [
+        "RewardBacking"
+      ]
+    }
+  ]
+}

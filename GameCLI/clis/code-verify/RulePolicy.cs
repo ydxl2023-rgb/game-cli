@@ -15,7 +15,7 @@ sealed class RulePolicy
         var bytes = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "rules.json"));
         var policy = JsonSerializer.Deserialize<RulePolicy>(bytes, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
             ?? throw new InvalidDataException("Missing code rule policy.");
-        var required = Enumerable.Range(1, 30).Select(i => $"OX{i:000}").Append("CS_PARSE").ToHashSet();
+        var required = Enumerable.Range(1, 31).Select(i => $"OX{i:000}").Append("CS_PARSE").ToHashSet();
         if (string.IsNullOrWhiteSpace(policy.Version) || policy.Rules == null ||
             policy.Rules.Any(r => r == null || !required.Contains(r.Id) || r.Severity is not ("error" or "review") || string.IsNullOrWhiteSpace(r.Description)) ||
             policy.Rules.Length != required.Count || policy.Rules.Select(r => r.Id).Distinct().Count() != required.Count ||
