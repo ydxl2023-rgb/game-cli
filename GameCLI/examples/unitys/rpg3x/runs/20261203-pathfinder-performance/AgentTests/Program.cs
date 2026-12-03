@@ -1,0 +1,20 @@
+using System;
+using Oathx.Pathfinder;
+using Oathx.Battle.Maths;
+var cells = new bool[25]; Array.Fill(cells,true);
+var map = new GridMap(5,5,f64.One,F64Vector3D.FromFloat(0,0,0),cells,new f64[25],f64.One,false);
+var finder = new AStarPathfinder(map);
+var agent = new GridAIAgent(map,0,0,f64.One);
+agent.SetPath(finder.FindPath(0,0,4,0));
+agent.Update(f64.Zero);
+if(agent.cellX!=0) throw new Exception("zero dt");
+agent.Update(f64.FromInt(3));
+if(agent.cellX!=3 || agent.needsPath) throw new Exception("multiple segments");
+agent.Update(f64.FromInt(3));
+if(agent.cellX!=4 || !agent.needsPath || agent.reachedCount!=1) throw new Exception("arrival");
+bool rejected=false;
+try { agent.SetPath(finder.FindPath(0,0,1,0)); } catch(ArgumentException) { rejected=true; }
+if(!rejected) throw new Exception("wrong start accepted");
+agent.SetPath(finder.FindPath(4,0,4,0));
+if(!agent.needsPath || agent.reachedCount!=2) throw new Exception("same point");
+Console.WriteLine("PASS: zero dt, multi-segment travel, arrival, invalid start, same-point route");

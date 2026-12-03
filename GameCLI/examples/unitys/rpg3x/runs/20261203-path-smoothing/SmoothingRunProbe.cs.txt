@@ -1,0 +1,40 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Oathx.Pathfinder.Samples;
+[InitializeOnLoad]
+public static class SmoothingRunProbe
+{
+    static SmoothingRunProbe() { EditorApplication.update += Run; }
+    static void Run()
+    {
+        const string request="Library/SmoothingRunProbe.request";
+        if(EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(request)) return;
+        string mode=File.ReadAllText(request).Trim();
+        File.Delete(request);
+        try
+        {
+            const string path="Packages/com.oathx.pathfinder/Samples/Performance/Scenes/PathfinderPerformance.unity";
+            var current=SceneManager.GetActiveScene();
+            if(current.isDirty && current.path!=path) throw new Exception("Current scene contains unsaved user changes.");
+            EditorSceneManager.OpenScene(path);
+            var demo=UnityEngine.Object.FindObjectOfType<PathfinderPerformanceDemo>();
+            var data=new SerializedObject(demo);
+            data.FindProperty("gridWidth").intValue=mode=="large"?500:64;
+            data.FindProperty("gridHeight").intValue=mode=="large"?500:64;
+            data.FindProperty("agentCount").intValue=32;
+            data.FindProperty("sampleCount").intValue=200;
+            data.FindProperty("searchMode").enumValueIndex=1;
+            data.FindProperty("dynamicAvoidance").boolValue=true;
+            data.FindProperty("wallClearanceCells").intValue=mode=="baseline"?0:2;
+            data.FindProperty("wallPenalty").intValue=mode=="baseline"?0:2;
+            data.FindProperty("smoothPaths").boolValue=mode!="baseline";
+            data.ApplyModifiedPropertiesWithoutUndo();
+            EditorApplication.isPlaying=true;
+        }
+        catch(Exception e) { File.WriteAllText("Library/SmoothingRunProbe.error.txt",e.ToString()); }
+    }
+}

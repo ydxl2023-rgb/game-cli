@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+using Oathx.Pathfinder;
+using Oathx.Battle.Maths;
+[InitializeOnLoad]
+public static class SavedGridProbe
+{
+    [Serializable] public class Row
+    {
+        public string asset, algorithm;
+        public int width,height,walkable,samples,success,failed,violations;
+        public double minHeight,maxHeight,buildMs,meanMs,p95Ms,p99Ms,maxMs;
+    }
+    [Serializable] public class Report { public List<Row> rows=new List<Row>(); }
+    static SavedGridProbe(){EditorApplication.update+=Run;}
+    static double Ms(long start){return (Stopwatch.GetTimestamp()-start)*1000d/Stopwatch.Frequency;}
+    static void Run()
+    {
+        const string marker="Library/SavedGridProbe.request";
+        if(!File.Exists(marker)||EditorApplication.isCompiling||EditorApplication.isPlayingOrWillChangePlaymode)return;
+        File.Delete(marker);
+        try
+        {
+            var output=new Report();
+            foreach(string path in new[]{"Assets/Data/Navigation/Level0Grid.asset"})
+            {
+                var asset=AssetDatabase.LoadAssetAtPath<GridMapAsset>(path);
+                if(asset==null)throw new Exception("Missing grid "+path);
+                var map=asset.CreateMap();var cells=new List<GridCell>();
+                double min=double.MaxValue,max=double.MinValue;
+                for(int z=0;z<map.height;z++)for(int x=0;x<map.width;x++)
+                {
+                    min=Math.Min(min,map.GetHeight(x,z).Double);max=Math.Max(max,map.GetHeight(x,z).Double);
+                    if(map.IsWalkable(x,z))cells.Add(new GridCell(x,z));
+                }
+                foreach(bool hierarchical in new[]{false,true})
+                {
+                    var row=new Row{asset=path,algorithm=hierarchical?"Hierarchical":"Standard",
+                        width=map.width,height=map.height,walkable=cells.Count,minHeight=min,maxHeight=max};
+                    long t=Stopwatch.GetTimestamp();var clearance=new GridClearance(map,2,f64.FromInt(2));
+                    IPathfinder finder=hierarchical?(IPathfinder)new HierarchicalPathfinder(map,16,null,clearance):
+                        new AStarPathfinder(map,null,clearance);
+                    row.buildMs=Ms(t);var random=new System.Random(731);var times=new List<double>(300);
+                    var layer=new DynamicGrid(map);
+                    for(int i=0;i<316;i++)
+                    {
+                        var start=cells[random.Next(cells.Count)];var end=cells[random.Next(cells.Count)];
+                        t=Stopwatch.GetTimestamp();var result=finder.FindPath(start.x,start.z,end.x,end.z);
+                        double elapsed=Ms(t);if(i<16)continue;
+                        times.Add(elapsed);row.samples++;row.meanMs+=elapsed/300d;
+                        if(result.status==PathStatus.Success){row.success++;if(!layer.IsPathValid(result))row.violations++;}
+                        else row.failed++;
+                    }
+                    times.Sort();row.p95Ms=times[284];row.p99Ms=times[296];row.maxMs=times[299];
+                    output.rows.Add(row);
+                }
+            }
+            File.WriteAllText("../runs/20261203-pathfinder-full-performance/unity-saved-grids.json",JsonUtility.ToJson(output,true));
+        }
+        catch(Exception e){File.WriteAllText("Library/SavedGridProbe.error.txt",e.ToString());}
+    }
+}

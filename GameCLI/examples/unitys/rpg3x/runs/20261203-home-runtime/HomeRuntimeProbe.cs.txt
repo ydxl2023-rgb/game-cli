@@ -1,0 +1,169 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Newtonsoft.Json.Linq;
+using Oathx.Battle;
+using Oathx.Core;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class HomeRuntimeProbe
+{
+    const string output = "../runs/20261203-home-runtime";
+    static HomeRuntimeProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/HomeRuntimeProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        var mode = File.ReadAllText(marker).Trim();
+        File.Delete(marker);
+        if (mode == "prepare")
+        {
+            var roots = Enumerable.Range(0, SceneManager.sceneCount)
+                .SelectMany(i => SceneManager.GetSceneAt(i).GetRootGameObjects()).ToArray();
+            File.WriteAllText(output + "/editor-roots.txt", string.Join("\n", roots.Select(r =>
+                r.scene.path + ":" + r.name + ":" + r.GetComponentsInChildren<SkinnedMeshRenderer>(true).Length)));
+            foreach (var root in roots.Where(r => r.name == "HomeHero"
+                && r.GetComponentsInChildren<SkinnedMeshRenderer>(true).Length == 56))
+                UnityEngine.Object.DestroyImmediate(root);
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(
+                AssetDatabase.GUIDToAssetPath("9cc22a46d753150469d6fd31221de411"));
+            return;
+        }
+        if (mode == "capture") { Capture(); return; }
+        Application.runInBackground = true;
+        XCoroutine.Run(Guard(Verify()));
+    }
+    static IEnumerator Guard(IEnumerator sequence)
+    {
+        while (true)
+        {
+            bool next;
+            try { next = sequence.MoveNext(); }
+            catch (Exception e) { File.WriteAllText(output + "/unity-result.txt", "FAIL " + e); Debug.LogException(e); yield break; }
+            if (!next) yield break;
+            yield return sequence.Current;
+        }
+    }
+    static IEnumerator Verify()
+    {
+        var deadline = Time.realtimeSinceStartup + 25;
+        while (!UnityEngine.Object.FindObjectOfType<UILogin>() && Time.realtimeSinceStartup < deadline) yield return null;
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 25;
+        HomeWorld world = null;
+        while (Time.realtimeSinceStartup < deadline)
+        {
+            world = UnityEngine.Object.FindObjectOfType<HomeWorld>();
+            if (world && world.runtime != null && !UnityEngine.Object.FindObjectOfType<UILogin>()) break;
+            yield return null;
+        }
+        Require(world && world.runtime != null, "Home initialized via actual login");
+        Require(world.runtime.GetActors().Count == 1, "one Home actor");
+        var firstRuntime = world.runtime;
+        var actor = firstRuntime.GetActors()[0];
+        Require(actor.input is AIMaster, "manual input installed");
+        var view = world.GetComponentsInChildren<Animator>().Single().transform;
+        var before = view.position;
+        var camera = UnityEngine.Object.FindObjectOfType<HomeCamera>();
+        var cameraBefore = camera.transform.position;
+        var angle = camera.transform.rotation;
+        var destinations = new[] { before + Vector3.forward * 4, before + Vector3.right * 4,
+            before - Vector3.forward * 4, before - Vector3.right * 4 };
+        Require(destinations.Any(world.RequestMove), "reachable destination accepted");
+        var until = Time.realtimeSinceStartup + 2.5f;
+        while (Time.realtimeSinceStartup < until) yield return null;
+        Require(Vector3.Distance(before, view.position) > 1, "actor moved through battle frames");
+        Require(Vector3.Distance(cameraBefore, camera.transform.position) > 1, "camera follows actor");
+        Require(Quaternion.Angle(angle, camera.transform.rotation) < .01f, "original camera angle retained");
+        Require(!world.RequestMove(new Vector3(99999, 0, 99999)), "off-map destination rejected");
+        actor.SetInput(null);
+        yield return new WaitForSeconds(.6f);
+        var stopped = view.position;
+        yield return new WaitForSeconds(.6f);
+        Require(Vector3.Distance(stopped, view.position) < .001f, "input removal stops navigation");
+        Require(!world.RequestMove(before), "manual request rejected without manual input");
+        actor.SetInput(new AIMaster(actor));
+        Require(world.RequestMove(before), "replacement manual input accepted");
+        yield return new WaitForSeconds(2.5f);
+        Capture();
+        XPluginUtility.FireEvent(new ReturnToLogin());
+        deadline = Time.realtimeSinceStartup + 20;
+        while ((!UnityEngine.Object.FindObjectOfType<UILogin>() || UnityEngine.Object.FindObjectOfType<HomeWorld>())
+            && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(!UnityEngine.Object.FindObjectOfType<HomeWorld>() && firstRuntime.GetActors().Count == 0,
+            "exit destroys scene runtime and actor");
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 20;
+        while (Time.realtimeSinceStartup < deadline)
+        {
+            world = UnityEngine.Object.FindObjectOfType<HomeWorld>();
+            if (world && world.runtime != null) break;
+            yield return null;
+        }
+        Require(world && world.runtime != null && !ReferenceEquals(firstRuntime, world.runtime)
+            && world.runtime.GetActors().Count == 1, "reentry creates one fresh runtime");
+        XPluginUtility.FireEvent(new ReturnToLogin());
+        deadline = Time.realtimeSinceStartup + 20;
+        while ((!UnityEngine.Object.FindObjectOfType<UILogin>() || UnityEngine.Object.FindObjectOfType<HomeWorld>())
+            && Time.realtimeSinceStartup < deadline) yield return null;
+        var row = Config.Excel.propConstById(Config.Excel.CONST_HOME_RUNTIME);
+        var original = row.Value;
+        var changed = JObject.Parse(original);
+        changed["spawnX"] = 99999;
+        typeof(Config.Const).GetProperty("Value").SetValue(row, changed.ToString());
+        ClickLogin();
+        yield return new WaitForSeconds(3);
+        Require(!UnityEngine.Object.FindObjectOfType<HomeWorld>() && UnityEngine.Object.FindObjectOfType<UILogin>(),
+            "invalid runtime spawn cleans up and keeps Login available");
+        typeof(Config.Const).GetProperty("Value").SetValue(row, original);
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 20;
+        while (Time.realtimeSinceStartup < deadline)
+        {
+            world = UnityEngine.Object.FindObjectOfType<HomeWorld>();
+            if (world && world.runtime != null) break;
+            yield return null;
+        }
+        Require(world && world.runtime != null, "retry after failed initialization succeeds");
+        yield return new WaitForSeconds(.5f);
+        File.WriteAllText(output + "/unity-result.txt", "PASS actual Login -> Home, one Actor, manual input, navigation movement, "
+            + "camera following, blocked destination, input replacement, cleanup, reentry, failed spawn and retry\n");
+        Capture();
+    }
+    static void ClickLogin()
+    {
+        var login = UnityEngine.Object.FindObjectOfType<UILogin>();
+        Require(login, "Login UI exists");
+        var button = login.GetComponentsInChildren<Button>().Single(b => b.name == "Enter");
+        ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
+    }
+    static void Require(bool ok, string name) { if (!ok) throw new Exception(name); }
+    static void Capture()
+    {
+        var camera = UnityEngine.Object.FindObjectOfType<HomeCamera>().GetComponent<Camera>();
+        var target = new RenderTexture(1080,1920,24);
+        var texture = new Texture2D(1080,1920,TextureFormat.RGB24,false);
+        var old = RenderTexture.active;
+        var previous = camera.targetTexture;
+        try
+        {
+            target.Create(); camera.targetTexture = target;
+            RenderPipeline.SubmitRenderRequest(camera, new UniversalRenderPipeline.SingleCameraRequest { destination = target });
+            RenderTexture.active=target;
+            texture.ReadPixels(new Rect(0,0,1080,1920),0,0); texture.Apply();
+            File.WriteAllBytes(output+"/home-runtime.png",texture.EncodeToPNG());
+        }
+        finally { camera.targetTexture=previous;RenderTexture.active=old;UnityEngine.Object.DestroyImmediate(texture);
+            target.Release(); UnityEngine.Object.DestroyImmediate(target); }
+    }
+}

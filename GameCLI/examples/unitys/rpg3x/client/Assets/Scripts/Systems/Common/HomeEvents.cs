@@ -3,7 +3,7 @@ using Oathx.Core;
 /// <summary>Requests the local Home scene without claiming online authentication.</summary>
 public sealed class LocalHomeEntryRequested : IEvent { }
 
-/// <summary>Reports that Home owns a loaded scene and a usable camera.</summary>
+/// <summary>Reports that Home owns its scene, camera, fight runtime and controllable actor.</summary>
 public sealed class HomeReady : IEvent { }
 
 /// <summary>Reports a failed Home load while Login remains available.</summary>

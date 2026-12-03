@@ -1,5 +1,6 @@
 param([string]$Project = "$PSScriptRoot/../../client")
 $ErrorActionPreference = 'Stop'
+Add-Type -Path (Resolve-Path "$Project/Library/ScriptAssemblies/oathx.maths.dll")
 Add-Type -Path (Resolve-Path "$Project/Library/ScriptAssemblies/oathx.battle.dll")
 $results = [Collections.Generic.List[string]]::new()
 function Require([bool]$condition, [string]$message) {
@@ -12,7 +13,7 @@ function Reject([scriptblock]$operation, [string]$message) {
 }
 function Serialize-Frame($frame) {
     $commands = @($frame.commands | ForEach-Object {
-        "$($_.op):$($_.actorId):$($_.x.raw):$($_.z.raw)"
+        "$($_.op):$($_.actorId):$($_.x.Raw):$($_.z.Raw)"
     })
     return "$($frame.fightId):$($frame.tick):$($commands -join ',')"
 }
@@ -23,17 +24,17 @@ Require ($first.initialFrame.commands[0].actorId -eq 1) 'Initial commands must h
 Require ($second.initialFrame.fightId -eq 20) 'Spawn frame belongs to the wrong fight.'
 $frame = $null
 Require (!$first.TryStep([ref]$frame)) 'A missing input frame advanced the first fight.'
-$quarter = [Oathx.Battle.Fix]::FromRatio(1, 4)
-$half = [Oathx.Battle.Fix]::FromRatio(1, 2)
+$quarter = [Oathx.Battle.Maths.f64]::Ratio(1, 4)
+$half = [Oathx.Battle.Maths.f64]::Ratio(1, 2)
 $inputA = [Oathx.Battle.FightInput]::new(1, $quarter, $quarter)
 $inputB = [Oathx.Battle.FightInput]::new(1, $half, $half)
 $second.SubmitInputs(1, [Oathx.Battle.FightInput[]]@($inputB))
 Require ($second.TryStep([ref]$frame)) 'The second fight stalled behind the first fight.'
-Require ($frame.fightId -eq 20 -and $frame.commands[0].x.raw -eq 32768) 'Second fight has wrong state.'
+Require ($frame.fightId -eq 20 -and $frame.commands[0].x.Raw -eq $half.Raw) 'Second fight has wrong state.'
 Require ($first.currentTick -eq 0) 'The first fight advanced with the second fight.'
 $first.SubmitInputs(1, [Oathx.Battle.FightInput[]]@($inputA))
 Require ($first.TryStep([ref]$frame)) 'First fight failed to advance.'
-Require ($frame.fightId -eq 10 -and $frame.commands[0].x.raw -eq 16384) 'Actor state leaked across fights.'
+Require ($frame.fightId -eq 10 -and $frame.commands[0].x.Raw -eq $quarter.Raw) 'Actor state leaked across fights.'
 $results.Add('independent actors, inputs, ticks and initial frames')
 
 Reject { $null = $system.CreateFight(10, [int[]]@(1)) } 'Duplicate active fight ID was accepted.'
@@ -59,7 +60,7 @@ Require ($newFirst.TryStep([ref]$frame)) 'Replacement fight failed after stale h
 Require ($system.DestroyFight($newFirst, [ref]$frame)) 'Replacement handle was removed by a stale handle.'
 $second.SubmitInputs(2, [Oathx.Battle.FightInput[]]@($inputB))
 Require ($second.TryStep([ref]$frame)) 'Destroying the first fight stopped the second fight.'
-Require ($frame.commands[0].x.raw -eq 65536 -and $frame.tick -eq 2) 'Second fight lost its position.'
+Require ($frame.commands[0].x.Raw -eq ([Oathx.Battle.Maths.f64]::One).Raw -and $frame.tick -eq 2) 'Second fight lost its position.'
 $results.Add('destruction isolation, foreign ownership, ID reuse and stale handles')
 
 function Replay([bool]$reversed) {

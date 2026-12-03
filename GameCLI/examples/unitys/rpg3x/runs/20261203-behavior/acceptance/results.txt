@@ -1,0 +1,44 @@
+PASS fixed roundtrip 1
+PASS fixed roundtrip -1
+PASS fixed roundtrip 3
+PASS fixed roundtrip -3
+PASS fixed roundtrip 9223372036854775807
+PASS fixed roundtrip -9223372036854775808
+PASS fixed roundtrip 4294967295
+PASS fixed roundtrip 123456789123456789
+PASS 10000 seeded raw roundtrips
+PASS create wait
+PASS half duration
+PASS instance isolation
+PASS definition mutation isolation
+PASS terminal latch
+PASS zero no advance
+PASS negative duration rejected before runtime
+PASS duration type rejected
+PASS unreachable rejected
+PASS cycle rejected
+PASS missing fields rejected
+PASS stopped wait observation
+PASS reactive preemption, Stop idempotence, throwing Exit cleanup
+PASS group publishes before all actors consume
+PASS unchanged command idempotent revision
+PASS member removal revokes command and stops actor
+PASS two groups remain isolated
+PASS Stop cleanup exception remains Error
+PASS cleanup exception does not repeat Exit
+PASS Reset cleanup exception remains Error
+PASS cleanup exception does not repeat Exit
+PERF instances=100, frames=1000, meanFrameMs=0.008140, allocatedBytes=40
+PERF instances=1000, frames=1000, meanFrameMs=0.063723, allocatedBytes=40
+PASS registered typed leaf valid
+PASS registration copies descriptor deeply
+PASS catalog returns detached deep copies
+PASS unknown leaf rejected
+PASS cross-domain leaf rejected
+PASS missing required parameter rejected
+PASS extra parameter rejected
+PASS literal plus key rejected
+PASS blackboard parameter type mismatch rejected
+PASS JSON missing domain rejected
+PASS JSON missing node kind rejected
+Failures=0

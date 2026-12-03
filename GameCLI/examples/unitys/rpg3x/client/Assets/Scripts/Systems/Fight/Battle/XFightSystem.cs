@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Oathx.Battle.Maths;
 
 namespace Oathx.Battle
 {
@@ -15,10 +16,23 @@ namespace Oathx.Battle
         /// <returns>Independent battle runtime handle.</returns>
         public IFightRuntime CreateFight(int fightId, IReadOnlyList<int> actorIds)
         {
-            if (fightId <= 0) throw new ArgumentOutOfRangeException(nameof(fightId));
-            if (actorIds == null) throw new ArgumentNullException(nameof(actorIds));
-            if (runtimes.ContainsKey(fightId)) throw new InvalidOperationException("Fight ID is already active.");
-            var runtime = new XFightRuntime(fightId, actorIds);
+            return CreateFight(fightId, actorIds, f64.Ratio(1, 30));
+        }
+
+        /// <summary>Create a fight with an explicit fixed simulation step.</summary>
+        /// <param name="fightId">Positive fight identifier.</param>
+        /// <param name="actorIds">Unique positive actor identifiers.</param>
+        /// <param name="deltaTime">Positive fixed step in seconds.</param>
+        /// <returns>Independent runtime handle.</returns>
+        public IFightRuntime CreateFight(int fightId, IReadOnlyList<int> actorIds, f64 deltaTime)
+        {
+            if (fightId <= 0)
+                throw new ArgumentOutOfRangeException(nameof(fightId));
+            if (actorIds == null)
+                throw new ArgumentNullException(nameof(actorIds));
+            if (runtimes.ContainsKey(fightId))
+                throw new InvalidOperationException("Fight ID is already active.");
+            var runtime = new XFightRuntime(fightId, actorIds, deltaTime);
             runtimes.Add(fightId, runtime);
 
             return runtime;

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -52,8 +53,27 @@ public sealed class HomeCamera : MonoBehaviour
     /// <summary>Previous pinch separation, zero when no pinch is active.</summary>
     private float pinchDistance;
 
+    /// <summary>Optional actor presentation target.</summary>
+    private Transform followTarget;
+
+    /// <summary>Target position at handoff, preserving the approved initial framing.</summary>
+    private Vector3 followOrigin;
+
     /// <summary>Touches whose initial press belongs to the world rather than UI.</summary>
     private readonly HashSet<int> worldTouches = new HashSet<int>();
+
+    /// <summary>Scene control region evaluated before EventSystem updates.</summary>
+    private Func<int, Vector2, bool> pointerBlocker;
+
+    /// <summary>Assign the scene-owned input region guard.</summary>
+    /// <param name="blocker">Pointer guard, or null when the scene control is released.</param>
+    public void SetPointerBlocker(Func<int, Vector2, bool> blocker)
+    {
+        pointerBlocker = blocker;
+        dragging = false;
+        worldTouches.Clear();
+        pinchDistance = 0f;
+    }
 
     /// <summary>Restore the source camera projection and initial framing.</summary>
     public void ResetView()
@@ -65,6 +85,15 @@ public sealed class HomeCamera : MonoBehaviour
         distance = Mathf.Clamp(defaultDistance, distanceRange.x, distanceRange.y);
         dragging = false;
         pinchDistance = 0f;
+        ApplyView();
+    }
+
+    /// <summary>Follow actor displacement without changing the original projection or angles.</summary>
+    /// <param name="target">Actor view, or null to release following.</param>
+    public void Follow(Transform target)
+    {
+        followTarget = target;
+        followOrigin = target ? target.position : Vector3.zero;
         ApplyView();
     }
 
@@ -142,7 +171,15 @@ public sealed class HomeCamera : MonoBehaviour
         Vector3 forward = transform.forward;
         Vector3 projected = new Vector3(sourceFocus.x, 0f, sourceFocus.z);
         projected += new Vector3(-forward.x / forward.y, 0f, -forward.z / forward.y) * sourceFocus.y;
-        transform.position = projected + worldOffset + pan - forward * distance;
+        var displacement = followTarget ? followTarget.position - followOrigin : Vector3.zero;
+        transform.position = projected + worldOffset + pan + displacement - forward * distance;
+    }
+
+    /// <summary>Follow the rendered actor after the fixed movement host updates.</summary>
+    private void LateUpdate()
+    {
+        if (view && view.enabled && followTarget)
+            ApplyView();
     }
 
     /// <summary>Translate a screen gesture using two intersections with the same ground plane.</summary>
@@ -215,8 +252,17 @@ public sealed class HomeCamera : MonoBehaviour
     /// <summary>Check whether a pointer currently belongs to the event-system UI.</summary>
     /// <param name="pointerId">Mouse or touch pointer identifier.</param>
     /// <returns>True when UI should retain the gesture.</returns>
-    private static bool OverUI(int pointerId)
+    private bool OverUI(int pointerId)
     {
-        return EventSystem.current && EventSystem.current.IsPointerOverGameObject(pointerId);
+        Vector2 point = Input.mousePosition;
+        for (int index = 0; index < Input.touchCount; index++)
+        {
+            var touch = Input.GetTouch(index);
+            if (touch.fingerId == pointerId)
+                point = touch.position;
+        }
+
+        return (pointerBlocker != null && pointerBlocker(pointerId, point))
+            || (EventSystem.current && EventSystem.current.IsPointerOverGameObject(pointerId));
     }
 }

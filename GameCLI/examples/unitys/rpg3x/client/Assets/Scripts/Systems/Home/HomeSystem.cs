@@ -17,6 +17,9 @@ public sealed class HomeSystem : RuntimeSystem
     /// <summary>Configured scene asset path.</summary>
     private string scenePath;
 
+    /// <summary>Scene-owned Home fight and player controller.</summary>
+    private HomeWorld world;
+
     /// <summary>Previously enabled entry cameras to restore on exit.</summary>
     private readonly List<Camera> entryCameras = new List<Camera>();
 
@@ -48,6 +51,9 @@ public sealed class HomeSystem : RuntimeSystem
     /// <summary>Schedule release of both pending and loaded Home resources.</summary>
     private void UninstallHome()
     {
+        if (world)
+            world.Shutdown();
+
         XCoroutine.Run(CloseScene());
     }
 
@@ -125,6 +131,29 @@ public sealed class HomeSystem : RuntimeSystem
         if (homeListener)
             homeListener.enabled = true;
 
+        try
+        {
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                world = root.GetComponentInChildren<HomeWorld>(true);
+                if (world)
+                    break;
+            }
+            if (!world)
+                throw new InvalidOperationException("Home runtime bindings are missing.");
+
+            world.Initialize(controller);
+        }
+        catch (Exception exception)
+        {
+            error = exception.Message;
+        }
+        if (error != null)
+        {
+            Fail(error);
+            yield break;
+        }
+
         XPluginUtility.FireEvent(new HomeReady());
     }
 
@@ -155,6 +184,7 @@ public sealed class HomeSystem : RuntimeSystem
 
         entryCameras.Clear();
         entryListeners.Clear();
+        world = null;
         XPluginUtility.FireEvent(new HomeClosed());
     }
 

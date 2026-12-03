@@ -1,0 +1,37 @@
+PASS exact fractional arithmetic
+PASS minimum raw literal
+PASS minimum signed literal
+PASS addition overflow
+PASS division by zero
+PASS modulo zero
+PASS multiplication overflow
+PASS and short circuit
+PASS or short circuit
+PASS compile cache
+PASS query rejects command
+PASS rejection has no side effects
+PASS explicit execution invokes once
+PASS first context
+PASS second context isolated
+PASS create formula
+PASS formula writes fixed blackboard
+PASS condition forbids command
+PASS validation never invokes command
+PASS unknown method rejected
+PASS unknown variable rejected
+PASS numeric condition rejected
+PASS create command action
+PASS command once per activation
+PASS reset permits next invocation
+PASS Inspect never invokes Query
+PASS Inspect never invokes Command
+PASS Inspect rejects unreachable wrong type
+PASS nested boolean inference
+PASS catalog parameter list immutable
+PASS catalog tracks unregister
+PASS old Evaluate handle rejects replacement Command
+PASS checked boundary abs(-2147483648)
+PASS checked boundary 2147483647 / 0.00000000023283064365386962890625
+PASS create reactive expression guard
+PASS expression guard preempts with single Exit
+Failures=0

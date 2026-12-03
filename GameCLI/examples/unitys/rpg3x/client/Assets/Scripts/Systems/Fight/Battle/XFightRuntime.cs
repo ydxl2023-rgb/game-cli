@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Oathx.Battle.Maths;
 
 namespace Oathx.Battle
 {
@@ -9,6 +10,15 @@ namespace Oathx.Battle
         /// <summary>Actor positions indexed in deterministic ID order.</summary>
         private readonly SortedDictionary<int, RenderCommand> actors = new SortedDictionary<int, RenderCommand>();
 
+        /// <summary>Logical actors, separate from movement presentation data.</summary>
+        private readonly SortedDictionary<int, XActor> roster = new SortedDictionary<int, XActor>();
+
+        /// <summary>Roster operations awaiting the next presentation frame.</summary>
+        private readonly List<RenderCommand> rosterCommands = new List<RenderCommand>();
+
+        /// <summary>Whether actor callbacks are currently executing.</summary>
+        private bool stepping;
+
         /// <summary>Complete authoritative frames waiting for their tick.</summary>
         private readonly Dictionary<int, FightInput[]> pending = new Dictionary<int, FightInput[]>();
 
@@ -17,6 +27,9 @@ namespace Oathx.Battle
 
         /// <summary>Whether this runtime still accepts simulation operations.</summary>
         private bool active;
+
+        /// <summary>Fixed simulation step in seconds.</summary>
+        public f64 deltaTime { get; }
 
         /// <summary>Identifier assigned to this runtime.</summary>
         public int fightId
@@ -33,9 +46,13 @@ namespace Oathx.Battle
         /// <summary>Create a runtime and its initial spawn frame.</summary>
         /// <param name="runtimeId">Positive fight identifier.</param>
         /// <param name="actorIds">Unique positive actor identifiers.</param>
-        public XFightRuntime(int runtimeId, IReadOnlyList<int> actorIds)
+        /// <param name="step">Positive fixed simulation seconds.</param>
+        public XFightRuntime(int runtimeId, IReadOnlyList<int> actorIds, f64 step)
         {
-            if (actorIds == null) throw new ArgumentNullException(nameof(actorIds));
+            if (step <= f64.Zero)
+                throw new ArgumentOutOfRangeException(nameof(step));
+            if (actorIds == null)
+                throw new ArgumentNullException(nameof(actorIds));
             var ids = new SortedSet<int>();
             var commands = new List<RenderCommand>(actorIds.Count);
             foreach (int actorId in actorIds)
@@ -47,6 +64,7 @@ namespace Oathx.Battle
             {
                 var spawn = new RenderCommand(RenderOp.Spawn, actorId, default, default);
                 actors.Add(actorId, spawn);
+                roster.Add(actorId, new XActor(actorId, 0));
                 commands.Add(spawn);
             }
 
@@ -54,6 +72,80 @@ namespace Oathx.Battle
             initialFrame = new FightFrame(runtimeId, 0, commands.ToArray());
             nextTick = 1;
             active = true;
+            deltaTime = step;
+            RebuildRelations();
+        }
+
+        /// <summary>Read registered actors in stable ID order.</summary>
+        /// <returns>Read-only roster snapshot.</returns>
+        public IReadOnlyList<IActor> GetActors()
+        {
+            return new List<IActor>(roster.Values).AsReadOnly();
+        }
+
+        /// <summary>Find one registered actor.</summary>
+        /// <param name="actorId">Actor identifier.</param>
+        /// <param name="actor">Matching actor or null.</param>
+        /// <returns>Whether the actor is registered.</returns>
+        public bool TryGetActor(int actorId, out IActor actor)
+        {
+            bool found = roster.TryGetValue(actorId, out var value);
+            actor = value;
+
+            return found;
+        }
+
+        /// <summary>Register between frames with no queued inputs; spawn is emitted on the next step.</summary>
+        /// <param name="actorId">Unique positive identity.</param>
+        /// <param name="campId">Team identity.</param>
+        /// <returns>New actor whose enemy and friend lists are ready.</returns>
+        public IActor RegisterActor(int actorId, int campId)
+        {
+            RequireRosterBoundary();
+            if (roster.ContainsKey(actorId))
+                throw new InvalidOperationException("Actor ID already registered.");
+            var actor = new XActor(actorId, campId);
+            var command = new RenderCommand(RenderOp.Spawn, actorId, default, default);
+            roster.Add(actorId, actor);
+            actors.Add(actorId, command);
+            rosterCommands.Add(command);
+            RebuildRelations();
+
+            return actor;
+        }
+
+        /// <summary>Remove between frames with no queued inputs; despawn is emitted on the next step.</summary>
+        /// <param name="actorId">Actor identifier.</param>
+        /// <returns>Whether an actor was removed.</returns>
+        public bool RemoveActor(int actorId)
+        {
+            RequireRosterBoundary();
+            if (!roster.TryGetValue(actorId, out var actor))
+                return false;
+            actor.SetInput(null);
+            var position = actors[actorId];
+            rosterCommands.Add(new RenderCommand(RenderOp.Despawn, actorId, position.x, position.z));
+            roster.Remove(actorId);
+            actors.Remove(actorId);
+            actor.RebuildRelations(Array.Empty<XActor>());
+            RebuildRelations();
+
+            return true;
+        }
+
+        /// <summary>Change team and rebuild relationships between frames with no queued inputs.</summary>
+        /// <param name="actorId">Actor identifier.</param>
+        /// <param name="campId">New team identity.</param>
+        /// <returns>Whether the actor exists.</returns>
+        public bool SetActorCamp(int actorId, int campId)
+        {
+            RequireRosterBoundary();
+            if (!roster.TryGetValue(actorId, out var actor))
+                return false;
+            actor.campId = campId;
+            RebuildRelations();
+
+            return true;
         }
 
         /// <summary>Queue one complete authoritative input frame.</summary>
@@ -62,12 +154,16 @@ namespace Oathx.Battle
         public void SubmitInputs(int tick, IReadOnlyList<FightInput> inputs)
         {
             RequireActive();
+            if (stepping)
+                throw new InvalidOperationException("Cannot submit inputs during actor updates.");
             if (tick < nextTick || pending.ContainsKey(tick))
                 throw new InvalidOperationException("Frame already supplied or simulated.");
-            if (inputs == null) throw new ArgumentNullException(nameof(inputs));
+            if (inputs == null)
+                throw new ArgumentNullException(nameof(inputs));
 
             var ordered = new FightInput[inputs.Count];
-            for (int index = 0; index < ordered.Length; index++) ordered[index] = inputs[index];
+            for (int index = 0; index < ordered.Length; index++)
+                ordered[index] = inputs[index];
             Array.Sort(ordered, (left, right) => left.actorId.CompareTo(right.actorId));
             for (int index = 0; index < ordered.Length; index++)
             {
@@ -83,6 +179,8 @@ namespace Oathx.Battle
         /// <returns>True when the simulation advances.</returns>
         public bool TryStep(out FightFrame frame)
         {
+            if (stepping)
+                throw new InvalidOperationException("Recursive fight stepping is not supported.");
             frame = null;
             if (!active || nextTick > int.MaxValue || !pending.TryGetValue((int)nextTick, out var inputs))
                 return false;
@@ -93,11 +191,31 @@ namespace Oathx.Battle
                 var input = inputs[index];
                 var actor = actors[input.actorId];
                 commands[index] = new RenderCommand(RenderOp.Move, input.actorId,
-                    actor.x + input.deltaX, actor.z + input.deltaZ);
+                    f64.FromRaw(checked(actor.x.Raw + input.deltaX.Raw)),
+                    f64.FromRaw(checked(actor.z.Raw + input.deltaZ.Raw)));
             }
-            foreach (var command in commands) actors[command.actorId] = command;
+            stepping = true;
+            try
+            {
+                foreach (var actor in roster.Values)
+                    actor.Update(deltaTime);
+            }
+            catch
+            {
+                active = false;
+                throw;
+            }
+            finally
+            {
+                stepping = false;
+            }
+            foreach (var command in commands)
+                actors[command.actorId] = command;
             pending.Remove((int)nextTick);
-            frame = new FightFrame(fightId, nextTick, commands);
+            var output = new List<RenderCommand>(rosterCommands);
+            output.AddRange(commands);
+            rosterCommands.Clear();
+            frame = new FightFrame(fightId, nextTick, output.ToArray());
             nextTick++;
 
             return true;
@@ -107,13 +225,21 @@ namespace Oathx.Battle
         /// <returns>Final presentation frame.</returns>
         public FightFrame Destroy()
         {
-            RequireActive();
-            var commands = new List<RenderCommand>(actors.Count);
+            if (stepping)
+                throw new InvalidOperationException("Cannot destroy during actor updates.");
+            var commands = new List<RenderCommand>(rosterCommands);
             foreach (var actor in actors.Values)
                 commands.Add(new RenderCommand(RenderOp.Despawn, actor.actorId, actor.x, actor.z));
             active = false;
             actors.Clear();
             pending.Clear();
+            rosterCommands.Clear();
+            foreach (var actor in roster.Values)
+            {
+                actor.SetInput(null);
+                actor.RebuildRelations(Array.Empty<XActor>());
+            }
+            roster.Clear();
 
             return new FightFrame(fightId, nextTick, commands.ToArray());
         }
@@ -121,7 +247,24 @@ namespace Oathx.Battle
         /// <summary>Reject new inputs after the owning system destroys this runtime.</summary>
         private void RequireActive()
         {
-            if (!active) throw new InvalidOperationException("Fight runtime is destroyed.");
+            if (!active)
+                throw new InvalidOperationException("Fight runtime is destroyed.");
+        }
+
+        /// <summary>Keep roster changes outside callbacks and previously accepted input frames.</summary>
+        private void RequireRosterBoundary()
+        {
+            RequireActive();
+            if (stepping || pending.Count != 0)
+                throw new InvalidOperationException("Roster changes require an idle input boundary.");
+        }
+
+        /// <summary>Publish symmetric, stable team relationships.</summary>
+        private void RebuildRelations()
+        {
+            foreach (var actor in roster.Values)
+                actor.RebuildRelations(roster.Values);
         }
     }
 }
+

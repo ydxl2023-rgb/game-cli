@@ -1,0 +1,82 @@
+using System;
+using System.IO;
+using UnityEditor;
+using Oathx.Behavior;
+using Oathx.Behavior.Editor;
+using Oathx.Battle;
+using Oathx.Battle.Maths;
+[InitializeOnLoad]
+public static class BehaviorProbe
+{
+    static BehaviorProbe() { EditorApplication.update += Run; }
+    static void Run()
+    {
+        const string request = "Library/BehaviorProbe.request";
+        if (!File.Exists(request) || EditorApplication.isCompiling) return;
+        File.Delete(request);
+        string folder = Path.GetFullPath("../runs/20261203-behavior");
+        try
+        {
+            if (!EditorApplication.isPlaying)
+                BehaviorEditorChecks.RunChecks(Path.Combine(folder, "unity-editor-results.txt"));
+            var service = new BehaviorService();
+            var json = File.ReadAllText("LocalPackages/com.oathx.behavior/Samples~/actor.behavior.json");
+            if (!service.TryImport(json, out var definition, out var errors)) throw new Exception("Import");
+            if (!service.TryCreate(definition, null, out var tree, out errors)) throw new Exception("Create");
+            var actor = new XActor(1, 1);
+            var ai = new BehaviorAIAgent(actor, tree);
+            actor.aiAgent = ai;
+            actor.Update(f64.Half);
+            if (tree.status != BehaviorStatus.Running) throw new Exception("Actor tick");
+            ai.enabled = false;
+            if (tree.status != BehaviorStatus.Aborted) throw new Exception("Disable cleanup");
+            ai.enabled = true;
+            actor.Update(f64.Half);
+            actor.Update(f64.Half);
+            if (tree.status != BehaviorStatus.Success) throw new Exception("Restart");
+            actor.aiAgent = null;
+            if (ai.enabled) throw new Exception("Detach");
+            File.WriteAllText(Path.Combine(folder, "unity-runtime-results.txt"), "Mode=" + (EditorApplication.isPlaying ? "Play" : "Edit") + "\nPASS Actor update, disable, resume, completion, detach\n");
+            var fights = new XFightSystem();
+            var fight = fights.CreateFight(99, new int[] { 2, 3 }, f64.Half);
+            fight.TryGetActor(2, out var actor2);
+            service.TryCreate(definition, null, out var tree2, out errors);
+            var ai2 = new BehaviorAIAgent(actor2, tree2);
+            actor2.aiAgent = ai2;
+            fight.SubmitInputs(1, Array.Empty<FightInput>());
+            if (!fight.TryStep(out var frame) || tree2.status != BehaviorStatus.Running)
+                throw new Exception("Runtime drive");
+            fight.RemoveActor(2);
+            if (ai2.enabled || actor2.aiAgent != null) throw new Exception("RemoveActor cleanup");
+            fight.TryGetActor(3, out var actor3);
+            service.TryCreate(definition, null, out var tree3, out errors);
+            var ai3 = new BehaviorAIAgent(actor3, tree3);
+            actor3.aiAgent = ai3;
+            fights.DestroyFight(fight, out frame);
+            if (ai3.enabled || actor3.aiAgent != null) throw new Exception("Destroy cleanup");
+            File.AppendAllText(Path.Combine(folder, "unity-runtime-results.txt"), "PASS Fight frame drive, remove, destroy cleanup\n");
+            string demoPath = Path.GetFullPath("LocalPackages/com.oathx.behavior/Samples~/sequence.behavior.json");
+            service.TryImport(File.ReadAllText(demoPath), out var demo, out errors);
+            service.TryCreate(demo, null, out var demoTree, out errors);
+            demoTree.Update(f64.One);
+            var window = EditorWindow.GetWindow<BehaviorEditorWindow>("Oathx Behavior");
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            typeof(BehaviorEditorWindow).GetField("definition", flags).SetValue(window, demo);
+            typeof(BehaviorEditorWindow).GetField("path", flags).SetValue(window, demoPath);
+            typeof(BehaviorEditorWindow).GetField("diskVersion", flags).SetValue(window, File.ReadAllText(demoPath));
+            typeof(BehaviorEditorWindow).GetMethod("Store", flags).Invoke(window, new object[] { false });
+            typeof(BehaviorEditorWindow).GetMethod("Rebuild", flags).Invoke(window, null);
+            window.Observe("Actor 1 (fixed-step test)", demoTree);
+            typeof(BehaviorEditorWindow).GetField("observed", flags).SetValue(window, "Actor 1 (fixed-step test)");
+            typeof(BehaviorEditorWindow).GetMethod("RefreshObservation", flags).Invoke(window, null);
+            window.position = new UnityEngine.Rect(100, 100, 1100, 700);
+            window.Show();
+            File.WriteAllText(Path.Combine(folder, "unity-probe-done.txt"), "PASS");
+        }
+        catch (Exception error)
+        {
+            File.WriteAllText(Path.Combine(folder, "unity-probe-done.txt"), error.ToString());
+        }
+    }
+}
+

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Oathx.Battle.Maths;
 
 namespace Oathx.Battle
 {
@@ -10,6 +11,13 @@ namespace Oathx.Battle
         /// <param name="actorIds">Unique positive actor identifiers.</param>
         /// <returns>Independent battle runtime handle.</returns>
         IFightRuntime CreateFight(int fightId, IReadOnlyList<int> actorIds);
+
+        /// <summary>Create a fight with an explicit fixed simulation step.</summary>
+        /// <param name="fightId">Positive fight identifier.</param>
+        /// <param name="actorIds">Unique positive actor identifiers, initially on team zero.</param>
+        /// <param name="deltaTime">Positive fixed simulation seconds per step.</param>
+        /// <returns>Independent runtime handle.</returns>
+        IFightRuntime CreateFight(int fightId, IReadOnlyList<int> actorIds, f64 deltaTime);
 
         /// <summary>Release one runtime and publish actor removals.</summary>
         /// <param name="runtime">Runtime returned by CreateFight.</param>
@@ -26,18 +34,18 @@ namespace Oathx.Battle
         { get; }
 
         /// <summary>Displacement on the x axis.</summary>
-        public Fix deltaX
+        public f64 deltaX
         { get; }
 
         /// <summary>Displacement on the z axis.</summary>
-        public Fix deltaZ
+        public f64 deltaZ
         { get; }
 
         /// <summary>Capture movement for one tick.</summary>
         /// <param name="targetActorId">Target actor identifier.</param>
         /// <param name="movementX">Displacement on x.</param>
         /// <param name="movementZ">Displacement on z.</param>
-        public FightInput(int targetActorId, Fix movementX, Fix movementZ)
+        public FightInput(int targetActorId, f64 movementX, f64 movementZ)
         {
             actorId = targetActorId;
             deltaX = movementX;
@@ -70,11 +78,11 @@ namespace Oathx.Battle
         { get; }
 
         /// <summary>Absolute simulation x coordinate.</summary>
-        public Fix x
+        public f64 x
         { get; }
 
         /// <summary>Absolute simulation z coordinate.</summary>
-        public Fix z
+        public f64 z
         { get; }
 
         /// <summary>Record an actor update.</summary>
@@ -82,7 +90,7 @@ namespace Oathx.Battle
         /// <param name="targetActorId">Target actor identifier.</param>
         /// <param name="positionX">Absolute x coordinate.</param>
         /// <param name="positionZ">Absolute z coordinate.</param>
-        internal RenderCommand(RenderOp operation, int targetActorId, Fix positionX, Fix positionZ)
+        internal RenderCommand(RenderOp operation, int targetActorId, f64 positionX, f64 positionZ)
         {
             op = operation;
             actorId = targetActorId;

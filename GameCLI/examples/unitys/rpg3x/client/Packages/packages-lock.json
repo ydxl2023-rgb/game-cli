@@ -6,6 +6,15 @@
       "source": "local",
       "dependencies": {}
     },
+    "com.oathx.behavior": {
+      "version": "file:../LocalPackages/com.oathx.behavior",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.oathx.maths": "0.1.0",
+        "com.oathx.expression": "0.2.0"
+      }
+    },
     "com.oathx.bundle": {
       "version": "file:../LocalPackages/com.oathx.bundle",
       "depth": 0,
@@ -25,6 +34,28 @@
       "depth": 0,
       "source": "local",
       "dependencies": {}
+    },
+    "com.oathx.expression": {
+      "version": "file:../LocalPackages/com.oathx.expression",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.oathx.maths": "0.1.0"
+      }
+    },
+    "com.oathx.maths": {
+      "version": "file:../LocalPackages/com.oathx.maths",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
+    "com.oathx.pathfinder": {
+      "version": "file:../LocalPackages/com.oathx.pathfinder",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.oathx.maths": "0.1.0"
+      }
     },
     "com.oathx.rpc": {
       "version": "file:../LocalPackages/com.oathx.rpc",

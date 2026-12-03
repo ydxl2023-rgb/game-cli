@@ -1,0 +1,66 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using UnityEditor;
+using UnityEngine;
+
+[InitializeOnLoad]
+public static class HeroEntityProbe
+{
+    static HeroEntityProbe()
+    {
+        EditorApplication.update += Check;
+    }
+
+    static void Check()
+    {
+        var marker = "Library/HeroEntityProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling)
+            return;
+        File.Delete(marker);
+        var folder = Path.GetFullPath("../runs/20261203-hero-entity");
+        var mode = EditorApplication.isPlaying ? "play" : "edit";
+        try
+        {
+            foreach (var path in Directory.GetFiles("Assets/Data/Jsons/Excels", "*Config.bytes"))
+            {
+                var type = typeof(Config.Excel).Assembly.GetType("Config." + Path.GetFileNameWithoutExtension(path));
+                var data = (Config.IConfigData)JsonConvert.DeserializeObject(File.ReadAllText(path), type);
+                typeof(Config.Excel).GetField(data.GetName()).SetValue(null, data.GetData());
+            }
+            var rows = Config.Excel.characterConfig.Values.Where(c => c.Type == 1).ToArray();
+            foreach (var row in rows)
+            {
+                var hero = new HeroEntity(row.ID, row.ID);
+                if (hero.iid != row.ID || hero.level != 1 || hero.unlocked)
+                    throw new Exception("Hero initialization");
+                hero.Unlock();
+                var exp = hero.GetBaseAttributes().MaxExp;
+                hero.AddExperience(exp + 3);
+                if (hero.level != 2 || hero.experience != 3)
+                    throw new Exception("Hero progression");
+                var file = Path.Combine(folder, "unity-" + mode + "-" + row.ID + ".json");
+                HeroStore.Save(file, hero);
+                var loaded = HeroStore.Load(file, out var recovered);
+                if (recovered || !JToken.DeepEquals(JToken.FromObject(loaded.Capture()), JToken.FromObject(hero.Capture())))
+                    throw new Exception("Hero disk roundtrip");
+                var captured = loaded.Capture();
+                captured.skills.Clear();
+                if (loaded.Capture().skills.Count == 0)
+                    throw new Exception("Snapshot isolation");
+                hero.Destroy();
+                loaded.Destroy();
+            }
+            File.WriteAllText(Path.Combine(folder, "unity-" + mode + ".txt"),
+                "PASS " + rows.Length + " real hero configurations, XEntity identity, progression, disk reload, isolation, destroy\n");
+        }
+        catch (Exception error)
+        {
+            File.WriteAllText(Path.Combine(folder, "unity-" + mode + ".txt"), "FAIL " + error);
+            Debug.LogException(error);
+        }
+    }
+}

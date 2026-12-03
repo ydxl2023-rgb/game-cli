@@ -1,0 +1,981 @@
+{
+  "name": "characterConfig",
+  "data": {
+    "10001": {
+      "ID": 10001,
+      "NumID": 10001,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 0,
+      "Type": 1,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/Boy01/Boy01",
+      "OverrideController": "Heros/Boy01/AnimatorOverrideController/NoWeapon",
+      "Equips": [
+        2000019,
+        2000085,
+        2000109,
+        2000145,
+        2000265,
+        2000379,
+        2000349
+      ],
+      "Talents": "{\"1\":10001,\"10\":10007,\"11\":10008,\"12\":10009,\"14\":10010,\"16\":10011,\"17\":10012,\"18\":10013,\"2\":10002,\"20\":10014,\"22\":10015,\"23\":10016,\"27\":10017,\"3\":10003,\"6\":10004,\"7\":10005,\"9\":10006}",
+      "TalentLinks": "[[11,23]]",
+      "Skills": [
+        11001,
+        11002,
+        11003,
+        11008
+      ],
+      "SkillList": [
+        11001,
+        11002,
+        11003,
+        11004,
+        11005,
+        11006,
+        11007,
+        11008
+      ],
+      "Healthbar": "widgets/msic/healthbar",
+      "Shadow": "prefabs/common/common_unit_foot_shadow",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AttrFactor,AI,Scale"
+    },
+    "10002": {
+      "ID": 10002,
+      "NumID": 10002,
+      "Name": 60021,
+      "Attr": 120000,
+      "AttrFactor": 0,
+      "Type": 1,
+      "ProfessionType": 2,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/Boy01/Boy01",
+      "OverrideController": "Heros/Boy01/AnimatorOverrideController/NoWeapon",
+      "Equips": [
+        3000037,
+        3000103,
+        3000127,
+        3000163,
+        3000283,
+        3000427
+      ],
+      "Talents": "{\"1\":11001,\"10\":11006,\"11\":11007,\"12\":11008,\"13\":11009,\"14\":11010,\"15\":11011,\"17\":11012,\"18\":11013,\"2\":11002,\"20\":11014,\"21\":11015,\"23\":11016,\"26\":11017,\"3\":11003,\"6\":11004,\"7\":11005}",
+      "TalentLinks": "[[18,26]]",
+      "Skills": [
+        14001,
+        14002,
+        14003,
+        14004,
+        14005,
+        14006,
+        14007
+      ],
+      "SkillList": [
+        14001,
+        14002,
+        14003,
+        14004,
+        14005,
+        14006,
+        14007
+      ],
+      "Healthbar": "widgets/msic/healthbar",
+      "Shadow": "prefabs/common/common_unit_foot_shadow",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_boy_magic",
+      "MissingFields": "AttrFactor,AI,Scale"
+    },
+    "10003": {
+      "ID": 10003,
+      "NumID": 10003,
+      "Name": 60022,
+      "Attr": 130000,
+      "AttrFactor": 0,
+      "Type": 1,
+      "ProfessionType": 3,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/Boy01/Boy01",
+      "OverrideController": "Heros/Boy01/AnimatorOverrideController/NoWeapon",
+      "Equips": [
+        4000043,
+        4000085,
+        4000133,
+        4000169,
+        4000289,
+        4000433
+      ],
+      "Talents": "[10001,10002,10003]",
+      "TalentLinks": "",
+      "Skills": [
+        15001,
+        15002,
+        15003,
+        15004
+      ],
+      "SkillList": [
+        15001,
+        15002,
+        15003,
+        15004
+      ],
+      "Healthbar": "widgets/msic/healthbar",
+      "Shadow": "prefabs/common/common_unit_foot_shadow",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_boy_pastr",
+      "MissingFields": "AttrFactor,AI,Scale,TalentLinks"
+    },
+    "10004": {
+      "ID": 10004,
+      "NumID": 10004,
+      "Name": 60020,
+      "Attr": 140000,
+      "AttrFactor": 0,
+      "Type": 1,
+      "ProfessionType": 4,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/Boy01/Boy01",
+      "OverrideController": "Heros/Boy01/AnimatorOverrideController/NoWeapon",
+      "Equips": [
+        2000031,
+        2000097,
+        2000121,
+        2000157,
+        2000277,
+        2000379,
+        2000403
+      ],
+      "Talents": "[10001,10002,10003]",
+      "TalentLinks": "",
+      "Skills": [
+        13001,
+        13002,
+        13003
+      ],
+      "SkillList": [
+        13001,
+        13002,
+        13003,
+        13004,
+        13005,
+        13006,
+        13007
+      ],
+      "Healthbar": "widgets/msic/healthbar",
+      "Shadow": "prefabs/common/common_unit_foot_shadow",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_boy_war",
+      "MissingFields": "AttrFactor,AI,Scale,TalentLinks"
+    },
+    "10005": {
+      "ID": 10005,
+      "NumID": 10005,
+      "Name": 60019,
+      "Attr": 150000,
+      "AttrFactor": 0,
+      "Type": 1,
+      "ProfessionType": 6,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/Boy01/Boy01",
+      "OverrideController": "Heros/Boy01/AnimatorOverrideController/NoWeapon",
+      "Equips": [
+        6000025,
+        6000091,
+        6000115,
+        6000151,
+        6000271,
+        6000349,
+        6000337
+      ],
+      "Talents": "[10001,10002,10003]",
+      "TalentLinks": "",
+      "Skills": [
+        12001,
+        12002,
+        12003
+      ],
+      "SkillList": [
+        12001,
+        12002,
+        12003,
+        12004,
+        12005
+      ],
+      "Healthbar": "widgets/msic/healthbar",
+      "Shadow": "prefabs/common/common_unit_foot_shadow",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_boy_hunter",
+      "MissingFields": "AttrFactor,AI,Scale,TalentLinks"
+    },
+    "21001": {
+      "ID": 21001,
+      "NumID": 21001,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 128,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/Boy01/Boy01",
+      "OverrideController": "Heros/Boy01/AnimatorOverrideController/NoWeapon",
+      "Equips": [
+        2000019,
+        2000085,
+        2000109,
+        2000145,
+        2000265,
+        2000379,
+        2000349
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002,
+        11003
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "22001": {
+      "ID": 22001,
+      "NumID": 22001,
+      "Name": 60021,
+      "Attr": 120000,
+      "AttrFactor": 200001,
+      "Type": 128,
+      "ProfessionType": 2,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/Boy01/Boy01",
+      "OverrideController": "Heros/Boy01/AnimatorOverrideController/NoWeapon",
+      "Equips": [
+        3000037,
+        3000103,
+        3000127,
+        3000163,
+        3000283,
+        3000427
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        14001
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "23001": {
+      "ID": 23001,
+      "NumID": 23001,
+      "Name": 60022,
+      "Attr": 130000,
+      "AttrFactor": 300001,
+      "Type": 128,
+      "ProfessionType": 3,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/Boy01/Boy01",
+      "OverrideController": "Heros/Boy01/AnimatorOverrideController/NoWeapon",
+      "Equips": [
+        4000043,
+        4000085,
+        4000133,
+        4000169,
+        4000289,
+        4000433
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        15001,
+        15002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "24001": {
+      "ID": 24001,
+      "NumID": 24001,
+      "Name": 60020,
+      "Attr": 140000,
+      "AttrFactor": 400001,
+      "Type": 128,
+      "ProfessionType": 4,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/Boy01/Boy01",
+      "OverrideController": "Heros/Boy01/AnimatorOverrideController/NoWeapon",
+      "Equips": [
+        2000031,
+        2000097,
+        2000121,
+        2000157,
+        2000277,
+        2000379,
+        2000403
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        13001,
+        13002,
+        13003
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "25001": {
+      "ID": 25001,
+      "NumID": 25001,
+      "Name": 60019,
+      "Attr": 150000,
+      "AttrFactor": 500001,
+      "Type": 128,
+      "ProfessionType": 6,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/Boy01/Boy01",
+      "OverrideController": "Heros/Boy01/AnimatorOverrideController/NoWeapon",
+      "Equips": [
+        6000025,
+        6000091,
+        6000115,
+        6000151,
+        6000271,
+        6000349,
+        6000337
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        12001,
+        12002,
+        12003
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "26001": {
+      "ID": 26001,
+      "NumID": 26001,
+      "Name": 60018,
+      "Attr": 140000,
+      "AttrFactor": 400001,
+      "Type": 128,
+      "ProfessionType": 4,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "NoHumans/CactusNails/CactusNails",
+      "OverrideController": "NoHumans/CactusNails/AnimatorOverrideController/NoWeapon",
+      "Equips": [
+        7000002
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "27001": {
+      "ID": 27001,
+      "NumID": 27001,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 400001,
+      "Type": 128,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "NoHumans/FlyingGolem/FlyingGolem",
+      "OverrideController": "NoHumans/FlyingGolem/animatoroverridecontroller/NoWeapon",
+      "Equips": [
+        7000007
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "28001": {
+      "ID": 28001,
+      "NumID": 28001,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 128,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/monster06/monster06",
+      "OverrideController": "Heros/monster06/AnimatorOverrideController/Sword",
+      "Equips": [
+        7000008,
+        7000012
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "28002": {
+      "ID": 28002,
+      "NumID": 28002,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 128,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/monster06/monster06",
+      "OverrideController": "Heros/monster06/AnimatorOverrideController/Sword",
+      "Equips": [
+        7000008,
+        7000012
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "28003": {
+      "ID": 28003,
+      "NumID": 28003,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 128,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/monster06/monster06",
+      "OverrideController": "Heros/monster06/AnimatorOverrideController/Sword",
+      "Equips": [
+        7000008,
+        7000012
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "28004": {
+      "ID": 28004,
+      "NumID": 28004,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 128,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/monster06/monster06",
+      "OverrideController": "Heros/monster06/AnimatorOverrideController/Sword",
+      "Equips": [
+        7000008,
+        7000012
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "28005": {
+      "ID": 28005,
+      "NumID": 28005,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 128,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 2.0,
+      "Skeleton": "Heros/monster06/monster06",
+      "OverrideController": "Heros/monster06/AnimatorOverrideController/Sword",
+      "Equips": [
+        7000008,
+        7000012
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "28006": {
+      "ID": 28006,
+      "NumID": 28006,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 128,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 2.0,
+      "Skeleton": "Heros/monster06/monster06",
+      "OverrideController": "Heros/monster06/AnimatorOverrideController/Sword",
+      "Equips": [
+        7000008,
+        7000012
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "28007": {
+      "ID": 28007,
+      "NumID": 28007,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 128,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 2.0,
+      "Skeleton": "Heros/monster06/monster06",
+      "OverrideController": "Heros/monster06/AnimatorOverrideController/Sword",
+      "Equips": [
+        7000008,
+        7000012
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "28008": {
+      "ID": 28008,
+      "NumID": 28008,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 128,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 2.0,
+      "Skeleton": "Heros/monster06/monster06",
+      "OverrideController": "Heros/monster06/AnimatorOverrideController/Sword",
+      "Equips": [
+        7000008,
+        7000012
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/MonsterHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "28009": {
+      "ID": 28009,
+      "NumID": 28009,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 512,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/monster08/monster08",
+      "OverrideController": "Heros/monster08/AnimatorOverrideController/Unarmed",
+      "Equips": [
+        7000003
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/BossHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "28010": {
+      "ID": 28010,
+      "NumID": 28010,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 512,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/monster08/monster08",
+      "OverrideController": "Heros/monster08/AnimatorOverrideController/Unarmed",
+      "Equips": [
+        7000004
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/BossHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "28011": {
+      "ID": 28011,
+      "NumID": 28011,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 512,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/monster08/monster08",
+      "OverrideController": "Heros/monster08/AnimatorOverrideController/Unarmed",
+      "Equips": [
+        7000005
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/BossHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "28012": {
+      "ID": 28012,
+      "NumID": 28012,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 512,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "Heros/monster08/monster08",
+      "OverrideController": "Heros/monster08/AnimatorOverrideController/Unarmed",
+      "Equips": [
+        7000006
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/BossHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "30001": {
+      "ID": 30001,
+      "NumID": 30001,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 512,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "NoHumans/CactusBossy/CactusBossy",
+      "OverrideController": "NoHumans/CactusBossy/AnimatorOverrideController/NoWeapon",
+      "Equips": [
+        7000001
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/BossHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "30101": {
+      "ID": 30101,
+      "NumID": 30101,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 512,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 1.5,
+      "Skeleton": "Heros/monster08/monster08",
+      "OverrideController": "Heros/monster08/AnimatorOverrideController/Unarmed",
+      "Equips": [
+        7000003
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/BossHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "30102": {
+      "ID": 30102,
+      "NumID": 30102,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 512,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 1.5,
+      "Skeleton": "Heros/monster08/monster08",
+      "OverrideController": "Heros/monster08/AnimatorOverrideController/Unarmed",
+      "Equips": [
+        7000004
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/BossHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "30103": {
+      "ID": 30103,
+      "NumID": 30103,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 512,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 1.5,
+      "Skeleton": "Heros/monster08/monster08",
+      "OverrideController": "Heros/monster08/AnimatorOverrideController/Unarmed",
+      "Equips": [
+        7000005
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/BossHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "30104": {
+      "ID": 30104,
+      "NumID": 30104,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 100001,
+      "Type": 512,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 1.5,
+      "Skeleton": "Heros/monster08/monster08",
+      "OverrideController": "Heros/monster08/AnimatorOverrideController/Unarmed",
+      "Equips": [
+        7000006
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001,
+        11002
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/BossHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AI,Talents,TalentLinks,SkillList,Shadow"
+    },
+    "40001": {
+      "ID": 40001,
+      "NumID": 40001,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 0,
+      "Type": 1024,
+      "ProfessionType": 0,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "prefabs/interactive/magic_firerain",
+      "OverrideController": "",
+      "Equips": [],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        20001
+      ],
+      "SkillList": [
+        20001
+      ],
+      "Healthbar": "",
+      "Shadow": "",
+      "Dissolve": "",
+      "HeadUrl": "",
+      "MissingFields": "AttrFactor,AI,Scale,OverrideController,Equips,Talents,TalentLinks,Healthbar,Shadow,Dissolve,HeadUrl"
+    },
+    "50001": {
+      "ID": 50001,
+      "NumID": 50001,
+      "Name": 60018,
+      "Attr": 110000,
+      "AttrFactor": 0,
+      "Type": 2,
+      "ProfessionType": 1,
+      "AI": "",
+      "Scale": 0.0,
+      "Skeleton": "NoHumans/FlyingGolem/FlyingGolem",
+      "OverrideController": "NoHumans/FlyingGolem/animatoroverridecontroller/NoWeapon",
+      "Equips": [
+        7000007
+      ],
+      "Talents": "",
+      "TalentLinks": "",
+      "Skills": [
+        11001
+      ],
+      "SkillList": [],
+      "Healthbar": "widgets/msic/PetHealthBar",
+      "Shadow": "",
+      "Dissolve": "Materials/Common/Dissolve",
+      "HeadUrl": "ui/sprites/head/head_body",
+      "MissingFields": "AttrFactor,AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+    }
+  }
+}

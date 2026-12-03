@@ -1,0 +1,69 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Oathx.Pathfinder.Samples;
+[InitializeOnLoad]
+public static class FullPerformanceProbe
+{
+    static readonly int[] sizes = {128,128,128,500,500,128};
+    static readonly int[] counts = {32,128,512,128,512,128};
+    static FullPerformanceProbe() { EditorApplication.update += Run; }
+    static void Run()
+    {
+        const string request="Library/FullPerformanceProbe.request";
+        if(!File.Exists(request)) return;
+        try
+        {
+            int index=int.Parse(File.ReadAllText(request));
+            string output=Path.GetFullPath("../runs/20261203-pathfinder-full-performance");
+            string report=Path.Combine(Application.persistentDataPath,"pathfinder-dynamic.json");
+            string tag=$"unity-{index}-{sizes[index]}-{counts[index]}";
+            if(EditorApplication.isPlaying)
+            {
+                if(!SessionState.GetBool("fullPerformanceRunning",false) || !File.Exists(report)) return;
+                var result=JsonUtility.FromJson<PathfinderDynamicReport>(File.ReadAllText(report));
+                if(result.ticks<600) return;
+                File.Copy(report,Path.Combine(output,tag+"-dynamic.json"),true);
+                File.Copy(Path.Combine(Application.persistentDataPath,"pathfinder-performance.json"),
+                    Path.Combine(output,tag+"-search.json"),true);
+                File.WriteAllText(Path.Combine(output,tag+"-wall-seconds.txt"),
+                    (EditorApplication.timeSinceStartup-SessionState.GetFloat("fullPerformanceStarted",0)).ToString());
+                SessionState.SetBool("fullPerformanceRunning",false);
+                EditorApplication.isPlaying=false;
+                if(index+1<sizes.Length) File.WriteAllText(request,(index+1).ToString());
+                else { File.Delete(request); File.WriteAllText(Path.Combine(output,"unity-complete.txt"),DateTime.UtcNow.ToString("O")); }
+                return;
+            }
+            if(EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling ||
+                SessionState.GetBool("fullPerformanceRunning",false)) return;
+            const string path="Packages/com.oathx.pathfinder/Samples/Performance/Scenes/PathfinderPerformance.unity";
+            var current=SceneManager.GetActiveScene();
+            if(current.isDirty && current.path!=path) throw new Exception("Unsaved user scene.");
+            EditorSceneManager.OpenScene(path);
+            var demo=UnityEngine.Object.FindObjectOfType<PathfinderPerformanceDemo>();
+            var data=new SerializedObject(demo);
+            data.FindProperty("gridWidth").intValue=sizes[index];
+            data.FindProperty("gridHeight").intValue=sizes[index];
+            data.FindProperty("agentCount").intValue=counts[index];
+            data.FindProperty("sampleCount").intValue=300;
+            data.FindProperty("searchMode").enumValueIndex=1;
+            data.FindProperty("dynamicAvoidance").boolValue=true;
+            data.FindProperty("wallClearanceCells").intValue=2;
+            data.FindProperty("wallPenalty").intValue=2;
+            data.FindProperty("smoothPaths").boolValue=index!=5;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            if(File.Exists(report)) File.Delete(report);
+            SessionState.SetBool("fullPerformanceRunning",true);
+            SessionState.SetFloat("fullPerformanceStarted",(float)EditorApplication.timeSinceStartup);
+            EditorApplication.isPlaying=true;
+        }
+        catch(Exception e)
+        {
+            File.WriteAllText("Library/FullPerformanceProbe.error.txt",e.ToString());
+            File.Delete(request);
+        }
+    }
+}

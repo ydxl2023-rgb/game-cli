@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "treeId": "actor.sequence-demo",
+  "domain": 0,
+  "rootId": "root",
+  "blackboard": [],
+  "nodes": [
+    {
+      "id": "root",
+      "kind": 0,
+      "type": "",
+      "children": [
+        "prepare",
+        "hold",
+        "finish"
+      ],
+      "parameters": [],
+      "x": 30,
+      "y": 160
+    },
+    {
+      "id": "prepare",
+      "kind": 5,
+      "type": "",
+      "children": [],
+      "parameters": [
+        {
+          "name": "duration",
+          "key": null,
+          "literal": {
+            "kind": 2,
+            "value": "1",
+            "y": "0",
+            "z": "0"
+          }
+        }
+      ],
+      "x": 320,
+      "y": 30
+    },
+    {
+      "id": "hold",
+      "kind": 5,
+      "type": "",
+      "children": [],
+      "parameters": [
+        {
+          "name": "duration",
+          "key": null,
+          "literal": {
+            "kind": 2,
+            "value": "3",
+            "y": "0",
+            "z": "0"
+          }
+        }
+      ],
+      "x": 320,
+      "y": 210
+    },
+    {
+      "id": "finish",
+      "kind": 5,
+      "type": "",
+      "children": [],
+      "parameters": [
+        {
+          "name": "duration",
+          "key": null,
+          "literal": {
+            "kind": 2,
+            "value": "1",
+            "y": "0",
+            "z": "0"
+          }
+        }
+      ],
+      "x": 320,
+      "y": 390
+    }
+  ]
+}
