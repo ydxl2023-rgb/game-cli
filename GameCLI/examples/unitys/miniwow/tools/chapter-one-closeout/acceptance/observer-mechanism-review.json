@@ -1,0 +1,29 @@
+{
+  "deliveryChanged": false,
+  "scope": "External observer and comparator corrections only.",
+  "references": [
+    {
+      "method": "BattlePassageView.BeginEncounter",
+      "retainedMechanism": "The real product creates native SkeletonGraphic children beneath its serialized warnings[index] mount.",
+      "observerDifference": "UI adaptation can place these referenced mounts outside the BattlePassageView component subtree. Observer11 enumerates the actual owned serialized mounts, then uses the existing GetComponentsInChildren<SkeletonGraphic>(true) API. It never creates, advances or modifies a warning. Observer10 captured zero warnings and cannot establish native warning-pose acceptance."
+    },
+    {
+      "method": "HomeVillageEntity.SettleFight and FightRuntime.PresentSettlement",
+      "retainedMechanism": "First-clear settlement intentionally updates rewardCount. All frozen formation, action, effect, target, playback and other report fields remain exact.",
+      "comparatorDifference": "Compare the complete actual persisted report with normalized input plus the observed awarded reward delta. Retain original false-failure and one-field difference."
+    },
+    {
+      "method": "UnityCLI CLIClient.SendAsync",
+      "retainedMechanism": "Use the existing process environment UNITYCLI_REQUEST_TIMEOUT_SECONDS supported by the installed CLI; default5, allowed5-300.",
+      "harnessDifference": "Set60 only in the current shell running acceptance, allowing synchronous large raw evidence exports to return their actual completion response. No alternate request transport or operation retry."
+    }
+  ],
+  "sourceDrift": {
+    "command": "python skills/oathx/references/development/index_sources.py",
+    "status": "stale",
+    "baselineRefreshed": false,
+    "qualification": "Unrelated reference/source changes remain listed; current actual target methods were read. An inventory does not establish full source review."
+  },
+  "observer11Sha256": "09c7d6c07992833bad218874348bfaa2175d7d7ee4af6b54afd8d491fca82aeb",
+  "independentNativeWarningRuns": "Prepared current1/current2 only; preparation is not a passing execution."
+}

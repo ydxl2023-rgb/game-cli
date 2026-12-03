@@ -81,9 +81,9 @@ public static class MiniwowOpeningSetup
             movie.clip = AssetDatabase.LoadAssetAtPath<VideoClip>((string)config["VideoPath"]);
             movie.playOnAwake = false;
             movie.isLooping = false;
-            movie.renderMode = VideoRenderMode.RenderTexture;
+            movie.renderMode = VideoRenderMode.APIOnly;
             movie.aspectRatio = VideoAspectRatio.FitInside;
-            movie.audioOutputMode = VideoAudioOutputMode.Direct;
+            movie.audioOutputMode = VideoAudioOutputMode.None;
             var fit = screen.GetComponent<AspectRatioFitter>();
             if (!fit)
                 fit = screen.gameObject.AddComponent<AspectRatioFitter>();
@@ -112,6 +112,7 @@ public static class MiniwowOpeningSetup
                 nodes[name].gameObject.SetActive(false);
 
             Stretch((RectTransform)root.transform);
+            ConfigureDialogueBackdrop(root);
             PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
         }
         finally
@@ -151,20 +152,78 @@ public static class MiniwowOpeningSetup
         }
     }
 
+    /// <summary>Applies the dialogue-only native patch without rebuilding scenes, metadata or video bindings.</summary>
+    /// <param name="dryRun">Whether to inspect the existing page without saving changes.</param>
+    public static void ApplyDialogueBackdrop(bool dryRun)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        var root = PrefabUtility.LoadPrefabContents(prefabPath);
+        try
+        {
+            ConfigureDialogueBackdrop(root);
+            if (!dryRun)
+                PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    /// <summary>Uses a solid dimmer while keeping the existing continue button and foreground safe-area layout.</summary>
+    /// <param name="root">The authored opening page loaded through PrefabUtility.</param>
+    private static void ConfigureDialogueBackdrop(GameObject root)
+    {
+        var backdrop = root.transform.Find("DialogueVisible/ContinueClick").GetComponent<Image>();
+        backdrop.sprite = null;
+        backdrop.overrideSprite = null;
+        backdrop.type = Image.Type.Simple;
+        backdrop.color = new Color(0f, 0f, 0f, 0.5f);
+        backdrop.raycastTarget = true;
+        backdrop.GetComponent<Button>().transition = Selectable.Transition.None;
+        Stretch(backdrop.rectTransform);
+
+        var layout = root.GetComponent<SafeAreaLayout>() ?? root.AddComponent<SafeAreaLayout>();
+        var safe = new SerializedObject(layout);
+        var backgrounds = safe.FindProperty("fullScreenRegions");
+        bool present = false;
+        for (int index = 0; index < backgrounds.arraySize; index++)
+        {
+            if (backgrounds.GetArrayElementAtIndex(index).objectReferenceValue == backdrop.rectTransform)
+                present = true;
+        }
+
+        if (!present)
+        {
+            int slot = backgrounds.arraySize++;
+            backgrounds.GetArrayElementAtIndex(slot).objectReferenceValue = backdrop.rectTransform;
+        }
+
+        safe.ApplyModifiedPropertiesWithoutUndo();
+    }
+
     /// <summary>Processes only an explicit installation request in edit mode.</summary>
     private static void Poll()
     {
         string request = toolsPath + "install.request";
         if (!File.Exists(request) || EditorApplication.isCompiling || EditorApplication.isUpdating
-            || EditorApplication.isPlayingOrWillChangePlaymode)
+            || EditorApplication.isPlayingOrWillChangePlaymode || BuildPipeline.isBuildingPlayer)
             return;
 
+        string operation = File.ReadAllText(request).Trim();
         File.Delete(request);
         try
         {
-            BindUI();
-            BindHome();
-            BindScene();
+            if (operation == "dialogue-backdrop" || operation == "dialogue-backdrop-dry-run")
+            {
+                ApplyDialogueBackdrop(operation == "dialogue-backdrop-dry-run");
+            }
+            else
+            {
+                BindUI();
+                BindHome();
+                BindScene();
+            }
             File.WriteAllText(toolsPath + "install-result.json", "{\"ok\":true}");
         }
         catch (Exception exception)

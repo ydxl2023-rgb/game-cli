@@ -43,8 +43,16 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <summary>Projects available bubbles after camera movement.</summary>
     private void LateUpdate()
     {
-        if (!scene)
+        if (!vm || !scene)
             return;
+
+        if (!scene.CanInteract())
+        {
+            foreach (var bubble in bubbles)
+                bubble.gameObject.SetActive(false);
+
+            return;
+        }
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();

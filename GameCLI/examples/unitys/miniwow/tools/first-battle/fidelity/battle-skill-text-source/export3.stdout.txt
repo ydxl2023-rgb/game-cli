@@ -1,0 +1,858 @@
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.62
+propActor.xlsx
+	ACTOR_TOWN_PLAYER=10001
+Actor
+	int ID Town player configuration
+	int NumID Town player configuration
+	string Name Town player configuration
+	string Model Town player configuration
+	float MoveSpeed Town player configuration
+	float JoystickRadius Town player configuration
+	float HorizontalScale Town player configuration
+	float FollowRate Town player configuration
+	float SpawnX Town player configuration
+	float SpawnY Town player configuration
+	float SpawnZ Town player configuration
+	float ModelScale Town player configuration
+	float AgentRadius Town player configuration
+	int AgentTypeId AgentTypeId
+	float AgentHeight AgentHeight
+	float JoystickSourceWidth JoystickSourceWidth
+
+propBlacksmith.xlsx
+BlacksmithSetting
+	int ID ID
+	int RequiredTaskID RequiredTaskID
+	int RepairCurrencyID RepairCurrencyID
+	int RepairCost RepairCost
+	int MaxQuantity MaxQuantity
+	float ForgeSeconds ForgeSeconds
+
+BlacksmithRecipe
+	int ID ID
+	int Level Level
+	int NameTextID NameTextID
+	int Trade Trade
+	int Price Price
+	string IconPath IconPath
+
+BlacksmithCost
+	int ID ID
+	int RecipeID RecipeID
+	int ItemID ItemID
+	int Amount Amount
+
+BlacksmithMaterial
+	int ID ID
+	int NameTextID NameTextID
+	string IconPath IconPath
+
+BlacksmithHero
+	int ID ID
+	int Trade Trade
+	int NameTextID NameTextID
+	int InitialStar InitialStar
+
+propCommonText.xlsx
+	TEXT_HOME_LOCKED=10001
+	TEXT_HOME_INVALID=10002
+	TEXT_HOME_PENDING=10003
+	TEXT_TASK_GUIDE_ASSIST=20001
+	TEXT_OPENING_SKIP=30001
+	TEXT_OPENING_SKIP_CONFIRM=30002
+	TEXT_OPENING_CONTINUE=30003
+	TEXT_OPENING_CANCEL=30004
+	TEXT_OPENING_WATER=30005
+	TEXT_OPENING_FIRE=30006
+	TEXT_OPENING_EXTINGUISH=30007
+	TEXT_OPENING_CLAIM=30008
+	TEXT_OPENING_NEXT=30009
+	TEXT_OPENING_WATER_COUNT=30010
+	TEXT_OPENING_RESCUE=30011
+	TEXT_OPENING_VIDEO_ERROR=30012
+	TEXT_OPENING_RETRY=30013
+	TEXT_OPENING_PRIEST=30014
+	TEXT_OPENING_MERCHANT=30015
+	TEXT_OPENING_INTRO=30016
+	TEXT_OPENING_THANKS=30017
+	TEXT_OPENING_TASK=30018
+	TEXT_OPENING_HOTEL_OWNER=30019
+	TEXT_OPENING_HOTEL_THANKS=30020
+	TEXT_OPENING_HOTEL_FIRE=30021
+	TEXT_OPENING_HOSPITAL_FIRE=30022
+	TEXT_OPENING_FETCH=30023
+	TEXT_OPENING_CLEAR=30024
+	TEXT_OPENING_SAVE_PERSON=30025
+	TEXT_OPENING_CLEAR_HINT=30026
+	TEXT_OPENING_SAVE_HINT=30027
+	TEXT_OPENING_COUNTDOWN=30028
+	TEXT_OPENING_AUTOMATIC_CLAIM=30029
+	TEXT_VILLAGE_RECRUIT_TITLE=30101
+	TEXT_VILLAGE_RECRUIT_DETAIL=30102
+	TEXT_VILLAGE_RECRUIT=30103
+	TEXT_VILLAGE_REPAIR_TITLE=30104
+	TEXT_VILLAGE_REPAIR_DETAIL=30105
+	TEXT_VILLAGE_REPAIR=30106
+	TEXT_VILLAGE_BUY_TITLE=30107
+	TEXT_VILLAGE_BUY_DETAIL=30108
+	TEXT_VILLAGE_BUY=30109
+	TEXT_VILLAGE_CRAFT_TITLE=30110
+	TEXT_VILLAGE_CRAFT_DETAIL=30111
+	TEXT_VILLAGE_CRAFT=30112
+	TEXT_VILLAGE_HEAL_TITLE=30113
+	TEXT_VILLAGE_HEAL_DETAIL=30114
+	TEXT_VILLAGE_HEAL=30115
+	TEXT_VILLAGE_STOCK=30116
+	TEXT_VILLAGE_RECEIVED=30117
+	TEXT_VILLAGE_HEALTH=30118
+	TEXT_VILLAGE_REJECTED=30119
+	TEXT_VILLAGE_FINISHED=30120
+	TEXT_VILLAGE_TASK_DONE=30121
+	TEXT_VILLAGE_CLOSE=30122
+	TEXT_VILLAGE_NEXT=30123
+	TEXT_VILLAGE_CLAIM=30124
+	TEXT_VILLAGE_HEALING=30125
+	TEXT_VILLAGE_TRAVELING=30126
+	TEXT_HOSPITAL_NAME=30201
+	TEXT_HOSPITAL_NPC=30202
+	TEXT_BUILDING_ITEM_70001=240002
+	TEXT_BUILDING_ITEM_DESC_70001=240003
+	TEXT_BUILDING_ITEM_77001=254002
+	TEXT_BUILDING_ITEM_DESC_77001=254003
+	TEXT_BUILDING_ITEM_77002=254004
+	TEXT_BUILDING_ITEM_DESC_77002=254005
+	TEXT_BUILDING_ITEM_77003=254006
+	TEXT_BUILDING_ITEM_DESC_77003=254007
+	TEXT_BUILDING_ITEM_77004=254008
+	TEXT_BUILDING_ITEM_DESC_77004=254009
+	TEXT_BUILDING_ITEM_77005=254010
+	TEXT_BUILDING_ITEM_DESC_77005=254011
+	TEXT_BUILDING_ITEM_77006=254012
+	TEXT_BUILDING_ITEM_DESC_77006=254013
+	TEXT_BUILDING_ITEM_77101=254202
+	TEXT_BUILDING_ITEM_DESC_77101=254203
+	TEXT_BUILDING_ITEM_77102=254204
+	TEXT_BUILDING_ITEM_DESC_77102=254205
+	TEXT_BUILDING_ITEM_77103=254206
+	TEXT_BUILDING_ITEM_DESC_77103=254207
+	TEXT_BUILDING_ITEM_77104=254208
+	TEXT_BUILDING_ITEM_DESC_77104=254209
+	TEXT_BUILDING_ITEM_77105=254210
+	TEXT_BUILDING_ITEM_DESC_77105=254211
+	TEXT_BUILDING_ITEM_77106=254212
+	TEXT_BUILDING_ITEM_DESC_77106=254213
+	TEXT_HOSPITAL_REPAIR=30203
+	TEXT_HOSPITAL_ENTER=30204
+	TEXT_HOSPITAL_LEVEL=30205
+	TEXT_HOSPITAL_BONUS=30206
+	TEXT_HOSPITAL_DETAIL=30207
+	TEXT_HOSPITAL_STOCK=30208
+	TEXT_HOSPITAL_MATERIAL=30209
+	TEXT_HOSPITAL_BACK=30210
+	TEXT_HOSPITAL_IDLE=30211
+	TEXT_HOSPITAL_TREATING=30212
+	TEXT_HOSPITAL_TRAVELING=30213
+	TEXT_HOSPITAL_FINISHED=30214
+	TEXT_HOSPITAL_NO_MATERIAL=30215
+	TEXT_HOSPITAL_NO_GOLD=30216
+	TEXT_HOSPITAL_CRAFTING=30217
+	TEXT_HOSPITAL_NEXT_LEVEL=30218
+	TEXT_HOSPITAL_TASK=30219
+	TEXT_HOSPITAL_REVENUE=30220
+	TEXT_HOSPITAL_MATERIAL_TITLE=30221
+	TEXT_HOSPITAL_PRODUCT_TITLE=30222
+	TEXT_HOSPITAL_GOLD=30223
+	TEXT_FORGE_NPC=30224
+	TEXT_HOTEL_NPC=30225
+	TEXT_AUCTION_NPC=30226
+	TEXT_TRADE_ITEM_77001=322002
+	TEXT_TRADE_DESC_77001=322003
+	TEXT_TRADE_ITEM_77011=322012
+	TEXT_TRADE_DESC_77011=322013
+	TEXT_TRADE_ITEM_76001=322022
+	TEXT_TRADE_DESC_76001=322023
+	TEXT_TRADE_TITLE=30301
+	TEXT_TRADE_MATERIALS=30302
+	TEXT_TRADE_EQUIPMENT_PENDING=30303
+	TEXT_TRADE_GOLD=30304
+	TEXT_TRADE_REMAINING=30305
+	TEXT_TRADE_OWNED=30306
+	TEXT_TRADE_BUY=30307
+	TEXT_TRADE_CANCEL=30308
+	TEXT_TRADE_BACK=30309
+	TEXT_TRADE_QUANTITY=30310
+	TEXT_TRADE_TOTAL=30311
+	TEXT_TRADE_NO_GOLD=30312
+	TEXT_TRADE_SOLD_OUT=30313
+	TEXT_TRADE_LOCKED=30314
+	TEXT_TRADE_SUCCESS=30315
+	TEXT_TRADE_NO_SELECTION=30316
+	TEXT_TRADE_INVALID_QUANTITY=30317
+	TEXT_TRADE_TASK=30318
+	TEXT_TRADE_CLAIM=30319
+	TEXT_TRADE_MINUS=30320
+	TEXT_TRADE_PLUS=30321
+	TEXT_TRADE_CONFIRM=30322
+	TEXT_TRADE_TIER=30323
+	TEXT_HOSPITAL_UPGRADE_HINT=30401
+	TEXT_HOSPITAL_AUTO_CRAFT=30402
+	TEXT_HOSPITAL_EMPTY=30403
+	TEXT_HOSPITAL_CRAFT_HINT=30404
+	TEXT_HOSPITAL_LEVEL_LABEL=30405
+	TEXT_HOSPITAL_RAW_MATERIAL=30406
+	TEXT_HOSPITAL_FINISHED_PRODUCT=30407
+	TEXT_BUILDING_ITEM_77011=254022
+	TEXT_BUILDING_ITEM_DESC_77011=254023
+	TEXT_BUILDING_ITEM_77012=254024
+	TEXT_BUILDING_ITEM_DESC_77012=254025
+	TEXT_BUILDING_ITEM_77013=254026
+	TEXT_BUILDING_ITEM_DESC_77013=254027
+	TEXT_BUILDING_ITEM_77014=254028
+	TEXT_BUILDING_ITEM_DESC_77014=254029
+	TEXT_BUILDING_ITEM_77015=254030
+	TEXT_BUILDING_ITEM_DESC_77015=254031
+	TEXT_BUILDING_ITEM_77016=254032
+	TEXT_BUILDING_ITEM_DESC_77016=254033
+	TEXT_BUILDING_ITEM_77111=254222
+	TEXT_BUILDING_ITEM_DESC_77111=254223
+	TEXT_BUILDING_ITEM_77112=254224
+	TEXT_BUILDING_ITEM_DESC_77112=254225
+	TEXT_BUILDING_ITEM_77113=254226
+	TEXT_BUILDING_ITEM_DESC_77113=254227
+	TEXT_BUILDING_ITEM_77114=254228
+	TEXT_BUILDING_ITEM_DESC_77114=254229
+	TEXT_BUILDING_ITEM_77115=254230
+	TEXT_BUILDING_ITEM_DESC_77115=254231
+	TEXT_BUILDING_ITEM_77116=254232
+	TEXT_BUILDING_ITEM_DESC_77116=254233
+	TEXT_INN_NAME=30501
+	TEXT_INN_LEVEL=30502
+	TEXT_INN_DETAIL=30503
+	TEXT_INN_REPAIR=30504
+	TEXT_INN_LOCKED=30505
+	TEXT_INN_NO_MATERIAL=30506
+	TEXT_INN_REST=30507
+	TEXT_INN_RESTING=30508
+	TEXT_INN_ENERGY=30509
+	TEXT_INN_REST_UNAVAILABLE=30510
+	TEXT_INN_NO_GOLD=30511
+	TEXT_INN_REPAIR_HINT=30512
+	TEXT_INN_CRAFTED=30513
+	TEXT_INN_REPAIRED=30514
+	TEXT_FORGE_RECIPE_110001=710001
+	TEXT_FORGE_RECIPE_110002=710002
+	TEXT_FORGE_RECIPE_110003=710003
+	TEXT_FORGE_RECIPE_110004=710004
+	TEXT_FORGE_RECIPE_110005=710005
+	TEXT_FORGE_MATERIAL_70001=870001
+	TEXT_FORGE_MATERIAL_76001=876001
+	TEXT_FORGE_MATERIAL_76002=876002
+	TEXT_BLACKSMITH_TITLE=30601
+	TEXT_BLACKSMITH_LOCKED=30602
+	TEXT_BLACKSMITH_REPAIR=30603
+	TEXT_BLACKSMITH_REPAIRED=30604
+	TEXT_BLACKSMITH_RECIPES=30605
+	TEXT_BLACKSMITH_SHELF=30606
+	TEXT_BLACKSMITH_HERO=30607
+	TEXT_BLACKSMITH_FORGE=30608
+	TEXT_BLACKSMITH_QUANTITY=30609
+	TEXT_BLACKSMITH_COST=30610
+	TEXT_BLACKSMITH_SUCCESS=30611
+	TEXT_BLACKSMITH_NO_MATERIAL=30612
+	TEXT_BLACKSMITH_NO_SELECTION=30613
+	TEXT_BLACKSMITH_SELL=30614
+	TEXT_BLACKSMITH_SOLD=30615
+	TEXT_BLACKSMITH_INCOMPATIBLE=30616
+	TEXT_BLACKSMITH_NO_HERO=30617
+	TEXT_BLACKSMITH_NO_GOLD=30618
+	TEXT_BLACKSMITH_NO_STOCK=30619
+	TEXT_BLACKSMITH_REPAIR_FIRST=30620
+	TEXT_BLACKSMITH_BACK=30621
+	TEXT_BLACKSMITH_PRICE=30622
+	TEXT_BLACKSMITH_OWNED=30623
+	TEXT_BLACKSMITH_EQUIPPED=30624
+	TEXT_BLACKSMITH_EMPTY=30625
+	TEXT_BLACKSMITH_HERO_GOLD=30626
+	TEXT_BLACKSMITH_LOCAL_RULE=30627
+	TEXT_BLACKSMITH_FORGING=30628
+	TEXT_BLACKSMITH_MINUS=30629
+	TEXT_BLACKSMITH_PLUS=30630
+	TEXT_BLACKSMITH_CONFIRM=30631
+	TEXT_BLACKSMITH_CANCEL=30632
+	TEXT_BLACKSMITH_GOLD=30633
+	TEXT_BLACKSMITH_NO_REPAIR_GOLD=30634
+	TEXT_BLACKSMITH_TRADE=30635
+	TEXT_BLACKSMITH_SELECT=30636
+	TEXT_BLACKSMITH_DETAIL=30637
+	TEXT_BLACKSMITH_HERO_NAME=30638
+	TEXT_BLACKSMITH_SELL_CONFIRM=30639
+	TEXT_BLACKSMITH_REVENUE=30640
+	TEXT_BLACKSMITH_CLAIM_REVENUE=30641
+	TEXT_FORGE_HERO_125=900125
+	TEXT_FORGE_HERO_126=900126
+	TEXT_FORGE_HERO_127=900127
+	TEXT_FORGE_HERO_128=900128
+	TEXT_FORGE_HERO_129=900129
+	TEXT_FORGE_HERO_130=900130
+	TEXT_FORGE_HERO_131=900131
+	TEXT_FORGE_HERO_132=900132
+	TEXT_FORGE_HERO_133=900133
+	TEXT_FORGE_HERO_134=900134
+	TEXT_FORGE_HERO_135=900135
+	TEXT_FORGE_HERO_136=900136
+	TEXT_FORGE_HERO_137=900137
+	TEXT_FORGE_HERO_138=900138
+	TEXT_FORGE_HERO_139=900139
+	TEXT_FORGE_HERO_140=900140
+	TEXT_FORGE_HERO_141=900141
+	TEXT_FORGE_HERO_142=900142
+	TEXT_FORGE_HERO_143=900143
+	TEXT_FORGE_HERO_144=900144
+	TEXT_FORGE_HERO_145=900145
+	TEXT_FORGE_HERO_146=900146
+	TEXT_FORGE_HERO_147=900147
+	TEXT_FORGE_HERO_148=900148
+	TEXT_FORGE_HERO_149=900149
+	TEXT_FORGE_HERO_150=900150
+	TEXT_FORGE_HERO_151=900151
+	TEXT_FORGE_HERO_152=900152
+	TEXT_FORGE_HERO_153=900153
+	TEXT_FORGE_HERO_154=900154
+	TEXT_FORGE_HERO_155=900155
+	TEXT_FORGE_HERO_156=900156
+	TEXT_FORGE_HERO_157=900157
+	TEXT_FORGE_HERO_158=900158
+	TEXT_FORGE_HERO_159=900159
+	TEXT_FORGE_HERO_160=900160
+	TEXT_FORGE_HERO_161=900161
+	TEXT_FORGE_HERO_162=900162
+	TEXT_FORGE_HERO_163=900163
+	TEXT_FORGE_HERO_164=900164
+	TEXT_FORGE_HERO_165=900165
+	TEXT_FORGE_HERO_166=900166
+	TEXT_FORGE_HERO_167=900167
+	TEXT_FORGE_HERO_168=900168
+	TEXT_FORGE_HERO_169=900169
+	TEXT_FORGE_HERO_170=900170
+	TEXT_FORGE_HERO_171=900171
+	TEXT_FORGE_HERO_172=900172
+	TEXT_FORGE_HERO_173=900173
+	TEXT_FORGE_HERO_174=900174
+	TEXT_FORGE_HERO_175=900175
+	TEXT_FORGE_HERO_176=900176
+	TEXT_FORGE_HERO_177=900177
+	TEXT_FORGE_HERO_178=900178
+	TEXT_FORGE_HERO_179=900179
+	TEXT_FORGE_HERO_180=900180
+	TEXT_FORGE_HERO_181=900181
+	TEXT_TRADE_LEVEL_TITLE=30324
+	TEXT_TRADE_SALE_TITLE=30325
+	TEXT_TRADE_MATERIAL_TAB=30326
+	TEXT_TRADE_EQUIPMENT_TAB=30327
+	TEXT_TRADE_LOG_PENDING=30328
+	TEXT_TRADE_TIER_SHORT=30329
+	TEXT_RECRUIT_SPEAKER_3028001=16056002
+	TEXT_RECRUIT_DIALOGUE_3028001=16056003
+	TEXT_RECRUIT_SPEAKER_3028002=16056004
+	TEXT_RECRUIT_DIALOGUE_3028002=16056005
+	TEXT_RECRUIT_SPEAKER_3029001=16058002
+	TEXT_RECRUIT_DIALOGUE_3029001=16058003
+	TEXT_RECRUIT_SPEAKER_3030001=16060002
+	TEXT_RECRUIT_DIALOGUE_3030001=16060003
+	TEXT_RECRUIT_SPEAKER_3031001=16062002
+	TEXT_RECRUIT_DIALOGUE_3031001=16062003
+	TEXT_RECRUIT_HERO_129=307129
+	TEXT_RECRUIT_HERO_133=307133
+	TEXT_BATTLE_ENTRY_TITLE=308001
+	TEXT_BATTLE_ENTRY_NAME=308002
+	TEXT_BATTLE_ENTRY_DESCRIPTION=308003
+	TEXT_BATTLE_ENTRY_GATHER=308004
+	TEXT_BATTLE_ENTRY_READY=308005
+	TEXT_BATTLE_ENTRY_REQUIRES_HERO=308006
+	TEXT_BATTLE_ENTRY_LOCKED=308007
+	TEXT_BATTLE_ENTRY_POWER=308008
+	TEXT_BATTLE_ENTRY_PREPARED=308009
+	TEXT_RECRUIT_TALK=308010
+	TEXT_RECRUIT_RECEIVE=308011
+	TEXT_RECRUIT_HORN=308012
+	TEXT_RECRUIT_MISSING=308013
+	TEXT_RECRUIT_NEXT=308014
+	TEXT_RECRUIT_RETRY=308015
+	TEXT_RECRUIT_BROTHER=308016
+	TEXT_RECRUIT_HORN_NPC=308017
+	TEXT_FIGHT_PARTY=309001
+	TEXT_FIGHT_TURN=309002
+	TEXT_FIGHT_WIN=309003
+	TEXT_FIGHT_LOSS=309004
+	TEXT_FIGHT_RETURN=309005
+	TEXT_FIGHT_SKIP=309006
+	TEXT_FIGHT_LANE_ONE=309011
+	TEXT_FIGHT_LANE_TWO=309012
+	TEXT_FIGHT_LANE_THREE=309013
+	TEXT_FIGHT_TEAM=309020
+	TEXT_FIGHT_STAGE=309021
+	TEXT_FIGHT_HINT=309022
+	TEXT_FIGHT_WAVE=309023
+	TEXT_FIGHT_SPEED=309024
+	TEXT_FIGHT_CARD=309025
+	TEXT_FIGHT_CLEARED=309026
+	TEXT_FIGHT_FALLEN=309027
+	TEXT_FIGHT_GATHERING=309100
+	TEXT_FIGHT_DEPART=309101
+	TEXT_FIGHT_BOSS_ALERT=309102
+	TEXT_FIGHT_BOSS_NAME=309103
+	TEXT_FIGHT_CLEAVE=309104
+	TEXT_FIGHT_DODGE=309105
+	TEXT_FIGHT_LANE_SUCCESS=309106
+	TEXT_FIGHT_LANE_FAILURE=309107
+	TEXT_FIGHT_RETURN_TOWN=309108
+	TEXT_FIGHT_RETURN_LOAD=309109
+	TEXT_FIGHT_CLEAR_REWARD=309110
+	TEXT_FIGHT_TEAM_HEADER=309111
+	TEXT_FIGHT_FIRST_CLEAR=309112
+	TEXT_FIGHT_REWARD_TASK=309113
+	TEXT_FIGHT_GATHER_TITLE=309114
+	TEXT_FIGHT_KAI_SKILL=309120
+	TEXT_FIGHT_COMBO_BUFF=309121
+	TEXT_FIGHT_TRADE_COUNTS=309122
+	TEXT_FIGHT_GALEN_SKILL=309123
+	TEXT_FIGHT_TOBY_SKILL=309124
+	TEXT_BATTLE_AREA_PLAIN=309125
+	TEXT_BATTLE_MAP_TASK=309126
+	TEXT_BATTLE_AREA_ORDER=309127
+	TEXT_BATTLE_AREA_SIGNATURE=309128
+	TEXT_BATTLE_MAP_RESOURCE=309129
+	TEXT_FIGHT_PROFESSION_COUNT=309130
+	TEXT_FIGHT_EDIT_TEAM=309201
+	TEXT_FIGHT_SWAP=309202
+	TEXT_FIGHT_REPLACE=309203
+	TEXT_FIGHT_HEALTH=309204
+	TEXT_FIGHT_NO_SWAPS=309205
+	TEXT_BATTLE_MAP_ITEM_LEVEL=309131
+	TEXT_FIGHT_SKILL_NAME_FORMAT=309132
+	TEXT_FIGHT_KAI_SKILL_NAME=309133
+	TEXT_FIGHT_GALEN_SKILL_NAME=309134
+	TEXT_FIGHT_TOBY_SKILL_NAME=309135
+CommonText
+	int ID Alias
+	int NumID Numeric ID
+	string Context Localized content
+
+propExplore.xlsx
+ExploreJourney
+	int ID ID
+	int HeroID HeroID
+	int ActorID ActorID
+	int RequiredTaskID RequiredTaskID
+	int EventID EventID
+	int AreaID AreaID
+	int EventType EventType
+	float ExecuteSeconds ExecuteSeconds
+	float TravelSeconds TravelSeconds
+	float ExitX ExitX
+	float ExitY ExitY
+	float ExitZ ExitZ
+
+propExploreDispatch.xlsx
+ExploreDispatchSetting
+	int ID ID
+	int RequiredTaskID RequiredTaskID
+	int AreaID AreaID
+	int MaxHeroes MaxHeroes
+	int InitialPower InitialPower
+	int EventPowerCost EventPowerCost
+	float MapMoveSpeed MapMoveSpeed
+	float MapReturnSpeed MapReturnSpeed
+	float ExitX ExitX
+	float ExitY ExitY
+	float ExitZ ExitZ
+	float TransferX TransferX
+	float TransferY TransferY
+	float TransferZ TransferZ
+
+ExploreDispatchHero
+	int ID ID
+	int ActorID ActorID
+	float ReturnX ReturnX
+	float ReturnY ReturnY
+	float ReturnZ ReturnZ
+
+ExploreDispatchEvent
+	int ID ID
+	int AreaID AreaID
+	int EventType EventType
+	int Weight Weight
+	float ExecuteSeconds ExecuteSeconds
+
+propFight.xlsx
+FightLane
+	int ID ID
+	int StageID StageID
+	int Lane Lane
+	int HeroID HeroID
+	int MonsterID MonsterID
+	int HeroDamage HeroDamage
+	int EnemyHP EnemyHP
+	int EnemyDamage EnemyDamage
+	int NameTextID NameTextID
+	int DisplayOrder DisplayOrder
+	float ActionGap ActionGap
+	float BossActionGap BossActionGap
+
+FightRule
+	int ID ID
+	int Version Version
+	int WinsNeeded WinsNeeded
+	int RewardItemID RewardItemID
+	int RewardAmount RewardAmount
+
+FightWave
+	int ID ID
+	int StageID StageID
+	int Wave Wave
+	List<int> Monsters Monsters
+	List<int> Health Health
+	int DamageDivisor DamageDivisor
+	List<int> MiddleMonsters MiddleMonsters
+	List<int> LowerMonsters LowerMonsters
+
+FightModel
+	int ID ID
+	int AttackPlayID AttackPlayID
+	int SkillPlayID SkillPlayID
+	int Power Power
+	int SkillRounds SkillRounds
+	int InitialSkillRound InitialSkillRound
+	int TradeType TradeType
+	int SkillSelf SkillSelf
+	float DisplayHeight DisplayHeight
+	int Level Level
+	bool IsBoss IsBoss
+
+FightPlay
+	int ID ID
+	string Clip Clip
+	float Duration Duration
+	List<float> HitTimes HitTimes
+	float DamageDelay DamageDelay
+	float AdditionalTime AdditionalTime
+	float CastDelay CastDelay
+	int Projectile Projectile
+	int NameTextID NameTextID
+
+propFunctionSystem.xlsx
+	SYS_MASTER=10001
+	SYS_LOGIN=10002
+	SYS_HOME=10003
+FunctionSystem
+	int ID Alias
+	int NumID Numeric ID
+	string ClassType Class type
+	int InstallOnStartup Install on startup
+	int Active Active
+
+propHomeBuilding.xlsx
+HomeBuilding
+	int ID 原建筑ID
+	int FeatureID 原功能ID
+	int NameTextID 语言表ID
+	int NpcNameTextID NPC语言表ID
+	string InitialModel 原始未修复模型路径
+	int EntryGuideID 原入口引导ID
+	int ConversationID 医院页面对话ID
+
+HomeBuildingLevel
+	int ID 原等级ID
+	int BuildingID 建筑ID
+	int Level 等级
+	int Power 战力
+	string Model 原始建成模型路径
+	int BuildSeconds 建造时间
+	int PricePercent 服务价格加成百分比
+	int CutSeconds 使用时间减少秒数
+	int Capacity 同时消费人数
+
+HomeBuildingCost
+	int ID 等级ID乘10加费用序号
+	int LevelID 目标等级ID
+	int ItemID 消耗物品
+	int Amount 数量
+
+HomeBuildingCondition
+	int ID 数字条件行ID
+	int OwnerKind 1功能开放2目标等级
+	int OwnerID 所属配置ID
+	int Type 原UnLockType枚举值
+	int Value 条件参数
+
+HomeBuildingGoods
+	int ID 等级ID乘10加商品序号
+	int LevelID 等级ID
+	int Order 原商品零基序号
+	int MaterialID 制作原料ID
+	int ProductID 商品ID
+	int ServiceBasePrice 英雄消费基础价格不是制作费用
+	int RecoveryPercent 按原算法推导负1表示证据不完整禁止执行
+
+HomeBuildingItem
+	int ID 原物品ID
+	int NameTextID 名称语言表ID
+	int DescriptionTextID 说明语言表ID
+	string IconSource 原FairyGUI资源标识不是Unity加载路径
+	string IconPath 工程共享图标路径
+	int UseSeconds 原基础使用时间
+
+HomeHospitalSetting
+	int ID 医院ID
+	float CraftSeconds 原作生产表现秒数
+	float FlightSeconds 原作物品飞行秒数
+
+HomeInnSetting
+	int ID 旅店建筑ID
+	int MaterialCount 本地每批原料数量
+	int OutputCount 本地每批成品数量
+	int InitialEnergyPercent 本地旧存档初次接入行动力
+	float CraftSeconds 原作制作表现秒数
+
+propOpening.xlsx
+HomeOpening
+	int ID ID
+	int TaskID TaskID
+	int NextTaskID NextTaskID
+	int WaterItemID WaterItemID
+	int WaterAmount WaterAmount
+	float WaterX WaterX
+	float WaterY WaterY
+	float WaterZ WaterZ
+	float WaterSizeX WaterSizeX
+	float WaterSizeY WaterSizeY
+	float WaterSizeZ WaterSizeZ
+	float InteractionRadius InteractionRadius
+	int IntroDialogueID IntroDialogueID
+	string VideoPath VideoPath
+
+OpeningDialogue
+	int ID ID
+	int SpeakerTextID SpeakerTextID
+	int ContentTextID ContentTextID
+
+OpeningRescue
+	int ID ID
+	int TaskID TaskID
+	int BuildingID BuildingID
+	int WaterCost WaterCost
+	float TargetX TargetX
+	float TargetY TargetY
+	float TargetZ TargetZ
+	float WaterTargetX WaterTargetX
+	float WaterTargetY WaterTargetY
+	float WaterTargetZ WaterTargetZ
+	int DialogueID DialogueID
+	int ObjectiveTextID ObjectiveTextID
+	float DurationSeconds DurationSeconds
+	int ActionTextID ActionTextID
+	int AutoClaim AutoClaim
+
+propRecruit.xlsx
+RecruitStep
+	int ID ID
+	int Kind Kind
+	int BuildingID BuildingID
+	int RequiredTaskID RequiredTaskID
+	int DialogueGroupID DialogueGroupID
+	int HeroID HeroID
+	int CostItemID CostItemID
+	int CostCount CostCount
+	int AutoClaim AutoClaim
+
+RecruitDialogue
+	int ID ID
+	int GroupID GroupID
+	int SpeakerTextID SpeakerTextID
+	int ContentTextID ContentTextID
+	string PortraitPath PortraitPath
+	int Direction Direction
+
+RecruitHero
+	int ID ID
+	int ActorID ActorID
+	int TaskID TaskID
+	int NameTextID NameTextID
+	string Model Model
+	string SkeletonPath SkeletonPath
+	float StartX StartX
+	float StartY StartY
+	float StartZ StartZ
+	float EndX EndX
+	float EndY EndY
+	float EndZ EndZ
+	int InitialHealthPercent InitialHealthPercent
+	int InitialGold InitialGold
+
+BattleEntry
+	int ID ID
+	int AreaID AreaID
+	int RequiredTaskID RequiredTaskID
+	int TutorialTaskID TutorialTaskID
+	int RecommendPower RecommendPower
+	int TitleTextID TitleTextID
+	int NameTextID NameTextID
+	int DescriptionTextID DescriptionTextID
+	int AreaTitleTextID AreaTitleTextID
+	List<int> PreviewItemIDs PreviewItemIDs
+	int DescriptionSourceTextID DescriptionSourceTextID
+	int MapResourceItemID MapResourceItemID
+	int MapResourceLimit MapResourceLimit
+	int PartyActionCharges PartyActionCharges
+
+propScene.xlsx
+	SCENE_APP=10001
+	SCENE_HOME=10002
+Scene
+	int ID 别名
+	int NumID 数字ID
+	string Name 名称
+	string Path 路径
+	string Music 
+	string Version 版本信息
+
+propShop.xlsx
+ShopGoods
+	int ID 原商品ID
+	int ItemID 物品ID
+	int Amount 每份数量
+	int CurrencyID 货币ID
+	int Price 每份价格
+	int Order 原排序
+	int Limit 原配置限购上限
+	int Tier 原物品档位
+	int NameTextID 名称语言ID
+	int DescriptionTextID 说明语言ID
+	string IconPath 共享图标
+
+ShopSetting
+	int ID 交易行建筑ID
+	int RequiredTaskID 原开放任务
+	int MaxQuantity 本地单次购买上限
+	int Tier 首版开放档位
+
+propTask.xlsx
+TaskConditionItems
+	int Id ConditionItems
+	long Num ConditionItems
+TaskRewards
+	int Id Rewards
+	long Num Rewards
+Task
+	int ID ID
+	int NumID NumID
+	string Name Name
+	string Description Description
+	string Icon Icon
+	ETaskConditionType TaskConditionType TaskConditionType
+	int SourceConditionType SourceConditionType
+	ETaskConditionShape TaskConditionShape TaskConditionShape
+	int Param1 Param1
+	int Param2 Param2
+	int Param3 Param3
+	List<TaskConditionItems> ConditionItems ConditionItems
+	int FinishValue FinishValue
+	bool ShowTips ShowTips
+	int GuideID GuideID
+	List<TaskRewards> Rewards Rewards
+	int QuestValue QuestValue
+	ETaskBuildingType TaskBuildingType TaskBuildingType
+	int SourceBuildingType SourceBuildingType
+	int NPCTalkID NPCTalkID
+	int Priority Priority
+	int TipsDelayTime TipsDelayTime
+	int GuideConversationDelayTime GuideConversationDelayTime
+	int GuideConversationID GuideConversationID
+
+TaskChapter
+	int ID ID
+	int NumID NumID
+	List<int> TaskIDs TaskIDs
+
+TaskUnlockConditions
+	int Type Conditions
+	int Value Conditions
+TaskUnlockTriggerRewards
+	int Id TriggerRewards
+	long Num TriggerRewards
+TaskUnlock
+	int ID ID
+	int NumID NumID
+	int TaskID TaskID
+	ETaskCategory TaskCategory TaskCategory
+	int SourceTaskType SourceTaskType
+	List<TaskUnlockConditions> Conditions Conditions
+	List<TaskUnlockTriggerRewards> TriggerRewards TriggerRewards
+
+TaskGuide
+	int ID ID
+	int NumID NumID
+	int GroupID GroupID
+	ETaskGuideType TaskGuideType TaskGuideType
+	int SourceGuideType SourceGuideType
+	bool NeedSave NeedSave
+	string ConditionExpression ConditionExpression
+	string ActionExpression ActionExpression
+	int NextID NextID
+	int FailureNextID FailureNextID
+
+TaskSetting
+	int ID ID
+	int InitialChapterID InitialChapterID
+
+propVillage.xlsx
+VillageSetting
+	int ID ID
+	int HeroID HeroID
+	int ActorID ActorID
+	int BuildingID BuildingID
+	int GoldID GoldID
+	int MaterialID MaterialID
+	int PurchasePrice PurchasePrice
+	int MaterialCost MaterialCost
+	int OutputCount OutputCount
+	int InitialHealthPercent InitialHealthPercent
+	int HeroGold HeroGold
+	float HospitalX HospitalX
+	float HospitalY HospitalY
+	float HospitalZ HospitalZ
+
+VillageTask
+	int ID ID
+	int Action Action
+	int RequiredTaskID RequiredTaskID
+	int TitleTextID TitleTextID
+	int DetailTextID DetailTextID
+	int ActionTextID ActionTextID
+
+propLanguage.xlsx
+{"counts": {"Task": 1397, "TaskChapter": 114, "TaskUnlock": 6, "TaskGuide": 1594}, "sourceFieldRoundTrip": "passed except actions verified by expression runner", "enumValuesUnique": true, "retiredTipLanguageKeys": [], "existingNonTipLanguagePreserved": true, "unresolvedInternalReferences": [{"owner": 10003, "field": "GuideID", "target": "TaskGuide", "id": 3000001}, {"owner": 10008, "field": "GuideID", "target": "TaskGuide", "id": 4000001}, {"owner": 10014, "field": "GuideID", "target": "TaskGuide", "id": 4000001}, {"owner": 10020, "field": "GuideID", "target": "TaskGuide", "id": 4000001}, {"owner": 1028007, "field": "NextID", "target": "TaskGuide", "id": 1028008}]}
+{
+  "status": "passed",
+  "validatedNodes": 1594,
+  "validatedConditions": 1594,
+  "trueConditionsInValidationContext": 1594,
+  "comparedParameters": 1523,
+  "uniqueCompiledExpressions": 321,
+  "rejectedInvalidFixtures": 4,
+  "rejectedInvalidConditions": 5,
+  "dynamicConditionGate": "passed: hp 80 skips; hp 150 executes; neither recompiles",
+  "execution": "Validation callbacks only; no game navigation or UI actions are executed."
+}
+{"exportStatus": "passed", "scope": "configuration-only", "tables": {"HomeBuilding": 2, "HomeBuildingLevel": 400, "HomeBuildingCost": 400, "HomeBuildingCondition": 42, "HomeBuildingGoods": 2100, "HomeBuildingItem": 25, "HomeHospitalSetting": 1, "HomeInnSetting": 1}, "firstLevel": {"repairGold": 280, "serviceGold": 50, "useSeconds": 4, "recoveryPercent": 100}, "unresolvedOriginalGoods": 300, "limitation": "Level 51-200 first good has negative original ResponseEffect index; not executable."}
+Trading configuration: every exported field matches source; prices 30/10/10 verified.
+{"passed": true, "tables": {"BlacksmithSetting": 1, "BlacksmithRecipe": 5, "BlacksmithCost": 15, "BlacksmithMaterial": 3, "BlacksmithHero": 57}, "sourceHashes": true, "allFieldsRoundTrip": true, "allLocalizedTexts": true}
+{"passed": true, "journeys": 1, "scope": "source references, original event time, finite local travel duration, original exit"}
+{"passed": true, "sourceHeroes": 3, "gatheringEvents": 3, "nativeCapacity": 6, "nativeInitialPower": 5, "offlineEventPowerCost": 1, "passiveCombatAndRewardsImplemented": false}
+{"passed": true, "tables": {"RecruitStep": 4, "RecruitDialogue": 5, "RecruitHero": 2, "BattleEntry": 1}}
+Exported propScene.xlsx through e2cs.

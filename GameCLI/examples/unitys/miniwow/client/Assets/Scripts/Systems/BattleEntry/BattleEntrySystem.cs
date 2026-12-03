@@ -1,4 +1,5 @@
 using System.Linq;
+using System;
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
@@ -20,7 +21,15 @@ public sealed class BattleEntrySystem : RuntimeSystem
         Subscribe<ReqBattleEntryClose>(OnClose);
         Subscribe<ReqBattleEntryStage>(OnStage);
         Subscribe<ReqBattleEntryGather>(OnGather);
+        Subscribe<ReqBattleEntrySelect>(OnSelect);
+        Subscribe<ReqFightContinue>(OnContinue);
+        Subscribe<ReqFightSwap>(OnSwap);
+        Subscribe<FightFinished>(OnFinished);
+        Subscribe<FightClosed>(OnFightClosed);
+        Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HomeSessionClosing>(OnSessionClosing);
+        Subscribe<BattleGatheringSceneAvailable>(OnGatheringSceneAvailable);
+        Subscribe<ExploreMapPresentationChanged>(OnExploreMapPresentationChanged);
 
         return true;
     }
@@ -28,26 +37,27 @@ public sealed class BattleEntrySystem : RuntimeSystem
     /// <summary>Releases owned presentation and session selection.</summary>
     public override void OnDetive()
     {
-        CloseEntry();
         UnsubscribeAll();
+        CloseEntry();
     }
 
     /// <summary>Opens the map using original feature availability.</summary>
     /// <param name="message">Explicit exploration intention.</param>
     private void OnOpen(BattleEntryOpenRequested message)
     {
-        if (openingRequest != null || UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out _))
+        if (RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()
+            || openingRequest != null || UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out _))
             return;
 
         var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var definition = Config.Excel.battleEntryConfig.Values.First();
-        int result = entry.Check(definition, tasks, home.village.heroes);
+        var result = entry.Check(definition, tasks, home.village.heroes);
         if (result != 0)
         {
             if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
-                widget.ShowFeedback(result);
+                widget.ShowFeedback(UIBattleEntry.TextFor(result));
 
             return;
         }
@@ -79,8 +89,36 @@ public sealed class BattleEntrySystem : RuntimeSystem
             return;
         }
 
-        widget.Invalidate(Config.Excel.battleEntryConfig.Values.First());
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var definition = Config.Excel.battleEntryConfig.Values.First();
+        widget.Invalidate(definition, home.village.Snapshot().passedStages.Contains(definition.ID));
+        widget.InvalidateResource(home.village.Count(definition.MapResourceItemID), definition.MapResourceLimit);
+        RefreshExplorers(widget, home);
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        widget.InvalidateTask(tasks.GetTask(definition.TutorialTaskID));
         widget.ShowStage(false);
+    }
+
+    /// <summary>Refreshes actual map data without replaying entrance or resetting detail navigation.</summary>
+    /// <param name="message">Owned exploration presentation-clock notification.</param>
+    private void OnExploreMapPresentationChanged(ExploreMapPresentationChanged message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        RefreshExplorers(widget, home);
+    }
+
+    /// <summary>Projects actual explorers rather than all heroes in the owned roster.</summary>
+    /// <param name="widget">Loaded original map page.</param>
+    /// <param name="home">Current authoritative village aggregate.</param>
+    private void RefreshExplorers(UIBattleEntry widget, HomeEntity home)
+    {
+        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        var actual = explore.CaptureMapHeroes(home.village.Snapshot(), DateTime.UtcNow.Ticks);
+        widget.InvalidateRoster(home.village.heroes, actual,
+            Config.Excel.battleEntryConfig[widget.DisplayedStage()].AreaID);
     }
 
     /// <summary>Opens the original boss list after its map button is clicked.</summary>
@@ -90,22 +128,134 @@ public sealed class BattleEntrySystem : RuntimeSystem
         if (!UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
             return;
 
+        var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        entry.Select(Config.Excel.battleEntryConfig[widget.DisplayedStage()], tasks, home.village.heroes);
         widget.ShowStage(true);
     }
 
     /// <summary>Records the available first-stage selection without rewarding a win.</summary>
     /// <param name="message">Explicit gather intention.</param>
-    private void OnGather(ReqBattleEntryGather message)
+    private void OnSelect(ReqBattleEntrySelect message)
     {
         var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        var definition = Config.Excel.battleEntryConfig.Values.First();
-        int result = entry.Select(definition, tasks, home.village.heroes);
-        if (!UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
+        if (!Config.Excel.battleEntryConfig.TryGetValue(message.stageId, out var definition)
+            || !UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
             return;
 
-        widget.ShowFeedback(result == 0 ? Config.Excel.TEXT_BATTLE_ENTRY_PREPARED : result);
+        var result = entry.Select(definition, tasks, home.village.heroes);
+        widget.ShowFeedback(UIBattleEntry.TextFor(result));
+    }
+
+    /// <summary>Validates the roster and begins the selected stage.</summary>
+    /// <param name="message">Dispatched gameplay intention or notification.</param>
+    private void OnGather(ReqBattleEntryGather message)
+    {
+        var manager = RuntimeManager.GetSingleton();
+        if (manager.QueryRuntime<FightRuntime>()
+            || !UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
+            return;
+
+        var entities = XEntityManager.GetSingleton();
+        var entry = entities.QueryEntity<BattleEntryEntity>();
+        var home = entities.QueryEntity<HomeEntity>();
+        var village = home.village;
+        var tasks = entities.QueryEntity<TaskCollectionEntity>();
+        if (!Config.Excel.battleEntryConfig.TryGetValue(entry.selectedId, out var definition))
+        {
+            widget.ShowFeedback(UIBattleEntry.TextFor(BattleEntryStatus.InvalidParty));
+
+            return;
+        }
+        var reason = entry.Check(definition, tasks, village.heroes);
+        var orderedIds = Config.Excel.fightLaneConfig.Values.Where(row => row.StageID == entry.selectedId)
+            .OrderBy(row => row.Lane).Select(row => row.HeroID).ToArray();
+        var report = reason == BattleEntryStatus.Available ? entry.Gather(village.heroes, orderedIds) : null;
+        if (report == null)
+        {
+            widget.ShowFeedback(UIBattleEntry.TextFor(reason == BattleEntryStatus.Available
+                ? BattleEntryStatus.InvalidParty : reason));
+
+            return;
+        }
+
+        System.Type[] widgets = { typeof(UIBattleEntry) };
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+        manager.CreateRuntime<FightRuntime>().Prepare(report);
+    }
+
+    /// <summary>Commits the accepted report and publishes victory.</summary>
+    /// <param name="message">Dispatched gameplay intention or notification.</param>
+    private void OnFinished(FightFinished message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var village = home.village;
+        var runtime = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
+        if (!runtime)
+            return;
+
+        var completed = runtime.CaptureFinishedReport(message.report);
+        if (completed == null)
+            return;
+
+        bool committed = village.SettleFight(completed);
+        if (!committed)
+            completed.rewardCount = 0;
+        if (committed && completed.won)
+            ReportPassed(completed.stageId);
+
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var definition = Config.Excel.battleEntryConfig[completed.stageId];
+        var task = tasks.GetTask(definition.TutorialTaskID);
+        runtime.PresentSettlement(completed, task);
+    }
+
+    /// <summary>Replays durable stage progress after login.</summary>
+    /// <param name="message">Dispatched gameplay intention or notification.</param>
+    private void OnHomeReady(HomeReady message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var village = home.village;
+        foreach (int stageId in village.Snapshot().passedStages)
+            ReportPassed(stageId);
+    }
+
+    /// <summary>Reports absolute stage completion.</summary>
+    /// <param name="stageId">Selected stage configuration ID.</param>
+    private static void ReportPassed(int stageId)
+    {
+        XPluginUtility.FireEvent(new TaskProgressReported {
+            condition = Config.ETaskConditionType.PassedBattleId,
+            param1 = stageId,
+            value = 1
+        });
+    }
+
+    /// <summary>Advances the active fight presentation.</summary>
+    /// <param name="message">Dispatched gameplay intention or notification.</param>
+    private void OnContinue(ReqFightContinue message)
+    {
+        RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()?.Continue();
+    }
+
+    /// <summary>Routes an owned deployment exchange to the current pre-departure session.</summary>
+    /// <param name="message">Chosen hero from the live deployment popup.</param>
+    private void OnSwap(ReqFightSwap message)
+    {
+        var runtime = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
+        if (runtime)
+            runtime.SwapDeployment(message.modelId);
+    }
+
+    /// <summary>Releases the fight and restores town input.</summary>
+    /// <param name="message">Dispatched gameplay intention or notification.</param>
+    private void OnFightClosed(FightClosed message)
+    {
+        if (ReferenceEquals(message.owner, RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()))
+            CloseEntry();
     }
 
     /// <summary>Closes entry presentation.</summary>
@@ -113,6 +263,15 @@ public sealed class BattleEntrySystem : RuntimeSystem
     private void OnClose(ReqBattleEntryClose message)
     {
         CloseEntry();
+    }
+
+    /// <summary>Releases session-owned entry before Home disappears.</summary>
+    /// <param name="message">Copied camp points and the borrowed scene camera.</param>
+    private void OnGatheringSceneAvailable(BattleGatheringSceneAvailable message)
+    {
+        var runtime = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
+        if (runtime)
+            runtime.BindGatheringScene(message);
     }
 
     /// <summary>Releases session-owned entry before Home disappears.</summary>
@@ -126,11 +285,9 @@ public sealed class BattleEntrySystem : RuntimeSystem
     private void CloseEntry()
     {
         openingRequest = null;
+        RuntimeManager.GetSingleton().DestroyRuntime<FightRuntime>();
 
-        System.Type[] widgets = new System.Type[] {
-            typeof(UIBattleEntry)
-        };
-
+        System.Type[] widgets = { typeof(UIBattleEntry) };
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
         entry.Clear();

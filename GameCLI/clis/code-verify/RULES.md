@@ -6,7 +6,7 @@
 - `review`：保留人工复核事项，不等于已验证符合规范。
 - 配置/工具错误：退出码 2。
 
-默认检查整个 `Assets/Scripts` 手写代码，包括 GamePlugin 和 RuntimeSystem。自动生成文件及约定的 Excel 生成目录 `Assets/Scripts/Config` 排除并列入报告；不检查 LocalPackages、Editor 和第三方目录。指定 `--system` 缩小业务范围，但仍附带 GamePlugin、RuntimeSystem。全量交付使用默认范围。
+风格规则默认检查整个 `Assets/Scripts` 手写代码，包括 GamePlugin 和 RuntimeSystem。自动生成文件及约定的 Excel 生成目录 `Assets/Scripts/Config` 排除并列入报告；其他风格规则不检查 LocalPackages、Editor 和第三方目录。指定 `--system` 缩小业务风格范围，但仍附带 GamePlugin、RuntimeSystem。OX031 另行检查整项目自有 Assets 的文件名和 C# 类型，包含 Editor、探针和 Shader 文件，不受 `--system` 缩小。全量交付使用默认范围。
 
 ```text
 gamecli verify code --project <ID> [--output <新报告.json>]
@@ -71,6 +71,14 @@ Subscribe 的事件参数必须直接传入具名回调方法，命名为 On 加
 |OX029|error|VariableDeclarationSyntax 包含多个变量，含字段、局部、for|拆分后的作用域及求值顺序|
 |OX030|review|直接 RuntimeSystem 子类中名为 generation/requestedActive 的字段|其他字段名、ready 等独立业务意义、异步取消和迟到结果的实际风险|
 
-规则配置为 `rules.json`，加载器严格要求 CS_PARSE 与 OX001–OX030，未知/遗漏编号均失败。新增规则实现为 `AdditionalRules.cs`；正反例在 `code-verification.test.mjs`，包含同步/排队合法入口、条件调用、枚举、普通文本、真实 override、常量动画、独立变量和非系统 generation。不以列出的语法例子声称完整语义覆盖。
+规则配置为 `rules.json`，加载器严格要求 CS_PARSE 与 OX001–OX031，未知/遗漏编号均失败。事件等规则实现为 `AdditionalRules.cs`，职责命名规则为 `AssetNamingAnalyzer.cs`；正反例在 `code-verification.test.mjs`。不以列出的语法例子声称完整语义覆盖。
+
+## OX031：类型、文件与资产职责命名（oathx-code/10）
+
+- `verify code` 另行遍历整项目自有 `Assets`，所有文件名和 C# 类型声明都检查，包括 Editor、长期探针、Shader、材质与预制；`--system` 不缩小这个范围。其他风格规则仍保留原有范围，不对历史 Editor 工具突然执行全部格式规则。
+- 禁止已知的工单前缀 `MW`、`TASK`、`ISSUE`、`BUG`、`TICKET` 加数字（连写或用连字符/下划线分隔，不区分大小写），以及其他全大写字母加连字符和数字的工单编号。其他编号格式和名字是否真正描述职责由人工复核；`Vector3`、`UI3DView`、`battle-4.png`、`hero_20075_01.png` 等正常技术或来源名称不因此报错。
+- C# 类型使用 Roslyn 读取 class、struct、interface、record、enum 和 delegate 声明，包含嵌套类型；启用 `UNITY_EDITOR`，不把注释、字符串或普通引用当作类型声明。其他未激活预处理分支、Shader 内部标识和引用迁移仍需人工复核。
+- 排除 `LocalPackages`、`Assets` 下的 `Plugins` / `ThirdParty` / `Third Party` / `TextMesh Pro` / `TextMeshPro`、生成 Excel 目录及生成标记源码，记录在 `namingExcluded`；这些目录可能含自有代码，应人工确认排除是否合理。不扫描产品外的历史原始证据。`.meta` 与主资产共同迁移，不重复报告名字。
+- 报告使用 `namingScope`、`namingSources` 和 `namingExcluded` 记录此独立范围，C# 内容及文件清单发生变化时要求重跑。命名不合规产生 error；本检查不修改文件、不证明 Unity GUID 或运行行为正确。
 
 完整需求落点见 [确认台账](../../skills/oathx/references/development/CONFIRMED-CONVENTIONS.md)。本版本不修改被检查源码，不自动修改 Excel、资源或第三方包。

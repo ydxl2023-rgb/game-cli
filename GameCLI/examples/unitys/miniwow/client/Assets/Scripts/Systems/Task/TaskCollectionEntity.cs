@@ -135,6 +135,28 @@ public sealed class TaskCollectionEntity : XEntity
         return null;
     }
 
+    /// <summary>Opens an explicitly configured successor only after every current reward is claimed.</summary>
+    /// <returns>Whether the chapter changed through the existing validated issuance mechanism.</returns>
+    public bool AdvanceCompletedChapter()
+    {
+        if (chapterTasks.Count == 0)
+            return false;
+
+        foreach (int id in chapterTasks)
+        {
+            if (tasks[id].status != TaskStatus.Claimed)
+                return false;
+        }
+
+        int nextId = Excel.taskChapterConfig[chapterId].NextChapterID;
+        if (nextId == 0)
+            return false;
+
+        OpenChapter(nextId);
+
+        return true;
+    }
+
     /// <summary>Lists issued instances without exposing the mutable collection.</summary>
     /// <returns>A read-only copy of task references.</returns>
     public IReadOnlyList<TaskEntity> GetTasks()

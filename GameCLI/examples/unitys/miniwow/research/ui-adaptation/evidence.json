@@ -1,0 +1,550 @@
+{
+  "scope": "Offline source and package study; proposed UGUI policy, no Unity asset or runtime changes",
+  "originalProven": {
+    "designResolution": [
+      720,
+      1560
+    ],
+    "contentScaleCallArityFromIL": 2,
+    "rootUsesScreenDividedByScale": true,
+    "decodedComponents": [
+      {
+        "name": "ExploreMapPage",
+        "designSize": [
+          720,
+          1560
+        ],
+        "children": [
+          {
+            "name": "BG",
+            "x": 358,
+            "y": 780,
+            "size": [
+              1080,
+              1560
+            ],
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Center_Center",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "DispatchList",
+            "x": 40,
+            "y": 1285,
+            "size": [
+              640,
+              89
+            ],
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Center_Center",
+                    "percent": false
+                  },
+                  {
+                    "name": "Bottom_Bottom",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "CloseBtn",
+            "x": 2,
+            "y": 1441,
+            "size": null,
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Left_Left",
+                    "percent": false
+                  },
+                  {
+                    "name": "Bottom_Bottom",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "ExploreLevelBtn",
+            "x": 577,
+            "y": 159,
+            "size": null,
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Right_Right",
+                    "percent": false
+                  },
+                  {
+                    "name": "Top_Top",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "TaskCom",
+            "x": 22,
+            "y": 932,
+            "size": null,
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Left_Left",
+                    "percent": false
+                  },
+                  {
+                    "name": "Bottom_Bottom",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "GatherHeroPage",
+        "designSize": [
+          720,
+          1560
+        ],
+        "children": [
+          {
+            "name": "n51",
+            "x": 0,
+            "y": 982,
+            "size": [
+              720,
+              578
+            ],
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Width",
+                    "percent": false
+                  },
+                  {
+                    "name": "Bottom_Bottom",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "remainCount",
+            "x": 186,
+            "y": 1007,
+            "size": [
+              360,
+              34
+            ],
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Center_Center",
+                    "percent": false
+                  },
+                  {
+                    "name": "Bottom_Bottom",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "team0",
+            "x": 22,
+            "y": 1051,
+            "size": null,
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Center_Center",
+                    "percent": false
+                  },
+                  {
+                    "name": "Bottom_Bottom",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "team1",
+            "x": 253,
+            "y": 1051,
+            "size": null,
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Center_Center",
+                    "percent": false
+                  },
+                  {
+                    "name": "Bottom_Bottom",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "team2",
+            "x": 483,
+            "y": 1051,
+            "size": null,
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Center_Center",
+                    "percent": false
+                  },
+                  {
+                    "name": "Bottom_Bottom",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "btnBack",
+            "x": 20,
+            "y": 1424,
+            "size": null,
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Left_Left",
+                    "percent": false
+                  },
+                  {
+                    "name": "Bottom_Bottom",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "btnEnter",
+            "x": 188,
+            "y": 1353,
+            "size": null,
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Center_Center",
+                    "percent": false
+                  },
+                  {
+                    "name": "Bottom_Bottom",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "GroupBattleOverviewPage",
+        "designSize": [
+          720,
+          1560
+        ],
+        "children": [
+          {
+            "name": "Team0",
+            "x": 15,
+            "y": 551,
+            "size": null,
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Center_Center",
+                    "percent": false
+                  },
+                  {
+                    "name": "Middle_Middle",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Team1",
+            "x": 246,
+            "y": 551,
+            "size": null,
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Center_Center",
+                    "percent": false
+                  },
+                  {
+                    "name": "Middle_Middle",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Team2",
+            "x": 477,
+            "y": 551,
+            "size": null,
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Center_Center",
+                    "percent": false
+                  },
+                  {
+                    "name": "Middle_Middle",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Rewards",
+            "x": 156,
+            "y": 1080,
+            "size": [
+              813,
+              158
+            ],
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Center_Center",
+                    "percent": false
+                  },
+                  {
+                    "name": "Middle_Middle",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "ReturnBtn2",
+            "x": 220,
+            "y": 1276,
+            "size": null,
+            "relations": [
+              {
+                "target": "parent",
+                "kinds": [
+                  {
+                    "name": "Center_Center",
+                    "percent": false
+                  },
+                  {
+                    "name": "Middle_Middle",
+                    "percent": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "packages": [
+      {
+        "name": "level",
+        "sha256": "5b2bc1aee0248fcc90a3576d53896b22a63029246c4fe02193b79e1674456e03",
+        "matchesDecodedEvidence": true
+      },
+      {
+        "name": "building",
+        "sha256": "ffe81041b7ef035f21c693b59ddc56fbf1eb46555b866089c29a5b7b62ae3561",
+        "matchesDecodedEvidence": true
+      },
+      {
+        "name": "groupbattle",
+        "sha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a",
+        "matchesDecodedEvidence": true
+      }
+    ]
+  },
+  "supportingPublicFramework": {
+    "commit": "798fc47e4349be37cd16763ee9c356e61212f0dc",
+    "twoArgumentOverload": "MatchWidthOrHeight",
+    "scaleFormula": "min(screenWidth/designWidth, screenHeight/designHeight)",
+    "limitation": "Public framework source is supporting evidence; original native GRoot/UIContentScaler bodies are not recovered"
+  },
+  "proposedUGUI": {
+    "referenceResolution": [
+      1080,
+      1920
+    ],
+    "screenMatchMode": "MatchWidthOrHeight",
+    "matchWidthOrHeight": 0,
+    "scaleFormula": "screenWidth / 1080",
+    "layoutPolicy": "Stretch full-screen roots; anchor controls and resize flexible content areas",
+    "floatViewportRounding": "UGUI float sizes; original SetAdaptiveCom uses CeilToInt",
+    "supportedScreens": [
+      {
+        "pixels": [
+          1080,
+          1920
+        ],
+        "scale": 1.0,
+        "logicalViewport": [
+          1080.0,
+          1920.0
+        ],
+        "sourceCameraProjection": {
+          "orthographicSize": 10.5,
+          "worldWidth": 11.8125,
+          "laneHeightPixels": 466.2857142857143,
+          "laneCentersFromTopPixels": [
+            469.9428571428571,
+            960.0,
+            1450.057142857143
+          ]
+        }
+      },
+      {
+        "pixels": [
+          1080,
+          2160
+        ],
+        "scale": 1.0,
+        "logicalViewport": [
+          1080.0,
+          2160.0
+        ],
+        "sourceCameraProjection": {
+          "orthographicSize": 10.5,
+          "worldWidth": 10.5,
+          "laneHeightPixels": 524.5714285714286,
+          "laneCentersFromTopPixels": [
+            528.6857142857142,
+            1080.0,
+            1631.3142857142857
+          ]
+        }
+      },
+      {
+        "pixels": [
+          1080,
+          2340
+        ],
+        "scale": 1.0,
+        "logicalViewport": [
+          1080.0,
+          2340.0
+        ],
+        "sourceCameraProjection": {
+          "orthographicSize": 10.5,
+          "worldWidth": 9.692307692307692,
+          "laneHeightPixels": 568.2857142857142,
+          "laneCentersFromTopPixels": [
+            572.7428571428571,
+            1170.0,
+            1767.2571428571428
+          ]
+        }
+      },
+      {
+        "pixels": [
+          1080,
+          2400
+        ],
+        "scale": 1.0,
+        "logicalViewport": [
+          1080.0,
+          2400.0
+        ],
+        "sourceCameraProjection": {
+          "orthographicSize": 10.76923076923077,
+          "worldWidth": 9.692307692307693,
+          "laneHeightPixels": 568.2857142857142,
+          "laneCentersFromTopPixels": [
+            602.7428571428571,
+            1200.0,
+            1797.2571428571428
+          ]
+        }
+      }
+    ]
+  },
+  "sourceHashes": {
+    "tools/first-battle/fidelity/exact/source-ui.json": "5aa60ebc786657a7a44547cee8c9fd0c42fdadc402f3cb6d3cbeeecfa43e5e13",
+    "extracted-resources/assets/data/ui/atlas/level/level_fui.bytes": "5b2bc1aee0248fcc90a3576d53896b22a63029246c4fe02193b79e1674456e03",
+    "extracted-resources/assets/data/ui/atlas/building/building_fui.bytes": "ffe81041b7ef035f21c693b59ddc56fbf1eb46555b866089c29a5b7b62ae3561",
+    "extracted-resources/assets/data/ui/atlas/groupbattle/groupbattle_fui.bytes": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a",
+    "research/code-study/managed/input/hotupdate.dll": "744389e4e7176fd4244b874bc4da95b0e863b04dc563b24e9c966a3dca77a415",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/UIManager.cs": "0a7034c11dff8898d5f9a047e2d28df0dbdf943d784e884b529140efbc5ce304",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/UIExploreMapView.cs": "275779543d8495375f8e123079e293ded2c1b562e3edd163efd61dfaa29b9944",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/UIUtils.cs": "58cfd98ebcbaa0de8716d2422710567e5eba80ef4a0a2e6fd7fb2db467fad03a",
+    "research/code-study/managed/decompiled/HotUpdate/Dungeon/GroupBattleGameMode.cs": "90ed84b280a0f3923abaddeef4998d0d90d87476e348633e9f07ca3de123243c",
+    "research/code-study/managed/decompiled/HotUpdate/Dungeon/UIGroupBattleMainView.cs": "ee82ec387fb569e5b64d1d7e765b6ef060147372c5648601521ad7b27be1234a",
+    "research/code-study/managed/decompiled/HotUpdate/Battle/BattleUtility.cs": "702c4592570c27d0fb2c189d5f9196feb79d1c9781deb6e91a2a054967eae42f",
+    "research/ui-adaptation/original-scaler-call.il.txt": "50565dc108568f580ba8739e390c9c9a9619d758fd1999ce3d637fe624dceba7",
+    "research/ui-adaptation/GRoot.public-798fc47e.cs.txt": "a41721f003852ba48b032afb8ca51bb4d478c9a735142f1193e294d8fb0b2964",
+    "research/ui-adaptation/FieldTypes.public-798fc47e.cs.txt": "4b7193d157e18f69adb65a3075e3736e7777e5b0750fc6de2ce7b5e1e8c3fa68",
+    "tools/first-battle/fidelity/acceptance/independent-final19-native-presentation/UIContentScaler.798fc47e.cs.txt": "2330f6f46e349a57cd8887aa2be566611e319e4acc455d6db6aa4d38f0373792",
+    "client/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Layout/CanvasScaler.cs": "c98311dbbec32228456e5f18cdf5682bdb84d21592244476b8be205cb40ab612",
+    "tools/first-battle/fidelity/presentation-source/scene-camera.json": "181c7408e3e7b27276c5cbfb27bb2ab45d9041d122f4f5fc71f443ca610f05c1",
+    "extracted-resources/_unmapped/assets_data_scenes_explorebattle_994223779e39c810b081daa0d8c79635/Camera/5__2ece1922d539.json": "e5403091adac94c44bfafb8cbb16b535639e11b73ce91be61fea3a2323d65567",
+    "extracted-resources/_unmapped/assets_data_scenes_explorebattle_994223779e39c810b081daa0d8c79635/GameObject/Camera__76bdacae3231.json": "2aca3709741ed4495dad6bc79cfe940dae11e6b1879b9b2688e0cce708fa64db",
+    "extracted-resources/_unmapped/assets_data_scenes_explorebattle_994223779e39c810b081daa0d8c79635/Transform/3__6686b09b2457.json": "37012f93e1d96955b473db685869be7a5187d2269f8985337479fa6239a2e74d"
+  }
+}

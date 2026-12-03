@@ -1,0 +1,518 @@
+[
+  {
+    "package": "g1d8o2bx",
+    "id": "kzmrbk34je",
+    "name": "HeroHeadPro",
+    "width": 160,
+    "height": 160,
+    "extension": 0,
+    "children": [
+      {
+        "kind": 9,
+        "source": "p6hibk348j",
+        "package": "g1d8o2bx",
+        "id": "n31_kzmr",
+        "name": "headCom",
+        "x": 0,
+        "y": 0,
+        "sourceName": "HeroHead",
+        "sourceSize": [
+          160,
+          160
+        ],
+        "pivot": [
+          0.5,
+          0.5,
+          false
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": false,
+        "gray": false,
+        "relations": [],
+        "gears": []
+      },
+      {
+        "kind": 9,
+        "source": "ivjbbk344d",
+        "package": "g1d8o2bx",
+        "id": "n32_kzmr",
+        "name": "levelCom",
+        "x": 130,
+        "y": 122,
+        "sourceName": "HeroLevel",
+        "sourceSize": [
+          70,
+          70
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": false,
+        "gray": false,
+        "relations": [],
+        "gears": []
+      },
+      {
+        "kind": 9,
+        "source": "kzmrbk34jg",
+        "package": "g1d8o2bx",
+        "id": "n33_kzmr",
+        "name": "tradeIcon",
+        "x": 9,
+        "y": 3,
+        "sourceName": "HeroTrade",
+        "sourceSize": [
+          50,
+          49
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": []
+      },
+      {
+        "kind": 10,
+        "source": null,
+        "package": "g1d8o2bx",
+        "id": "n34_kzmr",
+        "name": "starList",
+        "x": 9,
+        "y": 119,
+        "size": [
+          100,
+          40
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": false,
+        "gray": false,
+        "relations": [],
+        "listLayout": {
+          "layout": 1,
+          "selection": 0,
+          "align": 0,
+          "vertical": 0,
+          "lineGap": 0,
+          "columnGap": -12,
+          "lineCount": 0,
+          "columnCount": 0,
+          "autoResize": true
+        },
+        "template": "ui://g1d8o2bxu8iy2f",
+        "listItems": [],
+        "gears": []
+      }
+    ],
+    "controllers": [],
+    "transitions": [],
+    "relations": []
+  },
+  {
+    "package": "g1d8o2bx",
+    "id": "kzmrbk34jg",
+    "name": "HeroTrade",
+    "width": 50,
+    "height": 49,
+    "extension": 0,
+    "children": [
+      {
+        "kind": 4,
+        "source": null,
+        "package": "g1d8o2bx",
+        "id": "n33_kzmr",
+        "name": "tradeIcon",
+        "x": 0,
+        "y": 0,
+        "size": [
+          50,
+          49
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": false,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                14,
+                false
+              ],
+              [
+                15,
+                false
+              ]
+            ]
+          }
+        ],
+        "loader": {
+          "url": "ui://p5rgfp2do6gobk349z",
+          "align": 0,
+          "vertical": 0,
+          "fill": 4,
+          "shrink": false,
+          "auto": false
+        },
+        "gears": [
+          {
+            "kind": 7,
+            "controller": 0
+          }
+        ]
+      }
+    ],
+    "controllers": [
+      {
+        "name": "trade",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            ""
+          ],
+          [
+            "1",
+            ""
+          ],
+          [
+            "2",
+            ""
+          ],
+          [
+            "4",
+            ""
+          ],
+          [
+            "5",
+            ""
+          ]
+        ]
+      }
+    ],
+    "transitions": [],
+    "relations": []
+  },
+  {
+    "package": "p760cg09",
+    "id": "fvebick",
+    "name": "ScenePanel",
+    "width": 670,
+    "height": 303,
+    "extension": 0,
+    "children": [],
+    "controllers": [],
+    "transitions": [],
+    "relations": []
+  },
+  {
+    "package": "p760cg09",
+    "id": "n4p3idm",
+    "name": "DispatchHeroHead",
+    "width": 96,
+    "height": 116,
+    "extension": 0,
+    "children": [
+      {
+        "kind": 9,
+        "source": "kzmrbk34je",
+        "package": "g1d8o2bx",
+        "id": "n0_n4p3",
+        "name": "HeroHead",
+        "x": 0,
+        "y": 0,
+        "sourceName": "HeroHeadPro",
+        "sourceSize": [
+          160,
+          160
+        ],
+        "scale": [
+          0.6000000238418579,
+          0.6000000238418579
+        ],
+        "alpha": 0.5,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 3,
+            "controller": 0
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "q2mybk3400",
+        "package": "g1d8o2bx",
+        "id": "n1_n4p3",
+        "name": "n1",
+        "x": 5,
+        "y": 95,
+        "sourceName": "common_bg_5",
+        "sourceSize": [
+          93,
+          37
+        ],
+        "size": [
+          173,
+          37
+        ],
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "alpha": 0.5,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "imageColor": [
+          63,
+          38,
+          29,
+          255
+        ],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 3,
+            "controller": 0
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "ql4nbk348l",
+        "package": "g1d8o2bx",
+        "id": "n2_n4p3",
+        "name": "n2",
+        "x": 6,
+        "y": 94,
+        "sourceName": "common_icon_19",
+        "sourceSize": [
+          29,
+          28
+        ],
+        "scale": [
+          0.699999988079071,
+          0.699999988079071
+        ],
+        "alpha": 0.5,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 3,
+            "controller": 0
+          }
+        ]
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "p760cg09",
+        "id": "n3_n4p3",
+        "name": "Combat",
+        "x": 32,
+        "y": 92,
+        "size": [
+          44,
+          24
+        ],
+        "pivot": [
+          0.5,
+          0.0,
+          false
+        ],
+        "alpha": 0.5,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "textFormat": {
+          "font": null,
+          "size": 16,
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false
+        },
+        "text": "2625",
+        "gears": [
+          {
+            "kind": 3,
+            "controller": 0
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "tapbbk34ae",
+        "package": "g1d8o2bx",
+        "id": "n4_n4p3",
+        "name": "n4",
+        "x": 27,
+        "y": 30,
+        "sourceName": "common_icon_4_0",
+        "sourceSize": [
+          47,
+          39
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      }
+    ],
+    "controllers": [
+      {
+        "name": "State",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "正常"
+          ],
+          [
+            "1",
+            "被选中"
+          ],
+          [
+            "2",
+            "被屏蔽"
+          ]
+        ]
+      }
+    ],
+    "transitions": [],
+    "relations": []
+  },
+  {
+    "package": "p760cg09",
+    "id": "sqcfikd",
+    "name": "ScreenShot",
+    "width": 720,
+    "height": 1560,
+    "extension": 0,
+    "children": [
+      {
+        "kind": 4,
+        "source": null,
+        "package": "p760cg09",
+        "id": "n0_sqcf",
+        "name": "BG",
+        "x": 0,
+        "y": 0,
+        "size": [
+          720,
+          1560
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                14,
+                false
+              ],
+              [
+                15,
+                false
+              ]
+            ]
+          }
+        ],
+        "loader": {
+          "url": null,
+          "align": 1,
+          "vertical": 1,
+          "fill": 4,
+          "shrink": false,
+          "auto": false
+        },
+        "gears": []
+      }
+    ],
+    "controllers": [],
+    "transitions": [],
+    "relations": []
+  },
+  {
+    "package": "p760cg09",
+    "id": "n4p3id2",
+    "name": "SceneObj",
+    "width": 2,
+    "height": 2,
+    "extension": 0,
+    "children": [
+      {
+        "kind": 3,
+        "source": null,
+        "package": "p760cg09",
+        "id": "n0_fveb",
+        "name": "graph",
+        "x": 0,
+        "y": 0,
+        "size": [
+          2,
+          2
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": []
+      }
+    ],
+    "controllers": [],
+    "transitions": [],
+    "relations": []
+  }
+]

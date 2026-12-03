@@ -1,0 +1,75 @@
+{
+  "name": "fightWaveConfig",
+  "data": {
+    "1": {
+      "ID": 1,
+      "StageID": 101001,
+      "Wave": 1,
+      "Monsters": [
+        30005,
+        30001,
+        30001
+      ],
+      "Health": [
+        20,
+        20,
+        20
+      ],
+      "DamageDivisor": 3,
+      "MiddleMonsters": [
+        30005,
+        30005,
+        30001
+      ],
+      "LowerMonsters": [
+        30005,
+        30003,
+        30005
+      ]
+    },
+    "2": {
+      "ID": 2,
+      "StageID": 101001,
+      "Wave": 2,
+      "Monsters": [
+        30005,
+        30006,
+        30001
+      ],
+      "Health": [
+        20,
+        32,
+        20
+      ],
+      "DamageDivisor": 3,
+      "MiddleMonsters": [
+        30005,
+        30006,
+        30001
+      ],
+      "LowerMonsters": [
+        30005,
+        30006,
+        30003
+      ]
+    },
+    "3": {
+      "ID": 3,
+      "StageID": 101001,
+      "Wave": 3,
+      "Monsters": [
+        50001
+      ],
+      "Health": [
+        60
+      ],
+      "DamageDivisor": 3,
+      "MiddleMonsters": [
+        50001
+      ],
+      "LowerMonsters": [
+        50001
+      ]
+    }
+  }
+}

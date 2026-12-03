@@ -1,0 +1,1145 @@
+{
+  "package": "Building",
+  "packageId": "vl61mvdh",
+  "version": 7,
+  "source": "extracted-resources\\assets\\data\\ui\\atlas\\building\\building_fui.bytes",
+  "sha256": "ffe81041b7ef035f21c693b59ddc56fbf1eb46555b866089c29a5b7b62ae3561",
+  "components": [
+    {
+      "type": 3,
+      "id": "i60bbk340l",
+      "name": "GatherTradeButton",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": true,
+      "width": 70,
+      "height": 33,
+      "extension": 12,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "i60bbk340k",
+          "packageId": null,
+          "id": "n44_i60b",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "size": [
+            70,
+            33
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "expl_bg_64"
+        },
+        {
+          "type": 0,
+          "sourceId": "i60bbk340j",
+          "packageId": null,
+          "id": "n45_i60b",
+          "name": "n1",
+          "x": 0,
+          "y": 0,
+          "size": [
+            70,
+            33
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "expl_bg_65"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n46_i60b",
+          "name": "title",
+          "x": 0,
+          "y": 0,
+          "size": [
+            70,
+            33
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "kjuqbk33x5",
+      "name": "GatherHeroPage",
+      "sourcePath": "/",
+      "file": null,
+      "exported": true,
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "type": 9,
+          "sourceId": "uxwmbk33zy",
+          "packageId": null,
+          "id": "n59_uxwm",
+          "name": "cdLabel",
+          "x": 0,
+          "y": 924,
+          "size": [
+            720,
+            61
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": false,
+          "touchable": true,
+          "sourceName": "CountDown"
+        },
+        {
+          "type": 0,
+          "sourceId": "nve5bk3492",
+          "packageId": "g1d8o2bx",
+          "id": "n51_lncz",
+          "name": "n51",
+          "x": 0,
+          "y": 982,
+          "size": [
+            720,
+            578
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n25_nve5",
+          "name": "remainCount",
+          "x": 186,
+          "y": 1007,
+          "size": [
+            360,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 9,
+          "sourceId": "nve5bk33y4",
+          "packageId": null,
+          "id": "n45_nve5",
+          "name": "team0",
+          "x": 22,
+          "y": 1051,
+          "size": [
+            219,
+            296
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "GatherTeam"
+        },
+        {
+          "type": 9,
+          "sourceId": "nve5bk33y4",
+          "packageId": null,
+          "id": "n46_nve5",
+          "name": "team1",
+          "x": 253,
+          "y": 1051,
+          "size": [
+            219,
+            296
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "GatherTeam"
+        },
+        {
+          "type": 9,
+          "sourceId": "nve5bk33y4",
+          "packageId": null,
+          "id": "n47_nve5",
+          "name": "team2",
+          "x": 483,
+          "y": 1051,
+          "size": [
+            219,
+            296
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "GatherTeam"
+        },
+        {
+          "type": 9,
+          "sourceId": "kjuqbk33x2",
+          "packageId": "g1d8o2bx",
+          "id": "n5_kjuq",
+          "name": "btnBack",
+          "x": 20,
+          "y": 1424,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 9,
+          "sourceId": "kjuqbk33x4",
+          "packageId": null,
+          "id": "n44_nve5",
+          "name": "btnEnter",
+          "x": 188,
+          "y": 1353,
+          "size": [
+            343,
+            176
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "EnterDungeonButton"
+        },
+        {
+          "type": 9,
+          "sourceId": "uxwmbk33zt",
+          "packageId": null,
+          "id": "n55_uxwm",
+          "name": "n55",
+          "x": 196,
+          "y": 1343,
+          "size": [
+            330,
+            59
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "sourceName": "QuickRecoverTip"
+        },
+        {
+          "type": 9,
+          "sourceId": "uxwmbk33zr",
+          "packageId": null,
+          "id": "n21_nve5",
+          "name": "btnRecover",
+          "x": 195,
+          "y": 1404,
+          "size": [
+            328,
+            124
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "QuickRecoverButton"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n57_uxwm",
+          "name": "n57",
+          "x": 253,
+          "y": 1426,
+          "size": [
+            214,
+            49
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "nve5bk33y3",
+      "name": "GatherHead",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": true,
+      "width": 64,
+      "height": 64,
+      "extension": 0,
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "yd79bk34j4",
+          "packageId": "g1d8o2bx",
+          "id": "n32_nve5",
+          "name": "n32",
+          "x": -4,
+          "y": -3,
+          "size": [
+            73,
+            70
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "fd3ldhv02z",
+          "packageId": null,
+          "id": "n43_ipln",
+          "name": "n43",
+          "x": 4,
+          "y": 4,
+          "size": [
+            57,
+            57
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "expl_bg_38"
+        },
+        {
+          "type": 9,
+          "sourceId": "p6hibk348j",
+          "packageId": "g1d8o2bx",
+          "id": "n34_nve5",
+          "name": "heroIcon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 0,
+          "sourceId": "uxwmbk34kp",
+          "packageId": "g1d8o2bx",
+          "id": "n38_uxwm",
+          "name": "progress",
+          "x": 0,
+          "y": 0,
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 0.5,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "uxwmbk34kp",
+          "packageId": "g1d8o2bx",
+          "id": "n42_i60b",
+          "name": "black",
+          "x": 0,
+          "y": 0,
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 0.5,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "nve5bk33y2",
+          "packageId": null,
+          "id": "n36_nve5",
+          "name": "n36",
+          "x": 39,
+          "y": 38,
+          "size": [
+            23,
+            23
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "jijie_icon_6"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n37_nve5",
+          "name": "heroLevel",
+          "x": 33,
+          "y": 36,
+          "size": [
+            36,
+            24
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n39_uxwm",
+          "name": "n39",
+          "x": 27,
+          "y": -6,
+          "size": [
+            44,
+            49
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "nve5bk33y4",
+      "name": "GatherTeam",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": true,
+      "width": 219,
+      "height": 296,
+      "extension": 0,
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "q2mybk3403",
+          "packageId": "g1d8o2bx",
+          "id": "n31_nve5",
+          "name": "n0",
+          "x": 0,
+          "y": 26,
+          "size": [
+            219,
+            180
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "nve5bk3496",
+          "packageId": "g1d8o2bx",
+          "id": "n29_nve5",
+          "name": "n1",
+          "x": 0,
+          "y": 0,
+          "size": [
+            219,
+            62
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n30_nve5",
+          "name": "teamTitle",
+          "x": 71,
+          "y": 5,
+          "size": [
+            81,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n43_nve5",
+          "name": "n3",
+          "x": 39,
+          "y": 103,
+          "size": [
+            135,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 9,
+          "sourceId": "nve5bk33y3",
+          "packageId": null,
+          "id": "n33_nve5",
+          "name": "hero0",
+          "x": 12,
+          "y": 70,
+          "size": [
+            64,
+            64
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "GatherHead"
+        },
+        {
+          "type": 9,
+          "sourceId": "nve5bk33y3",
+          "packageId": null,
+          "id": "n38_nve5",
+          "name": "hero1",
+          "x": 78,
+          "y": 70,
+          "size": [
+            64,
+            64
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "GatherHead"
+        },
+        {
+          "type": 9,
+          "sourceId": "nve5bk33y3",
+          "packageId": null,
+          "id": "n39_nve5",
+          "name": "hero2",
+          "x": 143,
+          "y": 70,
+          "size": [
+            64,
+            64
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "GatherHead"
+        },
+        {
+          "type": 9,
+          "sourceId": "nve5bk33y3",
+          "packageId": null,
+          "id": "n40_nve5",
+          "name": "hero3",
+          "x": 42,
+          "y": 134,
+          "size": [
+            64,
+            64
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "GatherHead"
+        },
+        {
+          "type": 9,
+          "sourceId": "nve5bk33y3",
+          "packageId": null,
+          "id": "n41_nve5",
+          "name": "hero4",
+          "x": 111,
+          "y": 134,
+          "size": [
+            64,
+            64
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "GatherHead"
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n47_i60b",
+          "name": "tradeList",
+          "x": 0,
+          "y": 210,
+          "size": [
+            219,
+            33
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "i60bbk340m",
+          "packageId": null,
+          "id": "n48_i60b",
+          "name": "n48",
+          "x": -25,
+          "y": 235,
+          "size": [
+            270,
+            65
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "expl_bg_66"
+        },
+        {
+          "type": 0,
+          "sourceId": "ql4nbk348l",
+          "packageId": "g1d8o2bx",
+          "id": "n49_i60b",
+          "name": "n49",
+          "x": 51,
+          "y": 256,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n50_i60b",
+          "name": "powerTxt",
+          "x": 85,
+          "y": 246,
+          "size": [
+            87,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 5,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n51_i60b",
+          "name": "n51",
+          "x": -25,
+          "y": 235,
+          "size": [
+            270,
+            65
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "type": 0,
+      "id": "8a6obk3402",
+      "name": "hub_icon_5",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 68,
+      "height": 68,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "8vydbk3405",
+      "name": "shop_bg_8",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 67,
+      "height": 64,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "8vydbk3406",
+      "name": "shop_icon_10",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 67,
+      "height": 64,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "cegebk33zm",
+      "name": "hub_icon_4",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 68,
+      "height": 68,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "fd3ldhv02z",
+      "name": "expl_bg_38",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 114,
+      "height": 114,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "fty7bk33z7",
+      "name": "hub_bg_4_0",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 109,
+      "height": 98,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "i60bbk340j",
+      "name": "expl_bg_65",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 70,
+      "height": 33,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "i60bbk340k",
+      "name": "expl_bg_64",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 70,
+      "height": 33,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "i60bbk340m",
+      "name": "expl_bg_66",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 270,
+      "height": 65,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "i60bbk340q",
+      "name": "hub_bg_26",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 201,
+      "height": 40,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "i60bbk340r",
+      "name": "hub_icon_14",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 60,
+      "height": 58,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "ichkbk340n",
+      "name": "shop_icon_11",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 67,
+      "height": 64,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "ichkbk340o",
+      "name": "shop_icon_12",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 67,
+      "height": 64,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "icyxbk340u",
+      "name": "hub_bg_4_1",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 157,
+      "height": 106,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "jznhdhv02v",
+      "name": "guild_icon_3_1",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 147,
+      "height": 22,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "jznhdhv02w",
+      "name": "guild_icon_3_2",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 147,
+      "height": 22,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k8kxbk33zf",
+      "name": "guaji_icon_1",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 68,
+      "height": 68,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k8kxbk33zg",
+      "name": "po_icon_2",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 43,
+      "height": 65,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k8kxbk33zh",
+      "name": "po_icon_1",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 26,
+      "height": 67,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "lnczbk33yz",
+      "name": "jijie_button_1",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 343,
+      "height": 176,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "lnczbk33z1",
+      "name": "hub_bg_4",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 98,
+      "height": 100,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "lt2jdhv031",
+      "name": "common_title_22_0",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 197,
+      "height": 41,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "nve5bk33y2",
+      "name": "jijie_icon_6",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 25,
+      "height": 26,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "q3pgbk340v",
+      "name": "hub_button_15_1",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 78,
+      "height": 77,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "q3pgbk340w",
+      "name": "hub_button_15_0",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 78,
+      "height": 83,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "stucbk33zi",
+      "name": "hub_icon_2",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 68,
+      "height": 68,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "stucbk33zj",
+      "name": "hub_icon_3",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 68,
+      "height": 68,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "u3wzbk340e",
+      "name": "common_title_23",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 233,
+      "height": 150,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "uxwmbk33zs",
+      "name": "expl_bg_55",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 330,
+      "height": 59,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "uxwmbk33zu",
+      "name": "hub_bg_17_3",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 59,
+      "height": 67,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "uxwmbk33zv",
+      "name": "hub_bg_17_4",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 59,
+      "height": 67,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "uxwmbk33zw",
+      "name": "hub_bg_17_5",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 59,
+      "height": 67,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "uxwmbk33zx",
+      "name": "expl_bg_56",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 59,
+      "height": 56,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "uxwmbk3401",
+      "name": "expl_bg_37",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 91,
+      "height": 29,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "xamzbk3409",
+      "name": "po_icon_3",
+      "sourcePath": "/images/",
+      "file": null,
+      "exported": false,
+      "width": 43,
+      "height": 65,
+      "scaleOption": 0
+    }
+  ],
+  "limits": "Base authored properties only. Relations, controller gears, transitions and viewport adaptation are not applied."
+}

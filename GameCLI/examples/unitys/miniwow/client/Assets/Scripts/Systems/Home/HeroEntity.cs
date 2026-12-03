@@ -8,6 +8,10 @@ public sealed class HeroEntity : XEntity
     public int configurationId
     { get; private set; }
 
+    /// <summary>Original configured starting stars; local star-upgrade transactions are not implemented.</summary>
+    public int initialStar
+    { get; private set; }
+
     /// <summary>Normalized offline health, not an inferred original combat attribute.</summary>
     public int healthPercent
     { get; private set; }
@@ -62,7 +66,7 @@ public sealed class HeroEntity : XEntity
     internal bool RequestTreatment(HomeVillageSave next, HomeHospitalService configuration)
     {
         if (recovery != HeroRecoveryPhase.Idle || configurationId == 0 || next.innRestEndTicks != 0
-            || next.explore.IsAway()
+            || next.explore.IsAway(next.heroId)
             || !next.buildings.ContainsKey(configuration.buildingId)
             || !next.items.TryGetValue(configuration.productId, out long potions) || potions == 0
             || gold < configuration.price)
@@ -113,6 +117,7 @@ public sealed class HeroEntity : XEntity
     internal void Restore(HomeVillageSave saved)
     {
         configurationId = saved.heroId;
+        initialStar = configurationId == 0 ? 0 : Config.Excel.blacksmithHeroConfig[configurationId].InitialStar;
         healthPercent = saved.healthPercent;
         gold = saved.heroGold;
         recovery = saved.recovery;

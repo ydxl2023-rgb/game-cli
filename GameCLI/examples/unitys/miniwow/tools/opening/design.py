@@ -24,7 +24,7 @@ for name,source,destination in [('WaterIcon','fairygui/CommonIcon/big_water.png'
     assets.append(dict(id=name,file='../../extracted-resources/'+source,path=destination,usedBy=used))
 assets.extend([
     dict(id='DialogueVisible',file='../../extracted-resources/fairygui/Guide/Images/hub_bg_19.png',path='Assets/Data/Widgets/Home/Opening/dialogue.png',usedBy=['DialoguePanel','ConfirmPanel']),
-    dict(id='ContinueClick',file='../../extracted-resources/fairygui/Guide/Images/hub_bg_23.png',path='Assets/Data/Widgets/Home/Opening/button.png',usedBy=['ClaimClick','ConfirmClick','CancelClick','RetryClick','SkipClick'])
+    dict(id='OpeningActionButton',file='../../extracted-resources/fairygui/Guide/Images/hub_bg_23.png',path='Assets/Data/Widgets/Home/Opening/button.png',usedBy=['ClaimClick','ConfirmClick','CancelClick','RetryClick','SkipClick'])
 ])
 for name,source in [('ResourceBackground','Building/images/hub_bg_4.png'),('DialogueSkipClick','Guide/Images/hub_bg_20.png'),('RescueClick','Building/images/hub_bg_4_1.png'),('NamePanel','Guide/Images/hub_title_1.png'),('DialogueLine','Guide/Images/hub_line_2.png'),('DialogueArrow','Common/images/common_icon_5_1.png'),('CountdownBackground','Building/images/guild_icon_3_1.png'),('CountdownFill','Building/images/guild_icon_3_2.png')]:
     assets.append(dict(id=name,file='../../extracted-resources/fairygui/'+source,path='Assets/Data/Widgets/Home/Opening/'+Path(source).name,usedBy=[name]))

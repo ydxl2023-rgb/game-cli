@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "candidateSha256": "6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829",
+  "readContactSheets": ["map-atlas.jpg", "gathering-atlas.jpg", "result-atlas.jpg", "returned-town-atlas.jpg"],
+  "nativeScreenshots": 32,
+  "viewportCases": 8,
+  "observations": [
+    "All four heights retain the map title, first-stage marker, bottom profession row, region action and back arrow. Simulated insets move the foreground controls within the safe area while the map/background continues to cover the viewport.",
+    "Gathering retains the three formation cards, three gathered participant circles, swap count, profession icons, back arrow and departure control. World hospital title and patient0 marker remain visible. The separate controlled town player is retained as a world actor, not a fourth deployed participant.",
+    "Every result contains all three portrait cards and statistics, the reward area and a complete return-to-village action. Taller cases preserve proportions and add vertical space. A real task-completion banner can overlap the upper result title during its authored animation; these images do not treat that banner as the result-title source.",
+    "Returned town retains top resources and primary navigation, the task panel and bottom actions. The world hospital marker is restored, with patient0 visible and zero-income bubble hidden. Safe-area backgrounds and world geometry continue behind the insets as intended."
+  ],
+  "support": "marker-and-source-audit.json verifies all32 original PNG dimensions, source hashes, passive raycast flags and map/gather/return marker state. Per-case raw geometry independently verifies actual critical-control bounds/hit ownership and three room camera/texture bindings.",
+  "limits": [
+    "Current Editor screenshots and simulated top96/bottom64 insets; no physical Android device claim.",
+    "Contact sheets are proportional viewing derivatives. No original-video pixel equality or whole animation review is inferred from these static images."
+  ]
+}

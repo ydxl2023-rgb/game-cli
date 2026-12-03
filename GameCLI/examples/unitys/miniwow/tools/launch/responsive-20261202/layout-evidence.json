@@ -1,0 +1,2029 @@
+[
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "editor run state changed",
+      "data": {
+        "action": "status",
+        "isPlaying": false,
+        "isPaused": false,
+        "isPlayingOrWillChangePlaymode": false,
+        "respondedAtUtc": "2026-12-02T03:40:59.2630062Z"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "run",
+      "status"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "console logs",
+      "data": {
+        "totalCount": 0,
+        "totalEntries": 3,
+        "returnedCount": 0,
+        "type": "error",
+        "search": "",
+        "respondedAtUtc": "2026-12-02T03:40:59.3652181Z",
+        "entries": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "console",
+      "--type",
+      "error",
+      "--count",
+      "80"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "inspected",
+      "message": "prefab inspection passed",
+      "data": {
+        "buildReportPath": "",
+        "whitebox": false,
+        "deferredBindingsJson": "[]",
+        "textureSettingsJson": "[]",
+        "action": "inspect",
+        "prefabPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "profile": "",
+        "parentPrefabPath": "",
+        "parentObjectPath": "",
+        "childPrefabPath": "",
+        "childName": "",
+        "groupName": "",
+        "movedChildren": "",
+        "groupRect": "",
+        "groupSiblingIndex": -1,
+        "movedChildCount": 0,
+        "sourcePrefabPath": "",
+        "outputPrefabPath": "",
+        "scenePath": "",
+        "sceneRootName": "",
+        "localPosition": "",
+        "localRotation": "",
+        "localScale": "",
+        "layerName": "",
+        "layerMode": "",
+        "replaceExistingChild": false,
+        "recursive": true,
+        "valid": true,
+        "dryRun": true,
+        "prefabModified": false,
+        "sceneInstanceReplaced": false,
+        "missingScriptRemovedCount": 0,
+        "monoBehaviourRemovedCount": 0,
+        "materialRepairedCount": 0,
+        "prefabUnpackedCount": 0,
+        "nodeCount": 17,
+        "componentCount": 39,
+        "objectReferenceCount": 16,
+        "missingScriptCount": 0,
+        "missingReferenceCount": 0,
+        "nodes": [
+          {
+            "path": "Launch",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,0) anchorMax=(1,1) pivot=(0.5,0.5) anchoredPosition=(0,0) sizeDelta=(0,0)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "Oathx.Core.XLauncher",
+                "objectReferences": [
+                  {
+                    "propertyPath": "loading",
+                    "target": "Launch/Loading",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "update",
+                    "target": "Launch/Update",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "loadingText",
+                    "target": "Launch/Loading/LoadingText (Text)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "loadingPercent",
+                    "target": "Launch/Loading/LoadingPercent (Text)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "tip",
+                    "target": "Launch/Loading/Tip (Text)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "downloadText",
+                    "target": "Launch/Update/UpdateText (Text)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "downloadPercent",
+                    "target": "Launch/Update/UpdatePercent (Text)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "fill",
+                    "target": "Launch/Update/Track/FillArea/Fill (RectTransform)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "handle",
+                    "target": "Launch/Update/Track/FillArea/Handle (RectTransform)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "loadingFill",
+                    "target": "Launch/Loading/Track/FillArea/Fill (RectTransform)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "loadingHandle",
+                    "target": "Launch/Loading/Track/FillArea/Handle (RectTransform)",
+                    "assetPath": "",
+                    "missing": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "Launch/Artwork",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,0) anchorMax=(1,1) pivot=(0.5,1) anchoredPosition=(0,0) sizeDelta=(0,0)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.RawImage",
+                "objectReferences": [
+                  {
+                    "propertyPath": "m_Texture",
+                    "target": "background",
+                    "assetPath": "Assets/Data/Widgets/Launch/LaunchAssets/background.png",
+                    "missing": false
+                  }
+                ]
+              },
+              {
+                "type": "UnityEngine.UI.AspectRatioFitter",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0.5,0) anchorMax=(0.5,0) pivot=(0.5,0) anchoredPosition=(0,0) sizeDelta=(1080,1920)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/LoadingText",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(140,-1590) sizeDelta=(800,54)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Text",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/Track",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(130,-1660) sizeDelta=(820,54)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Image",
+                "objectReferences": [
+                  {
+                    "propertyPath": "m_Sprite",
+                    "target": "track",
+                    "assetPath": "Assets/Data/Widgets/Launch/LaunchAssets/track.png",
+                    "missing": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/Track/FillArea",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(31,-9) sizeDelta=(758,34)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/Track/FillArea/Fill",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,0) anchorMax=(0,1) pivot=(0.5,0.5) anchoredPosition=(0,0) sizeDelta=(0,0)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.RawImage",
+                "objectReferences": [
+                  {
+                    "propertyPath": "m_Texture",
+                    "target": "fill",
+                    "assetPath": "Assets/Data/Widgets/Launch/LaunchAssets/fill.png",
+                    "missing": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/Track/FillArea/Handle",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(0,0) sizeDelta=(1,34)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/LoadingPercent",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(140,-1735) sizeDelta=(800,44)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Text",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/Tip",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(120,-1805) sizeDelta=(840,42)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Text",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update",
+            "activeSelf": false,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0.5,0) anchorMax=(0.5,0) pivot=(0.5,0) anchoredPosition=(0,0) sizeDelta=(1080,1920)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update/UpdateText",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(140,-1590) sizeDelta=(800,54)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Text",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update/Track",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(130,-1660) sizeDelta=(820,54)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Image",
+                "objectReferences": [
+                  {
+                    "propertyPath": "m_Sprite",
+                    "target": "track_2",
+                    "assetPath": "Assets/Data/Widgets/Launch/LaunchAssets/track_2.png",
+                    "missing": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update/Track/FillArea",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(31,-9) sizeDelta=(758,34)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update/Track/FillArea/Fill",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,0) anchorMax=(0,1) pivot=(0.5,0.5) anchoredPosition=(0,0) sizeDelta=(0,0)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.RawImage",
+                "objectReferences": [
+                  {
+                    "propertyPath": "m_Texture",
+                    "target": "fill_2",
+                    "assetPath": "Assets/Data/Widgets/Launch/LaunchAssets/fill_2.png",
+                    "missing": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update/Track/FillArea/Handle",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(0,0) sizeDelta=(1,34)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update/UpdatePercent",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(140,-1735) sizeDelta=(800,44)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Text",
+                "objectReferences": []
+              }
+            ]
+          }
+        ],
+        "issues": [],
+        "message": "prefab inspection passed",
+        "respondedAtUtc": "2026-12-02T03:40:59.4671477Z"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "prefab",
+      "inspect",
+      "--prefab",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--recursive"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1159418,
+        "objectPath": "Launch/Artwork",
+        "component": "UnityEngine.RectTransform",
+        "property": "m_Pivot",
+        "propertyType": "Vector2",
+        "oldValue": "(0.50, 1.00)",
+        "newValue": "(0.50, 1.00)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Artwork",
+      "--component",
+      "RectTransform",
+      "--property",
+      "m_Pivot",
+      "--value",
+      "0.5,1"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1159530,
+        "objectPath": "Launch/Artwork",
+        "component": "UnityEngine.UI.RawImage",
+        "property": "m_UVRect.x",
+        "propertyType": "Float",
+        "oldValue": "0",
+        "newValue": "0"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Artwork",
+      "--component",
+      "RawImage",
+      "--property",
+      "m_UVRect.x",
+      "--value",
+      "0"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1159642,
+        "objectPath": "Launch/Artwork",
+        "component": "UnityEngine.UI.RawImage",
+        "property": "m_UVRect.y",
+        "propertyType": "Float",
+        "oldValue": "0",
+        "newValue": "0"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Artwork",
+      "--component",
+      "RawImage",
+      "--property",
+      "m_UVRect.y",
+      "--value",
+      "0"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1159754,
+        "objectPath": "Launch/Artwork",
+        "component": "UnityEngine.UI.RawImage",
+        "property": "m_UVRect.width",
+        "propertyType": "Float",
+        "oldValue": "1",
+        "newValue": "1"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Artwork",
+      "--component",
+      "RawImage",
+      "--property",
+      "m_UVRect.width",
+      "--value",
+      "1"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1159866,
+        "objectPath": "Launch/Artwork",
+        "component": "UnityEngine.UI.RawImage",
+        "property": "m_UVRect.height",
+        "propertyType": "Float",
+        "oldValue": "1",
+        "newValue": "1"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Artwork",
+      "--component",
+      "RawImage",
+      "--property",
+      "m_UVRect.height",
+      "--value",
+      "1"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1159978,
+        "objectPath": "Launch/Artwork",
+        "component": "UnityEngine.UI.AspectRatioFitter",
+        "property": "m_AspectMode",
+        "propertyType": "Enum",
+        "oldValue": "Envelope Parent",
+        "newValue": "Envelope Parent"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Artwork",
+      "--component",
+      "AspectRatioFitter",
+      "--property",
+      "m_AspectMode",
+      "--value",
+      "4"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1160090,
+        "objectPath": "Launch/Artwork",
+        "component": "UnityEngine.UI.AspectRatioFitter",
+        "property": "m_AspectRatio",
+        "propertyType": "Float",
+        "oldValue": "0.461538464",
+        "newValue": "0.461538464"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Artwork",
+      "--component",
+      "AspectRatioFitter",
+      "--property",
+      "m_AspectRatio",
+      "--value",
+      "0.46153846"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "gameobject search",
+      "data": {
+        "totalMatched": 1,
+        "returnedCount": 1,
+        "search": "LaunchCanvas/Launch/Artwork",
+        "respondedAtUtc": "2026-12-02T03:41:00.3090476Z",
+        "objects": [
+          {
+            "name": "Artwork",
+            "path": "LaunchCanvas/Launch/Artwork",
+            "sceneName": "App",
+            "scenePath": "Assets/Scenes/App.unity",
+            "instanceId": -160520,
+            "tag": "Untagged",
+            "layer": 5,
+            "activeSelf": true,
+            "activeInHierarchy": true,
+            "components": [
+              {
+                "type": "RectTransform",
+                "fullName": "UnityEngine.RectTransform",
+                "assembly": "UnityEngine.CoreModule",
+                "instanceId": -160522,
+                "enabled": false,
+                "hasEnabled": false,
+                "transform": {
+                  "localPosition": {
+                    "x": 0.0,
+                    "y": 1200.0,
+                    "z": 0.0
+                  },
+                  "localRotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                  },
+                  "localEulerAngles": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                  },
+                  "position": {
+                    "x": 360.0,
+                    "y": 1600.0,
+                    "z": 0.0
+                  },
+                  "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 1.0
+                  },
+                  "eulerAngles": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "lossyScale": {
+                    "x": 0.6666666865348816,
+                    "y": 0.6666666865348816,
+                    "z": 0.6666666865348816
+                  }
+                },
+                "properties": [
+                  {
+                    "path": "m_LocalRotation",
+                    "displayName": "Local Rotation",
+                    "type": "Quaternion",
+                    "value": "(0.00000, 0.00000, 0.00000, 1.00000)",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_LocalPosition",
+                    "displayName": "Local Position",
+                    "type": "Vector3",
+                    "value": "(0.00, 1200.00, 0.00)",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_LocalScale",
+                    "displayName": "Local Scale",
+                    "type": "Vector3",
+                    "value": "(1.00, 1.00, 1.00)",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_ConstrainProportionsScale",
+                    "displayName": "Constrain Proportions Scale",
+                    "type": "Boolean",
+                    "value": "false",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_AnchorMin",
+                    "displayName": "Anchor Min",
+                    "type": "Vector2",
+                    "value": "(0.00, 0.00)",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_AnchorMax",
+                    "displayName": "Anchor Max",
+                    "type": "Vector2",
+                    "value": "(1.00, 1.00)",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_AnchoredPosition",
+                    "displayName": "Anchored Position",
+                    "type": "Vector2",
+                    "value": "(0.00, 0.00)",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_SizeDelta",
+                    "displayName": "Size Delta",
+                    "type": "Vector2",
+                    "value": "(270.00, 0.00)",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_Pivot",
+                    "displayName": "Pivot",
+                    "type": "Vector2",
+                    "value": "(0.50, 1.00)",
+                    "editable": true
+                  }
+                ]
+              },
+              {
+                "type": "CanvasRenderer",
+                "fullName": "UnityEngine.CanvasRenderer",
+                "assembly": "UnityEngine.UIModule",
+                "instanceId": -160524,
+                "enabled": false,
+                "hasEnabled": false,
+                "transform": {
+                  "localPosition": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "localRotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 0.0
+                  },
+                  "localEulerAngles": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "localScale": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 0.0
+                  },
+                  "eulerAngles": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "lossyScale": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  }
+                },
+                "properties": [
+                  {
+                    "path": "m_CullTransparentMesh",
+                    "displayName": "Cull Transparent Mesh",
+                    "type": "Boolean",
+                    "value": "true",
+                    "editable": true
+                  }
+                ]
+              },
+              {
+                "type": "RawImage",
+                "fullName": "UnityEngine.UI.RawImage",
+                "assembly": "UnityEngine.UI",
+                "instanceId": -160526,
+                "enabled": true,
+                "hasEnabled": true,
+                "transform": {
+                  "localPosition": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "localRotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 0.0
+                  },
+                  "localEulerAngles": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "localScale": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 0.0
+                  },
+                  "eulerAngles": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "lossyScale": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  }
+                },
+                "properties": [
+                  {
+                    "path": "m_Material",
+                    "displayName": "Material",
+                    "type": "ObjectReference",
+                    "value": "null",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_Color",
+                    "displayName": "Color",
+                    "type": "Color",
+                    "value": "RGBA(1.000, 1.000, 1.000, 1.000)",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_RaycastTarget",
+                    "displayName": "Raycast Target",
+                    "type": "Boolean",
+                    "value": "false",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_RaycastPadding",
+                    "displayName": "Raycast Padding",
+                    "type": "Vector4",
+                    "value": "(0.00, 0.00, 0.00, 0.00)",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_Maskable",
+                    "displayName": "Maskable",
+                    "type": "Boolean",
+                    "value": "true",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_OnCullStateChanged",
+                    "displayName": "On Cull State Changed",
+                    "type": "Generic",
+                    "value": "",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_Texture",
+                    "displayName": "Texture",
+                    "type": "ObjectReference",
+                    "value": "background (Texture2D, 24454)",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_UVRect",
+                    "displayName": "UV Rect",
+                    "type": "Rect",
+                    "value": "(x:0.00, y:0.00, width:1.00, height:1.00)",
+                    "editable": true
+                  }
+                ]
+              },
+              {
+                "type": "AspectRatioFitter",
+                "fullName": "UnityEngine.UI.AspectRatioFitter",
+                "assembly": "UnityEngine.UI",
+                "instanceId": -2882096,
+                "enabled": true,
+                "hasEnabled": true,
+                "transform": {
+                  "localPosition": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "localRotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 0.0
+                  },
+                  "localEulerAngles": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "localScale": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "position": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "rotation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0,
+                    "w": 0.0
+                  },
+                  "eulerAngles": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "lossyScale": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  }
+                },
+                "properties": [
+                  {
+                    "path": "m_AspectMode",
+                    "displayName": "Aspect Mode",
+                    "type": "Enum",
+                    "value": "Envelope Parent",
+                    "editable": true
+                  },
+                  {
+                    "path": "m_AspectRatio",
+                    "displayName": "Aspect Ratio",
+                    "type": "Float",
+                    "value": "0.5625",
+                    "editable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "search",
+      "LaunchCanvas/Launch/Artwork"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "",
+        "instanceId": -160520,
+        "objectPath": "LaunchCanvas/Launch/Artwork",
+        "component": "UnityEngine.UI.AspectRatioFitter",
+        "property": "m_AspectRatio",
+        "propertyType": "Float",
+        "oldValue": "0.5625",
+        "newValue": "0.461538464"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--path",
+      "LaunchCanvas/Launch/Artwork",
+      "--component",
+      "AspectRatioFitter",
+      "--property",
+      "m_AspectRatio",
+      "--value",
+      "0.46153846"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1160194,
+        "objectPath": "Launch/Loading",
+        "component": "UnityEngine.RectTransform",
+        "property": "m_AnchorMin",
+        "propertyType": "Vector2",
+        "oldValue": "(0.50, 0.00)",
+        "newValue": "(0.50, 0.00)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Loading",
+      "--component",
+      "RectTransform",
+      "--property",
+      "m_AnchorMin",
+      "--value",
+      "0.5,0"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1160306,
+        "objectPath": "Launch/Loading",
+        "component": "UnityEngine.RectTransform",
+        "property": "m_AnchorMax",
+        "propertyType": "Vector2",
+        "oldValue": "(0.50, 0.00)",
+        "newValue": "(0.50, 0.00)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Loading",
+      "--component",
+      "RectTransform",
+      "--property",
+      "m_AnchorMax",
+      "--value",
+      "0.5,0"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1160418,
+        "objectPath": "Launch/Loading",
+        "component": "UnityEngine.RectTransform",
+        "property": "m_Pivot",
+        "propertyType": "Vector2",
+        "oldValue": "(0.50, 0.00)",
+        "newValue": "(0.50, 0.00)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Loading",
+      "--component",
+      "RectTransform",
+      "--property",
+      "m_Pivot",
+      "--value",
+      "0.5,0"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1160530,
+        "objectPath": "Launch/Loading",
+        "component": "UnityEngine.RectTransform",
+        "property": "m_AnchoredPosition",
+        "propertyType": "Vector2",
+        "oldValue": "(0.00, 0.00)",
+        "newValue": "(0.00, 0.00)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Loading",
+      "--component",
+      "RectTransform",
+      "--property",
+      "m_AnchoredPosition",
+      "--value",
+      "0,0"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1160580,
+        "objectPath": "Launch/Update",
+        "component": "UnityEngine.RectTransform",
+        "property": "m_AnchorMin",
+        "propertyType": "Vector2",
+        "oldValue": "(0.50, 0.00)",
+        "newValue": "(0.50, 0.00)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Update",
+      "--component",
+      "RectTransform",
+      "--property",
+      "m_AnchorMin",
+      "--value",
+      "0.5,0"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1160692,
+        "objectPath": "Launch/Update",
+        "component": "UnityEngine.RectTransform",
+        "property": "m_AnchorMax",
+        "propertyType": "Vector2",
+        "oldValue": "(0.50, 0.00)",
+        "newValue": "(0.50, 0.00)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Update",
+      "--component",
+      "RectTransform",
+      "--property",
+      "m_AnchorMax",
+      "--value",
+      "0.5,0"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1160804,
+        "objectPath": "Launch/Update",
+        "component": "UnityEngine.RectTransform",
+        "property": "m_Pivot",
+        "propertyType": "Vector2",
+        "oldValue": "(0.50, 0.00)",
+        "newValue": "(0.50, 0.00)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Update",
+      "--component",
+      "RectTransform",
+      "--property",
+      "m_Pivot",
+      "--value",
+      "0.5,0"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "instanceId": 1160916,
+        "objectPath": "Launch/Update",
+        "component": "UnityEngine.RectTransform",
+        "property": "m_AnchoredPosition",
+        "propertyType": "Vector2",
+        "oldValue": "(0.00, 0.00)",
+        "newValue": "(0.00, 0.00)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--path",
+      "Launch/Update",
+      "--component",
+      "RectTransform",
+      "--property",
+      "m_AnchoredPosition",
+      "--value",
+      "0,0"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "inspected",
+      "message": "prefab inspection passed",
+      "data": {
+        "buildReportPath": "",
+        "whitebox": false,
+        "deferredBindingsJson": "[]",
+        "textureSettingsJson": "[]",
+        "action": "inspect",
+        "prefabPath": "Assets/Data/Widgets/Launch/Launch.prefab",
+        "profile": "",
+        "parentPrefabPath": "",
+        "parentObjectPath": "",
+        "childPrefabPath": "",
+        "childName": "",
+        "groupName": "",
+        "movedChildren": "",
+        "groupRect": "",
+        "groupSiblingIndex": -1,
+        "movedChildCount": 0,
+        "sourcePrefabPath": "",
+        "outputPrefabPath": "",
+        "scenePath": "",
+        "sceneRootName": "",
+        "localPosition": "",
+        "localRotation": "",
+        "localScale": "",
+        "layerName": "",
+        "layerMode": "",
+        "replaceExistingChild": false,
+        "recursive": true,
+        "valid": true,
+        "dryRun": true,
+        "prefabModified": false,
+        "sceneInstanceReplaced": false,
+        "missingScriptRemovedCount": 0,
+        "monoBehaviourRemovedCount": 0,
+        "materialRepairedCount": 0,
+        "prefabUnpackedCount": 0,
+        "nodeCount": 17,
+        "componentCount": 39,
+        "objectReferenceCount": 16,
+        "missingScriptCount": 0,
+        "missingReferenceCount": 0,
+        "nodes": [
+          {
+            "path": "Launch",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,0) anchorMax=(1,1) pivot=(0.5,0.5) anchoredPosition=(0,0) sizeDelta=(0,0)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "Oathx.Core.XLauncher",
+                "objectReferences": [
+                  {
+                    "propertyPath": "loading",
+                    "target": "Launch/Loading",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "update",
+                    "target": "Launch/Update",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "loadingText",
+                    "target": "Launch/Loading/LoadingText (Text)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "loadingPercent",
+                    "target": "Launch/Loading/LoadingPercent (Text)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "tip",
+                    "target": "Launch/Loading/Tip (Text)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "downloadText",
+                    "target": "Launch/Update/UpdateText (Text)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "downloadPercent",
+                    "target": "Launch/Update/UpdatePercent (Text)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "fill",
+                    "target": "Launch/Update/Track/FillArea/Fill (RectTransform)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "handle",
+                    "target": "Launch/Update/Track/FillArea/Handle (RectTransform)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "loadingFill",
+                    "target": "Launch/Loading/Track/FillArea/Fill (RectTransform)",
+                    "assetPath": "",
+                    "missing": false
+                  },
+                  {
+                    "propertyPath": "loadingHandle",
+                    "target": "Launch/Loading/Track/FillArea/Handle (RectTransform)",
+                    "assetPath": "",
+                    "missing": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "Launch/Artwork",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,0) anchorMax=(1,1) pivot=(0.5,1) anchoredPosition=(0,0) sizeDelta=(0,0)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.RawImage",
+                "objectReferences": [
+                  {
+                    "propertyPath": "m_Texture",
+                    "target": "background",
+                    "assetPath": "Assets/Data/Widgets/Launch/LaunchAssets/background.png",
+                    "missing": false
+                  }
+                ]
+              },
+              {
+                "type": "UnityEngine.UI.AspectRatioFitter",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0.5,0) anchorMax=(0.5,0) pivot=(0.5,0) anchoredPosition=(0,0) sizeDelta=(1080,1920)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/LoadingText",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(140,-1590) sizeDelta=(800,54)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Text",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/Track",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(130,-1660) sizeDelta=(820,54)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Image",
+                "objectReferences": [
+                  {
+                    "propertyPath": "m_Sprite",
+                    "target": "track",
+                    "assetPath": "Assets/Data/Widgets/Launch/LaunchAssets/track.png",
+                    "missing": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/Track/FillArea",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(31,-9) sizeDelta=(758,34)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/Track/FillArea/Fill",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,0) anchorMax=(0,1) pivot=(0.5,0.5) anchoredPosition=(0,0) sizeDelta=(0,0)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.RawImage",
+                "objectReferences": [
+                  {
+                    "propertyPath": "m_Texture",
+                    "target": "fill",
+                    "assetPath": "Assets/Data/Widgets/Launch/LaunchAssets/fill.png",
+                    "missing": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/Track/FillArea/Handle",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(0,0) sizeDelta=(1,34)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/LoadingPercent",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(140,-1735) sizeDelta=(800,44)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Text",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Loading/Tip",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(120,-1805) sizeDelta=(840,42)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Text",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update",
+            "activeSelf": false,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0.5,0) anchorMax=(0.5,0) pivot=(0.5,0) anchoredPosition=(0,0) sizeDelta=(1080,1920)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update/UpdateText",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(140,-1590) sizeDelta=(800,54)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Text",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update/Track",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(130,-1660) sizeDelta=(820,54)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Image",
+                "objectReferences": [
+                  {
+                    "propertyPath": "m_Sprite",
+                    "target": "track_2",
+                    "assetPath": "Assets/Data/Widgets/Launch/LaunchAssets/track_2.png",
+                    "missing": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update/Track/FillArea",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(31,-9) sizeDelta=(758,34)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update/Track/FillArea/Fill",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,0) anchorMax=(0,1) pivot=(0.5,0.5) anchoredPosition=(0,0) sizeDelta=(0,0)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.RawImage",
+                "objectReferences": [
+                  {
+                    "propertyPath": "m_Texture",
+                    "target": "fill_2",
+                    "assetPath": "Assets/Data/Widgets/Launch/LaunchAssets/fill_2.png",
+                    "missing": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update/Track/FillArea/Handle",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(0,0) sizeDelta=(1,34)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              }
+            ]
+          },
+          {
+            "path": "Launch/Update/UpdatePercent",
+            "activeSelf": true,
+            "layer": 5,
+            "layerName": "UI",
+            "rectTransform": "anchorMin=(0,1) anchorMax=(0,1) pivot=(0,1) anchoredPosition=(140,-1735) sizeDelta=(800,44)",
+            "missingScriptCount": 0,
+            "components": [
+              {
+                "type": "UnityEngine.RectTransform",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.CanvasRenderer",
+                "objectReferences": []
+              },
+              {
+                "type": "UnityEngine.UI.Text",
+                "objectReferences": []
+              }
+            ]
+          }
+        ],
+        "issues": [],
+        "message": "prefab inspection passed",
+        "respondedAtUtc": "2026-12-02T03:41:01.4258735Z"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "prefab",
+      "inspect",
+      "--prefab",
+      "Assets/Data/Widgets/Launch/Launch.prefab",
+      "--recursive"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "console logs",
+      "data": {
+        "totalCount": 0,
+        "totalEntries": 43,
+        "returnedCount": 0,
+        "type": "error",
+        "search": "",
+        "respondedAtUtc": "2026-12-02T03:41:01.5317671Z",
+        "entries": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "console",
+      "--type",
+      "error",
+      "--count",
+      "80"
+    ]
+  },
+  {
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "scene/asset save completed",
+      "data": {
+        "scenesSavedCount": 1,
+        "scenesSkippedCount": 0,
+        "assetsSaved": true,
+        "respondedAtUtc": "2026-12-02T03:41:01.7658658Z",
+        "scenes": [
+          {
+            "name": "App",
+            "path": "Assets/Scenes/App.unity",
+            "wasDirty": true,
+            "saved": true,
+            "skipReason": ""
+          }
+        ]
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "arguments": [
+      "save",
+      "--scene",
+      "Assets/Scenes/App.unity"
+    ]
+  }
+]

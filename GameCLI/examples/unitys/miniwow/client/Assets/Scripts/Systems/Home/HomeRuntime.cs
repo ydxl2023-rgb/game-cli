@@ -191,6 +191,26 @@ public sealed class HomeRuntime : GameRuntime
         context.FocusFacility(buildingId);
     }
 
+    /// <summary>Transfers gathering camera ownership to the existing Home scene.</summary>
+    /// <param name="visible">Whether the battle entrance owns the camera.</param>
+    public void FocusGathering(bool visible)
+    {
+        context.FocusGathering(visible);
+    }
+
+    /// <summary>Reads the existing scene's deployment presentation without duplicating its state.</summary>
+    /// <returns>Whether the camp is currently used for deployment.</returns>
+    public bool IsGatheringPresented()
+    {
+        return context.IsGatheringPresented();
+    }
+
+    /// <summary>Completes the original camp camera transition without changing party data.</summary>
+    public void FinishGathering()
+    {
+        context.FinishGathering();
+    }
+
     /// <summary>Starts scene initialization through the serialized scene worker.</summary>
     protected override void OnLoadEnter()
     {

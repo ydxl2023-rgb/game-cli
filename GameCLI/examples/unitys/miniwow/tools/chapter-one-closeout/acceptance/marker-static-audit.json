@@ -1,0 +1,394 @@
+{
+  "scope": "readonly source/prefab file audit, no Unity/Registry operations",
+  "prefabSha256": "fc8e84973cb2d702e861a5a4a02d29b344664f72a1b1615a3e5ebd59d41551cd",
+  "vmSha256": "4af4e6ca60efa5cdabf7a285b7df133144719c837fa4fb804acb6ac85514aa32",
+  "originalBindingNames": [
+    "buildingName",
+    "enterClick",
+    "repairClick",
+    "builtVisible",
+    "cost",
+    "feedback",
+    "entryVisible",
+    "repairVisible",
+    "merchantClick",
+    "forgeClick",
+    "hotelClick"
+  ],
+  "currentBindingNames": [
+    "buildingName",
+    "enterClick",
+    "repairClick",
+    "builtVisible",
+    "cost",
+    "feedback",
+    "entryVisible",
+    "repairVisible",
+    "merchantClick",
+    "forgeClick",
+    "hotelClick",
+    "hospitalPeopleCount",
+    "hospitalRevenueCount"
+  ],
+  "oldBindingOrderPreserved": true,
+  "metadataNames": [
+    "buildingName",
+    "enterClick",
+    "repairClick",
+    "builtVisible",
+    "cost",
+    "feedback",
+    "entryVisible",
+    "repairVisible",
+    "merchantClick",
+    "forgeClick",
+    "hotelClick",
+    "hospitalPeopleCount",
+    "hospitalRevenueCount"
+  ],
+  "metadataNamesMatchVM": true,
+  "geometry": [
+    {
+      "name": "BuildingNameMount",
+      "rectId": 4939516860358092767,
+      "parentRect": 1712217674691906089,
+      "pivot": {
+        "x": 0.5,
+        "y": 0
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "x": 100,
+        "y": 29
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "images": [],
+      "texts": []
+    },
+    {
+      "name": "BuildingName",
+      "rectId": 3158212098950310520,
+      "parentRect": 4939516860358092767,
+      "pivot": {
+        "x": 0,
+        "y": 1
+      },
+      "position": {
+        "x": 4,
+        "y": 2
+      },
+      "size": {
+        "x": 92,
+        "y": 32
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "images": [],
+      "texts": [
+        {
+          "fontSize": 22,
+          "alignment": 0,
+          "raycast": 0
+        }
+      ]
+    },
+    {
+      "name": "HospitalPeople",
+      "rectId": 4223479707580814457,
+      "parentRect": 1712217674691906089,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "x": 263,
+        "y": 69
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "images": [],
+      "texts": []
+    },
+    {
+      "name": "HospitalPeoplen2",
+      "rectId": 2562894154098994608,
+      "parentRect": 4223479707580814457,
+      "pivot": {
+        "x": 0,
+        "y": 1
+      },
+      "position": {
+        "x": 11,
+        "y": -14
+      },
+      "size": {
+        "x": 201,
+        "y": 40
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "images": [
+        {
+          "spriteGuid": "d76343e43b625a24e995206816e2c2d6",
+          "preserveAspect": 0,
+          "raycast": 0
+        }
+      ],
+      "texts": []
+    },
+    {
+      "name": "HospitalPeoplen0",
+      "rectId": 5338751018676803104,
+      "parentRect": 4223479707580814457,
+      "pivot": {
+        "x": 0,
+        "y": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "x": 86,
+        "y": 92
+      },
+      "scale": {
+        "x": 0.75,
+        "y": 0.75,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "images": [
+        {
+          "spriteGuid": "3fda25bbc49daef45832c29ee6265beb",
+          "preserveAspect": 1,
+          "raycast": 0
+        }
+      ],
+      "texts": []
+    },
+    {
+      "name": "HospitalPeopleCount",
+      "rectId": 427905071750791584,
+      "parentRect": 4223479707580814457,
+      "pivot": {
+        "x": 0,
+        "y": 1
+      },
+      "position": {
+        "x": 76,
+        "y": -17
+      },
+      "size": {
+        "x": 81,
+        "y": 34
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "images": [],
+      "texts": [
+        {
+          "fontSize": 24,
+          "alignment": 0,
+          "raycast": 0
+        }
+      ]
+    },
+    {
+      "name": "HospitalRevenue",
+      "rectId": 4516014882961987616,
+      "parentRect": 1712217674691906089,
+      "pivot": {
+        "x": 0.48,
+        "y": 0
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "x": 101,
+        "y": 111
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "images": [],
+      "texts": []
+    },
+    {
+      "name": "HospitalRevenuen0",
+      "rectId": 5494604584959460082,
+      "parentRect": 4516014882961987616,
+      "pivot": {
+        "x": 0.16,
+        "y": 0
+      },
+      "position": {
+        "x": 49.68,
+        "y": -111
+      },
+      "size": {
+        "x": 98,
+        "y": 100
+      },
+      "scale": {
+        "x": 0.9,
+        "y": 0.9,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0.25881907,
+        "w": 0.9659259
+      },
+      "images": [
+        {
+          "spriteGuid": "96e8fc61bba8a32469f1728664331392",
+          "preserveAspect": 0,
+          "raycast": 0
+        }
+      ],
+      "texts": []
+    },
+    {
+      "name": "HospitalRevenueIcon",
+      "rectId": 1758648762511847363,
+      "parentRect": 4516014882961987616,
+      "pivot": {
+        "x": 0,
+        "y": 1
+      },
+      "position": {
+        "x": 12,
+        "y": -10
+      },
+      "size": {
+        "x": 154,
+        "y": 157
+      },
+      "scale": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "images": [
+        {
+          "spriteGuid": "4d0ff2f603df57e43af12d32a30f47b9",
+          "preserveAspect": 1,
+          "raycast": 0
+        }
+      ],
+      "texts": []
+    },
+    {
+      "name": "HospitalRevenueCount",
+      "rectId": 7385672163243900836,
+      "parentRect": 4516014882961987616,
+      "pivot": {
+        "x": 0,
+        "y": 1
+      },
+      "position": {
+        "x": 28,
+        "y": -69
+      },
+      "size": {
+        "x": 43,
+        "y": 32
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "images": [],
+      "texts": [
+        {
+          "fontSize": 22,
+          "alignment": 0,
+          "raycast": 0
+        }
+      ]
+    }
+  ]
+}

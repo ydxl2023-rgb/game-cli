@@ -909,6 +909,7 @@ GameObject:
   - component: {fileID: 2811007269073077782}
   - component: {fileID: 308305817554805263}
   - component: {fileID: 4681236317883081160}
+  - component: {fileID: 7803378463960798032}
   m_Layer: 5
   m_Name: UILogin
   m_TagString: Untagged
@@ -992,3 +993,21 @@ MonoBehaviour:
     components:
     - {fileID: 2753130529654521313}
   classGuid: 6ed92ecf9a11feb47bb334ed6c1ec30c
+--- !u!114 &7803378463960798032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8596611999839349646}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1204f7469c42f7547a76a4603ee4c2da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  regions:
+  - target: {fileID: 3372799529844792397}
+    minimum: {x: 0, y: 0}
+    maximum: {x: 1, y: 1}
+    includeBottomInset: 0
+  fullScreenRegions: []

@@ -1,0 +1,186 @@
+{
+  "passed": true,
+  "errors": [],
+  "ledger": [
+    {
+      "item": 70001,
+      "delta": 20,
+      "reason": "task reward 60101"
+    },
+    {
+      "item": 70001,
+      "delta": 10,
+      "reason": "task reward 60102"
+    },
+    {
+      "item": 77001,
+      "delta": 50,
+      "reason": "task reward 60102"
+    },
+    {
+      "item": 70001,
+      "delta": 10,
+      "reason": "task reward 60103"
+    },
+    {
+      "item": 70001,
+      "delta": 10,
+      "reason": "task reward 60104"
+    },
+    {
+      "item": 70001,
+      "delta": 10,
+      "reason": "task reward 60105"
+    },
+    {
+      "item": 83010,
+      "delta": 1,
+      "reason": "task reward 60106"
+    },
+    {
+      "item": 70001,
+      "delta": 10,
+      "reason": "task reward 60112"
+    },
+    {
+      "item": 70001,
+      "delta": 100,
+      "reason": "task reward 60113"
+    },
+    {
+      "item": 70001,
+      "delta": 100,
+      "reason": "task reward 60114"
+    },
+    {
+      "item": 70001,
+      "delta": 10,
+      "reason": "task reward 60107"
+    },
+    {
+      "item": 70001,
+      "delta": 10,
+      "reason": "task reward 60108"
+    },
+    {
+      "item": 77011,
+      "delta": 50,
+      "reason": "task reward 60108"
+    },
+    {
+      "item": 70001,
+      "delta": 10,
+      "reason": "task reward 60109"
+    },
+    {
+      "item": 70001,
+      "delta": 10,
+      "reason": "task reward 60110"
+    },
+    {
+      "item": 70001,
+      "delta": 400,
+      "reason": "task reward 60111"
+    },
+    {
+      "item": 70001,
+      "delta": -280,
+      "reason": "first construction 60018001"
+    },
+    {
+      "item": 70001,
+      "delta": -280,
+      "reason": "first construction 60017001"
+    },
+    {
+      "item": 70001,
+      "delta": -30,
+      "reason": "one purchase 6001"
+    },
+    {
+      "item": 77001,
+      "delta": 1,
+      "reason": "one purchased pack 6001"
+    },
+    {
+      "item": 70001,
+      "delta": -10,
+      "reason": "one purchase 6006"
+    },
+    {
+      "item": 77011,
+      "delta": 1,
+      "reason": "one purchased pack 6006"
+    },
+    {
+      "item": 77001,
+      "delta": -1,
+      "reason": "one medicine batch"
+    },
+    {
+      "item": 77101,
+      "delta": 1,
+      "reason": "one medicine batch"
+    },
+    {
+      "item": 77101,
+      "delta": -1,
+      "reason": "one paid treatment"
+    },
+    {
+      "item": 77011,
+      "delta": -1,
+      "reason": "one food batch"
+    },
+    {
+      "item": 77111,
+      "delta": 1,
+      "reason": "one food batch"
+    },
+    {
+      "item": 77111,
+      "delta": -1,
+      "reason": "one paid meal"
+    },
+    {
+      "item": 83010,
+      "delta": -1,
+      "reason": "one paid introductory horn movie"
+    },
+    {
+      "item": 81001,
+      "delta": 3,
+      "reason": "one first-clear reward"
+    }
+  ],
+  "expectedItems": {
+    "70001": 19110,
+    "77001": 50,
+    "83010": 0,
+    "77011": 50,
+    "77101": 0,
+    "77111": 0,
+    "81001": 3
+  },
+  "actualItems": {
+    "70001": 19110,
+    "77001": 50,
+    "77101": 0,
+    "83010": 0,
+    "77011": 50,
+    "77111": 0,
+    "81001": 3
+  },
+  "sourceTableSha256": {
+    "TaskConfig": "c2163dcd9284e31534530a3e55dbd3f61287ce40e495cc9de8840eaaa8af6628",
+    "HomeBuildingCostConfig": "705c312e52cf173f85a752e5d16c798f1619792f5bcc8499bbb321c147fdeaa6",
+    "ShopGoodsConfig": "bf11b5e244c7ee8e3e606195b53050d0e412309e2ea1a2d8b8c4051a93907ff5",
+    "VillageSettingConfig": "872c5b3dd66e67b3ff7b309a0d00d83752fc61933115480d521ef4abd448a72f",
+    "HomeBuildingGoodsConfig": "0031e9b52c5f34483f08de5ef7f6af0fc8aff71ceb7c799e6b5ef8be97365d7c",
+    "HomeInnSettingConfig": "4160261fb82474c83dfd50b639ca2172546455cbc6d1b28cbe49b4938123e26a",
+    "RecruitStepConfig": "906ef3aafbd497b8fb6ad2a6e081464d96bf4f388dd2d0e6fb25ea2edf4192b0",
+    "FightRuleConfig": "79b9b151f0267907146b81ead9e0aaa105eb889cc173200a0a975510323fbfed",
+    "HomeBuildingLevelConfig": "7d32d29f1bc8e2af4381fad10976029073ab9b09772ca857c1d9a07943172ef9"
+  },
+  "scope": "one natural route, exported-table ledger; original server formulas and source XLSX fidelity are separate checks"
+}

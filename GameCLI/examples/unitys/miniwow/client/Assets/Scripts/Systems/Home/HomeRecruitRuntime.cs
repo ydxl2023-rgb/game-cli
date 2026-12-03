@@ -34,7 +34,7 @@ public sealed class HomeRecruitRuntime
             var step = Config.Excel.recruitStepConfig[definition.TaskID];
             bool owned = home.village.heroes.Contains(definition.ID);
             bool available = owned || tasks.IsClaimed(step.RequiredTaskID);
-            scene.ShowActor(index++, available);
+            scene.ShowActor(index++, available && !home.village.IsDispatchHidden(definition.ID));
             var actor = home.FindActor(definition.ActorID);
             if (available && actor.phase == ActorPhase.Waiting && arrivals.Add(definition.ID))
                 XPluginUtility.FireEvent(new RecruitActorArrived { heroId = definition.ID });

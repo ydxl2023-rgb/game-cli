@@ -1,0 +1,15 @@
+# Generated previews, configuration backups and machine-specific recovery snapshots.
+# Keep reconstruction inputs and their manifests, including native source artwork.
+*.png
+*.jpg
+*.xlsx
+*.jsonl
+*.err
+*.reference.cs.txt
+*.prefab-snapshot.txt
+*.result.txt
+/shared-stars-clear-console.txt
+/config-backups/
+/recovery-candidates/
+/guard/
+!/*-assets/*.png

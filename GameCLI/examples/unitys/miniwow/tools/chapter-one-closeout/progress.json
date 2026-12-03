@@ -1,0 +1,61 @@
+[
+  {
+    "id": "MW-024",
+    "status": "done",
+    "note": "2026-12-03：当前6e26125a候选完成首战遗留修复及独立验收。101001胜败、手领400一次、Runtime释放/Home恢复、真实加载失败与重入、配置/奖励冻结、换位多效果、旧档/迟到回调、五关闭阶段、四高度安全区及真实标记均通过；两个早期候选缺陷已修并独立复验。按首章本地产品范围签收，原作全服务器/全VFX像素同一性与实体Android不作通过。",
+    "evidence": [
+      "tools/chapter-one-closeout/acceptance/REPORT.md",
+      "tools/chapter-one-closeout/candidate-reward-repaired.json",
+      "tools/chapter-one-closeout/acceptance/final-integrity-audit.json",
+      "tools/chapter-one-closeout/acceptance/final-suite-03/aba/scoped-result.json",
+      "tools/chapter-one-closeout/acceptance/final-suite-05/marker-authoring/scoped-result.json",
+      "tools/chapter-one-closeout/acceptance/final-static-source-match.json",
+      "tools/chapter-one-closeout/acceptance/SUMMARY.json",
+      "client/Library/GameCLI/ChapterOneCloseout/root-closeout-verification.json"
+    ]
+  },
+  {
+    "id": "MW-015",
+    "status": "done",
+    "note": "2026-12-03：当前候选独立全新档正常完成开场，真实prepared/started/finished及原始帧留存；实际携水、清障、接收英雄、完成未领等节点完整Stop→Play恢复，准备中跳过/返回及取消清理通过。60106漏配哨子显示已补原物品/本地化并独立实帧、caption、到账一次与Console0复验。保留旧失败，不宣称原生播放器在所有后台环境绝无问题。",
+    "evidence": [
+      "tools/chapter-one-closeout/acceptance/REPORT.md",
+      "tools/chapter-one-closeout/candidate-reward-repaired.json",
+      "tools/chapter-one-closeout/acceptance/final-integrity-audit.json",
+      "tools/chapter-one-closeout/acceptance/final-fresh-01/scoped-result.json",
+      "tools/chapter-one-closeout/acceptance/final-suite-01/opening/prepare-skip-result.json",
+      "tools/chapter-one-closeout/acceptance/final-suite-01/opening/prepare-return-result.json",
+      "tools/chapter-one-closeout/acceptance/reward-claim-independent-01/scoped-result.json",
+      "tools/chapter-one-closeout/acceptance/SUMMARY.json",
+      "client/Library/GameCLI/ChapterOneCloseout/root-closeout-verification.json"
+    ]
+  },
+  {
+    "id": "MW-017",
+    "status": "done",
+    "note": "2026-12-03：医院claimed60004、旅店/首图claimed60101的本地条件与实际请求/显示边界独立通过；覆盖完成未领、已领、直接请求、未支持条件及完整重启。未将任务关联当未来业务实现，服务端通知缺失采用明确本地策略，未安装无关SV服务或开发第二章。",
+    "evidence": [
+      "tools/chapter-one-closeout/acceptance/REPORT.md",
+      "tools/chapter-one-closeout/candidate-reward-repaired.json",
+      "tools/chapter-one-closeout/acceptance/final-integrity-audit.json",
+      "tools/chapter-one-closeout/acceptance/final-suite-01/features/scoped-result.json",
+      "tools/chapter-one-closeout/acceptance/SUMMARY.json",
+      "client/Library/GameCLI/ChapterOneCloseout/root-closeout-verification.json"
+    ]
+  },
+  {
+    "id": "MW-025",
+    "status": "done",
+    "note": "2026-12-03：final-fresh-01在当前6e26125a候选从独立全新档、同一存档连续自然完成18项，真实治疗/探索/付费电影有帧时中断恢复，首战、手领400、重复领取、自然第二章边界60212及完整Stop→Play恢复全部通过；全库存/英雄金币/收据审计无差异。48保护轮原用户typed/native恢复及5290冻结无漂移。范围止于首章闭环和章界，MW026不开发。",
+    "evidence": [
+      "tools/chapter-one-closeout/acceptance/REPORT.md",
+      "tools/chapter-one-closeout/candidate-reward-repaired.json",
+      "tools/chapter-one-closeout/acceptance/final-integrity-audit.json",
+      "tools/chapter-one-closeout/acceptance/final-fresh-01/scoped-result.json",
+      "tools/chapter-one-closeout/acceptance/final-fresh-01/natural-economy-audit.json",
+      "tools/chapter-one-closeout/acceptance/final-fresh-01/native-after.json",
+      "tools/chapter-one-closeout/acceptance/SUMMARY.json",
+      "client/Library/GameCLI/ChapterOneCloseout/root-closeout-verification.json"
+    ]
+  }
+]

@@ -1,0 +1,185 @@
+{
+  "scope": "Offline original serialized camera plus actual source projection; no Unity edits or runtime/video acceptance",
+  "sourceChain": [
+    "SceneDefines GroupBattle -> ExploreBattle scene",
+    "SceneManager loads scene then creates GroupBattleGameMode",
+    "GameMode.OnLoadFirstResource -> CameraController.OnInitialize -> Camera.main",
+    "GroupBattleGameMode.AdaptCamera narrow-aspect correction",
+    "UIGroupBattleMainView.Adapt projects ScenePosY +/- SceneScaleY/2"
+  ],
+  "sources": {
+    "extracted-resources/_unmapped/assets_data_scenes_explorebattle_994223779e39c810b081daa0d8c79635/Camera/5__2ece1922d539.json": "e5403091adac94c44bfafb8cbb16b535639e11b73ce91be61fea3a2323d65567",
+    "extracted-resources/_unmapped/assets_data_scenes_explorebattle_994223779e39c810b081daa0d8c79635/GameObject/Camera__76bdacae3231.json": "2aca3709741ed4495dad6bc79cfe940dae11e6b1879b9b2688e0cce708fa64db",
+    "extracted-resources/_unmapped/assets_data_scenes_explorebattle_994223779e39c810b081daa0d8c79635/Transform/3__6686b09b2457.json": "37012f93e1d96955b473db685869be7a5187d2269f8985337479fa6239a2e74d",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/SceneDefines.cs": "d2055c76cde69f236aeff5d7b424c7ddf00a340f9b05b7fcf4aaebb6120edeb5",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/SceneManager.cs": "d8c6e74d639e36d2e42c971740b5205a3e59fdeea6fe6dba0cbf22882d3effd6",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/GameMode.cs": "c73ecb59c3056b86515c24453c82c246137d755fbd31fc1a69ed04cd7b1ebdb7",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/CameraController.cs": "80240322f14be74d5340c0cfece6c071e2532c0f5ccf4d2d9681fab3b1497495",
+    "research/code-study/managed/decompiled/HotUpdate/Dungeon/GroupBattleGameMode.cs": "90ed84b280a0f3923abaddeef4998d0d90d87476e348633e9f07ca3de123243c",
+    "research/code-study/managed/decompiled/HotUpdate/Dungeon/UIGroupBattleMainView.cs": "ee82ec387fb569e5b64d1d7e765b6ef060147372c5648601521ad7b27be1234a",
+    "research/code-study/managed/decompiled/HotUpdate/Battle/BattleUtility.cs": "702c4592570c27d0fb2c189d5f9196feb79d1c9781deb6e91a2a054967eae42f",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/UIUtils.cs": "58cfd98ebcbaa0de8716d2422710567e5eba80ef4a0a2e6fd7fb2db467fad03a",
+    "research/code-study/managed/decompiled/HotUpdate/Battle/CharacterTeam.cs": "54133ab1c247b9f61f2c74d03e0d822b757b4b0ce1c01a68d2e9cef7264fe736"
+  },
+  "camera": {
+    "m_GameObject": {
+      "m_FileID": 0,
+      "m_PathID": 1
+    },
+    "m_Enabled": 1,
+    "m_ClearFlags": 2,
+    "m_BackGroundColor": {
+      "r": 0.0,
+      "g": 0.0,
+      "b": 0.0,
+      "a": 0.0
+    },
+    "m_projectionMatrixMode": 1,
+    "m_GateFitMode": 2,
+    "m_Iso": 200,
+    "m_ShutterSpeed": 0.004999999888241291,
+    "m_Aperture": 16.0,
+    "m_FocusDistance": 10.0,
+    "m_FocalLength": 112.28682708740234,
+    "m_BladeCount": 5,
+    "m_Curvature": {
+      "x": 2.0,
+      "y": 11.0
+    },
+    "m_BarrelClipping": 0.25,
+    "m_Anamorphism": 0.0,
+    "m_SensorSize": {
+      "x": 36.0,
+      "y": 24.0
+    },
+    "m_LensShift": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "m_NormalizedViewPortRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    "near clip plane": 0.30000001192092896,
+    "far clip plane": 100.0,
+    "field of view": 21.5,
+    "orthographic": true,
+    "orthographic size": 10.5,
+    "m_Depth": -3.0,
+    "m_CullingMask": {
+      "m_Bits": 1048535
+    },
+    "m_RenderingPath": -1,
+    "m_TargetTexture": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "m_TargetDisplay": 0,
+    "m_TargetEye": 3,
+    "m_HDR": false,
+    "m_AllowMSAA": true,
+    "m_AllowDynamicResolution": false,
+    "m_ForceIntoRT": false,
+    "m_OcclusionCulling": true,
+    "m_StereoConvergence": 10.0,
+    "m_StereoSeparation": 0.02199999988079071
+  },
+  "transform": {
+    "m_GameObject": {
+      "m_FileID": 0,
+      "m_PathID": 1
+    },
+    "m_LocalRotation": {
+      "x": -0.0,
+      "y": -0.0,
+      "z": -0.0,
+      "w": 1.0
+    },
+    "m_LocalPosition": {
+      "x": -4.5,
+      "y": 0.0,
+      "z": -15.0
+    },
+    "m_LocalScale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+    },
+    "m_Children": [],
+    "m_Father": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    }
+  },
+  "referenceRender": [
+    720,
+    1600
+  ],
+  "sourceBaseAspect": 0.46153846153846156,
+  "adaptedOrthographicSize": 10.76923076923077,
+  "referencePixelsPerWorldUnit": 74.28571428571428,
+  "fullCameraWorldWidth": 9.692307692307693,
+  "rows": [
+    {
+      "sceneCenterY": 5.36,
+      "referenceCenterFromTop": 401.8285714285714,
+      "referenceTop": 212.4000000000001,
+      "referenceHeight": 378.8571428571428,
+      "native1080CenterFromTop": 602.7428571428571,
+      "native1080Height": 568.2857142857142
+    },
+    {
+      "sceneCenterY": 0,
+      "referenceCenterFromTop": 800.0,
+      "referenceTop": 610.5714285714287,
+      "referenceHeight": 378.8571428571428,
+      "native1080CenterFromTop": 1200.0,
+      "native1080Height": 568.2857142857142
+    },
+    {
+      "sceneCenterY": -5.36,
+      "referenceCenterFromTop": 1198.1714285714286,
+      "referenceTop": 1008.7428571428571,
+      "referenceHeight": 378.8571428571428,
+      "native1080CenterFromTop": 1797.2571428571428,
+      "native1080Height": 568.2857142857142
+    }
+  ],
+  "knownCurrentDifferences": {
+    "laneCenterFromTop": [
+      400,
+      800,
+      1200
+    ],
+    "laneHeight": 380,
+    "cameraLocalX": 0,
+    "heroStandingX": -2.1,
+    "bossStandingX": 1.93
+  },
+  "sourceSingleHeroCandidate": {
+    "teamRootX": -5.2,
+    "singleLocalX": -1.22,
+    "worldX": -6.42,
+    "relativeCameraX": -1.92,
+    "yRange": [
+      -1.38,
+      -1.3
+    ],
+    "requires": "Preserve original mesh/model transforms and verify external ModelGroup normalization boundary"
+  },
+  "sourceSingleBossCandidate": {
+    "teamRootX": -3.2,
+    "teamRotationY": 180,
+    "singleLocalX": -1.22,
+    "worldX": -1.98,
+    "relativeCameraX": 2.52
+  },
+  "open": [
+    "Original random stream/Y samples are not recovered",
+    "External ModelGroup may alter part scale; compare actual reference shapes",
+    "Direct full camera versus per-lane RenderTexture raster differences require actual render evidence",
+    "Source StageCamera runtime size/GoWrapper engine boundary remains separate; initial serialized UI camera size5 alone is insufficient"
+  ]
+}

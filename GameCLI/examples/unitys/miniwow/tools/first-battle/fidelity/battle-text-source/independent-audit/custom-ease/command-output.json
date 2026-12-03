@@ -1,0 +1,392 @@
+{
+  "status": "offline retained-native-sample comparison; no Unity execution",
+  "nativeAuditSha256": "99a73e16f04bee891ebe81574a8ff7f92a33f03e7844d0c234f12e254a151a5c",
+  "publicCustomEaseSha256": "04ac63e537125686d6b4fbd2471c3e147e8f2337a2251d664a2b8c941e78c7d9",
+  "findings": [
+    "Public Evaluate chooses upper sample then successor except exact sample hits, unlike conventional lower/upper interpolation",
+    "Public Evaluate therefore can have small right-side jumps at sample knots and holds1 over the last open interval",
+    "Direct-cubic float32 mode approximates target arithmetic, not full original-DLL/GPath identity",
+    "Continuous native AnimationCurve baking may introduce another residual and cannot represent jumps exactly"
+  ],
+  "components": [
+    {
+      "name": "BattleText_Damage",
+      "nativeSamples": 1001,
+      "comparisons": {
+        "bisect-double": {
+          "maximumAbsoluteError": {
+            "x": 0.0,
+            "y": 1.608672563691016e-05,
+            "scale": 1.5080932824762527e-07,
+            "alpha": 2.7073242114816765e-07
+          },
+          "worst": {
+            "scale": {
+              "time": 0.2916667,
+              "error": 1.5080932824762527e-07
+            },
+            "y": {
+              "time": 1.16375,
+              "error": 1.608672563691016e-05
+            },
+            "alpha": {
+              "time": 1.19,
+              "error": 2.7073242114816765e-07
+            }
+          }
+        },
+        "public-double": {
+          "maximumAbsoluteError": {
+            "x": 0.0,
+            "y": 1.608672563691016e-05,
+            "scale": 1.5080932824762527e-07,
+            "alpha": 2.7073242114816765e-07
+          },
+          "worst": {
+            "scale": {
+              "time": 0.2916667,
+              "error": 1.5080932824762527e-07
+            },
+            "y": {
+              "time": 1.16375,
+              "error": 1.608672563691016e-05
+            },
+            "alpha": {
+              "time": 1.19,
+              "error": 2.7073242114816765e-07
+            }
+          }
+        },
+        "public-float32-direct-cubic": {
+          "maximumAbsoluteError": {
+            "x": 0.0,
+            "y": 1.5052490240918814e-05,
+            "scale": 1.4727935793157343e-07,
+            "alpha": 1.4804077153041106e-07
+          },
+          "worst": {
+            "scale": {
+              "time": 0.465208352,
+              "error": 1.4727935793157343e-07
+            },
+            "y": {
+              "time": 1.27020836,
+              "error": 1.5052490240918814e-05
+            },
+            "alpha": {
+              "time": 0.446250021,
+              "error": 1.4804077153041106e-07
+            }
+          }
+        },
+        "public-float32-single-GPath": {
+          "maximumAbsoluteError": {
+            "x": 0.0,
+            "y": 1.5052490240918814e-05,
+            "scale": 1.4727935793157343e-07,
+            "alpha": 1.4804077153041106e-07
+          },
+          "worst": {
+            "scale": {
+              "time": 0.465208352,
+              "error": 1.4727935793157343e-07
+            },
+            "y": {
+              "time": 1.27020836,
+              "error": 1.5052490240918814e-05
+            },
+            "alpha": {
+              "time": 0.446250021,
+              "error": 1.4804077153041106e-07
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "BattleText_Heal",
+      "nativeSamples": 1001,
+      "comparisons": {
+        "bisect-double": {
+          "maximumAbsoluteError": {
+            "x": 2.289999999760539e-05,
+            "y": 1.578669433399682e-05,
+            "scale": 1.590384615113294e-07,
+            "alpha": 2.6074675885112697e-07
+          },
+          "worst": {
+            "x": {
+              "time": 1.29166675,
+              "error": 2.289999999760539e-05
+            },
+            "y": {
+              "time": 1.06175,
+              "error": 1.578669433399682e-05
+            },
+            "alpha": {
+              "time": 1.0075,
+              "error": 2.6074675885112697e-07
+            },
+            "scale": {
+              "time": 0.147250012,
+              "error": 1.590384615113294e-07
+            }
+          }
+        },
+        "public-double": {
+          "maximumAbsoluteError": {
+            "x": 2.289999999760539e-05,
+            "y": 1.578669433399682e-05,
+            "scale": 1.590384615113294e-07,
+            "alpha": 2.6074675885112697e-07
+          },
+          "worst": {
+            "x": {
+              "time": 1.29166675,
+              "error": 2.289999999760539e-05
+            },
+            "y": {
+              "time": 1.06175,
+              "error": 1.578669433399682e-05
+            },
+            "alpha": {
+              "time": 1.0075,
+              "error": 2.6074675885112697e-07
+            },
+            "scale": {
+              "time": 0.147250012,
+              "error": 1.590384615113294e-07
+            }
+          }
+        },
+        "public-float32-direct-cubic": {
+          "maximumAbsoluteError": {
+            "x": 2.289999999760539e-05,
+            "y": 1.8095703126164153e-05,
+            "scale": 1.7140197750009634e-07,
+            "alpha": 1.4675292969723586e-07
+          },
+          "worst": {
+            "x": {
+              "time": 1.29166675,
+              "error": 2.289999999760539e-05
+            },
+            "y": {
+              "time": 1.24516678,
+              "error": 1.8095703126164153e-05
+            },
+            "alpha": {
+              "time": 0.232500017,
+              "error": 1.4675292969723586e-07
+            },
+            "scale": {
+              "time": 0.164041683,
+              "error": 1.7140197750009634e-07
+            }
+          }
+        },
+        "public-float32-single-GPath": {
+          "maximumAbsoluteError": {
+            "x": 2.289999999760539e-05,
+            "y": 1.8095703126164153e-05,
+            "scale": 1.7140197750009634e-07,
+            "alpha": 1.4675292969723586e-07
+          },
+          "worst": {
+            "x": {
+              "time": 1.29166675,
+              "error": 2.289999999760539e-05
+            },
+            "y": {
+              "time": 1.24516678,
+              "error": 1.8095703126164153e-05
+            },
+            "alpha": {
+              "time": 0.232500017,
+              "error": 1.4675292969723586e-07
+            },
+            "scale": {
+              "time": 0.164041683,
+              "error": 1.7140197750009634e-07
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "BattleText_Common",
+      "nativeSamples": 1001,
+      "comparisons": {
+        "bisect-double": {
+          "maximumAbsoluteError": {
+            "x": 1.6381893743755427e-06,
+            "y": 0.002300223850625116,
+            "scale": 1.236328155407307e-07,
+            "alpha": 1.30791258046159e-07
+          },
+          "worst": {
+            "alpha": {
+              "time": 0.195416689,
+              "error": 1.30791258046159e-07
+            },
+            "scale": {
+              "time": 0.06416667,
+              "error": 1.236328155407307e-07
+            },
+            "y": {
+              "time": 0.193958357,
+              "error": 0.002300223850625116
+            },
+            "x": {
+              "time": 1.2658335,
+              "error": 1.6381893743755427e-06
+            }
+          }
+        },
+        "public-double": {
+          "maximumAbsoluteError": {
+            "x": 1.6381893743755427e-06,
+            "y": 0.00012183985532665531,
+            "scale": 1.236328155407307e-07,
+            "alpha": 1.30791258046159e-07
+          },
+          "worst": {
+            "alpha": {
+              "time": 0.195416689,
+              "error": 1.30791258046159e-07
+            },
+            "scale": {
+              "time": 0.06416667,
+              "error": 1.236328155407307e-07
+            },
+            "y": {
+              "time": 0.2916667,
+              "error": 0.00012183985532665531
+            },
+            "x": {
+              "time": 1.2658335,
+              "error": 1.6381893743755427e-06
+            }
+          }
+        },
+        "public-float32-direct-cubic": {
+          "maximumAbsoluteError": {
+            "x": 1.9429931654713073e-06,
+            "y": 2.3795544432658744e-05,
+            "scale": 1.5235900874266406e-07,
+            "alpha": 1.457748413091764e-07
+          },
+          "worst": {
+            "alpha": {
+              "time": 1.17979181,
+              "error": 1.457748413091764e-07
+            },
+            "scale": {
+              "time": 0.0175000019,
+              "error": 1.5235900874266406e-07
+            },
+            "y": {
+              "time": 0.240625024,
+              "error": 2.3795544432658744e-05
+            },
+            "x": {
+              "time": 1.43500018,
+              "error": 1.9429931654713073e-06
+            }
+          }
+        },
+        "public-float32-single-GPath": {
+          "maximumAbsoluteError": {
+            "x": 1.9429931654713073e-06,
+            "y": 1.950401000883062e-05,
+            "scale": 1.5235900874266406e-07,
+            "alpha": 1.457748413091764e-07
+          },
+          "worst": {
+            "alpha": {
+              "time": 1.17979181,
+              "error": 1.457748413091764e-07
+            },
+            "scale": {
+              "time": 0.0175000019,
+              "error": 1.5235900874266406e-07
+            },
+            "y": {
+              "time": 0.240625024,
+              "error": 1.950401000883062e-05
+            },
+            "x": {
+              "time": 1.43500018,
+              "error": 1.9429931654713073e-06
+            }
+          }
+        }
+      }
+    }
+  ],
+  "segmentDemonstrations": [
+    {
+      "trackIndex": 9,
+      "kind": 0,
+      "time": 0.1666666716337204,
+      "duration": 0.125,
+      "interiorInput": 0.5014965489897281,
+      "publicSelectedSegment": [
+        81,
+        82
+      ],
+      "conventionalSelectedSegment": [
+        80,
+        81
+      ],
+      "publicValue": 0.4133649075563171,
+      "conventionalValue": 0.41339520520001843,
+      "lastIntervalInput": 0.9965527290823907,
+      "publicLastIntervalValue": 1.0,
+      "conventionalLastIntervalValue": 0.9989686200705897,
+      "publicLastIntervalSelectedIndex": 200
+    },
+    {
+      "trackIndex": 12,
+      "kind": 0,
+      "time": 0.2916666865348816,
+      "duration": 0.125,
+      "interiorInput": 0.6316534837661423,
+      "publicSelectedSegment": [
+        81,
+        82
+      ],
+      "conventionalSelectedSegment": [
+        80,
+        81
+      ],
+      "publicValue": 0.2896788398636982,
+      "conventionalValue": 0.2897073720399998,
+      "lastIntervalInput": 0.9986175093567633,
+      "publicLastIntervalValue": 1.0,
+      "conventionalLastIntervalValue": 0.9951468871431092,
+      "publicLastIntervalSelectedIndex": 200
+    },
+    {
+      "trackIndex": 17,
+      "kind": 0,
+      "time": 0.5416666865348816,
+      "duration": 0.1666666716337204,
+      "interiorInput": 0.5343787611031459,
+      "publicSelectedSegment": [
+        81,
+        82
+      ],
+      "conventionalSelectedSegment": [
+        80,
+        81
+      ],
+      "publicValue": 0.2796428582042348,
+      "conventionalValue": 0.2796663651754363,
+      "lastIntervalInput": 0.9987940905857161,
+      "publicLastIntervalValue": 1.0,
+      "conventionalLastIntervalValue": 0.9960710244867923,
+      "publicLastIntervalSelectedIndex": 200
+    }
+  ]
+}
