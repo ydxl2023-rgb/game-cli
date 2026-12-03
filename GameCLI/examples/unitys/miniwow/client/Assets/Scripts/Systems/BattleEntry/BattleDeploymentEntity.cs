@@ -16,6 +16,9 @@ public sealed class BattleDeploymentEntity
     /// <summary>Detached resolution configuration retained by the initial match.</summary>
     private readonly FightRuleSnapshot inputs;
 
+    /// <summary>Original detached formation used when this configured stage only supports assembly.</summary>
+    private readonly FightReport formation;
+
     /// <summary>Unspent actions from the product's match response policy.</summary>
     public int remainingActions
     { get; private set; }
@@ -27,6 +30,7 @@ public sealed class BattleDeploymentEntity
         stageId = report.stageId;
         attemptId = report.attemptId;
         inputs = report.inputs;
+        formation = report.Capture();
         party = report.formation.OrderBy(lane => lane.number).Select(lane => new FightParticipant {
             instanceId = lane.hero.instanceId,
             modelId = lane.hero.modelId,
@@ -49,13 +53,26 @@ public sealed class BattleDeploymentEntity
     public FightReport Swap(int modelId)
     {
         int source = Array.FindIndex(party, hero => hero.modelId == modelId);
-        if (remainingActions <= 0 || source < 0 || party.Length < 2 || inputs == null)
+        if (remainingActions <= 0 || source < 0 || party.Length < 2)
             return null;
 
         int target = (source + 1) % party.Length;
         var reordered = party.ToArray();
         reordered[source] = party[target];
         reordered[target] = party[source];
+        if (inputs == null)
+        {
+            var assembly = formation.Capture();
+            var lanes = assembly.formation.OrderBy(lane => lane.number).ToArray();
+            for (int index = 0; index < lanes.Length; index++)
+                lanes[index].hero = reordered[index];
+
+            Array.Copy(reordered, party, party.Length);
+            remainingActions--;
+
+            return assembly;
+        }
+
         var participants = reordered.Select(hero => new HeroEntity(new HomeVillageSave {
             heroId = hero.modelId,
             healthPercent = hero.health

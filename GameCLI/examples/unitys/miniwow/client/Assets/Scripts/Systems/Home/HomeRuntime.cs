@@ -112,9 +112,10 @@ public sealed class HomeRuntime : GameRuntime
     }
 
     /// <summary>Starts hospital navigation using the existing player movement adapter.</summary>
-    public void NavigateHospital()
+    /// <param name="action">Optional guide owning the hospital's existing destination.</param>
+    public void NavigateHospital(TaskPresentationAction action = null)
     {
-        village.NavigateHospital();
+        village.NavigateHospital(action);
     }
 
     /// <summary>Starts the configured resident route for a task presentation.</summary>

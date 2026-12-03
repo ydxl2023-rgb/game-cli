@@ -167,6 +167,9 @@ public static class MiniwowRecruitSetup
         foreach (var property in ((JObject)rows["data"]).Properties())
         {
             var row = property.Value;
+            if ((int)row["ActorID"] == 0)
+                continue;
+
             string name = "RecruitHero" + (int)row["ID"];
             var existing = home.transform.Find(name);
             var root = existing ? existing.gameObject : new GameObject(name);

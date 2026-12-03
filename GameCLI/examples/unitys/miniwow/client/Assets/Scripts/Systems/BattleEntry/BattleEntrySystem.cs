@@ -29,6 +29,7 @@ public sealed class BattleEntrySystem : RuntimeSystem
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HomeSessionClosing>(OnSessionClosing);
         Subscribe<BattleGatheringSceneAvailable>(OnGatheringSceneAvailable);
+        Subscribe<BattleAssemblyReady>(OnAssemblyReady);
         Subscribe<ExploreMapPresentationChanged>(OnExploreMapPresentationChanged);
 
         return true;
@@ -53,7 +54,7 @@ public sealed class BattleEntrySystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var definition = Config.Excel.battleEntryConfig.Values.First();
-        var result = entry.Check(definition, tasks, home.village.heroes);
+        var result = entry.Check(definition, tasks, home.village.heroes, home.village.Snapshot().passedStages);
         if (result != 0)
         {
             if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
@@ -90,12 +91,15 @@ public sealed class BattleEntrySystem : RuntimeSystem
         }
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var definition = Config.Excel.battleEntryConfig.Values.First();
-        widget.Invalidate(definition, home.village.Snapshot().passedStages.Contains(definition.ID));
+        var passed = home.village.Snapshot().passedStages;
+        var definition = Config.Excel.battleEntryConfig.Values.FirstOrDefault(row => !passed.Contains(row.ID))
+            ?? Config.Excel.battleEntryConfig.Values.Last();
+        widget.Invalidate(definition, passed.Contains(definition.ID));
         widget.InvalidateResource(home.village.Count(definition.MapResourceItemID), definition.MapResourceLimit);
         RefreshExplorers(widget, home);
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        widget.InvalidateTask(tasks.GetTask(definition.TutorialTaskID));
+        widget.InvalidateTask(tasks.GetTasks()
+            .FirstOrDefault(task => task.configuration.ID == definition.TutorialTaskID));
         widget.ShowStage(false);
     }
 
@@ -131,7 +135,8 @@ public sealed class BattleEntrySystem : RuntimeSystem
         var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        entry.Select(Config.Excel.battleEntryConfig[widget.DisplayedStage()], tasks, home.village.heroes);
+        entry.Select(Config.Excel.battleEntryConfig[widget.DisplayedStage()], tasks, home.village.heroes,
+            home.village.Snapshot().passedStages);
         widget.ShowStage(true);
     }
 
@@ -146,7 +151,10 @@ public sealed class BattleEntrySystem : RuntimeSystem
             || !UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
             return;
 
-        var result = entry.Select(definition, tasks, home.village.heroes);
+        var result = entry.Select(definition, tasks, home.village.heroes, home.village.Snapshot().passedStages);
+        if (result == BattleEntryStatus.Available)
+            widget.Invalidate(definition, home.village.Snapshot().passedStages.Contains(definition.ID));
+
         widget.ShowFeedback(UIBattleEntry.TextFor(result));
     }
 
@@ -170,7 +178,7 @@ public sealed class BattleEntrySystem : RuntimeSystem
 
             return;
         }
-        var reason = entry.Check(definition, tasks, village.heroes);
+        var reason = entry.Check(definition, tasks, village.heroes, village.Snapshot().passedStages);
         var orderedIds = Config.Excel.fightLaneConfig.Values.Where(row => row.StageID == entry.selectedId)
             .OrderBy(row => row.Lane).Select(row => row.HeroID).ToArray();
         var report = reason == BattleEntryStatus.Available ? entry.Gather(village.heroes, orderedIds) : null;
@@ -221,6 +229,41 @@ public sealed class BattleEntrySystem : RuntimeSystem
         var village = home.village;
         foreach (int stageId in village.Snapshot().passedStages)
             ReportPassed(stageId);
+
+        foreach (var assembly in village.Snapshot().assemblies)
+            ReportAssembly(assembly.Key, assembly.Value.Count);
+    }
+
+    /// <summary>Accepts only the current runtime's actual ready formation as an assembly observation.</summary>
+    /// <param name="message">Actual source gathering readiness.</param>
+    private void OnAssemblyReady(BattleAssemblyReady message)
+    {
+        var runtime = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
+        if (!runtime || !ReferenceEquals(runtime, message.owner))
+            return;
+
+        var report = runtime.CaptureGatheredReport();
+        if (report == null)
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home.village.RecordAssembly(report))
+            return;
+
+        ReportAssembly(report.stageId, home.village.Snapshot().assemblies[report.stageId].Count);
+        XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
+    /// <summary>Publishes a durable assembly count independently of victory and battle rewards.</summary>
+    /// <param name="stageId">Actually gathered stage.</param>
+    /// <param name="count">Absolute committed attempt count.</param>
+    private static void ReportAssembly(int stageId, long count)
+    {
+        XPluginUtility.FireEvent(new TaskProgressReported {
+            condition = Config.ETaskConditionType.AssembleTargetFixBossTimes,
+            param1 = stageId,
+            value = count
+        });
     }
 
     /// <summary>Reports absolute stage completion.</summary>

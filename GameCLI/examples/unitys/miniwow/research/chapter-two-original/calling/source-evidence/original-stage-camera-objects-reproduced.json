@@ -1,0 +1,182 @@
+{
+  "scope": "Original serialized objects and resolved script; no native method bodies recovered.",
+  "source": "extracted-resources\\webdata\\data.unity3d",
+  "sourceSha256": "bc10be6971cb86ef308619517160bc30b0d4800b376c484adfe85b1881b7a00f",
+  "unityPyVersion": "1.25.3",
+  "rows": [
+    {
+      "gameObjectFile": "level0",
+      "gameObjectPathId": 4,
+      "gameObject": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 9
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 13
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 20
+            }
+          }
+        ],
+        "m_Layer": 0,
+        "m_Name": "Stage Camera",
+        "m_Tag": 0,
+        "m_IsActive": true
+      },
+      "components": [
+        {
+          "pathId": 9,
+          "type": "Transform",
+          "tree": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4
+            },
+            "m_LocalRotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "m_LocalPosition": {
+              "x": 3.5272045135498047,
+              "y": -5.0,
+              "z": 0.0
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "m_Children": [],
+            "m_Father": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            }
+          }
+        },
+        {
+          "pathId": 13,
+          "type": "Camera",
+          "tree": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 4
+            },
+            "m_Enabled": 1,
+            "m_ClearFlags": 3,
+            "m_BackGroundColor": {
+              "r": 0.1921568661928177,
+              "g": 0.3019607961177826,
+              "b": 0.4745098054409027,
+              "a": 0.0
+            },
+            "m_projectionMatrixMode": 1,
+            "m_GateFitMode": 2,
+            "m_Iso": 200,
+            "m_ShutterSpeed": 0.004999999888241291,
+            "m_Aperture": 16.0,
+            "m_FocusDistance": 10.0,
+            "m_FocalLength": 50.0,
+            "m_BladeCount": 5,
+            "m_Curvature": {
+              "x": 2.0,
+              "y": 11.0
+            },
+            "m_BarrelClipping": 0.25,
+            "m_Anamorphism": 0.0,
+            "m_SensorSize": {
+              "x": 36.0,
+              "y": 24.0
+            },
+            "m_LensShift": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_NormalizedViewPortRect": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "near clip plane": -30.0,
+            "far clip plane": 30.0,
+            "field of view": 60.0,
+            "orthographic": true,
+            "orthographic size": 5.0,
+            "m_Depth": 1.0,
+            "m_CullingMask": {
+              "m_Bits": 32
+            },
+            "m_RenderingPath": -1,
+            "m_TargetTexture": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_TargetDisplay": 0,
+            "m_TargetEye": 0,
+            "m_HDR": false,
+            "m_AllowMSAA": true,
+            "m_AllowDynamicResolution": false,
+            "m_ForceIntoRT": false,
+            "m_OcclusionCulling": true,
+            "m_StereoConvergence": 10.0,
+            "m_StereoSeparation": 0.02199999988079071
+          }
+        },
+        {
+          "pathId": 20,
+          "type": "MonoBehaviour",
+          "rawHex": "000000000400000000000000010000000100000005040000000000000000000001000000",
+          "sha256": "868a5537317abefa24c51084802277f9bf46c71a1bf663d4d226cb6da4c98cc0",
+          "scriptPPtr": {
+            "fileId": 1,
+            "pathId": 1029,
+            "external": "globalgamemanagers.assets"
+          },
+          "scripts": [
+            {
+              "file": "globalgamemanagers.assets",
+              "pathId": 1029,
+              "tree": {
+                "m_Name": "StageCamera",
+                "m_ExecutionOrder": 0,
+                "m_PropertiesHash": {
+                  "bytes[0]": 142,
+                  "bytes[1]": 85,
+                  "bytes[2]": 180,
+                  "bytes[3]": 119,
+                  "bytes[4]": 33,
+                  "bytes[5]": 58,
+                  "bytes[6]": 222,
+                  "bytes[7]": 213,
+                  "bytes[8]": 136,
+                  "bytes[9]": 118,
+                  "bytes[10]": 152,
+                  "bytes[11]": 230,
+                  "bytes[12]": 152,
+                  "bytes[13]": 104,
+                  "bytes[14]": 221,
+                  "bytes[15]": 95
+                },
+                "m_ClassName": "StageCamera",
+                "m_Namespace": "FairyGUI",
+                "m_AssemblyName": "FairyGUI"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

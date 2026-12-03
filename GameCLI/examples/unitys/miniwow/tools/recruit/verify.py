@@ -21,8 +21,24 @@ groups = {row['GroupID'] for row in tables['RecruitDialogue'].values()}
 for row in tables['RecruitStep'].values():
     assert str(row['ID']) in tasks and str(row['RequiredTaskID']) in tasks
     assert row['DialogueGroupID'] in groups
-    assert row['Kind'] in [1,2,3]
+    assert row['Kind'] in [1,2,3,4,5]
     if row['Kind'] == 3:
         assert str(row['HeroID']) in tables['RecruitHero']
         assert tasks[str(row['ID'])]['Param1'] == row['HeroID']
+    if row['Kind'] == 5:
+        native = json.loads((root / 'research/config-study/tables/tbglobal.json').read_text(encoding='utf8'))[0]
+        candidates = [hero['ID'] for hero in tables['RecruitHero'].values() if hero['TaskID'] == row['ID']]
+        assert candidates == native['HeroCallFirst']['Pool']
+        assert row['HeroID'] == native['HeroCallFirst']['DrawHero']
+        assert row['CostItemID'] == native['HeroCallBase']['NeedItem']
+        assert row['CostCount'] == native['HeroCallBase']['NeedNum']
+results = json.loads((args.output / 'json/RecruitResultConfig.bytes').read_text(encoding='utf8'))['data']
+heroes = {row['ID']: row for row in json.loads((root / 'research/config-study/tables/tbhero.json').read_text())}
+stars = {row['ID']: row for row in json.loads((root / 'research/config-study/tables/tbherostar.json').read_text())}
+assert set(results) == {'143', '127', '139'}
+for row in results.values():
+    hero = heroes[row['ID']]
+    assert row['InitialStar'] == hero['InitStar'] == 1
+    assert row['ChipID'] == hero['ChipID']
+    assert row['StarCost'] == stars[hero['StarGroup'] * 1000 + hero['InitStar']]['CostValue'] > 0
 print(json.dumps({'passed':True,'tables':{key:len(value) for key,value in tables.items()}}))

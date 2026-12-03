@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import sys
 import hashlib
+import argparse
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'research/python-libs'))
@@ -10,14 +11,23 @@ import UnityPy
 
 cache = ROOT / 'wxecf0e106809a477d/game-cache/StreamingAssets'
 download = ROOT / 'research/downloaded-bundles'
-assets = ROOT / 'client/Assets/Data/Scenes/Home/Opening/Recovered'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('names', nargs='*')
+parser.add_argument('--folder', default='Assets/Data/Scenes/Home/Opening/Recovered')
+parser.add_argument('--evidence-prefix')
+parser.add_argument('--mesh-identity-paths', action='store_true',
+                    help='Retain distinct original mesh PathIDs when source objects share a name.')
+args = parser.parse_args()
+assets = ROOT / 'client' / args.folder
 assets.mkdir(parents=True, exist_ok=True)
 names = ('e_jiaoshui_1', 'e_scene_xinshou_point_1', 'e_guide1_initial_1_fire',
          'e_scene_jianzhu_fire_auction_1', 'e_scene_jianzhu_fire_hotel_1', 'e_scene_jianzhu_fire_priest_1')
-if len(sys.argv) > 1:
-    names = tuple(sys.argv[1:])
-bundles = [next(download.glob('*' + name + '_*.bundle')) for name in names]
-bundles += [next(cache.glob('assets_data_effects_' + name + '_*.bundle')) for name in ('materials', 'models', 'textures')]
+if args.names:
+    names = tuple(args.names)
+bundles = [next(download.glob('assets_data_effects_prefabs_' + name + '_*.bundle')) for name in names]
+for name in ('materials', 'models', 'textures'):
+    matches = list(cache.glob('assets_data_effects_' + name + '_*.bundle'))
+    bundles.append(matches[0] if matches else next(download.glob('assets_data_effects_' + name + '_*.bundle')))
 environment = UnityPy.load(*map(str, bundles))
 imports = {}
 
@@ -54,6 +64,7 @@ def collect(pointer):
     transform = pointer.read()
     game_object = transform.m_GameObject.read()
     result = dict(name=game_object.m_Name, active=game_object.m_IsActive, transform=pointer.read_typetree(), children=[])
+    result['outputFolder'] = args.folder
     for component in game_object.m_Component:
         obj = component.component
         if obj.type.name == 'ParticleSystem':
@@ -107,13 +118,15 @@ def collect(pointer):
                         texture.image.save(path)
                         record_import(value.m_Texture, path, 'Original particle trail material texture')
                         trail_textures[key] = path.relative_to(ROOT / 'client').as_posix()
-                result['trail'] = dict(material=trail_pointer.read_typetree(), textures=trail_textures)
+                result['trail'] = dict(material=trail_pointer.read_typetree(), textures=trail_textures,
+                    outputFolder=args.folder)
             if renderer.m_Mesh.path_id and renderer.m_Mesh.m_FileID > 0 and 'unity default resources' in str(renderer.m_Mesh.assetsfile.externals[renderer.m_Mesh.m_FileID - 1].path).lower():
                 result['builtinMesh'] = renderer.m_Mesh.path_id
                 continue
             if renderer.m_Mesh.path_id:
                 mesh = renderer.m_Mesh.read()
-                path = assets / (mesh.m_Name + '.obj')
+                suffix = '_' + str(renderer.m_Mesh.path_id) if args.mesh_identity_paths else ''
+                path = assets / (mesh.m_Name + suffix + '.obj')
                 path.write_text(mesh.export(), encoding='utf-8')
                 record_import(renderer.m_Mesh, path, 'Original particle mesh')
                 result['mesh'] = path.relative_to(ROOT / 'client').as_posix()
@@ -123,13 +136,19 @@ def collect(pointer):
 
 records = []
 for name in names:
-    root = environment.container['assets/data/effects/prefabs/' + name + '.prefab'].read()
+    # UnityPy may retain the same container path for a prefab and several mesh subassets.
+    # Preserve the container mapping and select its uniquely typed GameObject pointer.
+    location = 'assets/data/effects/prefabs/' + name + '.prefab'
+    matches = [pointer for path, pointer in environment.container.items()
+               if path == location and pointer.type.name == 'GameObject']
+    assert len(matches) == 1, (name, len(matches))
+    root = matches[0].read()
     records.append(collect(root.m_Component[0].component))
 prefix = 'arrow' if names == ('e_ui_jiantou_1',) else 'smoke' if names == ('e_jianzhu_jiesuo_priest_smoke_1',) else 'recruit' if names == ('e_chouka_2',) else 'effects'
-path = ROOT / ('tools/prebattle-fidelity/' + prefix + '-source.json')
+path = ROOT / ((args.evidence_prefix or 'tools/prebattle-fidelity/' + prefix) + '-source.json')
 path.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding='utf-8')
 sources = [dict(path=path.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
            for path in bundles]
-(path.parent / (prefix + '-imports.json')).write_text(json.dumps(dict(bundles=sources,
+path.with_name(path.stem.replace('-source','-imports') + '.json').write_text(json.dumps(dict(bundles=sources,
     assets=list(imports.values())), indent=2, ensure_ascii=False), encoding='utf-8')
 print(json.dumps(dict(effects=[row['name'] for row in records], dependencies=len(list(assets.iterdir())))))

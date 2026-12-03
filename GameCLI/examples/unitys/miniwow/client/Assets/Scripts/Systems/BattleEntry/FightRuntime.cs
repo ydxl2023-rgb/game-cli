@@ -12,6 +12,14 @@ public sealed class FightClosed : IEvent
     public FightRuntime owner { get; set; }
 }
 
+/// <summary>Reports an actual ready assembly owned by the current runtime.</summary>
+public sealed class BattleAssemblyReady : IEvent
+{
+    /// <summary>Runtime whose original world formation reached readiness.</summary>
+    public FightRuntime owner
+    { get; set; }
+}
+
 /// <summary>Owns the battle screen and playback cursor until the player returns to town.</summary>
 public sealed class FightRuntime : GameRuntime
 {
@@ -54,6 +62,12 @@ public sealed class FightRuntime : GameRuntime
     /// <summary>Local match response's editable party action budget.</summary>
     private BattleDeploymentEntity deployment;
 
+    /// <summary>Whether this configured delivery stops at gathering before combat is implemented.</summary>
+    private bool assemblyOnly;
+
+    /// <summary>Whether this exact runtime has reported its actual original gathering readiness.</summary>
+    private bool gathered;
+
     /// <summary>Attaches the proposed report before the first loading tick.</summary>
     /// <param name="battle">Calculated attempt.</param>
     public void Prepare(FightReport battle)
@@ -61,6 +75,9 @@ public sealed class FightRuntime : GameRuntime
         report = battle.CapturePlayback();
         report.inputs = battle.inputs?.Capture();
         deployment = new BattleDeploymentEntity(report);
+        var definition = Config.Excel.battleEntryConfig[report.stageId];
+        assemblyOnly = Config.Excel.taskConfig[definition.TutorialTaskID].TaskConditionType
+            == Config.ETaskConditionType.AssembleTargetFixBossTimes;
     }
 
     /// <summary>Receives the current Home scene's camera and detached gathering points.</summary>
@@ -68,6 +85,13 @@ public sealed class FightRuntime : GameRuntime
     public void BindGatheringScene(BattleGatheringSceneAvailable scene)
     {
         gatheringScene = scene;
+    }
+
+    /// <summary>Provides a detached assembly only after this runtime has reached its original ready callback.</summary>
+    /// <returns>The actual gathered party, or null before readiness.</returns>
+    public FightReport CaptureGatheredReport()
+    {
+        return gathered ? report.Capture() : null;
     }
 
     /// <summary>Accepts an exchange only while the current deployment still owns the controls.</summary>
@@ -175,8 +199,12 @@ public sealed class FightRuntime : GameRuntime
                     return;
                 }
                 screen.Assemble(report, Cancel, OnGatheringReady, gatheringScene);
+                if (assemblyOnly)
+                    screen.Passage().LimitToAssembly();
             }
             if (!screen.Passage().TickGather(deltaTime)) return;
+            if (assemblyOnly)
+                return;
             OpenRooms();
         }
         catch (System.Exception error)
@@ -256,7 +284,9 @@ public sealed class FightRuntime : GameRuntime
     /// <summary>Notifies the town camera after the active deployment reaches its ready state.</summary>
     private void OnGatheringReady()
     {
+        gathered = true;
         XPluginUtility.FireEvent(new BattleGatheringReady());
+        XPluginUtility.FireEvent(new BattleAssemblyReady { owner = this });
     }
 
     /// <summary>Creates one room per configured lane and attaches its camera to the HUD.</summary>

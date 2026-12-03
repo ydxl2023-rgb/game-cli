@@ -744,6 +744,20 @@ public sealed class HomeScene : MonoBehaviour
         return sceneCamera.WorldToScreenPoint(player.position);
     }
 
+    /// <summary>Projects the original BuildingPlayer collection arc between its authored world points.</summary>
+    /// <param name="progress">Normalized original quarter-second coin progress.</param>
+    /// <returns>The current world arc projected by the existing Home camera.</returns>
+    public Vector3 GetHospitalIncomeFlightScreenPoint(float progress)
+    {
+        Vector3 start = hospitalPeopleAnchor.position + Vector3.up * 1.5f;
+        Vector3 end = player.position + Vector3.up;
+        Vector3 control = (start + end) * .5f + Vector3.up * 2;
+        Vector3 point = (1 - progress) * (1 - progress) * start
+            + 2 * (1 - progress) * progress * control + progress * progress * end;
+
+        return sceneCamera.WorldToScreenPoint(point);
+    }
+
     /// <summary>Stops both camera and interaction gestures behind full-page presentation.</summary>
     /// <param name="value">Whether scene gestures are enabled.</param>
     public void SetInputEnabled(bool value)

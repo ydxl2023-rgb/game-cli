@@ -723,6 +723,13 @@ public sealed class BattlePassageView : MonoBehaviour
         }
     }
 
+    /// <summary>Leaves the original gathering visible while combat for this stage remains outside the delivery.</summary>
+    internal void LimitToAssembly()
+    {
+        depart.onClick.RemoveListener(Depart);
+        depart.onClick.AddListener(OnAssemblyDepart);
+    }
+
     /// <summary>Advances arrivals, departure through the portal and iris closure.</summary>
     /// <param name="dt">Elapsed frame time.</param>
     /// <returns>Whether the portal transition has finished.</returns>
@@ -1389,6 +1396,12 @@ public sealed class BattlePassageView : MonoBehaviour
         return gatheringScene.transfer + new Vector3(
             (horizontal * 2f - 1f) * gatheringTransferSpread, 0,
             (depth * 2f - 1f) * gatheringTransferSpread);
+    }
+
+    /// <summary>Reports the existing unavailable-feature feedback instead of fabricating a later chapter's battle.</summary>
+    private void OnAssemblyDepart()
+    {
+        status.text = CommonText.Get(Config.Excel.TEXT_HOME_PENDING);
     }
 
 }

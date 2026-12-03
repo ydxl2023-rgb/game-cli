@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIRecruitWhistle",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "UIRecruitWhistle",
+      "name": "UIRecruitWhistle",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      "children": [
+        {
+          "id": "FractureClick",
+          "name": "FractureClick",
+          "element": "Button",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "children": []
+        },
+        {
+          "id": "WhistleEffect",
+          "name": "WhistleEffect",
+          "element": "Image",
+          "rect": {
+            "x": 156,
+            "y": 390,
+            "width": 768,
+            "height": 768
+          },
+          "children": []
+        },
+        {
+          "id": "WhistleCaptionBacking",
+          "name": "WhistleCaptionBacking",
+          "element": "Image",
+          "rect": {
+            "x": 228,
+            "y": 1210,
+            "width": 619.5,
+            "height": 202.5
+          },
+          "children": []
+        },
+        {
+          "id": "IdleCaption",
+          "name": "IdleCaption",
+          "element": "Text",
+          "rect": {
+            "x": 415.5,
+            "y": 1290,
+            "width": 300,
+            "height": 60
+          },
+          "children": [],
+          "text": {
+            "content": "剩余急召：<color=#ff0000>1</color>次",
+            "fontSize": 32,
+            "color": "#fff5e4",
+            "alignment": "center"
+          }
+        },
+        {
+          "id": "FractureCaption",
+          "name": "FractureCaption",
+          "element": "Text",
+          "rect": {
+            "x": 415.5,
+            "y": 1290,
+            "width": 300,
+            "height": 60
+          },
+          "children": [],
+          "text": {
+            "content": "剩余急召：<color=#ff0000>0</color>次",
+            "fontSize": 32,
+            "color": "#fff5e4",
+            "alignment": "center"
+          }
+        }
+      ]
+    }
+  ]
+}

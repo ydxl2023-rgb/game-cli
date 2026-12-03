@@ -84,6 +84,39 @@
           0,
           0,
           1
+        ],
+        [
+          60217,
+          1,
+          60021,
+          60212,
+          3032,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          60218,
+          4,
+          60004,
+          60217,
+          3029,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          60219,
+          5,
+          60004,
+          60218,
+          3033,
+          139,
+          81001,
+          1,
+          0
         ]
       ]
     },
@@ -154,6 +187,22 @@
           16062002,
           16062003,
           "Assets/Data/Widgets/Recruit/Portraits/Conversation_hero_20029.png",
+          0
+        ],
+        [
+          3032001,
+          3032,
+          16064002,
+          16064003,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_brother_1.png",
+          0
+        ],
+        [
+          3033001,
+          3033,
+          16066002,
+          16066003,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_doghouse_1.png",
           0
         ]
       ]
@@ -250,6 +299,54 @@
           40.38,
           100,
           500000
+        ],
+        [
+          143,
+          0,
+          60219,
+          307143,
+          "hero_20043",
+          "Assets/Data/Scenes/Town/Spine/hero_20043/Skeleton.asset",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          500000
+        ],
+        [
+          127,
+          0,
+          60219,
+          307127,
+          "hero_20027",
+          "Assets/Data/Scenes/Town/Spine/hero_20027/Skeleton.asset",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          500000
+        ],
+        [
+          139,
+          0,
+          60219,
+          307139,
+          "hero_20039",
+          "Assets/Data/Scenes/Town/Spine/hero_20039/Skeleton.asset",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          500000
         ]
       ]
     },
@@ -287,10 +384,6 @@
         [
           "DescriptionTextID",
           "int"
-        ],
-        [
-          "PartyActionCharges",
-          "int"
         ]
       ],
       "rows": [
@@ -302,8 +395,17 @@
           370,
           308001,
           308002,
-          308003,
-          3
+          308003
+        ],
+        [
+          101002,
+          1,
+          60101,
+          60220,
+          752,
+          308001,
+          308020,
+          308003
         ]
       ]
     }
@@ -360,6 +462,26 @@
       "这哨声真刺耳……不过，我听见了。说吧，谁需要从黑暗里消失？"
     ],
     [
+      16064002,
+      "TEXT_RECRUIT_SPEAKER_3032001",
+      "兄弟雷恩"
+    ],
+    [
+      16064003,
+      "TEXT_RECRUIT_DIALOGUE_3032001",
+      "霍尔山越往深处越危险。只靠现在的人手，恐怕撑不到山顶。狮鹫哨还能再响一次。把最后一次急召用在刀刃上。"
+    ],
+    [
+      16066002,
+      "TEXT_RECRUIT_SPEAKER_3033001",
+      "狮鹫管理员"
+    ],
+    [
+      16066003,
+      "TEXT_RECRUIT_DIALOGUE_3033001",
+      "嚯，这次回信的都是硬茬。他们愿意来，但老手从不白跑一趟。"
+    ],
+    [
       307129,
       "TEXT_RECRUIT_HERO_129",
       "影刃凯"
@@ -368,6 +490,21 @@
       307133,
       "TEXT_RECRUIT_HERO_133",
       "快枪托比"
+    ],
+    [
+      307143,
+      "TEXT_RECRUIT_HERO_143",
+      "护阵科恩"
+    ],
+    [
+      307127,
+      "TEXT_RECRUIT_HERO_127",
+      "铁壁格伦"
+    ],
+    [
+      307139,
+      "TEXT_RECRUIT_HERO_139",
+      "寒冰雷姆"
     ],
     [
       308001,
@@ -455,29 +592,39 @@
       "狮鹫管理员"
     ],
     [
-      309201,
-      "TEXT_FIGHT_EDIT_TEAM",
-      "点击英雄编辑队伍  剩余：<color=#FFE34D>{0}次</color>"
+      308020,
+      "TEXT_BATTLE_OLD_ROAD_NAME",
+      "2.旧山道"
     ],
     [
-      309202,
-      "TEXT_FIGHT_SWAP",
-      "交换"
+      308021,
+      "TEXT_RECRUIT_CALL_COST",
+      "招募  {0}"
     ],
     [
-      309203,
-      "TEXT_FIGHT_REPLACE",
-      "替换"
+      308022,
+      "TEXT_RECRUIT_CALL_MISSING",
+      "狮鹫哨不足"
     ],
     [
-      309204,
-      "TEXT_FIGHT_HEALTH",
-      "生命：{0}%"
+      308023,
+      "TEXT_RECRUIT_CALL_FIRST_COMPLETE",
+      "本章首次招募已完成"
     ],
     [
-      309205,
-      "TEXT_FIGHT_NO_SWAPS",
-      "没有行动次数"
+      308024,
+      "TEXT_RECRUIT_CALL_UNAVAILABLE",
+      "该招募方式尚未开放"
+    ],
+    [
+      308025,
+      "TEXT_RECRUIT_CALL_RESULT",
+      "获得英雄：{0}"
+    ],
+    [
+      308026,
+      "TEXT_RECRUIT_PIECES",
+      "{0}/{1}"
     ]
   ],
   "sources": [
@@ -494,6 +641,14 @@
       "sha256": "37e0dec20ec43b788fc117e5e6d994685743940a63582b6e42b9c9778d5388db"
     },
     {
+      "path": "research/config-study/tables/tbherostar.json",
+      "sha256": "0c0dd42c40a008059091d9797467d8b97de1a0330e3c1c26757d374624ec1d0f"
+    },
+    {
+      "path": "research/config-study/tables/tbitem.json",
+      "sha256": "23f16c6cf10d4aab341180a641de1807ace6a64a4045ede20e2cc6ef41d7ebbd"
+    },
+    {
       "path": "research/config-study/tables/tbbattle.json",
       "sha256": "a081ce415888441b6b1d59815b005524e00bf97b0b7d4f079c08bd00971757b2"
     },
@@ -504,6 +659,10 @@
     {
       "path": "research/config-study/tables/tbfeatureunlock.json",
       "sha256": "2e3f27639a352290a2007d12c49b5aa8a05acff1f833a41225a2a7088c57f06e"
+    },
+    {
+      "path": "research/config-study/tables/tbglobal.json",
+      "sha256": "2f5c4cecdce81447ee7fc25b226f02be0e5c4054e3fa76f156337d9aae570368"
     }
   ],
   "adaptations": [

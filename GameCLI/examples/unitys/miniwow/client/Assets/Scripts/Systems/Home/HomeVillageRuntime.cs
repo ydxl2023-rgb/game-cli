@@ -9,7 +9,19 @@ public sealed class HomeVillageChanged : IEvent { }
 public sealed class HomeVillageTreatmentProgress : IEvent { }
 
 /// <summary>Reports arrival at the hospital interaction point.</summary>
-public sealed class HomeHospitalArrived : IEvent { }
+public sealed class HomeHospitalArrived : IEvent
+{
+    /// <summary>Optional task guide that owns this actual hospital walk.</summary>
+    public TaskPresentationAction action
+    { get; set; }
+
+    /// <summary>Whether the owned route reached its authored hospital destination.</summary>
+    public bool arrived
+    { get; set; } = true;
+}
+
+/// <summary>Reports the player's actual entry into the hospital's authored interaction range.</summary>
+public sealed class HospitalIncomeEntered : IEvent { }
 
 /// <summary>Executes hero navigation and recovery against the original Home navigation data.</summary>
 public sealed class HomeVillageRuntime
@@ -22,6 +34,9 @@ public sealed class HomeVillageRuntime
 
     /// <summary>Whether this scene instance installed the persisted travel intent.</summary>
     private bool traveling;
+
+    /// <summary>Whether the player was already inside the hospital interaction range on the preceding world tick.</summary>
+    private bool insideHospital;
 
     /// <summary>Excursion stage whose actual navigation route is installed in this scene.</summary>
     private ExplorePhase exploreRoutePhase;
@@ -54,6 +69,11 @@ public sealed class HomeVillageRuntime
         var village = home.village;
         scene.ShowVillage(home.opening, village);
         MoveToDestination(home.FindActor(scene.GetPlayerId()), elapsed);
+        bool atHospital = scene.IsPlayerAtHospital();
+        if (atHospital && !insideHospital && scene.AcceptsInput())
+            XPluginUtility.PostEvent(new HospitalIncomeEntered());
+
+        insideHospital = atHospital;
         MoveExplorer(home);
         dispatch.Tick(home);
         if (village.recovery == HeroRecoveryPhase.Traveling)
@@ -80,11 +100,13 @@ public sealed class HomeVillageRuntime
     }
 
     /// <summary>Requests a real player route on the recovered navigation mesh.</summary>
-    public void NavigateHospital()
+    /// <param name="action">Optional guide that owns this existing authored route.</param>
+    public void NavigateHospital(TaskPresentationAction action = null)
     {
         CancelNavigation();
         navigationRoute = scene.CalculateHospitalRoute();
         navigationCorner = 0;
+        residentAction = action;
     }
 
     /// <summary>Starts a resident route without changing the task or opening a page prematurely.</summary>
@@ -117,6 +139,8 @@ public sealed class HomeVillageRuntime
 
             XPluginUtility.FireEvent(finished);
         }
+        else if (action != null)
+            XPluginUtility.FireEvent(new HomeHospitalArrived { action = action, arrived = false });
     }
 
     /// <summary>Cancels only a route still owned by the specified external presentation.</summary>
@@ -230,7 +254,7 @@ public sealed class HomeVillageRuntime
             XPluginUtility.PostEvent(finished);
         }
         else if (arrived)
-            XPluginUtility.PostEvent(new HomeHospitalArrived());
+            XPluginUtility.PostEvent(new HomeHospitalArrived { action = action });
     }
 
 }

@@ -20,6 +20,35 @@ public static class MiniwowStoryDetailsSetup
         EditorApplication.update += OnUpdate;
     }
 
+    /// <summary>Restores existing hospital details after formal reconstruction without changing other systems.</summary>
+    /// <param name="includeEntry">Whether the hospital world entry was also regenerated.</param>
+    public static void InstallHospitalDetails(bool includeEntry)
+    {
+        if (includeEntry)
+            InstallHospital();
+
+        InstallPatient();
+    }
+
+    /// <summary>Refreshes configured reward artwork without rebuilding opening controls or video.</summary>
+    public static void RefreshRewardItems()
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string path = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var binding = new SerializedObject(root.GetComponent<UIHomeOpening>());
+            BindRewardItems(binding);
+            binding.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
     /// <summary>Processes authoring only outside Play mode.</summary>
     private static void OnUpdate()
     {
@@ -211,36 +240,7 @@ public static class MiniwowStoryDetailsSetup
         }
     }
 
-    /// <summary>Restores existing hospital details after formal reconstruction without changing other systems.</summary>
-    /// <param name="includeEntry">Whether the hospital world entry was also regenerated.</param>
-    public static void InstallHospitalDetails(bool includeEntry)
-    {
-        if (includeEntry)
-            InstallHospital();
-
-        InstallPatient();
-    }
-
-    /// <summary>Refreshes configured reward artwork without rebuilding opening controls or video.</summary>
-    private static void RefreshRewardItems()
-    {
-        MiniwowAndroidBuildSetup.RequireIdentity();
-        const string path = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
-        var root = PrefabUtility.LoadPrefabContents(path);
-        try
-        {
-            var binding = new SerializedObject(root.GetComponent<UIHomeOpening>());
-            BindRewardItems(binding);
-            binding.ApplyModifiedPropertiesWithoutUndo();
-            PrefabUtility.SaveAsPrefabAsset(root, path);
-        }
-        finally
-        {
-            PrefabUtility.UnloadPrefabContents(root);
-        }
-    }
-
-    /// <summary>Binds existing shared item display rows and rejects incomplete first-chapter reward artwork.</summary>
+    /// <summary>Binds shared item display rows and rejects incomplete delivered chapter reward artwork.</summary>
     /// <param name="binding">The opening page's native serialized references.</param>
     private static void BindRewardItems(SerializedObject binding)
     {
@@ -263,13 +263,13 @@ public static class MiniwowStoryDetailsSetup
             File.ReadAllText("Assets/Data/Jsons/Excels/TaskChapterConfig.bytes"));
         var tasks = Newtonsoft.Json.JsonConvert.DeserializeObject<Config.TaskConfig>(
             File.ReadAllText("Assets/Data/Jsons/Excels/TaskConfig.bytes"));
-        foreach (int taskId in chapters.data[1].TaskIDs)
+        foreach (int taskId in chapters.data[1].TaskIDs.Concat(chapters.data[2].TaskIDs))
         {
             foreach (var reward in tasks.data[taskId].Rewards)
             {
                 if (!items.data.TryGetValue(reward.Id, out var item)
                     || !AssetDatabase.LoadAssetAtPath<Sprite>(item.IconPath))
-                    throw new InvalidOperationException("First-chapter reward display is missing: " + reward.Id);
+                    throw new InvalidOperationException("Delivered chapter reward display is missing: " + reward.Id);
             }
         }
     }

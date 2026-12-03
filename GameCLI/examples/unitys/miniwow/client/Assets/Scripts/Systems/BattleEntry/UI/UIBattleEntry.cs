@@ -29,6 +29,38 @@ public sealed class ReqBattleEntryClose : UIRequestEvent { }
 [Config("Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
 {
+    /// <summary>Original configuration identity represented by the first boss-list row.</summary>
+    [SerializeField]
+    private int firstStageId;
+
+    /// <summary>Original configuration identity represented by the old-road boss-list row.</summary>
+    [SerializeField]
+    private int oldRoadId;
+
+    /// <summary>Original first boss-list backing.</summary>
+    [SerializeField]
+    private Image firstStageBacking;
+
+    /// <summary>Original old-road boss-list backing.</summary>
+    [SerializeField]
+    private Image oldRoadBacking;
+
+    /// <summary>Original selected boss backing.</summary>
+    [SerializeField]
+    private Sprite selectedStageSprite;
+
+    /// <summary>Original unselected boss backing.</summary>
+    [SerializeField]
+    private Sprite normalStageSprite;
+
+    /// <summary>Original new-boss marker moved to the selected unpassed source row.</summary>
+    [SerializeField]
+    private RectTransform newStageMarker;
+
+    /// <summary>Original second-stage lock retained until the actual preceding boss is passed.</summary>
+    [SerializeField]
+    private GameObject oldRoadLock;
+
     /// <summary>Native animation clip generated from the original map transition tracks.</summary>
     [SerializeField]
     private Animation mapEntrance;
@@ -137,6 +169,12 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
             return;
 
         displayedStage = definition.ID;
+        oldRoadLock.SetActive(definition.ID == firstStageId && !cleared);
+        firstStageBacking.sprite = definition.ID == firstStageId ? selectedStageSprite : normalStageSprite;
+        oldRoadBacking.sprite = definition.ID == oldRoadId ? selectedStageSprite : normalStageSprite;
+        oldRoadBacking.color = Color.white;
+        newStageMarker.SetParent(definition.ID == oldRoadId ? oldRoadBacking.transform : firstStageBacking.transform,
+            false);
         vm.FirstDrop = DropIcon(definition.PreviewItemIDs[0]);
         vm.SecondDrop = DropIcon(definition.PreviewItemIDs[1]);
         vm.ThirdDrop = DropIcon(definition.PreviewItemIDs[2]);
@@ -145,6 +183,7 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         vm.Title = CommonText.Get(definition.AreaTitleTextID);
         vm.DetailTitle = CommonText.Get(definition.TitleTextID);
         vm.StageName = CommonText.Get(definition.NameTextID);
+        vm.FirstStageName = CommonText.Get(Config.Excel.battleEntryConfig[firstStageId].NameTextID);
         vm.Description = CommonText.Get(definition.DescriptionTextID);
         vm.Power = string.Format(CommonText.Get(Config.Excel.TEXT_BATTLE_ENTRY_POWER), string.Empty);
         vm.PowerNumber = definition.RecommendPower.ToString();
@@ -231,7 +270,8 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         };
         vm.DropTipVisible = false;
         vm.StageClick = Send<ReqBattleEntryStage>;
-        vm.SelectClick = button => Send(new ReqBattleEntrySelect { stageId = displayedStage });
+        vm.SelectClick = button => Send(new ReqBattleEntrySelect { stageId = firstStageId });
+        vm.OldRoadClick = button => Send(new ReqBattleEntrySelect { stageId = oldRoadId });
         vm.GatherClick = Send<ReqBattleEntryGather>;
         vm.StageBackClick = button =>
         {

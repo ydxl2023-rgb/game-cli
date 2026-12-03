@@ -22,6 +22,7 @@ def collect():
                     for field in ('Craft', 'Cost'))
     # The existing shared item display table also supplies first-chapter task reward presentation.
     item_ids.add(83010)
+    item_ids.add(81001)
     items = [row for row in read('tbitem') if row['Id'] in item_ids]
     assert len(items) == len(item_ids)
     sheets = []

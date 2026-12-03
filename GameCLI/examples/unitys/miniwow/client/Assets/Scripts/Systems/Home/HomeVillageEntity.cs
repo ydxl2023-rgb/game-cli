@@ -87,6 +87,10 @@ public sealed class HomeVillageSave
     /// <summary>Fixed stages passed across all attempts.</summary>
     public HashSet<int> passedStages { get; set; } = new HashSet<int>();
 
+    /// <summary>Successful assembly attempt receipts, distinct from stage victories.</summary>
+    public Dictionary<int, HashSet<string>> assemblies
+    { get; set; } = new Dictionary<int, HashSet<string>>();
+
     /// <summary>Previously committed battle attempts.</summary>
     public HashSet<string> fightReceipts { get; set; } = new HashSet<string>();
 
@@ -111,6 +115,10 @@ public sealed class HomeVillageSave
 
     /// <summary>Hospital revenue awaiting collection, distinct from player currency.</summary>
     public long hospitalRevenue
+    { get; set; }
+
+    /// <summary>Successful nonempty hospital collections, preserved independently of the uncollected balance.</summary>
+    public long hospitalCollections
     { get; set; }
 
     /// <summary>Whether the local inn energy field has been migrated.</summary>
@@ -202,6 +210,10 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <summary>Committed service income awaiting collection, separate from player currency.</summary>
     public long hospitalStoredRevenue
     { get { return state.hospitalRevenue; } }
+
+    /// <summary>Durable hospital collection observations for task restoration.</summary>
+    public long hospitalCollectionCount
+    { get { return state.hospitalCollections; } }
 
     /// <summary>Current configured hospital medicine and service values.</summary>
     public HomeHospitalService service
@@ -518,6 +530,52 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
         return true;
     }
 
+    /// <summary>Transfers the current hospital ledger into player gold in one durable village transaction.</summary>
+    /// <param name="tasks">Current building feature prerequisites.</param>
+    /// <param name="amount">Ledger quantity captured when the original collection presentation started.</param>
+    /// <returns>Whether a nonempty collection committed.</returns>
+    public bool ReceiveHospitalIncome(TaskCollectionEntity tasks, long amount)
+    {
+        int buildingId = configuration.BuildingID;
+        if (buildings.Level(buildingId) <= 0 || !buildings.IsAvailable(buildingId, tasks)
+            || amount <= 0 || amount > state.hospitalRevenue)
+            return false;
+
+        var next = Snapshot();
+        Add(next, configuration.GoldID, amount);
+        next.hospitalRevenue -= amount;
+        next.hospitalCollections = checked(next.hospitalCollections + 1);
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Records an actual eligible assembly without granting a victory or combat reward.</summary>
+    /// <param name="report">Current runtime-owned assembly snapshot.</param>
+    /// <returns>Whether this exact assembly attempt was newly committed.</returns>
+    public bool RecordAssembly(FightReport report)
+    {
+        if (string.IsNullOrEmpty(report.attemptId) || report.formation.Count == 0
+            || report.formation.Any(lane => !heroes.Contains(lane.hero.modelId)))
+            return false;
+
+        if (state.assemblies.TryGetValue(report.stageId, out var receipts) && receipts.Contains(report.attemptId))
+            return false;
+
+        var next = Snapshot();
+        if (!next.assemblies.TryGetValue(report.stageId, out var nextReceipts))
+        {
+            nextReceipts = new HashSet<string>();
+            next.assemblies.Add(report.stageId, nextReceipts);
+        }
+
+        nextReceipts.Add(report.attemptId);
+        Commit(next);
+
+        return true;
+    }
+
     /// <summary>Commits a recruitment intention with inventory and ownership.</summary>
     /// <param name="recruit">Recruitment rule owner.</param>
     /// <param name="step">Configured interaction.</param>
@@ -550,6 +608,37 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
         var next = Snapshot();
         if (!recruit.CompleteHorn(next))
             return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Commits the first normal-call cost, hero, result and count together.</summary>
+    /// <param name="recruit">Configured recruitment rule owner.</param>
+    /// <param name="step">Actual first-call configuration.</param>
+    /// <param name="tasks">Current prerequisites and task states.</param>
+    /// <returns>Whether the normal recruitment committed.</returns>
+    public bool ExecuteRecruitCall(RecruitEntity recruit, Config.RecruitStep step, TaskCollectionEntity tasks)
+    {
+        var next = Snapshot();
+        if (!recruit.Call(next, step, tasks))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Acknowledges only the presentation of an already committed normal-call result.</summary>
+    /// <returns>Whether a pending result was acknowledged.</returns>
+    public bool AcknowledgeRecruitCall()
+    {
+        if (state.recruit.pendingCall == 0)
+            return false;
+
+        var next = Snapshot();
+        next.recruit.pendingCall = 0;
 
         Commit(next);
 

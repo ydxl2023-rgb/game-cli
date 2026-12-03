@@ -1,0 +1,66 @@
+{
+  "id": "MW-026",
+  "title": "实现第二章收入和常规招募",
+  "milestone": "M3",
+  "priority": "P2",
+  "sort_order": 260,
+  "depends_on": [
+    "MW-025"
+  ],
+  "original_task_ids": [
+    60212,
+    60217,
+    60218,
+    60219,
+    60220
+  ],
+  "definition": {
+    "id": "MW-026",
+    "scope": "医院收入领取、狮鹫哨、一次常规招募、旧山道集结；补查常规招募规则。",
+    "title": "实现第二章收入和常规招募",
+    "evidence": [
+      {
+        "kind": "静态代码与配置研究",
+        "path": "research/config-study/PLAYER-JOURNEY.md"
+      },
+      {
+        "kind": "章节顺序与任务参数",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      }
+    ],
+    "priority": "P2",
+    "dependsOn": [
+      "MW-025"
+    ],
+    "milestone": "M3",
+    "sortOrder": 260,
+    "acceptance": [
+      "五项按章节顺序完成",
+      "免费接收与招募次数分开统计",
+      "集结101002不被误当通关101002"
+    ],
+    "deliverables": [
+      "实现或研究记录、配置/资源引用清单",
+      "逐项验收结果及证据路径"
+    ],
+    "initialStatus": "planned",
+    "openQuestions": [
+      "招募概率/保底和收入公式需补证或定义本地规则"
+    ],
+    "originalTaskIds": [
+      60212,
+      60217,
+      60218,
+      60219,
+      60220
+    ]
+  },
+  "definition_sha256": "a89e7e360d6869d8e42ad75cdda83030fc5ab66b28c1b996d8377590cf465052",
+  "status": "planned",
+  "assignee": null,
+  "progress_notes": "",
+  "completion_evidence": [],
+  "created_at": "2026-11-26T02:36:33.515Z",
+  "definition_updated_at": "2026-11-26T02:36:33.515Z",
+  "progress_updated_at": "2026-11-26T02:36:33.515Z"
+}

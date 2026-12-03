@@ -2378,6 +2378,51 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext55320 = 1318864658;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-16064003-Context-581-2-0
+        /// 霍尔山越往深处越危险。只靠现在的人手，恐怕撑不到山顶。狮鹫哨还能再响一次。把最后一次急召用在刀刃上。
+        /// </summary>
+        public const int LGCommonTextContext58120 = 766785262;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066003-Context-583-2-0
+        /// 嚯，这次回信的都是硬茬。他们愿意来，但老手从不白跑一趟。
+        /// </summary>
+        public const int LGCommonTextContext58320 = 1198790462;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-308020-Context-587-2-0
+        /// 2.旧山道
+        /// </summary>
+        public const int LGCommonTextContext58720 = 1414894269;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-308021-Context-588-2-0
+        /// 招募  {0}
+        /// </summary>
+        public const int LGCommonTextContext58820 = 1923611267;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-308022-Context-589-2-0
+        /// 狮鹫哨不足
+        /// </summary>
+        public const int LGCommonTextContext58920 = 1244414205;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-308023-Context-590-2-0
+        /// 本章首次招募已完成
+        /// </summary>
+        public const int LGCommonTextContext59020 = 1441186680;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-308024-Context-591-2-0
+        /// 该招募方式尚未开放
+        /// </summary>
+        public const int LGCommonTextContext59120 = 1575065054;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-308025-Context-592-2-0
+        /// 获得英雄：{0}
+        /// </summary>
+        public const int LGCommonTextContext59220 = 716505044;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-262002-Context-594-2-0
+        /// 狮鹫哨
+        /// </summary>
+        public const int LGCommonTextContext59420 = 1970302732;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

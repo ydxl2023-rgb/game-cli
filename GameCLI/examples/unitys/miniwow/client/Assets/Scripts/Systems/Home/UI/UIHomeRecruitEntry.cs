@@ -56,10 +56,22 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+        var saved = home.village.Snapshot();
         var canvas = GetComponentInParent<Canvas>();
         for (int index = 0; index < steps.Length; index++)
         {
             var step = Config.Excel.recruitStepConfig[steps[index]];
+            if (index < 2)
+                step = recruit.FindStep(step.BuildingID, saved, tasks);
+
+            if (step == null)
+            {
+                bubbles[index].gameObject.SetActive(false);
+
+                continue;
+            }
+
             bool visible = scene.CanInteract() && tasks.IsClaimed(step.RequiredTaskID)
                 && !home.village.HasRecruitmentReceipt(step.ID);
             if ((RecruitStepKind)step.Kind == RecruitStepKind.Receive)

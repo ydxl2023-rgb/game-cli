@@ -1,0 +1,774 @@
+{
+  "asOf": "2026-12-03",
+  "statusBasis": {
+    "unit": "上一轮定义的15组能力工作包",
+    "complete": 0,
+    "partial": 9,
+    "unverified": 6,
+    "remainingGroupsToClose": 15,
+    "basis": "交付文档与只读数据库；全主线需求范围的能力签收，不是否认首章已签收子能力，不是全量源码审计。"
+  },
+  "principle": "优先级按首次需要顺序；技术依赖控制可开工，章节集成与自然验收保留顺序。",
+  "conditionFirstAppearances": [
+    {
+      "condition": "FinishTalk",
+      "taskId": 60001,
+      "chapter": 1,
+      "position": 1,
+      "group": "任务、对话与引导",
+      "totalTasks": 16
+    },
+    {
+      "condition": "ReceiveFreeHero",
+      "taskId": 60004,
+      "chapter": 1,
+      "position": 4,
+      "group": "英雄招募",
+      "totalTasks": 3
+    },
+    {
+      "condition": "BuildingUpLevelTo",
+      "taskId": 60101,
+      "chapter": 1,
+      "position": 5,
+      "group": "建筑与村庄成长",
+      "totalTasks": 84
+    },
+    {
+      "condition": "CumulativeItemPurchaseCount",
+      "taskId": 60102,
+      "chapter": 1,
+      "position": 6,
+      "group": "商店与物品购买",
+      "totalTasks": 2
+    },
+    {
+      "condition": "CumulativeBuildItemTimes",
+      "taskId": 60103,
+      "chapter": 1,
+      "position": 7,
+      "group": "生产、服务与经营收入",
+      "totalTasks": 2
+    },
+    {
+      "condition": "UseCostItem",
+      "taskId": 60104,
+      "chapter": 1,
+      "position": 8,
+      "group": "生产、服务与经营收入",
+      "totalTasks": 2
+    },
+    {
+      "condition": "AdventureEventTimes",
+      "taskId": 60105,
+      "chapter": 1,
+      "position": 9,
+      "group": "区域探索",
+      "totalTasks": 1
+    },
+    {
+      "condition": "PassedBattleId",
+      "taskId": 60111,
+      "chapter": 1,
+      "position": 18,
+      "group": "固定关卡与集结战斗",
+      "totalTasks": 192
+    },
+    {
+      "condition": "ReceiveBuildingGold",
+      "taskId": 60212,
+      "chapter": 2,
+      "position": 1,
+      "group": "生产、服务与经营收入",
+      "totalTasks": 1
+    },
+    {
+      "condition": "TotalHeroRecruitmentCount",
+      "taskId": 60219,
+      "chapter": 2,
+      "position": 4,
+      "group": "英雄招募",
+      "totalTasks": 10
+    },
+    {
+      "condition": "AssembleTargetFixBossTimes",
+      "taskId": 60220,
+      "chapter": 2,
+      "position": 5,
+      "group": "固定关卡与集结战斗",
+      "totalTasks": 8
+    },
+    {
+      "condition": "GuildLevelTo",
+      "taskId": 60325,
+      "chapter": 3,
+      "position": 2,
+      "group": "建筑与村庄成长",
+      "totalTasks": 38
+    },
+    {
+      "condition": "AssembleRandomBossTimes",
+      "taskId": 60330,
+      "chapter": 4,
+      "position": 2,
+      "group": "随机副本、搜索与税金",
+      "totalTasks": 17
+    },
+    {
+      "condition": "TaxTime",
+      "taskId": 60431,
+      "chapter": 4,
+      "position": 3,
+      "group": "随机副本、搜索与税金",
+      "totalTasks": 4
+    },
+    {
+      "condition": "TradeEquipmentTimes",
+      "taskId": 60434,
+      "chapter": 4,
+      "position": 4,
+      "group": "装备制造、交易与打造",
+      "totalTasks": 2
+    },
+    {
+      "condition": "HeroEquipmentLevel",
+      "taskId": 60540,
+      "chapter": 5,
+      "position": 2,
+      "group": "装备制造、交易与打造",
+      "totalTasks": 66
+    },
+    {
+      "condition": "EquipHeroTimes",
+      "taskId": 60754,
+      "chapter": 6,
+      "position": 2,
+      "group": "英雄阵容与升星",
+      "totalTasks": 8
+    },
+    {
+      "condition": "AreaExploreLevelTo",
+      "taskId": 60757,
+      "chapter": 7,
+      "position": 2,
+      "group": "区域探索",
+      "totalTasks": 171
+    },
+    {
+      "condition": "CumulativeBuildEquipmentConditionTimes",
+      "taskId": 60861,
+      "chapter": 7,
+      "position": 4,
+      "group": "装备制造、交易与打造",
+      "totalTasks": 1
+    },
+    {
+      "condition": "CumulativeTradeEquipmentConditionTimes",
+      "taskId": 60862,
+      "chapter": 7,
+      "position": 5,
+      "group": "装备制造、交易与打造",
+      "totalTasks": 4
+    },
+    {
+      "condition": "AssembleHeroUpStar",
+      "taskId": 60646,
+      "chapter": 9,
+      "position": 2,
+      "group": "英雄阵容与升星",
+      "totalTasks": 1
+    },
+    {
+      "condition": "OpenSystem",
+      "taskId": 61201,
+      "chapter": 11,
+      "position": 5,
+      "group": "任务、对话与引导",
+      "totalTasks": 2
+    },
+    {
+      "condition": "ItemPurchaseCount",
+      "taskId": 61418,
+      "chapter": 14,
+      "position": 2,
+      "group": "商店与物品购买",
+      "totalTasks": 1
+    },
+    {
+      "condition": "ReceiveSevenDaySignReward",
+      "taskId": 61421,
+      "chapter": 14,
+      "position": 6,
+      "group": "签到与成长活动",
+      "totalTasks": 1
+    },
+    {
+      "condition": "ReceiveTrialOfGrowthReward",
+      "taskId": 61423,
+      "chapter": 14,
+      "position": 9,
+      "group": "签到与成长活动",
+      "totalTasks": 1
+    },
+    {
+      "condition": "CumulativeAdventureSelectArea",
+      "taskId": 61428,
+      "chapter": 14,
+      "position": 12,
+      "group": "区域探索",
+      "totalTasks": 19
+    },
+    {
+      "condition": "CumulativePVPTimes",
+      "taskId": 61502,
+      "chapter": 15,
+      "position": 2,
+      "group": "竞技场",
+      "totalTasks": 3
+    },
+    {
+      "condition": "ClearDesignatedDungeonChapter",
+      "taskId": 61507,
+      "chapter": 15,
+      "position": 4,
+      "group": "圣印之塔与扫荡",
+      "totalTasks": 22
+    },
+    {
+      "condition": "HaveStatueNumber",
+      "taskId": 61505,
+      "chapter": 15,
+      "position": 5,
+      "group": "圣印装配与强化",
+      "totalTasks": 3
+    },
+    {
+      "condition": "CumulativeStatueUpGrade",
+      "taskId": 61802,
+      "chapter": 18,
+      "position": 2,
+      "group": "圣印装配与强化",
+      "totalTasks": 2
+    },
+    {
+      "condition": "AssembleAreaQualityRandomBoss",
+      "taskId": 62102,
+      "chapter": 21,
+      "position": 2,
+      "group": "随机副本、搜索与税金",
+      "totalTasks": 4
+    },
+    {
+      "condition": "CumulativeExpeditionRefreshTimes",
+      "taskId": 62107,
+      "chapter": 21,
+      "position": 6,
+      "group": "随机副本、搜索与税金",
+      "totalTasks": 1
+    },
+    {
+      "condition": "SweepDungeon",
+      "taskId": 62602,
+      "chapter": 26,
+      "position": 2,
+      "group": "圣印之塔与扫荡",
+      "totalTasks": 1
+    },
+    {
+      "condition": "ManorHasGatheredResource",
+      "taskId": 62702,
+      "chapter": 27,
+      "position": 2,
+      "group": "领地采集、秘境、战役与交互",
+      "totalTasks": 1
+    },
+    {
+      "condition": "ManorGatherResourceTimes",
+      "taskId": 62809,
+      "chapter": 28,
+      "position": 9,
+      "group": "领地采集、秘境、战役与交互",
+      "totalTasks": 21
+    },
+    {
+      "condition": "MysticRealmCompleteStage",
+      "taskId": 62810,
+      "chapter": 28,
+      "position": 10,
+      "group": "领地采集、秘境、战役与交互",
+      "totalTasks": 1
+    },
+    {
+      "condition": "CampaignCompleteStage",
+      "taskId": 62811,
+      "chapter": 28,
+      "position": 11,
+      "group": "领地采集、秘境、战役与交互",
+      "totalTasks": 1
+    },
+    {
+      "condition": "UpBlessTotalTimes",
+      "taskId": 63302,
+      "chapter": 33,
+      "position": 2,
+      "group": "领地采集、秘境、战役与交互",
+      "totalTasks": 1
+    },
+    {
+      "condition": "ManorPlunderResourceTimes",
+      "taskId": 62908,
+      "chapter": 33,
+      "position": 5,
+      "group": "领地采集、秘境、战役与交互",
+      "totalTasks": 2
+    },
+    {
+      "condition": "ForgeAnyEquipment",
+      "taskId": 63828,
+      "chapter": 41,
+      "position": 4,
+      "group": "装备制造、交易与打造",
+      "totalTasks": 31
+    },
+    {
+      "condition": "ManorCheerOthersWinTimes",
+      "taskId": 64224,
+      "chapter": 114,
+      "position": 4,
+      "group": "领地采集、秘境、战役与交互",
+      "totalTasks": 1
+    },
+    {
+      "condition": "HeroRecruitmentCount",
+      "taskId": 64225,
+      "chapter": 114,
+      "position": 5,
+      "group": "英雄招募",
+      "totalTasks": 1
+    },
+    {
+      "condition": "PVPTimes",
+      "taskId": 64226,
+      "chapter": 114,
+      "position": 6,
+      "group": "竞技场",
+      "totalTasks": 1
+    }
+  ],
+  "increments": [
+    {
+      "id": "MW-058",
+      "title": "补齐村庄等级与共用升级事务",
+      "firstRequiredTaskId": 60325,
+      "chapter": 3,
+      "position": 2,
+      "dependsOn": [
+        "MW-025"
+      ],
+      "scope": "复用建筑集合和经济事务，补村庄等级、升级条件/消耗、等级效果及持久化接口；以第三章等级2验证，后续等级参数逐步配置。"
+    },
+    {
+      "id": "MW-059",
+      "title": "补齐常规重复招募与累计统计",
+      "firstRequiredTaskId": 60327,
+      "chapter": 3,
+      "position": 3,
+      "dependsOn": [
+        "MW-026"
+      ],
+      "scope": "在第二章已签收招募事务上补重复常规招募、累计次数与阶段所需候选规则；后续卡池功能按首次需求扩展。"
+    },
+    {
+      "id": "MW-060",
+      "title": "补齐多关卡输入与第二关战斗",
+      "firstRequiredTaskId": 60329,
+      "chapter": 3,
+      "position": 4,
+      "dependsOn": [
+        "MW-025"
+      ],
+      "scope": "复用已签收首战底座，接入配置驱动的101002、阶段所需属性/技能效果及通关收据；与第一关切换隔离。开发代表场景可用受保护夹具，第三章自然流程由MW-027验证。"
+    },
+    {
+      "id": "MW-061",
+      "title": "补齐随机副本与税金事务",
+      "firstRequiredTaskId": 60330,
+      "chapter": 4,
+      "position": 2,
+      "dependsOn": [
+        "MW-060"
+      ],
+      "scope": "复用多关卡战斗，补本阶段随机副本、门票/结果与税金领取/持久化；高级搜索与地区品质后续由MW-046扩展。"
+    },
+    {
+      "id": "MW-062",
+      "title": "补齐装备交易与战斗属性接口",
+      "firstRequiredTaskId": 60434,
+      "chapter": 4,
+      "position": 4,
+      "dependsOn": [
+        "MW-025"
+      ],
+      "scope": "复用已实现首级五配方、装备实例与基础交易，补本阶段缺失的材料/职业/归属/计数及属性输出契约；避免覆盖战斗分支，按契约集成。"
+    },
+    {
+      "id": "MW-063",
+      "title": "补齐装备人数与阵容扩容",
+      "firstRequiredTaskId": 60540,
+      "chapter": 5,
+      "position": 2,
+      "dependsOn": [
+        "MW-059",
+        "MW-062"
+      ],
+      "scope": "依真实英雄归属和装备实例补人数/部位统计、入驻槽位与阵容输入；6/7英雄和关卡自然衔接在MW-029验收。"
+    },
+    {
+      "id": "MW-032",
+      "title": "补齐区域探索经验与等级能力",
+      "firstRequiredTaskId": 60757,
+      "chapter": 7,
+      "position": 2,
+      "dependsOn": [
+        "MW-025"
+      ],
+      "scope": "探索经验、区域等级及本阶段所需持续事件/体力/产出循环；复用首次采药执行器，先满足区域1探索2级。"
+    },
+    {
+      "id": "MW-033",
+      "title": "补齐建筑通用升级与绿品制造交易",
+      "firstRequiredTaskId": 60860,
+      "chapter": 7,
+      "position": 3,
+      "dependsOn": [
+        "MW-058",
+        "MW-062"
+      ],
+      "scope": "铁匠2级、10级绿品武器制造/出售及本阶段绿色副本；先研究现有首级铁匠缺口，未用到的强化/高级词缀不列为前置。"
+    },
+    {
+      "id": "MW-034",
+      "title": "接入裁缝与首饰及装备部位扩展",
+      "firstRequiredTaskId": 61082,
+      "chapter": 8,
+      "position": 2,
+      "dependsOn": [
+        "MW-033"
+      ],
+      "scope": "沿用装备实例、库存和交易机制，接入防具/饰品入口、原作页面与对应配方；可配置验证绿武器人数和白品防具/饰品。"
+    },
+    {
+      "id": "MW-035",
+      "title": "补齐英雄升星与技能属性变化",
+      "firstRequiredTaskId": 60646,
+      "chapter": 9,
+      "position": 2,
+      "dependsOn": [
+        "MW-059"
+      ],
+      "scope": "真实碎片消耗、星级变化、技能版本/属性变化及持久化；阵容扩容和重复招募使用既有能力。"
+    },
+    {
+      "id": "MW-036",
+      "title": "接入礼包查看入口与真实页面",
+      "firstRequiredTaskId": 61201,
+      "chapter": 11,
+      "position": 5,
+      "dependsOn": [
+        "MW-025"
+      ],
+      "scope": "实现第11章需要的首充礼包查看及开放/导航；真实支付交易另列产品范围。"
+    },
+    {
+      "id": "MW-037",
+      "title": "接入每日任务页面与入口",
+      "firstRequiredTaskId": 61431,
+      "chapter": 14,
+      "position": 1,
+      "dependsOn": [
+        "MW-025"
+      ],
+      "scope": "接入每日任务实际内容、资格和入口；按本版本日常规则确认刷新基线，不把一次性主线任务直接循环使用。"
+    },
+    {
+      "id": "MW-038",
+      "title": "补齐集市免费商品与限购刷新",
+      "firstRequiredTaskId": 61418,
+      "chapter": 14,
+      "position": 2,
+      "dependsOn": [
+        "MW-025"
+      ],
+      "scope": "复用商店库存与发货事务，支持集市免费道具、领取次数和本阶段刷新。"
+    },
+    {
+      "id": "MW-039",
+      "title": "接入七日签到与周期奖励",
+      "firstRequiredTaskId": 61421,
+      "chapter": 14,
+      "position": 6,
+      "dependsOn": [
+        "MW-025"
+      ],
+      "scope": "签到日期/周期、资格、实际奖励到账和幂等恢复；天数及奖励配表。"
+    },
+    {
+      "id": "MW-040",
+      "title": "接入成长试炼与进度奖励",
+      "firstRequiredTaskId": 61423,
+      "chapter": 14,
+      "position": 9,
+      "dependsOn": [
+        "MW-025"
+      ],
+      "scope": "成长目标、真实进度、开放、领奖与收据；复用任务条件查询与奖励事务。"
+    },
+    {
+      "id": "MW-041",
+      "title": "补齐探索区域切换与开放关系",
+      "firstRequiredTaskId": 61428,
+      "chapter": 14,
+      "position": 12,
+      "dependsOn": [
+        "MW-032"
+      ],
+      "scope": "真实区域选择、解锁、区域独立进度、地图资源和探索队伍迁移；旅店/医院11级复用通用升级。"
+    },
+    {
+      "id": "MW-042",
+      "title": "接入竞技场挑战与累计次数",
+      "firstRequiredTaskId": 61502,
+      "chapter": 15,
+      "position": 2,
+      "dependsOn": [
+        "MW-060",
+        "MW-063"
+      ],
+      "scope": "竞技场对手、资格、挑战、队伍/结算和次数；复用战斗底座。在线匹配与本地机器人范围在设计前明确。"
+    },
+    {
+      "id": "MW-043",
+      "title": "接入圣印塔逐层挑战",
+      "firstRequiredTaskId": 61507,
+      "chapter": 15,
+      "position": 4,
+      "dependsOn": [
+        "MW-060"
+      ],
+      "scope": "塔层、解锁、真实战斗、首通和重复奖励；层数/阵容/奖励配置化，复用战斗引擎。"
+    },
+    {
+      "id": "MW-044",
+      "title": "接入圣印装配与属性生效",
+      "firstRequiredTaskId": 61505,
+      "chapter": 15,
+      "position": 5,
+      "dependsOn": [
+        "MW-043",
+        "MW-063"
+      ],
+      "scope": "圣印获得、品质/槽位、装卸和属性；保持塔奖励与背包/英雄一致。"
+    },
+    {
+      "id": "MW-045",
+      "title": "补齐圣印强化与消耗规则",
+      "firstRequiredTaskId": 61802,
+      "chapter": 18,
+      "position": 2,
+      "dependsOn": [
+        "MW-044"
+      ],
+      "scope": "强化成本、等级属性、上限及持久事务。"
+    },
+    {
+      "id": "MW-046",
+      "title": "扩展区域品质副本并接入搜索",
+      "firstRequiredTaskId": 62102,
+      "chapter": 21,
+      "position": 2,
+      "dependsOn": [
+        "MW-061"
+      ],
+      "scope": "随机副本增加地区/等级/品质过滤以及稍后62107搜索刷新；按任务顺序分别验证，复用第四章副本能力。"
+    },
+    {
+      "id": "MW-047",
+      "title": "接入圣印塔扫荡资格与结算",
+      "firstRequiredTaskId": 62602,
+      "chapter": 26,
+      "position": 2,
+      "dependsOn": [
+        "MW-043"
+      ],
+      "scope": "复用塔层通关、门槛和奖励，补扫荡资格/费用/次数/恢复。"
+    },
+    {
+      "id": "MW-048",
+      "title": "接入领地资源点与首次采集",
+      "firstRequiredTaskId": 62702,
+      "chapter": 27,
+      "position": 2,
+      "dependsOn": [
+        "MW-025"
+      ],
+      "scope": "领地入口、资源点、采集/时间/产出与恢复；地图和真实业务接入。"
+    },
+    {
+      "id": "MW-049",
+      "title": "扩展领地采集并接入秘境与战役",
+      "firstRequiredTaskId": 62809,
+      "chapter": 28,
+      "position": 9,
+      "dependsOn": [
+        "MW-048",
+        "MW-060"
+      ],
+      "scope": "核对ManorGatherResourceTimes与首次采集条件的区别；依次接入秘境62810与战役62811，复用对应战斗/关卡机制。"
+    },
+    {
+      "id": "MW-050",
+      "title": "接入领地祝福与抢夺",
+      "firstRequiredTaskId": 63302,
+      "chapter": 33,
+      "position": 2,
+      "dependsOn": [
+        "MW-048",
+        "MW-060"
+      ],
+      "scope": "先祝福升级，再按62908首次任务接入抢夺；本地/在线交互范围在设计前确定。"
+    },
+    {
+      "id": "MW-051",
+      "title": "核对并接入中后期打造机制",
+      "firstRequiredTaskId": 63828,
+      "chapter": 41,
+      "position": 4,
+      "dependsOn": [
+        "MW-062",
+        "MW-033"
+      ],
+      "scope": "追ForgeAnyEquipment实际消费链，确认与已有铁匠制造的关系后复用或补齐；不因中文近似直接共用任务计数。"
+    },
+    {
+      "id": "MW-053",
+      "title": "接入末章助威及独立次数口径",
+      "firstRequiredTaskId": 64224,
+      "chapter": 114,
+      "position": 4,
+      "dependsOn": [
+        "MW-050",
+        "MW-059",
+        "MW-042"
+      ],
+      "scope": "依第114章顺序接入助威胜利，再核对HeroRecruitmentCount/PVPTimes与累计条件的区别；末章是否循环须另核证据。"
+    }
+  ],
+  "contentBatches": [
+    {
+      "id": "MW-054",
+      "chapters": [
+        7,
+        14
+      ],
+      "tasks": 55,
+      "dependsOn": [
+        "MW-031",
+        "MW-032",
+        "MW-033",
+        "MW-034",
+        "MW-035",
+        "MW-036",
+        "MW-037",
+        "MW-038",
+        "MW-039",
+        "MW-040",
+        "MW-041"
+      ]
+    },
+    {
+      "id": "MW-055",
+      "chapters": [
+        15,
+        26
+      ],
+      "tasks": 88,
+      "dependsOn": [
+        "MW-054",
+        "MW-042",
+        "MW-043",
+        "MW-044",
+        "MW-045",
+        "MW-046",
+        "MW-047"
+      ]
+    },
+    {
+      "id": "MW-056",
+      "chapters": [
+        27,
+        40
+      ],
+      "tasks": 145,
+      "dependsOn": [
+        "MW-055",
+        "MW-048",
+        "MW-049",
+        "MW-050"
+      ]
+    },
+    {
+      "id": "MW-052",
+      "chapters": [
+        41,
+        113
+      ],
+      "tasks": 418,
+      "dependsOn": [
+        "MW-056",
+        "MW-051"
+      ]
+    }
+  ],
+  "parallelPlan": "PARALLEL-PLAN.md",
+  "chapterIntegrations": [
+    {
+      "id": "MW-027",
+      "title": "补齐村庄升级、重复招募与多关卡能力并验证第三章",
+      "dependsOn": [
+        "MW-026",
+        "MW-058",
+        "MW-059",
+        "MW-060"
+      ],
+      "developmentTasks": [
+        "MW-058",
+        "MW-059",
+        "MW-060"
+      ]
+    },
+    {
+      "id": "MW-028",
+      "title": "补齐随机副本、税金与装备交易能力并验证第四章",
+      "dependsOn": [
+        "MW-027",
+        "MW-061",
+        "MW-062"
+      ],
+      "developmentTasks": [
+        "MW-061",
+        "MW-062"
+      ]
+    },
+    {
+      "id": "MW-029",
+      "title": "补齐装备人数、阵容扩容与关卡配置能力并验证第五至六章",
+      "dependsOn": [
+        "MW-028",
+        "MW-063"
+      ],
+      "developmentTasks": [
+        "MW-063"
+      ]
+    }
+  ]
+}

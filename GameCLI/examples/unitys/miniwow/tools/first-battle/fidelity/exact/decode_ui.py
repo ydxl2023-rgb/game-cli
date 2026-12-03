@@ -184,6 +184,14 @@ def component(row):
                             if page is not None:
                                 gear["values"][page] = r.s()
                         gear["default"] = r.s() if r.read("B") else None
+                    if gear["kind"] == 4:
+                        # GearColor.AddStatus reads the fill and stroke colors for each page.
+                        gear["values"] = {}
+                        for _ in range(r.read("h")):
+                            page = r.s()
+                            if page is not None:
+                                gear["values"][page] = [[r.read("B") for _ in range(4)] for _ in range(2)]
+                        gear["default"] = [[r.read("B") for _ in range(4)] for _ in range(2)] if r.read("B") else None
                     node["gears"].append(gear)
                     r.pos = end
             result["children"].append(node)
@@ -198,7 +206,7 @@ def component(row):
             r.pos = end
     return result
 
-for package in ("common", "level", "building", "groupbattle", "main"):
+def load_package(package):
     path = ROOT / f"extracted-resources/assets/data/ui/atlas/{package}/{package}_fui.bytes"
     r = Reader(path.read_bytes())
     assert r.read("I") == 0x46475549
@@ -230,14 +238,23 @@ for package in ("common", "level", "building", "groupbattle", "main"):
         ITEMS[pid][row["id"]] = row
         r.pos = end
 
-targets = {"BossListPage", "BossListCom", "ExploreMapPage", "ExploreEntranceCom", "ExploreEventDetailCom",
-           "GatherHeroPage", "GatherTeam", "GatherHead", "GatherTradeButton", "EnterDungeonButton",
-           "GroupBattleOverviewPage", "OverviewTeamCom", "OverviewHeroHead", "OverviewTradeCom", "TaskFinishTips", "ScreenFocusPage", "CommonPopupBig", "BossListGatherButton", "CommonButtonBig", "CommonItem", "HeroHead", "HeroHeadMask", "GatherOperatePage", "HeroDetailCom"}
-targets.update({"DispatchButton", "HeroHeadPro", "HeroTrade", "HeroLevel", "ScenePanel", "SceneObj", "ScreenShot"})
-output = dict(packages=PACKAGES, components=[])
-for rows in ITEMS.values():
-    for row in rows.values():
-        if row["kind"] == 3 and row["name"] in targets:
-            output["components"].append(component(row))
-Path(__file__).with_name("source-ui.json").write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf8")
-print(json.dumps(dict(components=[r["name"] for r in output["components"]])))
+    return pid
+
+def main():
+    for package in ("common", "level", "building", "groupbattle", "main"):
+        load_package(package)
+    targets = {"BossListPage", "BossListCom", "ExploreMapPage", "ExploreEntranceCom", "ExploreEventDetailCom",
+               "GatherHeroPage", "GatherTeam", "GatherHead", "GatherTradeButton", "EnterDungeonButton",
+               "GroupBattleOverviewPage", "OverviewTeamCom", "OverviewHeroHead", "OverviewTradeCom", "TaskFinishTips", "ScreenFocusPage", "CommonPopupBig", "BossListGatherButton", "CommonButtonBig", "CommonItem", "HeroHead", "HeroHeadMask", "GatherOperatePage", "HeroDetailCom"}
+    targets.update({"DispatchButton", "HeroHeadPro", "HeroTrade", "HeroLevel", "ScenePanel", "SceneObj", "ScreenShot"})
+    output = dict(packages=PACKAGES, components=[])
+    for rows in ITEMS.values():
+        for row in rows.values():
+            if row["kind"] == 3 and row["name"] in targets:
+                output["components"].append(component(row))
+    Path(__file__).with_name("source-ui.json").write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf8")
+    print(json.dumps(dict(components=[r["name"] for r in output["components"]])))
+
+
+if __name__ == "__main__":
+    main()

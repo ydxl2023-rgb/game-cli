@@ -31,6 +31,9 @@ public sealed class HomeRecruitRuntime
         int index = 0;
         foreach (var definition in Config.Excel.recruitHeroConfig.Values)
         {
+            if (definition.ActorID == 0)
+                continue;
+
             var step = Config.Excel.recruitStepConfig[definition.TaskID];
             bool owned = home.village.heroes.Contains(definition.ID);
             bool available = owned || tasks.IsClaimed(step.RequiredTaskID);

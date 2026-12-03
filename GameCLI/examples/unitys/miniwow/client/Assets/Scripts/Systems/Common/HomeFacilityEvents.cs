@@ -66,6 +66,10 @@ public sealed class HomeFacilityPresentationChanged : IEvent
     /// <summary>Whether its page is open.</summary>
     public bool visible
     { get; set; }
+
+    /// <summary>Whether this page explicitly replaces the main HUD while keeping the town visible.</summary>
+    public bool hideMainUI
+    { get; set; }
 }
 
 /// <summary>Requests the original wide camp focus when hero assembly actually starts.</summary>
@@ -107,7 +111,12 @@ public sealed class BattleGatheringSceneAvailable : IEvent
 }
 
 /// <summary>Requests scene navigation after hospital access was accepted.</summary>
-public sealed class HospitalNavigationRequested : IEvent { }
+public sealed class HospitalNavigationRequested : IEvent
+{
+    /// <summary>Optional task guide owning the existing hospital route.</summary>
+    public TaskPresentationAction action
+    { get; set; }
+}
 
 /// <summary>Reports the patient's actual arrival without performing a transaction in the scene.</summary>
 public sealed class HospitalPatientArrived : IEvent { }

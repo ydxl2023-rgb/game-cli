@@ -583,6 +583,22 @@ namespace Config
         public const int TEXT_HOME_PATIENT_COUNT = 319206;
         public const int TEXT_BUILDING_ITEM_83010 = 266020;
         public const int TEXT_BUILDING_ITEM_DESC_83010 = 266021;
+        public const int TEXT_RECRUIT_SPEAKER_3032001 = 16064002;
+        public const int TEXT_RECRUIT_DIALOGUE_3032001 = 16064003;
+        public const int TEXT_RECRUIT_SPEAKER_3033001 = 16066002;
+        public const int TEXT_RECRUIT_DIALOGUE_3033001 = 16066003;
+        public const int TEXT_RECRUIT_HERO_143 = 307143;
+        public const int TEXT_RECRUIT_HERO_127 = 307127;
+        public const int TEXT_RECRUIT_HERO_139 = 307139;
+        public const int TEXT_BATTLE_OLD_ROAD_NAME = 308020;
+        public const int TEXT_RECRUIT_CALL_COST = 308021;
+        public const int TEXT_RECRUIT_CALL_MISSING = 308022;
+        public const int TEXT_RECRUIT_CALL_FIRST_COMPLETE = 308023;
+        public const int TEXT_RECRUIT_CALL_UNAVAILABLE = 308024;
+        public const int TEXT_RECRUIT_CALL_RESULT = 308025;
+        public const int TEXT_RECRUIT_PIECES = 308026;
+        public const int TEXT_BUILDING_ITEM_81001 = 262002;
+        public const int TEXT_BUILDING_ITEM_DESC_81001 = 262003;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

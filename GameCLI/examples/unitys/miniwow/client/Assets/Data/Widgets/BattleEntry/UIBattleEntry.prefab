@@ -7593,7 +7593,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7960704299599968869
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7845,8 +7845,9 @@ GameObject:
   - component: {fileID: 9091996285565580970}
   - component: {fileID: 1129142105939298292}
   - component: {fileID: 6437942892245957780}
+  - component: {fileID: 3754252427205857101}
   m_Layer: 5
-  m_Name: LockedStage1
+  m_Name: OldRoadClick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7895,7 +7896,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -7911,6 +7912,50 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3754252427205857101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2453675048474706203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 6437942892245957780}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2456095473243709981
 GameObject:
   m_ObjectHideFlags: 0
@@ -11714,7 +11759,7 @@ GameObject:
   - component: {fileID: 3806518347626215951}
   - component: {fileID: 5638618398513745449}
   m_Layer: 0
-  m_Name: MapStageName
+  m_Name: StageName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12544,7 +12589,7 @@ GameObject:
   - component: {fileID: 7900113448091989690}
   - component: {fileID: 2180173877714780175}
   m_Layer: 5
-  m_Name: StageName
+  m_Name: FirstStageName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19849,6 +19894,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949b9350fe7d96648b393c3293ff94a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  firstStageId: 101001
+  oldRoadId: 101002
+  firstStageBacking: {fileID: 4813954576913073616}
+  oldRoadBacking: {fileID: 6437942892245957780}
+  selectedStageSprite: {fileID: 21300000, guid: 14469d3c859d12845854eabfea27f86d, type: 3}
+  normalStageSprite: {fileID: 21300000, guid: c4d229940d84a12448a019838322adf3, type: 3}
+  newStageMarker: {fileID: 2833653733590867221}
+  oldRoadLock: {fileID: 2392952755304313711}
   mapEntrance: {fileID: 2804779570195289286}
   mapCell: {fileID: 9178677059644356028}
   mapRoster: {fileID: 3577058509281379669}
@@ -19927,18 +19980,14 @@ MonoBehaviour:
     name: detailTitle
     targets:
     - {fileID: 5134901150803812833}
-    - {fileID: 9163765833617359824}
     components:
     - {fileID: 2266354316080208764}
-    - {fileID: 3687918823090535752}
   - hash: 550704314
     type: SyncText
     name: stageName
     targets:
-    - {fileID: 4229288779520350911}
     - {fileID: 3885116724660764051}
     components:
-    - {fileID: 2180173877714780175}
     - {fileID: 5138481924997167933}
   - hash: -1720510791
     type: SyncVisible
@@ -20059,6 +20108,20 @@ MonoBehaviour:
     - {fileID: 2643362789473606260}
     components:
     - {fileID: 7788837165033279765}
+  - hash: 1764207913
+    type: SyncClick
+    name: oldRoadClick
+    targets:
+    - {fileID: 2453675048474706203}
+    components:
+    - {fileID: 3754252427205857101}
+  - hash: 550704314
+    type: SyncText
+    name: firstStageName
+    targets:
+    - {fileID: 4229288779520350911}
+    components:
+    - {fileID: 2180173877714780175}
   classGuid: 27cf9581abe3109469dda21976c6e8c9
 --- !u!111 &2804779570195289286
 Animation:

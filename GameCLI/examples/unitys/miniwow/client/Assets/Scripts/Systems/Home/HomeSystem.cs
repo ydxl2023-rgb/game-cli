@@ -42,6 +42,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HospitalNavigationRequested>(OnHospitalNavigation);
         Subscribe<HomeSessionRequested>(OnSessionRequested);
         Subscribe<HospitalRepairPresentationRequested>(OnHospitalRepairPresentation);
+        Subscribe<HospitalIncomePresentationRequested>(OnHospitalIncomePresentation);
         Subscribe<ReqHomeMap>(OnHomeMap);
         Subscribe<ReqHomeCamp>(OnHomeCamp);
         Subscribe<ReqHomeEntry>(OnHomeEntry);
@@ -711,9 +712,13 @@ public sealed partial class HomeSystem : RuntimeSystem
         if (message.systemId == 10011 && !message.visible)
             GetRuntime().FocusGathering(false);
 
+        bool recruitment = message.systemId == 10010 && (message.hideMainUI || !message.visible);
+        if (recruitment)
+            GetRuntime().FocusFacility(message.visible ? 60004 : 0);
+
         RefreshWorldMarkerCover();
 
-        if ((message.systemId == 10008 || message.systemId == 10011)
+        if ((message.systemId == 10008 || message.systemId == 10011 || recruitment)
             && UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
             home.ShowFacility(facilityPages.Count > 0);
 
@@ -754,7 +759,18 @@ public sealed partial class HomeSystem : RuntimeSystem
     private void OnHospitalNavigation(HospitalNavigationRequested message)
     {
         var runtime = GetRuntime();
-        runtime.NavigateHospital();
+        runtime.NavigateHospital(message.action);
+    }
+
+    /// <summary>Delegates the original five-coin collection presentation to the scene-owned Widget.</summary>
+    /// <param name="message">Exact hospital transaction presentation request.</param>
+    private void OnHospitalIncomePresentation(HospitalIncomePresentationRequested message)
+    {
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry)
+            && entry.PlayIncome(message))
+            return;
+
+        XPluginUtility.FireEvent(new HospitalIncomePresentationFinished { request = message, succeeded = false });
     }
 
     /// <summary>Plays scene-owned construction feedback requested by the hospital.</summary>

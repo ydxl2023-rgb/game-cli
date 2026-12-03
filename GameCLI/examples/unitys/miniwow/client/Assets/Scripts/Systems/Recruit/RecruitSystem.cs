@@ -1,6 +1,7 @@
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
+using System.Linq;
 
 /// <summary>Requests the available conversation at an original recruitment destination.</summary>
 public sealed class RecruitOpenRequested : IEvent
@@ -42,10 +43,13 @@ public sealed class RecruitSystem : RuntimeSystem
         Subscribe<ReqRecruitContinue>(OnContinue);
         Subscribe<ReqRecruitClose>(OnClose);
         Subscribe<ReqRecruitMovieFinished>(OnMovieFinished);
+        Subscribe<ReqRecruitCall>(OnCall);
+        Subscribe<ReqRecruitCallClose>(OnCallClose);
         Subscribe<TaskPresentationRequested>(OnPresentation);
         Subscribe<TaskPresentationCancelled>(OnPresentationCancelled);
         Subscribe<HomeResidentNavigationFinished>(OnNavigationFinished);
         Subscribe<HomeManualMovementStarted>(OnManualMovement);
+        Subscribe<TaskChanged>(OnTaskChanged);
 
         return InstallRecruit();
     }
@@ -112,9 +116,16 @@ public sealed class RecruitSystem : RuntimeSystem
             && !UISystem.GetSingleton().TryGetWidget<UIRecruit>(out _))
         {
             var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
-            recruit.Select(Config.Excel.recruitStepConfig[saved.recruit.pendingHorn]);
-            OpenRecruit();
+            var step = Config.Excel.recruitStepConfig[saved.recruit.pendingHorn];
+            recruit.Select(step);
+            if ((RecruitStepKind)step.Kind == RecruitStepKind.Fracture)
+                OpenWhistle();
+            else
+                OpenRecruit();
         }
+        else if (saved.recruit.pendingCall != 0)
+            OpenCall(Config.Excel.recruitStepConfig.Values
+                .Single(row => (RecruitStepKind)row.Kind == RecruitStepKind.Call));
     }
 
     /// <summary>Accepts only configured recruitment navigation.</summary>
@@ -297,6 +308,14 @@ public sealed class RecruitSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var step = Config.Excel.recruitStepConfig[recruit.selectedStep];
+        if ((RecruitStepKind)step.Kind == RecruitStepKind.Call)
+        {
+            CloseRecruit();
+            OpenCall(step);
+
+            return;
+        }
+
         if (!home.village.ExecuteRecruit(recruit, step, tasks))
         {
             widget.ShowFailure();
@@ -305,7 +324,13 @@ public sealed class RecruitSystem : RuntimeSystem
         }
 
         XPluginUtility.FireEvent(new HomeVillageChanged());
-        if ((RecruitStepKind)step.Kind == RecruitStepKind.Horn)
+        if ((RecruitStepKind)step.Kind == RecruitStepKind.Fracture)
+        {
+            CloseRecruit();
+            recruit.Select(step);
+            OpenWhistle();
+        }
+        else if ((RecruitStepKind)step.Kind == RecruitStepKind.Horn)
             widget.PlayMovie();
         else
         {
@@ -342,13 +367,115 @@ public sealed class RecruitSystem : RuntimeSystem
         arrivalRequest = null;
 
         System.Type[] widgets = new System.Type[] {
-            typeof(UIRecruit)
+            typeof(UIRecruit),
+            typeof(UIRecruitWhistle),
+            typeof(UIRecruitCall)
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
         recruit.Cancel();
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = false });
+    }
+
+    /// <summary>Opens the recovered second-whistle animation while preserving its durable pending receipt.</summary>
+    private void OpenWhistle()
+    {
+        if (!IsActive())
+            return;
+
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = true });
+        UISystem.GetSingleton().OpenWidget<UIRecruitWhistle>(OnWhistleOpened);
+    }
+
+    /// <summary>Reports an actual resource opening failure without completing the pending story.</summary>
+    /// <param name="widget">Recovered original whistle page.</param>
+    private void OnWhistleOpened(UIRecruitWhistle widget)
+    {
+        if (widget)
+            CompleteNavigation(true);
+        else
+            CompleteNavigation(false);
+    }
+
+    /// <summary>Opens the original first-call page or its saved, unacknowledged result.</summary>
+    /// <param name="step">Source-backed normal recruitment definition.</param>
+    private void OpenCall(Config.RecruitStep step)
+    {
+        if (!IsActive())
+            return;
+
+        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+        recruit.Select(step);
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged {
+            systemId = 10010,
+            visible = true,
+            hideMainUI = true
+        });
+        UISystem.GetSingleton().OpenWidget<UIRecruitCall>(OnCallOpened);
+    }
+
+    /// <summary>Initializes the original call page only after its Widget and VM are ready.</summary>
+    /// <param name="widget">Loaded call page.</param>
+    private void OnCallOpened(UIRecruitCall widget)
+    {
+        if (widget)
+        {
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+            widget.Invalidate(home.village, Config.Excel.recruitStepConfig[recruit.selectedStep],
+                home.Snapshot().profile.gem);
+            var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+            widget.InvalidateTask(tasks.GetTrackedTask());
+        }
+    }
+
+    /// <summary>Refreshes only the visible recruitment task after authoritative task changes.</summary>
+    /// <param name="message">Committed task change notification.</param>
+    private void OnTaskChanged(TaskChanged message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out var widget))
+            return;
+
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        widget.InvalidateTask(tasks.GetTrackedTask());
+    }
+
+    /// <summary>Commits one source-configured first normal call before any result presentation.</summary>
+    /// <param name="message">Actual call button intention.</param>
+    private void OnCall(ReqRecruitCall message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out var widget))
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var step = Config.Excel.recruitStepConfig[recruit.selectedStep];
+        if (!home.village.ExecuteRecruitCall(recruit, step, tasks))
+        {
+            widget.ShowFailure(home.village.Count(step.CostItemID) < step.CostCount
+                ? Config.Excel.TEXT_RECRUIT_CALL_MISSING : Config.Excel.TEXT_RECRUIT_CALL_FIRST_COMPLETE);
+
+            return;
+        }
+
+        widget.PlayCalling(home.village.Snapshot().recruit.pendingCall);
+        widget.Invalidate(home.village, step, home.Snapshot().profile.gem);
+        ReportProgress();
+        XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
+    /// <summary>Acknowledges a saved result once and releases this page's modal ownership.</summary>
+    /// <param name="message">Actual page or result close intention.</param>
+    private void OnCallClose(ReqRecruitCallClose message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out _))
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        home.village.AcknowledgeRecruitCall();
+        CloseRecruit();
     }
 
     /// <summary>Replays absolute receipts and original automatic recruitment reward claims.</summary>
@@ -367,7 +494,8 @@ public sealed class RecruitSystem : RuntimeSystem
                 param1 = definition.Param1,
                 param2 = definition.Param2,
                 param3 = definition.Param3,
-                value = 1
+                value = (RecruitStepKind)Config.Excel.recruitStepConfig[id].Kind == RecruitStepKind.Call
+                    ? saved.recruit.regularCount : 1
             };
 
             XPluginUtility.FireEvent(observation);

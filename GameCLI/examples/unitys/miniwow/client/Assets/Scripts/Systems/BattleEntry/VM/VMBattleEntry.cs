@@ -102,4 +102,12 @@ public partial class VMBattleEntry : VM
     /// <summary>Original stage detail layer.</summary>
     [Binding(typeof(SyncVisible))]
     bool stageVisible;
+
+    /// <summary>Second configured boss selection, independent of the currently displayed map caption.</summary>
+    [Binding]
+    ButtonClick oldRoadClick;
+
+    /// <summary>Stable first boss caption in the original multi-row boss list.</summary>
+    [Binding(typeof(SyncText))]
+    string firstStageName;
 }
