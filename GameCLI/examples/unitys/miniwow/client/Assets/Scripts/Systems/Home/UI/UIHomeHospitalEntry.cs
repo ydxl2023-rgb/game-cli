@@ -26,6 +26,14 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     [SerializeField]
     private RectTransform buildingTitle;
 
+    /// <summary>Passive patient indicator projected onto the original hospital mount.</summary>
+    [SerializeField]
+    private RectTransform hospitalPeople;
+
+    /// <summary>Passive stored-income indicator, independent of entrance input.</summary>
+    [SerializeField]
+    private RectTransform hospitalRevenue;
+
     /// <summary>Resident titles ordered by the shared scene binding manifest.</summary>
     [SerializeField]
     private RectTransform[] residentTitles;
@@ -81,6 +89,9 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
 
     /// <summary>Whether construction has committed.</summary>
     private bool built;
+
+    /// <summary>Whether the committed hospital ledger has uncollected income.</summary>
+    private bool revenueAvailable;
 
     /// <summary>Whether the map covers resident nameplates.</summary>
     private bool mapVisible;
@@ -144,6 +155,10 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         vm.BuiltVisible = built;
         vm.RepairVisible = !built;
         vm.Cost = built ? string.Empty : village.buildings.GetRepairCosts(id)[0].Amount.ToString();
+        vm.HospitalPeopleCount = string.Format(CommonText.Get(Config.Excel.TEXT_HOME_PATIENT_COUNT),
+            village.hospitalPatientCount);
+        vm.HospitalRevenueCount = village.hospitalStoredRevenue.ToString();
+        revenueAvailable = village.hospitalStoredRevenue > 0;
     }
 
     /// <summary>Shows a failed affordability check without changing the building.</summary>
@@ -188,6 +203,7 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         Vector3 titleScreen = scene.GetHospitalTitleScreenPoint();
         buildingTitle.gameObject.SetActive(!mapVisible && !facilityVisible && titleScreen.z > 0f);
         buildingTitle.anchoredPosition = ToLocal(titleScreen);
+        RefreshHospitalMarkers();
         RefreshResidentTitles();
         RefreshResidentEntry(merchantEntry, 60019);
         RefreshResidentEntry(forgeEntry, 60002);
@@ -212,6 +228,18 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         patientBubble.gameObject.SetActive(patientWaiting && !mapVisible && !facilityVisible);
         patientBubble.anchoredPosition = ToLocal(scene.ProjectOpeningPoint(
             scene.GetOpeningHeroPosition() + Vector3.up * 2.5f));
+    }
+
+    /// <summary>Projects untouchable world information while interactive entrances remain disabled.</summary>
+    private void RefreshHospitalMarkers()
+    {
+        Vector3 peopleScreen = scene.GetHospitalPeopleScreenPoint(false);
+        Vector3 revenueScreen = scene.GetHospitalPeopleScreenPoint(true);
+        bool visible = available && built && !mapVisible && !facilityVisible;
+        hospitalPeople.gameObject.SetActive(visible && peopleScreen.z > 0f);
+        hospitalRevenue.gameObject.SetActive(visible && revenueAvailable && revenueScreen.z > 0f);
+        hospitalPeople.anchoredPosition = ToLocal(peopleScreen);
+        hospitalRevenue.anchoredPosition = ToLocal(revenueScreen);
     }
 
     /// <summary>Tracks resident titles independently of hospital availability and proximity.</summary>

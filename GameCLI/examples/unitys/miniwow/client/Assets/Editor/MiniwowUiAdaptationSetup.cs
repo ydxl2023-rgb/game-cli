@@ -157,10 +157,23 @@ public static class MiniwowUiAdaptationSetup
         }.ToString());
     }
 
+    /// <summary>Reapplies existing hospital layout rules after native page reconstruction.</summary>
+    /// <param name="dryRun">Whether to validate the reconstructed hierarchy without saving.</param>
+    public static void ApplyHospitalLayouts(bool dryRun)
+    {
+        string[] assets = new[] {
+            "UIHomeHospitalEntry",
+            "UIHomeHospital"
+        };
+
+        ApplyLayouts(dryRun, assetNames: assets);
+    }
+
     /// <summary>Validates exact asset paths and applies explicit native anchor edits.</summary>
     /// <param name="dryRun">Whether to inspect the result without saving assets.</param>
     /// <param name="repairOnly">Whether to save only reviewed problem prefabs.</param>
-    private static void ApplyLayouts(bool dryRun, bool repairOnly = false)
+    /// <param name="assetNames">Optional explicit reconstruction scope, excluding scene canvases.</param>
+    private static void ApplyLayouts(bool dryRun, bool repairOnly = false, string[] assetNames = null)
     {
         var rules = JArray.Parse(File.ReadAllText(evidencePath + "layout-rules.json"));
         var report = new JArray();
@@ -168,6 +181,7 @@ public static class MiniwowUiAdaptationSetup
         {
             string path = (string)rule["asset"];
             if (repairOnly && !repairNames.Contains(Path.GetFileNameWithoutExtension(path))) continue;
+            if (assetNames != null && !assetNames.Contains(Path.GetFileNameWithoutExtension(path))) continue;
             var root = PrefabUtility.LoadPrefabContents(path);
             try
             {
@@ -296,8 +310,8 @@ public static class MiniwowUiAdaptationSetup
                 PrefabUtility.UnloadPrefabContents(root);
             }
         }
-        if (!repairOnly) ApplySceneCanvases(dryRun);
-        string prefix = repairOnly ? "repair-" : string.Empty;
+        if (!repairOnly && assetNames == null) ApplySceneCanvases(dryRun);
+        string prefix = assetNames != null ? "hospital-" : repairOnly ? "repair-" : string.Empty;
         File.WriteAllText(evidencePath + prefix + (dryRun ? "dry-run.json" : "applied.json"), report.ToString());
     }
 

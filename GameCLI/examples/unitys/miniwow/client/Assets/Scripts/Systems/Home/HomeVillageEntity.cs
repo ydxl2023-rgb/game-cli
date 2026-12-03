@@ -195,6 +195,14 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public bool dining
     { get { return state.innRestEndTicks != 0; } }
 
+    /// <summary>Paid patients currently using the implemented single-hero hospital service.</summary>
+    public int hospitalPatientCount
+    { get { return state.recovery == HeroRecoveryPhase.Healing ? 1 : 0; } }
+
+    /// <summary>Committed service income awaiting collection, separate from player currency.</summary>
+    public long hospitalStoredRevenue
+    { get { return state.hospitalRevenue; } }
+
     /// <summary>Current configured hospital medicine and service values.</summary>
     public HomeHospitalService service
     { get { return buildings.GetService(configuration.BuildingID); } }

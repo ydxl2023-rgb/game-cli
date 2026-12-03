@@ -2363,6 +2363,21 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext55020 = 1007819858;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-319206-Context-551-2-0
+        /// 人数: {0}
+        /// </summary>
+        public const int LGCommonTextContext55120 = 1884388370;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-266020-Context-552-2-0
+        /// 残破的狮鹫哨
+        /// </summary>
+        public const int LGCommonTextContext55220 = 1101346926;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-266021-Context-553-2-0
+        /// 用于招募英雄的道具
+        /// </summary>
+        public const int LGCommonTextContext55320 = 1318864658;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

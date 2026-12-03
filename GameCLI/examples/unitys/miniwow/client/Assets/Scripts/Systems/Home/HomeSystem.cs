@@ -542,6 +542,7 @@ public sealed partial class HomeSystem : RuntimeSystem
             var runtime = GetRuntime();
             runtime.BindHospitalEntry(widget);
             RefreshVillage();
+            RefreshWorldMarkerCover();
         }
     }
 
@@ -699,9 +700,6 @@ public sealed partial class HomeSystem : RuntimeSystem
         else
             facilityPages.Remove(message.systemId);
 
-        if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry))
-            entry.ShowFacility(facilityPages.Count > 0);
-
         if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
             overlay.CoverTaskRewards(facilityPages.Count > 0);
 
@@ -712,6 +710,8 @@ public sealed partial class HomeSystem : RuntimeSystem
         }
         if (message.systemId == 10011 && !message.visible)
             GetRuntime().FocusGathering(false);
+
+        RefreshWorldMarkerCover();
 
         if ((message.systemId == 10008 || message.systemId == 10011)
             && UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
@@ -725,7 +725,20 @@ public sealed partial class HomeSystem : RuntimeSystem
     private void OnBattleGatheringStarted(BattleGatheringStarted message)
     {
         if (facilityPages.Contains(10011))
+        {
             GetRuntime().FocusGathering(true);
+            RefreshWorldMarkerCover();
+        }
+    }
+
+    /// <summary>Keeps passive camp markers while deployment still owns input and hides main controls.</summary>
+    private void RefreshWorldMarkerCover()
+    {
+        bool gatheringOnly = facilityPages.Count == 1 && facilityPages.Contains(10011)
+            && GetRuntime().IsGatheringPresented();
+        bool covered = facilityPages.Count > 0 && !gatheringOnly;
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry))
+            entry.ShowFacility(covered);
     }
 
     /// <summary>Moves the same camp camera closer after all heroes arrive.</summary>

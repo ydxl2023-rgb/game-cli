@@ -198,6 +198,13 @@ public sealed class HomeRuntime : GameRuntime
         context.FocusGathering(visible);
     }
 
+    /// <summary>Reads the existing scene's deployment presentation without duplicating its state.</summary>
+    /// <returns>Whether the camp is currently used for deployment.</returns>
+    public bool IsGatheringPresented()
+    {
+        return context.IsGatheringPresented();
+    }
+
     /// <summary>Completes the original camp camera transition without changing party data.</summary>
     public void FinishGathering()
     {

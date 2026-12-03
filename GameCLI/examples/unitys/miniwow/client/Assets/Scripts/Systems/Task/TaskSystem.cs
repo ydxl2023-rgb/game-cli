@@ -72,6 +72,9 @@ public sealed class TaskSystem : RuntimeSystem
             collection.OpenChapter(settings.InitialChapterID);
         }
 
+        if (collection.AdvanceCompletedChapter())
+            collection.Save();
+
         UISystem.GetSingleton().OpenWidget<UITaskFinish>(OnAnnouncementsOpened);
         guides = new TaskGuideRunner(Config.Excel.taskGuideConfig);
         guideClock = XCoroutine.Run(UpdateGuides());
@@ -191,6 +194,12 @@ public sealed class TaskSystem : RuntimeSystem
         var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var task = collection.GetTask(message.taskId);
         TaskClaimResult result = task.Claim(rewards);
+
+        if (result == TaskClaimResult.Claimed && collection.AdvanceCompletedChapter())
+        {
+            guides.Cancel();
+            guidedTaskId = 0;
+        }
 
         collection.Save();
 

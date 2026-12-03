@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 113, in protected_case
+    yield
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_tail_validation.py", line 35, in main
+    review.recruit_and_finish(json.loads(args.initial.read_text(encoding="utf-8")))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 244, in recruit_and_finish
+    self.conversation(current, following)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 148, in conversation
+    state = self.state()
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 29, in state
+    value = self.wait_read(lambda: json.loads(self.call("MiniwowChapterProbe", "Observe")), "readonly chapter observation", timeout=20)
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 197, in wait_read
+    return self.wait(read, description, timeout)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 188, in wait
+    raise RuntimeError("Timed out: " + description)
+RuntimeError: Timed out: readonly chapter observation

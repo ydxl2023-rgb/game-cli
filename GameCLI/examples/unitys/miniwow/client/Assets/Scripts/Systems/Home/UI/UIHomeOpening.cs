@@ -67,8 +67,8 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
     [SerializeField]
     private AudioSource music;
 
-    /// <summary>Owned video render surface released with this widget.</summary>
-    private RenderTexture videoTexture;
+    /// <summary>Whether this widget has issued preparation, which the native API does not expose as a state.</summary>
+    private bool movieRequested;
 
     /// <summary>Stops decoder callbacks before the widget closes.</summary>
     public override void Deactive()
@@ -145,7 +145,7 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
         vm.Objective = task == null ? string.Empty : GetObjective(opening, task);
         if (phase == HomeOpeningPhase.Movie)
         {
-            if (videoTexture == null)
+            if (!movieRequested)
                 PlayMovie();
         }
         else
@@ -297,11 +297,7 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
     /// <summary>Starts the authored clip and waits for actual decoder readiness.</summary>
     private void PlayMovie()
     {
-        videoTexture = new RenderTexture((int)movie.clip.width, (int)movie.clip.height, 0);
-        videoTexture.name = "OpeningVideo";
-        videoTexture.Create();
-        screen.texture = videoTexture;
-        movie.targetTexture = videoTexture;
+        movieRequested = true;
         movie.prepareCompleted += OnPrepared;
         movie.loopPointReached += OnMovieFinished;
         movie.errorReceived += OnMovieError;
@@ -316,20 +312,18 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
         movie.errorReceived -= OnMovieError;
         movie.Stop();
         music.Stop();
-        movie.targetTexture = null;
         screen.texture = null;
-        if (videoTexture != null)
-        {
-            videoTexture.Release();
-            Object.Destroy(videoTexture);
-            videoTexture = null;
-        }
+        movieRequested = false;
     }
 
-    /// <summary>Plays only after the video decoder is ready.</summary>
+    /// <summary>Requests playback when the decoder reports that preparation completed.</summary>
     /// <param name="player">The prepared player.</param>
     private void OnPrepared(VideoPlayer player)
     {
+        screen.texture = player.texture;
+        if (openingData.phase != HomeOpeningPhase.Movie || vm.ConfirmVisible)
+            return;
+
         player.Play();
         music.Play();
     }
@@ -369,6 +363,7 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
     private bool OnConfirm(Button button)
     {
         vm.ConfirmVisible = false;
+        StopMovie();
         XPluginUtility.PostEvent(new ReqHomeOpeningContinue());
 
         return true;
@@ -380,8 +375,14 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
     private bool OnCancel(Button button)
     {
         vm.ConfirmVisible = false;
-        movie.Play();
-        music.UnPause();
+        if (movie.isPrepared)
+        {
+            movie.Play();
+            if (music.timeSamples > 0)
+                music.UnPause();
+            else
+                music.Play();
+        }
 
         return true;
     }

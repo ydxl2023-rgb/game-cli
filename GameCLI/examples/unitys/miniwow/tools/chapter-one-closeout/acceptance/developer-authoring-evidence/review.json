@@ -1,0 +1,66 @@
+{
+  "scope": "Independent offline reread of developer-supplied raw full-hospital authoring commands. Full authoring was not rerun by this reviewer against the frozen candidate.",
+  "rawInputs": [
+    {
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\hospital-reproduction\\final-install-evidence.json",
+      "copy": "final-install-evidence.json",
+      "sha256": "8bb72f61a201a036960195691f9ac3fa1b7746b47e47013ac795810a28ae9636"
+    },
+    {
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\hospital-reproduction\\first-bind-failure.json",
+      "copy": "first-bind-failure.json",
+      "sha256": "e2c65fcceccbf1c15a52e593b7f842aba9e7a107fce4cf150d99243a7b18766a"
+    },
+    {
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\hospital-reproduction\\second-bind-failure.json",
+      "copy": "second-bind-failure.json",
+      "sha256": "5499b226a1519fc504ece7b37246565614f3a8b78ee3babf03aa5f00baba674b"
+    },
+    {
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\navigation-rebuild-preservation.json",
+      "copy": "navigation-rebuild-preservation.json",
+      "sha256": "a59ba583b059d37cf36f97bc3b7904fa32c79fa07219482b0ef151d269506e48"
+    },
+    {
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\navigation-five-before.txt",
+      "copy": "navigation-five-before.txt",
+      "sha256": "2af0c8b3382d34721ad0c62bc600e3f310ef29c2fa28abb082d9ecf490cc74ab"
+    }
+  ],
+  "allFiveNavigationFieldTextRetainedInCurrentScene": true,
+  "ids": [
+    60002,
+    60017,
+    60019,
+    60021,
+    60004
+  ],
+  "metadata": [
+    {
+      "ui": "UIHomeHospitalEntry",
+      "status": "dry-run",
+      "fields": 13,
+      "bound": 13
+    },
+    {
+      "ui": "UIHomeHospitalEntry",
+      "status": "generated",
+      "fields": 13,
+      "bound": 13
+    },
+    {
+      "ui": "UIHomeHospital",
+      "status": "dry-run",
+      "fields": 23,
+      "bound": 23
+    },
+    {
+      "ui": "UIHomeHospital",
+      "status": "generated",
+      "fields": 23,
+      "bound": 23
+    }
+  ],
+  "issues": [],
+  "passedWithinScope": true
+}

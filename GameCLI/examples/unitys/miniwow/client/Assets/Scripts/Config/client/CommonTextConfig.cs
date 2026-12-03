@@ -580,6 +580,9 @@ namespace Config
         public const int TEXT_FIGHT_KAI_SKILL_NAME = 319133;
         public const int TEXT_FIGHT_GALEN_SKILL_NAME = 319134;
         public const int TEXT_FIGHT_TOBY_SKILL_NAME = 319135;
+        public const int TEXT_HOME_PATIENT_COUNT = 319206;
+        public const int TEXT_BUILDING_ITEM_83010 = 266020;
+        public const int TEXT_BUILDING_ITEM_DESC_83010 = 266021;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

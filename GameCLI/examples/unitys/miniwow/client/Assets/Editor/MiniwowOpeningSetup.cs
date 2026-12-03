@@ -81,9 +81,9 @@ public static class MiniwowOpeningSetup
             movie.clip = AssetDatabase.LoadAssetAtPath<VideoClip>((string)config["VideoPath"]);
             movie.playOnAwake = false;
             movie.isLooping = false;
-            movie.renderMode = VideoRenderMode.RenderTexture;
+            movie.renderMode = VideoRenderMode.APIOnly;
             movie.aspectRatio = VideoAspectRatio.FitInside;
-            movie.audioOutputMode = VideoAudioOutputMode.Direct;
+            movie.audioOutputMode = VideoAudioOutputMode.None;
             var fit = screen.GetComponent<AspectRatioFitter>();
             if (!fit)
                 fit = screen.gameObject.AddComponent<AspectRatioFitter>();

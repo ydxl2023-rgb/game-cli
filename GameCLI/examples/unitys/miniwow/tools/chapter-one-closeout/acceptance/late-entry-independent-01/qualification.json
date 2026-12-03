@@ -1,0 +1,12 @@
+{
+  "status": "incomplete-pre-LateUpdate-assertion",
+  "originalFailurePreserved": true,
+  "observation": "Real map-before-entry window occurred. EditorApplication.update frame57 observed the newly bound marker roots active; frame58 onward was inactive. Console0.",
+  "reference": "UIHomeHospitalEntry.ShowFacility stores facilityVisible; LateUpdate applies actual marker active states. UISystem.NotifyOpenWidget registers the widget before its completion callback, so an unregistered callback is not the cause.",
+  "rawFrame": {"name": "00012.jpg", "frame": 57, "uiTime": 44.803243200003635},
+  "visualReview": "Native raw hashes verified; 6.8s actual recording scanned, boundary atlas read, one justified full-frame escalation at4.64s. Actual map contains no visible hospital marker penetration.",
+  "videoSha256": "2b10b632ced12196ef4e32b0d0c6aa3447dee7a51cbff24c44aa5d869f439835",
+  "recheck": "late-entry-independent-02 observes both pre-LateUpdate cover flags and actual WaitForEndOfFrame marker state. Real late window repeated,1 pre-LateUpdate active frame already had a cover flag,158 rendered bound/map frames all had hidden roots. No delivery fix.",
+  "productDefectEstablished": false,
+  "restoration": "Typed/native original values, both Play flags false and5290 frozen hashes verified."
+}

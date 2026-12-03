@@ -1,0 +1,13 @@
+{
+  "status": "incomplete-under-old-constructor-assertion",
+  "firstObservedResultPreserved": "legacy-constructor.json exactVillageBytesUnchanged=false",
+  "actualDifferenceEvidence": "constructor-actual-differences.json",
+  "existingFieldChange": "/settlementLevel 0 -> 1",
+  "additionalFields": "Explicit current DTO zero/null/empty defaults in the reserialized historical flat report and fightReceipts.",
+  "reference": "HomeVillageEntity constructor initializes settlementLevel==0 to HomeSettlementConfig.Keys.Min() and commits it.",
+  "runtimeBoundary": "Actual Login, before Home creation or business timers.",
+  "productContract": "Root confirmed first-time missing-field legacy initialization may persist. Stable subsequent construction must be byte unchanged. The current user still requires exact test restoration.",
+  "recheck": "final-suite-04/legacy separately checks the exact allowed first migration, preservation of original economy/receipts/all old action fields, second constructor bytes, real Login and full Play restart.",
+  "firstFailureIsNotRelabeledPassed": true,
+  "restoration": "Original typed and native values restored, both Play flags false,5290 frozen files unchanged."
+}

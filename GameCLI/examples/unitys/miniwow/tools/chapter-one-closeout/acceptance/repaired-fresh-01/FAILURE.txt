@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 333, in scenario
+    self.route()
+    ~~~~~~~~~~^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 264, in route
+    self.recruit_and_finish(initial)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 269, in recruit_and_finish
+    self.conversation(current, following)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 174, in conversation
+    self.claim(task_id)
+    ~~~~~~~~~~^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 123, in claim
+    self.click("TaskClick")
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 46, in click
+    self.wait(lambda: self.press(name), "visible hit-tested " + name, timeout=45)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 193, in wait
+    value = predicate()
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 46, in <lambda>
+    self.wait(lambda: self.press(name), "visible hit-tested " + name, timeout=45)
+                      ~~~~~~~~~~^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 42, in press
+    raise RuntimeError("Actual player control logged a production error: " + name)
+RuntimeError: Actual player control logged a production error: TaskClick

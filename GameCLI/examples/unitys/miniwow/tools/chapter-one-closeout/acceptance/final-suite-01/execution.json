@@ -1,0 +1,114 @@
+[
+  {
+    "case": "features",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\run_features.py",
+      "--manifest",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\candidate-reward-repaired.json",
+      "--manifest-sha",
+      "6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829",
+      "--protection",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\active-protection.json",
+      "--execute",
+      "--output",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\final-suite-01\\features",
+      "--observer",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\compiled-battle-10\\BattleAcceptanceObservers.dll"
+    ],
+    "started": "2026-12-02T17:39:51.929172+00:00",
+    "status": "command-completed",
+    "exit": 0,
+    "ended": "2026-12-02T17:44:38.581918+00:00"
+  },
+  {
+    "case": "opening",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\run_opening.py",
+      "--manifest",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\candidate-reward-repaired.json",
+      "--manifest-sha",
+      "6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829",
+      "--protection",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\active-protection.json",
+      "--execute",
+      "--output",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\final-suite-01\\opening",
+      "--observer",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\compiled-opening-06\\OpeningBoundaryObserver.dll"
+    ],
+    "started": "2026-12-02T17:44:38.582611+00:00",
+    "status": "command-completed",
+    "exit": 0,
+    "ended": "2026-12-02T17:48:07.322818+00:00"
+  },
+  {
+    "case": "strong-weak",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\run_battle.py",
+      "--manifest",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\candidate-reward-repaired.json",
+      "--manifest-sha",
+      "6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829",
+      "--protection",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\active-protection.json",
+      "--execute",
+      "--output",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\final-suite-01\\strong-weak"
+    ],
+    "started": "2026-12-02T17:48:07.323485+00:00",
+    "status": "command-completed",
+    "exit": 0,
+    "ended": "2026-12-02T17:53:01.809351+00:00"
+  },
+  {
+    "case": "contracts",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\run_extended_battle.py",
+      "--manifest",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\candidate-reward-repaired.json",
+      "--manifest-sha",
+      "6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829",
+      "--protection",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\active-protection.json",
+      "--execute",
+      "--output",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\final-suite-01\\contracts",
+      "--observer",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\compiled-battle-10\\BattleAcceptanceObservers.dll",
+      "--case",
+      "contracts"
+    ],
+    "started": "2026-12-02T17:53:01.810005+00:00",
+    "status": "command-completed",
+    "exit": 0,
+    "ended": "2026-12-02T17:54:44.575874+00:00"
+  },
+  {
+    "case": "swapped1",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\run_extended_battle.py",
+      "--manifest",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\candidate-reward-repaired.json",
+      "--manifest-sha",
+      "6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829",
+      "--protection",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\active-protection.json",
+      "--execute",
+      "--output",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\final-suite-01\\swapped1",
+      "--observer",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\compiled-battle-10\\BattleAcceptanceObservers.dll",
+      "--case",
+      "swapped1"
+    ],
+    "started": "2026-12-02T17:54:44.576541+00:00",
+    "status": "failed",
+    "exit": 1,
+    "ended": "2026-12-02T17:56:45.376010+00:00"
+  }
+]

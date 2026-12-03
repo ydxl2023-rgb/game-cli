@@ -54,6 +54,8 @@ tables = {name: output(name) for name in ['Task','TaskChapter','TaskUnlock','Tas
 settings = output('TaskSetting')
 assert len(settings) == 1 and settings['1']['ID'] == 1
 assert str(settings['1']['InitialChapterID']) in tables['TaskChapter']
+for chapter in tables['TaskChapter'].values():
+    assert chapter['NextChapterID'] == (2 if chapter['ID'] == 1 else 0), 'Only the authorized first-chapter boundary is enabled.'
 for name in tables:
     generated_code = (args.output / 'csharp/client' / (name + 'Config.cs')).read_text(encoding='utf-8-sig')
     assert not re.search(r'public const int TASK_', generated_code), name + ': use numeric IDs, not aliases'

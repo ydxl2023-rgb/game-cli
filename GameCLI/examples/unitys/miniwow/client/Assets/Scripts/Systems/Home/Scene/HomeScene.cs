@@ -22,6 +22,10 @@ public sealed class HomeScene : MonoBehaviour
     [SerializeField]
     private Transform hospitalTitleAnchor;
 
+    /// <summary>Original PeopleBubble scene mount shared by patient and stored-income indicators.</summary>
+    [SerializeField]
+    private Transform hospitalPeopleAnchor;
+
     /// <summary>Original hospital pointer collider.</summary>
     [SerializeField]
     private Collider hospitalCollider;
@@ -181,6 +185,13 @@ public sealed class HomeScene : MonoBehaviour
         float depth = sceneCamera.WorldToViewportPoint(focus).z;
         Vector3 framed = sceneCamera.ViewportToWorldPoint(new Vector3(0.5f, 0.84f, depth));
         facilityCameraPosition = sceneCamera.transform.parent.position + focus - framed;
+    }
+
+    /// <summary>Reads the existing camp presentation state independently of scene input permission.</summary>
+    /// <returns>Whether deployment currently owns camp framing.</returns>
+    public bool IsGatheringPresented()
+    {
+        return gatheringPresentation;
     }
 
     /// <summary>Frames the original camp gathering point while the battle entrance owns the view.</summary>
@@ -675,6 +686,18 @@ public sealed class HomeScene : MonoBehaviour
     public Vector3 GetHospitalTitleScreenPoint()
     {
         return sceneCamera.WorldToScreenPoint(hospitalTitleAnchor.position + Vector3.down * 0.5f);
+    }
+
+    /// <summary>Projects the original patient mount and independent stored-income offset.</summary>
+    /// <param name="revenue">Whether to apply the original income offset.</param>
+    /// <returns>Screen position including scene-camera depth.</returns>
+    public Vector3 GetHospitalPeopleScreenPoint(bool revenue)
+    {
+        Vector3 position = hospitalPeopleAnchor.position;
+        if (revenue)
+            position += Vector3.up * 1.5f;
+
+        return sceneCamera.WorldToScreenPoint(position);
     }
 
     /// <summary>Projects a restored resident's original title mount.</summary>
