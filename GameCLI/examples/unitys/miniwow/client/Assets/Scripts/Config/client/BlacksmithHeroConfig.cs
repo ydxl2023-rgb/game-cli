@@ -25,6 +25,12 @@ namespace Config
         public int NameTextID { get; private set; }
 
         /// <summary>
+        /// InitialStar
+        /// </summary>
+        [JsonProperty]
+        public int InitialStar { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BlacksmithHero exists)

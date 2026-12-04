@@ -1,0 +1,51 @@
+# Native SkillName/Buff and Boss derived death correction
+
+2026-12-02. Development evidence is complete for this delta; independent final15 runtime acceptance is pending. This report supersedes the implementation-pending language in the earlier SOURCE-GAPS and DYNAMIC-FONT study, which remain historical study inputs. It does not supersede final14's failed Boss-death verdict or sign the whole video goal.
+
+## Source mechanism and actual product adaptation
+
+| Actual reference | Adopted mechanism | Adapter or limitation |
+|---|---|---|
+| GroupBattleController.CreateMonster; BattleGroupBossEntity.Die; BattleEntity.CreateStateSeq; BattleCharacterEntity.DoAnim | Boss is a derived type. Play death without queued idle, wait animation length plus 0.2 battle seconds, hide renderer, emit ef_guai_dead at actor position minus facing direction. Ordinary monsters immediately hide and emit at their position; heroes retain their death animation. | Original external animator wrapper is unavailable; actual recovered native Spine death duration 0.4666667 supplies the length. Hidden roots remain room-owned until wave/room disposal rather than source destruction after one further second. Particle lifetime/shader and drops are not claimed identical. |
+| BattleCharacterEntity.DoAction/ShowSkillName | Show localized `<name>` at action start, before cast delay. Snapshot Text mount plus world Y 0.2, without random jitter. | Local v2 report's configured play identifies the source skill. No crit/combo/counter semantics are invented. |
+| BattleCharacterEntity.GetTextPos and original monster left-facing root | Numeric Text mount, then world X [-0.25,0.25] / Y [0,0.3] random jitter. Mirror mount X before adding world jitter. | Target faces through Spine.ScaleX rather than rotating the model root, so explicitly mirror the recovered mount's X. Mounts do not inherit target mesh height normalization. |
+| BattleCharacterEntity.AddBuff; BattleUtility.ShowBuffText | Beneficial label uses source hit_2, no jitter, original green controller state and transition 0. | Local self-skill effect supplies this particular display event. Full source buff state, stack, expiry and attribute UI are not implemented by this delta. Existing world combo icon remains an adaptation. |
+| CommonBattle original SkillName | Original 169x32 expl_bg_34 backing/atlas UV, title child index 1, HanYiJingKai 18, black outline; static position and scale, title-only alpha for 0.75 UI seconds. | Backing opacity stays independent. Dynamic title resize preserves its original center because there is no XY tween. FGUI component is ported to native UGUI. |
+| CommonBattle BattleText_Buff transition 0 | HanYiJingKai 24, original beneficial green, 1.25 UI seconds, disabled X retains authored 15, original Y/alpha/scale tracks. | Exact BackOut cubic derivatives are authored as broken native Hermite tangents. Transition t1 is preserved as decoded evidence but is not selected. |
+| Public DynamicFont, TextField and VertexBuffer contracts; actual target UGUI Text font-atlas rebuild lifecycle | Original CharacterInfo glyph corners/advance/UVs, baseline derived from font size, 1.25 line height, two-pixel gutters, final rounded text bounds, four cardinal outline copies; shared Font.textureRebuilt lifecycle. | Public contracts are not the recovered original FairyGUI DLL. Original enhanced-eight-direction setting is unavailable; public default four is explicit. This renderer covers the current normal single-line, zero-spacing, nonzero glyph set; it is not a general FGUI replacement. |
+| Target UIWidget lifecycle and FightRuntime.OnUnloadEnter/Update | Retain private serialized presenter templates, style-keyed FIFO, frame-delayed acquisition/availability and page-owned cancellation. Closing unloads the owned room and clears presentation. | Existing owner-scoped coroutine guards adapt source mutex/PlayerLoop scheduling. UI time remains independent of battle speed. No second system/resource loader is introduced. |
+
+CreateStateSeq replaces any previous current sequence; its name labels the new sequence and does not filter replacement. Actual installed DOTween Kill(true) uses Complete/Goto and does not force internal AppendCallbacks in Update mode. The independent final14 boss-source study records this target-DLL contract and its boundary. Neither an ordinary-monster base call nor Spine Complete is evidence for substituting a different Boss timing mechanism.
+
+Development-rules, source-study entry and FRAMEWORK/SYSTEMS/CONFIGURATION were reread. Current source drift check remains stale; no source baseline hashes were refreshed to conceal stale documentation. Verified Studio binding and ProjectSettings identity match the explicit miniwow client. Native assets were authored through the existing Editor/AssetDatabase path, not YAML edits.
+
+## Configuration and retained failures
+
+Source Excel plus the normal CLI/e2cs/export validators supplied new CommonText IDs 309132 format `<{0}>`, 309133 raw Kai name, 309134 raw Galen name and 309135 raw Toby name. FightPlay 2002901/2002501/2003301 reference these distinct raw names. Boss 8000001 retains raw 309104. Existing formatted names 309120/309123/309124 and their language values remain unchanged. The numerical resolver/rule v2, save format and reward transaction are unchanged.
+
+The first export could not run its .NET8 application on a machine with only .NET10; explicit DOTNET_ROLL_FORWARD=Major allowed the existing exporter to execute. An initial attempt to replace existing formatted locale values was rejected by the task verifier. Those values were restored through the CLI and distinct raw-name entries added. The successful full export is export3.stdout.txt. Both failed outputs, workbook backups and guarded one-off migration scripts remain available; do not blindly rerun the migration scripts.
+
+Native author plan/write/write/audit completed. A separate comparison explicitly checks records 1, 2 and 3: all 24 captured room/page/template/clip/meta hashes are equal and still match the current files. This matters because author.py's optional last-two assertion does not run when the final operation is an audit.
+
+## Actual validation and coverage
+
+Full-project code and architecture pass; compile completed and Console errors are zero. native-comparison.json checks all five actual native components at 1001 times each against decoded source tracks. Maximum absolute position error is 0.0001218399 canvas unit for an inherited Dodge custom channel; Buff Y is 0.0000156667 and scale/alpha errors are below 0.0000005. These nonzero errors are retained; this is a channel audit, not video-pixel equality.
+
+| Actual protected run | Raw GPU frames / duration | Verified behavior |
+|---|---|---|
+| acceptance/dev-native-skill-labels | 1115 / 58.8004875s; raw ZIP SHA 0f24d677e7314a4c37951147ef0269015a6e1e72f5f74a9b1686ca1232d7583c | Real 1x-to-2x controls, three wins with final HP 65/58/44, return at 19000, manual claim 19400, repeat unchanged. Three Bosses each have 20 visible death observations before hide, then effect X+1. |
+| acceptance/dev-native-skill-boundaries | 1133 / 59.2317162s; raw ZIP SHA 5620c89c4564895e5acfa327a7f49e9328f94cbf29b0cdfbae2f8bfd0b12b684 | Actual weak result 0/0/44, unpassed/unclaimed at 19000; active and pending close, real new three-room entry, retired completion twice, no effect on the new attempt, final cleanup and Console zero. |
+
+Boss visible-death-to-hide intervals in the strong 2x run are 0.3356–0.3388 UI seconds. The recorded hide track time is 0.7082–0.7148, retaining the actual scheduling difference; do not describe that track time as source-phase exact. A dedicated 1x/death-window close case is requested for independent review rather than inferred from generic reentry evidence.
+
+Both runs capture all five actual strings: `<沉重打击>`, `<整装速射>`, `连击率提升`, `<瞬影连击>` and `<怒火连斩>`. Native SkillName meshes have 120 vertices, 145.5x40.5 size, requested glyph raster 27; Buff has 100 vertices, 186x51, request 36. Actual vertex/UV/color comparison with the inspected public contract has maximum error zero for these captured glyph sets. This does not prove original-video pixels or the original engine version. Strong normal observed SkillName checkouts last through ages 0.7363–0.7487 and Buff 1.2401–1.2475 UI seconds before the next sampled removal frame. Their lifetime does not multiply by the battle speed.
+
+The first title screenshot probe requested several filenames in a single frame; Unity saved only the last request. Raw metrics and requested paths were preserved. title-frame-file-mapping.json maps the first four simultaneous labels to the actual title-4 PNG and Boss to title-5. Missing title-1/2/3 PNGs are not claimed to exist. The probe was corrected to one shared filename per actual frame before the weak/reentry run, which retains proper native frame files. Raw 720x1600 GPU capture, timestamps and separately captured 1080x2400 PNGs are kept distinct from bilinear review derivatives.
+
+Each run finally restored the current d4b backup, stopped and polled Play=false, then externally verified both immutable native archives against SHA 53322bb25d81684f2500ad55692834724f3941ca84f58793d1dc601923cc0635. Original account fingerprint 49841 remains unrecovered. Full Editor-exit protection verification is deferred until final delivery; this report does not claim it occurred. The visible Unity Editor is retained.
+
+## Independent review and remaining goal
+
+Final14 failed Boss death; the developer and initial reviewer had both missed the derived override. Its other separately supported checks remain usable within their frozen scope. This correction requires a new final15 source/runtime review by acceptance_final4, which did not implement it. The current raw development observations cannot substitute for that independent verdict.
+
+Whole-goal acceptance remains open: original video event/picture comparison, unavailable external CurveSampler behavior, full attacks/skills/VFX, actor-layout/scale and Boss Birth source audit, full buff lifecycle, and the disclosed missing engine/resource boundaries. Neither final13's number pass nor the new five-style mesh comparisons prove all battle/pre-post presentation identical.

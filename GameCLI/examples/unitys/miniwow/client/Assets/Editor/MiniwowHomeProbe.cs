@@ -270,7 +270,7 @@ public static class MiniwowHomeProbe
         Type sizesType = assembly.GetType("UnityEditor.GameViewSizes");
         Type singleton = typeof(ScriptableSingleton<>).MakeGenericType(sizesType);
         object sizes = singleton.GetProperty("instance", BindingFlags.Public | BindingFlags.Static).GetValue(null);
-        object group = sizesType.GetMethod("GetGroup").Invoke(sizes, new object[] { 0 });
+        object group = sizesType.GetProperty("currentGroup").GetValue(sizes);
         Type groupType = group.GetType();
         int count = (int)groupType.GetMethod("GetTotalCount").Invoke(group, null);
         Type sizeType = assembly.GetType("UnityEditor.GameViewSize");

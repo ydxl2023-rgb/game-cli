@@ -35,6 +35,8 @@ public static class MiniwowRecruitSetup
         {
             if (operation == "scene")
                 InstallScene();
+            else if (operation == "entrances")
+                RestoreEntrances();
             else if (operation == "brother")
                 ImportBrotherSkeleton();
             else if (operation == "video")
@@ -73,6 +75,75 @@ public static class MiniwowRecruitSetup
         EditorUtility.SetDirty(skeleton);
 
         return skeleton;
+    }
+
+    /// <summary>Restores only existing recruitment navigation bindings without rebuilding actors or other pages.</summary>
+    private static void RestoreEntrances()
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        var scenes = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"));
+        string path = (string)scenes["data"]["10002"]["Path"];
+        var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+        bool opened = !scene.isLoaded;
+        if (opened)
+            scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+        try
+        {
+            var nodes = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<Transform>(true)).ToArray();
+            var home = nodes.Select(node => node.GetComponent<HomeScene>()).Single(item => item);
+            var fields = new SerializedObject(home);
+            BindEntrances(nodes, fields.FindProperty("npcSelections"));
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+        finally
+        {
+            if (opened)
+                EditorSceneManager.CloseScene(scene, true);
+        }
+    }
+
+    /// <summary>Binds original recruitment entrances by building identity while retaining other residents.</summary>
+    /// <param name="nodes">Existing scene hierarchy.</param>
+    /// <param name="selections">Shared native navigation binding array.</param>
+    /// <returns>The two original entrance mounts used by recruitment presentation.</returns>
+    private static Transform[] BindEntrances(Transform[] nodes, SerializedProperty selections)
+    {
+        var entrances = new Transform[2];
+        string[] buildings = { "Bro_60021", "Horn_60004" };
+        int[] ids = { 60021, 60004 };
+        for (int slot = 0; slot < buildings.Length; slot++)
+        {
+            var building = nodes.Single(node => node.name == buildings[slot]);
+            var children = building.GetComponentsInChildren<Transform>(true);
+            var entrance = children.Single(node => node.name == "Collider");
+            var mount = children.Single(node => node.name == "EntranceBubble");
+            var effect = children.Single(node => node.name == "TriggerEffect");
+            entrances[slot] = mount;
+            int rowIndex = -1;
+            for (int item = 0; item < selections.arraySize; item++)
+            {
+                if (selections.GetArrayElementAtIndex(item).FindPropertyRelative("buildingId").intValue == ids[slot])
+                    rowIndex = item;
+            }
+
+            if (rowIndex < 0)
+                rowIndex = selections.arraySize++;
+
+            var row = selections.GetArrayElementAtIndex(rowIndex);
+            row.FindPropertyRelative("buildingId").intValue = ids[slot];
+            row.FindPropertyRelative("entryAnchor").objectReferenceValue = mount;
+            row.FindPropertyRelative("titleAnchor").objectReferenceValue = mount;
+            row.FindPropertyRelative("occupant").objectReferenceValue = building.gameObject;
+            row.FindPropertyRelative("entrance").objectReferenceValue = entrance;
+            row.FindPropertyRelative("center").vector3Value = Vector3.zero;
+            row.FindPropertyRelative("size").vector3Value = Vector3.one * 2f;
+            row.FindPropertyRelative("effect").objectReferenceValue = effect.gameObject;
+        }
+
+        return entrances;
     }
 
     /// <summary>Installs actual actors and recovered original navigation destinations.</summary>
@@ -136,38 +207,7 @@ public static class MiniwowRecruitSetup
 
         ConfigureShape(brotherShape, brotherAnimation, camera, string.Empty);
         ConfigureActor(actors, 8, 60021, brotherShape, brother);
-        var selections = fields.FindProperty("npcSelections");
-        var entrances = new Transform[2];
-        string[] buildings = { "Bro_60021", "Horn_60004" };
-        int[] ids = { 60021, 60004 };
-        for (int slot = 0; slot < buildings.Length; slot++)
-        {
-            var building = nodes.Single(node => node.name == buildings[slot]);
-            var children = building.GetComponentsInChildren<Transform>(true);
-            var entrance = children.Single(node => node.name == "Collider");
-            var mount = children.Single(node => node.name == "EntranceBubble");
-            var effect = children.Single(node => node.name == "TriggerEffect");
-            entrances[slot] = mount;
-            int rowIndex = -1;
-            for (int item = 0; item < selections.arraySize; item++)
-            {
-                if (selections.GetArrayElementAtIndex(item).FindPropertyRelative("buildingId").intValue == ids[slot])
-                    rowIndex = item;
-            }
-
-            if (rowIndex < 0)
-                rowIndex = selections.arraySize++;
-
-            var row = selections.GetArrayElementAtIndex(rowIndex);
-            row.FindPropertyRelative("buildingId").intValue = ids[slot];
-            row.FindPropertyRelative("entryAnchor").objectReferenceValue = mount;
-            row.FindPropertyRelative("titleAnchor").objectReferenceValue = mount;
-            row.FindPropertyRelative("occupant").objectReferenceValue = building.gameObject;
-            row.FindPropertyRelative("entrance").objectReferenceValue = entrance;
-            row.FindPropertyRelative("center").vector3Value = Vector3.zero;
-            row.FindPropertyRelative("size").vector3Value = Vector3.one * 2f;
-            row.FindPropertyRelative("effect").objectReferenceValue = effect.gameObject;
-        }
+        var entrances = BindEntrances(nodes, fields.FindProperty("npcSelections"));
 
         var presentationFields = new SerializedObject(presentation);
         presentationFields.FindProperty("sceneCamera").objectReferenceValue = camera;
@@ -331,7 +371,26 @@ public static class MiniwowRecruitSetup
         try
         {
             ConfigureGraphics(root);
-            MiniwowUiPolishSetup.BindBattle(root);
+            foreach (var image in root.GetComponentsInChildren<Image>(true))
+            {
+                if (image.name.StartsWith("LockedStage"))
+                    image.color = Color.white;
+                if (image.name == "FirstClearBadge")
+                    image.color = new Color32(195,167,131,255);
+                if (image.name == "DetailDim")
+                    image.color = new Color(0, 0, 0, .65f);
+                if (image.name == "FirstDrop" || image.name == "SecondDrop" || image.name == "ThirdDrop")
+                    image.color = Color.white;
+                if (image.name == "MapBackground" || image.name == "AreaLandscape" || image.name == "DispatchBar"
+                    || image.name == "MapTaskBacking" || image.name == "RestBoard")
+                    image.preserveAspect = false;
+            }
+            var signature = root.GetComponentsInChildren<Text>(true)
+                .Single(text => text.name == "DescriptionSource");
+            signature.horizontalOverflow = HorizontalWrapMode.Overflow;
+            var firstClear = root.GetComponentsInChildren<Text>(true)
+                .Single(text => text.name == "FirstClearCaption");
+            firstClear.verticalOverflow = VerticalWrapMode.Overflow;
             BindGuide(root, "StageClick", "Level/ExploreMapPage/BossLayer/101001/Button");
             BindGuide(root, "SelectClick", "Level/BossListPage/List/0");
             PrefabUtility.SaveAsPrefabAsset(root, path);

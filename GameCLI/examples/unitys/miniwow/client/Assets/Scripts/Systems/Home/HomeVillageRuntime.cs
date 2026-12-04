@@ -17,6 +17,9 @@ public sealed class HomeVillageRuntime
     /// <summary>Scene references owned by HomeRuntime.</summary>
     private readonly HomeScene scene;
 
+    /// <summary>Actual per-hero dispatch world routes, independent from hidden or rebuilt shapes.</summary>
+    private readonly HomeExploreDispatchRuntime dispatch;
+
     /// <summary>Whether this scene instance installed the persisted travel intent.</summary>
     private bool traveling;
 
@@ -40,6 +43,7 @@ public sealed class HomeVillageRuntime
     public HomeVillageRuntime(HomeScene context)
     {
         scene = context;
+        dispatch = new HomeExploreDispatchRuntime(context);
     }
 
     /// <summary>Runs navigation and time-based treatment independently of Shape visibility.</summary>
@@ -51,6 +55,7 @@ public sealed class HomeVillageRuntime
         scene.ShowVillage(home.opening, village);
         MoveToDestination(home.FindActor(scene.GetPlayerId()), elapsed);
         MoveExplorer(home);
+        dispatch.Tick(home);
         if (village.recovery == HeroRecoveryPhase.Traveling)
         {
             var actor = home.FindActor(village.configuration.ActorID);

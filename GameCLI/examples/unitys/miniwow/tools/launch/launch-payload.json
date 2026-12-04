@@ -54,7 +54,7 @@
         "x": 0,
         "y": 0,
         "width": 1080,
-        "height": 1920,
+        "height": 2340,
         "color": "#FFFFFF",
         "active": true,
         "surface": "transparent",
@@ -62,12 +62,34 @@
         "imageFit": "cover",
         "uvRect": {
           "x": 0,
-          "y": 0.1794871794871795,
+          "y": 0,
           "width": 1,
-          "height": 0.8205128205128205
+          "height": 1
         },
         "fontSize": 20,
-        "text": ""
+        "text": "",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0.5,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0.5,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 1080,
+            "y": 2340
+          }
+        }
       },
       {
         "id": "Loading",
@@ -82,7 +104,29 @@
         "active": true,
         "surface": "transparent",
         "fontSize": 20,
-        "text": ""
+        "text": "",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0.5,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 0.5,
+            "y": 0
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 1080,
+            "y": 1920
+          }
+        }
       },
       {
         "id": "LoadingText",
@@ -221,7 +265,29 @@
         "active": false,
         "surface": "transparent",
         "fontSize": 20,
-        "text": ""
+        "text": "",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0.5,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 0.5,
+            "y": 0
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 1080,
+            "y": 1920
+          }
+        }
       },
       {
         "id": "UpdateText",

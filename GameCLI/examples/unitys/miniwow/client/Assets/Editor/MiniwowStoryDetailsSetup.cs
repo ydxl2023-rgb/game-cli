@@ -27,10 +27,14 @@ public static class MiniwowStoryDetailsSetup
             || EditorApplication.isCompiling || EditorApplication.isUpdating)
             return;
 
+        string operation = File.ReadAllText(request).Trim();
         File.Delete(request);
         try
         {
-            Install();
+            if (operation == "rewards")
+                RefreshRewardItems();
+            else
+                Install();
             File.WriteAllText("../tools/prebattle-fidelity/details-result.json", "{\"ok\":true}");
         }
         catch (Exception exception)
@@ -167,20 +171,7 @@ public static class MiniwowStoryDetailsSetup
             binding.FindProperty("rewardRoot").objectReferenceValue = rewards;
             binding.FindProperty("rewardIcon").objectReferenceValue = rewardIcon;
             binding.FindProperty("rewardCaption").objectReferenceValue = rewardCaption;
-            var items = Newtonsoft.Json.JsonConvert.DeserializeObject<Config.HomeBuildingItemConfig>(
-                File.ReadAllText("Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes"));
-            var itemIds = binding.FindProperty("rewardItemIds");
-            var sprites = binding.FindProperty("rewardSprites");
-            itemIds.arraySize = items.data.Count;
-            sprites.arraySize = items.data.Count;
-            int itemIndex = 0;
-            foreach (var item in items.data.Values)
-            {
-                itemIds.GetArrayElementAtIndex(itemIndex).intValue = item.ID;
-                sprites.GetArrayElementAtIndex(itemIndex).objectReferenceValue =
-                    AssetDatabase.LoadAssetAtPath<Sprite>(item.IconPath);
-                itemIndex++;
-            }
+            BindRewardItems(binding);
 
             binding.ApplyModifiedPropertiesWithoutUndo();
             var nodes = root.GetComponentsInChildren<Transform>(true).ToDictionary(node => node.name);
@@ -217,6 +208,69 @@ public static class MiniwowStoryDetailsSetup
         {
             PrefabUtility.UnloadPrefabContents(root);
             PrefabUtility.UnloadPrefabContents(source);
+        }
+    }
+
+    /// <summary>Restores existing hospital details after formal reconstruction without changing other systems.</summary>
+    /// <param name="includeEntry">Whether the hospital world entry was also regenerated.</param>
+    public static void InstallHospitalDetails(bool includeEntry)
+    {
+        if (includeEntry)
+            InstallHospital();
+
+        InstallPatient();
+    }
+
+    /// <summary>Refreshes configured reward artwork without rebuilding opening controls or video.</summary>
+    private static void RefreshRewardItems()
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string path = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var binding = new SerializedObject(root.GetComponent<UIHomeOpening>());
+            BindRewardItems(binding);
+            binding.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    /// <summary>Binds existing shared item display rows and rejects incomplete first-chapter reward artwork.</summary>
+    /// <param name="binding">The opening page's native serialized references.</param>
+    private static void BindRewardItems(SerializedObject binding)
+    {
+        var items = Newtonsoft.Json.JsonConvert.DeserializeObject<Config.HomeBuildingItemConfig>(
+            File.ReadAllText("Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes"));
+        var itemIds = binding.FindProperty("rewardItemIds");
+        var sprites = binding.FindProperty("rewardSprites");
+        itemIds.arraySize = items.data.Count;
+        sprites.arraySize = items.data.Count;
+        int itemIndex = 0;
+        foreach (var item in items.data.Values)
+        {
+            itemIds.GetArrayElementAtIndex(itemIndex).intValue = item.ID;
+            sprites.GetArrayElementAtIndex(itemIndex).objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<Sprite>(item.IconPath);
+            itemIndex++;
+        }
+
+        var chapters = Newtonsoft.Json.JsonConvert.DeserializeObject<Config.TaskChapterConfig>(
+            File.ReadAllText("Assets/Data/Jsons/Excels/TaskChapterConfig.bytes"));
+        var tasks = Newtonsoft.Json.JsonConvert.DeserializeObject<Config.TaskConfig>(
+            File.ReadAllText("Assets/Data/Jsons/Excels/TaskConfig.bytes"));
+        foreach (int taskId in chapters.data[1].TaskIDs)
+        {
+            foreach (var reward in tasks.data[taskId].Rewards)
+            {
+                if (!items.data.TryGetValue(reward.Id, out var item)
+                    || !AssetDatabase.LoadAssetAtPath<Sprite>(item.IconPath))
+                    throw new InvalidOperationException("First-chapter reward display is missing: " + reward.Id);
+            }
         }
     }
 

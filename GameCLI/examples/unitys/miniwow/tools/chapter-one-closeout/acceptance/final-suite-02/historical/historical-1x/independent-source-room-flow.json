@@ -1,0 +1,260 @@
+{
+  "scope": "Independent source-derived comparison of actual frame streams; input origin determined by the named recording, no original pixel-identity claim",
+  "passed": true,
+  "frames": 3010,
+  "events": [
+    {
+      "event": "boss",
+      "room": -7078128,
+      "frame": 1619,
+      "uiActive": true,
+      "uiTime": 74.39415979999467,
+      "notificationUiTime": 74.39415979999467
+    },
+    {
+      "event": "boss",
+      "room": -7077182,
+      "frame": 1621,
+      "uiActive": true,
+      "uiTime": 74.50952120000147,
+      "notificationUiTime": 74.50952120000147
+    },
+    {
+      "event": "boss",
+      "room": -7077658,
+      "frame": 1932,
+      "uiActive": true,
+      "uiTime": 80.36462589999428,
+      "notificationUiTime": 80.36462589999428
+    },
+    {
+      "event": "outcomeReady",
+      "room": -7077182,
+      "frame": 2691,
+      "uiActive": true,
+      "uiTime": 94.04856429999927,
+      "notificationUiTime": 94.04856429999927
+    },
+    {
+      "event": "outcomeReady",
+      "room": -7077658,
+      "frame": 2791,
+      "uiActive": true,
+      "uiTime": 95.98738389999198,
+      "notificationUiTime": 95.98738389999198
+    },
+    {
+      "event": "outcomeReady",
+      "room": -7078128,
+      "frame": 2793,
+      "uiActive": true,
+      "uiTime": 96.09566029999405,
+      "notificationUiTime": 96.09566029999405
+    }
+  ],
+  "stats": {
+    "selectedEncounter": {
+      "samples": 7929,
+      "maxError": 0.0
+    },
+    "roomParallaxRoot": {
+      "samples": 835,
+      "maxError": 9.999999992515995e-07
+    },
+    "roomParallaxGroup0": {
+      "samples": 835,
+      "maxError": 0.0
+    },
+    "roomParallaxGroup1": {
+      "samples": 835,
+      "maxError": 1.1333333338470197e-07
+    },
+    "roomParallaxGroup2": {
+      "samples": 835,
+      "maxError": 2.2666666676940395e-07
+    },
+    "clearExitDuration": {
+      "samples": 1934,
+      "maxError": 5.000000014021566e-08
+    },
+    "jumpNotEarly": {
+      "samples": 9,
+      "maxError": 0.0
+    },
+    "jumpFrameResidual": {
+      "samples": 9,
+      "maxError": 0.0
+    },
+    "bossSameFrameActive": {
+      "samples": 3,
+      "maxError": 0.0
+    },
+    "bossClockOrigin": {
+      "samples": 3,
+      "maxError": 0.0
+    },
+    "bossHudAlpha": {
+      "samples": 3960,
+      "maxError": 4.138562987865413e-07
+    },
+    "bossWarningVisibility": {
+      "samples": 3960,
+      "maxError": 0.0
+    },
+    "bossHudVisibility": {
+      "samples": 3960,
+      "maxError": 0.0
+    },
+    "outcomeGate": {
+      "samples": 1127,
+      "maxError": 0.0
+    },
+    "outcomeReadySameFrameActive": {
+      "samples": 3,
+      "maxError": 0.0
+    },
+    "outcomeReadyClockOrigin": {
+      "samples": 3,
+      "maxError": 0.0
+    },
+    "routeShade": {
+      "samples": 857,
+      "maxError": 1.0259677141188916e-07
+    },
+    "routeSeal": {
+      "samples": 857,
+      "maxError": 2.0084179347401587e-07
+    },
+    "finalExitX": {
+      "samples": 446,
+      "maxError": 2.0000000011677344e-06
+    }
+  },
+  "failures": [],
+  "nativeJumpPaths": [
+    {
+      "index": 0,
+      "encounter": 0,
+      "model": "hero_20029",
+      "frame": 833,
+      "sequenceTime": 0.7070749,
+      "expectedStart": 0.7,
+      "residual": 0.007074899999999995,
+      "precedingUiFrameGap": 0.010006399999838322,
+      "speed": 1.0,
+      "previousSpeed": 1.0,
+      "frameSpeedBound": 1.0
+    },
+    {
+      "index": 2,
+      "encounter": 0,
+      "model": "hero_20025",
+      "frame": 838,
+      "sequenceTime": 0.705439866,
+      "expectedStart": 0.7,
+      "residual": 0.005439866000000015,
+      "precedingUiFrameGap": 0.017257599989534356,
+      "speed": 1.0,
+      "previousSpeed": 1.0,
+      "frameSpeedBound": 1.0
+    },
+    {
+      "index": 1,
+      "encounter": 0,
+      "model": "hero_20033",
+      "frame": 996,
+      "sequenceTime": 0.7071066,
+      "expectedStart": 0.7,
+      "residual": 0.007106600000000074,
+      "precedingUiFrameGap": 0.026570000001811422,
+      "speed": 1.0,
+      "previousSpeed": 1.0,
+      "frameSpeedBound": 1.0
+    },
+    {
+      "index": 2,
+      "encounter": 1,
+      "model": "hero_20025",
+      "frame": 1515,
+      "sequenceTime": 0.7073437,
+      "expectedStart": 0.7,
+      "residual": 0.007343700000000064,
+      "precedingUiFrameGap": 0.022992700003669597,
+      "speed": 1.0,
+      "previousSpeed": 1.0,
+      "frameSpeedBound": 1.0
+    },
+    {
+      "index": 0,
+      "encounter": 1,
+      "model": "hero_20029",
+      "frame": 1517,
+      "sequenceTime": 0.754569352,
+      "expectedStart": 0.7,
+      "residual": 0.054569352000000015,
+      "precedingUiFrameGap": 0.07715379999717698,
+      "speed": 1.0,
+      "previousSpeed": 1.0,
+      "frameSpeedBound": 1.0
+    },
+    {
+      "index": 1,
+      "encounter": 1,
+      "model": "hero_20033",
+      "frame": 1817,
+      "sequenceTime": 0.717401445,
+      "expectedStart": 0.7,
+      "residual": 0.01740144500000007,
+      "precedingUiFrameGap": 0.024504600005457178,
+      "speed": 1.0,
+      "previousSpeed": 1.0,
+      "frameSpeedBound": 1.0
+    },
+    {
+      "index": 0,
+      "encounter": 2,
+      "model": "hero_20029",
+      "frame": 2571,
+      "sequenceTime": 2.01451015,
+      "expectedStart": 2.0,
+      "residual": 0.01451015,
+      "precedingUiFrameGap": 0.021980099991196766,
+      "speed": 1.0,
+      "previousSpeed": 1.0,
+      "frameSpeedBound": 1.0
+    },
+    {
+      "index": 1,
+      "encounter": 2,
+      "model": "hero_20033",
+      "frame": 2665,
+      "sequenceTime": 2.011695,
+      "expectedStart": 2.0,
+      "residual": 0.011695000000000011,
+      "precedingUiFrameGap": 0.018944800001918338,
+      "speed": 1.0,
+      "previousSpeed": 1.0,
+      "frameSpeedBound": 1.0
+    },
+    {
+      "index": 2,
+      "encounter": 2,
+      "model": "hero_20025",
+      "frame": 2679,
+      "sequenceTime": 2.004904,
+      "expectedStart": 2.0,
+      "residual": 0.004903999999999797,
+      "precedingUiFrameGap": 0.018613799999002367,
+      "speed": 1.0,
+      "previousSpeed": 1.0,
+      "frameSpeedBound": 1.0
+    }
+  ],
+  "expectedJumpPaths": 9,
+  "inputHashes": {
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\final-suite-02\\historical\\historical-1x\\independent-room-flow-frames.json": "a70c864943e9c7309b5b87c115f93020d10663ca6309473c009b16bba50fd26c",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\acceptance\\final-suite-02\\historical\\historical-1x-report.json": "bd98c38737b21412c4d04a557d02df4abdbe989ad999f78ba1eea1ceb1b029df",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\first-battle\\fidelity\\room-flow-source\\source.json": "cded93b2d59d01dbbe4faeac84fe879e5a8df447cc1728230e26e3e86a71595a",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\first-battle\\fidelity\\presentation-source\\layout.json": "d95f89af1d45f364dd0b2c1e22a62548408c69e3bdc2d0b7884bd8ef9bce43dd"
+  }
+}

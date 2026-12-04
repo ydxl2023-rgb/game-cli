@@ -84,6 +84,15 @@ public sealed class HomeVillageSave
     public long purchases
     { get; set; }
 
+    /// <summary>Fixed stages passed across all attempts.</summary>
+    public HashSet<int> passedStages { get; set; } = new HashSet<int>();
+
+    /// <summary>Previously committed battle attempts.</summary>
+    public HashSet<string> fightReceipts { get; set; } = new HashSet<string>();
+
+    /// <summary>Most recent settled local battle.</summary>
+    public FightReport lastFight { get; set; }
+
     /// <summary>Committed purchase quantities by original shop offer ID.</summary>
     public Dictionary<int, long> shopPurchases
     { get; set; } = new Dictionary<int, long>();
@@ -186,6 +195,14 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public bool dining
     { get { return state.innRestEndTicks != 0; } }
 
+    /// <summary>Paid patients currently using the implemented single-hero hospital service.</summary>
+    public int hospitalPatientCount
+    { get { return state.recovery == HeroRecoveryPhase.Healing ? 1 : 0; } }
+
+    /// <summary>Committed service income awaiting collection, separate from player currency.</summary>
+    public long hospitalStoredRevenue
+    { get { return state.hospitalRevenue; } }
+
     /// <summary>Current configured hospital medicine and service values.</summary>
     public HomeHospitalService service
     { get { return buildings.GetService(configuration.BuildingID); } }
@@ -228,6 +245,65 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public HomeVillageSave Snapshot()
     {
         return JsonConvert.DeserializeObject<HomeVillageSave>(JsonConvert.SerializeObject(state));
+    }
+
+    /// <summary>Reads real dispatch routes without cloning the unrelated full battle report every world frame.</summary>
+    /// <returns>Detached per-hero dispatch records.</returns>
+    public ExploreDispatchSave[] CaptureDispatches()
+    {
+        if (state.explore.dispatches == null)
+            return Array.Empty<ExploreDispatchSave>();
+
+        return JsonConvert.DeserializeObject<ExploreDispatchSave[]>(
+            JsonConvert.SerializeObject(state.explore.dispatches.Values));
+    }
+
+    /// <summary>Checks whether a real map instance currently owns a hero's village presentation.</summary>
+    /// <param name="heroId">Owned hero identity.</param>
+    /// <returns>Whether this hero is absent from the village or owned by gathering.</returns>
+    public bool IsDispatchHidden(int heroId)
+    {
+        if (state.explore.dispatches == null || !state.explore.dispatches.TryGetValue(heroId, out var hero))
+            return false;
+
+        return hero.phase == ExploreDispatchPhase.Moving || hero.phase == ExploreDispatchPhase.Executing
+            || hero.phase == ExploreDispatchPhase.LeavingMap || hero.phase == ExploreDispatchPhase.Suspended;
+    }
+
+    /// <summary>Commits actual dispatch transitions with energy and absolute event observations.</summary>
+    /// <param name="explore">Existing exploration rule owner.</param>
+    /// <param name="paused">Whether a live battle owns these heroes.</param>
+    /// <returns>Whether a real dispatch transaction was committed.</returns>
+    public bool AdvanceDispatches(ExploreEntity explore, bool paused)
+    {
+        long now = DateTime.UtcNow.Ticks;
+        if (!explore.NeedsDispatchUpdate(state, paused, now))
+            return false;
+
+        var next = Snapshot();
+        if (!explore.AdvanceDispatches(next, paused, now))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Commits a current dispatch's actual world arrival once.</summary>
+    /// <param name="explore">Existing exploration rule owner.</param>
+    /// <param name="heroId">Actually arrived hero identity.</param>
+    /// <param name="dispatchId">Departure identity frozen before navigation.</param>
+    /// <param name="phase">Expected route-owning phase.</param>
+    /// <returns>Whether the current dispatch accepted this arrival.</returns>
+    public bool ArriveDispatch(ExploreEntity explore, int heroId, string dispatchId, ExploreDispatchPhase phase)
+    {
+        var next = Snapshot();
+        if (!explore.ArriveDispatch(next, heroId, dispatchId, phase, DateTime.UtcNow.Ticks))
+            return false;
+
+        Commit(next);
+
+        return true;
     }
 
     /// <summary>Checks the next settlement's chapter requirement against committed task receipts.</summary>
@@ -404,6 +480,42 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
         Commit(next);
 
         return ShopPurchaseResult.Success;
+    }
+
+    /// <summary>Persists the report and the monotonic set of cleared stages together.</summary>
+    /// <param name="report">Battle accepted by the runtime.</param>
+    /// <returns>Whether this previously uncommitted attempt was persisted.</returns>
+    public bool SettleFight(FightReport report)
+    {
+        if (state.lastFight?.attemptId == report.attemptId || state.fightReceipts.Contains(report.attemptId))
+            return false;
+
+        var settled = report.Capture();
+        if (string.IsNullOrWhiteSpace(settled.attemptId) || settled.stageId <= 0)
+            throw new InvalidOperationException("A battle settlement requires a valid attempt and stage.");
+
+        bool firstClear = settled.won && !state.passedStages.Contains(settled.stageId);
+        var reward = settled.firstClearReward;
+        if (firstClear && (reward == null || reward.itemId <= 0 || reward.amount < 0))
+            throw new InvalidOperationException("First-clear settlement requires a frozen valid reward.");
+
+        settled.rewardCount = 0;
+        var next = Snapshot();
+        if (state.lastFight != null)
+            next.fightReceipts.Add(state.lastFight.attemptId);
+        next.fightReceipts.Add(settled.attemptId);
+        next.lastFight = settled;
+        if (firstClear)
+        {
+            Add(next, reward.itemId, reward.amount);
+            next.passedStages.Add(settled.stageId);
+            settled.rewardCount = reward.amount;
+        }
+
+        Commit(next);
+        report.rewardCount = settled.rewardCount;
+
+        return true;
     }
 
     /// <summary>Commits a recruitment intention with inventory and ownership.</summary>

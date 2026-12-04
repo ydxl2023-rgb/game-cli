@@ -1,0 +1,33 @@
+{
+  "id": "MW-024",
+  "status": "in_progress",
+  "progress_notes": "Unity Play Mode：101001 胜负、返回主城、60111 领取 400 金币与重登防重验证通过。 原作表现复核：录像 04:20 可见纵向排列的三路横向战场。当前缺 map_0 房间、在场角色、入场与攻击表现，原验收仅覆盖流程与经济。 2026-11-30 已补回 map_0 原始 rm5 网格与图集、三路相机、角色骨骼、波次、Boss、逐路和总战果；Unity Play Mode 胜负、回城、400 金币与读档防重验证通过。伤害与波次抽样仍为本地规则。 2026-11-30 首关整改通过独立战斗验收，证据见 tools/first-battle/mw024/acceptance/ACCEPTANCE.md。 2026-12-01 首关101001严格还原整改已通过独立战斗验收。按原源码和视频04:00–05:10复验，最终strict-round5完整66.906秒/1337帧，第四轮胜负、失败重试、手领400防重、旧档、快速重进与迟到回调专项通过；v2余血65/58/44及0/0/44保持，19000手领至19400，Console0错误且原档恢复一致。范围止于首关。\n2026-12-02 当前整改状态更正：历史done证明当时的功能和局部验收，不证明后续逐帧复核整体一致。原CommonItem等级/白框/留白/底板与传送像素单位、顺序等待、异步开窗和加载淡出已修复；final12（1852文件，SHA84afe66ce89822c77d0ebe770a62c6f1ef17c45882801a4b43a5b8ee7b79d8f9）正在独立复验，尚未整体签收。当前完整1540帧77.819秒开发录制通过强局65/58/44、回城19000、手领19400和重复领取防重，不能替代独立复验。外部CurveSampler和完整攻击/受击/VFX逐帧一致仍未证明。原存档49841未恢复，当前d4b双不可变备份及逐次Restore/stop/外部校验保护有效。目标仍止于首关，不推进后续MW。",
+  "completion_evidence": [
+    "tools/recruit/README.md",
+    "tools/recruit/ACCEPTANCE.md",
+    "tools/recruit/runtime-evidence.jsonl",
+    "tools/recruit/code-report.json",
+    "tools/recruit/architecture-report.json",
+    "tools/recruit/restore-result.json",
+    "tools/first-battle/README.md",
+    "tools/first-battle/runtime-evidence.jsonl",
+    "tools/first-battle/code-report.json",
+    "tools/first-battle/architecture-report.json",
+    "tools/first-battle/scene-evidence.jsonl",
+    "tools/first-battle/first-battle.mp4",
+    "tools/first-battle/original-layouts.json",
+    "tools/first-battle/map_0.json",
+    "tools/first-battle/mw024/acceptance/ACCEPTANCE.md",
+    "tools/first-battle/fidelity/strict/DELIVERY.md",
+    "tools/first-battle/fidelity/acceptance/strict-round5/REVIEW.md",
+    "tools/first-battle/fidelity/acceptance/strict-round5/unity-playthrough.mp4",
+    "tools/first-battle/fidelity/acceptance/strict-round5/raw-capture.zip",
+    "tools/first-battle/fidelity/acceptance/strict-round4/REVIEW.md",
+    "tools/first-battle/fidelity/strict/CANDIDATE.json",
+    "tools/first-battle/fidelity/exact/GOAL-AUDIT-20261202.md",
+    "tools/first-battle/fidelity/exact/CANDIDATE-native-final12.json",
+    "tools/first-battle/fidelity/acceptance/independent-final11-dispatch/REVIEW.md",
+    "tools/first-battle/fidelity/acceptance/dev-map-items-transition-3/summary.json"
+  ],
+  "progress_updated_at": "2026-12-01T17:14:59.743Z"
+}

@@ -1,0 +1,21 @@
+# Independent final18 speed/authoring preaudit
+
+2026-12-02. Reviewer acceptance_final4. Preparation only: root retains exclusive Unity/Assets/config ownership. No Unity call, compiler call, asset operation or delivery edit was performed in this preaudit. A new frozen candidate and explicit handoff remain required for runtime acceptance.
+
+## Reviewed mechanisms
+
+- Original BattleScene.LocalTimeScale setter immediately calls OnTimeScaleChanged, propagating through owned sequences/entities/particles. Current FightRuntime.Continue immediately calls each current lane's SetPlaybackSpeed before updating the caption. Lane Tick uses that same method; closed owners reject it. Actors, entrance/completion sequences and owned effects receive the chosen local multiplier together. Hero health UI fades retain their independent UI clock. Local integer2versus source captionx2's1.5remains an explicitly disclosed product adapter.
+- BattleLaneView now passes raw elapsed to BattleEffectView.Tick; the effect multiplies once by its stored playbackSpeed. Spawn initializes the new effect with current hero speed. Each ParticleSystem is manually simulated with withChildren=false, so enumerating all child systems does not recursively simulate them twice. The portal's independent owner retains default1. Original external particle/animator bodies are not recovered by these changes; exact installed manual simulation and actual particle clocks must be observed rather than inferred from a speed field.
+- Current BindHud saves and unloads its prefab before calling RouteSetup.Install(false), avoiding recursive prefab-content editing. Full Build reaches that same BindHud path. PassageSetup reuses an existing nested overlay instead of destroying/recreating its runtime component and references. Existing native authoring/resource mechanisms are retained rather than replaced.
+- The newly added SetPlaybackSpeed initially used a custom void early return; this was returned to development and changed to bool with documented false-on-closed/true-on-applied semantics before freeze. No reviewer implementation edit was made.
+- Retained developer author-repeat-comparison.json proves the specified11resource hashes are unchanged across repeated HUD authoring. It does not establish repeated full-Build idempotence. Full Build first recreates map_0/flat rooms before Route reconstructs Parallax groups; repeat behavior, object references and any local-file-ID churn require separate actual evidence. This boundary was returned to root before freeze.
+
+## Independent runtime preparation
+
+IndependentSpeedAudit18.cs is an external tools-only observer, not installed in Assets. It will record actual actors/native sequences/effect fields/ParticleSystem.time. ClickAndRead uses the existing real raycast control and snapshots both sides in the same call stack, enabling a stronger speed test than next-frame polling. check_speed.py retains strict same-frame actor/sequence/effect propagation, zero elapsed-time advancement merely from notification, and independent stable1/2manual effect/particle clock expectations. Required entrance/completion/effect and both-toggle-direction coverage are explicit. Neither helper has been loaded or used to claim a pass during this preaudit.
+
+Final17 remains a failed historical candidate with6334raw frames and2returned defects. Its successful source/functional gates are version-specific evidence, not final18acceptance. No whole-goal or original-video identity conclusion follows from this preparation.
+
+## Subsequent full-generation refinement
+
+Root subsequently addressed the full-Build concern: Build now calls the shared RouteSetup.ApplyRoom(root) before its initial prefab save; the later standalone Route author uses the same helper. This retains native grouping in the object graph during the first overwrite rather than deleting/recreating Parallax groups across separate saves. Developer full-repeat-comparison.json reports431resource hashes/0changes, distinct from the11resource HUD comparison. The actual new Build call and shared helper were read. These new developer outputs are evidence for preparing the independent authoring check; no independent regeneration or frozen18runtime pass is claimed yet. The earlier preaudit-inputs.zip remains its original dated snapshot, not silently refreshed to represent this later source.

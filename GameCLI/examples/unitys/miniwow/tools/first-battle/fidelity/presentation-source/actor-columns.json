@@ -1,0 +1,110 @@
+{
+  "scope": "Original decoded table values consumed by source CreateHero/CreateMonster and CharacterTeam.SortCharacter, no Unity modifications",
+  "inputs": {
+    "research\\config-study\\tables\\tbmonster.json": "56baa43d17924095bd69b5c038bb72acfe9a577e39f2508c3b97f2bafeffaf3c",
+    "research\\config-study\\tables\\tbhero.json": "37e0dec20ec43b788fc117e5e6d994685743940a63582b6e42b9c9778d5388db"
+  },
+  "rows": [
+    {
+      "kind": "monster",
+      "ID": 30001,
+      "Name": "野猪",
+      "Column": 0,
+      "Model": [
+        "moster_1_yezhu/moster_1_yezhu"
+      ],
+      "MonsterQuality": {
+        "value": 0,
+        "name": "Normal"
+      }
+    },
+    {
+      "kind": "monster",
+      "ID": 30003,
+      "Name": "蜘蛛",
+      "Column": 1,
+      "Model": [
+        "moster_37_zhizhu/moster_37_zhizhu"
+      ],
+      "MonsterQuality": {
+        "value": 0,
+        "name": "Normal"
+      }
+    },
+    {
+      "kind": "monster",
+      "ID": 30005,
+      "Name": "草原狼",
+      "Column": 0,
+      "Model": [
+        "moster_33_heilang/moster_33_heilang"
+      ],
+      "MonsterQuality": {
+        "value": 0,
+        "name": "Normal"
+      }
+    },
+    {
+      "kind": "monster",
+      "ID": 30006,
+      "Name": "豺狼弓箭手",
+      "Column": 2,
+      "Model": [
+        "moster_5_chailangren/moster_5_chailangren"
+      ],
+      "MonsterQuality": {
+        "value": 1,
+        "name": "Elite"
+      }
+    },
+    {
+      "kind": "monster",
+      "ID": 50001,
+      "Name": "豺狼人霍尔",
+      "Column": 1,
+      "Model": [
+        "moster_3_chailangren/moster_3_chailangren"
+      ],
+      "MonsterQuality": {
+        "value": 2,
+        "name": "Boss"
+      }
+    },
+    {
+      "kind": "hero",
+      "ID": 125,
+      "Name": "石盾加伦",
+      "Column": 0,
+      "Model": [
+        "hero_20025/hero_20025_v"
+      ],
+      "FightModel": [
+        "hero_20025/hero_20025"
+      ]
+    },
+    {
+      "kind": "hero",
+      "ID": 129,
+      "Name": "影刃凯",
+      "Column": 1,
+      "Model": [
+        "hero_20029/hero_20029_v"
+      ],
+      "FightModel": [
+        "hero_20029/hero_20029"
+      ]
+    },
+    {
+      "kind": "hero",
+      "ID": 133,
+      "Name": "快枪托比",
+      "Column": 1,
+      "Model": [
+        "hero_20033/hero_20033_v"
+      ],
+      "FightModel": [
+        "hero_20033/hero_20033"
+      ]
+    }
+  ]
+}

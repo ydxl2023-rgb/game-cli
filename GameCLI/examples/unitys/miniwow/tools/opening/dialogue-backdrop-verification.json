@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-03",
+  "scope": "Opening dialogue backdrop only; previous complete chapter acceptance remains historical.",
+  "passed": true,
+  "nativePrefab": "Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+  "runtime": {
+    "passed": true,
+    "viewports": [
+      {
+        "label": "1920-full",
+        "passed": true,
+        "bounds": [
+          0.0,
+          0.0,
+          1080.0,
+          1920.0
+        ]
+      },
+      {
+        "label": "1920-safe",
+        "passed": true,
+        "bounds": [
+          0.0,
+          0.0,
+          1080.0,
+          1920.0
+        ]
+      },
+      {
+        "label": "2160-full",
+        "passed": true,
+        "bounds": [
+          0.0,
+          0.0,
+          1080.0,
+          2160.0
+        ]
+      },
+      {
+        "label": "2160-safe",
+        "passed": true,
+        "bounds": [
+          0.0,
+          0.0,
+          1080.0,
+          2160.0
+        ]
+      },
+      {
+        "label": "2340-full",
+        "passed": true,
+        "bounds": [
+          0.0,
+          0.0,
+          1080.0,
+          2340.0
+        ]
+      },
+      {
+        "label": "2340-safe",
+        "passed": true,
+        "bounds": [
+          0.0,
+          0.0,
+          1080.0,
+          2340.0
+        ]
+      },
+      {
+        "label": "2400-full",
+        "passed": true,
+        "bounds": [
+          0.0,
+          0.0,
+          1080.0,
+          2400.0
+        ]
+      },
+      {
+        "label": "2400-safe",
+        "passed": true,
+        "bounds": [
+          0.0,
+          0.0,
+          1080.0,
+          2400.0
+        ]
+      }
+    ],
+    "actualContinueAdvanced": true,
+    "consoleErrors": 0
+  },
+  "preservation": {
+    "allNativeObjectIdsPreserved": true,
+    "changedObjects": [
+      "114 &3707940002483424105",
+      "114 &1358587142559462015",
+      "114 &6476075989475367100"
+    ],
+    "beforeSha256": "e55b5c956aea53fe2aa472ca8d68a06be85a04e4b5a13801408493d288f32f02",
+    "afterSha256": "6fe689202c172d7c1ed403913b3dab91a131a324837354eaa8960f7234b09a52"
+  },
+  "nativeRestore": {
+    "verified": true,
+    "archiveSha256": "0eae4c57441e368ba2d339ff6207508107615a1269acd2040987450e656f0011"
+  },
+  "idempotence": {
+    "passed": true,
+    "sha256": "6fe689202c172d7c1ed403913b3dab91a131a324837354eaa8960f7234b09a52"
+  },
+  "console": {
+    "totalCount": 0,
+    "totalEntries": 1779,
+    "returnedCount": 0,
+    "type": "error",
+    "search": "",
+    "respondedAtUtc": "2026-12-03T02:23:10.6520619Z",
+    "entries": []
+  },
+  "evidenceDirectory": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\20261203-102039-dialogue-backdrop-review",
+  "verificationDirectory": "client\\Library\\GameCLI\\DialogueBackdrop",
+  "code": {
+    "passed": true,
+    "policy": "oathx-code/10",
+    "issues": [
+      {
+        "file": "Assets/Scripts/GamePlugin.cs",
+        "line": 353,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/GamePlugin.cs",
+        "line": 1,
+        "rule": "OX017",
+        "severity": "review",
+        "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Actor/ActorEntity.cs",
+        "line": 220,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeEntity.cs",
+        "line": 262,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+        "line": 251,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+        "line": 286,
+        "rule": "OX016",
+        "severity": "review",
+        "message": "Review text ownership: fixed UI text belongs in propCommonText; dynamic content/logs need classification."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Task/TaskEntity.cs",
+        "line": 127,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      }
+    ]
+  },
+  "architecture": {
+    "passed": true,
+    "policy": "oathx-architecture/1",
+    "issues": []
+  }
+}

@@ -1,0 +1,7 @@
+System.ArgumentException: Object at index 0 is null
+  at (wrapper managed-to-native) UnityEditor.SerializedObject.InternalCreate(UnityEngine.Object[],UnityEngine.Object)
+  at UnityEditor.SerializedObject..ctor (UnityEngine.Object obj) [0x00008] in <1378b88fef4c46d398a0261fcd723ab7>:0 
+  at MiniwowBattleBossHealthSetup.ApplyPage (UnityEngine.GameObject root) [0x000e4] in D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\client\Assets\Editor\MiniwowBattleBossHealthSetup.cs:78 
+  at MiniwowBattlePresentationSetup.ApplyPage (UnityEngine.GameObject root) [0x000e5] in D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\client\Assets\Editor\MiniwowBattlePresentationSetup.cs:133 
+  at MiniwowBattlePresentationSetup.Install (System.Boolean dryRun) [0x0014f] in D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\client\Assets\Editor\MiniwowBattlePresentationSetup.cs:50 
+  at MiniwowBattleSceneSetup.Check () [0x00137] in D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\client\Assets\Editor\MiniwowBattleSceneSetup.cs:64 

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 277, in scenario
+    self.native_guard("native-before-fixture")
+    ^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 210, in route
+    self.task(60104)
+    ~~~~~~~~~^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 146, in conversation
+    # The movie has no Continue control; this loop cannot finish it synthetically.
+RuntimeError: Natural conversation/movie did not finish: 60106

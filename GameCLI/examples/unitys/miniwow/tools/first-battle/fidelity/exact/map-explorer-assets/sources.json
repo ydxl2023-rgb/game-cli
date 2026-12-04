@@ -1,0 +1,2111 @@
+{
+  "sourceComponent": "p760cg09yd79i9x",
+  "width": 90,
+  "height": 93,
+  "controllers": [
+    {
+      "name": "Trade",
+      "autoRadio": false,
+      "pages": [
+        [
+          "0",
+          "盾战"
+        ],
+        [
+          "1",
+          "盗贼"
+        ],
+        [
+          "2",
+          "猎人"
+        ],
+        [
+          "4",
+          "法师"
+        ],
+        [
+          "5",
+          "牧师"
+        ]
+      ]
+    },
+    {
+      "name": "Select",
+      "autoRadio": false,
+      "pages": [
+        [
+          "0",
+          "否"
+        ],
+        [
+          "1",
+          "是"
+        ]
+      ]
+    },
+    {
+      "name": "State",
+      "autoRadio": false,
+      "pages": [
+        [
+          "5",
+          "无"
+        ],
+        [
+          "0",
+          "采集草药"
+        ],
+        [
+          "1",
+          "钓鱼"
+        ],
+        [
+          "2",
+          "挖矿"
+        ],
+        [
+          "3",
+          "移动"
+        ],
+        [
+          "4",
+          "战斗"
+        ]
+      ]
+    },
+    {
+      "name": "Quality",
+      "autoRadio": false,
+      "pages": [
+        [
+          "0",
+          ""
+        ],
+        [
+          "1",
+          ""
+        ],
+        [
+          "2",
+          ""
+        ],
+        [
+          "3",
+          ""
+        ],
+        [
+          "4",
+          ""
+        ]
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "node": {
+        "kind": 0,
+        "source": "yd79ic5",
+        "package": "p760cg09",
+        "id": "n44_yd79",
+        "name": "n44",
+        "x": -50,
+        "y": -12,
+        "sourceName": "expl_bg_40",
+        "sourceSize": [
+          188,
+          111
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 1,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      "source": "extracted-resources/fairygui/Level/images/expl_bg_40.png",
+      "uiUrl": "ui://p760cg09yd79ic5",
+      "sourceSha256": "00d9a80cfe6485bc2ec7af36dd301a57f1d957584cd85df03c877bb3b144e576",
+      "sourceMetadataSha256": "4261ece470edb258d519b98d764c58fc600ce5472b305e80e7ec6a1125181a0f",
+      "size": [
+        188,
+        111
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n44_expl_bg_40.png",
+      "outputSha256": "6fe400461d8552c7d287ff570ffa2beba6b1c4df6705e1fce6dbf65b055aa7ef"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "yd79bk34j4",
+        "package": "g1d8o2bx",
+        "id": "n24_yd79",
+        "name": "n24",
+        "x": 5,
+        "y": 10,
+        "sourceName": "common_bg_4_5",
+        "sourceSize": [
+          181,
+          175
+        ],
+        "scale": [
+          0.44999998807907104,
+          0.44999998807907104
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 1,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      "source": "extracted-resources/fairygui/Common/images/common_bg_4_5.png",
+      "uiUrl": "ui://g1d8o2bxyd79bk34j4",
+      "sourceSha256": "4dbb8817324c7b67275fcb656f74dc3706683d42b61d36927fe4846d7dbbaa94",
+      "sourceMetadataSha256": "2811f3b1a5ceedf3f26b8355b466a167dae8c3df236273722dc50633a831842d",
+      "size": [
+        181,
+        175
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n24_common_bg_4_5.png",
+      "outputSha256": "f8454dce4f3d70f1e6c4a5f7123b03096450fe6183f81783f107747a4189c120"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "n4p3icr",
+        "package": "p760cg09",
+        "id": "n46_n4p3",
+        "name": "n46",
+        "x": 24,
+        "y": 79,
+        "sourceName": "common_bg_27",
+        "sourceSize": [
+          45,
+          30
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": []
+      },
+      "source": "extracted-resources/fairygui/Level/images/common_bg_27.png",
+      "uiUrl": "ui://p760cg09n4p3icr",
+      "sourceSha256": "96f0ceadc565c16197727e58d457dfa7571e094cd1b7472ab41837f066b73346",
+      "sourceMetadataSha256": "f83d60835bd140a8d57f837f8b482812ca5fd8df38d239761816c0571bb2d62a",
+      "size": [
+        45,
+        30
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n46_common_bg_27.png",
+      "outputSha256": "0d0ba4bd68a70006ef0cb8f373456b82694fda908a5c27ca0124686bc8411f95"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "czhjijk",
+        "package": "p760cg09",
+        "id": "n53_czhj",
+        "name": "n53",
+        "x": 14,
+        "y": 17,
+        "sourceName": "expl_bg_10_0",
+        "sourceSize": [
+          64,
+          75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 3,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      "source": "extracted-resources/fairygui/Level/images/expl_bg_10_0.png",
+      "uiUrl": "ui://p760cg09czhjijk",
+      "sourceSha256": "df35b4447517cb3b2b8baf1dff5e0b2048b7c87b84c946036bd3645b0795dba1",
+      "sourceMetadataSha256": "126b536032831d890b06fbb894f73c53c208358532c4a47b30a84019acf726a3",
+      "size": [
+        64,
+        75
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n53_expl_bg_10_0.png",
+      "outputSha256": "0b019d1bd9399bdf4a1bf5d4a388004911f7ab2e0553df2d8594fce530904a06"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "srs4ifr",
+        "package": "p760cg09",
+        "id": "n48_srs4",
+        "name": "n48",
+        "x": 14,
+        "y": 17,
+        "sourceName": "expl_bg_6",
+        "sourceSize": [
+          64,
+          75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 3,
+            "pages": [
+              "2"
+            ]
+          }
+        ]
+      },
+      "source": "extracted-resources/fairygui/Level/images/expl_bg_6.png",
+      "uiUrl": "ui://p760cg09srs4ifr",
+      "sourceSha256": "6533e93af42493d87e7e1a6ebff6a21372c0a8175d56df3629efe3d22e67ad55",
+      "sourceMetadataSha256": "f02cf8e212c0fdbe9774da3248df969d2fa6db7c006708f49931434666ce05b2",
+      "size": [
+        64,
+        75
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n48_expl_bg_6.png",
+      "outputSha256": "960fa959b077430a882d25175a321f72beeb27fb7124e1b26134dd933ebda99d"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "srs4ifs",
+        "package": "p760cg09",
+        "id": "n49_srs4",
+        "name": "n49",
+        "x": 14,
+        "y": 17,
+        "sourceName": "expl_bg_7",
+        "sourceSize": [
+          64,
+          75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 3,
+            "pages": [
+              "3"
+            ]
+          }
+        ]
+      },
+      "source": "extracted-resources/fairygui/Level/images/expl_bg_7.png",
+      "uiUrl": "ui://p760cg09srs4ifs",
+      "sourceSha256": "be1fe7096aa0d97a2a5c49f165adc3521678ee7964b84318af71b16e359cb84f",
+      "sourceMetadataSha256": "aa62cda97c5d952946889d6ad534e48c414876e2d04f2d231d26c8a7d6fa1749",
+      "size": [
+        64,
+        75
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n49_expl_bg_7.png",
+      "outputSha256": "7ae14f63477b4db9882b13c6a0cf02ed48f9e42f02c8c34df6af94739c1c21ea"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "srs4ift",
+        "package": "p760cg09",
+        "id": "n50_srs4",
+        "name": "n50",
+        "x": 14,
+        "y": 17,
+        "sourceName": "expl_bg_8",
+        "sourceSize": [
+          64,
+          75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 3,
+            "pages": [
+              "4"
+            ]
+          }
+        ]
+      },
+      "source": "extracted-resources/fairygui/Level/images/expl_bg_8.png",
+      "uiUrl": "ui://p760cg09srs4ift",
+      "sourceSha256": "64618648610e5022d949c8844afbb406782acc3ea8e540ff72c14fc0afbaeb7c",
+      "sourceMetadataSha256": "4d8d5bc4e80a5028260c55abef41dcffdeff6e29a5e75bbfd6cb4a1896794267",
+      "size": [
+        64,
+        75
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n50_expl_bg_8.png",
+      "outputSha256": "6f3346419d5d68b8b774108f67054e5dea64741945c56eeda0162f95feed926f"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "srs4ifu",
+        "package": "p760cg09",
+        "id": "n51_srs4",
+        "name": "n51",
+        "x": 14,
+        "y": 17,
+        "sourceName": "expl_bg_9",
+        "sourceSize": [
+          64,
+          75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 3,
+            "pages": [
+              "0"
+            ]
+          }
+        ]
+      },
+      "source": "extracted-resources/fairygui/Level/images/expl_bg_9.png",
+      "uiUrl": "ui://p760cg09srs4ifu",
+      "sourceSha256": "525c2e53c3ee5545483f9c26495ef05def1cab6c988764e5a13f701f6fbe146f",
+      "sourceMetadataSha256": "58a7048d4661f5873d4b2e06c82303c9157ed8c39f56a3ff5f8a6ae4085c2245",
+      "size": [
+        64,
+        75
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n51_expl_bg_9.png",
+      "outputSha256": "67ed98b7fd92d1db3c882f5a3722a47ccab77bc16c510fa79f3415990b6245b5"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "o6gobk349v",
+        "package": "p5rgfp2d",
+        "id": "n26_yd79",
+        "name": "n26",
+        "x": 10,
+        "y": 22,
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "0"
+            ]
+          }
+        ]
+      },
+      "source": "extracted-resources/fairygui/CommonIcon/zhiye_01.png",
+      "uiUrl": "ui://p5rgfp2do6gobk349v",
+      "sourceSha256": "625a562fcba4dad68be9428742e9fa7e09daa7d79a3c44c249752879dd3230f2",
+      "sourceMetadataSha256": "aa08b667e9407253925371a18840608c5d8daa2cc068382ecaa18e042a0732d7",
+      "size": [
+        50,
+        49
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n26_zhiye_01.png",
+      "outputSha256": "38dff5fcb6181544df7ddca822494a19e3603eafba609b58ddb9a3876c340a77"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "o6gobk349x",
+        "package": "p5rgfp2d",
+        "id": "n28_yd79",
+        "name": "n28",
+        "x": 8,
+        "y": 9,
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "2"
+            ]
+          }
+        ]
+      },
+      "source": "extracted-resources/fairygui/CommonIcon/zhiye_03.png",
+      "uiUrl": "ui://p5rgfp2do6gobk349x",
+      "sourceSha256": "75f8c91adaf05b4c8e88f68a71fc10b9e453c92db933cad57b70be972221eeed",
+      "sourceMetadataSha256": "747ff99162a9ce821f90b12f69aebe84631830c13a1538cdf66d1ca12eaafb76",
+      "size": [
+        50,
+        49
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n28_zhiye_03.png",
+      "outputSha256": "dcd42b51d054b2a422ee5b9605314c859c2dbedbc4355516c0464b9069c932e4"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "o6gobk349y",
+        "package": "p5rgfp2d",
+        "id": "n29_yd79",
+        "name": "n29",
+        "x": 8,
+        "y": 9,
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "4"
+            ]
+          }
+        ]
+      },
+      "source": "extracted-resources/fairygui/CommonIcon/zhiye_04.png",
+      "uiUrl": "ui://p5rgfp2do6gobk349y",
+      "sourceSha256": "dd134d63b8394e1574471d68bf359943db8bb4498f3f218a38586894c903cc64",
+      "sourceMetadataSha256": "eeeb883663ddbd96bccc5f58146688d4db3d9508db7670a8c376234523ee74e9",
+      "size": [
+        50,
+        49
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n29_zhiye_04.png",
+      "outputSha256": "fe84af901111e6f68966fb039155b145d0dc2f5be542e8dd9b4a1f2141000faf"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "o6gobk349z",
+        "package": "p5rgfp2d",
+        "id": "n30_yd79",
+        "name": "n30",
+        "x": 8,
+        "y": 9,
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "5"
+            ]
+          }
+        ]
+      },
+      "source": "extracted-resources/fairygui/CommonIcon/zhiye_05.png",
+      "uiUrl": "ui://p5rgfp2do6gobk349z",
+      "sourceSha256": "03b429446407cd5197979c05582bfd084eff1f2ab5a71f74ceca412d0fc4407d",
+      "sourceMetadataSha256": "5e37f06abf2fb67e5e46122afad096466a05b85cca943d8d78c15d7d08c7c14e",
+      "size": [
+        50,
+        49
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n30_zhiye_05.png",
+      "outputSha256": "648a2f50211172eb257d8e99d2d6c1aaf30018e11be761ed4f3379f52582642f"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "o6gobk349u",
+        "package": "p5rgfp2d",
+        "id": "n31_yd79",
+        "name": "n31",
+        "x": 8,
+        "y": 9,
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      "source": "extracted-resources/fairygui/CommonIcon/zhiye_06.png",
+      "uiUrl": "ui://p5rgfp2do6gobk349u",
+      "sourceSha256": "86b854491865d8906c6407b32b821dbd56ffcc9e4c0e1695385ac36f73cce9a5",
+      "sourceMetadataSha256": "ff88b68edf2f6417fc9ed15acc64d31b69667713afb744bf4b201d4966d44d57",
+      "size": [
+        50,
+        49
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n31_zhiye_06.png",
+      "outputSha256": "e384a89da0fc1eb106935053dd410c3005f0ee34384471023a9367e39e746a4e"
+    },
+    {
+      "node": {
+        "kind": 0,
+        "source": "yd79i9v",
+        "package": "p760cg09",
+        "id": "n32_yd79",
+        "name": "n32",
+        "x": 15,
+        "y": 71,
+        "sourceName": "expl_bg_41",
+        "sourceSize": [
+          62,
+          9
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": []
+      },
+      "source": "extracted-resources/fairygui/Level/images/expl_bg_41.png",
+      "uiUrl": "ui://p760cg09yd79i9v",
+      "sourceSha256": "adb58036f17462262ced9f2b700e8ebb2a0d705869ea8217cf71a712ac67868c",
+      "sourceMetadataSha256": "945ebc1c331300650ee2484358448fdea285af7bef6442bea04034f2f8c5517f",
+      "size": [
+        62,
+        9
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "n32_expl_bg_41.png",
+      "outputSha256": "adb58036f17462262ced9f2b700e8ebb2a0d705869ea8217cf71a712ac67868c"
+    }
+  ],
+  "clips": [
+    {
+      "node": {
+        "kind": 1,
+        "source": "yd79ibz",
+        "package": "p760cg09",
+        "id": "n38_yd79",
+        "name": "n38",
+        "x": -20,
+        "y": -84,
+        "sourceName": "Herb",
+        "sourceSize": [
+          128,
+          128
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "0"
+            ]
+          }
+        ]
+      },
+      "metadata": "extracted-resources/fairygui/Level/Anim/Herb.json",
+      "metadataSha256": "747ee6eaa4cb3a3e00a617718125ab5b91290b3d4a4b54b1fcac92eb4486e3db",
+      "native": {
+        "name": "Herb",
+        "package": "p760cg09",
+        "packageVersion": 7,
+        "source": "extracted-resources/assets/data/ui/atlas/level/level_fui.bytes",
+        "sourceSha256": "5b2bc1aee0248fcc90a3576d53896b22a63029246c4fe02193b79e1674456e03",
+        "width": 128,
+        "height": 128,
+        "intervalMs": 66,
+        "swing": false,
+        "repeatDelayMs": 0,
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              28,
+              42,
+              56,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_0",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_0.png",
+            "sourceSha256": "a2353b30f4b8dd2f79cb3f88ef2c1573a7fcba1438a50616845e860a28e335de",
+            "output": "Herb/000.png",
+            "outputSha256": "1dbf0ad8511e51035980010f66f2115d58978d313da2a82c1f3ae39c1745b0f0"
+          },
+          {
+            "index": 1,
+            "rect": [
+              28,
+              42,
+              56,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_1",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_1.png",
+            "sourceSha256": "b2de185a863bc7379ea4bf93421903782388cbf02deb0ff38fa16a61e37be60c",
+            "output": "Herb/001.png",
+            "outputSha256": "45ffdb9d57f02f68befbd88cdebd96f35e1a13f59ef5b4bb320691ac9a122934"
+          },
+          {
+            "index": 2,
+            "rect": [
+              28,
+              41,
+              56,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_2",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_2.png",
+            "sourceSha256": "93cacaf0bbcd1dd266935ac8cb2f54c27ad2034150ee15116f7343e24266a476",
+            "output": "Herb/002.png",
+            "outputSha256": "76c4009dba2b17007f89485c169ccef1cfaf1a0a657ebe04f30b4eb0900a3b73"
+          },
+          {
+            "index": 3,
+            "rect": [
+              28,
+              41,
+              56,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_3",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_3.png",
+            "sourceSha256": "cab5f14a089683e7e894be73ccefd7feccb83310ba91f1f85bd3d792048a652a",
+            "output": "Herb/003.png",
+            "outputSha256": "c47b5db3f508aaa76345e99e48493ba3b34a96f825a1099e0f2ebb912bd24092"
+          },
+          {
+            "index": 4,
+            "rect": [
+              28,
+              41,
+              56,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_4",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_4.png",
+            "sourceSha256": "9304478556c791f5ffab04be346fa5b6664662b748acba2f2303913bbf281a34",
+            "output": "Herb/004.png",
+            "outputSha256": "8f594d537adcfbf9c94a8ac049f3fb581def271392058afdd7745ef6a0a45036"
+          },
+          {
+            "index": 5,
+            "rect": [
+              28,
+              41,
+              56,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_5",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_5.png",
+            "sourceSha256": "563befd956345a5e38365ad0315733327b71518424673c4757ee920569da88c1",
+            "output": "Herb/005.png",
+            "outputSha256": "cf84729f730475b144a4d2229ce771d8bc90e3efa7ac48212e26780c53d22853"
+          },
+          {
+            "index": 6,
+            "rect": [
+              28,
+              41,
+              56,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_6",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_6.png",
+            "sourceSha256": "10662556cadf84b941fbee5271bf5270c7c0796a5b359fcb3d450710f5337fa4",
+            "output": "Herb/006.png",
+            "outputSha256": "d3897e67455d08c1bcea7a8fcdef8d461ffb1e1eb0319dd5a2959283e917dfc0"
+          },
+          {
+            "index": 7,
+            "rect": [
+              28,
+              41,
+              57,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_7",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_7.png",
+            "sourceSha256": "95ed7c12e737cac9ec0f62d69fcb95afdc7821f3aabd138a03284ea4b83f1900",
+            "output": "Herb/007.png",
+            "outputSha256": "3669e91546845fd227cc4a7684544edc3041ce526e14beac325cef797fbd3e9d"
+          },
+          {
+            "index": 8,
+            "rect": [
+              28,
+              40,
+              57,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_8",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_8.png",
+            "sourceSha256": "f56d15d1baaf0a92a0a9bfe5d02e9e126d18cb48e86077d33e24b5c824f324b2",
+            "output": "Herb/008.png",
+            "outputSha256": "223bb604029a23a0c01403b06a154d3142447e4e750a81df0a8c93c3d6353fa8"
+          },
+          {
+            "index": 9,
+            "rect": [
+              28,
+              41,
+              57,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_9",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_9.png",
+            "sourceSha256": "b8ab7bd758fc7ef3e077f88947650a449345747e72cc2faa6b11daa125365e23",
+            "output": "Herb/009.png",
+            "outputSha256": "81db1ee557318043f18abac19b3c39ad9428d807c5a2451cb50dce5199337f2f"
+          },
+          {
+            "index": 10,
+            "rect": [
+              28,
+              41,
+              57,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_10",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_10.png",
+            "sourceSha256": "59c042c2ff99457b2b6a8b157e705b452af57e72e1d499155183bdbb924603ab",
+            "output": "Herb/010.png",
+            "outputSha256": "f27c74fd8d50b377bee9d14dfca18adc7d590afc1a27ea184626acf91b73ac80"
+          },
+          {
+            "index": 11,
+            "rect": [
+              28,
+              41,
+              57,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_11",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_11.png",
+            "sourceSha256": "8c7f8fcbfe1422478b1dd235fac799437a6da9214293cc86e4ea68eda45c3b64",
+            "output": "Herb/011.png",
+            "outputSha256": "0912b1764ae5c959cf0ef4be33c59eb63e476eb129d585eaeb81afe808680a82"
+          },
+          {
+            "index": 12,
+            "rect": [
+              28,
+              41,
+              57,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_12",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_12.png",
+            "sourceSha256": "7bc19b72b973921741268c120c2195d1e3d5ea5e9ddae5fa740b0b074705fb02",
+            "output": "Herb/012.png",
+            "outputSha256": "780bdc205cc46be3176def4edf11f0505383298e9eee799728646935d813c2ce"
+          },
+          {
+            "index": 13,
+            "rect": [
+              28,
+              41,
+              56,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_13",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_13.png",
+            "sourceSha256": "c4d290409865f97ee0c1a3bc3afe4f7e8e92af1c550aeef07670feacee7a40f4",
+            "output": "Herb/013.png",
+            "outputSha256": "5ee77198f909ee754961464e17a06f5f104c21429f2ec624b5c19009ff5046ba"
+          },
+          {
+            "index": 14,
+            "rect": [
+              28,
+              41,
+              56,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_14",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_14.png",
+            "sourceSha256": "40d84ddc46623ea355725fa08795ca3cd28b6a97b985272f0415e5330496f348",
+            "output": "Herb/014.png",
+            "outputSha256": "b7e94228f0fd79845d5a21c530712b1e2dcdb3e4a7741dfbae5427aace5f0cf1"
+          },
+          {
+            "index": 15,
+            "rect": [
+              28,
+              42,
+              56,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ibz_15",
+            "source": "extracted-resources/fairygui/Level/yd79ibz_15.png",
+            "sourceSha256": "c6aefba02eacc284ec948be6688afa68613f98a498d7ccddb7554d60437cb5b8",
+            "output": "Herb/015.png",
+            "outputSha256": "a9080b933b1f48c425a745f16a8039c42d2437c83fad0af30a2f595ac79845cd"
+          }
+        ]
+      },
+      "status": "native frames/timing prepared; no Unity playback acceptance"
+    },
+    {
+      "node": {
+        "kind": 1,
+        "source": "yd79ic1",
+        "package": "p760cg09",
+        "id": "n40_yd79",
+        "name": "n40",
+        "x": -20,
+        "y": -84,
+        "sourceName": "Fishing",
+        "sourceSize": [
+          128,
+          128
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      "metadata": "extracted-resources/fairygui/Level/Anim/Fishing.json",
+      "metadataSha256": "b3a30a50c5921060cab96bb5eee90dd50c99c0ebdf9510ae6ab8fd5f94c1c04c",
+      "native": {
+        "name": "Fishing",
+        "package": "p760cg09",
+        "packageVersion": 7,
+        "source": "extracted-resources/assets/data/ui/atlas/level/level_fui.bytes",
+        "sourceSha256": "5b2bc1aee0248fcc90a3576d53896b22a63029246c4fe02193b79e1674456e03",
+        "width": 128,
+        "height": 128,
+        "intervalMs": 66,
+        "swing": false,
+        "repeatDelayMs": 0,
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              43,
+              43,
+              45,
+              45
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_0",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_0.png",
+            "sourceSha256": "d6d343ca3ff023dd5ed9936530462fad00d70655de4eccb57f64aa75a1fdebbe",
+            "output": "Fishing/000.png",
+            "outputSha256": "c6d41726534f55fd3f30ec4c2344d3aea1c63461db2717369a43b6425c7bce61"
+          },
+          {
+            "index": 1,
+            "rect": [
+              42,
+              43,
+              46,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_1",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_1.png",
+            "sourceSha256": "3eef44c05200e3b5b80aa992c1d7a2903b8a23f9a644cd760fee29a1747dfff3",
+            "output": "Fishing/001.png",
+            "outputSha256": "d31df5473feda29d74c12d85a04f79ae6d691c1abe314592efa04bcee3424b2f"
+          },
+          {
+            "index": 2,
+            "rect": [
+              42,
+              41,
+              45,
+              42
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_2",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_2.png",
+            "sourceSha256": "b561702213aa1627ed2fb687f94fb734bcea80cf09d56fb9f3992cf5161ca026",
+            "output": "Fishing/002.png",
+            "outputSha256": "df548e6a6dd28fefc927d3337811bce0342c71ad911ee77a7ffc9ae0272dfc30"
+          },
+          {
+            "index": 3,
+            "rect": [
+              42,
+              35,
+              44,
+              42
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_3",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_3.png",
+            "sourceSha256": "2e77f592885fefdf1ca597543ef738ebdb075b8ef09f9060735344c236765218",
+            "output": "Fishing/003.png",
+            "outputSha256": "4344f453a31cf2c9da394a4203defb492903161df91ad19bd62f99a41ab33ce4"
+          },
+          {
+            "index": 4,
+            "rect": [
+              49,
+              14,
+              46,
+              54
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_4",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_4.png",
+            "sourceSha256": "85bace8e27a1f72055d414facfdfdacc9ffad560d1f4c43c6116f63d8899a8b9",
+            "output": "Fishing/004.png",
+            "outputSha256": "a38b8b85b8cae0f2d2dd79bed7448b96057361d072344bd5e1e9a82f5dec6f10"
+          },
+          {
+            "index": 5,
+            "rect": [
+              41,
+              7,
+              57,
+              58
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_5",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_5.png",
+            "sourceSha256": "4f203272714a79264bed40e8a123207d8d8ac9a1850d90a06d0faa23302773dc",
+            "output": "Fishing/005.png",
+            "outputSha256": "5d8b51d87cc6161b7e5220b46ba261cb652ee764ad2d5ce2f4e86ba011784ac5"
+          },
+          {
+            "index": 6,
+            "rect": [
+              34,
+              12,
+              64,
+              60
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_6",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_6.png",
+            "sourceSha256": "5b40aa146134976a32a60cd9c62665182782e54061d00872d69250d218faf35d",
+            "output": "Fishing/006.png",
+            "outputSha256": "8a40831659c0ddf48ba29d31e90e90c5c914d2c4ef87d7e3e466712f55dc6c0f"
+          },
+          {
+            "index": 7,
+            "rect": [
+              37,
+              27,
+              61,
+              52
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_7",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_7.png",
+            "sourceSha256": "ebf66086e80288b17989c2e8b46a3c791e793f9dcce95d864cbb04b8acb26f15",
+            "output": "Fishing/007.png",
+            "outputSha256": "cb62b6a6810eff00474e5793c49b634110dee267a86b37c69d2b90a6e0b6b71b"
+          },
+          {
+            "index": 8,
+            "rect": [
+              37,
+              39,
+              61,
+              53
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_8",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_8.png",
+            "sourceSha256": "969ca901a05193428d1645e83ab709b0a7f1da8fe2466482baf333950e55127d",
+            "output": "Fishing/008.png",
+            "outputSha256": "64818d0d382e7d0d53127b7cece28ff941a888034c836577e5bb27870f9f3baa"
+          },
+          {
+            "index": 9,
+            "rect": [
+              40,
+              44,
+              56,
+              52
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_9",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_9.png",
+            "sourceSha256": "72068dfffbca0159a800721d1f2fd95537c0da9e35f3f704d23e5e90d332c629",
+            "output": "Fishing/009.png",
+            "outputSha256": "f094d83186a45bfd1eeb3d0b53a2ad479f3edd0fbed2be973b7dc57515fca299"
+          },
+          {
+            "index": 10,
+            "rect": [
+              46,
+              46,
+              46,
+              47
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_10",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_10.png",
+            "sourceSha256": "0ada4550b3bf89388caf99cd1c9012e5a621f38c696cb37b4c7438924dd27ace",
+            "output": "Fishing/010.png",
+            "outputSha256": "faf5c96290937c436214ae0be82a1aeefb82129deeb59b55b0cddf727b23798c"
+          },
+          {
+            "index": 11,
+            "rect": [
+              43,
+              46,
+              45,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_11",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_11.png",
+            "sourceSha256": "d7c0ff55099f97b0b38f7aa5e695f3895d003b4712250b748ef0d60b2595a050",
+            "output": "Fishing/011.png",
+            "outputSha256": "6d4f7cd8c19a422009537383d318b9fc8dc426a9ced620dd1d6ac61e6cb42902"
+          },
+          {
+            "index": 12,
+            "rect": [
+              43,
+              43,
+              45,
+              45
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_12",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_12.png",
+            "sourceSha256": "f438b5be6b9152bcb6278e80fef84c4c90d93c750e8ecb816ab13d10da5ff84d",
+            "output": "Fishing/012.png",
+            "outputSha256": "6c49cfab98f006e0f7a55c1cd19ac6f351f7add5508b8088715af3c8766cfec1"
+          },
+          {
+            "index": 13,
+            "rect": [
+              43,
+              43,
+              45,
+              45
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_13",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_13.png",
+            "sourceSha256": "00ede490a1764dea1a67f813adfd298b5a453fd0ee14e164969bb9255f8b147e",
+            "output": "Fishing/013.png",
+            "outputSha256": "ef898a006fb47ba2119b7a7fd68e846e246a535aeeda5a074b14402799b45a24"
+          },
+          {
+            "index": 14,
+            "rect": [
+              43,
+              43,
+              45,
+              45
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_14",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_14.png",
+            "sourceSha256": "878616c0ecc537d249a0d2b55c05e3417eeff791895bb2823ba195b7d2b9aee5",
+            "output": "Fishing/014.png",
+            "outputSha256": "013c43cc09857ba7bb6edc10265a92b73fb6c5c28e0aa2cee4e25bd22eb581e7"
+          },
+          {
+            "index": 15,
+            "rect": [
+              43,
+              43,
+              45,
+              45
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_15",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_15.png",
+            "sourceSha256": "d5362fd1574e51b2acf647d251a3fc6f64f921b65b312050cd5d6db73167631b",
+            "output": "Fishing/015.png",
+            "outputSha256": "c70654b66506cb6c6fedfac1eee37c8ed3204fc821ab898242c66712e0016992"
+          },
+          {
+            "index": 16,
+            "rect": [
+              43,
+              43,
+              45,
+              45
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_16",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_16.png",
+            "sourceSha256": "1020eaac4d3839c77fb3a12e8e4da522254ab6bbe999313d33ca4282f6d05c37",
+            "output": "Fishing/016.png",
+            "outputSha256": "67b503ae671c1a901ac95aaf804d72349b6bd0194d6a21e6f3bb76569249088f"
+          },
+          {
+            "index": 17,
+            "rect": [
+              43,
+              43,
+              45,
+              45
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_17",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_17.png",
+            "sourceSha256": "140539509da20778445b687b989707d882037ebf3bae9d5fed7e3bb4e8872753",
+            "output": "Fishing/017.png",
+            "outputSha256": "d556c0cd0c3678fb0da9dab6be09cbbb8f084fd9efdfca69fd6f439f07c71e6a"
+          },
+          {
+            "index": 18,
+            "rect": [
+              43,
+              43,
+              45,
+              45
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic1_18",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_18.png",
+            "sourceSha256": "bb25502a73fc15a4267cb48bedf9d31303746f5ae70b966a6ceab0bfb14a9c4b",
+            "output": "Fishing/018.png",
+            "outputSha256": "cd699dcd4acacc3a4a333cd3f783b65c4e6cdb9092b96be897820397fc24b719"
+          },
+          {
+            "index": 19,
+            "rect": [
+              43,
+              43,
+              45,
+              45
+            ],
+            "addDelayMs": 999,
+            "spriteId": "yd79ic1_19",
+            "source": "extracted-resources/fairygui/Level/yd79ic1_19.png",
+            "sourceSha256": "8e78bbd81b8954ee995c620f5216c135db4056543f109e3f653b90e1cc0fc766",
+            "output": "Fishing/019.png",
+            "outputSha256": "cfee092e4615e77a58fa05e6bc6bd5111dd89aea020730332d765242306d3b2d"
+          }
+        ]
+      },
+      "status": "native frames/timing prepared; no Unity playback acceptance"
+    },
+    {
+      "node": {
+        "kind": 1,
+        "source": "yd79ic2",
+        "package": "p760cg09",
+        "id": "n41_yd79",
+        "name": "n41",
+        "x": -20,
+        "y": -84,
+        "sourceName": "Mining",
+        "sourceSize": [
+          128,
+          128
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "2"
+            ]
+          }
+        ]
+      },
+      "metadata": "extracted-resources/fairygui/Level/Anim/Mining.json",
+      "metadataSha256": "a0fa89d1cd97827e36a6e5f320d0b860601a28b176252c09edf29549d659b15a",
+      "native": {
+        "name": "Mining",
+        "package": "p760cg09",
+        "packageVersion": 7,
+        "source": "extracted-resources/assets/data/ui/atlas/level/level_fui.bytes",
+        "sourceSha256": "5b2bc1aee0248fcc90a3576d53896b22a63029246c4fe02193b79e1674456e03",
+        "width": 128,
+        "height": 128,
+        "intervalMs": 66,
+        "swing": false,
+        "repeatDelayMs": 0,
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              39,
+              42,
+              50,
+              43
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_0",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_0.png",
+            "sourceSha256": "b9c022ab26ba35ded8fe979b06a539b0894b2613d37115c4ec4342c0ef026690",
+            "output": "Mining/000.png",
+            "outputSha256": "4c0cbed0c2a8072dd8fd28989a5f671125876d3bd6466a2216661c0a5611df16"
+          },
+          {
+            "index": 1,
+            "rect": [
+              44,
+              33,
+              60,
+              49
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_1",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_1.png",
+            "sourceSha256": "02056f9a9dd34ac13418f31c0ea713798536ed89b4b32f359192bfdd22f87fb8",
+            "output": "Mining/001.png",
+            "outputSha256": "f4158ce3d0eb0068cec1bdb355d0c283756fb9c435c7b36e87ce02f867ddb18e"
+          },
+          {
+            "index": 2,
+            "rect": [
+              50,
+              31,
+              61,
+              49
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_2",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_2.png",
+            "sourceSha256": "e0ae47063e99167a6818437d33c60ab48404d45081de2dd8ccdb266a1a9dc859",
+            "output": "Mining/002.png",
+            "outputSha256": "925de0d13c0984780aa36872fd3e8b10f671368a76207b3df778db339357364e"
+          },
+          {
+            "index": 3,
+            "rect": [
+              53,
+              31,
+              60,
+              49
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_3",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_3.png",
+            "sourceSha256": "49facdb21f6d72226a4dd0d4b5a3d7582139e3100dafe695c94aad33b1d6b8c4",
+            "output": "Mining/003.png",
+            "outputSha256": "c7a139a9165d79bf89db997c5426d0695b1c119a90cb487db47d782e14c07405"
+          },
+          {
+            "index": 4,
+            "rect": [
+              52,
+              32,
+              60,
+              49
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_4",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_4.png",
+            "sourceSha256": "fb4393d55d57572164411a220397b73f3ac2c9f014d78d42e7f3f7737b32175d",
+            "output": "Mining/004.png",
+            "outputSha256": "ed2c2b5c7132fca120adca2dd01328cda4809cf9ac564ad09802e03c9ceab21e"
+          },
+          {
+            "index": 5,
+            "rect": [
+              45,
+              34,
+              61,
+              49
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_5",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_5.png",
+            "sourceSha256": "c986411b2c370024abeb9f592044648e02bfa2b6c6ca1db9c8d4623767039fea",
+            "output": "Mining/005.png",
+            "outputSha256": "52cee04e68bb20ac3f639fdc9ced1e212503a2f88efac5713a905797831ebd27"
+          },
+          {
+            "index": 6,
+            "rect": [
+              26,
+              42,
+              56,
+              69
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_6",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_6.png",
+            "sourceSha256": "05fe293db1f328cb255ee949e58c405ccea7b37c8bb8a9959050bc1f418e5974",
+            "output": "Mining/006.png",
+            "outputSha256": "214193ae82f20b7bf086652d62a7daea07d7d9638f31fb16a634b24e680da4c2"
+          },
+          {
+            "index": 7,
+            "rect": [
+              25,
+              40,
+              58,
+              64
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_7",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_7.png",
+            "sourceSha256": "45d1958630107af81ca0cbe447d4a6f8a3cc651ed9bfb2ad0db22a44b3dafc66",
+            "output": "Mining/007.png",
+            "outputSha256": "24d1d58afc0f3f5635e8cebf4155cd3e0f54313de800fc71ec60058ac088bd39"
+          },
+          {
+            "index": 8,
+            "rect": [
+              25,
+              42,
+              62,
+              55
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_8",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_8.png",
+            "sourceSha256": "7f9c8ae10ece63431f132298689e2661ca691ef68b2ad10ca82a586a26692e64",
+            "output": "Mining/008.png",
+            "outputSha256": "b79ac72eb0b98701fde704edc73d670b41822b579a34439c775f06109d443dc1"
+          },
+          {
+            "index": 9,
+            "rect": [
+              39,
+              42,
+              50,
+              43
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_9",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_9.png",
+            "sourceSha256": "178f1eb3a9817f298cf33ef2a50af8307fa12d17ff9ac3643abc29438029814e",
+            "output": "Mining/009.png",
+            "outputSha256": "6781d41940cacce26e20576a173be9d02f09fe179eeeca890d7a81e27518d408"
+          },
+          {
+            "index": 10,
+            "rect": [
+              39,
+              42,
+              50,
+              43
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_10",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_10.png",
+            "sourceSha256": "622a56bbab63591dc354a62f8a0966c50edc1f4fe133f53fcdee26222a622faf",
+            "output": "Mining/010.png",
+            "outputSha256": "0331fbc8f583fa70071a6c9c26815aa99e10c40baa16a62b1d9f2ff7f13b8213"
+          },
+          {
+            "index": 11,
+            "rect": [
+              39,
+              42,
+              50,
+              43
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_11",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_11.png",
+            "sourceSha256": "abb6223b62b38ccd497cf7da256473bd0e4bac2be28264c24d1bbad5ce47c3d1",
+            "output": "Mining/011.png",
+            "outputSha256": "21f14fac998d64335f5e6368f4ab7f4b8ee70d2d9f8ad83454d3ca8523f34e18"
+          },
+          {
+            "index": 12,
+            "rect": [
+              39,
+              42,
+              50,
+              43
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_12",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_12.png",
+            "sourceSha256": "a9223273660ed813aa24c04c597457d128f5fed7751b5632fecf342b6d66b86b",
+            "output": "Mining/012.png",
+            "outputSha256": "f3ccc4a69fd396f60f136a6ba855efae497a3a9acb85327e5faa34dbbe2f9a56"
+          },
+          {
+            "index": 13,
+            "rect": [
+              39,
+              42,
+              50,
+              43
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic2_13",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_13.png",
+            "sourceSha256": "2abf226342c04717b29a12493fd84f6a09efc6adb228964262c035aeb761ee1e",
+            "output": "Mining/013.png",
+            "outputSha256": "c042d21f0d6c8f0f0290c5a8bd862085b408c2a0a8812be5bcbf02a8548c1a79"
+          },
+          {
+            "index": 14,
+            "rect": [
+              39,
+              42,
+              50,
+              43
+            ],
+            "addDelayMs": 999,
+            "spriteId": "yd79ic2_14",
+            "source": "extracted-resources/fairygui/Level/yd79ic2_14.png",
+            "sourceSha256": "cf6d984145e49482f717202913a96e9b70849d1bcd4483411687b6980814c820",
+            "output": "Mining/014.png",
+            "outputSha256": "0da27e765225749f029ed8e09480d49ca772e837054bc3699cc5407baa79f77c"
+          }
+        ]
+      },
+      "status": "native frames/timing prepared; no Unity playback acceptance"
+    },
+    {
+      "node": {
+        "kind": 1,
+        "source": "yd79ic3",
+        "package": "p760cg09",
+        "id": "n42_yd79",
+        "name": "n42",
+        "x": -20,
+        "y": -84,
+        "sourceName": "Move",
+        "sourceSize": [
+          128,
+          128
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": false,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "3"
+            ]
+          }
+        ]
+      },
+      "metadata": "extracted-resources/fairygui/Level/Anim/Move.json",
+      "metadataSha256": "5ede247c0a1bf353e6109c96b7eac930679e1e390da0e7c705a03852125bf6e3",
+      "native": {
+        "name": "Move",
+        "package": "p760cg09",
+        "packageVersion": 7,
+        "source": "extracted-resources/assets/data/ui/atlas/level/level_fui.bytes",
+        "sourceSha256": "5b2bc1aee0248fcc90a3576d53896b22a63029246c4fe02193b79e1674456e03",
+        "width": 128,
+        "height": 128,
+        "intervalMs": 133,
+        "swing": false,
+        "repeatDelayMs": 0,
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              26,
+              42,
+              72,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic3_0",
+            "source": "extracted-resources/fairygui/Level/yd79ic3_0.png",
+            "sourceSha256": "6eeae488aa5fa60d56a929a9c34cc4ff3d384c97de921d1aa2c1492a682a7d85",
+            "output": "Move/000.png",
+            "outputSha256": "33f22a4c9bd9e80ebc90375abd4ff159a8a8081b961c64eeb4166b37d6950bf2"
+          },
+          {
+            "index": 1,
+            "rect": [
+              31,
+              39,
+              64,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic3_1",
+            "source": "extracted-resources/fairygui/Level/yd79ic3_1.png",
+            "sourceSha256": "6aa84a1006f7eddcc7545b2d62fda163f4d49dd2f31c6fcdb2af62db82d255b6",
+            "output": "Move/001.png",
+            "outputSha256": "9e48965b2ed08c93de41e89ad292c4912debfc5dc50cb36820944e7fc79bd6ff"
+          },
+          {
+            "index": 2,
+            "rect": [
+              37,
+              35,
+              54,
+              48
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic3_2",
+            "source": "extracted-resources/fairygui/Level/yd79ic3_2.png",
+            "sourceSha256": "d94f99bc0a17a7ce0e061a4ef845f904b4c26b71e5eb3027a0e964e9dbd7cdf3",
+            "output": "Move/002.png",
+            "outputSha256": "bcbf66695b6dce5348bab54456231c7af98ac1377e9a9b8b9fea165b373bcb2a"
+          },
+          {
+            "index": 3,
+            "rect": [
+              43,
+              32,
+              45,
+              51
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic3_3",
+            "source": "extracted-resources/fairygui/Level/yd79ic3_3.png",
+            "sourceSha256": "82abbd86afd5ec829251f9dabb13055a7901284360368585e7f747b3b4525a55",
+            "output": "Move/003.png",
+            "outputSha256": "e970becc37a335b09d0c599660d2bd7e8ec69cf1da5cda4288e527f93025fd5b"
+          },
+          {
+            "index": 4,
+            "rect": [
+              39,
+              38,
+              50,
+              46
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic3_4",
+            "source": "extracted-resources/fairygui/Level/yd79ic3_4.png",
+            "sourceSha256": "23dd861be817ed8b486804f2b93dc6a523232a49b2827fc1c4acc293878d2601",
+            "output": "Move/004.png",
+            "outputSha256": "6cd4b595c0c0185a449d67ebbdb04133ed80d0b807546d4b9589a534dea7624a"
+          },
+          {
+            "index": 5,
+            "rect": [
+              27,
+              43,
+              68,
+              43
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic3_5",
+            "source": "extracted-resources/fairygui/Level/yd79ic3_5.png",
+            "sourceSha256": "54a281d3e00c2d89d569ecea0a9d7b7d3fb2615071c9fb923f6a25c8cb1df9b3",
+            "output": "Move/005.png",
+            "outputSha256": "984d489a99a7fecdd02e957ef9a2b74e619ac9b114d1212b54bf68ee99be7fed"
+          },
+          {
+            "index": 6,
+            "rect": [
+              17,
+              42,
+              83,
+              45
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic3_6",
+            "source": "extracted-resources/fairygui/Level/yd79ic3_6.png",
+            "sourceSha256": "f670f2bcd09628dc0795796af6b73735cea476598ac4980716aab1e997edb53e",
+            "output": "Move/006.png",
+            "outputSha256": "d177830c49bcc5cea0b2c17d61b4c1c1dfa1bbdc70d134b3338374f0bfb5af45"
+          },
+          {
+            "index": 7,
+            "rect": [
+              25,
+              40,
+              70,
+              46
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic3_7",
+            "source": "extracted-resources/fairygui/Level/yd79ic3_7.png",
+            "sourceSha256": "cd4fdef6a5eb6356096e7266c38ece2ee59beeef1dffa0d47ed35bef7b55c40f",
+            "output": "Move/007.png",
+            "outputSha256": "35ff4333e793f9b8b4edfb7cd513e9c8b17dc0216af00b84c848c5e7ddd823a8"
+          },
+          {
+            "index": 8,
+            "rect": [
+              31,
+              39,
+              60,
+              46
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic3_8",
+            "source": "extracted-resources/fairygui/Level/yd79ic3_8.png",
+            "sourceSha256": "171cb3791636aefbf7fdab4c72ffbb243e2cc99fe5d423f946eaa646ce09ff3b",
+            "output": "Move/008.png",
+            "outputSha256": "335d7c397abc2573a7d84f092677ae6bb6ae16409007c3c5611b55074cf246bb"
+          },
+          {
+            "index": 9,
+            "rect": [
+              40,
+              36,
+              46,
+              48
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic3_9",
+            "source": "extracted-resources/fairygui/Level/yd79ic3_9.png",
+            "sourceSha256": "35b0acb9f25da53c8b89f4cbbad76cea5ccc8e2d962e132b9a576d159eb45b72",
+            "output": "Move/009.png",
+            "outputSha256": "9f215e471d7a9936d6f658ca262e4cbd14b14352310d4a5572297bb33b4ce7e4"
+          },
+          {
+            "index": 10,
+            "rect": [
+              40,
+              40,
+              46,
+              44
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic3_10",
+            "source": "extracted-resources/fairygui/Level/yd79ic3_10.png",
+            "sourceSha256": "6f860f58015dcc68b10ec81acff81a624bf77339243125934ae8f80a79813814",
+            "output": "Move/010.png",
+            "outputSha256": "11ed4c71a08ee9e9460d059cebb713edb42358866dd116ae4b0fa543a1b7c8c6"
+          },
+          {
+            "index": 11,
+            "rect": [
+              32,
+              42,
+              60,
+              43
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic3_11",
+            "source": "extracted-resources/fairygui/Level/yd79ic3_11.png",
+            "sourceSha256": "323d618ec6fcf1d0133c1e2b8178a3e3a736c3622b715620988784acc8f7f949",
+            "output": "Move/011.png",
+            "outputSha256": "9fb7c53306236aa0b1a6af31ea6cf4e69fc0e940e7985748222194321b36349d"
+          }
+        ]
+      },
+      "status": "native frames/timing prepared; no Unity playback acceptance"
+    },
+    {
+      "node": {
+        "kind": 1,
+        "source": "yd79ic4",
+        "package": "p760cg09",
+        "id": "n43_yd79",
+        "name": "n43",
+        "x": -20,
+        "y": -84,
+        "sourceName": "Battle",
+        "sourceSize": [
+          128,
+          128
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "4"
+            ]
+          }
+        ]
+      },
+      "metadata": "extracted-resources/fairygui/Level/Anim/Battle.json",
+      "metadataSha256": "d5b3f734e9296e00b942f16383b0854a6450fa72687531475ead6f34588fc0ce",
+      "native": {
+        "name": "Battle",
+        "package": "p760cg09",
+        "packageVersion": 7,
+        "source": "extracted-resources/assets/data/ui/atlas/level/level_fui.bytes",
+        "sourceSha256": "5b2bc1aee0248fcc90a3576d53896b22a63029246c4fe02193b79e1674456e03",
+        "width": 128,
+        "height": 128,
+        "intervalMs": 66,
+        "swing": false,
+        "repeatDelayMs": 0,
+        "frames": [
+          {
+            "index": 0,
+            "rect": [
+              42,
+              41,
+              43,
+              45
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic4_0",
+            "source": "extracted-resources/fairygui/Level/yd79ic4_0.png",
+            "sourceSha256": "bbda7a3e45c045ae182467bd3de4c24b64fabb177367da3b826c48773696e180",
+            "output": "Battle/000.png",
+            "outputSha256": "fb4ff5006e4fa14a7d9593b57b423886b859d9ea690dd302d6d837c4d59a1175"
+          },
+          {
+            "index": 1,
+            "rect": [
+              38,
+              34,
+              51,
+              54
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic4_1",
+            "source": "extracted-resources/fairygui/Level/yd79ic4_1.png",
+            "sourceSha256": "d3baef0fb642305d8d8c4a39815a61b5bfd17fe46d3b54fe03a5aefcb3f924be",
+            "output": "Battle/001.png",
+            "outputSha256": "fc1d58a2ae6ab81b92cdb2281378ecf4b21605aa6fa1233a459dc81028ba7ed3"
+          },
+          {
+            "index": 2,
+            "rect": [
+              36,
+              33,
+              55,
+              56
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic4_2",
+            "source": "extracted-resources/fairygui/Level/yd79ic4_2.png",
+            "sourceSha256": "ddb62e8dd75deff7bc015b3f197e847b6ac59402a0a80c6741ffa118d223d8dd",
+            "output": "Battle/002.png",
+            "outputSha256": "d6a9014da61c83431afdb4dafa61573580695e42d15805dbc9321958e33ee123"
+          },
+          {
+            "index": 3,
+            "rect": [
+              35,
+              32,
+              57,
+              57
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic4_3",
+            "source": "extracted-resources/fairygui/Level/yd79ic4_3.png",
+            "sourceSha256": "8b06b2c6d87e5d2bf7babcafd1f4a3e1fc46e70a08b946ff45f15f9a33a89e44",
+            "output": "Battle/003.png",
+            "outputSha256": "9d3b097418edd86fbc259df1691c1ba0c3141d4900be66dce0cc374696c41059"
+          },
+          {
+            "index": 4,
+            "rect": [
+              36,
+              16,
+              59,
+              70
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic4_4",
+            "source": "extracted-resources/fairygui/Level/yd79ic4_4.png",
+            "sourceSha256": "c0bd496b3677e525310ad524a3fb59236e1ca083421b37a1da68135443c4c65c",
+            "output": "Battle/004.png",
+            "outputSha256": "b018c45f6286c380b28d1d7603f0d70bcf98f40119a0f12d3e82dce0670a4354"
+          },
+          {
+            "index": 5,
+            "rect": [
+              37,
+              11,
+              56,
+              75
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic4_5",
+            "source": "extracted-resources/fairygui/Level/yd79ic4_5.png",
+            "sourceSha256": "352af05bf8aa5553f719914d62de4f4c258e162b3a4762bc6e7533c047c945a4",
+            "output": "Battle/005.png",
+            "outputSha256": "76a8ce2432891a4d51211361d997230b13d78fe766ec314b7d2d05a44d35cbb6"
+          },
+          {
+            "index": 6,
+            "rect": [
+              37,
+              6,
+              57,
+              80
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic4_6",
+            "source": "extracted-resources/fairygui/Level/yd79ic4_6.png",
+            "sourceSha256": "5a35c8806048cba77d0d74f0e1405cde1e50590b0ca9ef66c4828f95e2cad458",
+            "output": "Battle/006.png",
+            "outputSha256": "97fc1d4e2e796d9b126a4d2f6f338359e886a0825ef2236e891f8ba06815e46b"
+          },
+          {
+            "index": 7,
+            "rect": [
+              42,
+              41,
+              43,
+              45
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic4_7",
+            "source": "extracted-resources/fairygui/Level/yd79ic4_7.png",
+            "sourceSha256": "5009b6449d1139e006b9043be30b8380bb5bfca94ec1b679ff06a75169ca29fa",
+            "output": "Battle/007.png",
+            "outputSha256": "c3d43cbbbb763cea08de19109bf4ca29231bacf736ad2faa94a98d360f253ba8"
+          },
+          {
+            "index": 8,
+            "rect": [
+              42,
+              41,
+              43,
+              45
+            ],
+            "addDelayMs": 0,
+            "spriteId": "yd79ic4_8",
+            "source": "extracted-resources/fairygui/Level/yd79ic4_8.png",
+            "sourceSha256": "0fdf7cc279be79b6b540e772fe7e6943894030e28b585ade7418aad26dedc4f9",
+            "output": "Battle/008.png",
+            "outputSha256": "c839a517a2f2afcefcf460797df6da2d3819e9aedba2f978f32482d2b53c118a"
+          },
+          {
+            "index": 9,
+            "rect": [
+              42,
+              41,
+              43,
+              45
+            ],
+            "addDelayMs": 999,
+            "spriteId": "yd79ic4_9",
+            "source": "extracted-resources/fairygui/Level/yd79ic4_9.png",
+            "sourceSha256": "4f8fc1227a791a88b8bc693f349045b80c8279efb592b1326f7f4d935006990d",
+            "output": "Battle/009.png",
+            "outputSha256": "1085e08016d6bcb8bd0ec80b3305560ac67f64d90d21e2bbea638c6c541390a8"
+          }
+        ]
+      },
+      "status": "native frames/timing prepared; no Unity playback acceptance"
+    }
+  ],
+  "actionPower": {
+    "kind": 10,
+    "source": null,
+    "package": "p760cg09",
+    "id": "n34_yd79",
+    "name": "ActionPower",
+    "x": 17,
+    "y": 73,
+    "size": [
+      59,
+      5
+    ],
+    "alpha": 1.0,
+    "rotation": 0.0,
+    "visible": true,
+    "touchable": true,
+    "gray": false,
+    "relations": [],
+    "listLayout": {
+      "layout": 1,
+      "selection": 0,
+      "align": 0,
+      "vertical": 0,
+      "lineGap": 0,
+      "columnGap": 2,
+      "lineCount": 0,
+      "columnCount": 0,
+      "autoResize": true
+    },
+    "template": "ui://p760cg09yd79i9w",
+    "listItems": [],
+    "gears": [],
+    "nativeItem": {
+      "source": "extracted-resources/fairygui/Level/images/expl_bg_42.png",
+      "sourceSha256": "e2f1fc6979ed282f9cad59225657f7325877fa42a9f0dc9d73850d19b321dec0",
+      "output": "action_power_segment.png",
+      "outputSha256": "e2f1fc6979ed282f9cad59225657f7325877fa42a9f0dc9d73850d19b321dec0"
+    }
+  },
+  "unityModified": false,
+  "gameStateModified": false,
+  "status": "preparation only; not an implemented or accepted runtime component"
+}

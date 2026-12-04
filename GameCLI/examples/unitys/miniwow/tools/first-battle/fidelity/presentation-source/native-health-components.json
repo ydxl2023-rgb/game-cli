@@ -1,0 +1,671 @@
+{
+  "scope": "Actual original native component data, including previously unreviewed morale/shield subcomponents; no Unity implementation or acceptance",
+  "packages": [
+    {
+      "name": "Common",
+      "id": "g1d8o2bx",
+      "path": "extracted-resources/assets/data/ui/atlas/common/common_fui.bytes",
+      "version": 7,
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    {
+      "name": "CommonBattle",
+      "id": "f4fyhjf4",
+      "path": "extracted-resources/assets/data/ui/atlas/commonbattle/commonbattle_fui.bytes",
+      "version": 7,
+      "sha256": "de96d5cf8f60495de5767e2f79447224108d1c3698ea82cd2755d5ce72dea91c"
+    },
+    {
+      "name": "GroupBattle",
+      "id": "e7vj4cmj",
+      "path": "extracted-resources/assets/data/ui/atlas/groupbattle/groupbattle_fui.bytes",
+      "version": 7,
+      "sha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a"
+    }
+  ],
+  "components": [
+    {
+      "package": "f4fyhjf4",
+      "id": "xi06bk34pf",
+      "name": "HpBar",
+      "width": 59,
+      "height": 13,
+      "extension": 14,
+      "children": [
+        {
+          "kind": 0,
+          "source": "xi06bk34pc",
+          "package": "f4fyhjf4",
+          "id": "n1_xi06",
+          "name": "bar",
+          "x": 0,
+          "y": 0,
+          "sourceName": "fight_bg_4",
+          "sourceSize": [
+            59,
+            13
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": [],
+      "packageExtension": 14
+    },
+    {
+      "package": "f4fyhjf4",
+      "id": "xi06bk34pg",
+      "name": "ShieldBar",
+      "width": 59,
+      "height": 13,
+      "extension": 14,
+      "children": [
+        {
+          "kind": 0,
+          "source": "xi06bk34pp",
+          "package": "f4fyhjf4",
+          "id": "n1_xi06",
+          "name": "bar",
+          "x": 0,
+          "y": 0,
+          "sourceName": "fight_bg_0_0",
+          "sourceSize": [
+            59,
+            13
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": [],
+      "packageExtension": 14
+    },
+    {
+      "package": "f4fyhjf4",
+      "id": "xi06bk34pl",
+      "name": "MoraleBar",
+      "width": 59,
+      "height": 8,
+      "extension": 14,
+      "children": [
+        {
+          "kind": 0,
+          "source": "xi06bk34pi",
+          "package": "f4fyhjf4",
+          "id": "n0_xi06",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "sourceName": "fight_bg_5_0",
+          "sourceSize": [
+            59,
+            8
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "xi06bk34pk",
+          "package": "f4fyhjf4",
+          "id": "n1_xi06",
+          "name": "bar",
+          "x": 0,
+          "y": 0,
+          "sourceName": "fight_bg_5",
+          "sourceSize": [
+            59,
+            8
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": [],
+      "packageExtension": 14
+    },
+    {
+      "package": "f4fyhjf4",
+      "id": "xi06bk34ph",
+      "name": "BattleCharacterAttr",
+      "width": 100,
+      "height": 50,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "ob15bk34pw",
+          "package": "f4fyhjf4",
+          "id": "n7_ob15",
+          "name": "eliteImg",
+          "x": 8,
+          "y": 23,
+          "sourceName": "fight_bg_4_2",
+          "sourceSize": [
+            82,
+            22
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "xi06bk34pl",
+          "package": "f4fyhjf4",
+          "id": "n3_xi06",
+          "name": "moraleBar",
+          "x": 20,
+          "y": 39,
+          "sourceName": "MoraleBar",
+          "sourceSize": [
+            59,
+            8
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "xi06bk34pd",
+          "package": "f4fyhjf4",
+          "id": "n2_xi06",
+          "name": "n2",
+          "x": 20,
+          "y": 28,
+          "sourceName": "fight_bg_4_0",
+          "sourceSize": [
+            59,
+            13
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "xi06bk34pg",
+          "package": "f4fyhjf4",
+          "id": "n1_xi06",
+          "name": "shieldBar",
+          "x": 20,
+          "y": 28,
+          "sourceName": "ShieldBar",
+          "sourceSize": [
+            59,
+            13
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "xi06bk34pf",
+          "package": "f4fyhjf4",
+          "id": "n0_xi06",
+          "name": "hpBar",
+          "x": 20,
+          "y": 28,
+          "sourceName": "HpBar",
+          "sourceSize": [
+            59,
+            13
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "xi06bk34po",
+          "package": "f4fyhjf4",
+          "id": "n6_xi06",
+          "name": "shieldImg",
+          "x": 78,
+          "y": 24,
+          "sourceName": "fight_bg_0",
+          "sourceSize": [
+            24,
+            24
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "f4fyhjf4",
+          "id": "n5_xi06",
+          "name": "buffList",
+          "x": -7,
+          "y": -1,
+          "size": [
+            111,
+            31
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 1,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": -4,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": false
+          },
+          "template": "ui://f4fyhjf4xi06bk34pn",
+          "listItems": [],
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": [],
+      "packageExtension": 0
+    },
+    {
+      "package": "e7vj4cmj",
+      "id": "a5r3tg59",
+      "name": "BossHpBar",
+      "width": 365,
+      "height": 31,
+      "extension": 14,
+      "children": [
+        {
+          "kind": 0,
+          "source": "a5r3tg56",
+          "package": "e7vj4cmj",
+          "id": "n0_a5r3",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "sourceName": "expl_bg_12",
+          "sourceSize": [
+            365,
+            31
+          ],
+          "size": [
+            365,
+            31
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "70gktg5b",
+          "package": "e7vj4cmj",
+          "id": "n1_a5r3",
+          "name": "bar",
+          "x": 0,
+          "y": 0,
+          "sourceName": "expl_bg_12_2",
+          "sourceSize": [
+            365,
+            31
+          ],
+          "size": [
+            365,
+            31
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "7v5ltg4g",
+          "package": "e7vj4cmj",
+          "id": "n2_70gk",
+          "name": "red",
+          "x": 0,
+          "y": 0,
+          "sourceName": "expl_bg_12_0",
+          "sourceSize": [
+            365,
+            31
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": [],
+      "packageExtension": 14
+    },
+    {
+      "package": "e7vj4cmj",
+      "id": "a5r3tg5a",
+      "name": "BossHpCom",
+      "width": 426,
+      "height": 76,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 0,
+          "source": "a5r3tg58",
+          "package": "e7vj4cmj",
+          "id": "n182_a5r3",
+          "name": "n182",
+          "x": 34,
+          "y": 6,
+          "sourceName": "expl_bg_12_1",
+          "sourceSize": [
+            192,
+            26
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e7vj4cmj",
+          "id": "n183_a5r3",
+          "name": "title",
+          "x": 65,
+          "y": 1,
+          "size": [
+            124,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 20,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                44,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "a5r3tg59",
+          "package": "e7vj4cmj",
+          "id": "n184_a5r3",
+          "name": "bar",
+          "x": 61,
+          "y": 29,
+          "sourceName": "BossHpBar",
+          "sourceSize": [
+            365,
+            31
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "a5r3tg55",
+          "package": "e7vj4cmj",
+          "id": "n178_a5r3",
+          "name": "n178",
+          "x": 5,
+          "y": 15,
+          "sourceName": "expl_bg_24",
+          "sourceSize": [
+            104,
+            104
+          ],
+          "size": [
+            52,
+            52
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "e7vj4cmj",
+          "id": "n181_a5r3",
+          "name": "icon",
+          "x": 5,
+          "y": 15,
+          "size": [
+            52,
+            51
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "a5r3tg54",
+          "package": "e7vj4cmj",
+          "id": "n180_a5r3",
+          "name": "n180",
+          "x": 0,
+          "y": 0,
+          "sourceName": "expl_bg_23",
+          "sourceSize": [
+            137,
+            152
+          ],
+          "size": [
+            68,
+            76
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "e7vj4cmj",
+          "id": "n185_bx4l",
+          "name": "buffList",
+          "x": 226,
+          "y": 1,
+          "size": [
+            111,
+            31
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": -4,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": false
+          },
+          "template": "ui://f4fyhjf4xi06bk34pn",
+          "listItems": [],
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": [],
+      "packageExtension": 11
+    }
+  ]
+}
