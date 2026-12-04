@@ -50,11 +50,6 @@ public enum PlayWorldState
 public abstract class PlayWorld : XActionStateMachine
 {
     /// <summary>
-    /// Whether startup has already been requested.
-    /// </summary>
-    private bool started;
-
-    /// <summary>
     /// Active gameplay state, or None before startup and during disposal.
     /// </summary>
     public PlayWorldState state
@@ -119,10 +114,9 @@ public abstract class PlayWorld : XActionStateMachine
     /// </summary>
     public void Start()
     {
-        if (started || isClosing || isClosed)
+        if (state != PlayWorldState.None || isClosing || isClosed)
             throw new InvalidOperationException("A play world can only start once.");
 
-        started = true;
         try
         {
             PrepareActors();
@@ -164,7 +158,7 @@ public abstract class PlayWorld : XActionStateMachine
         if (float.IsNaN(deltaTime) || float.IsInfinity(deltaTime) || deltaTime < 0f)
             throw new ArgumentOutOfRangeException(nameof(deltaTime));
 
-        if (!started || isClosing || isClosed)
+        if (state == PlayWorldState.None || isClosing || isClosed)
             return;
 
         try

@@ -348,3 +348,11 @@ Master 由启动配置安装并常驻，监听登录成功、返回登录、系�
 ## 配置装配与系统自治
 
 Launch 完成后由 GamePlugin 读取配置，InstallOnStartup 非 0 的系统自动 Load。系统的初始化、事件订阅、资源加载及释放由自身 Install/OnActive/OnDetive/Uninstall 负责。管理器按事件装卸系统，不替其他系统处理内部事务；不得重复手动加载已由启动配置装配的系统。
+
+## 2026-12-04：删除重复生命周期状态
+
+Master 不得再维护 homeRequested、homeCreated、closing、failed 等 Home 生命周期镜像，也不得换成枚举或转移到其他类。按事件直接调用 dispatcher 装卸配置系统，由系统和世界自身负责资源生命周期。Home 加载失败记录错误并返回可重试的 Login，不在 Master 缓存失败标记等待关闭。
+
+注册/注销允许重复时，不另加 responseRegistered；一次性 Home 回复在 Update 消费时注销协议，避免在 RPC 遍历中修改订阅。PlayWorld 是否启动使用已有 state，不另加 started。当前本地流程不额外建立请求 ID 跟踪；未来远端需求以实际通信契约单独设计。
+
+此修正覆盖先前 systems-style 审查中把 Master 四个字段判为必需状态的结论。审查应先检查框架已有职责，不以旧测试证明多余状态合理。输入历史、资源所有权和真实异步释放阶段需按实际用途区分，不机械删除所有 bool。
