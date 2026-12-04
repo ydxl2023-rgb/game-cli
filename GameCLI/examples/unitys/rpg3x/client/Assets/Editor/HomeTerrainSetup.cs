@@ -87,7 +87,7 @@ public static class HomeTerrainSetup
                     ["boundsMax"] = Vector(bounds.max)
                 });
                 model.position += Vector3.down * sourceGround;
-                AddObstacles(model.gameObject, category.name);
+
             }
         }
 
@@ -99,7 +99,7 @@ public static class HomeTerrainSetup
             throw new InvalidOperationException("Create the TerrainData and grass layer through UnityCLI first.");
 
         data.heightmapResolution = 129;
-        data.size = new Vector3(256f, 32f, 256f);
+        data.size = new Vector3(1024f, 32f, 1024f);
         data.SetHeights(0, 0, new float[129, 129]);
         data.alphamapResolution = 512;
         data.baseMapResolution = 512;
@@ -119,7 +119,7 @@ public static class HomeTerrainSetup
         var terrainObject = Terrain.CreateTerrainGameObject(data);
         terrainObject.name = "HomeTerrain";
         terrainObject.layer = groundLayer;
-        terrainObject.transform.position = new Vector3(-158f, 0f, -122f);
+        terrainObject.transform.position = new Vector3(-542f, 0f, -506f);
         var terrain = terrainObject.GetComponent<Terrain>();
         terrain.drawInstanced = true;
         terrain.heightmapPixelError = 5f;
@@ -143,12 +143,13 @@ public static class HomeTerrainSetup
         var profile = ScriptableObject.CreateInstance<GridBakeProfile>();
         profile.Capture(new GridBakeSettings
         {
-            bounds = new Bounds(new Vector3(-30f, 8f, 6f), new Vector3(256f, 32f, 256f)),
+            bounds = new Bounds(new Vector3(-30f, 8f, 6f), new Vector3(1024f, 32f, 1024f)),
             cellSize = 1f,
             agentRadius = 0.3f,
             agentHeight = 1.8f,
             groundMask = 1 << groundLayer,
-            obstacleMask = 1 << obstacleLayer,
+            obstacleMask = ~(1 << groundLayer),
+            minimumObstacleHeight = 0.05f,
             maxStep = 0.5f,
             maxSlope = 45f,
             diagonal = true
@@ -201,11 +202,21 @@ public static class HomeTerrainSetup
 
         var watch = System.Diagnostics.Stopwatch.StartNew();
         var map = GridBaker.Bake(profile.CreateSettings(), scene.GetPhysicsScene());
-        var navigation = new PathfinderService(map);
+        var navigation = new PathfinderService(map, new PathfinderOptions
+        {
+            algorithm = PathfinderAlgorithm.Partitioned,
+            clusterSize = 32
+        });
         var spawn = new Vector3(-23.90721f, 0f, 14.11279f);
         if (!navigation.TryAddAgent(1, F64Vector3D.FromFloat(spawn.x, spawn.y, spawn.z), f64.FromInt(5)))
             throw new InvalidOperationException("The configured Home spawn is blocked after baking.");
-        var corners = new[] { new GridCell(3, 3), new GridCell(252, 3), new GridCell(3, 252), new GridCell(252, 252) };
+
+        var corners = new[]
+        {
+            new GridCell(3, 3), new GridCell(map.width - 4, 3),
+            new GridCell(3, map.height - 4), new GridCell(map.width - 4, map.height - 4)
+        };
+
         map.TryWorldToCell(F64Vector3D.FromFloat(spawn.x, spawn.y, spawn.z), out int sx, out int sz);
         foreach (var corner in corners)
         {
@@ -241,6 +252,160 @@ public static class HomeTerrainSetup
     {
         RequireEditMode();
         BakeNavigation();
+    }
+
+    /// <summary>Bake the complete current terrain while preserving all existing world-space obstacles.</summary>
+    [MenuItem("Rpg3x/Home/Bake Full Terrain Navigation")]
+    public static void BakeFullNavigation()
+    {
+        RequireEditMode();
+        var scene = SceneManager.GetSceneByPath(scenePath);
+        if (!scene.IsValid() || !scene.isLoaded)
+            throw new InvalidOperationException("Open Home before baking full terrain navigation.");
+        var terrain = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Terrain>())
+            .Single(item => AssetDatabase.GetAssetPath(item.terrainData) == terrainPath);
+        var profile = AssetDatabase.LoadAssetAtPath<GridBakeProfile>(profilePath);
+        var settings = profile.CreateSettings();
+        var size = terrain.terrainData.size;
+        var origin = terrain.transform.position;
+        settings.bounds = new Bounds(origin + new Vector3(size.x * 0.5f, 8f, size.z * 0.5f),
+            new Vector3(size.x, 32f, size.z));
+        settings.cellSize = 1f;
+        settings.Validate();
+        profile.Capture(settings);
+        EditorUtility.SetDirty(profile);
+        var asset = AssetDatabase.LoadAssetAtPath<GridMapAsset>("Assets/Data/Navigation/HomeGrid.asset");
+        var previous = asset.CreateMap();
+        var result = BakeNavigation();
+        var current = asset.CreateMap();
+        int changed = 0;
+        int checkedCells = 0;
+        for (int z = 0; z < previous.height; z++)
+        {
+            for (int x = 0; x < previous.width; x++)
+            {
+                var point = previous.GetCenter(x, z);
+                if (!current.TryWorldToCell(point, out int nx, out int nz))
+                    throw new InvalidOperationException("Full navigation lost an existing world position.");
+                if (previous.IsWalkable(x, z) != current.IsWalkable(nx, nz)
+                    || previous.GetHeight(x, z) != current.GetHeight(nx, nz))
+                    changed++;
+                checkedCells++;
+            }
+        }
+        const string evidence = "../runs/20261203-partitioned-navigation";
+        Directory.CreateDirectory(evidence);
+        File.WriteAllText(evidence + "/home-bake.json", new JObject
+        {
+            ["navigation"] = JObject.FromObject(result),
+            ["oldRegionCheckedCells"] = checkedCells,
+            ["oldRegionChangedCells"] = changed,
+            ["origin"] = Vector(new Vector3(current.origin.X.Float, current.origin.Y.Float, current.origin.Z.Float))
+        }.ToString());
+        PathfinderWindow.Open(asset, profile, terrain);
+    }
+
+    /// <summary>Use visible bounds by default and retain explicitly authored precise collision layers.</summary>
+    [MenuItem("Rpg3x/Home/Configure Obstacle Rules")]
+    public static void ConfigureObstacleRules()
+    {
+        RequireEditMode();
+        var profile = AssetDatabase.LoadAssetAtPath<GridBakeProfile>(profilePath);
+        var settings = profile.CreateSettings();
+        settings.obstacleMask = ~settings.groundMask;
+        settings.minimumObstacleHeight = 0.05f;
+        settings.preciseObstacleMask = 1 << obstacleLayer;
+        settings.Validate();
+        profile.Capture(settings);
+        EditorUtility.SetDirty(profile);
+        Physics.SyncTransforms();
+        var result = BakeNavigation();
+        const string evidence = "../runs/20261203-obstacle-bounds";
+        Directory.CreateDirectory(evidence);
+        File.WriteAllText(evidence + "/home-bake.json", JObject.FromObject(new
+        {
+            settings.minimumObstacleHeight,
+            settings.obstacleMask,
+            settings.ignoredObstacleMask,
+            settings.preciseObstacleMask,
+            navigation = result
+        }).ToString());
+        InspectNavigation();
+    }
+
+    /// <summary>Open the saved Home navigation with its own scan region and ground surface.</summary>
+    [MenuItem("Rpg3x/Home/Inspect Navigation")]
+    public static void InspectNavigation()
+    {
+        var scene = SceneManager.GetSceneByPath(scenePath);
+        if (!scene.IsValid() || !scene.isLoaded)
+            throw new InvalidOperationException("Open Home before inspecting navigation.");
+        var terrain = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Terrain>())
+            .Single(item => AssetDatabase.GetAssetPath(item.terrainData) == terrainPath);
+        var windows = Resources.FindObjectsOfTypeAll<PathfinderWindow>();
+        const string evidence = "../runs/20261203-home-grid-alignment";
+        Directory.CreateDirectory(evidence);
+        File.WriteAllText(evidence + "/window-before.json",
+            windows.Length == 0 ? "{}" : EditorJsonUtility.ToJson(windows[0], true));
+        PathfinderWindow.Open(AssetDatabase.LoadAssetAtPath<GridMapAsset>("Assets/Data/Navigation/HomeGrid.asset"),
+            AssetDatabase.LoadAssetAtPath<GridBakeProfile>(profilePath), terrain);
+        var window = Resources.FindObjectsOfTypeAll<PathfinderWindow>().Single();
+        File.WriteAllText(evidence + "/window-after.json", EditorJsonUtility.ToJson(window, true));
+    }
+
+    /// <summary>Expand only the visible flat terrain while retaining the central navigation region.</summary>
+    [MenuItem("Rpg3x/Home/Expand Terrain To 1024")]
+    public static void ExpandTerrain()
+    {
+        RequireEditMode();
+        var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+        var data = AssetDatabase.LoadAssetAtPath<TerrainData>(terrainPath);
+        var terrains = scene.GetRootGameObjects()
+            .SelectMany(root => root.GetComponentsInChildren<Terrain>(true)).ToArray();
+        var terrain = terrains.Single(item => item.terrainData == data);
+        var oldSize = data.size;
+        var center = terrain.transform.position + new Vector3(oldSize.x * 0.5f, 0f, oldSize.z * 0.5f);
+        var geometry = scene.GetRootGameObjects().Single(root => root.name == "HomeWorldGeometry");
+        var transforms = geometry.GetComponentsInChildren<Transform>();
+        var matrices = transforms.Select(item => item.localToWorldMatrix).ToArray();
+        var disabled = new JArray();
+        foreach (var other in terrains.Where(item => item != terrain && item.gameObject.activeSelf))
+        {
+            // Preserve the user's comparison terrain asset and object, avoiding coplanar ground rendering.
+            disabled.Add(AssetDatabase.GetAssetPath(other.terrainData));
+            other.gameObject.SetActive(false);
+        }
+        data.size = new Vector3(1024f, oldSize.y, 1024f);
+        terrain.transform.position = center - new Vector3(512f, 0f, 512f);
+        terrain.Flush();
+        Physics.SyncTransforms();
+        for (int index = 0; index < transforms.Length; index++)
+        {
+            if (transforms[index].localToWorldMatrix != matrices[index])
+                throw new InvalidOperationException("Terrain resizing moved a retained model.");
+        }
+        var map = AssetDatabase.LoadAssetAtPath<GridMapAsset>("Assets/Data/Navigation/HomeGrid.asset").CreateMap();
+        if (map.cellSize != f64.One)
+            throw new InvalidOperationException("Home navigation must use one Unity unit per cell.");
+
+        EditorUtility.SetDirty(data);
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        AssetDatabase.SaveAssets();
+        const string evidence = "../runs/20261203-home-terrain-expand";
+        Directory.CreateDirectory(evidence);
+        File.WriteAllText(evidence + "/resize.json", new JObject
+        {
+            ["size"] = Vector(data.size),
+            ["origin"] = Vector(terrain.transform.position),
+            ["center"] = Vector(center),
+            ["heightmapResolution"] = data.heightmapResolution,
+            ["unchangedGeometryTransforms"] = transforms.Length,
+            ["gridWidth"] = map.width,
+            ["gridHeight"] = map.height,
+            ["cellSize"] = map.cellSize.Float,
+            ["disabledComparisonTerrainAssets"] = disabled
+        }.ToString());
     }
 
     /// <summary>Capture the real Home camera and a separate terrain overview without saving camera changes.</summary>
@@ -290,40 +455,6 @@ public static class HomeTerrainSetup
             entry.stringValue = pair.Item2;
         }
         tags.ApplyModifiedPropertiesWithoutUndo();
-    }
-
-    /// <summary>Add edit-time navigation collision without changing source model meshes.</summary>
-    /// <param name="model">Retained FBX instance.</param>
-    /// <param name="category">Approved layout category.</param>
-    private static void AddObstacles(GameObject model, string category)
-    {
-        var name = model.name;
-        if (name.StartsWith("grass_") || name.StartsWith("coin_") || name.StartsWith("fire_")
-            || name.StartsWith("planks_") || name.StartsWith("rope_"))
-            return;
-
-        if (category == "Buildings" && !name.StartsWith("arch_") && !name.StartsWith("chimney_"))
-        {
-            var bounds = BoundsOf(model);
-            var proxy = new GameObject("NavigationFootprint");
-            proxy.transform.position = bounds.center;
-            proxy.transform.SetParent(model.transform, true);
-            proxy.layer = obstacleLayer;
-            var box = proxy.AddComponent<BoxCollider>();
-            box.size = bounds.size;
-
-            return;
-        }
-        foreach (var filter in model.GetComponentsInChildren<MeshFilter>())
-        {
-            if (!filter.sharedMesh)
-                continue;
-            filter.gameObject.layer = obstacleLayer;
-            var collider = filter.gameObject.GetComponent<MeshCollider>();
-            if (!collider)
-                collider = filter.gameObject.AddComponent<MeshCollider>();
-            collider.sharedMesh = filter.sharedMesh;
-        }
     }
 
     /// <summary>Measure visible geometry without changing its transforms.</summary>
@@ -396,7 +527,15 @@ public static class HomeTerrainSetup
         Directory.CreateDirectory(output);
         try
         {
-            if (action == "preview")
+            if (action == "obstacle-rules")
+                ConfigureObstacleRules();
+            else if (action == "full-navigation")
+                BakeFullNavigation();
+            else if (action == "navigation")
+                InspectNavigation();
+            else if (action == "resize")
+                ExpandTerrain();
+            else if (action == "preview")
                 Capture();
             else
                 Build();

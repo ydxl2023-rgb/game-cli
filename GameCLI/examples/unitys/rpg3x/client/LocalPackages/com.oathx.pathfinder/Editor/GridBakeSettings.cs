@@ -38,6 +38,18 @@ namespace Oathx.Pathfinder.Editor
         public int obstacleMask
         { get; set; }
 
+        /// <summary>Minimum world-space height above sampled ground that blocks a cell.</summary>
+        public float minimumObstacleHeight
+        { get; set; } = 0.05f;
+
+        /// <summary>Obstacle layers excluded before bounds or precise collision tests.</summary>
+        public int ignoredObstacleMask
+        { get; set; }
+
+        /// <summary>Obstacle layers requiring exact collider overlap instead of solid renderer bounds.</summary>
+        public int preciseObstacleMask
+        { get; set; }
+
         /// <summary>Whether runtime searches may use diagonal edges.</summary>
         public bool diagonal
         { get; set; } = true;
@@ -61,10 +73,12 @@ namespace Oathx.Pathfinder.Editor
                 throw new ArgumentException("Invalid grid size, slope, step or agent dimensions.");
             if (groundMask == 0 || (groundMask & obstacleMask) != 0)
                 throw new ArgumentException("Ground is required; ground and obstacle layers must be disjoint.");
+            if (!Finite(minimumObstacleHeight) || minimumObstacleHeight < 0f || minimumObstacleHeight > 2000000f)
+                throw new ArgumentOutOfRangeException(nameof(minimumObstacleHeight));
             double columns = Math.Floor(bounds.size.x / (double)cellSize);
             double rows = Math.Floor(bounds.size.z / (double)cellSize);
-            if (columns < 1 || rows < 1 || columns * rows > 262144)
-                throw new ArgumentException("Bake must contain between 1 and 262144 full cells.");
+            if (columns < 1 || rows < 1 || columns * rows > 1048576)
+                throw new ArgumentException("Bake must contain between 1 and 1048576 full cells.");
             if (agentRadius / cellSize > 16f)
                 throw new ArgumentException("Agent radius must not exceed sixteen cells.");
             if (erosionIterations < 0 || erosionIterations > 16)

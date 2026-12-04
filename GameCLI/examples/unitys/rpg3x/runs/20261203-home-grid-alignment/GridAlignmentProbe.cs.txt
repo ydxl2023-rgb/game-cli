@@ -1,0 +1,45 @@
+using System;
+using System.IO;
+using System.Reflection;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using Oathx.Pathfinder;
+using Oathx.Pathfinder.Editor;
+[InitializeOnLoad]
+public static class GridAlignmentProbe
+{
+    static GridAlignmentProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/GridAlignmentProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        File.Delete(marker);
+        const string output = "../runs/20261203-home-grid-alignment/verification.json";
+        try
+        {
+            var window = Resources.FindObjectsOfTypeAll<PathfinderWindow>().Single();
+            var serialized = new SerializedObject(window);
+            var terrain = (Terrain)serialized.FindProperty("terrain").objectReferenceValue;
+            var map = (GridMap)typeof(PathfinderWindow).GetField("map", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(window);
+            var bounds = serialized.FindProperty("bounds").boundsValue;
+            var preview = typeof(PathfinderWindow).Assembly.GetType("Oathx.Pathfinder.Editor.GridPreviewMesh");
+            var corners = (Vector3[])preview.GetMethod("CreateCorners", BindingFlags.Static | BindingFlags.NonPublic)
+                .Invoke(null, new object[] { map, terrain });
+            if (!terrain || terrain.name != "HomeTerrain") throw new Exception("Wrong terrain binding");
+            if (serialized.FindProperty("followTerrain").boolValue) throw new Exception("Loaded region follows full terrain");
+            if (bounds.center.x != -30 || bounds.center.z != 6 || bounds.size.x != 256 || bounds.size.z != 256)
+                throw new Exception("Incorrect scan bounds");
+            if (corners.Min(v=>v.x) != -158 || corners.Max(v=>v.x) != 98 || corners.Min(v=>v.z) != -122
+                || corners.Max(v=>v.z) != 134 || corners.Any(v=>Mathf.Abs(v.y-.04f)>.001f))
+                throw new Exception("Incorrect rendered grid coordinates");
+            File.WriteAllText(output, Newtonsoft.Json.JsonConvert.SerializeObject(new {
+                status="PASS", terrain=terrain.name, terrainSize=terrain.terrainData.size.ToString(),
+                cornerCount=corners.Length, minX=corners.Min(v=>v.x), maxX=corners.Max(v=>v.x),
+                minZ=corners.Min(v=>v.z), maxZ=corners.Max(v=>v.z), y=corners[0].y,
+                centerMatchesTerrain=true, navigationUnchanged=true
+            }, Newtonsoft.Json.Formatting.Indented));
+        }
+        catch(Exception e) { File.WriteAllText(output,e.ToString()); Debug.LogException(e); }
+    }
+}

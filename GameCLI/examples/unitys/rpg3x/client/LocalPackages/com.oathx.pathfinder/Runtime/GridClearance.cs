@@ -23,6 +23,9 @@ namespace Oathx.Pathfinder
             if (preferredCells < 0 || penalty < f64.Zero)
                 throw new ArgumentOutOfRangeException();
             map = grid;
+            if (preferredCells == 0 || penalty == f64.Zero)
+                return;
+
             int count = checked(grid.width * grid.height);
             penalties = new f64[count];
             var distances = new int[count];
@@ -53,6 +56,9 @@ namespace Oathx.Pathfinder
             while (queue.Count > 0)
             {
                 int index = queue.Dequeue();
+                // Distances beyond the preference band have zero cost and need no propagation.
+                if (distances[index] >= preferredCells - 1)
+                    continue;
                 int x = index % grid.width;
                 int z = index / grid.width;
                 for (int dz = -1; dz <= 1; dz++)
@@ -86,7 +92,7 @@ namespace Oathx.Pathfinder
             if (!map.Contains(x, z))
                 throw new ArgumentOutOfRangeException();
 
-            return penalties[z * map.width + x];
+            return penalties == null ? f64.Zero : penalties[z * map.width + x];
         }
     }
 }

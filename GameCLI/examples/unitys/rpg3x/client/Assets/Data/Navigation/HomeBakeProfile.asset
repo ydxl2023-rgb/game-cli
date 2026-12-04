@@ -14,13 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bounds:
     m_Center: {x: -30, y: 8, z: 6}
-    m_Extent: {x: 128, y: 16, z: 128}
+    m_Extent: {x: 512, y: 16, z: 512}
   cellSize: 1
   maxSlope: 45
   maxStep: 0.5
   agentRadius: 0.3
   agentHeight: 1.8
   groundMask: 256
-  obstacleMask: 512
+  obstacleMask: -1281
+  minimumObstacleHeight: 0.05
+  ignoredObstacleMask: 0
+  preciseObstacleMask: 512
   diagonal: 1
   erosionIterations: 0

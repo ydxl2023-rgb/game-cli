@@ -12,7 +12,10 @@ namespace Oathx.Pathfinder
         Standard,
 
         /// <summary>Connected-region corridor search.</summary>
-        Hierarchical
+        Hierarchical,
+
+        /// <summary>Region routing with bounded two-region segment refinement.</summary>
+        Partitioned
     }
 
     /// <summary>Configuration consumed at construction; later edits do not affect the service.</summary>
@@ -157,7 +160,9 @@ namespace Oathx.Pathfinder
             var clearance = new GridClearance(source, settings.wallClearanceCells, settings.wallPenalty);
             finder = settings.algorithm == PathfinderAlgorithm.Standard ?
                 (IPathfinder)new AStarPathfinder(source, layer, clearance) :
-                new HierarchicalPathfinder(source, settings.clusterSize, layer, clearance);
+                settings.algorithm == PathfinderAlgorithm.Hierarchical ?
+                (IPathfinder)new HierarchicalPathfinder(source, settings.clusterSize, layer, clearance) :
+                new PartitionedPathfinder(source, settings.clusterSize, layer, clearance);
             if (settings.avoidance)
                 crowd = new GridCrowd(source, layer, finder, settings.smoothPaths, clearance);
         }
