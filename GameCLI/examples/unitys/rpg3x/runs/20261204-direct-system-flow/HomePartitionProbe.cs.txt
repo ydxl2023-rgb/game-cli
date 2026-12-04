@@ -283,5 +283,3 @@ public sealed class DirectLoginProbeReceiver
     [Oathx.Rpc.RpcServerCallClient(Oathx.Rpc.XRpcType.Http)]
     public void Login(int code, LoginResponse response) { loginCode = code; login = response; }
 }
-
-
