@@ -1,0 +1,125 @@
+using System;
+using System.IO;
+using Oathx.Core;
+using Oathx.Rpc;
+using UnityEditor;
+
+[InitializeOnLoad]
+public static class SystemProtocolProbe
+{
+    private const string marker = "Library/SystemProtocolProbe.request";
+    private const string output = "../runs/20261204-system-rpc/lifecycle.txt";
+    static SystemProtocolProbe() { EditorApplication.update += Check; }
+    private static void Check()
+    {
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isPlaying) return;
+        File.Delete(marker);
+        Directory.CreateDirectory(Path.GetDirectoryName(output));
+        File.WriteAllText(output, "RUNNING\n");
+        try { Run(); File.AppendAllText(output, "PASS ALL\n"); }
+        catch (Exception error) { File.AppendAllText(output, "FAIL " + error); }
+        finally { XNetRpc.Shutdown(); }
+    }
+    private static void Require(bool value, string name)
+    {
+        if (!value) throw new Exception(name);
+        File.AppendAllText(output, "PASS " + name + "\n");
+    }
+    private static void Reject(Action action, string name)
+    {
+        bool rejected = false;
+        try { action(); } catch { rejected = true; }
+        Require(rejected, name);
+    }
+    private static void Send()
+    {
+        XNetRpc.CallLocal(XRpcType.Tcp, nameof(ProtocolProbeModule.ProbeReply), 7);
+        XNetRpc.Update(0);
+    }
+    private static void Run()
+    {
+        XNetRpc.Startup(new object[] { new ProtocolProbeSender() });
+        XEventDispatcher plugin = new GamePlugin();
+        var module = plugin.Load<ProtocolProbeModule>();
+        Require(module.received == 1, "registered before activation");
+        Require(ReferenceEquals(module, plugin.Load(typeof(ProtocolProbeModule))) && module.installs == 1,
+            "generic and Type repeated Load share one installation");
+        Send(); Require(module.received == 2, "one registered receiver per module");
+        plugin.Unload<ProtocolProbeModule>();
+        Send(); Require(module.received == 2, "Unload immediately unregisters protocol");
+        plugin.Unload(typeof(ProtocolProbeModule));
+        Require(module.uninstalls == 1 && module.detives == 1, "duplicate Unload is idempotent");
+        Reject(() => plugin.Load<ProtocolProbeModule>(), "pending removal rejects premature reload");
+        plugin.Update(0);
+        var replacement = plugin.Load<ProtocolProbeModule>();
+        Require(!ReferenceEquals(module, replacement) && replacement.received == 1, "reload after Update creates new registered instance");
+        plugin.UnloadAll(); Send();
+        Require(replacement.received == 1 && replacement.uninstalls == 1, "UnloadAll unregisters and uninstalls");
+        ProtocolInstallFail.latest = null;
+        Reject(() => plugin.Load<ProtocolInstallFail>(), "Install false rejects load");
+        Require(ProtocolInstallFail.latest.uninstalls == 1, "Install failure cleans installation");
+        ProtocolActiveFail.latest = null;
+        Reject(() => plugin.Load<ProtocolActiveFail>(), "Active false rejects load");
+        var failed = ProtocolActiveFail.latest;
+        int before = failed.received;
+        Send(); Require(failed.received == before && failed.uninstalls == 1, "Active failure removes receiver and uninstalls");
+        Reject(() => plugin.Load<ProtocolActiveThrow>(), "Active exception rejects load");
+        var thrown = ProtocolActiveThrow.latest;
+        before = thrown.received;
+        Send(); Require(thrown.received == before && thrown.uninstalls == 1, "Active exception removes receiver and uninstalls");
+        var bad = plugin.Load<ProtocolDetiveThrow>();
+        var good = plugin.Load<ProtocolProbeModule>();
+        Reject(() => plugin.UnloadAll(), "UnloadAll reports teardown failure");
+        before = good.received;
+        Send(); Require(good.received == before && good.uninstalls == 1 && bad.uninstalls == 1,
+            "UnloadAll continues cleanup after teardown failure");
+        plugin.Update(0);
+        var final = plugin.Load<ProtocolProbeModule>();
+        plugin.Update(0);
+        Require(ReferenceEquals(final, plugin.Query<ProtocolProbeModule>()), "UnloadAll clears stale removal queue");
+        plugin.UnloadAll();
+    }
+}
+public class ProtocolProbeModule : RuntimeSystem
+{
+    public int installs, uninstalls, detives, received;
+    public override bool Install() { installs++; return true; }
+    public override bool OnActive()
+    {
+        XNetRpc.CallLocal(XRpcType.Tcp, nameof(ProbeReply), 7);
+        XNetRpc.Update(0);
+        return true;
+    }
+    public override void OnDetive() { detives++; }
+    public override void Uninstall() { uninstalls++; }
+    [RpcServerCallClient(XRpcType.Tcp)]
+    public void ProbeReply(int value) { received++; }
+}
+public class ProtocolInstallFail : ProtocolProbeModule
+{
+    public static ProtocolInstallFail latest;
+    public ProtocolInstallFail() { latest = this; }
+    public override bool Install() { base.Install(); return false; }
+}
+public class ProtocolActiveFail : ProtocolProbeModule
+{
+    public static ProtocolActiveFail latest;
+    public ProtocolActiveFail() { latest = this; }
+    public override bool OnActive() { base.OnActive(); return false; }
+}
+public class ProtocolActiveThrow : ProtocolProbeModule
+{
+    public static ProtocolActiveThrow latest;
+    public ProtocolActiveThrow() { latest = this; }
+    public override bool OnActive() { base.OnActive(); throw new Exception("Expected activation failure"); }
+}
+public class ProtocolDetiveThrow : ProtocolProbeModule
+{
+    public override void OnDetive() { base.OnDetive(); throw new Exception("Expected teardown failure"); }
+}
+
+public sealed class ProtocolProbeSender
+{
+    [RpcClientCallServer(XRpcType.Tcp)]
+    public void ProbeReply(int value) { }
+}

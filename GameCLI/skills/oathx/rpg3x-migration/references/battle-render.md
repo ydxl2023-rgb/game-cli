@@ -45,3 +45,92 @@ HomeWorld 是场景宿主，按配置创建独立 Runtime 和 PathfinderService�
 ### 手动直移修正（2026-12-03）
 
 用户明确摇杆/键盘不调用寻路。AIMaster的SetMoveDirection/TryGetMoveDirection持久方向输入与SetDestination互斥；Home用固定dt调用统一服务MoveAgent，仅扫掠检测网格阻挡并提交Battle位移。松手与Input替换调用StopAgentImmediately，保持当前自由坐标。点击目的地仍走A*，不可再次把摇杆转换成短目的地。对应修正台账R10及产品runs/20261203-home-direct。
+
+## World / Battle.Render 边界修正（2026-12-04）
+
+用户要求用IWorld抽象世界，HomeWorld封装Battle并输出帧，渲染库改名Oathx.Battle.Render。以上HomeWorld兼任MonoBehaviour、动画/插值留宿主的描述已被替代：HomeWorld现在为纯逻辑IWorld实现，HomeSceneHost负责Unity资源/输入/时间调度；场景组件GUID保持。World通过frameProduced输出有序FightFrame，不持有Renderer。Render的ActorShape参考旧XUnitShape表现接口，执行Pose/Locomotion/PlayAnimation并完成插值、转向与Animator。不得把NavMesh、目标选择或伤害重新放入Shape；逻辑不读取Transform/Animator。手动操作仍直接MoveAgent不寻路。完整旧特效/附件/战斗技能未在本轮迁移。
+
+## PlayWorld 组合入口（2026-12-04，最新目录与类型约定）
+
+用户确定删除 HomeService/WorldService，并取消 IPlayWorld 接口。只保留应用层 PlayWorld : XActionStateMachine，HomeWorld 直接继承 PlayWorld。基类放 Systems/World/PlayWorld.cs；每种世界独立子目录，例如 Systems/World/Home，包含 HomeWorld、HomeLogicWorld、HomeRenderWorld、HomeCamera、HomeSceneBindings、MasterActorFactory。未来新增世界使用 Systems/World/<世界名>/，不恢复 Fight/World 或 IPlayWorld。HomeSystem 和 HomeEntity 留在 Systems/Home，前者持有 HomeWorld 句柄；ILogicWorld/IRenderWorld 仍保留在 Battle/Render。世界生命周期、资源所有权和纯逻辑边界不因目录调整改变。移动脚本通过 AssetDatabase 保持 GUID。
+
+本地Core的XActionStateMachine原先继承MonoBehaviour，已在rpg3x快照改成普通C#并验证状态栈及重入。时间唯一入口GamePlugin->活跃RuntimeSystem.Update->HomeSystem->HomeWorld；固定步逻辑与显示插值在组合世界内调度。异步关闭必须等待加载完成和场景卸载，closed后System才释放句柄；不得两个协程yield同一个AsyncOperation。验收见runs/20261204-play-world。
+
+## 旧状态与初始化约束（2026-12-04，覆盖通用五状态）
+
+用户要求状态及初始化参考旧工程。已读取XFightLogic.lua与define_enum_const.lua，PlayWorld仅注册Load/Ready/Fight/Dead/Reset/Over六组Enter/Update/Exit，None表示尚无活动玩法状态。构造仅注册，Start先准备持久英雄再进入Load；sceneLoadComplete、fightWidgetComplete、herosComplete、preloadComplete均真实完成才Ready。基类Ready不自动Fight，Home参考XFightCopy在Ready调用Run，Fight入口才绑定手动输入。资源关闭使用独立isClosing/isClosed与closed通知，Over不是销毁状态。死亡/重置/结算尚未实现，不把空扩展回调说成完整迁移。产品差异和逐方法映射见migration/modules/legacy-world-states。
+
+
+## 三层世界状态归属（2026-12-04，覆盖四加载标志归属）
+
+PlayWorld 只协调玩法状态与两侧就绪，不持有 sceneLoadComplete/fightWidgetComplete/herosComplete/preloadComplete。HomeLogicWorld 用 Created/Initializing/Ready/Running/Paused/Stopped 管理纯逻辑生命周期，Start 准备初始帧并停在 Ready，Run 后才推进。HomeRenderWorld 独立状态机管理 Created/Loading/Ready/Running/Unloading/Closed/Failed，加载场景、控件、角色表现与依赖并负责卸载；Pause 返回 Ready 保留资源。逻辑角色初始化和角色表现加载必须分开，不能用一个 herosComplete 代表两侧。
+
+HomeWorld 通过 HomeRenderWorld.Load 接收场景绑定导航的纯 GridMap 数据并启动逻辑，转发初始帧后等待两侧 Ready；Home 在 Ready 调用 Run。Fight 退出暂停两侧，进入失败回滚已启动部分。销毁先发布逻辑最终帧再释放渲染，等待 render.closed 才通知组合世界 closed。HomeSystem 仍只持有 HomeWorld，不增加 HomeService。XFightRenderer 是底层帧执行器，不再承担 IRenderWorld 的资源状态。见产品 migration/modules/world-lifecycles。
+
+
+## LogicWorld 合并 Runtime（2026-12-04，覆盖独立 IFightRuntime）
+
+用户确认逻辑世界与 Runtime 职责重叠，删除 IFightRuntime/XFightRuntime 及无调用者的 IFightSystem/XFightSystem。ILogicWorld 生命周期统一 Startup / Update(f64) / Shutdown，LogicWorld 为纯 C# 通用实现，集中维护工厂、角色、友敌关系、输入帧和输出帧。HomeLogicWorld 继承它，不再持有第二个运行时；HomeWorld 继续协调逻辑与渲染。
+
+工厂使用 IActorFactory，入口 RegisterActorFactory/UnregisterActorFactory/AddActor/DestroyActor/FindActor/TryFindActor。同类型工厂不重复注册、有存活角色禁止注销，角色 ID 世界内唯一。世界解除 Input、角色关系，创建工厂仅释放自定义资源，不能重复释放 Input。Home 注册 MasterActorFactory 创建 Battle.MasterActor；主角不依赖 Unity/HeroEntity，仍可 SetInput 切换控制方式。初始 tick0 包含角色创建与 Pose，Startup 不额外执行角色逻辑 tick。FightFrame 协议独立在 FightFrame.cs，仍由渲染接收。应用框架 RuntimeSystem 与已移除的战斗 Runtime 无关，保留原应用更新入口。证据见产品 migration/modules/logic-world-merge。
+
+
+## Battle / Render 格式验收补充（2026-12-04）
+
+用户再次要求纠正代码排版。按共享规范将自动属性声明和 `{ get; ... }` 分为两行；显式 get/set 的执行体使用正常多行缩进。长布尔表达式的 `&&`/`||` 放在续行开头，校验/准备/修改/通知之间按职责分组。世界生命周期重写排在普通 public 方法之前，不能为迁就检测器漏识别而违背规范。表达式 lambda 与扩展方法的 `this` 接收者不属于表达式体方法或同名参数消歧。
+
+专项检查入口：产品 runs/20261204-battle-render-style/Audit（Roslyn，检查属性/访问器/控制语句排版、void returns 注释及令牌一致性）；check_lifecycle_order.py 覆盖世界生命周期顺序正反例。它们不替代人工职责分组和注释准确性审查。FightInput/RenderCommand 是只读帧协议，保留构造与不可变性；不可为了普通可写 DTO 的初始化器格式引入可变帧数据。
+
+## 战斗外 UnitEntity（2026-12-04）
+
+HeroEntity 现继承 UnitEntity : XEntity，基类使用 XNumerical/Entity.Property 初始化旧编号属性及派生值。读取真实数值使用 GetPropertyValue(UnitProperty)，GetProperty/CopyAttrs 是编码值快照；数值 base/add 100 倍、计数不缩放，mul 百分数。构造、升级和存档恢复重建基础属性，仍保留 HeroData v1。装备/天赋效果与完整 Actor 属性转换尚未接入；Home 只改为消费实体移动速度。详见产品 migration/modules/unit-entity/README.md。
+
+## Hero 子实体（2026-12-04）
+
+HeroEntity 的装备/技能/天赋运行态改为 ItemEntity/SkillEntity/TalentEntity 私有字典；HeroData 仅是兼容 v1 的存档 DTO。查询返回子实体副本，修改通过 Hero.SetEquipment/SetSkillLevel/SetTalentLevel 提交完整验证，不能直接绕过槽位与技能许可规则。装备 guid 和所有词条扩展无损保留，Talent rank0 无等级模板。此次不迁入冷却、施法、事件或装备/天赋效果；详见产品 migration/modules/hero-items/README.md。
+
+## ItemEntity 成员约束（2026-12-04，用户纠正）
+
+ItemEntity 的业务状态使用明确成员或框架加密属性，禁止以 JObject/JToken 或字符串索引容器充当业务数据模型。当前使用普通标量及类型化词条数组，不宣称已加密。Capture/构造采用 ItemData，复制逐成员执行；JSON 仅在 ItemSchema 存档边界转换。未知顶层旧扩展仅保留opaque文本用于无损保存，不能承载或覆盖已知属性。验收须检查无JSON运行态字段及真实旧词条结构，不能以任意JSON透传替代业务建模。详见产品 migration/modules/item-members/README.md。
+
+## SkillEntity / TalentEntity 成员约束（2026-12-04，用户纠正）
+
+技能与天赋实体同样禁止 JSON 业务状态及 JSON 复制。当前 configurationId/level 为明确成员，Copy/Clone 直接构造实体；GetConfiguration/GetAttributes 直接返回仅含私有setter标量和字符串的生成配置行。若这些配置新增可变集合，应重新检查读取所有权，不能恢复序列化复制。配置原有表达式字符串及 HeroData 存档边界不属于实体 JSON 容器。
+
+## HomeEntity 持久主角（2026-12-04）
+
+HomeEntity由[Initialize]/XEntityManager创建，首次进入按现有配置与存档InitializeHero，持有已解锁的玩家Hero。HomeWorld不再创建或销毁Hero，查询HomeEntity并使用其hero数据创建场景MasterActor/AIMaster；退出SaveHero后释放场景Actor，重进复用持久Hero。应用实体关闭时才DestroyHero。HomeSystem仍只保留HomeWorld句柄。沿用既有StorageKey/v1存档，禁止因为场景重建而重置成长或装备GUID。详见产品migration/modules/home-entity/README.md。
+
+## SQL 存储基础（2026-12-04）
+
+新增com.oathx.sql提供独立SQLite连接、参数化执行、事务和迁移，纯C# Runtime不依赖Entity或Unity。当前HomeEntity/HeroStore仍按原文件存档运行；不得把库接入等同于LocalServer/RPC或数据导入完成。后续由LocalServer工作线程持有数据库、主线程更新Entity；事务使用同步回调，禁止事务内async或等候同连接其他线程。定点数存Int64 raw，禁止隐式decimal转浮点。支持平台及验收以包内README为准。
+
+## LocalServer 数据权威（2026-12-04，替代上述 Home 文件流程）
+
+GamePlugin 启动 IGameServer/LocalServer，XLocalRpc 专属工作线程持有 SQLite，EnterHome 创建/导入或读取服务端 Hero。HomeWorld 的 Load.Update 在主线程消费响应，HomeEntity.ApplyHero 保留已有 Hero 引用并更新数据；完成后才创建表现与逻辑世界。HomeEntity 不再 InitializeHero/SaveHero，不允许通过场景关闭把客户端任意状态覆盖回数据库。已有文件仅在数据库无 Hero 时导入，成功后保留原文件。当前只有初始创建/读取命令，成长、装备和奖励修改必须另增验证后的服务端事务命令。见产品 migration/modules/local-server/README.md。
+
+## 统一 XRpc（2026-12-04，用户纠正并替代上述独立通信入口）
+
+所有业务访问统一生成 XRpc；[RpcInterface] IXRpc 声明协议，LocalServer 实现同一接口，XRpcRemote 为生成远程客户端。XRpc.Initialize 绑定句柄，Shutdown 仅清空；生命周期由 GamePlugin 管理。禁止恢复 IGameServer/GameServer/XLocalRpc 第二套通信入口。数据库专属线程及回主线程队列是 LocalServer 内部实现，由主线程 Update 泵响应。原 RpcOfflineCallLocal 标签通过 XNetRpc.RegisterOffline/CallOffline/UnregisterOffline 实际生效，CallLocal 仍保持客户端回调语义。切换句柄不代替原网络会话配置，不中断在途请求；远端协议必须与 IXRpc 一致。详见产品 migration/modules/local-server/README.md。
+
+## 原 RPC 发送职责与会话切换（2026-12-04，用户再次纠正，覆盖上述统一接口句柄方案）
+
+权威示例为 G:/Untiys/UnityRpcExample/Assets/MsgPackExample。WidgetGenerator 仅针对 RpcClientCallServer 生成发送代码，不应生成业务实现绑定、Initialize/Shutdown 或 XRpcRemote；本产品已恢复其 development 原版源码。XRpc : Rpc 仅给原生成静态发送入口提供产品名称。运行时 XNetRpc.BindSession 把协议 Tcp 通道绑定 XLocalSession(Type=Local)，本地会话解码后调用所属服务器的 RpcOfflineCallLocal 方法；远程仍按原 Socket session 发送。客户端回应使用 RpcServerCallClient 注册和 XNetRpc.Update 分发。LocalServer 内部管理SQL线程，不另建RPC体系；所有委托回调不进入线协议。详见产品 migration/modules/local-server/README.md；前文 IGameServer/XLocalRpc、生成接口句柄和global CallOffline 都是已废弃历史。
+
+## 本地登录授权（2026-12-04）
+
+用户要求参考rts3x HTTP登录结构。rpg3x已改为ReqHost→ReqLogin→LoginSucceeded事件→Master加载Home；不再点击即请求进入Home。LoginEntity保存当前pid/时间/token，Home请求携带授权。LocalServer只有成功校验发现票据并提交schema2账号后才授权；HTTP callback仅控制流不序列化，使用原生成HTTP声明，不扩展生成器职责。本地为单游客profile，真实远端未接入。详见产品migration/modules/local-login/README.md。
+
+## Rpc 与 DataBaseService（2026-12-04，最新用户结构）
+
+删除 XRpc，直接使用生成 Rpc；所有协议集中 Systems/Protocols/Protocols.cs。LocalServer 只负责必要生命周期和协议实现，直接 Rpc.Post 到原 RPC 接收队列。DataBaseService 统一创建、迁移和访问数据库，删除两个 Repository，不再保留 LocalServer 工作线程/完成队列。当前同步 SQL，客户端仍在 RPC Update 应用回复。前文 XRpc、Repository、worker 是历史结构；以 rpc-protocol Skill 和产品 migration/modules/local-server-simplify 为准。
+
+## 服务器初始化常量（2026-12-04，最新纠正）
+
+服务器安装只装配服务与通信，不依赖 HomeRuntimeSetting 或创建临时 HeroEntity。产品常量统一 config/propConst.xlsx；初始 Hero ID/等级与 Home 场景参数分开。首次登录在数据库事务内初始化账号与缺失角色，已有角色不重建；EnterHome 只读取授权角色。DataBaseService 构造只收数据库路径，旧 JSON 导入必须显式触发，不混入安装。详见产品 migration/modules/server-initialization。
+
+## 公共摇杆（2026-12-04）
+
+HomeJoystick 已抽取为 Systems/Common/UI/UIJoystick.cs，预制为 Assets/Data/Widgets/Common/Micros/Joystick.prefab。组件只输出 pad-local axis、pressed、pressedChanged，提供 Cancel/BlocksPointer，不依赖 Home、Battle、Actor 或相机。主场景与未来战斗各自消费输入、转换相机方向、驱动角色并管理实例和订阅；不复制摇杆实现、不增加空接口或继承层。HomeWorld/HomeRenderWorld 已使用公共组件。移资产保留GUID及序列化字段。
+
+Unity脚本改名并移动后，除GUID外必须实际核对预制实例的序列化引用；遇到源资源引用存在但导入缓存失效，重新导入关联预制/场景并验证，不在运行时增加查找补丁掩盖资源问题。

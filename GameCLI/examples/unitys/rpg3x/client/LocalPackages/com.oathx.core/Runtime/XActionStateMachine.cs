@@ -1,204 +1,132 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace Oathx.Core
 {
-    /// <summary>
-    /// 
-    /// </summary>
+    /// <summary>Invoked when a state enters or leaves the stack.</summary>
     public delegate void ActionStateNormal();
 
-    /// <summary>
-    /// 
-    /// </summary>
+    /// <summary>State callbacks and their entered lifetime.</summary>
     public class ActionState
     {
-        /// <summary>
-        /// state enum, can be any enum type, but must be unique in state machine, otherwise will cause unexpected behavior
-        /// </summary>
-        public Enum state
-        { get; set; }
+        /// <summary>Unique enum identity.</summary>
+        public Enum state { get; set; }
 
-        /// <summary>
-        /// enter flag, when state enter callback called, set this flag to true, when state leave callback called, set this flag to false,
-        /// if state is current active state, then this flag must be true, otherwise must be false, this flag is used to prevent update callback called before enter callback called or after leave callback called
-        /// </summary>
-        public bool enterFlag
-        { get; set; }
+        /// <summary>Whether entry completed and this stack entry has not left.</summary>
+        public bool enterFlag { get; set; }
 
-        /// <summary>
-        /// state callback
-        /// </summary>
-        public ActionStateNormal enter
-        { get; set; }
+        /// <summary>Optional entry callback.</summary>
+        public ActionStateNormal enter { get; set; }
 
-        /// <summary>
-        /// state callback
-        /// </summary>
-        public ActionStateUpdate update
-        { get; set; }
+        /// <summary>Optional update callback for the top entry.</summary>
+        public ActionStateUpdate update { get; set; }
 
-        /// <summary>
-        /// state callback
-        /// </summary>
-        public ActionStateNormal leave
-        { get; set; }
+        /// <summary>Optional exit callback.</summary>
+        public ActionStateNormal leave { get; set; }
     }
-    /// <summary>
-    /// 
-    /// </summary>
+
+    /// <summary>Reports the current state after a transition.</summary>
+    /// <param name="state">Current stack entry.</param>
     public delegate void ActionStateChanged(ActionState state);
 
-    /// <summary>
-    /// 
-    /// </summary>
+    /// <summary>Advances the active state.</summary>
+    /// <param name="deltaTime">Elapsed time supplied by the owner.</param>
     public delegate void ActionStateUpdate(float deltaTime);
 
-    /// <summary>
-    /// action state
-    /// </summary>
-    public class XActionStateMachine : MonoBehaviour
+    /// <summary>Owner-driven state stack with no Unity component dependency.</summary>
+    public class XActionStateMachine
     {
+        /// <summary>Optional current-state notification.</summary>
         public ActionStateChanged notifyChanged;
 
-        /// <summary>
-        /// curent active state list
-        /// </summary>
+        /// <summary>Entered states, with the current state at the end.</summary>
         protected List<ActionState> stateList = new List<ActionState>();
 
-        /// <summary>
-        /// state map
-        /// </summary>
+        /// <summary>Registered callbacks indexed by enum value and enum type.</summary>
         protected Dictionary<Enum, ActionState> stateMap = new Dictionary<Enum, ActionState>();
 
-        /// <summary>
-        /// add action state
-        /// </summary>
-        /// <param name="newState"></param>
-        public void AddState(Enum state,
-            ActionStateNormal onEnter, ActionStateUpdate onUpdate=null, ActionStateNormal onLeave=null)
+        /// <summary>Register a state; repeated registration retains its existing callbacks.</summary>
+        /// <param name="state">Unique enum value.</param>
+        /// <param name="onEnter">Optional entry callback.</param>
+        /// <param name="onUpdate">Optional update callback.</param>
+        /// <param name="onLeave">Optional exit callback.</param>
+        public void AddState(Enum state, ActionStateNormal onEnter,
+            ActionStateUpdate onUpdate = null, ActionStateNormal onLeave = null)
         {
             if (!stateMap.ContainsKey(state))
-            {
-                stateMap.Add(state, new ActionState()
-                {
-                    state = state,
-                    enterFlag = false,
-                    enter = onEnter,
-                    update = onUpdate,
-                    leave = onLeave
-                });
-            }
+                stateMap.Add(state, new ActionState { state = state, enter = onEnter,
+                    update = onUpdate, leave = onLeave });
         }
 
-        /// <summary>
-        /// get action state
-        /// </summary>
-        /// <param name="state"></param>
-        /// <returns></returns>
-        /// <exception cref="System.NullReferenceException"></exception>
-        protected ActionState GetState(Enum state)
-        {
-            if (!stateMap.ContainsKey(state))
-                throw new NullReferenceException(state.ToString());
-
-            return stateMap[state];
-        }
-
-        /// <summary>
-        /// check state exist
-        /// </summary>
-        /// <param name="state"></param>
-        /// <returns></returns>
+        /// <summary>Check registration.</summary>
+        /// <param name="state">Enum value.</param>
+        /// <returns>Whether callbacks are registered.</returns>
         public bool IsExist(Enum state)
         {
             return stateMap.ContainsKey(state);
         }
 
-        /// <summary>
-        /// check state is current active state
-        /// </summary>
-        /// <param name="state"></param>
-        /// <returns></returns>
+        /// <summary>Compare the current state by enum value, including its enum type.</summary>
+        /// <param name="state">Candidate enum value.</param>
+        /// <returns>Whether the candidate is current.</returns>
         public bool IsCurrent(Enum state)
         {
-            ActionState topState = GetCurrentState();
-            if (topState != null)
-                return topState.state == state;
+            var current = GetCurrentState();
 
-            return false;
+            return current != null && Equals(current.state, state);
         }
 
-        /// <summary>
-        /// push state to stack, if state exist and not current active state, then push state to stack and call enter callback
-        /// </summary>
-        /// <param name="state"></param>
-        /// <returns></returns>
+        /// <summary>Push an unstacked registered state and complete its entry callback.</summary>
+        /// <param name="state">State to enter.</param>
+        /// <returns>Whether the state was pushed.</returns>
         public bool PushState(Enum state)
         {
-            if (!stateMap.ContainsKey(state))
-            {
+            if (!stateMap.TryGetValue(state, out var next) || stateList.Contains(next))
                 return false;
-            }
-
-            int count = stateList.Count;
-            if (count > 0)
+            stateList.Add(next);
+            next.enterFlag = false;
+            try
             {
-                ActionState topState = stateList[count - 1];
-                if (topState.state == state)
-                {
-                    return false;
-                }
+                next.enter?.Invoke();
             }
-
-            ActionState curState = GetState(state);
-            stateList.Add(curState);
-
-            curState.enterFlag = false;
-            curState.enter?.Invoke();
-            curState.enterFlag = true;
-
-            if (notifyChanged != null)
-                notifyChanged(curState);
+            catch
+            {
+                stateList.Remove(next);
+                next.enterFlag = false;
+                throw;
+            }
+            // Entry may synchronously replace or remove itself.
+            if (stateList.Contains(next))
+                next.enterFlag = true;
+            if (ReferenceEquals(GetCurrentState(), next))
+                notifyChanged?.Invoke(next);
 
             return true;
         }
 
-        /// <summary>
-        /// set state changed callback, when state changed, will call this callback
-        /// </summary>
-        /// <param name="changed"></param>
+        /// <summary>Replace the state change observer.</summary>
+        /// <param name="changed">Optional observer.</param>
         public void SetStateChanged(ActionStateChanged changed)
         {
             notifyChanged = changed;
         }
 
-        /// <summary>
-        /// pop state from stack, if stack is not empty, then pop state from stack and call leave callback
-        /// </summary>
+        /// <summary>Remove the top entry before invoking its exit callback.</summary>
         public void PopState()
         {
-            int count = stateList.Count;
-            if (count > 0)
-            {
-                ActionState topState = stateList[count];
-                topState.leave?.Invoke();
-
-                stateList.RemoveAt(count);
-            }
-
-            count = stateList.Count;
-            if (count > 0)
-            {
-                notifyChanged?.Invoke(stateList[count]);
-            }
+            var current = GetCurrentState();
+            if (current == null)
+                return;
+            stateList.RemoveAt(stateList.Count - 1);
+            current.enterFlag = false;
+            current.leave?.Invoke();
+            var resumed = GetCurrentState();
+            if (resumed != null)
+                notifyChanged?.Invoke(resumed);
         }
 
-        /// <summary>
-        /// get current active state, if stack is not empty, then return top state, otherwise return null
-        /// </summary>
-        /// <returns></returns>
+        /// <summary>Read the current stack entry.</summary>
+        /// <returns>Current state, or null for an empty stack.</returns>
         public ActionState GetCurrentState()
         {
             if (stateList.Count == 0)
@@ -207,60 +135,57 @@ namespace Oathx.Core
             return stateList[stateList.Count - 1];
         }
 
-        /// <summary>
-        /// set state, if state exist and not current active state, then clear all state in stack and push state to stack, call enter callback
-        /// </summary>
-        /// <param name="state"></param>
-        /// <returns></returns>
-        public bool SetState(System.Enum state)
+        /// <summary>Replace the stack unless the requested state is already current.</summary>
+        /// <param name="state">Registered target state.</param>
+        /// <returns>Whether a transition was requested.</returns>
+        public bool SetState(Enum state)
         {
-            if (!stateMap.ContainsKey(state))
-            {
+            if (!stateMap.ContainsKey(state) || IsCurrent(state))
                 return false;
-            }
-
             ClearOrBlockState(null);
 
             return PushState(state);
         }
 
-        /// <summary>
-        /// clear or block state, if state is null, then clear all state in stack, otherwise clear all state in stack except state, call leave callback
-        /// </summary>
-        /// <param name="state"></param>
-        /// <returns></returns>
+        /// <summary>Remove all existing entries except the selected state, if any.</summary>
+        /// <param name="state">State to retain, or null to clear all entries.</param>
+        /// <returns>Whether an entry was removed.</returns>
         public bool ClearOrBlockState(Enum state)
         {
-            ActionState oldState = GetCurrentState();
-            if (oldState == null || oldState.state != state)
+            bool changed = false;
+            var snapshot = stateList.ToArray();
+            for (int index = snapshot.Length - 1; index >= 0; index--)
             {
-                for (int index = stateList.Count - 1; index >= 0; index--)
-                {
-                    ActionState curState = stateList[index];
-                    if (curState.state != state)
-                    {
-                        curState.leave?.Invoke();
-
-                        stateList.RemoveAt(index);
-                    }
-                }
+                var current = snapshot[index];
+                if (Equals(current.state, state) || !stateList.Remove(current))
+                    continue;
+                changed = true;
+                current.enterFlag = false;
+                current.leave?.Invoke();
             }
 
-            return false;
+            return changed;
         }
 
-        /// <summary>
-        /// update state, if stack is not empty, then call update callback of top state
-        /// </summary>
-        /// <param name="deltaTime"></param>
+        /// <summary>Advance only a current state whose entry callback completed.</summary>
+        /// <param name="deltaTime">Elapsed duration supplied by the owner.</param>
         public void UpdateMachine(float deltaTime)
         {
-            if (stateList.Count != 0)
-            {
-                ActionState topState = GetCurrentState();
-                if (topState != null && topState.enterFlag)
-                    topState.update?.Invoke(deltaTime);
-            }
+            var current = GetCurrentState();
+            if (current != null && current.enterFlag)
+                current.update?.Invoke(deltaTime);
         }
+
+        /// <summary>Resolve a registered state.</summary>
+        /// <param name="state">Registered enum value.</param>
+        /// <returns>Registered callbacks.</returns>
+        protected ActionState GetState(Enum state)
+        {
+            if (!stateMap.TryGetValue(state, out var result))
+                throw new NullReferenceException(state.ToString());
+
+            return result;
+        }
+
     }
 }

@@ -126,9 +126,9 @@ public static class HomeAssetsSetup
             throw new InvalidOperationException("Save Home scene edits before binding.");
         if (!alreadyOpen)
             scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
-        var type = typeof(HomeCamera).Assembly.GetType("HomeWorld");
+        var type = typeof(HomeCamera).Assembly.GetType("HomeSceneBindings");
         if (type == null)
-            throw new InvalidOperationException("HomeWorld must compile before binding.");
+            throw new InvalidOperationException("HomeSceneBindings must compile before binding.");
         var root = scene.GetRootGameObjects().FirstOrDefault(go => go.name == "HomeRuntimeBindings");
         if (!root)
         {

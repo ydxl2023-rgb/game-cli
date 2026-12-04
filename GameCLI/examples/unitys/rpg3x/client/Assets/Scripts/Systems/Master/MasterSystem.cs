@@ -3,26 +3,38 @@ using System.Collections;
 using Oathx.Core;
 using UnityEngine;
 
-/// <summary>Coordinates configured Login and Home lifetimes through application events.</summary>
+/// <summary>
+/// Coordinates configured Login and Home lifetimes through application events.
+/// </summary>
 public sealed class MasterSystem : RuntimeSystem
 {
-    /// <summary>Whether a Home activation has been accepted.</summary>
+    /// <summary>
+    /// Whether a Home activation has been accepted.
+    /// </summary>
     private bool homeRequested;
 
-    /// <summary>Whether the configured Home module was actually created.</summary>
+    /// <summary>
+    /// Whether the configured Home module was actually created.
+    /// </summary>
     private bool homeCreated;
 
-    /// <summary>Whether Home is completing its asynchronous cleanup.</summary>
+    /// <summary>
+    /// Whether Home is completing its asynchronous cleanup.
+    /// </summary>
     private bool closing;
 
-    /// <summary>Failure result retained until cleanup completes.</summary>
+    /// <summary>
+    /// Failure result retained until cleanup completes.
+    /// </summary>
     private bool failed;
 
-    /// <summary>Register the local navigation event boundary.</summary>
+    /// <summary>
+    /// Register the local navigation event boundary.
+    /// </summary>
     /// <returns>True after subscriptions are installed.</returns>
     public override bool OnActive()
     {
-        Subscribe<LocalHomeEntryRequested>(OnEntry);
+        Subscribe<LoginSucceeded>(OnEntry);
         Subscribe<HomeReady>(OnReady);
         Subscribe<HomeLoadFailed>(OnFailure);
         Subscribe<ReturnToLogin>(OnReturn);
@@ -31,7 +43,9 @@ public sealed class MasterSystem : RuntimeSystem
         return true;
     }
 
-    /// <summary>Invalidate pending coordinator work before plugin teardown.</summary>
+    /// <summary>
+    /// Invalidate pending coordinator work before plugin teardown.
+    /// </summary>
     public override void OnDetive()
     {
         UnsubscribeAll();
@@ -40,9 +54,11 @@ public sealed class MasterSystem : RuntimeSystem
         closing = false;
     }
 
-    /// <summary>Accept at most one local scene entry.</summary>
+    /// <summary>
+    /// Accept at most one scene entry after successful login.
+    /// </summary>
     /// <param name="request">Local entry intent.</param>
-    private void OnEntry(LocalHomeEntryRequested request)
+    private void OnEntry(LoginSucceeded request)
     {
         if (homeRequested || closing)
             return;
@@ -52,7 +68,9 @@ public sealed class MasterSystem : RuntimeSystem
         XCoroutine.Run(EnterHome());
     }
 
-    /// <summary>Activate Home after dispatch iteration has finished.</summary>
+    /// <summary>
+    /// Activate Home after dispatch iteration has finished.
+    /// </summary>
     /// <returns>Deferred activation.</returns>
     private IEnumerator EnterHome()
     {
@@ -73,7 +91,9 @@ public sealed class MasterSystem : RuntimeSystem
         }
     }
 
-    /// <summary>Close Login only after Home has reported readiness.</summary>
+    /// <summary>
+    /// Close Login only after Home has reported readiness.
+    /// </summary>
     /// <param name="result">Scene readiness notification.</param>
     private void OnReady(HomeReady result)
     {
@@ -81,7 +101,9 @@ public sealed class MasterSystem : RuntimeSystem
             XCoroutine.Run(FinishEntry());
     }
 
-    /// <summary>Finish the handoff outside the event dispatcher iteration.</summary>
+    /// <summary>
+    /// Finish the handoff outside the event dispatcher iteration.
+    /// </summary>
     /// <returns>Deferred Login removal.</returns>
     private IEnumerator FinishEntry()
     {
@@ -93,7 +115,9 @@ public sealed class MasterSystem : RuntimeSystem
         XApp.GetSingleton().HideLaunch();
     }
 
-    /// <summary>Keep Login visible while failed Home resources are released.</summary>
+    /// <summary>
+    /// Keep Login visible while failed Home resources are released.
+    /// </summary>
     /// <param name="result">Load failure notification.</param>
     private void OnFailure(HomeLoadFailed result)
     {
@@ -101,7 +125,9 @@ public sealed class MasterSystem : RuntimeSystem
         OnReturn(new ReturnToLogin());
     }
 
-    /// <summary>Request cleanup once, retaining the transition lock until completion.</summary>
+    /// <summary>
+    /// Request cleanup once, retaining the transition lock until completion.
+    /// </summary>
     /// <param name="request">Return intent.</param>
     private void OnReturn(ReturnToLogin request)
     {
@@ -112,7 +138,9 @@ public sealed class MasterSystem : RuntimeSystem
         XCoroutine.Run(CloseHome());
     }
 
-    /// <summary>Deactivate Home outside dispatcher iteration.</summary>
+    /// <summary>
+    /// Deactivate Home outside dispatcher iteration.
+    /// </summary>
     /// <returns>Deferred cleanup request.</returns>
     private IEnumerator CloseHome()
     {
@@ -126,7 +154,9 @@ public sealed class MasterSystem : RuntimeSystem
             OnClosed(new HomeClosed());
     }
 
-    /// <summary>Restore Login only after the owned scene has disappeared.</summary>
+    /// <summary>
+    /// Restore Login only after the owned scene has disappeared.
+    /// </summary>
     /// <param name="result">Cleanup notification.</param>
     private void OnClosed(HomeClosed result)
     {
@@ -134,7 +164,9 @@ public sealed class MasterSystem : RuntimeSystem
             XCoroutine.Run(RestoreLogin());
     }
 
-    /// <summary>Reopen Login and clear its busy state after registry removal.</summary>
+    /// <summary>
+    /// Reopen Login and clear its busy state after registry removal.
+    /// </summary>
     /// <returns>Deferred restoration.</returns>
     private IEnumerator RestoreLogin()
     {
@@ -149,7 +181,9 @@ public sealed class MasterSystem : RuntimeSystem
         XPluginUtility.FireEvent(new LoginEntryReset { failed = failed });
     }
 
-    /// <summary>Resolve a system through the exported product catalog.</summary>
+    /// <summary>
+    /// Resolve a system through the exported product catalog.
+    /// </summary>
     /// <param name="id">Configured system identifier.</param>
     /// <returns>The configured runtime module type.</returns>
     private static Type Resolve(int id)

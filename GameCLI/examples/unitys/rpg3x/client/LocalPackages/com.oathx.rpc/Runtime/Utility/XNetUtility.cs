@@ -64,6 +64,14 @@ namespace Oathx.Rpc
             
             return true;
         }
+        /// <summary>Forget pending completions when the RPC runtime shuts down.</summary>
+        public static void Clear()
+        {
+            actions.Clear();
+#if UNITY_EDITOR
+            pendings.Clear();
+#endif
+        }
 #pragma warning restore IDE0090
     }
 

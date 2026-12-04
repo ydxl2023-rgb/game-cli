@@ -1,0 +1,14 @@
+PASS large packet dynamically grows
+PASS original parser DTO and bool roundtrip
+PASS JObject decimal retains exact precision
+PASS handler executes on caller thread
+PASS session recycles successful packet
+PASS pool reuses outgoing packet
+PASS missing handler explicit failure
+PASS handler failure preserved
+PASS failed request is recycled
+PASS shutdown queue clear drains both directions
+PASS custom registered protocol hash resolves handler name
+PASS close is idempotent
+PASS closed session rejects requests
+TOTAL 13 passed

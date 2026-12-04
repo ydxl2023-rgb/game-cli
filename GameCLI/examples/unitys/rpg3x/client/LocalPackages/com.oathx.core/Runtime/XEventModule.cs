@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -333,6 +333,20 @@ namespace Oathx.Core
             }
 
             return id;
+        }
+
+        /// <summary>
+        /// Subscribe an operation callback without changing event propagation.
+        /// </summary>
+        /// <typeparam name="T">Event type to receive.</typeparam>
+        /// <param name="triggerCallback">Operation whose result is not consumed by event dispatch.</param>
+        /// <returns>The subscription identity used to unsubscribe.</returns>
+        public virtual int Subscribe<T>(System.Func<T, bool> triggerCallback) where T : IEvent
+        {
+            return Subscribe<T>(evt =>
+            {
+                triggerCallback(evt);
+            });
         }
 
         /// <summary>

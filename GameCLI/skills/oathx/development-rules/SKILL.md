@@ -7,6 +7,12 @@ description: GameCLI Unity C# 开发强制规范。编写、修改或审查本�
 
 这些规则来自用户明确确认的工程约定。开始 Unity C# 工作前必须读取，提交结果前必须逐项核对。后续系统 skill 必须引用本规范；独立 agent 同样遵守。用户后续明确修改规则时同步更新本文件，避免保留相互矛盾的要求。
 
+## 用户原作风格优先
+
+用户指定原始参考代码时，必须先读 [原作风格实施基准](../references/development/AUTHOR-STYLE.md) 并核对具体源码方法。采用原作简短、直接的业务方法、Try/bool/out、就地处理结果和框架生命周期；不要默认加入多层校验、状态字段、通用包装及层层 try/catch。新增复杂度必须能对应当前明确需求和框架实际缺口，不能只以“更健壮”解释。
+
+原文件的格式差异与用户后续具体修正以基准中的对照表处理；已明确的换行、空行、成员顺序和命名约定保持。测试通过不代表设计符合原作，交付前必须另外人工核对职责和代码必要性。此项是当前编写约束，不是待实施建议。
+
 ## 先参考工程，再编写代码
 
 - 本次对话确认的要求、适用范围、工具覆盖及历史方案替代关系集中在 [已确认约定台账](../references/development/CONFIRMED-CONVENTIONS.md)。新增约束必须同时更新对应 Skill、检查实现/测试或明确的人工验证项，不重复复制整份台账。
@@ -27,6 +33,12 @@ description: GameCLI Unity C# 开发强制规范。编写、修改或审查本�
 - 以用户最新确认的规则为准：本次已确认采用私有字段，不再采用公开自动属性、公开 getter 或显式字段加公开属性的形式来暴露 UI 引用。
 - 所有使用 com.oathx.* 框架的 skill 集中在 `skills/oathx`；每个系统或展示模块使用独立的 `skills/oathx/system/<系统名>/`，其下分别维护 `development/SKILL.md` 与 `acceptance/SKILL.md`，共享规范集中维护于本文件，系统特有要求留在对应 skill。框架模块也各自独立成目录，不混入业务系统实现。
 - Windows 命令必须使用已安装的最新版 PowerShell 7，即 `pwsh.exe`；不使用 `powershell.exe`，除非用户明确要求兼容测试。
+
+## 禁止擅自增加业务防御状态
+
+用户明确删除 LoginSystem 的 requestTimeout、pendingRequestId、deadline 及对应 Update、回复关联判断。后续不得以超时恢复、迟到消息或已有测试为理由重新增加这套状态，也不得改名或移到辅助类继续保留。登录按协议结果直接衔接 Host → Login；协议已有 requestId 只作为消息字段构造，不在 System 中额外跟踪。超时、重试或请求关联机制只有用户明确要求时才加入。此约束不删除已确认的服务器认证、SQL事务和资源释放职责。
+
+验证：人工核对 LoginSystem 无计时/请求追踪字段和对应 Update；检查其发送只构造消息、接收直接处理协议 code。旧超时/迟到过滤测试不再作为本业务验收要求。
 
 ## 本地展示先改配置表
 
@@ -55,6 +67,8 @@ description: GameCLI Unity C# 开发强制规范。编写、修改或审查本�
 - 其余代码均放在系统根目录，包括系统逻辑、实体、数据类型及辅助代码，不另建 Components、Data 等子目录，除非用户明确要求例外。
 - 本规则用于后续新建和整理系统；一次任务只迁移明确要求的系统，不自动批量搬动其他历史模块。
 - 迁移通过 Unity AssetDatabase/UnityCLI 保留 `.meta` GUID；同步维护 SKILL 路径、源码包清单及工具引用，不手改自动生成代码，不改变 VM 字段顺序或 Metadata 绑定。
+
+rpg3x 已确认目录例外：世界集成统一放 `Systems/World/`，公共基类 `PlayWorld.cs`，每种世界一个子目录如 `World/Home/`；System/Entity 留在所属系统目录。取消 IPlayWorld，保留 PlayWorld。新增世界沿用该目录结构。
 
 ## 字段与序列化
 
@@ -169,6 +183,7 @@ VList<VMServerGroupItem> groups;
 - 不使用 `=>` 表达式体方法或表达式体属性。采用传统 `{ ... }` 方法体，或符合该类型封装约定的属性写法（显式 `get` / `set` 访问器）。
 - 纯数据类型的成员使用公共 camelCase 自动属性，不使用私有 readonly 字段搭配简单取值方法。仅包含读取、赋值，没有其他操作的数据使用属性，不额外编写 Get/Set 方法对。属性声明后换行，再写 `{ get; set; }`，沿用既有实体风格。
 - 纯赋值初始化使用对象初始化器，不编写只执行 `this.xxx = xxx` 的传参构造函数，也不为了区分参数与成员添加显式 `this.`。确有初始化行为的构造函数（例如恢复本地数据）可以保留。
+- 形参必须使用能描述输入角色且与成员不同的名字，禁止使用 `this.member` 区分同名形参。例如使用 `FightFrame(int sourceFightId, long frameTick, RenderCommand[] renderCommands)`，方法体写 `fightId = sourceFightId;`、`tick = frameTick;`、`commands = System.Array.AsReadOnly(renderCommands);`。同步更新 XML 参数注释和命名实参。自动检查 OX031 将方法或构造函数中与形参同名的显式 `this.member` 报为错误。
 - 赋值后还需保存、同步、通知等操作时，使用传统方法体，将赋值及后续操作封装在同一个方法中。禁止拆成“外部属性赋值，再调用保存/同步方法”，避免调用方遗漏必要操作。
 - 此类数据可通过 `{ get; private set; }` 属性对外只读，修改必须调用业务方法。例如 LoginEntity.selectedServer 只读，SelectServer(serverId) 统一执行校验、赋值和保存。
 - 实体数据属性不属于 UI 引用，不受“UI 引用不对外暴露”的限制。
@@ -207,6 +222,10 @@ UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
 
 ## System、Widget 与 UI 意图事件
 
+- 业务 `RpcServerCallClient` 接收方法统一返回 bool：接受/完成当前步骤为 true，拒绝/忽略/失败为 false；不影响广播或生成网络回复。保持发送声明及固定回调签名。详见 [RPC 协议规范](../rpc-protocol/SKILL.md#客户端-rpc-接收返回值)。
+
+- 支持 bool 重载的 XEventModule 可直接订阅 `bool OnX(Request request)`，不增加业务 void 转发方法。true/false 表示同步操作接受/未执行，事件派发忽略返回值并继续广播；不代表异步操作完成。保留现有 void 回调兼容。rpg3x 已接入，其他包先核对实际签名。
+
 - System 管理激活、订阅、业务校验、实体操作及窗口开关。主页面、弹窗和列表项的 VM 均由所属 Widget 绑定和修改。System 不读取或缓存 VM，不透过 Widget 注入按钮委托。
 - `UIWidget<TVM>.Ref(VM)` 校验 VM 类型、建立 Metadata 绑定、订阅属性变更并初始化 VM，最后通过 `return Bind();` 返回子类的绑定结果。
 - 页面、弹窗和列表项在 `protected override bool Bind()` 中连接按钮及完成当前 VM 的一次绑定。直接使用已就绪的 `vm`。无需自定义绑定时沿用父类默认的 `true`。仅当控件确实需要在基础绑定前执行逻辑（如注册自定义同步器）时才重写 `Ref`。
@@ -218,6 +237,27 @@ UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
 - 验收覆盖按钮经事件触发业务、同一状态连续刷新、关闭再打开只响应一次。检查 System 和子窗口同时满足规则。
 
 ## 空行与逻辑分组
+
+- 块 Lambda/匿名委托的 `{` 必须另起一行，禁止 `session => {` 或 `delegate(...) {`；块内沿用普通方法的缩进和逻辑分组。OX032 检测。简短表达式 Lambda（如 `x => x.id`）保持合法。
+- 带块回调的独立调用（例如 `database.Transaction`）作为一个操作组，与同一块中前后相邻语句之间保留空行；位于块首/块尾不额外插入空行。OX034 检测，注释行不能替代空行。
+- OX032/033/034 是 error，不允许降为 review。交付前必须执行当前版本代码检查并消除 error；修改检查器后运行 `python GameCLI/clis/code-verify/tests/layout_rules.py` 的正反例回归。自然语言的业务分组仍需人工检查，不能把静态通过等同于所有排版已正确。
+
+```csharp
+ServerHeroData result = null;
+
+database.Transaction(session =>
+{
+    if ((long)session.Scalar("SELECT count(*) FROM server_hero") == 0)
+        throw new InvalidOperationException("Login must initialize the player before entering Home.");
+
+    result = Read(session);
+});
+
+return result;
+```
+
+
+- `if`、`else`、`for`、`foreach`、`while` 的执行语句必须另起一行并缩进；禁止 `if (condition) return false;`、`if (condition) throw ...;` 等同一行写法。单语句分支可以省略大括号，但不能省略换行。本文其他位置的内联代码只说明语义，不能作为代码排版范例。由通用检查器 OX033 检测，不再仅依赖历史专项脚本或人工检查。
 
 - 手写 C# 代码行最多 120 列（包含缩进，Tab 按 4 列制表位计算），由规则表 `maxCodeLineLength` 和 OX019 检测。超长复合条件按 `||` / `&&` 分项换行，运算符放在续行开头；保留括号、短路顺序与逻辑。长参数列表和调用链按参数/调用步骤换行，不为缩短行宽改变业务逻辑。纯注释、行尾注释和多行字符串正文不计入代码行宽。
 

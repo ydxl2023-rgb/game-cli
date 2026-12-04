@@ -419,6 +419,7 @@ namespace Oathx.Rpc
             if (!storing)
                 return false;
 
+            EnsureCapacity(offset + 1);
             data[offset] = (byte)value;
             offset++;
             size++;
@@ -436,6 +437,7 @@ namespace Oathx.Rpc
             if (!storing)
                 return false;
 
+            EnsureCapacity(offset + 1);
             data[offset] = value;
             offset++;
             size++;
@@ -455,6 +457,7 @@ namespace Oathx.Rpc
 
             value = IPAddress.HostToNetworkOrder(value);
             byte[] bytes = BitConverter.GetBytes(value);
+            EnsureCapacity(checked(offset + bytes.Length));
             Buffer.BlockCopy(bytes, 0, data, offset, bytes.Length);
             offset += bytes.Length;
             size += bytes.Length;
@@ -484,6 +487,7 @@ namespace Oathx.Rpc
             value = IPAddress.HostToNetworkOrder(value);
 
             byte[] bytes = BitConverter.GetBytes(value);
+            EnsureCapacity(checked(offset + bytes.Length));
             Buffer.BlockCopy(bytes, 0, data, offset, bytes.Length);
             offset += bytes.Length;
             size += bytes.Length;
@@ -518,6 +522,7 @@ namespace Oathx.Rpc
             ushort len = (ushort)bytes.Length;
             WriteUShort(len);
 
+            EnsureCapacity(checked(offset + bytes.Length));
             Buffer.BlockCopy(bytes, 0, data, offset, len);
             offset += len;
             size += len;
@@ -540,6 +545,7 @@ namespace Oathx.Rpc
             int len = bytes.Length;
             WriteInt(len);
 
+            EnsureCapacity(checked(offset + bytes.Length));
             Buffer.BlockCopy(bytes, 0, data, offset, len);
             offset += len;
             size += len;
@@ -558,6 +564,7 @@ namespace Oathx.Rpc
                 return false;
 
             int len = buffer.Length;
+            EnsureCapacity(checked(offset + len));
             Buffer.BlockCopy(buffer, 0, data, offset, len);
 
             offset += len;
@@ -578,6 +585,7 @@ namespace Oathx.Rpc
                 return false;
 
             int len = nLength;
+            EnsureCapacity(checked(offset + len));
             Buffer.BlockCopy(buffer, 0, data, offset, len);
 
             offset += len;
@@ -607,6 +615,7 @@ namespace Oathx.Rpc
                 return false;
 
             byte[] bytes = BitConverter.GetBytes(value);
+            EnsureCapacity(checked(offset + bytes.Length));
             Buffer.BlockCopy(bytes, 0, data, offset, bytes.Length);
 
             offset += bytes.Length;
@@ -651,6 +660,7 @@ namespace Oathx.Rpc
             value = IPAddress.HostToNetworkOrder(value);
 
             byte[] bytes = BitConverter.GetBytes(value);
+            EnsureCapacity(checked(offset + bytes.Length));
             Buffer.BlockCopy(bytes, 0, data, offset, bytes.Length);
             offset += bytes.Length;
             size += bytes.Length;
@@ -729,6 +739,7 @@ namespace Oathx.Rpc
             if (!storing)
                 return false;
 
+            EnsureCapacity(sizeof(int) * 3);
             int dstOffset = 0;
             int value = IPAddress.HostToNetworkOrder(size);
             byte[] bytes = BitConverter.GetBytes(value);
@@ -756,6 +767,17 @@ namespace Oathx.Rpc
 
             ResetOffset();
             return true;
+        }
+
+        /// <summary>Grow packet storage before a write while preserving existing payload bytes.</summary>
+        /// <param name="required">Minimum total byte capacity.</param>
+        private void EnsureCapacity(int required)
+        {
+            if (data != null && required <= data.Length)
+                return;
+
+            var capacity = Math.Max(required, data == null ? BufferSize : checked(data.Length * 2));
+            Array.Resize(ref data, capacity);
         }
 
         /// <summary>
@@ -839,6 +861,8 @@ namespace Oathx.Rpc
                     packet.Offset = sizeof(int) * 2;
                     packet.Size = sizeof(int);
                     packet.Flags = flags;
+
+                    return packet;
                 }
             }
 

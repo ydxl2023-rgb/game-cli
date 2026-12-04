@@ -3,104 +3,226 @@ using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Oathx.Entity;
 
-/// <summary>Owns persistent hero progression independently of any fight or scene.</summary>
-public sealed class HeroEntity : XEntity
+/// <summary>
+/// Owns persistent hero progression independently of any fight or scene.
+/// </summary>
+public sealed class HeroEntity : UnitEntity
 {
-    /// <summary>Owned progression; never returned directly.</summary>
-    private HeroData state;
+    /// <summary>
+    /// Current persistent progression level.
+    /// </summary>
+    private int currentLevel;
 
-    /// <summary>Persistent identity supplied by the roster owner.</summary>
+    /// <summary>
+    /// Unspent experience at the current level.
+    /// </summary>
+    private long currentExperience;
+
+    /// <summary>
+    /// Persistent roster unlock state.
+    /// </summary>
+    private bool isUnlocked;
+
+    /// <summary>
+    /// Owned item entities indexed by equipment part.
+    /// </summary>
+    private Dictionary<int, ItemEntity> equipment;
+
+    /// <summary>
+    /// Owned learned skills indexed by configuration identity.
+    /// </summary>
+    private Dictionary<int, SkillEntity> skills;
+
+    /// <summary>
+    /// Owned talents, including rank-zero entries, indexed by configuration identity.
+    /// </summary>
+    private Dictionary<int, TalentEntity> talents;
+
+    /// <summary>
+    /// Persistent identity supplied by the roster owner.
+    /// </summary>
     public int heroId
     { get; private set; }
 
-    /// <summary>Character configuration identity.</summary>
-    public int configurationId
-    { get; private set; }
-
-    /// <summary>Current progression level.</summary>
-    public int level
+    /// <summary>
+    /// Current progression level.
+    /// </summary>
+    public override int level
     {
-        get { return state.level; }
+        get
+        {
+            return currentLevel;
+        }
     }
 
-    /// <summary>Unspent experience within the current level.</summary>
+    /// <summary>
+    /// Unspent experience within the current level.
+    /// </summary>
     public long experience
     {
-        get { return state.experience; }
+        get
+        {
+            return currentExperience;
+        }
     }
 
-    /// <summary>Whether the roster has unlocked this hero.</summary>
+    /// <summary>
+    /// Whether the roster has unlocked this hero.
+    /// </summary>
     public bool unlocked
     {
-        get { return state.unlocked; }
+        get
+        {
+            return isUnlocked;
+        }
     }
 
-    /// <summary>Create configured defaults without granting ownership or starting a fight.</summary>
+    /// <summary>
+    /// Create configured defaults without granting ownership or starting a fight.
+    /// </summary>
     /// <param name="identity">Positive persistent hero identity.</param>
     /// <param name="characterId">Configured hero type.</param>
     /// <param name="initialLevel">Existing character attribute level.</param>
-    public HeroEntity(int identity, int characterId, int initialLevel = 1) : base(identity)
+    public HeroEntity(int identity, int characterId, int initialLevel = 1) : base(identity, characterId)
     {
-        if (identity <= 0)
-            throw new ArgumentOutOfRangeException(nameof(identity));
-
         heroId = identity;
-        configurationId = characterId;
         var character = GetCharacter();
-        RequireLevel(initialLevel);
-        state = new HeroData {
+        if (character.Type != 1)
+            throw new InvalidOperationException("Character configuration is not a hero.");
+
+        var initial = new HeroData
+        {
             heroId = identity,
             configurationId = characterId,
             level = initialLevel
         };
+
         foreach (var skillId in character.Skills)
-            state.skills.Add(skillId, 1);
+            initial.skills.Add(skillId, 1);
 
         foreach (var itemId in character.Equips)
         {
-            var item = Config.Excel.itemConfig[itemId];
-            state.equipment.Add(item.PartType, new JObject {
-                ["propId"] = itemId,
-                ["guid"] = Guid.NewGuid().ToString("N"),
-                ["number"] = 1,
-                ["level"] = 0,
-                ["quality"] = 0
-            });
+            var item = new ItemEntity(itemId);
+            initial.equipment.Add(item.partType, ItemSchema.Write(item.Capture()));
         }
 
         foreach (var talentId in GetTalentSlots().Values)
-            state.talents.Add(talentId, 0);
+            initial.talents.Add(talentId, 0);
 
-        Validate(state);
+        Install(initial);
     }
 
-    /// <summary>Export detached progression, including opaque rolled equipment data.</summary>
+    /// <summary>
+    /// Export detached progression, including opaque rolled equipment data.
+    /// </summary>
     /// <returns>A snapshot that may be edited without mutating this hero.</returns>
     public HeroData Capture()
     {
-        return Copy(state);
+        return new HeroData
+        {
+            heroId = heroId,
+            configurationId = configurationId,
+            level = level,
+            experience = experience,
+            unlocked = unlocked,
+            equipment = equipment.ToDictionary(pair => pair.Key, pair => ItemSchema.Write(pair.Value.Capture())),
+            skills = skills.ToDictionary(pair => pair.Key, pair => pair.Value.level),
+            talents = talents.ToDictionary(pair => pair.Key, pair => pair.Value.level)
+        };
     }
 
-    /// <summary>Restore a complete snapshot after validating it without partial mutation.</summary>
+    /// <summary>
+    /// Restore a complete snapshot after validating it without partial mutation.
+    /// </summary>
     /// <param name="snapshot">Same-identity progression snapshot.</param>
     public void Restore(HeroData snapshot)
     {
-        var candidate = Copy(snapshot);
-        Validate(candidate);
-        state = candidate;
+        Install(Copy(snapshot));
         dirty = true;
     }
 
-    /// <summary>Read the detached level template before equipment, talents or combat effects.</summary>
-    /// <returns>Configured base attributes, not final combat properties.</returns>
-    public Config.Attr GetBaseAttributes()
+    /// <summary>
+    /// Read owned equipment as independently editable snapshots.
+    /// </summary>
+    /// <returns>Item copies ordered by equipment part.</returns>
+    public ItemEntity[] GetEquipment()
     {
-        return JsonConvert.DeserializeObject<Config.Attr>(JsonConvert.SerializeObject(RequireLevel(level)));
+        return equipment.OrderBy(pair => pair.Key).Select(pair => pair.Value.Copy()).ToArray();
     }
 
-    /// <summary>Read configured sparse talent slots without exposing the configuration object.</summary>
+    /// <summary>
+    /// Read one equipped item without allowing mutations to bypass hero validation.
+    /// </summary>
+    /// <param name="partType">Equipment part to query.</param>
+    /// <param name="item">Detached item, or null when the slot is empty.</param>
+    /// <returns>Whether the slot contains an item.</returns>
+    public bool TryGetEquipment(int partType, out ItemEntity item)
+    {
+        item = null;
+        if (!equipment.TryGetValue(partType, out var owned))
+            return false;
+
+        item = owned.Copy();
+
+        return true;
+    }
+
+    /// <summary>
+    /// Read learned skills without exposing owned mutable entities.
+    /// </summary>
+    /// <returns>Skill copies ordered by configuration identity.</returns>
+    public SkillEntity[] GetSkills()
+    {
+        return skills.OrderBy(pair => pair.Key).Select(pair => pair.Value.Copy()).ToArray();
+    }
+
+    /// <summary>
+    /// Read one learned skill as an independent snapshot.
+    /// </summary>
+    /// <param name="skillId">Skill configuration identity.</param>
+    /// <param name="skill">Detached skill, or null when it has not been learned.</param>
+    /// <returns>Whether the hero owns the skill.</returns>
+    public bool TryGetSkill(int skillId, out SkillEntity skill)
+    {
+        skill = null;
+        if (!skills.TryGetValue(skillId, out var owned))
+            return false;
+
+        skill = owned.Copy();
+
+        return true;
+    }
+
+    /// <summary>
+    /// Read all configured talent progression, including unlearned talents.
+    /// </summary>
+    /// <returns>Talent copies ordered by configuration identity.</returns>
+    public TalentEntity[] GetTalents()
+    {
+        return talents.OrderBy(pair => pair.Key).Select(pair => pair.Value.Copy()).ToArray();
+    }
+
+    /// <summary>
+    /// Read one configured talent as an independent snapshot.
+    /// </summary>
+    /// <param name="talentId">Talent configuration identity.</param>
+    /// <param name="talent">Detached talent, or null when unavailable to this hero.</param>
+    /// <returns>Whether the talent belongs to the hero roster.</returns>
+    public bool TryGetTalent(int talentId, out TalentEntity talent)
+    {
+        talent = null;
+        if (!talents.TryGetValue(talentId, out var owned))
+            return false;
+
+        talent = owned.Copy();
+
+        return true;
+    }
+
+    /// <summary>
+    /// Read configured sparse talent slots without exposing the configuration object.
+    /// </summary>
     /// <returns>Slot to talent identifier mapping.</returns>
     public Dictionary<int, int> GetTalentSlots()
     {
@@ -117,20 +239,24 @@ public sealed class HeroEntity : XEntity
         return slots.ToObject<Dictionary<int, int>>();
     }
 
-    /// <summary>Grant persistent ownership after the caller has authorized recruitment.</summary>
+    /// <summary>
+    /// Grant persistent ownership after the caller has authorized recruitment.
+    /// </summary>
     /// <returns>Whether ownership changed.</returns>
     public bool Unlock()
     {
         if (unlocked)
             return false;
 
-        state.unlocked = true;
+        isUnlocked = true;
         dirty = true;
 
         return true;
     }
 
-    /// <summary>Apply earned experience and configured level thresholds atomically.</summary>
+    /// <summary>
+    /// Apply earned experience and configured level thresholds atomically.
+    /// </summary>
     /// <param name="amount">Nonnegative experience awarded by business settlement.</param>
     /// <returns>Whether progression changed.</returns>
     public bool AddExperience(long amount)
@@ -171,7 +297,9 @@ public sealed class HeroEntity : XEntity
         return true;
     }
 
-    /// <summary>Apply an authorized level change and reset the experience remainder.</summary>
+    /// <summary>
+    /// Apply an authorized level change and reset the experience remainder.
+    /// </summary>
     /// <param name="nextLevel">Existing configured level.</param>
     /// <returns>Whether the level changed.</returns>
     public bool SetLevel(int nextLevel)
@@ -188,13 +316,15 @@ public sealed class HeroEntity : XEntity
         return true;
     }
 
-    /// <summary>Apply a learned skill level after external cost authorization.</summary>
+    /// <summary>
+    /// Apply a learned skill level after external cost authorization.
+    /// </summary>
     /// <param name="skillId">Character skill or configured talent-granted skill.</param>
     /// <param name="skillLevel">Existing skill attribute level.</param>
     /// <returns>Whether the stored level changed.</returns>
     public bool SetSkillLevel(int skillId, int skillLevel)
     {
-        if (state.skills.TryGetValue(skillId, out var current) && current == skillLevel)
+        if (skills.TryGetValue(skillId, out var current) && current.level == skillLevel)
             return false;
 
         var candidate = Capture();
@@ -204,13 +334,15 @@ public sealed class HeroEntity : XEntity
         return true;
     }
 
-    /// <summary>Apply a talent level after external progression and cost authorization.</summary>
+    /// <summary>
+    /// Apply a talent level after external progression and cost authorization.
+    /// </summary>
     /// <param name="talentId">Talent configured on this hero.</param>
     /// <param name="talentLevel">Zero or an existing configured talent rank.</param>
     /// <returns>Whether the stored rank changed.</returns>
     public bool SetTalentLevel(int talentId, int talentLevel)
     {
-        if (state.talents.TryGetValue(talentId, out var current) && current == talentLevel)
+        if (talents.TryGetValue(talentId, out var current) && current.level == talentLevel)
             return false;
 
         var candidate = Capture();
@@ -220,61 +352,86 @@ public sealed class HeroEntity : XEntity
         return true;
     }
 
-    /// <summary>Equip a detached item schema without taking ownership from a backpack.</summary>
+    /// <summary>
+    /// Equip a copy of an item after validating profession, slot and persistent identity.
+    /// </summary>
     /// <param name="partType">Configured equipment slot.</param>
-    /// <param name="schema">Item identity and rolled data, preserved without executing effects.</param>
+    /// <param name="item">Item snapshot; the caller retains ownership of its instance.</param>
     /// <returns>Whether equipment changed.</returns>
-    public bool SetEquipment(int partType, JObject schema)
+    public bool SetEquipment(int partType, ItemEntity item)
     {
-        if (state.equipment.TryGetValue(partType, out var current) && JToken.DeepEquals(current, schema))
+        var schema = ItemSchema.Write(item.Capture());
+        if (equipment.TryGetValue(partType, out var current)
+            && JToken.DeepEquals(ItemSchema.Write(current.Capture()), schema))
             return false;
 
         var candidate = Capture();
-        candidate.equipment[partType] = (JObject)schema.DeepClone();
+        candidate.equipment[partType] = schema;
         Restore(candidate);
 
         return true;
     }
 
-    /// <summary>Remove a stored equipment slot without modifying any inventory.</summary>
+    /// <summary>
+    /// Import legacy equipment schemas at the compatibility boundary.
+    /// </summary>
+    /// <param name="partType">Configured equipment slot.</param>
+    /// <param name="schema">Complete legacy item schema.</param>
+    /// <returns>Whether equipment changed.</returns>
+    public bool SetEquipment(int partType, JObject schema)
+    {
+        return SetEquipment(partType, new ItemEntity(ItemSchema.Read(schema)));
+    }
+
+    /// <summary>
+    /// Remove a stored equipment slot without modifying any inventory.
+    /// </summary>
     /// <param name="partType">Equipment slot to clear.</param>
     /// <returns>Whether equipment was removed.</returns>
     public bool RemoveEquipment(int partType)
     {
-        if (!state.equipment.ContainsKey(partType))
+        if (!equipment.ContainsKey(partType))
             return false;
 
-        state.equipment.Remove(partType);
-        dirty = true;
+        var candidate = Capture();
+        candidate.equipment.Remove(partType);
+        Restore(candidate);
 
         return true;
     }
 
-    /// <summary>Require the configured playable character.</summary>
-    /// <returns>Shared read-only configuration row.</returns>
-    private Config.Character GetCharacter()
+    /// <summary>
+    /// Prepare every child and property before atomically replacing the owned graph.
+    /// </summary>
+    /// <param name="candidate">Detached progression snapshot.</param>
+    private void Install(HeroData candidate)
     {
-        if (!Config.Excel.characterConfig.TryGetValue(configurationId, out var character) || character.Type != 1)
-            throw new InvalidOperationException("Unknown hero character configuration.");
+        var nextEquipment = candidate.equipment.ToDictionary(
+            pair => pair.Key, pair => new ItemEntity(ItemSchema.Read(pair.Value)));
+        var nextSkills = candidate.skills.ToDictionary(pair => pair.Key, pair => new SkillEntity(pair.Key, pair.Value));
+        var nextTalents = candidate.talents.ToDictionary(
+            pair => pair.Key, pair => new TalentEntity(pair.Key, pair.Value));
+        Validate(candidate, nextEquipment, nextSkills, nextTalents);
+        var properties = CreateProperties(candidate.level, candidate.experience);
 
-        return character;
+        currentLevel = candidate.level;
+        currentExperience = candidate.experience;
+        isUnlocked = candidate.unlocked;
+        equipment = nextEquipment;
+        skills = nextSkills;
+        talents = nextTalents;
+        attrs = properties;
     }
 
-    /// <summary>Require a configured level without falling back to sample values.</summary>
-    /// <param name="value">Requested positive level.</param>
-    /// <returns>Shared attribute template.</returns>
-    private Config.Attr RequireLevel(int value)
-    {
-        if (value <= 0 || !Config.Excel.attrConfig.TryGetValue(checked(GetCharacter().Attr + value), out var attr)
-            || attr.Level != value)
-            throw new ArgumentOutOfRangeException(nameof(value), "Unknown hero level.");
-
-        return attr;
-    }
-
-    /// <summary>Validate all progression before committing a replacement.</summary>
+    /// <summary>
+    /// Validate all progression before committing a replacement.
+    /// </summary>
     /// <param name="candidate">Detached complete snapshot.</param>
-    private void Validate(HeroData candidate)
+    /// <param name="nextEquipment">Validated candidate item entities.</param>
+    /// <param name="nextSkills">Validated candidate skill entities.</param>
+    /// <param name="nextTalents">Validated candidate talent entities.</param>
+    private void Validate(HeroData candidate, Dictionary<int, ItemEntity> nextEquipment,
+        Dictionary<int, SkillEntity> nextSkills, Dictionary<int, TalentEntity> nextTalents)
     {
         if (candidate.version != HeroData.currentVersion || candidate.heroId != heroId
             || candidate.configurationId != configurationId)
@@ -294,128 +451,130 @@ public sealed class HeroEntity : XEntity
         if (!talents.SetEquals(candidate.talents.Keys))
             throw new InvalidOperationException("Hero talent roster mismatch.");
 
-        foreach (var pair in candidate.talents)
+        foreach (var talent in nextTalents.Values)
         {
-            var talent = Config.Excel.talentConfig[pair.Key];
-            if (pair.Value < 0 || pair.Value >= 100 || (pair.Value > 0
-                && !Config.Excel.talentAttrConfig.ContainsKey(checked(talent.AttrId * 100 + pair.Value))))
-                throw new InvalidOperationException("Unknown talent rank.");
+            if (talent.level == 0)
+                continue;
 
-            if (pair.Value > 0)
+            var effects = JArray.Parse(talent.GetAttributes().Effects);
+            foreach (var effect in effects)
             {
-                var effects = JArray.Parse(Config.Excel.talentAttrConfig[talent.AttrId * 100 + pair.Value].Effects);
-                foreach (var effect in effects)
-                {
-                    if ((string)effect[0] == "AddSkill")
-                        allowedSkills.Add((int)effect[1]);
-                }
+                if ((string)effect[0] == "AddSkill")
+                    allowedSkills.Add((int)effect[1]);
             }
         }
 
-        foreach (var pair in candidate.skills)
+        foreach (var skillId in nextSkills.Keys)
         {
-            if (!allowedSkills.Contains(pair.Key) || pair.Value <= 0 || pair.Value >= 100
-                || !Config.Excel.skillConfig.TryGetValue(pair.Key, out var skill)
-                || !Config.Excel.skillAttrConfig.ContainsKey(checked(skill.Attr * 100 + pair.Value)))
-                throw new InvalidOperationException("Unknown or incompatible hero skill level.");
+            if (!allowedSkills.Contains(skillId))
+                throw new InvalidOperationException("Incompatible hero skill.");
         }
 
         if (!character.Skills.All(candidate.skills.ContainsKey))
             throw new InvalidOperationException("Default hero skills cannot be omitted.");
 
         var identities = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var pair in candidate.equipment)
+        foreach (var pair in nextEquipment)
         {
-            var itemId = ReadItemInteger(pair.Value, "propId");
-            var identity = (string)pair.Value["guid"];
-            if (!Config.Excel.itemConfig.TryGetValue(itemId, out var item) || item.PartType != pair.Key
-                || pair.Key <= 0 || string.IsNullOrWhiteSpace(identity) || !identities.Add(identity)
-                || ReadItemInteger(pair.Value, "number") != 1 || ReadItemInteger(pair.Value, "level") < 0
-                || ReadItemInteger(pair.Value, "quality") < 0)
+            var item = pair.Value;
+            if (item.partType != pair.Key || pair.Key <= 0 || item.number != 1 || !identities.Add(item.guid))
                 throw new InvalidOperationException("Invalid equipped item identity or slot.");
 
-            if (item.ProfessionType.Count > 0 && !item.ProfessionType.Contains(character.ProfessionType))
+            var definition = item.GetConfiguration();
+            if (definition.ProfessionType.Count > 0 && !definition.ProfessionType.Contains(character.ProfessionType))
                 throw new InvalidOperationException("Equipment profession mismatch.");
 
-            foreach (var ignored in item.IgnoreParts)
+            foreach (var ignored in definition.IgnoreParts)
             {
-                if (candidate.equipment.ContainsKey(ignored))
+                if (nextEquipment.ContainsKey(ignored))
                     throw new InvalidOperationException("Equipment slots conflict.");
             }
         }
     }
 
-    /// <summary>Reject lossy conversions in item identity and progression fields.</summary>
-    /// <param name="schema">Detached item schema.</param>
-    /// <param name="field">Required integer field.</param>
-    /// <returns>The exact stored integer.</returns>
-    private static int ReadItemInteger(JObject schema, string field)
-    {
-        var token = schema[field];
-        if (token == null || token.Type != JTokenType.Integer)
-            throw new InvalidOperationException("Item field must be an integer: " + field);
-
-        return (int)token;
-    }
-
-    /// <summary>Deep-copy the complete persistence contract including nested item tokens.</summary>
+    /// <summary>
+    /// Deep-copy the complete persistence contract including nested item tokens.
+    /// </summary>
     /// <param name="source">Snapshot to copy.</param>
     /// <returns>Detached progression.</returns>
     private static HeroData Copy(HeroData source)
     {
-        return JsonConvert.DeserializeObject<HeroData>(JsonConvert.SerializeObject(source), new JsonSerializerSettings {
+        return JsonConvert.DeserializeObject<HeroData>(JsonConvert.SerializeObject(source), new JsonSerializerSettings
+        {
             FloatParseHandling = FloatParseHandling.Decimal
         });
     }
 }
 
-/// <summary>Versioned progression snapshot; equipment schemas preserve all original rolled fields.</summary>
+/// <summary>
+/// Versioned progression snapshot; equipment schemas preserve all original rolled fields.
+/// </summary>
 public sealed class HeroData
 {
-    /// <summary>Supported persistence schema.</summary>
+    /// <summary>
+    /// Supported persistence schema.
+    /// </summary>
     public const int currentVersion = 1;
 
-    /// <summary>Snapshot schema version.</summary>
+    /// <summary>
+    /// Snapshot schema version.
+    /// </summary>
     [JsonProperty(Required = Required.Always)]
     public int version
     { get; set; } = currentVersion;
 
-    /// <summary>Persistent roster identity.</summary>
+    /// <summary>
+    /// Persistent roster identity.
+    /// </summary>
     [JsonProperty(Required = Required.Always)]
     public int heroId
     { get; set; }
 
-    /// <summary>Character configuration identity.</summary>
+    /// <summary>
+    /// Character configuration identity.
+    /// </summary>
     [JsonProperty(Required = Required.Always)]
     public int configurationId
     { get; set; }
 
-    /// <summary>Progression level.</summary>
+    /// <summary>
+    /// Progression level.
+    /// </summary>
     [JsonProperty(Required = Required.Always)]
     public int level
     { get; set; }
 
-    /// <summary>Unspent experience at this level.</summary>
+    /// <summary>
+    /// Unspent experience at this level.
+    /// </summary>
     [JsonProperty(Required = Required.Always)]
     public long experience
     { get; set; }
 
-    /// <summary>Persistent unlock state.</summary>
+    /// <summary>
+    /// Persistent unlock state.
+    /// </summary>
     [JsonProperty(Required = Required.Always)]
     public bool unlocked
     { get; set; }
 
-    /// <summary>Learned skill IDs and ranks, without runtime cooldowns.</summary>
+    /// <summary>
+    /// Learned skill IDs and ranks, without runtime cooldowns.
+    /// </summary>
     [JsonProperty(Required = Required.Always)]
     public Dictionary<int, int> skills
     { get; set; } = new Dictionary<int, int>();
 
-    /// <summary>Talent IDs and ranks; sparse display slots come from configuration.</summary>
+    /// <summary>
+    /// Talent IDs and ranks; sparse display slots come from configuration.
+    /// </summary>
     [JsonProperty(Required = Required.Always)]
     public Dictionary<int, int> talents
     { get; set; } = new Dictionary<int, int>();
 
-    /// <summary>Equipment by part type; each schema is independently owned.</summary>
+    /// <summary>
+    /// Equipment by part type; each schema is independently owned.
+    /// </summary>
     [JsonProperty(Required = Required.Always)]
     public Dictionary<int, JObject> equipment
     { get; set; } = new Dictionary<int, JObject>();

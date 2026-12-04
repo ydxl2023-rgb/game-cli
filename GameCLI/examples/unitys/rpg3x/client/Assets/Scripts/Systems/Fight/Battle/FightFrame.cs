@@ -1,0 +1,248 @@
+using System.Collections.Generic;
+using Oathx.Battle.Maths;
+
+namespace Oathx.Battle
+{
+    /// <summary>
+    /// Movement displacement on the XZ plane for one tick. Each actor has at most one input per tick.
+    /// </summary>
+    public readonly struct FightInput
+    {
+        /// <summary>
+        /// Actor receiving this input.
+        /// </summary>
+        public int actorId
+        { get; }
+
+        /// <summary>
+        /// Displacement on the x axis.
+        /// </summary>
+        public f64 deltaX
+        { get; }
+
+        /// <summary>
+        /// Displacement on the z axis.
+        /// </summary>
+        public f64 deltaZ
+        { get; }
+
+        /// <summary>
+        /// Capture movement for one tick.
+        /// </summary>
+        /// <param name="targetActorId">Target actor identifier.</param>
+        /// <param name="movementX">Displacement on x.</param>
+        /// <param name="movementZ">Displacement on z.</param>
+        public FightInput(int targetActorId, f64 movementX, f64 movementZ)
+        {
+            actorId = targetActorId;
+            deltaX = movementX;
+            deltaZ = movementZ;
+        }
+    }
+
+    /// <summary>
+    /// Visual operation emitted by the simulation.
+    /// </summary>
+    public enum RenderOp
+    {
+        /// <summary>
+        /// Instantiate the actor view.
+        /// </summary>
+        Spawn,
+
+        /// <summary>
+        /// Apply a simulated position.
+        /// </summary>
+        Move,
+
+        /// <summary>
+        /// Release the actor view.
+        /// </summary>
+        Despawn,
+
+        /// <summary>
+        /// Apply a full pose sample.
+        /// </summary>
+        Pose,
+
+        /// <summary>
+        /// Update continuous locomotion.
+        /// </summary>
+        Locomotion,
+
+        /// <summary>
+        /// Play an explicit animation state.
+        /// </summary>
+        PlayAnimation
+    }
+
+    /// <summary>
+    /// Presentation update for one actor.
+    /// </summary>
+    public readonly struct RenderCommand
+    {
+        /// <summary>
+        /// Operation applied to the actor view.
+        /// </summary>
+        public RenderOp op
+        { get; }
+
+        /// <summary>
+        /// Actor targeted by the command.
+        /// </summary>
+        public int actorId
+        { get; }
+
+        /// <summary>
+        /// Absolute simulation x coordinate.
+        /// </summary>
+        public f64 x
+        { get; }
+
+        /// <summary>
+        /// Absolute simulation z coordinate.
+        /// </summary>
+        public f64 z
+        { get; }
+
+        /// <summary>
+        /// Full position sample.
+        /// </summary>
+        public F64Vector3D position
+        { get; }
+
+        /// <summary>
+        /// Facing direction.
+        /// </summary>
+        public F64Vector3D direction
+        { get; }
+
+        /// <summary>
+        /// Locomotion parameter.
+        /// </summary>
+        public f64 speed
+        { get; }
+
+        /// <summary>
+        /// Animator state name.
+        /// </summary>
+        public string animationName
+        { get; }
+
+        /// <summary>
+        /// Record an actor update.
+        /// </summary>
+        /// <param name="operation">Visual operation.</param>
+        /// <param name="targetActorId">Target actor identifier.</param>
+        /// <param name="positionX">Absolute x coordinate.</param>
+        /// <param name="positionZ">Absolute z coordinate.</param>
+        internal RenderCommand(RenderOp operation, int targetActorId, f64 positionX, f64 positionZ)
+        {
+            op = operation;
+            actorId = targetActorId;
+            x = positionX;
+            z = positionZ;
+            position = default;
+            direction = default;
+            speed = default;
+            animationName = null;
+        }
+
+        /// <summary>
+        /// Capture a typed presentation command.
+        /// </summary>
+        /// <param name="operation">Operation.</param>
+        /// <param name="id">Actor identity.</param>
+        /// <param name="point">Position sample.</param>
+        /// <param name="heading">Facing direction.</param>
+        /// <param name="value">Speed parameter.</param>
+        /// <param name="state">Animation state.</param>
+        private RenderCommand(RenderOp operation, int id, F64Vector3D point, F64Vector3D heading,
+            f64 value, string state)
+        {
+            op = operation;
+            actorId = id;
+            position = point;
+            direction = heading;
+            speed = value;
+            animationName = state;
+            x = point.X;
+            z = point.Z;
+        }
+
+        /// <summary>
+        /// Create a full pose sample.
+        /// </summary>
+        /// <param name="id">Actor identity.</param>
+        /// <param name="position">World position.</param>
+        /// <param name="direction">Facing direction.</param>
+        /// <returns>Pose command.</returns>
+        public static RenderCommand CreatePose(int id, F64Vector3D position, F64Vector3D direction)
+        {
+            return new RenderCommand(RenderOp.Pose, id, position, direction, default, null);
+        }
+
+        /// <summary>
+        /// Create a continuous locomotion parameter update.
+        /// </summary>
+        /// <param name="id">Actor identity.</param>
+        /// <param name="speed">Animation speed parameter.</param>
+        /// <returns>Locomotion command.</returns>
+        public static RenderCommand CreateLocomotion(int id, f64 speed)
+        {
+            return new RenderCommand(RenderOp.Locomotion, id, default, default, speed, null);
+        }
+
+        /// <summary>
+        /// Create an explicit animation playback command.
+        /// </summary>
+        /// <param name="id">Actor identity.</param>
+        /// <param name="animationName">Animator state name.</param>
+        /// <returns>Animation command.</returns>
+        public static RenderCommand CreateAnimation(int id, string animationName)
+        {
+            if (string.IsNullOrWhiteSpace(animationName))
+                throw new System.ArgumentException("Animation state is required.", nameof(animationName));
+
+            return new RenderCommand(RenderOp.PlayAnimation, id, default, default, default, animationName);
+        }
+
+    }
+
+    /// <summary>
+    /// Deliver these ordered batches to the presentation layer on its own schedule.
+    /// </summary>
+    public sealed class FightFrame
+    {
+        /// <summary>
+        /// Fight producing this frame.
+        /// </summary>
+        public int fightId
+        { get; }
+
+        /// <summary>
+        /// Frame sequence starting at zero.
+        /// </summary>
+        public long tick
+        { get; }
+
+        /// <summary>
+        /// Ordered presentation commands.
+        /// </summary>
+        public IReadOnlyList<RenderCommand> commands
+        { get; }
+
+        /// <summary>
+        /// Publish a read-only command batch.
+        /// </summary>
+        /// <param name="sourceFightId">Positive fight identifier.</param>
+        /// <param name="frameTick">Input frame number.</param>
+        /// <param name="renderCommands">Ordered actor updates.</param>
+        public FightFrame(int sourceFightId, long frameTick, RenderCommand[] renderCommands)
+        {
+            fightId = sourceFightId;
+            tick = frameTick;
+            commands = System.Array.AsReadOnly((RenderCommand[])renderCommands.Clone());
+        }
+    }
+}

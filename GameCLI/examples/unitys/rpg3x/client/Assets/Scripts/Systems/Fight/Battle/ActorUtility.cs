@@ -3,10 +3,14 @@ using Oathx.Battle.Maths;
 
 namespace Oathx.Battle
 {
-    /// <summary>Stateless skill and buff operations. Lifecycle updates remain on actors.</summary>
+    /// <summary>
+    /// Stateless skill and buff operations. Lifecycle updates remain on actors.
+    /// </summary>
     public static class ActorUtility
     {
-        /// <summary>Set a positive skill level; configuration limits are checked by the caller.</summary>
+        /// <summary>
+        /// Set a positive skill level; configuration limits are checked by the caller.
+        /// </summary>
         /// <param name="actor">Owning actor.</param>
         /// <param name="skillId">Skill configuration identifier.</param>
         /// <param name="level">Positive new level.</param>
@@ -24,7 +28,9 @@ namespace Oathx.Battle
             return true;
         }
 
-        /// <summary>Clear the remaining cooldown of an owned skill.</summary>
+        /// <summary>
+        /// Clear the remaining cooldown of an owned skill.
+        /// </summary>
         /// <param name="actor">Owning actor.</param>
         /// <param name="skillId">Skill identifier.</param>
         /// <returns>Whether the skill exists.</returns>
@@ -32,12 +38,15 @@ namespace Oathx.Battle
         {
             if (!actor.TryGetSkill(skillId, out var skill))
                 return false;
+
             skill.remainingCooldown = f64.Zero;
 
             return true;
         }
 
-        /// <summary>Remove a buff and revoke its property contributions.</summary>
+        /// <summary>
+        /// Remove a buff and revoke its property contributions.
+        /// </summary>
         /// <param name="actor">Receiving actor.</param>
         /// <param name="instanceId">Buff instance and property source identifier.</param>
         /// <returns>Whether the buff existed.</returns>
@@ -45,12 +54,15 @@ namespace Oathx.Battle
         {
             if (!actor.RemoveBuff(instanceId))
                 return false;
+
             actor.RemovePropertyModifiersBySource(instanceId);
 
             return true;
         }
 
-        /// <summary>Dispel removable buffs in stable instance order.</summary>
+        /// <summary>
+        /// Dispel removable buffs in stable instance order.
+        /// </summary>
         /// <param name="actor">Receiving actor.</param>
         /// <param name="maxCount">Maximum number to remove.</param>
         /// <returns>Number of removed buffs.</returns>
@@ -58,6 +70,7 @@ namespace Oathx.Battle
         {
             if (maxCount < 0)
                 throw new ArgumentOutOfRangeException(nameof(maxCount));
+
             int removed = 0;
             foreach (var buff in actor.GetBuffs())
             {

@@ -73,12 +73,14 @@ namespace Oathx.Rpc
         {
             lock(recvQueue)
             {
-                recvQueue.Clear();
+                while (recvQueue.Count > 0)
+                    XNetPacketPool.Recycle(recvQueue.Dequeue());
             }
 
             lock (sendQueue)
             {
-                sendQueue.Clear();
+                while (sendQueue.Count > 0)
+                    XNetPacketPool.Recycle(sendQueue.Dequeue());
             }
         }
     }

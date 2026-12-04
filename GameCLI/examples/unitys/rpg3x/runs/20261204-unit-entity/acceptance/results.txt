@@ -1,0 +1,2152 @@
+PASS initialize 10001
+PASS initialize 10002
+PASS initialize 10003
+PASS initialize 10004
+PASS initialize 10005
+PASS unlock isolation
+PASS snapshot isolation
+PASS invalid level atomic
+PASS identity atomic
+PASS unknown skill atomic
+PASS zero skill rank atomic
+PASS unknown talent atomic
+PASS negative talent atomic
+PASS equipment input deep copy
+PASS equipment output deep copy
+PASS wrong equipment slot atomic
+PASS negative experience atomic
+PASS zero experience unchanged
+PASS exact experience threshold
+PASS multiple level threshold
+PASS experience overflow atomic
+PASS restore roundtrip
+PASS store roundtrip
+PASS corrupt primary backup recovery
+PASS save repairs primary
+PASS last-good backup preserved
+PASS missing primary recovery
+PASS max level discards experience
+PASS missing version rejected
+PASS null skills rejected
+PASS future version rejected
+PASS valid skill rank and no-op
+PASS valid talent rank and no-op
+PASS SetLevel preserves skill equipment
+PASS SetLevel invalid atomic
+PASS fractional item level rejected
+PASS string item level rejected
+Assertions=37
+PASS HeroEntity inherits UnitEntity
+PASS abstract UnitEntity inherits Entity library
+PASS constructor 10001 explicit expected mapping Score
+PASS constructor 10001 Score expected=0
+PASS constructor 10001 explicit expected mapping Level
+PASS constructor 10001 Level expected=1
+PASS constructor 10001 explicit expected mapping PlayerId
+PASS constructor 10001 PlayerId expected=0
+PASS constructor 10001 explicit expected mapping Hp
+PASS constructor 10001 Hp expected=283
+PASS constructor 10001 explicit expected mapping Mp
+PASS constructor 10001 Mp expected=35
+PASS constructor 10001 explicit expected mapping Hatred
+PASS constructor 10001 Hatred expected=0
+PASS constructor 10001 explicit expected mapping Experience
+PASS constructor 10001 Experience expected=0
+PASS constructor 10001 explicit expected mapping Murderer
+PASS constructor 10001 Murderer expected=0
+PASS constructor 10001 explicit expected mapping Talent
+PASS constructor 10001 Talent expected=0
+PASS constructor 10001 explicit expected mapping Damage
+PASS constructor 10001 Damage expected=0
+PASS constructor 10001 explicit expected mapping Heal
+PASS constructor 10001 Heal expected=0
+PASS constructor 10001 explicit expected mapping Walk
+PASS constructor 10001 Walk expected=1
+PASS constructor 10001 explicit expected mapping Speed
+PASS constructor 10001 Speed expected=3
+PASS constructor 10001 explicit expected mapping AngularSpeed
+PASS constructor 10001 AngularSpeed expected=380
+PASS constructor 10001 explicit expected mapping Strength
+PASS constructor 10001 Strength expected=8
+PASS constructor 10001 explicit expected mapping Agility
+PASS constructor 10001 Agility expected=3
+PASS constructor 10001 explicit expected mapping Wit
+PASS constructor 10001 Wit expected=3
+PASS constructor 10001 explicit expected mapping Stamina
+PASS constructor 10001 Stamina expected=8
+PASS constructor 10001 explicit expected mapping Spirit
+PASS constructor 10001 Spirit expected=4
+PASS constructor 10001 explicit expected mapping HitRate
+PASS constructor 10001 HitRate expected=86
+PASS constructor 10001 explicit expected mapping DodgeRate
+PASS constructor 10001 DodgeRate expected=5
+PASS constructor 10001 explicit expected mapping BlockRate
+PASS constructor 10001 BlockRate expected=8
+PASS constructor 10001 explicit expected mapping Light
+PASS constructor 10001 Light expected=0
+PASS constructor 10001 explicit expected mapping Fire
+PASS constructor 10001 Fire expected=0
+PASS constructor 10001 explicit expected mapping Ice
+PASS constructor 10001 Ice expected=0
+PASS constructor 10001 explicit expected mapping Dark
+PASS constructor 10001 Dark expected=0
+PASS constructor 10001 explicit expected mapping CriticalRate
+PASS constructor 10001 CriticalRate expected=10
+PASS constructor 10001 explicit expected mapping CriticalStrikeRate
+PASS constructor 10001 CriticalStrikeRate expected=5
+PASS constructor 10001 explicit expected mapping HpRecover
+PASS constructor 10001 HpRecover expected=1.2
+PASS constructor 10001 explicit expected mapping MpRecover
+PASS constructor 10001 MpRecover expected=1.2
+PASS constructor 10001 explicit expected mapping MaxHp
+PASS constructor 10001 MaxHp expected=283
+PASS constructor 10001 explicit expected mapping MaxMp
+PASS constructor 10001 MaxMp expected=35
+PASS constructor 10001 explicit expected mapping MaxExp
+PASS constructor 10001 MaxExp expected=500
+PASS constructor 10001 explicit expected mapping Power
+PASS constructor 10001 Power expected=0
+PASS constructor 10001 explicit expected mapping Attack
+PASS constructor 10001 Attack expected=50
+PASS constructor 10001 explicit expected mapping Defense
+PASS constructor 10001 Defense expected=18
+PASS constructor 10001 explicit expected mapping MaxSpeed
+PASS constructor 10001 MaxSpeed expected=3
+PASS constructor 10001 explicit expected mapping Shield
+PASS constructor 10001 Shield expected=0
+PASS constructor 10001 explicit expected mapping LightRes
+PASS constructor 10001 LightRes expected=0
+PASS constructor 10001 explicit expected mapping IceRes
+PASS constructor 10001 IceRes expected=0
+PASS constructor 10001 explicit expected mapping DarkRes
+PASS constructor 10001 DarkRes expected=0
+PASS constructor 10001 explicit expected mapping FireRes
+PASS constructor 10001 FireRes expected=0
+PASS constructor 10001 explicit expected mapping Damage2Mp
+PASS constructor 10001 Damage2Mp expected=0
+PASS constructor 10001 explicit expected mapping AttackSpeed
+PASS constructor 10001 AttackSpeed expected=0
+PASS constructor 10001 explicit expected mapping SuckHp
+PASS constructor 10001 SuckHp expected=0
+PASS constructor 10001 explicit expected mapping SuckMp
+PASS constructor 10001 SuckMp expected=0
+PASS constructor 10001 explicit expected mapping Thorns
+PASS constructor 10001 Thorns expected=0
+PASS constructor 10001 explicit expected mapping Lucky
+PASS constructor 10001 Lucky expected=0
+PASS constructor 10001 explicit expected mapping Hp5Rate
+PASS constructor 10001 Hp5Rate expected=0
+PASS constructor 10001 explicit expected mapping Mp5Rate
+PASS constructor 10001 Mp5Rate expected=0
+PASS constructor 10001 explicit expected mapping IncreaseDmg
+PASS constructor 10001 IncreaseDmg expected=0
+PASS constructor 10001 explicit expected mapping MitigationDmg
+PASS constructor 10001 MitigationDmg expected=0
+PASS property and array snapshots detached 10001
+PASS SetLevel 10001 explicit expected mapping Score
+PASS SetLevel 10001 Score expected=0
+PASS SetLevel 10001 explicit expected mapping Level
+PASS SetLevel 10001 Level expected=2
+PASS SetLevel 10001 explicit expected mapping PlayerId
+PASS SetLevel 10001 PlayerId expected=0
+PASS SetLevel 10001 explicit expected mapping Hp
+PASS SetLevel 10001 Hp expected=318
+PASS SetLevel 10001 explicit expected mapping Mp
+PASS SetLevel 10001 Mp expected=43
+PASS SetLevel 10001 explicit expected mapping Hatred
+PASS SetLevel 10001 Hatred expected=0
+PASS SetLevel 10001 explicit expected mapping Experience
+PASS SetLevel 10001 Experience expected=0
+PASS SetLevel 10001 explicit expected mapping Murderer
+PASS SetLevel 10001 Murderer expected=0
+PASS SetLevel 10001 explicit expected mapping Talent
+PASS SetLevel 10001 Talent expected=0
+PASS SetLevel 10001 explicit expected mapping Damage
+PASS SetLevel 10001 Damage expected=0
+PASS SetLevel 10001 explicit expected mapping Heal
+PASS SetLevel 10001 Heal expected=0
+PASS SetLevel 10001 explicit expected mapping Walk
+PASS SetLevel 10001 Walk expected=1
+PASS SetLevel 10001 explicit expected mapping Speed
+PASS SetLevel 10001 Speed expected=3
+PASS SetLevel 10001 explicit expected mapping AngularSpeed
+PASS SetLevel 10001 AngularSpeed expected=380
+PASS SetLevel 10001 explicit expected mapping Strength
+PASS SetLevel 10001 Strength expected=8
+PASS SetLevel 10001 explicit expected mapping Agility
+PASS SetLevel 10001 Agility expected=3
+PASS SetLevel 10001 explicit expected mapping Wit
+PASS SetLevel 10001 Wit expected=4
+PASS SetLevel 10001 explicit expected mapping Stamina
+PASS SetLevel 10001 Stamina expected=9
+PASS SetLevel 10001 explicit expected mapping Spirit
+PASS SetLevel 10001 Spirit expected=5
+PASS SetLevel 10001 explicit expected mapping HitRate
+PASS SetLevel 10001 HitRate expected=86
+PASS SetLevel 10001 explicit expected mapping DodgeRate
+PASS SetLevel 10001 DodgeRate expected=5
+PASS SetLevel 10001 explicit expected mapping BlockRate
+PASS SetLevel 10001 BlockRate expected=8
+PASS SetLevel 10001 explicit expected mapping Light
+PASS SetLevel 10001 Light expected=0
+PASS SetLevel 10001 explicit expected mapping Fire
+PASS SetLevel 10001 Fire expected=0
+PASS SetLevel 10001 explicit expected mapping Ice
+PASS SetLevel 10001 Ice expected=0
+PASS SetLevel 10001 explicit expected mapping Dark
+PASS SetLevel 10001 Dark expected=0
+PASS SetLevel 10001 explicit expected mapping CriticalRate
+PASS SetLevel 10001 CriticalRate expected=10
+PASS SetLevel 10001 explicit expected mapping CriticalStrikeRate
+PASS SetLevel 10001 CriticalStrikeRate expected=5
+PASS SetLevel 10001 explicit expected mapping HpRecover
+PASS SetLevel 10001 HpRecover expected=1.5
+PASS SetLevel 10001 explicit expected mapping MpRecover
+PASS SetLevel 10001 MpRecover expected=1.5
+PASS SetLevel 10001 explicit expected mapping MaxHp
+PASS SetLevel 10001 MaxHp expected=318
+PASS SetLevel 10001 explicit expected mapping MaxMp
+PASS SetLevel 10001 MaxMp expected=43
+PASS SetLevel 10001 explicit expected mapping MaxExp
+PASS SetLevel 10001 MaxExp expected=1000
+PASS SetLevel 10001 explicit expected mapping Power
+PASS SetLevel 10001 Power expected=0
+PASS SetLevel 10001 explicit expected mapping Attack
+PASS SetLevel 10001 Attack expected=53
+PASS SetLevel 10001 explicit expected mapping Defense
+PASS SetLevel 10001 Defense expected=20
+PASS SetLevel 10001 explicit expected mapping MaxSpeed
+PASS SetLevel 10001 MaxSpeed expected=3
+PASS SetLevel 10001 explicit expected mapping Shield
+PASS SetLevel 10001 Shield expected=0
+PASS SetLevel 10001 explicit expected mapping LightRes
+PASS SetLevel 10001 LightRes expected=0
+PASS SetLevel 10001 explicit expected mapping IceRes
+PASS SetLevel 10001 IceRes expected=0
+PASS SetLevel 10001 explicit expected mapping DarkRes
+PASS SetLevel 10001 DarkRes expected=0
+PASS SetLevel 10001 explicit expected mapping FireRes
+PASS SetLevel 10001 FireRes expected=0
+PASS SetLevel 10001 explicit expected mapping Damage2Mp
+PASS SetLevel 10001 Damage2Mp expected=0
+PASS SetLevel 10001 explicit expected mapping AttackSpeed
+PASS SetLevel 10001 AttackSpeed expected=0
+PASS SetLevel 10001 explicit expected mapping SuckHp
+PASS SetLevel 10001 SuckHp expected=0
+PASS SetLevel 10001 explicit expected mapping SuckMp
+PASS SetLevel 10001 SuckMp expected=0
+PASS SetLevel 10001 explicit expected mapping Thorns
+PASS SetLevel 10001 Thorns expected=0
+PASS SetLevel 10001 explicit expected mapping Lucky
+PASS SetLevel 10001 Lucky expected=0
+PASS SetLevel 10001 explicit expected mapping Hp5Rate
+PASS SetLevel 10001 Hp5Rate expected=0
+PASS SetLevel 10001 explicit expected mapping Mp5Rate
+PASS SetLevel 10001 Mp5Rate expected=0
+PASS SetLevel 10001 explicit expected mapping IncreaseDmg
+PASS SetLevel 10001 IncreaseDmg expected=0
+PASS SetLevel 10001 explicit expected mapping MitigationDmg
+PASS SetLevel 10001 MitigationDmg expected=0
+PASS AddExperience 10001 explicit expected mapping Score
+PASS AddExperience 10001 Score expected=0
+PASS AddExperience 10001 explicit expected mapping Level
+PASS AddExperience 10001 Level expected=3
+PASS AddExperience 10001 explicit expected mapping PlayerId
+PASS AddExperience 10001 PlayerId expected=0
+PASS AddExperience 10001 explicit expected mapping Hp
+PASS AddExperience 10001 Hp expected=357
+PASS AddExperience 10001 explicit expected mapping Mp
+PASS AddExperience 10001 Mp expected=46
+PASS AddExperience 10001 explicit expected mapping Hatred
+PASS AddExperience 10001 Hatred expected=0
+PASS AddExperience 10001 explicit expected mapping Experience
+PASS AddExperience 10001 Experience expected=7
+PASS AddExperience 10001 explicit expected mapping Murderer
+PASS AddExperience 10001 Murderer expected=0
+PASS AddExperience 10001 explicit expected mapping Talent
+PASS AddExperience 10001 Talent expected=0
+PASS AddExperience 10001 explicit expected mapping Damage
+PASS AddExperience 10001 Damage expected=0
+PASS AddExperience 10001 explicit expected mapping Heal
+PASS AddExperience 10001 Heal expected=0
+PASS AddExperience 10001 explicit expected mapping Walk
+PASS AddExperience 10001 Walk expected=1
+PASS AddExperience 10001 explicit expected mapping Speed
+PASS AddExperience 10001 Speed expected=3
+PASS AddExperience 10001 explicit expected mapping AngularSpeed
+PASS AddExperience 10001 AngularSpeed expected=380
+PASS AddExperience 10001 explicit expected mapping Strength
+PASS AddExperience 10001 Strength expected=10
+PASS AddExperience 10001 explicit expected mapping Agility
+PASS AddExperience 10001 Agility expected=4
+PASS AddExperience 10001 explicit expected mapping Wit
+PASS AddExperience 10001 Wit expected=4
+PASS AddExperience 10001 explicit expected mapping Stamina
+PASS AddExperience 10001 Stamina expected=10
+PASS AddExperience 10001 explicit expected mapping Spirit
+PASS AddExperience 10001 Spirit expected=6
+PASS AddExperience 10001 explicit expected mapping HitRate
+PASS AddExperience 10001 HitRate expected=86
+PASS AddExperience 10001 explicit expected mapping DodgeRate
+PASS AddExperience 10001 DodgeRate expected=5
+PASS AddExperience 10001 explicit expected mapping BlockRate
+PASS AddExperience 10001 BlockRate expected=8
+PASS AddExperience 10001 explicit expected mapping Light
+PASS AddExperience 10001 Light expected=0
+PASS AddExperience 10001 explicit expected mapping Fire
+PASS AddExperience 10001 Fire expected=0
+PASS AddExperience 10001 explicit expected mapping Ice
+PASS AddExperience 10001 Ice expected=0
+PASS AddExperience 10001 explicit expected mapping Dark
+PASS AddExperience 10001 Dark expected=0
+PASS AddExperience 10001 explicit expected mapping CriticalRate
+PASS AddExperience 10001 CriticalRate expected=10
+PASS AddExperience 10001 explicit expected mapping CriticalStrikeRate
+PASS AddExperience 10001 CriticalStrikeRate expected=5
+PASS AddExperience 10001 explicit expected mapping HpRecover
+PASS AddExperience 10001 HpRecover expected=1.8
+PASS AddExperience 10001 explicit expected mapping MpRecover
+PASS AddExperience 10001 MpRecover expected=1.8
+PASS AddExperience 10001 explicit expected mapping MaxHp
+PASS AddExperience 10001 MaxHp expected=357
+PASS AddExperience 10001 explicit expected mapping MaxMp
+PASS AddExperience 10001 MaxMp expected=46
+PASS AddExperience 10001 explicit expected mapping MaxExp
+PASS AddExperience 10001 MaxExp expected=1500
+PASS AddExperience 10001 explicit expected mapping Power
+PASS AddExperience 10001 Power expected=0
+PASS AddExperience 10001 explicit expected mapping Attack
+PASS AddExperience 10001 Attack expected=63
+PASS AddExperience 10001 explicit expected mapping Defense
+PASS AddExperience 10001 Defense expected=24
+PASS AddExperience 10001 explicit expected mapping MaxSpeed
+PASS AddExperience 10001 MaxSpeed expected=3
+PASS AddExperience 10001 explicit expected mapping Shield
+PASS AddExperience 10001 Shield expected=0
+PASS AddExperience 10001 explicit expected mapping LightRes
+PASS AddExperience 10001 LightRes expected=0
+PASS AddExperience 10001 explicit expected mapping IceRes
+PASS AddExperience 10001 IceRes expected=0
+PASS AddExperience 10001 explicit expected mapping DarkRes
+PASS AddExperience 10001 DarkRes expected=0
+PASS AddExperience 10001 explicit expected mapping FireRes
+PASS AddExperience 10001 FireRes expected=0
+PASS AddExperience 10001 explicit expected mapping Damage2Mp
+PASS AddExperience 10001 Damage2Mp expected=0
+PASS AddExperience 10001 explicit expected mapping AttackSpeed
+PASS AddExperience 10001 AttackSpeed expected=0
+PASS AddExperience 10001 explicit expected mapping SuckHp
+PASS AddExperience 10001 SuckHp expected=0
+PASS AddExperience 10001 explicit expected mapping SuckMp
+PASS AddExperience 10001 SuckMp expected=0
+PASS AddExperience 10001 explicit expected mapping Thorns
+PASS AddExperience 10001 Thorns expected=0
+PASS AddExperience 10001 explicit expected mapping Lucky
+PASS AddExperience 10001 Lucky expected=0
+PASS AddExperience 10001 explicit expected mapping Hp5Rate
+PASS AddExperience 10001 Hp5Rate expected=0
+PASS AddExperience 10001 explicit expected mapping Mp5Rate
+PASS AddExperience 10001 Mp5Rate expected=0
+PASS AddExperience 10001 explicit expected mapping IncreaseDmg
+PASS AddExperience 10001 IncreaseDmg expected=0
+PASS AddExperience 10001 explicit expected mapping MitigationDmg
+PASS AddExperience 10001 MitigationDmg expected=0
+PASS Restore 10001 explicit expected mapping Score
+PASS Restore 10001 Score expected=0
+PASS Restore 10001 explicit expected mapping Level
+PASS Restore 10001 Level expected=3
+PASS Restore 10001 explicit expected mapping PlayerId
+PASS Restore 10001 PlayerId expected=0
+PASS Restore 10001 explicit expected mapping Hp
+PASS Restore 10001 Hp expected=357
+PASS Restore 10001 explicit expected mapping Mp
+PASS Restore 10001 Mp expected=46
+PASS Restore 10001 explicit expected mapping Hatred
+PASS Restore 10001 Hatred expected=0
+PASS Restore 10001 explicit expected mapping Experience
+PASS Restore 10001 Experience expected=7
+PASS Restore 10001 explicit expected mapping Murderer
+PASS Restore 10001 Murderer expected=0
+PASS Restore 10001 explicit expected mapping Talent
+PASS Restore 10001 Talent expected=0
+PASS Restore 10001 explicit expected mapping Damage
+PASS Restore 10001 Damage expected=0
+PASS Restore 10001 explicit expected mapping Heal
+PASS Restore 10001 Heal expected=0
+PASS Restore 10001 explicit expected mapping Walk
+PASS Restore 10001 Walk expected=1
+PASS Restore 10001 explicit expected mapping Speed
+PASS Restore 10001 Speed expected=3
+PASS Restore 10001 explicit expected mapping AngularSpeed
+PASS Restore 10001 AngularSpeed expected=380
+PASS Restore 10001 explicit expected mapping Strength
+PASS Restore 10001 Strength expected=10
+PASS Restore 10001 explicit expected mapping Agility
+PASS Restore 10001 Agility expected=4
+PASS Restore 10001 explicit expected mapping Wit
+PASS Restore 10001 Wit expected=4
+PASS Restore 10001 explicit expected mapping Stamina
+PASS Restore 10001 Stamina expected=10
+PASS Restore 10001 explicit expected mapping Spirit
+PASS Restore 10001 Spirit expected=6
+PASS Restore 10001 explicit expected mapping HitRate
+PASS Restore 10001 HitRate expected=86
+PASS Restore 10001 explicit expected mapping DodgeRate
+PASS Restore 10001 DodgeRate expected=5
+PASS Restore 10001 explicit expected mapping BlockRate
+PASS Restore 10001 BlockRate expected=8
+PASS Restore 10001 explicit expected mapping Light
+PASS Restore 10001 Light expected=0
+PASS Restore 10001 explicit expected mapping Fire
+PASS Restore 10001 Fire expected=0
+PASS Restore 10001 explicit expected mapping Ice
+PASS Restore 10001 Ice expected=0
+PASS Restore 10001 explicit expected mapping Dark
+PASS Restore 10001 Dark expected=0
+PASS Restore 10001 explicit expected mapping CriticalRate
+PASS Restore 10001 CriticalRate expected=10
+PASS Restore 10001 explicit expected mapping CriticalStrikeRate
+PASS Restore 10001 CriticalStrikeRate expected=5
+PASS Restore 10001 explicit expected mapping HpRecover
+PASS Restore 10001 HpRecover expected=1.8
+PASS Restore 10001 explicit expected mapping MpRecover
+PASS Restore 10001 MpRecover expected=1.8
+PASS Restore 10001 explicit expected mapping MaxHp
+PASS Restore 10001 MaxHp expected=357
+PASS Restore 10001 explicit expected mapping MaxMp
+PASS Restore 10001 MaxMp expected=46
+PASS Restore 10001 explicit expected mapping MaxExp
+PASS Restore 10001 MaxExp expected=1500
+PASS Restore 10001 explicit expected mapping Power
+PASS Restore 10001 Power expected=0
+PASS Restore 10001 explicit expected mapping Attack
+PASS Restore 10001 Attack expected=63
+PASS Restore 10001 explicit expected mapping Defense
+PASS Restore 10001 Defense expected=24
+PASS Restore 10001 explicit expected mapping MaxSpeed
+PASS Restore 10001 MaxSpeed expected=3
+PASS Restore 10001 explicit expected mapping Shield
+PASS Restore 10001 Shield expected=0
+PASS Restore 10001 explicit expected mapping LightRes
+PASS Restore 10001 LightRes expected=0
+PASS Restore 10001 explicit expected mapping IceRes
+PASS Restore 10001 IceRes expected=0
+PASS Restore 10001 explicit expected mapping DarkRes
+PASS Restore 10001 DarkRes expected=0
+PASS Restore 10001 explicit expected mapping FireRes
+PASS Restore 10001 FireRes expected=0
+PASS Restore 10001 explicit expected mapping Damage2Mp
+PASS Restore 10001 Damage2Mp expected=0
+PASS Restore 10001 explicit expected mapping AttackSpeed
+PASS Restore 10001 AttackSpeed expected=0
+PASS Restore 10001 explicit expected mapping SuckHp
+PASS Restore 10001 SuckHp expected=0
+PASS Restore 10001 explicit expected mapping SuckMp
+PASS Restore 10001 SuckMp expected=0
+PASS Restore 10001 explicit expected mapping Thorns
+PASS Restore 10001 Thorns expected=0
+PASS Restore 10001 explicit expected mapping Lucky
+PASS Restore 10001 Lucky expected=0
+PASS Restore 10001 explicit expected mapping Hp5Rate
+PASS Restore 10001 Hp5Rate expected=0
+PASS Restore 10001 explicit expected mapping Mp5Rate
+PASS Restore 10001 Mp5Rate expected=0
+PASS Restore 10001 explicit expected mapping IncreaseDmg
+PASS Restore 10001 IncreaseDmg expected=0
+PASS Restore 10001 explicit expected mapping MitigationDmg
+PASS Restore 10001 MitigationDmg expected=0
+PASS restore property equality 10001
+PASS invalid Restore preserves data and every property 10001
+PASS persistence reconstructs every property 10001
+PASS constructor 10002 explicit expected mapping Score
+PASS constructor 10002 Score expected=0
+PASS constructor 10002 explicit expected mapping Level
+PASS constructor 10002 Level expected=1
+PASS constructor 10002 explicit expected mapping PlayerId
+PASS constructor 10002 PlayerId expected=0
+PASS constructor 10002 explicit expected mapping Hp
+PASS constructor 10002 Hp expected=131
+PASS constructor 10002 explicit expected mapping Mp
+PASS constructor 10002 Mp expected=70
+PASS constructor 10002 explicit expected mapping Hatred
+PASS constructor 10002 Hatred expected=0
+PASS constructor 10002 explicit expected mapping Experience
+PASS constructor 10002 Experience expected=0
+PASS constructor 10002 explicit expected mapping Murderer
+PASS constructor 10002 Murderer expected=0
+PASS constructor 10002 explicit expected mapping Talent
+PASS constructor 10002 Talent expected=0
+PASS constructor 10002 explicit expected mapping Damage
+PASS constructor 10002 Damage expected=0
+PASS constructor 10002 explicit expected mapping Heal
+PASS constructor 10002 Heal expected=0
+PASS constructor 10002 explicit expected mapping Walk
+PASS constructor 10002 Walk expected=1
+PASS constructor 10002 explicit expected mapping Speed
+PASS constructor 10002 Speed expected=2.5
+PASS constructor 10002 explicit expected mapping AngularSpeed
+PASS constructor 10002 AngularSpeed expected=380
+PASS constructor 10002 explicit expected mapping Strength
+PASS constructor 10002 Strength expected=4
+PASS constructor 10002 explicit expected mapping Agility
+PASS constructor 10002 Agility expected=3
+PASS constructor 10002 explicit expected mapping Wit
+PASS constructor 10002 Wit expected=10
+PASS constructor 10002 explicit expected mapping Stamina
+PASS constructor 10002 Stamina expected=5
+PASS constructor 10002 explicit expected mapping Spirit
+PASS constructor 10002 Spirit expected=15
+PASS constructor 10002 explicit expected mapping HitRate
+PASS constructor 10002 HitRate expected=86
+PASS constructor 10002 explicit expected mapping DodgeRate
+PASS constructor 10002 DodgeRate expected=5
+PASS constructor 10002 explicit expected mapping BlockRate
+PASS constructor 10002 BlockRate expected=8
+PASS constructor 10002 explicit expected mapping Light
+PASS constructor 10002 Light expected=0
+PASS constructor 10002 explicit expected mapping Fire
+PASS constructor 10002 Fire expected=0
+PASS constructor 10002 explicit expected mapping Ice
+PASS constructor 10002 Ice expected=0
+PASS constructor 10002 explicit expected mapping Dark
+PASS constructor 10002 Dark expected=0
+PASS constructor 10002 explicit expected mapping CriticalRate
+PASS constructor 10002 CriticalRate expected=10
+PASS constructor 10002 explicit expected mapping CriticalStrikeRate
+PASS constructor 10002 CriticalStrikeRate expected=5
+PASS constructor 10002 explicit expected mapping HpRecover
+PASS constructor 10002 HpRecover expected=4.5
+PASS constructor 10002 explicit expected mapping MpRecover
+PASS constructor 10002 MpRecover expected=4.5
+PASS constructor 10002 explicit expected mapping MaxHp
+PASS constructor 10002 MaxHp expected=131
+PASS constructor 10002 explicit expected mapping MaxMp
+PASS constructor 10002 MaxMp expected=70
+PASS constructor 10002 explicit expected mapping MaxExp
+PASS constructor 10002 MaxExp expected=500
+PASS constructor 10002 explicit expected mapping Power
+PASS constructor 10002 Power expected=0
+PASS constructor 10002 explicit expected mapping Attack
+PASS constructor 10002 Attack expected=57
+PASS constructor 10002 explicit expected mapping Defense
+PASS constructor 10002 Defense expected=17
+PASS constructor 10002 explicit expected mapping MaxSpeed
+PASS constructor 10002 MaxSpeed expected=2.5
+PASS constructor 10002 explicit expected mapping Shield
+PASS constructor 10002 Shield expected=0
+PASS constructor 10002 explicit expected mapping LightRes
+PASS constructor 10002 LightRes expected=0
+PASS constructor 10002 explicit expected mapping IceRes
+PASS constructor 10002 IceRes expected=0
+PASS constructor 10002 explicit expected mapping DarkRes
+PASS constructor 10002 DarkRes expected=0
+PASS constructor 10002 explicit expected mapping FireRes
+PASS constructor 10002 FireRes expected=0
+PASS constructor 10002 explicit expected mapping Damage2Mp
+PASS constructor 10002 Damage2Mp expected=0
+PASS constructor 10002 explicit expected mapping AttackSpeed
+PASS constructor 10002 AttackSpeed expected=0
+PASS constructor 10002 explicit expected mapping SuckHp
+PASS constructor 10002 SuckHp expected=0
+PASS constructor 10002 explicit expected mapping SuckMp
+PASS constructor 10002 SuckMp expected=0
+PASS constructor 10002 explicit expected mapping Thorns
+PASS constructor 10002 Thorns expected=0
+PASS constructor 10002 explicit expected mapping Lucky
+PASS constructor 10002 Lucky expected=0
+PASS constructor 10002 explicit expected mapping Hp5Rate
+PASS constructor 10002 Hp5Rate expected=0
+PASS constructor 10002 explicit expected mapping Mp5Rate
+PASS constructor 10002 Mp5Rate expected=0
+PASS constructor 10002 explicit expected mapping IncreaseDmg
+PASS constructor 10002 IncreaseDmg expected=0
+PASS constructor 10002 explicit expected mapping MitigationDmg
+PASS constructor 10002 MitigationDmg expected=0
+PASS property and array snapshots detached 10002
+PASS SetLevel 10002 explicit expected mapping Score
+PASS SetLevel 10002 Score expected=0
+PASS SetLevel 10002 explicit expected mapping Level
+PASS SetLevel 10002 Level expected=2
+PASS SetLevel 10002 explicit expected mapping PlayerId
+PASS SetLevel 10002 PlayerId expected=0
+PASS SetLevel 10002 explicit expected mapping Hp
+PASS SetLevel 10002 Hp expected=141
+PASS SetLevel 10002 explicit expected mapping Mp
+PASS SetLevel 10002 Mp expected=78
+PASS SetLevel 10002 explicit expected mapping Hatred
+PASS SetLevel 10002 Hatred expected=0
+PASS SetLevel 10002 explicit expected mapping Experience
+PASS SetLevel 10002 Experience expected=0
+PASS SetLevel 10002 explicit expected mapping Murderer
+PASS SetLevel 10002 Murderer expected=0
+PASS SetLevel 10002 explicit expected mapping Talent
+PASS SetLevel 10002 Talent expected=0
+PASS SetLevel 10002 explicit expected mapping Damage
+PASS SetLevel 10002 Damage expected=0
+PASS SetLevel 10002 explicit expected mapping Heal
+PASS SetLevel 10002 Heal expected=0
+PASS SetLevel 10002 explicit expected mapping Walk
+PASS SetLevel 10002 Walk expected=1
+PASS SetLevel 10002 explicit expected mapping Speed
+PASS SetLevel 10002 Speed expected=2.5
+PASS SetLevel 10002 explicit expected mapping AngularSpeed
+PASS SetLevel 10002 AngularSpeed expected=380
+PASS SetLevel 10002 explicit expected mapping Strength
+PASS SetLevel 10002 Strength expected=4
+PASS SetLevel 10002 explicit expected mapping Agility
+PASS SetLevel 10002 Agility expected=3
+PASS SetLevel 10002 explicit expected mapping Wit
+PASS SetLevel 10002 Wit expected=11
+PASS SetLevel 10002 explicit expected mapping Stamina
+PASS SetLevel 10002 Stamina expected=5
+PASS SetLevel 10002 explicit expected mapping Spirit
+PASS SetLevel 10002 Spirit expected=17
+PASS SetLevel 10002 explicit expected mapping HitRate
+PASS SetLevel 10002 HitRate expected=86
+PASS SetLevel 10002 explicit expected mapping DodgeRate
+PASS SetLevel 10002 DodgeRate expected=5
+PASS SetLevel 10002 explicit expected mapping BlockRate
+PASS SetLevel 10002 BlockRate expected=8
+PASS SetLevel 10002 explicit expected mapping Light
+PASS SetLevel 10002 Light expected=0
+PASS SetLevel 10002 explicit expected mapping Fire
+PASS SetLevel 10002 Fire expected=0
+PASS SetLevel 10002 explicit expected mapping Ice
+PASS SetLevel 10002 Ice expected=0
+PASS SetLevel 10002 explicit expected mapping Dark
+PASS SetLevel 10002 Dark expected=0
+PASS SetLevel 10002 explicit expected mapping CriticalRate
+PASS SetLevel 10002 CriticalRate expected=10
+PASS SetLevel 10002 explicit expected mapping CriticalStrikeRate
+PASS SetLevel 10002 CriticalStrikeRate expected=5
+PASS SetLevel 10002 explicit expected mapping HpRecover
+PASS SetLevel 10002 HpRecover expected=5.1
+PASS SetLevel 10002 explicit expected mapping MpRecover
+PASS SetLevel 10002 MpRecover expected=5.1
+PASS SetLevel 10002 explicit expected mapping MaxHp
+PASS SetLevel 10002 MaxHp expected=141
+PASS SetLevel 10002 explicit expected mapping MaxMp
+PASS SetLevel 10002 MaxMp expected=78
+PASS SetLevel 10002 explicit expected mapping MaxExp
+PASS SetLevel 10002 MaxExp expected=1000
+PASS SetLevel 10002 explicit expected mapping Power
+PASS SetLevel 10002 Power expected=0
+PASS SetLevel 10002 explicit expected mapping Attack
+PASS SetLevel 10002 Attack expected=63
+PASS SetLevel 10002 explicit expected mapping Defense
+PASS SetLevel 10002 Defense expected=19
+PASS SetLevel 10002 explicit expected mapping MaxSpeed
+PASS SetLevel 10002 MaxSpeed expected=2.5
+PASS SetLevel 10002 explicit expected mapping Shield
+PASS SetLevel 10002 Shield expected=0
+PASS SetLevel 10002 explicit expected mapping LightRes
+PASS SetLevel 10002 LightRes expected=0
+PASS SetLevel 10002 explicit expected mapping IceRes
+PASS SetLevel 10002 IceRes expected=0
+PASS SetLevel 10002 explicit expected mapping DarkRes
+PASS SetLevel 10002 DarkRes expected=0
+PASS SetLevel 10002 explicit expected mapping FireRes
+PASS SetLevel 10002 FireRes expected=0
+PASS SetLevel 10002 explicit expected mapping Damage2Mp
+PASS SetLevel 10002 Damage2Mp expected=0
+PASS SetLevel 10002 explicit expected mapping AttackSpeed
+PASS SetLevel 10002 AttackSpeed expected=0
+PASS SetLevel 10002 explicit expected mapping SuckHp
+PASS SetLevel 10002 SuckHp expected=0
+PASS SetLevel 10002 explicit expected mapping SuckMp
+PASS SetLevel 10002 SuckMp expected=0
+PASS SetLevel 10002 explicit expected mapping Thorns
+PASS SetLevel 10002 Thorns expected=0
+PASS SetLevel 10002 explicit expected mapping Lucky
+PASS SetLevel 10002 Lucky expected=0
+PASS SetLevel 10002 explicit expected mapping Hp5Rate
+PASS SetLevel 10002 Hp5Rate expected=0
+PASS SetLevel 10002 explicit expected mapping Mp5Rate
+PASS SetLevel 10002 Mp5Rate expected=0
+PASS SetLevel 10002 explicit expected mapping IncreaseDmg
+PASS SetLevel 10002 IncreaseDmg expected=0
+PASS SetLevel 10002 explicit expected mapping MitigationDmg
+PASS SetLevel 10002 MitigationDmg expected=0
+PASS AddExperience 10002 explicit expected mapping Score
+PASS AddExperience 10002 Score expected=0
+PASS AddExperience 10002 explicit expected mapping Level
+PASS AddExperience 10002 Level expected=3
+PASS AddExperience 10002 explicit expected mapping PlayerId
+PASS AddExperience 10002 PlayerId expected=0
+PASS AddExperience 10002 explicit expected mapping Hp
+PASS AddExperience 10002 Hp expected=163
+PASS AddExperience 10002 explicit expected mapping Mp
+PASS AddExperience 10002 Mp expected=86
+PASS AddExperience 10002 explicit expected mapping Hatred
+PASS AddExperience 10002 Hatred expected=0
+PASS AddExperience 10002 explicit expected mapping Experience
+PASS AddExperience 10002 Experience expected=7
+PASS AddExperience 10002 explicit expected mapping Murderer
+PASS AddExperience 10002 Murderer expected=0
+PASS AddExperience 10002 explicit expected mapping Talent
+PASS AddExperience 10002 Talent expected=0
+PASS AddExperience 10002 explicit expected mapping Damage
+PASS AddExperience 10002 Damage expected=0
+PASS AddExperience 10002 explicit expected mapping Heal
+PASS AddExperience 10002 Heal expected=0
+PASS AddExperience 10002 explicit expected mapping Walk
+PASS AddExperience 10002 Walk expected=1
+PASS AddExperience 10002 explicit expected mapping Speed
+PASS AddExperience 10002 Speed expected=2.5
+PASS AddExperience 10002 explicit expected mapping AngularSpeed
+PASS AddExperience 10002 AngularSpeed expected=380
+PASS AddExperience 10002 explicit expected mapping Strength
+PASS AddExperience 10002 Strength expected=5
+PASS AddExperience 10002 explicit expected mapping Agility
+PASS AddExperience 10002 Agility expected=4
+PASS AddExperience 10002 explicit expected mapping Wit
+PASS AddExperience 10002 Wit expected=12
+PASS AddExperience 10002 explicit expected mapping Stamina
+PASS AddExperience 10002 Stamina expected=6
+PASS AddExperience 10002 explicit expected mapping Spirit
+PASS AddExperience 10002 Spirit expected=20
+PASS AddExperience 10002 explicit expected mapping HitRate
+PASS AddExperience 10002 HitRate expected=86
+PASS AddExperience 10002 explicit expected mapping DodgeRate
+PASS AddExperience 10002 DodgeRate expected=5
+PASS AddExperience 10002 explicit expected mapping BlockRate
+PASS AddExperience 10002 BlockRate expected=8
+PASS AddExperience 10002 explicit expected mapping Light
+PASS AddExperience 10002 Light expected=0
+PASS AddExperience 10002 explicit expected mapping Fire
+PASS AddExperience 10002 Fire expected=0
+PASS AddExperience 10002 explicit expected mapping Ice
+PASS AddExperience 10002 Ice expected=0
+PASS AddExperience 10002 explicit expected mapping Dark
+PASS AddExperience 10002 Dark expected=0
+PASS AddExperience 10002 explicit expected mapping CriticalRate
+PASS AddExperience 10002 CriticalRate expected=10
+PASS AddExperience 10002 explicit expected mapping CriticalStrikeRate
+PASS AddExperience 10002 CriticalStrikeRate expected=5
+PASS AddExperience 10002 explicit expected mapping HpRecover
+PASS AddExperience 10002 HpRecover expected=6
+PASS AddExperience 10002 explicit expected mapping MpRecover
+PASS AddExperience 10002 MpRecover expected=6
+PASS AddExperience 10002 explicit expected mapping MaxHp
+PASS AddExperience 10002 MaxHp expected=163
+PASS AddExperience 10002 explicit expected mapping MaxMp
+PASS AddExperience 10002 MaxMp expected=86
+PASS AddExperience 10002 explicit expected mapping MaxExp
+PASS AddExperience 10002 MaxExp expected=1500
+PASS AddExperience 10002 explicit expected mapping Power
+PASS AddExperience 10002 Power expected=0
+PASS AddExperience 10002 explicit expected mapping Attack
+PASS AddExperience 10002 Attack expected=72
+PASS AddExperience 10002 explicit expected mapping Defense
+PASS AddExperience 10002 Defense expected=22
+PASS AddExperience 10002 explicit expected mapping MaxSpeed
+PASS AddExperience 10002 MaxSpeed expected=2.5
+PASS AddExperience 10002 explicit expected mapping Shield
+PASS AddExperience 10002 Shield expected=0
+PASS AddExperience 10002 explicit expected mapping LightRes
+PASS AddExperience 10002 LightRes expected=0
+PASS AddExperience 10002 explicit expected mapping IceRes
+PASS AddExperience 10002 IceRes expected=0
+PASS AddExperience 10002 explicit expected mapping DarkRes
+PASS AddExperience 10002 DarkRes expected=0
+PASS AddExperience 10002 explicit expected mapping FireRes
+PASS AddExperience 10002 FireRes expected=0
+PASS AddExperience 10002 explicit expected mapping Damage2Mp
+PASS AddExperience 10002 Damage2Mp expected=0
+PASS AddExperience 10002 explicit expected mapping AttackSpeed
+PASS AddExperience 10002 AttackSpeed expected=0
+PASS AddExperience 10002 explicit expected mapping SuckHp
+PASS AddExperience 10002 SuckHp expected=0
+PASS AddExperience 10002 explicit expected mapping SuckMp
+PASS AddExperience 10002 SuckMp expected=0
+PASS AddExperience 10002 explicit expected mapping Thorns
+PASS AddExperience 10002 Thorns expected=0
+PASS AddExperience 10002 explicit expected mapping Lucky
+PASS AddExperience 10002 Lucky expected=0
+PASS AddExperience 10002 explicit expected mapping Hp5Rate
+PASS AddExperience 10002 Hp5Rate expected=0
+PASS AddExperience 10002 explicit expected mapping Mp5Rate
+PASS AddExperience 10002 Mp5Rate expected=0
+PASS AddExperience 10002 explicit expected mapping IncreaseDmg
+PASS AddExperience 10002 IncreaseDmg expected=0
+PASS AddExperience 10002 explicit expected mapping MitigationDmg
+PASS AddExperience 10002 MitigationDmg expected=0
+PASS Restore 10002 explicit expected mapping Score
+PASS Restore 10002 Score expected=0
+PASS Restore 10002 explicit expected mapping Level
+PASS Restore 10002 Level expected=3
+PASS Restore 10002 explicit expected mapping PlayerId
+PASS Restore 10002 PlayerId expected=0
+PASS Restore 10002 explicit expected mapping Hp
+PASS Restore 10002 Hp expected=163
+PASS Restore 10002 explicit expected mapping Mp
+PASS Restore 10002 Mp expected=86
+PASS Restore 10002 explicit expected mapping Hatred
+PASS Restore 10002 Hatred expected=0
+PASS Restore 10002 explicit expected mapping Experience
+PASS Restore 10002 Experience expected=7
+PASS Restore 10002 explicit expected mapping Murderer
+PASS Restore 10002 Murderer expected=0
+PASS Restore 10002 explicit expected mapping Talent
+PASS Restore 10002 Talent expected=0
+PASS Restore 10002 explicit expected mapping Damage
+PASS Restore 10002 Damage expected=0
+PASS Restore 10002 explicit expected mapping Heal
+PASS Restore 10002 Heal expected=0
+PASS Restore 10002 explicit expected mapping Walk
+PASS Restore 10002 Walk expected=1
+PASS Restore 10002 explicit expected mapping Speed
+PASS Restore 10002 Speed expected=2.5
+PASS Restore 10002 explicit expected mapping AngularSpeed
+PASS Restore 10002 AngularSpeed expected=380
+PASS Restore 10002 explicit expected mapping Strength
+PASS Restore 10002 Strength expected=5
+PASS Restore 10002 explicit expected mapping Agility
+PASS Restore 10002 Agility expected=4
+PASS Restore 10002 explicit expected mapping Wit
+PASS Restore 10002 Wit expected=12
+PASS Restore 10002 explicit expected mapping Stamina
+PASS Restore 10002 Stamina expected=6
+PASS Restore 10002 explicit expected mapping Spirit
+PASS Restore 10002 Spirit expected=20
+PASS Restore 10002 explicit expected mapping HitRate
+PASS Restore 10002 HitRate expected=86
+PASS Restore 10002 explicit expected mapping DodgeRate
+PASS Restore 10002 DodgeRate expected=5
+PASS Restore 10002 explicit expected mapping BlockRate
+PASS Restore 10002 BlockRate expected=8
+PASS Restore 10002 explicit expected mapping Light
+PASS Restore 10002 Light expected=0
+PASS Restore 10002 explicit expected mapping Fire
+PASS Restore 10002 Fire expected=0
+PASS Restore 10002 explicit expected mapping Ice
+PASS Restore 10002 Ice expected=0
+PASS Restore 10002 explicit expected mapping Dark
+PASS Restore 10002 Dark expected=0
+PASS Restore 10002 explicit expected mapping CriticalRate
+PASS Restore 10002 CriticalRate expected=10
+PASS Restore 10002 explicit expected mapping CriticalStrikeRate
+PASS Restore 10002 CriticalStrikeRate expected=5
+PASS Restore 10002 explicit expected mapping HpRecover
+PASS Restore 10002 HpRecover expected=6
+PASS Restore 10002 explicit expected mapping MpRecover
+PASS Restore 10002 MpRecover expected=6
+PASS Restore 10002 explicit expected mapping MaxHp
+PASS Restore 10002 MaxHp expected=163
+PASS Restore 10002 explicit expected mapping MaxMp
+PASS Restore 10002 MaxMp expected=86
+PASS Restore 10002 explicit expected mapping MaxExp
+PASS Restore 10002 MaxExp expected=1500
+PASS Restore 10002 explicit expected mapping Power
+PASS Restore 10002 Power expected=0
+PASS Restore 10002 explicit expected mapping Attack
+PASS Restore 10002 Attack expected=72
+PASS Restore 10002 explicit expected mapping Defense
+PASS Restore 10002 Defense expected=22
+PASS Restore 10002 explicit expected mapping MaxSpeed
+PASS Restore 10002 MaxSpeed expected=2.5
+PASS Restore 10002 explicit expected mapping Shield
+PASS Restore 10002 Shield expected=0
+PASS Restore 10002 explicit expected mapping LightRes
+PASS Restore 10002 LightRes expected=0
+PASS Restore 10002 explicit expected mapping IceRes
+PASS Restore 10002 IceRes expected=0
+PASS Restore 10002 explicit expected mapping DarkRes
+PASS Restore 10002 DarkRes expected=0
+PASS Restore 10002 explicit expected mapping FireRes
+PASS Restore 10002 FireRes expected=0
+PASS Restore 10002 explicit expected mapping Damage2Mp
+PASS Restore 10002 Damage2Mp expected=0
+PASS Restore 10002 explicit expected mapping AttackSpeed
+PASS Restore 10002 AttackSpeed expected=0
+PASS Restore 10002 explicit expected mapping SuckHp
+PASS Restore 10002 SuckHp expected=0
+PASS Restore 10002 explicit expected mapping SuckMp
+PASS Restore 10002 SuckMp expected=0
+PASS Restore 10002 explicit expected mapping Thorns
+PASS Restore 10002 Thorns expected=0
+PASS Restore 10002 explicit expected mapping Lucky
+PASS Restore 10002 Lucky expected=0
+PASS Restore 10002 explicit expected mapping Hp5Rate
+PASS Restore 10002 Hp5Rate expected=0
+PASS Restore 10002 explicit expected mapping Mp5Rate
+PASS Restore 10002 Mp5Rate expected=0
+PASS Restore 10002 explicit expected mapping IncreaseDmg
+PASS Restore 10002 IncreaseDmg expected=0
+PASS Restore 10002 explicit expected mapping MitigationDmg
+PASS Restore 10002 MitigationDmg expected=0
+PASS restore property equality 10002
+PASS invalid Restore preserves data and every property 10002
+PASS persistence reconstructs every property 10002
+PASS constructor 10003 explicit expected mapping Score
+PASS constructor 10003 Score expected=0
+PASS constructor 10003 explicit expected mapping Level
+PASS constructor 10003 Level expected=1
+PASS constructor 10003 explicit expected mapping PlayerId
+PASS constructor 10003 PlayerId expected=0
+PASS constructor 10003 explicit expected mapping Hp
+PASS constructor 10003 Hp expected=222
+PASS constructor 10003 explicit expected mapping Mp
+PASS constructor 10003 Mp expected=60
+PASS constructor 10003 explicit expected mapping Hatred
+PASS constructor 10003 Hatred expected=0
+PASS constructor 10003 explicit expected mapping Experience
+PASS constructor 10003 Experience expected=0
+PASS constructor 10003 explicit expected mapping Murderer
+PASS constructor 10003 Murderer expected=0
+PASS constructor 10003 explicit expected mapping Talent
+PASS constructor 10003 Talent expected=0
+PASS constructor 10003 explicit expected mapping Damage
+PASS constructor 10003 Damage expected=0
+PASS constructor 10003 explicit expected mapping Heal
+PASS constructor 10003 Heal expected=0
+PASS constructor 10003 explicit expected mapping Walk
+PASS constructor 10003 Walk expected=1
+PASS constructor 10003 explicit expected mapping Speed
+PASS constructor 10003 Speed expected=2.5
+PASS constructor 10003 explicit expected mapping AngularSpeed
+PASS constructor 10003 AngularSpeed expected=380
+PASS constructor 10003 explicit expected mapping Strength
+PASS constructor 10003 Strength expected=4
+PASS constructor 10003 explicit expected mapping Agility
+PASS constructor 10003 Agility expected=5
+PASS constructor 10003 explicit expected mapping Wit
+PASS constructor 10003 Wit expected=8
+PASS constructor 10003 explicit expected mapping Stamina
+PASS constructor 10003 Stamina expected=6
+PASS constructor 10003 explicit expected mapping Spirit
+PASS constructor 10003 Spirit expected=11
+PASS constructor 10003 explicit expected mapping HitRate
+PASS constructor 10003 HitRate expected=86
+PASS constructor 10003 explicit expected mapping DodgeRate
+PASS constructor 10003 DodgeRate expected=5
+PASS constructor 10003 explicit expected mapping BlockRate
+PASS constructor 10003 BlockRate expected=8
+PASS constructor 10003 explicit expected mapping Light
+PASS constructor 10003 Light expected=0
+PASS constructor 10003 explicit expected mapping Fire
+PASS constructor 10003 Fire expected=0
+PASS constructor 10003 explicit expected mapping Ice
+PASS constructor 10003 Ice expected=0
+PASS constructor 10003 explicit expected mapping Dark
+PASS constructor 10003 Dark expected=0
+PASS constructor 10003 explicit expected mapping CriticalRate
+PASS constructor 10003 CriticalRate expected=10
+PASS constructor 10003 explicit expected mapping CriticalStrikeRate
+PASS constructor 10003 CriticalStrikeRate expected=5
+PASS constructor 10003 explicit expected mapping HpRecover
+PASS constructor 10003 HpRecover expected=3.3
+PASS constructor 10003 explicit expected mapping MpRecover
+PASS constructor 10003 MpRecover expected=3.3
+PASS constructor 10003 explicit expected mapping MaxHp
+PASS constructor 10003 MaxHp expected=222
+PASS constructor 10003 explicit expected mapping MaxMp
+PASS constructor 10003 MaxMp expected=60
+PASS constructor 10003 explicit expected mapping MaxExp
+PASS constructor 10003 MaxExp expected=500
+PASS constructor 10003 explicit expected mapping Power
+PASS constructor 10003 Power expected=0
+PASS constructor 10003 explicit expected mapping Attack
+PASS constructor 10003 Attack expected=45
+PASS constructor 10003 explicit expected mapping Defense
+PASS constructor 10003 Defense expected=22
+PASS constructor 10003 explicit expected mapping MaxSpeed
+PASS constructor 10003 MaxSpeed expected=2.5
+PASS constructor 10003 explicit expected mapping Shield
+PASS constructor 10003 Shield expected=0
+PASS constructor 10003 explicit expected mapping LightRes
+PASS constructor 10003 LightRes expected=0
+PASS constructor 10003 explicit expected mapping IceRes
+PASS constructor 10003 IceRes expected=0
+PASS constructor 10003 explicit expected mapping DarkRes
+PASS constructor 10003 DarkRes expected=0
+PASS constructor 10003 explicit expected mapping FireRes
+PASS constructor 10003 FireRes expected=0
+PASS constructor 10003 explicit expected mapping Damage2Mp
+PASS constructor 10003 Damage2Mp expected=0
+PASS constructor 10003 explicit expected mapping AttackSpeed
+PASS constructor 10003 AttackSpeed expected=0
+PASS constructor 10003 explicit expected mapping SuckHp
+PASS constructor 10003 SuckHp expected=0
+PASS constructor 10003 explicit expected mapping SuckMp
+PASS constructor 10003 SuckMp expected=0
+PASS constructor 10003 explicit expected mapping Thorns
+PASS constructor 10003 Thorns expected=0
+PASS constructor 10003 explicit expected mapping Lucky
+PASS constructor 10003 Lucky expected=0
+PASS constructor 10003 explicit expected mapping Hp5Rate
+PASS constructor 10003 Hp5Rate expected=0
+PASS constructor 10003 explicit expected mapping Mp5Rate
+PASS constructor 10003 Mp5Rate expected=0
+PASS constructor 10003 explicit expected mapping IncreaseDmg
+PASS constructor 10003 IncreaseDmg expected=0
+PASS constructor 10003 explicit expected mapping MitigationDmg
+PASS constructor 10003 MitigationDmg expected=0
+PASS property and array snapshots detached 10003
+PASS SetLevel 10003 explicit expected mapping Score
+PASS SetLevel 10003 Score expected=0
+PASS SetLevel 10003 explicit expected mapping Level
+PASS SetLevel 10003 Level expected=2
+PASS SetLevel 10003 explicit expected mapping PlayerId
+PASS SetLevel 10003 PlayerId expected=0
+PASS SetLevel 10003 explicit expected mapping Hp
+PASS SetLevel 10003 Hp expected=243
+PASS SetLevel 10003 explicit expected mapping Mp
+PASS SetLevel 10003 Mp expected=68
+PASS SetLevel 10003 explicit expected mapping Hatred
+PASS SetLevel 10003 Hatred expected=0
+PASS SetLevel 10003 explicit expected mapping Experience
+PASS SetLevel 10003 Experience expected=0
+PASS SetLevel 10003 explicit expected mapping Murderer
+PASS SetLevel 10003 Murderer expected=0
+PASS SetLevel 10003 explicit expected mapping Talent
+PASS SetLevel 10003 Talent expected=0
+PASS SetLevel 10003 explicit expected mapping Damage
+PASS SetLevel 10003 Damage expected=0
+PASS SetLevel 10003 explicit expected mapping Heal
+PASS SetLevel 10003 Heal expected=0
+PASS SetLevel 10003 explicit expected mapping Walk
+PASS SetLevel 10003 Walk expected=1
+PASS SetLevel 10003 explicit expected mapping Speed
+PASS SetLevel 10003 Speed expected=2.5
+PASS SetLevel 10003 explicit expected mapping AngularSpeed
+PASS SetLevel 10003 AngularSpeed expected=380
+PASS SetLevel 10003 explicit expected mapping Strength
+PASS SetLevel 10003 Strength expected=4
+PASS SetLevel 10003 explicit expected mapping Agility
+PASS SetLevel 10003 Agility expected=5
+PASS SetLevel 10003 explicit expected mapping Wit
+PASS SetLevel 10003 Wit expected=9
+PASS SetLevel 10003 explicit expected mapping Stamina
+PASS SetLevel 10003 Stamina expected=6
+PASS SetLevel 10003 explicit expected mapping Spirit
+PASS SetLevel 10003 Spirit expected=12
+PASS SetLevel 10003 explicit expected mapping HitRate
+PASS SetLevel 10003 HitRate expected=86
+PASS SetLevel 10003 explicit expected mapping DodgeRate
+PASS SetLevel 10003 DodgeRate expected=5
+PASS SetLevel 10003 explicit expected mapping BlockRate
+PASS SetLevel 10003 BlockRate expected=8
+PASS SetLevel 10003 explicit expected mapping Light
+PASS SetLevel 10003 Light expected=0
+PASS SetLevel 10003 explicit expected mapping Fire
+PASS SetLevel 10003 Fire expected=0
+PASS SetLevel 10003 explicit expected mapping Ice
+PASS SetLevel 10003 Ice expected=0
+PASS SetLevel 10003 explicit expected mapping Dark
+PASS SetLevel 10003 Dark expected=0
+PASS SetLevel 10003 explicit expected mapping CriticalRate
+PASS SetLevel 10003 CriticalRate expected=10
+PASS SetLevel 10003 explicit expected mapping CriticalStrikeRate
+PASS SetLevel 10003 CriticalStrikeRate expected=5
+PASS SetLevel 10003 explicit expected mapping HpRecover
+PASS SetLevel 10003 HpRecover expected=3.6
+PASS SetLevel 10003 explicit expected mapping MpRecover
+PASS SetLevel 10003 MpRecover expected=3.6
+PASS SetLevel 10003 explicit expected mapping MaxHp
+PASS SetLevel 10003 MaxHp expected=243
+PASS SetLevel 10003 explicit expected mapping MaxMp
+PASS SetLevel 10003 MaxMp expected=68
+PASS SetLevel 10003 explicit expected mapping MaxExp
+PASS SetLevel 10003 MaxExp expected=1000
+PASS SetLevel 10003 explicit expected mapping Power
+PASS SetLevel 10003 Power expected=0
+PASS SetLevel 10003 explicit expected mapping Attack
+PASS SetLevel 10003 Attack expected=49
+PASS SetLevel 10003 explicit expected mapping Defense
+PASS SetLevel 10003 Defense expected=24
+PASS SetLevel 10003 explicit expected mapping MaxSpeed
+PASS SetLevel 10003 MaxSpeed expected=2.5
+PASS SetLevel 10003 explicit expected mapping Shield
+PASS SetLevel 10003 Shield expected=0
+PASS SetLevel 10003 explicit expected mapping LightRes
+PASS SetLevel 10003 LightRes expected=0
+PASS SetLevel 10003 explicit expected mapping IceRes
+PASS SetLevel 10003 IceRes expected=0
+PASS SetLevel 10003 explicit expected mapping DarkRes
+PASS SetLevel 10003 DarkRes expected=0
+PASS SetLevel 10003 explicit expected mapping FireRes
+PASS SetLevel 10003 FireRes expected=0
+PASS SetLevel 10003 explicit expected mapping Damage2Mp
+PASS SetLevel 10003 Damage2Mp expected=0
+PASS SetLevel 10003 explicit expected mapping AttackSpeed
+PASS SetLevel 10003 AttackSpeed expected=0
+PASS SetLevel 10003 explicit expected mapping SuckHp
+PASS SetLevel 10003 SuckHp expected=0
+PASS SetLevel 10003 explicit expected mapping SuckMp
+PASS SetLevel 10003 SuckMp expected=0
+PASS SetLevel 10003 explicit expected mapping Thorns
+PASS SetLevel 10003 Thorns expected=0
+PASS SetLevel 10003 explicit expected mapping Lucky
+PASS SetLevel 10003 Lucky expected=0
+PASS SetLevel 10003 explicit expected mapping Hp5Rate
+PASS SetLevel 10003 Hp5Rate expected=0
+PASS SetLevel 10003 explicit expected mapping Mp5Rate
+PASS SetLevel 10003 Mp5Rate expected=0
+PASS SetLevel 10003 explicit expected mapping IncreaseDmg
+PASS SetLevel 10003 IncreaseDmg expected=0
+PASS SetLevel 10003 explicit expected mapping MitigationDmg
+PASS SetLevel 10003 MitigationDmg expected=0
+PASS AddExperience 10003 explicit expected mapping Score
+PASS AddExperience 10003 Score expected=0
+PASS AddExperience 10003 explicit expected mapping Level
+PASS AddExperience 10003 Level expected=3
+PASS AddExperience 10003 explicit expected mapping PlayerId
+PASS AddExperience 10003 PlayerId expected=0
+PASS AddExperience 10003 explicit expected mapping Hp
+PASS AddExperience 10003 Hp expected=276
+PASS AddExperience 10003 explicit expected mapping Mp
+PASS AddExperience 10003 Mp expected=76
+PASS AddExperience 10003 explicit expected mapping Hatred
+PASS AddExperience 10003 Hatred expected=0
+PASS AddExperience 10003 explicit expected mapping Experience
+PASS AddExperience 10003 Experience expected=7
+PASS AddExperience 10003 explicit expected mapping Murderer
+PASS AddExperience 10003 Murderer expected=0
+PASS AddExperience 10003 explicit expected mapping Talent
+PASS AddExperience 10003 Talent expected=0
+PASS AddExperience 10003 explicit expected mapping Damage
+PASS AddExperience 10003 Damage expected=0
+PASS AddExperience 10003 explicit expected mapping Heal
+PASS AddExperience 10003 Heal expected=0
+PASS AddExperience 10003 explicit expected mapping Walk
+PASS AddExperience 10003 Walk expected=1
+PASS AddExperience 10003 explicit expected mapping Speed
+PASS AddExperience 10003 Speed expected=2.5
+PASS AddExperience 10003 explicit expected mapping AngularSpeed
+PASS AddExperience 10003 AngularSpeed expected=380
+PASS AddExperience 10003 explicit expected mapping Strength
+PASS AddExperience 10003 Strength expected=5
+PASS AddExperience 10003 explicit expected mapping Agility
+PASS AddExperience 10003 Agility expected=6
+PASS AddExperience 10003 explicit expected mapping Wit
+PASS AddExperience 10003 Wit expected=10
+PASS AddExperience 10003 explicit expected mapping Stamina
+PASS AddExperience 10003 Stamina expected=7
+PASS AddExperience 10003 explicit expected mapping Spirit
+PASS AddExperience 10003 Spirit expected=14
+PASS AddExperience 10003 explicit expected mapping HitRate
+PASS AddExperience 10003 HitRate expected=86
+PASS AddExperience 10003 explicit expected mapping DodgeRate
+PASS AddExperience 10003 DodgeRate expected=5
+PASS AddExperience 10003 explicit expected mapping BlockRate
+PASS AddExperience 10003 BlockRate expected=8
+PASS AddExperience 10003 explicit expected mapping Light
+PASS AddExperience 10003 Light expected=0
+PASS AddExperience 10003 explicit expected mapping Fire
+PASS AddExperience 10003 Fire expected=0
+PASS AddExperience 10003 explicit expected mapping Ice
+PASS AddExperience 10003 Ice expected=0
+PASS AddExperience 10003 explicit expected mapping Dark
+PASS AddExperience 10003 Dark expected=0
+PASS AddExperience 10003 explicit expected mapping CriticalRate
+PASS AddExperience 10003 CriticalRate expected=10
+PASS AddExperience 10003 explicit expected mapping CriticalStrikeRate
+PASS AddExperience 10003 CriticalStrikeRate expected=5
+PASS AddExperience 10003 explicit expected mapping HpRecover
+PASS AddExperience 10003 HpRecover expected=4.2
+PASS AddExperience 10003 explicit expected mapping MpRecover
+PASS AddExperience 10003 MpRecover expected=4.2
+PASS AddExperience 10003 explicit expected mapping MaxHp
+PASS AddExperience 10003 MaxHp expected=276
+PASS AddExperience 10003 explicit expected mapping MaxMp
+PASS AddExperience 10003 MaxMp expected=76
+PASS AddExperience 10003 explicit expected mapping MaxExp
+PASS AddExperience 10003 MaxExp expected=1500
+PASS AddExperience 10003 explicit expected mapping Power
+PASS AddExperience 10003 Power expected=0
+PASS AddExperience 10003 explicit expected mapping Attack
+PASS AddExperience 10003 Attack expected=56
+PASS AddExperience 10003 explicit expected mapping Defense
+PASS AddExperience 10003 Defense expected=28
+PASS AddExperience 10003 explicit expected mapping MaxSpeed
+PASS AddExperience 10003 MaxSpeed expected=2.5
+PASS AddExperience 10003 explicit expected mapping Shield
+PASS AddExperience 10003 Shield expected=0
+PASS AddExperience 10003 explicit expected mapping LightRes
+PASS AddExperience 10003 LightRes expected=0
+PASS AddExperience 10003 explicit expected mapping IceRes
+PASS AddExperience 10003 IceRes expected=0
+PASS AddExperience 10003 explicit expected mapping DarkRes
+PASS AddExperience 10003 DarkRes expected=0
+PASS AddExperience 10003 explicit expected mapping FireRes
+PASS AddExperience 10003 FireRes expected=0
+PASS AddExperience 10003 explicit expected mapping Damage2Mp
+PASS AddExperience 10003 Damage2Mp expected=0
+PASS AddExperience 10003 explicit expected mapping AttackSpeed
+PASS AddExperience 10003 AttackSpeed expected=0
+PASS AddExperience 10003 explicit expected mapping SuckHp
+PASS AddExperience 10003 SuckHp expected=0
+PASS AddExperience 10003 explicit expected mapping SuckMp
+PASS AddExperience 10003 SuckMp expected=0
+PASS AddExperience 10003 explicit expected mapping Thorns
+PASS AddExperience 10003 Thorns expected=0
+PASS AddExperience 10003 explicit expected mapping Lucky
+PASS AddExperience 10003 Lucky expected=0
+PASS AddExperience 10003 explicit expected mapping Hp5Rate
+PASS AddExperience 10003 Hp5Rate expected=0
+PASS AddExperience 10003 explicit expected mapping Mp5Rate
+PASS AddExperience 10003 Mp5Rate expected=0
+PASS AddExperience 10003 explicit expected mapping IncreaseDmg
+PASS AddExperience 10003 IncreaseDmg expected=0
+PASS AddExperience 10003 explicit expected mapping MitigationDmg
+PASS AddExperience 10003 MitigationDmg expected=0
+PASS Restore 10003 explicit expected mapping Score
+PASS Restore 10003 Score expected=0
+PASS Restore 10003 explicit expected mapping Level
+PASS Restore 10003 Level expected=3
+PASS Restore 10003 explicit expected mapping PlayerId
+PASS Restore 10003 PlayerId expected=0
+PASS Restore 10003 explicit expected mapping Hp
+PASS Restore 10003 Hp expected=276
+PASS Restore 10003 explicit expected mapping Mp
+PASS Restore 10003 Mp expected=76
+PASS Restore 10003 explicit expected mapping Hatred
+PASS Restore 10003 Hatred expected=0
+PASS Restore 10003 explicit expected mapping Experience
+PASS Restore 10003 Experience expected=7
+PASS Restore 10003 explicit expected mapping Murderer
+PASS Restore 10003 Murderer expected=0
+PASS Restore 10003 explicit expected mapping Talent
+PASS Restore 10003 Talent expected=0
+PASS Restore 10003 explicit expected mapping Damage
+PASS Restore 10003 Damage expected=0
+PASS Restore 10003 explicit expected mapping Heal
+PASS Restore 10003 Heal expected=0
+PASS Restore 10003 explicit expected mapping Walk
+PASS Restore 10003 Walk expected=1
+PASS Restore 10003 explicit expected mapping Speed
+PASS Restore 10003 Speed expected=2.5
+PASS Restore 10003 explicit expected mapping AngularSpeed
+PASS Restore 10003 AngularSpeed expected=380
+PASS Restore 10003 explicit expected mapping Strength
+PASS Restore 10003 Strength expected=5
+PASS Restore 10003 explicit expected mapping Agility
+PASS Restore 10003 Agility expected=6
+PASS Restore 10003 explicit expected mapping Wit
+PASS Restore 10003 Wit expected=10
+PASS Restore 10003 explicit expected mapping Stamina
+PASS Restore 10003 Stamina expected=7
+PASS Restore 10003 explicit expected mapping Spirit
+PASS Restore 10003 Spirit expected=14
+PASS Restore 10003 explicit expected mapping HitRate
+PASS Restore 10003 HitRate expected=86
+PASS Restore 10003 explicit expected mapping DodgeRate
+PASS Restore 10003 DodgeRate expected=5
+PASS Restore 10003 explicit expected mapping BlockRate
+PASS Restore 10003 BlockRate expected=8
+PASS Restore 10003 explicit expected mapping Light
+PASS Restore 10003 Light expected=0
+PASS Restore 10003 explicit expected mapping Fire
+PASS Restore 10003 Fire expected=0
+PASS Restore 10003 explicit expected mapping Ice
+PASS Restore 10003 Ice expected=0
+PASS Restore 10003 explicit expected mapping Dark
+PASS Restore 10003 Dark expected=0
+PASS Restore 10003 explicit expected mapping CriticalRate
+PASS Restore 10003 CriticalRate expected=10
+PASS Restore 10003 explicit expected mapping CriticalStrikeRate
+PASS Restore 10003 CriticalStrikeRate expected=5
+PASS Restore 10003 explicit expected mapping HpRecover
+PASS Restore 10003 HpRecover expected=4.2
+PASS Restore 10003 explicit expected mapping MpRecover
+PASS Restore 10003 MpRecover expected=4.2
+PASS Restore 10003 explicit expected mapping MaxHp
+PASS Restore 10003 MaxHp expected=276
+PASS Restore 10003 explicit expected mapping MaxMp
+PASS Restore 10003 MaxMp expected=76
+PASS Restore 10003 explicit expected mapping MaxExp
+PASS Restore 10003 MaxExp expected=1500
+PASS Restore 10003 explicit expected mapping Power
+PASS Restore 10003 Power expected=0
+PASS Restore 10003 explicit expected mapping Attack
+PASS Restore 10003 Attack expected=56
+PASS Restore 10003 explicit expected mapping Defense
+PASS Restore 10003 Defense expected=28
+PASS Restore 10003 explicit expected mapping MaxSpeed
+PASS Restore 10003 MaxSpeed expected=2.5
+PASS Restore 10003 explicit expected mapping Shield
+PASS Restore 10003 Shield expected=0
+PASS Restore 10003 explicit expected mapping LightRes
+PASS Restore 10003 LightRes expected=0
+PASS Restore 10003 explicit expected mapping IceRes
+PASS Restore 10003 IceRes expected=0
+PASS Restore 10003 explicit expected mapping DarkRes
+PASS Restore 10003 DarkRes expected=0
+PASS Restore 10003 explicit expected mapping FireRes
+PASS Restore 10003 FireRes expected=0
+PASS Restore 10003 explicit expected mapping Damage2Mp
+PASS Restore 10003 Damage2Mp expected=0
+PASS Restore 10003 explicit expected mapping AttackSpeed
+PASS Restore 10003 AttackSpeed expected=0
+PASS Restore 10003 explicit expected mapping SuckHp
+PASS Restore 10003 SuckHp expected=0
+PASS Restore 10003 explicit expected mapping SuckMp
+PASS Restore 10003 SuckMp expected=0
+PASS Restore 10003 explicit expected mapping Thorns
+PASS Restore 10003 Thorns expected=0
+PASS Restore 10003 explicit expected mapping Lucky
+PASS Restore 10003 Lucky expected=0
+PASS Restore 10003 explicit expected mapping Hp5Rate
+PASS Restore 10003 Hp5Rate expected=0
+PASS Restore 10003 explicit expected mapping Mp5Rate
+PASS Restore 10003 Mp5Rate expected=0
+PASS Restore 10003 explicit expected mapping IncreaseDmg
+PASS Restore 10003 IncreaseDmg expected=0
+PASS Restore 10003 explicit expected mapping MitigationDmg
+PASS Restore 10003 MitigationDmg expected=0
+PASS restore property equality 10003
+PASS invalid Restore preserves data and every property 10003
+PASS persistence reconstructs every property 10003
+PASS constructor 10004 explicit expected mapping Score
+PASS constructor 10004 Score expected=0
+PASS constructor 10004 explicit expected mapping Level
+PASS constructor 10004 Level expected=1
+PASS constructor 10004 explicit expected mapping PlayerId
+PASS constructor 10004 PlayerId expected=0
+PASS constructor 10004 explicit expected mapping Hp
+PASS constructor 10004 Hp expected=282
+PASS constructor 10004 explicit expected mapping Mp
+PASS constructor 10004 Mp expected=40
+PASS constructor 10004 explicit expected mapping Hatred
+PASS constructor 10004 Hatred expected=0
+PASS constructor 10004 explicit expected mapping Experience
+PASS constructor 10004 Experience expected=0
+PASS constructor 10004 explicit expected mapping Murderer
+PASS constructor 10004 Murderer expected=0
+PASS constructor 10004 explicit expected mapping Talent
+PASS constructor 10004 Talent expected=0
+PASS constructor 10004 explicit expected mapping Damage
+PASS constructor 10004 Damage expected=0
+PASS constructor 10004 explicit expected mapping Heal
+PASS constructor 10004 Heal expected=0
+PASS constructor 10004 explicit expected mapping Walk
+PASS constructor 10004 Walk expected=1
+PASS constructor 10004 explicit expected mapping Speed
+PASS constructor 10004 Speed expected=4
+PASS constructor 10004 explicit expected mapping AngularSpeed
+PASS constructor 10004 AngularSpeed expected=380
+PASS constructor 10004 explicit expected mapping Strength
+PASS constructor 10004 Strength expected=3
+PASS constructor 10004 explicit expected mapping Agility
+PASS constructor 10004 Agility expected=6
+PASS constructor 10004 explicit expected mapping Wit
+PASS constructor 10004 Wit expected=4
+PASS constructor 10004 explicit expected mapping Stamina
+PASS constructor 10004 Stamina expected=12
+PASS constructor 10004 explicit expected mapping Spirit
+PASS constructor 10004 Spirit expected=4
+PASS constructor 10004 explicit expected mapping HitRate
+PASS constructor 10004 HitRate expected=86
+PASS constructor 10004 explicit expected mapping DodgeRate
+PASS constructor 10004 DodgeRate expected=5
+PASS constructor 10004 explicit expected mapping BlockRate
+PASS constructor 10004 BlockRate expected=8
+PASS constructor 10004 explicit expected mapping Light
+PASS constructor 10004 Light expected=0
+PASS constructor 10004 explicit expected mapping Fire
+PASS constructor 10004 Fire expected=0
+PASS constructor 10004 explicit expected mapping Ice
+PASS constructor 10004 Ice expected=0
+PASS constructor 10004 explicit expected mapping Dark
+PASS constructor 10004 Dark expected=0
+PASS constructor 10004 explicit expected mapping CriticalRate
+PASS constructor 10004 CriticalRate expected=10
+PASS constructor 10004 explicit expected mapping CriticalStrikeRate
+PASS constructor 10004 CriticalStrikeRate expected=5
+PASS constructor 10004 explicit expected mapping HpRecover
+PASS constructor 10004 HpRecover expected=1.2
+PASS constructor 10004 explicit expected mapping MpRecover
+PASS constructor 10004 MpRecover expected=1.2
+PASS constructor 10004 explicit expected mapping MaxHp
+PASS constructor 10004 MaxHp expected=282
+PASS constructor 10004 explicit expected mapping MaxMp
+PASS constructor 10004 MaxMp expected=40
+PASS constructor 10004 explicit expected mapping MaxExp
+PASS constructor 10004 MaxExp expected=500
+PASS constructor 10004 explicit expected mapping Power
+PASS constructor 10004 Power expected=0
+PASS constructor 10004 explicit expected mapping Attack
+PASS constructor 10004 Attack expected=37
+PASS constructor 10004 explicit expected mapping Defense
+PASS constructor 10004 Defense expected=29
+PASS constructor 10004 explicit expected mapping MaxSpeed
+PASS constructor 10004 MaxSpeed expected=4
+PASS constructor 10004 explicit expected mapping Shield
+PASS constructor 10004 Shield expected=0
+PASS constructor 10004 explicit expected mapping LightRes
+PASS constructor 10004 LightRes expected=0
+PASS constructor 10004 explicit expected mapping IceRes
+PASS constructor 10004 IceRes expected=0
+PASS constructor 10004 explicit expected mapping DarkRes
+PASS constructor 10004 DarkRes expected=0
+PASS constructor 10004 explicit expected mapping FireRes
+PASS constructor 10004 FireRes expected=0
+PASS constructor 10004 explicit expected mapping Damage2Mp
+PASS constructor 10004 Damage2Mp expected=0
+PASS constructor 10004 explicit expected mapping AttackSpeed
+PASS constructor 10004 AttackSpeed expected=0
+PASS constructor 10004 explicit expected mapping SuckHp
+PASS constructor 10004 SuckHp expected=0
+PASS constructor 10004 explicit expected mapping SuckMp
+PASS constructor 10004 SuckMp expected=0
+PASS constructor 10004 explicit expected mapping Thorns
+PASS constructor 10004 Thorns expected=0
+PASS constructor 10004 explicit expected mapping Lucky
+PASS constructor 10004 Lucky expected=0
+PASS constructor 10004 explicit expected mapping Hp5Rate
+PASS constructor 10004 Hp5Rate expected=0
+PASS constructor 10004 explicit expected mapping Mp5Rate
+PASS constructor 10004 Mp5Rate expected=0
+PASS constructor 10004 explicit expected mapping IncreaseDmg
+PASS constructor 10004 IncreaseDmg expected=0
+PASS constructor 10004 explicit expected mapping MitigationDmg
+PASS constructor 10004 MitigationDmg expected=0
+PASS property and array snapshots detached 10004
+PASS SetLevel 10004 explicit expected mapping Score
+PASS SetLevel 10004 Score expected=0
+PASS SetLevel 10004 explicit expected mapping Level
+PASS SetLevel 10004 Level expected=2
+PASS SetLevel 10004 explicit expected mapping PlayerId
+PASS SetLevel 10004 PlayerId expected=0
+PASS SetLevel 10004 explicit expected mapping Hp
+PASS SetLevel 10004 Hp expected=323
+PASS SetLevel 10004 explicit expected mapping Mp
+PASS SetLevel 10004 Mp expected=48
+PASS SetLevel 10004 explicit expected mapping Hatred
+PASS SetLevel 10004 Hatred expected=0
+PASS SetLevel 10004 explicit expected mapping Experience
+PASS SetLevel 10004 Experience expected=0
+PASS SetLevel 10004 explicit expected mapping Murderer
+PASS SetLevel 10004 Murderer expected=0
+PASS SetLevel 10004 explicit expected mapping Talent
+PASS SetLevel 10004 Talent expected=0
+PASS SetLevel 10004 explicit expected mapping Damage
+PASS SetLevel 10004 Damage expected=0
+PASS SetLevel 10004 explicit expected mapping Heal
+PASS SetLevel 10004 Heal expected=0
+PASS SetLevel 10004 explicit expected mapping Walk
+PASS SetLevel 10004 Walk expected=1
+PASS SetLevel 10004 explicit expected mapping Speed
+PASS SetLevel 10004 Speed expected=4
+PASS SetLevel 10004 explicit expected mapping AngularSpeed
+PASS SetLevel 10004 AngularSpeed expected=380
+PASS SetLevel 10004 explicit expected mapping Strength
+PASS SetLevel 10004 Strength expected=3
+PASS SetLevel 10004 explicit expected mapping Agility
+PASS SetLevel 10004 Agility expected=6
+PASS SetLevel 10004 explicit expected mapping Wit
+PASS SetLevel 10004 Wit expected=5
+PASS SetLevel 10004 explicit expected mapping Stamina
+PASS SetLevel 10004 Stamina expected=14
+PASS SetLevel 10004 explicit expected mapping Spirit
+PASS SetLevel 10004 Spirit expected=5
+PASS SetLevel 10004 explicit expected mapping HitRate
+PASS SetLevel 10004 HitRate expected=86
+PASS SetLevel 10004 explicit expected mapping DodgeRate
+PASS SetLevel 10004 DodgeRate expected=5
+PASS SetLevel 10004 explicit expected mapping BlockRate
+PASS SetLevel 10004 BlockRate expected=8
+PASS SetLevel 10004 explicit expected mapping Light
+PASS SetLevel 10004 Light expected=0
+PASS SetLevel 10004 explicit expected mapping Fire
+PASS SetLevel 10004 Fire expected=0
+PASS SetLevel 10004 explicit expected mapping Ice
+PASS SetLevel 10004 Ice expected=0
+PASS SetLevel 10004 explicit expected mapping Dark
+PASS SetLevel 10004 Dark expected=0
+PASS SetLevel 10004 explicit expected mapping CriticalRate
+PASS SetLevel 10004 CriticalRate expected=10
+PASS SetLevel 10004 explicit expected mapping CriticalStrikeRate
+PASS SetLevel 10004 CriticalStrikeRate expected=5
+PASS SetLevel 10004 explicit expected mapping HpRecover
+PASS SetLevel 10004 HpRecover expected=1.5
+PASS SetLevel 10004 explicit expected mapping MpRecover
+PASS SetLevel 10004 MpRecover expected=1.5
+PASS SetLevel 10004 explicit expected mapping MaxHp
+PASS SetLevel 10004 MaxHp expected=323
+PASS SetLevel 10004 explicit expected mapping MaxMp
+PASS SetLevel 10004 MaxMp expected=48
+PASS SetLevel 10004 explicit expected mapping MaxExp
+PASS SetLevel 10004 MaxExp expected=1000
+PASS SetLevel 10004 explicit expected mapping Power
+PASS SetLevel 10004 Power expected=0
+PASS SetLevel 10004 explicit expected mapping Attack
+PASS SetLevel 10004 Attack expected=41
+PASS SetLevel 10004 explicit expected mapping Defense
+PASS SetLevel 10004 Defense expected=31
+PASS SetLevel 10004 explicit expected mapping MaxSpeed
+PASS SetLevel 10004 MaxSpeed expected=4
+PASS SetLevel 10004 explicit expected mapping Shield
+PASS SetLevel 10004 Shield expected=0
+PASS SetLevel 10004 explicit expected mapping LightRes
+PASS SetLevel 10004 LightRes expected=0
+PASS SetLevel 10004 explicit expected mapping IceRes
+PASS SetLevel 10004 IceRes expected=0
+PASS SetLevel 10004 explicit expected mapping DarkRes
+PASS SetLevel 10004 DarkRes expected=0
+PASS SetLevel 10004 explicit expected mapping FireRes
+PASS SetLevel 10004 FireRes expected=0
+PASS SetLevel 10004 explicit expected mapping Damage2Mp
+PASS SetLevel 10004 Damage2Mp expected=0
+PASS SetLevel 10004 explicit expected mapping AttackSpeed
+PASS SetLevel 10004 AttackSpeed expected=0
+PASS SetLevel 10004 explicit expected mapping SuckHp
+PASS SetLevel 10004 SuckHp expected=0
+PASS SetLevel 10004 explicit expected mapping SuckMp
+PASS SetLevel 10004 SuckMp expected=0
+PASS SetLevel 10004 explicit expected mapping Thorns
+PASS SetLevel 10004 Thorns expected=0
+PASS SetLevel 10004 explicit expected mapping Lucky
+PASS SetLevel 10004 Lucky expected=0
+PASS SetLevel 10004 explicit expected mapping Hp5Rate
+PASS SetLevel 10004 Hp5Rate expected=0
+PASS SetLevel 10004 explicit expected mapping Mp5Rate
+PASS SetLevel 10004 Mp5Rate expected=0
+PASS SetLevel 10004 explicit expected mapping IncreaseDmg
+PASS SetLevel 10004 IncreaseDmg expected=0
+PASS SetLevel 10004 explicit expected mapping MitigationDmg
+PASS SetLevel 10004 MitigationDmg expected=0
+PASS AddExperience 10004 explicit expected mapping Score
+PASS AddExperience 10004 Score expected=0
+PASS AddExperience 10004 explicit expected mapping Level
+PASS AddExperience 10004 Level expected=3
+PASS AddExperience 10004 explicit expected mapping PlayerId
+PASS AddExperience 10004 PlayerId expected=0
+PASS AddExperience 10004 explicit expected mapping Hp
+PASS AddExperience 10004 Hp expected=356
+PASS AddExperience 10004 explicit expected mapping Mp
+PASS AddExperience 10004 Mp expected=51
+PASS AddExperience 10004 explicit expected mapping Hatred
+PASS AddExperience 10004 Hatred expected=0
+PASS AddExperience 10004 explicit expected mapping Experience
+PASS AddExperience 10004 Experience expected=7
+PASS AddExperience 10004 explicit expected mapping Murderer
+PASS AddExperience 10004 Murderer expected=0
+PASS AddExperience 10004 explicit expected mapping Talent
+PASS AddExperience 10004 Talent expected=0
+PASS AddExperience 10004 explicit expected mapping Damage
+PASS AddExperience 10004 Damage expected=0
+PASS AddExperience 10004 explicit expected mapping Heal
+PASS AddExperience 10004 Heal expected=0
+PASS AddExperience 10004 explicit expected mapping Walk
+PASS AddExperience 10004 Walk expected=1
+PASS AddExperience 10004 explicit expected mapping Speed
+PASS AddExperience 10004 Speed expected=4
+PASS AddExperience 10004 explicit expected mapping AngularSpeed
+PASS AddExperience 10004 AngularSpeed expected=380
+PASS AddExperience 10004 explicit expected mapping Strength
+PASS AddExperience 10004 Strength expected=4
+PASS AddExperience 10004 explicit expected mapping Agility
+PASS AddExperience 10004 Agility expected=7
+PASS AddExperience 10004 explicit expected mapping Wit
+PASS AddExperience 10004 Wit expected=5
+PASS AddExperience 10004 explicit expected mapping Stamina
+PASS AddExperience 10004 Stamina expected=15
+PASS AddExperience 10004 explicit expected mapping Spirit
+PASS AddExperience 10004 Spirit expected=6
+PASS AddExperience 10004 explicit expected mapping HitRate
+PASS AddExperience 10004 HitRate expected=86
+PASS AddExperience 10004 explicit expected mapping DodgeRate
+PASS AddExperience 10004 DodgeRate expected=5
+PASS AddExperience 10004 explicit expected mapping BlockRate
+PASS AddExperience 10004 BlockRate expected=8
+PASS AddExperience 10004 explicit expected mapping Light
+PASS AddExperience 10004 Light expected=0
+PASS AddExperience 10004 explicit expected mapping Fire
+PASS AddExperience 10004 Fire expected=0
+PASS AddExperience 10004 explicit expected mapping Ice
+PASS AddExperience 10004 Ice expected=0
+PASS AddExperience 10004 explicit expected mapping Dark
+PASS AddExperience 10004 Dark expected=0
+PASS AddExperience 10004 explicit expected mapping CriticalRate
+PASS AddExperience 10004 CriticalRate expected=10
+PASS AddExperience 10004 explicit expected mapping CriticalStrikeRate
+PASS AddExperience 10004 CriticalStrikeRate expected=5
+PASS AddExperience 10004 explicit expected mapping HpRecover
+PASS AddExperience 10004 HpRecover expected=1.8
+PASS AddExperience 10004 explicit expected mapping MpRecover
+PASS AddExperience 10004 MpRecover expected=1.8
+PASS AddExperience 10004 explicit expected mapping MaxHp
+PASS AddExperience 10004 MaxHp expected=356
+PASS AddExperience 10004 explicit expected mapping MaxMp
+PASS AddExperience 10004 MaxMp expected=51
+PASS AddExperience 10004 explicit expected mapping MaxExp
+PASS AddExperience 10004 MaxExp expected=1500
+PASS AddExperience 10004 explicit expected mapping Power
+PASS AddExperience 10004 Power expected=0
+PASS AddExperience 10004 explicit expected mapping Attack
+PASS AddExperience 10004 Attack expected=48
+PASS AddExperience 10004 explicit expected mapping Defense
+PASS AddExperience 10004 Defense expected=35
+PASS AddExperience 10004 explicit expected mapping MaxSpeed
+PASS AddExperience 10004 MaxSpeed expected=4
+PASS AddExperience 10004 explicit expected mapping Shield
+PASS AddExperience 10004 Shield expected=0
+PASS AddExperience 10004 explicit expected mapping LightRes
+PASS AddExperience 10004 LightRes expected=0
+PASS AddExperience 10004 explicit expected mapping IceRes
+PASS AddExperience 10004 IceRes expected=0
+PASS AddExperience 10004 explicit expected mapping DarkRes
+PASS AddExperience 10004 DarkRes expected=0
+PASS AddExperience 10004 explicit expected mapping FireRes
+PASS AddExperience 10004 FireRes expected=0
+PASS AddExperience 10004 explicit expected mapping Damage2Mp
+PASS AddExperience 10004 Damage2Mp expected=0
+PASS AddExperience 10004 explicit expected mapping AttackSpeed
+PASS AddExperience 10004 AttackSpeed expected=0
+PASS AddExperience 10004 explicit expected mapping SuckHp
+PASS AddExperience 10004 SuckHp expected=0
+PASS AddExperience 10004 explicit expected mapping SuckMp
+PASS AddExperience 10004 SuckMp expected=0
+PASS AddExperience 10004 explicit expected mapping Thorns
+PASS AddExperience 10004 Thorns expected=0
+PASS AddExperience 10004 explicit expected mapping Lucky
+PASS AddExperience 10004 Lucky expected=0
+PASS AddExperience 10004 explicit expected mapping Hp5Rate
+PASS AddExperience 10004 Hp5Rate expected=0
+PASS AddExperience 10004 explicit expected mapping Mp5Rate
+PASS AddExperience 10004 Mp5Rate expected=0
+PASS AddExperience 10004 explicit expected mapping IncreaseDmg
+PASS AddExperience 10004 IncreaseDmg expected=0
+PASS AddExperience 10004 explicit expected mapping MitigationDmg
+PASS AddExperience 10004 MitigationDmg expected=0
+PASS Restore 10004 explicit expected mapping Score
+PASS Restore 10004 Score expected=0
+PASS Restore 10004 explicit expected mapping Level
+PASS Restore 10004 Level expected=3
+PASS Restore 10004 explicit expected mapping PlayerId
+PASS Restore 10004 PlayerId expected=0
+PASS Restore 10004 explicit expected mapping Hp
+PASS Restore 10004 Hp expected=356
+PASS Restore 10004 explicit expected mapping Mp
+PASS Restore 10004 Mp expected=51
+PASS Restore 10004 explicit expected mapping Hatred
+PASS Restore 10004 Hatred expected=0
+PASS Restore 10004 explicit expected mapping Experience
+PASS Restore 10004 Experience expected=7
+PASS Restore 10004 explicit expected mapping Murderer
+PASS Restore 10004 Murderer expected=0
+PASS Restore 10004 explicit expected mapping Talent
+PASS Restore 10004 Talent expected=0
+PASS Restore 10004 explicit expected mapping Damage
+PASS Restore 10004 Damage expected=0
+PASS Restore 10004 explicit expected mapping Heal
+PASS Restore 10004 Heal expected=0
+PASS Restore 10004 explicit expected mapping Walk
+PASS Restore 10004 Walk expected=1
+PASS Restore 10004 explicit expected mapping Speed
+PASS Restore 10004 Speed expected=4
+PASS Restore 10004 explicit expected mapping AngularSpeed
+PASS Restore 10004 AngularSpeed expected=380
+PASS Restore 10004 explicit expected mapping Strength
+PASS Restore 10004 Strength expected=4
+PASS Restore 10004 explicit expected mapping Agility
+PASS Restore 10004 Agility expected=7
+PASS Restore 10004 explicit expected mapping Wit
+PASS Restore 10004 Wit expected=5
+PASS Restore 10004 explicit expected mapping Stamina
+PASS Restore 10004 Stamina expected=15
+PASS Restore 10004 explicit expected mapping Spirit
+PASS Restore 10004 Spirit expected=6
+PASS Restore 10004 explicit expected mapping HitRate
+PASS Restore 10004 HitRate expected=86
+PASS Restore 10004 explicit expected mapping DodgeRate
+PASS Restore 10004 DodgeRate expected=5
+PASS Restore 10004 explicit expected mapping BlockRate
+PASS Restore 10004 BlockRate expected=8
+PASS Restore 10004 explicit expected mapping Light
+PASS Restore 10004 Light expected=0
+PASS Restore 10004 explicit expected mapping Fire
+PASS Restore 10004 Fire expected=0
+PASS Restore 10004 explicit expected mapping Ice
+PASS Restore 10004 Ice expected=0
+PASS Restore 10004 explicit expected mapping Dark
+PASS Restore 10004 Dark expected=0
+PASS Restore 10004 explicit expected mapping CriticalRate
+PASS Restore 10004 CriticalRate expected=10
+PASS Restore 10004 explicit expected mapping CriticalStrikeRate
+PASS Restore 10004 CriticalStrikeRate expected=5
+PASS Restore 10004 explicit expected mapping HpRecover
+PASS Restore 10004 HpRecover expected=1.8
+PASS Restore 10004 explicit expected mapping MpRecover
+PASS Restore 10004 MpRecover expected=1.8
+PASS Restore 10004 explicit expected mapping MaxHp
+PASS Restore 10004 MaxHp expected=356
+PASS Restore 10004 explicit expected mapping MaxMp
+PASS Restore 10004 MaxMp expected=51
+PASS Restore 10004 explicit expected mapping MaxExp
+PASS Restore 10004 MaxExp expected=1500
+PASS Restore 10004 explicit expected mapping Power
+PASS Restore 10004 Power expected=0
+PASS Restore 10004 explicit expected mapping Attack
+PASS Restore 10004 Attack expected=48
+PASS Restore 10004 explicit expected mapping Defense
+PASS Restore 10004 Defense expected=35
+PASS Restore 10004 explicit expected mapping MaxSpeed
+PASS Restore 10004 MaxSpeed expected=4
+PASS Restore 10004 explicit expected mapping Shield
+PASS Restore 10004 Shield expected=0
+PASS Restore 10004 explicit expected mapping LightRes
+PASS Restore 10004 LightRes expected=0
+PASS Restore 10004 explicit expected mapping IceRes
+PASS Restore 10004 IceRes expected=0
+PASS Restore 10004 explicit expected mapping DarkRes
+PASS Restore 10004 DarkRes expected=0
+PASS Restore 10004 explicit expected mapping FireRes
+PASS Restore 10004 FireRes expected=0
+PASS Restore 10004 explicit expected mapping Damage2Mp
+PASS Restore 10004 Damage2Mp expected=0
+PASS Restore 10004 explicit expected mapping AttackSpeed
+PASS Restore 10004 AttackSpeed expected=0
+PASS Restore 10004 explicit expected mapping SuckHp
+PASS Restore 10004 SuckHp expected=0
+PASS Restore 10004 explicit expected mapping SuckMp
+PASS Restore 10004 SuckMp expected=0
+PASS Restore 10004 explicit expected mapping Thorns
+PASS Restore 10004 Thorns expected=0
+PASS Restore 10004 explicit expected mapping Lucky
+PASS Restore 10004 Lucky expected=0
+PASS Restore 10004 explicit expected mapping Hp5Rate
+PASS Restore 10004 Hp5Rate expected=0
+PASS Restore 10004 explicit expected mapping Mp5Rate
+PASS Restore 10004 Mp5Rate expected=0
+PASS Restore 10004 explicit expected mapping IncreaseDmg
+PASS Restore 10004 IncreaseDmg expected=0
+PASS Restore 10004 explicit expected mapping MitigationDmg
+PASS Restore 10004 MitigationDmg expected=0
+PASS restore property equality 10004
+PASS invalid Restore preserves data and every property 10004
+PASS persistence reconstructs every property 10004
+PASS constructor 10005 explicit expected mapping Score
+PASS constructor 10005 Score expected=0
+PASS constructor 10005 explicit expected mapping Level
+PASS constructor 10005 Level expected=1
+PASS constructor 10005 explicit expected mapping PlayerId
+PASS constructor 10005 PlayerId expected=0
+PASS constructor 10005 explicit expected mapping Hp
+PASS constructor 10005 Hp expected=242
+PASS constructor 10005 explicit expected mapping Mp
+PASS constructor 10005 Mp expected=35
+PASS constructor 10005 explicit expected mapping Hatred
+PASS constructor 10005 Hatred expected=0
+PASS constructor 10005 explicit expected mapping Experience
+PASS constructor 10005 Experience expected=0
+PASS constructor 10005 explicit expected mapping Murderer
+PASS constructor 10005 Murderer expected=0
+PASS constructor 10005 explicit expected mapping Talent
+PASS constructor 10005 Talent expected=0
+PASS constructor 10005 explicit expected mapping Damage
+PASS constructor 10005 Damage expected=0
+PASS constructor 10005 explicit expected mapping Heal
+PASS constructor 10005 Heal expected=0
+PASS constructor 10005 explicit expected mapping Walk
+PASS constructor 10005 Walk expected=1
+PASS constructor 10005 explicit expected mapping Speed
+PASS constructor 10005 Speed expected=2.5
+PASS constructor 10005 explicit expected mapping AngularSpeed
+PASS constructor 10005 AngularSpeed expected=380
+PASS constructor 10005 explicit expected mapping Strength
+PASS constructor 10005 Strength expected=2
+PASS constructor 10005 explicit expected mapping Agility
+PASS constructor 10005 Agility expected=8
+PASS constructor 10005 explicit expected mapping Wit
+PASS constructor 10005 Wit expected=3
+PASS constructor 10005 explicit expected mapping Stamina
+PASS constructor 10005 Stamina expected=8
+PASS constructor 10005 explicit expected mapping Spirit
+PASS constructor 10005 Spirit expected=4
+PASS constructor 10005 explicit expected mapping HitRate
+PASS constructor 10005 HitRate expected=86
+PASS constructor 10005 explicit expected mapping DodgeRate
+PASS constructor 10005 DodgeRate expected=5
+PASS constructor 10005 explicit expected mapping BlockRate
+PASS constructor 10005 BlockRate expected=8
+PASS constructor 10005 explicit expected mapping Light
+PASS constructor 10005 Light expected=0
+PASS constructor 10005 explicit expected mapping Fire
+PASS constructor 10005 Fire expected=0
+PASS constructor 10005 explicit expected mapping Ice
+PASS constructor 10005 Ice expected=0
+PASS constructor 10005 explicit expected mapping Dark
+PASS constructor 10005 Dark expected=0
+PASS constructor 10005 explicit expected mapping CriticalRate
+PASS constructor 10005 CriticalRate expected=10
+PASS constructor 10005 explicit expected mapping CriticalStrikeRate
+PASS constructor 10005 CriticalStrikeRate expected=5
+PASS constructor 10005 explicit expected mapping HpRecover
+PASS constructor 10005 HpRecover expected=1.2
+PASS constructor 10005 explicit expected mapping MpRecover
+PASS constructor 10005 MpRecover expected=1.2
+PASS constructor 10005 explicit expected mapping MaxHp
+PASS constructor 10005 MaxHp expected=242
+PASS constructor 10005 explicit expected mapping MaxMp
+PASS constructor 10005 MaxMp expected=35
+PASS constructor 10005 explicit expected mapping MaxExp
+PASS constructor 10005 MaxExp expected=500
+PASS constructor 10005 explicit expected mapping Power
+PASS constructor 10005 Power expected=0
+PASS constructor 10005 explicit expected mapping Attack
+PASS constructor 10005 Attack expected=43
+PASS constructor 10005 explicit expected mapping Defense
+PASS constructor 10005 Defense expected=28
+PASS constructor 10005 explicit expected mapping MaxSpeed
+PASS constructor 10005 MaxSpeed expected=2.5
+PASS constructor 10005 explicit expected mapping Shield
+PASS constructor 10005 Shield expected=0
+PASS constructor 10005 explicit expected mapping LightRes
+PASS constructor 10005 LightRes expected=0
+PASS constructor 10005 explicit expected mapping IceRes
+PASS constructor 10005 IceRes expected=0
+PASS constructor 10005 explicit expected mapping DarkRes
+PASS constructor 10005 DarkRes expected=0
+PASS constructor 10005 explicit expected mapping FireRes
+PASS constructor 10005 FireRes expected=0
+PASS constructor 10005 explicit expected mapping Damage2Mp
+PASS constructor 10005 Damage2Mp expected=0
+PASS constructor 10005 explicit expected mapping AttackSpeed
+PASS constructor 10005 AttackSpeed expected=0
+PASS constructor 10005 explicit expected mapping SuckHp
+PASS constructor 10005 SuckHp expected=0
+PASS constructor 10005 explicit expected mapping SuckMp
+PASS constructor 10005 SuckMp expected=0
+PASS constructor 10005 explicit expected mapping Thorns
+PASS constructor 10005 Thorns expected=0
+PASS constructor 10005 explicit expected mapping Lucky
+PASS constructor 10005 Lucky expected=0
+PASS constructor 10005 explicit expected mapping Hp5Rate
+PASS constructor 10005 Hp5Rate expected=0
+PASS constructor 10005 explicit expected mapping Mp5Rate
+PASS constructor 10005 Mp5Rate expected=0
+PASS constructor 10005 explicit expected mapping IncreaseDmg
+PASS constructor 10005 IncreaseDmg expected=0
+PASS constructor 10005 explicit expected mapping MitigationDmg
+PASS constructor 10005 MitigationDmg expected=0
+PASS property and array snapshots detached 10005
+PASS SetLevel 10005 explicit expected mapping Score
+PASS SetLevel 10005 Score expected=0
+PASS SetLevel 10005 explicit expected mapping Level
+PASS SetLevel 10005 Level expected=2
+PASS SetLevel 10005 explicit expected mapping PlayerId
+PASS SetLevel 10005 PlayerId expected=0
+PASS SetLevel 10005 explicit expected mapping Hp
+PASS SetLevel 10005 Hp expected=273
+PASS SetLevel 10005 explicit expected mapping Mp
+PASS SetLevel 10005 Mp expected=43
+PASS SetLevel 10005 explicit expected mapping Hatred
+PASS SetLevel 10005 Hatred expected=0
+PASS SetLevel 10005 explicit expected mapping Experience
+PASS SetLevel 10005 Experience expected=0
+PASS SetLevel 10005 explicit expected mapping Murderer
+PASS SetLevel 10005 Murderer expected=0
+PASS SetLevel 10005 explicit expected mapping Talent
+PASS SetLevel 10005 Talent expected=0
+PASS SetLevel 10005 explicit expected mapping Damage
+PASS SetLevel 10005 Damage expected=0
+PASS SetLevel 10005 explicit expected mapping Heal
+PASS SetLevel 10005 Heal expected=0
+PASS SetLevel 10005 explicit expected mapping Walk
+PASS SetLevel 10005 Walk expected=1
+PASS SetLevel 10005 explicit expected mapping Speed
+PASS SetLevel 10005 Speed expected=2.5
+PASS SetLevel 10005 explicit expected mapping AngularSpeed
+PASS SetLevel 10005 AngularSpeed expected=380
+PASS SetLevel 10005 explicit expected mapping Strength
+PASS SetLevel 10005 Strength expected=2
+PASS SetLevel 10005 explicit expected mapping Agility
+PASS SetLevel 10005 Agility expected=10
+PASS SetLevel 10005 explicit expected mapping Wit
+PASS SetLevel 10005 Wit expected=4
+PASS SetLevel 10005 explicit expected mapping Stamina
+PASS SetLevel 10005 Stamina expected=9
+PASS SetLevel 10005 explicit expected mapping Spirit
+PASS SetLevel 10005 Spirit expected=5
+PASS SetLevel 10005 explicit expected mapping HitRate
+PASS SetLevel 10005 HitRate expected=86
+PASS SetLevel 10005 explicit expected mapping DodgeRate
+PASS SetLevel 10005 DodgeRate expected=5
+PASS SetLevel 10005 explicit expected mapping BlockRate
+PASS SetLevel 10005 BlockRate expected=8
+PASS SetLevel 10005 explicit expected mapping Light
+PASS SetLevel 10005 Light expected=0
+PASS SetLevel 10005 explicit expected mapping Fire
+PASS SetLevel 10005 Fire expected=0
+PASS SetLevel 10005 explicit expected mapping Ice
+PASS SetLevel 10005 Ice expected=0
+PASS SetLevel 10005 explicit expected mapping Dark
+PASS SetLevel 10005 Dark expected=0
+PASS SetLevel 10005 explicit expected mapping CriticalRate
+PASS SetLevel 10005 CriticalRate expected=10
+PASS SetLevel 10005 explicit expected mapping CriticalStrikeRate
+PASS SetLevel 10005 CriticalStrikeRate expected=5
+PASS SetLevel 10005 explicit expected mapping HpRecover
+PASS SetLevel 10005 HpRecover expected=1.5
+PASS SetLevel 10005 explicit expected mapping MpRecover
+PASS SetLevel 10005 MpRecover expected=1.5
+PASS SetLevel 10005 explicit expected mapping MaxHp
+PASS SetLevel 10005 MaxHp expected=273
+PASS SetLevel 10005 explicit expected mapping MaxMp
+PASS SetLevel 10005 MaxMp expected=43
+PASS SetLevel 10005 explicit expected mapping MaxExp
+PASS SetLevel 10005 MaxExp expected=1000
+PASS SetLevel 10005 explicit expected mapping Power
+PASS SetLevel 10005 Power expected=0
+PASS SetLevel 10005 explicit expected mapping Attack
+PASS SetLevel 10005 Attack expected=48
+PASS SetLevel 10005 explicit expected mapping Defense
+PASS SetLevel 10005 Defense expected=34
+PASS SetLevel 10005 explicit expected mapping MaxSpeed
+PASS SetLevel 10005 MaxSpeed expected=2.5
+PASS SetLevel 10005 explicit expected mapping Shield
+PASS SetLevel 10005 Shield expected=0
+PASS SetLevel 10005 explicit expected mapping LightRes
+PASS SetLevel 10005 LightRes expected=0
+PASS SetLevel 10005 explicit expected mapping IceRes
+PASS SetLevel 10005 IceRes expected=0
+PASS SetLevel 10005 explicit expected mapping DarkRes
+PASS SetLevel 10005 DarkRes expected=0
+PASS SetLevel 10005 explicit expected mapping FireRes
+PASS SetLevel 10005 FireRes expected=0
+PASS SetLevel 10005 explicit expected mapping Damage2Mp
+PASS SetLevel 10005 Damage2Mp expected=0
+PASS SetLevel 10005 explicit expected mapping AttackSpeed
+PASS SetLevel 10005 AttackSpeed expected=0
+PASS SetLevel 10005 explicit expected mapping SuckHp
+PASS SetLevel 10005 SuckHp expected=0
+PASS SetLevel 10005 explicit expected mapping SuckMp
+PASS SetLevel 10005 SuckMp expected=0
+PASS SetLevel 10005 explicit expected mapping Thorns
+PASS SetLevel 10005 Thorns expected=0
+PASS SetLevel 10005 explicit expected mapping Lucky
+PASS SetLevel 10005 Lucky expected=0
+PASS SetLevel 10005 explicit expected mapping Hp5Rate
+PASS SetLevel 10005 Hp5Rate expected=0
+PASS SetLevel 10005 explicit expected mapping Mp5Rate
+PASS SetLevel 10005 Mp5Rate expected=0
+PASS SetLevel 10005 explicit expected mapping IncreaseDmg
+PASS SetLevel 10005 IncreaseDmg expected=0
+PASS SetLevel 10005 explicit expected mapping MitigationDmg
+PASS SetLevel 10005 MitigationDmg expected=0
+PASS AddExperience 10005 explicit expected mapping Score
+PASS AddExperience 10005 Score expected=0
+PASS AddExperience 10005 explicit expected mapping Level
+PASS AddExperience 10005 Level expected=3
+PASS AddExperience 10005 explicit expected mapping PlayerId
+PASS AddExperience 10005 PlayerId expected=0
+PASS AddExperience 10005 explicit expected mapping Hp
+PASS AddExperience 10005 Hp expected=306
+PASS AddExperience 10005 explicit expected mapping Mp
+PASS AddExperience 10005 Mp expected=46
+PASS AddExperience 10005 explicit expected mapping Hatred
+PASS AddExperience 10005 Hatred expected=0
+PASS AddExperience 10005 explicit expected mapping Experience
+PASS AddExperience 10005 Experience expected=7
+PASS AddExperience 10005 explicit expected mapping Murderer
+PASS AddExperience 10005 Murderer expected=0
+PASS AddExperience 10005 explicit expected mapping Talent
+PASS AddExperience 10005 Talent expected=0
+PASS AddExperience 10005 explicit expected mapping Damage
+PASS AddExperience 10005 Damage expected=0
+PASS AddExperience 10005 explicit expected mapping Heal
+PASS AddExperience 10005 Heal expected=0
+PASS AddExperience 10005 explicit expected mapping Walk
+PASS AddExperience 10005 Walk expected=1
+PASS AddExperience 10005 explicit expected mapping Speed
+PASS AddExperience 10005 Speed expected=2.5
+PASS AddExperience 10005 explicit expected mapping AngularSpeed
+PASS AddExperience 10005 AngularSpeed expected=380
+PASS AddExperience 10005 explicit expected mapping Strength
+PASS AddExperience 10005 Strength expected=2
+PASS AddExperience 10005 explicit expected mapping Agility
+PASS AddExperience 10005 Agility expected=11
+PASS AddExperience 10005 explicit expected mapping Wit
+PASS AddExperience 10005 Wit expected=4
+PASS AddExperience 10005 explicit expected mapping Stamina
+PASS AddExperience 10005 Stamina expected=10
+PASS AddExperience 10005 explicit expected mapping Spirit
+PASS AddExperience 10005 Spirit expected=6
+PASS AddExperience 10005 explicit expected mapping HitRate
+PASS AddExperience 10005 HitRate expected=86
+PASS AddExperience 10005 explicit expected mapping DodgeRate
+PASS AddExperience 10005 DodgeRate expected=5
+PASS AddExperience 10005 explicit expected mapping BlockRate
+PASS AddExperience 10005 BlockRate expected=8
+PASS AddExperience 10005 explicit expected mapping Light
+PASS AddExperience 10005 Light expected=0
+PASS AddExperience 10005 explicit expected mapping Fire
+PASS AddExperience 10005 Fire expected=0
+PASS AddExperience 10005 explicit expected mapping Ice
+PASS AddExperience 10005 Ice expected=0
+PASS AddExperience 10005 explicit expected mapping Dark
+PASS AddExperience 10005 Dark expected=0
+PASS AddExperience 10005 explicit expected mapping CriticalRate
+PASS AddExperience 10005 CriticalRate expected=10
+PASS AddExperience 10005 explicit expected mapping CriticalStrikeRate
+PASS AddExperience 10005 CriticalStrikeRate expected=5
+PASS AddExperience 10005 explicit expected mapping HpRecover
+PASS AddExperience 10005 HpRecover expected=1.8
+PASS AddExperience 10005 explicit expected mapping MpRecover
+PASS AddExperience 10005 MpRecover expected=1.8
+PASS AddExperience 10005 explicit expected mapping MaxHp
+PASS AddExperience 10005 MaxHp expected=306
+PASS AddExperience 10005 explicit expected mapping MaxMp
+PASS AddExperience 10005 MaxMp expected=46
+PASS AddExperience 10005 explicit expected mapping MaxExp
+PASS AddExperience 10005 MaxExp expected=1500
+PASS AddExperience 10005 explicit expected mapping Power
+PASS AddExperience 10005 Power expected=0
+PASS AddExperience 10005 explicit expected mapping Attack
+PASS AddExperience 10005 Attack expected=53
+PASS AddExperience 10005 explicit expected mapping Defense
+PASS AddExperience 10005 Defense expected=38
+PASS AddExperience 10005 explicit expected mapping MaxSpeed
+PASS AddExperience 10005 MaxSpeed expected=2.5
+PASS AddExperience 10005 explicit expected mapping Shield
+PASS AddExperience 10005 Shield expected=0
+PASS AddExperience 10005 explicit expected mapping LightRes
+PASS AddExperience 10005 LightRes expected=0
+PASS AddExperience 10005 explicit expected mapping IceRes
+PASS AddExperience 10005 IceRes expected=0
+PASS AddExperience 10005 explicit expected mapping DarkRes
+PASS AddExperience 10005 DarkRes expected=0
+PASS AddExperience 10005 explicit expected mapping FireRes
+PASS AddExperience 10005 FireRes expected=0
+PASS AddExperience 10005 explicit expected mapping Damage2Mp
+PASS AddExperience 10005 Damage2Mp expected=0
+PASS AddExperience 10005 explicit expected mapping AttackSpeed
+PASS AddExperience 10005 AttackSpeed expected=0
+PASS AddExperience 10005 explicit expected mapping SuckHp
+PASS AddExperience 10005 SuckHp expected=0
+PASS AddExperience 10005 explicit expected mapping SuckMp
+PASS AddExperience 10005 SuckMp expected=0
+PASS AddExperience 10005 explicit expected mapping Thorns
+PASS AddExperience 10005 Thorns expected=0
+PASS AddExperience 10005 explicit expected mapping Lucky
+PASS AddExperience 10005 Lucky expected=0
+PASS AddExperience 10005 explicit expected mapping Hp5Rate
+PASS AddExperience 10005 Hp5Rate expected=0
+PASS AddExperience 10005 explicit expected mapping Mp5Rate
+PASS AddExperience 10005 Mp5Rate expected=0
+PASS AddExperience 10005 explicit expected mapping IncreaseDmg
+PASS AddExperience 10005 IncreaseDmg expected=0
+PASS AddExperience 10005 explicit expected mapping MitigationDmg
+PASS AddExperience 10005 MitigationDmg expected=0
+PASS Restore 10005 explicit expected mapping Score
+PASS Restore 10005 Score expected=0
+PASS Restore 10005 explicit expected mapping Level
+PASS Restore 10005 Level expected=3
+PASS Restore 10005 explicit expected mapping PlayerId
+PASS Restore 10005 PlayerId expected=0
+PASS Restore 10005 explicit expected mapping Hp
+PASS Restore 10005 Hp expected=306
+PASS Restore 10005 explicit expected mapping Mp
+PASS Restore 10005 Mp expected=46
+PASS Restore 10005 explicit expected mapping Hatred
+PASS Restore 10005 Hatred expected=0
+PASS Restore 10005 explicit expected mapping Experience
+PASS Restore 10005 Experience expected=7
+PASS Restore 10005 explicit expected mapping Murderer
+PASS Restore 10005 Murderer expected=0
+PASS Restore 10005 explicit expected mapping Talent
+PASS Restore 10005 Talent expected=0
+PASS Restore 10005 explicit expected mapping Damage
+PASS Restore 10005 Damage expected=0
+PASS Restore 10005 explicit expected mapping Heal
+PASS Restore 10005 Heal expected=0
+PASS Restore 10005 explicit expected mapping Walk
+PASS Restore 10005 Walk expected=1
+PASS Restore 10005 explicit expected mapping Speed
+PASS Restore 10005 Speed expected=2.5
+PASS Restore 10005 explicit expected mapping AngularSpeed
+PASS Restore 10005 AngularSpeed expected=380
+PASS Restore 10005 explicit expected mapping Strength
+PASS Restore 10005 Strength expected=2
+PASS Restore 10005 explicit expected mapping Agility
+PASS Restore 10005 Agility expected=11
+PASS Restore 10005 explicit expected mapping Wit
+PASS Restore 10005 Wit expected=4
+PASS Restore 10005 explicit expected mapping Stamina
+PASS Restore 10005 Stamina expected=10
+PASS Restore 10005 explicit expected mapping Spirit
+PASS Restore 10005 Spirit expected=6
+PASS Restore 10005 explicit expected mapping HitRate
+PASS Restore 10005 HitRate expected=86
+PASS Restore 10005 explicit expected mapping DodgeRate
+PASS Restore 10005 DodgeRate expected=5
+PASS Restore 10005 explicit expected mapping BlockRate
+PASS Restore 10005 BlockRate expected=8
+PASS Restore 10005 explicit expected mapping Light
+PASS Restore 10005 Light expected=0
+PASS Restore 10005 explicit expected mapping Fire
+PASS Restore 10005 Fire expected=0
+PASS Restore 10005 explicit expected mapping Ice
+PASS Restore 10005 Ice expected=0
+PASS Restore 10005 explicit expected mapping Dark
+PASS Restore 10005 Dark expected=0
+PASS Restore 10005 explicit expected mapping CriticalRate
+PASS Restore 10005 CriticalRate expected=10
+PASS Restore 10005 explicit expected mapping CriticalStrikeRate
+PASS Restore 10005 CriticalStrikeRate expected=5
+PASS Restore 10005 explicit expected mapping HpRecover
+PASS Restore 10005 HpRecover expected=1.8
+PASS Restore 10005 explicit expected mapping MpRecover
+PASS Restore 10005 MpRecover expected=1.8
+PASS Restore 10005 explicit expected mapping MaxHp
+PASS Restore 10005 MaxHp expected=306
+PASS Restore 10005 explicit expected mapping MaxMp
+PASS Restore 10005 MaxMp expected=46
+PASS Restore 10005 explicit expected mapping MaxExp
+PASS Restore 10005 MaxExp expected=1500
+PASS Restore 10005 explicit expected mapping Power
+PASS Restore 10005 Power expected=0
+PASS Restore 10005 explicit expected mapping Attack
+PASS Restore 10005 Attack expected=53
+PASS Restore 10005 explicit expected mapping Defense
+PASS Restore 10005 Defense expected=38
+PASS Restore 10005 explicit expected mapping MaxSpeed
+PASS Restore 10005 MaxSpeed expected=2.5
+PASS Restore 10005 explicit expected mapping Shield
+PASS Restore 10005 Shield expected=0
+PASS Restore 10005 explicit expected mapping LightRes
+PASS Restore 10005 LightRes expected=0
+PASS Restore 10005 explicit expected mapping IceRes
+PASS Restore 10005 IceRes expected=0
+PASS Restore 10005 explicit expected mapping DarkRes
+PASS Restore 10005 DarkRes expected=0
+PASS Restore 10005 explicit expected mapping FireRes
+PASS Restore 10005 FireRes expected=0
+PASS Restore 10005 explicit expected mapping Damage2Mp
+PASS Restore 10005 Damage2Mp expected=0
+PASS Restore 10005 explicit expected mapping AttackSpeed
+PASS Restore 10005 AttackSpeed expected=0
+PASS Restore 10005 explicit expected mapping SuckHp
+PASS Restore 10005 SuckHp expected=0
+PASS Restore 10005 explicit expected mapping SuckMp
+PASS Restore 10005 SuckMp expected=0
+PASS Restore 10005 explicit expected mapping Thorns
+PASS Restore 10005 Thorns expected=0
+PASS Restore 10005 explicit expected mapping Lucky
+PASS Restore 10005 Lucky expected=0
+PASS Restore 10005 explicit expected mapping Hp5Rate
+PASS Restore 10005 Hp5Rate expected=0
+PASS Restore 10005 explicit expected mapping Mp5Rate
+PASS Restore 10005 Mp5Rate expected=0
+PASS Restore 10005 explicit expected mapping IncreaseDmg
+PASS Restore 10005 IncreaseDmg expected=0
+PASS Restore 10005 explicit expected mapping MitigationDmg
+PASS Restore 10005 MitigationDmg expected=0
+PASS restore property equality 10005
+PASS invalid Restore preserves data and every property 10005
+PASS persistence reconstructs every property 10005
+PASS shared configuration remains immutable
+PASS real exported fixtures contain fractional speed
+PASS missing derived constant rejects Restore
+PASS missing derived constant keeps old data and attributes
+PASS scaled numerical overflow rejects Restore
+PASS scaled overflow keeps old data and attributes
+PASS 3.5 + 0.25 multiplied by 1.1 rounds to 4.13
+PASS real XNumerical truncation retained in raw encoded Property
+PASS negative half uses legacy floor rounding
+PASS decoding base plus additive avoids integer overflow
+PASS undefined sparse property rejected
+UnitEntity assertions=2113

@@ -1,0 +1,16 @@
+using System.IO;
+using UnityEditor;
+[InitializeOnLoad]
+public static class WorldRefactorMove
+{
+    static WorldRefactorMove() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/WorldRefactorMove.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        File.Delete(marker);
+        string error = AssetDatabase.MoveAsset("Assets/Scripts/Systems/Fight/Render/oathx.render.asmdef",
+            "Assets/Scripts/Systems/Fight/Render/oathx.battle.render.asmdef");
+        File.WriteAllText("../runs/20261204-world-render/assembly-move-result.txt", string.IsNullOrEmpty(error) ? "PASS" : error);
+    }
+}

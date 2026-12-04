@@ -1,0 +1,43 @@
+PASS initial version
+PASS generic interface result
+PASS generic null result
+PASS typed result after commit
+PASS typed failure rolls back without result
+PASS commit failure rolls back and withholds result
+PASS usable after commit failure
+PASS migration
+PASS read metadata pragma
+PASS migration once
+PASS migration gap
+PASS insert
+PASS unicode injection NUL
+PASS numeric precision
+PASS blob null
+PASS blob copy
+PASS bool
+PASS missing parameter
+PASS extra parameter
+PASS decimal
+PASS NaN
+PASS unsigned overflow
+PASS multiple statements
+PASS tail no writes
+PASS query mutation
+PASS manual transaction
+PASS manual version
+PASS rollback
+PASS rollback count
+PASS nested transaction
+PASS migration rollback
+PASS atomic schema version
+PASS engine rollback aborts transaction
+PASS no autocommit after engine rollback
+PASS dispose callback rejected
+PASS FK
+PASS writer
+PASS concurrent isolation
+PASS committed read
+PASS disk reopen
+PASS disposed
+PASS released handles
+Assertions=42

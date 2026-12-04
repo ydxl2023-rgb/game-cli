@@ -52,6 +52,7 @@ foreach (var file in input.Files)
         issues.Add(new Issue(file.Path, Line(n) + 1, rule, severity, message));
     bool BlankBefore(int index) => index > 0 && string.IsNullOrWhiteSpace(source.Lines[index - 1].ToString());
     AdditionalRules.Analyze(root, (node, rule, message) => Report(node, rule, message));
+    LayoutRules.Analyze(root, source, (node, rule, message) => Report(node, rule, message));
     void Name(SyntaxNode n, string value, bool upper)
     {
         if (!Regex.IsMatch(value, upper ? "^[A-Z][A-Za-z0-9]*$" : "^[a-z][A-Za-z0-9]*$"))
@@ -174,7 +175,11 @@ foreach (var file in input.Files)
                 int rank = orderedMember switch {
                     FieldDeclarationSyntax or PropertyDeclarationSyntax or EventFieldDeclarationSyntax => 0,
                     ConstructorDeclarationSyntax => 1,
-                    MethodDeclarationSyntax m when m.Modifiers.Any(SyntaxKind.OverrideKeyword) && new[]{"OnActive","OnDetive","Install","Uninstall","Startup","Shutdown","Update","Awake","Start","OnEnable","OnDisable","OnDestroy","OnValidate","OnCanvasHierarchyChanged","OnTransformParentChanged","OnRectTransformDimensionsChange","Reset"}.Contains(m.Identifier.ValueText) => 2,
+                    MethodDeclarationSyntax m when m.Modifiers.Any(SyntaxKind.OverrideKeyword) && new[]{"OnActive","OnDetive","Install","Uninstall","Startup","Shutdown","Update","Awake","Start","OnEnable","OnDisable","OnDestroy","OnValidate","OnCanvasHierarchyChanged","OnTransformParentChanged","OnRectTransformDimensionsChange","Reset",
+                        "OnStartup","OnUpdate","OnShutdown","OnActorDestroyed","PrepareActors","BeginLoad","Advance","BeginClose",
+                        "OnLoadEnter","OnLoadUpdate","OnLoadExit","OnReadyEnter","OnReadyUpdate","OnReadyExit",
+                        "OnFightEnter","OnFightUpdate","OnFightExit","OnDeadEnter","OnDeadUpdate","OnDeadExit",
+                        "OnResetEnter","OnResetUpdate","OnResetExit","OnOverEnter","OnOverUpdate","OnOverExit"}.Contains(m.Identifier.ValueText) => 2,
                     MethodDeclarationSyntax m when m.Modifiers.Any(SyntaxKind.PublicKeyword) => 3,
                     MethodDeclarationSyntax m when m.Modifiers.Any(SyntaxKind.ProtectedKeyword) || m.Modifiers.Any(SyntaxKind.InternalKeyword) => 4,
                     MethodDeclarationSyntax => 5,

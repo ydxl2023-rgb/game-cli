@@ -122,6 +122,21 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext1820 = 430109668;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-1014-Context-19-2-0
+        /// 正在连接登录服务…
+        /// </summary>
+        public const int LGCommonTextContext1920 = 498653184;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1015-Context-20-2-0
+        /// 正在登录…
+        /// </summary>
+        public const int LGCommonTextContext2020 = 1337529545;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1016-Context-21-2-0
+        /// 登录失败，请重试
+        /// </summary>
+        public const int LGCommonTextContext2120 = 1324081981;
+        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
         /// </summary>

@@ -1,0 +1,16 @@
+RUNNING
+PASS Login exists
+PASS protocol rejection keeps Login available
+PASS Login exists
+PASS Host Login enters running Home
+PASS moved camera and joystick scripts remain bound
+PASS moved scene bindings remain attached
+PASS login applies server authorization
+PASS center dead zone
+PASS second pointer cannot steal or release first
+center=(540.00, 230.00) edge=(790.00, 230.00) scale=(1.00, 1.00, 1.00) pointer=101
+pad=(x:-130.00, y:-130.00, width:260.00, height:260.00) handle=(x:-50.00, y:-50.00, width:100.00, height:100.00) axis=(0.00, 0.00) offset=(0.00, 0.00)
+FAIL System.Exception: outside drag yields full direction and moves handle
+  at HomePartitionProbe.Require (System.Boolean ok, System.String name) [0x00024] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:216 
+  at HomePartitionProbe+<Verify>d__7.MoveNext () [0x005a6] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:111 
+  at HomePartitionProbe+<Guard>d__6.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:62 

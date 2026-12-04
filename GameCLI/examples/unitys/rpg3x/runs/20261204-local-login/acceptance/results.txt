@@ -1,0 +1,67 @@
+PASS Home rejects unauthenticated player
+PASS Login rejects missing Host ticket
+PASS Host rejects mismatched version
+PASS Host rejects maintenance server
+PASS Host rejects unknown server
+PASS Host rejects invalid account format
+PASS Host returns selected endpoint and grant
+PASS Login independently validates version
+PASS Login independently rejects maintenance server
+PASS Host ticket cannot authorize another account
+PASS Login commits identity and issues session
+PASS Host ticket is single use
+PASS Host Login Home complete authorized chain
+PASS expired Host ticket is rejected through actual Login RPC
+PASS expired ticket leaves all persisted account fields unchanged
+PASS expired ticket does not invalidate current authorized session
+PASS Home rejects wrong session token
+PASS Home binds token to player identity
+PASS Home binds token to selected server
+PASS relogin rotates token and keeps pid
+PASS Home rejects previous login token
+PASS existing profile refuses another account
+PASS failed authorization does not prevent valid retry
+PASS reopen preserves pid and creation time
+PASS reopened account resumes persisted Home
+PASS legacy hero-only database begins at schema one
+PASS login migration preserves schema one hero graph
+PASS account schema two stores exactly one profile
+PASS create and isolate trusted defaults
+PASS revision and unlocked
+PASS reply requires XNetRpc.Update after worker Update
+PASS request serialized before caller mutation
+PASS registered response observer receives packet
+PASS unregistered observer receives no later packet
+PASS same generated RPC uses replacement socket route and serialization
+PASS route switch preserves accepted local request reply
+PASS replacing route closes session but preserves owned server
+PASS SQLite lock acquired for nonblocking test
+PASS serialized request does not wait for SQL worker
+PASS serialized request completes after lock released
+PASS response isolation
+PASS request correlations
+PASS idempotent GUID
+PASS invalid configuration
+PASS server disk reopen
+PASS legacy import
+PASS extension precision
+PASS legacy file untouched
+PASS complete graph import including unknown attribute IDs and decimal precision
+PASS database authority
+PASS bad import rejected
+PASS failed import rolls back rows
+PASS bad import can retry
+PASS backup import
+PASS HomeEntity initial apply
+PASS HomeEntity preserves owned hero identity
+PASS HomeEntity owns detached state
+PASS HomeEntity rejects stale revision
+PASS HomeEntity invalid apply is atomic
+PASS HomeEntity destroys client state
+PASS HomeEntity storage-free boundary
+PASS relational equipment progression and extension tables
+PASS 100 serialized concurrent requests complete
+PASS application shutdown discards unobserved reply
+PASS custom hash request admitted through actual protocol map
+PASS custom hash reply resolved through CallLocal and Update
+Assertions=66

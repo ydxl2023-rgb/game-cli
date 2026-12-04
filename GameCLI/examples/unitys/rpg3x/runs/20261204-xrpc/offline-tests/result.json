@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "assertions": 17,
+  "checks": [
+    "Registered handler reports success",
+    "Arguments and calling thread preserved",
+    "Private attributed method excluded",
+    "Public unmarked method excluded",
+    "Method names are ordinal and case sensitive",
+    "Conflicting registration rejected",
+    "Conflicting batch registration is atomic",
+    "Repeated owner registration rejected",
+    "Unregistering another owner preserves registrations",
+    "Parameter count mismatch propagates",
+    "Parameter type mismatch propagates",
+    "Handler failure preserves original inner exception through reflection",
+    "Unregister removes owned methods",
+    "Overloaded method names rejected",
+    "Overload conflict leaves no registration",
+    "Shutdown removes offline registrations",
+    "Repeated Shutdown is safe and stays empty"
+  ],
+  "source": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+  "sourceSha256": "0FC508CF8C676CAC9746F957F78C629E98B38A774DBA6B62D3C529FE5E056892",
+  "powershellVersion": "7.6.9",
+  "executedUtc": "2026-12-04T08:20:18.6724795Z",
+  "scope": "Extracted actual XRpcMethod, offline registration/call methods and Shutdown; minimal attribute/session stubs; no Unity execution."
+}

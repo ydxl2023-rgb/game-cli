@@ -1,0 +1,48 @@
+using System;
+using System.IO;
+using System.Text;
+using UnityEditor;
+[InitializeOnLoad]
+public static class WorldLayoutMigration
+{
+    static WorldLayoutMigration() { EditorApplication.update += Apply; }
+    static void Apply()
+    {
+        const string marker = "Library/WorldLayoutMigration.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        File.Delete(marker);
+        var log = new StringBuilder();
+        try
+        {
+            if (!AssetDatabase.IsValidFolder("Assets/Scripts/Systems/World"))
+                AssetDatabase.CreateFolder("Assets/Scripts/Systems", "World");
+            if (!AssetDatabase.IsValidFolder("Assets/Scripts/Systems/World/Home"))
+                AssetDatabase.CreateFolder("Assets/Scripts/Systems/World", "Home");
+            string[][] moves = {
+            new [] { "Assets/Scripts/Systems/Fight/World/PlayWorld.cs", "Assets/Scripts/Systems/World/PlayWorld.cs" },
+            new [] { "Assets/Scripts/Systems/Home/HomeWorld.cs", "Assets/Scripts/Systems/World/Home/HomeWorld.cs" },
+            new [] { "Assets/Scripts/Systems/Home/HomeLogicWorld.cs", "Assets/Scripts/Systems/World/Home/HomeLogicWorld.cs" },
+            new [] { "Assets/Scripts/Systems/Home/HomeRenderWorld.cs", "Assets/Scripts/Systems/World/Home/HomeRenderWorld.cs" },
+            new [] { "Assets/Scripts/Systems/Home/HomeCamera.cs", "Assets/Scripts/Systems/World/Home/HomeCamera.cs" },
+            new [] { "Assets/Scripts/Systems/Home/HomeJoystick.cs", "Assets/Scripts/Systems/World/Home/HomeJoystick.cs" },
+            new [] { "Assets/Scripts/Systems/Home/HomeSceneBindings.cs", "Assets/Scripts/Systems/World/Home/HomeSceneBindings.cs" },
+            new [] { "Assets/Scripts/Systems/Home/MasterActorFactory.cs", "Assets/Scripts/Systems/World/Home/MasterActorFactory.cs" }
+            };
+            foreach (var move in moves)
+            {
+                string guid = AssetDatabase.AssetPathToGUID(move[0]);
+                if (string.IsNullOrEmpty(guid)) throw new Exception("Missing source " + move[0]);
+                string error = AssetDatabase.MoveAsset(move[0], move[1]);
+                if (!string.IsNullOrEmpty(error)) throw new Exception(error);
+                if (guid != AssetDatabase.AssetPathToGUID(move[1])) throw new Exception("GUID changed " + move[1]);
+                log.AppendLine("PASS " + guid + " " + move[0] + " -> " + move[1]);
+            }
+            if (Directory.GetFileSystemEntries("Assets/Scripts/Systems/Fight/World").Length == 0)
+                AssetDatabase.DeleteAsset("Assets/Scripts/Systems/Fight/World");
+            AssetDatabase.SaveAssets();
+            log.AppendLine("PASS ALL");
+        }
+        catch (Exception error) { log.AppendLine("FAIL " + error); UnityEngine.Debug.LogException(error); }
+        File.WriteAllText("../runs/20261204-world-layout/migration.txt", log.ToString());
+    }
+}

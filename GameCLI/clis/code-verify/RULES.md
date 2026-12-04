@@ -71,6 +71,23 @@ Subscribe 的事件参数必须直接传入具名回调方法，命名为 On 加
 |OX029|error|VariableDeclarationSyntax 包含多个变量，含字段、局部、for|拆分后的作用域及求值顺序|
 |OX030|review|直接 RuntimeSystem 子类中名为 generation/requestedActive 的字段|其他字段名、ready 等独立业务意义、异步取消和迟到结果的实际风险|
 
-规则配置为 `rules.json`，加载器严格要求 CS_PARSE 与 OX001–OX030，未知/遗漏编号均失败。新增规则实现为 `AdditionalRules.cs`；正反例在 `code-verification.test.mjs`，包含同步/排队合法入口、条件调用、枚举、普通文本、真实 override、常量动画、独立变量和非系统 generation。不以列出的语法例子声称完整语义覆盖。
+规则配置为 `rules.json`，加载器严格要求 CS_PARSE 与 OX001–OX031，未知/遗漏编号均失败。新增规则实现为 `AdditionalRules.cs`；正反例在 `code-verification.test.mjs`，包含同步/排队合法入口、条件调用、枚举、普通文本、真实 override、常量动画、独立变量和非系统 generation。不以列出的语法例子声称完整语义覆盖。
+
+## oathx-code/10 新增检查
+
+OX031 为 error。方法和构造函数内显式访问 `this.member`，且 member 与该方法的形参同名时，要求为形参换一个有业务意义的名称，并直接访问成员。包含经过转换再赋值的表达式。通过 Roslyn 语法检查，不匹配注释或字符串，不禁止作为对象传递的 `this` 或扩展方法的 `this` 参数。嵌套局部函数和 lambda 的参数作用域仍需人工核对。
 
 完整需求落点见 [确认台账](../../skills/oathx/references/development/CONFIRMED-CONVENTIONS.md)。本版本不修改被检查源码，不自动修改 Excel、资源或第三方包。
+
+
+World lifecycle overrides (OX007): `OnStartup/OnUpdate/OnShutdown/OnActorDestroyed` and the PlayWorld preparation, loading, advancement, closing and gameplay-state callback triplets are lifecycle overrides. They precede ordinary public methods when declared with `override`. Ordinary methods with these names are not classified as lifecycle overrides. Regression fixtures: `examples/unitys/rpg3x/runs/20261204-battle-render-style/check_lifecycle_order.py`.
+
+## OX032–OX034：回调换行与空行（oathx-code/11）
+
+- OX032/error：所有块 Lambda 和匿名委托开括号独占新行；表达式 Lambda 不受影响。
+- OX033/error：if/else/for/foreach/while/do/using/lock 的执行体（包括块开括号）另起一行；else if 可保持连接。
+- OX034/error：含直接块回调参数的独立调用，与同块前后语句之间空行。块首尾无需多加空行；普通连续赋值不机械分割。嵌套在赋值、条件或其他表达式内的回调不按本条分组。
+
+使用 Roslyn token/节点识别，字符串和注释中的符号不会当成代码。自然语言意义上的所有业务分组不能由语法推导，仍按开发 Skill 人工复核。规则表不允许将本组三条降级。原有规则和未提交改动保留。
+
+回归：先 `dotnet build GameCLI/clis/code-verify/CodeVerify.csproj -c Release`，再 `python GameCLI/clis/code-verify/tests/layout_rules.py`。20 个正反例覆盖回调、内联控制流、注释、字符串和分组边界。

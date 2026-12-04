@@ -1,0 +1,27 @@
+using System;
+using System.IO;
+using UnityEditor;
+[InitializeOnLoad]
+public static class PlayWorldMove
+{
+    static PlayWorldMove() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/PlayWorldMove.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        File.Delete(marker);
+        try
+        {
+            Move("Assets/Scripts/Systems/Fight/Battle/IWorld.cs", "Assets/Scripts/Systems/Fight/Battle/ILogicWorld.cs");
+            Move("Assets/Scripts/Systems/Home/HomeWorld.cs", "Assets/Scripts/Systems/Home/HomeLogicWorld.cs");
+            Move("Assets/Scripts/Systems/Home/HomeSceneHost.cs", "Assets/Scripts/Systems/Home/HomeSceneBindings.cs");
+            File.WriteAllText("../runs/20261204-play-world/move-result.txt", "PASS");
+        }
+        catch(Exception e) { File.WriteAllText("../runs/20261204-play-world/move-result.txt", e.ToString()); }
+    }
+    static void Move(string from, string to)
+    {
+        var error = AssetDatabase.MoveAsset(from, to);
+        if (!string.IsNullOrEmpty(error)) throw new Exception(error);
+    }
+}

@@ -5,16 +5,24 @@ using Oathx.Expression;
 
 namespace Oathx.Battle
 {
-    /// <summary>Explicit expression capabilities bound to one actor without retaining a fight runtime.</summary>
+    /// <summary>
+    /// Explicit expression capabilities bound to one actor without retaining a logic world.
+    /// </summary>
     public sealed class ActorExpressionBinding : IBehaviorBinding, IBehaviorExpressionBinding
     {
-        /// <summary>Actor controlled by registered callbacks.</summary>
+        /// <summary>
+        /// Actor controlled by registered callbacks.
+        /// </summary>
         private readonly IActor actor;
 
-        /// <summary>Optional factory for ordinary custom leaf nodes.</summary>
+        /// <summary>
+        /// Optional factory for ordinary custom leaf nodes.
+        /// </summary>
         private readonly IBehaviorBinding customLeaves;
 
-        /// <summary>Bind actor methods and optionally delegate ordinary leaf creation.</summary>
+        /// <summary>
+        /// Bind actor methods and optionally delegate ordinary leaf creation.
+        /// </summary>
         /// <param name="owner">Actor owning every registered operation.</param>
         /// <param name="leaves">Optional existing custom leaf factory.</param>
         public ActorExpressionBinding(IActor owner, IBehaviorBinding leaves = null)
@@ -23,21 +31,27 @@ namespace Oathx.Battle
             customLeaves = leaves;
         }
 
-        /// <summary>Create an independently registered engine for one tree instance.</summary>
+        /// <summary>
+        /// Create an independently registered engine for one tree instance.
+        /// </summary>
         /// <returns>Fixed-point engine with explicit actor queries and commands.</returns>
         public IExpressionEngine CreateExpressionEngine()
         {
             return BuildEngine(this);
         }
 
-        /// <summary>Create a signature-only binding that rejects all host method execution.</summary>
+        /// <summary>
+        /// Create a signature-only binding that rejects all host method execution.
+        /// </summary>
         /// <returns>Binding suitable for editor validation without a live actor.</returns>
         public static IBehaviorExpressionBinding CreateValidationBinding()
         {
             return new ValidationBinding();
         }
 
-        /// <summary>Delegate custom action creation without interpreting arbitrary method names.</summary>
+        /// <summary>
+        /// Delegate custom action creation without interpreting arbitrary method names.
+        /// </summary>
         /// <param name="node">Custom action definition.</param>
         /// <param name="blackboard">Tree-local values.</param>
         /// <returns>Handler from the explicitly supplied leaf factory.</returns>
@@ -49,7 +63,9 @@ namespace Oathx.Battle
             return customLeaves.CreateAction(node, blackboard);
         }
 
-        /// <summary>Delegate custom condition creation.</summary>
+        /// <summary>
+        /// Delegate custom condition creation.
+        /// </summary>
         /// <param name="node">Custom condition definition.</param>
         /// <param name="blackboard">Tree-local values.</param>
         /// <returns>Handler from the explicitly supplied leaf factory.</returns>
@@ -61,7 +77,9 @@ namespace Oathx.Battle
             return customLeaves.CreateCondition(node, blackboard);
         }
 
-        /// <summary>Register one shared catalog for execution and validation.</summary>
+        /// <summary>
+        /// Register one shared catalog for execution and validation.
+        /// </summary>
         /// <param name="binding">Actor binding, or null for metadata-only validation.</param>
         /// <returns>A newly registered expression engine.</returns>
         private static IExpressionEngine BuildEngine(ActorExpressionBinding binding)
@@ -101,7 +119,9 @@ namespace Oathx.Battle
             return engine;
         }
 
-        /// <summary>Make accidental evaluation of editor-only bindings explicit.</summary>
+        /// <summary>
+        /// Make accidental evaluation of editor-only bindings explicit.
+        /// </summary>
         /// <param name="arguments">Arguments that must not be evaluated.</param>
         /// <returns>Never returns a fabricated gameplay value.</returns>
         private static ExpressionValue RejectExecution(ExpressionArguments arguments)
@@ -109,7 +129,9 @@ namespace Oathx.Battle
             throw new InvalidOperationException("This expression binding is for validation only.");
         }
 
-        /// <summary>Check whether a configured property exists.</summary>
+        /// <summary>
+        /// Check whether a configured property exists.
+        /// </summary>
         /// <param name="arguments">Property identifier.</param>
         /// <returns>Whether the property exists.</returns>
         private ExpressionValue HasProperty(ExpressionArguments arguments)
@@ -117,7 +139,9 @@ namespace Oathx.Battle
             return new ExpressionValue(actor.TryGetProperty(ReadInteger(arguments[0]), out _));
         }
 
-        /// <summary>Read a property's final fixed-point value.</summary>
+        /// <summary>
+        /// Read a property's final fixed-point value.
+        /// </summary>
         /// <param name="arguments">Property identifier.</param>
         /// <returns>Current property value; a missing property raises a node error.</returns>
         private ExpressionValue GetProperty(ExpressionArguments arguments)
@@ -125,7 +149,9 @@ namespace Oathx.Battle
             return new ExpressionValue(actor.GetPropertyValue(ReadInteger(arguments[0])));
         }
 
-        /// <summary>Set an existing property's base value through its actor.</summary>
+        /// <summary>
+        /// Set an existing property's base value through its actor.
+        /// </summary>
         /// <param name="arguments">Property identifier and new fixed-point base value.</param>
         /// <returns>False when the property does not exist.</returns>
         private ExpressionValue SetPropertyBase(ExpressionArguments arguments)
@@ -133,12 +159,15 @@ namespace Oathx.Battle
             int propertyId = ReadInteger(arguments[0]);
             if (!actor.TryGetProperty(propertyId, out _))
                 return new ExpressionValue(false);
+
             actor.SetPropertyBaseValue(propertyId, arguments[1].AsNumber());
 
             return new ExpressionValue(true);
         }
 
-        /// <summary>Check skill ownership.</summary>
+        /// <summary>
+        /// Check skill ownership.
+        /// </summary>
         /// <param name="arguments">Skill configuration identifier.</param>
         /// <returns>Whether the skill exists.</returns>
         private ExpressionValue HasSkill(ExpressionArguments arguments)
@@ -146,7 +175,9 @@ namespace Oathx.Battle
             return new ExpressionValue(actor.TryGetSkill(ReadInteger(arguments[0]), out _));
         }
 
-        /// <summary>Read the level of an owned skill.</summary>
+        /// <summary>
+        /// Read the level of an owned skill.
+        /// </summary>
         /// <param name="arguments">Skill configuration identifier.</param>
         /// <returns>The exact integer level represented as a fixed-point number.</returns>
         private ExpressionValue GetSkillLevel(ExpressionArguments arguments)
@@ -157,7 +188,9 @@ namespace Oathx.Battle
             return new ExpressionValue(f64.FromRaw((long)skill.level << 32));
         }
 
-        /// <summary>Use the existing utility to change a skill level.</summary>
+        /// <summary>
+        /// Use the existing utility to change a skill level.
+        /// </summary>
         /// <param name="arguments">Skill identifier and positive integer level.</param>
         /// <returns>Whether the skill was found and changed.</returns>
         private ExpressionValue SetSkillLevel(ExpressionArguments arguments)
@@ -165,7 +198,9 @@ namespace Oathx.Battle
             return new ExpressionValue(actor.SetSkillLevel(ReadInteger(arguments[0]), ReadInteger(arguments[1])));
         }
 
-        /// <summary>Use the existing utility to clear a skill cooldown.</summary>
+        /// <summary>
+        /// Use the existing utility to clear a skill cooldown.
+        /// </summary>
         /// <param name="arguments">Skill configuration identifier.</param>
         /// <returns>Whether the skill was found.</returns>
         private ExpressionValue ResetSkillCooldown(ExpressionArguments arguments)
@@ -173,7 +208,9 @@ namespace Oathx.Battle
             return new ExpressionValue(actor.ResetSkillCooldown(ReadInteger(arguments[0])));
         }
 
-        /// <summary>Read the actor's existing relationship list.</summary>
+        /// <summary>
+        /// Read the actor's existing relationship list.
+        /// </summary>
         /// <param name="arguments">No arguments.</param>
         /// <returns>Friendly actor count, excluding the owner.</returns>
         private ExpressionValue GetFriendCount(ExpressionArguments arguments)
@@ -181,7 +218,9 @@ namespace Oathx.Battle
             return new ExpressionValue(f64.FromRaw((long)actor.friends.Count << 32));
         }
 
-        /// <summary>Read the actor's existing hostile relationship list.</summary>
+        /// <summary>
+        /// Read the actor's existing hostile relationship list.
+        /// </summary>
         /// <param name="arguments">No arguments.</param>
         /// <returns>Hostile actor count.</returns>
         private ExpressionValue GetEnemyCount(ExpressionArguments arguments)
@@ -189,7 +228,9 @@ namespace Oathx.Battle
             return new ExpressionValue(f64.FromRaw((long)actor.enemies.Count << 32));
         }
 
-        /// <summary>Use existing buff removal rules in stable instance order.</summary>
+        /// <summary>
+        /// Use existing buff removal rules in stable instance order.
+        /// </summary>
         /// <param name="arguments">Maximum nonnegative integer number of buffs to remove.</param>
         /// <returns>Number of removed buffs.</returns>
         private ExpressionValue DispelBuffs(ExpressionArguments arguments)
@@ -199,7 +240,9 @@ namespace Oathx.Battle
             return new ExpressionValue(f64.FromRaw((long)removed << 32));
         }
 
-        /// <summary>Reject fractional identifiers rather than silently truncating them.</summary>
+        /// <summary>
+        /// Reject fractional identifiers rather than silently truncating them.
+        /// </summary>
         /// <param name="value">Fixed-point identifier or count.</param>
         /// <returns>The exact signed integer value.</returns>
         private static int ReadInteger(ExpressionValue value)
@@ -211,17 +254,23 @@ namespace Oathx.Battle
             return checked((int)(raw >> 32));
         }
 
-        /// <summary>Provides actor method signatures without constructing an actor or running gameplay.</summary>
+        /// <summary>
+        /// Provides actor method signatures without constructing an actor or running gameplay.
+        /// </summary>
         private sealed class ValidationBinding : IBehaviorExpressionBinding
         {
-            /// <summary>Create signature metadata with callbacks that reject execution.</summary>
+            /// <summary>
+            /// Create signature metadata with callbacks that reject execution.
+            /// </summary>
             /// <returns>A validation-only engine.</returns>
             public IExpressionEngine CreateExpressionEngine()
             {
                 return BuildEngine(null);
             }
 
-            /// <summary>Reject unconfigured ordinary action leaves.</summary>
+            /// <summary>
+            /// Reject unconfigured ordinary action leaves.
+            /// </summary>
             /// <param name="node">Requested custom leaf.</param>
             /// <param name="blackboard">Tree-local values.</param>
             /// <returns>Never creates an unregistered custom action.</returns>
@@ -230,7 +279,9 @@ namespace Oathx.Battle
                 throw new InvalidOperationException("Configure a custom action factory for " + node.type);
             }
 
-            /// <summary>Reject unconfigured ordinary condition leaves.</summary>
+            /// <summary>
+            /// Reject unconfigured ordinary condition leaves.
+            /// </summary>
             /// <param name="node">Requested custom leaf.</param>
             /// <param name="blackboard">Tree-local values.</param>
             /// <returns>Never creates an unregistered custom condition.</returns>
@@ -239,6 +290,5 @@ namespace Oathx.Battle
                 throw new InvalidOperationException("Configure a custom condition factory for " + node.type);
             }
         }
-
     }
 }

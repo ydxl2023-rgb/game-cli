@@ -1,0 +1,10 @@
+Final validation 2026-12-04:
+HomeLogicWorld .NET: 28 PASS.
+PlayWorld lifecycle .NET: 13 PASS.
+XActionStateMachine pure .NET: PASS.
+Unity integration: PASS ALL, including observed in-flight scene cancellation, duplicate owner rejection, login, joystick zero A*, animation continuity, smooth turning, stop/input replacement, unload/reentry, distant navigation.
+Final Unity compile completed, Console errors=0, Edit Mode restored.
+Code errors=0; one OX017 inactive-preprocessor review retained (Player packaging remains unimplemented).
+Architecture issues=0. git diff --check passed.
+Original Home scene component GUID retained by HomeSceneBindings through AssetDatabase moves.
+Temporary Unity probes archived outside Assets. No Player/mobile build performed.

@@ -15,12 +15,20 @@ description: 开发和维护 GameCLI rpg3x，按历史修正约束迁移旧 Lua 
 - 现有 Launch/Login 是已运行验证的基础，不是整个旧 DEMO 的迁移成果。其本地演示区服和待接提示不可直接当正式业务。旧 DEMO 是后续产品 UI/玩法依据；标准模板只提供新框架实现范式。旧界面与当前模板不同不等于要改造旧产品设计。
 - 不修改旧工程、development、共享模板或其他产品；不复制 Lua/Slua 执行环境、远端 Lua 补丁、旧框架与签名密钥进入新产品。不执行旧 `initlink.bat`。
 
+## 原作代码风格
+
+所有本项目 C# 实现先按 [用户原作风格基准](../references/development/AUTHOR-STYLE.md) 对照指定参考。当前代码多不代表原作要求；禁止把新增的防御状态、异常层和包装再当作新模板。具体格式遵守用户已经明确的修正，不能恢复旧文件里的同行块回调。
+
 ## 每次启动
 
 1. 读取目标 `AGENTS.md`、[开发规范](../development-rules/SKILL.md)、[development 源码学习](../references/development/README.md)及本次涉及章节，实施前执行其漂移检查。再读实际使用的框架方法，不凭旧 Lua API 推断新 C# 重载。
 2. 读取目标 `migration/STATUS.md`，只续做未完成的当前切片；读取 [来源导航](references/source-map.md) 和 [迁移流程](references/workflow.md) 的相关部分。清单不代表已读完源码或已运行旧工程。
 3. 更新必要来源文件哈希，核实变化。可用 `scripts/inventory.py --source <旧根> --output <新清单路径>` 生成只读盘点；不要将旧 Library、Junction 递归副本计入业务数量。
 4. 明确本次模块、来源方法/资源、验收用例、可写路径及依赖。若任务只要求规划/建立 Agent，就交付工作流与真实盘点，不宣称已迁移代码。若要求继续迁移，执行一个完整功能切片至可运行并更新状态，不停在计划。
+
+## 当前本地服务器边界
+
+涉及服务器装配与数据存储时，遵守 [通信协议规范的所有权约定](../rpc-protocol/SKILL.md#本地服务器所有权最新用户约定)：GamePlugin 只持有 LocalServer，LocalServer 私有持有并释放 DataBaseService。安装不创建角色，不依赖 HomeRuntimeSetting；产品常量维护在 config/propConst.xlsx。历史状态中的并列数据库服务已废弃。
 
 ## 开发边界
 

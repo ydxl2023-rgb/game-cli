@@ -1,0 +1,45 @@
+using System.IO;
+using UnityEditor;
+
+/// <summary>Applies the one-time source asset migration while preserving the frame protocol GUID.</summary>
+[InitializeOnLoad]
+public static class LogicWorldMigration
+{
+    /// <summary>Install a marker-driven migration callback.</summary>
+    static LogicWorldMigration()
+    {
+        EditorApplication.update += Migrate;
+    }
+
+    /// <summary>Remove superseded runtime assets and rename their retained frame protocol source.</summary>
+    private static void Migrate()
+    {
+        const string marker = "Library/LogicWorldMigration.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isPlaying)
+            return;
+        File.Delete(marker);
+        const string folder = "Assets/Scripts/Systems/Fight/Battle/";
+        string source = File.ReadAllText(folder + "IFightSystem.cs");
+        int first = source.IndexOf("    /// <summary>Owns multiple independent fight runtimes.");
+        int last = source.IndexOf("    /// <summary>Movement displacement", first);
+        source = source.Remove(first, last - first);
+        AssetDatabase.StartAssetEditing();
+        try
+        {
+            File.WriteAllText(folder + "IFightSystem.cs", source);
+            string error = AssetDatabase.MoveAsset(folder + "IFightSystem.cs", folder + "FightFrame.cs");
+            if (!string.IsNullOrEmpty(error))
+                throw new System.InvalidOperationException(error);
+            AssetDatabase.DeleteAsset(folder + "IFightRuntime.cs");
+            AssetDatabase.DeleteAsset(folder + "XFightRuntime.cs");
+            AssetDatabase.DeleteAsset(folder + "XFightSystem.cs");
+        }
+        finally
+        {
+            AssetDatabase.StopAssetEditing();
+            AssetDatabase.Refresh();
+        }
+        File.WriteAllText("../runs/20261204-logic-world-merge/asset-migration.txt",
+            "Moved IFightSystem.cs frame protocol to FightFrame.cs preserving GUID; removed Runtime and fight-system assets.");
+    }
+}

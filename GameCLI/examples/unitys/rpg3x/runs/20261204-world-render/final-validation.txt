@@ -1,0 +1,8 @@
+Final validation 2026-12-04:
+- .NET independent logic tests: 28 PASS, no Unity references required.
+- Actual Home: PASS ALL (login, joystick zero path searches, animation continuity, turn smoothing, input replacement, stop, unload/reentry, distant destination).
+- Renderer: PASS ALL (initial pose snap, XYZ interpolation, bounded turn, explicit Idle command, ordered frame guard).
+- Final Unity compile completed; Console errors=0; Edit Mode restored.
+- Code errors=0; architecture issues=0. One OX015 review in HomeJoystickSetup's editor-only prefab authoring lookup, not runtime UI lookup.
+- Original scene component GUID 683b779d3d4ca8a409113bb817f28772 preserved on HomeSceneHost via AssetDatabase.MoveAsset.
+- Test helpers archived outside Assets. Player/mobile build not tested.

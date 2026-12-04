@@ -1,0 +1,72 @@
+using System;
+using System.IO;
+using System.Threading.Tasks;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+[InitializeOnLoad]
+public static class SqlPackageProbe
+{
+    const string directory = "../runs/20261204-sql";
+    static SqlPackageProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/SqlPackageProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        var mode = File.ReadAllText(marker).Trim(); File.Delete(marker);
+        try
+        {
+            if (mode == "configure")
+            {
+                var plugin = (PluginImporter)AssetImporter.GetAtPath("Packages/com.oathx.sql/Plugins/x86_64/sqlite3.dll");
+                plugin.SetCompatibleWithAnyPlatform(false);
+                plugin.SetCompatibleWithEditor(true);
+                plugin.SetEditorData("CPU", "x86_64");
+                plugin.SetEditorData("OS", "Windows");
+                plugin.SetCompatibleWithPlatform(BuildTarget.StandaloneLinux64, false);
+                plugin.SetCompatibleWithPlatform(BuildTarget.StandaloneOSX, false);
+                plugin.SetCompatibleWithPlatform(BuildTarget.Android, false);
+                plugin.SetCompatibleWithPlatform(BuildTarget.iOS, false);
+                plugin.SetCompatibleWithPlatform(BuildTarget.WebGL, false);
+                plugin.SetCompatibleWithPlatform(BuildTarget.StandaloneWindows, false);
+                plugin.SetCompatibleWithPlatform(BuildTarget.StandaloneWindows64, true);
+                plugin.SetPlatformData(BuildTarget.StandaloneWindows64, "CPU", "x86_64");
+                plugin.SaveAndReimport();
+                File.WriteAllText(directory + "/plugin.txt", "Windows x64 Editor and Standalone only, configured by PluginImporter");
+            }
+            else if (mode == "test")
+            {
+                var path = Path.GetFullPath(directory + "/unity-" + Guid.NewGuid().ToString("N") + ".db");
+                var result = Task.Run(() => SqlPlayerProbe.RunChecks(path)).GetAwaiter().GetResult();
+                File.WriteAllText(directory + "/unity-result.txt", result);
+            }
+            else if (mode == "build")
+            {
+                var previous = SceneManager.GetActiveScene();
+                var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+                try
+                {
+                    SceneManager.SetActiveScene(scene);
+                    new GameObject("SqlProbe").AddComponent<SqlPlayerProbe>();
+                    EditorSceneManager.SaveScene(scene, "Assets/SqlProbe.unity");
+                    var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+                        scenes = new[] { "Assets/SqlProbe.unity" },
+                        target = BuildTarget.StandaloneWindows64,
+                        locationPathName = directory + "/player/SqlProbe.exe",
+                        options = BuildOptions.Development
+                    });
+                    File.WriteAllText(directory + "/build-result.txt", report.summary.result + " errors=" + report.summary.totalErrors);
+                }
+                finally
+                {
+                    EditorSceneManager.CloseScene(scene, true);
+                    SceneManager.SetActiveScene(previous);
+                }
+            }
+        }
+        catch (Exception error) { File.WriteAllText(directory + "/" + mode + "-error.txt", error.ToString()); Debug.LogException(error); }
+    }
+}

@@ -12,7 +12,7 @@ using UnityEngine.UI;
 public static class HomeJoystickSetup
 {
     /// <summary>Generated control prefab asset.</summary>
-    private const string prefabPath = "Assets/Data/Widgets/Home/HomeJoystick.prefab";
+    private const string prefabPath = "Assets/Data/Widgets/Common/Micros/Joystick.prefab";
 
     /// <summary>Register explicit editor requests.</summary>
     static HomeJoystickSetup()
@@ -48,9 +48,9 @@ public static class HomeJoystickSetup
                 root.AddComponent<GraphicRaycaster>();
             var pad = root.transform.Find("Joystick");
             var handle = pad.Find("Handle");
-            var control = pad.GetComponent<HomeJoystick>();
+            var control = pad.GetComponent<UIJoystick>();
             if (!control)
-                control = pad.gameObject.AddComponent<HomeJoystick>();
+                control = pad.gameObject.AddComponent<UIJoystick>();
             var serialized = new SerializedObject(control);
             serialized.FindProperty("pad").objectReferenceValue = pad;
             serialized.FindProperty("handle").objectReferenceValue = handle;
@@ -68,7 +68,7 @@ public static class HomeJoystickSetup
         try
         {
             var world = scene.GetRootGameObjects().SelectMany(value =>
-                value.GetComponentsInChildren<HomeWorld>(true)).Single();
+                value.GetComponentsInChildren<HomeSceneBindings>(true)).Single();
             var serialized = new SerializedObject(world);
             serialized.FindProperty("joystickPrefab").objectReferenceValue =
                 AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);

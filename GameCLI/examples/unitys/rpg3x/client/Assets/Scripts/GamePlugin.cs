@@ -7,10 +7,17 @@ using Oathx.Entity;
 using UnityEngine;
 using Oathx.Core;
 using Oathx.Widget;
+using Oathx.Rpc;
 
 /// <summary>Installs configured product modules after local data is ready.</summary>
 public class GamePlugin : XPlugin
 {
+    /// <summary>Application-owned local protocol implementation.</summary>
+    private LocalServer localServer;
+
+    /// <summary>Prevent new modules while all owned systems are being released.</summary>
+    private bool unloadingSystems;
+
     /// <summary>Initialize UI infrastructure.</summary>
     /// <returns>True when initialization completes.</returns>
     public override bool Install()
@@ -28,8 +35,31 @@ public class GamePlugin : XPlugin
     public override bool Startup()
     {
         LoadConfigFiles();
-        InstallEntities();
-        InstallSystems();
+        InstallLocalServer();
+        try
+        {
+            InstallEntities();
+            InstallSystems();
+        }
+        catch
+        {
+            try
+            {
+                UninstallSystems();
+            }
+            finally
+            {
+                try
+                {
+                    ShutdownLocalServer();
+                }
+                finally
+                {
+                    UninstallEntities();
+                }
+            }
+            throw;
+        }
 
         return true;
     }
@@ -37,17 +67,161 @@ public class GamePlugin : XPlugin
     /// <summary>Release UI infrastructure.</summary>
     public override void Shutdown()
     {
-        UninstallSystems();
-        UninstallEntities();
-        UninstallUISystem();
+        try
+        {
+            UninstallSystems();
+        }
+        finally
+        {
+            try
+            {
+                ShutdownLocalServer();
+            }
+            finally
+            {
+                UninstallEntities();
+                UninstallUISystem();
+            }
+        }
     }
 
     /// <summary>Advance entities and deferred module operations.</summary>
     /// <param name="deltaTime">Frame duration.</param>
     public override void Update(float deltaTime)
     {
+        XNetRpc.Update(deltaTime);
         XEntityManager.GetSingleton().Update(deltaTime);
         base.Update(deltaTime);
+        foreach (var module in modules.Values)
+        {
+            if (module is RuntimeSystem system && system.IsActive())
+                system.Update(deltaTime);
+        }
+    }
+
+    /// <summary>Install a module and register its protocols before activation.</summary>
+    /// <param name="type">Concrete module type.</param>
+    /// <returns>The existing or newly activated module.</returns>
+    public override XEventModule Load(Type type)
+    {
+        if (unloadingSystems || removes.Contains(type.Name))
+            throw new InvalidOperationException("System unloading must finish before loading: " + type.Name);
+
+        if (modules.TryGetValue(type.Name, out var existing))
+            return existing;
+
+        var module = (XEventModule)Activator.CreateInstance(type);
+        module.SetDispatcher(this);
+        var registered = false;
+        try
+        {
+            if (!module.Install())
+                throw new InvalidOperationException("System installation failed: " + type.Name);
+
+            registered = true;
+            XNetRpc.RegisterProtocol(module);
+            modules.Add(type.Name, module);
+            if (!module.Active())
+                throw new InvalidOperationException("System activation failed: " + type.Name);
+        }
+        catch (Exception error)
+        {
+            modules.Remove(type.Name);
+            try
+            {
+                ReleaseModule(module, registered);
+            }
+            catch (Exception cleanupError)
+            {
+                throw new AggregateException("System loading and cleanup failed.", error, cleanupError);
+            }
+            throw;
+        }
+
+        return module;
+    }
+
+    /// <summary>Use the same loading policy for generic callers.</summary>
+    /// <typeparam name="T">Concrete module type.</typeparam>
+    /// <returns>The installed module.</returns>
+    public override T Load<T>()
+    {
+        return (T)Load(typeof(T));
+    }
+
+    /// <summary>Deactivate and unregister a module before deferred collection removal.</summary>
+    /// <param name="type">Module type to release.</param>
+    public override void Unload(Type type)
+    {
+        if (!modules.TryGetValue(type.Name, out var module) || removes.Contains(type.Name))
+            return;
+
+        base.Remove(type.Name);
+        ReleaseModule(module, true);
+    }
+
+    /// <summary>Use the same unloading policy for generic callers.</summary>
+    /// <typeparam name="T">Module type to release.</typeparam>
+    public override void Unload<T>()
+    {
+        Unload(typeof(T));
+    }
+
+    /// <summary>Release all modules even when one module fails to deactivate.</summary>
+    public override void UnloadAll()
+    {
+        if (unloadingSystems)
+            return;
+
+        unloadingSystems = true;
+        var errors = new List<Exception>();
+        try
+        {
+            var snapshot = new List<XEventModule>(modules.Values);
+            foreach (var module in snapshot)
+            {
+                try
+                {
+                    Unload(module.GetType());
+                }
+                catch (Exception error)
+                {
+                    errors.Add(error);
+                }
+            }
+        }
+        finally
+        {
+            modules.Clear();
+            removes.Clear();
+            unloadingSystems = false;
+        }
+        if (errors.Count != 0)
+            throw new AggregateException("One or more systems failed to unload.", errors);
+    }
+
+    /// <summary>Release activation, RPC and installation resources in dependency order.</summary>
+    /// <param name="module">Owned module to release.</param>
+    /// <param name="registered">Whether RPC registration was attempted and needs cleanup.</param>
+    private static void ReleaseModule(XEventModule module, bool registered)
+    {
+        try
+        {
+            if (module.IsActive())
+                module.Detive();
+        }
+        finally
+        {
+            try
+            {
+                if (registered)
+                    XNetRpc.UnregisterProtocol(module);
+            }
+            finally
+            {
+                module.Uninstall();
+            }
+        }
     }
 
     /// <summary>Install the UI resource services without any business modules.</summary>
@@ -113,6 +287,38 @@ public class GamePlugin : XPlugin
 #else
         throw new NotSupportedException("Player configuration packaging has not been configured.");
 #endif
+    }
+
+    /// <summary>Install storage and bind local protocol sessions without creating player entities.</summary>
+    private void InstallLocalServer()
+    {
+        try
+        {
+            localServer = new LocalServer(Application.persistentDataPath, Application.version);
+            XNetRpc.Startup(new object[] { new RpcInterface() });
+            XNetRpc.BindSession(XRpcType.Tcp, new XLocalSession(localServer));
+            XNetRpc.BindSession(XRpcType.Http, new XLocalSession(localServer));
+        }
+        catch
+        {
+            ShutdownLocalServer();
+            throw;
+        }
+    }
+
+    /// <summary>Close local storage and remove all session and protocol registrations.</summary>
+    private void ShutdownLocalServer()
+    {
+        var server = localServer;
+        localServer = null;
+        try
+        {
+            server?.Dispose();
+        }
+        finally
+        {
+            XNetRpc.Shutdown();
+        }
     }
 
     /// <summary>Create entities marked for startup by the framework.</summary>

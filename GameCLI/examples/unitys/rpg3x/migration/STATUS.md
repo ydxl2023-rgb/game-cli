@@ -1,5 +1,131 @@
 # RPG3X 迁移状态
 
+## 公共 UIJoystick（2026-12-04）
+
+HomeJoystick 已抽取为 Systems/Common/UI/UIJoystick.cs；预制和图片位于 Assets/Data/Widgets/Common/Micros/Joystick。HomeWorld/HomeRenderWorld 使用公共类型，Home安装工具同步公共预制路径。组件仅输出输入状态，不依赖Home或Battle，未来世界复用同一组件/预制。脚本/预制GUID保持；脚本改名后的缓存引用问题已通过重新导入预制/场景解决，未新增运行时防御或自动查找。输入死区、多指归属、拖动、双实例隔离、禁用复位、主角移动动画与退出释放全部通过。详见modules/common-joystick及runs/20261204-common-joystick。
+
+## World 目录整理与取消 IPlayWorld（2026-12-04）
+
+已删除 IPlayWorld，PlayWorld 直接继承 XActionStateMachine；共享基类移至 Systems/World/PlayWorld.cs，7个Home世界实现脚本移至 Systems/World/Home。HomeSystem/HomeEntity保留Systems/Home。8个脚本通过AssetDatabase移动，GUID全部不变。28+27+42项世界/逻辑检查、代码/架构检查通过；真实登录进入Home、相机/摇杆/场景绑定及返回登录 PASS ALL。最新结构见modules/world-layout，证据runs/20261204-world-layout；下方旧记录中的IPlayWorld结构已被本条替代。
+
+## RPC 接收方法统一 bool（2026-12-04）
+
+全部3个手写 RpcServerCallClient 接收方法（LoginSystem.Host/Login、HomeWorld.EnterHome）已改为 bool，现有失败/忽略分支 false，正常接受 true。RPC运行时已支持反射调用且忽略结果，无需修改框架/生成器/发送协议。规范已同步，51文件检查零错误，真实登录拒绝、Host/Login→Home及返回登录验证通过，证据 runs/20261204-rpc-bool。
+
+## bool 事件回调（2026-12-04）
+
+rpg3x 的 XEventModule 新增 Func<T, bool> Subscribe 重载，复用原 void 注册路径；不消费 bool、不停止派发。LoginSystem.OnEnterGame 返回提交是否接受，无额外业务转发方法。六项实际源码事件测试、51文件代码/架构检查及真实登录/返回Login验证通过。规范已更新，证据 runs/20261204-bool-events。
+
+## 登录删除额外防御状态（2026-12-04，覆盖前次保留结论）
+
+按用户明确纠正，删除 LoginSystem 的 requestTimeout、pendingRequestId、deadline、计时 Update、请求身份跟踪和回复关联比较；Host → Login 直接按协议 code 执行。保留现有协议 requestId 字段的即时构造，不在业务系统持有。共享 development-rules 和 AUTHOR-STYLE 已禁止擅自恢复此机制；原超时/迟到过滤验收不再适用。证据 runs/20261204-login-direct。
+
+## Systems 原作风格整理（2026-12-04）
+
+已按 AUTHOR-STYLE 基准逐文件审阅并整理 Systems 下 50 个手写 C#：统一注释、换行与逻辑分组；精简 Login 顺序请求状态/地址失败处理、HomeWorld 透传和重复异常层、Hero 重复校验及 LocalServer 通信层重复检查。保留必要的请求取消、事务、数据精度、输入所有权与帧顺序契约。
+
+51 文件（含 GamePlugin）代码及架构检查零错误；本地数据19项、核心27项、Home逻辑42项、状态机28项检查通过。Unity完整流程 PASS ALL，覆盖登录失败/超时/迟到、进入与取消Home、摇杆动画/转向、退出重进、长距离分区寻路及存档一致性。临时探针已归档并从Editor移除。逐文件审阅和原始结果见 runs/20261204-systems-style；未提交或推送。
+
+## 原作代码风格基准（2026-12-04）
+
+已重新阅读用户指定 rts3x LoginSystem/WebProtocols、LogicSystem、GamePlugin 相关生命周期，以及 UnityRpcExample 的原 RPC 示例。事实、写法、明确格式修正与检查边界记录在 skills/oathx/references/development/AUTHOR-STYLE.md，来源哈希独立记录。共享开发 Skill、RPC Skill、迁移 Skill 和本项目 AGENTS 入口均已接入；本轮仅整理规范，未修改业务 C#，不宣称 LoginSystem 已精简。
+
+## GamePlugin 统一 System RPC 生命周期（2026-12-04）
+
+Type/泛型 Load、Unload、UnloadAll 统一注册与清理协议；LoginSystem 删除自注册，HomeWorld 动态注册保留。安装和激活失败清理，重复加载/卸载不重复操作，延后删除完成前明确拒绝重载。详见 modules/system-rpc/README.md 和 runs/20261204-system-rpc。
+
+## 同步事务返回值简化（2026-12-04）
+
+SQL 提供 Transaction<T>，Action 重载复用同一实现。EnterHome 直接 Transaction(Read)，Read 单次查询主记录并明确处理缺失，保留完整图事务一致性；Login/Migrate 去掉外部结果变量。验证见 runs/20261204-transaction-result。
+
+## LocalServer 拥有数据库服务（2026-12-04，最新）
+
+GamePlugin 仅持有 LocalServer，提供平台存储根目录和版本并绑定 RPC 会话；LocalServer 读取数据库文件名常量，私有创建、持有和释放 DataBaseService。Dispose 幂等，安装失败仍释放服务器资源。此条覆盖下方 GamePlugin 并列装配数据库的历史结构。规则已写入 rpc-protocol Skill，并在迁移 Skill 主入口显式引用。验证见 runs/20261204-server-ownership。
+
+## 服务器安装与首次角色配置分离（2026-12-04）
+
+GamePlugin 安装只装配 DataBaseService(path)、LocalServer 和会话，不创建 HeroEntity、不读取 HomeRuntimeSetting。propConst.xlsx 新增 INITIAL_HERO_ID、INITIAL_HERO_LEVEL、LOCAL_DATABASE_FILE；原 Home 配置删除 heroId。首次成功 Login 在单一事务初始化账号和缺失角色，EnterHome 只读取已有角色，协议不再携带 characterId。旧 SQLite 路径和数据保持；旧 JSON 改为显式 ImportLegacy。详见 modules/server-initialization/README.md。
+
+## 协议方法去 Req（2026-12-04）
+
+Host/Login 方法名已同步发送与接收两端，请求 DTO 保持 ReqHost/ReqLogin。63 项完整 RPC/SQL 验收、Unity 编译通过。命名空间验证：当前生成器支持限定 DTO 参数，但接口放入命名空间会生成无法解析的短名称；此次未修改生成器，完整协议命名空间尚未接入。证据 runs/20261204-protocol-names。
+
+## Rpc / Protocols / DataBaseService 简化（2026-12-04）
+
+按用户最新结构删除 XRpc 和两个 Repository。协议集中 Systems/Protocols/Protocols.cs，业务使用生成 Rpc；LocalServer 只处理生命周期与协议，直接 Rpc.Post 到原接收队列。DataBaseService 直接封装建库、schema 迁移及账号/Hero 读写。数据库路径和已有数据保持，当前同步 SQL、RPC Update 延后客户端分发，无 LocalServer worker/完成队列。当前实现和验证见 modules/local-server-simplify/README.md；下方同日旧结构均为被替代历史。
+
+## 本地 HTTP Host/Login 流程（2026-12-04）
+
+按用户提供rts3x LoginSystem结构接入ReqHost→ReqLogin→LoginSucceeded→Home。使用原HTTP发送生成规范，扩展本地session适配HTTP控制流，生成器未改。SQLite schema2保存唯一游客账号pid/创建时间，Home请求强制验证登录token。Login UI处理失败、超时、双击、迟到和关闭；提示来自Excel正式导出。独立真实链路与Unity Home交互通过；细节、证据与远端边界见modules/local-login/README.md及runs/20261204-local-login。下方直接点击进入Home与无授权读取是历史实现。
+
+## 通信协议 Req 命名（2026-12-04）
+
+按用户要求将请求类型 EnterHomeRequest 改为 ReqEnterHome，发送/处理/接收协议方法仍为 EnterHome，保持协议 hash 和数据字段。新增共享 skills/oathx/rpc-protocol/SKILL.md 并接入 Oathx/RPC 规范入口；本机 oathx-rpc-protocol Skill 指向仓库权威文档。响应类型前缀未获指定，未顺带重命名。当前可执行 session 验收同步新类型名，旧运行记录保留历史状态。
+
+## 恢复原 RPC 会话规范（2026-12-04）
+
+状态 self-tested。按用户提供 UnityRpcExample/MsgPackExample 修正：WidgetGenerator 源码恢复 development 原版，仅生成发送协议调用；移除生成接口句柄、XRpcRemote 和全局 offline 分发。XRpc 继承原生成 Rpc 发送入口，Tcp 逻辑路由由运行时绑定 XLocalSession，LocalServer 标记方法处理请求，回应由原 RpcServerCallClient/Update 分发。11 项生成器、38 项真实完整数据链路、13 项 runtime 验收及 Unity Home 回归通过。详见 modules/local-server/README.md 和 runs/20261204-rpc-session。下方统一接口句柄方案已废弃，不能作为当前规范。
+
+## 统一 XRpc 重构（2026-12-04）
+
+状态 self-tested。按用户纠正移除 IGameServer/GameServer/XLocalRpc，业务统一生成的 XRpc，IXRpc 绑定 LocalServer 或 XRpcRemote。补齐原 RpcOfflineCallLocal 注册与分发，生成器支持显式 Initialize/Shutdown、Local 分支及句柄替换。SQL 调度留在 LocalServer 内部，主线程 Update 回调。38 项业务验收、27 项生成器与 17 项离线路由验证，Unity Home 回归通过；远端仅验证生成转发，未连接真实服务。见 modules/local-server/README.md 与 runs/20261204-xrpc。下方旧通信入口记录为历史实现。
+
+## LocalServer 与 Home 数据接入（2026-12-04）
+
+状态 self-tested。新增 IGameServer/LocalServer 和 RPC 专属工作线程，由 SQLite 创建/读取首个 Hero；HomeWorld 等待响应后主线程 ApplyHero，再加载场景。旧文件首次导入且原文件保留，后续 SQL 权威；HomeEntity 不再读写文件。26 项数据验收、58 项 RPC 断言、Unity 完整 Home 回归通过。当前只支持进入 Home 的创建/读取，升级/穿戴等写命令待实现。见 modules/local-server/README.md 与 runs/20261204-local-server。以下 HomeEntity 文件保存流程为已被替代的历史实现。
+
+## SQL 存储基础库（2026-12-04）
+
+新增并接入com.oathx.sql，提供SQLite参数化读写、事务回滚、版本迁移和独立结果行；Runtime不依赖Unity/业务实体。首版原生支持Windows x64 Mono，其他构建目标明确拒绝。36项真实SQLite独立断言、Unity Editor与Windows x64 Mono独立程序工作线程验证通过。该基础库切片当时未接入LocalServer；现已由上方后续切片接入。详见modules/sql/README.md及runs/20261204-sql。
+
+## HomeEntity 首个玩家 Hero（2026-12-04）
+
+新增自动注册的HomeEntity，按现有配置/存档创建或恢复并持有首个解锁Hero；HomeWorld查询此实体建立手动MasterActor，退出仅保存角色并释放Actor，重进复用同一个Hero。HomeSystem仍只持有HomeWorld。独立3353项断言通过，代码/架构无error。详见 modules/home-entity/README.md 与 runs/20261204-home-entity。
+
+## SkillEntity / TalentEntity 移除 JSON（2026-12-04）
+
+移除两个实体中的 Newtonsoft 引用和 JSON 配置复制，继续使用明确成员保存等级；GetConfiguration/GetAttributes 直接读取只含私有setter标量/字符串的不可变配置行。3328项回归及Unity编译通过，Console error 0；本轮不重复声明Play Mode验收。见 runs/20261204-skill-talent-members。
+
+## ItemEntity 类型化成员修正（2026-12-04）
+
+按用户纠正移除 ItemEntity 的 JObject 状态与字符串字段读写，标量和词条均为明确类型化成员。Capture/构造使用 ItemData，JSON 仅在 ItemSchema 存档转换层处理；普通成员复制不经过序列化。独立3328项断言通过，详见 modules/item-members/README.md、runs/20261204-item-members。下文子实体结构保持，JObject运行态方案已废弃。
+
+## Hero 装备、技能、天赋实体（2026-12-04）
+
+HeroEntity 运行时直接持有 ItemEntity、SkillEntity、TalentEntity，HeroData 退为 v1 存档 DTO。保持装备全部词条及未知字段，查询与提交隔离所有权，恢复和变更先验证整图再提交。独立2931项断言通过，代码无error、架构无issue。详见 modules/hero-items/README.md 与 runs/20261204-hero-items。装备属性、天赋效果和技能执行未在本切片实现。
+
+## 战斗外角色 UnitEntity 基类（2026-12-04）
+
+HeroEntity 改继承 UnitEntity，基类复用 Entity 数值容器，按旧定义初始化基础和派生属性，处理两位小数精度；构造、升级和存档恢复统一重建，保留 HeroData v1。Home 读取初始化后的移动速度。独立 2150 项断言通过，代码无 error、架构无 issue。边界及证据见 modules/unit-entity/README.md 与 runs/20261204-unit-entity。装备/天赋效果及完整 Actor 属性转换仍未接入。
+
+## Battle / Render 格式规范修正（2026-12-04）
+
+复核 Battle、Render、PlayWorld 与 Home 世界衔接共 23 个文件，统一属性声明换行、显式访问器多行、条件续行运算符、逻辑分组与成员顺序，修正过时注释。源码令牌对比确认只有空白/注释与方法顺序变化。补充专项 Roslyn 排版审计（6 正反例）及 OX007 世界生命周期识别（21 正反例）；代码零 error、架构零 issue，保留 4 个既有 review。证据 runs/20261204-battle-render-style。本轮格式修改不重复宣称 Play Mode 验收。
+
+## Runtime 合并到 LogicWorld（2026-12-04）
+
+取消 IFightRuntime/XFightRuntime/IFightSystem/XFightSystem，统一 ILogicWorld / LogicWorld 的 Startup、Update、Shutdown、工厂/角色管理、友敌关系及帧输出。HomeLogicWorld 继承 LogicWorld 并通过 MasterActorFactory 创建 Battle.MasterActor；HomeWorld 不再持有或查询 Runtime。独立 69 项测试和完整 Unity Home 回归通过，代码零 error（4 个既有 review）、架构零 issue。见 modules/logic-world-merge/README.md 与 runs/20261204-logic-world-merge。以下独立 Runtime 为历史实现。
+
+## 世界生命周期职责拆分（2026-12-04）
+
+PlayWorld 删除四个加载标志，仅等待两侧 Ready。HomeLogicWorld 用 Created/Initializing/Ready/Running/Paused/Stopped 管理纯定点模拟；HomeRenderWorld 用 Created/Loading/Ready/Running/Unloading/Closed/Failed 管理场景、控件、角色模型与预加载依赖校验。HomeWorld 只协调、传帧和桥接输入，关闭等待渲染卸载完成。42 项逻辑与 28 项独立组合测试通过，Unity Home 回归 PASS ALL，包含加载取消、缺失表现失败、Over 暂停恢复、移动动画和退出重进。代码零 error（7 个既有 review），架构零 issue。详见 modules/world-lifecycles/README.md 与 runs/20261204-world-lifecycles。下方四加载标志归属是已替代的历史记录。
+
+
+## 旧工程状态与初始化对齐（2026-12-04）
+
+PlayWorld改用旧XFightLogic的Load/Ready/Fight/Dead/Reset/Over；初始化先准备HeroEntity，再Load场景、界面、角色和资源依赖，四gate齐备进入Ready，Home特化Run后绑定操作。关闭通过isClosing/isClosed独立管理，不混为Over。27项独立状态验证通过，详见modules/legacy-world-states/README.md及runs/20261204-legacy-world-states。下方通用五状态为已替代历史实现。
+
+
+## 组合世界与状态机（2026-12-04）
+
+按最新设计重构IPlayWorld/PlayWorld/HomeWorld、ILogicWorld/HomeLogicWorld、IRenderWorld/HomeRenderWorld。HomeSystem只持有HomeWorld，后者负责完整桥接及异步场景清理；取消HomeSceneHost，场景组件仅HomeSceneBindings资源绑定。rpg3x本地XActionStateMachine去掉MonoBehaviour，框架统一更新活跃RuntimeSystem。28项逻辑、13项生命周期与真实加载中取消/重复加载/完整Home交互验收通过。详见modules/play-world/README.md与runs/20261204-play-world。
+
+
+## World 与战斗渲染分离（2026-12-04）
+
+新增IWorld，纯逻辑HomeWorld封装Battle与导航并输出帧；旧场景组件改为HomeSceneHost且保留GUID。Render改名Oathx.Battle.Render，ActorShape消费位置/朝向/Locomotion/PlayAnimation，插值和Animator控制已移入渲染库。独立无Unity逻辑验收28项与真实Home交互回归通过。详见modules/world-render/README.md及runs/20261204-world-render。
+
+
 ## Bake 自动保存（2026-12-04）
 
 Grid Baker点击Bake成功后立即保存已绑定网格及Scan Profile；首次无网格选择一次位置，未绑定Profile时自动创建。Save Grid As...作为网格另存为。Unity实测自动保存、重复更新、失败保持原文件通过，见runs/20261204-bake-autosave。
@@ -64,7 +190,7 @@ AStar复用workspace/generation/邻接缓存；新增HierarchicalPathfinder连�
 
 ## 定点 A* 包（2026-12-02）
 
-已安装 com.oathx.pathfinder（纯运行时、Unity资产适配、Editor烘焙窗口），标准四/八向 A*、禁止穿角、定点高度约束，按地形/Collider生成单层网格。原 Battle 数学代码提取到 com.oathx.maths 共享包，命名空间保持兼容。菜单 Tools/Oathx/Pathfinder/Grid Baker。3012 项运行时检查、Unity烘焙/资产验证和Battle回归通过；证据见 runs/20261202-pathfinder，使用说明见 client/LocalPackages/com.oathx.pathfinder/README.md。尚未给Home制作导航资产，也未接角色移动与动态避让。
+已安装 com.oathx.pathfinder（纯运行时、Unity资产适配、Editor烘焙窗口），标准四/八向 A*、禁止穿角、定点高度约束，按地形/Collider生成单层网格。原 Battle 数学代码提取到 com.oathx.maths 共享包，命名空间保持兼容。菜单 Tools/Oathx/Pathfinder/Grid Baker。3027 项运行时检查、Unity烘焙/资产验证和Battle回归通过；证据见 runs/20261202-pathfinder，使用说明见 client/LocalPackages/com.oathx.pathfinder/README.md。尚未给Home制作导航资产，也未接角色移动与动态避让。
 
 ## Battle 数学统一（2026-12-02）
 
@@ -195,3 +321,8 @@ PathfinderService.GetFormationContour支持圆/凹五角星/梯形/三角形，�
 ## 定点行为树与可视化编辑器（2026-12-03）
 
 com.oathx.behavior v0.1 已加入项目：纯 C# 定点执行器、七类节点、typed 黑板、JSON/schema/能力目录、节点校验与 GraphView 编辑观察。BehaviorAIAgent 适配现有 Actor.Update(f64)，移除角色/销毁战斗清理 AI。Runtime 外部程序集独立验收及 Unity 编辑器操作、Play Mode Actor 生命周期自测通过；不是 Player 发布验收。群体树发布命令/单体消费/成员移除在测试绑定中通过，正式 Battle 群体管理与 Pathfinder 移动节点尚未接入。用法见 client/LocalPackages/com.oathx.behavior/README.md；证据见 runs/20261203-behavior/。
+
+
+
+
+

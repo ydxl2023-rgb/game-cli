@@ -1,0 +1,36 @@
+{
+  "reviewedAt": "2026-12-04",
+  "scope": "Read-only source review, not execution or full legacy framework audit",
+  "sources": [
+    {
+      "title": "Login flow",
+      "path": "G:/Oathxs/rts3x/developments/client/client/Assets/Scripts/System/LoginSystem.cs",
+      "sha256": "42a55aed7b0e53896206631c89539612ec1b363d4fa49d6a9c525b4b8fc84904",
+      "reviewedScope": "Full file; Active, ReqServerHost, ReqHost, ReqLogin, TryGetRpcServerInfo, TryParseRedirect, Detive"
+    },
+    {
+      "title": "HTTP declarations",
+      "path": "G:/Oathxs/rts3x/developments/client/client/Assets/Scripts/Protocols/WebProtocols.cs",
+      "sha256": "accbc3526d0706293727be78d559714accf490c3ad50c9709b049dd49ecc2827",
+      "reviewedScope": "Full file; namespace, DTOs, handwritten protocol signatures"
+    },
+    {
+      "title": "System coordination",
+      "path": "G:/Oathxs/rts3x/developments/client/client/Assets/Scripts/System/LogicSystem.cs",
+      "sha256": "7c496e8a96b75fd366ddee5c68a2b59900218cf5e844826e218b0fb7f29bb058",
+      "reviewedScope": "Full file; LoadSystem/UnloadSystem coroutine delegation"
+    },
+    {
+      "title": "Plugin ownership",
+      "path": "G:/Oathxs/rts3x/developments/client/client/Assets/Scripts/GamePlugin.cs",
+      "sha256": "1c358a7b76e0f902830d5176bc498a8c75f8af267333c9377a485f35e01e192f",
+      "reviewedScope": "Selected methods only: Update, InstallNetRpc, UninstallNetRpc, Load, Unload, configuration helpers"
+    },
+    {
+      "title": "Original RPC sample",
+      "path": "G:/Untiys/UnityRpcExample/Assets/MsgPackExample/MsgPackExample.cs",
+      "sha256": "df25f55c7a685b31ce41e2fb673894221ef0795d5a1ae80ac752fe2c945b5c56",
+      "reviewedScope": "Full file; tags, connection callbacks, Startup/Update/Shutdown"
+    }
+  ]
+}

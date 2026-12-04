@@ -1,0 +1,28 @@
+PASS InvalidOperationException
+PASS one body serialized; callback deferred
+PASS request detached
+PASS request nested data detached
+PASS original receiver and completion delivered
+PASS response detached
+PASS receiver and completion own separate decoded bodies
+PASS response nested data isolated
+PASS duplicate callback ignored
+PASS request and response recycled
+PASS request and response recycled
+PASS failure code and null body preserved
+PASS NotSupportedException
+PASS MissingMethodException
+PASS ArgumentException
+PASS close drops late callback
+PASS InvalidOperationException
+PASS replacement during receive preserves current completion
+PASS worker callback rejected before client mutation
+PASS owner callback remains valid after wrong-thread rejection
+PASS TargetInvocationException
+PASS response recycled after receiver exception
+PASS TCP packet chain remains available
+PASS NotSupportedException
+PASS callback-only HTTP works without a registered receiver
+PASS InvalidOperationException
+PASS response recycled after completion exception
+TOTAL 27 assertions passed; actual RPC and parser sources.

@@ -47,6 +47,9 @@ CONST_MYSTERYSHOP_REFRESH_COST=50002
 CONST_MYSTERYSHOP_SELLNUM=50003
 CONST_REFRESH_SHOP_COUNT=50004
 CONST_HOME_RUNTIME=90001
+CONST_INITIAL_HERO_ID=90002
+CONST_INITIAL_HERO_LEVEL=90003
+CONST_LOCAL_DATABASE_FILE=90004
 
 
 propConstConfig = {
@@ -94,6 +97,9 @@ propConstConfig = {
 	[50002]:{ID:50002,NumID:50002,Value:"[1000003,100]",Version:"",MissingFields:"Version",LegacyAliases:""},
 	[50003]:{ID:50003,NumID:50003,Value:"9",Version:"",MissingFields:"Version",LegacyAliases:""},
 	[50004]:{ID:50004,NumID:50004,Value:"9",Version:"",MissingFields:"Version",LegacyAliases:""},
-	[90001]:{ID:90001,NumID:90001,Value:"{\"campId\":1,\"tickRate\":30,\"fightId\":1,\"spawnZ\":14.11279,\"spawnX\":-23.90721,\"heroId\":10001,\"actorId\":1}",Version:"",MissingFields:"",LegacyAliases:""}
+	[90001]:{ID:90001,NumID:90001,Value:"{\"campId\":1,\"tickRate\":30,\"fightId\":1,\"spawnZ\":14.11279,\"spawnX\":-23.90721,\"actorId\":1}",Version:"",MissingFields:"",LegacyAliases:""},
+	[90002]:{ID:90002,NumID:90002,Value:"10001"},
+	[90003]:{ID:90003,NumID:90003,Value:"1"},
+	[90004]:{ID:90004,NumID:90004,Value:"home.homeentity.hero.sqlite3"}
 
 }

@@ -109,6 +109,9 @@ namespace Config
         public const int CONST_MYSTERYSHOP_SELLNUM = 50003;
         public const int CONST_REFRESH_SHOP_COUNT = 50004;
         public const int CONST_HOME_RUNTIME = 90001;
+        public const int CONST_INITIAL_HERO_ID = 90002;
+        public const int CONST_INITIAL_HERO_LEVEL = 90003;
+        public const int CONST_LOCAL_DATABASE_FILE = 90004;
         /// <summary>
         /// config ConstConfig table
         /// </summary>

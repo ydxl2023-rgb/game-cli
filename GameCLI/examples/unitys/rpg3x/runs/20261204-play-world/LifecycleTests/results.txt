@@ -1,0 +1,14 @@
+PASS created
+PASS loading not ticking
+PASS duplicate start rejected
+PASS one ready and one advance per update
+PASS close idempotent waits completion
+PASS closing no tick
+PASS closed only on completion
+PASS late load cannot revive cancelled world
+PASS advance failure closes
+PASS synchronous load failure closes
+PASS cleanup failure does not claim closed
+PASS cleanup failure repeated close remains idempotent
+PASS failure observer exception still starts cleanup
+PASS ALL 13

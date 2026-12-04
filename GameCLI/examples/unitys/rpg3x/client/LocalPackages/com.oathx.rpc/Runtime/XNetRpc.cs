@@ -235,6 +235,9 @@ namespace Oathx.Rpc
         /// </summary>
         private static readonly Dictionary<int, XRpcServerMethod> clientCallServerProtocol = new Dictionary<int, XRpcServerMethod>();
 
+        /// <summary>Prevent overlapping or recursive receive queue consumers.</summary>
+        private static int updating;
+
         /// <summary>
         /// register server protocol
         /// </summary>
@@ -331,9 +334,8 @@ namespace Oathx.Rpc
                 RpcServerCallClient rpcServer = methodInfo.GetCustomAttribute<RpcServerCallClient>();
                 if (rpcServer != null)
                 {
-                    int hash = GetProtocolHashByMethodName(methodInfo.Name);
-                    XRpcClientMethod rpc = serverCallClientProtocol[hash];
-                    if (rpc != null)
+                    if (protocolNameMap.TryGetValue(methodInfo.Name, out var hash)
+                        && serverCallClientProtocol.TryGetValue(hash, out var rpc))
                     {
 #if UNITY_EDITOR
                         NetLog($"Rpc remove server call client procotol {hash}={methodInfo.Name}");
@@ -352,7 +354,9 @@ namespace Oathx.Rpc
         /// <returns></returns>
         public static bool CallLocal(XRpcType sessionType, string name, params object[] args)
         {
-            var packet = XNetUtility.Serialize(sessionType, XNetUtility.HashString(name), args);
+            var hash = protocolNameMap.TryGetValue(name, out var registeredHash)
+                ? registeredHash : XNetUtility.HashString(name);
+            var packet = XNetUtility.Serialize(sessionType, hash, args);
             XNetMessageQueue.PostPacket(packet);
 
             return true;
@@ -388,19 +392,23 @@ namespace Oathx.Rpc
 
             if (method.delay > 0)
             {
-                XNetCoroutine.Run(DoRecvPacket(method.delay, ()=> {
-                    recvAt = XNetUtility.Iclock();
-
-                    // delay over, resume rpc method call
-                    RecvPacket(packetType, packet, method);
-
-                    // update track info
-                    method.recvByte += packet.RealSize;
-                    method.recv++;
-                    method.recvTime = recvAt;
-                    
-                    // calc rpc server method call time
-                    method.call = XNetUtility.Iclock() - recvAt;
+                var bytes = new byte[packet.RealSize];
+                Buffer.BlockCopy(packet.GetBytes(), 0, bytes, 0, bytes.Length);
+                var delayedPacket = new XNetPacket(bytes, bytes.Length, packet.Flags);
+                XNetCoroutine.Run(DoRecvPacket(method.delay, () => {
+                    try
+                    {
+                        recvAt = XNetUtility.Iclock();
+                        RecvPacket(packetType, delayedPacket, method);
+                        method.recvByte += delayedPacket.RealSize;
+                        method.recv++;
+                        method.recvTime = recvAt;
+                        method.call = XNetUtility.Iclock() - recvAt;
+                    }
+                    finally
+                    {
+                        XNetPacketPool.Recycle(delayedPacket);
+                    }
                 }));
 
                 return true;
@@ -690,6 +698,21 @@ namespace Oathx.Rpc
             return clientMethod.GetMethod(name);
         }
 
+        /// <summary>Bind a logical protocol route to an explicitly constructed transport session.</summary>
+        /// <param name="route">Protocol route used by generated calls.</param>
+        /// <param name="session">Transport owned by this route until replacement or shutdown.</param>
+        public static void BindSession(XRpcType route, XNetSession session)
+        {
+            if (sessions.TryGetValue(route, out var previous))
+            {
+                if (ReferenceEquals(previous, session))
+                    return;
+
+                previous.Close();
+            }
+            sessions[route] = session;
+        }
+
         /// <summary>
         /// get session
         /// </summary>
@@ -891,65 +914,118 @@ namespace Oathx.Rpc
         }
 
 
-        /// <summary>
-        /// call server http session
-        /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="name"></param>
-        /// <param name="body"></param>
-        /// <param name="complete"></param>
+        /// <summary>Send an HTTP request through the bound remote or local HTTP-capable session.</summary>
+        /// <typeparam name="T">Serializable response body type.</typeparam>
+        /// <param name="name">Protocol method name.</param>
+        /// <param name="body">Serializable request body.</param>
+        /// <param name="complete">Completion invoked with an isolated response after registered receivers.</param>
         public static void CallHttpServer<T>(string name, object body, Action<int, T> complete)
         {
-            if (sessions.TryGetValue(XRpcType.Http, out var session))
+            if (!sessions.TryGetValue(XRpcType.Http, out var session))
             {
-                var httpSession = session as XHttpSession;
-                if (httpSession != null)
+                throw new InvalidOperationException("No HTTP RPC session is bound.");
+            }
+
+            if (!session.Connected())
+            {
+                throw new InvalidOperationException("The HTTP RPC session is closed.");
+            }
+
+            Action<int, T> receive = (code, data) =>
+            {
+                var packet = XNetUtility.Serialize(XRpcType.Http, name, code, data);
+                try
                 {
-                    httpSession.Post<T>(name, body, (code, data) => {
-                        var packet = XNetUtility.Serialize(XRpcType.Http, name, code, data);
-                        packet.Finish();
-
+                    packet.Finish();
+                    var response = XNetUtility.Deserialize(packet, new[] { typeof(int), typeof(T) });
+                    packet.ResetOffset();
+                    if (serverCallClientProtocol.ContainsKey(packet.Type))
+                    {
                         ServerCallClientMethod(packet);
+                    }
 
-                        complete?.Invoke(code, data);
-                    });
+                    complete?.Invoke((int)response[0], (T)response[1]);
                 }
+                finally
+                {
+                    XNetPacketPool.Recycle(packet);
+                }
+            };
+
+            bool accepted;
+            if (session is XLocalSession localSession)
+            {
+                accepted = localSession.Post(name, body, receive, complete == null);
+            }
+            else if (session is XHttpSession httpSession)
+            {
+                accepted = httpSession.Post(name, body, receive);
+            }
+            else
+            {
+                throw new NotSupportedException("The bound session does not support HTTP RPC requests.");
+            }
+
+            if (!accepted)
+            {
+                throw new InvalidOperationException("The HTTP RPC session rejected the request.");
             }
         }
-
         /// <summary>
         /// update rpc
         /// </summary>
         public static void Update(float deltaTime)
         {
-            var recvQueue = XNetMessageQueue.GetRecvQueue();
-            while(recvQueue.Count > 0)
+            if (System.Threading.Interlocked.CompareExchange(ref updating, 1, 0) != 0)
+                throw new InvalidOperationException("RPC receive queue already has an active consumer.");
+
+            try
             {
-                XNetPacket packet = null;
-                lock (recvQueue)
-                    packet = recvQueue.Dequeue();
-
-                if (packet != null)
+                var queue = XNetMessageQueue.GetRecvQueue();
+                while (true)
                 {
-                    ServerCallClientMethod(packet);
+                    XNetPacket packet;
+                    lock (queue)
+                    {
+                        if (queue.Count == 0)
+                            break;
 
-                    // recycle net packet
-                    XNetPacketPool.Recycle(packet);
+                        packet = queue.Dequeue();
+                    }
+                    try
+                    {
+                        ServerCallClientMethod(packet);
+                    }
+                    finally
+                    {
+                        XNetPacketPool.Recycle(packet);
+                    }
                 }
+            }
+            finally
+            {
+                System.Threading.Interlocked.Exchange(ref updating, 0);
             }
         }
 
-        /// <summary>
-        /// shutdown rpc
-        /// </summary>
+        /// <summary>Close sessions and clear protocol and queued callback state for restart.</summary>
         public static void Shutdown()
         {
-            foreach (var session in sessions)
+            try
             {
-                session.Value.Close();
+                foreach (var session in sessions.Values)
+                    session.Close();
             }
-
-            sessions.Clear();
+            finally
+            {
+                sessions.Clear();
+                serverCallClientProtocol.Clear();
+                clientCallServerProtocol.Clear();
+                protocolNameMap.Clear();
+                protocolHashMap.Clear();
+                XNetMessageQueue.Clear();
+                XNetWait.Clear();
+            }
         }
 #pragma warning restore IDE0090
     }

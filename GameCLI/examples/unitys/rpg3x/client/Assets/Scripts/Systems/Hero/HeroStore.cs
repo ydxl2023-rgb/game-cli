@@ -2,10 +2,14 @@ using System;
 using System.IO;
 using Newtonsoft.Json;
 
-/// <summary>Persists one hero snapshot with atomic replacement and a last-good backup.</summary>
+/// <summary>
+/// Persists one hero snapshot with atomic replacement and a last-good backup.
+/// </summary>
 public static class HeroStore
 {
-    /// <summary>Commit a validated snapshot; the caller supplies an account-scoped file path.</summary>
+    /// <summary>
+    /// Commit a validated snapshot; the caller supplies an account-scoped file path.
+    /// </summary>
     /// <param name="path">Destination file owned by the caller.</param>
     /// <param name="hero">Hero to persist.</param>
     public static void Save(string path, HeroEntity hero)
@@ -55,7 +59,9 @@ public static class HeroStore
         }
     }
 
-    /// <summary>Load validated progression, recovering a backup only for missing or invalid primary data.</summary>
+    /// <summary>
+    /// Load validated progression, recovering a backup only for missing or invalid primary data.
+    /// </summary>
     /// <param name="path">Account-scoped snapshot path.</param>
     /// <param name="recovered">Whether the backup supplied the loaded state.</param>
     /// <returns>A new hero instance without runtime combat state.</returns>
@@ -79,12 +85,15 @@ public static class HeroStore
         }
     }
 
-    /// <summary>Read a complete snapshot using a strict JSON contract.</summary>
+    /// <summary>
+    /// Read a complete snapshot using a strict JSON contract.
+    /// </summary>
     /// <param name="path">Existing snapshot file.</param>
     /// <returns>A validated hero.</returns>
     private static HeroEntity Read(string path)
     {
-        var snapshot = JsonConvert.DeserializeObject<HeroData>(File.ReadAllText(path), new JsonSerializerSettings {
+        var snapshot = JsonConvert.DeserializeObject<HeroData>(File.ReadAllText(path), new JsonSerializerSettings
+        {
             MissingMemberHandling = MissingMemberHandling.Error,
             FloatParseHandling = FloatParseHandling.Decimal
         });
@@ -92,7 +101,9 @@ public static class HeroStore
         return ValidateSnapshot(snapshot);
     }
 
-    /// <summary>Build an isolated hero to apply all configuration and identity checks.</summary>
+    /// <summary>
+    /// Build an isolated hero to apply all configuration and identity checks.
+    /// </summary>
     /// <param name="snapshot">Untrusted saved progression.</param>
     /// <returns>A validated hero instance.</returns>
     private static HeroEntity ValidateSnapshot(HeroData snapshot)
@@ -106,7 +117,9 @@ public static class HeroStore
         return hero;
     }
 
-    /// <summary>Identify invalid saved data without swallowing access or disk errors.</summary>
+    /// <summary>
+    /// Identify invalid saved data without swallowing access or disk errors.
+    /// </summary>
     /// <param name="error">Failure raised by snapshot parsing or validation.</param>
     /// <returns>Whether a backup may replace invalid primary data.</returns>
     private static bool IsInvalidSnapshot(Exception error)

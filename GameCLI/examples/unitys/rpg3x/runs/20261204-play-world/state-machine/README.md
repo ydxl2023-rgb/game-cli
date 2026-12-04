@@ -1,0 +1,1 @@
+Plain C# state machine. Independent net9 lifecycle and reentrant enter tests pass. Fixed Pop indexing, enum value equality, entered lifetime clearing. SetState current is a no-op; duplicate stack entries are rejected. Code verification has zero issues. Unity not operated.
