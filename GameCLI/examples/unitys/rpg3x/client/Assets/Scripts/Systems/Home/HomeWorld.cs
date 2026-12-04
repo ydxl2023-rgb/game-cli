@@ -153,8 +153,13 @@ public sealed class HomeWorld : MonoBehaviour
             }
 
             var map = navigationAsset.CreateMap();
-            // Manual controls stop at adjacent cell boundaries instead of completing a long smoothed segment.
-            navigation = new PathfinderService(map, new PathfinderOptions { smoothPaths = false });
+            // Click routes use partitioned search; manual direction input still performs direct swept movement.
+            navigation = new PathfinderService(map, new PathfinderOptions
+            {
+                algorithm = PathfinderAlgorithm.Partitioned,
+                clusterSize = 32,
+                smoothPaths = false
+            });
             actorId = setting.actorId;
             var spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw);
             if (!navigation.TryAddAgent(actorId, spawn, ToFixed(hero.GetBaseAttributes().Speed)))

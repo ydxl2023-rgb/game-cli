@@ -22,7 +22,6 @@ namespace Oathx.Pathfinder.Editor
             int height = (int)Math.Floor(settings.bounds.size.z / (double)settings.cellSize);
             var walkable = new bool[checked(width * height)];
             var elevations = new f64[walkable.Length];
-            var overlaps = new Collider[1];
             var origin = settings.bounds.min;
             float half = settings.cellSize * 0.5f;
             float slope = Mathf.Cos(settings.maxSlope * Mathf.Deg2Rad);
@@ -52,14 +51,11 @@ namespace Oathx.Pathfinder.Editor
                     }
                     if (!supported)
                         continue;
-                    var clearanceCenter = new Vector3(center.x,
-                        ground.point.y + settings.agentHeight * 0.5f + 0.02f, center.z);
-                    var clearanceSize = new Vector3(half, settings.agentHeight * 0.5f, half);
-                    walkable[index] = scene.OverlapBox(clearanceCenter, clearanceSize, overlaps,
-                        Quaternion.identity, settings.obstacleMask, QueryTriggerInteraction.Ignore) == 0;
+                    walkable[index] = true;
                 }
             }
 
+            GridObstacleBounds.Apply(settings, scene, width, height, walkable, elevations, cancel);
             bool[] safe = Erode(settings, width, height, walkable, elevations, cancel);
             safe = ErodeConnections(settings, width, height, safe, elevations, cancel);
 

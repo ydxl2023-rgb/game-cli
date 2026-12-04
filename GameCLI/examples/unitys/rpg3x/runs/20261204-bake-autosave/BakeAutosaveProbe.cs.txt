@@ -1,0 +1,71 @@
+using System;
+using System.IO;
+using System.Reflection;
+using Oathx.Pathfinder;
+using Oathx.Pathfinder.Editor;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+[InitializeOnLoad]
+public static class BakeAutosaveProbe
+{
+    static BakeAutosaveProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/BakeAutosaveProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        File.Delete(marker);
+        const string folder = "Assets/__BakeAutosaveProbe";
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+        var window = ScriptableObject.CreateInstance<PathfinderWindow>();
+        try
+        {
+            AssetDatabase.CreateFolder("Assets", "__BakeAutosaveProbe");
+            var ground = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            ground.layer = 8;
+            ground.transform.position = new Vector3(10000, 99.5f, 10000);
+            ground.transform.localScale = new Vector3(16, 1, 16);
+            var asset = ScriptableObject.CreateInstance<GridMapAsset>();
+            AssetDatabase.CreateAsset(asset, folder + "/Grid.asset");
+            Set(window, "asset", asset);
+            Set(window, "followTerrain", false);
+            Set(window, "bounds", new Bounds(new Vector3(10000, 102, 10000), new Vector3(8, 6, 8)));
+            Set(window, "cellSize", 1f);
+            Set(window, "groundMask", (LayerMask)(1 << 8));
+            Set(window, "obstacleMask", (LayerMask)0);
+            Invoke(window);
+            if (asset.CreateMap().width != 8 || EditorUtility.IsDirty(asset)) throw new Exception("Grid not persisted");
+            var profile = (GridBakeProfile)Get(window, "profile");
+            if (!profile || string.IsNullOrEmpty(AssetDatabase.GetAssetPath(profile)) || EditorUtility.IsDirty(profile))
+                throw new Exception("Profile not automatically created and saved");
+            Set(window, "minimumObstacleHeight", .23f);
+            Set(window, "cellSize", 2f);
+            Invoke(window);
+            if (asset.CreateMap().width != 4 || profile.CreateSettings().minimumObstacleHeight != .23f)
+                throw new Exception("Existing grid/profile not updated");
+            string before = File.ReadAllText(folder + "/Grid.asset");
+            string beforeProfile = File.ReadAllText(AssetDatabase.GetAssetPath(profile));
+            Set(window, "cellSize", 0f);
+            Invoke(window);
+            if (before != File.ReadAllText(folder + "/Grid.asset") ||
+                beforeProfile != File.ReadAllText(AssetDatabase.GetAssetPath(profile)))
+                throw new Exception("Failed bake overwrote saved assets");
+            File.WriteAllText("../runs/20261204-bake-autosave/result.txt",
+                "PASS: automatic grid save, automatic profile creation, subsequent grid/profile overwrite, failed bake preserves files");
+        }
+        catch (Exception e)
+        {
+            File.WriteAllText("../runs/20261204-bake-autosave/result.txt", "FAIL " + e);
+            Debug.LogException(e);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(window);
+            EditorSceneManager.CloseScene(scene, true);
+            AssetDatabase.DeleteAsset(folder);
+        }
+    }
+    static object Get(object o, string n) { return o.GetType().GetField(n, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(o); }
+    static void Set(object o, string n, object v) { o.GetType().GetField(n, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(o, v); }
+    static void Invoke(object o) { o.GetType().GetMethod("BakePreview", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(o, null); }
+}

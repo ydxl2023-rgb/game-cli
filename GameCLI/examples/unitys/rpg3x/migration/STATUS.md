@@ -1,5 +1,27 @@
 # RPG3X 迁移状态
 
+## Bake 自动保存（2026-12-04）
+
+Grid Baker点击Bake成功后立即保存已绑定网格及Scan Profile；首次无网格选择一次位置，未绑定Profile时自动创建。Save Grid As...作为网格另存为。Unity实测自动保存、重复更新、失败保持原文件通过，见runs/20261204-bake-autosave。
+
+
+## 障碍包围盒规则（2026-12-03）
+
+普通物体按世界包围盒高于地面阈值阻挡，新增 Minimum Obstacle Height、Ignore Obstacle Layers、Precise Obstacle Layers；拱门保留精确碰撞，移除名称排除。Home已重烘焙3037阻挡格（新增211），木板184次格检查、门洞、完整登录摇杆及退出重进通过。见modules/obstacle-bounds/README.md与runs/20261203-obstacle-bounds。以下旧导航计数为当时记录。
+
+
+## Home 全地图分区导航（2026-12-03）
+
+用户确认1024×1204为笔误，最终1024×1024、1单位格。已烘焙1048576格（1045750可走/2826阻挡），旧中央65536格世界坐标数据完全不变。新增Partitioned算法：32格分区、区域A*、8区域批次细搜、合法直达快路径与完整A*回退；Home已使用。1806独立路径比较、27040墙距断言、动态门重算及既有回归通过。实际Home角色经2416加速固定帧抵达旧范围外(160.5,150.5)，登录/摇杆零寻路/退出重进通过。Unity实际地图100查询平均0.860ms/P951.578ms；合成跨墙Release平均4.415ms（Standard112.804ms）、成本+0.39%。编辑器远景1轮廓Mesh，近景限128块/每重绘生成4块。当前全图驻留、同步搜索，非流式或异步帧预算；最坏动态回退仍全图搜，Player/手机未验。见modules/partitioned-navigation/README.md及runs/20261203-partitioned-navigation/。
+
+## Home 网格绘制对齐修正（2026-12-03）
+
+实际Grid Baker残留另一地图配置：中心(500,500)、1000范围、2单位格、无障碍层。已切到HomeGrid/HomeBakeProfile/HomeTerrain，新增Rpg3x/Home/Inspect Navigation入口。加载网格时恢复自身XZ范围与格尺寸，关闭整地形跟随，避免旧扫描框与已加载网格错位。66049绘制顶点验证X[-158,98]、Z[-122,134]、Y0.04，中心与1024地形一致；原256网格资产未改。见runs/20261203-home-grid-alignment/。
+
+## Home 地形扩展（2026-12-03）
+
+按最新要求仅将正式HomeTerrain扩大至1024×1024，中心仍为(-30,6)、原点(-542,0,-506)，高度图保留129平地。219个几何层级变换核对未变，中央256×256寻路网格与1单位格保持原样；外围暂不可导航。用户新建的对比Terrain对象/资产保留，对象停用以避免地面重叠。Unity尺寸回读和Console零错误通过，证据runs/20261203-home-terrain-expand/resize.json。
+
 ## Home Unity Terrain 平地（2026-12-03）
 
 按最新约定统一采用 Unity 世界单位：256×256 平地 Terrain、1 单位/格，共65536格。202个建筑/植被/道具保留原X/Z、旋转及比例，统一Y平移-0.1613922，布局位于地形中央略偏北；旧3个地表实例移除、原模型保留。导航由新Terrain和障碍物重烘焙，62710可走/2826阻挡。登录、门洞、建筑阻挡、摇杆零寻路直移、转弯、松手、退出重进通过；100次路径查询全成功，Editor平均0.348ms/P95 0.634ms。桥与亭子内部暂作为阻挡，不代表原导航全部可达性；未做Player/手机验证。见 modules/home-terrain/README.md 与 runs/20261203-home-terrain/。

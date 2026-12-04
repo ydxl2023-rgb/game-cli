@@ -37,6 +37,18 @@ namespace Oathx.Pathfinder.Editor
         [SerializeField]
         private int obstacleMask = 0;
 
+        /// <summary>Minimum blocking height above the sampled ground.</summary>
+        [SerializeField]
+        private float minimumObstacleHeight = 0.05f;
+
+        /// <summary>Layers explicitly excluded from obstacle sampling.</summary>
+        [SerializeField]
+        private int ignoredObstacleMask;
+
+        /// <summary>Layers sampled through exact colliders to preserve openings.</summary>
+        [SerializeField]
+        private int preciseObstacleMask;
+
         /// <summary>Serialized diagonal scan parameter.</summary>
         [SerializeField]
         private bool diagonal = true;
@@ -58,6 +70,9 @@ namespace Oathx.Pathfinder.Editor
             agentHeight = settings.agentHeight;
             groundMask = settings.groundMask;
             obstacleMask = settings.obstacleMask;
+            minimumObstacleHeight = settings.minimumObstacleHeight;
+            ignoredObstacleMask = settings.ignoredObstacleMask;
+            preciseObstacleMask = settings.preciseObstacleMask;
             diagonal = settings.diagonal;
             erosionIterations = settings.erosionIterations;
         }
@@ -76,6 +91,9 @@ namespace Oathx.Pathfinder.Editor
                 agentHeight = agentHeight,
                 groundMask = groundMask,
                 obstacleMask = obstacleMask,
+                minimumObstacleHeight = minimumObstacleHeight,
+                ignoredObstacleMask = ignoredObstacleMask,
+                preciseObstacleMask = preciseObstacleMask,
                 diagonal = diagonal,
                 erosionIterations = erosionIterations
             };

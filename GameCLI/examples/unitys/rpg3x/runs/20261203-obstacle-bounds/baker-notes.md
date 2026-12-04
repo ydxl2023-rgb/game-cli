@@ -1,0 +1,13 @@
+# Bounds baker implementation
+
+Reference: GridBaker.Bake / Sample / Erode / ErodeConnections. Preserve uppermost ground and slope/corner support sampling, fixed point elevation conversion, radius erosion and connection erosion. Replace the unconditional per-cell OverlapBox clearance with object-centric AABB rasterization. Development index check: current, 559 files, no drift.
+
+Ordinary eligible active Renderer and enabled non-trigger Collider bounds both contribute (union). No naming conventions or collider requirement for ordinary objects. Only loaded non-preview scene objects in the supplied PhysicsScene, non-persistent and without DontSaveInEditor flags participate. obstacleMask selects candidates; ignoredObstacleMask wins over preciseObstacleMask. Ground/obstacle disjoint validation remains in settings.
+
+World AABB footprint visits bounded cell ranges once per object, not all scene objects per cell. Top minus local sampled ground must be strictly greater than minimumObstacleHeight. Bottom at or above actor head is clear. Buried portions do not count toward obstacle height. Cell boundary contact is conservative on the maximum bound side. Existing erosion expands the resulting blocked area.
+
+Precise-layer renderers are not filled by their visual AABB. They require at least one enabled eligible non-trigger precise-layer collider on themselves or their descendants; otherwise bake fails with an actionable object name. Precise colliders are first limited by bounds/height, then tested against each candidate cell actor volume via PhysicsScene.OverlapBox. Exact target identity must occur among hits; the shared hit buffer grows and retries when full, so unrelated overlapping colliders cannot hide target hits. Child colliders must be on an included, non-ignored precise layer. Trigger-only geometry cannot satisfy validation. A mesh collider remains only as accurate as its actual mesh geometry.
+
+Cancellation is checked per discovered component and raster row. Raster stage keeps the existing progress fraction at the end of ground sampling, preserving progress monotonicity. Runtime and cell-count limits unchanged.
+
+Independent Unity probe: GridObstacleBoundsProbe.cs.txt (install temporarily as an Editor script and call GridObstacleBoundsProbe.Run()). Creates and closes its own local Physics3D scene; does not save or modify Home. Covers Renderer-only props, exact threshold, above threshold, buried portion, overhead, precise compound arch gap/pillar, missing precise collider rejection, ignore priority, and cancellation. This child agent did not run Unity or claim runtime verification.

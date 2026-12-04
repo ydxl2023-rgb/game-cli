@@ -50,6 +50,18 @@ namespace Oathx.Pathfinder.Editor
         [SerializeField]
         private LayerMask obstacleMask;
 
+        /// <summary>Minimum blocking height measured above local ground.</summary>
+        [SerializeField]
+        private float minimumObstacleHeight = 0.05f;
+
+        /// <summary>Ignored obstacle layers, taking priority over other obstacle settings.</summary>
+        [SerializeField]
+        private LayerMask ignoredObstacleMask;
+
+        /// <summary>Layers with exact collider sampling instead of solid bounds.</summary>
+        [SerializeField]
+        private LayerMask preciseObstacleMask;
+
         /// <summary>Whether diagonal grid edges are enabled.</summary>
         [SerializeField]
         private bool diagonal = true;
@@ -94,6 +106,9 @@ namespace Oathx.Pathfinder.Editor
         /// <summary>Most recent path preview.</summary>
         private GridPath path;
 
+        /// <summary>Search service reused while dragging endpoints on the same preview snapshot.</summary>
+        private PathfinderService previewNavigation;
+
         /// <summary>Last operation result shown to the author.</summary>
         private string message = "Choose separate ground and obstacle layers before baking.";
 
@@ -116,6 +131,34 @@ namespace Oathx.Pathfinder.Editor
             window.LoadPreview();
         }
 
+        /// <summary>Inspect a saved map using its explicit scan profile and terrain surface.</summary>
+        /// <param name="gridAsset">Saved navigation map.</param>
+        /// <param name="scanProfile">Settings used to bake this map.</param>
+        /// <param name="surface">Terrain supplying preview corner elevations.</param>
+        public static void Open(GridMapAsset gridAsset, GridBakeProfile scanProfile, Terrain surface)
+        {
+            var window = GetWindow<PathfinderWindow>("A* Grid Baker");
+            var settings = scanProfile.CreateSettings();
+            window.profile = scanProfile;
+            window.terrain = surface;
+            window.bounds = settings.bounds;
+            window.cellSize = settings.cellSize;
+            window.maxSlope = settings.maxSlope;
+            window.maxStep = settings.maxStep;
+            window.agentRadius = settings.agentRadius;
+            window.agentHeight = settings.agentHeight;
+            window.groundMask = settings.groundMask;
+            window.obstacleMask = settings.obstacleMask;
+            window.minimumObstacleHeight = settings.minimumObstacleHeight;
+            window.ignoredObstacleMask = settings.ignoredObstacleMask;
+            window.preciseObstacleMask = settings.preciseObstacleMask;
+            window.diagonal = settings.diagonal;
+            window.erosionIterations = settings.erosionIterations;
+            window.asset = gridAsset;
+            window.showGrid = true;
+            window.LoadPreview();
+        }
+
         /// <summary>Subscribe to Scene view drawing.</summary>
         private void OnEnable()
         {
@@ -129,6 +172,7 @@ namespace Oathx.Pathfinder.Editor
         private void OnDisable()
         {
             gridPreview.Dispose();
+            previewNavigation = null;
             SceneView.duringSceneGui -= DrawScene;
             Undo.undoRedoPerformed -= OnUndoRedo;
         }
@@ -148,7 +192,8 @@ namespace Oathx.Pathfinder.Editor
         {
             scroll = EditorGUILayout.BeginScrollView(scroll);
             EditorGUILayout.HelpBox("Single upper surface per cell. Ground requires colliders, " +
-                "including TerrainCollider. " +
+                "including TerrainCollider. Large maps show partition outlines at distance " +
+                "and detailed cells nearby. " +
                 "Obstacle layers must include walls and ceilings. NavMesh is not used.", MessageType.Info);
             SynchronizeTerrainBounds();
             DrawProfile();
@@ -171,6 +216,16 @@ namespace Oathx.Pathfinder.Editor
             agentHeight = EditorGUILayout.FloatField("Agent Height", agentHeight);
             groundMask = DrawLayerMask("Ground Layers", groundMask);
             obstacleMask = DrawLayerMask("Obstacle Layers", obstacleMask);
+            minimumObstacleHeight = EditorGUILayout.FloatField(
+                new GUIContent("Minimum Obstacle Height",
+                    "Block bounds extending above this height relative to ground."),
+                minimumObstacleHeight);
+            ignoredObstacleMask = DrawLayerMask("Ignore Obstacle Layers", ignoredObstacleMask);
+            preciseObstacleMask = DrawLayerMask("Precise Obstacle Layers", preciseObstacleMask);
+            EditorGUILayout.HelpBox("Ordinary obstacles use renderer/collider world bounds. " +
+                "Ignored layers take priority. Precise layers require colliders and preserve openings. " +
+                "Maximum Step only controls ground height changes.",
+                MessageType.Info);
             diagonal = EditorGUILayout.Toggle("Allow Diagonals", diagonal);
             erosionIterations = EditorGUILayout.IntSlider("Erosion Iterations", erosionIterations, 0, 16);
             if (EditorGUI.EndChangeCheck())
@@ -181,17 +236,17 @@ namespace Oathx.Pathfinder.Editor
             double columns = Math.Floor(bounds.size.x / (double)cellSize);
             double rows = Math.Floor(bounds.size.z / (double)cellSize);
             EditorGUILayout.LabelField("Nodes", $"{columns} x {rows}");
-            if (cellSize > 0f && columns * rows > 262144)
-                EditorGUILayout.HelpBox($"Requested {columns} x {rows} cells exceeds 262144. " +
+            if (cellSize > 0f && columns * rows > 1048576)
+                EditorGUILayout.HelpBox($"Requested {columns} x {rows} cells exceeds 1048576. " +
                     "Increase Cell Size before baking.", MessageType.Warning);
             if (obstacleMask == 0)
                 EditorGUILayout.HelpBox("No obstacle layers selected: props and ceilings will not block cells.",
                     MessageType.Warning);
-            if (GUILayout.Button("Bake Preview"))
+            if (GUILayout.Button("Bake"))
                 BakePreview();
             using (new EditorGUI.DisabledScope(map == null))
             {
-                if (GUILayout.Button("Save Grid Asset"))
+                if (GUILayout.Button("Save Grid As..."))
                     SaveAsset();
             }
 
@@ -233,7 +288,9 @@ namespace Oathx.Pathfinder.Editor
                 bounds.center.z.ToString("R"), bounds.size.x.ToString("R"), bounds.size.y.ToString("R"),
                 bounds.size.z.ToString("R"), cellSize.ToString("R"), maxSlope.ToString("R"),
                 maxStep.ToString("R"), agentRadius.ToString("R"), agentHeight.ToString("R"),
-                groundMask.value, obstacleMask.value, diagonal, erosionIterations, terrain, followTerrain);
+                groundMask.value, obstacleMask.value, minimumObstacleHeight.ToString("R"),
+                ignoredObstacleMask.value, preciseObstacleMask.value, diagonal, erosionIterations,
+                terrain, followTerrain);
         }
 
         /// <summary>Create a settings snapshot from the window.</summary>
@@ -250,6 +307,9 @@ namespace Oathx.Pathfinder.Editor
                 agentHeight = agentHeight,
                 groundMask = groundMask,
                 obstacleMask = obstacleMask,
+                minimumObstacleHeight = minimumObstacleHeight,
+                ignoredObstacleMask = ignoredObstacleMask,
+                preciseObstacleMask = preciseObstacleMask,
                 diagonal = diagonal,
                 erosionIterations = erosionIterations
             };
@@ -307,6 +367,9 @@ namespace Oathx.Pathfinder.Editor
                         agentHeight = settings.agentHeight;
                         groundMask = settings.groundMask;
                         obstacleMask = settings.obstacleMask;
+                        minimumObstacleHeight = settings.minimumObstacleHeight;
+                        ignoredObstacleMask = settings.ignoredObstacleMask;
+                        preciseObstacleMask = settings.preciseObstacleMask;
                         diagonal = settings.diagonal;
                         erosionIterations = settings.erosionIterations;
                         followTerrain = false;
@@ -339,9 +402,10 @@ namespace Oathx.Pathfinder.Editor
         private void InvalidatePreview()
         {
             gridPreview.Dispose();
+            previewNavigation = null;
             map = null;
             path = null;
-            message = "Settings changed. Bake Preview to regenerate the aligned grid.";
+            message = "Settings changed. Bake to regenerate the aligned grid.";
             SceneView.RepaintAll();
         }
 
@@ -360,11 +424,24 @@ namespace Oathx.Pathfinder.Editor
             }
         }
 
-        /// <summary>Build a temporary preview without modifying scene or assets.</summary>
+        /// <summary>Bake and immediately persist the grid and scan profile after successful sampling.</summary>
         private void BakePreview()
         {
+            string target = AssetDatabase.GetAssetPath(asset);
+            if (string.IsNullOrEmpty(target))
+                target = EditorUtility.SaveFilePanelInProject("Save Navigation Grid", "NavigationGrid", "asset",
+                    "Choose the destination for this and subsequent automatic bakes.");
+            if (string.IsNullOrEmpty(target))
+                return;
+            if (File.Exists(target) && AssetDatabase.LoadAssetAtPath<GridMapAsset>(target) == null)
+            {
+                message = "The destination contains a different asset type.";
+
+                return;
+            }
             SynchronizeTerrainBounds();
             gridPreview.Dispose();
+            previewNavigation = null;
             map = null;
             path = null;
             try
@@ -379,6 +456,9 @@ namespace Oathx.Pathfinder.Editor
                     agentHeight = agentHeight,
                     groundMask = groundMask,
                     obstacleMask = obstacleMask,
+                    minimumObstacleHeight = minimumObstacleHeight,
+                    ignoredObstacleMask = ignoredObstacleMask,
+                    preciseObstacleMask = preciseObstacleMask,
                     erosionIterations = erosionIterations,
                     diagonal = diagonal
                 };
@@ -396,7 +476,8 @@ namespace Oathx.Pathfinder.Editor
                             count++;
                     }
                 }
-                message = $"Baked {map.width} x {map.height}; {count} walkable cells. Save to keep this grid.";
+                PersistBake(target, settings);
+                message = $"Baked and saved {map.width} x {map.height}; {count} walkable cells. {target}";
                 SceneView.RepaintAll();
             }
             catch (Exception exception)
@@ -409,19 +490,68 @@ namespace Oathx.Pathfinder.Editor
             }
         }
 
+        /// <summary>Persist a successful bake and its settings without prompting for an existing destination.</summary>
+        /// <param name="target">Grid asset destination.</param>
+        /// <param name="settings">Settings used for this successful bake.</param>
+        private void PersistBake(string target, GridBakeSettings settings)
+        {
+            var saved = AssetDatabase.LoadAssetAtPath<GridMapAsset>(target);
+            if (saved == null)
+            {
+                saved = CreateInstance<GridMapAsset>();
+                saved.Initialize(map);
+                AssetDatabase.CreateAsset(saved, target);
+            }
+            else
+            {
+                Undo.RecordObject(saved, "Bake Navigation Grid");
+                saved.Initialize(map);
+            }
+            if (profile == null)
+            {
+                profile = CreateInstance<GridBakeProfile>();
+                profile.Capture(settings);
+                string profileTarget = AssetDatabase.GenerateUniqueAssetPath(
+                    Path.ChangeExtension(target, null) + "Profile.asset");
+                AssetDatabase.CreateAsset(profile, profileTarget);
+            }
+            else
+            {
+                Undo.RecordObject(profile, "Bake Scan Profile");
+                profile.Capture(settings);
+            }
+            EditorUtility.SetDirty(saved);
+            EditorUtility.SetDirty(profile);
+            AssetDatabase.SaveAssetIfDirty(saved);
+            AssetDatabase.SaveAssetIfDirty(profile);
+            asset = saved;
+        }
+
         /// <summary>Load a saved map into the preview.</summary>
         private void LoadPreview()
         {
             path = null;
             gridPreview.Dispose();
+            previewNavigation = null;
             map = null;
             if (asset == null)
                 return;
             try
             {
                 map = asset.CreateMap();
+                // Saved map coordinates are authoritative, even when terrain covers a larger region.
+                followTerrain = false;
+                cellSize = map.cellSize.Float;
+                diagonal = map.diagonal;
+                maxStep = map.maxStep.Float;
+                var size = new Vector3(map.width * cellSize, bounds.size.y, map.height * cellSize);
+                bounds = new Bounds(new Vector3(map.origin.X.Float + size.x * 0.5f, bounds.center.y,
+                    map.origin.Z.Float + size.z * 0.5f), size);
+                if (terrain == null || !terrain.isActiveAndEnabled || !ContainsMap(terrain, map))
+                    terrain = Array.Find(Terrain.activeTerrains, candidate => ContainsMap(candidate, map));
                 previewSettings = SettingsKey();
-                message = $"Loaded {map.width} x {map.height} grid.";
+                message = $"Loaded {map.width} x {map.height} grid. Bake bounds match this saved map; " +
+                    "the terrain may extend beyond the navigable region.";
             }
             catch (Exception exception)
             {
@@ -430,11 +560,27 @@ namespace Oathx.Pathfinder.Editor
             SceneView.RepaintAll();
         }
 
+        /// <summary>Check horizontal coverage before using a terrain to draw saved navigation data.</summary>
+        /// <param name="candidate">Potential ground surface.</param>
+        /// <param name="grid">Saved world-space navigation map.</param>
+        /// <returns>Whether the terrain contains the complete grid footprint.</returns>
+        private static bool ContainsMap(Terrain candidate, GridMap grid)
+        {
+            if (candidate == null || candidate.terrainData == null)
+                return false;
+            var origin = candidate.transform.position;
+            var size = candidate.terrainData.size;
+
+            return grid.origin.X.Float >= origin.x && grid.origin.Z.Float >= origin.z
+                && grid.origin.X.Float + grid.width * grid.cellSize.Float <= origin.x + size.x
+                && grid.origin.Z.Float + grid.height * grid.cellSize.Float <= origin.z + size.z;
+        }
+
         /// <summary>Save the preview through Unity's asset database.</summary>
         private void SaveAsset()
         {
-            string target = EditorUtility.SaveFilePanelInProject("Save Navigation Grid", "NavigationGrid", "asset",
-                "Choose the navigation asset destination.");
+            string target = EditorUtility.SaveFilePanelInProject("Save Navigation Grid As", "NavigationGrid", "asset",
+                "Save a copy of the navigation grid.");
             if (string.IsNullOrEmpty(target))
                 return;
             var existing = AssetDatabase.LoadAssetAtPath<GridMapAsset>(target);
@@ -452,7 +598,19 @@ namespace Oathx.Pathfinder.Editor
             if (string.IsNullOrEmpty(AssetDatabase.GetAssetPath(existing)))
                 AssetDatabase.CreateAsset(existing, target);
             EditorUtility.SetDirty(existing);
-            AssetDatabase.SaveAssets();
+            if (target != AssetDatabase.GetAssetPath(asset))
+            {
+                var copy = profile != null ? Instantiate(profile) : CreateInstance<GridBakeProfile>();
+                if (profile == null)
+                    copy.Capture(CreateSettings());
+                string profileTarget = AssetDatabase.GenerateUniqueAssetPath(
+                    Path.ChangeExtension(target, null) + "Profile.asset");
+                AssetDatabase.CreateAsset(copy, profileTarget);
+                EditorUtility.SetDirty(copy);
+                AssetDatabase.SaveAssetIfDirty(copy);
+                profile = copy;
+            }
+            AssetDatabase.SaveAssetIfDirty(existing);
             asset = existing;
             message = "Saved " + target;
         }
@@ -469,8 +627,21 @@ namespace Oathx.Pathfinder.Editor
 
                 return;
             }
-            var options = new PathfinderOptions { wallClearanceCells = 0, wallPenalty = f64.Zero };
-            path = new PathfinderService(map, options).FindPath(sx, sz, gx, gz);
+            if (previewNavigation == null)
+            {
+                var options = new PathfinderOptions
+                {
+                    algorithm = map.width * (long)map.height > 65536 ?
+                        PathfinderAlgorithm.Partitioned : PathfinderAlgorithm.Standard,
+                    clusterSize = 32,
+                    wallClearanceCells = 0,
+                    wallPenalty = f64.Zero,
+                    avoidance = false
+                };
+
+                previewNavigation = new PathfinderService(map, options);
+            }
+            path = previewNavigation.FindPath(sx, sz, gx, gz);
             message = $"{path.status}; {path.points.Count} points; {path.visitedCount} expanded cells.";
             SceneView.RepaintAll();
         }
@@ -514,7 +685,7 @@ namespace Oathx.Pathfinder.Editor
             Handles.DrawWireCube(bounds.center, bounds.size);
             if (map != null && showGrid)
             {
-                if (!gridPreview.Draw(map, terrain))
+                if (!gridPreview.Draw(map, terrain, view.camera))
                     Handles.Label(bounds.center, "Grid shader unavailable: Hidden/Internal-Colored");
             }
             if (path != null)

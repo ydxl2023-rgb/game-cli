@@ -14,13 +14,13 @@
 
 1. 打开地图所在场景，菜单 **Tools → Oathx → Pathfinder → Grid Baker**。
 2. 地面准备 `TerrainCollider` 或普通 Collider。Terrain 拖入窗口后默认启用 **Follow Terrain Bounds**，自动对齐地形位置与尺寸；需要裁剪范围时关闭此选项，手动设置 Bake Bounds。**Use Terrain Bounds** 可手动重新对齐。包不会给场景自动添加 Collider。
-3. 设置 Ground Layers 和 Obstacle Layers，两者必须分离。建筑、墙壁和低矮天花板需要有 Collider 并位于障碍层。未勾选障碍层时窗口会提示。
+3. 设置 Ground Layers 和 Obstacle Layers，两者必须分离。普通物体使用启用的 Renderer 或非 Trigger Collider 的世界包围盒，不要求额外添加 Collider。未勾选障碍层时窗口会提示。
 4. 设置 Cell Size、Maximum Slope、Maximum Step、Agent Radius、Agent Height，以及是否允许八向移动。Bake Bounds 的顶部须在待采样地面之上。
-5. 点击 **Bake Preview**。修改烘焙设置或地形边界会清除旧预览，需要重新生成；超过格数上限时先增大 Cell Size。绿色为通行格，红色为禁行格；使用缓存 Mesh 绘制全部格子的边线，仅网格变化时重建；关闭窗口或预览失效时释放缓存。
-6. 点击 **Save Grid Asset** 保存 `.asset`。修改场景碰撞体后必须重新烘焙，旧资产不会自动改变。
+5. 点击 **Bake**，成功后立即保存 Grid Asset 和 Scan Profile。首次未绑定网格时选择一次保存位置；未绑定 Profile 时自动在网格旁创建。修改烘焙设置或地形边界会清除旧预览，需要重新生成；超过格数上限时先增大 Cell Size。绿色为通行格，红色为禁行格；采用32×32分区预览：远景蓝色分区轮廓不代表通行状态；近景显示绿色通行/红色阻挡格线。每次重绘最多生成4个详细块，最多缓存128块，关闭窗口或预览失效时释放缓存。
+6. **Save Grid As...** 用于将当前网格另存为其他 `.asset`，同时复制并绑定独立 Profile；后续 Bake 更新副本，不改写原 Profile。修改场景碰撞体后必须重新烘焙，旧资产不会自动改变。
 7. 填写世界坐标 Path Start / Path Destination，点击 **Find Path**，Scene 中以青色绘制完整格中心路径。
 
-使用物理射线采样每格中心和四角，检查坡度、局部高差和地面支持。障碍层按整格体积与头顶空间采样，然后按角色半径扩张禁行区、地图边界和不可跨越高差边。烘焙可以取消，取消/失败不会保存资产或留下旧预览供误保存。范围不足一格的边缘条带被排除，单次最多 262144 格，半径最多为 16 格。
+使用物理射线采样每格中心和四角，检查坡度、局部高差和地面支持。普通障碍按世界包围盒覆盖格子，顶部高出该格地面超过 Minimum Obstacle Height，且底部低于角色头顶时阻挡；然后按角色半径扩张禁行区、地图边界和不可跨越高差边。烘焙可以取消，取消/失败不会保存资产或留下旧预览供误保存。范围不足一格的边缘条带被排除，单次最多 1048576 格，半径最多为 16 格。
 
 ## Grid Graph 编辑工作流
 
@@ -203,3 +203,36 @@ Walkable只检查静态地图和动态障碍，不代表角色可达或当前预
 `StopAgentImmediately(id)` 取消当前路径并保留当前位置，适用于松开摇杆和切换输入。原 `StopAgent(id)` 仍保留完成当前预约段的路径停止语义。MoveAgent会先取消旧路线，因此之后同一tick的 `Update` 不会让该角色沿旧路径再移动一次。调用方每逻辑tick只给该角色一次直移时间预算。
 
 点击目的地/AI导航继续调用SetDestination；从自由点切回路径模式时以正常速度回当前格心再沿路线走。碰撞仍为格子占用近似，不是精确网格/胶囊碰撞。证据见产品runs/20261203-home-direct。
+
+
+## 百万格分区与分段寻路
+
+1024×1024地图、1单位格可通过同一入口使用：
+
+```csharp
+var navigation = new PathfinderService(map, new PathfinderOptions
+{
+    algorithm = PathfinderAlgorithm.Partitioned,
+    clusterSize = 32
+});
+```
+
+预计算区内连通区域及跨区门点。查询先验证可直达且没有墙距惩罚的完整邻接线路；否则使用确定性整数启发式区域A*，每8个区域及周边区域组成一次细搜，将分段结果拼接为完整邻接路径。保留高度、禁穿角、软墙距成本和动态阻挡检查。动态变化使某段失败时回退完整A*，确保不会因选择了坏门点而错误宣布不可达。分区结果不保证全局最短；动态回退仍可能较慢，当前调用为同步完成，不是逐帧耗时预算接口。
+
+这是**全图驻留、分区搜索**。没有实现区块流式加载或卸载。基准1024墙图中单个Partitioned服务约40.23MB额外保留托管内存（不含共享原图/Unity资产）；同机Standard约34.61MB。区域索引用空间换查询速度。手动MoveAgent继续直接进行邻近阻挡检查，不触发A*。
+
+Home已完整烘焙1024×1024（1048576格）、1单位格，原点XZ(-542,-506)，原中央65536格数据完全保留。Home选择Partitioned/32；此前仅 Collider 的静态布局中1045750格通行、2826格阻挡（包围盒规则更新后的数据见下节）。100个实际地图Unity Editor查询平均0.860ms/P95 1.578ms，全部成功；合成跨墙100查询Release基准平均4.415ms/P95 5.784ms，Standard112.804ms/P95 126.721ms，路径成本+0.39%。这些是指定环境/地图数据，不是所有地图或移动设备帧预算保证。
+
+Grid Baker加载资产时使用资产本身的XZ范围；百万格预览远景使用一个合并轮廓Mesh，细网格视锥剔除，最多128详细块。地形高度/位置/尺寸变化清理预览缓存。大图端点测试使用Partitioned并复用服务，拖动端点不重复构造整个区域索引；小图沿用Standard。碰撞体或地形改变后仍须重新烘焙导航数据。
+
+验证入口：产品`runs/20261203-partitioned-navigation/`，包括随机正确性、动态重算、实际Home跨旧边界移动和Scene视图缓存预算。
+
+## 障碍高度与 Layer 规则
+
+- **Minimum Obstacle Height**：物体包围盒顶部相对该格采样地面的最低阻挡高度，默认0.05 Unity单位；严格大于才阻挡。它与地面坡度/台阶用的 Maximum Step 独立。
+- **Ignore Obstacle Layers**：从 Obstacle Layers 中排除这些层，优先于普通和精确检测。
+- **Precise Obstacle Layers**：这些层使用真实 Collider 与角色空间的重叠检测，保留拱门、树冠下净空。相关 Renderer 和 Collider 都应设置到精确层；普通层 Renderer 的包围盒仍然独立生效。精确层 Renderer 缺少自身或子物体的有效非 Trigger 精确层 Collider 时明确报错。
+
+只收集目标 PhysicsScene 中活动、启用的场景组件，跳过持久资产和编辑器预览场景。普通 additive 场景共享同一个 PhysicsScene 时会共同参与扫描。不会根据物体名称忽略任何模型。头顶完全高于 Agent Height 的物体不阻挡。
+
+Home 使用全部非 HomeGround 层作为障碍候选，Ignore 为 Nothing，现有 HomeObstacle 层用于精确检测。1024×1024重新烘焙后1045539格可走、3037格阻挡；验证记录见产品 runs/20261203-obstacle-bounds。改变模型位置、尺寸、Layer 或参数后需重新 Bake（成功后自动保存）。
