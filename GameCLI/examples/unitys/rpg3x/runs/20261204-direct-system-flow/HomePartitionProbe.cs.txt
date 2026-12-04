@@ -1,0 +1,287 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Oathx.Battle;
+using Oathx.Core;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class HomePartitionProbe
+{
+    const string SpeedParameter = "speed";
+    static HomeLogicWorld Logic(HomeWorld host) { return (HomeLogicWorld)host.logicWorld; }
+    static HomeWorld FindWorld()
+    {
+        try
+        {
+            var system = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<HomeSystem>();
+            return (HomeWorld)typeof(HomeSystem).GetField("world", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(system);
+        }
+        catch (System.Collections.Generic.KeyNotFoundException) { return null; }
+    }
+    const string output = "../runs/20261204-direct-system-flow";
+    static HomePartitionProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/HomePartitionProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        var mode = File.ReadAllText(marker).Trim(); File.Delete(marker);
+        if (mode == "prepare")
+        {
+            foreach (var root in Enumerable.Range(0, SceneManager.sceneCount)
+                .SelectMany(i => SceneManager.GetSceneAt(i).GetRootGameObjects())
+                .SelectMany(r => r.GetComponentsInChildren<Transform>(true))
+                .Where(t => t.name == "UIJoystick" || t.name == "UIUIJoystick")
+                .Select(t => t.gameObject).ToArray())
+            {
+                if (PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(root)
+                    == "Assets/Data/Widgets/Home/UIJoystick.prefab")
+                    UnityEngine.Object.DestroyImmediate(root);
+            }
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(
+                AssetDatabase.GUIDToAssetPath("9cc22a46d753150469d6fd31221de411"));
+            return;
+        }
+        if (!EditorApplication.isPlaying) return;
+        Application.runInBackground = true;
+        File.WriteAllText(output + "/unity-result.txt", "RUNNING\n");
+        XCoroutine.Run(Guard(Verify()));
+    }
+    static IEnumerator Guard(IEnumerator sequence)
+    {
+        while (true)
+        {
+            bool next;
+            try { next = sequence.MoveNext(); }
+            catch (Exception e) { File.AppendAllText(output + "/unity-result.txt", "FAIL " + e); Debug.LogException(e); yield break; }
+            if (!next) yield break;
+            yield return sequence.Current;
+        }
+    }
+    static IEnumerator Verify()
+    {
+        var deadline = Time.realtimeSinceStartup + 25;
+        while (!UnityEngine.Object.FindObjectOfType<UILogin>() && Time.realtimeSinceStartup < deadline) yield return null;
+        var plugin = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>();
+        var server = (LocalServer)typeof(GamePlugin).GetField("localServer", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(plugin);
+        var entity = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
+        var rejected = new LoginProbeService { reject = true };
+        Oathx.Rpc.XNetRpc.BindSession(Oathx.Rpc.XRpcType.Http, new Oathx.Rpc.XLocalSession(rejected));
+        ClickLogin();
+        yield return null;
+        Require(!entity.enteringHome && entity.pid == 0 && FindWorld() == null, "protocol rejection keeps Login available");
+        Oathx.Rpc.XNetRpc.BindSession(Oathx.Rpc.XRpcType.Http, new Oathx.Rpc.XLocalSession(server));
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 25;
+        while ((FindWorld() == null || FindWorld().state != PlayWorldState.Fight) && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(FindWorld() != null && FindWorld().state == PlayWorldState.Fight, "Host Login enters running Home");
+        Require(UnityEngine.Object.FindObjectOfType<HomeCamera>() && UnityEngine.Object.FindObjectOfType<UIJoystick>(), "moved camera and joystick scripts remain bound");
+        Require(UnityEngine.Object.FindObjectOfType<HomeSceneBindings>(), "moved scene bindings remain attached");
+        Require(entity.pid > 0 && !string.IsNullOrEmpty(entity.sessionToken), "login applies server authorization");
+        yield return new WaitForSeconds(.2f);
+        var world = FindWorld();
+        var stick = UnityEngine.Object.FindObjectOfType<UIJoystick>();
+        Canvas.ForceUpdateCanvases();
+        var pad = (RectTransform)stick.transform;
+        var handle = (RectTransform)pad.Find("Handle");
+        var center = RectTransformUtility.WorldToScreenPoint(null, pad.TransformPoint(pad.rect.center));
+        var edge = RectTransformUtility.WorldToScreenPoint(null, pad.TransformPoint(pad.rect.center + Vector2.right * 250));
+        int pressedCount = 0;
+        int releasedCount = 0;
+        stick.pressedChanged += value => { if (value) pressedCount++; else releasedCount++; };
+        var press = new PointerEventData(EventSystem.current) { pointerId = 101, position = center };
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerDownHandler);
+        Require(stick.pressed && stick.axis == Vector2.zero, "center dead zone");
+        var other = new PointerEventData(EventSystem.current) { pointerId = 102, position = edge };
+        ExecuteEvents.Execute(stick.gameObject, other, ExecuteEvents.pointerDownHandler);
+        ExecuteEvents.Execute(stick.gameObject, other, ExecuteEvents.dragHandler);
+        ExecuteEvents.Execute(stick.gameObject, other, ExecuteEvents.pointerUpHandler);
+        Require(stick.pressed && stick.axis == Vector2.zero, "second pointer cannot steal or release first");
+        File.AppendAllText(output + "/unity-result.txt", "center=" + center + " edge=" + edge + " scale=" + pad.lossyScale + " pointer=" + typeof(UIJoystick).GetField("pointerId", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(stick) + "\n");
+        press.position = edge;
+        var actualPad = (RectTransform)typeof(UIJoystick).GetField("pad", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(stick);
+        var actualHandle = (RectTransform)typeof(UIJoystick).GetField("handle", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(stick);
+        Require(actualPad && actualHandle, "serialized pad and handle references restored");
+        bool dispatched = ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.dragHandler);
+        bool converted = RectTransformUtility.ScreenPointToLocalPointInRectangle(actualPad, press.position, press.pressEventCamera, out var localPoint);
+        File.AppendAllText(output + "/unity-result.txt", "refs=" + actualPad + "/" + actualHandle + " pressed=" + stick.pressed + " id=" + press.pointerId + " dispatched=" + dispatched + " converted=" + converted + " local=" + localPoint + " camera=" + press.pressEventCamera + "\n");
+        File.AppendAllText(output + "/unity-result.txt", "pad=" + pad.rect + " handle=" + handle.rect + " axis=" + stick.axis + " offset=" + handle.anchoredPosition + "\n");
+        Require(Mathf.Abs(stick.axis.magnitude - 1f) < .001f && handle.anchoredPosition.x > 0, "outside drag yields full direction and moves handle");
+        Require(stick.BlocksPointer(101, new Vector2(-1000, -1000)), "pointer capture continues outside pad");
+        var independent = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/Common/Micros/Joystick.prefab"));
+        yield return null;
+        var second = independent.GetComponentInChildren<UIJoystick>();
+        Canvas.ForceUpdateCanvases();
+        var secondPad = (RectTransform)second.transform;
+        var secondPress = new PointerEventData(EventSystem.current) { pointerId = 201,
+            position = RectTransformUtility.WorldToScreenPoint(null, secondPad.TransformPoint(secondPad.rect.center)) };
+        second.OnPointerDown(secondPress);
+        Require(second.pressed && second.axis == Vector2.zero && stick.axis.x > .99f, "shared prefab instances keep independent input");
+        independent.SetActive(false);
+        Require(!second.pressed && second.axis == Vector2.zero && stick.pressed, "disabling one instance releases only its own input");
+        UnityEngine.Object.Destroy(independent);
+        var actor = Logic(world).GetActors()[0];
+        world.renderWorld.TryGetView(actor.actorId, out var view);
+        var before = view.position;
+        foreach (var direction in new[] { Vector2.right, Vector2.up, Vector2.left, Vector2.down })
+        {
+            press.position = RectTransformUtility.WorldToScreenPoint(null, pad.TransformPoint(pad.rect.center + direction * 250));
+            ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.dragHandler);
+            yield return new WaitForSeconds(.6f);
+            if (Vector3.Distance(before, view.position) > .1f) break;
+        }
+        Require(Vector3.Distance(before, view.position) > .1f, "shared joystick still moves Home actor");
+        Require(view.GetComponentInChildren<Animator>().GetFloat("speed") > .1f, "movement drives walking animation");
+        press.position = new Vector2(-1000, -1000);
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerUpHandler);
+        Require(!stick.pressed && stick.axis == Vector2.zero && handle.anchoredPosition == Vector2.zero, "outside release resets control");
+        Require(pressedCount == 1 && releasedCount == 1, "press and release notify exactly once");
+        XPluginUtility.FireEvent(new ReturnToLogin());
+        deadline = Time.realtimeSinceStartup + 20;
+        while ((!UnityEngine.Object.FindObjectOfType<UILogin>() || FindWorld() != null) && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(UnityEngine.Object.FindObjectOfType<UILogin>() && FindWorld() == null, "return restores Login");
+        Require(UnityEngine.Object.FindObjectsOfType<UIJoystick>().Length == 0, "world unload releases shared joystick instance");
+        for (int cycle = 0; cycle < 3; cycle++)
+        {
+            ClickLogin();
+            deadline = Time.realtimeSinceStartup + 25;
+            while (FindWorld() == null && Time.realtimeSinceStartup < deadline) yield return null;
+            Require(FindWorld() != null, "reentry creates Home " + cycle);
+            if (cycle == 0)
+            {
+                Require(FindWorld().state == PlayWorldState.Load, "cancel during loading");
+                XPluginUtility.FireEvent(new ReturnToLogin());
+            }
+            else
+            {
+                while (FindWorld().state != PlayWorldState.Fight && Time.realtimeSinceStartup < deadline) yield return null;
+                Require(FindWorld().state == PlayWorldState.Fight, "reentry runs Home " + cycle);
+                if (cycle == 1)
+                    typeof(PlayWorld).GetMethod("Fail", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(FindWorld(), new object[] { new Exception("Injected lifecycle verification failure") });
+                else
+                    XPluginUtility.FireEvent(new ReturnToLogin());
+            }
+            deadline = Time.realtimeSinceStartup + 25;
+            while ((!UnityEngine.Object.FindObjectOfType<UILogin>() || FindWorld() != null) && Time.realtimeSinceStartup < deadline) yield return null;
+            yield return null;
+            Require(UnityEngine.Object.FindObjectOfType<UILogin>() && FindWorld() == null && !entity.enteringHome, "cleanup restores retryable Login " + cycle);
+            Require(UnityEngine.Object.FindObjectsOfType<HomeSceneBindings>().Length == 0, "cleanup releases scene " + cycle);
+        }
+        File.AppendAllText(output + "/unity-result.txt", "PASS ALL\n");
+    }
+    static void VerifyTerrain()
+    {
+        var terrain = UnityEngine.Object.FindObjectOfType<Terrain>();
+        Require(terrain && terrain.terrainData.size == new Vector3(1024, 32, 1024), "Unity Terrain size 1024 x 1024");
+        Require(terrain.terrainData.heightmapResolution == 129, "heightmap resolution 129");
+        Require(terrain.drawInstanced, "terrain instancing enabled");
+        foreach (var sample in terrain.terrainData.GetHeights(0, 0, 129, 129))
+            if (sample != 0) throw new Exception("Terrain is not flat");
+        Require(terrain.transform.position.y == 0, "Terrain plane Y zero");
+        var asset = AssetDatabase.LoadAssetAtPath<Oathx.Pathfinder.GridMapAsset>("Assets/Data/Navigation/HomeGrid.asset");
+        var map = asset.CreateMap();
+        int plankCells = 0;
+        foreach (var renderer in UnityEngine.Object.FindObjectsOfType<Renderer>())
+        {
+            if (!renderer.name.StartsWith("planks_")) continue;
+            var bounds = renderer.bounds;
+            map.TryWorldToCell(Oathx.Battle.Maths.F64Vector3D.FromFloat(bounds.min.x, 0, bounds.min.z), out int lx, out int lz);
+            map.TryWorldToCell(Oathx.Battle.Maths.F64Vector3D.FromFloat(bounds.max.x, 0, bounds.max.z), out int hx, out int hz);
+            for (int z = lz; z <= hz; z++)
+            for (int x = lx; x <= hx; x++)
+            {
+                if (bounds.max.y - map.GetHeight(x, z).Float <= .05f) continue;
+                Require(!map.IsWalkable(x, z), "actual plank footprint blocked " + renderer.name);
+                plankCells++;
+            }
+        }
+        Require(plankCells > 0, "checked real Home plank footprints");
+        Require(map.width == 1024 && map.height == 1024 && map.cellSize == Oathx.Battle.Maths.f64.One,
+            "navigation 1048576 cells at one Unity unit");
+        var service = new Oathx.Pathfinder.PathfinderService(map, new Oathx.Pathfinder.PathfinderOptions { algorithm=Oathx.Pathfinder.PathfinderAlgorithm.Partitioned, clusterSize=32 });
+        var spawn = Oathx.Battle.Maths.F64Vector3D.FromFloat(-23.90721f, 0, 14.11279f);
+        map.TryWorldToCell(spawn, out var sx, out var sz);
+        var random = new System.Random(20261203);
+        var timings = new System.Collections.Generic.List<double>();
+        int success = 0;
+        for (int i = 0; i < 100; i++)
+        {
+            int gx = random.Next(2, 1022), gz = random.Next(2, 1022);
+            if (!map.IsWalkable(gx, gz)) { i--; continue; }
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            bool found = service.TryFindPath(sx, sz, gx, gz, out var path);
+            timer.Stop();
+            timings.Add(timer.Elapsed.TotalMilliseconds);
+            if (found) success++;
+        }
+        timings.Sort();
+        File.WriteAllText(output + "/navigation-performance.json", Newtonsoft.Json.JsonConvert.SerializeObject(new {
+            queryCount=100, success, averageMs=timings.Average(), p95Ms=timings[94], maximumMs=timings[99]
+        }, Newtonsoft.Json.Formatting.Indented));
+        Require(success >= 95, "spawn reaches sampled open terrain");
+        var gateFrom = Oathx.Battle.Maths.F64Vector3D.FromFloat(-45.5f, 0, 5.5f);
+        var gateTo = Oathx.Battle.Maths.F64Vector3D.FromFloat(-38.5f, 0, 5.5f);
+        Require(service.TryFindPath(gateFrom, gateTo, out var gate), "gate connects both sides");
+        Require(gate.points.Count < 20, "gate route does not detour around towers");
+        Require(!service.TryFindPath(spawn, Oathx.Battle.Maths.F64Vector3D.FromFloat(-41,0,11), out var tower),
+            "tower interior is blocked");
+    }
+
+    static void ClickLogin()
+    {
+        var login = UnityEngine.Object.FindObjectOfType<UILogin>(); Require(login, "Login exists");
+        var button = login.GetComponentsInChildren<Button>().Single(b => b.name == "Enter");
+        ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
+    }
+    static void Require(bool ok, string name)
+    {
+        if (!ok) throw new Exception(name);
+        File.AppendAllText(output + "/unity-result.txt", "PASS " + name + "\n");
+    }
+}
+
+
+
+
+
+public sealed class LoginProbeService
+{
+    public bool reject;
+    public int calls;
+    private ReqHost request;
+    private Action<int, HostResponse> complete;
+    [Oathx.Rpc.RpcOfflineCallLocal]
+    public void Host(ReqHost value, Action<int, HostResponse> callback)
+    {
+        calls++;
+        request = value;
+        complete = callback;
+        if (reject) callback((int)ServerError.Unavailable, new HostResponse { requestId = value.requestId, message = "Probe rejection" });
+    }
+    public void Reply()
+    {
+        complete(0, new HostResponse { requestId = request.requestId, host = "local://server/" + request.serverId,
+            serverId = request.serverId, ticket = "expired-probe-grant" });
+    }
+}
+
+public sealed class DirectLoginProbeReceiver
+{
+    public int hostCode;
+    public HostResponse host;
+    public int loginCode;
+    public LoginResponse login;
+    [Oathx.Rpc.RpcServerCallClient(Oathx.Rpc.XRpcType.Http)]
+    public void Host(int code, HostResponse response) { hostCode = code; host = response; }
+    [Oathx.Rpc.RpcServerCallClient(Oathx.Rpc.XRpcType.Http)]
+    public void Login(int code, LoginResponse response) { loginCode = code; login = response; }
+}
+
+

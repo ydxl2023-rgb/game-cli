@@ -58,16 +58,6 @@ public sealed class HomeWorld : PlayWorld
     private HomeServerReply loadingHero;
 
     /// <summary>
-    /// Outstanding request accepted by this world only.
-    /// </summary>
-    private string heroRequestId;
-
-    /// <summary>
-    /// Whether this world owns an RPC response subscription.
-    /// </summary>
-    private bool responseRegistered;
-
-    /// <summary>
     /// Actor presentation transform.
     /// </summary>
     private Transform actorView;
@@ -130,6 +120,8 @@ public sealed class HomeWorld : PlayWorld
         {
             var reply = loadingHero;
             loadingHero = null;
+            XNetRpc.UnregisterProtocol(this);
+
             if (reply.error != ServerError.None)
                 throw new InvalidOperationException("EnterHome failed: " + reply.error + ": " + reply.message);
 
@@ -202,14 +194,12 @@ public sealed class HomeWorld : PlayWorld
     /// </summary>
     protected override void BeginLoad()
     {
-        heroRequestId = Guid.NewGuid().ToString("N");
         XNetRpc.RegisterProtocol(this);
-        responseRegistered = true;
 
         var login = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
 
         var request = new ReqEnterHome {
-            requestId = heroRequestId,
+            requestId = Guid.NewGuid().ToString("N"),
             pid = login.pid,
             serverId = login.selectedServer,
             sessionToken = login.sessionToken
@@ -236,12 +226,7 @@ public sealed class HomeWorld : PlayWorld
             logicWorld = null;
             previousInput = null;
             loadingHero = null;
-            heroRequestId = null;
-            if (responseRegistered)
-            {
-                XNetRpc.UnregisterProtocol(this);
-                responseRegistered = false;
-            }
+            XNetRpc.UnregisterProtocol(this);
 
             home = null;
             accumulated = 0;
@@ -286,18 +271,14 @@ public sealed class HomeWorld : PlayWorld
     /// <summary>
     /// Receive authoritative data through the original server-to-client protocol dispatcher.
     /// </summary>
-    /// <param name="reply">Decoded response correlated to the pending Home request.</param>
+    /// <param name="reply">Authoritative response received while Home is loading.</param>
     /// <returns>True when the reply was accepted for loading.</returns>
     [RpcServerCallClient(XRpcType.Tcp)]
     public bool EnterHome(HomeServerReply reply)
     {
-        if (isClosing || isClosed || heroRequestId == null)
+        if (state != PlayWorldState.Load)
             return false;
 
-        if (reply.requestId != heroRequestId)
-            return false;
-
-        heroRequestId = null;
         loadingHero = reply;
 
         return true;

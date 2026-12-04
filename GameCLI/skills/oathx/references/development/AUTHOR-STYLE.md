@@ -63,3 +63,11 @@ LoginSystem 原文件没有 try/catch、独立请求阶段字段或定时更新�
 ## 最新纠正：登录不增加防御阶段状态（2026-12-04）
 
 用户明确要求删除 requestTimeout、pendingRequestId、deadline 以及计时 Update 和关联回复过滤。此前以重试/迟到回复为由保留这些字段的判断已被否定。后续按协议 code 直接衔接流程，不移位或改名保留；协议 requestId 字段仅随请求构造。已有测试不能倒推这套机制必须保留。
+
+## 2026-12-04：删除重复生命周期状态
+
+Master 不得再维护 homeRequested、homeCreated、closing、failed 等 Home 生命周期镜像，也不得换成枚举或转移到其他类。按事件直接调用 dispatcher 装卸配置系统，由系统和世界自身负责资源生命周期。Home 加载失败记录错误并返回可重试的 Login，不在 Master 缓存失败标记等待关闭。
+
+注册/注销允许重复时，不另加 responseRegistered；一次性 Home 回复在 Update 消费时注销协议，避免在 RPC 遍历中修改订阅。PlayWorld 是否启动使用已有 state，不另加 started。当前本地流程不额外建立请求 ID 跟踪；未来远端需求以实际通信契约单独设计。
+
+此修正覆盖先前 systems-style 审查中把 Master 四个字段判为必需状态的结论。审查应先检查框架已有职责，不以旧测试证明多余状态合理。输入历史、资源所有权和真实异步释放阶段需按实际用途区分，不机械删除所有 bool。
