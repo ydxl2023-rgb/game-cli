@@ -2423,6 +2423,126 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext59420 = 1970302732;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066004-Context-596-2-0
+        /// 本次招募未能完成，请确认当前招募状态后重试。
+        /// </summary>
+        public const int LGCommonTextContext59620 = 2063108957;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30643-Context-599-2-0
+        /// 我没有什么可以推荐的了，&lt;color=#ffff00&gt;升级店铺&lt;/color&gt;和&lt;color=#ffff00&gt;英雄探索&lt;/color&gt;可以收集到更多的图纸，打造更高级的装备。
+        /// </summary>
+        public const int LGCommonTextContext59920 = 256700407;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066007-Context-601-2-0
+        /// 狂怒反击
+        /// </summary>
+        public const int LGCommonTextContext60120 = 1520431421;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066008-Context-602-2-0
+        /// 奥能静默
+        /// </summary>
+        public const int LGCommonTextContext60220 = 272840077;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066009-Context-603-2-0
+        /// 圣光惠泽
+        /// </summary>
+        public const int LGCommonTextContext60320 = 79198085;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30660-Context-604-2-0
+        /// 已上阵英雄 {0} / {1}
+        /// </summary>
+        public const int LGCommonTextContext60420 = 1319973395;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30661-Context-605-2-0
+        /// 上阵人数已满
+        /// </summary>
+        public const int LGCommonTextContext60520 = 1302967787;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30662-Context-606-2-0
+        /// 英雄当前状态无法上阵
+        /// </summary>
+        public const int LGCommonTextContext60620 = 1239519199;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30663-Context-607-2-0
+        /// 已集结，无法变更上阵英雄
+        /// </summary>
+        public const int LGCommonTextContext60720 = 1129657695;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30664-Context-608-2-0
+        /// 英雄尚未获得
+        /// </summary>
+        public const int LGCommonTextContext60820 = 915604915;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30665-Context-609-2-0
+        /// 阵容无效，请重新上阵
+        /// </summary>
+        public const int LGCommonTextContext60920 = 853482395;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30666-Context-610-2-0
+        /// 村庄{0}级
+        /// </summary>
+        public const int LGCommonTextContext61020 = 1539363192;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30667-Context-611-2-0
+        /// 已装备 {0} 人 · {1} 件
+        /// </summary>
+        public const int LGCommonTextContext61120 = 1756815588;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30668-Context-612-2-0
+        /// 该功能暂未开放
+        /// </summary>
+        public const int LGCommonTextContext61220 = 2112120660;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30669-Context-613-2-0
+        /// 搭配均衡
+        /// </summary>
+        public const int LGCommonTextContext61320 = 980487768;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30670-Context-614-2-0
+        /// 承伤偏少
+        /// </summary>
+        public const int LGCommonTextContext61420 = 1709623679;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30671-Context-615-2-0
+        /// 治疗偏少
+        /// </summary>
+        public const int LGCommonTextContext61520 = 336275499;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30672-Context-616-2-0
+        /// 群伤偏少
+        /// </summary>
+        public const int LGCommonTextContext61620 = 777641663;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30673-Context-617-2-0
+        /// 输出偏少
+        /// </summary>
+        public const int LGCommonTextContext61720 = 1746781395;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30674-Context-618-2-0
+        /// 刺杀偏少
+        /// </summary>
+        public const int LGCommonTextContext61820 = 1755188791;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066011-Context-620-2-0
+        /// 打造10级白品武器的材料，蕴含微弱魔法能量的晶体碎片，产自低阶魔物巢穴，微光可附着于武器表面，为基础武器增添一丝杀伤力。
+        /// </summary>
+        public const int LGCommonTextContext62020 = 432102531;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066012-Context-621-2-0
+        /// 会长经验
+        /// </summary>
+        public const int LGCommonTextContext62120 = 2114284225;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066014-Context-623-2-0
+        /// 副本号角
+        /// </summary>
+        public const int LGCommonTextContext62320 = 2025511417;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066015-Context-624-2-0
+        /// 在探索地图中的副本玩法中使用，用于发起副本集结时消耗
+        /// </summary>
+        public const int LGCommonTextContext62420 = 402829795;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

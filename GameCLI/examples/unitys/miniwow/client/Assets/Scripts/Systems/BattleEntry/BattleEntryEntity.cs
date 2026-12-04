@@ -63,14 +63,83 @@ public sealed class BattleEntryEntity : XEntity
         return BattleEntryStatus.Available;
     }
 
-    /// <summary>Freezes the ordered, eligible owned roster for the selected stage.</summary>
-    /// <param name="roster">Owned hero collection.</param>
-    /// <param name="orderedIds">Requested hero keys in lane order.</param>
-    /// <returns>Detached report, or null for an invalid party.</returns>
+    /// <summary>Captures durable deployment or the noncommitting legacy default projection.</summary>
+    /// <param name="saved">Current detached village state.</param>
+    /// <param name="roster">Single authoritative ownership collection.</param>
+    /// <returns>A detached ordered arrangement.</returns>
+    public BattleDeploymentSave CaptureDeployment(HomeVillageSave saved, HeroCollectionEntity roster)
+    {
+        return BattleDeploymentEntity.Capture(saved, roster);
+    }
+
+    /// <summary>Validates and applies one original immediate membership operation.</summary>
+    /// <param name="next">Aggregate transaction candidate.</param>
+    /// <param name="roster">Actual owned heroes.</param>
+    /// <param name="heroId">Requested owned identity.</param>
+    /// <param name="deploy">Desired membership.</param>
+    /// <returns>Applied only when the aggregate must commit.</returns>
+    public BattleDeploymentStatus ExecuteDeployment(HomeVillageSave next, HeroCollectionEntity roster,
+        int heroId, bool deploy)
+    {
+        return BattleDeploymentEntity.Execute(next, roster, heroId, deploy);
+    }
+
+    /// <summary>Applies one fast-deploy transaction using the single deployment policy.</summary>
+    /// <param name="next">Aggregate transaction candidate.</param>
+    /// <param name="roster">Actual owned heroes.</param>
+    /// <returns>Applied only when the arrangement changed.</returns>
+    public BattleDeploymentStatus FastDeploy(HomeVillageSave next, HeroCollectionEntity roster)
+    {
+        return BattleDeploymentEntity.FastDeploy(next, roster);
+    }
+
+    /// <summary>Validates an accepted frozen arrangement for the aggregate's single commit.</summary>
+    /// <param name="next">Detached village candidate.</param>
+    /// <param name="roster">Single actual ownership collection.</param>
+    /// <param name="report">Same-attempt response accepted by the runtime.</param>
+    /// <returns>Whether valid changed positions were applied.</returns>
+    public bool SaveDeployment(HomeVillageSave next, HeroCollectionEntity roster, FightReport report)
+    {
+        return BattleDeploymentEntity.Save(next, roster, report);
+    }
+
+    /// <summary>Freezes every deployed owned member and its actual equipment attributes.</summary>
+    /// <param name="village">Current authoritative village aggregate.</param>
+    /// <param name="blacksmith">The existing equipment attribute provider.</param>
+    /// <returns>A real deterministic battle report, or null for an invalid arrangement.</returns>
+    public FightReport Gather(HomeVillageEntity village, BlacksmithEntity blacksmith)
+    {
+        var saved = village.Snapshot();
+        var deployment = CaptureDeployment(saved, village.heroes);
+        if (BattleDeploymentEntity.Validate(saved, village.heroes, deployment, true)
+            != BattleDeploymentStatus.Unchanged)
+            return null;
+
+        var lanes = Config.Excel.fightLaneConfig.Values.Where(row => row.StageID == selectedId)
+            .OrderBy(row => row.Lane).ToArray();
+        if (lanes.Length != BattleDeploymentEntity.laneCount
+            || lanes.Any(lane => !deployment.slots.Any(row => row.lane == lane.Lane)))
+            return null;
+
+        var party = lanes.Select(lane => deployment.slots.Where(row => row.lane == lane.Lane)
+            .OrderBy(row => row.slot).Select(row => village.heroes.Find(row.ownedHeroId)).ToArray()).ToArray();
+        var attributes = party.SelectMany(lane => lane)
+            .Select(hero => blacksmith.CaptureAttributes(village, hero.configurationId)).ToArray();
+        if (attributes.Any(row => row == null))
+            return null;
+
+        return FightResolver.Resolve(selectedId, party, attributes);
+    }
+
+    /// <summary>Retains the existing single-member first-stage probe boundary.</summary>
+    /// <param name="roster">Actual owned heroes.</param>
+    /// <param name="orderedIds">One owned hero per configured lane.</param>
+    /// <returns>Legacy first-stage report, or null for invalid input.</returns>
     public FightReport Gather(HeroCollectionEntity roster, int[] orderedIds)
     {
         int count = Config.Excel.fightLaneConfig.Values.Count(row => row.StageID == selectedId);
-        if (count == 0 || orderedIds.Length != count || orderedIds.Distinct().Count() != count)
+        if (count == 0 || Config.Excel.fightRuleConfig[selectedId].Version >= 3
+            || orderedIds.Length != count || orderedIds.Distinct().Count() != count)
             return null;
 
         var party = orderedIds.Select(roster.Find).ToArray();
@@ -78,44 +147,7 @@ public sealed class BattleEntryEntity : XEntity
             || hero.recovery == HeroRecoveryPhase.Healing || hero.recovery == HeroRecoveryPhase.Traveling))
             return null;
 
-        var definition = Config.Excel.battleEntryConfig[selectedId];
-        var task = Config.Excel.taskConfig[definition.TutorialTaskID];
-        if (task.TaskConditionType != Config.ETaskConditionType.AssembleTargetFixBossTimes)
-            return FightResolver.Resolve(selectedId, party);
-
-        var result = new FightReport {
-            attemptId = System.Guid.NewGuid().ToString("N"),
-            stageId = selectedId,
-            formatVersion = 4,
-            lanes = party.Length
-        };
-
-        var lanes = Config.Excel.fightLaneConfig.Values.Where(row => row.StageID == selectedId)
-            .OrderBy(row => row.Lane).ToArray();
-
-        for (int index = 0; index < party.Length; index++)
-        {
-            var hero = party[index];
-            var model = Config.Excel.fightModelConfig[hero.configurationId];
-            result.formation.Add(new FightLane {
-                id = lanes[index].ID,
-                number = lanes[index].Lane,
-                displayOrder = lanes[index].DisplayOrder,
-                hero = new FightParticipant {
-                    instanceId = index + 1,
-                    modelId = hero.configurationId,
-                    level = model.Level,
-                    displayHeight = model.DisplayHeight,
-                    column = model.Column,
-                    power = model.Power,
-                    tradeType = model.TradeType,
-                    health = hero.healthPercent,
-                    maxHealth = 100
-                }
-            });
-        }
-
-        return result;
+        return FightResolver.Resolve(selectedId, party);
     }
 
     /// <summary>Releases session-local selection.</summary>

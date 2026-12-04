@@ -70,7 +70,7 @@ public sealed class HeroCollectionEntity : XEntity
         primary.Restore(saved);
         foreach (int id in saved.recruit.heroes)
         {
-            if (members.ContainsKey(id))
+            if (id == saved.heroId)
                 continue;
 
             var definition = Config.Excel.recruitHeroConfig[id];
@@ -78,10 +78,13 @@ public sealed class HeroCollectionEntity : XEntity
             var data = new HomeVillageSave {
                 heroId = id,
                 healthPercent = saved.recruit.health.TryGetValue(id, out int hp) ? hp : definition.InitialHealthPercent,
-                heroGold = definition.InitialGold
+                heroGold = HomeVillageEntity.ReadHeroGold(saved, id)
             };
 
-            members.Add(id, new HeroEntity(data));
+            if (members.TryGetValue(id, out var hero))
+                hero.Restore(data);
+            else
+                members.Add(id, new HeroEntity(data));
         }
     }
 }

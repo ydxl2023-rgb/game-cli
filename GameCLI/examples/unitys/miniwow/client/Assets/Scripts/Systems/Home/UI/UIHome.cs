@@ -113,7 +113,8 @@ public sealed class UIHome : UIWidget<VMHome>
             return;
         }
 
-        vm.TaskChapter = task.configuration.Name;
+        vm.TaskChapter = int.TryParse(task.configuration.Name, out int taskNameId)
+            ? Config.Excel.propLanguageById(taskNameId) : task.configuration.Name;
         vm.TaskProgress = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_TASK),
             Config.Excel.propLanguageById(int.Parse(task.configuration.Description)),
             task.progress, task.configuration.FinishValue);

@@ -1,0 +1,362 @@
+[
+  {
+    "heroId": 125,
+    "model": "hero_20025",
+    "payload": [
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20025/hero_20025.skel.bytes",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20025/hero_20025.skel.bytes",
+        "sourceSha256": "6c91fc1fa99f93f4c8b221bad2d37b2cf380b2f2c9ca5852b8a0275c11d41ca6",
+        "destinationSha256": "6c91fc1fa99f93f4c8b221bad2d37b2cf380b2f2c9ca5852b8a0275c11d41ca6",
+        "equal": true,
+        "guid": "a8f77f196113b6d4584358e8690cec46",
+        "lfNormalizedSourceSha256": "6c91fc1fa99f93f4c8b221bad2d37b2cf380b2f2c9ca5852b8a0275c11d41ca6",
+        "lfNormalizedDestinationSha256": "6c91fc1fa99f93f4c8b221bad2d37b2cf380b2f2c9ca5852b8a0275c11d41ca6",
+        "allowAtlasNewlines": false
+      },
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20025/hero_20025.atlas.txt",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20025/hero_20025.atlas.txt",
+        "sourceSha256": "7f2d5ae8da3208354066cb9d1c1acfc687a78cff6a881b7b9152659353db4173",
+        "destinationSha256": "42b1711faed93bacc06873f425904e09658b78cf98c3a5d34575e95f282f288c",
+        "equal": false,
+        "guid": "0cfff25196e26d6438dd14cf0d667538",
+        "lfNormalizedSourceSha256": "7f2d5ae8da3208354066cb9d1c1acfc687a78cff6a881b7b9152659353db4173",
+        "lfNormalizedDestinationSha256": "7f2d5ae8da3208354066cb9d1c1acfc687a78cff6a881b7b9152659353db4173",
+        "allowAtlasNewlines": true
+      },
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20025/hero_20025.png",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20025/hero_20025.png",
+        "sourceSha256": "8279895fb80c01ad40f988c88cd86a5ef5f3baf30d8a7369233dab9402f91006",
+        "destinationSha256": "8279895fb80c01ad40f988c88cd86a5ef5f3baf30d8a7369233dab9402f91006",
+        "equal": true,
+        "guid": "eacbea06b9db16043a9da1390b2d8d4c",
+        "lfNormalizedSourceSha256": "80476d4fffb297e3d12693eb0c243d73de05f58c773db1a4eb98c7964c83a633",
+        "lfNormalizedDestinationSha256": "80476d4fffb297e3d12693eb0c243d73de05f58c773db1a4eb98c7964c83a633",
+        "allowAtlasNewlines": false
+      }
+    ],
+    "assets": [
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20025/Skeleton.asset",
+        "guid": "2d34d98ce3051114c9d0908fc5722cad",
+        "sha256": "c1ffbc224a8f4de4d31f0567c6ad9893157ee791e2893279bc8a2ff7f5d24d30",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: f1b3b4b945939a54ea0b23d3396115fb, type: 3}\n  m_Name: Skeleton\n  m_EditorClassIdentifier: \n  atlasAssets:\n  - {fileID: 11400000, guid: ff27e660f8c13c249b38ad06521c4397, type: 2}\n  scale: 0.01\n  skeletonJSON: {fileID: 4900000, guid: a8f77f196113b6d4584358e8690cec46, type: 3}\n  isUpgradingBlendModeMaterials: 0\n  blendModeMaterials:\n    requiresBlendModeMaterials: 0\n    applyAdditiveMaterial: 0\n    additiveMaterials: []\n    multiplyMaterials: []\n    screenMaterials: []\n  skeletonDataModifiers: []\n  fromAnimation: []\n  toAnimation: []\n  duration: []\n  defaultMix: 0\n  controller: {fileID: 0}\n"
+      },
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20025/Atlas.asset",
+        "guid": "ff27e660f8c13c249b38ad06521c4397",
+        "sha256": "567766ffebae24ce59998362f30ff964694ab6f49b20b4485428d1b794bd53b3",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}\n  m_Name: Atlas\n  m_EditorClassIdentifier: \n  textureLoadingMode: 0\n  onDemandTextureLoader: {fileID: 0}\n  atlasFile: {fileID: 4900000, guid: 0cfff25196e26d6438dd14cf0d667538, type: 3}\n  materials:\n  - {fileID: 2100000, guid: cbf83a41d95f88441a960358a1ea3e93, type: 2}\n"
+      },
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20025/Skeleton.mat",
+        "guid": "cbf83a41d95f88441a960358a1ea3e93",
+        "sha256": "c1abf20973990963ab4e1d0f87b0ffea6ecd7b7d9093c93c42e992e10b2b9458",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!21 &2100000\nMaterial:\n  serializedVersion: 8\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Skeleton\n  m_Shader: {fileID: 4800000, guid: 1e8a610c9e01c3648bac42585e5fc676, type: 3}\n  m_Parent: {fileID: 0}\n  m_ModifiedSerializedProperties: 0\n  m_ValidKeywords: []\n  m_InvalidKeywords:\n  - _USE8NEIGHBOURHOOD_ON\n  m_LightmapFlags: 4\n  m_EnableInstancingVariants: 0\n  m_DoubleSidedGI: 0\n  m_CustomRenderQueue: -1\n  stringTagMap: {}\n  disabledShaderPasses: []\n  m_LockedProperties: \n  m_SavedProperties:\n    serializedVersion: 3\n    m_TexEnvs:\n    - _MainTex:\n        m_Texture: {fileID: 2800000, guid: eacbea06b9db16043a9da1390b2d8d4c, type: 3}\n        m_Scale: {x: 1, y: 1}\n        m_Offset: {x: 0, y: 0}\n    m_Ints: []\n    m_Floats:\n    - _Cutoff: 0.1\n    - _OutlineMipLevel: 0\n    - _OutlineOpaqueAlpha: 1\n    - _OutlineReferenceTexWidth: 1024\n    - _OutlineSmoothness: 1\n    - _OutlineWidth: 3\n    - _StencilComp: 8\n    - _StencilRef: 1\n    - _StraightAlphaInput: 0\n    - _ThresholdEnd: 0.25\n    - _Use8Neighbourhood: 1\n    - _UseScreenSpaceOutlineWidth: 0\n    m_Colors:\n    - _OutlineColor: {r: 1, g: 1, b: 0, a: 1}\n  m_BuildTextureStacks: []\n"
+      }
+    ],
+    "referenceChainVerified": true
+  },
+  {
+    "heroId": 127,
+    "model": "hero_20027",
+    "payload": [
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20027/hero_20027.skel.bytes",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20027/hero_20027.skel.bytes",
+        "sourceSha256": "3bba3728589e95d718fcdc6dcb099f390056e496604dfd3a5ef6fd27545e2e14",
+        "destinationSha256": "3bba3728589e95d718fcdc6dcb099f390056e496604dfd3a5ef6fd27545e2e14",
+        "equal": true,
+        "guid": "352eaba4d34b46546931bea2a35ae5bb",
+        "lfNormalizedSourceSha256": "e361f79a1b6ad13dcc533c84a1318da703cb499e223d524bd4e3d12a9ab58d4f",
+        "lfNormalizedDestinationSha256": "e361f79a1b6ad13dcc533c84a1318da703cb499e223d524bd4e3d12a9ab58d4f",
+        "allowAtlasNewlines": false
+      },
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20027/hero_20027.atlas.txt",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20027/hero_20027.atlas.txt",
+        "sourceSha256": "b36bd44ed5dd2fff4f034fecf033896e4e53e1dda4f2a57a4efa7796f54b9427",
+        "destinationSha256": "b36bd44ed5dd2fff4f034fecf033896e4e53e1dda4f2a57a4efa7796f54b9427",
+        "equal": true,
+        "guid": "604871bd9cb01c84e96704a8cf784a2d",
+        "lfNormalizedSourceSha256": "b36bd44ed5dd2fff4f034fecf033896e4e53e1dda4f2a57a4efa7796f54b9427",
+        "lfNormalizedDestinationSha256": "b36bd44ed5dd2fff4f034fecf033896e4e53e1dda4f2a57a4efa7796f54b9427",
+        "allowAtlasNewlines": true
+      },
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20027/hero_20027.png",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20027/hero_20027.png",
+        "sourceSha256": "056c3c04ceec6865369e546ea30ce981afdafa283b7b24389db4b6221bfe26f1",
+        "destinationSha256": "056c3c04ceec6865369e546ea30ce981afdafa283b7b24389db4b6221bfe26f1",
+        "equal": true,
+        "guid": "0945101364cfb7040a6daf39b767f4a4",
+        "lfNormalizedSourceSha256": "fa402a98e0a7b3621e8b80b6549c40ab92f8e4f928752e5391c873d23d0089a1",
+        "lfNormalizedDestinationSha256": "fa402a98e0a7b3621e8b80b6549c40ab92f8e4f928752e5391c873d23d0089a1",
+        "allowAtlasNewlines": false
+      }
+    ],
+    "assets": [
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20027/Skeleton.asset",
+        "guid": "f3fe6f6ec9a00e1458e14431ac7c1ede",
+        "sha256": "85a05457c9fd6207ea7988d86d80fdc78f165301fbf7416fbad2d6252776f6af",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: f1b3b4b945939a54ea0b23d3396115fb, type: 3}\n  m_Name: Skeleton\n  m_EditorClassIdentifier: \n  atlasAssets:\n  - {fileID: 11400000, guid: 99b71bfd7d82f7543898c9006e6c20a1, type: 2}\n  scale: 0.01\n  skeletonJSON: {fileID: 4900000, guid: 352eaba4d34b46546931bea2a35ae5bb, type: 3}\n  isUpgradingBlendModeMaterials: 0\n  blendModeMaterials:\n    requiresBlendModeMaterials: 0\n    applyAdditiveMaterial: 0\n    additiveMaterials: []\n    multiplyMaterials: []\n    screenMaterials: []\n  skeletonDataModifiers: []\n  fromAnimation: []\n  toAnimation: []\n  duration: []\n  defaultMix: 0\n  controller: {fileID: 0}\n"
+      },
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20027/Atlas.asset",
+        "guid": "99b71bfd7d82f7543898c9006e6c20a1",
+        "sha256": "43b482e38cfd041cbe3013b25a39aac037b7c9def42fb3f0d60d5f5902c76400",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}\n  m_Name: Atlas\n  m_EditorClassIdentifier: \n  textureLoadingMode: 0\n  onDemandTextureLoader: {fileID: 0}\n  atlasFile: {fileID: 4900000, guid: 604871bd9cb01c84e96704a8cf784a2d, type: 3}\n  materials:\n  - {fileID: 2100000, guid: f88719cd744c4c74e9041c1f68ce4b4d, type: 2}\n"
+      },
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20027/Skeleton.mat",
+        "guid": "f88719cd744c4c74e9041c1f68ce4b4d",
+        "sha256": "be4c3c4a50ba93977986e67fe966f7f4903307103d5ff38838649633f1b62347",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!21 &2100000\nMaterial:\n  serializedVersion: 8\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Skeleton\n  m_Shader: {fileID: 4800000, guid: 1e8a610c9e01c3648bac42585e5fc676, type: 3}\n  m_Parent: {fileID: 0}\n  m_ModifiedSerializedProperties: 0\n  m_ValidKeywords: []\n  m_InvalidKeywords:\n  - _USE8NEIGHBOURHOOD_ON\n  m_LightmapFlags: 4\n  m_EnableInstancingVariants: 0\n  m_DoubleSidedGI: 0\n  m_CustomRenderQueue: -1\n  stringTagMap: {}\n  disabledShaderPasses: []\n  m_LockedProperties: \n  m_SavedProperties:\n    serializedVersion: 3\n    m_TexEnvs:\n    - _MainTex:\n        m_Texture: {fileID: 2800000, guid: 0945101364cfb7040a6daf39b767f4a4, type: 3}\n        m_Scale: {x: 1, y: 1}\n        m_Offset: {x: 0, y: 0}\n    m_Ints: []\n    m_Floats:\n    - _Cutoff: 0.1\n    - _OutlineMipLevel: 0\n    - _OutlineOpaqueAlpha: 1\n    - _OutlineReferenceTexWidth: 1024\n    - _OutlineSmoothness: 1\n    - _OutlineWidth: 3\n    - _StencilComp: 8\n    - _StencilRef: 1\n    - _StraightAlphaInput: 0\n    - _ThresholdEnd: 0.25\n    - _Use8Neighbourhood: 1\n    - _UseScreenSpaceOutlineWidth: 0\n    m_Colors:\n    - _OutlineColor: {r: 1, g: 1, b: 0, a: 1}\n  m_BuildTextureStacks: []\n"
+      }
+    ],
+    "referenceChainVerified": true
+  },
+  {
+    "heroId": 129,
+    "model": "hero_20029",
+    "payload": [
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20029/hero_20029.skel.bytes",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20029/hero_20029.skel.bytes",
+        "sourceSha256": "cab8e47e23fce8432b4cc4556c4188eea0637e162d2ab4001255e98441d94927",
+        "destinationSha256": "cab8e47e23fce8432b4cc4556c4188eea0637e162d2ab4001255e98441d94927",
+        "equal": true,
+        "guid": "fb6160266c23bcc41b72edcf315015b9",
+        "lfNormalizedSourceSha256": "cab8e47e23fce8432b4cc4556c4188eea0637e162d2ab4001255e98441d94927",
+        "lfNormalizedDestinationSha256": "cab8e47e23fce8432b4cc4556c4188eea0637e162d2ab4001255e98441d94927",
+        "allowAtlasNewlines": false
+      },
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20029/hero_20029.atlas.txt",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20029/hero_20029.atlas.txt",
+        "sourceSha256": "0cdcf43da27386f74f2a72fb75213b235a966189694ace4f50aa454994f5814d",
+        "destinationSha256": "76a3c44c864fa6d544df82e6028c23321b38dccfb908dfac1338e1e297e13eb7",
+        "equal": false,
+        "guid": "d53f3d106280621439bba270d9e740df",
+        "lfNormalizedSourceSha256": "0cdcf43da27386f74f2a72fb75213b235a966189694ace4f50aa454994f5814d",
+        "lfNormalizedDestinationSha256": "0cdcf43da27386f74f2a72fb75213b235a966189694ace4f50aa454994f5814d",
+        "allowAtlasNewlines": true
+      },
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20029/hero_20029.png",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20029/hero_20029.png",
+        "sourceSha256": "cd111e2431a50ac5af44c6605d010b6548023fd05bcdc6b83e9556e04a88d071",
+        "destinationSha256": "cd111e2431a50ac5af44c6605d010b6548023fd05bcdc6b83e9556e04a88d071",
+        "equal": true,
+        "guid": "24627c75aedc07d44b2c0c98c2970fc3",
+        "lfNormalizedSourceSha256": "cc35968c7347108dd94282d543d4dce183d5292af87236b8ac3b0c3fdc42f55c",
+        "lfNormalizedDestinationSha256": "cc35968c7347108dd94282d543d4dce183d5292af87236b8ac3b0c3fdc42f55c",
+        "allowAtlasNewlines": false
+      }
+    ],
+    "assets": [
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20029/Skeleton.asset",
+        "guid": "9c5793407388af449bac335d71da2380",
+        "sha256": "fd2d93b49c61ba265ee2442b4938c53cdceb4f456332a14e9a79f752d28a5c6d",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: f1b3b4b945939a54ea0b23d3396115fb, type: 3}\n  m_Name: Skeleton\n  m_EditorClassIdentifier: \n  atlasAssets:\n  - {fileID: 11400000, guid: bd48c2d8068db8b41a6a42aefb31c1e1, type: 2}\n  scale: 0.01\n  skeletonJSON: {fileID: 4900000, guid: fb6160266c23bcc41b72edcf315015b9, type: 3}\n  isUpgradingBlendModeMaterials: 0\n  blendModeMaterials:\n    requiresBlendModeMaterials: 0\n    applyAdditiveMaterial: 0\n    additiveMaterials: []\n    multiplyMaterials: []\n    screenMaterials: []\n  skeletonDataModifiers: []\n  fromAnimation: []\n  toAnimation: []\n  duration: []\n  defaultMix: 0\n  controller: {fileID: 0}\n"
+      },
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20029/Atlas.asset",
+        "guid": "bd48c2d8068db8b41a6a42aefb31c1e1",
+        "sha256": "f59ae1f17ccd631b4a89e5fdd04c3d9b5c8153d8aa479e7b761aeb2880854728",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}\n  m_Name: Atlas\n  m_EditorClassIdentifier: \n  textureLoadingMode: 0\n  onDemandTextureLoader: {fileID: 0}\n  atlasFile: {fileID: 4900000, guid: d53f3d106280621439bba270d9e740df, type: 3}\n  materials:\n  - {fileID: 2100000, guid: 3214601fb24a0b444be7c7fda8117e9e, type: 2}\n"
+      },
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20029/Skeleton.mat",
+        "guid": "3214601fb24a0b444be7c7fda8117e9e",
+        "sha256": "6131a2b2acefbeddaf62a850a2f892701b24e9314e8f2d6d08929fd1d6d855ca",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!21 &2100000\nMaterial:\n  serializedVersion: 8\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Skeleton\n  m_Shader: {fileID: 4800000, guid: 1e8a610c9e01c3648bac42585e5fc676, type: 3}\n  m_Parent: {fileID: 0}\n  m_ModifiedSerializedProperties: 0\n  m_ValidKeywords: []\n  m_InvalidKeywords:\n  - _USE8NEIGHBOURHOOD_ON\n  m_LightmapFlags: 4\n  m_EnableInstancingVariants: 0\n  m_DoubleSidedGI: 0\n  m_CustomRenderQueue: -1\n  stringTagMap: {}\n  disabledShaderPasses: []\n  m_LockedProperties: \n  m_SavedProperties:\n    serializedVersion: 3\n    m_TexEnvs:\n    - _MainTex:\n        m_Texture: {fileID: 2800000, guid: 24627c75aedc07d44b2c0c98c2970fc3, type: 3}\n        m_Scale: {x: 1, y: 1}\n        m_Offset: {x: 0, y: 0}\n    m_Ints: []\n    m_Floats:\n    - _Cutoff: 0.1\n    - _OutlineMipLevel: 0\n    - _OutlineOpaqueAlpha: 1\n    - _OutlineReferenceTexWidth: 1024\n    - _OutlineSmoothness: 1\n    - _OutlineWidth: 3\n    - _StencilComp: 8\n    - _StencilRef: 1\n    - _StraightAlphaInput: 0\n    - _ThresholdEnd: 0.25\n    - _Use8Neighbourhood: 1\n    - _UseScreenSpaceOutlineWidth: 0\n    m_Colors:\n    - _OutlineColor: {r: 1, g: 1, b: 0, a: 1}\n  m_BuildTextureStacks: []\n"
+      }
+    ],
+    "referenceChainVerified": true
+  },
+  {
+    "heroId": 133,
+    "model": "hero_20033",
+    "payload": [
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20033/hero_20033.skel.bytes",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20033/hero_20033.skel.bytes",
+        "sourceSha256": "02a50159855b503a237c4d1a1dc2ad55b60f63e4ad069835510bcfc713796210",
+        "destinationSha256": "02a50159855b503a237c4d1a1dc2ad55b60f63e4ad069835510bcfc713796210",
+        "equal": true,
+        "guid": "45344803851d6a44c8153e25515e4a1a",
+        "lfNormalizedSourceSha256": "06ff85ce97714fd3c407bbdc856f0e47e6aac67da0ada44924a8aeaa08bb1bd1",
+        "lfNormalizedDestinationSha256": "06ff85ce97714fd3c407bbdc856f0e47e6aac67da0ada44924a8aeaa08bb1bd1",
+        "allowAtlasNewlines": false
+      },
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20033/hero_20033.atlas.txt",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20033/hero_20033.atlas.txt",
+        "sourceSha256": "ebd20765c46eea8d1c97c52329f118e6023551696c397bdba03ddc01fd47ff65",
+        "destinationSha256": "78a7a4d31035bd50286591b2b83439230de4b1f846e7e99ed02693c257da2aea",
+        "equal": false,
+        "guid": "af5cdbafe431d61459810834c3fa9231",
+        "lfNormalizedSourceSha256": "ebd20765c46eea8d1c97c52329f118e6023551696c397bdba03ddc01fd47ff65",
+        "lfNormalizedDestinationSha256": "ebd20765c46eea8d1c97c52329f118e6023551696c397bdba03ddc01fd47ff65",
+        "allowAtlasNewlines": true
+      },
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20033/hero_20033.png",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20033/hero_20033.png",
+        "sourceSha256": "95a75e813b1fc0991afc1082611d727fd0b3fd4744aaf84eb9d8671acdd929ef",
+        "destinationSha256": "95a75e813b1fc0991afc1082611d727fd0b3fd4744aaf84eb9d8671acdd929ef",
+        "equal": true,
+        "guid": "5c426f4047a471a4ab1623d2cefdfad4",
+        "lfNormalizedSourceSha256": "026d0568e35445f35752933a16e98b7def51dc26460d1efd272868bcbfcae534",
+        "lfNormalizedDestinationSha256": "026d0568e35445f35752933a16e98b7def51dc26460d1efd272868bcbfcae534",
+        "allowAtlasNewlines": false
+      }
+    ],
+    "assets": [
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20033/Skeleton.asset",
+        "guid": "c1f663f83361bb141a23466c00f11f6a",
+        "sha256": "ac5998af8a734ba955ff96f45b1845a3b73a60a46ded757ae49cd7497af149a4",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: f1b3b4b945939a54ea0b23d3396115fb, type: 3}\n  m_Name: Skeleton\n  m_EditorClassIdentifier: \n  atlasAssets:\n  - {fileID: 11400000, guid: cb3671b67c3ef604ea4bb12bf35cbcf3, type: 2}\n  scale: 0.01\n  skeletonJSON: {fileID: 4900000, guid: 45344803851d6a44c8153e25515e4a1a, type: 3}\n  isUpgradingBlendModeMaterials: 0\n  blendModeMaterials:\n    requiresBlendModeMaterials: 0\n    applyAdditiveMaterial: 0\n    additiveMaterials: []\n    multiplyMaterials: []\n    screenMaterials: []\n  skeletonDataModifiers: []\n  fromAnimation: []\n  toAnimation: []\n  duration: []\n  defaultMix: 0\n  controller: {fileID: 0}\n"
+      },
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20033/Atlas.asset",
+        "guid": "cb3671b67c3ef604ea4bb12bf35cbcf3",
+        "sha256": "23e3abe42d5cad850ff5b1fce267ad6494676fa91199c24cc55516572ca6b5d0",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}\n  m_Name: Atlas\n  m_EditorClassIdentifier: \n  textureLoadingMode: 0\n  onDemandTextureLoader: {fileID: 0}\n  atlasFile: {fileID: 4900000, guid: af5cdbafe431d61459810834c3fa9231, type: 3}\n  materials:\n  - {fileID: 2100000, guid: 93f10d971be06c049bccb51d60d0f313, type: 2}\n"
+      },
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20033/Skeleton.mat",
+        "guid": "93f10d971be06c049bccb51d60d0f313",
+        "sha256": "78cbe18b9329ebf54704fafee98ac1d161b83d7cb941360b8a25150a07ca744b",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!21 &2100000\nMaterial:\n  serializedVersion: 8\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Skeleton\n  m_Shader: {fileID: 4800000, guid: 1e8a610c9e01c3648bac42585e5fc676, type: 3}\n  m_Parent: {fileID: 0}\n  m_ModifiedSerializedProperties: 0\n  m_ValidKeywords: []\n  m_InvalidKeywords:\n  - _USE8NEIGHBOURHOOD_ON\n  m_LightmapFlags: 4\n  m_EnableInstancingVariants: 0\n  m_DoubleSidedGI: 0\n  m_CustomRenderQueue: -1\n  stringTagMap: {}\n  disabledShaderPasses: []\n  m_LockedProperties: \n  m_SavedProperties:\n    serializedVersion: 3\n    m_TexEnvs:\n    - _MainTex:\n        m_Texture: {fileID: 2800000, guid: 5c426f4047a471a4ab1623d2cefdfad4, type: 3}\n        m_Scale: {x: 1, y: 1}\n        m_Offset: {x: 0, y: 0}\n    m_Ints: []\n    m_Floats:\n    - _Cutoff: 0.1\n    - _OutlineMipLevel: 0\n    - _OutlineOpaqueAlpha: 1\n    - _OutlineReferenceTexWidth: 1024\n    - _OutlineSmoothness: 1\n    - _OutlineWidth: 3\n    - _StencilComp: 8\n    - _StencilRef: 1\n    - _StraightAlphaInput: 0\n    - _ThresholdEnd: 0.25\n    - _Use8Neighbourhood: 1\n    - _UseScreenSpaceOutlineWidth: 0\n    m_Colors:\n    - _OutlineColor: {r: 1, g: 1, b: 0, a: 1}\n  m_BuildTextureStacks: []\n"
+      }
+    ],
+    "referenceChainVerified": true
+  },
+  {
+    "heroId": 139,
+    "model": "hero_20039",
+    "payload": [
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20039/hero_20039.skel.bytes",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20039/hero_20039.skel.bytes",
+        "sourceSha256": "2afaa147b36926a9c212cca63502da07a6223e5d95a48aa6190b876dc81f385d",
+        "destinationSha256": "2afaa147b36926a9c212cca63502da07a6223e5d95a48aa6190b876dc81f385d",
+        "equal": true,
+        "guid": "04a4df6c3b8830142b6ae05a14b67ceb",
+        "lfNormalizedSourceSha256": "2afaa147b36926a9c212cca63502da07a6223e5d95a48aa6190b876dc81f385d",
+        "lfNormalizedDestinationSha256": "2afaa147b36926a9c212cca63502da07a6223e5d95a48aa6190b876dc81f385d",
+        "allowAtlasNewlines": false
+      },
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20039/hero_20039.atlas.txt",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20039/hero_20039.atlas.txt",
+        "sourceSha256": "5787c389cecc8a2fe25e2443468d4036d195fbca13d239f69aa672fe90e33259",
+        "destinationSha256": "5787c389cecc8a2fe25e2443468d4036d195fbca13d239f69aa672fe90e33259",
+        "equal": true,
+        "guid": "29a2577a81b5b274786b1ed34da4afd3",
+        "lfNormalizedSourceSha256": "5787c389cecc8a2fe25e2443468d4036d195fbca13d239f69aa672fe90e33259",
+        "lfNormalizedDestinationSha256": "5787c389cecc8a2fe25e2443468d4036d195fbca13d239f69aa672fe90e33259",
+        "allowAtlasNewlines": true
+      },
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20039/hero_20039.png",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20039/hero_20039.png",
+        "sourceSha256": "c8e523d8878b8a276eb7484497d4599198e20aba8beff331908814f8293fa5c1",
+        "destinationSha256": "c8e523d8878b8a276eb7484497d4599198e20aba8beff331908814f8293fa5c1",
+        "equal": true,
+        "guid": "c9fccfdea9ffe6644bf503c47bb09fab",
+        "lfNormalizedSourceSha256": "971fb91297b6c2754ddaacaa1f9a6993113f68209e5ef938f371965e1f9b94c9",
+        "lfNormalizedDestinationSha256": "971fb91297b6c2754ddaacaa1f9a6993113f68209e5ef938f371965e1f9b94c9",
+        "allowAtlasNewlines": false
+      }
+    ],
+    "assets": [
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20039/Skeleton.asset",
+        "guid": "69e81b8fd665e0f42b0a502b8d8a1c8b",
+        "sha256": "896d361aeadc79de982d87d9ed9adbe176e2edce016f6284a49e9bb3c6326978",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: f1b3b4b945939a54ea0b23d3396115fb, type: 3}\n  m_Name: Skeleton\n  m_EditorClassIdentifier: \n  atlasAssets:\n  - {fileID: 11400000, guid: 60afbb942e212ee4e963f62557c99d32, type: 2}\n  scale: 0.01\n  skeletonJSON: {fileID: 4900000, guid: 04a4df6c3b8830142b6ae05a14b67ceb, type: 3}\n  isUpgradingBlendModeMaterials: 0\n  blendModeMaterials:\n    requiresBlendModeMaterials: 0\n    applyAdditiveMaterial: 0\n    additiveMaterials: []\n    multiplyMaterials: []\n    screenMaterials: []\n  skeletonDataModifiers: []\n  fromAnimation: []\n  toAnimation: []\n  duration: []\n  defaultMix: 0\n  controller: {fileID: 0}\n"
+      },
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20039/Atlas.asset",
+        "guid": "60afbb942e212ee4e963f62557c99d32",
+        "sha256": "00d945fc074dde070758402276edb348f38e85828defd371cf1922d2a27cef8c",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}\n  m_Name: Atlas\n  m_EditorClassIdentifier: \n  textureLoadingMode: 0\n  onDemandTextureLoader: {fileID: 0}\n  atlasFile: {fileID: 4900000, guid: 29a2577a81b5b274786b1ed34da4afd3, type: 3}\n  materials:\n  - {fileID: 2100000, guid: 69c2e51f13a1d544b8ddf39c96552fd2, type: 2}\n"
+      },
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20039/Skeleton.mat",
+        "guid": "69c2e51f13a1d544b8ddf39c96552fd2",
+        "sha256": "4f2d7cb0282ae89616abd8ee8a74b668e0667bc54d532794dbb9acdb9e8101a2",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!21 &2100000\nMaterial:\n  serializedVersion: 8\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Skeleton\n  m_Shader: {fileID: 4800000, guid: 1e8a610c9e01c3648bac42585e5fc676, type: 3}\n  m_Parent: {fileID: 0}\n  m_ModifiedSerializedProperties: 0\n  m_ValidKeywords: []\n  m_InvalidKeywords:\n  - _USE8NEIGHBOURHOOD_ON\n  m_LightmapFlags: 4\n  m_EnableInstancingVariants: 0\n  m_DoubleSidedGI: 0\n  m_CustomRenderQueue: -1\n  stringTagMap: {}\n  disabledShaderPasses: []\n  m_LockedProperties: \n  m_SavedProperties:\n    serializedVersion: 3\n    m_TexEnvs:\n    - _MainTex:\n        m_Texture: {fileID: 2800000, guid: c9fccfdea9ffe6644bf503c47bb09fab, type: 3}\n        m_Scale: {x: 1, y: 1}\n        m_Offset: {x: 0, y: 0}\n    m_Ints: []\n    m_Floats:\n    - _Cutoff: 0.1\n    - _OutlineMipLevel: 0\n    - _OutlineOpaqueAlpha: 1\n    - _OutlineReferenceTexWidth: 1024\n    - _OutlineSmoothness: 1\n    - _OutlineWidth: 3\n    - _StencilComp: 8\n    - _StencilRef: 1\n    - _StraightAlphaInput: 0\n    - _ThresholdEnd: 0.25\n    - _Use8Neighbourhood: 1\n    - _UseScreenSpaceOutlineWidth: 0\n    m_Colors:\n    - _OutlineColor: {r: 1, g: 1, b: 0, a: 1}\n  m_BuildTextureStacks: []\n"
+      }
+    ],
+    "referenceChainVerified": true
+  },
+  {
+    "heroId": 143,
+    "model": "hero_20043",
+    "payload": [
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20043/hero_20043.skel.bytes",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20043/hero_20043.skel.bytes",
+        "sourceSha256": "69554a35872e10905df54d2b67b7cc79c3f43d8a7166029c6445b7d365cbe2df",
+        "destinationSha256": "69554a35872e10905df54d2b67b7cc79c3f43d8a7166029c6445b7d365cbe2df",
+        "equal": true,
+        "guid": "62f4d752a3b3f20418ada6e5ce995e97",
+        "lfNormalizedSourceSha256": "8292fd7428b79ac38f3ef6f9287a4b113018ffd2eb9dd07886a6ad6acb2aa4c6",
+        "lfNormalizedDestinationSha256": "8292fd7428b79ac38f3ef6f9287a4b113018ffd2eb9dd07886a6ad6acb2aa4c6",
+        "allowAtlasNewlines": false
+      },
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20043/hero_20043.atlas.txt",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20043/hero_20043.atlas.txt",
+        "sourceSha256": "6f88a1eda55d717942b35d867f0d06a3f2244a6b2c85573e9726766cdae47101",
+        "destinationSha256": "6f88a1eda55d717942b35d867f0d06a3f2244a6b2c85573e9726766cdae47101",
+        "equal": true,
+        "guid": "85bf70b07c7f13944b8f459c150b5bd3",
+        "lfNormalizedSourceSha256": "6f88a1eda55d717942b35d867f0d06a3f2244a6b2c85573e9726766cdae47101",
+        "lfNormalizedDestinationSha256": "6f88a1eda55d717942b35d867f0d06a3f2244a6b2c85573e9726766cdae47101",
+        "allowAtlasNewlines": true
+      },
+      {
+        "source": "extracted-resources/assets/data/spines/hero_20043/hero_20043.png",
+        "destination": "Assets/Data/Scenes/Town/Spine/hero_20043/hero_20043.png",
+        "sourceSha256": "5c7a527d8e74c18e65700bfd0c4e4658a4e6ebab387ff22e0265a9d4691e2996",
+        "destinationSha256": "5c7a527d8e74c18e65700bfd0c4e4658a4e6ebab387ff22e0265a9d4691e2996",
+        "equal": true,
+        "guid": "983c5304ffae3f340acfedf95a7306b6",
+        "lfNormalizedSourceSha256": "2ccf26bec79fb5c7afaad5b5c06b8f842147ad04838e942b45ffb57e1ad07a86",
+        "lfNormalizedDestinationSha256": "2ccf26bec79fb5c7afaad5b5c06b8f842147ad04838e942b45ffb57e1ad07a86",
+        "allowAtlasNewlines": false
+      }
+    ],
+    "assets": [
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20043/Skeleton.asset",
+        "guid": "8f57fb8713e7e774583860a80d4b0c5a",
+        "sha256": "f59d745f0a8d578ac167800cb17f8ecd3204e57862fa09f86c92e6df4784110b",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: f1b3b4b945939a54ea0b23d3396115fb, type: 3}\n  m_Name: Skeleton\n  m_EditorClassIdentifier: \n  atlasAssets:\n  - {fileID: 11400000, guid: fd76259dcb1a7f84782b2f0a3720ee33, type: 2}\n  scale: 0.01\n  skeletonJSON: {fileID: 4900000, guid: 62f4d752a3b3f20418ada6e5ce995e97, type: 3}\n  isUpgradingBlendModeMaterials: 0\n  blendModeMaterials:\n    requiresBlendModeMaterials: 0\n    applyAdditiveMaterial: 0\n    additiveMaterials: []\n    multiplyMaterials: []\n    screenMaterials: []\n  skeletonDataModifiers: []\n  fromAnimation: []\n  toAnimation: []\n  duration: []\n  defaultMix: 0\n  controller: {fileID: 0}\n"
+      },
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20043/Atlas.asset",
+        "guid": "fd76259dcb1a7f84782b2f0a3720ee33",
+        "sha256": "ca182c389502f7d06dc85aee872defa999987f8a3f5b7124d7bed94bb254b630",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}\n  m_Name: Atlas\n  m_EditorClassIdentifier: \n  textureLoadingMode: 0\n  onDemandTextureLoader: {fileID: 0}\n  atlasFile: {fileID: 4900000, guid: 85bf70b07c7f13944b8f459c150b5bd3, type: 3}\n  materials:\n  - {fileID: 2100000, guid: 81d7594bd4ece614dbc47e47acbbaf05, type: 2}\n"
+      },
+      {
+        "path": "Assets/Data/Scenes/Town/Spine/hero_20043/Skeleton.mat",
+        "guid": "81d7594bd4ece614dbc47e47acbbaf05",
+        "sha256": "ee05503c494cafaa631c2409eaafc9fb32ff9f2a2b06ebeccf31bb7fc8cb0d2f",
+        "yaml": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!21 &2100000\nMaterial:\n  serializedVersion: 8\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Skeleton\n  m_Shader: {fileID: 4800000, guid: 1e8a610c9e01c3648bac42585e5fc676, type: 3}\n  m_Parent: {fileID: 0}\n  m_ModifiedSerializedProperties: 0\n  m_ValidKeywords: []\n  m_InvalidKeywords:\n  - _USE8NEIGHBOURHOOD_ON\n  m_LightmapFlags: 4\n  m_EnableInstancingVariants: 0\n  m_DoubleSidedGI: 0\n  m_CustomRenderQueue: -1\n  stringTagMap: {}\n  disabledShaderPasses: []\n  m_LockedProperties: \n  m_SavedProperties:\n    serializedVersion: 3\n    m_TexEnvs:\n    - _MainTex:\n        m_Texture: {fileID: 2800000, guid: 983c5304ffae3f340acfedf95a7306b6, type: 3}\n        m_Scale: {x: 1, y: 1}\n        m_Offset: {x: 0, y: 0}\n    m_Ints: []\n    m_Floats:\n    - _Cutoff: 0.1\n    - _OutlineMipLevel: 0\n    - _OutlineOpaqueAlpha: 1\n    - _OutlineReferenceTexWidth: 1024\n    - _OutlineSmoothness: 1\n    - _OutlineWidth: 3\n    - _StencilComp: 8\n    - _StencilRef: 1\n    - _StraightAlphaInput: 0\n    - _ThresholdEnd: 0.25\n    - _Use8Neighbourhood: 1\n    - _UseScreenSpaceOutlineWidth: 0\n    m_Colors:\n    - _OutlineColor: {r: 1, g: 1, b: 0, a: 1}\n  m_BuildTextureStacks: []\n"
+      }
+    ],
+    "referenceChainVerified": true
+  }
+]

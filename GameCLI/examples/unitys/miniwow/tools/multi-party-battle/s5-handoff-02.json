@@ -1,0 +1,100 @@
+{
+  "utc": "2026-12-04T10:12:34.288550+00:00",
+  "candidate": "s5-party-candidate-02",
+  "unityExclusiveOwner": "R",
+  "integratedFixes": 5,
+  "MDevelopmentRunsPassed": 2,
+  "finalNaturalI01Passed": true,
+  "whole33Accepted": false,
+  "files": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/s5-party-candidate-02/manifest.json",
+      "sha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3"
+    },
+    {
+      "path": "tools/multi-party-battle/party01-to-party02.json",
+      "sha256": "aaa61c83c2f491bf6ab23256f3c9395bc5f161876a113453bfe31e00398e69b7"
+    },
+    {
+      "path": "tools/multi-party-battle/FIXES-PARTY-02.md",
+      "sha256": "37bf9334c77d6d59d8a1dfa68ee42e8273353d8ec119dc4fd1d36a78af0efdec"
+    },
+    {
+      "path": "tools/multi-party-battle/MATERIAL-SOURCE-DECISION.md",
+      "sha256": "90ff8d484d0b7ee168cbed0f94f59ffcb82b06cf103c34bc8fdc8a2788bed630"
+    },
+    {
+      "path": "tools/multi-party-battle/RESOURCE-MAP-construction.json",
+      "sha256": "b98a0836738612ec71e879035276102884657be2a3c36b851c82968a597d6db1"
+    },
+    {
+      "path": "tools/multi-party-battle/RESOURCE-MAP-member-hud.json",
+      "sha256": "d3a897f34922ef06aedce1c3e9073aa9e970969ccd4a800f97ae3b2620b9338d"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/configuration/fight-bools-corrected.json",
+      "sha256": "e6de64191f5424b7143b6ee915eb9bf88366cee41600392e7d190cdc003abe76"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/native-grid-repair.json",
+      "sha256": "ee2c122675660975ed1399b787a4b1103b6077ddebe14794b4d273ea66d6b693"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/native-construction-rewards.json",
+      "sha256": "7ad42223ef0fecdf9d897b487d6a130eb1597598ac86bc783538cd8e5f119d9d"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/native-member-hud-inspect-after.json",
+      "sha256": "94cadeb646d1b2a6a7da134831e3b4989d3dd7e7f7448ff207416fb741d4de40"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/native-member-mask-repair.json",
+      "sha256": "9246f76c30d3dfc1915849b2df19f16b8dba8c46fe9fc1785ef4af11a4d8abbf"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/development/20261204-172934-party/result.json",
+      "sha256": "73c18d8e83818a3f2646c75701f250c0070cdead506acdbbfd1c42fc53f48737"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/development/20261204-174802-party/result.json",
+      "sha256": "26ba42ef0269ba25e31e751032c27ebba9debda0f60680d920c2fbadffbbf90a"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/code-s5-joint-02.json",
+      "sha256": "4c96dca877246ef3a35f5b67af3a93b9761f5fea75983909fcd03b55a3df7939"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/architecture-s5-joint-02.json",
+      "sha256": "34425d543c28afb1f4db9546c28b8cc839f6ad0658deaecd487f2df56d4acf72"
+    }
+  ],
+  "documentation": [
+    {
+      "path": "skills/miniwow-project/references/ui-integration-lessons.md",
+      "priorSha256": "a2e06b6be27011aa7bf34aeb8654fa57aadf491f8ae020eb7fce8dae1add1500",
+      "sha256": "da8719d146b91c50ba2ec572ee630a702a8b245c524875dfd4ec4b9997517deb",
+      "changedConcurrently": true,
+      "MModified": false
+    },
+    {
+      "path": "skills/miniwow-project/references/runtime-conventions.md",
+      "priorSha256": "848c645742c04bf5bf105a70a80b8e92bb87c095f6c018956471b2ffe2c736a3",
+      "sha256": "848c645742c04bf5bf105a70a80b8e92bb87c095f6c018956471b2ffe2c736a3",
+      "changedConcurrently": false,
+      "MModified": false
+    },
+    {
+      "path": "tools/development-tasks/NEXT-BATTLE-WORKFLOW.md",
+      "priorSha256": "85724c5ed7745f0186eba4268ff36039ec23008d60e26d4022ce7bccbee182f3",
+      "sha256": "b3a3cf28ee37de421a0d25024ff8577cff4b8e84fe7ea44bbc7b60e26b3a9f87",
+      "changedConcurrently": true,
+      "MModified": false
+    }
+  ],
+  "MEditsToUserDocuments": false,
+  "limits": [
+    "R signed natural I01 on candidate02; remaining matrix still running.",
+    "No unchanged-rule reuse of party01 erroneous bool battle runs.",
+    "No commit, push or publish."
+  ]
+}

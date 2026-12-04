@@ -31,6 +31,30 @@ namespace Config
         public int StarCost { get; private set; }
 
         /// <summary>
+        /// Approved local fixed-pool weight; not recovered server pool algorithm
+        /// </summary>
+        [JsonProperty]
+        public int RepeatWeight { get; private set; }
+
+        /// <summary>
+        /// Approved local duplicate fragment amount from source TranslateChip
+        /// </summary>
+        [JsonProperty]
+        public int DuplicateFragments { get; private set; }
+
+        /// <summary>
+        /// Original fragment icon for the actual result hero
+        /// </summary>
+        [JsonProperty]
+        public string ChipIconPath { get; private set; }
+
+        /// <summary>
+        /// Original HeroTrade controller icon for the actual result hero
+        /// </summary>
+        [JsonProperty]
+        public string TradeIconPath { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (RecruitResult exists)

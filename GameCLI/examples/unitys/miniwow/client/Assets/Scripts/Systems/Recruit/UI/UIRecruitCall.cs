@@ -3,12 +3,25 @@ using Oathx.Widget;
 using UnityEngine;
 
 /// <summary>Requests one actual normal recruitment from the open source page.</summary>
-public sealed class ReqRecruitCall : UIRequestEvent { }
+public sealed class ReqRecruitCall : UIRequestEvent
+{
+    /// <summary>Stable transaction identity reused when the same operation is retried.</summary>
+    public string transactionId
+    { get; set; } = System.Guid.NewGuid().ToString("N");
+}
 
 /// <summary>Acknowledges or closes the original normal-call presentation.</summary>
 public sealed class ReqRecruitCallClose : UIRequestEvent { }
 
-/// <summary>Displays the original three candidates and a durable first-call result.</summary>
+/// <summary>Acknowledges only the already committed result displayed by this widget.</summary>
+public sealed class ReqRecruitCallResultClose : UIRequestEvent
+{
+    /// <summary>Durable result identity; empty also identifies an old pending first-call result.</summary>
+    public string transactionId
+    { get; set; }
+}
+
+/// <summary>Displays the original three candidates and the current durable normal-call result.</summary>
 [Config("Assets/Data/Widgets/Recruit/UIRecruitCall.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
 {
@@ -32,6 +45,9 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
     [SerializeField]
     private GameObject taskCheck;
 
+    /// <summary>Durable result identity associated with the current projection.</summary>
+    private string resultReceipt;
+
     /// <summary>Projects authoritative inventory, original candidates and the saved result.</summary>
     /// <param name="village">Actual shared inventory and hero ownership.</param>
     /// <param name="step">Source-backed first-call rule.</param>
@@ -50,6 +66,7 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         vm.SecondName = CommonText.Get(candidates[1].NameTextID);
         vm.ThirdName = CommonText.Get(candidates[2].NameTextID);
         bool result = saved.recruit.pendingCall != 0;
+        resultReceipt = saved.recruit.pendingCallReceipt;
         vm.CallVisible = !result || calling.IsPlaying();
         vm.ResultVisible = result && !calling.IsPlaying();
         vm.CallingVisible = calling.IsPlaying();
@@ -64,6 +81,12 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
             vm.ResultPieces = string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_PIECES),
                 pieces, presentation.StarCost);
             vm.ResultProgress = UnityEngine.Mathf.Clamp01((float)pieces / presentation.StarCost);
+            vm.ResultFragmentText = saved.recruit.pendingCallFragments > 0
+                ? string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_CALL_FRAGMENTS),
+                    saved.recruit.pendingCallFragments)
+                : string.Empty;
+            vm.ResultPieceIcon = presentation.ChipIconPath;
+            vm.ResultTradeIcon = presentation.TradeIconPath;
         }
     }
 
@@ -123,7 +146,7 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
 
         vm.DrawClick = Send<ReqRecruitCall>;
         vm.CloseClick = Send<ReqRecruitCallClose>;
-        vm.ResultCloseClick = Send<ReqRecruitCallClose>;
+        vm.ResultCloseClick = AcknowledgeResult;
         vm.UnavailableClick = ShowUnavailable;
         vm.MultipleClick = ShowUnavailable;
         vm.LevelClick = ShowUnavailable;
@@ -131,6 +154,14 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         vm.CallingSkipClick = SkipCalling;
 
         return true;
+    }
+
+    /// <summary>Sends the displayed result identity without starting another economic operation.</summary>
+    /// <param name="button">Actual source result-background button.</param>
+    /// <returns>Whether the acknowledgement intention was sent.</returns>
+    private bool AcknowledgeResult(UnityEngine.UI.Button button)
+    {
+        return Send(new ReqRecruitCallResultClose { transactionId = resultReceipt });
     }
 
     /// <summary>Skips only the source animation to the saved result page.</summary>

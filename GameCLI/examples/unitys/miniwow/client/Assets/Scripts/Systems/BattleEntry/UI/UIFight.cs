@@ -233,11 +233,11 @@ public sealed class UIFight : UIWidget<VMFight>
         {
             var actions = report.formation[i].encounters.SelectMany(room => room.rounds)
                 .SelectMany(round => round.actions);
-            int remainingHp = actions.Last().heroHp;
+            int remainingHp = report.formation[i].RemainingHealth();
             int laneText = remainingHp > 0 ? Config.Excel.TEXT_FIGHT_CLEARED : Config.Excel.TEXT_FIGHT_FALLEN;
             outcomes[i].text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_CARD),
                 i+1, CommonText.Get(laneText),
-                actions.Where(action => action.heroAttacked).Sum(action => action.damage), remainingHp);
+                report.formation[i].DealtDamage(), remainingHp);
             outcomes[i].gameObject.SetActive(false);
         }
         continueButton.GetComponent<Image>().sprite = returnSprite;

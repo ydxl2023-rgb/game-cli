@@ -76,8 +76,7 @@ public sealed class FightRuntime : GameRuntime
         report.inputs = battle.inputs?.Capture();
         deployment = new BattleDeploymentEntity(report);
         var definition = Config.Excel.battleEntryConfig[report.stageId];
-        assemblyOnly = Config.Excel.taskConfig[definition.TutorialTaskID].TaskConditionType
-            == Config.ETaskConditionType.AssembleTargetFixBossTimes;
+        assemblyOnly = report.formation.All(lane => lane.encounters.Count == 0);
     }
 
     /// <summary>Receives the current Home scene's camera and detached gathering points.</summary>
@@ -169,6 +168,10 @@ public sealed class FightRuntime : GameRuntime
             throw new System.InvalidOperationException("Settlement does not belong to the completed battle.");
 
         report.rewardCount = settled.rewardCount;
+        report.grantedRewards = settled.grantedRewards?.Select(reward => new FightReward {
+            itemId = reward.itemId,
+            amount = reward.amount
+        }).ToList();
         screen.ShowResult(settled.Capture(), task);
     }
 
@@ -299,11 +302,12 @@ public sealed class FightRuntime : GameRuntime
         for (int i = 0; i < lanes.Length; i++)
         {
             var path = ordered[i];
-            var model = screen.FindModel(path.hero.modelId);
+            var members = path.GetMembers();
+            var models = members.Select(member => screen.FindModel(member.modelId)).ToArray();
             var lane = Instantiate(room, new Vector3(1000 + i * 120, 1000, 0), Quaternion.identity);
             SceneManager.MoveGameObjectToScene(lane.gameObject, battlefield);
             lanes[i] = lane;
-            screen.ShowLane(i, i + 1, path.hero.power, lane.Open(model, path, i));
+            screen.ShowLane(i, i + 1, members.Sum(member => member.power), lane.Open(models, path, i));
             screen.AttachIndicators(i, lane);
         }
         screen.Begin();

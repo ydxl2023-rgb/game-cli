@@ -1,6 +1,6 @@
 using Oathx.Widget;
 
-/// <summary>Bindings for the original first normal-call page and its acknowledged result.</summary>
+/// <summary>Bindings for the original normal-call page and its durable result.</summary>
 public partial class VMRecruitCall : VM
 {
     /// <summary>One source-configured normal call.</summary>
@@ -94,4 +94,16 @@ public partial class VMRecruitCall : VM
     /// <summary>Actual tracked task projected through the existing task text format.</summary>
     [Binding(typeof(SyncText))]
     string taskText;
+
+    /// <summary>Fragments awarded by this exact result, separate from current chip inventory.</summary>
+    [Binding(typeof(SyncText))]
+    string resultFragmentText;
+
+    /// <summary>Original icon for the selected result hero's actual fragment item.</summary>
+    [Binding(typeof(SyncSprite))]
+    string resultPieceIcon;
+
+    /// <summary>Original profession badge for the actual result hero.</summary>
+    [Binding(typeof(SyncSprite))]
+    string resultTradeIcon;
 }

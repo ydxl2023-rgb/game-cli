@@ -18,6 +18,11 @@ public sealed class BattleEntrySystem : RuntimeSystem
     public override bool OnActive()
     {
         Subscribe<BattleEntryOpenRequested>(OnOpen);
+        Subscribe<HomeEntryRequested>(OnHomeEntry);
+        Subscribe<HomeVillageChanged>(OnVillageChanged);
+        Subscribe<ReqBattleDeploymentClose>(OnDeploymentClose);
+        Subscribe<ReqBattleDeploymentToggle>(OnDeploymentToggle);
+        Subscribe<ReqBattleDeploymentFast>(OnDeploymentFast);
         Subscribe<ReqBattleEntryClose>(OnClose);
         Subscribe<ReqBattleEntryStage>(OnStage);
         Subscribe<ReqBattleEntryGather>(OnGather);
@@ -42,11 +47,110 @@ public sealed class BattleEntrySystem : RuntimeSystem
         CloseEntry();
     }
 
+    /// <summary>Routes the configured actual Heroes entrance into the original deployment page.</summary>
+    /// <param name="message">Validated Home destination request.</param>
+    private void OnHomeEntry(HomeEntryRequested message)
+    {
+        if (message.route != HomeEntryRoute.Heroes || !IsActive()
+            || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
+            return;
+
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10011, visible = true });
+        UISystem.GetSingleton().OpenWidget<UIBattleDeployment>(OnDeploymentOpened);
+    }
+
+    /// <summary>Projects actual saved membership only after the native page finishes opening.</summary>
+    /// <param name="widget">Loaded source deployment page.</param>
+    private void OnDeploymentOpened(UIBattleDeployment widget)
+    {
+        if (widget)
+            RefreshDeployment(widget);
+    }
+
+    /// <summary>Refreshes a loaded page from the aggregate without committing default deployment.</summary>
+    /// <param name="widget">Current deployment page.</param>
+    private void RefreshDeployment(UIBattleDeployment widget)
+    {
+        var entities = XEntityManager.GetSingleton();
+        var home = entities.QueryEntity<HomeEntity>();
+        var entry = entities.QueryEntity<BattleEntryEntity>();
+        var blacksmith = entities.QueryEntity<BlacksmithEntity>();
+        widget.Invalidate(entry, home.village, blacksmith);
+    }
+
+    /// <summary>Refreshes actual ownership, equipment and currency after aggregate transactions.</summary>
+    /// <param name="message">Committed village notification.</param>
+    private void OnVillageChanged(HomeVillageChanged message)
+    {
+        if (UISystem.GetSingleton().TryGetWidget<UIBattleDeployment>(out var widget))
+            RefreshDeployment(widget);
+    }
+
+    /// <summary>Submits original immediate deploy or undeploy semantics through one aggregate commit.</summary>
+    /// <param name="message">Actual clicked owned identity and requested membership.</param>
+    private void OnDeploymentToggle(ReqBattleDeploymentToggle message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIBattleDeployment>(out var widget))
+            return;
+
+        if (RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
+        {
+            widget.ShowFeedback(BattleDeploymentStatus.Busy);
+
+            return;
+        }
+
+        var entities = XEntityManager.GetSingleton();
+        var home = entities.QueryEntity<HomeEntity>();
+        var entry = entities.QueryEntity<BattleEntryEntity>();
+        var result = home.village.ExecuteDeployment(entry, message.heroId, message.deploy);
+        RefreshDeployment(widget);
+        widget.ShowFeedback(result);
+        if (result == BattleDeploymentStatus.Applied)
+            XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
+    /// <summary>Submits the explicit fast-deploy operation without a draft-save surrogate.</summary>
+    /// <param name="message">Original quick-deploy button intention.</param>
+    private void OnDeploymentFast(ReqBattleDeploymentFast message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIBattleDeployment>(out var widget))
+            return;
+
+        if (RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
+        {
+            widget.ShowFeedback(BattleDeploymentStatus.Busy);
+
+            return;
+        }
+
+        var entities = XEntityManager.GetSingleton();
+        var home = entities.QueryEntity<HomeEntity>();
+        var entry = entities.QueryEntity<BattleEntryEntity>();
+        var result = home.village.FastDeploy(entry);
+        RefreshDeployment(widget);
+        widget.ShowFeedback(result);
+        if (result == BattleDeploymentStatus.Applied)
+            XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
+    /// <summary>Closes the source page; Back submits no extra deployment transaction.</summary>
+    /// <param name="message">Source footer Back intention.</param>
+    private void OnDeploymentClose(ReqBattleDeploymentClose message)
+    {
+        System.Type[] widgets = new System.Type[] {
+            typeof(UIBattleDeployment)
+        };
+
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10011, visible = false });
+    }
+
     /// <summary>Opens the map using original feature availability.</summary>
     /// <param name="message">Explicit exploration intention.</param>
     private void OnOpen(BattleEntryOpenRequested message)
     {
-        if (RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()
+        if (!IsActive() || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()
             || openingRequest != null || UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out _))
             return;
 
@@ -179,9 +283,8 @@ public sealed class BattleEntrySystem : RuntimeSystem
             return;
         }
         var reason = entry.Check(definition, tasks, village.heroes, village.Snapshot().passedStages);
-        var orderedIds = Config.Excel.fightLaneConfig.Values.Where(row => row.StageID == entry.selectedId)
-            .OrderBy(row => row.Lane).Select(row => row.HeroID).ToArray();
-        var report = reason == BattleEntryStatus.Available ? entry.Gather(village.heroes, orderedIds) : null;
+        var blacksmith = entities.QueryEntity<BlacksmithEntity>();
+        var report = reason == BattleEntryStatus.Available ? entry.Gather(village, blacksmith) : null;
         if (report == null)
         {
             widget.ShowFeedback(UIBattleEntry.TextFor(reason == BattleEntryStatus.Available
@@ -190,7 +293,11 @@ public sealed class BattleEntrySystem : RuntimeSystem
             return;
         }
 
-        System.Type[] widgets = { typeof(UIBattleEntry) };
+        System.Type[] widgets = new System.Type[] {
+            typeof(UIBattleEntry),
+            typeof(UIBattleDeployment)
+        };
+
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         manager.CreateRuntime<FightRuntime>().Prepare(report);
     }
@@ -211,7 +318,10 @@ public sealed class BattleEntrySystem : RuntimeSystem
 
         bool committed = village.SettleFight(completed);
         if (!committed)
+        {
             completed.rewardCount = 0;
+            completed.grantedRewards = new System.Collections.Generic.List<FightReward>();
+        }
         if (committed && completed.won)
             ReportPassed(completed.stageId);
 
@@ -289,8 +399,18 @@ public sealed class BattleEntrySystem : RuntimeSystem
     private void OnSwap(ReqFightSwap message)
     {
         var runtime = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
-        if (runtime)
-            runtime.SwapDeployment(message.modelId);
+        if (!runtime || !runtime.SwapDeployment(message.modelId))
+            return;
+
+        var report = runtime.CaptureGatheredReport();
+        if (report == null)
+            return;
+
+        var entities = XEntityManager.GetSingleton();
+        var home = entities.QueryEntity<HomeEntity>();
+        var entry = entities.QueryEntity<BattleEntryEntity>();
+        if (home.village.SaveDeployment(entry, report))
+            XPluginUtility.FireEvent(new HomeVillageChanged());
     }
 
     /// <summary>Releases the fight and restores town input.</summary>
@@ -330,7 +450,11 @@ public sealed class BattleEntrySystem : RuntimeSystem
         openingRequest = null;
         RuntimeManager.GetSingleton().DestroyRuntime<FightRuntime>();
 
-        System.Type[] widgets = { typeof(UIBattleEntry) };
+        System.Type[] widgets = new System.Type[] {
+            typeof(UIBattleEntry),
+            typeof(UIBattleDeployment)
+        };
+
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
         entry.Clear();

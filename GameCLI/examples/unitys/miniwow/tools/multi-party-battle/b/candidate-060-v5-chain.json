@@ -1,0 +1,11 @@
+{
+  "base": "MW-060-tracked-v2.patch",
+  "increments": [
+    "MW-060-target-ratio-v3.patch",
+    "MW-060-runtime-grants-v4.patch"
+  ],
+  "newSourceName": "FightResolver.cs",
+  "oldNeverImportedName": "FightResolution.cs",
+  "files": "candidate-060-v5-files.json",
+  "details": "For clean integration apply v2 tracked patch, copy the current two new files from the v5 manifest, apply runtime v4. Current new resolver already includes ratio v3. Do not add the old new-file name."
+}

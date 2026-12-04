@@ -137,6 +137,14 @@ for asset in audit:
                     new["anchorMin"][1] = 0
                     new["size"][1] -= old_height
                     edits[path] = new
+        # Child geometry is relative to CatalogVisible, not to the full-screen page a second time.
+        for path, position, size in [
+            ("CatalogVisible/CatalogPanel", [.75, -39.75], [1012.5, -79.5]),
+            ("CatalogVisible/Entries", [4.5, -41.5], [984, -106]),
+        ]:
+            edit(path).update(anchorMin=[.5, 0], anchorMax=[.5, 1], pivot=[.5, .5],
+                              position=position, size=size)
+        stretch("CatalogVisible/Entries/Viewport")
         safe_region(*[p for p in nodes if "/" not in p and p not in {"", "InputBlock", "Background"}])
     elif name in {"UIHomeOpening", "UIRecruit", "UIHomeStory"}:
         for path in ["DialogueVisible", "MovieVisible", "MovieVisible/MovieScreen",
@@ -164,6 +172,12 @@ for asset in audit:
             edit("PopupContent/UpgradeClick")["position"][1] = 340
         if name == "UIBlacksmithConfirm":
             safe_region(*[p for p in nodes if "/" not in p and p not in {"", "Shade", "InputBlock"}])
+            formula = {"Arrow", "MaterialTitle", "Materials", "PaperFrame", "PaperIcon"}
+            safe = ["ForgeVisible/" + path if path in formula
+                    else "SaleVisible/Cost" if path == "Cost" else path for path in safe]
+            for group in ["ForgeVisible", "SaleVisible"]:
+                edits[group] = dict(path=group, anchorMin=[0, 0], anchorMax=[1, 1], pivot=[.5, .5],
+                                    position=[0, 0], size=[0, 0])
     elif name == "UITaskFinish":
         stretch("Scroll")
         safe_region("Scroll")

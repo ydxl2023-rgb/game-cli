@@ -17,7 +17,8 @@ public sealed class BattleEffectView : MonoBehaviour
 
     /// <summary>Freezes automatic simulation and starts the effect from its first frame.</summary>
     /// <param name="duration">Maximum playback lifetime in seconds.</param>
-    public void Initialize(float duration)
+    /// <param name="preserveLoop">Whether source looping emitters retain their authored behavior until disposal.</param>
+    public void Initialize(float duration, bool preserveLoop = false)
     {
         lifetime = duration;
         particles = GetComponentsInChildren<ParticleSystem>();
@@ -25,7 +26,7 @@ public sealed class BattleEffectView : MonoBehaviour
         {
             particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = particle.main;
-            if (duration > 0) main.loop = false;
+            if (duration > 0 && !preserveLoop) main.loop = false;
             particle.Simulate(0, false, true, false);
         }
     }

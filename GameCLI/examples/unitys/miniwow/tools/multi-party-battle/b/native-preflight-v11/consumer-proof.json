@@ -1,0 +1,22 @@
+{
+  "rawTemplate": {
+    "path": "client/Assets/Data/Widgets/BattleEntry/UIBattlePassage.prefab",
+    "guid": "2b18267b8f886a34d86d5955b76ddaf8",
+    "sha256": "40b979117caf154123a8af2b08e7db981535c738bcebc0ed855883648a400098"
+  },
+  "consumer": {
+    "path": "client/Assets/Data/Widgets/BattleEntry/UIFight.prefab",
+    "passageFileId": "4385275600705644268",
+    "nestedPrefabSourceGuid": "2b18267b8f886a34d86d5955b76ddaf8"
+  },
+  "sourceMethods": [
+    {
+      "path": "client/Assets/Editor/MiniwowBattlePassageSetup.cs",
+      "sha256": "dfe5db81b15c60cffaaa6903f858628c01d25972dbba8abe667a5f1c9f0a1219"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs",
+      "sha256": "5f387860380f42b9f17fa12e8bae02b3992bfeacec6773438b1d379056e21b1a"
+    }
+  ]
+}

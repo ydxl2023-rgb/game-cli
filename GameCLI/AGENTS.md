@@ -20,6 +20,8 @@ For SV Login work, also read [the sv-login skill](skills/oathx/system/sv-login/d
 
 For Loading page work, also read [the loading skill](skills/oathx/system/loading/development/SKILL.md).
 
+For requests to continue Miniwow replication, follow [the reusable development workflow](examples/unitys/miniwow/tools/development-tasks/DEVELOPMENT-WORKFLOW.md): inspect current progress and source evidence, select the next scope, ask only unresolved product questions, and deliver one complete prompt for the user to copy into a new chat. Planning, decomposition, conventions, UI/function comparison, and acceptance are agent responsibilities; do not require routine plan approval or start the next implementation batch during this planning handoff.
+
 Use the latest installed PowerShell 7 (`pwsh.exe`) for Windows shell commands. Do not use `powershell.exe` unless the user explicitly requests compatibility testing.
 
 ## UI Studio project / Unity identity

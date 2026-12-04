@@ -1,0 +1,637 @@
+{
+  "generatedUtc": "2026-12-04T13:25:22.829818+00:00",
+  "reviewer": "/root/r_acceptance",
+  "implementationIndependent": true,
+  "workOrder": "MW-062",
+  "passed": true,
+  "accepted": true,
+  "requiredCount": 6,
+  "requiredPassed": 6,
+  "requiredFailed": 0,
+  "requiredIncomplete": 0,
+  "candidateManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\s5-party-candidate-03\\manifest.json",
+  "candidateSha256": "6b0851df76e4396651c63eb0fd68bc14b1207b6a72519447fd50984d8de31f85",
+  "frozenFiles": 6095,
+  "identity": {
+    "schemaVersion": 1,
+    "projectId": "p-fac9bb57-0a72-4db3-9f48-7d42e95f37a3",
+    "unityProjectId": "83c29c9f-21c1-4597-9691-6707ca146fa7"
+  },
+  "candidate": {
+    "path": "client\\Library\\GameCLI\\MultiPartyBattle\\s5-party-candidate-03\\manifest.json",
+    "sha256": "6b0851df76e4396651c63eb0fd68bc14b1207b6a72519447fd50984d8de31f85",
+    "fileCount": 6095,
+    "changed": []
+  },
+  "scope": "E01-E06 transaction/provider scope plus current final equipment UI reopening all closed; actual consumer verified by final060/063 evidence.",
+  "cases": [
+    {
+      "id": "E01",
+      "status": "passed",
+      "scope": "S2 actual two-profession UI economy",
+      "finding": "125/110001 and129/110002, three real forge/trade transactions including129 replacement; wood36/ore15/playerGold201 distinct from personal113+226; revenue339, exact instance conservation.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/economy-result.json",
+          "sha256": "47d260ebf0f87066ce8ef78ec929ca31fe353a1f0b486c5325bef9c26438468c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/after-all-forges.json",
+          "sha256": "f66208d218733194969d3f6a57042c500c4f18891bd0dcb359781984e603564e"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/replace-captain-after.json",
+          "sha256": "fc99274ef7024d4c1074d051ab17a8534cbddc3056af027ffd2df34b41856309"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/two-buyers-actual-result.png",
+          "sha256": "e63ea90f5800f247397f4b471634f4594fdaca236a13ed9afcf5a9eb794bf238"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/unity.jsonl",
+          "sha256": "fb8376291184f747c2ff462d93881109a5e3d76480a265e0022b9c39c066ac0a"
+        }
+      ],
+      "candidate02Decision": "reexecuted",
+      "evidenceSourceCandidate": "9e4ebfefe998f04f82e0cb298c98825a2bceac528c399e5f4396f10d5c9710cb"
+    },
+    {
+      "id": "E02",
+      "status": "passed",
+      "finding": "Real confirmation rejects wood11<12, personal112<113, incompatible125/Captain weapon; explicit unowned999999 business request rejected with no mutation.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/boundary-result.json",
+          "sha256": "0975ac00ba670930bda6075f03e6c3973818a7b5528ca4c369345057e1b219f0"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/missing-one-material-before.json",
+          "sha256": "b31acdefcad57992d57ef04e0ffae2ee19950d97238407543cd4d0c6c69868f7"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/missing-one-material-after.json",
+          "sha256": "b31acdefcad57992d57ef04e0ffae2ee19950d97238407543cd4d0c6c69868f7"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/poor-buyer-after.json",
+          "sha256": "8436e84de654d0da09a015cb9709b25038338cca5ba392f0c1e8475fc685e1f3"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/wrong-profession-after-invalid-buyer.json",
+          "sha256": "ec67c4278bbcfbaaaed469dffce8a1a89725e29fa8999695ef27e34744264c3d"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/unity.jsonl",
+          "sha256": "34532dd1ded9ad01f56095471507c73fb631d945b572b5f36bdef66a33816a3d"
+        }
+      ],
+      "candidate02Decision": "reused-by-reviewed-eight-file-difference",
+      "evidenceSourceCandidate": "41420a37b963e52d8a1980c5b8b2e28f9440976650ae7b7624236d5bbfb42b28"
+    },
+    {
+      "id": "E03",
+      "status": "passed",
+      "finding": "Actual material/trade Cancel and duplicate Forge/Sell intentions preserve durable ledger; new selection accepts a legitimate replacement. Boundary event injection distinct from real UI clicks.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-124941-062-economy/before-material-cancel.json",
+          "sha256": "f48a5374021b39e43ea1c6c7506ed638b482f07da6c5d7b2352412850984eb44"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-124941-062-economy/after-material-cancel.json",
+          "sha256": "e90def05172a26fc09ec672d8cdb25f882d380dbb1f951c8d7214eec1d4e83a9"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-124941-062-economy/duplicate-forge.json",
+          "sha256": "f66208d218733194969d3f6a57042c500c4f18891bd0dcb359781984e603564e"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-124941-062-economy/duplicate-sale.json",
+          "sha256": "ece5466f80ed03830e02c910c92e19bde40d6c1ae885783f808f7fc96aa27a54"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/before-trade-cancel.json",
+          "sha256": "42635234f3c6805a7911bae8b2fcbda115ca2f8072c72e90c327b88e95458e56"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/after-trade-cancel.json",
+          "sha256": "da67dccf6711271f052f3f97d231d57060ac2ed1d3ec753320f4a6179f98ae53"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/before-material-cancel.json",
+          "sha256": "f48a5374021b39e43ea1c6c7506ed638b482f07da6c5d7b2352412850984eb44"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/after-material-cancel.json",
+          "sha256": "e90def05172a26fc09ec672d8cdb25f882d380dbb1f951c8d7214eec1d4e83a9"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/duplicate-forge.json",
+          "sha256": "68e1838adeb050614436b3d5545a8a46714cb6e24ce07ab1562abb610a88f1f0"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/duplicate-sale.json",
+          "sha256": "f0cc63015cbb3001530de90bb8bbddf740d07613592cdeebed354d51fd87b1f3"
+        }
+      ],
+      "candidate02Decision": "duplicates/materialCancel reexecuted; tradeCancel reused unchanged transaction handlers",
+      "evidenceSourceCandidate": "41420a37b963e52d8a1980c5b8b2e28f9440976650ae7b7624236d5bbfb42b28"
+    },
+    {
+      "id": "E04",
+      "status": "passed",
+      "scope": "S2 signed attribute-provider contract; actual060/063 combat consumer remains mandatory",
+      "finding": "125/129 raw source base/equipment stats and exact equipmentIds track each owner before/after replacement;133 unchanged, no second attribute cache. This does not certify actual multiplayer battle.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/before-equipment-attributes.json",
+          "sha256": "a9d189c873c12c8ef0e4987b50972344a3dfa55676c791b3b8aaa618b2af452a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/two-equipped-attributes.json",
+          "sha256": "ccf69375b613ec8626636792190bd5d8ea0d2ffb28e93a280681e0ce7a81eb42"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/after-replacement-attributes.json",
+          "sha256": "a208058596870aaaa9f31e6c1c0217036935bc6f2194a476098940ea06a81e90"
+        }
+      ],
+      "candidate02Decision": "reexecuted",
+      "evidenceSourceCandidate": "9e4ebfefe998f04f82e0cb298c98825a2bceac528c399e5f4396f10d5c9710cb"
+    },
+    {
+      "id": "E05",
+      "status": "passed",
+      "finding": "Two real equipped heroes, one piece/Weapon slot each; replacement returns old instance to shelf. Same-hero multi-part subbranch N/A: all five supported source recipes Weapon1; no invented armor/ring.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/after-replacement-attributes.json",
+          "sha256": "a208058596870aaaa9f31e6c1c0217036935bc6f2194a476098940ea06a81e90"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/replace-captain-after.json",
+          "sha256": "fc99274ef7024d4c1074d051ab17a8534cbddc3056af027ffd2df34b41856309"
+        }
+      ],
+      "candidate02Decision": "reexecuted",
+      "evidenceSourceCandidate": "9e4ebfefe998f04f82e0cb298c98825a2bceac528c399e5f4396f10d5c9710cb"
+    },
+    {
+      "id": "E06",
+      "status": "passed",
+      "finding": "Complete Stop/Play preserves transactions and owners; legacy991 weapon retained, extra hero wallets migrate once and remain after second restart; original five recipes retained.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-124941-062-economy/post-trade-full-restart.json",
+          "sha256": "d4ac747609b6f6e9f4f4ab65a45ba3004d57930de9bb16bcb7a600b13e136c9a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125127-062-legacy/legacy-result.json",
+          "sha256": "a7ab8f21e0fedc3b6a00f094e961953574cfbfda988d291d197232995cec8ec5"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125127-062-legacy/legacy-missing-wallet-map-actual-installed.json",
+          "sha256": "20577fe9a67567ed2437dde1df2c6be3778776b0964c01ff4186917ae06f59a9"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125127-062-legacy/legacy-second-start.json",
+          "sha256": "20577fe9a67567ed2437dde1df2c6be3778776b0964c01ff4186917ae06f59a9"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125127-062-legacy/unity.jsonl",
+          "sha256": "15351dc188e01f8b302194a055847cc5727c576ded8c6fa0b09edb60f982e576"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/post-trade-full-restart.json",
+          "sha256": "7113f6fdc995603b48a97fba69a4111cb76d139eac0f6a88a6c664636a2deb5c"
+        }
+      ],
+      "candidate02Decision": "postTrade fullRestart reexecuted; legacy-specific migration reused unchanged save/model/configuration code",
+      "evidenceSourceCandidate": "41420a37b963e52d8a1980c5b8b2e28f9440976650ae7b7624236d5bbfb42b28"
+    }
+  ],
+  "openDefects": [],
+  "closedDefects": [
+    {
+      "id": "D062-UI01",
+      "status": "verified-fixed",
+      "finding": "Exact source ItemTier background/hierarchy/style and localized10级 visibly restored for both equipped owners at all6 geometries; real post-trade/replace refresh and lifecycle verified."
+    },
+    {
+      "id": "D062-UI02",
+      "status": "verified-fixed"
+    },
+    {
+      "id": "D062-UI03",
+      "status": "verified-fixed"
+    },
+    {
+      "id": "D062-UI04",
+      "status": "verified-fixed"
+    }
+  ],
+  "differenceReview": {
+    "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/candidate02-difference-resource-review.json",
+    "sha256": "9d287038c0518ba30b9542b201cf8df2916f46def24091e9dedd36ac7caa2a9e"
+  },
+  "evidenceReuse": "Candidate02 31 cases and7 construction subcases retained under independent static-review-batch-03.json exact diff. Current candidate03 affected equipment UI/economy/cancel/reopen/Max and size boundaries replayed; no repeated naturalI01 or battles claimed.",
+  "previousCandidateFailurePreserved": {
+    "path": "tools/multi-party-battle/acceptance/SUMMARY-062-candidate-01.json",
+    "sha256": "4a892cc29cd5834c10e08984bd285bede2c64c945540d4ea8f3386893edaf941"
+  },
+  "ui": {
+    "U1": "passed within062 supported source page structure/resources",
+    "U2": "062 real owned buyer state passed;063 formation remains required",
+    "U3": "final multiplayer battle not claimed by062",
+    "U4": "passed real clicks/modal/return/reopen",
+    "U5": "passed six geometries/four real full-safe pointer cases with equipped125/129 full10级",
+    "U6": "passed stable row instances, natural duration, close in flight/no additional award/reopen"
+  },
+  "uiGeometryEvidence": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/1920-full-buyer-geometry.json",
+      "sha256": "1a07b8eb87dd72959c143aff7e3470229d5448f3ce15d225b2dbd207e6a10a1e"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/1920-safe-buyer-geometry.json",
+      "sha256": "0417b4eff4d82f167699cd55af6b3d22c32ebd6c40f2dcf0841c1af91a2d2fb6"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/2160-full-buyer-geometry.json",
+      "sha256": "b8622d3051aff739538f30a4b66e0d6961cdbd159e575ae0297115eebc8975af"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/2340-full-buyer-geometry.json",
+      "sha256": "7d30c6d308eeae96d972a6f3ee38942b5b4bcb9b5c20d96662cf8939c9a32332"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/2400-full-buyer-geometry.json",
+      "sha256": "d5910cdaf9dc88bc1bdce3c144ee6fcf97d7041a473638084ea010e57268f3b1"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/2400-safe-buyer-geometry.json",
+      "sha256": "e996450fbce07db4d01e35de62981f22c8831401666afb30ca55aa5d4ac601d7"
+    }
+  ],
+  "uiScreenshots": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/1920-full-buyers.png",
+      "sha256": "0fdf982bc6dda661a4f0cd70ca4d53cdfcee24d07e070d961a1a62ea7679f3ab"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/1920-safe-buyers.png",
+      "sha256": "d299c7a5f0c5bbb1e0f95ec77267ebee1a04671e358595de7d2ae0bd68d32baf"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/2400-full-buyers.png",
+      "sha256": "ba551537ebb23c176ce7837342b099a0b350aaa274473af13be8f7a21d4c1675"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/2400-safe-buyers.png",
+      "sha256": "584e7e922923c92661d17650cc9a6dfdb89febffb65fc603f61ba9e3ac3822e5"
+    }
+  ],
+  "lifecycleEvidence": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-131235-062-lifecycle/lifecycle-result.json",
+      "sha256": "01ed5baee5bb9c5ea35eaa7f9f634ce5da07abe00ba7304af82cb6a660d3b795"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-131235-062-lifecycle/lifecycle-initial-buyers.json",
+      "sha256": "97249575c29c2e54c459b6f261dc03df3f194ecd18f59c6a190dba9972ef3dba"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-131235-062-lifecycle/lifecycle-post-commit-presentation.json",
+      "sha256": "70e07056131a09c124ad97c186e1b6dc47bb55dd9d2887301efc587dfc90e5dd"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-131235-062-lifecycle/lifecycle-reopened-buyers.json",
+      "sha256": "ccc167f18ab9c1471c19090afe9b1a896b86b320e396b188afafd6723041071a"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-131235-062-lifecycle/unity.jsonl",
+      "sha256": "4a8d3c81f256b034492291ab8ce36621edaf01ec03f0e32dfb093b3048bd9d70"
+    }
+  ],
+  "runEvidence": {
+    "ui": [
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/candidate-before.json",
+        "sha256": "01ec8b6153fbb7ad6e5c9078ee88a85e2c68fc5a923d605dd2359a4d10a61368"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/console-new-play-before-fixture.json",
+        "sha256": "658c7094913af5634eea1af99a9de24f2cd4d12400b55a5b425f01bf3250f40a"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/console.json",
+        "sha256": "50b05f1bd50792a89467a2fe20bb32d87d5a351fccbc2687570c5c2af5afa6c3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/console-after-stop.json",
+        "sha256": "f0c27e108ae83faf9f8bd9e8b0e99ca134c382d06f8caf3edb3902e07d2f2d92"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/s0-user-restored.json",
+        "sha256": "db38bbb22a410855076b46a0c1efc6a3ce4da0458639f65aec8126daa08f1eeb"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/candidate-after.json",
+        "sha256": "01ec8b6153fbb7ad6e5c9078ee88a85e2c68fc5a923d605dd2359a4d10a61368"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/unity.jsonl",
+        "sha256": "7813b424deccbe521081db572b2fcab8ff5bd2a2603436c4b25282249cf601dc"
+      }
+    ],
+    "economy": [
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/candidate-before.json",
+        "sha256": "01ec8b6153fbb7ad6e5c9078ee88a85e2c68fc5a923d605dd2359a4d10a61368"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/console-new-play-before-fixture.json",
+        "sha256": "637ad60e06d02baefe9a403f0c96564edcbf6774f7ab5ba99e98d0c484339529"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/console.json",
+        "sha256": "054f3cde9db068621d3d228699fad7982a9094e2540bca05cc8deb00ff3b8637"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/console-after-stop.json",
+        "sha256": "83a97882030d7f7054c7acacabceb9ffad586987506990dcaa692da4e408302e"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/s0-user-restored.json",
+        "sha256": "db38bbb22a410855076b46a0c1efc6a3ce4da0458639f65aec8126daa08f1eeb"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/candidate-after.json",
+        "sha256": "01ec8b6153fbb7ad6e5c9078ee88a85e2c68fc5a923d605dd2359a4d10a61368"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130953-062-economy/unity.jsonl",
+        "sha256": "fb8376291184f747c2ff462d93881109a5e3d76480a265e0022b9c39c066ac0a"
+      }
+    ],
+    "lifecycle": [
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-131235-062-lifecycle/candidate-before.json",
+        "sha256": "01ec8b6153fbb7ad6e5c9078ee88a85e2c68fc5a923d605dd2359a4d10a61368"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-131235-062-lifecycle/console-new-play-before-fixture.json",
+        "sha256": "ca08273dcf6e75d891df7efe0fec1407e894b58ced0eaec28de414247b4bc5dd"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-131235-062-lifecycle/console.json",
+        "sha256": "c3d4fb2e80dd8383139b8578bb3923321c121c365908aa82d73cbfb6884079f3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-131235-062-lifecycle/console-after-stop.json",
+        "sha256": "6b8a88ade2a8c45ddf787fa84c0acc08dcf6e86b86e8413c14d62ce6acd8587a"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-131235-062-lifecycle/s0-user-restored.json",
+        "sha256": "db38bbb22a410855076b46a0c1efc6a3ce4da0458639f65aec8126daa08f1eeb"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-131235-062-lifecycle/candidate-after.json",
+        "sha256": "01ec8b6153fbb7ad6e5c9078ee88a85e2c68fc5a923d605dd2359a4d10a61368"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-131235-062-lifecycle/unity.jsonl",
+        "sha256": "4a8d3c81f256b034492291ab8ce36621edaf01ec03f0e32dfb093b3048bd9d70"
+      }
+    ]
+  },
+  "environment": {
+    "nativePreviousDomainMessagesPreserved": true,
+    "causeProven": false,
+    "baseline": "Raw first-open setup native4 preserved when present; only exact no-stack previous-domain entries cleared before business; unexpected/business errors never cleared",
+    "allCandidate02BusinessAndStopErrors": 0,
+    "finalI06Required": true
+  },
+  "resourceMatched": 32,
+  "fixtures": "Explicit S2 synthetic60329Claimed/forge1/materials/wallets and lifecycle equipped991/992; never final natural I01 or parent chapter proof",
+  "sourceEvidence": [
+    {
+      "path": "research/language.json",
+      "sha256": "a43814ee9fc98c50f52339dc2deca343cba236b144437768828e31556328237c"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UICommonEquipment.cs",
+      "sha256": "4ecc970876e7d5fce720df60a4cc794f35221a2109ebe6c8a1e3839e7f587092"
+    },
+    {
+      "path": "tools/multi-party-battle/b/original-forge-controls.json",
+      "sha256": "11d2535b76fd66971da60f311c2939421f2fc86dafc2f40c11b14a209c847f40"
+    },
+    {
+      "path": "tools/multi-party-battle/b/D062-UI01-fix-v7.md",
+      "sha256": "b1ca0a93c5cdf932e99a268e74a9c9814e0db01fb90663e93596c2760b515a4c"
+    }
+  ],
+  "reports": [
+    {
+      "path": "tools/multi-party-battle/acceptance/REPORT-062.md",
+      "sha256": "2e35e62bca6f7d8f2770ac681bc11299b1cbe8ae098b62bdde16bab5e6d76f5f"
+    },
+    {
+      "path": "tools/multi-party-battle/acceptance/UI-REVIEW-062.md",
+      "sha256": "07d66177c688144f4a280fbbff2d33d83ce3a99eeed534a0eb9932734c000d69"
+    },
+    {
+      "path": "tools/multi-party-battle/acceptance/RESOURCE-REVIEW-062.md",
+      "sha256": "79de1d605270e4d411c4f2f60484c0b3f6507db9034b160e739bd6f4deabbe93"
+    },
+    {
+      "path": "tools/multi-party-battle/acceptance/DEFECTS-062.md",
+      "sha256": "0b80729945c7b37b926ddb10b570b3b82b767497109a9703a87f1d21d3b9614c"
+    }
+  ],
+  "finalNaturalI01Passed": true,
+  "parentChaptersAccepted": false,
+  "handoff": {
+    "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211611-party-funds-one\\handoff.json",
+    "sha256": "24891f44baedd5c0dab7046836bf71bdd1d2fe872953e36c00cc988dcdb7cebd"
+  },
+  "previousS2Accepted": {
+    "path": "tools\\multi-party-battle\\acceptance\\SUMMARY-062-S2-accepted.json",
+    "sha256": "7d0f2d3a21ecde9b050498f9bda6fed89b99ee6b47c9dacf6350d73688e2f54d"
+  },
+  "finalAffectedUiEvidence": [
+    {
+      "path": "tools\\multi-party-battle\\acceptance\\video-review-batch-03.json",
+      "sha256": "c7b3f06194fb4d45e373bcac157da218e5f15345ad1d4c2aa42e99073ac46122"
+    },
+    {
+      "path": "tools\\multi-party-battle\\acceptance\\static-review-batch-03.json",
+      "sha256": "af9421e7a33003bfa8797c4083bb5a8e2a96b07eab78151919e830731c7b294a"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-210809-party-recipe\\candidate-after.json",
+      "sha256": "fce517c107b6d9517fb9187441efa88d4bd467335a096b555688e6d91569bb81"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-210809-party-recipe\\console-after-stop.json",
+      "sha256": "e487bf266abf84f7d6f58c7d693913cef938d73d7d1495aa8f0b02493573892b"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-210809-party-recipe\\equipment-recipe-ui-raw-manifest.json",
+      "sha256": "9cf3b6f5a404f2cabef0eb062aa2d51aaeed6f420ca5baa0d32ca0d0ccac4cb4"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-210809-party-recipe\\equipment-segment-result.json",
+      "sha256": "1e7b5110d8091830d29a2ae53df11eb433475b7e74232e92c05538ad0eee3197"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-210809-party-recipe\\input-provenance.json",
+      "sha256": "b1ecca21da18197f89b1b29e249c46dcdd7d8b276978a19d6083821776ae7560"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-210809-party-recipe\\protection.json",
+      "sha256": "437f147dfad964a9524f052e59fa65e5aa44e69bce6628993fa021e7475c2ed6"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-210809-party-recipe\\s0-user-restored.json",
+      "sha256": "db38bbb22a410855076b46a0c1efc6a3ce4da0458639f65aec8126daa08f1eeb"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211132-party-equipment03\\candidate-after.json",
+      "sha256": "fce517c107b6d9517fb9187441efa88d4bd467335a096b555688e6d91569bb81"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211132-party-equipment03\\console-after-stop.json",
+      "sha256": "0230a3adabe30218c6748ea7bfd5e82440768b8f37c4be7531e46146d46e57aa"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211132-party-equipment03\\equipment03-five-recipes-native-scroll-forge-raw-manifest.json",
+      "sha256": "1d53c2e8457bead476557dc8d1e5a37f1bcb74fa587879f3cdbc38b0d196778c"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211132-party-equipment03\\equipment03-two-profession-trade-cancel-reopen-raw-manifest.json",
+      "sha256": "9baf4f38f7bd84c3d0976b1443e1951dad64f1978e3cf5afd67077d36dbcf169"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211132-party-equipment03\\independent-five-forge-result.json",
+      "sha256": "1ae748a7877b76e8c5cf8512d0c9ed302a541c82644b8120332a23e0db9bccf3"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211132-party-equipment03\\input-provenance.json",
+      "sha256": "7668145408468f4c39fa96143919016a1466c9702d691d28238e38965494256d"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211132-party-equipment03\\protection.json",
+      "sha256": "bb25652d0f9b42f83a9873dbe4772643415e95d36821cd0f87494041c4d6ae82"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211132-party-equipment03\\resource-boundary-provenance.json",
+      "sha256": "1917c6d587f0cf61915ca0ce095d94c7be29c91987f2a0ccb707de8dc3112c6e"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211132-party-equipment03\\s0-user-restored.json",
+      "sha256": "db38bbb22a410855076b46a0c1efc6a3ce4da0458639f65aec8126daa08f1eeb"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\candidate-after.json",
+      "sha256": "fce517c107b6d9517fb9187441efa88d4bd467335a096b555688e6d91569bb81"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\console-after-stop.json",
+      "sha256": "868597d4a146c6dce3dcdb917a93bc3678d4b45195389d47bdfb381f1fc9db81"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\equipment03-1920-full-3052307407544000-raw-manifest.json",
+      "sha256": "e8da443abcf7c6e3abe181a387e6dacc92166acf5b75415e7478cbcc28c88a97"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\equipment03-1920-full-3052345402969000-raw-manifest.json",
+      "sha256": "262da7ab11846d420330cd4bca0d62ccf4777116aff2e3fdf341ae6a460eed8a"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\equipment03-1920-safe-3052313851224700-raw-manifest.json",
+      "sha256": "6b0a0f8b6f9c90d59ab59c2016c2d166f37e841107448d2f08d285f05602da5e"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\equipment03-2400-full-3052320285179300-raw-manifest.json",
+      "sha256": "973b8799cf78eca86f4cf8b1f864ed4bd024f7882028b31faebbd3d3434b4360"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\equipment03-2400-safe-3052326724609300-raw-manifest.json",
+      "sha256": "418bbd7ac8a47999bea00a9b78e3586e84de8d2968cdc341ae87c836e23dc03c"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\equipment03-result.json",
+      "sha256": "0ea1769fe0f2a5494a0315ab15e490a1cde605a4962acdf14ebad45718bd5d51"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\equipment03-two-profession-trade-cancel-reopen-raw-manifest.json",
+      "sha256": "cac9ffa91350ef8c026ef06f2bd2bd3a80d957e51f568d1ad110f09448365e27"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\independent-modal-geometry-result.json",
+      "sha256": "22c77b8c399db993fcd642214c62d83b4a831b6a8b09dc0991e0d0772c8cbdef"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\input-provenance.json",
+      "sha256": "5ad10d2890e7327d5e1b5aa55393c570fb05774476414c6403db3156da18679f"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\protection.json",
+      "sha256": "5433b85d0e3695c7aad1bfb35eff2924dcc3e75f077ce4bf5ab43141aedc8d19"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211358-party-equipment03\\s0-user-restored.json",
+      "sha256": "db38bbb22a410855076b46a0c1efc6a3ce4da0458639f65aec8126daa08f1eeb"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211611-party-funds-one\\candidate-after.json",
+      "sha256": "fce517c107b6d9517fb9187441efa88d4bd467335a096b555688e6d91569bb81"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211611-party-funds-one\\console-after-stop.json",
+      "sha256": "ab08338d18e1a71e126cb6a96bc6e09090005ae1d276d0bd9e19b9272c2682a0"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211611-party-funds-one\\equipment-adaptation-result.json",
+      "sha256": "002b7878cbae27111574769573e1b98fcfd8b42c94d0efd0cc4c9e0d50c8e4de"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211611-party-funds-one\\equipment-funds-one-ui-raw-manifest.json",
+      "sha256": "f87896a7a19db1cb020e3d37e569ffcb0188831c05d6d66e51655428da65356e"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211611-party-funds-one\\equipment-modal-1920-full-3052434834455000-raw-manifest.json",
+      "sha256": "04783f8bf810dcf47faf31c88a6387a23613ecbf69f6c3ec423efe05cb6a266f"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211611-party-funds-one\\handoff.json",
+      "sha256": "24891f44baedd5c0dab7046836bf71bdd1d2fe872953e36c00cc988dcdb7cebd"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211611-party-funds-one\\input-provenance.json",
+      "sha256": "f5e4915a484aa72895ed0daf10f902f3ab9662a06a8e63fb33b9c4fa4d3d3a81"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211611-party-funds-one\\protection.json",
+      "sha256": "d028d45cfa91b12ead1b69029985c0ef44b03e570485d27eb0c3ac29fba5b1a7"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-211611-party-funds-one\\s0-user-restored.json",
+      "sha256": "db38bbb22a410855076b46a0c1efc6a3ce4da0458639f65aec8126daa08f1eeb"
+    }
+  ],
+  "count": 6,
+  "passedCount": 6,
+  "failedCount": 0,
+  "incompleteCount": 0,
+  "finalUiGates": {
+    "U1": "passed",
+    "U2": "passed",
+    "U3": "passed",
+    "U4": "passed",
+    "U5": "passed",
+    "U6": "passed"
+  }
+}

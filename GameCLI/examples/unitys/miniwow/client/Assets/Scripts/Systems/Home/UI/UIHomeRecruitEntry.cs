@@ -72,8 +72,10 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
                 continue;
             }
 
+            bool regular = (RecruitStepKind)step.Kind == RecruitStepKind.Call
+                && saved.recruit.regularCount > 0;
             bool visible = scene.CanInteract() && tasks.IsClaimed(step.RequiredTaskID)
-                && !home.village.HasRecruitmentReceipt(step.ID);
+                && (regular || !home.village.HasRecruitmentReceipt(step.ID));
             if ((RecruitStepKind)step.Kind == RecruitStepKind.Receive)
             {
                 var definition = Config.Excel.recruitHeroConfig[step.HeroID];

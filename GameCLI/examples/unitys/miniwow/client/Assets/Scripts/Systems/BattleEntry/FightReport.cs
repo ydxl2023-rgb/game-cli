@@ -35,6 +35,15 @@ public sealed class FightReport
     /// <summary>First-clear item and quantity frozen when this attempt was resolved.</summary>
     public FightReward firstClearReward { get; set; }
 
+    /// <summary>Ordered original known first-clear rewards for the current rules.</summary>
+    public List<FightReward> firstClearRewards { get; set; } = new List<FightReward>();
+
+    /// <summary>Separate supported regular rewards, explicitly empty under the current local policy.</summary>
+    public List<FightReward> regularRewards { get; set; } = new List<FightReward>();
+
+    /// <summary>Actual items granted by the accepted settlement; null only in legacy reports.</summary>
+    public List<FightReward> grantedRewards { get; set; }
+
     /// <summary>Ordered attacks for playback.</summary>
     public List<FightAction> actions { get; set; } = new List<FightAction>();
 
@@ -67,7 +76,7 @@ public sealed class FightReport
                 throw new InvalidOperationException("Battle report is missing frozen playback data.");
 
             // Earlier formats did not record choreography. Import it once at this explicit legacy boundary.
-            int modelId = snapshot.formation.SelectMany(lane => new[] { lane.hero }
+            int modelId = snapshot.formation.SelectMany(lane => lane.GetMembers()
                 .Concat(lane.encounters.SelectMany(encounter => encounter.enemies)))
                 .First(participant => participant.instanceId == action.casterId).modelId;
             int playId = action.playId != 0 ? action.playId : Config.Excel.fightModelConfig[modelId].AttackPlayID;
@@ -110,8 +119,52 @@ public sealed class FightLane
     /// <summary>Frozen allied participant.</summary>
     public FightParticipant hero { get; set; }
 
+    /// <summary>Ordered allied members; this is the only allied truth in newly authored multiplayer reports.</summary>
+    public List<FightParticipant> members { get; set; } = new List<FightParticipant>();
+
+    /// <summary>Frozen local lane outcome, absent from legacy reports.</summary>
+    public bool? won { get; set; }
+
     /// <summary>Ordered encounters for this lane.</summary>
     public List<FightEncounter> encounters { get; set; } = new List<FightEncounter>();
+
+    /// <summary>Reads new members or explicitly imports the legacy singleton without consulting current rules.</summary>
+    /// <returns>The recorded allied participants.</returns>
+    public FightParticipant[] GetMembers()
+    {
+        return members != null && members.Count > 0 ? members.ToArray()
+            : hero != null ? new[] { hero } : Array.Empty<FightParticipant>();
+    }
+
+    /// <summary>Reads one actual member's final recorded health without using a singleton compatibility field.</summary>
+    /// <param name="instanceId">Frozen battle identity.</param>
+    /// <returns>The last recorded health, or the unchanged opening health when never targeted.</returns>
+    public int FinalHealth(int instanceId)
+    {
+        var last = encounters.SelectMany(room => room.rounds).SelectMany(round => round.actions)
+            .SelectMany(action => action.effects).SelectMany(effect => effect.targets)
+            .LastOrDefault(target => target.instanceId == instanceId);
+
+        return last != null ? last.health : GetMembers().Single(member => member.instanceId == instanceId).health;
+    }
+
+    /// <summary>Reads final allied health with the same frozen identities used for model creation.</summary>
+    /// <returns>The sum of all recorded allied survivors' health.</returns>
+    public int RemainingHealth()
+    {
+        return GetMembers().Sum(member => FinalHealth(member.instanceId));
+    }
+
+    /// <summary>Reads actual allied damage from ordered per-target outcomes.</summary>
+    /// <returns>Effective damage dealt by the real recorded allied participants.</returns>
+    public int DealtDamage()
+    {
+        var identities = new HashSet<int>(GetMembers().Select(member => member.instanceId));
+
+        return encounters.SelectMany(room => room.rounds).SelectMany(round => round.actions)
+            .Where(action => identities.Contains(action.casterId)).SelectMany(action => action.effects)
+            .SelectMany(effect => effect.targets).Sum(target => Math.Max(0, -target.delta));
+    }
 }
 
 /// <summary>Battle-local identity, authored model and initial health.</summary>
@@ -119,6 +172,21 @@ public sealed class FightParticipant
 {
     /// <summary>Unique participant key within the battle.</summary>
     public int instanceId { get; set; }
+
+    /// <summary>Actually owned hero key, distinct from this battle's action identity.</summary>
+    public int ownedHeroId { get; set; }
+
+    /// <summary>One-based ordered slot inside the frozen lane.</summary>
+    public int slot { get; set; }
+
+    /// <summary>Frozen normalized attack used by the local rule.</summary>
+    public int attack { get; set; }
+
+    /// <summary>Frozen normalized armor used by the local rule.</summary>
+    public int armor { get; set; }
+
+    /// <summary>Equipment instances consumed when this participant's attributes were captured.</summary>
+    public long[] equipmentIds { get; set; } = Array.Empty<long>();
 
     /// <summary>Configuration key used to bind the model.</summary>
     public int modelId { get; set; }
@@ -177,6 +245,9 @@ public sealed class FightRound
 /// <summary>Ordered targets of a single damage or healing effect.</summary>
 public sealed class FightEffect
 {
+    /// <summary>Original hit point shared by damage and its immediately following bounded heal.</summary>
+    public int? hitIndex { get; set; }
+
     /// <summary>Target outcomes in application order.</summary>
     public List<FightTarget> targets { get; set; } = new List<FightTarget>();
 }
@@ -204,7 +275,7 @@ public sealed class FightTarget
 }
 
 /// <summary>Generates the versioned local report before presentation starts.</summary>
-public static class FightResolver
+public static partial class FightResolver
 {
     /// <summary>Calculates the local battle using versioned lane and wave rules.</summary>
     /// <param name="stageId">Selected stage configuration.</param>
@@ -221,6 +292,23 @@ public static class FightResolver
     /// <param name="inputs">Already frozen match calculation inputs.</param>
     /// <returns>Recalculated result with unchanged configuration provenance.</returns>
     internal static FightReport Resolve(int stageId, HeroEntity[] party, FightRuleSnapshot inputs)
+    {
+        var frozen = party.Select(hero => new FightParticipant {
+            modelId = hero.configurationId,
+            ownedHeroId = hero.configurationId,
+            health = hero.healthPercent,
+            maxHealth = 100
+        }).ToArray();
+
+        return ResolveLegacy(stageId, frozen, inputs);
+    }
+
+    /// <summary>Reuses the signed-off singleton algorithm with unchanged frozen opening health.</summary>
+    /// <param name="stageId">Requested legacy stage.</param>
+    /// <param name="party">Already captured singleton participants in lane order.</param>
+    /// <param name="inputs">Original attempt configuration.</param>
+    /// <returns>The same legacy result without creating replacement hero entities.</returns>
+    private static FightReport ResolveLegacy(int stageId, FightParticipant[] party, FightRuleSnapshot inputs)
     {
         var rule = inputs.rule;
         var lanes = inputs.lanes;
@@ -249,7 +337,7 @@ public static class FightResolver
             lanes = lanes.Length
         };
 
-        var instanceKeys = party.Select(hero => hero.configurationId).OrderBy(id => id).ToArray();
+        var instanceKeys = party.Select(hero => hero.modelId).OrderBy(id => id).ToArray();
         int enemyId = 0;
         for (int i = 0; i < lanes.Length; i++)
         {
@@ -257,16 +345,18 @@ public static class FightResolver
             var hero = party[i];
 
             var participant = new FightParticipant {
-                instanceId = Array.IndexOf(instanceKeys, hero.configurationId) + 1,
-                modelId = hero.configurationId,
-                level = inputs.models[hero.configurationId].Level,
-                displayHeight = inputs.models[hero.configurationId].DisplayHeight,
+                instanceId = Array.IndexOf(instanceKeys, hero.modelId) + 1,
+                modelId = hero.modelId,
+                ownedHeroId = hero.ownedHeroId != 0 ? hero.ownedHeroId : hero.modelId,
+                slot = 1,
+                level = inputs.models[hero.modelId].Level,
+                displayHeight = inputs.models[hero.modelId].DisplayHeight,
                 isBoss = false,
-                column = inputs.models[hero.configurationId].Column,
+                column = inputs.models[hero.modelId].Column,
                 isElite = false,
-                power = inputs.models[hero.configurationId].Power,
-                tradeType = inputs.models[hero.configurationId].TradeType,
-                health = hero.healthPercent,
+                power = inputs.models[hero.modelId].Power,
+                tradeType = inputs.models[hero.modelId].TradeType,
+                health = hero.health,
                 maxHealth = 100
             };
 
@@ -313,7 +403,7 @@ public static class FightResolver
                         remaining[slot] -= damage;
                         var turn = new FightRound { number = round };
                         encounter.rounds.Add(turn);
-                        var heroModel = inputs.models[hero.configurationId];
+                        var heroModel = inputs.models[hero.modelId];
                         bool useSkill = heroModel.SkillPlayID != 0 && heroModel.SkillRounds > 0
                             && (round - 1 - heroModel.InitialSkillRound) % heroModel.SkillRounds == 0;
                         if (useSkill && heroModel.SkillSelf != 0)
@@ -328,7 +418,7 @@ public static class FightResolver
                         {
                             var dodge = new FightAction(lane.ID, round, true, 0, hp,
                                 remaining[slot] + damage, wave.ID, slot);
-                            dodge.playId = inputs.models[hero.configurationId].AttackPlayID;
+                            dodge.playId = inputs.models[hero.modelId].AttackPlayID;
                             dodge.Record(participant.instanceId, encounter.enemies[slot].instanceId,
                                 remaining[slot] + damage);
                             dodge.effects[0].targets[0].evaded = true;

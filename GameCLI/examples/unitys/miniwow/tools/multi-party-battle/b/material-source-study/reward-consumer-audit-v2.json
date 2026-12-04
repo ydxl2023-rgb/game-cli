@@ -1,0 +1,105 @@
+{
+  "defect": "D-INTEGRATION-02",
+  "sourceItem83008": {
+    "$type": "Zombie.Table.CfgItem",
+    "Id": 83008,
+    "Name": "副本号角",
+    "Icon": "ui://CommonIcon/big_horn",
+    "SmallIcon": "ui://CommonIcon/small_horn",
+    "Quality": {
+      "value": 3,
+      "name": "Rare"
+    },
+    "Display": false,
+    "Tag": "",
+    "Tier": 0,
+    "Star": 0,
+    "Tips": "",
+    "ItemType": {
+      "value": 99,
+      "name": "Base"
+    },
+    "ShowType": {
+      "value": 99,
+      "name": "Base"
+    },
+    "LimitLevel": 0,
+    "ShowAble": false,
+    "UseAble": false,
+    "MultiUseAble": false,
+    "UseEffect": {
+      "$type": "Zombie.Table.item.NoEffect"
+    },
+    "Desc": "在探索地图中的副本玩法中使用，用于发起副本集结时消耗",
+    "Loglevel": 0,
+    "RemainingDate": null,
+    "RemainingTime": 0,
+    "GainType": "",
+    "Notice": false,
+    "Sort": 0,
+    "Price": 0,
+    "Goldprice": null,
+    "SellAble": false,
+    "AutoUse": false,
+    "Jump": [],
+    "BuyoutPrice": 100,
+    "Decompose": [],
+    "CraftTarget": 0
+  },
+  "currentBindingsAudit": [
+    {
+      "taskID": 60329,
+      "reward": {
+        "Id": 70001,
+        "Num": 800
+      },
+      "displayRow": {
+        "ID": 70001,
+        "NameTextID": 240002,
+        "DescriptionTextID": 240003,
+        "IconSource": "ui://CommonIcon/big_gold",
+        "IconPath": "Assets/Data/Widgets/Common/Icons/big_gold.png",
+        "UseSeconds": 0
+      },
+      "rewardSlot": 0,
+      "boundSprite": [
+        "21300000",
+        "4d0ff2f603df57e43af12d32a30f47b9"
+      ]
+    },
+    {
+      "taskID": 60329,
+      "reward": {
+        "Id": 83008,
+        "Num": 3
+      },
+      "displayRow": null,
+      "rewardSlot": -1,
+      "boundSprite": null
+    },
+    {
+      "taskID": 10010,
+      "reward": {
+        "Id": 76002,
+        "Num": 10
+      },
+      "displayRow": null,
+      "rewardSlot": -1,
+      "boundSprite": null
+    },
+    {
+      "taskID": 10010,
+      "reward": {
+        "Id": 81005,
+        "Num": 100
+      },
+      "displayRow": null,
+      "rewardSlot": -1,
+      "boundSprite": null
+    }
+  ],
+  "sourceAndInstalled83008BytesIdentical": true,
+  "mainAssetsChanged": false,
+  "unityExecuted": false,
+  "repair": "Append exactly missing76002/81005/83008 display rows, import only missing81005, reuse existing83008 path/GUID, native RefreshRewardItems then R verification"
+}

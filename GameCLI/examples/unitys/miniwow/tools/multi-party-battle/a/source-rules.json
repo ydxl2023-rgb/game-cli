@@ -1,0 +1,144 @@
+{
+  "guildCapacity": [
+    {
+      "ID": 1,
+      "DeployHero": 4,
+      "AdventureTeamNum": 3,
+      "UpgradeCondition": []
+    },
+    {
+      "ID": 2,
+      "DeployHero": 6,
+      "AdventureTeamNum": 3,
+      "UpgradeCondition": [
+        {
+          "$type": "Zombie.Table.Common.UnlockCondition",
+          "Type": {
+            "value": 6,
+            "name": "ChapterTask"
+          },
+          "Value": 60220
+        }
+      ]
+    },
+    {
+      "ID": 3,
+      "DeployHero": 7,
+      "AdventureTeamNum": 3,
+      "UpgradeCondition": [
+        {
+          "$type": "Zombie.Table.Common.UnlockCondition",
+          "Type": {
+            "value": 8,
+            "name": "PassedBoss"
+          },
+          "Value": 101003
+        }
+      ]
+    },
+    {
+      "ID": 4,
+      "DeployHero": 9,
+      "AdventureTeamNum": 3,
+      "UpgradeCondition": [
+        {
+          "$type": "Zombie.Table.Common.UnlockCondition",
+          "Type": {
+            "value": 8,
+            "name": "PassedBoss"
+          },
+          "Value": 101004
+        }
+      ]
+    }
+  ],
+  "firstCall": {
+    "$type": "Zombie.Table.drop.HeroCallFirst",
+    "Pool": [
+      143,
+      127,
+      139
+    ],
+    "DrawHero": 139
+  },
+  "normalCost": {
+    "$type": "Zombie.Table.drop.HeroCallBase",
+    "NeedItem": 81001,
+    "NeedNum": 1,
+    "Multiple": 3
+  },
+  "heroes": [
+    {
+      "ID": 125,
+      "ChipID": 31125,
+      "TranslateChip": 10,
+      "UnlockChip": 10,
+      "InitStar": 1
+    },
+    {
+      "ID": 127,
+      "ChipID": 31127,
+      "TranslateChip": 10,
+      "UnlockChip": 10,
+      "InitStar": 1
+    },
+    {
+      "ID": 129,
+      "ChipID": 31129,
+      "TranslateChip": 10,
+      "UnlockChip": 10,
+      "InitStar": 1
+    },
+    {
+      "ID": 133,
+      "ChipID": 31133,
+      "TranslateChip": 10,
+      "UnlockChip": 10,
+      "InitStar": 1
+    },
+    {
+      "ID": 139,
+      "ChipID": 31139,
+      "TranslateChip": 10,
+      "UnlockChip": 10,
+      "InitStar": 1
+    },
+    {
+      "ID": 143,
+      "ChipID": 31143,
+      "TranslateChip": 10,
+      "UnlockChip": 10,
+      "InitStar": 1
+    }
+  ],
+  "matchingPoolRows": [
+    {
+      "$type": "Zombie.Table.CfgHeroCallPool",
+      "ID": 11,
+      "PoolId": 2,
+      "HeroId": 127,
+      "Probability": 20,
+      "NeedActive": false,
+      "WishWeight": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgHeroCallPool",
+      "ID": 14,
+      "PoolId": 2,
+      "HeroId": 139,
+      "Probability": 20,
+      "NeedActive": false,
+      "WishWeight": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgHeroCallPool",
+      "ID": 15,
+      "PoolId": 2,
+      "HeroId": 143,
+      "Probability": 20,
+      "NeedActive": false,
+      "WishWeight": 0
+    }
+  ],
+  "evidenceLimit": "PoolId2 selection weights do not prove server dynamic candidate generation; fixed three-candidate equal20 pool and TranslateChip10 conversion were separately approved as local rules."
+}

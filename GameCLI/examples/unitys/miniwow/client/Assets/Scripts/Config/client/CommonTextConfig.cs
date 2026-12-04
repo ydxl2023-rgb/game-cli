@@ -599,6 +599,35 @@ namespace Config
         public const int TEXT_RECRUIT_PIECES = 308026;
         public const int TEXT_BUILDING_ITEM_81001 = 262002;
         public const int TEXT_BUILDING_ITEM_DESC_81001 = 262003;
+        public const int TEXT_RECRUIT_CALL_REJECTED = 16066004;
+        public const int TEXT_RECRUIT_CALL_FRAGMENTS = 16066005;
+        public const int TEXT_BLACKSMITH_NPC_NAME = 30642;
+        public const int TEXT_BLACKSMITH_NO_RECOMMENDATION = 30643;
+        public const int TEXT_BLACKSMITH_EQUIPMENT_LEVEL = 16066006;
+        public const int TEXT_FIGHT_SKILL_127 = 16066007;
+        public const int TEXT_FIGHT_SKILL_139 = 16066008;
+        public const int TEXT_FIGHT_SKILL_143 = 16066009;
+        public const int TEXT_DEPLOYMENT_COUNT = 30660;
+        public const int TEXT_DEPLOYMENT_CAPACITY = 30661;
+        public const int TEXT_DEPLOYMENT_INELIGIBLE = 30662;
+        public const int TEXT_DEPLOYMENT_BUSY = 30663;
+        public const int TEXT_DEPLOYMENT_MISSING = 30664;
+        public const int TEXT_DEPLOYMENT_INVALID = 30665;
+        public const int TEXT_DEPLOYMENT_NEXT_LEVEL = 30666;
+        public const int TEXT_DEPLOYMENT_EQUIPMENT_COUNT = 30667;
+        public const int TEXT_DEPLOYMENT_PENDING = 30668;
+        public const int TEXT_DEPLOYMENT_BALANCED = 30669;
+        public const int TEXT_DEPLOYMENT_LACK_TANK = 30670;
+        public const int TEXT_DEPLOYMENT_LACK_HEALER = 30671;
+        public const int TEXT_DEPLOYMENT_LACK_MAGE = 30672;
+        public const int TEXT_DEPLOYMENT_LACK_RANGER = 30673;
+        public const int TEXT_DEPLOYMENT_LACK_CAPTAIN = 30674;
+        public const int TEXT_ITEM_76002_NAME = 16066010;
+        public const int TEXT_ITEM_76002_DESCRIPTION = 16066011;
+        public const int TEXT_ITEM_81005_NAME = 16066012;
+        public const int TEXT_ITEM_81005_DESCRIPTION = 16066013;
+        public const int TEXT_ITEM_83008_NAME = 16066014;
+        public const int TEXT_ITEM_83008_DESCRIPTION = 16066015;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

@@ -1,0 +1,52 @@
+{
+  "defect": "D060-UI02",
+  "patch": "member-hud-v1.patch",
+  "patchSha256": "e7725a2899abb5900c36d3dd3913be2df8bd802cc460be467012a3f712922f99",
+  "files": [
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs",
+      "source": "D:\\sv_client\\miniwow-mw-b\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\BattleEntry\\BattlePassageView.cs",
+      "new": false,
+      "sha256": "38840b96ed94a2ecaddb432c9c9f272fe234d15c020219b84386052e929cae8a"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleLaneView.cs",
+      "source": "D:\\sv_client\\miniwow-mw-b\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\BattleEntry\\BattleLaneView.cs",
+      "new": false,
+      "sha256": "cf0e72cbfca49c8b5f43b1c41915f24b5e5ccbed040489972403b68e3c676de1"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleMemberHud.cs",
+      "source": "D:\\sv_client\\miniwow-mw-b\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\BattleEntry\\BattleMemberHud.cs",
+      "new": true,
+      "sha256": "ea3cfe7ac1a56e3e98107155ceef743417034cae00108ab813293411059cb277"
+    },
+    {
+      "path": "Assets/Scripts/Systems/BattleEntry/BattleMemberMask.cs",
+      "source": "D:\\sv_client\\miniwow-mw-b\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\BattleEntry\\BattleMemberMask.cs",
+      "new": true,
+      "sha256": "475994d5599cf8712ceb602c95da3b1085f143d501fa4207955791582d300565"
+    },
+    {
+      "path": "Assets/Editor/MiniwowBattleMemberHudSetup.cs",
+      "source": "D:\\sv_client\\miniwow-mw-b\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Editor\\MiniwowBattleMemberHudSetup.cs",
+      "new": true,
+      "sha256": "cd333c4f1cadbc49ef60f46aeca7541b5537d18f36b11336e835766df249ea74"
+    }
+  ],
+  "resources": "resource-map-v1.json",
+  "inputs": "inputs.json",
+  "checks": {
+    "offlineCompilation": "0 errors / 2 existing warnings",
+    "identityAssertions": 17,
+    "geometricCases": 16,
+    "UnityExecutedByB": false,
+    "nativeUIAcceptance": "pending M integration and R"
+  },
+  "nativeSequence": [
+    "MiniwowBattleMemberHudSetup.Preview()",
+    "MiniwowBattleMemberHudSetup.Inspect()",
+    "MiniwowBattleMemberHudSetup.Apply(inspectedPageSha256)",
+    "MiniwowBattleMemberHudSetup.Inspect()"
+  ]
+}

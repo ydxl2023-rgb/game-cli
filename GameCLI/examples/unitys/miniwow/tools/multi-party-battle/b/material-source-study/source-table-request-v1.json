@@ -1,0 +1,58 @@
+{
+  "authorizedScope": "User approved local issue-after-real-construction task10010; no MW058/commission expansion",
+  "sheets": [
+    {
+      "file": "config/propBlacksmith.xlsx",
+      "sheet": "BlacksmithSetting",
+      "addColumns": [
+        [
+          "ConstructionTaskID",
+          "int"
+        ]
+      ],
+      "updateByID": {
+        "60002": {
+          "ConstructionTaskID": 10010
+        }
+      },
+      "preserve": {
+        "RequiredTaskID": 60329
+      }
+    },
+    {
+      "file": "config/propHomeBuilding.xlsx",
+      "sheet": "HomeBuildingItem",
+      "appendRows": [
+        {
+          "ID": 76002,
+          "NameSource": "微光碎片",
+          "DescriptionSource": "打造10级白品武器的材料，蕴含微弱魔法能量的晶体碎片，产自低阶魔物巢穴，微光可附着于武器表面，为基础武器增添一丝杀伤力。",
+          "NameTextID": "M_ALLOCATES_STABLE_ID",
+          "DescriptionTextID": "M_ALLOCATES_STABLE_ID",
+          "IconSource": "ui://CommonIcon/material_76002",
+          "IconPath": "Assets/Data/Widgets/Common/Icons/material_76002.png",
+          "UseSeconds": 0
+        },
+        {
+          "ID": 81005,
+          "NameSource": "会长经验",
+          "DescriptionSource": "",
+          "NameTextID": "M_ALLOCATES_STABLE_ID",
+          "DescriptionTextID": "M_ALLOCATES_STABLE_ID",
+          "IconSource": "ui://CommonIcon/big_exp",
+          "IconPath": "Assets/Data/Widgets/Common/Icons/big_exp.png",
+          "UseSeconds": 0
+        }
+      ]
+    }
+  ],
+  "commonText": "M allocates both item name/description rows, edits source only, exports normally and preserves existing translation columns",
+  "taskConfig": "Reuse existing exact row10010; no TaskChapter membership change",
+  "economyBoundary": "81005 full100 stored by existing generic inventory transaction; no XP conversion or leader level progression",
+  "forbidden": [
+    "Invent 76002 shop offer/price",
+    "Remove 76002 formula costs",
+    "Drop 81005 reward",
+    "Hand edit generated C# or Unity YAML"
+  ]
+}

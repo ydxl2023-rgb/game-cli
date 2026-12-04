@@ -24,6 +24,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
         Subscribe<BlacksmithOpenRequested>(OnOpen);
         Subscribe<ReqBlacksmithClose>(OnClose);
         Subscribe<ReqBlacksmithSelect>(OnSelect);
+        Subscribe<ReqBlacksmithSelectHero>(OnSelectHero);
         Subscribe<ReqBlacksmithQuantity>(OnQuantity);
         Subscribe<ReqBlacksmithAction>(OnAction);
         Subscribe<ReqBlacksmithCancel>(OnCancel);
@@ -103,6 +104,8 @@ public sealed class BlacksmithSystem : RuntimeSystem
         }
 
         entity.Cancel();
+        var homeEntity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        entity.SelectHero(homeEntity.village, homeEntity.village.hero.configurationId);
         openingRequest = request;
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged {
             systemId = 10008,
@@ -178,6 +181,23 @@ public sealed class BlacksmithSystem : RuntimeSystem
             entity.SelectRecipe(checked((int)message.identity));
 
         OpenConfirmation();
+    }
+
+    /// <summary>Accepts the owned buyer before showing equipment choices.</summary>
+    /// <param name="message">Actual row identity.</param>
+    private void OnSelectHero(ReqBlacksmithSelectHero message)
+    {
+        var entity = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!entity.SelectHero(home.village, message.heroId))
+            return;
+
+        CloseConfirmation();
+        var ui = UISystem.GetSingleton();
+        if (ui.TryGetWidget<UIBlacksmith>(out var page))
+            page.ShowTradingShelf();
+
+        RefreshBlacksmith();
     }
 
     /// <summary>Reuses an open confirmation instead of creating duplicate noncached pages.</summary>
@@ -268,6 +288,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
     private void ReportProgress()
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        ReportConstructionTask(home.village);
         var saved = home.village.Snapshot().blacksmith;
         long count = saved.forged.Values.Sum();
         XPluginUtility.FireEvent(new TaskProgressReported {
@@ -284,6 +305,30 @@ public sealed class BlacksmithSystem : RuntimeSystem
             value = saved.sold.Values.Sum(),
             itemCounts = saved.sold
         });
+    }
+
+    /// <summary>Issues and observes a satisfied local construction task without granting its rewards.</summary>
+    /// <param name="village">Committed village state, including restored constructed buildings.</param>
+    /// <returns>Whether legal construction permits the configured task to be observed.</returns>
+    private bool ReportConstructionTask(HomeVillageEntity village)
+    {
+        var entity = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var definition = entity.GetConstructionTask(village, tasks);
+        if (definition == null)
+            return false;
+
+        XPluginUtility.FireEvent(new TaskDispatchRequested { taskId = definition.ID });
+        XPluginUtility.FireEvent(new TaskProgressReported {
+            taskId = definition.ID,
+            condition = definition.TaskConditionType,
+            param1 = definition.Param1,
+            param2 = definition.Param2,
+            param3 = definition.Param3,
+            value = village.buildings.Level(definition.Param1)
+        });
+
+        return true;
     }
 
     /// <summary>Projects entities through Widget APIs.</summary>

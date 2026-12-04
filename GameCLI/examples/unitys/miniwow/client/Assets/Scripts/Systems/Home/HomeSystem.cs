@@ -159,6 +159,8 @@ public sealed partial class HomeSystem : RuntimeSystem
 
                 return;
             }
+            if (route == HomeEntryRoute.Heroes)
+                return;
         }
 
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))

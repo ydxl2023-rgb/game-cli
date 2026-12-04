@@ -23,14 +23,6 @@ public partial class VMBlacksmith : VM
     [Binding(typeof(SyncText))]
     string repairText;
 
-    /// <summary>Displays or submits heroText.</summary>
-    [Binding(typeof(SyncText))]
-    string heroText;
-
-    /// <summary>Displays or submits equipmentText.</summary>
-    [Binding(typeof(SyncText))]
-    string equipmentText;
-
     /// <summary>Displays or submits revenue.</summary>
     [Binding(typeof(SyncText))]
     string revenue;
@@ -70,5 +62,9 @@ public partial class VMBlacksmith : VM
     /// <summary>Displays or submits collectClick.</summary>
     [Binding]
     ButtonClick collectClick;
+
+    /// <summary>Original vertical ShopHeroCom list of actual owned buyers.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMBlacksmithHero> heroes;
 
 }

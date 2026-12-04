@@ -1,0 +1,782 @@
+{
+  "tbbattle": [
+    {
+      "$type": "Zombie.Table.CfgBattle",
+      "ID": 101001,
+      "MainLevels": "1-1",
+      "Sequence": 1,
+      "BattleValue": 0,
+      "Boss": true,
+      "Scene": "map_0",
+      "SceneName": "霍尔山",
+      "BattleName": "1.山脚",
+      "SceneIcon": "Background/map_2",
+      "TaskTips": "集结通关需至少赢下两路战斗",
+      "BattleDrop": {
+        "$type": "Zombie.Table.Common.Drop",
+        "DropID": 1001,
+        "Num": 1
+      },
+      "Reward": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 81001,
+          "Num": 3
+        }
+      ],
+      "MonsterQualityDrop": {},
+      "RewardPreview": [],
+      "MonsterShow": 0,
+      "Transform": [],
+      "NormalMonsterGroup": [
+        10001
+      ],
+      "EliteMonsterGroup": [
+        20001
+      ],
+      "WaveRule": [
+        {
+          "$type": "Zombie.Table.battle.WaveMonster",
+          "Wave": 1,
+          "Rule": {
+            "value": 1,
+            "name": "Normal"
+          },
+          "Num": {
+            "$type": "Zombie.Table.ValueRange",
+            "Min": 3,
+            "Max": 4
+          }
+        },
+        {
+          "$type": "Zombie.Table.battle.WaveMonster",
+          "Wave": 2,
+          "Rule": {
+            "value": 2,
+            "name": "NormalAndElite"
+          },
+          "Num": {
+            "$type": "Zombie.Table.ValueRange",
+            "Min": 3,
+            "Max": 4
+          }
+        }
+      ],
+      "BossMonster": [
+        50001
+      ],
+      "BattleQualityType": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "RecommendPower": 370,
+      "AreaId": 1,
+      "BattleGroupCost": null,
+      "DropTips": 0,
+      "PassedNeedWinTeamNum": 2,
+      "FailTips": [
+        {
+          "$type": "Zombie.Table.UI.BattleFailTip",
+          "Icon": "ui://FunctionIcon/Function_42",
+          "Title": "英雄招募",
+          "Condition": {
+            "$type": "Zombie.Table.Common.UnlockCondition",
+            "Type": {
+              "value": 6,
+              "name": "ChapterTask"
+            },
+            "Value": 60101
+          }
+        }
+      ]
+    },
+    {
+      "$type": "Zombie.Table.CfgBattle",
+      "ID": 101002,
+      "MainLevels": "1-2",
+      "Sequence": 2,
+      "BattleValue": 0,
+      "Boss": true,
+      "Scene": "map_0",
+      "SceneName": "霍尔山",
+      "BattleName": "2.旧山道",
+      "SceneIcon": "Background/map_2",
+      "TaskTips": "集结通关需至少赢下两路战斗",
+      "BattleDrop": {
+        "$type": "Zombie.Table.Common.Drop",
+        "DropID": 1002,
+        "Num": 1
+      },
+      "Reward": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 81001,
+          "Num": 3
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70008,
+          "Num": 100
+        }
+      ],
+      "MonsterQualityDrop": {},
+      "RewardPreview": [],
+      "MonsterShow": 0,
+      "Transform": [],
+      "NormalMonsterGroup": [
+        10002
+      ],
+      "EliteMonsterGroup": [
+        20002
+      ],
+      "WaveRule": [
+        {
+          "$type": "Zombie.Table.battle.WaveMonster",
+          "Wave": 1,
+          "Rule": {
+            "value": 1,
+            "name": "Normal"
+          },
+          "Num": {
+            "$type": "Zombie.Table.ValueRange",
+            "Min": 3,
+            "Max": 5
+          }
+        },
+        {
+          "$type": "Zombie.Table.battle.WaveMonster",
+          "Wave": 2,
+          "Rule": {
+            "value": 2,
+            "name": "NormalAndElite"
+          },
+          "Num": {
+            "$type": "Zombie.Table.ValueRange",
+            "Min": 3,
+            "Max": 5
+          }
+        }
+      ],
+      "BossMonster": [
+        50002
+      ],
+      "BattleQualityType": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "RecommendPower": 752,
+      "AreaId": 1,
+      "BattleGroupCost": null,
+      "DropTips": 0,
+      "PassedNeedWinTeamNum": 2,
+      "FailTips": [
+        {
+          "$type": "Zombie.Table.UI.BattleFailTip",
+          "Icon": "ui://FunctionIcon/Function_42",
+          "Title": "英雄招募",
+          "Condition": {
+            "$type": "Zombie.Table.Common.UnlockCondition",
+            "Type": {
+              "value": 6,
+              "name": "ChapterTask"
+            },
+            "Value": 60101
+          }
+        }
+      ]
+    }
+  ],
+  "tbmonstergroup": [
+    {
+      "$type": "Zombie.Table.CfgMonsterGroup",
+      "ID": 10002,
+      "Monster": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30008,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30009,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30010,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30011,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30012,
+          "Num": 100
+        }
+      ]
+    },
+    {
+      "$type": "Zombie.Table.CfgMonsterGroup",
+      "ID": 20002,
+      "Monster": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30013,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30014,
+          "Num": 100
+        }
+      ]
+    }
+  ],
+  "tbheroequip": [
+    {
+      "$type": "Zombie.Table.CfgHeroEquip",
+      "ID": 110001,
+      "EquipmentName": "学徒大剑",
+      "FormulaName": "学徒大剑",
+      "FormulaCost": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 12
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 5
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 67
+        }
+      ],
+      "ShowType": {
+        "value": 16,
+        "name": "Formula"
+      },
+      "EquipmentDescription": "词缀效果\n[color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]",
+      "Price": 113,
+      "AuctionPrice": 1000,
+      "EquipmentDisassembly": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 4
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 1
+        }
+      ],
+      "OrnamentType": null,
+      "EquipmentType": {
+        "value": 1,
+        "name": "Weapon"
+      },
+      "Icon": "ui://EquipmentIcon/Equipment_110001",
+      "Trade": {
+        "value": 0,
+        "name": "Tank"
+      },
+      "Tier": 1,
+      "Star": 1,
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "QualityParam": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 0,
+          "Num": 120
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 1,
+          "Num": 190
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 2,
+          "Num": 400
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 3,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 4,
+          "Num": 40
+        }
+      ],
+      "NewSkillStar": [],
+      "InitLib": [],
+      "UpgradeLib": []
+    },
+    {
+      "$type": "Zombie.Table.CfgHeroEquip",
+      "ID": 110002,
+      "EquipmentName": "学徒匕首",
+      "FormulaName": "学徒匕首",
+      "FormulaCost": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 12
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 5
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 67
+        }
+      ],
+      "ShowType": {
+        "value": 16,
+        "name": "Formula"
+      },
+      "EquipmentDescription": "词缀效果\n[color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]",
+      "Price": 113,
+      "AuctionPrice": 1000,
+      "EquipmentDisassembly": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 4
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 1
+        }
+      ],
+      "OrnamentType": null,
+      "EquipmentType": {
+        "value": 1,
+        "name": "Weapon"
+      },
+      "Icon": "ui://EquipmentIcon/Equipment_110002",
+      "Trade": {
+        "value": 1,
+        "name": "Captain"
+      },
+      "Tier": 1,
+      "Star": 1,
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "QualityParam": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 0,
+          "Num": 120
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 1,
+          "Num": 190
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 2,
+          "Num": 400
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 3,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 4,
+          "Num": 40
+        }
+      ],
+      "NewSkillStar": [],
+      "InitLib": [],
+      "UpgradeLib": []
+    },
+    {
+      "$type": "Zombie.Table.CfgHeroEquip",
+      "ID": 110003,
+      "EquipmentName": "学徒火枪",
+      "FormulaName": "学徒火枪",
+      "FormulaCost": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 12
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 5
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 67
+        }
+      ],
+      "ShowType": {
+        "value": 16,
+        "name": "Formula"
+      },
+      "EquipmentDescription": "词缀效果\n[color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]",
+      "Price": 113,
+      "AuctionPrice": 1000,
+      "EquipmentDisassembly": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 4
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 1
+        }
+      ],
+      "OrnamentType": null,
+      "EquipmentType": {
+        "value": 1,
+        "name": "Weapon"
+      },
+      "Icon": "ui://EquipmentIcon/Equipment_110003",
+      "Trade": {
+        "value": 2,
+        "name": "Ranger"
+      },
+      "Tier": 1,
+      "Star": 1,
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "QualityParam": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 0,
+          "Num": 120
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 1,
+          "Num": 190
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 2,
+          "Num": 400
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 3,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 4,
+          "Num": 40
+        }
+      ],
+      "NewSkillStar": [],
+      "InitLib": [],
+      "UpgradeLib": []
+    },
+    {
+      "$type": "Zombie.Table.CfgHeroEquip",
+      "ID": 110004,
+      "EquipmentName": "学徒橡木法杖",
+      "FormulaName": "学徒橡木法杖",
+      "FormulaCost": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 12
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 5
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 67
+        }
+      ],
+      "ShowType": {
+        "value": 16,
+        "name": "Formula"
+      },
+      "EquipmentDescription": "词缀效果\n[color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]",
+      "Price": 113,
+      "AuctionPrice": 1000,
+      "EquipmentDisassembly": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 4
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 1
+        }
+      ],
+      "OrnamentType": null,
+      "EquipmentType": {
+        "value": 1,
+        "name": "Weapon"
+      },
+      "Icon": "ui://EquipmentIcon/Equipment_110004",
+      "Trade": {
+        "value": 3,
+        "name": "Mage"
+      },
+      "Tier": 1,
+      "Star": 1,
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "QualityParam": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 0,
+          "Num": 120
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 1,
+          "Num": 190
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 2,
+          "Num": 400
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 3,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 4,
+          "Num": 40
+        }
+      ],
+      "NewSkillStar": [],
+      "InitLib": [],
+      "UpgradeLib": []
+    },
+    {
+      "$type": "Zombie.Table.CfgHeroEquip",
+      "ID": 110005,
+      "EquipmentName": "学徒魔导书",
+      "FormulaName": "学徒魔导书",
+      "FormulaCost": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 12
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 5
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 67
+        }
+      ],
+      "ShowType": {
+        "value": 16,
+        "name": "Formula"
+      },
+      "EquipmentDescription": "词缀效果\n[color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]",
+      "Price": 113,
+      "AuctionPrice": 1000,
+      "EquipmentDisassembly": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 4
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 1
+        }
+      ],
+      "OrnamentType": null,
+      "EquipmentType": {
+        "value": 1,
+        "name": "Weapon"
+      },
+      "Icon": "ui://EquipmentIcon/Equipment_110005",
+      "Trade": {
+        "value": 4,
+        "name": "Healer"
+      },
+      "Tier": 1,
+      "Star": 1,
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "QualityParam": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 0,
+          "Num": 120
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 1,
+          "Num": 190
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 2,
+          "Num": 400
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 3,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 4,
+          "Num": 40
+        }
+      ],
+      "NewSkillStar": [],
+      "InitLib": [],
+      "UpgradeLib": []
+    }
+  ],
+  "tbequipmentenhancelevel": [
+    {
+      "$type": "Zombie.Table.CfgEquipmentEnhanceLevel",
+      "ID": 11000100,
+      "EquipmentId": 110001,
+      "Level": 0,
+      "Attribute": [
+        {
+          "$type": "Zombie.Table.Common.Attribute",
+          "AttributeID": 4107,
+          "AttributeValue": 60
+        },
+        {
+          "$type": "Zombie.Table.Common.Attribute",
+          "AttributeID": 4101,
+          "AttributeValue": 724
+        }
+      ],
+      "UpgradeNeed": [],
+      "EquipmentDisassembly": []
+    },
+    {
+      "$type": "Zombie.Table.CfgEquipmentEnhanceLevel",
+      "ID": 11000200,
+      "EquipmentId": 110002,
+      "Level": 0,
+      "Attribute": [
+        {
+          "$type": "Zombie.Table.Common.Attribute",
+          "AttributeID": 4100,
+          "AttributeValue": 50
+        },
+        {
+          "$type": "Zombie.Table.Common.Attribute",
+          "AttributeID": 4101,
+          "AttributeValue": 322
+        }
+      ],
+      "UpgradeNeed": [],
+      "EquipmentDisassembly": []
+    },
+    {
+      "$type": "Zombie.Table.CfgEquipmentEnhanceLevel",
+      "ID": 11000300,
+      "EquipmentId": 110003,
+      "Level": 0,
+      "Attribute": [
+        {
+          "$type": "Zombie.Table.Common.Attribute",
+          "AttributeID": 4100,
+          "AttributeValue": 91
+        },
+        {
+          "$type": "Zombie.Table.Common.Attribute",
+          "AttributeID": 4101,
+          "AttributeValue": 322
+        }
+      ],
+      "UpgradeNeed": [],
+      "EquipmentDisassembly": []
+    },
+    {
+      "$type": "Zombie.Table.CfgEquipmentEnhanceLevel",
+      "ID": 11000400,
+      "EquipmentId": 110004,
+      "Level": 0,
+      "Attribute": [
+        {
+          "$type": "Zombie.Table.Common.Attribute",
+          "AttributeID": 4100,
+          "AttributeValue": 50
+        },
+        {
+          "$type": "Zombie.Table.Common.Attribute",
+          "AttributeID": 4101,
+          "AttributeValue": 322
+        }
+      ],
+      "UpgradeNeed": [],
+      "EquipmentDisassembly": []
+    },
+    {
+      "$type": "Zombie.Table.CfgEquipmentEnhanceLevel",
+      "ID": 11000500,
+      "EquipmentId": 110005,
+      "Level": 0,
+      "Attribute": [
+        {
+          "$type": "Zombie.Table.Common.Attribute",
+          "AttributeID": 4100,
+          "AttributeValue": 30
+        },
+        {
+          "$type": "Zombie.Table.Common.Attribute",
+          "AttributeID": 4101,
+          "AttributeValue": 322
+        }
+      ],
+      "UpgradeNeed": [],
+      "EquipmentDisassembly": []
+    }
+  ]
+}

@@ -60,6 +60,10 @@ public sealed class BlacksmithSave
 [Initialize(InstallType.Startup, true)]
 public sealed class BlacksmithEntity : XEntity
 {
+    /// <summary>Owned hero explicitly selected for the current trading page.</summary>
+    public int selectedHero
+    { get; private set; }
+
     /// <summary>Selected recipe, or zero before selection.</summary>
     public int selectedRecipe
     { get; private set; }
@@ -80,6 +84,24 @@ public sealed class BlacksmithEntity : XEntity
         var setting = Config.Excel.blacksmithSettingConfig[60002];
 
         return tasks.IsClaimed(setting.RequiredTaskID);
+    }
+
+    /// <summary>Finds the configured construction task only after legal construction has committed.</summary>
+    /// <param name="village">Authoritative village and building state.</param>
+    /// <param name="tasks">Committed feature access receipts.</param>
+    /// <returns>The satisfied construction definition, or null before access or construction.</returns>
+    public Config.Task GetConstructionTask(HomeVillageEntity village, TaskCollectionEntity tasks)
+    {
+        if (!IsAvailable(tasks))
+            return null;
+
+        var setting = Config.Excel.blacksmithSettingConfig[60002];
+        var definition = Config.Excel.taskConfig[setting.ConstructionTaskID];
+        if (definition.TaskConditionType != Config.ETaskConditionType.BuildingUpLevelTo
+            || definition.Param1 != setting.ID || definition.FinishValue != 1)
+            throw new InvalidOperationException("Forge construction task does not match its building.");
+
+        return village.buildings.Level(setting.ID) >= definition.FinishValue ? definition : null;
     }
 
     /// <summary>Returns recipes available at the constructed level.</summary>
@@ -119,6 +141,86 @@ public sealed class BlacksmithEntity : XEntity
     public void SelectEquipment(long id)
     {
         selectedEquipment = id;
+    }
+
+    /// <summary>Selects an actually owned buyer without transferring equipment or currency.</summary>
+    /// <param name="village">Current authoritative ownership.</param>
+    /// <param name="heroId">Requested owned hero key.</param>
+    /// <returns>Whether this owned buyer was selected.</returns>
+    public bool SelectHero(HomeVillageEntity village, int heroId)
+    {
+        if (!village.heroes.Contains(heroId))
+            return false;
+
+        Cancel();
+        selectedHero = heroId;
+
+        return true;
+    }
+
+    /// <summary>Captures original-unit attributes from the single committed equipment ownership record.</summary>
+    /// <param name="village">Authoritative village aggregate.</param>
+    /// <param name="heroId">Actually owned hero key.</param>
+    /// <returns>A detached attribute projection, or null for an unowned hero.</returns>
+    public BlacksmithAttributes CaptureAttributes(HomeVillageEntity village, int heroId)
+    {
+        if (!village.heroes.Contains(heroId))
+            return null;
+
+        var hero = Config.Excel.blacksmithHeroConfig[heroId];
+        var saved = village.Snapshot().blacksmith;
+
+        var result = new BlacksmithAttributes {
+            heroId = heroId,
+            ruleVersion = Config.Excel.blacksmithSettingConfig[60002].AttributeVersion,
+            baseAttack = hero.BaseAttack,
+            baseHealth = hero.BaseHealth,
+            baseArmor = hero.BaseArmor
+        };
+
+        if (saved.equipped.TryGetValue(heroId, out var equipment))
+        {
+            var recipe = Config.Excel.blacksmithRecipeConfig[equipment.recipeId];
+            result.equipmentAttack = recipe.Attack;
+            result.equipmentHealth = recipe.Health;
+            result.equipmentArmor = recipe.Armor;
+            result.equipmentIds = new[] { equipment.id };
+        }
+
+        return result;
+    }
+
+    /// <summary>Counts real equipped owners independently of equipment pieces and distinct slots.</summary>
+    /// <param name="village">Authoritative village aggregate.</param>
+    /// <returns>Number of actually owned heroes wearing an equipment instance.</returns>
+    public int CountEquippedHeroes(HomeVillageEntity village)
+    {
+        return village.Snapshot().blacksmith.equipped.Keys.Count(village.heroes.Contains);
+    }
+
+    /// <summary>Counts the real equipment instances worn by one owned hero.</summary>
+    /// <param name="village">Authoritative village aggregate.</param>
+    /// <param name="heroId">Requested owned hero key.</param>
+    /// <returns>Equipped pieces for the supported weapon slot.</returns>
+    public int CountEquippedPieces(HomeVillageEntity village, int heroId)
+    {
+        return village.heroes.Contains(heroId) && village.Snapshot().blacksmith.equipped.ContainsKey(heroId) ? 1 : 0;
+    }
+
+    /// <summary>Returns the actual distinct slot types without pretending one weapon occupies several parts.</summary>
+    /// <param name="village">Authoritative village aggregate.</param>
+    /// <param name="heroId">Requested owned hero key.</param>
+    /// <returns>Detached configured slot identities.</returns>
+    public int[] GetEquippedSlots(HomeVillageEntity village, int heroId)
+    {
+        if (!village.heroes.Contains(heroId))
+            return Array.Empty<int>();
+
+        var saved = village.Snapshot().blacksmith;
+        if (!saved.equipped.TryGetValue(heroId, out var equipment))
+            return Array.Empty<int>();
+
+        return new[] { Config.Excel.blacksmithRecipeConfig[equipment.recipeId].Slot };
     }
 
     /// <summary>Changes quantity within the recovered per-order limit.</summary>
@@ -187,7 +289,8 @@ public sealed class BlacksmithEntity : XEntity
     /// <returns>Localized rejection or zero.</returns>
     private int Forge(HomeVillageSave next)
     {
-        if (selectedRecipe == 0)
+        if (selectedRecipe == 0 || quantity <= 0
+            || quantity > Config.Excel.blacksmithSettingConfig[60002].MaxQuantity)
             return Config.Excel.TEXT_BLACKSMITH_NO_SELECTION;
 
         var recipe = Config.Excel.blacksmithRecipeConfig[selectedRecipe];
@@ -229,27 +332,74 @@ public sealed class BlacksmithEntity : XEntity
         if (equipment == null)
             return Config.Excel.TEXT_BLACKSMITH_NO_STOCK;
 
-        if (next.heroId == 0)
+        int buyer = selectedHero != 0 ? selectedHero : next.heroId;
+        if (buyer == 0 || (buyer != next.heroId && !next.recruit.heroes.Contains(buyer)))
             return Config.Excel.TEXT_BLACKSMITH_NO_HERO;
 
         var recipe = Config.Excel.blacksmithRecipeConfig[equipment.recipeId];
-        var hero = Config.Excel.blacksmithHeroConfig[next.heroId];
-        if (recipe.Trade != hero.Trade)
+        var hero = Config.Excel.blacksmithHeroConfig[buyer];
+        if (recipe.Trade != (int)BlacksmithTrade.Common && recipe.Trade != hero.Trade)
             return Config.Excel.TEXT_BLACKSMITH_INCOMPATIBLE;
 
-        if (next.heroGold < recipe.Price)
+        if (!HomeVillageEntity.SpendHeroGold(next, buyer, recipe.Price))
             return Config.Excel.TEXT_BLACKSMITH_NO_GOLD;
 
-        next.heroGold -= recipe.Price;
         next.blacksmith.revenue = checked(next.blacksmith.revenue + recipe.Price);
         next.blacksmith.shelf.Remove(equipment);
-        if (next.blacksmith.equipped.TryGetValue(next.heroId, out var previous))
+        if (next.blacksmith.equipped.TryGetValue(buyer, out var previous))
             next.blacksmith.shelf.Add(previous);
 
-        next.blacksmith.equipped[next.heroId] = equipment;
+        next.blacksmith.equipped[buyer] = equipment;
         next.blacksmith.sold.TryGetValue(recipe.ID, out long count);
         next.blacksmith.sold[recipe.ID] = checked(count + 1);
 
         return 0;
     }
+}
+
+/// <summary>Original trade boundary needed by compatible equipment transactions.</summary>
+internal enum BlacksmithTrade
+{
+    /// <summary>Equipment usable by every hero trade in the original configuration.</summary>
+    Common = 999
+}
+
+/// <summary>Detached original-unit battle input derived from committed ownership, never a second saved truth.</summary>
+public sealed class BlacksmithAttributes
+{
+    /// <summary>Configured original-unit attribute projection version.</summary>
+    public int ruleVersion
+    { get; set; }
+
+    /// <summary>Actually owned hero key.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Level-one attack in original absolute units.</summary>
+    public int baseAttack
+    { get; set; }
+
+    /// <summary>Level-one health in original absolute units.</summary>
+    public int baseHealth
+    { get; set; }
+
+    /// <summary>Level-one armor in original absolute units.</summary>
+    public int baseArmor
+    { get; set; }
+
+    /// <summary>Original absolute attack provided by the equipped weapon.</summary>
+    public int equipmentAttack
+    { get; set; }
+
+    /// <summary>Original absolute health provided by the equipped weapon.</summary>
+    public int equipmentHealth
+    { get; set; }
+
+    /// <summary>Original absolute armor provided by the equipped weapon.</summary>
+    public int equipmentArmor
+    { get; set; }
+
+    /// <summary>Equipment instances that produced these values.</summary>
+    public long[] equipmentIds
+    { get; set; } = Array.Empty<long>();
 }

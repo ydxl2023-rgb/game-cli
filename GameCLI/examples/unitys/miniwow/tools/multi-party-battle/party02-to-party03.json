@@ -1,0 +1,135 @@
+{
+  "before": "s5-party-candidate-02",
+  "after": "s5-party-candidate-03",
+  "beforeManifestSha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3",
+  "afterManifestSha256": "6b0851df76e4396651c63eb0fd68bc14b1207b6a72519447fd50984d8de31f85",
+  "added": [
+    {
+      "path": "client/Assets/Editor/MiniwowBlacksmithCatalogSetup.cs",
+      "bytes": 7760,
+      "sha256": "5dbc4508d8a17b4ab7cbed8d664bd0a7e2dcfefe3932451368dd6efd4f5a2327"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBlacksmithCatalogSetup.cs.meta",
+      "bytes": 243,
+      "sha256": "379da23aff2ef86ff7270e281fe87040719f1fb2bf481c9a7674bfcf67286e14"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBlacksmithConfirmationSetup.cs",
+      "bytes": 6973,
+      "sha256": "1d815ea230a40831b562806b3a8a945bd8bdc3875701f2fa2322cabc5b8fe8ad"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBlacksmithConfirmationSetup.cs.meta",
+      "bytes": 243,
+      "sha256": "90f419272ba051435a79b9542d21fcc1d0dba00b16bb5812c34646ae757a78ef"
+    }
+  ],
+  "removed": [],
+  "changed": [
+    {
+      "path": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab",
+      "before": {
+        "path": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab",
+        "bytes": 116390,
+        "sha256": "8609e503ee4d7a6cd745428d23abe36e8b22f4af72d2cba829d8eff90dddac6c"
+      },
+      "after": {
+        "path": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab",
+        "bytes": 116378,
+        "sha256": "fc1a728d22c071c912416da8f047b43d5f0e769181a7a01ac072a9726c472f37"
+      }
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab",
+      "before": {
+        "path": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab",
+        "bytes": 77819,
+        "sha256": "82911182255f3ad39634eeccf61d67ab9169453d8c1e8d71ef38a58891847f29"
+      },
+      "after": {
+        "path": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab",
+        "bytes": 80419,
+        "sha256": "e9b6bd2aa6f62864e7f9fa421ff283ec2435fac379311db8e7c9581f80e048bf"
+      }
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Micros/UIBlacksmithEntry.prefab",
+      "before": {
+        "path": "client/Assets/Data/Widgets/Common/Micros/UIBlacksmithEntry.prefab",
+        "bytes": 17942,
+        "sha256": "926a1ea760d390e545c99bfc8b5458bdf93a29669e50facdd8b8a37641f6f5f7"
+      },
+      "after": {
+        "path": "client/Assets/Data/Widgets/Common/Micros/UIBlacksmithEntry.prefab",
+        "bytes": 17925,
+        "sha256": "9d4fce9a788209a18dfcb63cd804a87360c3f8482c66bd1afd84d3af862e8753"
+      }
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBlacksmithSetup.cs",
+      "before": {
+        "path": "client/Assets/Editor/MiniwowBlacksmithSetup.cs",
+        "bytes": 10471,
+        "sha256": "22e77f488a279a214f1b5fa312512db600a5dec897f949c0c55a0383c76e44c0"
+      },
+      "after": {
+        "path": "client/Assets/Editor/MiniwowBlacksmithSetup.cs",
+        "bytes": 10653,
+        "sha256": "fa2541e9864f16f6f2b94c9a2528e9668860f92b0af48ac27d784aa5d26e143a"
+      }
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowPartyBattleSetup.cs",
+      "before": {
+        "path": "client/Assets/Editor/MiniwowPartyBattleSetup.cs",
+        "bytes": 13766,
+        "sha256": "7a2a695d8391001a0ab25b6789efe93c4e99b08cab7718de32fee28f1ab513b4"
+      },
+      "after": {
+        "path": "client/Assets/Editor/MiniwowPartyBattleSetup.cs",
+        "bytes": 16258,
+        "sha256": "efb5164447a79aa7cf4e8cd6ee3f2fcb4cda7c4787b6f36e02356d27193bcd8e"
+      }
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowUiPolishSetup.cs",
+      "before": {
+        "path": "client/Assets/Editor/MiniwowUiPolishSetup.cs",
+        "bytes": 23960,
+        "sha256": "6dab04881522ada2f9d9dddbd60dda191ca39890eb8599fa5b06994ceb4ba549"
+      },
+      "after": {
+        "path": "client/Assets/Editor/MiniwowUiPolishSetup.cs",
+        "bytes": 23969,
+        "sha256": "9811cbdce24909ebfbccdaa38f7cf3aa879638554c9c9c87c11a0c788fd6fee8"
+      }
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs",
+      "before": {
+        "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs",
+        "bytes": 6286,
+        "sha256": "29f5eb5a9061756dc2e8191fbc12b8a74316385c71d4910aa4bb9be5f7bf4318"
+      },
+      "after": {
+        "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs",
+        "bytes": 6722,
+        "sha256": "3b8966e12ef0beefc20b7f499532fac1560922207eb30ce4b9307ffdb8631941"
+      }
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithConfirm.cs",
+      "before": {
+        "path": "client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithConfirm.cs",
+        "bytes": 1471,
+        "sha256": "e7bb8865ca92fcde482a7f73d387fd1ca6944d6591908cd38d3fd0097f7bc268"
+      },
+      "after": {
+        "path": "client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithConfirm.cs",
+        "bytes": 1936,
+        "sha256": "9901ad0fde7379313a10faa98e708f9b49ee018353f40b7dc3dfc3bb14bbf0f7"
+      }
+    }
+  ]
+}

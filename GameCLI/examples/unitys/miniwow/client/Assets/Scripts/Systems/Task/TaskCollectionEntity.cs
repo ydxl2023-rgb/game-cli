@@ -116,8 +116,8 @@ public sealed class TaskCollectionEntity : XEntity
         return tasks.TryGetValue(id, out var task) && task.status == TaskStatus.Claimed;
     }
 
-    /// <summary>Finds the first pending reward, then the first active task in chapter order.</summary>
-    /// <returns>The selected task, or null when the chapter has been fully claimed.</returns>
+    /// <summary>Prioritizes chapter rewards, issued side rewards, then active tasks in chapter order.</summary>
+    /// <returns>The selected task, or null when no supported task remains.</returns>
     public TaskEntity GetTrackedTask()
     {
         foreach (int id in chapterTasks)
@@ -125,6 +125,17 @@ public sealed class TaskCollectionEntity : XEntity
             if (tasks[id].status == TaskStatus.Completed)
                 return tasks[id];
         }
+
+        TaskEntity sideReward = null;
+        foreach (var task in tasks.Values)
+        {
+            if (task.status == TaskStatus.Completed && !chapterTasks.Contains(task.configuration.ID)
+                && (sideReward == null || task.configuration.ID < sideReward.configuration.ID))
+                sideReward = task;
+        }
+
+        if (sideReward != null)
+            return sideReward;
 
         foreach (int id in chapterTasks)
         {

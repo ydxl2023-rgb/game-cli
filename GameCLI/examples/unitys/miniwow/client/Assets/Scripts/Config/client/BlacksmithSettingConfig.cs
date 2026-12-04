@@ -43,6 +43,18 @@ namespace Config
         public float ForgeSeconds { get; private set; }
 
         /// <summary>
+        /// AttributeVersion
+        /// </summary>
+        [JsonProperty]
+        public int AttributeVersion { get; private set; }
+
+        /// <summary>
+        /// Approved one-time construction objective
+        /// </summary>
+        [JsonProperty]
+        public int ConstructionTaskID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BlacksmithSetting exists)

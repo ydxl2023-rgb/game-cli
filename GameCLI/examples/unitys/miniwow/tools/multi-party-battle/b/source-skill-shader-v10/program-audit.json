@@ -1,0 +1,756 @@
+{
+  "sourceSha256": "407266da1c171b3e98fd55fb7eef283a781121c3e5d71f503bae590bd9b3613f",
+  "programs": [
+    {
+      "index": 1,
+      "sha256": "efa4372d1a4ecfa128c905af6524946f8d2010dae6ea7fef6f45ac021b4102e4",
+      "activeUniforms": [
+        "_AddColor",
+        "_IsGenerateAlpha",
+        "_MainTex",
+        "_MainTex_ST",
+        "_MaskPower"
+      ]
+    },
+    {
+      "index": 2,
+      "sha256": "a68a587cc5cdfd0e36902129411cffe64bc1f4c05a579f7af8ec1e434fd56496",
+      "activeUniforms": [
+        "_AddColor",
+        "_AddColor2",
+        "_IsGenerateAlpha",
+        "_MainTex",
+        "_MainTex_ST",
+        "_MaskPower",
+        "_Tex2",
+        "_Tex2_ST"
+      ]
+    },
+    {
+      "index": 7,
+      "sha256": "eae987311e54d38e9863726699651df40d986d5f18157c3109618a1dd369103c",
+      "activeUniforms": [
+        "_AddColor",
+        "_IsGenerateAlpha",
+        "_MainTex",
+        "_MainTex_ST",
+        "_MaskPower",
+        "_Time",
+        "_UVNoiseAni",
+        "_UVNoiseIntensity",
+        "_UVNoiseTex"
+      ]
+    },
+    {
+      "index": 20,
+      "sha256": "02de70ffb65d12a93f2440b39bbdd5de599f817d49eba8c12075a3f6aa85bc1c",
+      "activeUniforms": [
+        "_AddColor",
+        "_IsGenerateAlpha",
+        "_MainTex",
+        "_MainTex_ST",
+        "_MaskPower"
+      ]
+    },
+    {
+      "index": 23,
+      "sha256": "0027abc6e622f19c61719abe8df45f4244222234c87bb0f6923cac7086bf8b9b",
+      "activeUniforms": [
+        "_AddColor",
+        "_IsGenerateAlpha",
+        "_MainTex",
+        "_MainTex_ST",
+        "_MaskPower"
+      ]
+    },
+    {
+      "index": 95,
+      "sha256": "c7599e9845712eebb6eafd42f1943b3b220463e1ebc6bbefbacc31b080906bad",
+      "activeUniforms": [
+        "_AddColor",
+        "_IsGenerateAlpha",
+        "_MainRotate",
+        "_MainTex",
+        "_MainTex_ST",
+        "_MaskPower",
+        "_Time",
+        "_UVNoiseAni",
+        "_UVNoiseIntensity",
+        "_UVNoiseTex"
+      ]
+    },
+    {
+      "index": 145,
+      "sha256": "5b364fb859cdfff3c3289089ca960a0ec4c04cbbbc59062ba9a024147472b702",
+      "activeUniforms": [
+        "_AddColor",
+        "_ClipBox",
+        "_IsGenerateAlpha",
+        "_MainTex",
+        "_MainTex_ST",
+        "_MaskPower"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "1Add_mat",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "4724550475657956364",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "1AB_mat",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-270177966810260154",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_fire_7",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "908280271607413167",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_object_5",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-5401033211826809119",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_smoke_6",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "1100805114295259615",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_strike_3",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-5369559828529281652",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_ray_4",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-4008979585444063884",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_glow_11",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-8782343763210515938",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_mask_6",
+      "programs": [
+        2
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-4006043208666408208",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "magic_runecircle_ADD",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "2539193806263520908",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_aperture_8",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "496607020467477249",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "lightray2_ADD",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "1331815031356795703",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_zd_biaoqiang_01",
+      "programs": [
+        23
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-9190033282678842055",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "POWERCUSTOM",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_tail_12",
+      "programs": [
+        95
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-6355220476566827896",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "MAINROTATION",
+        "MAINUVCLAMP",
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_stone_1",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-8729943733458291866",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_shuibing_01",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-748931819199225810",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_aperture_13",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-4884443510665208698",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_zd_gongjian_01",
+      "programs": [
+        23
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "968562174360081326",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "POWERCUSTOM",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_tex_daoguang_2x2_02",
+      "programs": [
+        7
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "4319725884905623875",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_tex_daoguang_2x2_03",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "1615449555376230822",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "line_sharp_AB",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-1377835138128499990",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_object_3",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "8149248181794983262",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "circlestretchy_AB",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "8359447505412215187",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ring_ADD",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "5219618855619026640",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "slash_ADD",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "2969060973362343273",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_glow_14",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "1152783165857905381",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "Flash31bcg",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "8286437718595608538",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "Flare15bcg",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-7015736490039385812",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "FlashGroundCG",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-3039083676095152903",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "triangle_soft_ADD",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-2166829246178800826",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "Glow1cg",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "3029278216464841908",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "Flash21bcg",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-3098552221386376347",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "TwoSides9",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "-6083401224517136000",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_mat_smoke_7",
+      "programs": [
+        145
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "1568373184989518392",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "UISTENCILCUT",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "decal_scorch_AB",
+      "programs": [
+        1
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "8562594090360774545",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    },
+    {
+      "name": "ef_tex_zhua_3x3_01",
+      "programs": [
+        20
+      ],
+      "identity": {
+        "bundle": "research\\downloaded-bundles\\assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+        "bundleSha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3",
+        "cab": "CAB-7c8d3f5d35aaf5ef0944161f30ceba91",
+        "materialPathId": "1646047155879873871",
+        "shaderCab": "archive:/CAB-b58404befc9f38f1a4ac4acc500b4281/CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "shaderPathId": "6343347784163577601"
+      },
+      "keywords": [
+        "MAINUVCLAMP",
+        "MAINUVCUSTOM",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ]
+    }
+  ]
+}

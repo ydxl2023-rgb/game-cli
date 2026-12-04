@@ -38,6 +38,14 @@ public sealed class ReqBlacksmithQuantity : UIRequestEvent
 /// <summary>Cancels the confirmation without spending resources.</summary>
 public sealed class ReqBlacksmithCancel : UIRequestEvent { }
 
+/// <summary>Requests trading for a specific owned hero from the original buyer list.</summary>
+public sealed class ReqBlacksmithSelectHero : UIRequestEvent
+{
+    /// <summary>Owned buyer identity.</summary>
+    public int heroId
+    { get; set; }
+}
+
 /// <summary>Displays recipes, saved equipment and the recruited hero.</summary>
 [Config("Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
@@ -62,8 +70,12 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
     /// <summary>Projects committed entity data into the selected page.</summary>
     /// <param name="forge">Recipe and transaction rules.</param>
     /// <param name="village">Committed inventory.</param>
-    public void Invalidate(BlacksmithEntity forge, HomeVillageEntity village)
+    /// <returns>Whether the current view accepted the projection.</returns>
+    public bool Invalidate(BlacksmithEntity forge, HomeVillageEntity village)
     {
+        if (!vm)
+            return false;
+
         var saved = village.Snapshot();
         var setting = Config.Excel.blacksmithSettingConfig[60002];
         vm.Gold = village.Count(setting.RepairCurrencyID).ToString();
@@ -95,13 +107,15 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
                 vm.Entries.Add(entry);
         }
 
-        vm.HeroText = saved.heroId == 0 ? CommonText.Get(Config.Excel.TEXT_BLACKSMITH_NO_HERO)
-            : CommonText.Get(Config.Excel.blacksmithHeroConfig[saved.heroId].NameTextID)
-                + "\n" + string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_HERO_GOLD), saved.heroGold);
-        string weapon = saved.blacksmith.equipped.TryGetValue(saved.heroId, out var equipped)
-            ? CommonText.Get(Config.Excel.blacksmithRecipeConfig[equipped.recipeId].NameTextID)
-            : CommonText.Get(Config.Excel.TEXT_BLACKSMITH_EMPTY);
-        vm.EquipmentText = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_EQUIPPED), weapon);
+        RefreshHeroes(village);
+
+        return true;
+    }
+
+    /// <summary>Shows the current buyer's equipment choices after a real list selection.</summary>
+    public void ShowTradingShelf()
+    {
+        SelectTab(1);
     }
 
     /// <summary>Displays a localized transaction result.</summary>
@@ -136,6 +150,51 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
         vm.CollectClick = OnCollectClick;
 
         return true;
+    }
+
+    /// <summary>Refreshes existing buyer rows without duplicating list subscriptions.</summary>
+    /// <param name="village">Committed ownership and personal currency.</param>
+    private void RefreshHeroes(HomeVillageEntity village)
+    {
+        if (vm.Heroes == null)
+            vm.Heroes = new VList<VMBlacksmithHero>();
+
+        int[] ids = village.heroes.GetHeroIds();
+        var equipped = village.Snapshot().blacksmith.equipped;
+        for (int index = 0; index < ids.Length; index++)
+        {
+            int id = ids[index];
+            var definition = Config.Excel.blacksmithHeroConfig[id];
+            var row = index < vm.Heroes.Count ? vm.Heroes[index] : new VMBlacksmithHero();
+            row.heroId = id;
+            row.Head = definition.HeadIconPath;
+            row.HeadFrame = definition.HeadFramePath;
+            row.TradeIcon = definition.TradeIconPath;
+            row.EmptyWeapon = definition.EmptyWeaponPath;
+            row.NameText = CommonText.Get(definition.NameTextID);
+            row.Power = Config.Excel.fightModelConfig.TryGetValue(id, out var model) && model.Power > 0
+                ? model.Power.ToString() : "";
+            row.Level = definition.BaseLevel.ToString();
+            var owned = village.heroes.Find(id);
+            row.FirstStarVisible = owned.initialStar >= 1;
+            row.SecondStarVisible = owned.initialStar >= 2;
+            row.ThirdStarVisible = owned.initialStar >= 3;
+            row.HeroGold = village.ReadHeroGold(id).ToString();
+            row.EquipmentVisible = equipped.TryGetValue(id, out var item);
+            row.EmptyWeaponVisible = !row.EquipmentVisible;
+            if (item != null)
+            {
+                row.Equipment = Config.Excel.blacksmithRecipeConfig[item.recipeId].IconPath;
+                row.EquipmentTier = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_EQUIPMENT_LEVEL),
+                    Config.Excel.blacksmithRecipeConfig[item.recipeId].Level * 10);
+            }
+
+            if (index == vm.Heroes.Count)
+                vm.Heroes.Add(row);
+        }
+
+        while (vm.Heroes.Count > ids.Length)
+            vm.Heroes.RemoveAt(vm.Heroes.Count - 1);
     }
 
     /// <summary>Preserves existing rows when their stable identities have not changed.</summary>

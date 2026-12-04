@@ -169,6 +169,20 @@ public static class MiniwowUiAdaptationSetup
         ApplyLayouts(dryRun, assetNames: assets);
     }
 
+    /// <summary>Reapplies installed forge layout rules after rebuilding the original buyer page.</summary>
+    /// <param name="dryRun">Whether to inspect the reconstructed assets without saving changes.</param>
+    public static void ApplyEquipmentLayouts(bool dryRun)
+    {
+        string[] assets = new[] {
+            "UIBlacksmith",
+            "UIBlacksmithConfirm",
+            "UIBlacksmithEntry",
+            "UIBlacksmithMaterial"
+        };
+
+        ApplyLayouts(dryRun, assetNames: assets);
+    }
+
     /// <summary>Validates exact asset paths and applies explicit native anchor edits.</summary>
     /// <param name="dryRun">Whether to inspect the result without saving assets.</param>
     /// <param name="repairOnly">Whether to save only reviewed problem prefabs.</param>

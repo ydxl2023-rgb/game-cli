@@ -25,6 +25,10 @@ internal sealed class FightRuleSnapshot
     internal IReadOnlyDictionary<int, Config.FightPlay> plays
     { get; private set; }
 
+    /// <summary>Original-unit owned attributes frozen at the same boundary as rules and playback.</summary>
+    internal IReadOnlyDictionary<int, BlacksmithAttributes> attributes
+    { get; private set; } = new Dictionary<int, BlacksmithAttributes>();
+
     /// <summary>Copies the current product configuration exactly once at match creation.</summary>
     /// <param name="stageId">Requested stage.</param>
     internal FightRuleSnapshot(int stageId)
@@ -38,6 +42,14 @@ internal sealed class FightRuleSnapshot
         plays = Copy(Config.Excel.fightPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
     }
 
+    /// <summary>Freezes owned attribute inputs without retaining caller-owned arrays or equipment identities.</summary>
+    /// <param name="stageId">Selected configured stage.</param>
+    /// <param name="owned">Detached original-unit attribute inputs.</param>
+    internal FightRuleSnapshot(int stageId, BlacksmithAttributes[] owned) : this(stageId)
+    {
+        attributes = Copy(owned.ToDictionary(row => row.heroId, row => row));
+    }
+
     /// <summary>Copies frozen inputs without reading subsequently installed configuration.</summary>
     /// <param name="original">Previously captured match inputs.</param>
     private FightRuleSnapshot(FightRuleSnapshot original)
@@ -47,6 +59,7 @@ internal sealed class FightRuleSnapshot
         waves = Copy(original.waves);
         models = Copy(original.models.ToDictionary(pair => pair.Key, pair => pair.Value));
         plays = Copy(original.plays.ToDictionary(pair => pair.Key, pair => pair.Value));
+        attributes = Copy(original.attributes.ToDictionary(pair => pair.Key, pair => pair.Value));
     }
 
     /// <summary>Creates independent calculation inputs for a new owner of the same attempt.</summary>

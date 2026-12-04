@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Config;
@@ -14,7 +15,7 @@ public enum RecruitStepKind
     Receive,
     /// <summary>Breaks the existing story whistle without replaying the introductory movie.</summary>
     Fracture,
-    /// <summary>Runs the original configured first normal recruitment.</summary>
+    /// <summary>Runs configured normal recruitment after its original introduction.</summary>
     Call
 }
 
@@ -43,6 +44,34 @@ public sealed class RecruitSave
     /// <summary>Committed normal-call hero whose result presentation has not been acknowledged.</summary>
     public int pendingCall
     { get; set; }
+
+    /// <summary>Accepted normal-call identities retained after result acknowledgement.</summary>
+    public HashSet<string> callReceipts
+    { get; set; } = new HashSet<string>();
+
+    /// <summary>Identity of the durable result currently awaiting acknowledgement.</summary>
+    public string pendingCallReceipt
+    { get; set; } = string.Empty;
+
+    /// <summary>Whether the pending draw added a previously unowned hero.</summary>
+    public bool pendingCallNewHero
+    { get; set; }
+
+    /// <summary>Fragment amount committed by the pending draw, not the star-up threshold.</summary>
+    public int pendingCallFragments
+    { get; set; }
+
+    /// <summary>Version of the approved local fixed-pool rule used by the pending result.</summary>
+    public int pendingCallRuleVersion
+    { get; set; }
+
+    /// <summary>State of the local repeat-call random stream committed with each result.</summary>
+    public uint randomState
+    { get; set; }
+
+    /// <summary>Distinguishes a valid zero random state from an old save without a stream.</summary>
+    public bool randomInitialized
+    { get; set; }
 }
 
 /// <summary>Owns interaction selection and atomic recruitment rules.</summary>
@@ -64,9 +93,15 @@ public sealed class RecruitEntity : XEntity
     /// <returns>The available step, or null when this resident has no interaction.</returns>
     public RecruitStep FindStep(int buildingId, HomeVillageSave saved, TaskCollectionEntity tasks)
     {
-        return Excel.recruitStepConfig.Values.FirstOrDefault(step => step.BuildingID == buildingId
+        var introduction = Excel.recruitStepConfig.Values.FirstOrDefault(step => step.BuildingID == buildingId
             && tasks.IsClaimed(step.RequiredTaskID) && !saved.recruit.completed.Contains(step.ID)
             && tasks.GetTask(step.ID).status == TaskStatus.Active);
+        if (introduction != null)
+            return introduction;
+
+        return Excel.recruitStepConfig.Values.FirstOrDefault(step => step.BuildingID == buildingId
+            && (RecruitStepKind)step.Kind == RecruitStepKind.Call && tasks.IsClaimed(step.RequiredTaskID)
+            && saved.recruit.completed.Contains(step.ID) && saved.recruit.regularCount > 0);
     }
 
     /// <summary>Selects one available conversation for presentation.</summary>
@@ -146,32 +181,78 @@ public sealed class RecruitEntity : XEntity
         return true;
     }
 
-    /// <summary>Commits the original first-call configuration on the village's detached candidate.</summary>
+    /// <summary>Preserves the existing direct-call entry while assigning a new transaction identity.</summary>
     /// <param name="next">Detached inventory and hero transaction.</param>
-    /// <param name="step">Source-backed first-call definition.</param>
+    /// <param name="step">Source-backed introductory call definition.</param>
     /// <param name="tasks">Current actual feature and task prerequisites.</param>
-    /// <returns>Whether one first normal call was committed.</returns>
+    /// <returns>Whether one new normal call was committed.</returns>
     public bool Call(HomeVillageSave next, RecruitStep step, TaskCollectionEntity tasks)
     {
+        return Call(next, step, tasks, Guid.NewGuid().ToString("N"));
+    }
+
+    /// <summary>Commits one idempotent fixed-pool draw using the approved local repeat rule.</summary>
+    /// <param name="next">Detached inventory, ownership and receipt transaction.</param>
+    /// <param name="step">Original cost and guaranteed first-result definition.</param>
+    /// <param name="tasks">Current prerequisite receipts.</param>
+    /// <param name="transactionId">Identity retained by retries of the same user operation.</param>
+    /// <returns>Whether one previously uncommitted draw was applied to the candidate.</returns>
+    public bool Call(HomeVillageSave next, RecruitStep step, TaskCollectionEntity tasks, string transactionId)
+    {
         if ((RecruitStepKind)step.Kind != RecruitStepKind.Call || !tasks.IsClaimed(step.RequiredTaskID)
-            || tasks.GetTask(step.ID).status != TaskStatus.Active || next.recruit.regularCount != 0
-            || next.recruit.completed.Contains(step.ID) || next.recruit.pendingCall != 0)
+            || next.recruit.pendingCall != 0 || string.IsNullOrEmpty(transactionId)
+            || next.recruit.callReceipts.Contains(transactionId) || step.CostItemID <= 0 || step.CostCount <= 0)
             return false;
 
-        var candidates = Excel.recruitHeroConfig.Values.Where(hero => hero.TaskID == step.ID).ToArray();
-        if (candidates.Length != 3 || !candidates.Any(hero => hero.ID == step.HeroID)
-            || next.heroId == step.HeroID || next.recruit.heroes.Contains(step.HeroID)
-            || step.CostItemID <= 0 || step.CostCount <= 0)
+        bool first = next.recruit.regularCount == 0;
+        if (first && (tasks.GetTask(step.ID).status != TaskStatus.Active
+            || next.recruit.completed.Contains(step.ID)))
+            return false;
+
+        if (!first && !next.recruit.completed.Contains(step.ID))
+            return false;
+
+        var candidates = Excel.recruitHeroConfig.Values.Where(hero => hero.TaskID == step.ID)
+            .OrderBy(hero => hero.ID).ToArray();
+        if (candidates.Length != 3 || !candidates.Any(hero => hero.ID == step.HeroID))
+            return false;
+
+        var rules = candidates.Select(hero => Excel.recruitResultConfig[hero.ID]).ToArray();
+        if (rules.Any(rule => rule.RepeatWeight <= 0 || rule.DuplicateFragments <= 0 || rule.ChipID <= 0))
             return false;
 
         next.items.TryGetValue(step.CostItemID, out long count);
-        if (count < step.CostCount)
+        if (count < step.CostCount || next.recruit.regularCount == long.MaxValue)
+            return false;
+
+        uint state = next.recruit.randomInitialized ? next.recruit.randomState
+            : BitConverter.ToUInt32(Guid.NewGuid().ToByteArray(), 0);
+        int heroId = first ? step.HeroID : Draw(rules, ref state);
+        bool owned = next.heroId == heroId || next.recruit.heroes.Contains(heroId);
+        if (first && owned)
+            return false;
+
+        var result = Excel.recruitResultConfig[heroId];
+        int fragments = owned ? result.DuplicateFragments : 0;
+        next.items.TryGetValue(result.ChipID, out long pieces);
+        if (pieces > long.MaxValue - fragments)
             return false;
 
         next.items[step.CostItemID] = count - step.CostCount;
-        next.recruit.heroes.Add(step.HeroID);
-        next.recruit.regularCount = checked(next.recruit.regularCount + 1);
-        next.recruit.pendingCall = step.HeroID;
+        if (owned)
+            next.items[result.ChipID] = pieces + fragments;
+        else
+            next.recruit.heroes.Add(heroId);
+
+        next.recruit.regularCount++;
+        next.recruit.pendingCall = heroId;
+        next.recruit.pendingCallReceipt = transactionId;
+        next.recruit.pendingCallNewHero = !owned;
+        next.recruit.pendingCallFragments = fragments;
+        next.recruit.pendingCallRuleVersion = 1;
+        next.recruit.randomState = state;
+        next.recruit.randomInitialized = true;
+        next.recruit.callReceipts.Add(transactionId);
         next.recruit.completed.Add(step.ID);
 
         return true;
@@ -189,5 +270,31 @@ public sealed class RecruitEntity : XEntity
         next.recruit.pendingHorn = 0;
 
         return true;
+    }
+
+    /// <summary>Advances the persisted local LCG and selects a configured weight without modulo bias.</summary>
+    /// <param name="rules">Ordered supported candidates and their approved local weights.</param>
+    /// <param name="state">Detached random state committed only with a successful draw.</param>
+    /// <returns>The selected source hero identity.</returns>
+    private static int Draw(RecruitResult[] rules, ref uint state)
+    {
+        uint total = checked((uint)rules.Sum(rule => rule.RepeatWeight));
+        uint threshold = unchecked(0u - total) % total;
+        do
+        {
+            state = unchecked(state * 1664525u + 1013904223u);
+        }
+        while (state < threshold);
+
+        uint selected = state % total;
+        foreach (var rule in rules)
+        {
+            if (selected < rule.RepeatWeight)
+                return rule.ID;
+
+            selected -= (uint)rule.RepeatWeight;
+        }
+
+        throw new InvalidOperationException("Configured recruitment weights did not cover the selected value.");
     }
 }

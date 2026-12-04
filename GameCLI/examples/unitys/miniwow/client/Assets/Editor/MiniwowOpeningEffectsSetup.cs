@@ -268,18 +268,24 @@ public static class MiniwowOpeningEffectsSetup
         var data = source["material"];
         bool standard = (string)data["m_Name"] == "Default-ParticleSystem";
         string destination = (string)source["outputFolder"] ?? folder;
+        bool battle = destination == "Assets/Data/Widgets/BattleEntry/RecoveredSkills";
+        string shaderName = standard ? "Particles/Standard Unlit"
+            : battle ? "Miniwow/SourceBattleParticle" : "Miniwow/RecoveredOpeningParticle";
+        var shader = Shader.Find(shaderName);
+        if (!shader)
+            throw new InvalidOperationException("Missing recovered particle shader: " + shaderName);
+
         string path = destination + "/" + (string)data["m_Name"] + ".mat";
         var material = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (!material)
         {
-            material = new Material(Shader.Find(standard ? "Particles/Standard Unlit"
-                : "Miniwow/RecoveredOpeningParticle"));
+            material = new Material(shader);
 
             AssetDatabase.CreateAsset(material, path);
         }
 
-        if (standard)
-            material.shader = Shader.Find("Particles/Standard Unlit");
+        if (standard || battle)
+            material.shader = shader;
 
         var properties = data["m_SavedProperties"];
         foreach (var pair in properties["m_Floats"])

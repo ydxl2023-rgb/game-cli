@@ -85,6 +85,96 @@ namespace Config
         public bool IsElite { get; private set; }
 
         /// <summary>
+        /// SkillID
+        /// </summary>
+        [JsonProperty]
+        public int SkillID { get; private set; }
+
+        /// <summary>
+        /// SkillTargetCount
+        /// </summary>
+        [JsonProperty]
+        public int SkillTargetCount { get; private set; }
+
+        /// <summary>
+        /// SkillDamageBps
+        /// </summary>
+        [JsonProperty]
+        public int SkillDamageBps { get; private set; }
+
+        /// <summary>
+        /// SkillHits
+        /// </summary>
+        [JsonProperty]
+        public int SkillHits { get; private set; }
+
+        /// <summary>
+        /// SkillHeals
+        /// </summary>
+        [JsonProperty]
+        public bool SkillHeals { get; private set; }
+
+        /// <summary>
+        /// SkillAddAttack
+        /// </summary>
+        [JsonProperty]
+        public bool SkillAddAttack { get; private set; }
+
+        /// <summary>
+        /// ComboRateBps
+        /// </summary>
+        [JsonProperty]
+        public int ComboRateBps { get; private set; }
+
+        /// <summary>
+        /// BlockRateBps
+        /// </summary>
+        [JsonProperty]
+        public int BlockRateBps { get; private set; }
+
+        /// <summary>
+        /// CounterRateBps
+        /// </summary>
+        [JsonProperty]
+        public int CounterRateBps { get; private set; }
+
+        /// <summary>
+        /// SkillBuffRounds
+        /// </summary>
+        [JsonProperty]
+        public int SkillBuffRounds { get; private set; }
+
+        /// <summary>
+        /// LifeStealBps
+        /// </summary>
+        [JsonProperty]
+        public int LifeStealBps { get; private set; }
+
+        /// <summary>
+        /// LifeStealRounds
+        /// </summary>
+        [JsonProperty]
+        public int LifeStealRounds { get; private set; }
+
+        /// <summary>
+        /// EnemyAttack
+        /// </summary>
+        [JsonProperty]
+        public int EnemyAttack { get; private set; }
+
+        /// <summary>
+        /// EnemyHealth
+        /// </summary>
+        [JsonProperty]
+        public int EnemyHealth { get; private set; }
+
+        /// <summary>
+        /// EnemyArmor
+        /// </summary>
+        [JsonProperty]
+        public int EnemyArmor { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightModel exists)

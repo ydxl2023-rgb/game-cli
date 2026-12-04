@@ -85,7 +85,7 @@ public static class MiniwowUiPolishSetup
         nodes["MaterialTitle"].GetComponent<Text>().color = new Color32(255, 245, 228, 255);
         nodes["MaterialTitle"].GetComponent<Text>().fontSize = 45;
         nodes["Quantity"].GetComponent<Text>().color = new Color32(23, 70, 0, 255);
-        nodes["Cost"].gameObject.SetActive(false);
+        MiniwowBlacksmithConfirmationSetup.Configure(root);
         nodes["MaterialBack"].GetComponent<Image>().color = new Color32(181, 152, 101, 255);
     }
 

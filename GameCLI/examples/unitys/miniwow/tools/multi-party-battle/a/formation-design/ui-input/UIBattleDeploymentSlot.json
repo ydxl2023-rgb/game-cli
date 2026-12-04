@@ -1,0 +1,319 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIBattleDeploymentSlot",
+  "referenceResolution": {
+    "width": 199.5,
+    "height": 175.5
+  },
+  "nodes": [
+    {
+      "id": "UIBattleDeploymentSlot",
+      "name": "UIBattleDeploymentSlot",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 199.5,
+        "height": 175.5
+      },
+      "children": [
+        {
+          "id": "Occupied",
+          "name": "Occupied",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 199.5,
+            "height": 175.5
+          },
+          "children": [
+            {
+              "id": "Occupied_0",
+              "name": "Occupied_0",
+              "element": "Image",
+              "rect": {
+                "x": 28.5,
+                "y": 66.0,
+                "width": 144.0,
+                "height": 103.5
+              },
+              "children": []
+            },
+            {
+              "id": "BodyPosition",
+              "name": "BodyPosition",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0
+              },
+              "children": [
+                {
+                  "id": "BodySize",
+                  "name": "BodySize",
+                  "element": "Container",
+                  "rect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  },
+                  "children": [
+                    {
+                      "id": "Body",
+                      "name": "Body",
+                      "element": "Image",
+                      "rect": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 0,
+                        "height": 0
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "Occupied_4",
+              "name": "Occupied_4",
+              "element": "Image",
+              "rect": {
+                "x": 18.75,
+                "y": 124.05,
+                "width": 162.0,
+                "height": 44.4
+              },
+              "children": [],
+              "sourceAlpha": 0.800000011920929,
+              "sourceColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            {
+              "id": "TradeIcon",
+              "name": "TradeIcon",
+              "element": "Image",
+              "rect": {
+                "x": 133.5,
+                "y": 108.0,
+                "width": 52.5,
+                "height": 51.45
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "Empty",
+          "name": "Empty",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 199.5,
+            "height": 175.5
+          },
+          "children": [
+            {
+              "id": "Empty_0",
+              "name": "Empty_0",
+              "element": "Image",
+              "rect": {
+                "x": 28.5,
+                "y": 66.0,
+                "width": 144.0,
+                "height": 103.5
+              },
+              "children": []
+            },
+            {
+              "id": "Empty_3",
+              "name": "Empty_3",
+              "element": "Image",
+              "rect": {
+                "x": 28.5,
+                "y": -21.0,
+                "width": 142.5,
+                "height": 187.5
+              },
+              "children": []
+            },
+            {
+              "id": "Empty_4",
+              "name": "Empty_4",
+              "element": "Image",
+              "rect": {
+                "x": 18.75,
+                "y": 124.05,
+                "width": 162.0,
+                "height": 44.4
+              },
+              "children": [],
+              "sourceAlpha": 0.800000011920929,
+              "sourceColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Locked",
+          "name": "Locked",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 199.5,
+            "height": 175.5
+          },
+          "children": [
+            {
+              "id": "Locked_0",
+              "name": "Locked_0",
+              "element": "Image",
+              "rect": {
+                "x": 28.5,
+                "y": 66.0,
+                "width": 144.0,
+                "height": 103.5
+              },
+              "children": [],
+              "sourceAlpha": 0.5
+            },
+            {
+              "id": "Locked_1",
+              "name": "Locked_1",
+              "element": "Image",
+              "rect": {
+                "x": 70.5,
+                "y": 39.0,
+                "width": 60.0,
+                "height": 87.0
+              },
+              "children": [],
+              "sourceAlpha": 0.5
+            },
+            {
+              "id": "Locked_4",
+              "name": "Locked_4",
+              "element": "Image",
+              "rect": {
+                "x": 18.75,
+                "y": 124.05,
+                "width": 162.0,
+                "height": 44.4
+              },
+              "children": [],
+              "sourceAlpha": 0.800000011920929,
+              "sourceColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NextUnlock",
+          "name": "NextUnlock",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 199.5,
+            "height": 175.5
+          },
+          "children": [
+            {
+              "id": "NextUnlock_0",
+              "name": "NextUnlock_0",
+              "element": "Image",
+              "rect": {
+                "x": 28.5,
+                "y": 66.0,
+                "width": 144.0,
+                "height": 103.5
+              },
+              "children": [],
+              "sourceAlpha": 0.5
+            },
+            {
+              "id": "NextUnlock_1",
+              "name": "NextUnlock_1",
+              "element": "Image",
+              "rect": {
+                "x": 70.5,
+                "y": 39.0,
+                "width": 60.0,
+                "height": 87.0
+              },
+              "children": [],
+              "sourceAlpha": 0.5
+            },
+            {
+              "id": "NextUnlock_4",
+              "name": "NextUnlock_4",
+              "element": "Image",
+              "rect": {
+                "x": 18.75,
+                "y": 124.05,
+                "width": 162.0,
+                "height": 44.4
+              },
+              "children": [],
+              "sourceAlpha": 0.800000011920929,
+              "sourceColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            {
+              "id": "UnlockText",
+              "name": "UnlockText",
+              "element": "Text",
+              "rect": {
+                "x": 42,
+                "y": 124.5,
+                "width": 115.5,
+                "height": 43.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30,
+                "alignment": "left",
+                "color": "#FF2B2B"
+              }
+            }
+          ]
+        },
+        {
+          "id": "RemoveClick",
+          "name": "RemoveClick",
+          "element": "Button",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 199.5,
+            "height": 175.5
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

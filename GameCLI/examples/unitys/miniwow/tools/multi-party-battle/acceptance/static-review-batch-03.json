@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "generatedUtc": "2026-12-04T13:01:12.916851+00:00",
+  "reviewer": "/root/r_static",
+  "implementationIndependent": true,
+  "status": "passed-static-final-candidate03",
+  "dynamicAcceptance": "incomplete until final candidate03 native/UI replay",
+  "sourceCandidateSha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3",
+  "reviewedDelivery": {
+    "path": "D:/sv_client/miniwow-mw-b/GameCLI/examples/unitys/miniwow/tools/multi-party-battle/b/equipment-video-batch-02",
+    "sha256": "0ab134ce0a6f3f1ad2b52485134e75018f5f3646b47674d851ac3266fd017315",
+    "candidateSha256": "d865fa28b15d58b3a74f8f51076c91e5a0e624ef43cdb19cacf6a1295893051c",
+    "patchSha256": "5ef388d4208baeea251d53662e451820d75b09b2178759f3a104a20d45c56a3d"
+  },
+  "operations": "Read-only original/package/product/evidence; no Unity/PlayerPrefs/build/generator/patch executed. Only own JSON/Library evidence written.",
+  "sourceDrift": "Previous batch02 required rules/source-study/CONFIGURATION/SYSTEMS/FRAMEWORK read and actual stale559 raw output retained; no baseline refresh. Actual specific UI/framework methods re-read.",
+  "packageVerification": {
+    "generatedUtc": "2026-12-04T12:46:06.104560+00:00",
+    "deliverySha256": "0ab134ce0a6f3f1ad2b52485134e75018f5f3646b47674d851ac3266fd017315",
+    "candidateSha256": "d865fa28b15d58b3a74f8f51076c91e5a0e624ef43cdb19cacf6a1295893051c",
+    "packageFileHashesVerified": 17,
+    "candidateSourcesVerified": 12,
+    "baselineMainHashesVerified": 10,
+    "inMemoryPatchMatchesAll12DeliveredSources": true,
+    "patchPaths": [
+      "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs",
+      "client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithConfirm.cs",
+      "client/Assets/Editor/MiniwowUiPolishSetup.cs",
+      "tools/blacksmith-ui/UIBlacksmithConfirm.json",
+      "tools/ui-polish/design.py",
+      "client/Assets/Editor/MiniwowBlacksmithSetup.cs",
+      "tools/ui-adaptation/build_rules.py",
+      "tools/ui-adaptation/layout-rules.json",
+      "tools/blacksmith-ui/UIBlacksmithEntry.json",
+      "client/Assets/Editor/MiniwowPartyBattleSetup.cs",
+      "client/Assets/Editor/MiniwowBlacksmithConfirmationSetup.cs",
+      "client/Assets/Editor/MiniwowBlacksmithCatalogSetup.cs"
+    ],
+    "pythonSourcesParse": true,
+    "confirmSchemaUniqueNames": true,
+    "safeRegionPathsExist": true,
+    "nativeCatalogLookupNamesUnique": true,
+    "scope": "Read-only in-memory normalized-text patch reconstruction only. No patch applied, generators/import/build/Unity not run."
+  },
+  "referenceMethods": [
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIShopHeroCom.cs",
+      "sha256": "5ffab40d5f76ffa86f0a412a20b22a3fb55eada42819430174c400ddce5a1065",
+      "actualMethodsRead": "Refresh; OnClickDealBtn"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIEquipmentDealView.cs",
+      "sha256": "c6cef3da89854c4096f0bf6f573965f148eaacfec18ccef613a19d2c2eafd09e",
+      "actualMethodsRead": "OnShow; OnRenderDealList; OnClickDealBtn"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIForgeView.cs",
+      "sha256": "f743ef12014280d963ee80c171fc74b0e1c6e916a2f3c8d68917b6e7509542eb",
+      "actualMethodsRead": "OnShow; OnNumChanged; OnClickForgeBtn; GetMaxNum; CloseView"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIShopPaperCom.cs",
+      "sha256": "b7df2706fbc83e13f458f12af00bcfbad2807ed4478203e77d6d571192185141",
+      "actualMethodsRead": "Refresh; ScrollToTop; OnClickPaper"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/ForgeProxy.cs",
+      "sha256": "65925798f8767dddd33e3e135da6205f1b21acc7ccb66420591c60962213715e",
+      "actualMethodsRead": "DealWithHero; SellEquipment; OnSellEquipment; ForgeEquipment"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Runtime/Metadata/MetadataSyncFactory.cs",
+      "sha256": "e6f8d48d2d4206db72456ac5ac89f237af2d8b4ba7d3dcc34fc71599135172e4",
+      "actualMethodsRead": "SyncText.Sync; SyncVisible.Sync; SyncScrollRect.Sync/Add/Remove/UnSync"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Runtime/UIWidget.cs",
+      "sha256": "9e68c8cad4021eaf93f79f3fe105a15028a9d48d744cc467d2960ef43acaa6b7",
+      "actualMethodsRead": "Ref; Bind; Unref; VM property index dispatch"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget.extension/Runtime/Scripts/UISystem.cs",
+      "sha256": "ca5ad74e067b179be1acc37b40e7a7b3ea46553d46baf354ccdf711e811ba637",
+      "actualMethodsRead": "OpenWidget<T>; TryGetWidget<T>; CloseWidget(Type[]/Type)"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+      "sha256": "530c2b0166eeefd26327f2ad367382c144d05c117ee98671d6ef20708e31ac66",
+      "actualMethodsRead": "OnSelect; OnSelectHero; OnAction; CloseConfirmation; CloseBlacksmith"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithEntry.cs",
+      "sha256": "ef6edf95c20b14e045e245bcb737b13edcd7095423de459bb49b05be9c5c233d",
+      "actualMethodsRead": "Bind; OnSelectClick"
+    },
+    {
+      "path": "client/Assets/Scripts/Common/SafeAreaLayout.cs",
+      "sha256": "07ce7d7ae95b2229c3ad2dfa5a453e1cb554b03f699aa78faa590854869cebc0",
+      "actualMethodsRead": "Region.Apply; Apply; ApplyScreen"
+    }
+  ],
+  "mechanismComparisons": [
+    {
+      "reference": "UIShopHeroCom.Refresh/OnClickDealBtn -> UIEquipmentDealView.OnShow/OnRenderDealList/OnClickDealBtn -> ForgeProxy.DealWithHero/SellEquipment/OnSellEquipment",
+      "inputValidation": "RealHeroData and equipment identity, actualName/Gold/Price; profession fit and insufficient personalGold refused.",
+      "stateCommit": "DealWithHero marks dealing/notify only; SellEquipment success ack mutates actualHero/storage; close callback is not economic commit.",
+      "failureCleanup": "Failed ack does not execute successful replacement.",
+      "targetDifference": "Approved immediate local aggregate transaction retained. Patch only projects true buyer/name/wallet/Price and Sell caption; entity ownership/profession/wallet revalidation and commit/cancel unchanged."
+    },
+    {
+      "reference": "UIForgeView.OnShow/OnNumChanged/GetMaxNum/OnClickForgeBtn",
+      "inputValidation": "Forge shows actualFormulaCost/have/need, quantity1..10/max; validates all materials on confirm.",
+      "stateCommit": "Success server ack adds forged goods; cancel closes with no forge request.",
+      "failureCleanup": "Insufficient material gives feedback; page owns callbacks.",
+      "targetDifference": "Keep sameMaterialsVList and listeners, clear rows onSell and restore onForge, no extra subscription or economic state; existing Unref removes slider/max listeners."
+    },
+    {
+      "reference": "UIShopPaperCom.Refresh/ScrollToTop/OnClickPaper",
+      "inputValidation": "RealCfg IDs stored per row; scroll does not invent selection.",
+      "stateCommit": "Click opens selected record; payment is separate explicit request.",
+      "failureCleanup": "No economic commit in scroll/display.",
+      "targetDifference": "Currentvm.identity/shelf event unchanged. Stretch sameSelectClick to235.5x337.5 row; original childArt/Name/Price retained; relativeCatalog top79.5/94.5 fixed, Viewport fillsEntries; separateHeroesViewport/Content untouched."
+    },
+    {
+      "reference": "UIWidget.Ref; actualSyncText/Visible/ScrollRect; UISystem actualOpen/TryGet/Close overloads",
+      "inputValidation": "Metadata order drives index dispatch; SyncVisible usesRectTransform/Boxed<bool>; SyncText only setsText.",
+      "stateCommit": "3VM fields appended after11 oldfields; formalMetadata14 must be generated. ExistingMaterials Remove/Add lifecycle retained.",
+      "failureCleanup": "Existing Type[] close/noncachedUnref retained, no newasync/generation/coroutine.",
+      "targetDifference": "Font32/BestFit24..32/Wrap concrete display change still needs actual glyph/render check."
+    }
+  ],
+  "bindingAudit": {
+    "oldFields": [
+      "materials",
+      "paperIcon",
+      "title",
+      "cost",
+      "quantity",
+      "feedback",
+      "confirmText",
+      "equipmentIcon",
+      "quantityVisible",
+      "confirmClick",
+      "cancelClick"
+    ],
+    "newFields": [
+      "materials",
+      "paperIcon",
+      "title",
+      "cost",
+      "quantity",
+      "feedback",
+      "confirmText",
+      "equipmentIcon",
+      "quantityVisible",
+      "confirmClick",
+      "cancelClick",
+      "popupTitle",
+      "forgeVisible",
+      "saleVisible"
+    ],
+    "oldOrderPreserved": true,
+    "targets": {
+      "popupTitle": "PopupTitle.Text/SyncText",
+      "forgeVisible": "ForgeVisible.RectTransform/SyncVisible",
+      "saleVisible": "SaleVisible.RectTransform/SyncVisible"
+    },
+    "requiredNativeStep": "formalwidget-metadata dry-run noissue14fields ->generate ->validate-existing/Inspector",
+    "wrappers": "Transparent full-page groups preserve originalObjects/Components/MaterialsTemplate. SafeAreaLayout serialized target refs remain and coordinate conversion reads actual fullpage parent."
+  },
+  "authoringConsistency": {
+    "confirmation": "NarrowApply and existingBindForge invoke sameConfigure; Cost active underSaleVisible; ConfirmText nativefont/BestFit maintained.",
+    "catalog": "NarrowApply/existingBindList shareConfigure; rowbinder/Apply shareConfigureRow; actualroot235.5x337.5 retained despite int reference236x338.",
+    "source": "FormalConfirm/EntryJSON, design.py, binder, layout-rules/build_rules newWrapper paths and parent-relativeCatalog offsets inspected; unique targetNames and allsafeRegionPaths verified.",
+    "watcher": "4operation branches return before commonSaveAssets/Refresh. Preview LoadAssetAtPath only; Apply identity/Edit/SHA gate, then onlyconfirmation orcatalog+row SaveAsPrefabAsset; finally unload. No installer/fullgeneration run.",
+    "requestFiles": "All4JSON exactoperations reviewed; apply placeholders must be replaced by corresponding freshpreview SHA."
+  },
+  "findings": [],
+  "I01Impact": {
+    "requiresNaturalReplay": false,
+    "basis": "Patch runtime scope onlyBlacksmithConfirm projection/VM. NoEntity/System/HomeVillage/Recruit/Fight/Task behavior, economicConfig/resource oractionID changes. ExistingI01 financial/multiplayer outcome valid by differences; focusedUI replay covers changedclick/display consumer.",
+    "condition": "Finalcandidate03 diff must match planned12source/Metadata/3nativeprefabs+meta; reassess if unrelatedbehavior/config drifts."
+  },
+  "evidenceReuse": [
+    "R01-R06/P/B/I01/I02/I03/P06/I04 unaffected domain/runtime evidence remains valid by finaldiff; do not replay unrelatednatural chain.",
+    "E01-E06 unchanged economic rule/atomicity evidence preserved, with focusedcurrentForge/Sell UI proving changed consumer.",
+    "Unchangedresource/Shader/model/animation evidence reused; no fullaudit/import."
+  ],
+  "independentRetest": [
+    "3defect repro: fullsaleaction-price caption fit; realbuyer/wallet/Price visible andForge material/title hidden; first/fifthcatalogRow visible+trueRaycast/scroll.",
+    "ExistingequipmentUI sequence recipe/forge/material/quantity/max/shelf/buyer/sale/cancel/insufficient/validtransaction/refresh/return/reopen singleResponse.",
+    "1920/2400full+safe recordedcontinuous transitions/sizeReturn;2160/2340geometry; metadata14/Inspector/GUID/listlinks/Console0. No pixel-count/newthreshold."
+  ],
+  "candidate03FinalVerification": "6095 actual files/4add8change0remove exacthash+diff verified; code149/architecture196 currentSourceSHA and14bindings pass; focused independentUI acceptance remains.",
+  "noCommitPushPublish": true,
+  "guardCorrection": {
+    "generatedUtc": "2026-12-04T12:52:46.184412+00:00",
+    "reviewer": "/root/r_static",
+    "status": "passed-static",
+    "scope": "Three guard conditions only; read-only no Unity or product mutation.",
+    "originalFailure": {
+      "path": "client/Library/GameCLI/MultiPartyBattle/integration-equipment-batch-03/equipment-catalog-repair-result.json",
+      "sha256": "d8e4f2965c9bfbfa43e9bf4e920125c0c6bdceadc05d7df52f25b07e9d8fd8ca",
+      "meaning": "Guard rejected expected real asset before SaveAsPrefabAsset. Preserve failure log."
+    },
+    "roots": [
+      {
+        "path": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab",
+        "rootName": "UIBlacksmith",
+        "sha256": "fc1a728d22c071c912416da8f047b43d5f0e769181a7a01ac072a9726c472f37",
+        "rootGameObjectFileId": "3669001496234716878",
+        "rootComponentFileIds": [
+          "9216225746324056783",
+          "2244180961766172259",
+          "8075885489188731600"
+        ],
+        "rootMonoBehaviourGuids": [
+          "1204f7469c42f7547a76a4603ee4c2da",
+          "5b7f74b16dd9318479e041df7d9434f4"
+        ],
+        "metadataConfirmed": true,
+        "rootCarriesUiBlacksmith": false
+      },
+      {
+        "path": "client/Assets/Data/Widgets/Common/Micros/UIBlacksmithEntry.prefab",
+        "rootName": "UIBlacksmithEntry",
+        "sha256": "9d4fce9a788209a18dfcb63cd804a87360c3f8482c66bd1afd84d3af862e8753",
+        "rootGameObjectFileId": "3460062168918188917",
+        "rootComponentFileIds": [
+          "5081547513100488233",
+          "3312166170955832769",
+          "11163027021960338"
+        ],
+        "rootMonoBehaviourGuids": [
+          "f8ab59af0d47d294fbd93597f7a552df",
+          "5b7f74b16dd9318479e041df7d9434f4"
+        ],
+        "metadataConfirmed": true,
+        "rootCarriesUiBlacksmith": false
+      }
+    ],
+    "framework": {
+      "path": "client/LocalPackages/com.oathx.widget.extension/Runtime/Scripts/UISystem.cs",
+      "sha256": "ca5ad74e067b179be1acc37b40e7a7b3ea46553d46baf354ccdf711e811ba637",
+      "actualMethods": "CreateWidget<T>403-405 and CreateWidget(Type)451-453 get existing widget or AddComponent before BindWidget. Asset does not need serialized main UIWidget to be a valid page.",
+      "rowMechanism": "SyncScrollRect.Add retrieves existing row IWidget and Ref; real row root Metadata verified. Changed name/Metadata guard retains row identity check."
+    },
+    "changes": [
+      {
+        "path": "client/Assets/Editor/MiniwowBlacksmithCatalogSetup.cs",
+        "beforeSha256": "a65731c88c8aa1734ea8898d05a6dcec7b27f3c08443b91331821802885125bd",
+        "afterSha256": "5dbc4508d8a17b4ab7cbed8d664bd0a7e2dcfefe3932451368dd6efd4f5a2327",
+        "diff": "--- B-reviewed-v2/client/Assets/Editor/MiniwowBlacksmithCatalogSetup.cs\n+++ M-guard-fix/client/Assets/Editor/MiniwowBlacksmithCatalogSetup.cs\n@@ -91,7 +91,7 @@\n     /// <param name=\"root\">Existing forge page owned by the caller.</param>\n     public static void Configure(GameObject root)\n     {\n-        if (!root.GetComponent<UIBlacksmith>())\n+        if (root.name != \"UIBlacksmith\" || !root.GetComponent<Oathx.Widget.Metadata>())\n             throw new InvalidOperationException(\"Catalog repair received another page.\");\n \n         var names = new[] { \"CatalogVisible\", \"CatalogPanel\", \"Entries\", \"Viewport\", \"Content\" };\n@@ -127,7 +127,7 @@\n     /// <param name=\"root\">Only the existing typed recipe or shelf row.</param>\n     public static void ConfigureRow(GameObject root)\n     {\n-        if (!root.GetComponent<UIBlacksmithEntry>())\n+        if (root.name != \"UIBlacksmithEntry\" || !root.GetComponent<Oathx.Widget.Metadata>())\n             throw new InvalidOperationException(\"Catalog row repair received another widget.\");\n \n         var button = root.GetComponentsInChildren<Button>(true).Single(item => item.name == \"SelectClick\");\n"
+      },
+      {
+        "path": "client/Assets/Editor/MiniwowBlacksmithSetup.cs",
+        "beforeSha256": "3063765d5135c819972b7de6c76ec37cc1a66fd350feb37d3f178a03fcfd0ed5",
+        "afterSha256": "fa2541e9864f16f6f2b94c9a2528e9668860f92b0af48ac27d784aa5d26e143a",
+        "diff": "--- B-reviewed-v2/client/Assets/Editor/MiniwowBlacksmithSetup.cs\n+++ M-guard-fix/client/Assets/Editor/MiniwowBlacksmithSetup.cs\n@@ -111,7 +111,7 @@\n                     }\n                 }\n                 rect.localScale = Vector3.one;\n-                if (root.GetComponent<UIBlacksmithEntry>())\n+                if (root.name == \"UIBlacksmithEntry\")\n                     MiniwowBlacksmithCatalogSetup.ConfigureRow(root);\n             }\n             else\n"
+      }
+    ],
+    "conclusion": "Page/row guard name+Metadata is compatible with actual prefab/loader. Exact hardcoded asset path, Edit/identity gates, page+row SHA checks and ScrollRect consumer-link check remain. Existing row binder branch now matches authoring-time root identity. No unrelated UIWidget added.",
+    "impact": "Editor guard correctness only, no runtime/economic/I01 change. Include these two source SHA differences in final candidate03. Native repair and dynamic UI still require owner-run evidence."
+  },
+  "finalCandidate03": {
+    "generatedUtc": "2026-12-04T13:01:12.916851+00:00",
+    "reviewer": "/root/r_static",
+    "status": "passed-static-final-candidate03",
+    "candidateSha256": "6b0851df76e4396651c63eb0fd68bc14b1207b6a72519447fd50984d8de31f85",
+    "fileCount": 6095,
+    "allCurrentFilesMatched": true,
+    "diff": {
+      "added": [
+        "client/Assets/Editor/MiniwowBlacksmithCatalogSetup.cs",
+        "client/Assets/Editor/MiniwowBlacksmithCatalogSetup.cs.meta",
+        "client/Assets/Editor/MiniwowBlacksmithConfirmationSetup.cs",
+        "client/Assets/Editor/MiniwowBlacksmithConfirmationSetup.cs.meta"
+      ],
+      "changed": [
+        "client/Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab",
+        "client/Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab",
+        "client/Assets/Data/Widgets/Common/Micros/UIBlacksmithEntry.prefab",
+        "client/Assets/Editor/MiniwowBlacksmithSetup.cs",
+        "client/Assets/Editor/MiniwowPartyBattleSetup.cs",
+        "client/Assets/Editor/MiniwowUiPolishSetup.cs",
+        "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs",
+        "client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithConfirm.cs"
+      ],
+      "removed": [],
+      "declarationMatched": true
+    },
+    "verificationReports": [
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/code-s5-joint-03-final.json",
+        "sha256": "bf2af0ee01da5d7e33c9fb0ced36c443feb53abf1a06de6bfdecc12f4be728a8",
+        "sourceCount": 149,
+        "status": "passed",
+        "allSourcesCurrentlyMatch": true,
+        "limitations": [
+          "Syntax checks only; Unity compilation and business behavior are not verified.",
+          "Multiline initialized local boundaries, member spacing and return spacing are checked; other functional grouping, comment meaning, VM/entity null guards and framework lifecycle ownership require review.",
+          "Assets/Scripts/Config is the generated Excel directory and is excluded from project style checks; inspect excluded paths.",
+          "Only active default preprocessor branches and direct base-class declarations are analyzed.",
+          "OX031 checks owned asset filenames and C# type declarations with UNITY_EDITOR defined, including when --system is used. Known unseparated ticket prefixes MW/TASK/ISSUE/BUG/TICKET and separated ticket IDs are detected; other formats and semantic naming require review. Shader contents, third-party and generated sources are outside this naming check."
+        ],
+        "excluded": [
+          "Assets/Scripts/Config/client/ActorConfig.cs",
+          "Assets/Scripts/Config/client/BattleEntryConfig.cs",
+          "Assets/Scripts/Config/client/BlacksmithCostConfig.cs",
+          "Assets/Scripts/Config/client/BlacksmithHeroConfig.cs",
+          "Assets/Scripts/Config/client/BlacksmithMaterialConfig.cs",
+          "Assets/Scripts/Config/client/BlacksmithRecipeConfig.cs",
+          "Assets/Scripts/Config/client/BlacksmithSettingConfig.cs",
+          "Assets/Scripts/Config/client/CommonTextConfig.cs",
+          "Assets/Scripts/Config/client/ExcelEnumDefine.cs",
+          "Assets/Scripts/Config/client/ExploreDispatchEventConfig.cs",
+          "Assets/Scripts/Config/client/ExploreDispatchHeroConfig.cs",
+          "Assets/Scripts/Config/client/ExploreDispatchSettingConfig.cs",
+          "Assets/Scripts/Config/client/ExploreJourneyConfig.cs",
+          "Assets/Scripts/Config/client/FightLaneConfig.cs",
+          "Assets/Scripts/Config/client/FightModelConfig.cs",
+          "Assets/Scripts/Config/client/FightPlayConfig.cs",
+          "Assets/Scripts/Config/client/FightRuleConfig.cs",
+          "Assets/Scripts/Config/client/FightWaveConfig.cs",
+          "Assets/Scripts/Config/client/FunctionSystemConfig.cs",
+          "Assets/Scripts/Config/client/HomeBuildingConditionConfig.cs",
+          "Assets/Scripts/Config/client/HomeBuildingConfig.cs",
+          "Assets/Scripts/Config/client/HomeBuildingCostConfig.cs",
+          "Assets/Scripts/Config/client/HomeBuildingGoodsConfig.cs",
+          "Assets/Scripts/Config/client/HomeBuildingItemConfig.cs",
+          "Assets/Scripts/Config/client/HomeBuildingLevelConfig.cs",
+          "Assets/Scripts/Config/client/HomeHospitalSettingConfig.cs",
+          "Assets/Scripts/Config/client/HomeInnSettingConfig.cs",
+          "Assets/Scripts/Config/client/HomeOpeningConfig.cs",
+          "Assets/Scripts/Config/client/HomeSettlementConfig.cs",
+          "Assets/Scripts/Config/client/OpeningDialogueConfig.cs",
+          "Assets/Scripts/Config/client/OpeningRescueConfig.cs",
+          "Assets/Scripts/Config/client/RecruitDialogueConfig.cs",
+          "Assets/Scripts/Config/client/RecruitHeroConfig.cs",
+          "Assets/Scripts/Config/client/RecruitResultConfig.cs",
+          "Assets/Scripts/Config/client/RecruitStepConfig.cs",
+          "Assets/Scripts/Config/client/SceneConfig.cs",
+          "Assets/Scripts/Config/client/ShopGoodsConfig.cs",
+          "Assets/Scripts/Config/client/ShopSettingConfig.cs",
+          "Assets/Scripts/Config/client/TaskChapterConfig.cs",
+          "Assets/Scripts/Config/client/TaskConfig.cs",
+          "Assets/Scripts/Config/client/TaskGuideConfig.cs",
+          "Assets/Scripts/Config/client/TaskSettingConfig.cs",
+          "Assets/Scripts/Config/client/TaskUnlockConfig.cs",
+          "Assets/Scripts/Config/client/VillageSettingConfig.cs",
+          "Assets/Scripts/Config/client/VillageTaskConfig.cs",
+          "Assets/Scripts/Config/common/Excel.cs",
+          "Assets/Scripts/Config/language/LanguageConfig.cs"
+        ]
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/architecture-s5-joint-03-final.json",
+        "sha256": "1d9f4f3c77ed79c09e8a645b459d6adfb1008da56abfa760111260dc6ec9332c",
+        "sourceCount": 196,
+        "status": "passed",
+        "allSourcesCurrentlyMatch": true,
+        "limitations": [
+          "Source-symbol analysis without Unity assemblies; compilation and runtime behavior require separate verification.",
+          "All handwritten Assets/Scripts sources supply context; Systems/<module> defines the enforced ownership boundary. Composition outside Systems is outside this rule.",
+          "Generated code, interface indirection and arbitrary reflection/dynamic dispatch are not fully covered. Only active default preprocessor branches are analyzed."
+        ],
+        "excluded": []
+      }
+    ],
+    "metadata": {
+      "old11ExactOrderTypeTargetComponentRetained": true,
+      "new14": [
+        {
+          "type": "SyncScrollRect",
+          "name": "materials",
+          "target": "8387946478053801455",
+          "component": "1573287840924294315",
+          "targetName": "Materials"
+        },
+        {
+          "type": "SyncSprite",
+          "name": "paperIcon",
+          "target": "7240057497378014413",
+          "component": "6872404698396930091",
+          "targetName": "PaperIcon"
+        },
+        {
+          "type": "SyncText",
+          "name": "title",
+          "target": "2224481143268743938",
+          "component": "1551074868806248705",
+          "targetName": "Title"
+        },
+        {
+          "type": "SyncText",
+          "name": "cost",
+          "target": "3833718101280823716",
+          "component": "8864459328821970567",
+          "targetName": "Cost"
+        },
+        {
+          "type": "SyncText",
+          "name": "quantity",
+          "target": "3989011213977652065",
+          "component": "8149340718599109604",
+          "targetName": "Quantity"
+        },
+        {
+          "type": "SyncText",
+          "name": "feedback",
+          "target": "6455580544930566043",
+          "component": "8670697684705535850",
+          "targetName": "Feedback"
+        },
+        {
+          "type": "SyncText",
+          "name": "confirmText",
+          "target": "4961239391806883121",
+          "component": "7697313251970557431",
+          "targetName": "ConfirmText"
+        },
+        {
+          "type": "SyncSprite",
+          "name": "equipmentIcon",
+          "target": "984654546209423948",
+          "component": "2555965899764608461",
+          "targetName": "EquipmentIcon"
+        },
+        {
+          "type": "SyncVisible",
+          "name": "quantityVisible",
+          "target": "8264621895666849763",
+          "component": "6516127389872253538",
+          "targetName": "QuantityVisible"
+        },
+        {
+          "type": "SyncClick",
+          "name": "confirmClick",
+          "target": "5418834054405817354",
+          "component": "3977767568131317720",
+          "targetName": "ConfirmClick"
+        },
+        {
+          "type": "SyncClick",
+          "name": "cancelClick",
+          "target": "4855693800312287333",
+          "component": "2555877870652938583",
+          "targetName": "CancelClick"
+        },
+        {
+          "type": "SyncText",
+          "name": "popupTitle",
+          "target": "7276752824592479931",
+          "component": "2833382131266285360",
+          "targetName": "PopupTitle"
+        },
+        {
+          "type": "SyncVisible",
+          "name": "forgeVisible",
+          "target": "1345714474400615350",
+          "component": "973570915280372010",
+          "targetName": "ForgeVisible"
+        },
+        {
+          "type": "SyncVisible",
+          "name": "saleVisible",
+          "target": "3254131737911548987",
+          "component": "657439362039695493",
+          "targetName": "SaleVisible"
+        }
+      ],
+      "validateEvidence": "client/Library/GameCLI/MultiPartyBattle/integration-equipment-batch-03/metadata-validate.json",
+      "sha256": "2dd43bb7af02ded99aaec45ac4cf088eab571f61867d86997a60ed2e02a1ec79",
+      "missing": 0
+    },
+    "nativeGuids": [
+      {
+        "path": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab",
+        "metaUnchanged": true,
+        "metaSha256": "1b8cc13420d53ab2973a23b13f824f04737d8c23ce9d256cc09b0d88108a4a21"
+      },
+      {
+        "path": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab",
+        "metaUnchanged": true,
+        "metaSha256": "e15c634c102043fc5a6204629c83d26d77daf52356ccb0747bf2df22f69a3c6c"
+      },
+      {
+        "path": "client/Assets/Data/Widgets/Common/Micros/UIBlacksmithEntry.prefab",
+        "metaUnchanged": true,
+        "metaSha256": "4a0db7dd1aa34dcfeb448f23adf3934370fcca0a760ceb6c331c4ccfb83c54c2"
+      }
+    ],
+    "guardCorrections": "Reviewed3conditional substitutions retained; no addedUIWidget on catalog asset. Runtime loader stillAddComponent thenBind.",
+    "finalHelpersComparedWithReviewedV2": [
+      {
+        "path": "client/Assets/Editor/MiniwowBlacksmithConfirmationSetup.cs",
+        "sha256": "1d815ea230a40831b562806b3a8a945bd8bdc3875701f2fa2322cabc5b8fe8ad",
+        "diff": ""
+      },
+      {
+        "path": "client/Assets/Editor/MiniwowBlacksmithCatalogSetup.cs",
+        "sha256": "5dbc4508d8a17b4ab7cbed8d664bd0a7e2dcfefe3932451368dd6efd4f5a2327",
+        "diff": "--- \n+++ \n@@ -91,7 +91,7 @@\n     /// <param name=\"root\">Existing forge page owned by the caller.</param>\n     public static void Configure(GameObject root)\n     {\n-        if (!root.GetComponent<UIBlacksmith>())\n+        if (root.name != \"UIBlacksmith\" || !root.GetComponent<Oathx.Widget.Metadata>())\n             throw new InvalidOperationException(\"Catalog repair received another page.\");\n \n         var names = new[] { \"CatalogVisible\", \"CatalogPanel\", \"Entries\", \"Viewport\", \"Content\" };\n@@ -127,7 +127,7 @@\n     /// <param name=\"root\">Only the existing typed recipe or shelf row.</param>\n     public static void ConfigureRow(GameObject root)\n     {\n-        if (!root.GetComponent<UIBlacksmithEntry>())\n+        if (root.name != \"UIBlacksmithEntry\" || !root.GetComponent<Oathx.Widget.Metadata>())\n             throw new InvalidOperationException(\"Catalog row repair received another widget.\");\n \n         var button = root.GetComponentsInChildren<Button>(true).Single(item => item.name == \"SelectClick\");\n"
+      }
+    ],
+    "inspectorOperation": {
+      "path": "client/Assets/Editor/MiniwowPartyBattleSetup.cs",
+      "sha256": "efb5164447a79aa7cf4e8cd6ee3f2fcb4cda7c4787b6f36e02356d27193bcd8e",
+      "actualScope": "Edit/identity gated; LoadAssetAtPath, Selection.activeGameObject, PingObject, RepaintAllViews, Preview reads and outputJSON only; earlyreturn before commonSaveAssets. NoAsset save/runtime action.",
+      "rawSelectionSha256": "fea04b7c58a352f3ae860808eabf58a59936451f333ea077383bddf5fb8d53b3",
+      "postInspectorConsoleErrors": 0,
+      "postInspectorConsoleSha256": "eccd0f536da0a525b469717be97b2363f5b44b854f470b2304481cfd79fc8e8c"
+    },
+    "I01ReplayRequired": false,
+    "I01Reason": "Exactfinalmanifest product delta limited3equipmentprefabs,2BlacksmithConfirmUI/VM,5Editor-source/meta changes. No domain/config/resource/Shader/Fight/HomeVillage/Recruit/Task differences. ExistingI01 result and unaffected33 cases reusable; newequipmentUI changes needfocused independent recording/real input.",
+    "dynamicUiStatus": "PendingR; native/static successful integration does not close3UI defects itself.",
+    "noUnityOperation": true,
+    "noProductEdit": true,
+    "noSharedBuild": true
+  }
+}

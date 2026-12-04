@@ -2,6 +2,7 @@
 import datetime
 import hashlib
 import json
+import importlib.util
 from pathlib import Path
 import subprocess
 import time
@@ -34,8 +35,17 @@ class Session:
             return value["data"]
 
     def call(self, owner, member, *args):
-        return self.cli("call", "--invoke-type", owner, "--invoke-member", member,
-                        "--args-json", json.dumps(args))["returnSummary"]
+        summary = self.cli("call", "--invoke-type", owner, "--invoke-member", member,
+                           "--args-json", json.dumps(args))["returnSummary"]
+        if owner == "MiniwowChapterProbe" and member == "ObserveMovies":
+            if not hasattr(self, "video_startup_guard"):
+                specification = importlib.util.spec_from_file_location(
+                    "editor_video_startup", ROOT / "tools/editor-background/video_startup.py")
+                module = importlib.util.module_from_spec(specification)
+                specification.loader.exec_module(module)
+                self.video_startup_guard = module.VideoStartupGuard()
+            summary = self.video_startup_guard.observe(self, summary)
+        return summary
 
     def save(self, name, data):
         (self.output / (name + ".json")).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -51,6 +61,8 @@ class Session:
 
     def observe(self):
         state = json.loads(self.call("MiniwowChapterProbe", "Observe"))
+        if state.get("save", {}).get("recruit", {}).get("pendingHorn", 0):
+            self.call("MiniwowChapterProbe", "ObserveMovies")
         with (self.output / "observations.jsonl").open("a", encoding="utf-8") as output:
             output.write(json.dumps(state, ensure_ascii=False) + "\n")
         return state

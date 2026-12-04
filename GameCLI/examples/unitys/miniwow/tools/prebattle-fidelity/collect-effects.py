@@ -17,14 +17,20 @@ parser.add_argument('--folder', default='Assets/Data/Scenes/Home/Opening/Recover
 parser.add_argument('--evidence-prefix')
 parser.add_argument('--mesh-identity-paths', action='store_true',
                     help='Retain distinct original mesh PathIDs when source objects share a name.')
+parser.add_argument('--bundle-directory', type=Path, help='Additional verified original bundle directory.')
+parser.add_argument('--output-root', type=Path, help='Isolated output root; source lookup still uses this product.')
 args = parser.parse_args()
-assets = ROOT / 'client' / args.folder
+output_root = args.output_root.resolve() if args.output_root else ROOT
+assets = output_root / 'client' / args.folder
 assets.mkdir(parents=True, exist_ok=True)
 names = ('e_jiaoshui_1', 'e_scene_xinshou_point_1', 'e_guide1_initial_1_fire',
          'e_scene_jianzhu_fire_auction_1', 'e_scene_jianzhu_fire_hotel_1', 'e_scene_jianzhu_fire_priest_1')
 if args.names:
     names = tuple(args.names)
-bundles = [next(download.glob('assets_data_effects_prefabs_' + name + '_*.bundle')) for name in names]
+search_paths = [args.bundle_directory, download] if args.bundle_directory else [download]
+bundles = [next(path for directory in search_paths
+                for path in directory.glob('assets_data_effects_prefabs_' + name.replace('/', '_') + '_*.bundle'))
+           for name in names]
 for name in ('materials', 'models', 'textures'):
     matches = list(cache.glob('assets_data_effects_' + name + '_*.bundle'))
     bundles.append(matches[0] if matches else next(download.glob('assets_data_effects_' + name + '_*.bundle')))
@@ -35,7 +41,7 @@ imports = {}
 def record_import(pointer, path, purpose):
     obj = pointer.deref()
     imports[path.name] = dict(source_file=obj.assets_file.name, path_id=str(pointer.path_id),
-        type=obj.type.name, destination=path.relative_to(ROOT / 'client').as_posix(),
+        type=obj.type.name, destination=path.relative_to(output_root / 'client').as_posix(),
         sha256=hashlib.sha256(path.read_bytes()).hexdigest(), purpose=purpose)
 
 
@@ -79,7 +85,7 @@ def collect(pointer):
                 path = assets / ('sprite_' + sprite.m_Name + '.png')
                 sprite.image.save(path)
                 record_import(pointer, path, 'Particle texture-sheet sprite')
-                sprites.append(dict(path=path.relative_to(ROOT / 'client').as_posix(),
+                sprites.append(dict(path=path.relative_to(output_root / 'client').as_posix(),
                     path_id=str(pointer.path_id), source_file=pointer.deref().assets_file.name))
             result['sprites'] = sprites
         elif obj.type.name == 'SpriteRenderer':
@@ -89,7 +95,7 @@ def collect(pointer):
             sprite.image.save(path)
             record_import(renderer.m_Sprite, path, 'Original construction tool sprite')
             result['spriteRenderer'] = native_tree(obj)
-            result['toolSprite'] = dict(path=path.relative_to(ROOT / 'client').as_posix(),
+            result['toolSprite'] = dict(path=path.relative_to(output_root / 'client').as_posix(),
                 pixelsPerUnit=sprite.m_PixelsToUnits, pivot=dict(x=sprite.m_Pivot.x,y=sprite.m_Pivot.y))
         elif obj.type.name == 'ParticleSystemRenderer':
             result['renderer'] = native_tree(obj)
@@ -105,7 +111,7 @@ def collect(pointer):
                     path = assets / (texture.m_Name + '.png')
                     texture.image.save(path)
                     record_import(value.m_Texture, path, 'Original particle material texture')
-                    textures[key] = path.relative_to(ROOT / 'client').as_posix()
+                    textures[key] = path.relative_to(output_root / 'client').as_posix()
             result['textures'] = textures
             if len(renderer.m_Materials) > 1:
                 trail_pointer = renderer.m_Materials[1]
@@ -117,7 +123,7 @@ def collect(pointer):
                         path = assets / (texture.m_Name + '.png')
                         texture.image.save(path)
                         record_import(value.m_Texture, path, 'Original particle trail material texture')
-                        trail_textures[key] = path.relative_to(ROOT / 'client').as_posix()
+                        trail_textures[key] = path.relative_to(output_root / 'client').as_posix()
                 result['trail'] = dict(material=trail_pointer.read_typetree(), textures=trail_textures,
                     outputFolder=args.folder)
             if renderer.m_Mesh.path_id and renderer.m_Mesh.m_FileID > 0 and 'unity default resources' in str(renderer.m_Mesh.assetsfile.externals[renderer.m_Mesh.m_FileID - 1].path).lower():
@@ -129,7 +135,7 @@ def collect(pointer):
                 path = assets / (mesh.m_Name + suffix + '.obj')
                 path.write_text(mesh.export(), encoding='utf-8')
                 record_import(renderer.m_Mesh, path, 'Original particle mesh')
-                result['mesh'] = path.relative_to(ROOT / 'client').as_posix()
+                result['mesh'] = path.relative_to(output_root / 'client').as_posix()
     result['children'] = [collect(child) for child in transform.m_Children]
     return result
 
@@ -139,11 +145,25 @@ for name in names:
     # UnityPy may retain the same container path for a prefab and several mesh subassets.
     # Preserve the container mapping and select its uniquely typed GameObject pointer.
     location = 'assets/data/effects/prefabs/' + name + '.prefab'
-    matches = [pointer for path, pointer in environment.container.items()
-               if path == location and pointer.type.name == 'GameObject']
+    matches = []
+    for bundle in environment.objects:
+        if bundle.type.name != 'AssetBundle':
+            continue
+        for path, entry in bundle.read_typetree()['m_Container']:
+            if path != location:
+                continue
+            pointer = entry['asset']
+            assert pointer['m_FileID'] == 0, (location, 'External root needs explicit source resolution')
+            candidate = bundle.assets_file.objects[pointer['m_PathID']]
+            if candidate.type.name == 'GameObject':
+                matches.append(candidate)
     assert len(matches) == 1, (name, len(matches))
     root = matches[0].read()
-    records.append(collect(root.m_Component[0].component))
+    record = collect(root.m_Component[0].component)
+    record['sourceIdentity'] = dict(container=location, cab=matches[0].assets_file.name,
+                                   gameObjectPathId=str(matches[0].path_id),
+                                   sha256=hashlib.sha256(matches[0].get_raw_data()).hexdigest())
+    records.append(record)
 prefix = 'arrow' if names == ('e_ui_jiantou_1',) else 'smoke' if names == ('e_jianzhu_jiesuo_priest_smoke_1',) else 'recruit' if names == ('e_chouka_2',) else 'effects'
 path = ROOT / ((args.evidence_prefix or 'tools/prebattle-fidelity/' + prefix) + '-source.json')
 path.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding='utf-8')

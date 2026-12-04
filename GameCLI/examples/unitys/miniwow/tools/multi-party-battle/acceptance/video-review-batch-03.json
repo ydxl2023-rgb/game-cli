@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/r_video",
+  "implementationIndependent": true,
+  "candidate": {
+    "label": "s5-party-candidate-03",
+    "manifest": "client/Library/GameCLI/MultiPartyBattle/s5-party-candidate-03/manifest.json",
+    "sha256": "6b0851df76e4396651c63eb0fd68bc14b1207b6a72519447fd50984d8de31f85",
+    "fileCount": 6095
+  },
+  "status": "passed-independent-candidate03-affected-ui-review",
+  "permissions": "No Unity/PlayerPrefs/product/config edits or recording. Only closed native sources encoded once via existing encoder and quick/ui-motion scan; own JSON/.ai-debug/Library derivatives only.",
+  "method": {
+    "skill": "D:/sv_client/game-cli/GameCLI/.codex/skills/analyze-video/SKILL.md",
+    "depth": "quick",
+    "mode": "ui-motion",
+    "sequence": "scan each new closed clip then read atlas+txt; inspect only direct uncertainty; full frames only explicit unresolved visual fact",
+    "newSamplingThresholds": false
+  },
+  "priorReview": "tools/multi-party-battle/acceptance/video-review-batch-02.json",
+  "independentStaticReview": "tools/multi-party-battle/acceptance/static-review-batch-03.json",
+  "implementationSelfCheck": "M20261204-205914-party-trade is not independent signoff and will not substitute R-live new clips.",
+  "fixesToReverify": [
+    {
+      "id": "V02-EQUIP-01",
+      "prior": "current-live-confirmed P2 sale label overflow",
+      "status": "passed-closed-current03",
+      "expected": "Full configured sale action/price remains readable inside orange button at supported endpoints/safe/roundtrip.",
+      "trackingId": "D062-UI02",
+      "closureEvidence": [
+        "V03-TWO-OWNER-TRADE1.4–1.88/2.819–3.5",
+        "V03-FUNDS112.6–2.175",
+        "five endpoint/safe/roundtrip sale intervals in clipindex"
+      ],
+      "finding": "Configured full action+113-gold text stays visibly inside button, readable with margin; price not cropped/abbreviated. Inadequate funds/profession feedback remains above button. Actual visible sequence supports closure; geometry only corroborates."
+    },
+    {
+      "id": "V02-EQUIP-02",
+      "prior": "current-live-confirmed P2 sale described as manufacture while payer info hidden",
+      "status": "passed-closed-current03",
+      "expected": "Sell title and actual buyer/name/wallet/price visible; manufacture inputs/quantity hidden onSale, restored onForge; cancel/reopen no stale content.",
+      "trackingId": "D062-UI03",
+      "closureEvidence": [
+        "V03-TWO-OWNER-TRADE125 and143",
+        "V03-FUNDS112",
+        "all endpoint Forge→Cancel→Sell→Reject→Cancel sequences"
+      ],
+      "finding": "Sale title出售给英雄, actual selected hero name/personalGold/salePrice visible; no material-title/cards/quantity manufacture controls inSell.125 wallet499933 and143 wallet500000 cross-checked toR-live actualSave;112 fixture correctly visible. Forge still restores real3 material cards/quantity/max and proper打造 title; Cancel/reopen and owner changes do not leave stale material or payer."
+    },
+    {
+      "id": "V02-EQUIP-03",
+      "prior": "current-live-confirmed P1 recipe/stock viewport below screen/fifth recipe not hit",
+      "status": "passed-closed-current03",
+      "expected": "Recipe/stock card art/name/price/action in available area, first/last row actual pointer+scroll, footer/safe bounds respected and resize-return no stale layout.",
+      "trackingId": "D062-UI04",
+      "closureEvidence": [
+        "V03-RECIPE.415–1.245/3.736–4.151",
+        "V03-FIVE-FORGE0–12.536",
+        "five endpoint/safe/roundtrip initial catalog and postCancel sequences"
+      ],
+      "finding": "Catalog begins below heading and above footer; recipe/card name/price and select areas visible, no prior bottom-only iconstrip. All5 recipe cards shown and each actually selected/forged; fifthstock native drag/real raycast corroborated byR-live. Safe1920 partial fifthcard is valid viewport clipping with actual scroll/reachability evidence, not prior offscreen root; no persistent lost list or unclickable stale layout after roundtrip."
+    }
+  ],
+  "clips": [
+    {
+      "id": "V03-RECIPE",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-210809-party-recipe/recipe03-video/review.mp4",
+      "sha256": "50bd268f1df3627eadd05a66781babd44a24660526e610893feb0b6897c8ef77",
+      "sourceManifestSha256": "9cf3b6f5a404f2cabef0eb062aa2d51aaeed6f420ca5baa0d32ca0d0ccac4cb4",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "closed": true,
+      "durationSeconds": 4.68,
+      "runtimeResolution": [
+        1080,
+        1920
+      ],
+      "safe": false,
+      "candidateAssociation": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-210809-party-recipe/candidate-before.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-210809-party-recipe/candidate-after.json"
+      ],
+      "candidateFinding": "6095 SHA matches candidate03 before/after, changed=[]",
+      "input": "Byte-exact naturalI01 after-two-real-owner-equipment checkpoint, no materials; OpenAtBoundary opens ordinary production facility, then real UI selection/refusal/cancel.",
+      "timelineAtlas": ".ai-debug/video-analysis/210809-recipe03/quick/timeline-atlas-01.jpg",
+      "timelineIndex": ".ai-debug/video-analysis/210809-recipe03/quick/timeline-atlas-01.txt",
+      "scope": "Recipe initial layout, forge-mode confirmation, material insufficiency, cancel to same catalog, close/town",
+      "result": "scoped-visual-passed-no-new-defect",
+      "visibleProcess": [
+        {
+          "seconds": [
+            0.415,
+            1.245
+          ],
+          "fact": "Catalog begins directly below heading, all5 cards visible with icon/name/price/action lines; second row fifth card above footer. Prior bottom-only icon strip no longer present in this1920 state."
+        },
+        {
+          "seconds": [
+            1.6,
+            3.321
+          ],
+          "fact": "Forge title, recipe name,3 material icons/counts, quantity/max controls and short confirmation button visible; refusal feedback appears above button without covering controls. This is forge mode, not a sale proof."
+        },
+        {
+          "seconds": [
+            3.736,
+            4.151
+          ],
+          "fact": "Cancel restores catalog including fifth card, then close returns Home/town; no modal/cost overlay remains."
+        }
+      ],
+      "newDefects": [],
+      "fullFramesExtracted": 0,
+      "inspectRequired": false,
+      "businessEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-210809-party-recipe/equipment-segment-result.json",
+      "limits": "Actual pointer/atomic ledger/Console and original restore remain R-live assertions; no whole three-fix signoff from this single clip."
+    },
+    {
+      "id": "V03-FIVE-FORGE",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211132-party-equipment03/five-forge03-video/review.mp4",
+      "sha256": "72116b29aabc86679049d8f850e1405e576b992a29c8e2f407321316058a8f77",
+      "sourceManifestSha256": "1d53c2e8457bead476557dc8d1e5a37f1bcb74fa587879f3cdbc38b0d196778c",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\f1a8b384a0a248548dbec1a251df310e",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "closed": true,
+      "durationSeconds": 12.64,
+      "candidateAssociation": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211132-party-equipment03/candidate-before.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211132-party-equipment03/candidate-after.json"
+      ],
+      "timelineAtlas": ".ai-debug/video-analysis/211132-five-forge03/quick/timeline-atlas-01.jpg",
+      "timelineIndex": ".ai-debug/video-analysis/211132-five-forge03/quick/timeline-atlas-01.txt",
+      "scope": "1920full: firstMax5→Cancel, all5 recipes each actual one-item forge; final stock native drag/fifth pointer under R-live geometry/ledger. Declared60copper25shards335gold resource boundary, no owner/gate edits.",
+      "visualIntervals": [
+        [
+          0,
+          2.279
+        ],
+        [
+          3.1,
+          10.8
+        ],
+        [
+          11.396,
+          12.536
+        ]
+      ],
+      "result": "scoped-visual-passed-no-new-defect",
+      "newDefects": []
+    },
+    {
+      "id": "V03-PARTIAL-SALE-HARNESS",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211132-party-equipment03/partial-sale03-video/review.mp4",
+      "sha256": "27cf8d4231752a516bf50ca2846c57cf8fd32ebd1dd5ea965f513a50412e1cf4",
+      "sourceManifestSha256": "9baf4f38f7bd84c3d0976b1443e1951dad64f1978e3cf5afd67077d36dbcf169",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\ef5732b324124b22822ccc2280e0a49d",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "closed": true,
+      "durationSeconds": 1.72,
+      "candidateAssociation": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211132-party-equipment03/candidate-before.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211132-party-equipment03/candidate-after.json"
+      ],
+      "timelineAtlas": ".ai-debug/video-analysis/211132-partial-sale03/quick/timeline-atlas-01.jpg",
+      "timelineIndex": ".ai-debug/video-analysis/211132-partial-sale03/quick/timeline-atlas-01.txt",
+      "scope": "Partial sale state: correct configured title is 出售给英雄. Harness incorrectly expected 出售 and stopped; raw failure retained, later complete211358 supersedes incomplete business scope. No product defect attributed.",
+      "visualIntervals": [
+        [
+          0.735,
+          1.616
+        ]
+      ],
+      "result": "scoped-visual-passed-no-new-defect",
+      "newDefects": []
+    },
+    {
+      "id": "V03-TWO-OWNER-TRADE",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/equipment03-two-profession-trade-cancel-reopen-video/review.mp4",
+      "sha256": "2dfb53897b51ef623a92a8f0dd224486bc350d4f469b3306fd980fcfc33b55c2",
+      "sourceManifestSha256": "cac9ffa91350ef8c026ef06f2bd2bd3a80d957e51f568d1ad110f09448365e27",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\2dc5ea8faaba4b1eaa6d11111f471e34",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "closed": true,
+      "durationSeconds": 10.44,
+      "candidateAssociation": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/candidate-before.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/candidate-after.json"
+      ],
+      "timelineAtlas": ".ai-debug/video-analysis/211358-equipment03-two-profession-trade-cancel-reopen/quick/timeline-atlas-01.jpg",
+      "timelineIndex": ".ai-debug/video-analysis/211358-equipment03-two-profession-trade-cancel-reopen/quick/timeline-atlas-01.txt",
+      "scope": "Real125 tank110001 and143 healer110005; selected buyer→stock→sale info→blocked underlying click→Cancel→reopen→sale→owned equipment refresh; page close/reopen between owners.",
+      "visualIntervals": [
+        [
+          1.4,
+          1.88
+        ],
+        [
+          2.819,
+          3.5
+        ],
+        [
+          4.699,
+          5.639
+        ],
+        [
+          6.8,
+          7.518
+        ],
+        [
+          8.2,
+          8.458
+        ],
+        [
+          8.9,
+          10.338
+        ]
+      ],
+      "result": "scoped-visual-passed-no-new-defect",
+      "newDefects": []
+    },
+    {
+      "id": "V03-1920-full-3052307407544000",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/equipment03-1920-full-3052307407544000-video/review.mp4",
+      "sha256": "ac8bed77f5d6410ae0fecb347f717faf6c5cd2203c92c125ce93a93fbaf8b845",
+      "sourceManifestSha256": "e8da443abcf7c6e3abe181a387e6dacc92166acf5b75415e7478cbcc28c88a97",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\4521b07fa8f944cf91d7e3b85becbbc1",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "closed": true,
+      "durationSeconds": 5.52,
+      "candidateAssociation": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/candidate-before.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/candidate-after.json"
+      ],
+      "timelineAtlas": ".ai-debug/video-analysis/211358-equipment03-1920-full-3052307407544000/quick/timeline-atlas-01.jpg",
+      "timelineIndex": ".ai-debug/video-analysis/211358-equipment03-1920-full-3052307407544000/quick/timeline-atlas-01.txt",
+      "scope": "Stable indicated endpoint (safe top96/bottom64 where marked), final1920 is resize roundtrip. Recipe/Forge real zero materials/Max1/Cancel→buyer125→stock incompatible110002→sale113/info→actual profession reject→Cancel. Full game height retained720x1280 or720x1600.",
+      "visualIntervals": [
+        [
+          0.6,
+          1.97
+        ],
+        [
+          3.447,
+          4.924
+        ]
+      ],
+      "result": "scoped-visual-passed-no-new-defect",
+      "newDefects": []
+    },
+    {
+      "id": "V03-1920-safe-3052313851224700",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/equipment03-1920-safe-3052313851224700-video/review.mp4",
+      "sha256": "46f01a902d61d71cd69ecf99ebd96833936092322f2ce7f99315c6195b1adbbe",
+      "sourceManifestSha256": "6b0a0f8b6f9c90d59ab59c2016c2d166f37e841107448d2f08d285f05602da5e",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\6e98a260c574456f949ed8836ac5b68d",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "closed": true,
+      "durationSeconds": 5.52,
+      "candidateAssociation": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/candidate-before.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/candidate-after.json"
+      ],
+      "timelineAtlas": ".ai-debug/video-analysis/211358-equipment03-1920-safe-3052313851224700/quick/timeline-atlas-01.jpg",
+      "timelineIndex": ".ai-debug/video-analysis/211358-equipment03-1920-safe-3052313851224700/quick/timeline-atlas-01.txt",
+      "scope": "Stable indicated endpoint (safe top96/bottom64 where marked), final1920 is resize roundtrip. Recipe/Forge real zero materials/Max1/Cancel→buyer125→stock incompatible110002→sale113/info→actual profession reject→Cancel. Full game height retained720x1280 or720x1600.",
+      "visualIntervals": [
+        [
+          0.6,
+          1.97
+        ],
+        [
+          3.448,
+          4.925
+        ]
+      ],
+      "result": "scoped-visual-passed-no-new-defect",
+      "newDefects": []
+    },
+    {
+      "id": "V03-2400-full-3052320285179300",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/equipment03-2400-full-3052320285179300-video/review.mp4",
+      "sha256": "48e3c1e3f33e7a588fb8b8b8ef697c055e0c9a0325ff4fe4f727f05f1ab8bee9",
+      "sourceManifestSha256": "973b8799cf78eca86f4cf8b1f864ed4bd024f7882028b31faebbd3d3434b4360",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\235391f2e00c4056bf838909f0eb8af9",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "closed": true,
+      "durationSeconds": 5.56,
+      "candidateAssociation": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/candidate-before.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/candidate-after.json"
+      ],
+      "timelineAtlas": ".ai-debug/video-analysis/211358-equipment03-2400-full-3052320285179300/quick/timeline-atlas-01.jpg",
+      "timelineIndex": ".ai-debug/video-analysis/211358-equipment03-2400-full-3052320285179300/quick/timeline-atlas-01.txt",
+      "scope": "Stable indicated endpoint (safe top96/bottom64 where marked), final1920 is resize roundtrip. Recipe/Forge real zero materials/Max1/Cancel→buyer125→stock incompatible110002→sale113/info→actual profession reject→Cancel. Full game height retained720x1280 or720x1600.",
+      "visualIntervals": [
+        [
+          0.6,
+          1.983
+        ],
+        [
+          3.4,
+          4.958
+        ]
+      ],
+      "result": "scoped-visual-passed-no-new-defect",
+      "newDefects": []
+    },
+    {
+      "id": "V03-2400-safe-3052326724609300",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/equipment03-2400-safe-3052326724609300-video/review.mp4",
+      "sha256": "389a4f9e8b3f91e5b02272c87175fdefe187de9c01910575470e6e7f2e94330e",
+      "sourceManifestSha256": "418bbd7ac8a47999bea00a9b78e3586e84de8d2968cdc341ae87c836e23dc03c",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\be6e6b4ecbe44bb4bf719ae34c000afb",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "closed": true,
+      "durationSeconds": 5.56,
+      "candidateAssociation": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/candidate-before.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/candidate-after.json"
+      ],
+      "timelineAtlas": ".ai-debug/video-analysis/211358-equipment03-2400-safe-3052326724609300/quick/timeline-atlas-01.jpg",
+      "timelineIndex": ".ai-debug/video-analysis/211358-equipment03-2400-safe-3052326724609300/quick/timeline-atlas-01.txt",
+      "scope": "Stable indicated endpoint (safe top96/bottom64 where marked), final1920 is resize roundtrip. Recipe/Forge real zero materials/Max1/Cancel→buyer125→stock incompatible110002→sale113/info→actual profession reject→Cancel. Full game height retained720x1280 or720x1600.",
+      "visualIntervals": [
+        [
+          0.496,
+          1.983
+        ],
+        [
+          3.4,
+          4.958
+        ]
+      ],
+      "result": "scoped-visual-passed-no-new-defect",
+      "newDefects": []
+    },
+    {
+      "id": "V03-1920-full-3052345402969000",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/equipment03-1920-full-3052345402969000-video/review.mp4",
+      "sha256": "db29d86badb035c879a5e505218ed5142bb0bf8a14ff8e1655804202f5cd09be",
+      "sourceManifestSha256": "262da7ab11846d420330cd4bca0d62ccf4777116aff2e3fdf341ae6a460eed8a",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\20248ea45ff644618f9879dee5d9f257",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "closed": true,
+      "durationSeconds": 5.56,
+      "candidateAssociation": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/candidate-before.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/candidate-after.json"
+      ],
+      "timelineAtlas": ".ai-debug/video-analysis/211358-equipment03-1920-full-3052345402969000/quick/timeline-atlas-01.jpg",
+      "timelineIndex": ".ai-debug/video-analysis/211358-equipment03-1920-full-3052345402969000/quick/timeline-atlas-01.txt",
+      "scope": "Stable indicated endpoint (safe top96/bottom64 where marked), final1920 is resize roundtrip. Recipe/Forge real zero materials/Max1/Cancel→buyer125→stock incompatible110002→sale113/info→actual profession reject→Cancel. Full game height retained720x1280 or720x1600.",
+      "visualIntervals": [
+        [
+          0.6,
+          1.984
+        ],
+        [
+          3.4,
+          4.961
+        ]
+      ],
+      "result": "scoped-visual-passed-no-new-defect",
+      "newDefects": []
+    },
+    {
+      "id": "V03-FUNDS112",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211611-party-funds-one/funds03-video/review.mp4",
+      "sha256": "14d1cf8f0ee022d7cdcf047518e06017bfc5fe44b314e152c06b6257b2d04355",
+      "sourceManifestSha256": "04783f8bf810dcf47faf31c88a6387a23613ecbf69f6c3ec423efe05cb6a266f",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\02c4c8b8262d471f81839b5ee0e9386e",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "closed": true,
+      "durationSeconds": 2.76,
+      "candidateAssociation": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211611-party-funds-one/candidate-before.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211611-party-funds-one/candidate-after.json"
+      ],
+      "timelineAtlas": ".ai-debug/video-analysis/211611-funds03/quick/timeline-atlas-01.jpg",
+      "timelineIndex": ".ai-debug/video-analysis/211611-funds03/quick/timeline-atlas-01.txt",
+      "scope": "1920full actual201136 forged stock; only selected125 wallet112 boundary, price113. Sale info→real insufficient-personal-funds rejection→readable feedback→Cancel.",
+      "visualIntervals": [
+        [
+          0.6,
+          2.175
+        ],
+        [
+          2.416,
+          2.658
+        ]
+      ],
+      "result": "scoped-visual-passed-no-new-defect",
+      "newDefects": []
+    }
+  ],
+  "confirmedNewDefects": [],
+  "coverage": [
+    {
+      "scope": "recipe/material confirmation/quantity/material rejection/cancel+reopen",
+      "status": "passed-with-current-independent-video-and-cited-live-data"
+    },
+    {
+      "scope": "legal craft/production/shelf/new stock",
+      "status": "passed-with-current-independent-video-and-cited-live-data"
+    },
+    {
+      "scope": "buyer select/sale modal/blocked underlying click/cancel+reopen/real sale/refresh/town",
+      "status": "passed-with-current-independent-video-and-cited-live-data"
+    },
+    {
+      "scope": "personal-wallet insufficiency and profession rejection affectedUI feedback",
+      "status": "passed-with-current-independent-video-and-cited-live-data"
+    },
+    {
+      "scope": "1920/2400 full+safe and resize return, actual scroll/card selection",
+      "status": "passed-with-current-independent-video-and-cited-live-data"
+    }
+  ],
+  "evidenceReuse": "Unchanged battle/I01/economic authority/resource evidence reuse bounded by independent static-review-batch-03 exact diff. This reviewer does not request replay of unaffected natural chain or count UI fixes as33 new cases.",
+  "sharedMatrixEdited": false,
+  "candidate03Accepted": true,
+  "candidate03AcceptedScope": "Independent visibleUI acceptance of three repaired defects and affected equipment-flow/endpoint/safe/roundtrip states, combined with explicitly cited R-live real pointer/economy/restore evidence. This does not itself write or assert all33 matrix cases.",
+  "reviewTotals": {
+    "newClosedClipsActuallyViewed": 10,
+    "timelineAtlasesReadWithTxt": 10,
+    "directInspectAtlases": 1,
+    "necessaryFullFrames": 2,
+    "newConfirmedDefects": 0,
+    "oldProductDefectsClosed": 3,
+    "noFixedSampleCountAdded": true
+  },
+  "directEvidence": {
+    "inspect": {
+      "video": "V03-TWO-OWNER-TRADE",
+      "seconds": [
+        1.3,
+        3.6
+      ],
+      "atlas": ".ai-debug/video-analysis/211358-equipment03-two-profession-trade-cancel-reopen/quick/event-atlas-0001300-0003600ms.jpg",
+      "index": ".ai-debug/video-analysis/211358-equipment03-two-profession-trade-cancel-reopen/quick/event-atlas-0001300-0003600ms.txt",
+      "observation": "Correct sale title/info/no materials persists through actual Cancel and reopens unchanged before transaction; stock list refresh follows actual sale."
+    },
+    "fullFrames": [
+      {
+        "video": "V03-TWO-OWNER-TRADE",
+        "seconds": 1.88,
+        "path": ".ai-debug/video-analysis/211358-equipment03-two-profession-trade-cancel-reopen/quick/full-frame-000001880ms.png",
+        "reason": "Atlas cannot fully resolve sale glyph containment and actual buyer/wallet. Full image shows title出售给英雄,石盾加伦,英雄金币499933,售价113金币 and entire button label contained inside orange inner area."
+      },
+      {
+        "video": "V03-FUNDS112",
+        "seconds": 1.691,
+        "path": ".ai-debug/video-analysis/211611-funds03/quick/full-frame-000001691ms.png",
+        "reason": "Resolve exact visible wallet112/price113/refusal and text separation. All readable; 英雄金币不足 above button, no price/action truncation."
+      }
+    ]
+  },
+  "uiGates": [
+    {
+      "id": "U1",
+      "status": "passed-affected-equipment-scope",
+      "evidence": "Original forge/material/recipe/stock structures retain configured source assets; sale actual payer/price replaces misleading manufacture content. Source provenance and approved local immediate sale difference reused from independentstatic03; independent currentvideo confirms modes."
+    },
+    {
+      "id": "U4",
+      "status": "passed-affected-equipment-scope",
+      "evidence": "Current actual recipe/fifthstock/native drag, modalConfirm/Cancel, blocked lower click, two-buyer transactions, insufficient funds/profession refusal and return/reopen states; R-live real raycast/entity assertions and continuous video complement each other."
+    },
+    {
+      "id": "U5",
+      "status": "passed-affected-equipment-scope",
+      "evidence": "Independent current1920/2400 full/safe(top96/bottom64) and return1920 continuous clips show centered/readable modal and catalog/footer relations; necessary representative fullimages show glyph fit.2160full/2340safe existing current geometry+screenshots are supplementary, not claimed newly recorded."
+    },
+    {
+      "id": "U6",
+      "status": "passed-affected-equipment-scope",
+      "evidence": "Repeated Forge/Sell/cancel/reopen/two-owner sale refresh, size-return and eventual Home show no stale material/payer, duplicated card, lingering modal/blocked controls or visible lifecycle hang. Business listening/count correctness remains R-live assertions."
+    }
+  ],
+  "businessEvidence": [
+    "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-210809-party-recipe/equipment-segment-result.json",
+    "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/equipment03-result.json",
+    "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211358-party-equipment03/independent-modal-geometry-result.json",
+    "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-211611-party-funds-one/"
+  ],
+  "limits": "Quick representative continuous-state review, not assurance that every unknown future/UI scenario is defect-free. Oldcandidate02 raw failures/report remain unchanged. Product economics/authority/save and full6095 final return belong to R-live; noUnity orPlayerPrefs operations performed by this reviewer. No additional naturalI01/battle runs requested."
+}

@@ -604,8 +604,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a817045738e71674ead5ded8aa4c7f1d, type: 2}
   - {fileID: 11400000, guid: 2e24372b7c4ea8b47aa60dd38f2573f0, type: 2}
   - {fileID: 11400000, guid: 9654bffafef03b147bbd7fe3005fe31c, type: 2}
-  monsterIds: 31750000357500003675000051c3000033750000
-  textModelIds: 7d000000810000008500000031750000357500003675000051c3000033750000
+  - {fileID: 11400000, guid: 88d6529e3c4f6524ea4b5f5736e25ba7, type: 2}
+  - {fileID: 11400000, guid: c7412173b88d92d40ae50b2c8b60e3c0, type: 2}
+  - {fileID: 11400000, guid: c4e35f09fba8f2b4695bdfd0a81ebe4a, type: 2}
+  - {fileID: 11400000, guid: 9654bffafef03b147bbd7fe3005fe31c, type: 2}
+  - {fileID: 11400000, guid: a817045738e71674ead5ded8aa4c7f1d, type: 2}
+  - {fileID: 11400000, guid: 2e24372b7c4ea8b47aa60dd38f2573f0, type: 2}
+  monsterIds: 31750000357500003675000051c3000033750000397500003e750000387500003a7500003d75000052c30000
+  textModelIds: 7d000000810000008500000031750000357500003675000051c30000337500007f0000008b0000008f000000397500003e750000387500003a7500003d75000052c30000
   textPoints:
   - {x: 0, y: 1.4, z: 0}
   - {x: 0, y: 1.4, z: 0}
@@ -615,6 +621,15 @@ MonoBehaviour:
   - {x: 0.092, y: 1.3, z: 0}
   - {x: 0, y: 1.4, z: 0}
   - {x: 0.038, y: 1.29, z: 0}
+  - {x: 0, y: 1.4, z: 0}
+  - {x: 0, y: 1.4, z: 0}
+  - {x: 0, y: 1.4, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0.16, y: 1.3, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0.038, y: 1.29, z: 0}
+  - {x: 0.092, y: 1.3, z: 0}
+  - {x: 0, y: 1.4, z: 0}
   buffPoints:
   - {x: 0, y: 0.5, z: 0}
   - {x: 0, y: 0.5, z: 0}
@@ -624,7 +639,95 @@ MonoBehaviour:
   - {x: 0.055, y: 0.53, z: 0}
   - {x: 0, y: 0.573, z: 0}
   - {x: -0.14, y: 0.54, z: 0}
-  nativeModelIds: 7d000000810000008500000031750000357500003675000051c3000033750000
+  - {x: 0, y: 0.5, z: 0}
+  - {x: 0, y: 0.5, z: 0}
+  - {x: 0, y: 0.5, z: 0}
+  - {x: 0.043, y: 0.412, z: 0}
+  - {x: 0.096, y: 0.473, z: 0}
+  - {x: 0, y: 0.289, z: 0}
+  - {x: -0.14, y: 0.54, z: 0}
+  - {x: 0.055, y: 0.53, z: 0}
+  - {x: 0, y: 0.573, z: 0}
+  sourceEffectKeys: 214e00003175000032750000337500003c7500003f75000041750000427500004a7500005c7500005d75000001127a00458e1e000d8f1e00d58f1e0065911e00bd931e004d951e004e750000
+  sourceCastEffects:
+  - {fileID: 8761210237213660452, guid: 66807381eb794d740a31e171e1b8cb8c, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 4166508710456388486, guid: 70dfa89e2b787ee4984b2ada7325169f, type: 3}
+  - {fileID: 7378889284683449192, guid: a6f500bb106b61c4cba3161cd5297c6f, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 6217672641136575842, guid: 7fb10f7437fb96149bc6781ee8404e1f, type: 3}
+  - {fileID: 4166508710456388486, guid: 70dfa89e2b787ee4984b2ada7325169f, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 4018443300409127151, guid: ad2cb7ccc2e327546ab54fad810908c2, type: 3}
+  - {fileID: 8761210237213660452, guid: 66807381eb794d740a31e171e1b8cb8c, type: 3}
+  - {fileID: 0}
+  - {fileID: 2358592796441222215, guid: ae290e2b1daba864f8b08086ace5cee3, type: 3}
+  - {fileID: 6217672641136575842, guid: 7fb10f7437fb96149bc6781ee8404e1f, type: 3}
+  - {fileID: 0}
+  - {fileID: 6717215714489082194, guid: 716be31dc9509864d8e44bbd2e4fd28d, type: 3}
+  - {fileID: 4166508710456388486, guid: 70dfa89e2b787ee4984b2ada7325169f, type: 3}
+  sourceHitEffects:
+  - {fileID: 4571866235302699557, guid: db33708b5daaefd4b824e58a2cda2fdf, type: 3}
+  - {fileID: 1135569222613090366, guid: 29ce1809201d30f49817099ed4723cfb, type: 3}
+  - {fileID: 1051214106785323873, guid: 699ded5d78b5a864489130ab03cec4e5, type: 3}
+  - {fileID: 6065103200221217709, guid: 22ec474004d9caa4699243906f77230e, type: 3}
+  - {fileID: 7859420833406567646, guid: 42b341832e733d2448ad9039a1a1f7e7, type: 3}
+  - {fileID: 1665811209653452486, guid: 623aa7cf8f212b54bb6095c307e5a06e, type: 3}
+  - {fileID: 8520050183664529953, guid: fe97455eac9caf74e92a87126daf828f, type: 3}
+  - {fileID: 6431944960864343170, guid: 42a716ec46fa1d644bede8dc69d84241, type: 3}
+  - {fileID: 1135569222613090366, guid: 29ce1809201d30f49817099ed4723cfb, type: 3}
+  - {fileID: 4172957195901808576, guid: 47e113dc933f59d4686ef3eb4ffae53d, type: 3}
+  - {fileID: 8652161226268392951, guid: 3338fb36ef6bef44e8beb158af28ce81, type: 3}
+  - {fileID: 0}
+  - {fileID: 4571866235302699557, guid: db33708b5daaefd4b824e58a2cda2fdf, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 6431944960864343170, guid: 42a716ec46fa1d644bede8dc69d84241, type: 3}
+  - {fileID: 1665811209653452486, guid: 623aa7cf8f212b54bb6095c307e5a06e, type: 3}
+  - {fileID: 1602213131039999150, guid: e5e57ed476680724e87a873f34ace498, type: 3}
+  - {fileID: 9014831165021135368, guid: 7acefa2378fffbc408b895b6b2d34d01, type: 3}
+  sourceProjectileEffects:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 7666498136936946015, guid: 38a71b2ff10dfc040868286407a810d6, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 2377052705277428840, guid: 5866646ecbe701645b8828d651a6b077, type: 3}
+  - {fileID: 8606396169681899867, guid: 8efeaaf88061cda41a86865eb2db332f, type: 3}
+  - {fileID: 6206799878316022930, guid: 7de0121e591a0dc419822d6c1afa3ab6, type: 3}
+  - {fileID: 0}
+  - {fileID: 5495102107378640819, guid: bede1232722db4844ad947863d98a030, type: 3}
+  - {fileID: 5495102107378640819, guid: bede1232722db4844ad947863d98a030, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 6206799878316022930, guid: 7de0121e591a0dc419822d6c1afa3ab6, type: 3}
+  - {fileID: 2377052705277428840, guid: 5866646ecbe701645b8828d651a6b077, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  footPoints:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  nativeModelIds: 7d000000810000008500000031750000357500003675000051c30000337500007f0000008b0000008f000000397500003e750000387500003a7500003d75000052c30000
   nativeMeshPositions:
   - {x: 0, y: 0, z: 0}
   - {x: 0, y: 0, z: 0}
@@ -633,6 +736,15 @@ MonoBehaviour:
   - {x: 0, y: 0, z: 0}
   - {x: 0.033, y: -0.015, z: 0}
   - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: -0.085, z: 0}
+  - {x: 0, y: -0.032, z: 0}
+  - {x: 0, y: -0.01, z: 0}
+  - {x: 0.036, y: -0.015, z: 0}
+  - {x: 0, y: -0.01, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0.033, y: -0.015, z: 0}
   - {x: 0, y: 0, z: 0}
   nativeMeshScales:
   - {x: 1.053, y: 1.053, z: 1.053}
@@ -643,6 +755,15 @@ MonoBehaviour:
   - {x: 1, y: 1, z: 1}
   - {x: 0.9, y: 0.9, z: 0.9}
   - {x: 0.85, y: 0.85, z: 0.85}
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: 1}
+  - {x: 0.85, y: 0.85, z: 0.85}
+  - {x: 1, y: 1, z: 1}
+  - {x: 0.9, y: 0.9, z: 0.9}
   nativeMeshRotations:
   - {x: 0, y: 0, z: 0, w: 1}
   - {x: 0, y: 0, z: 0, w: 1}
@@ -652,10 +773,19 @@ MonoBehaviour:
   - {x: 0, y: 0, z: 0, w: 1}
   - {x: 0, y: 0, z: 0, w: 1}
   - {x: 0, y: 0, z: 0, w: 1}
-  nativeMeshOrders: 0000000000000000000000000000000000000000000000000000000000000000
-  legacyColumns: 0000000001000000010000000000000000000000020000000100000001000000
-  legacyElites: 0000000000010000
-  legacyBosses: 0000000000000100
+  - {x: 0, y: 0, z: 0, w: 1}
+  - {x: 0, y: 0, z: 0, w: 1}
+  - {x: 0, y: 0, z: 0, w: 1}
+  - {x: 0, y: 0, z: 0, w: 1}
+  - {x: 0, y: 0, z: 0, w: 1}
+  - {x: 0, y: 0, z: 0, w: 1}
+  - {x: 0, y: 0, z: 0, w: 1}
+  - {x: 0, y: 0, z: 0, w: 1}
+  - {x: 0, y: 0, z: 0, w: 1}
+  nativeMeshOrders: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  legacyColumns: 0000000001000000010000000000000000000000020000000100000001000000000000000200000002000000020000000200000000000000010000000200000001000000
+  legacyElites: 0000000000010000000000000100000100
+  legacyBosses: 0000000000000100000000000000000001
   heroTeamPosition: {x: -5.2, y: -1.68, z: -1}
   enemyTeamPosition: {x: -3.2, y: -1.68, z: -1}
   formationSpacing: {x: 0.61, y: 0.1, z: 0.35}

@@ -1,0 +1,183 @@
+{
+  "addColumns": [
+    {
+      "file": "config/propVillage.xlsx",
+      "sheet": "HomeSettlement",
+      "fields": [
+        {
+          "name": "DeployHero",
+          "type": "int",
+          "comment": "Original tbguildlevel deployed capacity at the actual current existing village level"
+        }
+      ]
+    }
+  ],
+  "mergeRows": [
+    {
+      "file": "config/propVillage.xlsx",
+      "sheet": "HomeSettlement",
+      "rows": [
+        {
+          "ID": 1,
+          "DeployHero": 4
+        },
+        {
+          "ID": 2,
+          "DeployHero": 6
+        },
+        {
+          "ID": 3,
+          "DeployHero": 7
+        },
+        {
+          "ID": 4,
+          "DeployHero": 9
+        },
+        {
+          "ID": 5,
+          "DeployHero": 10
+        },
+        {
+          "ID": 6,
+          "DeployHero": 11
+        },
+        {
+          "ID": 7,
+          "DeployHero": 12
+        },
+        {
+          "ID": 8,
+          "DeployHero": 13
+        },
+        {
+          "ID": 9,
+          "DeployHero": 14
+        },
+        {
+          "ID": 10,
+          "DeployHero": 15
+        },
+        {
+          "ID": 11,
+          "DeployHero": 15
+        },
+        {
+          "ID": 12,
+          "DeployHero": 15
+        },
+        {
+          "ID": 13,
+          "DeployHero": 15
+        },
+        {
+          "ID": 14,
+          "DeployHero": 15
+        },
+        {
+          "ID": 15,
+          "DeployHero": 15
+        },
+        {
+          "ID": 16,
+          "DeployHero": 15
+        },
+        {
+          "ID": 17,
+          "DeployHero": 15
+        },
+        {
+          "ID": 18,
+          "DeployHero": 15
+        },
+        {
+          "ID": 19,
+          "DeployHero": 15
+        },
+        {
+          "ID": 20,
+          "DeployHero": 15
+        },
+        {
+          "ID": 21,
+          "DeployHero": 15
+        },
+        {
+          "ID": 22,
+          "DeployHero": 15
+        },
+        {
+          "ID": 23,
+          "DeployHero": 15
+        },
+        {
+          "ID": 24,
+          "DeployHero": 15
+        },
+        {
+          "ID": 25,
+          "DeployHero": 15
+        },
+        {
+          "ID": 26,
+          "DeployHero": 15
+        },
+        {
+          "ID": 27,
+          "DeployHero": 15
+        },
+        {
+          "ID": 28,
+          "DeployHero": 15
+        },
+        {
+          "ID": 29,
+          "DeployHero": 15
+        },
+        {
+          "ID": 30,
+          "DeployHero": 15
+        },
+        {
+          "ID": 31,
+          "DeployHero": 15
+        },
+        {
+          "ID": 32,
+          "DeployHero": 15
+        },
+        {
+          "ID": 33,
+          "DeployHero": 15
+        },
+        {
+          "ID": 34,
+          "DeployHero": 15
+        },
+        {
+          "ID": 35,
+          "DeployHero": 15
+        },
+        {
+          "ID": 36,
+          "DeployHero": 15
+        },
+        {
+          "ID": 37,
+          "DeployHero": 15
+        },
+        {
+          "ID": 38,
+          "DeployHero": 15
+        },
+        {
+          "ID": 39,
+          "DeployHero": 15
+        }
+      ]
+    }
+  ],
+  "limits": "Consumes current existing settlementLevel only; does not implement or accept any058upgrade/parent chapter. Level1capacity4; existing true level2capacity6. UI15potential slots separate from per-team5.",
+  "workbookCandidates": [
+    "config/propVillage.xlsx"
+  ]
+}

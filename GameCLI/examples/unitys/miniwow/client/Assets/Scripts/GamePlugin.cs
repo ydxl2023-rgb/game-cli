@@ -214,6 +214,8 @@ public sealed class GamePlugin : XPlugin
     private void InstallUISystem()
     {
         MetadataSyncFactory.GetSingleton().Register(nameof(SyncAnchoredPosition), new SyncAnchoredPosition());
+        MetadataSyncFactory.GetSingleton().Register(nameof(SyncFancyGridScrollView), new SyncFancyGridScrollView());
+        MetadataSyncFactory.GetSingleton().Register(nameof(SyncFancyGridClick), new SyncFancyGridClick());
 
         var configure = new ResourceConfigure(new GameUISender()) {
             loader = new GameUILoader(),

@@ -68,16 +68,16 @@ public sealed class BattlePassageView : MonoBehaviour
     private RectTransform[] gatheringLevelShields;
 
     /// <summary>Movement completion independent of head icon visibility.</summary>
-    private readonly bool[] arrived = new bool[3];
+    private bool[] arrived = Array.Empty<bool>();
 
     /// <summary>Original navigation corners for each visual march.</summary>
-    private readonly NavMeshPath[] gatheringPaths = new NavMeshPath[3];
+    private NavMeshPath[] gatheringPaths = Array.Empty<NavMeshPath>();
 
     /// <summary>Next original navigation corner for each visual march.</summary>
-    private readonly int[] gatheringCorners = new int[3];
+    private int[] gatheringCorners = Array.Empty<int>();
 
     /// <summary>Recovered native health bar instances.</summary>
-    private readonly GameObject[] nativeHealth = new GameObject[3];
+    private GameObject[] nativeHealth = Array.Empty<GameObject>();
 
     /// <summary>Frozen circle dimensions before the source camera changes zoom.</summary>
     private readonly Vector2[] circleSizes = new Vector2[3];
@@ -103,6 +103,10 @@ public sealed class BattlePassageView : MonoBehaviour
     /// <summary>Portraits for this battle presentation.</summary>
     [SerializeField]
     private Sprite[] portraits;
+
+    /// <summary>Original quality-controller frame page corresponding to each portrait key.</summary>
+    [SerializeField]
+    private Sprite[] portraitFrames;
 
     /// <summary>Portrait keys for this battle presentation.</summary>
     [SerializeField]
@@ -272,6 +276,26 @@ public sealed class BattlePassageView : MonoBehaviour
     [SerializeField]
     private Text rewardQuantity;
 
+    /// <summary>Original CommonItem cards in the native horizontal reward list.</summary>
+    [SerializeField]
+    private GameObject[] rewardCards;
+
+    /// <summary>Native CommonItem icon loaders for each supported reward position.</summary>
+    [SerializeField]
+    private Image[] rewardIcons;
+
+    /// <summary>Native quantity labels for each reward position.</summary>
+    [SerializeField]
+    private Text[] rewardQuantities;
+
+    /// <summary>Verified item keys corresponding to the source-identified reward art.</summary>
+    [SerializeField]
+    private int[] rewardIconKeys;
+
+    /// <summary>Source-identified item art for the supported known stage rewards.</summary>
+    [SerializeField]
+    private Sprite[] rewardIconSprites;
+
     /// <summary>Loading for this battle presentation.</summary>
     [SerializeField]
     private GameObject loading;
@@ -281,7 +305,7 @@ public sealed class BattlePassageView : MonoBehaviour
     private Text loadingLabel;
 
     /// <summary>Marchers for this battle presentation.</summary>
-    private readonly SkeletonAnimation[] marchers = new SkeletonAnimation[3];
+    private SkeletonAnimation[] marchers = Array.Empty<SkeletonAnimation>();
 
     /// <summary>Boss time for this battle presentation.</summary>
     private readonly float[] bossTime = new float[3];
@@ -308,7 +332,7 @@ public sealed class BattlePassageView : MonoBehaviour
     private float irisProgress;
 
     /// <summary>Parties whose original jump wait has completed and whose world route is active.</summary>
-    private readonly bool[] departureRunning = new bool[3];
+    private bool[] departureRunning = Array.Empty<bool>();
 
     /// <summary>Whether the original sequential departure and focus wait have completed.</summary>
     private bool departureFinished;
@@ -393,6 +417,17 @@ public sealed class BattlePassageView : MonoBehaviour
     /// <summary>Localized participant names in the detail panels.</summary>
     [SerializeField]
     private Text[] routeNames;
+
+    /// <summary>Original member HUD items in visible lane and attacker order.</summary>
+    [SerializeField]
+    private BattleMemberHud[] routeMembers;
+
+    /// <summary>Original team headings hidden while their source detail drawer is visible.</summary>
+    [SerializeField]
+    private GameObject[] routeHeadings;
+
+    /// <summary>Actual frozen occupancy used only to fit the original complete HUD blocks into a short viewport.</summary>
+    private readonly int[] routeMemberCounts = new int[3];
 
     /// <summary>Initial detail display elapsed time.</summary>
     private float detailTime;
@@ -572,6 +607,55 @@ public sealed class BattlePassageView : MonoBehaviour
     [SerializeField]
     private Text[] operatedLabels;
 
+    /// <summary>All source five-head slots in visible lane then member order.</summary>
+    [SerializeField]
+    private Image[] partyHeads;
+
+    /// <summary>Source quality frames for all actual gathering member slots.</summary>
+    [SerializeField]
+    private Image[] partyFrames;
+
+    /// <summary>Native head frame and portrait groups in lane then member order.</summary>
+    [SerializeField]
+    private RectTransform[] partyIconGroups;
+
+    /// <summary>Native level shield images in lane then member order.</summary>
+    [SerializeField]
+    private Image[] partyShields;
+
+    /// <summary>Native settlement head frames in lane then member order.</summary>
+    [SerializeField]
+    private Image[] settlementFrames;
+
+    /// <summary>Native settlement level shields in lane then member order.</summary>
+    [SerializeField]
+    private Image[] settlementShields;
+
+    /// <summary>All source gathering level labels in lane then member order.</summary>
+    [SerializeField]
+    private Text[] partyLevels;
+
+    /// <summary>Native clickable controls for the actual occupied source head slots.</summary>
+    [SerializeField]
+    private Button[] partyControls;
+
+    /// <summary>All source settlement head slots in visible lane then member order.</summary>
+    [SerializeField]
+    private Image[] settlementHeads;
+
+    /// <summary>All source settlement level captions in lane then member order.</summary>
+    [SerializeField]
+    private Text[] settlementMemberLevels;
+
+    /// <summary>Frozen real participants corresponding to the owned world presentations.</summary>
+    private FightParticipant[] gatheringRoster = Array.Empty<FightParticipant>();
+
+    /// <summary>Visible lane corresponding to each owned world presentation.</summary>
+    private int[] gatheringLanes = Array.Empty<int>();
+
+    /// <summary>Source slot corresponding to each owned world presentation.</summary>
+    private int[] gatheringSlots = Array.Empty<int>();
+
     /// <summary>Creates the deployed party using the frozen models and roster.</summary>
     /// <param name="screen">Fight widget that owns the formation.</param>
     /// <param name="report">Frozen encounter and settlement data.</param>
@@ -622,94 +706,41 @@ public sealed class BattlePassageView : MonoBehaviour
         irisMaterial = new Material(irisTemplate);
         iris.material = irisMaterial;
         var ordered = report.formation.OrderBy(path => path.displayOrder).ToArray();
-        for (int i = 0; i < marchers.Length; i++)
+        for (int i = 0; i < ordered.Length; i++)
         {
-            var path = ordered[i];
-            int index = Array.IndexOf(portraitKeys, path.hero.modelId);
-            members[i].sprite = resultMembers[i].sprite = portraits[index];
-            overviewPortraits[i].sprite = bodyPortraits[index];
-            overviewPortraits[i].enabled = true;
-            var bodyRect = overviewPortraits[i].rectTransform;
-            bodyAnchors[i] = bodyRect.anchoredPosition;
-            var sourceSize = bodySizes[index];
-            bodyRect.anchoredPosition += new Vector2(0, -(268 - sourceSize.y) * .6f);
-            bodyRect.sizeDelta = sourceSize * 1.2f;
-            overviewPortraits[i].preserveAspect = false;
-            gatheringLevels[i].text = settlementLevels[i].text = path.hero.level.ToString();
-            routePortraits[i].sprite = portraits[index];
-            routeNames[i].text = CommonText.Get(Config.Excel.blacksmithHeroConfig[path.hero.modelId].NameTextID);
-            members[i].enabled = true;
+            int displayIndex = i;
+            int laneNumber = i + 1;
+            bodyAnchors[i] = overviewPortraits[i].rectTransform.anchoredPosition;
+            circleSizes[i] = ((RectTransform)gatheringCircles[i].transform).sizeDelta;
+            powerIconAnchors[i] = gatheringPowerIcons[i].anchoredPosition;
+            powerIconAnchors[i + 3] = settlementPowerIcons[i].anchoredPosition;
+            gatheringCards[i].color = gatheringHeaders[i].color = Color.white;
             gatheringHeads[i].localScale = Vector3.zero;
             gatheringLevels[i].transform.localScale = Vector3.zero;
             gatheringLevelShields[i].localScale = Vector3.zero;
-            circleSizes[i] = ((RectTransform)gatheringCircles[i].transform).sizeDelta;
-            gatheringCards[i].color = gatheringHeaders[i].color = Color.white;
             teams[i].text = resultTeams[i].text = string.Format(
-                CommonText.Get(Config.Excel.TEXT_FIGHT_TEAM_HEADER), i + 1);
-            stats[i].text = resultStats[i].text = path.hero.power.ToString();
-            powerIconAnchors[i] = gatheringPowerIcons[i].anchoredPosition;
-            powerIconAnchors[i + 3] = settlementPowerIcons[i].anchoredPosition;
-            FitPowerRelation(stats[i], gatheringPowerIcons[i]);
-            FitPowerRelation(resultStats[i], settlementPowerIcons[i]);
-            int laneNumber = i + 1;
-            int displayIndex = i;
-            memberControls[i].onClick.AddListener(() => ShowHeroOperation(displayIndex));
-            teamTrades[i] = path.hero.tradeType == 0 ? 0 : 1;
+                CommonText.Get(Config.Excel.TEXT_FIGHT_TEAM_HEADER), laneNumber);
             statisticsButtons[i].onClick.AddListener(() =>
             {
                 var current = deployedReport.formation.OrderBy(lane => lane.displayOrder).ElementAt(displayIndex);
-                var actions = current.encounters.SelectMany(room => room.rounds).SelectMany(round => round.actions);
-                int remaining = actions.Last().heroHp;
+                int health = current.RemainingHealth();
                 statisticsText.text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_CARD), laneNumber,
-                    CommonText.Get(remaining > 0 ? Config.Excel.TEXT_FIGHT_CLEARED : Config.Excel.TEXT_FIGHT_FALLEN),
-                    actions.Where(action => action.heroAttacked).Sum(action => action.damage), remaining);
+                    CommonText.Get(health > 0 ? Config.Excel.TEXT_FIGHT_CLEARED : Config.Excel.TEXT_FIGHT_FALLEN),
+                    current.DealtDamage(), health);
                 statistics.SetActive(true);
             });
+            for (int slot = 0; slot < 5; slot++)
+            {
+                int memberSlot = slot;
+                partyControls[i * 5 + slot].onClick.AddListener(() => ShowHeroOperation(displayIndex, memberSlot));
+            }
             for (int trade = 0; trade < 3; trade++)
             {
-                int count = trade == 0 && path.hero.tradeType == 0
-                    || trade == 1 && path.hero.tradeType != 0 ? 1 : 0;
-                int cell = i * 3 + trade;
-                gatheringProfessionTexts[cell].text = string.Format(
-                    CommonText.Get(Config.Excel.TEXT_FIGHT_PROFESSION_COUNT),
-                    count, gatheringProfessionTexts[cell].text);
-                resultProfessionTexts[cell].text = string.Format(
-                    CommonText.Get(Config.Excel.TEXT_FIGHT_PROFESSION_COUNT),
-                    count, resultProfessionTexts[cell].text);
-                gatheringProfessionCells[cell].sprite = emptyProfession;
                 int teamIndex = i;
                 int profession = trade;
-                gatheringProfessionButtons[cell].onClick.AddListener(() => SelectProfession(teamIndex, profession));
+                gatheringProfessionButtons[i * 3 + trade].onClick.AddListener(
+                    () => SelectProfession(teamIndex, profession));
             }
-            var model = screen.FindModel(path.hero.modelId);
-            var actor = new GameObject("Hero" + path.hero.instanceId);
-            actor.transform.SetParent(nativeGathering.transform, false);
-            actor.transform.rotation = Quaternion.Euler(30f, -135f, 0f);
-            actor.transform.localScale = Vector3.one * gatheringModelScale;
-            var visual = new GameObject("Visual");
-            visual.transform.SetParent(actor.transform, false);
-            visual.transform.localScale = Vector3.one * gatheringPartScales[index];
-            var shape = SkeletonAnimation.AddToGameObject(visual, model);
-            shape.AnimationState.SetAnimation(0, BattlePassageAnimationNames.run, true);
-            shape.AnimationState.TimeScale = 2f;
-            shape.Update(0);
-            marchers[i] = shape;
-            var definition = Config.Excel.propActorById(Config.Excel.ACTOR_TOWN_PLAYER);
-            var filter = new NavMeshQueryFilter { agentTypeID = definition.AgentTypeId, areaMask = NavMesh.AllAreas };
-            Vector3 target = gatheringScene.points[i] + Vector3.right * 1.5f;
-            if (!NavMesh.SamplePosition(target, out var ground, 3f, filter)
-                || !NavMesh.SamplePosition(TransferOrigin(path.hero.instanceId), out var start, 3f, filter))
-                throw new InvalidOperationException("Camp authoring is outside the original navigation.");
-
-            actor.transform.position = start.position;
-            gatheringPaths[i] = new NavMeshPath();
-            SetGatheringRoute(i, ground.position);
-            nativeHealth[i] = Instantiate(gatheringHealthTemplate, nativeGathering.transform, false);
-            nativeHealth[i].name = "Health" + path.hero.instanceId;
-            nativeHealth[i].transform.rotation = actor.transform.rotation;
-            nativeHealth[i].transform.localScale = Vector3.one * gatheringModelScale;
-            var fill = nativeHealth[i].GetComponent<BattleGatheringHealth>();
-            fill.Show(path.hero.health / 100f);
             warningText[i].text = CommonText.Get(Config.Excel.TEXT_FIGHT_BOSS_ALERT);
             bossNames[i].text = CommonText.Get(Config.Excel.TEXT_FIGHT_BOSS_NAME);
             warnings[i].SetActive(false);
@@ -720,6 +751,40 @@ public sealed class BattlePassageView : MonoBehaviour
             laneOutcomeStartUi[i] = 0;
             bossStartUi[i] = 0;
             bossTime[i] = 0;
+        }
+        BindPartyCards(ordered);
+        BuildGatheringRoster(ordered);
+        for (int i = 0; i < gatheringRoster.Length; i++)
+        {
+            var member = gatheringRoster[i];
+            int portraitIndex = Array.IndexOf(portraitKeys, member.modelId);
+            var actor = new GameObject("Hero" + member.instanceId);
+            actor.transform.SetParent(nativeGathering.transform, false);
+            actor.transform.rotation = Quaternion.Euler(30f, -135f, 0f);
+            actor.transform.localScale = Vector3.one * gatheringModelScale;
+            var visual = new GameObject("Visual");
+            visual.transform.SetParent(actor.transform, false);
+            visual.transform.localScale = Vector3.one * gatheringPartScales[portraitIndex];
+            var shape = SkeletonAnimation.AddToGameObject(visual, screen.FindModel(member.modelId));
+            shape.AnimationState.SetAnimation(0, BattlePassageAnimationNames.run, true);
+            shape.AnimationState.TimeScale = 2f;
+            shape.Update(0);
+            marchers[i] = shape;
+            var definition = Config.Excel.propActorById(Config.Excel.ACTOR_TOWN_PLAYER);
+            var filter = new NavMeshQueryFilter { agentTypeID = definition.AgentTypeId, areaMask = NavMesh.AllAreas };
+            if (!NavMesh.SamplePosition(GatheringDestination(i, ordered), out var ground, 3f, filter)
+                || !NavMesh.SamplePosition(TransferOrigin(member.instanceId), out var start, 3f, filter))
+                throw new InvalidOperationException("Camp authoring is outside the original navigation.");
+
+            actor.transform.position = start.position;
+            gatheringPaths[i] = new NavMeshPath();
+            SetGatheringRoute(i, ground.position);
+            nativeHealth[i] = Instantiate(gatheringHealthTemplate, nativeGathering.transform, false);
+            nativeHealth[i].name = "Health" + member.instanceId;
+            nativeHealth[i].transform.rotation = actor.transform.rotation;
+            nativeHealth[i].transform.localScale = Vector3.one * gatheringModelScale;
+            nativeHealth[i].GetComponent<BattleGatheringHealth>().Show(
+                member.health / (float)member.maxHealth.GetValueOrDefault(100));
         }
     }
 
@@ -763,19 +828,18 @@ public sealed class BattlePassageView : MonoBehaviour
                 + overshoot * shifted * shifted;
             gatheringGroups[group].localScale = Vector3.one * Mathf.Max(0, scale);
             gatheringCircles[group].SetActive(gatherTime >= .5f + group * .3f);
-            float headProgress = Mathf.Clamp01((gatherTime - .875f) / .16666667f);
-            float headEase = QuadOut(headProgress);
-            float bounce = Mathf.Clamp01((gatherTime - 1.0416667f) / .125f);
-            float bounceEase = QuadOut(bounce);
-            float headScale = HeadEntranceScale(gatherTime);
-            float levelScale = gatherTime < .875f ? 0 : gatherTime < 1.0416667f
-                ? 1 + .1f * headEase : 1.1f - .1f * bounceEase;
-            gatheringHeads[group].localScale = Vector3.one * headScale;
-            gatheringLevels[group].transform.localScale = Vector3.one * levelScale;
-            gatheringLevelShields[group].localScale = Vector3.one * levelScale;
-            for (int slot = 1; slot < 5; slot++)
-                gatheringEmptyHeads[group * 4 + slot - 1].localScale =
-                    Vector3.one * HeadEntranceScale(gatherTime - slot * .125f);
+            for (int slot = 0; slot < 5; slot++)
+            {
+                int index = group * 5 + slot;
+                float memberTime = gatherTime - slot * .125f;
+                partyIconGroups[index].localScale = Vector3.one * HeadEntranceScale(memberTime);
+                float levelScale = HeadLevelScale(memberTime);
+                partyLevels[index].transform.localScale = Vector3.one * levelScale;
+                partyShields[index].transform.localScale = Vector3.one * levelScale;
+                if (slot > 0)
+                    gatheringEmptyHeads[group * 4 + slot - 1].localScale =
+                        Vector3.one * HeadEntranceScale(gatherTime - slot * .125f);
+            }
         }
         for (int i = 0; i < marchers.Length; i++)
         {
@@ -791,13 +855,16 @@ public sealed class BattlePassageView : MonoBehaviour
                 {
                     arrived[i] = true;
                     shape.Skeleton.ScaleX = 1f;
-                    gatheringCards[i].color = gatheringHeaders[i].color = Color.white;
+                    gatheringCards[gatheringLanes[i]].color = gatheringHeaders[gatheringLanes[i]].color = Color.white;
                     shape.AnimationState.TimeScale = 1f;
                     shape.AnimationState.SetAnimation(0,BattlePassageAnimationNames.idle,true);
                 }
             }
             nativeHealth[i].SetActive(shape.transform.parent.gameObject.activeSelf);
             nativeHealth[i].transform.position = shape.transform.parent.position + Vector3.down * .1f;
+        }
+        for (int i = 0; i < gatheringCircles.Length; i++)
+        {
             Vector3 center = gatheringScene.points[i] + Vector3.up * .1f;
             Vector3 circlePoint = gatheringScene.camera.WorldToScreenPoint(center);
             var circle = (RectTransform)gatheringCircles[i].transform;
@@ -836,7 +903,9 @@ public sealed class BattlePassageView : MonoBehaviour
         gather.SetActive(false);
         iris.gameObject.SetActive(false);
         lanes.SetActive(true);
-        foreach (var detail in routeDetails) detail.SetActive(true);
+        SetHeroDetails(true);
+        for (int index = 0; index < routeMembers.Length; index++)
+            routeMembers[index].Begin(index % 5);
         StartCoroutine(RevealLoadedBattle());
     }
 
@@ -853,7 +922,11 @@ public sealed class BattlePassageView : MonoBehaviour
         var detail = (RectTransform)routeDetails[index].transform;
         detail.SetParent(overlay, false);
         detail.anchorMin = detail.anchorMax = new Vector2(0, 1);
-        detail.anchoredPosition = new Vector2(130, -100);
+        detail.pivot = new Vector2(0, 1);
+        detail.anchoredPosition = new Vector2(0, -6);
+        detail.sizeDelta = new Vector2(283.5f, surface.rect.height - 58.5f);
+        float contentHeight = 128.7f + Mathf.Max(0, routeMemberCounts[index] - 1) * 93f;
+        detail.localScale = Vector3.one * Mathf.Min(1f, (surface.rect.height - 6f) / contentHeight);
     }
 
     /// <summary>Places the original detail control wholly inside the real safe viewport.</summary>
@@ -882,63 +955,36 @@ public sealed class BattlePassageView : MonoBehaviour
     /// <param name="remaining">Unspent action budget from the owning entity.</param>
     internal void ChangeDeployment(FightReport previous, FightReport next, int remaining)
     {
-        var oldOrder = previous.formation.OrderBy(lane => lane.displayOrder).ToArray();
-        var newOrder = next.formation.OrderBy(lane => lane.displayOrder).ToArray();
-        var oldShapes = marchers.ToArray();
-        var oldHealth = nativeHealth.ToArray();
+        var oldRoster = gatheringRoster;
+        var oldShapes = marchers;
+        var oldHealth = nativeHealth;
+        var ordered = next.formation.OrderBy(lane => lane.displayOrder).ToArray();
         deployedReport = next;
         partyActions = remaining;
         status.text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_EDIT_TEAM), partyActions);
         heroOperation.SetActive(false);
         ready = false;
         depart.gameObject.SetActive(false);
-        for (int i = 0; i < newOrder.Length; i++)
+        BuildGatheringRoster(ordered);
+        for (int i = 0; i < gatheringRoster.Length; i++)
         {
-            var member = newOrder[i].hero;
-            int origin = Array.FindIndex(oldOrder, lane => lane.hero.instanceId == member.instanceId);
+            int origin = Array.FindIndex(oldRoster, member => member.instanceId == gatheringRoster[i].instanceId);
+            if (origin < 0)
+                throw new InvalidOperationException("Deployment edit introduced an unfrozen participant.");
+
             marchers[i] = oldShapes[origin];
             nativeHealth[i] = oldHealth[origin];
             gatheringPaths[i] = new NavMeshPath();
-            gatheringCorners[i] = 0;
-            arrived[i] = origin == i;
             var definition = Config.Excel.propActorById(Config.Excel.ACTOR_TOWN_PLAYER);
             var filter = new NavMeshQueryFilter { agentTypeID = definition.AgentTypeId, areaMask = NavMesh.AllAreas };
-            Vector3 destination = gatheringScene.points[i] + Vector3.right * 1.5f;
-            if (!NavMesh.SamplePosition(destination, out var ground, 3f, filter))
+            if (!NavMesh.SamplePosition(GatheringDestination(i, ordered), out var ground, 3f, filter))
                 throw new InvalidOperationException("Edited deployment destination is outside camp navigation.");
 
             SetGatheringRoute(i, ground.position);
-            if (origin != i)
-            {
-                marchers[i].AnimationState.SetAnimation(0, BattlePassageAnimationNames.run, true);
-                marchers[i].AnimationState.TimeScale = 2f;
-            }
-            int portrait = Array.IndexOf(portraitKeys, member.modelId);
-            members[i].sprite = resultMembers[i].sprite = portraits[portrait];
-            members[i].color = Color.white;
-            routePortraits[i].sprite = portraits[portrait];
-            routeNames[i].text = CommonText.Get(Config.Excel.blacksmithHeroConfig[member.modelId].NameTextID);
-            gatheringLevels[i].text = settlementLevels[i].text = member.level.ToString();
-            overviewPortraits[i].sprite = bodyPortraits[portrait];
-            overviewPortraits[i].rectTransform.sizeDelta = bodySizes[portrait] * 1.2f;
-            overviewPortraits[i].rectTransform.anchoredPosition = bodyAnchors[i]
-                + new Vector2(0, -(268 - bodySizes[portrait].y) * .6f);
-            stats[i].text = resultStats[i].text = member.power.ToString();
-            gatheringPowerIcons[i].anchoredPosition = powerIconAnchors[i];
-            settlementPowerIcons[i].anchoredPosition = powerIconAnchors[i + 3];
-            FitPowerRelation(stats[i], gatheringPowerIcons[i]);
-            FitPowerRelation(resultStats[i], settlementPowerIcons[i]);
-            teamTrades[i] = member.tradeType == 0 ? 0 : 1;
-            selectedProfessions[i] = -1;
-            for (int trade = 0; trade < 3; trade++)
-            {
-                int count = trade == teamTrades[i] ? 1 : 0;
-                int cell = i * 3 + trade;
-                gatheringProfessionTexts[cell].text = resultProfessionTexts[cell].text = string.Format(
-                    CommonText.Get(Config.Excel.TEXT_FIGHT_PROFESSION_COUNT), count, professionNames[trade]);
-                gatheringProfessionCells[cell].sprite = emptyProfession;
-            }
+            marchers[i].AnimationState.SetAnimation(0, BattlePassageAnimationNames.run, true);
+            marchers[i].AnimationState.TimeScale = 2f;
         }
+        BindPartyCards(ordered);
     }
 
     /// <summary>Starts the original Boss UI notification in the same frame as encounter selection.</summary>
@@ -1007,12 +1053,13 @@ public sealed class BattlePassageView : MonoBehaviour
     /// <param name="elapsed">Elapsed UI time independent of the lane playback multiplier.</param>
     internal void UpdateRoom(int i, BattleLaneView room, float elapsed)
     {
-        routeHealth[i].fillAmount = room.HeroHealth();
+        for (int slot = 0; slot < 5; slot++)
+            routeMembers[i * 5 + slot].Tick(room, elapsed);
         if (i == 0)
         {
             detailTime += elapsed;
             if (!detailManual && detailTime >= 4f)
-                foreach (var detail in routeDetails) detail.SetActive(false);
+                SetHeroDetails(false);
         }
         if (room.bossPresent)
         {
@@ -1052,9 +1099,30 @@ public sealed class BattlePassageView : MonoBehaviour
         rewardCaption.text = CommonText.Get(Config.Excel.TEXT_FIGHT_CLEAR_REWARD);
         resultStage.text = CommonText.Get(Config.Excel.battleEntryConfig[report.stageId].TitleTextID)
             + CommonText.Get(Config.Excel.battleEntryConfig[report.stageId].NameTextID);
-        rewardCaption.gameObject.SetActive(report.rewardCount > 0);
-        rewardItem.SetActive(report.rewardCount > 0);
-        rewardQuantity.text = report.rewardCount.ToString();
+        var granted = report.grantedRewards ?? (report.rewardCount > 0 && report.firstClearReward != null
+            ? new System.Collections.Generic.List<FightReward> { new FightReward {
+                itemId = report.firstClearReward.itemId,
+                amount = report.rewardCount
+            } } : new System.Collections.Generic.List<FightReward>());
+        if (granted.Count > rewardCards.Length)
+            throw new InvalidOperationException("The accepted reward list exceeds the native bound item slots.");
+
+        rewardCaption.gameObject.SetActive(granted.Count > 0);
+        for (int index = 0; index < rewardCards.Length; index++)
+        {
+            rewardCards[index].SetActive(index < granted.Count);
+            rewardIcons[index].gameObject.SetActive(index < granted.Count);
+            rewardQuantities[index].gameObject.SetActive(index < granted.Count);
+            if (index >= granted.Count)
+                continue;
+
+            int icon = Array.IndexOf(rewardIconKeys, granted[index].itemId);
+            if (icon < 0)
+                throw new InvalidOperationException("A granted item has no original reward art binding.");
+
+            rewardIcons[index].sprite = rewardIconSprites[icon];
+            rewardQuantities[index].text = granted[index].amount.ToString();
+        }
     }
 
     /// <summary>Shows the loading artwork while leaving the battlefield.</summary>
@@ -1184,20 +1252,137 @@ public sealed class BattlePassageView : MonoBehaviour
         return elapsed < 1.0416667f ? 1.3f * expand : 1.3f - .3f * settle;
     }
 
+    /// <summary>Evaluates the original GatherHead.in shield and level tracks on that member's own join clock.</summary>
+    /// <param name="elapsed">Time since this actual member's source join transition began.</param>
+    /// <returns>The independent original level and shield expansion scale.</returns>
+    private static float HeadLevelScale(float elapsed)
+    {
+        float expand = QuadOut(Mathf.Clamp01((elapsed - .875f) / .16666667f));
+        float settle = QuadOut(Mathf.Clamp01((elapsed - 1.0416667f) / .125f));
+
+        return elapsed < .875f ? 0 : elapsed < 1.0416667f ? 1 + .1f * expand : 1.1f - .1f * settle;
+    }
+
+    /// <summary>Allocates exactly one owned presentation record per frozen real participant.</summary>
+    /// <param name="ordered">Frozen lanes in original visible order.</param>
+    private void BuildGatheringRoster(FightLane[] ordered)
+    {
+        gatheringRoster = ordered.SelectMany(lane => lane.GetMembers()).ToArray();
+        gatheringLanes = ordered.SelectMany((lane, index) => lane.GetMembers().Select(member => index)).ToArray();
+        gatheringSlots = ordered.SelectMany(lane => lane.GetMembers().Select((member, slot) => slot)).ToArray();
+        arrived = new bool[gatheringRoster.Length];
+        gatheringPaths = new NavMeshPath[gatheringRoster.Length];
+        gatheringCorners = new int[gatheringRoster.Length];
+        nativeHealth = new GameObject[gatheringRoster.Length];
+        marchers = new SkeletonAnimation[gatheringRoster.Length];
+        departureRunning = new bool[gatheringRoster.Length];
+    }
+
+    /// <summary>Reuses BuildingGameMode.GatherMove's exact circle distribution for all members.</summary>
+    /// <param name="index">Flattened actual participant index.</param>
+    /// <param name="ordered">Visible lane ordering.</param>
+    /// <returns>The original per-member world destination before navigation sampling.</returns>
+    private Vector3 GatheringDestination(int index, FightLane[] ordered)
+    {
+        int lane = gatheringLanes[index];
+        float angle = gatheringSlots[index] / (float)ordered[lane].GetMembers().Length * 360f * Mathf.Deg2Rad;
+
+        return gatheringScene.points[lane] + new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)) * 1.5f;
+    }
+
+    /// <summary>Projects every frozen member into the original five-slot gathering and settlement rows.</summary>
+    /// <param name="ordered">Frozen lanes in original visible order.</param>
+    private void BindPartyCards(FightLane[] ordered)
+    {
+        for (int lane = 0; lane < ordered.Length; lane++)
+        {
+            var roster = ordered[lane].GetMembers();
+            routeMemberCounts[lane] = roster.Length;
+            var primary = roster[0];
+            int portrait = Array.IndexOf(portraitKeys, primary.modelId);
+            overviewPortraits[lane].sprite = bodyPortraits[portrait];
+            overviewPortraits[lane].enabled = true;
+            overviewPortraits[lane].preserveAspect = false;
+            overviewPortraits[lane].rectTransform.sizeDelta = bodySizes[portrait] * 1.2f;
+            overviewPortraits[lane].rectTransform.anchoredPosition = bodyAnchors[lane]
+                + new Vector2(0, -(268 - bodySizes[portrait].y) * .6f);
+            stats[lane].text = resultStats[lane].text = roster.Sum(member => member.power).ToString();
+            gatheringPowerIcons[lane].anchoredPosition = powerIconAnchors[lane];
+            settlementPowerIcons[lane].anchoredPosition = powerIconAnchors[lane + 3];
+            FitPowerRelation(stats[lane], gatheringPowerIcons[lane]);
+            FitPowerRelation(resultStats[lane], settlementPowerIcons[lane]);
+            selectedProfessions[lane] = -1;
+            for (int slot = 0; slot < 5; slot++)
+            {
+                int index = lane * 5 + slot;
+                bool occupied = slot < roster.Length;
+                if (occupied)
+                {
+                    int hudPortrait = Array.IndexOf(portraitKeys, roster[slot].modelId);
+                    routeMembers[index].Bind(roster[slot], bodyPortraits[hudPortrait], bodySizes[hudPortrait],
+                        CommonText.Get(Config.Excel.blacksmithHeroConfig[roster[slot].modelId].NameTextID), slot == 0);
+                }
+                else
+                {
+                    routeMembers[index].Clear();
+                }
+                partyHeads[index].enabled = settlementHeads[index].enabled = occupied;
+                partyIconGroups[index].gameObject.SetActive(occupied);
+                partyShields[index].enabled = settlementFrames[index].enabled
+                    = settlementShields[index].enabled = occupied;
+                if (slot > 0)
+                    gatheringEmptyHeads[lane * 4 + slot - 1].gameObject.SetActive(!occupied);
+                partyControls[index].interactable = occupied;
+                partyLevels[index].gameObject.SetActive(occupied);
+                settlementMemberLevels[index].gameObject.SetActive(occupied);
+                if (!occupied)
+                    continue;
+
+                int memberPortrait = Array.IndexOf(portraitKeys, roster[slot].modelId);
+                if (memberPortrait < 0)
+                    throw new InvalidOperationException("A frozen member has no original portrait binding.");
+
+                partyHeads[index].sprite = settlementHeads[index].sprite = portraits[memberPortrait];
+                partyFrames[index].sprite = settlementFrames[index].sprite = portraitFrames[memberPortrait];
+                partyHeads[index].color = Color.white;
+                partyLevels[index].text = settlementMemberLevels[index].text = roster[slot].level.ToString();
+            }
+            for (int trade = 0; trade < 3; trade++)
+            {
+                int count = roster.Count(member => Profession(member.tradeType) == trade);
+                int cell = lane * 3 + trade;
+                gatheringProfessionTexts[cell].text = resultProfessionTexts[cell].text = string.Format(
+                    CommonText.Get(Config.Excel.TEXT_FIGHT_PROFESSION_COUNT), count, professionNames[trade]);
+                gatheringProfessionCells[cell].sprite = emptyProfession;
+            }
+        }
+    }
+
+    /// <summary>Maps original Tank, Damage and Healer trades into the authored three counters.</summary>
+    /// <param name="trade">Original hero trade type.</param>
+    /// <returns>The corresponding original profession counter.</returns>
+    private static int Profession(int trade)
+    {
+        return trade == 0 ? 0 : trade == 4 ? 2 : 1;
+    }
+
     /// <summary>Shows the source operation plate using the selected frozen member's real local data.</summary>
     /// <param name="index">Visible team selected by its native head button.</param>
-    private void ShowHeroOperation(int index)
+    /// <param name="slot">Zero-based actual member slot in the selected source row.</param>
+    private void ShowHeroOperation(int index, int slot)
     {
         if (!CanEditDeployment())
             return;
 
-        var member = deployedReport.formation.OrderBy(lane => lane.displayOrder).ElementAt(index).hero;
-        operatedHero = member.modelId;
+        var member = deployedReport.formation.OrderBy(lane => lane.displayOrder)
+            .ElementAt(index).GetMembers().ElementAt(slot);
+        operatedHero = member.ownedHeroId > 0 ? member.ownedHeroId : member.modelId;
         operatedPortrait.sprite = portraits[Array.IndexOf(portraitKeys, member.modelId)];
         operatedLabels[0].text = CommonText.Get(Config.Excel.blacksmithHeroConfig[member.modelId].NameTextID);
         operatedLabels[1].text = member.level.ToString();
         operatedLabels[2].text = member.power.ToString();
-        operatedLabels[3].text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_HEALTH), member.health);
+        operatedLabels[3].text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_HEALTH),
+            member.health * 100 / member.maxHealth.GetValueOrDefault(100));
         heroSwap.interactable = partyActions > 0;
         heroReplace.interactable = false;
         heroOperation.SetActive(true);
@@ -1224,8 +1409,11 @@ public sealed class BattlePassageView : MonoBehaviour
             gatheringProfessionCells[team * 3 + cell].sprite =
                 selectedProfessions[team] == cell ? activeProfession : emptyProfession;
 
-        members[team].color = selectedProfessions[team] < 0 || selectedProfessions[team] == teamTrades[team]
-            ? Color.white : new Color(.25f, .25f, .25f);
+        var roster = deployedReport.formation.OrderBy(lane => lane.displayOrder).ElementAt(team).GetMembers();
+        for (int slot = 0; slot < roster.Length; slot++)
+            partyHeads[team * 5 + slot].color = selectedProfessions[team] < 0
+                || selectedProfessions[team] == Profession(roster[slot].tradeType)
+                ? Color.white : new Color(.25f, .25f, .25f);
     }
 
     /// <summary>Evaluates FairyGUI's authored BackOut easing.</summary>
@@ -1272,7 +1460,17 @@ public sealed class BattlePassageView : MonoBehaviour
     {
         detailManual = true;
         bool visible = !routeDetails[0].activeSelf;
-        foreach (var detail in routeDetails) detail.SetActive(visible);
+        SetHeroDetails(visible);
+    }
+
+    /// <summary>Applies the original detail controller's inverse team-heading visibility.</summary>
+    /// <param name="visible">Whether individual member details are expanded.</param>
+    private void SetHeroDetails(bool visible)
+    {
+        foreach (var detail in routeDetails)
+            detail.SetActive(visible);
+        foreach (var heading in routeHeadings)
+            heading.SetActive(!visible);
     }
 
     /// <summary>Closes the active deployment.</summary>

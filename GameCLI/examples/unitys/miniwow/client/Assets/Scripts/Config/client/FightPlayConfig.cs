@@ -61,6 +61,102 @@ namespace Config
         public int NameTextID { get; private set; }
 
         /// <summary>
+        /// BulletDelay
+        /// </summary>
+        [JsonProperty]
+        public float BulletDelay { get; private set; }
+
+        /// <summary>
+        /// BulletMoveTime
+        /// </summary>
+        [JsonProperty]
+        public float BulletMoveTime { get; private set; }
+
+        /// <summary>
+        /// BulletStartX
+        /// </summary>
+        [JsonProperty]
+        public float BulletStartX { get; private set; }
+
+        /// <summary>
+        /// BulletStartY
+        /// </summary>
+        [JsonProperty]
+        public float BulletStartY { get; private set; }
+
+        /// <summary>
+        /// BulletStartZ
+        /// </summary>
+        [JsonProperty]
+        public float BulletStartZ { get; private set; }
+
+        /// <summary>
+        /// BulletEndX
+        /// </summary>
+        [JsonProperty]
+        public float BulletEndX { get; private set; }
+
+        /// <summary>
+        /// BulletEndY
+        /// </summary>
+        [JsonProperty]
+        public float BulletEndY { get; private set; }
+
+        /// <summary>
+        /// BulletEndZ
+        /// </summary>
+        [JsonProperty]
+        public float BulletEndZ { get; private set; }
+
+        /// <summary>
+        /// HitX
+        /// </summary>
+        [JsonProperty]
+        public float HitX { get; private set; }
+
+        /// <summary>
+        /// HitY
+        /// </summary>
+        [JsonProperty]
+        public float HitY { get; private set; }
+
+        /// <summary>
+        /// HitZ
+        /// </summary>
+        [JsonProperty]
+        public float HitZ { get; private set; }
+
+        /// <summary>
+        /// HitAtFeet
+        /// </summary>
+        [JsonProperty]
+        public bool HitAtFeet { get; private set; }
+
+        /// <summary>
+        /// SourceCastDelay
+        /// </summary>
+        [JsonProperty]
+        public float SourceCastDelay { get; private set; }
+
+        /// <summary>
+        /// SourceCastX
+        /// </summary>
+        [JsonProperty]
+        public float SourceCastX { get; private set; }
+
+        /// <summary>
+        /// SourceCastY
+        /// </summary>
+        [JsonProperty]
+        public float SourceCastY { get; private set; }
+
+        /// <summary>
+        /// SourceCastZ
+        /// </summary>
+        [JsonProperty]
+        public float SourceCastZ { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightPlay exists)

@@ -45,6 +45,7 @@ public sealed class RecruitSystem : RuntimeSystem
         Subscribe<ReqRecruitMovieFinished>(OnMovieFinished);
         Subscribe<ReqRecruitCall>(OnCall);
         Subscribe<ReqRecruitCallClose>(OnCallClose);
+        Subscribe<ReqRecruitCallResultClose>(OnCallResultClose);
         Subscribe<TaskPresentationRequested>(OnPresentation);
         Subscribe<TaskPresentationCancelled>(OnPresentationCancelled);
         Subscribe<HomeResidentNavigationFinished>(OnNavigationFinished);
@@ -57,8 +58,9 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <summary>Releases presentation before subscriptions disappear.</summary>
     public override void OnDetive()
     {
-        UninstallRecruit();
         UnsubscribeAll();
+
+        UninstallRecruit();
     }
 
     /// <summary>Attaches to an available Home session.</summary>
@@ -205,7 +207,8 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <param name="message">Resident selected by the player.</param>
     private void OnOpen(RecruitOpenRequested message)
     {
-        if (openingStep != null || UISystem.GetSingleton().TryGetWidget<UIRecruit>(out _))
+        if (openingStep != null || UISystem.GetSingleton().TryGetWidget<UIRecruit>(out _)
+            || UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out _))
             return;
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
@@ -229,6 +232,15 @@ public sealed class RecruitSystem : RuntimeSystem
 
                 return;
             }
+        }
+
+        if ((RecruitStepKind)step.Kind == RecruitStepKind.Call
+            && home.village.Snapshot().recruit.regularCount > 0)
+        {
+            OpenCall(step);
+            CompleteNavigation(true);
+
+            return;
         }
 
         recruit.Select(step);
@@ -434,6 +446,7 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <param name="message">Committed task change notification.</param>
     private void OnTaskChanged(TaskChanged message)
     {
+        ReportRegularCount();
         if (!UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out var widget))
             return;
 
@@ -441,7 +454,7 @@ public sealed class RecruitSystem : RuntimeSystem
         widget.InvalidateTask(tasks.GetTrackedTask());
     }
 
-    /// <summary>Commits one source-configured first normal call before any result presentation.</summary>
+    /// <summary>Commits one configured normal call before any result presentation.</summary>
     /// <param name="message">Actual call button intention.</param>
     private void OnCall(ReqRecruitCall message)
     {
@@ -452,10 +465,10 @@ public sealed class RecruitSystem : RuntimeSystem
         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var step = Config.Excel.recruitStepConfig[recruit.selectedStep];
-        if (!home.village.ExecuteRecruitCall(recruit, step, tasks))
+        if (!home.village.ExecuteRecruitCall(recruit, step, tasks, message.transactionId))
         {
             widget.ShowFailure(home.village.Count(step.CostItemID) < step.CostCount
-                ? Config.Excel.TEXT_RECRUIT_CALL_MISSING : Config.Excel.TEXT_RECRUIT_CALL_FIRST_COMPLETE);
+                ? Config.Excel.TEXT_RECRUIT_CALL_MISSING : Config.Excel.TEXT_RECRUIT_CALL_REJECTED);
 
             return;
         }
@@ -466,16 +479,54 @@ public sealed class RecruitSystem : RuntimeSystem
         XPluginUtility.FireEvent(new HomeVillageChanged());
     }
 
-    /// <summary>Acknowledges a saved result once and releases this page's modal ownership.</summary>
-    /// <param name="message">Actual page or result close intention.</param>
+    /// <summary>Closes presentation while retaining any unacknowledged paid result.</summary>
+    /// <param name="message">Actual main-page close intention.</param>
     private void OnCallClose(ReqRecruitCallClose message)
     {
         if (!UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out _))
             return;
 
-        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        home.village.AcknowledgeRecruitCall();
         CloseRecruit();
+    }
+
+    /// <summary>Acknowledges the displayed result and refreshes the original main recruitment page.</summary>
+    /// <param name="message">Result identity captured from the last authoritative projection.</param>
+    private void OnCallResultClose(ReqRecruitCallResultClose message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out var widget))
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home.village.AcknowledgeRecruitCall(message.transactionId))
+            return;
+
+        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+        widget.Invalidate(home.village, Config.Excel.recruitStepConfig[recruit.selectedStep],
+            home.Snapshot().profile.gem);
+    }
+
+    /// <summary>Publishes the saved absolute count when the Home transaction owner is available.</summary>
+    /// <returns>Whether an initialized Home supplied the observation.</returns>
+    private bool ReportRegularCount()
+    {
+        var manager = XEntityManager.GetSingleton();
+        if (!manager.TryGetEntity(nameof(HomeEntity), out var value))
+            return false;
+
+        var home = (HomeEntity)value;
+        if (!home || !home.IsInitialized())
+            return false;
+
+        var saved = home.village.Snapshot();
+
+        var observation = new TaskProgressReported {
+            condition = Config.ETaskConditionType.TotalHeroRecruitmentCount,
+            value = saved.recruit.regularCount
+        };
+
+        XPluginUtility.FireEvent(observation);
+
+        return true;
     }
 
     /// <summary>Replays absolute receipts and original automatic recruitment reward claims.</summary>
@@ -484,6 +535,7 @@ public sealed class RecruitSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var saved = home.village.Snapshot();
+        ReportRegularCount();
         foreach (int id in saved.recruit.completed)
         {
             var definition = Config.Excel.taskConfig[id];
