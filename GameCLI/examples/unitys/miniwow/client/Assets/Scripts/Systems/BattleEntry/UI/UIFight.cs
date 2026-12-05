@@ -139,7 +139,8 @@ public sealed class UIFight : UIWidget<VMFight>
     internal void Assemble(FightReport report, System.Action cancel, System.Action ready,
         BattleGatheringSceneAvailable scene)
     {
-        foreach (var item in fightContents) item.SetActive(false);
+        foreach (var item in fightContents)
+            item.SetActive(false);
         passage.Assemble(this, report, cancel, ready, scene);
     }
 
@@ -164,6 +165,7 @@ public sealed class UIFight : UIWidget<VMFight>
     internal void AttachIndicators(int index, BattleLaneView lane)
     {
         cameraRooms[index] = lane;
+
         lane.AttachIndicators(indicators, surfaces[index].rectTransform, encounter =>
         {
             UpdateLane(index, encounter);
@@ -190,9 +192,12 @@ public sealed class UIFight : UIWidget<VMFight>
     /// <summary>Displays the opening battle HUD.</summary>
     internal void Begin()
     {
-        foreach (var item in fightContents) item.SetActive(true);
-        foreach (var item in cleared) item.SetActive(false);
-        foreach (var item in fallen) item.SetActive(false);
+        foreach (var item in fightContents)
+            item.SetActive(true);
+        foreach (var item in cleared)
+            item.SetActive(false);
+        foreach (var item in fallen)
+            item.SetActive(false);
         overview.SetActive(false);
         passage.EnterBattle();
         FitBattleViewport();
@@ -223,7 +228,8 @@ public sealed class UIFight : UIWidget<VMFight>
     {
         indicators.Clear();
         int textId = report.won ? Config.Excel.TEXT_FIGHT_WIN : Config.Excel.TEXT_FIGHT_LOSS;
-        foreach (var item in fightContents) item.SetActive(false);
+        foreach (var item in fightContents)
+            item.SetActive(false);
         continueButton.gameObject.SetActive(true);
         resultUnderlay.SetActive(true);
         overview.SetActive(true);
@@ -298,7 +304,8 @@ public sealed class UIFight : UIWidget<VMFight>
             surface.localScale = Vector3.one;
             surface.localPosition = new Vector3(viewport.rect.center.x,
                 viewport.rect.center.y + (1 - i) * 5.36f * units);
-            if (cameraRooms[i]) cameraRooms[i].ResizeViewport(surface.rect.width / surface.rect.height);
+            if (cameraRooms[i])
+                cameraRooms[i].ResizeViewport(surface.rect.width / surface.rect.height);
             var shade = laneVignettes[i];
             shade.SetParent(surface, false);
             shade.anchorMin = Vector2.zero;
@@ -340,7 +347,9 @@ public sealed class UIFight : UIWidget<VMFight>
         if (viewport.rect.width <= 0 || viewport.rect.height <= 0)
             return;
 
-        if (overview.activeSelf) FitResultViewport();
-        else if (surfaces[0].gameObject.activeSelf) FitBattleViewport();
+        if (overview.activeSelf)
+            FitResultViewport();
+        else if (surfaces[0].gameObject.activeSelf)
+            FitBattleViewport();
     }
 }

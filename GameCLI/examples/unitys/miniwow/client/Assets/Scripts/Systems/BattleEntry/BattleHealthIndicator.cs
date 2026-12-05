@@ -141,7 +141,8 @@ public sealed class BattleHealthIndicator : MonoBehaviour
     /// <summary>Follows the final current model pose after source room movement on every rendered frame.</summary>
     private void LateUpdate()
     {
-        if (attached) Project();
+        if (attached)
+            Project();
     }
 
     /// <summary>Cancels native UI animation when the owning page or component is hidden.</summary>
@@ -174,7 +175,8 @@ public sealed class BattleHealthIndicator : MonoBehaviour
     /// <summary>Converts the original world mount into the owning page's displayed room rectangle.</summary>
     private void Project()
     {
-        if (!modelRoot || !roomCamera || !surface) return;
+        if (!modelRoot || !roomCamera || !surface)
+            return;
 
         Vector3 world = modelRoot.TransformPoint(textPoint) + followOffset;
         Vector3 viewport = roomCamera.WorldToViewportPoint(world);

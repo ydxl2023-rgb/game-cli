@@ -52,6 +52,30 @@ public sealed class HomeRuntime : GameRuntime
         return base.Startup();
     }
 
+    /// <summary>Starts scene initialization through the serialized scene worker.</summary>
+    protected override void OnLoadEnter()
+    {
+        RequestTransition();
+    }
+
+    /// <summary>Reports that the authored scene and actors are available.</summary>
+    protected override void OnReadyEnter()
+    {
+        opening = new HomeOpeningRuntime(context);
+        village = new HomeVillageRuntime(context);
+        recruitment = new HomeRecruitRuntime(context.GetRecruitment());
+        Debug.Log("MINIWOW_TOWN_READY");
+    }
+
+    /// <summary>Advances opening execution while the scene is ready.</summary>
+    /// <param name="deltaTime">Elapsed simulation seconds.</param>
+    protected override void OnReadyUpdate(float deltaTime)
+    {
+        opening.Tick(deltaTime);
+        village.Tick(deltaTime);
+        recruitment.Tick();
+    }
+
     /// <summary>Accepts a building interaction without changing building ownership or level.</summary>
     /// <param name="buildingId">Stable building instance identifier.</param>
     /// <returns>Whether the authored NPC route was started.</returns>
@@ -210,30 +234,6 @@ public sealed class HomeRuntime : GameRuntime
     public void FinishGathering()
     {
         context.FinishGathering();
-    }
-
-    /// <summary>Starts scene initialization through the serialized scene worker.</summary>
-    protected override void OnLoadEnter()
-    {
-        RequestTransition();
-    }
-
-    /// <summary>Reports that the authored scene and actors are available.</summary>
-    protected override void OnReadyEnter()
-    {
-        opening = new HomeOpeningRuntime(context);
-        village = new HomeVillageRuntime(context);
-        recruitment = new HomeRecruitRuntime(context.GetRecruitment());
-        Debug.Log("MINIWOW_TOWN_READY");
-    }
-
-    /// <summary>Advances opening execution while the scene is ready.</summary>
-    /// <param name="deltaTime">Elapsed simulation seconds.</param>
-    protected override void OnReadyUpdate(float deltaTime)
-    {
-        opening.Tick(deltaTime);
-        village.Tick(deltaTime);
-        recruitment.Tick();
     }
 
     /// <summary>Stops gestures immediately before asynchronous scene release.</summary>

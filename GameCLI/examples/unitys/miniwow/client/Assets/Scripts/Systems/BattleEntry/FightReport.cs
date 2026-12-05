@@ -507,25 +507,32 @@ public sealed class FightAction
     public int enemyHp { get; }
 
     /// <summary>Records one attack and its resulting health.</summary>
-    /// <param name="laneId">Lane configuration ID.</param>
-    /// <param name="round">One-based round number.</param>
-    /// <param name="heroAttacked">Whether the hero delivered this attack.</param>
-    /// <param name="damage">Actual HP deducted.</param>
-    /// <param name="heroHp">Remaining hero HP.</param>
-    /// <param name="enemyHp">Remaining enemy HP.</param>
-    /// <param name="waveId">Wave configuration ID.</param>
-    /// <param name="slot">Enemy formation slot.</param>
-    public FightAction(int laneId, int round, bool heroAttacked, int damage, int heroHp, int enemyHp,
-        int waveId = 0, int slot = 0)
+    /// <param name="laneConfigurationId">Lane configuration ID.</param>
+    /// <param name="roundNumber">One-based round number.</param>
+    /// <param name="heroPerformedAttack">Whether the hero delivered this attack.</param>
+    /// <param name="appliedDamage">Actual HP deducted.</param>
+    /// <param name="remainingHeroHp">Remaining hero HP.</param>
+    /// <param name="remainingEnemyHp">Remaining enemy HP.</param>
+    /// <param name="waveConfigurationId">Wave configuration ID.</param>
+    /// <param name="enemySlot">Enemy formation slot.</param>
+    public FightAction(
+        [JsonProperty(nameof(laneId))] int laneConfigurationId,
+        [JsonProperty(nameof(round))] int roundNumber,
+        [JsonProperty(nameof(heroAttacked))] bool heroPerformedAttack,
+        [JsonProperty(nameof(damage))] int appliedDamage,
+        [JsonProperty(nameof(heroHp))] int remainingHeroHp,
+        [JsonProperty(nameof(enemyHp))] int remainingEnemyHp,
+        [JsonProperty(nameof(waveId))] int waveConfigurationId = 0,
+        [JsonProperty(nameof(slot))] int enemySlot = 0)
     {
-        this.laneId = laneId;
-        this.round = round;
-        this.heroAttacked = heroAttacked;
-        this.waveId = waveId;
-        this.slot = slot;
-        this.damage = damage;
-        this.heroHp = heroHp;
-        this.enemyHp = enemyHp;
+        laneId = laneConfigurationId;
+        round = roundNumber;
+        heroAttacked = heroPerformedAttack;
+        waveId = waveConfigurationId;
+        slot = enemySlot;
+        damage = appliedDamage;
+        heroHp = remainingHeroHp;
+        enemyHp = remainingEnemyHp;
     }
 
     /// <summary>Records the single-target basic attack used by rule v2.</summary>

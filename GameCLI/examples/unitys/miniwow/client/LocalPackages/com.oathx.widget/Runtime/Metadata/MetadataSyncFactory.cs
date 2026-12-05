@@ -309,8 +309,11 @@ namespace Oathx.Widget
                 }
                 else if (value is string path)
                 {
-                    UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, (sprite) => {
-                        c.sprite = sprite as Sprite;
+                    UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, (sprite) =>
+                    {
+                        // A closed widget can release its Image before the shared load completes.
+                        if (c)
+                            c.sprite = sprite as Sprite;
                     });
                 }
                 else

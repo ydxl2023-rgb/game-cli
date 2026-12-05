@@ -28,7 +28,7 @@
 
 `ResourceManager/UIResourceManager.cs`：ResourceConfigure 提供 loader、cacher、sender；按规范化路径合并加载。返回 false 可能表示已有加载进行中而把回调排队，不一定是永久失败；反过来 true 也不等于完成。加载失败路径可能只记录错误，不调用成功回调。因此页面就绪要有明确失败处理，不能永远等待成功回调。
 
-Shutdown 清除 sender/cache 不等同于取消全部在途外部操作；业务页面用代次/所有权判断过期结果。引用计数、缓存与实例 Destroy 是不同层次，不能只做其一。不要新建第二套 UILoader 或手工替代 UISystem 管理的页面。
+Shutdown 清除 sender/cache 不等同于取消全部在途外部操作。2026-12-05 核对目标 Miniwow 的 `UISystem.OpenWidget<T>`、`LoadAsyncWidget` 与 `CloseWidget(Type)`：页面加载所有权由 `loadingMap` 管理，关闭时移除所有权，迟到回调不再创建旧页面；业务页面不得为同一取消契约重复增加代次。其他不可取消操作须按实际调用链核实所有权，不能套用旧结论。引用计数、缓存与实例 Destroy 是不同层次，不能只做其一。不要新建第二套 UILoader 或手工替代 UISystem 管理的页面。
 
 `Metadata/MetadataSyncFactory.cs` 注册同步适配器；注册必须早于依赖它的 Ref。`com.oathx.widget.extension` 提供同步器、列表、滚动与布局能力，选用前看具体字段类型和释放契约；VList/Fancy 列表要按稳定业务标识处理点击。固定引用用序列化字段；动态列表复用不能省略旧 VM 的解绑。
 

@@ -2558,6 +2558,191 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext62820 = 1541494912;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-309400-Context-629-2-0
+        /// 霍尔山3.碎石坡通关
+        /// </summary>
+        public const int LGCommonTextContext62920 = 1657032519;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309401-Context-630-2-0
+        /// 霍尔山4.林间岔路通关
+        /// </summary>
+        public const int LGCommonTextContext63020 = 1412964382;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309402-Context-631-2-0
+        /// 致命矿井2.旧矿栈道通关
+        /// </summary>
+        public const int LGCommonTextContext63120 = 1636669104;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309403-Context-632-2-0
+        /// 致命矿井6.毒蛛矿层通关
+        /// </summary>
+        public const int LGCommonTextContext63220 = 767513246;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309404-Context-633-2-0
+        /// 致命矿井10.塌方深井通关
+        /// </summary>
+        public const int LGCommonTextContext63320 = 1709280756;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309405-Context-634-2-0
+        /// 月影湖4.荧火浅滩通关
+        /// </summary>
+        public const int LGCommonTextContext63420 = 1828393214;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309406-Context-635-2-0
+        /// 月影湖12.破网滩涂通关
+        /// </summary>
+        public const int LGCommonTextContext63520 = 84608176;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309407-Context-636-2-0
+        /// 月影湖20.鱼人集结通关
+        /// </summary>
+        public const int LGCommonTextContext63620 = 1884165566;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309408-Context-637-2-0
+        /// 巨骸裂谷4.古木哨点通关
+        /// </summary>
+        public const int LGCommonTextContext63720 = 1993499884;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309409-Context-638-2-0
+        /// 巨骸裂谷12.藤叶暗径通关
+        /// </summary>
+        public const int LGCommonTextContext63820 = 788594686;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309410-Context-639-2-0
+        /// 巨骸裂谷20.雨林集结通关
+        /// </summary>
+        public const int LGCommonTextContext63920 = 750985795;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309411-Context-640-2-0
+        /// 血色庭院4.乌鸦栅门通关
+        /// </summary>
+        public const int LGCommonTextContext64020 = 2065611768;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309412-Context-641-2-0
+        /// 血色庭院12.破旗广场通关
+        /// </summary>
+        public const int LGCommonTextContext64120 = 1389002354;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309413-Context-642-2-0
+        /// 血色庭院20.庭院集结通关
+        /// </summary>
+        public const int LGCommonTextContext64220 = 1598433924;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309414-Context-643-2-0
+        /// 焚骨矿窟10.荒脊集结通关
+        /// </summary>
+        public const int LGCommonTextContext64320 = 1032966786;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309415-Context-644-2-0
+        /// 焚骨矿窟20.矿窟集结通关
+        /// </summary>
+        public const int LGCommonTextContext64420 = 1037519552;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309416-Context-645-2-0
+        /// 焚骨矿窟30.矿脊集结通关
+        /// </summary>
+        public const int LGCommonTextContext64520 = 1325813282;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309417-Context-646-2-0
+        /// 怒涛海崖20.海窟集结通关
+        /// </summary>
+        public const int LGCommonTextContext64620 = 1505245684;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309418-Context-647-2-0
+        /// 怒涛海崖40.风暴集结通关
+        /// </summary>
+        public const int LGCommonTextContext64720 = 1972461922;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309419-Context-648-2-0
+        /// 赤沙荒原20.部落集结通关
+        /// </summary>
+        public const int LGCommonTextContext64820 = 196677032;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309420-Context-649-2-0
+        /// 赤沙荒原40.赤沙集结通关
+        /// </summary>
+        public const int LGCommonTextContext64920 = 260732883;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309421-Context-650-2-0
+        /// 冰霜高地20.冰湖集结通关
+        /// </summary>
+        public const int LGCommonTextContext65020 = 1806842910;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309422-Context-651-2-0
+        /// 冰霜高地40.冰霜集结通关
+        /// </summary>
+        public const int LGCommonTextContext65120 = 883038124;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309423-Context-652-2-0
+        /// 巨魔台地20.村寨集结通关
+        /// </summary>
+        public const int LGCommonTextContext65220 = 1158680270;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309424-Context-653-2-0
+        /// 巨魔台地40.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext65320 = 295961992;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309425-Context-654-2-0
+        /// 月影废墟20.村寨集结通关
+        /// </summary>
+        public const int LGCommonTextContext65420 = 612600758;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309426-Context-655-2-0
+        /// 月影废墟40.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext65520 = 460720252;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309427-Context-656-2-0
+        /// 断矛峡谷20.村寨集结通关
+        /// </summary>
+        public const int LGCommonTextContext65620 = 2139395158;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309428-Context-657-2-0
+        /// 断矛峡谷40.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext65720 = 1394446400;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309429-Context-658-2-0
+        /// 黑铁堡垒20.村寨集结通关
+        /// </summary>
+        public const int LGCommonTextContext65820 = 58399790;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309430-Context-659-2-0
+        /// 黑铁堡垒50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext65920 = 5187487;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309431-Context-660-2-0
+        /// 迷雾群岛50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext66020 = 96448180;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309432-Context-661-2-0
+        /// 龙骨荒丘50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext66120 = 975574722;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309433-Context-662-2-0
+        /// 风暴尖塔50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext66220 = 1773489008;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309434-Context-663-2-0
+        /// 熔火裂谷50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext66320 = 1687696866;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309435-Context-664-2-0
+        /// 永夜冰原50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext66420 = 681602860;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309436-Context-665-2-0
+        /// 星陨荒庭50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext66520 = 521256746;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

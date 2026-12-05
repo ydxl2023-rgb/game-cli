@@ -384,7 +384,7 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
         return true;
     }
 
-    /// <summary>Checks the next settlement's chapter requirement against committed task receipts.</summary>
+    /// <summary>Checks the next settlement against committed task and stage-clear receipts.</summary>
     /// <param name="tasks">Current chapter task data.</param>
     /// <returns>Whether all currently supported prerequisites have been fulfilled.</returns>
     public bool CanUpgradeSettlement(TaskCollectionEntity tasks)
@@ -392,8 +392,7 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (!Config.Excel.homeSettlementConfig.TryGetValue(state.settlementLevel + 1, out var next))
             return false;
 
-        // Battle victories are not produced by the prebattle demo; selection is not a victory receipt.
-        if (next.RequiredBossID != 0)
+        if (next.RequiredBossID != 0 && !state.passedStages.Contains(next.RequiredBossID))
             return false;
 
         return next.RequiredTaskID == 0 || tasks.IsClaimed(next.RequiredTaskID);

@@ -383,11 +383,15 @@ public sealed class BattleLaneView : MonoBehaviour
 
     /// <summary>Reads the final hero health.</summary>
     /// <returns>Whether the hero survived.</returns>
-    public bool Survived() { return formation.won ?? actions[actions.Length-1].heroHp > 0; }
+    public bool Survived() {
+        return formation.won ?? actions[actions.Length - 1].heroHp > 0;
+    }
 
     /// <summary>Reports whether playback has ended.</summary>
     /// <returns>Whether playback has finished.</returns>
-    public bool IsFinished() { return finished; }
+    public bool IsFinished() {
+        return finished;
+    }
 
     /// <summary>Reads the source route notification separately from the final exit completion.</summary>
     /// <returns>Whether the route result can appear while its hero is still leaving.</returns>
@@ -502,7 +506,8 @@ public sealed class BattleLaneView : MonoBehaviour
     /// <param name="speed">Playback multiplier.</param>
     public void Tick(float elapsed, int speed)
     {
-        if (closed) return;
+        if (closed)
+            return;
 
         float dt = elapsed * speed;
         SetPlaybackSpeed(speed);
@@ -511,9 +516,11 @@ public sealed class BattleLaneView : MonoBehaviour
             float progress = entranceSequence.Elapsed(false);
             enterTime = Mathf.Max(0, movementDuration - progress);
             roomPause = Mathf.Max(0, entranceSequence.Duration(false) - Mathf.Max(progress, movementDuration));
-            if (enteringBoss) bossBirthDelay = Mathf.Max(0, 1f - progress);
+            if (enteringBoss)
+                bossBirthDelay = Mathf.Max(0, 1f - progress);
         }
-        foreach (var retired in modelRoots.Keys.Where(actor => !actor).ToArray()) modelRoots.Remove(retired);
+        foreach (var retired in modelRoots.Keys.Where(actor => !actor).ToArray())
+            modelRoots.Remove(retired);
         if (dyingBoss)
         {
             bossDeathTime -= dt;
@@ -527,8 +534,10 @@ public sealed class BattleLaneView : MonoBehaviour
         }
         for (int i = liveEffects.Count - 1; i >= 0; i--)
         {
-            if (liveEffects[i]) liveEffects[i].Tick(elapsed);
-            else liveEffects.RemoveAt(i);
+            if (liveEffects[i])
+                liveEffects[i].Tick(elapsed);
+            else
+                liveEffects.RemoveAt(i);
         }
         if (finished)
             return;
@@ -589,15 +598,20 @@ public sealed class BattleLaneView : MonoBehaviour
     /// <returns>Whether this current owner accepted the synchronous speed notification.</returns>
     internal bool SetPlaybackSpeed(int speed)
     {
-        if (closed) return false;
+        if (closed)
+            return false;
 
         hero.timeScale = speed;
         foreach (var actor in modelRoots.Keys)
-            if (actor) actor.timeScale = speed;
-        if (entranceSequence != null) entranceSequence.timeScale = speed;
-        if (roomSequence != null) roomSequence.timeScale = speed;
+            if (actor)
+                actor.timeScale = speed;
+        if (entranceSequence != null)
+            entranceSequence.timeScale = speed;
+        if (roomSequence != null)
+            roomSequence.timeScale = speed;
         foreach (var effect in liveEffects)
-            if (effect) effect.SetPlaybackSpeed(speed);
+            if (effect)
+                effect.SetPlaybackSpeed(speed);
 
         return true;
     }
@@ -612,16 +626,19 @@ public sealed class BattleLaneView : MonoBehaviour
         entranceSequence?.Kill(false);
         roomSequence?.Kill(false);
         foreach (var bar in alliedBars.Values)
-            if (bar) indicators.ReleaseHealth(bar);
+            if (bar)
+                indicators.ReleaseHealth(bar);
         alliedBars.Clear();
         foreach (var bar in enemyBars)
-            if (bar) indicators.ReleaseHealth(bar);
+            if (bar)
+                indicators.ReleaseHealth(bar);
         heroBar = null;
         enemyBars.Clear();
         bars.Clear();
         enteringBoss = null;
         dyingBoss = null;
-        if (activeAttack != null) activeAttack.Complete -= OnAttackComplete;
+        if (activeAttack != null)
+            activeAttack.Complete -= OnAttackComplete;
         activeAttack = null;
     }
 
@@ -651,7 +668,8 @@ public sealed class BattleLaneView : MonoBehaviour
             {
                 ShowNumber(playing.casterId, BattleNumberKind.BeneficialBuff,
                     CommonText.Get(Config.Excel.TEXT_FIGHT_COMBO_BUFF));
-                if (comboStatus) Destroy(comboStatus.gameObject);
+                if (comboStatus)
+                    Destroy(comboStatus.gameObject);
                 var icon = new GameObject("ComboRateUp").AddComponent<SpriteRenderer>();
                 comboStatus = icon;
                 icon.transform.SetParent(striker.transform, false);
@@ -689,7 +707,8 @@ public sealed class BattleLaneView : MonoBehaviour
         {
             foreach (var change in playing.effects[nextImpact].targets)
             {
-                if (change.evaded || change.instanceId == playing.casterId && change.delta == 0) continue;
+                if (change.evaded || change.instanceId == playing.casterId && change.delta == 0)
+                    continue;
                 var point = Root(actors[change.instanceId]).localPosition;
                 if (sourceEffectIndex >= 0)
                 {
@@ -718,10 +737,12 @@ public sealed class BattleLaneView : MonoBehaviour
         roomPause = bossPresent ? formation.bossActionGap : formation.actionGap;
         if (targetDied)
             roomPause += .5f;
-        if (projectile) Destroy(projectile.gameObject);
+        if (projectile)
+            Destroy(projectile.gameObject);
         projectile = null;
         foreach (var source in sourceProjectiles)
-            if (source) Destroy(source.gameObject);
+            if (source)
+                Destroy(source.gameObject);
         sourceProjectiles.Clear();
         sourceProjectileStarts.Clear();
         sourceProjectileEnds.Clear();
@@ -741,11 +762,15 @@ public sealed class BattleLaneView : MonoBehaviour
         var sequence = DOTween.Sequence().SetTarget(this);
         sequence.timeScale = hero.timeScale;
         roomSequence = sequence;
+
         sequence.OnKill(() =>
         {
-            if (ReferenceEquals(roomSequence, sequence)) roomSequence = null;
+            if (ReferenceEquals(roomSequence, sequence))
+                roomSequence = null;
         });
-        if (targetDied) sequence.AppendInterval(.5f);
+
+        if (targetDied)
+            sequence.AppendInterval(.5f);
         bool wonEncounter = cursor == actions.Length ? Survived() : alliedHealth.Values.Any(value => value > 0);
         if (wonEncounter)
         {
@@ -763,11 +788,13 @@ public sealed class BattleLaneView : MonoBehaviour
         }
 
         var exitSequence = DOTween.Sequence();
+
         exitSequence.InsertCallback(.4f, () =>
         {
             outcomeReady = true;
             outcomeAvailable?.Invoke(wonEncounter);
         });
+
         if (wonEncounter)
         {
             exitSequence.AppendCallback(() =>
@@ -775,6 +802,7 @@ public sealed class BattleLaneView : MonoBehaviour
                 PlayAllies(run, true);
                 FadeHeroHealth(0, .3f);
             });
+
             foreach (var member in alliedActors)
                 if (alliedHealth[member.Key] > 0)
                     exitSequence.Join(Root(member.Value).DOLocalMoveX(
@@ -793,7 +821,8 @@ public sealed class BattleLaneView : MonoBehaviour
     private void FadeHeroHealth(float alpha, float duration)
     {
         foreach (var bar in alliedBars.Values)
-            if (bar) bar.Fade(alpha, duration);
+            if (bar)
+                bar.Fade(alpha, duration);
     }
 
     /// <summary>Changes only living allied appearances while preserving dead members and their identity.</summary>
@@ -950,10 +979,13 @@ public sealed class BattleLaneView : MonoBehaviour
         if (bar)
         {
             bar.ChangeHealth(change.health);
-            if (change.health == 0) bar.Fade(0, .5f);
+            if (change.health == 0)
+                bar.Fade(0, .5f);
         }
-        if (allied) alliedHealth[change.instanceId] = change.health;
-        if (victim == hero) heroHealth = change.health;
+        if (allied)
+            alliedHealth[change.instanceId] = change.health;
+        if (victim == hero)
+            heroHealth = change.health;
         if (change.health == 0 && !allied)
         {
             if (bossInstances.Contains(change.instanceId))
@@ -984,13 +1016,15 @@ public sealed class BattleLaneView : MonoBehaviour
     /// <param name="value">Formatted source title.</param>
     private void ShowNumber(int instanceId, BattleNumberKind kind, string value)
     {
-        if (!indicators) return;
+        if (!indicators)
+            return;
         int index = System.Array.IndexOf(textModelIds, modelKeys[instanceId]);
         if (index < 0)
             throw new System.InvalidOperationException(
                 "Missing original battle Text point for model " + modelKeys[instanceId]);
         Vector3 offset = kind == BattleNumberKind.BeneficialBuff ? buffPoints[index] : textPoints[index];
-        if (kind == BattleNumberKind.SkillName) offset.y += .2f;
+        if (kind == BattleNumberKind.SkillName)
+            offset.y += .2f;
         else if (kind != BattleNumberKind.BeneficialBuff)
         {
             offset.x += Random.Range(-.25f, .25f);
@@ -1009,7 +1043,8 @@ public sealed class BattleLaneView : MonoBehaviour
     private SkeletonAnimation Spawn(SkeletonDataAsset asset, Vector3 position, int modelId, bool facingRight)
     {
         int index = System.Array.IndexOf(nativeModelIds, modelId);
-        if (index < 0) throw new System.InvalidOperationException("Missing original model layout " + modelId);
+        if (index < 0)
+            throw new System.InvalidOperationException("Missing original model layout " + modelId);
 
         var root = new GameObject("ModelRoot").transform;
         root.SetParent(transform, false);
@@ -1086,7 +1121,8 @@ public sealed class BattleLaneView : MonoBehaviour
                             row = FormationRow.Middle;
                         }
                         localX = x - formationSpacing.x;
-                        if (slot == 0) localX -= row != previousRow ? formationSpacing.y : formationSpacing.z;
+                        if (slot == 0)
+                            localX -= row != previousRow ? formationSpacing.y : formationSpacing.z;
                         previousRow = row;
                         x = localX;
                     }
@@ -1124,7 +1160,8 @@ public sealed class BattleLaneView : MonoBehaviour
                 ? null : AttachHealth(participant, enemies[index], false);
             enemyBars.Add(bar);
             bars[participant.instanceId] = bar;
-            if (bar) bar.Fade(0, .3f);
+            if (bar)
+                bar.Fade(0, .3f);
         }
     }
 
@@ -1156,11 +1193,13 @@ public sealed class BattleLaneView : MonoBehaviour
     {
         enteringBoss = null;
         dyingBoss = null;
-        if (comboStatus) Destroy(comboStatus.gameObject);
+        if (comboStatus)
+            Destroy(comboStatus.gameObject);
         foreach (var actor in enemies)
             Destroy(Root(actor).gameObject);
         foreach (var bar in enemyBars)
-            if (bar) indicators.ReleaseHealth(bar);
+            if (bar)
+                indicators.ReleaseHealth(bar);
         enemies.Clear();
         enemyBars.Clear();
         wave = id;
@@ -1207,7 +1246,8 @@ public sealed class BattleLaneView : MonoBehaviour
                 bossBirthDelay = 1f;
             }
         }
-        if (indicators) AttachEnemyHealth();
+        if (indicators)
+            AttachEnemyHealth();
         encounterChanged?.Invoke(EncounterIndex());
         PlayAllies(run, true);
         FadeHeroHealth(0, .3f);
@@ -1226,13 +1266,16 @@ public sealed class BattleLaneView : MonoBehaviour
         var sequence = DOTween.Sequence().SetTarget(this);
         sequence.timeScale = hero.timeScale;
         entranceSequence = sequence;
+
         sequence.OnKill(() =>
         {
-            if (!ReferenceEquals(entranceSequence, sequence)) return;
+            if (!ReferenceEquals(entranceSequence, sequence))
+                return;
             entranceSequence = null;
             enterTime = 0;
             roomPause = 0;
         });
+
         if (first)
         {
             foreach (var member in alliedActors)
@@ -1254,6 +1297,7 @@ public sealed class BattleLaneView : MonoBehaviour
             var boss = enteringBoss;
             var birthSequence = DOTween.Sequence();
             birthSequence.AppendInterval(1f);
+
             birthSequence.AppendCallback(() =>
             {
                 boss.GetComponent<MeshRenderer>().enabled = true;
@@ -1261,18 +1305,23 @@ public sealed class BattleLaneView : MonoBehaviour
                 enteringBoss = null;
                 bossBirthDelay = 0;
             });
+
             birthSequence.AppendInterval(bossBirthLength);
             sequence.Join(birthSequence);
         }
+
         sequence.InsertCallback(movementDuration, () =>
         {
             PlayAllies(BattleLaneAnimationNames.idle, true);
             FadeHeroHealth(1, .3f);
             foreach (var bar in enemyBars)
-                if (bar) bar.Fade(1, .3f);
+                if (bar)
+                    bar.Fade(1, .3f);
             if (first)
-                foreach (var enemy in enemies) Play(enemy, BattleLaneAnimationNames.idle, true);
+                foreach (var enemy in enemies)
+                    Play(enemy, BattleLaneAnimationNames.idle, true);
         });
+
         sequence.AppendInterval(first ? 1f : .5f);
         roomPause = sequence.Duration(false) - movementDuration;
     }
@@ -1281,7 +1330,8 @@ public sealed class BattleLaneView : MonoBehaviour
     private void OnDestroy()
     {
         Close();
-        if(laneCamera) laneCamera.targetTexture=null;
+        if(laneCamera)
+            laneCamera.targetTexture=null;
         if(target)
         {
             target.Release();

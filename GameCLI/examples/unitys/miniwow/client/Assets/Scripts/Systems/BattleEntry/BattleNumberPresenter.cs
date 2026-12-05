@@ -65,7 +65,8 @@ public sealed class BattleNumberPresenter : MonoBehaviour
     /// <param name="worldPosition">Birth position snapshot including native jitter.</param>
     public void Show(BattleNumberKind kind, string value, Camera camera, RectTransform surface, Vector3 worldPosition)
     {
-        if (isActiveAndEnabled) StartCoroutine(ShowComponent(kind, value, camera, surface, worldPosition));
+        if (isActiveAndEnabled)
+            StartCoroutine(ShowComponent(kind, value, camera, surface, worldPosition));
     }
 
     /// <summary>Acquires the original attribute component after this room's models are ready.</summary>
@@ -82,7 +83,8 @@ public sealed class BattleNumberPresenter : MonoBehaviour
         Vector3 point, FightParticipant participant, int maximum, bool hero, bool elite)
     {
         BattleHealthIndicator component;
-        if (idleHealth.Count > 0) component = idleHealth.Dequeue();
+        if (idleHealth.Count > 0)
+            component = idleHealth.Dequeue();
         else
         {
             component = Instantiate(healthTemplate, layer, false);
@@ -98,11 +100,13 @@ public sealed class BattleNumberPresenter : MonoBehaviour
     /// <param name="component">Current component checkout belonging to this page.</param>
     public void ReleaseHealth(BattleHealthIndicator component)
     {
-        if (!component || !healthInstances.Contains(component)) return;
+        if (!component || !healthInstances.Contains(component))
+            return;
 
         component.Detach();
         component.gameObject.SetActive(false);
-        if (isActiveAndEnabled) StartCoroutine(ReturnHealth(component));
+        if (isActiveAndEnabled)
+            StartCoroutine(ReturnHealth(component));
     }
 
     /// <summary>Retires all presentation work without changing report data or battle state.</summary>
@@ -133,7 +137,8 @@ public sealed class BattleNumberPresenter : MonoBehaviour
     private void Update()
     {
         collectionTime += Time.unscaledDeltaTime;
-        if (collectionTime < 2) return;
+        if (collectionTime < 2)
+            return;
         collectionTime = 0;
         foreach (var queue in idle.Values)
             if (queue.Count > 3)
@@ -167,18 +172,21 @@ public sealed class BattleNumberPresenter : MonoBehaviour
         RectTransform surface, Vector3 worldPosition)
     {
         yield return null;
-        if (!camera || !surface) yield break;
+        if (!camera || !surface)
+            yield break;
         if (!idle.TryGetValue(kind, out var queue))
         {
             queue = new Queue<BattleNumberIndicator>();
             idle.Add(kind, queue);
         }
         BattleNumberIndicator indicator;
-        if (queue.Count > 0) indicator = queue.Dequeue();
+        if (queue.Count > 0)
+            indicator = queue.Dequeue();
         else
         {
             yield return null;
-            if (!camera || !surface) yield break;
+            if (!camera || !surface)
+                yield break;
             var template = Template(kind);
             indicator = Instantiate(template, layer, false);
             instances.Add(indicator);
@@ -188,6 +196,7 @@ public sealed class BattleNumberPresenter : MonoBehaviour
         indicator.transform.position = surface.TransformPoint(new Vector3(
             rectangle.xMin + viewport.x * rectangle.width, rectangle.yMin + viewport.y * rectangle.height));
         indicator.transform.SetAsLastSibling();
+
         indicator.Begin(value, item =>
         {
             if (this && isActiveAndEnabled && instances.Contains(item))
@@ -212,7 +221,8 @@ public sealed class BattleNumberPresenter : MonoBehaviour
     private IEnumerator ReturnHealth(BattleHealthIndicator component)
     {
         yield return null;
-        if (component && healthInstances.Contains(component)) idleHealth.Enqueue(component);
+        if (component && healthInstances.Contains(component))
+            idleHealth.Enqueue(component);
     }
 
     /// <summary>Requires an explicitly supported original source component.</summary>

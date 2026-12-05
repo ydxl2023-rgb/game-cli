@@ -6,6 +6,18 @@ using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>Requests the original village progression page.</summary>
+public sealed class ReqHomeSettlement : UIRequestEvent { }
+
+/// <summary>Requests closure of the village progression page.</summary>
+public sealed class ReqHomeSettlementClose : UIRequestEvent { }
+
+/// <summary>Requests the configured village upgrade transaction.</summary>
+public sealed class ReqHomeSettlementUpgrade : UIRequestEvent { }
+
+/// <summary>Closes the original village promotion result.</summary>
+public sealed class ReqHomeSettlementResultClose : UIRequestEvent { }
+
 /// <summary>Requests the existing map preview.</summary>
 public sealed class ReqHomeMap : UIRequestEvent { }
 
@@ -236,7 +248,8 @@ public sealed class UIHome : UIWidget<VMHome>
         settlementButton.onClick.AddListener(OnSettlementClick);
         vm.MapClick = Send<ReqHomeMap>;
         vm.ReturnClick = Send<ReqHomeCamp>;
-        vm.CloseFeedbackClick = button => {
+        vm.CloseFeedbackClick = button =>
+        {
             vm.FeedbackVisible = false;
 
             return true;

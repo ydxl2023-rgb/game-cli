@@ -26,7 +26,8 @@ public sealed class BattleEffectView : MonoBehaviour
         {
             particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = particle.main;
-            if (duration > 0 && !preserveLoop) main.loop = false;
+            if (duration > 0 && !preserveLoop)
+                main.loop = false;
             particle.Simulate(0, false, true, false);
         }
     }

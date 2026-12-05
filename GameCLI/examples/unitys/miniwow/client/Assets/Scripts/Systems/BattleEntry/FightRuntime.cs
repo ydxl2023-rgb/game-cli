@@ -68,6 +68,91 @@ public sealed class FightRuntime : GameRuntime
     /// <summary>Whether this exact runtime has reported its actual original gathering readiness.</summary>
     private bool gathered;
 
+    /// <summary>Loads a fresh battle screen for this runtime.</summary>
+    protected override void OnLoadEnter()
+    {
+        UISystem.GetSingleton().OpenWidget<UIFight>(OnOpened);
+    }
+
+    /// <summary>Accepts the fight when both inputs are ready.</summary>
+    /// <param name="deltaTime">Elapsed frame time.</param>
+    protected override void OnLoadUpdate(float deltaTime)
+    {
+        if (!screen || report == null)
+            return;
+
+        try
+        {
+            if (!assembling)
+            {
+                assembling = true;
+                XPluginUtility.FireEvent(new BattleGatheringStarted());
+                if (gatheringScene == null)
+                {
+                    Debug.LogError("Battle deployment requires the active Home entry context.");
+                    XPluginUtility.FireEvent(new FightClosed { owner = this });
+
+                    return;
+                }
+                screen.Assemble(report, Cancel, OnGatheringReady, gatheringScene);
+                if (assemblyOnly)
+                    screen.Passage().LimitToAssembly();
+            }
+            if (!screen.Passage().TickGather(deltaTime))
+                return;
+            if (assemblyOnly)
+                return;
+            OpenRooms();
+        }
+        catch (System.Exception error)
+        {
+            Debug.LogException(error);
+            XPluginUtility.FireEvent(new FightClosed { owner = this });
+
+            return;
+        }
+
+        SetState(RuntimeState.Ready);
+
+    }
+
+    /// <summary>Advances the recorded actions at playback speed.</summary>
+    /// <param name="deltaTime">Elapsed frame time.</param>
+    protected override void OnReadyUpdate(float deltaTime)
+    {
+        if (returning)
+        {
+            returnTime += deltaTime;
+            screen.Passage().TickReturn(deltaTime);
+            if (returnTime >= 1.25f)
+                Cancel();
+
+            return;
+        }
+        if (finished)
+        {
+            screen.Passage().TickOutcome(deltaTime);
+
+            return;
+        }
+
+        bool allFinished = true;
+        for (int i = 0; i < lanes.Length; i++)
+        {
+            var lane = lanes[i];
+            lane.Tick(deltaTime, speed);
+            bool ended = lane.IsFinished();
+            allFinished &= ended;
+            screen.Passage().UpdateRoom(i, lane, deltaTime);
+        }
+        if (allFinished)
+        {
+            finished = true;
+            completionNotice = report.Capture();
+            XPluginUtility.FireEvent(new FightFinished { report = completionNotice });
+        }
+    }
+
     /// <summary>Attaches the proposed report before the first loading tick.</summary>
     /// <param name="battle">Calculated attempt.</param>
     public void Prepare(FightReport battle)
@@ -139,7 +224,8 @@ public sealed class FightRuntime : GameRuntime
         }
 
         speed = speed == 1 ? 2 : 1;
-        foreach (var lane in lanes) lane.SetPlaybackSpeed(speed);
+        foreach (var lane in lanes)
+            lane.SetPlaybackSpeed(speed);
         screen.ShowSpeed(speed);
     }
 
@@ -175,96 +261,15 @@ public sealed class FightRuntime : GameRuntime
         screen.ShowResult(settled.Capture(), task);
     }
 
-    /// <summary>Loads a fresh battle screen for this runtime.</summary>
-    protected override void OnLoadEnter()
-    {
-        UISystem.GetSingleton().OpenWidget<UIFight>(OnOpened);
-    }
-
-    /// <summary>Accepts the fight when both inputs are ready.</summary>
-    /// <param name="deltaTime">Elapsed frame time.</param>
-    protected override void OnLoadUpdate(float deltaTime)
-    {
-        if (!screen || report == null)
-            return;
-
-        try
-        {
-            if (!assembling)
-            {
-                assembling = true;
-                XPluginUtility.FireEvent(new BattleGatheringStarted());
-                if (gatheringScene == null)
-                {
-                    Debug.LogError("Battle deployment requires the active Home entry context.");
-                    XPluginUtility.FireEvent(new FightClosed { owner = this });
-
-                    return;
-                }
-                screen.Assemble(report, Cancel, OnGatheringReady, gatheringScene);
-                if (assemblyOnly)
-                    screen.Passage().LimitToAssembly();
-            }
-            if (!screen.Passage().TickGather(deltaTime)) return;
-            if (assemblyOnly)
-                return;
-            OpenRooms();
-        }
-        catch (System.Exception error)
-        {
-            Debug.LogException(error);
-            XPluginUtility.FireEvent(new FightClosed { owner = this });
-
-            return;
-        }
-
-        SetState(RuntimeState.Ready);
-
-    }
-
-    /// <summary>Advances the recorded actions at playback speed.</summary>
-    /// <param name="deltaTime">Elapsed frame time.</param>
-    protected override void OnReadyUpdate(float deltaTime)
-    {
-        if (returning)
-        {
-            returnTime += deltaTime;
-            screen.Passage().TickReturn(deltaTime);
-            if (returnTime >= 1.25f) Cancel();
-
-            return;
-        }
-        if (finished)
-        {
-            screen.Passage().TickOutcome(deltaTime);
-
-            return;
-        }
-
-        bool allFinished = true;
-        for (int i = 0; i < lanes.Length; i++)
-        {
-            var lane = lanes[i];
-            lane.Tick(deltaTime, speed);
-            bool ended = lane.IsFinished();
-            allFinished &= ended;
-            screen.Passage().UpdateRoom(i, lane, deltaTime);
-        }
-        if (allFinished)
-        {
-            finished = true;
-            completionNotice = report.Capture();
-            XPluginUtility.FireEvent(new FightFinished { report = completionNotice });
-        }
-    }
-
     /// <summary>Closes the report and releases its state.</summary>
     protected override void OnUnloadEnter()
     {
         if (lanes != null)
             foreach (var lane in lanes)
-                if (lane) lane.Close();
-        if (screen) screen.Passage().StopBossHealth();
+                if (lane)
+                    lane.Close();
+        if (screen)
+            screen.Passage().StopBossHealth();
         UISystem.GetSingleton().CloseWidget(typeof(UIFight), immediate: true);
         screen = null;
         report = null;

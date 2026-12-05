@@ -125,7 +125,8 @@ public static partial class FightResolver
         for (int index = 0; index < party.Length; index++)
         {
             var definition = inputs.lanes[index];
-            var allies = party[index].Select((member, slot) => {
+            var allies = party[index].Select((member, slot) =>
+            {
                 var participant = JsonConvert.DeserializeObject<FightParticipant>(JsonConvert.SerializeObject(member));
                 participant.slot = slot + 1;
                 if (legacy)

@@ -720,6 +720,7 @@ public sealed class BattlePassageView : MonoBehaviour
             gatheringLevelShields[i].localScale = Vector3.zero;
             teams[i].text = resultTeams[i].text = string.Format(
                 CommonText.Get(Config.Excel.TEXT_FIGHT_TEAM_HEADER), laneNumber);
+
             statisticsButtons[i].onClick.AddListener(() =>
             {
                 var current = deployedReport.formation.OrderBy(lane => lane.displayOrder).ElementAt(displayIndex);
@@ -729,6 +730,7 @@ public sealed class BattlePassageView : MonoBehaviour
                     current.DealtDamage(), health);
                 statistics.SetActive(true);
             });
+
             for (int slot = 0; slot < 5; slot++)
             {
                 int memberSlot = slot;
@@ -801,7 +803,8 @@ public sealed class BattlePassageView : MonoBehaviour
     internal bool TickGather(float dt)
     {
         gatherTime += dt;
-        if (portalEffect) portalEffect.Tick(dt);
+        if (portalEffect)
+            portalEffect.Tick(dt);
         if (portalLeadIn > 0)
         {
             portalLeadIn -= dt;
@@ -992,7 +995,8 @@ public sealed class BattlePassageView : MonoBehaviour
     /// <param name="boss">Whether this source encounter supplies a Boss announcement.</param>
     internal void BeginEncounter(int index, bool boss)
     {
-        if (!boss) return;
+        if (!boss)
+            return;
 
         bossStartUi[index] = Time.unscaledTimeAsDouble;
         bossTime[index] = 0;
@@ -1022,13 +1026,15 @@ public sealed class BattlePassageView : MonoBehaviour
             bossTitles[index].SetText(bossNames[index].text);
             bossMeters[index].Attach(current, maximum);
         }
-        else bossMeters[index].ChangeHealth(current, maximum);
+        else
+            bossMeters[index].ChangeHealth(current, maximum);
     }
 
     /// <summary>Retires the page-owned Boss UI tweens before deferred scene or widget destruction.</summary>
     internal void StopBossHealth()
     {
-        foreach (var meter in bossMeters) meter.Stop();
+        foreach (var meter in bossMeters)
+            meter.Stop();
     }
 
     /// <summary>Receives the source team-end notification before any later frame polls the room.</summary>
@@ -1085,7 +1091,8 @@ public sealed class BattlePassageView : MonoBehaviour
     {
         lanes.SetActive(false);
         outcome.SetActive(true);
-        if (!report.won) groupSeal.sprite = groupDefeat;
+        if (!report.won)
+            groupSeal.sprite = groupDefeat;
         clearTask.gameObject.SetActive(false);
         questIcon.SetActive(false);
         questCheck.SetActive(false);
@@ -1178,9 +1185,12 @@ public sealed class BattlePassageView : MonoBehaviour
     /// <summary>Releases the transition material and restores the town HUD.</summary>
     private void OnDestroy()
     {
-        if (nativeGathering) Destroy(nativeGathering);
-        if (portalEffect) Destroy(portalEffect.gameObject);
-        if (irisMaterial) Destroy(irisMaterial);
+        if (nativeGathering)
+            Destroy(nativeGathering);
+        if (portalEffect)
+            Destroy(portalEffect.gameObject);
+        if (irisMaterial)
+            Destroy(irisMaterial);
     }
 
     /// <summary>Evaluates the original sampled custom header curve with the source binary-search interpolation.</summary>
@@ -1476,13 +1486,15 @@ public sealed class BattlePassageView : MonoBehaviour
     /// <summary>Closes the active deployment.</summary>
     private void Cancel()
     {
-        if (!departing) cancelGather();
+        if (!departing)
+            cancelGather();
     }
 
     /// <summary>Starts marching the ready party into the portal.</summary>
     private void Depart()
     {
-        if (!ready || departing) return;
+        if (!ready || departing)
+            return;
         departing = true;
         panel.SetActive(false);
         StartCoroutine(DepartThroughPortal());
@@ -1505,7 +1517,8 @@ public sealed class BattlePassageView : MonoBehaviour
         }
         StartCoroutine(OpenScreenFocus());
         yield return new WaitForSeconds(1f);
-        foreach (var circle in gatheringCircles) circle.SetActive(false);
+        foreach (var circle in gatheringCircles)
+            circle.SetActive(false);
         yield return new WaitForSeconds(entryLoadingHold);
         departureFinished = true;
     }

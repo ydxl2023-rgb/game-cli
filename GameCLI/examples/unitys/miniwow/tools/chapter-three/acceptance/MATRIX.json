@@ -1,0 +1,335 @@
+{
+  "reviewer": "R /root/r_acceptance; independent of product implementation",
+  "scope": "MW-058 capability and MW-027 natural chapter3",
+  "initialRequired": 14,
+  "additionalRequired": [
+    "S01"
+  ],
+  "passed": 15,
+  "failed": 0,
+  "incomplete": 0,
+  "cases": [
+    {
+      "id": "C01",
+      "status": "passed",
+      "requirement": "工程身份、输入与用户原档保护有效；实际加载自然60321、真实走帧、当前配置/射线/入口正确；保留任务定义/数据库查询及候选冻结证据",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json"
+      ],
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    },
+    {
+      "id": "V01",
+      "status": "passed",
+      "requirement": "从原自然1级档，真实导航和村庄页面点击升级，60220已领/70001≥1100；只扣1100并存2级，关闭/重开、完整Stop/Play保持；晋升确认按原图、原结果内容及实际输入显示",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json"
+      ],
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    },
+    {
+      "id": "V02",
+      "status": "passed",
+      "requirement": "前置未领、余额1099/1100、取消/关页、重复意图；失败不改经济/等级，已成功后的第二次请求按下一级真实条件拒绝，不再次扣1100；指针和直接边界请求分别标明",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json"
+      ],
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    },
+    {
+      "id": "V03",
+      "status": "passed",
+      "requirement": "第二组3级配置：真实2级未通过101003时拒绝，集结或仅通过101002不能满足；明确规则夹具下已通过101003、金币2999/3000验证失败/成功3级、扣3000、容量7与恢复。此组不声称101003或第五章自然通过",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json"
+      ],
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    },
+    {
+      "id": "V04",
+      "status": "passed",
+      "requirement": "真实当前等级绝对回放与已达2级旧档均使60325正确Completed、不自动领奖/重扣；1级正确1/2。容量按真实等级4→6，已有部署/英雄身份及旧档不丢失；6人上限边界可用声明夹具",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json"
+      ],
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    },
+    {
+      "id": "C02",
+      "status": "passed",
+      "requirement": "60321真实HUD/导航到兄弟、原3037文本/头像、最终确认完成、手领10；导航中断和返登不假完成；已签未变边界可按精确差异复用",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172249-party-chapter3-natural",
+        "client/Library/GameCLI/ChapterThree/acceptance/candidate-01-r-media/natural-dialogue-upgrade",
+        "client/Library/GameCLI/ChapterThree/acceptance/candidate-01-r-media/natural-two-recruits",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json"
+      ],
+      "candidate01Scope": "Current R natural prefix plus exact unchanged historical cancellation/restart/free-count boundaries; not C08.",
+      "preciseReuse": "60321 navigation/dialogue cancellation, reward queue/restart, and regular/free recruitment code and configs retain original mechanics; formatting/method placement and explicitly reviewed constructor input bindings do not change these paths. Serialization contract excluded and failed separately as S01.",
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    },
+    {
+      "id": "C03",
+      "status": "passed",
+      "requirement": "60325真实手领奖励300晶钻+1哨一次，原70008/81001图与名称/数量齐全；持续到队列/实例自然清理，**原Play内立刻采Console**，不能领奖1秒即Stop掩盖异常；重复/重启不再发",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172249-party-chapter3-natural",
+        "client/Library/GameCLI/ChapterThree/acceptance/candidate-01-r-media/natural-dialogue-upgrade",
+        "client/Library/GameCLI/ChapterThree/acceptance/candidate-01-r-media/natural-two-recruits",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json"
+      ],
+      "candidate01Scope": "Current R natural prefix plus exact unchanged historical cancellation/restart/free-count boundaries; not C08.",
+      "preciseReuse": "60321 navigation/dialogue cancellation, reward queue/restart, and regular/free recruitment code and configs retain original mechanics; formatting/method placement and explicitly reviewed constructor input bindings do not change these paths. Serialization contract excluded and failed separately as S01.",
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    },
+    {
+      "id": "C04",
+      "status": "passed",
+      "requirement": "从二章累计1真实再抽到累计3，逐抽扣费/唯一事务/确认与恢复正确；已累计≥3旧档不强制额外3次，免费英雄不计数；手领60327仅金币100一次",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172249-party-chapter3-natural",
+        "client/Library/GameCLI/ChapterThree/acceptance/candidate-01-r-media/natural-dialogue-upgrade",
+        "client/Library/GameCLI/ChapterThree/acceptance/candidate-01-r-media/natural-two-recruits",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json"
+      ],
+      "candidate01Scope": "Current R natural prefix plus exact unchanged historical cancellation/restart/free-count boundaries; not C08.",
+      "preciseReuse": "60321 navigation/dialogue cancellation, reward queue/restart, and regular/free recruitment code and configs retain original mechanics; formatting/method placement and explicitly reviewed constructor input bindings do not change these paths. Serialization contract excluded and failed separately as S01.",
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    },
+    {
+      "id": "C05",
+      "status": "passed",
+      "requirement": "第三章自然队伍真实101002获胜、回城、领奖/重启；集结/开战不当通关，首通3哨+100晶钻与手领60329的800金币+3副本号角分账；重赛不重复首通，沿用v3及已签原战斗证据",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json"
+      ],
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    },
+    {
+      "id": "C06",
+      "status": "passed",
+      "requirement": "60329完成未领与已领门控分别正确，后者真实点击铁匠进入其当前合法状态；不静默修复/发材料；保留原10010幂等来源及任务独立性",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json"
+      ],
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    },
+    {
+      "id": "C07",
+      "status": "passed",
+      "requirement": "四项全Claimed后自然派发章4/跟踪60432，未领完不跳章；完整重启保持。声明的历史已完成章3检查点恢复也可推进、不重发任何旧奖励；第四章业务不执行",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json"
+      ],
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    },
+    {
+      "id": "C08",
+      "status": "passed",
+      "requirement": "**最终同一候选、同一自然存档从60321连续完成第三章全部四项到60432并重启**；账目逐项与上述合法来源一致，不拼不同候选前缀、不拼当天用户跳序状态",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json"
+      ],
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    },
+    {
+      "id": "U01",
+      "status": "passed",
+      "requirement": "功能与UI分别结论：原晋升页/成功页结构、当前/下一等级预告、图/名字/费用/条件、奖励动态、关页返登/加载中退出及HUD输入恢复；1920/2400和安全区真实点击，2160/2340快速几何。录制覆盖完整画面，按原适配规则，不逐像素细调",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries/U01-result-loading-return-returned-original-play-console.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json",
+        "tools/chapter-three/acceptance/VIDEO-REVIEW.json",
+        "client/Library/GameCLI/ChapterThree/acceptance/final-user-namespace-restoration/final-offline-integrity.json"
+      ],
+      "D02": "passed independently 20261205-180436-party-chapter3-pending-result-lifecycle",
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ],
+      "closedDefects": [
+        "D01",
+        "D02",
+        "D03"
+      ]
+    },
+    {
+      "id": "C09",
+      "status": "passed",
+      "requirement": "当前代码/架构检查、Unity编译、原Play及停止Console、候选差异/无漂移、用户最新档精确恢复；三项12月5日修复及首两章/多人战斗兼容按实际修改影响复核，未变有效证据有依据才复用",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries/U01-result-loading-return-returned-original-play-console.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/natural-runtime-result.json",
+        "tools/chapter-three/acceptance/VIDEO-REVIEW.json",
+        "client/Library/GameCLI/ChapterThree/acceptance/final-user-namespace-restoration/final-offline-integrity.json"
+      ],
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ],
+      "closedDefects": [
+        "D01",
+        "D02",
+        "D03"
+      ]
+    },
+    {
+      "id": "S01",
+      "status": "passed",
+      "requirement": "FightAction eight read-only fields survive JSON constructor mapping for distinct actions and whole FightReport.Capture; archived compatibility and the actual natural101002 report retain identities and values. Lexical token equivalence does not verify reflection/serialization name contracts.",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/S01-distinct-actions-and-whole-report-roundtrip.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural/independent-final-report-ledger.json",
+        "client/Library/GameCLI/ChapterThree/acceptance/candidate-02-r-observer/legacy-v2-action-contract.json"
+      ],
+      "currentCandidateNaturalEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+      "requiredRulesOrLifecycleEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-172718-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-175741-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-180436-party-chapter3-pending-result-lifecycle"
+      ]
+    }
+  ],
+  "preparationOnly": false,
+  "unityLeaseReceived": true,
+  "soleUserProtection": "client/Library/GameCLI/ChapterThree/20261205-164941-current-user-protection/protection.json",
+  "soleUserArchiveSha256": "d4124b2ee1e19042762e967f25a19c1e400d325cdc50efd7725ea03028feac05",
+  "natural60321InputSha256": "636ce654f95e19e3d3ee5ac0c0f942cdfbbc80bf45fcb6e6fec76f92e73a6ba1",
+  "candidate": {
+    "path": "client/Library/GameCLI/ChapterThree/candidate-03/manifest.json",
+    "sha256": "abd9d661c7c78bec63a0b0bc522aa2d6596fc1400dfdc14596bfe0eb2aca4c7b",
+    "fileCount": 6172
+  },
+  "totalRequired": 15,
+  "candidate02CompleteNaturalChainPassed": true,
+  "finalC08MustRunAgainAfterD03": false,
+  "finalCandidateCompleteNaturalChainPassed": true,
+  "finalNaturalRun": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+  "level3RuleFixtureRun": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+  "exactReuseHashes": [
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "sha256": "016220a9c6a78ad56b49905d42b326f2c78149ca3ad297751fd495cc57ee2668",
+      "candidate01Identical": true,
+      "candidate02Identical": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleDeploymentEntity.cs",
+      "sha256": "360ede26fed041c6e622c5f3eb6c08968dfb0ae32d64c664ad0e7438bec230b5",
+      "candidate01Identical": true,
+      "candidate02Identical": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs",
+      "sha256": "22d0e287d2331c1544eb4a20437b3550f1b003268b7ca2189aa69cf6ef03a472",
+      "candidate01Identical": true,
+      "candidate02Identical": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskCollectionEntity.cs",
+      "sha256": "a91227f584d4bacc25c3f790a9a7c319081340a2fecfd5102f70c72718f077bf",
+      "candidate01Identical": true,
+      "candidate02Identical": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskSystem.cs",
+      "sha256": "d4a02ada5b8eec56685f57f8538edc118bb52d18acdf55421d31d89bfc281fe8",
+      "candidate01Identical": true,
+      "candidate02Identical": true
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Runtime/Metadata/MetadataSyncFactory.cs",
+      "sha256": "f5ae974c653e7fd4c42e3388a8bd6dd39602680e90f221e0838191df2352f125",
+      "candidate01Identical": false,
+      "candidate02Identical": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+      "sha256": "ba81d7b7113a8c95cfb56e617cb68fa5628823714464149e758bee14e4795000",
+      "candidate01Identical": false,
+      "candidate02Identical": true
+    }
+  ],
+  "videoReview": "tools/chapter-three/acceptance/VIDEO-REVIEW.json",
+  "userRestoration": "client/Library/GameCLI/ChapterThree/acceptance/final-user-namespace-restoration/summary.json",
+  "noFurtherPlayAfterExactRestoration": true
+}

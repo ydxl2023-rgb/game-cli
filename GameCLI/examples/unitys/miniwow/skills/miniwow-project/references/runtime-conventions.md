@@ -1,5 +1,7 @@
 # Miniwow 当前运行时约定
 
+2026-12-05序列化兼容补充：FightReport.Capture及村庄存档通过Newtonsoft JSON复制/恢复，FightAction只读字段的构造参数名属于现有JSON契约。为遵循命名规范改参数时，须用目标版本支持的JsonProperty明确保持原键，并对真实旧战报、整档和Capture执行往返回归；仅token或直接构造等价不能证明该契约保持。具体故障及修复见[第三章实施依据](../../../tools/chapter-three/MECHANISMS.md)。
+
 涉及新页面、Fancy列表或Widget集成时，先参考[UI生成与集成经验](ui-integration-lessons.md)：尽早验证真实入口、单项交互和关闭重开，集中检查schema、创建顺序及绑定注册，再扩充并按差异复验。已完成页面继续增量推进，不因本经验重做整页。
 
 2026-11-25 整理。这里记录当前产品决定，旧 IMPLEMENTATION/研究记录仍可追溯，但不能作为恢复旧架构的依据。

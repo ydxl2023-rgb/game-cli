@@ -28,7 +28,9 @@ public sealed class BattleBitmapText : MaskableGraphic
         /// <summary>Checks the original code point.</summary>
         /// <param name="value">Requested character.</param>
         /// <returns>Whether the source code point matches.</returns>
-        public bool Matches(char value) { return character == value; }
+        public bool Matches(char value) {
+            return character == value;
+        }
 
         /// <summary>Measures before source letter spacing and canvas conversion.</summary>
         /// <param name="scale">Requested font size divided by native size.</param>
@@ -88,7 +90,9 @@ public sealed class BattleBitmapText : MaskableGraphic
     /// <summary>Supplies the native Graphic texture contract.</summary>
     public override Texture mainTexture
     {
-        get { return atlas ? atlas : Texture2D.whiteTexture; }
+        get {
+            return atlas ? atlas : Texture2D.whiteTexture;
+        }
     }
 
     /// <summary>Applies source auto-size Both after per-glyph advance rounding.</summary>
@@ -104,7 +108,8 @@ public sealed class BattleBitmapText : MaskableGraphic
             width += measure.x + letterSpacing;
             baseline = Mathf.Max(baseline, measure.y);
         }
-        if (value.Length > 0) width -= letterSpacing;
+        if (value.Length > 0)
+            width -= letterSpacing;
         rectTransform.sizeDelta = new Vector2(Mathf.Round(width + 4), Mathf.Round(baseline + 4)) * units;
         SetVerticesDirty();
     }
@@ -114,7 +119,8 @@ public sealed class BattleBitmapText : MaskableGraphic
     protected override void OnPopulateMesh(VertexHelper mesh)
     {
         mesh.Clear();
-        if (string.IsNullOrEmpty(value)) return;
+        if (string.IsNullOrEmpty(value))
+            return;
         float scale = (float)formatSize / sourceSize;
         float x = rectTransform.rect.xMin + 2 * units;
         float y = rectTransform.rect.yMax - 2 * units;
@@ -132,7 +138,8 @@ public sealed class BattleBitmapText : MaskableGraphic
     private Glyph Find(char character)
     {
         foreach (var glyph in glyphs)
-            if (glyph.Matches(character)) return glyph;
+            if (glyph.Matches(character))
+                return glyph;
 
         throw new InvalidOperationException("BattleFont has no glyph for code point " + (int)character);
     }

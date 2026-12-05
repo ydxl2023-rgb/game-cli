@@ -55,8 +55,8 @@ settings = output('TaskSetting')
 assert len(settings) == 1 and settings['1']['ID'] == 1
 assert str(settings['1']['InitialChapterID']) in tables['TaskChapter']
 for chapter in tables['TaskChapter'].values():
-    expected = {1: 2, 2: 3}.get(chapter['ID'], 0)
-    assert chapter['NextChapterID'] == expected, 'Only the authorized first and second chapter boundaries are enabled.'
+    expected = {1: 2, 2: 3, 3: 4}.get(chapter['ID'], 0)
+    assert chapter['NextChapterID'] == expected, 'Only the authorized first through third chapter boundaries are enabled.'
 for name in tables:
     generated_code = (args.output / 'csharp/client' / (name + 'Config.cs')).read_text(encoding='utf-8-sig')
     assert not re.search(r'public const int TASK_', generated_code), name + ': use numeric IDs, not aliases'

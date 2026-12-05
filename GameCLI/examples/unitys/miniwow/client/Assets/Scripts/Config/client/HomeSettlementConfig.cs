@@ -103,6 +103,12 @@ namespace Config
         public int DeployHero { get; private set; }
 
         /// <summary>
+        /// Original SceneName plus BattleName and completion suffix as one localized condition
+        /// </summary>
+        [JsonProperty]
+        public int RequiredBossConditionTextID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeSettlement exists)

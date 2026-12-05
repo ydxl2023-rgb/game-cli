@@ -1,0 +1,182 @@
+{
+  "reviewer": "R /root/r_acceptance, independent of M/A implementation; product files and task DB not edited by R",
+  "verdict": "passed",
+  "candidate": {
+    "path": "client/Library/GameCLI/ChapterThree/candidate-03/manifest.json",
+    "sha256": "abd9d661c7c78bec63a0b0bc522aa2d6596fc1400dfdc14596bfe0eb2aca4c7b",
+    "fileCount": 6172
+  },
+  "uniqueBatchChecks": {
+    "initial": 14,
+    "added": [
+      "S01"
+    ],
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "incomplete": 0
+  },
+  "functional": "passed",
+  "ui": "passed within stated adaptation and source-fidelity scope",
+  "code": "passed: policy12 zero errors; seven manual reviews individually resolved in CODE-REVIEW.json; architecture/Unity compile passed",
+  "naturalRoute": {
+    "run": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-181753-party-chapter3-natural",
+    "input": "tools/chapter-two/acceptance/candidate04/fresh-final-01/third-chapter-boundary-preferences.json",
+    "inputSha256": "636ce654f95e19e3d3ee5ac0c0f942cdfbbc80bf45fcb6e6fec76f92e73a6ba1",
+    "start": 60321,
+    "end": 60432,
+    "sameFrozenCandidateSameNaturalSave": true,
+    "fourRewardsManuallyClaimed": [
+      60321,
+      60325,
+      60327,
+      60329
+    ],
+    "realStageWon": 101002,
+    "fullStopPlayPersisted": true,
+    "fourthChapterBusinessExecuted": false,
+    "addedRegularRecruitments": 2,
+    "regularCount": 3,
+    "recruitResults": [
+      "new143",
+      "duplicate139 ->31139 x10"
+    ],
+    "ending": {
+      "level": 2,
+      "capacity": 6,
+      "gold70001": 21010,
+      "diamond70008": 400,
+      "whistle81001": 5,
+      "horn83008": 3,
+      "passedStages": [
+        101001,
+        101002
+      ],
+      "chapter": 4,
+      "trackedTask": 60432,
+      "fourthTaskStatus": "Active 0"
+    },
+    "ledger": {
+      "gold": "21200 +10 -1100 +100 +800 =21010",
+      "whistle": "3 +1 -2 +3 =5",
+      "diamond": "0 +300 +100 =400",
+      "horn": "0 +3 =3"
+    },
+    "heroWalletBoundary": "Primary499933 and existing personal wallets500000 unchanged; genuine new143 gets configured500000. No hero gold used for village fee.",
+    "formation": "Legal owned125 lane1,129 lane2,133 lane3,139 lane1/slot1; no equipment prerequisite fabricated",
+    "rewardLifecycle": "Each manual claim reached queue0/tracked0 and actual root children baseline2 through natural destruction; immediate same-Play Console0, then duplicate intent refused.",
+    "ironGate": "60329 Completed unclaimed: actual forge click locked and real notice dismissed; Claimed: actual repair page opens, no repair/material grant"
+  },
+  "level3RuleFixture": {
+    "run": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261205-182343-party-chapter3-rules-boundaries",
+    "declared": true,
+    "passed101003InjectedOnlyInFixture": true,
+    "gold2999Rejected": true,
+    "exact3000UpgradesTo3AndGold0": true,
+    "capacity": 7,
+    "fullStopPlayPreserved": true,
+    "natural101003OrChapter5Claimed": false
+  },
+  "mechanismEvidence": [
+    "tools/chapter-three/MECHANISMS.md",
+    "client/Library/GameCLI/ChapterThree/mechanism-source-hashes-candidate02.json",
+    "client/Library/GameCLI/ChapterThree/acceptance/candidate-03-r-observer/condition-independent-source-audit.json"
+  ],
+  "approvedLocalDifferences": [
+    "Offline Snapshot/Commit replaces server ack; original refusal/condition/fee semantics retained.",
+    "Task Claimed receipts are the approved prerequisite; existing local all-Claimed/restoration mechanism advances source Excel3->4, not an invented server algorithm.",
+    "Native Animator approximates original FGUI curves using declared float32 sampling; no byte-identical interpolation claim.",
+    "Preview tax/growth imagery remains original preview; actual implemented capacity is4/6/7."
+  ],
+  "sourceDrift": {
+    "status": "stale",
+    "baselineRefreshed": false,
+    "indexed": 559,
+    "changed": 196,
+    "handling": "Actual relevant methods/target overloads/cleanup read, stale framework conclusion corrected before implementation; inventory is not full-source-review evidence."
+  },
+  "uiEvidence": {
+    "videoReview": "tools/chapter-three/acceptance/VIDEO-REVIEW.json",
+    "referenceResolution": [
+      1080,
+      1920
+    ],
+    "matchWidth": 0,
+    "realPointerEndpoints": [
+      "1920/full+safe",
+      "2400/full+safe"
+    ],
+    "intermediateGeometryOnly": [
+      2160,
+      2340
+    ],
+    "D03": "Exact original complete names: 霍尔山3.碎石坡通关; next after3 霍尔山4.林间岔路通关. Independent actual XLSX/export audit39 mappings/37 sentences; legacy cells unchanged."
+  },
+  "defects": {
+    "D01": "closed; S01 compiled distinct payloads/full report, legacy56x8 and final real report",
+    "D02": "closed; focused actual loadingMap teardown, immediate/delayed same-Play Console0 and healthy reopen",
+    "D03": "closed on03; original name audited and runtime shown; final03 C08 rerun complete"
+  },
+  "verification": {
+    "offlineIntegrity": "client/Library/GameCLI/ChapterThree/acceptance/final-user-namespace-restoration/final-offline-integrity.json",
+    "code": "client/Library/GameCLI/ChapterThree/code-final-03.json",
+    "manualCodeReview": "tools/chapter-three/acceptance/CODE-REVIEW.json",
+    "architecture": "client/Library/GameCLI/ChapterThree/architecture-final-03.json",
+    "compile": "client/Library/GameCLI/ChapterThree/compile-final-03.json",
+    "console": "Final03 error0; natural reward idle/duplicate/final-before-Stop/restarted error0; level3 before/after/restart/Stop error0; final exact restore Stop error0",
+    "candidateFiles": 6172,
+    "candidateDrift": []
+  },
+  "userRestoration": {
+    "passed": true,
+    "editorStopped": true,
+    "sourceArchiveSha256": "d4124b2ee1e19042762e967f25a19c1e400d325cdc50efd7725ea03028feac05",
+    "sourceFullNamespaceSha256": "6ede5a08c8ae91cd074b812650d17ec0ce4b2904e3df4dba0845791da6bfbf46",
+    "actualFullNamespaceSha256": "6ede5a08c8ae91cd074b812650d17ec0ce4b2904e3df4dba0845791da6bfbf46",
+    "nativeValueCount": 7,
+    "allNativeValuesExactlyEqualOriginal": true,
+    "restoredEngineReservedKeys": [
+      "unity.player_session_count_h922449978",
+      "unity.player_sessionid_h1351336811"
+    ],
+    "restorationMethod": "Supported UnityCLI call in protected Login-only Play: PlayerPrefs.SetString/GetString/Save, then existing typed business Restore/Fingerprint and Stop; full native namespace verified afterwards. No native-only registry write.",
+    "editModeAttempt": "Rejected before writing because call is Play-only; raw rejection retained.",
+    "sessionEvidence": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-183215-party-final-session-cache-restore",
+    "activeBackup": false,
+    "noFurtherPlay": true
+  },
+  "supportBoundaries": [
+    "Unity Editor local standalone target only; no Player build or online original service acceptance.",
+    "Stops at60432; no fourth chapter business, natural101003/fifth chapter, random dungeons, tax, advanced buildings or new pools.",
+    "No full runtime multilingual or all39-level capability claim.",
+    "Token equality does not establish reflection/JSON constructor contracts; D01 exposed that limit and S01 now checks it."
+  ],
+  "databaseWriteAuthorizedAfterThisIndependentSignoff": [
+    "MW-058",
+    "MW-027"
+  ],
+  "databaseWrittenByR": false,
+  "gitCommitPushPublish": false,
+  "workOrder": "MW-027",
+  "caseIds": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "U01",
+    "S01"
+  ],
+  "passed": true,
+  "total": 11,
+  "passedCount": 11,
+  "implementationIndependent": true,
+  "requiredCount": 11,
+  "requiredPassed": 11,
+  "requiredFailed": 0,
+  "requiredIncomplete": 0
+}

@@ -58,6 +58,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<ReqHomeSettlement>(OnSettlement);
         Subscribe<ReqHomeSettlementClose>(OnSettlementClose);
         Subscribe<ReqHomeSettlementUpgrade>(OnSettlementUpgrade);
+        Subscribe<ReqHomeSettlementResultClose>(OnSettlementResultClose);
         Subscribe<HomeBuildingUpgradeRequested>(OnBuildingUpgrade);
 
         return InstallHome();
@@ -212,12 +213,14 @@ public sealed partial class HomeSystem : RuntimeSystem
             initialization = null;
         }
 
-        System.Type[] widgets = new System.Type[] {
+        System.Type[] widgets = new System.Type[]
+        {
             typeof(UIHome),
             typeof(UIHomeOpening),
             typeof(UIHomeHospitalEntry),
             typeof(UIHomeRecruitEntry),
-            typeof(UIHomeSettlement)
+            typeof(UIHomeSettlement),
+            typeof(UIHomeSettlementUpgrade)
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);

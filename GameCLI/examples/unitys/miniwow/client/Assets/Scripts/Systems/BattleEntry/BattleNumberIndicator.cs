@@ -28,7 +28,8 @@ public sealed class BattleNumberIndicator : MonoBehaviour
         /// <param name="target">Original logical-XY motion owner.</param>
         public void Apply(float time, RectTransform target)
         {
-            if (time < start || time > start + duration) return;
+            if (time < start || time > start + duration)
+                return;
             float progress = Mathf.Clamp01((time - start) / duration);
             int low = 0;
             int high = points.Length - 1;
@@ -37,22 +38,32 @@ public sealed class BattleNumberIndicator : MonoBehaviour
             {
                 current = low + (high - low) / 2;
                 float x = points[current].x;
-                if (progress == x) break;
+                if (progress == x)
+                    break;
                 if (progress > x)
                 {
-                    if (low == current) { current = high; break; }
+                    if (low == current)
+                    {
+                        current = high;
+                        break;
+                    }
                     low = current;
                 }
                 else
                 {
-                    if (high == current) { current = low; break; }
+                    if (high == current)
+                    {
+                        current = low;
+                        break;
+                    }
                     high = current;
                 }
             }
             Vector2 first = points[current];
             Vector2 next = current == points.Length - 1 ? Vector2.one : points[current + 1];
             float slope = (next.y - first.y) / (next.x - first.x);
-            if (float.IsNaN(slope)) slope = 0;
+            if (float.IsNaN(slope))
+                slope = 0;
             float value = first.y + (progress - first.x) * slope;
             target.anchoredPosition = Vector2.LerpUnclamped(from, to, value);
         }
@@ -118,8 +129,10 @@ public sealed class BattleNumberIndicator : MonoBehaviour
         shownFrame = Time.frameCount;
         playing = true;
         Sample(0);
-        if (number) number.SetText(value);
-        if (title) title.SetText(value);
+        if (number)
+            number.SetText(value);
+        if (title)
+            title.SetText(value);
         gameObject.SetActive(true);
     }
 
@@ -128,18 +141,21 @@ public sealed class BattleNumberIndicator : MonoBehaviour
     public void Sample(float elapsed)
     {
         transition.SampleAnimation(gameObject, Mathf.Min(elapsed, transition.length));
-        foreach (var track in customMotion) track.Apply(elapsed, motion);
+        foreach (var track in customMotion)
+            track.Apply(elapsed, motion);
     }
 
     /// <summary>Advances the source UI transition independently of lane playback speed.</summary>
     private void Update()
     {
-        if (!playing || Time.frameCount == shownFrame) return;
+        if (!playing || Time.frameCount == shownFrame)
+            return;
         float elapsed = (float)(Time.unscaledTimeAsDouble - born);
         if (!pivotAsAnchor && positionTweened)
             content.anchoredPosition = new Vector2(content.sizeDelta.x * .5f, -content.sizeDelta.y * .5f);
         Sample(elapsed);
-        if (elapsed < transition.length) return;
+        if (elapsed < transition.length)
+            return;
         var callback = completed;
         completed = null;
         playing = false;

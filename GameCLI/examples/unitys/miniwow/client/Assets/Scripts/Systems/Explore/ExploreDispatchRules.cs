@@ -300,8 +300,10 @@ public sealed partial class ExploreEntity
         var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
         float distance = 75 + (float)random.NextDouble() * 60;
         var target = origin + direction * distance;
-        if (target.x < 48 || target.x > 671) direction.x = -direction.x;
-        if (target.y < 293 || target.y > 913) direction.y = -direction.y;
+        if (target.x < 48 || target.x > 671)
+            direction.x = -direction.x;
+        if (target.y < 293 || target.y > 913)
+            direction.y = -direction.y;
         target = origin + direction * distance;
         target.x = Mathf.Clamp(target.x, 48, 671);
         target.y = Mathf.Clamp(target.y, 293, 913);
