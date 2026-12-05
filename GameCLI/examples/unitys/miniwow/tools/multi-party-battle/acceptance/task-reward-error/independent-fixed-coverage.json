@@ -1,0 +1,123 @@
+{
+  "passed": true,
+  "idCount": 31,
+  "spriteCount": 31,
+  "requiredDeliveredRewards": [
+    {
+      "item": 70001,
+      "slot": 0,
+      "spriteGuid": "4d0ff2f603df57e43af12d32a30f47b9",
+      "iconPath": "Assets/Data/Widgets/Common/Icons/big_gold.png",
+      "nameText": {
+        "ID": 240002,
+        "NumID": 240002,
+        "Context": "865851244"
+      }
+    },
+    {
+      "item": 70008,
+      "slot": 30,
+      "spriteGuid": "f9e8f346455c5ae42871954107cec12a",
+      "iconPath": "Assets/Data/Widgets/Common/Icons/big_zuanshi.png",
+      "nameText": {
+        "ID": 240016,
+        "NumID": 240016,
+        "Context": "1628363822"
+      }
+    },
+    {
+      "item": 76002,
+      "slot": 27,
+      "spriteGuid": "531c577a1121a1340841bc658fc572e1",
+      "iconPath": "Assets/Data/Widgets/Common/Icons/material_76002.png",
+      "nameText": {
+        "ID": 16066010,
+        "NumID": 16066010,
+        "Context": "582128738"
+      }
+    },
+    {
+      "item": 77001,
+      "slot": 1,
+      "spriteGuid": "6f9c78b83d2bf4f41b6f27e711956fe3",
+      "iconPath": "Assets/Data/Widgets/Common/Icons/HpMaterial_1.png",
+      "nameText": {
+        "ID": 254002,
+        "NumID": 254002,
+        "Context": "1918913023"
+      }
+    },
+    {
+      "item": 77011,
+      "slot": 13,
+      "spriteGuid": "b954b9920e51e6e4bb1bde07b1ce3719",
+      "iconPath": "Assets/Data/Widgets/Common/Icons/ApMaterial_1.png",
+      "nameText": {
+        "ID": 254022,
+        "NumID": 254022,
+        "Context": "862793766"
+      }
+    },
+    {
+      "item": 81001,
+      "slot": 26,
+      "spriteGuid": "bb9d8ede482539c4db13ced4bca5c1bf",
+      "iconPath": "Assets/Data/Widgets/Common/Icons/big_whistle.png",
+      "nameText": {
+        "ID": 262002,
+        "NumID": 262002,
+        "Context": "1970302732"
+      }
+    },
+    {
+      "item": 81005,
+      "slot": 28,
+      "spriteGuid": "52a3c9c78d7a90d40bb9aced847201a9",
+      "iconPath": "Assets/Data/Widgets/Common/Icons/big_exp.png",
+      "nameText": {
+        "ID": 16066012,
+        "NumID": 16066012,
+        "Context": "2114284225"
+      }
+    },
+    {
+      "item": 83008,
+      "slot": 29,
+      "spriteGuid": "02725889f707fa045898612247fd6e6c",
+      "iconPath": "Assets/Data/Widgets/BattleEntry/Images/big_horn.png",
+      "nameText": {
+        "ID": 16066014,
+        "NumID": 16066014,
+        "Context": "2025511417"
+      }
+    },
+    {
+      "item": 83010,
+      "slot": 25,
+      "spriteGuid": "bb9d8ede482539c4db13ced4bca5c1bf",
+      "iconPath": "Assets/Data/Widgets/Common/Icons/big_whistle.png",
+      "nameText": {
+        "ID": 266020,
+        "NumID": 266020,
+        "Context": "1101346926"
+      }
+    }
+  ],
+  "requiredScope": "delivered1/2/3chapterrewardunion +10010; futureunsupported nullitems not asserted",
+  "added70008slot": 30,
+  "changeFiles": [
+    "client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes",
+    "client/Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes",
+    "client/Assets/Data/Jsons/Excels/LanguageConfig.bytes",
+    "client/Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+    "client/Assets/Scripts/Config/client/CommonTextConfig.cs",
+    "client/Assets/Scripts/Config/language/LanguageConfig.cs",
+    "config/propCommonText.xlsx",
+    "config/propHomeBuilding.xlsx",
+    "config/propLanguage.xlsx"
+  ],
+  "runtimeAndEconomyUnchanged": true,
+  "exactExistingSpritePngUnchanged": true,
+  "name70008": "永恒晶钻",
+  "description70008": "萃取永恒之井最纯净的奥术能量凝结而成，稀有资源"
+}

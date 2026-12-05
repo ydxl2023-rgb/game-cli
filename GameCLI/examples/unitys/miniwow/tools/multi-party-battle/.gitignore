@@ -6,6 +6,9 @@
 **/*.mp4
 **/*.jsonl
 **/*.txt
+# Reproducible video-tool responses; retain authored video reviews and acceptance summaries.
+**/*-scan.json
+**/*-frame.json
 setup.request
 setup.request.tmp
 setup-result.json

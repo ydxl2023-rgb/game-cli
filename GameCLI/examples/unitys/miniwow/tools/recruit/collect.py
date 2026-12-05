@@ -26,12 +26,13 @@ sheet('RecruitStep', [['ID','int'],['Kind','int'],['BuildingID','int'],['Require
     [60113,3,60004,60112,3031,129,0,0,1],
     [60114,3,60004,60113,3030,133,0,0,1],
     [60217,1,60021,60212,3032,0,0,0,0],
+    [60321,1,60021,60220,3037,0,0,0,0],
     [60218,4,60004,60217,3029,0,0,0,1],
     [60219,5,60004,60218,3033,read('tbglobal')[0]['HeroCallFirst']['DrawHero'],
         read('tbglobal')[0]['HeroCallBase']['NeedItem'],read('tbglobal')[0]['HeroCallBase']['NeedNum'],0]])
 dialogues = []
 for row in read('tbconversation'):
-    if row['GroupID'] not in [3028,3029,3030,3031,3032,3033]:
+    if row['GroupID'] not in [3028,3029,3030,3031,3032,3033,3037]:
         continue
     speaker = 10000000 + row['ID'] * 2
     content = speaker + 1

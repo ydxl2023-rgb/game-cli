@@ -68,7 +68,7 @@ class AcceptanceSession(Session):
                 self.call("MiniwowHomeProbe", "SetResolution", 1080, 1920)
                 break
             except RuntimeError as error:
-                if "The operation was canceled" not in str(error) or attempt == 3:
+                if not any(message in str(error) for message in ["The operation was canceled", "A task was canceled"]) or attempt == 3:
                     raise
                 self.save("restart-resolution-idempotent-retry-" + str(time.monotonic_ns()), {
                     "attempt": attempt, "error": str(error),

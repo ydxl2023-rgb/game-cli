@@ -160,6 +160,13 @@ public sealed class HomeVillageRuntime
     /// <param name="village">Authoritative village state.</param>
     public static void ReportProgress(HomeVillageEntity village)
     {
+        var settlement = new TaskProgressReported {
+            condition = Config.ETaskConditionType.GuildLevelTo,
+            value = village.settlementLevel
+        };
+
+        XPluginUtility.FireEvent(settlement);
+
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         foreach (var step in Config.Excel.villageTaskConfig.Values)
         {

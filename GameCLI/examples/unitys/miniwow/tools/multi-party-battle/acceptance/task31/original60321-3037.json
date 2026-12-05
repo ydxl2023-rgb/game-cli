@@ -1,0 +1,58 @@
+{
+  "tbtask": {
+    "source": "research\\config-study\\tables\\tbtask.json",
+    "sha256": "7d53a8e02a33ef2cc97bee2ab2cb8a26ba5208edf107d114531f5b108624a4a7",
+    "rows": [
+      {
+        "$type": "Zombie.Table.CfgTask",
+        "TaskID": 60321,
+        "TaskName": "3-1",
+        "Icon": "ui://Common/shichao_icon_03",
+        "TaskDescription": "向兄弟了解村庄升级的事",
+        "FinishConditionType": {
+          "value": 100,
+          "name": "FinishTalk"
+        },
+        "FinishConditionValues": {
+          "$type": "Zombie.Table.task.EmptyCondition"
+        },
+        "FinishValue": 1,
+        "ShowTips": true,
+        "JumpType": 1000040,
+        "Reward": [
+          {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 70001,
+            "Num": 10
+          }
+        ],
+        "QuestValue": 0,
+        "BuildingType": {
+          "value": 21,
+          "name": "Bro"
+        },
+        "NPCTalkID": 3037,
+        "Priority": 0,
+        "TipsDelayTime": 0,
+        "GuideConversationDelayTime": 0,
+        "GuideConversationID": 0
+      }
+    ]
+  },
+  "tbconversation": {
+    "source": "research\\config-study\\tables\\tbconversation.json",
+    "sha256": "7efd865e102aec5062411129f1e7a3f3c4fccc34cd8fe94a9674ad1b7952454b",
+    "rows": [
+      {
+        "$type": "Zombie.Table.CfgConversation",
+        "ID": 3037001,
+        "GroupID": 3037,
+        "CharacterName": "兄弟雷恩",
+        "Direction": 0,
+        "CharacterImg": "FullBody/Conversation_brother_1",
+        "ExImage": "",
+        "Content": "别灰心。营火还小，留不住太多人。等斯坦恩村重新站稳脚跟，会有更多人愿意为它拔剑。"
+      }
+    ]
+  }
+}

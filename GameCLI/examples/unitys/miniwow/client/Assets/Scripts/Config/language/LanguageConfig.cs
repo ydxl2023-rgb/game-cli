@@ -2543,6 +2543,21 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext62420 = 402829795;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-16074003-Context-626-2-0
+        /// 别灰心。营火还小，留不住太多人。等斯坦恩村重新站稳脚跟，会有更多人愿意为它拔剑。
+        /// </summary>
+        public const int LGCommonTextContext62620 = 149823255;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-240016-Context-627-2-0
+        /// 永恒晶钻
+        /// </summary>
+        public const int LGCommonTextContext62720 = 1628363822;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-240017-Context-628-2-0
+        /// 萃取永恒之井最纯净的奥术能量凝结而成，稀有资源
+        /// </summary>
+        public const int LGCommonTextContext62820 = 1541494912;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

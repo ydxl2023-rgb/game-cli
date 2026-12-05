@@ -628,6 +628,10 @@ namespace Config
         public const int TEXT_ITEM_81005_DESCRIPTION = 16066013;
         public const int TEXT_ITEM_83008_NAME = 16066014;
         public const int TEXT_ITEM_83008_DESCRIPTION = 16066015;
+        public const int TEXT_RECRUIT_SPEAKER_3037001 = 16074002;
+        public const int TEXT_RECRUIT_DIALOGUE_3037001 = 16074003;
+        public const int TEXT_BUILDING_ITEM_70008 = 240016;
+        public const int TEXT_BUILDING_ITEM_DESC_70008 = 240017;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

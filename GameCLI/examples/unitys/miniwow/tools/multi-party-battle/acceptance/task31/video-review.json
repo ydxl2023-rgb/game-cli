@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "reviewer": "/root/r_acceptance",
+  "implementationIndependent": true,
+  "method": "analyze-video quick/ui-motion; scan2clips then read atlas+txt,2 direct fullframes for visible final text; no whole previous33 replay",
+  "clips": [
+    {
+      "label": "task31-real-hud-navigation-dialogue-claim",
+      "raw": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\task31-real-hud-navigation-dialogue-claim-raw-manifest.json",
+        "sha256": "3ec6cbc46127a20dadec9e72df5355031aadde27d7a1a7e3ac21dab9b2f68e02"
+      },
+      "video": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\task31-real-hud-navigation-dialogue-claim-video\\review.mp4",
+        "sha256": "13b9a29f72605e07ac8de40b487259d4bd81d0464499abf713df21c3d796ad34"
+      },
+      "scan": {
+        "path": "tools\\multi-party-battle\\acceptance\\task31\\dialogue-scan.json",
+        "sha256": "9bddd1d30914f68d4ae3e2ee37e6c31a69d6fe7b23dc31d8e10932ae81538a08"
+      },
+      "metadata": {
+        "duration_seconds": 8.84,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 19.231,
+        "codec": "h264"
+      },
+      "atlas": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\task31-dialogue\\quick\\timeline-atlas-01.jpg",
+        "sha256": "dd8524876f8a5002210f3e27b92cd53d7c696946a2611f65ccbd9c25b0c48b4a"
+      },
+      "index": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\task31-dialogue\\quick\\timeline-atlas-01.txt",
+        "sha256": "3f9d0121e13fbb1b015565efe651b38bc0b74eec7e5a1c1fc12e21d46b4616d8"
+      }
+    },
+    {
+      "label": "task31-manual-reward-restart",
+      "raw": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\task31-manual-reward-restart-raw-manifest.json",
+        "sha256": "f27b35f2febd354dd783ffff2671aff3ec33629b600e5bcfdaa2ec2aab18b72e"
+      },
+      "video": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\task31-manual-reward-restart-video\\review.mp4",
+        "sha256": "1495fea7983be479eee52cdc6f0eb8a70f1f82d984e1902676d44a0109c26261"
+      },
+      "scan": {
+        "path": "tools\\multi-party-battle\\acceptance\\task31\\reward-scan.json",
+        "sha256": "1c85ddf5c7b71a4d6879961d0a21541ec98ad7a558d55b9c59058c8df8a54d69"
+      },
+      "metadata": {
+        "duration_seconds": 1.36,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 18.571,
+        "codec": "h264"
+      },
+      "atlas": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\task31-reward\\quick\\timeline-atlas-01.jpg",
+        "sha256": "3fd2bb0bf5117bedd52861ccc64773850ff7f1b7b97f17d039637df7092800b2"
+      },
+      "index": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\task31-reward\\quick\\timeline-atlas-01.txt",
+        "sha256": "cc9b1ea90cf4ee1f1f0d65d6a83b22cbb09da3641cf57dc6a532d30923d325d8"
+      }
+    }
+  ],
+  "findings": [
+    "Navigation/jog interruption and real subsequent arrival visible; original brother portrait and dialogue typewriter shown.",
+    "Production return toLogin closes the first page, realHome return then realHUD reopens exactly one page.",
+    "At7.5s original3037 full sentence is legible with original portrait/name and next arrow, no clipping.",
+    "Final dialogue confirmation closes presentation and shows task completion; separate second clip contains actual manual claim. Atomic amounts/receipts rely on saved pre/post states, not thumbnail guesses."
+  ],
+  "newDefects": [],
+  "fullFrameCount": 2,
+  "toolIssue": "Initial two scan calls used default same basename review output; one cache cleanup collided. Both were rerun successfully into explicit distinct task31-dialogue/task31-reward output directories; raw/video unchanged.",
+  "fullFrames": [
+    {
+      "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\task31-dialogue\\quick\\full-frame-000007100ms.png",
+      "sha256": "c5f37d08d928bd694c613966227a8c206094705d86e099fb7dccb0d9e24a97bc"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\task31-dialogue\\quick\\full-frame-000007500ms.png",
+      "sha256": "6795f4b84d5897ef22004d66acedb3d7a1ba75efaae635aa63e69bd27f1f5326"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "xlsxChanges": [
+    {
+      "file": "propRecruit.xlsx",
+      "sheet": "RecruitStep",
+      "addedRows": [
+        [
+          60321,
+          1,
+          60021,
+          60220,
+          3037,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "existingRowsUnchanged": true
+    },
+    {
+      "file": "propRecruit.xlsx",
+      "sheet": "RecruitDialogue",
+      "addedRows": [
+        [
+          3037001,
+          3037,
+          16074002,
+          16074003,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_brother_1.png",
+          0
+        ]
+      ],
+      "existingRowsUnchanged": true
+    },
+    {
+      "file": "propCommonText.xlsx",
+      "sheet": "CommonText",
+      "addedRows": [
+        [
+          "TEXT_RECRUIT_SPEAKER_3037001",
+          16074002,
+          "兄弟雷恩"
+        ],
+        [
+          "TEXT_RECRUIT_DIALOGUE_3037001",
+          16074003,
+          "别灰心。营火还小，留不住太多人。等斯坦恩村重新站稳脚跟，会有更多人愿意为它拔剑。"
+        ]
+      ],
+      "existingRowsUnchanged": true
+    },
+    {
+      "file": "propLanguage.xlsx",
+      "sheet": "Language",
+      "addedRows": [
+        [
+          "LGCommonTextContext62620",
+          149823255,
+          "LG-CommonTextConfig-CommonText-16074003-Context-626-2-0",
+          "别灰心。营火还小，留不住太多人。等斯坦恩村重新站稳脚跟，会有更多人愿意为它拔剑。"
+        ]
+      ],
+      "existingRowsUnchanged": true
+    }
+  ],
+  "changedFrozenFiles": [
+    "client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes",
+    "client/Assets/Data/Jsons/Excels/LanguageConfig.bytes",
+    "client/Assets/Data/Jsons/Excels/RecruitDialogueConfig.bytes",
+    "client/Assets/Data/Jsons/Excels/RecruitStepConfig.bytes",
+    "client/Assets/Scripts/Config/client/CommonTextConfig.cs",
+    "client/Assets/Scripts/Config/language/LanguageConfig.cs",
+    "config/propCommonText.xlsx",
+    "config/propLanguage.xlsx",
+    "config/propRecruit.xlsx"
+  ],
+  "runtimeResourcesUnchanged": true,
+  "xlsxReadMechanism": "Read actual worksheet XML via reset_dimensions before iteration; existing authored worksheet dimensions omit newly appended cells."
+}

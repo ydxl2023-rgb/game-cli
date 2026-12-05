@@ -1,0 +1,230 @@
+{
+  "generatedUtc": "2026-12-05T04:47:55.441743+00:00",
+  "reviewer": "/root/r_acceptance",
+  "implementationIndependent": true,
+  "passed": true,
+  "accepted": true,
+  "requiredCount": 4,
+  "requiredPassed": 4,
+  "requiredFailed": 0,
+  "requiredIncomplete": 0,
+  "videoPassed": true,
+  "candidate": {
+    "path": "client\\Library\\GameCLI\\MultiPartyBattle\\task-reward-display-candidate-01\\manifest.json",
+    "sha256": "990d7cf579de4c3302034457d8661270f4785a3bc9309a6b1bd2a6a4887207ee",
+    "fileCount": 6095,
+    "changed": []
+  },
+  "cases": [
+    {
+      "id": "RD01",
+      "status": "passed",
+      "scope": "Completecurrentlydeliveredrewardmapping/name/sourceandnativebinding;31IDs/31spritesunique,currentrequired9IDscovered,70008slot30exactGUID,oldruntime/economyunchanged",
+      "evidence": [
+        {
+          "path": "tools\\multi-party-battle\\acceptance\\task-reward-error\\independent-fixed-coverage.json",
+          "sha256": "6801e845c00cd81640cb9d0e25052c57987c95ffddc591328ef50faf7e8e1fef"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\TaskRewardDisplayFix\\original-item-and-resource.json",
+          "sha256": "b7314fc1e3b5179f266dfcfe798c4c4acff2db04018d071e47136ddb96011b76"
+        }
+      ]
+    },
+    {
+      "id": "RD02",
+      "status": "passed",
+      "scope": "AlreadyClaimedlatestusernoauto-grant;exact112944CompletedcheckpointrealHUDclaimfullbatchonce;bothsprite/captionsnaturallydrain;samePlayConsole0;duplicatenoplayback/grant",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\latest-already-claimed-user-opening.json",
+          "sha256": "7ff6950e1dda4dad43a54e0a5d3d7ef5c0a88236dd09834b5e73e5fe0b277187"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\latest-user-no-regrant-idle.json",
+          "sha256": "7e6cbf38e52033c0d65164fd64a167a70ab5352714312cd174871dafdbbd9981"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\latest-user-same-play-console.json",
+          "sha256": "11a2cc8dc1cd33365cf2886da38a2d2de0c1d5a30ef3aa2ad1d75247566c89c8"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\retained-completed-checkpoint-origin.json",
+          "sha256": "4dcf8eaba65a38850d70d6849ea38d8b0525169d2d1b8bcb3aecc0a6dfa14c5c"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\retained-real-completed-unclaimed.json",
+          "sha256": "adef2708de9a97454c358823f3f4ee1ca16be64ae7fd1bdfbcc0c347fc69fab8"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\actual60325-claim-ledger.json",
+          "sha256": "7ff6950e1dda4dad43a54e0a5d3d7ef5c0a88236dd09834b5e73e5fe0b277187"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\actual60325-natural-flight-observed.json",
+          "sha256": "af8e33a09f76797e0691a8d89a8ad631232cc64aa983a0c01377ea19bb2e8644"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\actual60325-natural-flight-trace.json",
+          "sha256": "7d9b4f0b56ee22f97c313b07ac78084bb62120074e2505354289f757046eccad"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\actual60325-natural-flight-same-play-console-after-natural-idle.json",
+          "sha256": "fa2cdc3271d8814e44464702171b3f1e81fd1e8611192d1b030bf1cffafa0a34"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\duplicate-claim-no-second-grant.json",
+          "sha256": "7ff6950e1dda4dad43a54e0a5d3d7ef5c0a88236dd09834b5e73e5fe0b277187"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\duplicate-claim-no-new-playback.json",
+          "sha256": "82f219eadd8165083de8bbbdd6c05866e70942ac9eadf61877ed4d1dfae05748"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\duplicate-claim-same-play-console.json",
+          "sha256": "214a4cc19dda1fb28f7baa34d831ea174e955ec988b966a49a27af3f22506c8b"
+        }
+      ]
+    },
+    {
+      "id": "RD03",
+      "status": "passed",
+      "scope": "Declaredview-onlyreplay:realpopupcover/uncovernaturallydrains,doesnotgrant,rootandqueueclear;originalPlayConsole0",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\view-only-replay-covered.json",
+          "sha256": "f87be139a8968ae409a4e67f16d588ea5f9d831d162e9d939029cce685ac7e7b"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\view-only-covered-stable.json",
+          "sha256": "f87be139a8968ae409a4e67f16d588ea5f9d831d162e9d939029cce685ac7e7b"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\view-only-uncovered-flight-observed.json",
+          "sha256": "af8e33a09f76797e0691a8d89a8ad631232cc64aa983a0c01377ea19bb2e8644"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\view-only-uncovered-flight-trace.json",
+          "sha256": "ceb38dba2e21b103f05b12b3ead20436a1d0b10bae9bd2d8a74520b58ffb556c"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\view-only-uncovered-flight-same-play-console-after-natural-idle.json",
+          "sha256": "7f59bbb6c624747b5e51d58b15ab397d854b68a5cc182243dc3a5e879018e98d"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\view-only-cover-economy-unchanged.json",
+          "sha256": "7ff6950e1dda4dad43a54e0a5d3d7ef5c0a88236dd09834b5e73e5fe0b277187"
+        }
+      ]
+    },
+    {
+      "id": "RD04",
+      "status": "passed",
+      "scope": "Declaredview-onlyactiveflight/sessionexit releasesowner;healthyHome/noresidual,nextgoldviewqueuenaturaldrain,economyunchanged;fullrestartnoduplicate;samePlayConsole0/latest73darestore/6095unchanged/Stop",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\view-only-active-before-session-exit.json",
+          "sha256": "ed903550c18ff9e02d43b23086bf0e3f336172d3696fe9ed93161d06eaa41af6"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\before-session-exit-same-play-console.json",
+          "sha256": "32b0577fdd256e38260b519b0aa862b5b47f810980b63c55546237122224394a"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\view-owner-released-on-login.json",
+          "sha256": "ab3f6cb8136809f373f9b0bfaae70a89fa69de75abc4299ca0f51f51c06465d8"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\after-session-exit-same-play-console.json",
+          "sha256": "2663c45020ed0d97ac8e04e3026111c76c2e32670c1268f6dcfc4ad4522a3e82"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\view-exit-home-economy-unchanged.json",
+          "sha256": "7ff6950e1dda4dad43a54e0a5d3d7ef5c0a88236dd09834b5e73e5fe0b277187"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\healthy-new-home-no-stale-playback.json",
+          "sha256": "afed9bb743dc7c4eb67217de336890865af68b8c67b49abc940fe3d28c9b81ab"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\next-ordinary-gold-view-queue-observed.json",
+          "sha256": "57208bbf082bdc4d702ee1081477f0838d005d4b5cc2a9fa0287375667fef37b"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\next-ordinary-gold-view-queue-same-play-console-after-natural-idle.json",
+          "sha256": "2c893ad4d7da99683816d64ab31e2e2d677c9f4bc39a640971f5be491c7eb799"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\next-view-gold-economy-unchanged.json",
+          "sha256": "7ff6950e1dda4dad43a54e0a5d3d7ef5c0a88236dd09834b5e73e5fe0b277187"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\before-full-restart-same-play-console.json",
+          "sha256": "86584a3154e51fedc9283b57c80e5924f3acc6e651a8dbc021617898f50cf6a8"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\claimed-full-restart-no-duplicate.json",
+          "sha256": "7ff6950e1dda4dad43a54e0a5d3d7ef5c0a88236dd09834b5e73e5fe0b277187"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\full-restart-no-reward-replay.json",
+          "sha256": "853b07c9bd77218c6a4fd8ea5073c9007aea6481e05d8f0dd61e0aafa77d7bde"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\post-full-restart-console.json",
+          "sha256": "5f6289a328181e20b9801b12fa38553470f954650db1e4e65d8caf1ace16d6ae"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\runtime-result.json",
+          "sha256": "af00b8808417e31d317ddc69c407af956f39cc64c55c9c9807aff990a8ceefae"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\latest-already-claimed-user-restored.json",
+          "sha256": "ab0bb39e3f31696159047357a2c243a1daa5e92d8c9844ffc48c0b245e3bee4f"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\typed-restored.json",
+          "sha256": "4f73d6e5924d5d4e992d057adb72b0e9c3e7d40e4aec69f612334a4d6a9e44d3"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\candidate-after.json",
+          "sha256": "f1449a5663fd3be68365501d471f4566bf19cc07e5cf659252dee66b07b89fa2"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\handoff.json",
+          "sha256": "934fe90bf814e08ac197ff304290ee8b32f23d4ef83f53890fa49a642902f0c9"
+        }
+      ]
+    }
+  ],
+  "video": {
+    "path": "tools\\multi-party-battle\\acceptance\\task-reward-error\\video-review.json",
+    "sha256": "4e8ea07902ba8e7b577e718e369b8f860e79586b2c38f98d85a5c006e5ea9e2f"
+  },
+  "handoff": {
+    "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\handoff.json",
+    "sha256": "934fe90bf814e08ac197ff304290ee8b32f23d4ef83f53890fa49a642902f0c9"
+  },
+  "latestUserArchiveRestoredSha256": "73da56584502b54a9683326d46ded738962c573dc887bccbb8002275de9dacef",
+  "finalRestoreScope": "latestalreadyClaimed60325,70008=400/81001=7; never restored96aefoldunclaimednative asfinal",
+  "runtimeAndEconomyCodeChanged": false,
+  "openDefects": [],
+  "closedDefects": [
+    "RWD-70008-01"
+  ],
+  "priorConclusionCorrection": "Earlierlevel4/4didnotverifyfullrewardflight/samePlayConsole;thatoldcandidateV04UIwasreopenedfailedandoriginalpacketsretained. Newcandidatefulldisplayacceptanceisindependentanddoesnotrewritehistoricaloldcandidate.",
+  "firstAttemptToolCorrection": "123547correctfullflightreachedidlebutRcaptionexpectationmistypedwhistlename;originaltoolassertionkept. Expectedcaptionnowreadfromactualoriginaltbitem.Name,notmemory.123825completedallassertionsandsamePlayConsole.",
+  "rawCli": {
+    "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\unity.jsonl",
+    "sha256": "924d6d3fb4aa82948df412922697559aa30c0faf75736772e19b0ba7de3477b0"
+  },
+  "noFurtherUnityUse": true,
+  "unityReturnedToM": true,
+  "noGitOperation": true,
+  "notAccepted": [
+    "MW058",
+    "futurechaptergameplay",
+    "allfutureitemresources",
+    "newfull33acceptance"
+  ]
+}
