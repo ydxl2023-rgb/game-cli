@@ -1,0 +1,35 @@
+# Keep delivery sources and compact conclusions; raw evidence belongs in client/Library.
+*
+!/.gitignore
+!/*.md
+!/*.py
+!/*.mjs
+!/UIHomeSettlementUpgrade.json
+!/UIHomeSettlementUpgrade.materials.json
+
+# Independent reviewer sources and signed conclusions, without saves or captures.
+!/acceptance/
+!/acceptance/*.cs
+!/acceptance/*.py
+!/acceptance/REPORT.md
+!/acceptance/CODE-REVIEW.json
+!/acceptance/MATRIX.json
+!/acceptance/SUMMARY-058.json
+!/acceptance/SUMMARY-027.json
+!/acceptance/VIDEO-REVIEW.json
+
+# Source-backed configuration requests and read-only verification.
+!/condition-source/
+!/condition-source/README.md
+!/condition-source/*.py
+!/condition-source/configuration-request.json
+!/condition-source/original-boss-names.json
+!/condition-source/source-hashes.json
+
+# Required deterministic presentation inputs, not generated animation or scan caches.
+!/presentation-source/
+!/presentation-source/*.py
+!/presentation-source/UIHomeSettlementUpgrade.local.json
+!/presentation-source/animation-request.json
+!/presentation-source/original-components.json
+!/presentation-source/result-imports.json
