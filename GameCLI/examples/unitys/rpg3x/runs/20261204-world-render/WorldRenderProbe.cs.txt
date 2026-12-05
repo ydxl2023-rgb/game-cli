@@ -1,0 +1,74 @@
+using System;
+using System.IO;
+using Oathx.Battle;
+using Oathx.Battle.Maths;
+using Oathx.Battle.Render;
+using UnityEditor;
+using UnityEngine;
+[InitializeOnLoad]
+public static class WorldRenderProbe
+{
+    const string Idle = "Idle";
+    static WorldRenderProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/WorldRenderProbe.request";
+        if (!File.Exists(marker) || !EditorApplication.isPlaying || EditorApplication.isCompiling) return;
+        File.Delete(marker);
+        GameObject root = null;
+        XFightRenderer renderer = null;
+        try
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Actors/HomeHero.prefab");
+            if (!prefab)
+            {
+                var host = UnityEngine.Object.FindObjectOfType<HomeSceneHost>();
+                prefab = (GameObject)typeof(HomeSceneHost).GetField("actorPrefab",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(host);
+            }
+            root = new GameObject("RenderProbe");
+            var battles = new XFightSystem();
+            var runtime = battles.CreateFight(9001, new[] { 1 });
+            renderer = new XFightRenderer(9001, root.transform, prefab);
+            renderer.Apply(runtime.initialFrame);
+            renderer.Apply(new FightFrame(9001, 1, new[] {
+                RenderCommand.CreatePose(1, F64Vector3D.FromFloat(10,2,20), F64Vector3D.Zero),
+                RenderCommand.CreateLocomotion(1, f64.FromInt(2)) }));
+            renderer.TryGetView(1, out var view);
+            renderer.Update(1f/60, 0);
+            Require(view.localPosition == new Vector3(10,2,20), "first pose snaps including elevation");
+            renderer.Apply(new FightFrame(9001, 2, new[] {
+                RenderCommand.CreatePose(1, F64Vector3D.FromFloat(14,4,24), F64Vector3D.FromFloat(1,0,0)) }));
+            var before = view.localRotation;
+            renderer.Update(1f/60, .5f);
+            Require(view.localPosition == new Vector3(12,3,22), "interpolated XYZ pose");
+            Require(Quaternion.Angle(before, view.localRotation) <= 12.01f, "bounded visual rotation");
+            renderer.Apply(new FightFrame(9001, 3, new[] {
+                RenderCommand.CreateLocomotion(1, f64.Zero), RenderCommand.CreateAnimation(1, Idle) }));
+            var animator = view.GetComponentInChildren<Animator>();
+            animator.Update(0);
+            Require(animator.GetCurrentAnimatorStateInfo(0).IsName(Idle), "animation command executes Idle");
+            bool rejected = false;
+            try { renderer.Apply(new FightFrame(9001, 5, Array.Empty<RenderCommand>())); }
+            catch (InvalidOperationException) { rejected = true; }
+            Require(rejected, "out of order frame rejected");
+            renderer.Apply(new FightFrame(9001, 4, Array.Empty<RenderCommand>()));
+            IActorShape shape = new ActorShape(UnityEngine.Object.Instantiate(prefab, root.transform));
+            shape.EnableAnimator(false);
+            shape.SetPosition(new Vector3(3,4,5));
+            shape.SetEulerAngles(new Vector3(0,90,0));
+            shape.EnableAnimator(true);
+            shape.Play(Idle);
+            shape.Dispose();
+            battles.DestroyFight(runtime, out var final);
+            File.AppendAllText("../runs/20261204-world-render/render-result.txt", "PASS ALL\n");
+        }
+        catch (Exception e) { File.AppendAllText("../runs/20261204-world-render/render-result.txt", "FAIL " + e); Debug.LogException(e); }
+        finally { renderer?.Dispose(); if (root) UnityEngine.Object.Destroy(root); }
+    }
+    static void Require(bool value, string text)
+    {
+        if (!value) throw new Exception(text);
+        File.AppendAllText("../runs/20261204-world-render/render-result.txt", "PASS " + text + "\n");
+    }
+}

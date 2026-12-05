@@ -9,6 +9,10 @@ static class AdditionalRules
     {
         foreach (var node in root.DescendantNodes())
         {
+            if (node is MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } access &&
+                access.Ancestors().OfType<BaseMethodDeclarationSyntax>().FirstOrDefault() is { } owner &&
+                owner.ParameterList.Parameters.Any(p => p.Identifier.ValueText == access.Name.Identifier.ValueText))
+                report(access, "OX035", "Rename the parameter to describe its role and access the member without this.");
             if (node is InvocationExpressionSyntax call)
             {
                 string name = call.Expression switch {

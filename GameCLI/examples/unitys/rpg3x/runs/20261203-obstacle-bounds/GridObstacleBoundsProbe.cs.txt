@@ -1,0 +1,115 @@
+using System;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Oathx.Pathfinder.Editor;
+
+[UnityEditor.InitializeOnLoad]
+public static class GridObstacleBoundsProbe
+{
+    static GridObstacleBoundsProbe()
+    {
+        UnityEditor.EditorApplication.update += Check;
+    }
+    static void Check()
+    {
+        const string request = "Library/GridObstacleBoundsProbe.request";
+        if (!System.IO.File.Exists(request) || UnityEditor.EditorApplication.isCompiling)
+            return;
+        System.IO.File.Delete(request);
+        try
+        {
+            System.IO.File.WriteAllText("../runs/20261203-obstacle-bounds/rules-result.txt", Run());
+        }
+        catch (Exception error)
+        {
+            System.IO.File.WriteAllText("../runs/20261203-obstacle-bounds/rules-result.txt", error.ToString());
+            Debug.LogException(error);
+        }
+    }
+    public static string Run()
+    {
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+        try
+        {
+            var floor = Cube(scene, "Ground", 8, new Vector3(8f, -0.5f, 8f), new Vector3(16f, 1f, 16f));
+            var settings = new GridBakeSettings
+            {
+                bounds = new Bounds(new Vector3(10008f, 103f, 10008f), new Vector3(16f, 8f, 16f)),
+                cellSize = 1f, groundMask = 1 << 8, obstacleMask = (1 << 0) | (1 << 9),
+                preciseObstacleMask = 1 << 9, minimumObstacleHeight = 0.125f,
+                agentHeight = 1.8f, agentRadius = 0f, erosionIterations = 0
+            };
+            var plain = Cube(scene, "RendererOnly", 0, new Vector3(2.5f, 0.5f, 2.5f), Vector3.one * 0.8f);
+            UnityEngine.Object.DestroyImmediate(plain.GetComponent<Collider>());
+            var threshold = Cube(scene, "Threshold", 0, new Vector3(4.5f, 0.0625f, 2.5f), new Vector3(0.8f, 0.125f, 0.8f));
+            var buried = Cube(scene, "Buried", 0, new Vector3(6.5f, -0.5f, 2.5f), new Vector3(0.8f, 1.125f, 0.8f));
+            var overhead = Cube(scene, "Overhead", 0, new Vector3(8.5f, 3f, 2.5f), Vector3.one * 0.8f);
+            var arch = Cube(scene, "ArchBounds", 9, new Vector3(7.5f, 1.75f, 7.5f), new Vector3(5f, 3.5f, 0.8f));
+            UnityEngine.Object.DestroyImmediate(arch.GetComponent<Collider>());
+            var left = Cube(scene, "LeftPillar", 9, new Vector3(5.5f, 1.75f, 7.5f), new Vector3(0.8f, 3.5f, 0.8f));
+            var right = Cube(scene, "RightPillar", 9, new Vector3(9.5f, 1.75f, 7.5f), new Vector3(0.8f, 3.5f, 0.8f));
+            var top = Cube(scene, "Lintel", 9, new Vector3(7.5f, 3.25f, 7.5f), new Vector3(5f, 0.5f, 0.8f));
+            left.transform.SetParent(arch.transform, true);
+            right.transform.SetParent(arch.transform, true);
+            top.transform.SetParent(arch.transform, true);
+            var map = GridBaker.Bake(settings, scene.GetPhysicsScene());
+            Require(!map.IsWalkable(2, 2), "Renderer-only prop must block");
+            Require(map.IsWalkable(4, 2), "Equal threshold must remain walkable");
+            Require(map.IsWalkable(6, 2), "Buried height must not count");
+            Require(map.IsWalkable(8, 2), "Overhead clearance must remain walkable");
+            Require(map.IsWalkable(7, 7), "Precise arch passage must remain walkable");
+            Require(!map.IsWalkable(5, 7), "Precise pillar must block");
+            threshold.transform.position += Vector3.up * 0.01f;
+            map = GridBaker.Bake(settings, scene.GetPhysicsScene());
+            Require(!map.IsWalkable(4, 2), "Above threshold must block");
+            var missing = Cube(scene, "MissingPreciseCollider", 9, new Vector3(12.5f, 0.5f, 12.5f), Vector3.one * 0.8f);
+            UnityEngine.Object.DestroyImmediate(missing.GetComponent<Collider>());
+            bool rejected = false;
+            try
+            {
+                GridBaker.Bake(settings, scene.GetPhysicsScene());
+            }
+            catch (InvalidOperationException)
+            {
+                rejected = true;
+            }
+            Require(rejected, "Precise renderer without collider must reject baking");
+            settings.ignoredObstacleMask = (1 << 0) | (1 << 9);
+            map = GridBaker.Bake(settings, scene.GetPhysicsScene());
+            Require(map.IsWalkable(2, 2) && map.IsWalkable(5, 7) && map.IsWalkable(12, 12), "Ignore mask must win over both modes");
+            bool cancelled = false;
+            try
+            {
+                GridBaker.Bake(settings, scene.GetPhysicsScene(), (done, total) => done == 16);
+            }
+            catch (OperationCanceledException)
+            {
+                cancelled = true;
+            }
+            Require(cancelled, "Obstacle stage must support cancellation");
+            return "PASS: renderer-only, equal/above threshold, buried bounds, overhead clearance, precise arch and pillar, missing precise collider, ignore priority, cancellation";
+        }
+        finally
+        {
+            EditorSceneManager.CloseScene(scene, true);
+        }
+    }
+
+    private static GameObject Cube(Scene scene, string name, int layer, Vector3 position, Vector3 size)
+    {
+        var value = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        value.name = name;
+        value.layer = layer;
+        value.transform.position = position + new Vector3(10000f, 100f, 10000f);
+        value.transform.localScale = size;
+        SceneManager.MoveGameObjectToScene(value, scene);
+        return value;
+    }
+
+    private static void Require(bool value, string description)
+    {
+        if (!value)
+            throw new InvalidOperationException(description);
+    }
+}

@@ -1,0 +1,97 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using System.Linq;
+using UnityEngine.UIElements;
+using Oathx.Behavior;
+using Oathx.Behavior.Editor;
+using UnityEditor;
+using UnityEditor.Experimental.GraphView;
+using UnityEngine;
+
+public static class BehaviorEditorChecks
+{
+    public static void RunChecks(string outputPath)
+    {
+        BehaviorEditorWindow window = ScriptableObject.CreateInstance<BehaviorEditorWindow>();
+        var results = new List<string>();
+        try
+        {
+            Call(window, "CreateGUI");
+            var definition = Get<BehaviorDefinition>(window, "definition");
+            Check(definition.nodes.Count == 1, "new", results);
+            Call(window, "AddNode", BehaviorNodeKind.Wait);
+            Check(Get<BehaviorDefinition>(window, "definition").nodes.Count == 2, "add", results);
+            Undo.FlushUndoRecordObjects();
+            Undo.PerformUndo();
+            Check(Get<BehaviorDefinition>(window, "definition").nodes.Count == 1, "undo", results);
+            Undo.PerformRedo();
+            Check(Get<BehaviorDefinition>(window, "definition").nodes.Count == 2, "redo", results);
+            definition = Get<BehaviorDefinition>(window, "definition");
+            definition.nodes[0].kind = BehaviorNodeKind.Sequence;
+            definition.nodes[0].parameters.Clear();
+            definition.nodes[1].parameters.Add(new BehaviorParameter
+            {
+                name = "duration", literal = new BehaviorValue { kind = BehaviorValueKind.Fixed, value = "1" }
+            });
+            Call(window, "Rebuild");
+            GraphView graph = Get<GraphView>(window, "graph");
+            var visuals = graph.nodes.ToList();
+            var output = visuals[0].outputContainer.Q<Port>();
+            var input = visuals[1].inputContainer.Q<Port>();
+            Edge edge = output.ConnectTo(input);
+            Call(window, "OnGraphChanged", new GraphViewChange { edgesToCreate = new List<Edge> { edge } });
+            Check(definition.nodes[0].children.Count == 1, "connect", results);
+            Call(window, "OnGraphChanged", new GraphViewChange
+            {
+                elementsToRemove = new List<GraphElement> { edge }
+            });
+            Check(definition.nodes[0].children.Count == 0, "disconnect", results);
+            Call(window, "OnGraphChanged", new GraphViewChange
+            {
+                elementsToRemove = new List<GraphElement> { visuals[1] }
+            });
+            Check(definition.nodes.Count == 1, "delete", results);
+            Call(window, "NewDocument");
+            string file = Path.Combine(Path.GetDirectoryName(outputPath), "editor-save-test.json");
+            if (File.Exists(file))
+                File.Delete(file);
+            Set(window, "path", file);
+            Call(window, "SaveDocument");
+            Check(File.Exists(file), "save", results);
+            File.WriteAllText(file, "external edit");
+            Call(window, "SaveDocument");
+            Check(File.ReadAllText(file) == "external edit", "save conflict", results);
+            File.WriteAllText(outputPath, string.Join("\n", results));
+        }
+        catch (Exception error)
+        {
+            File.WriteAllText(outputPath, string.Join("\n", results) + "\nFAIL " + error);
+            throw;
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(window);
+        }
+    }
+    private static void Check(bool passed, string name, List<string> results)
+    {
+        if (!passed)
+            throw new Exception(name);
+        results.Add("PASS " + name);
+    }
+    private static T Get<T>(object target, string name)
+    {
+        return (T)target.GetType().GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(target);
+    }
+    private static void Set(object target, string name, object value)
+    {
+        target.GetType().GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(target, value);
+    }
+    private static void Call(object target, string name, params object[] args)
+    {
+        target.GetType().GetMethod(name, BindingFlags.NonPublic | BindingFlags.Instance).Invoke(target, args);
+    }
+}
+

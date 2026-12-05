@@ -1,0 +1,11 @@
+# 重载独立审查
+
+只读检查Runtime PathfinderService与Unity PathfinderServiceExtensions，未修改产品代码或运行Unity。
+
+CoreTests独立程序集复跑通过：整数/格子/定点世界坐标等价、负原点、非单位格距、Y忽略、右上边界排除、失败状态、注册拒绝无半状态、两种目标模式。
+
+检查结果：世界坐标按包含格转换，不把越界点夹回地图；成功注册落格中心；FindPath优先检查InvalidStart，TryFindPath始终保留非null失败结果。TryAddAgent只捕获ArgumentException，底层拒绝发生在添加字典前，正常拒绝不会产生半注册。
+
+Unity适配先验证XYZ均finite且在Q32.32半开范围，再量化。非法start返回InvalidStart；非法goal通过原整数入口保留被阻挡start优先。TryAdd/Set非法输入返回false，非Try抛参数异常。Y不选择导航层，但Unity输入仍要求Y有限且可表示；这比纯定点Y忽略多一道输入校验，应在文档明确。极小正float speed可能量化为0，最终注册拒绝符合正定点速度要求。
+
+适配只委托公开服务，不访问或暴露底层类；返回角色位置是值。未发现阻塞问题。Unity真实类型编译与运行应由主线程验证，以上不代替Unity实测。

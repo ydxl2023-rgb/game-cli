@@ -1,0 +1,27 @@
+PASS create and isolate trusted defaults
+PASS revision and unlocked
+PASS response isolation
+PASS request correlations
+PASS idempotent GUID
+PASS invalid configuration
+PASS server disk reopen
+PASS disposed request completes
+PASS legacy import
+PASS extension precision
+PASS legacy file untouched
+PASS complete graph import including unknown attribute IDs and decimal precision
+PASS database authority
+PASS bad import rejected
+PASS failed import rolls back rows
+PASS bad import can retry
+PASS backup import
+PASS HomeEntity initial apply
+PASS HomeEntity preserves owned hero identity
+PASS HomeEntity owns detached state
+PASS HomeEntity rejects stale revision
+PASS HomeEntity invalid apply is atomic
+PASS HomeEntity destroys client state
+PASS HomeEntity storage-free boundary
+PASS relational equipment progression and extension tables
+PASS dispose drains or fails all pending requests
+Assertions=26

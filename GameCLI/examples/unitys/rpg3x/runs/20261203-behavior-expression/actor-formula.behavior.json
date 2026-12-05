@@ -1,0 +1,91 @@
+{
+  "blackboard": [
+    {
+      "initial": {
+        "kind": 2,
+        "value": "0",
+        "y": "0",
+        "z": "0"
+      },
+      "key": "computed"
+    }
+  ],
+  "domain": 0,
+  "nodes": [
+    {
+      "children": [
+        "guard",
+        "formula",
+        "property",
+        "skill",
+        "cooldown"
+      ],
+      "expression": null,
+      "id": "root",
+      "kind": 0,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": null,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "children": [ ],
+      "expression": "HasProperty(1) && GetProperty(1) > 10",
+      "id": "guard",
+      "kind": 7,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": null,
+      "x": 260,
+      "y": 140
+    },
+    {
+      "children": [ ],
+      "expression": "GetProperty(1) * 1.5 + 2",
+      "id": "formula",
+      "kind": 8,
+      "parameters": [ ],
+      "resultKey": "computed",
+      "type": null,
+      "x": 260,
+      "y": 280
+    },
+    {
+      "children": [ ],
+      "expression": "SetPropertyBase(1, computed)",
+      "id": "property",
+      "kind": 8,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": null,
+      "x": 260,
+      "y": 420
+    },
+    {
+      "children": [ ],
+      "expression": "SetSkillLevel(7, 3)",
+      "id": "skill",
+      "kind": 8,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": null,
+      "x": 260,
+      "y": 560
+    },
+    {
+      "children": [ ],
+      "expression": "ResetSkillCooldown(7)",
+      "id": "cooldown",
+      "kind": 8,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": null,
+      "x": 260,
+      "y": 700
+    }
+  ],
+  "rootId": "root",
+  "schemaVersion": 1,
+  "treeId": "actor.expression-test"
+}

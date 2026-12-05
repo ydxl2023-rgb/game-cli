@@ -1,0 +1,2251 @@
+{
+  "policy": "oathx-code/10",
+  "policySha256": "2f9a9ea24445e04e0e05dfa79938f30e867dc188650d1fa8de28d4903ef68eeb",
+  "rules": [
+    {
+      "id": "CS_PARSE",
+      "severity": "error",
+      "description": "C# 语法必须可解析"
+    },
+    {
+      "id": "OX001",
+      "severity": "error",
+      "description": "命名：camelCase / PascalCase"
+    },
+    {
+      "id": "OX002",
+      "severity": "error",
+      "description": "禁止表达式体"
+    },
+    {
+      "id": "OX003",
+      "severity": "error",
+      "description": "SerializeField 私有字段"
+    },
+    {
+      "id": "OX004",
+      "severity": "error",
+      "description": "Binding 独占一行"
+    },
+    {
+      "id": "OX005",
+      "severity": "error",
+      "description": "英文 XML summary"
+    },
+    {
+      "id": "OX006",
+      "severity": "error",
+      "description": "参数与返回值注释"
+    },
+    {
+      "id": "OX007",
+      "severity": "error",
+      "description": "成员声明顺序"
+    },
+    {
+      "id": "OX008",
+      "severity": "error",
+      "description": "成员注释前空行"
+    },
+    {
+      "id": "OX009",
+      "severity": "error",
+      "description": "VM / UI 目录"
+    },
+    {
+      "id": "OX010",
+      "severity": "error",
+      "description": "处理与 return 分组"
+    },
+    {
+      "id": "OX011",
+      "severity": "error",
+      "description": "默认参数禁止中文"
+    },
+    {
+      "id": "OX012",
+      "severity": "error",
+      "description": "OpenWidget 显式回调"
+    },
+    {
+      "id": "OX013",
+      "severity": "error",
+      "description": "CloseWidget 局部 widgets 数组"
+    },
+    {
+      "id": "OX014",
+      "severity": "error",
+      "description": "持久化键生成"
+    },
+    {
+      "id": "OX015",
+      "severity": "review",
+      "description": "运行时 UI 查找人工复核"
+    },
+    {
+      "id": "OX016",
+      "severity": "review",
+      "description": "中文文案归属人工复核"
+    },
+    {
+      "id": "OX017",
+      "severity": "review",
+      "description": "未激活预处理分支人工复核"
+    },
+    {
+      "id": "OX018",
+      "severity": "error",
+      "description": "多行对象或数组初始化局部声明前后空行"
+    },
+    {
+      "id": "OX019",
+      "severity": "error",
+      "description": "代码行不得超过配置列宽；长条件、参数和调用链换行"
+    },
+    {
+      "id": "OX020",
+      "severity": "review",
+      "description": "复核方法参数判空后直接返回或抛出 ArgumentNullException 的分支，包括 || 条件；仅保留有实际语义的判空"
+    },
+    {
+      "id": "OX021",
+      "severity": "error",
+      "description": "OnActive 禁止以 IsActive 或随生命周期翻转的字段重复拦截激活"
+    },
+    {
+      "id": "OX022",
+      "severity": "error",
+      "description": "Subscribe 事件回调必须直接传入 On 加 PascalCase 名称的方法组，禁止匿名回调"
+    },
+    {
+      "id": "OX023",
+      "severity": "error",
+      "description": "QueryEntity<T>() 结果先赋给局部变量，再访问成员或传给其他方法"
+    },
+    {
+      "id": "OX024",
+      "severity": "error",
+      "description": "应用事件统一使用 XPluginUtility，禁止直接 DispatchEvent"
+    },
+    {
+      "id": "OX025",
+      "severity": "review",
+      "description": "固定业务 route 的字符串比较应改为枚举，协议文本由人工分类"
+    },
+    {
+      "id": "OX026",
+      "severity": "error",
+      "description": "系统启动封装到带业务名的安装方法，禁止直接运行协程或隐藏 Install/Uninstall"
+    },
+    {
+      "id": "OX027",
+      "severity": "error",
+      "description": "场景资产路径必须读取配置表，不在业务代码硬编码"
+    },
+    {
+      "id": "OX028",
+      "severity": "review",
+      "description": "动画名使用类前常量类型，复核 SetAnimation/FindAnimation 字面量"
+    },
+    {
+      "id": "OX029",
+      "severity": "error",
+      "description": "每条字段或局部变量声明只允许一个变量"
+    },
+    {
+      "id": "OX030",
+      "severity": "review",
+      "description": "复核业务系统 generation/requestedActive 等重复生命周期字段"
+    },
+    {
+      "id": "OX031",
+      "severity": "error",
+      "description": "形参与成员重名时重命名形参，禁止使用 this. 消除歧义"
+    }
+  ],
+  "issues": [
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 231,
+      "rule": "OX019",
+      "severity": "error",
+      "message": "Code line has 133 columns; maximum is 120. Wrap conditions, arguments or call chains."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 236,
+      "rule": "OX019",
+      "severity": "error",
+      "message": "Code line has 133 columns; maximum is 120. Wrap conditions, arguments or call chains."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 273,
+      "rule": "OX019",
+      "severity": "error",
+      "message": "Code line has 183 columns; maximum is 120. Wrap conditions, arguments or call chains."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 286,
+      "rule": "OX019",
+      "severity": "error",
+      "message": "Code line has 167 columns; maximum is 120. Wrap conditions, arguments or call chains."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 563,
+      "rule": "OX019",
+      "severity": "error",
+      "message": "Code line has 142 columns; maximum is 120. Wrap conditions, arguments or call chains."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 33,
+      "rule": "OX008",
+      "severity": "error",
+      "message": "Add a blank line before the next member documentation."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 57,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 42,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 57,
+      "rule": "OX001",
+      "severity": "error",
+      "message": "Use camelCase without prefixes or underscores."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 81,
+      "rule": "OX008",
+      "severity": "error",
+      "message": "Add a blank line before the next member documentation."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 105,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 87,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: methodInfo"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 105,
+      "rule": "OX001",
+      "severity": "error",
+      "message": "Use camelCase without prefixes or underscores."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 105,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 105,
+      "rule": "OX002",
+      "severity": "error",
+      "message": "Use a traditional method/property body, not an expression body."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 111,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: rpcMethod"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 122,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 122,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: senderName"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 122,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 131,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sender"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 152,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 165,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 174,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packet"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 186,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 188,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 189,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 196,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 196,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sender"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 196,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: method"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 216,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 216,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 225,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 324,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 356,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 371,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 471,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 472,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 511,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 549,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 554,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 562,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 616,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 627,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 639,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 651,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 672,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 694,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 705,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 722,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 731,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 740,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 759,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 857,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 868,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 878,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 888,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 925,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 947,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 982,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 245,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sender"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 261,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 261,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sender"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 261,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: methodInfoList"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 296,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sender"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 296,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: methodInfoList"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 324,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sender"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 356,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 356,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sessionType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 356,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: name"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 356,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 356,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 371,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packet"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 371,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 444,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 444,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packetType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 444,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packet"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 444,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: method"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 444,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 472,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 479,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: methodName"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 479,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 494,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: methodName"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 494,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 511,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: hash"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 511,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 523,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: message"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 532,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: message"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 541,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 541,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: message"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 562,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: rpcServerProtocols"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 562,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: parser"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 562,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: flag"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 562,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 588,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: flag"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 588,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 616,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: type"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 616,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: factory"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 627,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: type"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 627,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 639,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: type"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 651,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: rpcServerInfo"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 651,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: session"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 651,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 672,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: server"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 672,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 694,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: name"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 694,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: hash"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 694,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 722,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sessionType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 722,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: session"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 722,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 731,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: rpcServerInfo"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 740,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: type"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 759,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sessionType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 759,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: hash"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 759,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 759,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 764,
+      "rule": "OX010",
+      "severity": "error",
+      "message": "Separate processing from return with a blank line."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 770,
+      "rule": "OX010",
+      "severity": "error",
+      "message": "Separate processing from return with a blank line."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 822,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: session"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 822,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packet"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 822,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: hash"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 822,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 857,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: hash"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 857,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 868,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: hash"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 868,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 878,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 878,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: hash"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 878,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 888,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: name"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 888,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 925,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: name"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 925,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: body"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 925,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: complete"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 947,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: deltaTime"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetRpc.cs",
+      "line": 1,
+      "rule": "OX017",
+      "severity": "review",
+      "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 87,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 97,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 110,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 118,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 127,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 136,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 145,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 788,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 808,
+      "rule": "OX007",
+      "severity": "error",
+      "message": "Order: fields/properties, constructors, lifecycle overrides, public, protected/internal, private methods."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 13,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 13,
+      "rule": "OX001",
+      "severity": "error",
+      "message": "Use camelCase without prefixes or underscores."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 15,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 16,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 17,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 18,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 19,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 20,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 21,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 35,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: nFlags"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 45,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packetType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 45,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: nFlags"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 61,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packetType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 61,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: serialNum"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 61,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: nFlags"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 78,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: buffer"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 78,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: len"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 78,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: nFlags"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 87,
+      "rule": "OX001",
+      "severity": "error",
+      "message": "Use camelCase without prefixes or underscores."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 97,
+      "rule": "OX001",
+      "severity": "error",
+      "message": "Use camelCase without prefixes or underscores."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 110,
+      "rule": "OX001",
+      "severity": "error",
+      "message": "Use camelCase without prefixes or underscores."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 118,
+      "rule": "OX001",
+      "severity": "error",
+      "message": "Use camelCase without prefixes or underscores."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 127,
+      "rule": "OX001",
+      "severity": "error",
+      "message": "Use camelCase without prefixes or underscores."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 136,
+      "rule": "OX001",
+      "severity": "error",
+      "message": "Use camelCase without prefixes or underscores."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 145,
+      "rule": "OX001",
+      "severity": "error",
+      "message": "Use camelCase without prefixes or underscores."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 155,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: newType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 164,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 183,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packetSize"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 183,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: buffer"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 183,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: start"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 202,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packetSize"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 202,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: buffer"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 202,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: startOffset"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 202,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: typeSize"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 219,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: buffer"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 219,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: len"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 242,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: buffer"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 261,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 276,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 291,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 306,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 315,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 330,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 339,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 355,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 372,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: len"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 372,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 388,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 394,
+      "rule": "OX010",
+      "severity": "error",
+      "message": "Separate processing from return with a blank line."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 401,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 417,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 417,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 435,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 435,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 453,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 453,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 472,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 482,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 482,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 502,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 512,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 512,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 538,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 538,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 561,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: buffer"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 561,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 582,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: buffer"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 582,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: nLength"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 582,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 601,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: buffer"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 612,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 612,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 632,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 632,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 644,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 647,
+      "rule": "OX010",
+      "severity": "error",
+      "message": "Separate processing from return with a blank line."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 655,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 655,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 675,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 691,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 691,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 694,
+      "rule": "OX010",
+      "severity": "error",
+      "message": "Separate processing from return with a blank line."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 701,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 712,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: pos"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 712,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: value"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 712,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 737,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: serialNum"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 737,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 769,
+      "rule": "OX010",
+      "severity": "error",
+      "message": "Separate processing from return with a blank line."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 788,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: other"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 788,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 798,
+      "rule": "OX010",
+      "severity": "error",
+      "message": "Separate processing from return with a blank line."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 808,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 828,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sessionType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 828,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 850,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sessionType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 850,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packetType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 850,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetPacket.cs",
+      "line": 877,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packet"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetInternalParser.cs",
+      "line": 9,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetInternalParser.cs",
+      "line": 18,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetInternalParser.cs",
+      "line": 18,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sessionType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetInternalParser.cs",
+      "line": 18,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: hash"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetInternalParser.cs",
+      "line": 18,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetInternalParser.cs",
+      "line": 18,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetInternalParser.cs",
+      "line": 90,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetInternalParser.cs",
+      "line": 90,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packet"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetInternalParser.cs",
+      "line": 90,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: rpcParams"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\XNetInternalParser.cs",
+      "line": 90,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 26,
+      "rule": "OX008",
+      "severity": "error",
+      "message": "Add a blank line before the next member documentation."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 68,
+      "rule": "OX008",
+      "severity": "error",
+      "message": "Add a blank line before the next member documentation."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 12,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 26,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: hash"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 26,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: complete"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 53,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: hash"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 53,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 79,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 81,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 86,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 92,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 92,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: netParser"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 101,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 101,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 110,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 110,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 120,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 120,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: str"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 120,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 122,
+      "rule": "OX001",
+      "severity": "error",
+      "message": "Use camelCase without prefixes or underscores."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 123,
+      "rule": "OX001",
+      "severity": "error",
+      "message": "Use camelCase without prefixes or underscores."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 141,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sessionType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 141,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: hash"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 141,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 141,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 152,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: sessionType"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 152,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: name"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 152,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: args"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 152,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 162,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 162,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packet"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 162,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: rpcParams"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 162,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetUtility.cs",
+      "line": 1,
+      "rule": "OX017",
+      "severity": "review",
+      "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetMessageQueue.cs",
+      "line": 12,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetMessageQueue.cs",
+      "line": 13,
+      "rule": "OX005",
+      "severity": "error",
+      "message": "Provide a nonempty English XML summary."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetMessageQueue.cs",
+      "line": 19,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packet"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetMessageQueue.cs",
+      "line": 37,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document parameter: packet"
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetMessageQueue.cs",
+      "line": 55,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetMessageQueue.cs",
+      "line": 64,
+      "rule": "OX006",
+      "severity": "error",
+      "message": "Document the return value."
+    },
+    {
+      "file": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\LocalPackages\\com.oathx.rpc\\Runtime\\Utility\\XNetMessageQueue.cs",
+      "line": 1,
+      "rule": "OX017",
+      "severity": "review",
+      "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+    }
+  ],
+  "statistics": {
+    "files": 6,
+    "lines": 2438,
+    "blankLines": 311,
+    "commentLines": 633,
+    "members": 172,
+    "documentedMembers": 136,
+    "blankLineRate": 0.12756357670221494,
+    "commentLineRate": 0.25963904840032814,
+    "documentedMemberRate": 0.7906976744186046
+  }
+}

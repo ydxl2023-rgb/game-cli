@@ -62,7 +62,7 @@ namespace Oathx.Rpc
                 }
                 else if (arg is bool)
                 {
-                    packet.WriteByte((byte)arg);
+                    packet.WriteByte((bool)arg ? (byte)1 : (byte)0);
                 }
                 else if (arg is Enum)
                 {
@@ -145,7 +145,9 @@ namespace Oathx.Rpc
                         {
                             var text = packet.ReadBigString();
                             if (!string.IsNullOrEmpty(text))
-                                args[i] = JsonConvert.DeserializeObject(text, type);
+                                args[i] = JsonConvert.DeserializeObject(text, type, new JsonSerializerSettings {
+                                    FloatParseHandling = FloatParseHandling.Decimal
+                                });
                         }
                     }
                 }

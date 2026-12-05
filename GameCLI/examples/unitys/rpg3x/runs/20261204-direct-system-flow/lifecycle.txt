@@ -1,0 +1,29 @@
+PASS initial None
+PASS registered Load
+PASS registered Ready
+PASS registered Fight
+PASS registered Dead
+PASS registered Reset
+PASS registered Over
+PASS legacy enum values
+PASS actors prepared before Load
+PASS missing gate 0 blocks Ready
+PASS missing gate 1 blocks Ready
+PASS Ready does not auto Fight
+PASS Run enables Advance
+PASS passive Dead is not disposal
+PASS passive Reset is not disposal
+PASS passive Over is not disposal
+PASS Close clears gameplay once and waits
+PASS closed exactly once
+PASS late gates cannot revive cancelled Load
+PASS actor preparation failure closes
+PASS load failure closes
+PASS fight failure closes
+PASS ready observer may close reentrantly
+PASS preparation cancellation does not start Load
+PASS Load exit cancellation suppresses Ready
+PASS Run starts both worlds
+PASS Leaving Fight pauses independent worlds
+PASS partial Run failure suspends started logic and closes
+PASS ALL 28

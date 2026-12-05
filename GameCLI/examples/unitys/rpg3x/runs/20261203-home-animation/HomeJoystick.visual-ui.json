@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0",
+  "uiName": "UIHomeJoystick",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "HomeJoystick",
+      "name": "HomeJoystick",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      "style": {
+        "color": "#ffffff00",
+        "opacity": 1,
+        "sprite": "",
+        "imageType": "simple"
+      },
+      "text": null,
+      "children": [
+        {
+          "id": "Joystick",
+          "name": "Joystick",
+          "element": "Container",
+          "rect": {
+            "x": 410,
+            "y": 1560,
+            "width": 260,
+            "height": 260
+          },
+          "style": {
+            "color": "#ffffff00",
+            "opacity": 1,
+            "sprite": "",
+            "imageType": "simple"
+          },
+          "text": null,
+          "children": [
+            {
+              "id": "Background",
+              "name": "Background",
+              "element": "Image",
+              "rect": {
+                "x": 410,
+                "y": 1560,
+                "width": 260,
+                "height": 260
+              },
+              "style": {
+                "color": "#ffffff",
+                "opacity": 1,
+                "sprite": "yaogan_03",
+                "imageType": "simple"
+              },
+              "text": null,
+              "children": []
+            },
+            {
+              "id": "Handle",
+              "name": "Handle",
+              "element": "Image",
+              "rect": {
+                "x": 490,
+                "y": 1640,
+                "width": 100,
+                "height": 100
+              },
+              "style": {
+                "color": "#ffffff",
+                "opacity": 1,
+                "sprite": "yaogan_10",
+                "imageType": "simple"
+              },
+              "text": null,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

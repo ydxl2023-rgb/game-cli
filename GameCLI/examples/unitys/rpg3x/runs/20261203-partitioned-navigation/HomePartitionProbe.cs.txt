@@ -1,0 +1,326 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Oathx.Battle;
+using Oathx.Core;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class HomePartitionProbe
+{
+    const string output = "../runs/20261203-partitioned-navigation";
+    static HomePartitionProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/HomePartitionProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        var mode = File.ReadAllText(marker).Trim(); File.Delete(marker);
+        if (mode == "prepare")
+        {
+            foreach (var root in Enumerable.Range(0, SceneManager.sceneCount)
+                .SelectMany(i => SceneManager.GetSceneAt(i).GetRootGameObjects())
+                .SelectMany(r => r.GetComponentsInChildren<Transform>(true))
+                .Where(t => t.name == "HomeJoystick" || t.name == "UIHomeJoystick")
+                .Select(t => t.gameObject).ToArray())
+            {
+                if (PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(root)
+                    == "Assets/Data/Widgets/Home/HomeJoystick.prefab")
+                    UnityEngine.Object.DestroyImmediate(root);
+            }
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(
+                AssetDatabase.GUIDToAssetPath("9cc22a46d753150469d6fd31221de411"));
+            return;
+        }
+        if (!EditorApplication.isPlaying) return;
+        Application.runInBackground = true;
+        File.WriteAllText(output + "/unity-result.txt", "RUNNING\n");
+        XCoroutine.Run(Guard(Verify()));
+    }
+    static IEnumerator Guard(IEnumerator sequence)
+    {
+        while (true)
+        {
+            bool next;
+            try { next = sequence.MoveNext(); }
+            catch (Exception e) { File.AppendAllText(output + "/unity-result.txt", "FAIL " + e); Debug.LogException(e); yield break; }
+            if (!next) yield break;
+            yield return sequence.Current;
+        }
+    }
+    static IEnumerator Verify()
+    {
+        var deadline = Time.realtimeSinceStartup + 25;
+        while (!UnityEngine.Object.FindObjectOfType<UILogin>() && Time.realtimeSinceStartup < deadline) yield return null;
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 25;
+        HomeWorld world = null;
+        while (Time.realtimeSinceStartup < deadline)
+        {
+            world = UnityEngine.Object.FindObjectOfType<HomeWorld>();
+            if (world && world.runtime != null && !UnityEngine.Object.FindObjectOfType<UILogin>()) break;
+            yield return null;
+        }
+        Require(world && world.runtime != null, "actual Login -> Home");
+        VerifyTerrain();
+        var stick = UnityEngine.Object.FindObjectOfType<HomeJoystick>();
+        File.AppendAllText(output + "/unity-result.txt", "sticks=" + string.Join(";", UnityEngine.Object.FindObjectsOfType<HomeJoystick>().Select(s => s.transform.root.name + ":" + s.gameObject.scene.name + ":" + s.GetInstanceID())) + "\n");
+        Require(stick && UnityEngine.Object.FindObjectsOfType<HomeJoystick>().Length == 1, "one joystick");
+        Canvas.ForceUpdateCanvases();
+        var pad = (RectTransform)stick.transform;
+        var handle = (RectTransform)pad.Find("Handle");
+        Require(pad.anchorMin == new Vector2(.5f, 0f) && pad.anchorMax == new Vector2(.5f, 0f)
+            && Mathf.Abs(pad.anchoredPosition.x) < .01f, "joystick bottom centered");
+        var center = RectTransformUtility.WorldToScreenPoint(null, pad.TransformPoint(pad.rect.center));
+        var edge = RectTransformUtility.WorldToScreenPoint(null, pad.TransformPoint(pad.rect.center + Vector2.right * 250));
+        var press = new PointerEventData(EventSystem.current) { pointerId = 101, position = center };
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerDownHandler);
+        Require(stick.pressed && stick.axis == Vector2.zero, "center dead zone");
+        var other = new PointerEventData(EventSystem.current) { pointerId = 102, position = edge };
+        ExecuteEvents.Execute(stick.gameObject, other, ExecuteEvents.pointerDownHandler);
+        ExecuteEvents.Execute(stick.gameObject, other, ExecuteEvents.dragHandler);
+        ExecuteEvents.Execute(stick.gameObject, other, ExecuteEvents.pointerUpHandler);
+        Require(stick.pressed && stick.axis == Vector2.zero, "second pointer cannot take or release ownership");
+        press.position = edge;
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.dragHandler);
+        Require(Mathf.Abs(stick.axis.magnitude - 1f) < .001f && handle.anchoredPosition.x > 79,
+            "drag clamped at authored radius");
+        Require(stick.BlocksPointer(101, new Vector2(-1000,-1000)), "owner retained outside pad");
+        var navigation = (Oathx.Pathfinder.PathfinderService)typeof(HomeWorld)
+            .GetField("navigation", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(world);
+        int initialSearches = navigation.totalSearches;
+        var actor = world.runtime.GetActors()[0];
+        var view = world.GetComponentsInChildren<Animator>().Single().transform;
+        var before = view.position;
+        var camera = UnityEngine.Object.FindObjectOfType<HomeCamera>();
+        var panField = typeof(HomeCamera).GetField("pan", BindingFlags.Instance | BindingFlags.NonPublic);
+        var pan = (Vector3)panField.GetValue(camera);
+        foreach (var direction in new[] { Vector2.right, Vector2.up, Vector2.left, Vector2.down })
+        {
+            press.position = RectTransformUtility.WorldToScreenPoint(null,
+                pad.TransformPoint(pad.rect.center + direction * 250));
+            ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.dragHandler);
+            yield return new WaitForSeconds(1.2f);
+            File.AppendAllText(output + "/unity-result.txt", "direction=" + direction + " axis=" + stick.axis
+                + " pressed=" + stick.pressed + " before=" + before + " after=" + view.position
+                + " tick=" + world.runtime.currentTick + " input=" + actor.input.GetType().Name
+                + " keyboard=" + typeof(HomeWorld).GetField("keyboardMoving", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(world)
+                + "\n");
+            if (Vector3.Distance(before, view.position) > .1f) break;
+        }
+        Require(Vector3.Distance(before, view.position) > .1f, "joystick drives battle navigation");
+        Require((Vector3)panField.GetValue(camera) == pan, "joystick does not pan camera");
+        var animator = view.GetComponent<Animator>();
+        Require(animator.runtimeAnimatorController == AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
+            HomeAnimationSetup.controllerPath), "original override controller bound");
+        Require(!animator.applyRootMotion, "battle retains movement ownership");
+        var until = Time.realtimeSinceStartup + 1.5f;
+        int samples = 0;
+        int poseChanges = 0;
+        Require(animator.isHuman, "source humanoid rig bound");
+        var leg = animator.GetBoneTransform(HumanBodyBones.LeftUpperLeg);
+        var previousPose = leg.localRotation;
+        float previousTime = animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
+        while (Time.realtimeSinceStartup < until)
+        {
+            yield return null;
+            var state = animator.GetCurrentAnimatorStateInfo(0);
+            Require(animator.GetFloat(HomeHeroAnimation.speed) > .1f, "continuous speed parameter");
+            Require(state.IsName("Run"), "continuous original Run state");
+            Require(state.normalizedTime >= previousTime, "locomotion phase never restarts");
+            previousTime = state.normalizedTime;
+            if (Quaternion.Angle(previousPose, leg.localRotation) > .01f)
+                poseChanges++;
+            previousPose = leg.localRotation;
+            samples++;
+        }
+        Require(poseChanges > 10, "source locomotion animates hero bones");
+        File.AppendAllText(output + "/unity-result.txt", "continuousSamples=" + samples
+            + " poseChanges=" + poseChanges + "\n");
+        int turnFrames = 0;
+        float largestTurn = 0f;
+        float turnDistance = 0f;
+        int stoppedTicks = 0;
+        int observedTicks = 0;
+        var positionField = typeof(HomeWorld).GetField("position", BindingFlags.Instance | BindingFlags.NonPublic);
+        var lastPosition = (Oathx.Battle.Maths.F64Vector3D)positionField.GetValue(world);
+        long lastTick = world.runtime.currentTick;
+        foreach (var turn in new[] { Vector2.up, Vector2.left, Vector2.right, Vector2.down })
+        {
+            press.position = RectTransformUtility.WorldToScreenPoint(null,
+                pad.TransformPoint(pad.rect.center + turn * 250));
+            ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.dragHandler);
+            var turnUntil = Time.realtimeSinceStartup + .8f;
+            var lastRotation = view.rotation;
+            while (Time.realtimeSinceStartup < turnUntil)
+            {
+                yield return null;
+                var angleDelta = Quaternion.Angle(lastRotation, view.rotation);
+                Require(angleDelta <= 720f * Time.deltaTime + .2f, "turn bounded per render frame");
+                largestTurn = Mathf.Max(largestTurn, angleDelta);
+                lastRotation = view.rotation;
+                var currentPosition = (Oathx.Battle.Maths.F64Vector3D)positionField.GetValue(world);
+                if (world.runtime.currentTick != lastTick)
+                {
+                    var travelled = Oathx.Battle.Maths.F64Vector3D.Distance(currentPosition, lastPosition).Float;
+                    if (travelled < .00001f) stoppedTicks++;
+                    turnDistance += travelled;
+                    observedTicks++;
+                    lastTick = world.runtime.currentTick;
+                    lastPosition = currentPosition;
+                }
+                turnFrames++;
+            }
+        }
+        Require(navigation.totalSearches == initialSearches, "joystick movement performs zero path searches");
+        Require(turnDistance > 3f, "continuous turn sequence advances actor");
+        Require(largestTurn > 0.1f, "turn sequence changes facing");
+        File.AppendAllText(output + "/unity-result.txt", "turnFrames=" + turnFrames + " maxAngle=" + largestTurn
+            + " turnDistance=" + turnDistance + " stoppedTicks=" + stoppedTicks + "/" + observedTicks + "\n");
+        var releasedPosition = (Oathx.Battle.Maths.F64Vector3D)positionField.GetValue(world);
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerUpHandler);
+        Require(!stick.pressed && stick.axis == Vector2.zero && handle.anchoredPosition == Vector2.zero,
+            "outside release resets control");
+        yield return new WaitForSeconds(.8f);
+        var stopped = view.position;
+        Require((Oathx.Battle.Maths.F64Vector3D)positionField.GetValue(world) == releasedPosition,
+            "release stops at current free position without finishing a grid edge");
+        yield return new WaitForSeconds(.5f);
+        Require(Vector3.Distance(stopped, view.position) < .001f, "release stops navigation");
+        Require(view.GetComponent<Animator>().GetCurrentAnimatorStateInfo(0).IsName("Idle"),
+            "release returns to original Idle");
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerDownHandler);
+        actor.SetInput(new AIMaster(actor));
+        yield return new WaitForSeconds(.6f);
+        Require(!stick.pressed && stick.axis == Vector2.zero, "input replacement cancels held gesture");
+        stopped = view.position;
+        yield return new WaitForSeconds(.4f);
+        Require(Vector3.Distance(stopped, view.position) < .001f, "replacement does not reuse old direction");
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerDownHandler);
+        stick.enabled = false;
+        Require(!stick.pressed && stick.axis == Vector2.zero, "disable cancels gesture");
+        stick.enabled = true;
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerDownHandler);
+        stick.SendMessage("OnApplicationFocus", false);
+        Require(!stick.pressed && stick.axis == Vector2.zero, "focus loss cancels gesture");
+        var clickTarget = view.position + Vector3.forward * 4;
+        Require(world.RequestMove(clickTarget), "ground route before short joystick gesture");
+        yield return new WaitForSeconds(.25f);
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerDownHandler);
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerUpHandler);
+        yield return new WaitForSeconds(.8f);
+        stopped = view.position;
+        yield return new WaitForSeconds(.4f);
+        Require(Vector3.Distance(stopped, view.position) < .001f, "sub-tick joystick gesture cancels old route");
+        var runtime = world.runtime;
+        XPluginUtility.FireEvent(new ReturnToLogin());
+        deadline = Time.realtimeSinceStartup + 20;
+        while ((!UnityEngine.Object.FindObjectOfType<UILogin>() || UnityEngine.Object.FindObjectOfType<HomeWorld>())
+            && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(!UnityEngine.Object.FindObjectOfType<HomeJoystick>() && runtime.GetActors().Count == 0,
+            "leaving Home destroys joystick and runtime");
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 20;
+        while (Time.realtimeSinceStartup < deadline)
+        {
+            world = UnityEngine.Object.FindObjectOfType<HomeWorld>();
+            if (world && world.runtime != null) break;
+            yield return null;
+        }
+        yield return new WaitForSeconds(.5f);
+        Require(UnityEngine.Object.FindObjectsOfType<HomeJoystick>().Length == 1, "reentry creates exactly one joystick");
+        var liveNavigation = (Oathx.Pathfinder.PathfinderService)typeof(HomeWorld).GetField("navigation",
+            BindingFlags.Instance | BindingFlags.NonPublic).GetValue(world);
+        var selectedFinder = typeof(Oathx.Pathfinder.PathfinderService).GetField("finder",
+            BindingFlags.Instance | BindingFlags.NonPublic).GetValue(liveNavigation);
+        Require(selectedFinder.GetType().Name == "PartitionedPathfinder", "Home actually uses partitioned runtime");
+        Require(world.RequestMove(new Vector3(160.5f, 0, 150.5f)), "Home accepts destination outside old central grid");
+        var stepMethod = typeof(HomeWorld).GetMethod("Step", BindingFlags.Instance | BindingFlags.NonPublic);
+        int liveId = (int)typeof(HomeWorld).GetField("actorId", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(world);
+        stepMethod.Invoke(world, null);
+        int acceleratedTicks = 1;
+        while (liveNavigation.HasDestination(liveId) && acceleratedTicks < 6000)
+        {
+            stepMethod.Invoke(world, null);
+            acceleratedTicks++;
+        }
+        liveNavigation.TryGetAgentState(liveId, out var farState);
+        Require(!liveNavigation.HasDestination(liveId) && farState.position.X.Float > 150
+            && farState.position.Z.Float > 140, "Home actor crosses original grid boundary and reaches outer region");
+        File.AppendAllText(output + "/unity-result.txt", "acceleratedFixedTicks=" + acceleratedTicks +
+            " farActor=" + farState.position.X.Float + "," + farState.position.Z.Float + "\n");
+        XPluginUtility.FireEvent(new ReturnToLogin());
+        deadline = Time.realtimeSinceStartup + 20;
+        while ((!UnityEngine.Object.FindObjectOfType<UILogin>() || UnityEngine.Object.FindObjectOfType<HomeWorld>())
+            && Time.realtimeSinceStartup < deadline) yield return null;
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 20;
+        while (Time.realtimeSinceStartup < deadline)
+        {
+            var restored = UnityEngine.Object.FindObjectOfType<HomeWorld>();
+            if (restored && restored.runtime != null) break;
+            yield return null;
+        }
+        File.AppendAllText(output + "/unity-result.txt", "PASS ALL\n");
+
+    }
+    static void VerifyTerrain()
+    {
+        var terrain = UnityEngine.Object.FindObjectOfType<Terrain>();
+        Require(terrain && terrain.terrainData.size == new Vector3(1024, 32, 1024), "Unity Terrain size 1024 x 1024");
+        Require(terrain.terrainData.heightmapResolution == 129, "heightmap resolution 129");
+        Require(terrain.drawInstanced, "terrain instancing enabled");
+        foreach (var sample in terrain.terrainData.GetHeights(0, 0, 129, 129))
+            if (sample != 0) throw new Exception("Terrain is not flat");
+        Require(terrain.transform.position.y == 0, "Terrain plane Y zero");
+        var asset = AssetDatabase.LoadAssetAtPath<Oathx.Pathfinder.GridMapAsset>("Assets/Data/Navigation/HomeGrid.asset");
+        var map = asset.CreateMap();
+        Require(map.width == 1024 && map.height == 1024 && map.cellSize == Oathx.Battle.Maths.f64.One,
+            "navigation 1048576 cells at one Unity unit");
+        var service = new Oathx.Pathfinder.PathfinderService(map, new Oathx.Pathfinder.PathfinderOptions { algorithm=Oathx.Pathfinder.PathfinderAlgorithm.Partitioned, clusterSize=32 });
+        var spawn = Oathx.Battle.Maths.F64Vector3D.FromFloat(-23.90721f, 0, 14.11279f);
+        map.TryWorldToCell(spawn, out var sx, out var sz);
+        var random = new System.Random(20261203);
+        var timings = new System.Collections.Generic.List<double>();
+        int success = 0;
+        for (int i = 0; i < 100; i++)
+        {
+            int gx = random.Next(2, 1022), gz = random.Next(2, 1022);
+            if (!map.IsWalkable(gx, gz)) { i--; continue; }
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            bool found = service.TryFindPath(sx, sz, gx, gz, out var path);
+            timer.Stop();
+            timings.Add(timer.Elapsed.TotalMilliseconds);
+            if (found) success++;
+        }
+        timings.Sort();
+        File.WriteAllText(output + "/navigation-performance.json", Newtonsoft.Json.JsonConvert.SerializeObject(new {
+            queryCount=100, success, averageMs=timings.Average(), p95Ms=timings[94], maximumMs=timings[99]
+        }, Newtonsoft.Json.Formatting.Indented));
+        Require(success >= 95, "spawn reaches sampled open terrain");
+        var gateFrom = Oathx.Battle.Maths.F64Vector3D.FromFloat(-45.5f, 0, 5.5f);
+        var gateTo = Oathx.Battle.Maths.F64Vector3D.FromFloat(-38.5f, 0, 5.5f);
+        Require(service.TryFindPath(gateFrom, gateTo, out var gate), "gate connects both sides");
+        Require(gate.points.Count < 20, "gate route does not detour around towers");
+        Require(!service.TryFindPath(spawn, Oathx.Battle.Maths.F64Vector3D.FromFloat(-41,0,11), out var tower),
+            "tower interior is blocked");
+    }
+
+    static void ClickLogin()
+    {
+        var login = UnityEngine.Object.FindObjectOfType<UILogin>(); Require(login, "Login exists");
+        var button = login.GetComponentsInChildren<Button>().Single(b => b.name == "Enter");
+        ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
+    }
+    static void Require(bool ok, string name)
+    {
+        if (!ok) throw new Exception(name);
+        File.AppendAllText(output + "/unity-result.txt", "PASS " + name + "\n");
+    }
+}

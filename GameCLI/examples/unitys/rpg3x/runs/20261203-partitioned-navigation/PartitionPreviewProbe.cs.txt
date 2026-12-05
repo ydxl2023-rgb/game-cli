@@ -1,0 +1,112 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Collections;
+using UnityEditor;
+using UnityEngine;
+using Oathx.Pathfinder;
+using Oathx.Pathfinder.Editor;
+[InitializeOnLoad]
+public static class PartitionPreviewProbe
+{
+    static int stage, frames, maximumGrowth, lastCount;
+    static double deadline;
+    static SceneView view;
+    static Vector3 oldPivot;
+    static Quaternion oldRotation;
+    static float oldSize;
+    static bool oldOrthographic;
+    static object preview;
+    static Type previewType;
+    const string output="../runs/20261203-partitioned-navigation/editor-preview.json";
+    static PartitionPreviewProbe() { EditorApplication.update += Check; SceneView.duringSceneGui += Draw; }
+    static object Field(string name) { return previewType.GetField(name,BindingFlags.Instance|BindingFlags.NonPublic).GetValue(preview); }
+    static void Check()
+    {
+        if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode) return;
+        if (stage==0 && File.Exists("Library/PartitionPreviewProbe.request"))
+        {
+            File.Delete("Library/PartitionPreviewProbe.request");
+            try
+            {
+                view=SceneView.lastActiveSceneView;
+                if (!view) throw new Exception("No Scene view");
+                oldPivot=view.pivot;oldRotation=view.rotation;oldSize=view.size;oldOrthographic=view.orthographic;
+                var terrain=Terrain.activeTerrains.Single(t=>t.name=="HomeTerrain");
+                PathfinderWindow.Open(AssetDatabase.LoadAssetAtPath<GridMapAsset>("Assets/Data/Navigation/HomeGrid.asset"),
+                    AssetDatabase.LoadAssetAtPath<GridBakeProfile>("Assets/Data/Navigation/HomeBakeProfile.asset"),terrain);
+                var window=Resources.FindObjectsOfTypeAll<PathfinderWindow>().Single();
+                preview=typeof(PathfinderWindow).GetField("gridPreview",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(window);
+                previewType=preview.GetType();
+                stage=1;frames=0;deadline=EditorApplication.timeSinceStartup+25;
+                view.LookAt(new Vector3(-30,0,6),Quaternion.Euler(90,0,0),700,true,true);
+                view.Focus();
+            }
+            catch(Exception e) { Finish(e.ToString()); }
+        }
+        if(stage>0)
+        {
+            if(EditorApplication.timeSinceStartup>deadline) Finish("FAIL preview timeout");
+            else SceneView.RepaintAll();
+        }
+    }
+    static void Draw(SceneView current)
+    {
+        if(stage==0 || current!=view || Event.current.type!=EventType.Repaint) return;
+        try
+        {
+            var overview=Field("overview") as Mesh;
+            if(!overview) return;
+            int count=((IDictionary)Field("cache")).Count;
+            if(stage==1)
+            {
+                if(overview.vertexCount!=4096 || overview.GetIndexCount(0)!=8192 || count!=0)
+                    throw new Exception("Far preview is not one bounded overview mesh");
+                if(Mathf.Abs(overview.bounds.size.x-1024)>.01f || Mathf.Abs(overview.bounds.size.z-1024)>.01f)
+                    throw new Exception("Overview does not cover the complete map");
+                if(++frames<3)return;
+                stage=2;frames=0;lastCount=0;
+                view.LookAt(new Vector3(-30,0,6),Quaternion.Euler(60,30,0),40,true,true);
+            }
+            else
+            {
+                maximumGrowth=Math.Max(maximumGrowth,count-lastCount);lastCount=count;
+                if(count>128)throw new Exception("Detailed cache exceeded 128 chunks");
+                if(++frames<24)return;
+                if(count==0 || maximumGrowth>4)throw new Exception("Near refinement budget violated");
+                var window=Resources.FindObjectsOfTypeAll<PathfinderWindow>().Single();
+                var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+                var startField=typeof(PathfinderWindow).GetField("start",flags);
+                var goalField=typeof(PathfinderWindow).GetField("destination",flags);
+                var oldStart=startField.GetValue(window);var oldGoal=goalField.GetValue(window);
+                startField.SetValue(window,new Vector3(-530.5f,0,-490.5f));
+                goalField.SetValue(window,new Vector3(470.5f,0,490.5f));
+                var find=typeof(PathfinderWindow).GetMethod("FindPath",flags);
+                find.Invoke(window,null);
+                var navField=typeof(PathfinderWindow).GetField("previewNavigation",flags);
+                var firstService=navField.GetValue(window);
+                goalField.SetValue(window,new Vector3(450.5f,0,470.5f));
+                find.Invoke(window,null);
+                if(firstService==null || !ReferenceEquals(firstService,navField.GetValue(window)))
+                    throw new Exception("Endpoint dragging rebuilt the navigation service");
+                startField.SetValue(window,oldStart);goalField.SetValue(window,oldGoal);
+                typeof(PathfinderWindow).GetField("path",flags).SetValue(window,null);
+                var terrain=Terrain.activeTerrains.Single(t=>t.name=="HomeTerrain");
+                previewType.GetMethod("HeightChanged",BindingFlags.Instance|BindingFlags.NonPublic)
+                    .Invoke(preview,new object[]{terrain,new RectInt(0,0,1,1),true});
+                if(((IDictionary)Field("cache")).Count!=0 || (Field("overview") as Mesh))
+                    throw new Exception("Height invalidation retained stale geometry");
+                Finish(Newtonsoft.Json.JsonConvert.SerializeObject(new { status="PASS",farVertices=4096,farIndices=8192,
+                    endpointServiceReused=true,farMeshDraws=1,nearDetailedChunks=count,maximumChunksBuiltPerRepaint=maximumGrowth,
+                    limitDetailedChunks=128,heightInvalidationCleared=true },Newtonsoft.Json.Formatting.Indented));
+            }
+        }
+        catch(Exception e){Finish(e.ToString());}
+    }
+    static void Finish(string result)
+    {
+        stage=0;File.WriteAllText(output,result);
+        if(view)view.LookAt(oldPivot,oldRotation,oldSize,oldOrthographic,true);
+    }
+}

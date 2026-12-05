@@ -1,0 +1,6 @@
+# Million-cell editor support
+Bake limit: 1048576 cells. Existing sampling and erosion unchanged.
+Preview: 32x32 partitions, frustum culling, distant blue partition outlines (not walkability), nearby per-cell colors. Four mesh builds per repaint; at most 128 detailed meshes plus coarse outlines. No full-map corner array is used by Draw. Camera travel of 32 cells or orthographic zoom delta of 16 cells resets cache; terrain height callbacks and terrain identity/size/position changes invalidate it. Resource disposal unregisters callbacks. Existing CreateCorners remains only for compatibility/tests.
+Suggested Unity validation: bake 1024 squared, inspect distant overview and nearby obstacle colors, move camera to opposite corner, modify terrain height then verify outlines update, close window and ensure transient meshes released. Reflection can call BuildChunk with partial edge widths and verify vertex counts/count bounds; small maps maintain all cell accuracy once incremental construction completes.
+
+Refinement: distant partition outlines are now combined in one mesh (4096 vertices for 1024 squared), drawn once immediately; at most 128 visible detailed chunks overlay it. No coarse chunk queue, draw-call explosion or delayed distant reveal. Dispose destroys both overview and detail meshes and resets detail count.

@@ -1,0 +1,40 @@
+{
+    "rows": [
+        {
+            "asset": "Assets/Data/Navigation/Level0Grid.asset",
+            "algorithm": "Standard",
+            "width": 500,
+            "height": 500,
+            "walkable": 250000,
+            "samples": 300,
+            "success": 300,
+            "failed": 0,
+            "violations": 0,
+            "minHeight": 0.0,
+            "maxHeight": 0.0,
+            "buildMs": 124.2209,
+            "meanMs": 0.29746966666666665,
+            "p95Ms": 0.3865,
+            "p99Ms": 3.3464,
+            "maxMs": 11.1384
+        },
+        {
+            "asset": "Assets/Data/Navigation/Level0Grid.asset",
+            "algorithm": "Hierarchical",
+            "width": 500,
+            "height": 500,
+            "walkable": 250000,
+            "samples": 300,
+            "success": 300,
+            "failed": 0,
+            "violations": 0,
+            "minHeight": 0.0,
+            "maxHeight": 0.0,
+            "buildMs": 151.2807,
+            "meanMs": 2.79786,
+            "p95Ms": 10.0276,
+            "p99Ms": 14.0828,
+            "maxMs": 18.6474
+        }
+    ]
+}

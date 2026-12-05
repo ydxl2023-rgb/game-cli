@@ -1,0 +1,24 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+[InitializeOnLoad]
+public static class JoystickMigration
+{
+    static JoystickMigration() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/JoystickMigration.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
+        File.Delete(marker);
+        const string prefabPath = "Assets/Data/Widgets/Common/Micros/Joystick.prefab";
+        AssetDatabase.ImportAsset(prefabPath, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+        AssetDatabase.ImportAsset(AssetDatabase.GUIDToAssetPath("bd8972bd7cfcc5c4889665dacf3913a0"), ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+        var control = prefab.GetComponentInChildren<UIJoystick>(true);
+        var data = new SerializedObject(control);
+        var pad = data.FindProperty("pad").objectReferenceValue;
+        var handle = data.FindProperty("handle").objectReferenceValue;
+        File.WriteAllText("../runs/20261204-common-joystick/reimport.txt", "pad=" + pad + " handle=" + handle + " valid=" + (pad && handle));
+    }
+}

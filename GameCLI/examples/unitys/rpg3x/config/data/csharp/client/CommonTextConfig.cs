@@ -62,6 +62,9 @@ namespace Config
         public const int LOGIN_NOTICE_PENDING = 1011;
         public const int LOGIN_HOME_LOADING = 1012;
         public const int LOGIN_HOME_FAILED = 1013;
+        public const int LOGIN_CONNECTING = 1014;
+        public const int LOGIN_AUTHENTICATING = 1015;
+        public const int LOGIN_AUTH_FAILED = 1016;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

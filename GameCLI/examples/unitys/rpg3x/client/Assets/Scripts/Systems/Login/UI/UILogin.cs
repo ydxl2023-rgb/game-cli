@@ -3,18 +3,26 @@ using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Legacy login controls adapted to the current widget lifecycle.</summary>
+/// <summary>
+/// Legacy login controls adapted to the current widget lifecycle.
+/// </summary>
 [Config("Assets/Data/Widgets/Login/Login.prefab", WidgetLayer.center, cacheWidget: false)]
 public class UILogin : UIWidget<VMLogin>
 {
-    /// <summary>Native server dropdown, explicitly bound in the prefab.</summary>
+    /// <summary>
+    /// Native server dropdown, explicitly bound in the prefab.
+    /// </summary>
     [SerializeField]
     private Dropdown serverDropdown;
 
-    /// <summary>Detached catalog identifiers matching displayed option indices.</summary>
+    /// <summary>
+    /// Detached catalog identifiers matching displayed option indices.
+    /// </summary>
     private readonly List<int> serverIds = new List<int>();
 
-    /// <summary>Release the native dropdown listener when its VM is released.</summary>
+    /// <summary>
+    /// Release the native dropdown listener when its VM is released.
+    /// </summary>
     /// <param name="refVM">View model being released.</param>
     public override void Unref(VM refVM)
     {
@@ -24,7 +32,9 @@ public class UILogin : UIWidget<VMLogin>
         base.Unref(refVM);
     }
 
-    /// <summary>Render detached server options and the selected value.</summary>
+    /// <summary>
+    /// Render detached server options and the selected value.
+    /// </summary>
     /// <param name="entity">Current login state.</param>
     /// <returns>True when the page was refreshed.</returns>
     public bool Invalidate(LoginEntity entity)
@@ -59,7 +69,9 @@ public class UILogin : UIWidget<VMLogin>
         return true;
     }
 
-    /// <summary>Connect the two legacy interactions.</summary>
+    /// <summary>
+    /// Connect the two legacy interactions.
+    /// </summary>
     /// <returns>True when required references are available.</returns>
     protected override bool Bind()
     {
@@ -73,7 +85,9 @@ public class UILogin : UIWidget<VMLogin>
         return true;
     }
 
-    /// <summary>Publish the selected identifier without changing business state in UI.</summary>
+    /// <summary>
+    /// Publish the selected identifier without changing business state in UI.
+    /// </summary>
     /// <param name="index">Selected dropdown option.</param>
     private void OnServerChanged(int index)
     {
@@ -82,15 +96,21 @@ public class UILogin : UIWidget<VMLogin>
     }
 }
 
-/// <summary>Request entry with the current selection.</summary>
+/// <summary>
+/// Request entry with the current selection.
+/// </summary>
 public sealed class ReqLoginEnterGame : UIRequestEvent
 {
 }
 
-/// <summary>Request a configured server selection.</summary>
+/// <summary>
+/// Request a configured server selection.
+/// </summary>
 public sealed class ReqLoginSelectServer : UIRequestEvent
 {
-    /// <summary>Catalog identifier selected by the player.</summary>
+    /// <summary>
+    /// Catalog identifier selected by the player.
+    /// </summary>
     public int serverId
     { get; set; }
 }

@@ -1,0 +1,38 @@
+PASS initialize 10001
+PASS initialize 10002
+PASS initialize 10003
+PASS initialize 10004
+PASS initialize 10005
+PASS unlock isolation
+PASS snapshot isolation
+PASS invalid level atomic
+PASS identity atomic
+PASS unknown skill atomic
+PASS zero skill rank atomic
+PASS unknown talent atomic
+PASS negative talent atomic
+PASS equipment input deep copy
+PASS equipment output deep copy
+PASS wrong equipment slot atomic
+PASS negative experience atomic
+PASS zero experience unchanged
+PASS exact experience threshold
+PASS multiple level threshold
+PASS experience overflow atomic
+PASS restore roundtrip
+PASS store roundtrip
+PASS corrupt primary backup recovery
+PASS save repairs primary
+PASS last-good backup preserved
+PASS missing primary recovery
+PASS max level discards experience
+PASS missing version rejected
+PASS null skills rejected
+PASS future version rejected
+PASS valid skill rank and no-op
+PASS valid talent rank and no-op
+PASS SetLevel preserves skill equipment
+PASS SetLevel invalid atomic
+PASS fractional item level rejected
+PASS string item level rejected
+Assertions=37

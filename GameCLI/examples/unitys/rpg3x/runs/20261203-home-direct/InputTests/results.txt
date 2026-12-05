@@ -1,0 +1,17 @@
+PASS persistent planar direction 0
+PASS persistent planar direction 1
+PASS persistent planar direction 2
+PASS direction excludes other intent
+PASS destination clears direction
+PASS destination consumed once
+PASS direction replaces destination
+PASS stop clears movement and consumes once
+PASS new direction cancels stop
+PASS reset clears all
+PASS zero holds direct ownership
+PASS dispose clears all
+PASS disposed direction rejected
+PASS disposed destination rejected
+PASS disposed stop rejected
+PASS disposed update rejected
+Assertions=16

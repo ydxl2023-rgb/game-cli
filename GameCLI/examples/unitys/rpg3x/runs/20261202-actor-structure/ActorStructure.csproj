@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../client/Assets/Scripts/Systems/Fight/Battle/**/*.cs" Exclude="../../client/Assets/Scripts/Systems/Fight/Battle/Maths/fp/Examples/**/*.cs" />
+    <Compile Include="../../client/LocalPackages/com.oathx.maths/Runtime/**/*.cs" />
+    <Compile Include="../../client/LocalPackages/com.oathx.pathfinder/Runtime/**/*.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+</Project>

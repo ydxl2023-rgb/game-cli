@@ -15,11 +15,12 @@ sealed class RulePolicy
         var bytes = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "rules.json"));
         var policy = JsonSerializer.Deserialize<RulePolicy>(bytes, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
             ?? throw new InvalidDataException("Missing code rule policy.");
-        var required = Enumerable.Range(1, 31).Select(i => $"OX{i:000}").Append("CS_PARSE").ToHashSet();
+        var required = Enumerable.Range(1, 35).Select(i => $"OX{i:000}").Append("CS_PARSE").ToHashSet();
         if (string.IsNullOrWhiteSpace(policy.Version) || policy.Rules == null ||
             policy.Rules.Any(r => r == null || !required.Contains(r.Id) || r.Severity is not ("error" or "review") || string.IsNullOrWhiteSpace(r.Description)) ||
             policy.Rules.Length != required.Count || policy.Rules.Select(r => r.Id).Distinct().Count() != required.Count ||
             policy.Rules.Single(r => r.Id == "CS_PARSE").Severity != "error" ||
+            policy.Rules.Any(r => r.Id is "OX032" or "OX033" or "OX034" && r.Severity != "error") ||
             policy.InitializerSpacing == null || !policy.InitializerSpacing.Before || !policy.InitializerSpacing.After ||
             policy.MaxCodeLineLength < 80 || policy.MaxCodeLineLength > 200)
             throw new InvalidDataException("Invalid or incomplete code rule policy; required spacing checks cannot be disabled.");

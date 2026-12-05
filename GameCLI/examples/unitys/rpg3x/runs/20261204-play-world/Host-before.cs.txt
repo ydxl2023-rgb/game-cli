@@ -1,0 +1,413 @@
+using System;
+using System.Globalization;
+using System.IO;
+using Newtonsoft.Json;
+using Oathx.Battle;
+using Oathx.Battle.Maths;
+using Oathx.Expression;
+using Oathx.Pathfinder;
+using Oathx.Battle.Render;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+/// <summary>Connects Unity resources and input to the logical Home world and its frame renderer.</summary>
+public sealed class HomeSceneHost : MonoBehaviour
+{
+    /// <summary>Pure logic owner for the loaded Home scene.</summary>
+    private HomeWorld world;
+
+    /// <summary>Independent original hero visual.</summary>
+    [SerializeField]
+    private GameObject actorPrefab;
+
+    /// <summary>Grid derived from the approved source walkable region.</summary>
+    [SerializeField]
+    private GridMapAsset navigationAsset;
+
+    /// <summary>Authored overlay control prefab.</summary>
+    [SerializeField] private GameObject joystickPrefab;
+
+    /// <summary>Owned overlay instance.</summary>
+    private GameObject joystickRoot;
+
+    /// <summary>Current directional pointer control.</summary>
+    private HomeJoystick joystick;
+
+    /// <summary>Last observed input owner, used to stop obsolete navigation.</summary>
+    private IInput previousInput;
+
+    /// <summary>Ordered frame consumer.</summary>
+    private XFightRenderer fightRenderer;
+
+    /// <summary>Persistent hero independent of the actor.</summary>
+    private HeroEntity hero;
+
+    /// <summary>Owned visual root.</summary>
+    private GameObject visualRoot;
+
+    /// <summary>Actor presentation transform.</summary>
+    private Transform actorView;
+
+    /// <summary>Home view controller.</summary>
+    private HomeCamera cameraController;
+
+    /// <summary>Projection used to interpret world clicks.</summary>
+    private Camera cameraView;
+
+    /// <summary>Latest camera-relative manual direction.</summary>
+    private Vector3 steeringDirection;
+
+    /// <summary>Fixed-timestep scheduling remainder.</summary>
+    private double accumulated;
+
+    /// <summary>Keyboard was commanding motion during the preceding frame.</summary>
+    private bool keyboardMoving;
+
+    /// <summary>Eligible world pointer press.</summary>
+    private bool pointerPressed;
+
+    /// <summary>Initial pointer coordinate for distinguishing pan from click.</summary>
+    private Vector2 pointerOrigin;
+
+    /// <summary>Largest pointer displacement during the current gesture.</summary>
+    private float pointerTravel;
+
+    /// <summary>Read-only runtime handle for diagnostics and scene integration.</summary>
+    public IFightRuntime runtime
+    { get { return world?.runtime; } }
+
+    /// <summary>Create the default configured hero and a new independent Home fight.</summary>
+    /// <param name="controller">Loaded Home camera.</param>
+    public void Initialize(HomeCamera controller)
+    {
+        if (runtime != null)
+            throw new InvalidOperationException("Home runtime is already initialized.");
+        if (!actorPrefab || !navigationAsset || !joystickPrefab)
+            throw new InvalidOperationException("Home actor, navigation, or joystick asset is missing.");
+
+        var setting = JsonConvert.DeserializeObject<HomeRuntimeSetting>(
+            Config.Excel.propConstById(Config.Excel.CONST_HOME_RUNTIME).Value);
+        if (setting.tickRate <= 0 || setting.tickRate > 120)
+            throw new InvalidOperationException("Invalid Home fixed tick rate.");
+
+        try
+        {
+            var savePath = Path.Combine(Application.persistentDataPath,
+                StorageKey.For<HomeSystem, HeroEntity>(value => value.heroId), setting.heroId + ".json");
+            if (File.Exists(savePath) || File.Exists(savePath + ".bak"))
+            {
+                hero = HeroStore.Load(savePath, out var recovered);
+                if (hero.configurationId != setting.heroId)
+                    throw new InvalidOperationException("Home save belongs to a different hero.");
+                if (recovered)
+                    Debug.LogWarning("Home hero recovered from its last-good backup.");
+            }
+            else
+            {
+                hero = new HeroEntity(setting.heroId, setting.heroId);
+                hero.Unlock();
+                HeroStore.Save(savePath, hero);
+            }
+
+            var spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw);
+            world = new HomeWorld(navigationAsset.CreateMap(), setting.fightId, setting.actorId,
+                setting.campId, spawn, ToFixed(hero.GetBaseAttributes().Speed), f64.Ratio(1, setting.tickRate));
+            previousInput = world.actor.input;
+            visualRoot = new GameObject("HomeActors");
+            visualRoot.transform.SetParent(transform, false);
+            fightRenderer = new XFightRenderer(runtime.fightId, visualRoot.transform, actorPrefab);
+            world.frameProduced += fightRenderer.Apply;
+            world.Start();
+            fightRenderer.TryGetView(setting.actorId, out actorView);
+            cameraController = controller;
+            cameraView = controller.GetComponent<Camera>();
+            controller.Follow(actorView);
+            joystickRoot = Instantiate(joystickPrefab, transform);
+            joystick = joystickRoot.GetComponentInChildren<HomeJoystick>();
+            if (!joystick)
+                throw new InvalidOperationException("Home joystick binding is missing.");
+            joystick.pressedChanged += OnJoystickPressedChanged;
+            controller.SetPointerBlocker(joystick.BlocksPointer);
+        }
+        catch
+        {
+            Shutdown();
+            throw;
+        }
+    }
+
+    /// <summary>Submit a world destination through the current manual input.</summary>
+    /// <param name="worldPosition">World point picked by the user.</param>
+    /// <returns>Whether a walkable destination was accepted.</returns>
+    public bool RequestMove(Vector3 worldPosition)
+    {
+        if (world == null)
+            return false;
+        var target = F64Vector3D.FromRaw(ToFixed(worldPosition.x).Raw, 0, ToFixed(worldPosition.z).Raw);
+
+        return world.RequestMove(target);
+    }
+
+    /// <summary>Stop manual movement at the next fixed simulation tick.</summary>
+    public void StopMove()
+    {
+        world?.StopMove();
+    }
+
+    /// <summary>Release the actor, input, navigation and presentation before unloading Home.</summary>
+    public void Shutdown()
+    {
+        if (cameraController)
+        {
+            cameraController.Follow(null);
+            cameraController.SetPointerBlocker(null);
+        }
+        try
+        {
+            if (runtime != null)
+                world.Dispose();
+        }
+        finally
+        {
+            ReleaseSceneState();
+        }
+    }
+
+    /// <summary>Release presentation and host references even when custom input disposal fails.</summary>
+    private void ReleaseSceneState()
+    {
+        if (joystick)
+        {
+            joystick.pressedChanged -= OnJoystickPressedChanged;
+            joystick.Cancel();
+        }
+        if (joystickRoot)
+            Destroy(joystickRoot);
+        if (world != null && fightRenderer != null)
+            world.frameProduced -= fightRenderer.Apply;
+        fightRenderer?.Dispose();
+        if (visualRoot)
+            Destroy(visualRoot);
+        if (hero != null)
+            hero.Destroy();
+        joystick = null;
+        joystickRoot = null;
+        world = null;
+        previousInput = null;
+        fightRenderer = null;
+        hero = null;
+        visualRoot = null;
+        actorView = null;
+        cameraController = null;
+        cameraView = null;
+        accumulated = 0;
+        keyboardMoving = false;
+        pointerPressed = false;
+    }
+
+    /// <summary>Sample Unity input and advance fixed simulation steps.</summary>
+    private void Update()
+    {
+        if (runtime == null)
+            return;
+
+        try
+        {
+            ReadPointer();
+            accumulated += Math.Min(Time.deltaTime, 0.25f);
+            var step = runtime.deltaTime.Double;
+            while (accumulated >= step)
+            {
+                SynchronizeInput();
+                ReadDirectionalInput();
+                Step();
+                accumulated -= step;
+            }
+            fightRenderer.Update(Time.deltaTime, (float)(accumulated / step));
+        }
+        catch (Exception error)
+        {
+            Debug.LogException(error);
+            try
+            {
+                Shutdown();
+            }
+            finally
+            {
+                Oathx.Core.XPluginUtility.FireEvent(new HomeLoadFailed());
+            }
+        }
+    }
+
+    /// <summary>Discard gestures and navigation belonging to a replaced input.</summary>
+    private void SynchronizeInput()
+    {
+        if (!ReferenceEquals(previousInput, world.actor.input))
+        {
+            previousInput = world.actor.input;
+            pointerPressed = false;
+            pointerTravel = 0f;
+            keyboardMoving = false;
+            joystick.Cancel();
+        }
+    }
+
+    /// <summary>Advance navigation and submit only its accepted fixed-point displacement.</summary>
+    private void Step()
+    {
+        world.Update(world.deltaTime);
+    }
+
+    /// <summary>Stop obsolete routes even when a complete pointer gesture falls between fixed ticks.</summary>
+    /// <param name="pressed">Whether the joystick acquired a pointer.</param>
+    private void OnJoystickPressedChanged(bool pressed)
+    {
+        if (pressed)
+            pointerPressed = false;
+        StopMove();
+    }
+
+    /// <summary>Submit joystick or keyboard directions without constructing path destinations.</summary>
+    private void ReadDirectionalInput()
+    {
+        if (world.actor.input is not AIMaster)
+            return;
+
+        float x = (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) ? 1f : 0f)
+            - (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) ? 1f : 0f);
+        float z = (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow) ? 1f : 0f)
+            - (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) ? 1f : 0f);
+        if (joystick.pressed)
+        {
+            x = joystick.axis.x;
+            z = joystick.axis.y;
+        }
+        if (x == 0f && z == 0f)
+        {
+            if (keyboardMoving || joystick.pressed)
+                StopMove();
+            keyboardMoving = false;
+
+            return;
+        }
+
+        keyboardMoving = true;
+        var forward = cameraView.transform.forward;
+        forward.y = 0f;
+        var right = cameraView.transform.right;
+        right.y = 0f;
+        steeringDirection = (right.normalized * x + forward.normalized * z).normalized;
+        world.SetMoveDirection(F64Vector3D.FromRaw(
+            ToFixed(steeringDirection.x).Raw, 0, ToFixed(steeringDirection.z).Raw));
+    }
+
+    /// <summary>Accept clicks or taps while retaining drag and pinch gestures for the camera.</summary>
+    private void ReadPointer()
+    {
+        if (Input.touchCount > 1)
+        {
+            pointerPressed = false;
+
+            return;
+        }
+
+        bool begin = Input.GetMouseButtonDown(0);
+        bool end = Input.GetMouseButtonUp(0);
+        Vector2 point = Input.mousePosition;
+        int pointerId = -1;
+        if (Input.touchCount == 1)
+        {
+            var touch = Input.GetTouch(0);
+            begin = touch.phase == TouchPhase.Began;
+            end = touch.phase == TouchPhase.Ended;
+            point = touch.position;
+            pointerId = touch.fingerId;
+            if (touch.phase == TouchPhase.Canceled)
+                pointerPressed = false;
+        }
+
+        bool overUi = joystick.BlocksPointer(pointerId, point)
+            || (EventSystem.current && EventSystem.current.IsPointerOverGameObject(pointerId));
+        if (begin)
+        {
+            pointerPressed = !overUi;
+            pointerOrigin = point;
+            pointerTravel = 0f;
+        }
+        if (pointerPressed)
+            pointerTravel = Mathf.Max(pointerTravel, Vector2.Distance(pointerOrigin, point));
+        if (!end)
+            return;
+
+        if (pointerPressed && pointerTravel < 8f && !overUi)
+        {
+            var plane = new Plane(Vector3.up, new Vector3(0f, world.position.Y.Float, 0f));
+            var ray = cameraView.ScreenPointToRay(point);
+            if (plane.Raycast(ray, out var distance))
+                RequestMove(ray.GetPoint(distance));
+        }
+
+        pointerPressed = false;
+    }
+
+    /// <summary>Drop pending motion when application focus is lost.</summary>
+    /// <param name="focused">Whether the application regained focus.</param>
+    private void OnApplicationFocus(bool focused)
+    {
+        if (!focused)
+        {
+            pointerPressed = false;
+            if (joystick)
+                joystick.Cancel();
+            keyboardMoving = false;
+            StopMove();
+        }
+    }
+
+    /// <summary>Release owned runtime state if the scene is destroyed externally.</summary>
+    private void OnDestroy()
+    {
+        Shutdown();
+    }
+
+    /// <summary>Quantize host coordinates once at the deterministic simulation boundary.</summary>
+    /// <param name="value">Finite configuration or Unity coordinate.</param>
+    /// <returns>Checked fixed-point value.</returns>
+    private static f64 ToFixed(double value)
+    {
+        return ExpressionFixed.Parse(value.ToString("R", CultureInfo.InvariantCulture));
+    }
+}
+
+/// <summary>Local Home defaults exported from the product constant table.</summary>
+public sealed class HomeRuntimeSetting
+{
+    /// <summary>Default playable hero configuration.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Local actor identity.</summary>
+    public int actorId
+    { get; set; }
+
+    /// <summary>Local fight identity.</summary>
+    public int fightId
+    { get; set; }
+
+    /// <summary>Player camp.</summary>
+    public int campId
+    { get; set; }
+
+    /// <summary>Configured spawn X.</summary>
+    public double spawnX
+    { get; set; }
+
+    /// <summary>Configured spawn Z.</summary>
+    public double spawnZ
+    { get; set; }
+
+    /// <summary>Fixed logic frames per second.</summary>
+    public int tickRate
+    { get; set; }
+}
+

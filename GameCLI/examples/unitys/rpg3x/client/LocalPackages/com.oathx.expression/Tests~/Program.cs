@@ -1,0 +1,1 @@
+using Oathx.Expression; using Oathx.Battle.Maths; var e=new ExpressionEngine(); var c=e.CreateContext(); if(e.Evaluate("1+2",c).AsNumber()!=f64.FromInt(3)) throw new System.Exception(); System.Console.WriteLine("PASS fixed arithmetic");

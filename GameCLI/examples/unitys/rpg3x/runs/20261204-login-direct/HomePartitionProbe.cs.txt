@@ -1,0 +1,200 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Oathx.Battle;
+using Oathx.Core;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class HomePartitionProbe
+{
+    const string SpeedParameter = "speed";
+    static HomeLogicWorld Logic(HomeWorld host) { return (HomeLogicWorld)host.logicWorld; }
+    static HomeWorld FindWorld()
+    {
+        try
+        {
+            var system = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<HomeSystem>();
+            return (HomeWorld)typeof(HomeSystem).GetField("world", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(system);
+        }
+        catch (System.Collections.Generic.KeyNotFoundException) { return null; }
+    }
+    const string output = "../runs/20261204-login-direct";
+    static HomePartitionProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/HomePartitionProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        var mode = File.ReadAllText(marker).Trim(); File.Delete(marker);
+        if (mode == "prepare")
+        {
+            foreach (var root in Enumerable.Range(0, SceneManager.sceneCount)
+                .SelectMany(i => SceneManager.GetSceneAt(i).GetRootGameObjects())
+                .SelectMany(r => r.GetComponentsInChildren<Transform>(true))
+                .Where(t => t.name == "HomeJoystick" || t.name == "UIHomeJoystick")
+                .Select(t => t.gameObject).ToArray())
+            {
+                if (PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(root)
+                    == "Assets/Data/Widgets/Home/HomeJoystick.prefab")
+                    UnityEngine.Object.DestroyImmediate(root);
+            }
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(
+                AssetDatabase.GUIDToAssetPath("9cc22a46d753150469d6fd31221de411"));
+            return;
+        }
+        if (!EditorApplication.isPlaying) return;
+        Application.runInBackground = true;
+        File.WriteAllText(output + "/unity-result.txt", "RUNNING\n");
+        XCoroutine.Run(Guard(Verify()));
+    }
+    static IEnumerator Guard(IEnumerator sequence)
+    {
+        while (true)
+        {
+            bool next;
+            try { next = sequence.MoveNext(); }
+            catch (Exception e) { File.AppendAllText(output + "/unity-result.txt", "FAIL " + e); Debug.LogException(e); yield break; }
+            if (!next) yield break;
+            yield return sequence.Current;
+        }
+    }
+    static IEnumerator Verify()
+    {
+        var deadline = Time.realtimeSinceStartup + 25;
+        while (!UnityEngine.Object.FindObjectOfType<UILogin>() && Time.realtimeSinceStartup < deadline) yield return null;
+        var plugin = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>();
+        var server = (LocalServer)typeof(GamePlugin).GetField("localServer", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(plugin);
+        var entity = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
+        var rejected = new LoginProbeService { reject = true };
+        Oathx.Rpc.XNetRpc.BindSession(Oathx.Rpc.XRpcType.Http, new Oathx.Rpc.XLocalSession(rejected));
+        ClickLogin();
+        yield return null;
+        Require(!entity.enteringHome && entity.pid == 0 && FindWorld() == null, "protocol rejection keeps Login available");
+        Oathx.Rpc.XNetRpc.BindSession(Oathx.Rpc.XRpcType.Http, new Oathx.Rpc.XLocalSession(server));
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 25;
+        while ((FindWorld() == null || FindWorld().state != PlayWorldState.Fight) && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(FindWorld() != null && FindWorld().state == PlayWorldState.Fight, "Host Login enters running Home");
+        Require(entity.pid > 0 && !string.IsNullOrEmpty(entity.sessionToken), "login applies server authorization");
+        XPluginUtility.FireEvent(new ReturnToLogin());
+        deadline = Time.realtimeSinceStartup + 20;
+        while ((!UnityEngine.Object.FindObjectOfType<UILogin>() || FindWorld() != null) && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(UnityEngine.Object.FindObjectOfType<UILogin>() && FindWorld() == null, "return restores Login");
+        File.AppendAllText(output + "/unity-result.txt", "PASS ALL\n");
+    }
+    static void VerifyTerrain()
+    {
+        var terrain = UnityEngine.Object.FindObjectOfType<Terrain>();
+        Require(terrain && terrain.terrainData.size == new Vector3(1024, 32, 1024), "Unity Terrain size 1024 x 1024");
+        Require(terrain.terrainData.heightmapResolution == 129, "heightmap resolution 129");
+        Require(terrain.drawInstanced, "terrain instancing enabled");
+        foreach (var sample in terrain.terrainData.GetHeights(0, 0, 129, 129))
+            if (sample != 0) throw new Exception("Terrain is not flat");
+        Require(terrain.transform.position.y == 0, "Terrain plane Y zero");
+        var asset = AssetDatabase.LoadAssetAtPath<Oathx.Pathfinder.GridMapAsset>("Assets/Data/Navigation/HomeGrid.asset");
+        var map = asset.CreateMap();
+        int plankCells = 0;
+        foreach (var renderer in UnityEngine.Object.FindObjectsOfType<Renderer>())
+        {
+            if (!renderer.name.StartsWith("planks_")) continue;
+            var bounds = renderer.bounds;
+            map.TryWorldToCell(Oathx.Battle.Maths.F64Vector3D.FromFloat(bounds.min.x, 0, bounds.min.z), out int lx, out int lz);
+            map.TryWorldToCell(Oathx.Battle.Maths.F64Vector3D.FromFloat(bounds.max.x, 0, bounds.max.z), out int hx, out int hz);
+            for (int z = lz; z <= hz; z++)
+            for (int x = lx; x <= hx; x++)
+            {
+                if (bounds.max.y - map.GetHeight(x, z).Float <= .05f) continue;
+                Require(!map.IsWalkable(x, z), "actual plank footprint blocked " + renderer.name);
+                plankCells++;
+            }
+        }
+        Require(plankCells > 0, "checked real Home plank footprints");
+        Require(map.width == 1024 && map.height == 1024 && map.cellSize == Oathx.Battle.Maths.f64.One,
+            "navigation 1048576 cells at one Unity unit");
+        var service = new Oathx.Pathfinder.PathfinderService(map, new Oathx.Pathfinder.PathfinderOptions { algorithm=Oathx.Pathfinder.PathfinderAlgorithm.Partitioned, clusterSize=32 });
+        var spawn = Oathx.Battle.Maths.F64Vector3D.FromFloat(-23.90721f, 0, 14.11279f);
+        map.TryWorldToCell(spawn, out var sx, out var sz);
+        var random = new System.Random(20261203);
+        var timings = new System.Collections.Generic.List<double>();
+        int success = 0;
+        for (int i = 0; i < 100; i++)
+        {
+            int gx = random.Next(2, 1022), gz = random.Next(2, 1022);
+            if (!map.IsWalkable(gx, gz)) { i--; continue; }
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            bool found = service.TryFindPath(sx, sz, gx, gz, out var path);
+            timer.Stop();
+            timings.Add(timer.Elapsed.TotalMilliseconds);
+            if (found) success++;
+        }
+        timings.Sort();
+        File.WriteAllText(output + "/navigation-performance.json", Newtonsoft.Json.JsonConvert.SerializeObject(new {
+            queryCount=100, success, averageMs=timings.Average(), p95Ms=timings[94], maximumMs=timings[99]
+        }, Newtonsoft.Json.Formatting.Indented));
+        Require(success >= 95, "spawn reaches sampled open terrain");
+        var gateFrom = Oathx.Battle.Maths.F64Vector3D.FromFloat(-45.5f, 0, 5.5f);
+        var gateTo = Oathx.Battle.Maths.F64Vector3D.FromFloat(-38.5f, 0, 5.5f);
+        Require(service.TryFindPath(gateFrom, gateTo, out var gate), "gate connects both sides");
+        Require(gate.points.Count < 20, "gate route does not detour around towers");
+        Require(!service.TryFindPath(spawn, Oathx.Battle.Maths.F64Vector3D.FromFloat(-41,0,11), out var tower),
+            "tower interior is blocked");
+    }
+
+    static void ClickLogin()
+    {
+        var login = UnityEngine.Object.FindObjectOfType<UILogin>(); Require(login, "Login exists");
+        var button = login.GetComponentsInChildren<Button>().Single(b => b.name == "Enter");
+        ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
+    }
+    static void Require(bool ok, string name)
+    {
+        if (!ok) throw new Exception(name);
+        File.AppendAllText(output + "/unity-result.txt", "PASS " + name + "\n");
+    }
+}
+
+
+
+
+
+public sealed class LoginProbeService
+{
+    public bool reject;
+    public int calls;
+    private ReqHost request;
+    private Action<int, HostResponse> complete;
+    [Oathx.Rpc.RpcOfflineCallLocal]
+    public void Host(ReqHost value, Action<int, HostResponse> callback)
+    {
+        calls++;
+        request = value;
+        complete = callback;
+        if (reject) callback((int)ServerError.Unavailable, new HostResponse { requestId = value.requestId, message = "Probe rejection" });
+    }
+    public void Reply()
+    {
+        complete(0, new HostResponse { requestId = request.requestId, host = "local://server/" + request.serverId,
+            serverId = request.serverId, ticket = "expired-probe-grant" });
+    }
+}
+
+public sealed class DirectLoginProbeReceiver
+{
+    public int hostCode;
+    public HostResponse host;
+    public int loginCode;
+    public LoginResponse login;
+    [Oathx.Rpc.RpcServerCallClient(Oathx.Rpc.XRpcType.Http)]
+    public void Host(int code, HostResponse response) { hostCode = code; host = response; }
+    [Oathx.Rpc.RpcServerCallClient(Oathx.Rpc.XRpcType.Http)]
+    public void Login(int code, LoginResponse response) { loginCode = code; login = response; }
+}
+
+

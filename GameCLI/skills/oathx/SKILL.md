@@ -20,6 +20,7 @@ description: 整理和使用 com.oathx.* Unity 框架的开发规范，按框架
 | [widget-extension](widget-extension/SKILL.md) | UISystem、页面打开关闭与 Fancy 列表 |
 | [entity](entity/SKILL.md) | XEntity、实体管理与数据刷新 |
 | [rpc](rpc/SKILL.md) | 网络会话、协议与业务通信接入 |
+| [rpc-protocol](rpc-protocol/SKILL.md) | 通信消息命名、Req 前缀与发送/接收协议契约 |
 | [bundle](bundle/SKILL.md) | 资源加载、AssetBundle 与热更新 |
 | [avatar](avatar/SKILL.md) | 角色、特效与子弹组件 |
 | system/launch | Launch：[开发](system/launch/development/SKILL.md) / [验收](system/launch/acceptance/SKILL.md) |

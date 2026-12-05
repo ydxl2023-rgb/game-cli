@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "treeId": "actor.expression",
+  "domain": 0,
+  "rootId": "root",
+  "blackboard": [
+    {
+      "key": "hp",
+      "initial": {
+        "kind": 2,
+        "value": "10",
+        "y": "0",
+        "z": "0"
+      }
+    },
+    {
+      "key": "result",
+      "initial": {
+        "kind": 2,
+        "value": "0",
+        "y": "0",
+        "z": "0"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "root",
+      "kind": 0,
+      "children": [
+        "check",
+        "calculate"
+      ],
+      "parameters": [],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "check",
+      "kind": 7,
+      "expression": "hp > 0",
+      "children": [],
+      "parameters": [],
+      "x": 280,
+      "y": 0
+    },
+    {
+      "id": "calculate",
+      "kind": 8,
+      "expression": "hp * 0.5",
+      "resultKey": "result",
+      "children": [],
+      "parameters": [],
+      "x": 280,
+      "y": 180
+    }
+  ]
+}

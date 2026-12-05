@@ -122,6 +122,1301 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext1820 = 430109668;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-1014-Context-19-2-0
+        /// 正在连接登录服务…
+        /// </summary>
+        public const int LGCommonTextContext1920 = 498653184;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1015-Context-20-2-0
+        /// 正在登录…
+        /// </summary>
+        public const int LGCommonTextContext2020 = 1337529545;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1016-Context-21-2-0
+        /// 登录失败，请重试
+        /// </summary>
+        public const int LGCommonTextContext2120 = 1324081981;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
+        /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
+        /// </summary>
+        public const int LGLegacyLanguageCN330 = 402625647;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CNTC-3-5-0
+        /// 你的遊戲版本有更新, 更新包大小為 %s/MB 當前處於 %s, 點擊確定進行更新
+        /// </summary>
+        public const int LGLegacyLanguageCNTC350 = 1707179056;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10001-CN-4-3-0
+        /// 正在下载
+        /// </summary>
+        public const int LGLegacyLanguageCN430 = 1889626055;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10001-CNTC-4-5-0
+        /// 正在下載
+        /// </summary>
+        public const int LGLegacyLanguageCNTC450 = 846593368;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10002-CN-5-3-0
+        /// 正在解压
+        /// </summary>
+        public const int LGLegacyLanguageCN530 = 828370223;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10002-CNTC-5-5-0
+        /// 正在解壓
+        /// </summary>
+        public const int LGLegacyLanguageCNTC550 = 558313360;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10003-CN-6-3-0
+        /// 你必须重新输入用户名
+        /// </summary>
+        public const int LGLegacyLanguageCN630 = 1517412271;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10003-CNTC-6-5-0
+        /// 你必須重新輸入用戶名
+        /// </summary>
+        public const int LGLegacyLanguageCNTC650 = 328048536;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10004-CN-7-3-0
+        /// 密码错误
+        /// </summary>
+        public const int LGLegacyLanguageCN730 = 260712383;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10004-CNTC-7-5-0
+        /// 密碼錯誤
+        /// </summary>
+        public const int LGLegacyLanguageCNTC750 = 2033490064;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10005-CN-8-3-0
+        /// 连接服务器失败
+        /// </summary>
+        public const int LGLegacyLanguageCN830 = 1563592343;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10005-CNTC-8-5-0
+        /// 連接伺服器失敗
+        /// </summary>
+        public const int LGLegacyLanguageCNTC850 = 1145501320;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10006-CN-9-3-0
+        /// 敬请期待
+        /// </summary>
+        public const int LGLegacyLanguageCN930 = 1593797551;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10006-CNTC-9-5-0
+        /// 敬請期待
+        /// </summary>
+        public const int LGLegacyLanguageCNTC950 = 1734079712;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10007-CN-10-3-0
+        /// 网络连接已断开
+        /// </summary>
+        public const int LGLegacyLanguageCN1030 = 2072991644;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10007-CNTC-10-5-0
+        /// 網路連接已斷開
+        /// </summary>
+        public const int LGLegacyLanguageCNTC1050 = 1300287277;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10008-CN-11-3-0
+        /// 版本
+        /// </summary>
+        public const int LGLegacyLanguageCN1130 = 570209042;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10009-CN-12-3-0
+        /// 登录
+        /// </summary>
+        public const int LGLegacyLanguageCN1230 = 2138132440;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10009-CNTC-12-5-0
+        /// 登錄
+        /// </summary>
+        public const int LGLegacyLanguageCNTC1250 = 465375573;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10010-CN-13-3-0
+        /// 装备
+        /// </summary>
+        public const int LGLegacyLanguageCN1330 = 1643335417;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10010-CNTC-13-5-0
+        /// 裝備
+        /// </summary>
+        public const int LGLegacyLanguageCNTC1350 = 272416536;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10011-CN-14-3-0
+        /// 更换
+        /// </summary>
+        public const int LGLegacyLanguageCN1430 = 1643633347;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10011-CNTC-14-5-0
+        /// 更換
+        /// </summary>
+        public const int LGLegacyLanguageCNTC1450 = 1947516158;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10012-CN-15-3-0
+        /// 使用
+        /// </summary>
+        public const int LGLegacyLanguageCN1530 = 626804357;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10013-CN-16-3-0
+        /// 重连
+        /// </summary>
+        public const int LGLegacyLanguageCN1630 = 220388155;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10014-CN-17-3-0
+        /// 退出将损失关卡奖励，确定要退出吗
+        /// </summary>
+        public const int LGLegacyLanguageCN1730 = 57908473;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10015-CN-18-3-0
+        /// 暂停
+        /// </summary>
+        public const int LGLegacyLanguageCN1830 = 843064547;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10016-CN-19-3-0
+        /// 确定
+        /// </summary>
+        public const int LGLegacyLanguageCN1930 = 2067292605;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10017-CN-20-3-0
+        /// 取消
+        /// </summary>
+        public const int LGLegacyLanguageCN2030 = 296019950;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10018-CN-21-3-0
+        /// 已存在
+        /// </summary>
+        public const int LGLegacyLanguageCN2130 = 282704420;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10020-CN-23-3-0
+        /// 第%d关
+        /// </summary>
+        public const int LGLegacyLanguageCN2330 = 5635261;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10021-CN-24-3-0
+        /// 暴击 %d
+        /// </summary>
+        public const int LGLegacyLanguageCN2430 = 1361871327;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10022-CN-25-3-0
+        /// 致命一击 %d
+        /// </summary>
+        public const int LGLegacyLanguageCN2530 = 706938885;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10027-CN-30-3-0
+        /// 警告
+        /// </summary>
+        public const int LGLegacyLanguageCN3030 = 564742048;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10028-CN-31-3-0
+        /// 有更高级的宝箱未打开,确定要放弃高级保险吗
+        /// </summary>
+        public const int LGLegacyLanguageCN3130 = 65056242;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10029-CN-32-3-0
+        /// 错误
+        /// </summary>
+        public const int LGLegacyLanguageCN3230 = 1359644948;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10030-EN-33-2-0
+        /// 丢失配置
+        /// </summary>
+        public const int LGLegacyLanguageEN3320 = 1081407820;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10031-CN-34-3-0
+        /// 等级 %s
+        /// </summary>
+        public const int LGLegacyLanguageCN3430 = 530344263;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10033-EN-36-2-0
+        /// 背包已满
+        /// </summary>
+        public const int LGLegacyLanguageEN3620 = 1588673422;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10035-EN-38-2-0
+        /// <color =  # FF0000 >职业不符</color>
+        /// </summary>
+        public const int LGLegacyLanguageEN3820 = 133274366;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10038-EN-41-2-0
+        /// <color =  # FF00CA >物品评分:%d</color>
+        /// </summary>
+        public const int LGLegacyLanguageEN4120 = 2069318793;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10039-EN-42-2-0
+        /// 广告还未准备好
+        /// </summary>
+        public const int LGLegacyLanguageEN4220 = 1600260355;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10040-EN-43-2-0
+        /// 免费刷新次数： %d/%d
+        /// </summary>
+        public const int LGLegacyLanguageEN4320 = 1538178668;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10041-EN-44-2-0
+        /// 立即退出
+        /// </summary>
+        public const int LGLegacyLanguageEN4420 = 1489288926;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-10042-EN-45-2-0
+        /// 挑战完成,%d秒后将自动退出副本
+        /// </summary>
+        public const int LGLegacyLanguageEN4520 = 1404626580;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20000-EN-46-2-0
+        /// 普通的腰带
+        /// </summary>
+        public const int LGLegacyLanguageEN4620 = 602996702;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20001-EN-47-2-0
+        /// 精致腰带
+        /// </summary>
+        public const int LGLegacyLanguageEN4720 = 787304454;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20002-EN-48-2-0
+        /// 雕纹护腰
+        /// </summary>
+        public const int LGLegacyLanguageEN4820 = 879507558;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20003-EN-49-2-0
+        /// 破旧的皮甲
+        /// </summary>
+        public const int LGLegacyLanguageEN4920 = 2098318126;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20004-EN-50-2-0
+        /// 渔网皮甲
+        /// </summary>
+        public const int LGLegacyLanguageEN5020 = 37580757;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20005-EN-51-2-0
+        /// 熊皮甲
+        /// </summary>
+        public const int LGLegacyLanguageEN5120 = 788211185;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20006-EN-52-2-0
+        /// 白熊皮甲
+        /// </summary>
+        public const int LGLegacyLanguageEN5220 = 484305301;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20007-EN-53-2-0
+        /// 小牛皮胸甲
+        /// </summary>
+        public const int LGLegacyLanguageEN5320 = 719963985;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20008-EN-54-2-0
+        /// 破旧的胸甲
+        /// </summary>
+        public const int LGLegacyLanguageEN5420 = 1477143013;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20009-EN-55-2-0
+        /// 满是补丁的传世品
+        /// </summary>
+        public const int LGLegacyLanguageEN5520 = 1019416921;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20010-EN-56-2-0
+        /// 小头饰
+        /// </summary>
+        public const int LGLegacyLanguageEN5620 = 2146212070;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20011-EN-57-2-0
+        /// 英雄之冠
+        /// </summary>
+        public const int LGLegacyLanguageEN5720 = 552931202;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20012-EN-58-2-0
+        /// 传奇王冠
+        /// </summary>
+        public const int LGLegacyLanguageEN5820 = 839899266;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20013-EN-59-2-0
+        /// 传说中的王冠
+        /// </summary>
+        public const int LGLegacyLanguageEN5920 = 792390710;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20014-EN-60-2-0
+        /// 普通易容皮
+        /// </summary>
+        public const int LGLegacyLanguageEN6020 = 166256615;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20015-EN-61-2-0
+        /// 高级易容
+        /// </summary>
+        public const int LGLegacyLanguageEN6120 = 444851779;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20016-EN-62-2-0
+        /// 高级的面霜
+        /// </summary>
+        public const int LGLegacyLanguageEN6220 = 836864043;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20017-EN-63-2-0
+        /// 精致妆容
+        /// </summary>
+        public const int LGLegacyLanguageEN6320 = 159964863;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20018-EN-64-2-0
+        /// 皮手套
+        /// </summary>
+        public const int LGLegacyLanguageEN6420 = 1873570743;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20019-EN-65-2-0
+        /// 虎皮手套
+        /// </summary>
+        public const int LGLegacyLanguageEN6520 = 1715900123;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20020-EN-66-2-0
+        /// 猪皮手套
+        /// </summary>
+        public const int LGLegacyLanguageEN6620 = 362169358;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20021-EN-67-2-0
+        /// 牛皮手套
+        /// </summary>
+        public const int LGLegacyLanguageEN6720 = 2012625578;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20022-EN-68-2-0
+        /// 熊皮手套
+        /// </summary>
+        public const int LGLegacyLanguageEN6820 = 1001075942;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20023-EN-69-2-0
+        /// 羊皮手套
+        /// </summary>
+        public const int LGLegacyLanguageEN6920 = 55187394;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20024-EN-70-2-0
+        /// 乱糟糟的发型
+        /// </summary>
+        public const int LGLegacyLanguageEN7020 = 966146069;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20025-EN-71-2-0
+        /// 托尼老师的作品
+        /// </summary>
+        public const int LGLegacyLanguageEN7120 = 1336374733;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20026-EN-72-2-0
+        /// 飘逸之青年
+        /// </summary>
+        public const int LGLegacyLanguageEN7220 = 48049093;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20027-EN-73-2-0
+        /// 凉袍
+        /// </summary>
+        public const int LGLegacyLanguageEN7320 = 1636165189;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20028-EN-74-2-0
+        /// 英气逼人
+        /// </summary>
+        public const int LGLegacyLanguageEN7420 = 229504933;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20067-EN-113-2-0
+        /// 铁剑
+        /// </summary>
+        public const int LGLegacyLanguageEN11320 = 994911622;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20068-EN-114-2-0
+        /// 精致铁剑
+        /// </summary>
+        public const int LGLegacyLanguageEN11420 = 484397384;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20069-EN-115-2-0
+        /// 千锤百炼的铁剑
+        /// </summary>
+        public const int LGLegacyLanguageEN11520 = 990749254;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20070-EN-116-2-0
+        /// 锋利的顿刀
+        /// </summary>
+        public const int LGLegacyLanguageEN11620 = 1865467917;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20075-EN-121-2-0
+        /// 传送权杖
+        /// </summary>
+        public const int LGLegacyLanguageEN12120 = 1072926342;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-20076-EN-122-2-0
+        /// 保护权杖
+        /// </summary>
+        public const int LGLegacyLanguageEN12220 = 2019576900;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30000-EN-123-2-0
+        /// 盾牌专精
+        /// </summary>
+        public const int LGLegacyLanguageEN12320 = 1058865933;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30001-EN-124-2-0
+        /// 预知
+        /// </summary>
+        public const int LGLegacyLanguageEN12420 = 1096644201;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30002-EN-125-2-0
+        /// 强化体格
+        /// </summary>
+        public const int LGLegacyLanguageEN12520 = 1644575325;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30003-EN-126-2-0
+        /// 嘲讽
+        /// </summary>
+        public const int LGLegacyLanguageEN12620 = 838934017;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30004-EN-127-2-0
+        /// 坚韧
+        /// </summary>
+        public const int LGLegacyLanguageEN12720 = 1995184077;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30005-EN-128-2-0
+        /// 愤怒
+        /// </summary>
+        public const int LGLegacyLanguageEN12820 = 432333041;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30006-EN-129-2-0
+        /// 重伤
+        /// </summary>
+        public const int LGLegacyLanguageEN12920 = 1425549869;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30007-EN-130-2-0
+        /// 迅捷
+        /// </summary>
+        public const int LGLegacyLanguageEN13020 = 1656191830;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30008-EN-131-2-0
+        /// 潜能
+        /// </summary>
+        public const int LGLegacyLanguageEN13120 = 180489030;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30009-EN-132-2-0
+        /// 怒吼
+        /// </summary>
+        public const int LGLegacyLanguageEN13220 = 769232094;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30010-EN-133-2-0
+        /// 武器专精
+        /// </summary>
+        public const int LGLegacyLanguageEN13320 = 22540827;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30011-EN-134-2-0
+        /// 破甲
+        /// </summary>
+        public const int LGLegacyLanguageEN13420 = 1074394635;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30012-EN-135-2-0
+        /// 盾牌之墙
+        /// </summary>
+        public const int LGLegacyLanguageEN13520 = 1715148019;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30013-EN-136-2-0
+        /// 嗜血
+        /// </summary>
+        public const int LGLegacyLanguageEN13620 = 1120050667;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30014-EN-137-2-0
+        /// 盾牌反击
+        /// </summary>
+        public const int LGLegacyLanguageEN13720 = 608978491;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30015-EN-138-2-0
+        /// 复仇
+        /// </summary>
+        public const int LGLegacyLanguageEN13820 = 80782891;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-30016-EN-139-2-0
+        /// 死地而生
+        /// </summary>
+        public const int LGLegacyLanguageEN13920 = 78336291;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40000-EN-140-2-0
+        /// 普通攻击
+        /// </summary>
+        public const int LGLegacyLanguageEN14020 = 35537221;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40000-CN-140-3-0
+        /// 英勇攻击
+        /// </summary>
+        public const int LGLegacyLanguageCN14030 = 1858568384;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40001-EN-141-2-0
+        /// 横扫
+        /// </summary>
+        public const int LGLegacyLanguageEN14120 = 294118087;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40002-EN-142-2-0
+        /// 刺杀术
+        /// </summary>
+        public const int LGLegacyLanguageEN14220 = 176580589;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40003-EN-143-2-0
+        /// 割喉
+        /// </summary>
+        public const int LGLegacyLanguageEN14320 = 590717731;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40004-EN-144-2-0
+        /// 斩杀
+        /// </summary>
+        public const int LGLegacyLanguageEN14420 = 1707246229;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40005-EN-145-2-0
+        /// 轻盈
+        /// </summary>
+        public const int LGLegacyLanguageEN14520 = 569834519;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40005-CN-145-3-0
+        /// 轻盈一击
+        /// </summary>
+        public const int LGLegacyLanguageCN14530 = 206000090;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40006-EN-146-2-0
+        /// 反击
+        /// </summary>
+        public const int LGLegacyLanguageEN14620 = 1356664205;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40007-EN-147-2-0
+        /// 冲锋
+        /// </summary>
+        public const int LGLegacyLanguageEN14720 = 1992374683;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40008-EN-148-2-0
+        /// 强力的攻击，使近战攻击所造成的伤害提高2点
+        /// </summary>
+        public const int LGLegacyLanguageEN14820 = 1445177301;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40009-EN-149-2-0
+        /// 强力的攻击，使近战攻击所造成的伤害提高4点
+        /// </summary>
+        public const int LGLegacyLanguageEN14920 = 1085508119;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40010-EN-150-2-0
+        /// 强力的攻击，使近战攻击所造成的伤害提高6点
+        /// </summary>
+        public const int LGLegacyLanguageEN15020 = 268727895;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40011-EN-151-2-0
+        /// 强力的攻击，使近战攻击所造成的伤害提高8点
+        /// </summary>
+        public const int LGLegacyLanguageEN15120 = 103513825;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40012-EN-152-2-0
+        /// 强力的攻击，使近战攻击所造成的伤害提高10点
+        /// </summary>
+        public const int LGLegacyLanguageEN15220 = 1058836503;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40013-EN-153-2-0
+        /// 射击
+        /// </summary>
+        public const int LGLegacyLanguageEN15320 = 119906013;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40014-EN-154-2-0
+        /// 瞄准射击
+        /// </summary>
+        public const int LGLegacyLanguageEN15420 = 650778335;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40015-EN-155-2-0
+        /// 一箭穿心
+        /// </summary>
+        public const int LGLegacyLanguageEN15520 = 1169303521;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40016-EN-156-2-0
+        /// 箭雨
+        /// </summary>
+        public const int LGLegacyLanguageEN15620 = 1377230863;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40016-CN-156-3-0
+        /// 凝神射击
+        /// </summary>
+        public const int LGLegacyLanguageCN15630 = 161499926;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40017-EN-157-2-0
+        /// 飞箭术
+        /// </summary>
+        public const int LGLegacyLanguageEN15720 = 1112553749;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40017-CN-157-3-0
+        /// 乱箭飞舞
+        /// </summary>
+        public const int LGLegacyLanguageCN15730 = 2069271636;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40018-EN-158-2-0
+        /// 乱砍
+        /// </summary>
+        public const int LGLegacyLanguageEN15820 = 280240695;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40019-EN-159-2-0
+        /// 双剑刺杀
+        /// </summary>
+        public const int LGLegacyLanguageEN15920 = 1301972929;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40020-EN-160-2-0
+        /// 狂风斩
+        /// </summary>
+        public const int LGLegacyLanguageEN16020 = 719749293;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40021-EN-161-2-0
+        /// 绞喉
+        /// </summary>
+        public const int LGLegacyLanguageEN16120 = 1106613463;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40022-EN-162-2-0
+        /// 怒斩
+        /// </summary>
+        public const int LGLegacyLanguageEN16220 = 1355666485;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40023-EN-163-2-0
+        /// 猛击
+        /// </summary>
+        public const int LGLegacyLanguageEN16320 = 1897658755;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40024-EN-164-2-0
+        /// 谋杀
+        /// </summary>
+        public const int LGLegacyLanguageEN16420 = 240110637;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40025-EN-165-2-0
+        /// 火球术
+        /// </summary>
+        public const int LGLegacyLanguageEN16520 = 978583319;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40026-EN-166-2-0
+        /// 电击术
+        /// </summary>
+        public const int LGLegacyLanguageEN16620 = 1314621541;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40027-EN-167-2-0
+        /// 冰霜风暴
+        /// </summary>
+        public const int LGLegacyLanguageEN16720 = 1055636139;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40028-EN-168-2-0
+        /// 瞬移术
+        /// </summary>
+        public const int LGLegacyLanguageEN16820 = 150275165;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40029-EN-169-2-0
+        /// 雷电术
+        /// </summary>
+        public const int LGLegacyLanguageEN16920 = 2057843671;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40030-EN-170-2-0
+        /// 火雨
+        /// </summary>
+        public const int LGLegacyLanguageEN17020 = 126381315;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40031-EN-171-2-0
+        /// 毒球术
+        /// </summary>
+        public const int LGLegacyLanguageEN17120 = 603499477;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40032-EN-172-2-0
+        /// 治疗术
+        /// </summary>
+        public const int LGLegacyLanguageEN17220 = 1736178531;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-40033-EN-173-2-0
+        /// 生命输送
+        /// </summary>
+        public const int LGLegacyLanguageEN17320 = 1885489121;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50000-EN-175-2-0
+        /// 力量
+        /// </summary>
+        public const int LGLegacyLanguageEN17520 = 864403140;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50001-EN-176-2-0
+        /// 敏捷
+        /// </summary>
+        public const int LGLegacyLanguageEN17620 = 1375920208;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50002-EN-177-2-0
+        /// 智力
+        /// </summary>
+        public const int LGLegacyLanguageEN17720 = 915522916;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50003-EN-178-2-0
+        /// 耐力
+        /// </summary>
+        public const int LGLegacyLanguageEN17820 = 1382553160;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50004-EN-179-2-0
+        /// 精神
+        /// </summary>
+        public const int LGLegacyLanguageEN17920 = 960904084;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50005-EN-180-2-0
+        /// 命中
+        /// </summary>
+        public const int LGLegacyLanguageEN18020 = 1857152773;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50008-EN-183-2-0
+        /// 圣光伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN18320 = 678741041;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50009-EN-184-2-0
+        /// 火焰伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN18420 = 1646095709;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50010-EN-185-2-0
+        /// 冰霜伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN18520 = 1307105220;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50011-EN-186-2-0
+        /// 黑暗伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN18620 = 96535656;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50012-EN-187-2-0
+        /// 暴击
+        /// </summary>
+        public const int LGLegacyLanguageEN18720 = 1291847612;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50013-EN-188-2-0
+        /// 致命一击
+        /// </summary>
+        public const int LGLegacyLanguageEN18820 = 2109698088;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50014-EN-189-2-0
+        /// 物品等级:%d
+        /// </summary>
+        public const int LGLegacyLanguageEN18920 = 1474758588;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50015-EN-190-2-0
+        /// 职业:%s
+        /// </summary>
+        public const int LGLegacyLanguageEN19020 = 280732651;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50017-EN-192-2-0
+        /// 部位:%s
+        /// </summary>
+        public const int LGLegacyLanguageEN19220 = 63488859;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50022-EN-197-2-0
+        /// 关闭
+        /// </summary>
+        public const int LGLegacyLanguageEN19720 = 706721428;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50023-EN-198-2-0
+        /// 打开背包
+        /// </summary>
+        public const int LGLegacyLanguageEN19820 = 294227736;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50024-EN-199-2-0
+        /// 免费
+        /// </summary>
+        public const int LGLegacyLanguageEN19920 = 1785846436;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50025-EN-200-2-0
+        /// 白色插槽
+        /// </summary>
+        public const int LGLegacyLanguageEN20020 = 2140617054;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50026-EN-201-2-0
+        /// 绿色插槽
+        /// </summary>
+        public const int LGLegacyLanguageEN20120 = 702286590;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50027-EN-202-2-0
+        /// 蓝色插槽
+        /// </summary>
+        public const int LGLegacyLanguageEN20220 = 1657599510;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50028-EN-203-2-0
+        /// 紫色插槽
+        /// </summary>
+        public const int LGLegacyLanguageEN20320 = 339570502;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50029-EN-204-2-0
+        /// 橙色插槽
+        /// </summary>
+        public const int LGLegacyLanguageEN20420 = 1646343398;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50030-EN-205-2-0
+        /// 红色插槽
+        /// </summary>
+        public const int LGLegacyLanguageEN20520 = 776098223;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50031-EN-206-2-0
+        /// 多彩插槽
+        /// </summary>
+        public const int LGLegacyLanguageEN20620 = 982556375;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50032-EN-207-2-0
+        /// %d级
+        /// </summary>
+        public const int LGLegacyLanguageEN20720 = 1250432823;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50033-EN-208-2-0
+        /// %d伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN20820 = 761869271;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-50034-EN-209-2-0
+        /// %d护甲
+        /// </summary>
+        public const int LGLegacyLanguageEN20920 = 278654375;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60000-EN-210-2-0
+        /// 金币
+        /// </summary>
+        public const int LGLegacyLanguageEN21020 = 2104579515;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60001-EN-211-2-0
+        /// 晶石
+        /// </summary>
+        public const int LGLegacyLanguageEN21120 = 802186549;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60002-EN-212-2-0
+        /// 钻石
+        /// </summary>
+        public const int LGLegacyLanguageEN21220 = 778077279;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60003-EN-213-2-0
+        /// 腰带
+        /// </summary>
+        public const int LGLegacyLanguageEN21320 = 339564557;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60004-EN-214-2-0
+        /// 胸甲
+        /// </summary>
+        public const int LGLegacyLanguageEN21420 = 140709163;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60005-EN-215-2-0
+        /// 头饰
+        /// </summary>
+        public const int LGLegacyLanguageEN21520 = 1550569789;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60006-EN-216-2-0
+        /// 面具
+        /// </summary>
+        public const int LGLegacyLanguageEN21620 = 774062023;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60007-EN-217-2-0
+        /// 手套
+        /// </summary>
+        public const int LGLegacyLanguageEN21720 = 1211220709;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60008-EN-218-2-0
+        /// 发型
+        /// </summary>
+        public const int LGLegacyLanguageEN21820 = 1741912603;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60009-EN-219-2-0
+        /// 刘海
+        /// </summary>
+        public const int LGLegacyLanguageEN21920 = 194608421;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60010-EN-220-2-0
+        /// 帽子
+        /// </summary>
+        public const int LGLegacyLanguageEN22020 = 1445622403;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60011-EN-221-2-0
+        /// 头盔
+        /// </summary>
+        public const int LGLegacyLanguageEN22120 = 183717285;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60012-EN-222-2-0
+        /// 鞋子
+        /// </summary>
+        public const int LGLegacyLanguageEN22220 = 943670287;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60013-EN-223-2-0
+        /// 肩甲
+        /// </summary>
+        public const int LGLegacyLanguageEN22320 = 1857717573;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60014-EN-224-2-0
+        /// 主手
+        /// </summary>
+        public const int LGLegacyLanguageEN22420 = 1458328435;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60014-CN-224-3-0
+        /// 武器
+        /// </summary>
+        public const int LGLegacyLanguageCN22430 = 1786240630;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60015-EN-225-2-0
+        /// 副手
+        /// </summary>
+        public const int LGLegacyLanguageEN22520 = 40726189;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60016-EN-226-2-0
+        /// 戒指
+        /// </summary>
+        public const int LGLegacyLanguageEN22620 = 77418295;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60017-EN-227-2-0
+        /// 饰品
+        /// </summary>
+        public const int LGLegacyLanguageEN22720 = 1813418109;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60018-CN-228-3-0
+        /// 战士
+        /// </summary>
+        public const int LGLegacyLanguageCN22830 = 310852710;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60019-CN-229-3-0
+        /// 猎人
+        /// </summary>
+        public const int LGLegacyLanguageCN22930 = 1815855976;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60020-CN-230-3-0
+        /// 盗贼
+        /// </summary>
+        public const int LGLegacyLanguageCN23030 = 475540546;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60021-CN-231-3-0
+        /// 法师
+        /// </summary>
+        public const int LGLegacyLanguageCN23130 = 1319824780;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60022-CN-232-3-0
+        /// 牧师
+        /// </summary>
+        public const int LGLegacyLanguageCN23230 = 353866358;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60023-EN-233-2-0
+        /// 精英关卡
+        /// </summary>
+        public const int LGLegacyLanguageEN23320 = 409192185;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60024-EN-234-2-0
+        /// 英雄考验
+        /// </summary>
+        public const int LGLegacyLanguageEN23420 = 132086823;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60025-EN-235-2-0
+        /// 群体治疗卷轴
+        /// </summary>
+        public const int LGLegacyLanguageEN23520 = 1216545225;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60026-EN-236-2-0
+        /// 群体魔法卷轴
+        /// </summary>
+        public const int LGLegacyLanguageEN23620 = 2145987515;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60027-EN-237-2-0
+        /// 群体防御卷轴
+        /// </summary>
+        public const int LGLegacyLanguageEN23720 = 1682077657;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60028-EN-238-2-0
+        /// 加速卷轴
+        /// </summary>
+        public const int LGLegacyLanguageEN23820 = 584551567;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60029-EN-239-2-0
+        /// 吼叫卷轴
+        /// </summary>
+        public const int LGLegacyLanguageEN23920 = 866997705;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60030-EN-240-2-0
+        /// 嘲讽卷轴
+        /// </summary>
+        public const int LGLegacyLanguageEN24020 = 1372768103;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60031-EN-241-2-0
+        /// 沉默卷轴
+        /// </summary>
+        public const int LGLegacyLanguageEN24120 = 1290857249;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60032-EN-242-2-0
+        /// 生命恢复卷轴
+        /// </summary>
+        public const int LGLegacyLanguageEN24220 = 1864427715;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60033-EN-243-2-0
+        /// 魔法恢复卷轴
+        /// </summary>
+        public const int LGLegacyLanguageEN24320 = 1511029889;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60034-EN-244-2-0
+        /// 金色护盾
+        /// </summary>
+        public const int LGLegacyLanguageEN24420 = 73476431;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-60035-EN-245-2-0
+        /// 小傀儡卷轴
+        /// </summary>
+        public const int LGLegacyLanguageEN24520 = 421618017;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-70000-EN-246-2-0
+        /// <color =  # 0 0 FF00 >装备:%s</color>
+        /// </summary>
+        public const int LGLegacyLanguageEN24620 = 61562253;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-70001-EN-247-2-0
+        /// 使命中概率提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN24720 = 1240773315;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-70002-EN-248-2-0
+        /// 使闪避敌人攻击的概率提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN24820 = 1334540285;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-70003-EN-249-2-0
+        /// 使格挡敌人攻击的概率提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN24920 = 496733567;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-70004-EN-250-2-0
+        /// 使暴击概率提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN25020 = 827375034;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-70005-EN-251-2-0
+        /// 使致命一击概率提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN25120 = 1117478376;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-70006-EN-252-2-0
+        /// 每次攻击额外附加%s光之伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN25220 = 1272732810;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-70007-EN-253-2-0
+        /// 每次攻击额外附加%s火焰伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN25320 = 1045616052;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-70008-EN-254-2-0
+        /// 每次攻击额外附加%s冰霜伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN25420 = 375293626;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-70009-EN-255-2-0
+        /// 每次攻击额外附加%s暗影伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN25520 = 1661473728;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80000-EN-256-2-0
+        /// 命中率提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN25620 = 1447566355;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80002-EN-258-2-0
+        /// +59点冰霜伤害，且减少目标25%攻速，持续1秒
+        /// </summary>
+        public const int LGLegacyLanguageEN25820 = 1544321811;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80003-EN-259-2-0
+        /// +108点冰霜伤害，且减少目标25%攻速，持续1秒
+        /// </summary>
+        public const int LGLegacyLanguageEN25920 = 1592502485;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80004-EN-260-2-0
+        /// +173点冰霜伤害，且减少目标25%攻速，持续1秒
+        /// </summary>
+        public const int LGLegacyLanguageEN26020 = 1327523990;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80005-EN-261-2-0
+        /// +264点冰霜伤害，且减少目标25%攻速，持续1秒
+        /// </summary>
+        public const int LGLegacyLanguageEN26120 = 1672214492;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80006-EN-262-2-0
+        /// +399点冰霜伤害，且减少目标25%攻速，持续1秒
+        /// </summary>
+        public const int LGLegacyLanguageEN26220 = 1055021582;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80007-EN-263-2-0
+        /// +607点冰霜伤害，且减少目标25%攻速，持续1秒
+        /// </summary>
+        public const int LGLegacyLanguageEN26320 = 94689520;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80008-EN-264-2-0
+        /// +934点冰霜伤害，且减少目标25%攻速，持续1秒
+        /// </summary>
+        public const int LGLegacyLanguageEN26420 = 1512213910;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80009-EN-265-2-0
+        /// +%s点火焰伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN26520 = 265615140;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80010-EN-266-2-0
+        /// +1或者118点圣光伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN26620 = 1688890719;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80011-EN-267-2-0
+        /// +1或者274点圣光伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN26720 = 958227469;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80012-EN-268-2-0
+        /// +1或者427点圣光伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN26820 = 1289420863;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80013-EN-269-2-0
+        /// +1或者648点圣光伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN26920 = 284839753;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80014-EN-270-2-0
+        /// +1或者982点圣光伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN27020 = 1065677264;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80015-EN-271-2-0
+        /// +1或者1502点圣光伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN27120 = 1516073734;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80016-EN-272-2-0
+        /// +1或者2919点圣光伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN27220 = 542143528;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80017-EN-273-2-0
+        /// +5黑暗伤害,持续3秒
+        /// </summary>
+        public const int LGLegacyLanguageEN27320 = 497017890;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80018-EN-274-2-0
+        /// +20黑暗伤害,持续3秒
+        /// </summary>
+        public const int LGLegacyLanguageEN27420 = 347714104;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80019-EN-275-2-0
+        /// +27黑暗伤害,持续3秒
+        /// </summary>
+        public const int LGLegacyLanguageEN27520 = 1562981678;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80020-EN-276-2-0
+        /// +36黑暗伤害,持续3秒
+        /// </summary>
+        public const int LGLegacyLanguageEN27620 = 716348687;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80021-EN-277-2-0
+        /// +58黑暗伤害,持续3秒
+        /// </summary>
+        public const int LGLegacyLanguageEN27720 = 1152180997;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80022-EN-278-2-0
+        /// +88黑暗伤害,持续3秒
+        /// </summary>
+        public const int LGLegacyLanguageEN27820 = 744538911;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80023-EN-279-2-0
+        /// +133黑暗伤害,持续3秒
+        /// </summary>
+        public const int LGLegacyLanguageEN27920 = 455331457;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80024-EN-280-2-0
+        /// 攻击力提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN28020 = 983225126;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80026-EN-282-2-0
+        /// 防御提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN28220 = 1621205630;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80027-EN-283-2-0
+        /// 法力增加%s点
+        /// </summary>
+        public const int LGLegacyLanguageEN28320 = 1926085992;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80028-EN-284-2-0
+        /// 火焰抗性提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN28420 = 1507839182;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80029-EN-285-2-0
+        /// 冰霜抗性提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN28520 = 1176508036;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80030-EN-286-2-0
+        /// 圣光抗性提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN28620 = 1700433475;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80031-EN-287-2-0
+        /// 黑暗抗性提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN28720 = 444082697;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80033-EN-289-2-0
+        /// 损失的生命值的%s%%转换成法力
+        /// </summary>
+        public const int LGLegacyLanguageEN28920 = 265442029;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80034-EN-290-2-0
+        /// 幸运值增加%s点
+        /// </summary>
+        public const int LGLegacyLanguageEN29020 = 1058444732;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80035-EN-291-2-0
+        /// 命中回蓝+%s
+        /// </summary>
+        public const int LGLegacyLanguageEN29120 = 1813227306;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80036-EN-292-2-0
+        /// +%s力量
+        /// </summary>
+        public const int LGLegacyLanguageEN29220 = 704375988;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80037-EN-293-2-0
+        /// +%s敏捷
+        /// </summary>
+        public const int LGLegacyLanguageEN29320 = 1625697318;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80038-EN-294-2-0
+        /// +%s智力
+        /// </summary>
+        public const int LGLegacyLanguageEN29420 = 1464532844;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80039-EN-295-2-0
+        /// +%s耐力
+        /// </summary>
+        public const int LGLegacyLanguageEN29520 = 1058618362;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80040-EN-296-2-0
+        /// +%s精神
+        /// </summary>
+        public const int LGLegacyLanguageEN29620 = 1049946787;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80041-EN-297-2-0
+        /// +%s点生命
+        /// </summary>
+        public const int LGLegacyLanguageEN29720 = 55448417;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80042-EN-298-2-0
+        /// 命中吸血+%s
+        /// </summary>
+        public const int LGLegacyLanguageEN29820 = 1041004155;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80044-EN-300-2-0
+        /// 生命恢复增加%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN30020 = 1954454991;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80045-EN-301-2-0
+        /// 攻速增加%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN30120 = 1951448405;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80046-EN-302-2-0
+        /// 格挡概率提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN30220 = 862502887;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80049-EN-305-2-0
+        /// 反弹%s%%伤害
+        /// </summary>
+        public const int LGLegacyLanguageEN30520 = 781906589;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80050-EN-306-2-0
+        /// 生命提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN30620 = 582359986;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-80051-EN-307-2-0
+        /// 法力提高%s%%
+        /// </summary>
+        public const int LGLegacyLanguageEN30720 = 230399008;
+        /// <summary>
         /// LG-LoginServerConfig-LoginServer-1-Name-3-2-0
         /// 1 区 · 本地演示
         /// </summary>

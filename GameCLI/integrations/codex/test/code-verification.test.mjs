@@ -61,6 +61,13 @@ test('system verification still enforces editor and shader names without applyin
 
 test('confirmed lifecycle, events, routes, scenes and animation conventions have bounded checks',async()=>{
  const cases=[
+  ['parameter-shadow','class A { int value; A(int value) { this.value = value; } }','OX035',1],
+  ['parameter-transform','class A { object commands; A(object commands) { this.commands = Wrap(commands); } }','OX035',1],
+  ['parameter-method','class A { int value; void Set(int value) { this.value = value; } }','OX035',1],
+  ['parameter-renamed','class A { int value; A(int inputValue) { value = inputValue; } }','OX035',0],
+  ['this-argument','class A { void Run() { Register(this); } }','OX035',0],
+  ['extension-this','static class A { static void Run(this string text) {} }','OX035',0],
+  ['this-text','class A { string text = "this.value = value"; /* this.value */ }','OX035',0],
   ['event','class A { void Go() { dispatcher.DispatchEvent(new Ready()); } }','OX024',1],
   ['event-ok','class A { void Go() { XPluginUtility.FireEvent(new Ready()); XPluginUtility.PostEvent(new Ready()); } }','OX024',0],
   ['conditional-event','class A { void Go() { dispatcher?.DispatchEvent(new Ready()); } }','OX024',1],
@@ -106,7 +113,9 @@ public class LoginSystem
     /// <summary>Run a callback.</summary>
     public void Run()
     {
-        System.Action callback = () => { };
+        System.Action callback = () =>
+        {
+        };
         string example = "public int m_Fake => 1;";
     }
 }
@@ -172,9 +181,9 @@ test('multiline initialized locals require separation on both sides, including c
   ['nested-lambda',wrap(`Register();\nSystem.Action callback = () => {\n${initializer}\n};\nRegister();`),0],
  ];
  const report=await analyzeCode(cases.map(([name,content])=>({path:name+'.cs',content})));
- assert.equal(report.policy,'oathx-code/10');
+ assert.equal(report.policy,'oathx-code/12');
  assert.match(report.policySha256,/^[a-f0-9]{64}$/);
- assert.equal(report.rules.length,32);
+ assert.equal(report.rules.length,36);
  for(const [name,,expected] of cases)assert.equal(report.issues.filter(i=>i.file===name+'.cs'&&i.rule==='OX018').length,expected,name);
 });
 

@@ -3,10 +3,14 @@ using System.Linq.Expressions;
 using System.Reflection;
 using Oathx.Entity;
 
-/// <summary>Builds lowercase storage keys from system, entity and member metadata.</summary>
+/// <summary>
+/// Builds lowercase storage keys from system, entity and member metadata.
+/// </summary>
 public static class StorageKey
 {
-    /// <summary>Build a key for a direct public entity property or field.</summary>
+    /// <summary>
+    /// Build a key for a direct public entity property or field.
+    /// </summary>
     /// <typeparam name="TSystem">Owning system whose name ends in System.</typeparam>
     /// <typeparam name="TEntity">Entity that owns the stored member.</typeparam>
     /// <param name="member">Direct member selector, without evaluating its value.</param>
@@ -15,9 +19,6 @@ public static class StorageKey
         where TSystem : RuntimeSystem
         where TEntity : XEntity
     {
-        if (member == null)
-            throw new ArgumentNullException(nameof(member));
-
         Expression body = member.Body;
         if (body is UnaryExpression conversion && conversion.NodeType == ExpressionType.Convert)
             body = conversion.Operand;

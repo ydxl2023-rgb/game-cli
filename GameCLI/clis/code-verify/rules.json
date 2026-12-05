@@ -1,5 +1,5 @@
 {
-  "version": "oathx-code/10",
+  "version": "oathx-code/12",
   "rules": [
     {
       "id": "CS_PARSE",
@@ -160,6 +160,26 @@
       "id": "OX031",
       "severity": "error",
       "description": "自有资产文件和 C# 类型按职责命名，禁止工单编号前缀；覆盖 Editor、探针和 Shader 文件"
+    },
+    {
+      "id": "OX032",
+      "severity": "error",
+      "description": "块 Lambda 和匿名委托的开括号必须另起一行"
+    },
+    {
+      "id": "OX033",
+      "severity": "error",
+      "description": "控制语句的执行体必须换行，else if 保持连续"
+    },
+    {
+      "id": "OX034",
+      "severity": "error",
+      "description": "含块回调的独立调用与相邻语句之间必须空行"
+    },
+    {
+      "id": "OX035",
+      "severity": "error",
+      "description": "形参与成员重名时重命名形参，禁止使用 this. 消除歧义"
     }
   ],
   "initializerSpacing": {

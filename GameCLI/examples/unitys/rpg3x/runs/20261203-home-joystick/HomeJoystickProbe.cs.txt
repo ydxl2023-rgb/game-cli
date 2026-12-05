@@ -1,0 +1,190 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Oathx.Battle;
+using Oathx.Core;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class HomeJoystickProbe
+{
+    const string output = "../runs/20261203-home-joystick";
+    static HomeJoystickProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/HomeJoystickProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        var mode = File.ReadAllText(marker).Trim(); File.Delete(marker);
+        if (mode == "prepare")
+        {
+            foreach (var root in Enumerable.Range(0, SceneManager.sceneCount)
+                .SelectMany(i => SceneManager.GetSceneAt(i).GetRootGameObjects())
+                .SelectMany(r => r.GetComponentsInChildren<Transform>(true))
+                .Where(t => t.name == "HomeJoystick" || t.name == "UIHomeJoystick")
+                .Select(t => t.gameObject).ToArray())
+            {
+                if (PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(root)
+                    == "Assets/Data/Widgets/Home/HomeJoystick.prefab")
+                    UnityEngine.Object.DestroyImmediate(root);
+            }
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(
+                AssetDatabase.GUIDToAssetPath("9cc22a46d753150469d6fd31221de411"));
+            return;
+        }
+        if (!EditorApplication.isPlaying) return;
+        Application.runInBackground = true;
+        File.WriteAllText(output + "/unity-result.txt", "RUNNING\n");
+        XCoroutine.Run(Guard(Verify()));
+    }
+    static IEnumerator Guard(IEnumerator sequence)
+    {
+        while (true)
+        {
+            bool next;
+            try { next = sequence.MoveNext(); }
+            catch (Exception e) { File.AppendAllText(output + "/unity-result.txt", "FAIL " + e); Debug.LogException(e); yield break; }
+            if (!next) yield break;
+            yield return sequence.Current;
+        }
+    }
+    static IEnumerator Verify()
+    {
+        var deadline = Time.realtimeSinceStartup + 25;
+        while (!UnityEngine.Object.FindObjectOfType<UILogin>() && Time.realtimeSinceStartup < deadline) yield return null;
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 25;
+        HomeWorld world = null;
+        while (Time.realtimeSinceStartup < deadline)
+        {
+            world = UnityEngine.Object.FindObjectOfType<HomeWorld>();
+            if (world && world.runtime != null && !UnityEngine.Object.FindObjectOfType<UILogin>()) break;
+            yield return null;
+        }
+        Require(world && world.runtime != null, "actual Login -> Home");
+        var stick = UnityEngine.Object.FindObjectOfType<HomeJoystick>();
+        File.AppendAllText(output + "/unity-result.txt", "sticks=" + string.Join(";", UnityEngine.Object.FindObjectsOfType<HomeJoystick>().Select(s => s.transform.root.name + ":" + s.gameObject.scene.name + ":" + s.GetInstanceID())) + "\n");
+        Require(stick && UnityEngine.Object.FindObjectsOfType<HomeJoystick>().Length == 1, "one joystick");
+        Canvas.ForceUpdateCanvases();
+        var pad = (RectTransform)stick.transform;
+        var handle = (RectTransform)pad.Find("Handle");
+        var center = RectTransformUtility.WorldToScreenPoint(null, pad.TransformPoint(pad.rect.center));
+        var edge = RectTransformUtility.WorldToScreenPoint(null, pad.TransformPoint(pad.rect.center + Vector2.right * 250));
+        var press = new PointerEventData(EventSystem.current) { pointerId = 101, position = center };
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerDownHandler);
+        Require(stick.pressed && stick.axis == Vector2.zero, "center dead zone");
+        var other = new PointerEventData(EventSystem.current) { pointerId = 102, position = edge };
+        ExecuteEvents.Execute(stick.gameObject, other, ExecuteEvents.pointerDownHandler);
+        ExecuteEvents.Execute(stick.gameObject, other, ExecuteEvents.dragHandler);
+        ExecuteEvents.Execute(stick.gameObject, other, ExecuteEvents.pointerUpHandler);
+        Require(stick.pressed && stick.axis == Vector2.zero, "second pointer cannot take or release ownership");
+        press.position = edge;
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.dragHandler);
+        Require(Mathf.Abs(stick.axis.magnitude - 1f) < .001f && handle.anchoredPosition.x > 79,
+            "drag clamped at authored radius");
+        Require(stick.BlocksPointer(101, new Vector2(-1000,-1000)), "owner retained outside pad");
+        var actor = world.runtime.GetActors()[0];
+        var view = world.GetComponentsInChildren<Animator>().Single().transform;
+        var before = view.position;
+        var camera = UnityEngine.Object.FindObjectOfType<HomeCamera>();
+        var panField = typeof(HomeCamera).GetField("pan", BindingFlags.Instance | BindingFlags.NonPublic);
+        var pan = (Vector3)panField.GetValue(camera);
+        foreach (var direction in new[] { Vector2.right, Vector2.up, Vector2.left, Vector2.down })
+        {
+            press.position = RectTransformUtility.WorldToScreenPoint(null,
+                pad.TransformPoint(pad.rect.center + direction * 250));
+            ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.dragHandler);
+            yield return new WaitForSeconds(1.2f);
+            File.AppendAllText(output + "/unity-result.txt", "direction=" + direction + " axis=" + stick.axis
+                + " pressed=" + stick.pressed + " before=" + before + " after=" + view.position
+                + " tick=" + world.runtime.currentTick + " input=" + actor.input.GetType().Name
+                + " keyboard=" + typeof(HomeWorld).GetField("keyboardMoving", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(world)
+                + "\n");
+            if (Vector3.Distance(before, view.position) > .1f) break;
+        }
+        Require(Vector3.Distance(before, view.position) > .1f, "joystick drives battle navigation");
+        Require((Vector3)panField.GetValue(camera) == pan, "joystick does not pan camera");
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerUpHandler);
+        Require(!stick.pressed && stick.axis == Vector2.zero && handle.anchoredPosition == Vector2.zero,
+            "outside release resets control");
+        yield return new WaitForSeconds(.8f);
+        var stopped = view.position;
+        yield return new WaitForSeconds(.5f);
+        Require(Vector3.Distance(stopped, view.position) < .001f, "release stops navigation");
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerDownHandler);
+        actor.SetInput(new AIMaster(actor));
+        yield return new WaitForSeconds(.6f);
+        Require(!stick.pressed && stick.axis == Vector2.zero, "input replacement cancels held gesture");
+        stopped = view.position;
+        yield return new WaitForSeconds(.4f);
+        Require(Vector3.Distance(stopped, view.position) < .001f, "replacement does not reuse old direction");
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerDownHandler);
+        stick.enabled = false;
+        Require(!stick.pressed && stick.axis == Vector2.zero, "disable cancels gesture");
+        stick.enabled = true;
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerDownHandler);
+        stick.SendMessage("OnApplicationFocus", false);
+        Require(!stick.pressed && stick.axis == Vector2.zero, "focus loss cancels gesture");
+        var clickTarget = view.position + Vector3.forward * 4;
+        Require(world.RequestMove(clickTarget), "ground route before short joystick gesture");
+        yield return new WaitForSeconds(.25f);
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerDownHandler);
+        ExecuteEvents.Execute(stick.gameObject, press, ExecuteEvents.pointerUpHandler);
+        yield return new WaitForSeconds(.8f);
+        stopped = view.position;
+        yield return new WaitForSeconds(.4f);
+        Require(Vector3.Distance(stopped, view.position) < .001f, "sub-tick joystick gesture cancels old route");
+        var runtime = world.runtime;
+        XPluginUtility.FireEvent(new ReturnToLogin());
+        deadline = Time.realtimeSinceStartup + 20;
+        while ((!UnityEngine.Object.FindObjectOfType<UILogin>() || UnityEngine.Object.FindObjectOfType<HomeWorld>())
+            && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(!UnityEngine.Object.FindObjectOfType<HomeJoystick>() && runtime.GetActors().Count == 0,
+            "leaving Home destroys joystick and runtime");
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 20;
+        while (Time.realtimeSinceStartup < deadline)
+        {
+            world = UnityEngine.Object.FindObjectOfType<HomeWorld>();
+            if (world && world.runtime != null) break;
+            yield return null;
+        }
+        yield return new WaitForSeconds(.5f);
+        Require(UnityEngine.Object.FindObjectsOfType<HomeJoystick>().Length == 1, "reentry creates exactly one joystick");
+        File.AppendAllText(output + "/unity-result.txt", "PASS ALL\n");
+        var watcher = world.gameObject.AddComponent<HomeJoystickWatcher>();
+    }
+    static void ClickLogin()
+    {
+        var login = UnityEngine.Object.FindObjectOfType<UILogin>(); Require(login, "Login exists");
+        var button = login.GetComponentsInChildren<Button>().Single(b => b.name == "Enter");
+        ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
+    }
+    static void Require(bool ok, string name)
+    {
+        if (!ok) throw new Exception(name);
+        File.AppendAllText(output + "/unity-result.txt", "PASS " + name + "\n");
+    }
+}
+
+public sealed class HomeJoystickWatcher : MonoBehaviour
+{
+    void LateUpdate()
+    {
+        if (!Input.GetMouseButtonDown(0) && !Input.GetMouseButtonUp(0)) return;
+        var stick = FindObjectOfType<HomeJoystick>();
+        var point = RectTransformUtility.WorldToScreenPoint(null, stick.transform.position);
+        var results = new System.Collections.Generic.List<RaycastResult>();
+        EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = Input.mousePosition }, results);
+        File.AppendAllText("../runs/20261203-home-joystick/pointer-trace.txt",
+            "down=" + Input.GetMouseButtonDown(0) + " mouse=" + Input.mousePosition + " pad=" + point
+            + " pressed=" + stick.pressed + " axis=" + stick.axis + " hits="
+            + string.Join(",",results.Select(r=>r.gameObject.name)) + "\n");
+    }
+}

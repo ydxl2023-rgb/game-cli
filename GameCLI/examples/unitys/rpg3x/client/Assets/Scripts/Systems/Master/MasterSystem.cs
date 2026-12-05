@@ -3,116 +3,108 @@ using System.Collections;
 using Oathx.Core;
 using UnityEngine;
 
-/// <summary>Coordinates configured Login and Home lifetimes through application events.</summary>
+/// <summary>
+/// Coordinates configured Login and Home lifetimes through application events.
+/// </summary>
 public sealed class MasterSystem : RuntimeSystem
 {
-    /// <summary>Whether a Home activation has been accepted.</summary>
-    private bool homeRequested;
-
-    /// <summary>Whether the configured Home module was actually created.</summary>
-    private bool homeCreated;
-
-    /// <summary>Whether Home is completing its asynchronous cleanup.</summary>
-    private bool closing;
-
-    /// <summary>Failure result retained until cleanup completes.</summary>
-    private bool failed;
-
-    /// <summary>Register the local navigation event boundary.</summary>
+    /// <summary>
+    /// Register the local navigation event boundary.
+    /// </summary>
     /// <returns>True after subscriptions are installed.</returns>
     public override bool OnActive()
     {
-        Subscribe<LocalHomeEntryRequested>(OnEntry);
+        Subscribe<LoginSucceeded>(OnEntry);
         Subscribe<HomeReady>(OnReady);
-        Subscribe<HomeLoadFailed>(OnFailure);
-        Subscribe<ReturnToLogin>(OnReturn);
+        Subscribe<HomeLoadFailed>(OnCloseHome);
+        Subscribe<ReturnToLogin>(OnCloseHome);
         Subscribe<HomeClosed>(OnClosed);
 
         return true;
     }
 
-    /// <summary>Invalidate pending coordinator work before plugin teardown.</summary>
+    /// <summary>
+    /// Release coordinator subscriptions before plugin teardown.
+    /// </summary>
     public override void OnDetive()
     {
         UnsubscribeAll();
-        homeRequested = false;
-        homeCreated = false;
-        closing = false;
     }
 
-    /// <summary>Accept at most one local scene entry.</summary>
-    /// <param name="request">Local entry intent.</param>
-    private void OnEntry(LocalHomeEntryRequested request)
+    /// <summary>
+    /// Activate Home after login succeeds.
+    /// </summary>
+    /// <param name="request">Successful login notification.</param>
+    /// <returns>True when activation was scheduled.</returns>
+    private bool OnEntry(LoginSucceeded request)
     {
-        if (homeRequested || closing)
-            return;
-
-        homeRequested = true;
-        failed = false;
         XCoroutine.Run(EnterHome());
+
+        return true;
     }
 
-    /// <summary>Activate Home after dispatch iteration has finished.</summary>
+    /// <summary>
+    /// Activate Home outside the event dispatcher iteration.
+    /// </summary>
     /// <returns>Deferred activation.</returns>
     private IEnumerator EnterHome()
     {
         yield return null;
-        if (!IsActive() || !homeRequested || closing)
+        if (!IsActive())
             yield break;
 
         try
         {
             dispatcher.Load(Resolve(Config.Excel.SYSTEM_HOME));
-            homeCreated = true;
         }
         catch (Exception exception)
         {
             Debug.LogWarning("Home activation failed: " + exception.Message);
-            homeRequested = false;
             XPluginUtility.FireEvent(new LoginEntryReset { failed = true });
         }
     }
 
-    /// <summary>Close Login only after Home has reported readiness.</summary>
-    /// <param name="result">Scene readiness notification.</param>
-    private void OnReady(HomeReady result)
+    /// <summary>
+    /// Close Login after Home reports readiness.
+    /// </summary>
+    /// <param name="result">Home readiness notification.</param>
+    /// <returns>True when the handoff was scheduled.</returns>
+    private bool OnReady(HomeReady result)
     {
-        if (homeRequested && !closing)
-            XCoroutine.Run(FinishEntry());
+        XCoroutine.Run(FinishEntry());
+
+        return true;
     }
 
-    /// <summary>Finish the handoff outside the event dispatcher iteration.</summary>
+    /// <summary>
+    /// Finish the handoff outside the event dispatcher iteration.
+    /// </summary>
     /// <returns>Deferred Login removal.</returns>
     private IEnumerator FinishEntry()
     {
         yield return null;
-        if (!IsActive() || !homeRequested || closing)
+        if (!IsActive())
             yield break;
 
         dispatcher.Unload(Resolve(Config.Excel.SYSTEM_LOGIN));
         XApp.GetSingleton().HideLaunch();
     }
 
-    /// <summary>Keep Login visible while failed Home resources are released.</summary>
-    /// <param name="result">Load failure notification.</param>
-    private void OnFailure(HomeLoadFailed result)
+    /// <summary>
+    /// Unload Home after a return request or load failure.
+    /// </summary>
+    /// <param name="request">Return or failure notification.</param>
+    /// <returns>True when unloading was scheduled.</returns>
+    private bool OnCloseHome(IEvent request)
     {
-        failed = true;
-        OnReturn(new ReturnToLogin());
-    }
-
-    /// <summary>Request cleanup once, retaining the transition lock until completion.</summary>
-    /// <param name="request">Return intent.</param>
-    private void OnReturn(ReturnToLogin request)
-    {
-        if (!homeRequested || closing)
-            return;
-
-        closing = true;
         XCoroutine.Run(CloseHome());
+
+        return true;
     }
 
-    /// <summary>Deactivate Home outside dispatcher iteration.</summary>
+    /// <summary>
+    /// Deactivate Home outside the event dispatcher iteration.
+    /// </summary>
     /// <returns>Deferred cleanup request.</returns>
     private IEnumerator CloseHome()
     {
@@ -120,21 +112,24 @@ public sealed class MasterSystem : RuntimeSystem
         if (!IsActive())
             yield break;
 
-        if (homeCreated)
-            dispatcher.Unload(Resolve(Config.Excel.SYSTEM_HOME));
-        else
-            OnClosed(new HomeClosed());
+        dispatcher.Unload(Resolve(Config.Excel.SYSTEM_HOME));
     }
 
-    /// <summary>Restore Login only after the owned scene has disappeared.</summary>
+    /// <summary>
+    /// Restore Login after Home has released its scene.
+    /// </summary>
     /// <param name="result">Cleanup notification.</param>
-    private void OnClosed(HomeClosed result)
+    /// <returns>True when Login restoration was scheduled.</returns>
+    private bool OnClosed(HomeClosed result)
     {
-        if (closing)
-            XCoroutine.Run(RestoreLogin());
+        XCoroutine.Run(RestoreLogin());
+
+        return true;
     }
 
-    /// <summary>Reopen Login and clear its busy state after registry removal.</summary>
+    /// <summary>
+    /// Reopen Login after the module registry has processed removal.
+    /// </summary>
     /// <returns>Deferred restoration.</returns>
     private IEnumerator RestoreLogin()
     {
@@ -142,14 +137,13 @@ public sealed class MasterSystem : RuntimeSystem
         if (!IsActive())
             yield break;
 
-        homeRequested = false;
-        homeCreated = false;
-        closing = false;
         dispatcher.Load(Resolve(Config.Excel.SYSTEM_LOGIN));
-        XPluginUtility.FireEvent(new LoginEntryReset { failed = failed });
+        XPluginUtility.FireEvent(new LoginEntryReset());
     }
 
-    /// <summary>Resolve a system through the exported product catalog.</summary>
+    /// <summary>
+    /// Resolve a system through the exported product catalog.
+    /// </summary>
     /// <param name="id">Configured system identifier.</param>
     /// <returns>The configured runtime module type.</returns>
     private static Type Resolve(int id)

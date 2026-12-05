@@ -1,0 +1,39 @@
+PASS create and isolate trusted defaults
+PASS revision and unlocked
+PASS reply requires XNetRpc.Update after worker Update
+PASS request serialized before caller mutation
+PASS registered response observer receives packet
+PASS unregistered observer receives no later packet
+PASS same generated RPC uses replacement socket route and serialization
+PASS route switch preserves accepted local request reply
+PASS replacing route closes session but preserves owned server
+PASS SQLite lock acquired for nonblocking test
+PASS serialized request does not wait for SQL worker
+PASS serialized request completes after lock released
+PASS response isolation
+PASS request correlations
+PASS idempotent GUID
+PASS invalid configuration
+PASS server disk reopen
+PASS legacy import
+PASS extension precision
+PASS legacy file untouched
+PASS complete graph import including unknown attribute IDs and decimal precision
+PASS database authority
+PASS bad import rejected
+PASS failed import rolls back rows
+PASS bad import can retry
+PASS backup import
+PASS HomeEntity initial apply
+PASS HomeEntity preserves owned hero identity
+PASS HomeEntity owns detached state
+PASS HomeEntity rejects stale revision
+PASS HomeEntity invalid apply is atomic
+PASS HomeEntity destroys client state
+PASS HomeEntity storage-free boundary
+PASS relational equipment progression and extension tables
+PASS 100 serialized concurrent requests complete
+PASS application shutdown discards unobserved reply
+PASS custom hash request admitted through actual protocol map
+PASS custom hash reply resolved through CallLocal and Update
+Assertions=38

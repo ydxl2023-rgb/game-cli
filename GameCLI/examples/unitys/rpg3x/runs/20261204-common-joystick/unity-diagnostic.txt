@@ -1,0 +1,19 @@
+RUNNING
+PASS Login exists
+PASS protocol rejection keeps Login available
+PASS Login exists
+PASS Host Login enters running Home
+PASS moved camera and joystick scripts remain bound
+PASS moved scene bindings remain attached
+PASS login applies server authorization
+PASS center dead zone
+PASS second pointer cannot steal or release first
+center=(540.00, 230.00) edge=(790.00, 230.00) scale=(1.00, 1.00, 1.00) pointer=101
+FAIL UnityEngine.UnassignedReferenceException: The variable pad of UIJoystick has not been assigned.
+You probably need to assign the pad variable of the UIJoystick script in the inspector.
+  at (wrapper managed-to-native) UnityEngine.Transform.get_rotation_Injected(UnityEngine.Transform,UnityEngine.Quaternion&)
+  at UnityEngine.Transform.get_rotation () [0x00000] in <37cc348edc804f4cb176b63962c716e7>:0 
+  at UnityEngine.RectTransformUtility.ScreenPointToWorldPointInRectangle (UnityEngine.RectTransform rect, UnityEngine.Vector2 screenPoint, UnityEngine.Camera cam, UnityEngine.Vector3& worldPoint) [0x00019] in <9e8fa058125c485cb81bdaa9cefdfad5>:0 
+  at UnityEngine.RectTransformUtility.ScreenPointToLocalPointInRectangle (UnityEngine.RectTransform rect, UnityEngine.Vector2 screenPoint, UnityEngine.Camera cam, UnityEngine.Vector2& localPoint) [0x0000c] in <9e8fa058125c485cb81bdaa9cefdfad5>:0 
+  at HomePartitionProbe+<Verify>d__7.MoveNext () [0x00545] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:112 
+  at HomePartitionProbe+<Guard>d__6.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:62 

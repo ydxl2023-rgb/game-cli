@@ -1,0 +1,49 @@
+using System;
+using System.IO;
+using UnityEngine;
+using UnityEditor;
+using Oathx.Pathfinder;
+using Oathx.Battle.Maths;
+[InitializeOnLoad]
+public static class OverloadProbe
+{
+ static OverloadProbe(){EditorApplication.update+=Run;}
+ static void Check(bool value,string message){if(!value)throw new Exception(message);}
+ static void Run()
+ {
+  const string request="Library/OverloadProbe.request";
+  if(!File.Exists(request)||EditorApplication.isCompiling)return;
+  File.Delete(request);
+  try
+  {
+   var cells=new bool[64];Array.Fill(cells,true);
+   var map=new GridMap(8,8,f64.FromInt(2),F64Vector3D.FromFloat(-10,0,20),cells,new f64[64],f64.One,true);
+   var nav=new PathfinderService(map);
+   var start=new Vector3(-8.5f,99,22.5f);var goal=new Vector3(3,77,33);
+   Check(nav.TryFindPath(start,goal,out var path)&&path.status==PathStatus.Success,"world route");
+   Check(nav.TryWorldToCell(start,out var cell)&&cell.x==0&&cell.z==1,"conversion");
+   foreach(float value in new[]{float.NaN,float.PositiveInfinity,float.NegativeInfinity,float.MaxValue,2147483648f})
+   {
+    var invalid=new Vector3(value,0,20);
+    Check(!nav.TryFindPath(invalid,goal,out path)&&path.status==PathStatus.InvalidStart,"invalid start");
+    Check(!nav.TryFindPath(start,invalid,out path)&&path.status==PathStatus.InvalidGoal,"invalid goal");
+    Check(!nav.TryAddAgent(2,invalid,4f)&&!nav.TrySetDestination(2,invalid),"invalid mutation");
+    Check(nav.IsBlocked(invalid),"invalid blocked");
+   }
+   Check(!nav.TryFindPath(start,new Vector3(6,0,22),out path)&&path.status==PathStatus.InvalidGoal,"upper bound");
+   nav.TrySetObstacle(4,new[]{cell});
+   Check(!nav.TryFindPath(start,new Vector3(float.NaN,0,0),out path)&&path.status==PathStatus.InvalidStart,"blocked start priority");
+   nav.RemoveObstacle(4);
+   Check(nav.TryAddAgent(1,start,4f),"register");
+   Check(nav.TryGetAgentPosition(1,out var position)&&position==new Vector3(-9,0,23),"snap and baked y");
+   Check(!nav.TryAddAgent(2,goal,float.NaN)&&!nav.TryAddAgent(2,goal,0f),"invalid speed");
+   Check(nav.TrySetDestination(1,goal),"set destination");
+   for(int i=0;i<400;i++)nav.Update(f64.Ratio(1,30),2);
+   Check(!nav.HasDestination(1)&&nav.TryGetAgentPosition(1,out position)&&position==new Vector3(3,0,33),"reach goal");
+   bool rejected=false;try{nav.AddAgent(2,new Vector3(float.NaN,0,0),4f);}catch(ArgumentOutOfRangeException){rejected=true;}
+   Check(rejected,"nonTry invalid throws");
+   File.WriteAllText("../runs/20261203-pathfinder-overloads/unity-results.txt","PASS Unity Vector3 route, offset mapping, invalid floats, exclusive bounds, failure priority, registration, world destination reached, position snapshot");
+  }
+  catch(Exception e){File.WriteAllText("Library/OverloadProbe.error.txt",e.ToString());}
+ }
+}

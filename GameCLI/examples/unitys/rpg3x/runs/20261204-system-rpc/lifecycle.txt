@@ -1,0 +1,19 @@
+RUNNING
+PASS registered before activation
+PASS generic and Type repeated Load share one installation
+PASS one registered receiver per module
+PASS Unload immediately unregisters protocol
+PASS duplicate Unload is idempotent
+PASS pending removal rejects premature reload
+PASS reload after Update creates new registered instance
+PASS UnloadAll unregisters and uninstalls
+PASS Install false rejects load
+PASS Install failure cleans installation
+PASS Active false rejects load
+PASS Active failure removes receiver and uninstalls
+PASS Active exception rejects load
+PASS Active exception removes receiver and uninstalls
+PASS UnloadAll reports teardown failure
+PASS UnloadAll continues cleanup after teardown failure
+PASS UnloadAll clears stale removal queue
+PASS ALL

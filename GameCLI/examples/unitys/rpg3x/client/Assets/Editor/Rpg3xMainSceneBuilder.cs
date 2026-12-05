@@ -32,6 +32,10 @@ public static class Rpg3xMainSceneBuilder
     [MenuItem("Rpg3x/Build Home Scene From Blender")]
     public static void Build()
     {
+        if (AssetDatabase.LoadAssetAtPath<TerrainData>("Assets/Data/Terrain/HomeTerrain.asset"))
+            throw new InvalidOperationException(
+                "Home uses Unity Terrain. Edit Home directly or use Rpg3x/Home/Rebuild Navigation.");
+
         JObject identity = JObject.Parse(File.ReadAllText("ProjectSettings/GameCLIProject.json"));
         if ((string)identity["unityProjectId"] != "f07967e6-d02e-446b-a1da-374ec97b101c")
             throw new InvalidOperationException("Unexpected Unity project identity.");

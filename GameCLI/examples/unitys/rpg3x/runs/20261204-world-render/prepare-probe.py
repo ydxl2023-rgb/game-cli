@@ -1,0 +1,11 @@
+from pathlib import Path
+p=Path('GameCLI/examples/unitys/rpg3x/runs/20261203-obstacle-bounds/HomePartitionProbe.cs.txt')
+s=p.read_text(encoding='utf-8-sig').replace('20261203-obstacle-bounds','20261204-world-render').replace('HomeWorld','HomeSceneHost')
+s=s.replace('typeof(HomeSceneHost)\n            .GetField("navigation", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(world)', 'typeof(HomeWorld)\n            .GetField("navigation", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(Logic(world))')
+s=s.replace('typeof(HomeSceneHost).GetField("navigation",\n            BindingFlags.Instance | BindingFlags.NonPublic).GetValue(world)', 'typeof(HomeWorld).GetField("navigation",\n            BindingFlags.Instance | BindingFlags.NonPublic).GetValue(Logic(world))')
+s=s.replace('var positionField = typeof(HomeSceneHost).GetField("position", BindingFlags.Instance | BindingFlags.NonPublic);', 'var positionField = typeof(HomeWorld).GetProperty("position");')
+s=s.replace('positionField.GetValue(world)', 'positionField.GetValue(Logic(world))')
+s=s.replace('typeof(HomeSceneHost).GetField("actorId", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(world)', 'typeof(HomeWorld).GetField("actorId", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(Logic(world))')
+s=s.replace('animator.GetFloat(HomeHeroAnimation.speed)', 'animator.GetFloat(SpeedParameter)')
+s=s.replace('    const string output =', '    const string SpeedParameter = "speed";\n    static HomeWorld Logic(HomeSceneHost host)\n    {\n        return (HomeWorld)typeof(HomeSceneHost).GetField("world", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(host);\n    }\n    const string output =')
+Path('GameCLI/examples/unitys/rpg3x/client/Assets/Editor/HomePartitionProbe.cs').write_text(s,encoding='utf-8')

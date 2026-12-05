@@ -1,0 +1,14 @@
+RUNNING
+PASS Login exists
+PASS protocol rejection keeps Login available
+PASS Login exists
+PASS Host Login enters running Home
+PASS moved camera and joystick scripts remain bound
+PASS moved scene bindings remain attached
+PASS login applies server authorization
+PASS center dead zone
+PASS second pointer cannot steal or release first
+FAIL System.Exception: drag clamps at authored radius
+  at HomePartitionProbe.Require (System.Boolean ok, System.String name) [0x00024] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:212 
+  at HomePartitionProbe+<Verify>d__7.MoveNext () [0x00414] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:108 
+  at HomePartitionProbe+<Guard>d__6.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:62 

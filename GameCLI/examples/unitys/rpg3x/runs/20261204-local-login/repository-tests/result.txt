@@ -1,0 +1,19 @@
+PASS account migration requires hero v1
+PASS migration advances to v2
+PASS reject GUID with separators
+PASS reject whitespace around GUID
+PASS reject invalid server selection
+PASS invalid requests create no account
+PASS initial local login commits profile
+PASS same GUID case insensitive stable identity and refreshed login
+PASS server is last selection only
+PASS another account cannot access existing hero profile
+PASS rejected account leaves metadata unchanged
+PASS hero identity survives account migration
+PASS profile reopens with stable creation and player identity
+PASS schema2 reopened hero keeps authoritative GUID
+PASS different demo server does not create another profile
+PASS migration collision fails explicitly
+PASS failed migration leaves committed schema v1
+PASS migration can retry after failure
+TOTAL 18 passed

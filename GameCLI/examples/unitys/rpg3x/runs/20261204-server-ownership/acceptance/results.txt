@@ -1,0 +1,20 @@
+PASS constructor has no storage side effects
+PASS EnterHome does not create hero
+PASS unauthenticated Home rejected
+PASS generated Host Login Home succeeds
+PASS server defaults match domain hero skills talents equipment
+PASS repeat login retains full hero and item GUIDs
+PASS Login commits account and hero
+PASS existing profile survives changed initial configuration and reopen
+PASS invalid initial configuration fails login
+PASS creation failure rolls back both account and hero
+PASS corrected initial configuration retries successfully
+PASS explicit import preserves entire Hero and precise equipment graph
+PASS explicit import preserves legacy source
+PASS explicit import never overwrites existing SQL hero
+PASS Login reuses imported hero instead of configured defaults
+PASS schema-one fixture preparation completes
+PASS fixture starts at schema one
+PASS schema-one upgrade preserves complete hero including equipment precision
+PASS schema upgrade creates account once
+Assertions=19

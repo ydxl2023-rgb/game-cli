@@ -1,0 +1,7 @@
+PASS mixed method groups preserve order and false does not stop dispatch
+PASS bool subscription returns usable identity
+PASS unsubscribed bool callback is not invoked
+PASS unsubscribe all clears adapted callbacks
+PASS registration during dispatch is deferred
+PASS deferred bool callback runs on following dispatch
+PASS ALL

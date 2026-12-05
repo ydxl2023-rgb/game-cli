@@ -1,0 +1,45 @@
+using System;
+using System.IO;
+using System.Threading.Tasks;
+using Oathx.Sql;
+using UnityEngine;
+
+/// <summary>Temporary standalone verification of the shipped native SQL backend.</summary>
+public sealed class SqlPlayerProbe : MonoBehaviour
+{
+    private Task<string> work;
+    private string output;
+    private void Start()
+    {
+        var directory = Path.Combine(Application.persistentDataPath, "OathxSqlProbe");
+        Directory.CreateDirectory(directory);
+        output = Path.Combine(directory, "result.txt");
+        work = Task.Run(() => RunChecks(Path.Combine(directory, Guid.NewGuid().ToString("N") + ".db")));
+    }
+    private void Update()
+    {
+        if (work == null || !work.IsCompleted) return;
+        var result = work.IsFaulted ? "FAIL " + work.Exception : work.Result;
+        File.WriteAllText(output, result);
+        Debug.Log(result + " output=" + output);
+        work = null;
+        Application.Quit(result.StartsWith("PASS") ? 0 : 1);
+    }
+    public static string RunChecks(string path)
+    {
+        using (var db = SqlDatabase.Open(path))
+        {
+            db.Migrate(1, session => session.Execute("CREATE TABLE hero(id INTEGER PRIMARY KEY, name TEXT, raw INTEGER)"));
+            db.Transaction(session => session.Execute("INSERT INTO hero VALUES(?,?,?)", 1, "小骑士", long.MaxValue));
+            try { db.Transaction(session => { session.Execute("UPDATE hero SET name=?", "rollback"); throw new Exception("rollback"); }); }
+            catch (Exception error) { if (error.Message != "rollback") throw; }
+            var row = db.Query("SELECT * FROM hero")[0];
+            if (row.GetString("name") != "小骑士" || row.GetInt64("raw") != long.MaxValue) throw new Exception("value mismatch");
+        }
+        using (var db = SqlDatabase.Open(path))
+        {
+            if (db.schemaVersion != 1 || (long)db.Scalar("SELECT count(*) FROM hero") != 1) throw new Exception("reopen mismatch");
+            return "PASS SQLite=" + db.Scalar("SELECT sqlite_version()") + " worker-thread CRUD, rollback, migration, Unicode, Int64, reopen";
+        }
+    }
+}

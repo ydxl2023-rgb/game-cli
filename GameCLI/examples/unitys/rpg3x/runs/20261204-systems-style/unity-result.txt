@@ -1,0 +1,743 @@
+RUNNING
+PASS Login exists
+PASS rejected host keeps Login and does not enter Home
+PASS login failure uses configured retry message
+PASS Login exists
+PASS Login exists
+PASS double click sends only one host discovery
+PASS timeout unlocks Login without Home
+PASS late host response after timeout is ignored
+PASS Login exists
+PASS closing Login while host is pending ignores late response
+PASS direct host reply waits for RPC Update
+PASS real direct local host discovery
+PASS direct login reply waits for RPC Update
+PASS real direct local login response
+PASS login commits player identity before world tests
+PASS cancel during RPC closes without loading scene
+PASS cancelled world owns no leftover scene
+PASS observed actual unfinished scene load
+PASS pending load retained while closing
+PASS closing drains load and unloads owned scene
+PASS missing initial actor presentation fails readiness and closes resources
+PASS failed render loading unloads owned scene
+PASS Login exists
+PASS actual Login -> Home
+PASS actual login button completes Host then Login before Home
+PASS duplicate load fails without closing current world
+PASS logic runs only after composition enters Fight
+PASS render runs with composition
+PASS Over suspends simulation without disposal
+PASS Over retains ready presentation
+PASS Over does not tick or close scene
+PASS Home resumes both worlds through Ready and Run
+PASS Unity Terrain size 1024 x 1024
+PASS heightmap resolution 129
+PASS terrain instancing enabled
+PASS Terrain plane Y zero
+PASS actual plank footprint blocked planks_893
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_building-60002-b7518b48efd9358c709d
+PASS actual plank footprint blocked planks_955
+PASS actual plank footprint blocked planks_955
+PASS actual plank footprint blocked planks_955
+PASS actual plank footprint blocked planks_building-60016-35e5792bfb144b03268d
+PASS actual plank footprint blocked planks_building-60016-35e5792bfb144b03268d
+PASS actual plank footprint blocked planks_building-60016-35e5792bfb144b03268d
+PASS actual plank footprint blocked planks_building-60016-35e5792bfb144b03268d
+PASS actual plank footprint blocked planks_834
+PASS actual plank footprint blocked planks_834
+PASS actual plank footprint blocked planks_834
+PASS actual plank footprint blocked planks_building-60016-8cbe24a6440401e860ff
+PASS actual plank footprint blocked planks_building-60016-8cbe24a6440401e860ff
+PASS actual plank footprint blocked planks_building-60016-8cbe24a6440401e860ff
+PASS actual plank footprint blocked planks_building-60016-8cbe24a6440401e860ff
+PASS actual plank footprint blocked planks_building-60016-8cbe24a6440401e860ff
+PASS actual plank footprint blocked planks_building-60016-8cbe24a6440401e860ff
+PASS actual plank footprint blocked planks_building-60016-8cbe24a6440401e860ff
+PASS actual plank footprint blocked planks_building-60016-8cbe24a6440401e860ff
+PASS actual plank footprint blocked planks_building-60016-8cbe24a6440401e860ff
+PASS actual plank footprint blocked planks_building-60019-a3f4dc509a422f394921
+PASS actual plank footprint blocked planks_building-60019-a3f4dc509a422f394921
+PASS actual plank footprint blocked planks_building-60019-a3f4dc509a422f394921
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_building-60019-8414896418effa0392c0
+PASS actual plank footprint blocked planks_902
+PASS actual plank footprint blocked planks_902
+PASS actual plank footprint blocked planks_902
+PASS actual plank footprint blocked planks_902
+PASS actual plank footprint blocked planks_1057
+PASS actual plank footprint blocked planks_1057
+PASS actual plank footprint blocked planks_1057
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_942
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_building-60018-7a60d9bf4bfbb83d795e
+PASS actual plank footprint blocked planks_968
+PASS actual plank footprint blocked planks_968
+PASS actual plank footprint blocked planks_968
+PASS actual plank footprint blocked planks_968
+PASS actual plank footprint blocked planks_968
+PASS actual plank footprint blocked planks_968
+PASS actual plank footprint blocked planks_1237
+PASS actual plank footprint blocked planks_1237
+PASS actual plank footprint blocked planks_1237
+PASS actual plank footprint blocked planks_1237
+PASS actual plank footprint blocked planks_1237
+PASS actual plank footprint blocked planks_1237
+PASS actual plank footprint blocked planks_1237
+PASS actual plank footprint blocked planks_1237
+PASS actual plank footprint blocked planks_1237
+PASS actual plank footprint blocked planks_1270
+PASS actual plank footprint blocked planks_1270
+PASS actual plank footprint blocked planks_1099
+PASS actual plank footprint blocked planks_1099
+PASS actual plank footprint blocked planks_1099
+PASS actual plank footprint blocked planks_1099
+PASS actual plank footprint blocked planks_1099
+PASS actual plank footprint blocked planks_1099
+PASS actual plank footprint blocked planks_1099
+PASS actual plank footprint blocked planks_1099
+PASS actual plank footprint blocked planks_1099
+PASS actual plank footprint blocked planks_building-60018-238bced5e925fb835ced
+PASS actual plank footprint blocked planks_building-60018-238bced5e925fb835ced
+PASS actual plank footprint blocked planks_building-60018-238bced5e925fb835ced
+PASS actual plank footprint blocked planks_building-60018-238bced5e925fb835ced
+PASS actual plank footprint blocked planks_building-60018-238bced5e925fb835ced
+PASS actual plank footprint blocked planks_building-60018-238bced5e925fb835ced
+PASS actual plank footprint blocked planks_building-60018-238bced5e925fb835ced
+PASS actual plank footprint blocked planks_building-60018-238bced5e925fb835ced
+PASS actual plank footprint blocked planks_building-60018-238bced5e925fb835ced
+PASS actual plank footprint blocked planks_901
+PASS actual plank footprint blocked planks_901
+PASS actual plank footprint blocked planks_901
+PASS actual plank footprint blocked planks_901
+PASS actual plank footprint blocked planks_903
+PASS actual plank footprint blocked planks_903
+PASS actual plank footprint blocked planks_903
+PASS actual plank footprint blocked planks_903
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS actual plank footprint blocked planks_building-60002-1a5c7778382899dd0dd5
+PASS checked real Home plank footprints
+PASS navigation 1048576 cells at one Unity unit
+PASS spawn reaches sampled open terrain
+PASS gate connects both sides
+PASS gate route does not detour around towers
+PASS tower interior is blocked
+sticks=HomeRuntimeBindings:Home:-577428
+PASS one joystick
+PASS joystick bottom centered
+PASS center dead zone
+PASS second pointer cannot take or release ownership
+PASS drag clamped at authored radius
+PASS owner retained outside pad
+PASS Home player created by MasterActorFactory
+PASS restart preserves player identity and complete Hero data
+PASS Home world consumes manager-owned HomeEntity
+PASS initialized first hero is the manually controlled player
+PASS actor movement comes from HomeEntity hero
+PASS Home saved hero creates ItemEntity, SkillEntity and TalentEntity children
+PASS Home equipment query cannot mutate owned progression
+direction=(1.00, 0.00) axis=(1.00, 0.00) pressed=True before=(-23.50, 0.00, 14.50) after=(-25.81, 0.00, 16.81) tick=42 input=AIMaster keyboard=True
+PASS joystick drives battle navigation
+PASS joystick does not pan camera
+PASS original override controller bound
+PASS battle retains movement ownership
+PASS source humanoid rig bound
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS continuous speed parameter
+PASS continuous original Run state
+PASS locomotion phase never restarts
+PASS source locomotion animates hero bones
+continuousSamples=91 poseChanges=91
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS turn bounded per render frame
+PASS joystick movement performs zero path searches
+PASS continuous turn sequence advances actor
+PASS turn sequence changes facing
+turnFrames=195 maxAngle=12.34971 turnDistance=8.804162 stoppedTicks=0/98
+PASS outside release resets control
+PASS release stops at current free position without finishing a grid edge
+PASS release stops navigation
+PASS release returns to original Idle
+PASS input replacement cancels held gesture
+PASS replacement does not reuse old direction
+PASS disable cancels gesture
+PASS focus loss cancels gesture
+PASS reachable ground route before short joystick gesture
+PASS sub-tick joystick gesture cancels old route
+PASS leaving Home destroys joystick and logical actors
+PASS scene exit preserves persistent hero instance
+PASS Login exists
+PASS reentry creates exactly one joystick
+PASS reentry reuses the same persistent hero
+PASS reentry creates a fresh manual actor for the retained hero
+PASS Home actually uses partitioned runtime
+PASS Home accepts destination outside old central grid
+PASS Home actor crosses original grid boundary and reaches outer region
+acceleratedFixedTicks=2430 farActor=160.5,150.5
+PASS Login exists
+PASS ALL

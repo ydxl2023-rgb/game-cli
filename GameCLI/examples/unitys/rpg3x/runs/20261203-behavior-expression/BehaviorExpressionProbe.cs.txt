@@ -1,0 +1,134 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Oathx.Battle;
+using Oathx.Battle.Maths;
+using Oathx.Behavior;
+using UnityEditor;
+using UnityEngine.UIElements;
+
+[InitializeOnLoad]
+public static class BehaviorExpressionProbe
+{
+    static BehaviorExpressionProbe()
+    {
+        EditorApplication.update += CheckRequest;
+    }
+
+    static void CheckRequest()
+    {
+        const string marker = "Library/BehaviorExpressionProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling)
+            return;
+        File.Delete(marker);
+        string folder = Path.GetFullPath("../runs/20261203-behavior-expression");
+        string mode = EditorApplication.isPlaying ? "play" : "edit";
+        var report = new List<string>();
+        try
+        {
+            var actor = new XActor(1, 0);
+            actor.AddProperty(1, f64.FromInt(100));
+            var skill = new ProbeSkill(1);
+            actor.AddSkill(skill);
+            var definition = new BehaviorDefinition { treeId = "actor.expression-test", rootId = "root" };
+            definition.blackboard.Add(new BehaviorVariable
+            {
+                key = "computed", initial = new BehaviorValue { kind = BehaviorValueKind.Fixed, value = "0" }
+            });
+            definition.nodes.Add(new BehaviorNodeDefinition
+            {
+                id = "root", kind = BehaviorNodeKind.Sequence,
+                children = new List<string> { "guard", "formula", "property", "skill", "cooldown" }
+            });
+            definition.nodes.Add(Node("guard", BehaviorNodeKind.ExpressionCondition,
+                "HasProperty(1) && GetProperty(1) > 10"));
+            var formula = Node("formula", BehaviorNodeKind.ExpressionAction, "GetProperty(1) * 1.5 + 2");
+            formula.resultKey = "computed";
+            definition.nodes.Add(formula);
+            definition.nodes.Add(Node("property", BehaviorNodeKind.ExpressionAction, "SetPropertyBase(1, computed)"));
+            definition.nodes.Add(Node("skill", BehaviorNodeKind.ExpressionAction, "SetSkillLevel(7, 3)"));
+            definition.nodes.Add(Node("cooldown", BehaviorNodeKind.ExpressionAction, "ResetSkillCooldown(7)"));
+            var service = new BehaviorService();
+            var binding = new ActorExpressionBinding(actor);
+            Require(service.TryCreate(definition, binding, out var tree, out var errors),
+                "create: " + string.Join(";", errors.Select(e => e.message)));
+            actor.aiAgent = new BehaviorAIAgent(actor, tree);
+            actor.Update(f64.Half);
+            Require(tree.status == BehaviorStatus.Success && actor.GetPropertyValue(1) == f64.FromInt(152),
+                "formula / real property operation");
+            Require(skill.level == 3 && skill.remainingCooldown == f64.Zero, "ActorUtility skill operations");
+            Require(tree.TryGetValue("computed", out var computed) && computed.value == "152", "blackboard output");
+            tree.Update(f64.One);
+            Require(actor.GetPropertyValue(1) == f64.FromInt(152), "terminal does not duplicate command");
+            report.Add("PASS formula, typed blackboard, actual Actor property and ActorUtility skill methods");
+            var other = new XActor(2, 0);
+            other.AddProperty(1, f64.FromInt(200));
+            other.AddSkill(new ProbeSkill(2));
+            Require(service.TryCreate(definition, new ActorExpressionBinding(other), out var second, out errors),
+                "second actor create");
+            second.Update(f64.One);
+            Require(other.GetPropertyValue(1) == f64.FromInt(302)
+                && actor.GetPropertyValue(1) == f64.FromInt(152), "actor isolation");
+            report.Add("PASS actor bindings and blackboards stay isolated");
+            var catalogBinding = ActorExpressionBinding.CreateValidationBinding();
+            Require(service.TryCreate(definition, catalogBinding, out var validationTree, out errors),
+                "validation must compile without invoking even Query callbacks");
+            Require(validationTree.Update(f64.One) == BehaviorStatus.Error, "validation-only callbacks reject execution");
+            report.Add("PASS editor signature profile compiles without executing callbacks");
+            var window = EditorWindow.GetWindow<Oathx.Behavior.Editor.BehaviorEditorWindow>("Oathx Behavior");
+            var flags = BindingFlags.NonPublic | BindingFlags.Instance;
+            var windowType = window.GetType();
+            window.ConfigureExpressionBinding(catalogBinding);
+            windowType.GetField("definition", flags).SetValue(window, definition);
+            windowType.GetMethod("Store", flags).Invoke(window, new object[] { false });
+            windowType.GetMethod("AutoLayout", flags).Invoke(window, null);
+            var diagnostics = (List<BehaviorDiagnostic>)windowType.GetMethod("ValidateCurrent", flags).Invoke(window, null);
+            Require(diagnostics.Count == 0, "editor signature validation");
+            windowType.GetMethod("ShowNode", flags).Invoke(window, new object[] { "formula" });
+            Require(window.rootVisualElement.Query<TextField>().ToList().Any(f => f.label == "Expression"),
+                "expression inspector field");
+            string jsonPath = Path.Combine(folder, "actor-formula.behavior.json");
+            windowType.GetField("path", flags).SetValue(window, jsonPath);
+            windowType.GetField("diskVersion", flags).SetValue(window,
+                File.Exists(jsonPath) ? File.ReadAllText(jsonPath) : null);
+            windowType.GetMethod("SaveDocument", flags).Invoke(window, null);
+            Require(service.TryImport(File.ReadAllText(jsonPath), out var saved, out errors), "saved JSON");
+            Require(service.TryCreate(saved, binding, out var restored, out errors), "saved expression tree");
+            report.Add("PASS editor expression input, Validate, Save and runtime reload");
+            window.Observe("Actor 1 formula result", tree);
+            windowType.GetField("observed", flags).SetValue(window, "Actor 1 formula result");
+            windowType.GetMethod("RefreshObservation", flags).Invoke(window, null);
+            report.Add("PASS " + mode);
+        }
+        catch (Exception error)
+        {
+            report.Add("FAIL " + error);
+        }
+        File.WriteAllLines(Path.Combine(folder, "unity-" + mode + ".txt"), report);
+    }
+
+    static BehaviorNodeDefinition Node(string id, BehaviorNodeKind kind, string expression)
+    {
+        return new BehaviorNodeDefinition { id = id, kind = kind, expression = expression };
+    }
+
+    static void Require(bool success, string message)
+    {
+        if (!success)
+            throw new InvalidOperationException(message);
+    }
+
+    sealed class ProbeSkill : ISkill
+    {
+        public long instanceId { get { return 1; } }
+        public int skillId { get { return 7; } }
+        public int ownerActorId { get; }
+        public ProbeSkill(int owner) { ownerActorId = owner; }
+        public int level { get; set; } = 1;
+        public bool isPassive { get { return false; } }
+        public bool isEnabled { get; set; } = true;
+        public f64 remainingCooldown { get; set; } = f64.FromInt(10);
+    }
+}

@@ -28,3 +28,7 @@ description: 使用或维护 com.oathx.core 的 XApp、插件、XEventModule 生
 - XLauncher 是普通 UGUI 组件，XApp 使用私有序列化引用。具体要求见 [Launch](../system/launch/development/SKILL.md)，不能因 Core 存在单例基类而把 XLauncher 改为单例。
 
 修改后编译并检查 Console；生命周期变更应验证激活、停用及重复进入时的资源和订阅行为。
+
+## bool 事件回调（rpg3x 本地包已接入）
+
+XEventModule.Subscribe<T> 保留 GenericCallback<T> 的 void 重载，新增 Func<T, bool> 重载并复用原注册路径。bool 表示业务操作是否接受；事件派发忽略返回值，不短路、不聚合，也不表示异步完成。业务直接用具名 On 方法订阅，不另加 void 包装。取消订阅继续使用原订阅 ID。其他产品包使用前核对是否已有该重载。

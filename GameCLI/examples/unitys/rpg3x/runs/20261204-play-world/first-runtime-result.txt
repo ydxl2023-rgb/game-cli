@@ -1,0 +1,11 @@
+RUNNING
+PASS close requested before loading does not claim completion
+PASS cancelled world owns no leftover scene
+PASS observed actual unfinished scene load
+PASS pending load retained while closing
+PASS closing drains load and unloads owned scene
+PASS Login exists
+FAIL System.Exception: actual Login -> Home
+  at HomePartitionProbe.Require (System.Boolean ok, System.String name) [0x00024] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:388 
+  at HomePartitionProbe+<Verify>d__7.MoveNext () [0x002c0] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:102 
+  at HomePartitionProbe+<Guard>d__6.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:62 

@@ -1,0 +1,14 @@
+# Independent PlayWorld acceptance
+
+2026-12-04. Production code and Unity Editor were not modified by this acceptance task.
+
+- LogicTests: 28 checks pass against HomeLogicWorld, including deterministic movement output, zero A* manual movement, replacement input stopping navigation, contiguous lifecycle frames and immutable copied command arrays.
+- LifecycleTests: 13 checks pass against the actual PlayWorld and XActionStateMachine. Logic/render interface-only test stubs avoid Unity dependency. Covered loading, duplicate Start rejection (Start is once-only, not silently idempotent), one Advance per running Update, Close idempotence, no ticking while loading/closing, explicit completed-close timing, late-load cancellation, update/load exceptions, throwing failure observers, and failed cleanup retaining Closing rather than claiming success.
+- Initial independent failure: synchronous BeginLoad exception removed the Loading state before Fail could read it, producing NullReferenceException. Parent fixed loading/closing entry wrappers. Tests rerun successfully on corrected implementation.
+
+Static ownership review: HomeWorld owns additive scene load/unload, hero data, input, logical and render worlds, camera handoff, and close coroutine. Close during load waits for the uncancellable load before unloading. Existing scenes rejected before loading are not unloaded because the owned operation stays null. GamePlugin.Update advances entities and its base dispatcher, then calls Update once on each active RuntimeSystem. RuntimeSystem provides the virtual update hook; HomeSystem overrides it solely to forward world.Update. Deactivated systems are excluded by IsActive, and HomeSystem retains its world until closed. No WorldFrame event bridge remains. HomeSceneBindings has no Update driver. HomeRenderWorld owns its visual root and delegates shared rendering; logical code remains Unity-independent.
+
+Unity asynchronous scene and rendering outcomes are covered separately by parent integration tests; this report does not claim independent Unity execution. Generic BeginClose failures deliberately remain Closing and require the subclass/external recovery to complete cleanup; they are not reported as successful closure.
+
+Final source review: CloseScene polls loading.isDone with yield null, while LoadScene alone yields the loading operation. Once complete, Closing prevents LoadScene from installing scene resources; CloseScene resolves and unloads the owned scene, awaits unload, restores cameras/listeners, clears the loading handle, then calls CompleteClose. This preserves asynchronous ownership without a second waiter yielding the same loading object. Parent reported actual pending-load cancellation, duplicate-scene protection, movement/reentry integration PASS and final Console zero errors; independent reviewer did not rerun Unity.
+
