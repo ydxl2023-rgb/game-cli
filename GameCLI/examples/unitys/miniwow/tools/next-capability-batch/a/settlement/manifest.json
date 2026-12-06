@@ -1,0 +1,38 @@
+{
+  "formalSource": "examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs",
+  "beforeSha256": "318f5b514cad43234300331e004d9f105f85b896bf800514def30e508ce742de",
+  "candidateSha256": "a49d801dc0dfaf9ae9c2f862f2659117aa94c7824ea131f988c211f6a6a80f00",
+  "scope": "Only select an already issued optional tutorial task after the unchanged settlement; no dispatch/commit/event changes.",
+  "reviewedSources": [
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskCollectionEntity.cs",
+      "sha256": "a91227f584d4bacc25c3f790a9a7c319081340a2fecfd5102f70c72718f077bf"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskSystem.cs",
+      "sha256": "d4a02ada5b8eec56685f57f8538edc118bb52d18acdf55421d31d89bfc281fe8"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs",
+      "sha256": "dbe8d8174f569eb5a17908501160bf64b19585bbf584ed043b8cbb1a75d712d8"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs",
+      "sha256": "76b3816549fa42095f8c71d5862cbbf8efb1b323558f66da310ff7b5eb232f24"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/DungeonProxy.cs",
+      "sha256": "00aaded4481c61ef8c74345e89907a5561e275bf0791504166c6d5880bc0cc08"
+    }
+  ],
+  "rawRFailureRoot": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261206-103947-party-natural-fixed-battle",
+  "validation": {
+    "roslynFiles": 9,
+    "roslynIssues": 0,
+    "offlineCompilationFiles": 311,
+    "offlineCompilationErrors": 0,
+    "offlineCompilationWarnings": 2,
+    "independentDynamicRetest": "pending M next candidate and R"
+  },
+  "patchSha256": "78a435cf13d3234d454984aefa14d5e169ab0e97ee5a2cd79aca62663c015183"
+}

@@ -1,4 +1,6 @@
 using Oathx.Widget;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,6 +21,13 @@ public sealed class ReqBattleEntrySelect : UIRequestEvent
     public int stageId { get; set; }
 }
 
+/// <summary>Shows the configured item associated with an original special stage.</summary>
+public sealed class ReqBattleEntryDropTip : UIRequestEvent
+{
+    /// <summary>Original item shown by the selected stage row.</summary>
+    public int itemId { get; set; }
+}
+
 /// <summary>Starts the unlocked first stage.</summary>
 public sealed class ReqBattleEntryGather : UIRequestEvent { }
 
@@ -29,38 +38,6 @@ public sealed class ReqBattleEntryClose : UIRequestEvent { }
 [Config("Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
 {
-    /// <summary>Original configuration identity represented by the first boss-list row.</summary>
-    [SerializeField]
-    private int firstStageId;
-
-    /// <summary>Original configuration identity represented by the old-road boss-list row.</summary>
-    [SerializeField]
-    private int oldRoadId;
-
-    /// <summary>Original first boss-list backing.</summary>
-    [SerializeField]
-    private Image firstStageBacking;
-
-    /// <summary>Original old-road boss-list backing.</summary>
-    [SerializeField]
-    private Image oldRoadBacking;
-
-    /// <summary>Original selected boss backing.</summary>
-    [SerializeField]
-    private Sprite selectedStageSprite;
-
-    /// <summary>Original unselected boss backing.</summary>
-    [SerializeField]
-    private Sprite normalStageSprite;
-
-    /// <summary>Original new-boss marker moved to the selected unpassed source row.</summary>
-    [SerializeField]
-    private RectTransform newStageMarker;
-
-    /// <summary>Original second-stage lock retained until the actual preceding boss is passed.</summary>
-    [SerializeField]
-    private GameObject oldRoadLock;
-
     /// <summary>Native animation clip generated from the original map transition tracks.</summary>
     [SerializeField]
     private Animation mapEntrance;
@@ -162,28 +139,21 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
 
     /// <summary>Projects configured first-stage labels.</summary>
     /// <param name="definition">Original stage configuration.</param>
-    /// <param name="cleared">Whether the stage has a durable pass receipt.</param>
-    public void Invalidate(Config.BattleEntry definition, bool cleared)
+    /// <param name="passedStages">Durable fixed-stage pass receipts.</param>
+    public void Invalidate(Config.BattleEntry definition, IReadOnlyCollection<int> passedStages)
     {
         if (!vm)
             return;
 
         displayedStage = definition.ID;
-        oldRoadLock.SetActive(definition.ID == firstStageId && !cleared);
-        firstStageBacking.sprite = definition.ID == firstStageId ? selectedStageSprite : normalStageSprite;
-        oldRoadBacking.sprite = definition.ID == oldRoadId ? selectedStageSprite : normalStageSprite;
-        oldRoadBacking.color = Color.white;
-        newStageMarker.SetParent(definition.ID == oldRoadId ? oldRoadBacking.transform : firstStageBacking.transform,
-            false);
+        InvalidateStages(definition, passedStages);
         vm.FirstDrop = DropIcon(definition.PreviewItemIDs[0]);
         vm.SecondDrop = DropIcon(definition.PreviewItemIDs[1]);
         vm.ThirdDrop = DropIcon(definition.PreviewItemIDs[2]);
         mapRewards.Show(definition.PreviewItemIDs);
-        vm.NewStageVisible = !cleared;
         vm.Title = CommonText.Get(definition.AreaTitleTextID);
         vm.DetailTitle = CommonText.Get(definition.TitleTextID);
         vm.StageName = CommonText.Get(definition.NameTextID);
-        vm.FirstStageName = CommonText.Get(Config.Excel.battleEntryConfig[firstStageId].NameTextID);
         vm.Description = CommonText.Get(definition.DescriptionTextID);
         vm.Power = string.Format(CommonText.Get(Config.Excel.TEXT_BATTLE_ENTRY_POWER), string.Empty);
         vm.PowerNumber = definition.RecommendPower.ToString();
@@ -249,6 +219,18 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         vm.Feedback = textId == Config.Excel.TEXT_BATTLE_ENTRY_READY ? string.Empty : CommonText.Get(textId);
     }
 
+    /// <summary>Shows the original special-item explanation from configured item text.</summary>
+    /// <param name="itemId">Original special item identity.</param>
+    public void ShowDropTip(int itemId)
+    {
+        if (!vm || !Config.Excel.homeBuildingItemConfig.TryGetValue(itemId, out var item))
+            return;
+
+        vm.DropTipText = string.Format(CommonText.Get(Config.Excel.TEXT_BATTLE_STAGE_DROP_TIP),
+            CommonText.Get(item.NameTextID));
+        vm.DropTipVisible = true;
+    }
+
     /// <summary>Binds named page intentions.</summary>
     /// <returns>Whether binding succeeded.</returns>
     protected override bool Bind()
@@ -256,12 +238,6 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         if (!vm)
             return false;
 
-        vm.FourthStageDrop = button =>
-        {
-            vm.DropTipVisible = true;
-
-            return true;
-        };
         vm.DropTipClose = button =>
         {
             vm.DropTipVisible = false;
@@ -270,8 +246,6 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         };
         vm.DropTipVisible = false;
         vm.StageClick = Send<ReqBattleEntryStage>;
-        vm.SelectClick = button => Send(new ReqBattleEntrySelect { stageId = firstStageId });
-        vm.OldRoadClick = button => Send(new ReqBattleEntrySelect { stageId = oldRoadId });
         vm.GatherClick = Send<ReqBattleEntryGather>;
         vm.StageBackClick = button =>
         {
@@ -282,6 +256,39 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         vm.CloseClick = Send<ReqBattleEntryClose>;
 
         return true;
+    }
+
+    /// <summary>Updates reusable original boss rows from the ordered configured area entries.</summary>
+    /// <param name="selected">Selected actual stage.</param>
+    /// <param name="passedStages">Only durable fixed-stage pass receipts.</param>
+    private void InvalidateStages(Config.BattleEntry selected, IReadOnlyCollection<int> passedStages)
+    {
+        if (vm.Stages == null)
+            vm.Stages = new VList<VMBattleStage>();
+
+        var definitions = Config.Excel.battleEntryConfig.Values.Where(row => row.AreaID == selected.AreaID).ToArray();
+        for (int index = 0; index < definitions.Length; index++)
+        {
+            var definition = definitions[index];
+            if (index >= vm.Stages.Count)
+                vm.Stages.Add(new VMBattleStage());
+
+            var row = vm.Stages[index];
+            row.stageId = definition.ID;
+            bool cleared = passedStages.Contains(definition.ID);
+            bool locked = index > 0 && !passedStages.Contains(definitions[index - 1].ID);
+            row.itemId = definition.DropTipItemID;
+            row.StageTitle = CommonText.Get(definition.NameTextID);
+            row.Selected = definition.ID == selected.ID;
+            row.Latest = !cleared && !locked;
+            row.Locked = locked;
+            row.Cleared = cleared;
+            row.Special = definition.DropTipItemID > 0;
+            if (row.Special)
+                row.SpecialIcon = DropIcon(definition.DropTipItemID);
+        }
+        while (vm.Stages.Count > definitions.Length)
+            vm.Stages.RemoveAt(vm.Stages.Count - 1);
     }
 
     /// <summary>Resolves area previews through the existing product item catalogs.</summary>

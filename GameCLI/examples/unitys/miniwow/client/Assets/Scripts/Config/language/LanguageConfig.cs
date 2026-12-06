@@ -2743,6 +2743,96 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext66520 = 521256746;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-16074004-Context-666-2-0
+        /// 3.碎石坡
+        /// </summary>
+        public const int LGCommonTextContext66620 = 1354111546;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16074005-Context-667-2-0
+        /// 4.林间岔路
+        /// </summary>
+        public const int LGCommonTextContext66720 = 683965774;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309501-Context-669-2-0
+        /// 炉子是修好了，可光有炉火打不出装备。铜锭、部件、金币，哪一样都少不了。
+        /// </summary>
+        public const int LGCommonTextContext66920 = 926044811;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309503-Context-671-2-0
+        /// 村外那些怪物抢走了不少物资，顺路还能挣些金币回来。带人出去打一趟吧。带点材料回来，我就给你开第一炉。
+        /// </summary>
+        public const int LGCommonTextContext67120 = 2011732420;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309505-Context-673-2-0
+        /// 狮鹫哨还能响，说明你们运气不坏。每次吹响它，我都能放出急召信使。
+        /// </summary>
+        public const int LGCommonTextContext67320 = 743993904;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309507-Context-675-2-0
+        /// 信使会带回三名愿意支援斯坦恩村的人。但谁先踏进村门，就得看命运和狮鹫的眼光了。
+        /// </summary>
+        public const int LGCommonTextContext67520 = 1515867860;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16074006-Context-676-2-0
+        /// 从本层开始，{0}掉落概率提升。
+        /// </summary>
+        public const int LGCommonTextContext67620 = 1181529913;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16074007-Context-677-2-0
+        /// 新生之证
+        /// </summary>
+        public const int LGCommonTextContext67720 = 1152965185;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16074008-Context-678-2-0
+        /// 开拓新生平原的证明，通关霍尔山集结获取。用于提升新生平原地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext67820 = 1648861609;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-9071301-Context-681-2-0
+        /// {0}星解锁
+        /// </summary>
+        public const int LGCommonTextContext68120 = 739728408;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-91970102-Context-683-2-0
+        /// 愈战愈勇
+        /// </summary>
+        public const int LGCommonTextContext68320 = 1856976734;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92090102-Context-687-2-0
+        /// 奥能蓄守
+        /// </summary>
+        public const int LGCommonTextContext68720 = 1897947452;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92090103-Context-688-2-0
+        /// 法力澎湃
+        /// </summary>
+        public const int LGCommonTextContext68820 = 729956494;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-9071323-Context-689-2-0
+        /// 法师
+        /// </summary>
+        public const int LGCommonTextContext68920 = 1577559864;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130102-Context-691-2-0
+        /// 救赎之誓
+        /// </summary>
+        public const int LGCommonTextContext69120 = 1039814592;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130103-Context-692-2-0
+        /// 生命赐福
+        /// </summary>
+        public const int LGCommonTextContext69220 = 359345106;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92080101-Context-694-2-0
+        /// 法术散射
+        /// </summary>
+        public const int LGCommonTextContext69420 = 189291582;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92080102-Context-695-2-0
+        /// 术式聚能
+        /// </summary>
+        public const int LGCommonTextContext69520 = 601583388;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

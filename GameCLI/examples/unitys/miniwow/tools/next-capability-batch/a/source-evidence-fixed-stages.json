@@ -1,0 +1,725 @@
+{
+  "stageEvidence": [
+    {
+      "stage": 101003,
+      "source": {
+        "$type": "Zombie.Table.CfgBattle",
+        "ID": 101003,
+        "MainLevels": "1-3",
+        "Sequence": 3,
+        "BattleValue": 0,
+        "Boss": true,
+        "Scene": "map_0",
+        "SceneName": "霍尔山",
+        "BattleName": "3.碎石坡",
+        "SceneIcon": "Background/map_2",
+        "TaskTips": "集结通关需至少赢下两路战斗",
+        "BattleDrop": {
+          "$type": "Zombie.Table.Common.Drop",
+          "DropID": 1003,
+          "Num": 1
+        },
+        "Reward": [
+          {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 83008,
+            "Num": 1
+          },
+          {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 70008,
+            "Num": 100
+          }
+        ],
+        "MonsterQualityDrop": {},
+        "RewardPreview": [],
+        "MonsterShow": 0,
+        "Transform": [],
+        "NormalMonsterGroup": [
+          10003
+        ],
+        "EliteMonsterGroup": [
+          20003
+        ],
+        "WaveRule": [
+          {
+            "$type": "Zombie.Table.battle.WaveMonster",
+            "Wave": 1,
+            "Rule": {
+              "value": 1,
+              "name": "Normal"
+            },
+            "Num": {
+              "$type": "Zombie.Table.ValueRange",
+              "Min": 3,
+              "Max": 5
+            }
+          },
+          {
+            "$type": "Zombie.Table.battle.WaveMonster",
+            "Wave": 2,
+            "Rule": {
+              "value": 2,
+              "name": "NormalAndElite"
+            },
+            "Num": {
+              "$type": "Zombie.Table.ValueRange",
+              "Min": 3,
+              "Max": 5
+            }
+          }
+        ],
+        "BossMonster": [
+          50003
+        ],
+        "BattleQualityType": {
+          "value": 0,
+          "name": "Ordinary"
+        },
+        "RecommendPower": 954,
+        "AreaId": 1,
+        "BattleGroupCost": null,
+        "DropTips": 0,
+        "PassedNeedWinTeamNum": 2,
+        "FailTips": [
+          {
+            "$type": "Zombie.Table.UI.BattleFailTip",
+            "Icon": "ui://FunctionIcon/Function_4",
+            "Title": "装备打造",
+            "Condition": {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 6,
+                "name": "ChapterTask"
+              },
+              "Value": 60101
+            }
+          },
+          {
+            "$type": "Zombie.Table.UI.BattleFailTip",
+            "Icon": "ui://FunctionIcon/Function_42",
+            "Title": "英雄招募",
+            "Condition": {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 6,
+                "name": "ChapterTask"
+              },
+              "Value": 60101
+            }
+          }
+        ]
+      },
+      "normalPool": [
+        30015,
+        30016,
+        30017,
+        30018,
+        30019
+      ],
+      "elitePool": [
+        30020,
+        30021
+      ],
+      "localFormations": [
+        [
+          30015,
+          30016,
+          30017
+        ],
+        [
+          30015,
+          30020,
+          30021
+        ],
+        [
+          50003
+        ]
+      ],
+      "localPolicy": "Existing MW-060 v3 deterministic minimum formation and normalization reused for this fixed-stage parameter extension; no server RNG equivalence asserted."
+    },
+    {
+      "stage": 101004,
+      "source": {
+        "$type": "Zombie.Table.CfgBattle",
+        "ID": 101004,
+        "MainLevels": "1-4",
+        "Sequence": 4,
+        "BattleValue": 0,
+        "Boss": true,
+        "Scene": "map_0",
+        "SceneName": "霍尔山",
+        "BattleName": "4.林间岔路",
+        "SceneIcon": "Background/map_2",
+        "TaskTips": "集结通关需至少赢下两路战斗",
+        "BattleDrop": {
+          "$type": "Zombie.Table.Common.Drop",
+          "DropID": 1004,
+          "Num": 1
+        },
+        "Reward": [
+          {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 83003,
+            "Num": 1
+          },
+          {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 70008,
+            "Num": 100
+          }
+        ],
+        "MonsterQualityDrop": {},
+        "RewardPreview": [],
+        "MonsterShow": 0,
+        "Transform": [],
+        "NormalMonsterGroup": [
+          10004
+        ],
+        "EliteMonsterGroup": [
+          20004
+        ],
+        "WaveRule": [
+          {
+            "$type": "Zombie.Table.battle.WaveMonster",
+            "Wave": 1,
+            "Rule": {
+              "value": 1,
+              "name": "Normal"
+            },
+            "Num": {
+              "$type": "Zombie.Table.ValueRange",
+              "Min": 3,
+              "Max": 5
+            }
+          },
+          {
+            "$type": "Zombie.Table.battle.WaveMonster",
+            "Wave": 2,
+            "Rule": {
+              "value": 2,
+              "name": "NormalAndElite"
+            },
+            "Num": {
+              "$type": "Zombie.Table.ValueRange",
+              "Min": 3,
+              "Max": 5
+            }
+          }
+        ],
+        "BossMonster": [
+          50004
+        ],
+        "BattleQualityType": {
+          "value": 0,
+          "name": "Ordinary"
+        },
+        "RecommendPower": 970,
+        "AreaId": 1,
+        "BattleGroupCost": null,
+        "DropTips": 83003,
+        "PassedNeedWinTeamNum": 2,
+        "FailTips": [
+          {
+            "$type": "Zombie.Table.UI.BattleFailTip",
+            "Icon": "ui://FunctionIcon/Function_4",
+            "Title": "装备打造",
+            "Condition": {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 6,
+                "name": "ChapterTask"
+              },
+              "Value": 60101
+            }
+          },
+          {
+            "$type": "Zombie.Table.UI.BattleFailTip",
+            "Icon": "ui://FunctionIcon/Function_42",
+            "Title": "英雄招募",
+            "Condition": {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 6,
+                "name": "ChapterTask"
+              },
+              "Value": 60101
+            }
+          }
+        ]
+      },
+      "normalPool": [
+        30022,
+        30023,
+        30024,
+        30025,
+        30026
+      ],
+      "elitePool": [
+        30027,
+        30028
+      ],
+      "localFormations": [
+        [
+          30022,
+          30023,
+          30024
+        ],
+        [
+          30022,
+          30027,
+          30028
+        ],
+        [
+          50004
+        ]
+      ],
+      "localPolicy": "Existing MW-060 v3 deterministic minimum formation and normalization reused for this fixed-stage parameter extension; no server RNG equivalence asserted."
+    }
+  ],
+  "aliases": [
+    {
+      "id": 30015,
+      "aliasFromModelId": 30008,
+      "sourceModel": [
+        "moster_1_yezhu/moster_1_yezhu"
+      ],
+      "sourceAttackPlayId": 30001,
+      "sourceSkills": []
+    },
+    {
+      "id": 30016,
+      "aliasFromModelId": 30009,
+      "sourceModel": [
+        "moster_2_yuren/moster_2_yuren"
+      ],
+      "sourceAttackPlayId": 30002,
+      "sourceSkills": []
+    },
+    {
+      "id": 30017,
+      "aliasFromModelId": 30010,
+      "sourceModel": [
+        "moster_37_zhizhu/moster_37_zhizhu"
+      ],
+      "sourceAttackPlayId": 30026,
+      "sourceSkills": []
+    },
+    {
+      "id": 30019,
+      "aliasFromModelId": 30005,
+      "sourceModel": [
+        "moster_33_heilang/moster_33_heilang"
+      ],
+      "sourceAttackPlayId": 30030,
+      "sourceSkills": []
+    },
+    {
+      "id": 30020,
+      "aliasFromModelId": 30013,
+      "sourceModel": [
+        "moster_5_chailangren/moster_5_chailangren"
+      ],
+      "sourceAttackPlayId": 30044,
+      "sourceSkills": []
+    },
+    {
+      "id": 30021,
+      "aliasFromModelId": 30014,
+      "sourceModel": [
+        "moster_6_chailangren/moster_6_chailangren"
+      ],
+      "sourceAttackPlayId": 30045,
+      "sourceSkills": []
+    },
+    {
+      "id": 50003,
+      "aliasFromModelId": 50002,
+      "sourceModel": [
+        "moster_3_chailangren/moster_3_chailangren"
+      ],
+      "sourceAttackPlayId": 30003,
+      "sourceSkills": [
+        8000001
+      ]
+    },
+    {
+      "id": 30022,
+      "aliasFromModelId": 30008,
+      "sourceModel": [
+        "moster_1_yezhu/moster_1_yezhu"
+      ],
+      "sourceAttackPlayId": 30001,
+      "sourceSkills": []
+    },
+    {
+      "id": 30023,
+      "aliasFromModelId": 30009,
+      "sourceModel": [
+        "moster_2_yuren/moster_2_yuren"
+      ],
+      "sourceAttackPlayId": 30002,
+      "sourceSkills": []
+    },
+    {
+      "id": 30024,
+      "aliasFromModelId": 30010,
+      "sourceModel": [
+        "moster_37_zhizhu/moster_37_zhizhu"
+      ],
+      "sourceAttackPlayId": 30026,
+      "sourceSkills": []
+    },
+    {
+      "id": 30026,
+      "aliasFromModelId": 30005,
+      "sourceModel": [
+        "moster_33_heilang/moster_33_heilang"
+      ],
+      "sourceAttackPlayId": 30030,
+      "sourceSkills": []
+    },
+    {
+      "id": 30027,
+      "aliasFromModelId": 30013,
+      "sourceModel": [
+        "moster_5_chailangren/moster_5_chailangren"
+      ],
+      "sourceAttackPlayId": 30044,
+      "sourceSkills": []
+    },
+    {
+      "id": 30028,
+      "aliasFromModelId": 30014,
+      "sourceModel": [
+        "moster_6_chailangren/moster_6_chailangren"
+      ],
+      "sourceAttackPlayId": 30045,
+      "sourceSkills": []
+    },
+    {
+      "id": 50004,
+      "aliasFromModelId": 50002,
+      "sourceModel": [
+        "moster_3_chailangren/moster_3_chailangren"
+      ],
+      "sourceAttackPlayId": 30003,
+      "sourceSkills": [
+        8000001
+      ]
+    }
+  ],
+  "uninstalledPoolMembers": [
+    {
+      "id": 30018,
+      "sourceModel": [
+        "moster_4_chailangren/moster_4_chailangren"
+      ],
+      "reason": "Original model not installed; source payload exists, separate import required before selecting this unused pool member."
+    },
+    {
+      "id": 30025,
+      "sourceModel": [
+        "moster_4_chailangren/moster_4_chailangren"
+      ],
+      "reason": "Original model not installed; source payload exists, separate import required before selecting this unused pool member."
+    }
+  ],
+  "rewards": [
+    {
+      "id": 83008,
+      "destination": "Assets/Data/Widgets/BattleEntry/Images/big_horn.png",
+      "prepared": null,
+      "preparedSha256": null,
+      "source": {
+        "$type": "Zombie.Table.CfgItem",
+        "Id": 83008,
+        "Name": "副本号角",
+        "Icon": "ui://CommonIcon/big_horn",
+        "SmallIcon": "ui://CommonIcon/small_horn",
+        "Quality": {
+          "value": 3,
+          "name": "Rare"
+        },
+        "Display": false,
+        "Tag": "",
+        "Tier": 0,
+        "Star": 0,
+        "Tips": "",
+        "ItemType": {
+          "value": 99,
+          "name": "Base"
+        },
+        "ShowType": {
+          "value": 99,
+          "name": "Base"
+        },
+        "LimitLevel": 0,
+        "ShowAble": false,
+        "UseAble": false,
+        "MultiUseAble": false,
+        "UseEffect": {
+          "$type": "Zombie.Table.item.NoEffect"
+        },
+        "Desc": "在探索地图中的副本玩法中使用，用于发起副本集结时消耗",
+        "Loglevel": 0,
+        "RemainingDate": null,
+        "RemainingTime": 0,
+        "GainType": "",
+        "Notice": false,
+        "Sort": 0,
+        "Price": 0,
+        "Goldprice": null,
+        "SellAble": false,
+        "AutoUse": false,
+        "Jump": [],
+        "BuyoutPrice": 100,
+        "Decompose": [],
+        "CraftTarget": 0
+      },
+      "sourceImage": "extracted-resources\\fairygui\\CommonIcon\\big_horn.png",
+      "sourceSha256": "6612e57b16e51cf6e0bddeb9559d56d85529855b96fae00d7c7a9c19fe3c9ce1",
+      "metadata": {
+        "id": "2549f66ab9b7242b750c92b2c8e5591301474614a08e2dc2f30310cb8ea8d701",
+        "source_id": "7cdf5f08bcf1820afae829b8128c50b12d53f31029e9453df5959fc2f8533241",
+        "parent_asset_id": "02d01ec36ccd3b1a50e557b58ccf8d79c101c5f735ba10a59ee2d46aaa316b7f",
+        "type": "FairyGUIItem",
+        "name": "big_horn",
+        "status": "exported",
+        "errors": [],
+        "references": [
+          {
+            "asset_id": "02d01ec36ccd3b1a50e557b58ccf8d79c101c5f735ba10a59ee2d46aaa316b7f"
+          },
+          {
+            "asset_id": "9e7ffbad0391351a86af3383273998c85a78670665872caafeb0824459df1107"
+          }
+        ],
+        "system_guess": "CommonIcon",
+        "purpose_guess": "FairyGUI declared package item; business use needs review",
+        "confidence": "declared_ui_metadata",
+        "evidence": [
+          "FGUI string/item/sprite tables",
+          "https://github.com/fairygui/FairyGUI-unity/blob/master/Assets/Scripts/UI/UIPackage.cs"
+        ],
+        "package_name": "CommonIcon",
+        "package_id": "p5rgfp2d",
+        "ui_url": "ui://p5rgfp2doaew1geiuwd",
+        "metadata": {
+          "type": 0,
+          "id": "oaew1geiuwd",
+          "name": "big_horn",
+          "source_path": "/",
+          "file": null,
+          "exported": true,
+          "width": 154,
+          "height": 157
+        },
+        "sprite": {
+          "item_id": "oaew1geiuwd",
+          "atlas_id": "atlas0",
+          "rect": [
+            0,
+            1473,
+            114,
+            90
+          ],
+          "rotated": false,
+          "offset": [
+            20,
+            31
+          ],
+          "original_size": [
+            154,
+            157
+          ]
+        },
+        "limitations": [
+          "Component hierarchy, controllers and transitions are not decoded.",
+          "Item branches and resolution variants are not decoded.",
+          "PNG is the exact packed atlas rectangle; trimming is not padded and rotated rectangles are not unrotated."
+        ],
+        "atlas_texture_asset_id": "9e7ffbad0391351a86af3383273998c85a78670665872caafeb0824459df1107",
+        "crop_orientation": "upright"
+      },
+      "installedCandidates": [
+        {
+          "path": "Assets\\Data\\Widgets\\BattleEntry\\Images\\big_horn.png",
+          "sha256": "6612e57b16e51cf6e0bddeb9559d56d85529855b96fae00d7c7a9c19fe3c9ce1",
+          "metaSha256": "2d6b444aee569df1531dce59c304dfee4d907b97ae9144c59cbec6e70b6ef443"
+        }
+      ]
+    },
+    {
+      "id": 83003,
+      "destination": "Assets/Data/Widgets/Common/Icons/big_cert_1.png",
+      "prepared": null,
+      "preparedSha256": null,
+      "source": {
+        "$type": "Zombie.Table.CfgItem",
+        "Id": 83003,
+        "Name": "新生之证",
+        "Icon": "ui://CommonIcon/big_cert_1",
+        "SmallIcon": "ui://CommonIcon/big_cert_1",
+        "Quality": {
+          "value": 3,
+          "name": "Rare"
+        },
+        "Display": false,
+        "Tag": "",
+        "Tier": 0,
+        "Star": 0,
+        "Tips": "",
+        "ItemType": {
+          "value": 20,
+          "name": "ExploreLevelUpgrade"
+        },
+        "ShowType": {
+          "value": 20,
+          "name": "ExploreLevelUpgrade"
+        },
+        "LimitLevel": 0,
+        "ShowAble": false,
+        "UseAble": false,
+        "MultiUseAble": false,
+        "UseEffect": {
+          "$type": "Zombie.Table.item.NoEffect"
+        },
+        "Desc": "开拓新生平原的证明，通关霍尔山集结获取。用于提升新生平原地图的探索等级，提升地图出现稀有副本的概率",
+        "Loglevel": 0,
+        "RemainingDate": null,
+        "RemainingTime": 0,
+        "GainType": "",
+        "Notice": false,
+        "Sort": 0,
+        "Price": 0,
+        "Goldprice": null,
+        "SellAble": false,
+        "AutoUse": false,
+        "Jump": [],
+        "BuyoutPrice": 100,
+        "Decompose": [],
+        "CraftTarget": 0
+      },
+      "sourceImage": "extracted-resources\\fairygui\\CommonIcon\\big_cert_1.png",
+      "sourceSha256": "2efaa6ae726098a520d2748105e83187ea159929cf41ac862b082726bb888ab4",
+      "metadata": {
+        "id": "57c0449804aa4f01da8d3cf2d4a8da23a26b410841825b552c629568e505d8bd",
+        "source_id": "7cdf5f08bcf1820afae829b8128c50b12d53f31029e9453df5959fc2f8533241",
+        "parent_asset_id": "02d01ec36ccd3b1a50e557b58ccf8d79c101c5f735ba10a59ee2d46aaa316b7f",
+        "type": "FairyGUIItem",
+        "name": "big_cert_1",
+        "status": "exported",
+        "errors": [],
+        "references": [
+          {
+            "asset_id": "02d01ec36ccd3b1a50e557b58ccf8d79c101c5f735ba10a59ee2d46aaa316b7f"
+          },
+          {
+            "asset_id": "9e7ffbad0391351a86af3383273998c85a78670665872caafeb0824459df1107"
+          }
+        ],
+        "system_guess": "CommonIcon",
+        "purpose_guess": "FairyGUI declared package item; business use needs review",
+        "confidence": "declared_ui_metadata",
+        "evidence": [
+          "FGUI string/item/sprite tables",
+          "https://github.com/fairygui/FairyGUI-unity/blob/master/Assets/Scripts/UI/UIPackage.cs"
+        ],
+        "package_name": "CommonIcon",
+        "package_id": "p5rgfp2d",
+        "ui_url": "ui://p5rgfp2doaew1geiuwg",
+        "metadata": {
+          "type": 0,
+          "id": "oaew1geiuwg",
+          "name": "big_cert_1",
+          "source_path": "/",
+          "file": null,
+          "exported": true,
+          "width": 154,
+          "height": 157
+        },
+        "sprite": {
+          "item_id": "oaew1geiuwg",
+          "atlas_id": "atlas0",
+          "rect": [
+            237,
+            1480,
+            114,
+            110
+          ],
+          "rotated": false,
+          "offset": [
+            21,
+            22
+          ],
+          "original_size": [
+            154,
+            157
+          ]
+        },
+        "limitations": [
+          "Component hierarchy, controllers and transitions are not decoded.",
+          "Item branches and resolution variants are not decoded.",
+          "PNG is the exact packed atlas rectangle; trimming is not padded and rotated rectangles are not unrotated."
+        ],
+        "atlas_texture_asset_id": "9e7ffbad0391351a86af3383273998c85a78670665872caafeb0824459df1107",
+        "crop_orientation": "upright"
+      },
+      "installedCandidates": [
+        {
+          "path": "Assets\\Data\\Widgets\\Common\\Icons\\big_cert_1.png",
+          "sha256": "1f74ad17758704ff2875d26cefbb5fe8639098db3511f9551e3b003c3a32fc82",
+          "metaSha256": "683456cbd0d1f6345a7378d39717b02115258c8d6205cf7fe068a9d7a9121dc5"
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "path": "config\\propFight.xlsx",
+      "sha256": "86b146cfece5c8d253367bc6ba82f20a9900b9f70576d81116c8c31fd318ca65"
+    },
+    {
+      "path": "config\\propRecruit.xlsx",
+      "sha256": "c3f4391c9fb8e0377ada17381d4b37efde961e92a1f0fbdbbf81172be102d5e8"
+    },
+    {
+      "path": "config\\propCommonText.xlsx",
+      "sha256": "c8d26006880b690aee0575e94065f68f18d6f628bf81d26071f0d50e30b67ac4"
+    },
+    {
+      "path": "research\\config-study\\tables\\tbbattle.json",
+      "sha256": "a081ce415888441b6b1d59815b005524e00bf97b0b7d4f079c08bd00971757b2"
+    },
+    {
+      "path": "research\\config-study\\tables\\tbmonstergroup.json",
+      "sha256": "473489ce753db97ae2b221ea7242a5e5a6f26eee08b4bca1f35bb7359dff65ab"
+    },
+    {
+      "path": "research\\config-study\\tables\\tbmonster.json",
+      "sha256": "56baa43d17924095bd69b5c038bb72acfe9a577e39f2508c3b97f2bafeffaf3c"
+    },
+    {
+      "path": "research\\config-study\\tables\\tbheroskill.json",
+      "sha256": "bedda0e44ab59e8e994e98e88073c60159bab320090b2a2eedb51a6c9d330516"
+    },
+    {
+      "path": "research\\config-study\\tables\\tbheroskilleffect.json",
+      "sha256": "f7690eab13920cada58f961c74be6f37907c5d63f98665c61490e0ce23070a6c"
+    },
+    {
+      "path": "research\\config-study\\tables\\tbskillplay.json",
+      "sha256": "04030228038541827c2e0faec5dabb0ec802c5e959e645b8d641f7b6c86b6e38"
+    },
+    {
+      "path": "research\\config-study\\tables\\tbitem.json",
+      "sha256": "23f16c6cf10d4aab341180a641de1807ace6a64a4045ede20e2cc6ef41d7ebbd"
+    }
+  ],
+  "semantics": {
+    "firstClear": "Known original first rewards only; aggregate commits after completed runtime. Unknown regular DropID1003/1004 remains unmapped, no new economic rule claimed.",
+    "tutorial": "Gather task only observes real assembly; stage win remains independently necessary for village level3.",
+    "assets": "Selected deterministic formations alias exact installed SkeletonDataAsset and native mounts; two unused pool identities 30018/30025 require original moster_4_chailangren import before selection."
+  }
+}

@@ -669,6 +669,38 @@ namespace Config
         public const int TEXT_SETTLEMENT_BOSS_CONDITION_117050 = 309434;
         public const int TEXT_SETTLEMENT_BOSS_CONDITION_118050 = 309435;
         public const int TEXT_SETTLEMENT_BOSS_CONDITION_119050 = 309436;
+        public const int TEXT_BATTLE_STAGE_101003 = 16074004;
+        public const int TEXT_BATTLE_STAGE_101004 = 16074005;
+        public const int TEXT_CONVERSATION_3036001_SPEAKERTEXTID = 309500;
+        public const int TEXT_CONVERSATION_3036001_CONTENTTEXTID = 309501;
+        public const int TEXT_CONVERSATION_3036002_SPEAKERTEXTID = 309502;
+        public const int TEXT_CONVERSATION_3036002_CONTENTTEXTID = 309503;
+        public const int TEXT_CONVERSATION_3041001_SPEAKERTEXTID = 309504;
+        public const int TEXT_CONVERSATION_3041001_CONTENTTEXTID = 309505;
+        public const int TEXT_CONVERSATION_3041002_SPEAKERTEXTID = 309506;
+        public const int TEXT_CONVERSATION_3041002_CONTENTTEXTID = 309507;
+        public const int TEXT_BATTLE_STAGE_DROP_TIP = 16074006;
+        public const int TEXT_ITEM_83003_NAME = 16074007;
+        public const int TEXT_ITEM_83003_DESC = 16074008;
+        public const int TEXT_RECRUIT_HERO_138 = 307138;
+        public const int TEXT_HERO_REWARD_SKILL_LEVEL = 9071300;
+        public const int TEXT_HERO_REWARD_SKILL_LOCKED = 9071301;
+        public const int TEXT_HERO_REWARD_SKILL_1270101 = 91970101;
+        public const int TEXT_HERO_REWARD_SKILL_1270102 = 91970102;
+        public const int TEXT_HERO_REWARD_SKILL_1270103 = 91970103;
+        public const int TEXT_HERO_REWARD_TRADE_0 = 9071320;
+        public const int TEXT_HERO_REWARD_SKILL_1390101 = 92090101;
+        public const int TEXT_HERO_REWARD_SKILL_1390102 = 92090102;
+        public const int TEXT_HERO_REWARD_SKILL_1390103 = 92090103;
+        public const int TEXT_HERO_REWARD_TRADE_3 = 9071323;
+        public const int TEXT_HERO_REWARD_SKILL_1430101 = 92130101;
+        public const int TEXT_HERO_REWARD_SKILL_1430102 = 92130102;
+        public const int TEXT_HERO_REWARD_SKILL_1430103 = 92130103;
+        public const int TEXT_HERO_REWARD_TRADE_4 = 9071324;
+        public const int TEXT_HERO_REWARD_SKILL_1380101 = 92080101;
+        public const int TEXT_HERO_REWARD_SKILL_1380102 = 92080102;
+        public const int TEXT_HERO_REWARD_SKILL_1380103 = 92080103;
+        public const int TEXT_REWARD_ITEM_76001_DESCRIPTION = 309508;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

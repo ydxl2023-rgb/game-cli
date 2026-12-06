@@ -20,6 +20,7 @@ public sealed class BattleEntrySystem : RuntimeSystem
         Subscribe<BattleEntryOpenRequested>(OnOpen);
         Subscribe<HomeEntryRequested>(OnHomeEntry);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
+        Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<ReqBattleDeploymentClose>(OnDeploymentClose);
         Subscribe<ReqBattleDeploymentToggle>(OnDeploymentToggle);
         Subscribe<ReqBattleDeploymentFast>(OnDeploymentFast);
@@ -27,6 +28,7 @@ public sealed class BattleEntrySystem : RuntimeSystem
         Subscribe<ReqBattleEntryStage>(OnStage);
         Subscribe<ReqBattleEntryGather>(OnGather);
         Subscribe<ReqBattleEntrySelect>(OnSelect);
+        Subscribe<ReqBattleEntryDropTip>(OnDropTip);
         Subscribe<ReqFightContinue>(OnContinue);
         Subscribe<ReqFightSwap>(OnSwap);
         Subscribe<FightFinished>(OnFinished);
@@ -82,6 +84,7 @@ public sealed class BattleEntrySystem : RuntimeSystem
     /// <param name="message">Committed village notification.</param>
     private void OnVillageChanged(HomeVillageChanged message)
     {
+        ReportProgress();
         if (UISystem.GetSingleton().TryGetWidget<UIBattleDeployment>(out var widget))
             RefreshDeployment(widget);
     }
@@ -198,7 +201,7 @@ public sealed class BattleEntrySystem : RuntimeSystem
         var passed = home.village.Snapshot().passedStages;
         var definition = Config.Excel.battleEntryConfig.Values.FirstOrDefault(row => !passed.Contains(row.ID))
             ?? Config.Excel.battleEntryConfig.Values.Last();
-        widget.Invalidate(definition, passed.Contains(definition.ID));
+        widget.Invalidate(definition, passed);
         widget.InvalidateResource(home.village.Count(definition.MapResourceItemID), definition.MapResourceLimit);
         RefreshExplorers(widget, home);
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
@@ -244,6 +247,14 @@ public sealed class BattleEntrySystem : RuntimeSystem
         widget.ShowStage(true);
     }
 
+    /// <summary>Shows original stage information without selecting or starting a battle.</summary>
+    /// <param name="message">Item identity represented by the original row.</param>
+    private void OnDropTip(ReqBattleEntryDropTip message)
+    {
+        if (UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
+            widget.ShowDropTip(message.itemId);
+    }
+
     /// <summary>Records the available first-stage selection without rewarding a win.</summary>
     /// <param name="message">Explicit gather intention.</param>
     private void OnSelect(ReqBattleEntrySelect message)
@@ -257,7 +268,7 @@ public sealed class BattleEntrySystem : RuntimeSystem
 
         var result = entry.Select(definition, tasks, home.village.heroes, home.village.Snapshot().passedStages);
         if (result == BattleEntryStatus.Available)
-            widget.Invalidate(definition, home.village.Snapshot().passedStages.Contains(definition.ID));
+            widget.Invalidate(definition, home.village.Snapshot().passedStages);
 
         widget.ShowFeedback(UIBattleEntry.TextFor(result));
     }
@@ -327,7 +338,8 @@ public sealed class BattleEntrySystem : RuntimeSystem
 
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var definition = Config.Excel.battleEntryConfig[completed.stageId];
-        var task = tasks.GetTask(definition.TutorialTaskID);
+        var task = tasks.GetTasks()
+            .FirstOrDefault(item => item.configuration.ID == definition.TutorialTaskID);
         runtime.PresentSettlement(completed, task);
     }
 
@@ -335,12 +347,41 @@ public sealed class BattleEntrySystem : RuntimeSystem
     /// <param name="message">Dispatched gameplay intention or notification.</param>
     private void OnHomeReady(HomeReady message)
     {
-        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var village = home.village;
-        foreach (int stageId in village.Snapshot().passedStages)
+        ReportProgress();
+    }
+
+    /// <summary>Replays committed observations when the task collection advances.</summary>
+    /// <param name="message">Authoritative task change.</param>
+    private void OnTaskChanged(TaskChanged message)
+    {
+        ReportProgress();
+    }
+
+    /// <summary>Reports absolute committed deployment, stage victories and assembly receipts.</summary>
+    private static void ReportProgress()
+    {
+        var manager = XEntityManager.GetSingleton();
+        if (!manager.TryGetEntity(nameof(HomeEntity), out var value))
+            return;
+
+        var home = (HomeEntity)value;
+        if (!home || !home.IsInitialized())
+            return;
+
+        var saved = home.village.Snapshot();
+        var deployment = BattleDeploymentEntity.Capture(saved, home.village.heroes);
+        if (BattleDeploymentEntity.Validate(saved, home.village.heroes, deployment, false)
+            == BattleDeploymentStatus.Unchanged)
+        {
+            XPluginUtility.FireEvent(new TaskProgressReported {
+                condition = Config.ETaskConditionType.EquipHeroTimes,
+                value = deployment.slots.Count
+            });
+        }
+        foreach (int stageId in saved.passedStages)
             ReportPassed(stageId);
 
-        foreach (var assembly in village.Snapshot().assemblies)
+        foreach (var assembly in saved.assemblies)
             ReportAssembly(assembly.Key, assembly.Value.Count);
     }
 

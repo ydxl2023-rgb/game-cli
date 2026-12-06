@@ -75,8 +75,10 @@ public static partial class FightResolver
     /// <param name="stageId">Selected stage identity.</param>
     /// <param name="party">Frozen members rearranged by owned identity, retaining their original attributes.</param>
     /// <param name="inputs">The original captured rule and playback inputs.</param>
+    /// <param name="attemptId">Existing attempt identity when rearranging a captured party.</param>
     /// <returns>A recalculated report without consulting the current roster or equipment.</returns>
-    internal static FightReport Resolve(int stageId, FightParticipant[][] party, FightRuleSnapshot inputs)
+    internal static FightReport Resolve(int stageId, FightParticipant[][] party, FightRuleSnapshot inputs,
+        string attemptId = null)
     {
         if (party == null || stageId != inputs.rule.ID || party.Any(lane => lane == null || lane.Length == 0
             || lane.Any(member => member == null || member.health <= 0 || member.maxHealth <= 0
@@ -107,7 +109,7 @@ public static partial class FightResolver
 
         var report = new FightReport {
             inputs = inputs,
-            attemptId = Guid.NewGuid().ToString("N"),
+            attemptId = attemptId ?? Guid.NewGuid().ToString("N"),
             stageId = stageId,
             ruleVersion = rule.Version,
             formatVersion = 5,
@@ -121,13 +123,17 @@ public static partial class FightResolver
                 amount = rule.ExtraRewardAmount
             });
 
+        uint randomState = 2166136261u;
+        foreach (char part in report.attemptId)
+            randomState = unchecked((randomState ^ part) * 16777619u);
         int enemyIdentity = 0;
         for (int index = 0; index < party.Length; index++)
         {
             var definition = inputs.lanes[index];
             var allies = party[index].Select((member, slot) =>
             {
-                var participant = JsonConvert.DeserializeObject<FightParticipant>(JsonConvert.SerializeObject(member));
+                var participant = JsonConvert.DeserializeObject<FightParticipant>(
+                    JsonConvert.SerializeObject(member));
                 participant.slot = slot + 1;
                 if (legacy)
                 {
@@ -171,12 +177,13 @@ public static partial class FightResolver
                     foreach (var actor in allies)
                     {
                         if (actor.health > 0 && enemies.Any(target => target.health > 0))
-                            TakeTurn(actor, allies, enemies, round, lane, wave.ID, 1, inputs, legacy);
+                            TakeTurn(actor, allies, enemies, round, lane, wave.ID, 1, inputs, legacy, ref randomState);
                     }
                     foreach (var actor in enemies)
                     {
                         if (actor.health > 0 && allies.Any(target => target.health > 0))
-                            TakeTurn(actor, enemies, allies, round, lane, wave.ID, wave.DamageDivisor, inputs, legacy);
+                            TakeTurn(actor, enemies, allies, round, lane, wave.ID, wave.DamageDivisor,
+                                inputs, legacy, ref randomState);
                     }
                 }
 
@@ -299,8 +306,9 @@ public static partial class FightResolver
     /// <param name="divisor">Existing enemy-wave damage divisor, or one for allies.</param>
     /// <param name="inputs">Frozen rule and playback inputs.</param>
     /// <param name="legacy">Whether this is the v2 multiplayer extension.</param>
+    /// <param name="randomState">Resolution-local stream derived from this existing attempt identity.</param>
     private static void TakeTurn(Combatant actor, Combatant[] allies, Combatant[] opponents, FightRound round,
-        FightLane lane, int waveId, int divisor, FightRuleSnapshot inputs, bool legacy)
+        FightLane lane, int waveId, int divisor, FightRuleSnapshot inputs, bool legacy, ref uint randomState)
     {
         if (legacy)
         {
@@ -345,10 +353,13 @@ public static partial class FightResolver
             int hits = skill ? model.SkillHits : 1;
             var action = CreateAction(actor, round, lane, waveId,
                 skill ? model.SkillPlayID : model.AttackPlayID, inputs);
+            var selected = skill && model.SkillRandomTargets
+                ? RandomTargets(opponents, count, ref randomState) : null;
             for (int hit = 0; hit < hits && actor.health > 0; hit++)
             {
-                var targets = opponents.Where(target => target.health > 0)
-                    .Take(count == 0 ? opponents.Length : count).ToArray();
+                var targets = selected == null ? opponents.Where(target => target.health > 0)
+                    .Take(count == 0 ? opponents.Length : count).ToArray()
+                    : selected.Where(target => target.health > 0).ToArray();
                 var effect = new FightEffect { hitIndex = hit };
                 foreach (var target in targets)
                 {
@@ -389,6 +400,34 @@ public static partial class FightResolver
                     BasicAttack(actor, opponents, round, lane, waveId, divisor, inputs, true);
             }
         }
+    }
+
+    /// <summary>Selects distinct living targets once per cast using the existing local LCG algorithm.</summary>
+    /// <param name="opponents">Opposing team in frozen slot order.</param>
+    /// <param name="count">Maximum targets, or zero for all living targets.</param>
+    /// <param name="state">Resolution-local state derived from the existing attempt identity.</param>
+    /// <returns>Distinct targets in their recorded random selection order.</returns>
+    private static Combatant[] RandomTargets(Combatant[] opponents, int count, ref uint state)
+    {
+        var candidates = opponents.Where(target => target.health > 0).ToArray();
+        int limit = count == 0 ? candidates.Length : Math.Min(count, candidates.Length);
+        for (int index = 0; index < limit; index++)
+        {
+            uint remaining = (uint)(candidates.Length - index);
+            uint threshold = unchecked(0u - remaining) % remaining;
+            do
+            {
+                state = unchecked(state * 1664525u + 1013904223u);
+            }
+            while (state < threshold);
+
+            int selected = index + (int)(state % remaining);
+            var target = candidates[index];
+            candidates[index] = candidates[selected];
+            candidates[selected] = target;
+        }
+
+        return candidates.Take(limit).ToArray();
     }
 
     /// <summary>Extends existing lane damage and choreography to each real v2 member without normalization.</summary>

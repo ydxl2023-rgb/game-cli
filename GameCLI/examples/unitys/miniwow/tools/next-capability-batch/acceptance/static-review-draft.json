@@ -1,0 +1,114 @@
+{
+  "reviewedUtc": "2026-12-06T01:08:27.048622+00:00",
+  "kind": "pre-freeze-static-review",
+  "runtimeAcceptance": false,
+  "unityAccessed": false,
+  "files": [
+    {
+      "path": "tools/next-capability-batch/a/source-request-fixed-stages.json",
+      "sha256": "736c216ecf17876d78704e1052f78db798fe090061d6fa8c7799624c28dd6b3f"
+    },
+    {
+      "path": "tools/next-capability-batch/a/source-evidence-fixed-stages.json",
+      "sha256": "450465e188d73ebc0d57ef09c8d06f90c41505da71b4c0b6f7fab285e76f90d8"
+    },
+    {
+      "path": "tools/next-capability-batch/a/MiniwowFixedBattleSetup.cs",
+      "sha256": "3b9bf53624b1386b99430484310fcba2719fecc8c3526226b627b89ddda9ed58"
+    },
+    {
+      "path": "tools/next-capability-batch/a/random-targets.patch",
+      "sha256": "e19d112d65f457a19b3cb844e601d9055ed4246ed575e831ef2fc7a4d7204825"
+    },
+    {
+      "path": "tools/next-capability-batch/b/HomeVillageEntity.patch",
+      "sha256": "33fb9e2851becbb3a74591b67772857f5c0522519554b9a510d7f8ed86a111c0"
+    },
+    {
+      "path": "tools/next-capability-batch/b/HeroCollectionEntity.patch",
+      "sha256": "87bacae0f6bac3c9a09f88abde08c03ac03c36298a003cc9b41fab6ec41c91d7"
+    },
+    {
+      "path": "tools/next-capability-batch/b/RecruitEntity.patch",
+      "sha256": "26d2d021cc2ac470deb85363286f6d932b3fbec731c3da4e7b0de38a367794b0"
+    },
+    {
+      "path": "tools/next-capability-batch/b/BattleEntrySystem.patch",
+      "sha256": "bc852c9a90763f43d0ac13078cd0164e490457b07f0bbe4577c715684aa56d98"
+    },
+    {
+      "path": "tools/next-capability-batch/b/BlacksmithSystem.patch",
+      "sha256": "0dcebc60f9b7061092a09c5cbe6ce9bb07259f55757801644b0e3005bed1b0d9"
+    },
+    {
+      "path": "tools/next-capability-batch/b/source-table-request-b.json",
+      "sha256": "a6f9791631fe8d4dc3b330d4bda23f0584edd09e700aaffcd170d8e6c7683b27"
+    },
+    {
+      "path": "tools/next-capability-batch/b/UIHeroReward.cs",
+      "sha256": "268b9c71276c1da10c9c8185ef9fddc854cae24736c1971339cd6f548c8c5fd3"
+    },
+    {
+      "path": "tools/next-capability-batch/b/VMHeroReward.cs",
+      "sha256": "5a611c9f7fd45f45d5f9106a4e79288ca11586f1111b1c4ae65333d72eb708a0"
+    },
+    {
+      "path": "tools/next-capability-batch/b/MiniwowHeroRewardSetup.cs",
+      "sha256": "f83c5d264ef9d2f66bea80a60dfadc2b2a677dafdcfd068c68b3a129207b1e46"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "sha256": "249ddc162f5c02acee3cf11f53a59d5b4adf82690c8f9673552b34f06f9a171c"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/RecruitEntity.cs",
+      "sha256": "1b84591bdac2894f11f9653c99caff6adad490fbc021708e263d4132c26f2339"
+    },
+    {
+      "path": "config/propBlacksmith.xlsx",
+      "sha256": "38ab70ca4d82a7a3fa978c1a96f542dddf8d87798fb41102138572dcba160f20"
+    }
+  ],
+  "observations": [
+    {
+      "id": "D-ISSUED-TASK",
+      "status": "fixed-static-runtime-pending",
+      "finding": "FindStep/Execute accessed tasks[id] for a future conversation after its earlier required task was claimed, before chapter issuance. M replaced this with real issued Active membership."
+    },
+    {
+      "id": "B-138-ATTRIBUTES",
+      "status": "withdrawn-after-source-check",
+      "finding": "Initial concern misread a partial upsert as a new incomplete row. Actual BlacksmithHero138 already has Trade3 InitialStar1 Attack100 Health600 Armor50 BaseLevel1; only portrait is patched."
+    },
+    {
+      "id": "B-ACTIVATION-TRANSACTION",
+      "status": "no-static-defect-found",
+      "finding": "Mutation is detached; checked fragment multiplication/add and quest value precede Commit. Same task receipt returns without duplicate grant. Live HeroCollection only receives committed state. Runtime overflow/duplicate/restart evidence remains required."
+    },
+    {
+      "id": "B-TASK-LOOP",
+      "status": "no-static-infinite-loop-found",
+      "finding": "TaskChanged observers report absolute counts; TaskEntity.Apply only advances Active progress and no-ops on equal/lower values. Further TaskChanged delivery terminates after stable progress. Runtime lifecycle cleanup remains required."
+    },
+    {
+      "id": "B-PENDING-DISPLAY",
+      "status": "incomplete-at-review",
+      "finding": "At this review no RecruitSystem pending reward open/restore/ack patch is available. UIHeroReward/VM/setup are prepared separately; cannot sign activation display/recovery yet."
+    },
+    {
+      "id": "B-UI-CONVENTIONS",
+      "status": "method-order-inference-withdrawn-vm-check-still-required",
+      "finding": "Invalidate VM effective-validity check remains required. Initial suggestion to move Bind before public Invalidate is withdrawn: actual lifecycle whitelist excludes Bind and the current public-to-protected grouping is consistent with UIRecruitCall."
+    },
+    {
+      "id": "A-FIXED-STAGES",
+      "status": "no-static-defect-found-with-declared-boundary",
+      "finding": "Distinct 101003/101004 original stats/rewards and fixed deterministic v3 minimum formations reuse existing rules. Unselected pool members30018/30025 remain explicitly uninstalled; preserve this limit. Actual battle/resources still unverified."
+    },
+    {
+      "id": "A-RANDOM-TARGETS",
+      "status": "no-static-defect-found",
+      "finding": "Local RNG derives from frozen attempt identity; Swap passes original attempt before resolution; snapshot deep-copies generated model field and playback consumes recorded targets. Same-attempt/old-report runtime checks remain required."
+    }
+  ]
+}

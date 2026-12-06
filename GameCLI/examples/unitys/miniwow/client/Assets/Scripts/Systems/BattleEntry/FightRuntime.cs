@@ -312,7 +312,7 @@ public sealed class FightRuntime : GameRuntime
             var lane = Instantiate(room, new Vector3(1000 + i * 120, 1000, 0), Quaternion.identity);
             SceneManager.MoveGameObjectToScene(lane.gameObject, battlefield);
             lanes[i] = lane;
-            screen.ShowLane(i, i + 1, members.Sum(member => member.power), lane.Open(models, path, i));
+            screen.ShowLane(report.stageId, i, i + 1, members.Sum(member => member.power), lane.Open(models, path, i));
             screen.AttachIndicators(i, lane);
         }
         screen.Begin();

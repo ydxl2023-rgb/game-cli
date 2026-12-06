@@ -21073,7 +21073,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f3fe6f6ec9a00e1458e14431ac7c1ede, type: 2}
   - {fileID: 11400000, guid: 69e81b8fd665e0f42b0a502b8d8a1c8b, type: 2}
   - {fileID: 11400000, guid: 8f57fb8713e7e774583860a80d4b0c5a, type: 2}
-  heroIds: 7d00000081000000850000007f0000008b0000008f000000
+  - {fileID: 11400000, guid: 08d1962fc1f1ef84ebb61693ad01d00e, type: 2}
+  heroIds: 7d00000081000000850000007f0000008b0000008f0000008a000000
   teams:
   - {fileID: 6982513857691969222}
   - {fileID: 4252890704222866347}
@@ -46160,6 +46161,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: db5027f78f3a82a4c8045a2f671866f0, type: 3}
   - {fileID: 21300000, guid: 226c1bb16f4dab04a87f9e6de063b8a7, type: 3}
   - {fileID: 21300000, guid: 5eb2ce0f3a6dabc4f87630192d0d44a8, type: 3}
+  - {fileID: 21300000, guid: 8a97093dfb94ec44f9cc16d4e69befff, type: 3}
   portraitFrames:
   - {fileID: 21300000, guid: 1951bdf47119cb04fb05df98f9abd354, type: 3}
   - {fileID: 21300000, guid: 8045218c0c2ff314cb003c71489db492, type: 3}
@@ -46167,7 +46169,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 1951bdf47119cb04fb05df98f9abd354, type: 3}
   - {fileID: 21300000, guid: 8045218c0c2ff314cb003c71489db492, type: 3}
   - {fileID: 21300000, guid: 8045218c0c2ff314cb003c71489db492, type: 3}
-  portraitKeys: 7d0000007f00000081000000850000008b0000008f000000
+  - {fileID: 21300000, guid: 8045218c0c2ff314cb003c71489db492, type: 3}
+  portraitKeys: 7d0000007f00000081000000850000008b0000008f0000008a000000
   status: {fileID: 3354128425332447024}
   gatheringStatusEase:
   - {x: 0, y: 0}
@@ -46473,10 +46476,12 @@ MonoBehaviour:
   rewardQuantities:
   - {fileID: 6488630865972445515}
   - {fileID: 3254495909214308345}
-  rewardIconKeys: 693c010078110100
+  rewardIconKeys: 693c010078110100404401003b440100
   rewardIconSprites:
   - {fileID: 21300000, guid: 26d4ee9d4d2d95149aeb4f0dadc7c06a, type: 3}
   - {fileID: 21300000, guid: 8d6885c275f75eb499481439d9b1348c, type: 3}
+  - {fileID: 21300000, guid: 02725889f707fa045898612247fd6e6c, type: 3}
+  - {fileID: 21300000, guid: 5d7aeeee40194594b98a9572da289b37, type: 3}
   loading: {fileID: 6223613514467503183}
   loadingLabel: {fileID: 4796880502089116319}
   statistics: {fileID: 3839030251006222211}
@@ -46591,6 +46596,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 596d4e2df73868e4080f6d313e3f8937, type: 3}
   - {fileID: 21300000, guid: 69831cd703cfd634db6ec7411f5c6ff4, type: 3}
   - {fileID: 21300000, guid: e64d90422d1906f438a174d96360b85f, type: 3}
+  - {fileID: 21300000, guid: 2c0be952b70cf5141b36561592caf59e, type: 3}
   bodySizes:
   - {x: 330, y: 292}
   - {x: 330, y: 292}
@@ -46598,6 +46604,7 @@ MonoBehaviour:
   - {x: 256, y: 268}
   - {x: 330, y: 292}
   - {x: 248, y: 284}
+  - {x: 330, y: 292}
   gatheringGroups:
   - {fileID: 2991280615641833389}
   - {fileID: 1045130943615704959}
@@ -46614,6 +46621,7 @@ MonoBehaviour:
   gatheringModelScale: 1.65
   gatheringPartScales:
   - 1.053
+  - 1
   - 1
   - 1
   - 1

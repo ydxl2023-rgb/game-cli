@@ -1,0 +1,38 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/UI/UIRecruit.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/UI/UIRecruit.cs
+@@ -18,6 +18,16 @@
+ 
+ /// <summary>Reports actual completion of the original recruitment video.</summary>
+ public sealed class ReqRecruitMovieFinished : UIRequestEvent { }
++
++/// <summary>Acknowledges only the displayed committed activation reward.</summary>
++public sealed class ReqHeroRewardClose : UIRequestEvent
++{
++    /// <summary>Task owning the displayed receipt.</summary>
++    public int taskId { get; set; }
++
++    /// <summary>Original activation item in the displayed receipt.</summary>
++    public int itemId { get; set; }
++}
+ 
+ /// <summary>Projects dialogue and plays the recovered recruitment video.</summary>
+ [Config("Assets/Data/Widgets/Recruit/UIRecruit.prefab", WidgetLayer.dialog, cacheWidget: false)]
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/UI/UIHeroReward.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/UI/UIHeroReward.cs
+@@ -3,16 +3,6 @@
+ using Spine.Unity;
+ using UnityEngine;
+ using UnityEngine.UI;
+-
+-/// <summary>Acknowledges only the displayed committed activation reward.</summary>
+-public sealed class ReqHeroRewardClose : UIRequestEvent
+-{
+-    /// <summary>Task owning the displayed receipt.</summary>
+-    public int taskId { get; set; }
+-
+-    /// <summary>Original activation item in the displayed receipt.</summary>
+-    public int itemId { get; set; }
+-}
+ 
+ /// <summary>Displays the source obtained-hero page independently of the initial rescue story.</summary>
+ [Config("Assets/Data/Widgets/Recruit/UIHeroReward.prefab", WidgetLayer.dialog, cacheWidget: false)]

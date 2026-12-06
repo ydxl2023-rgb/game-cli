@@ -1,0 +1,35 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/RecruitEntity.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/RecruitEntity.cs
+@@ -19,9 +19,32 @@
+     Call
+ }
+ 
++/// <summary>A committed hero activation reward still awaiting presentation acknowledgement.</summary>
++public sealed class HeroRewardReceipt
++{
++    /// <summary>Task receipt that atomically owns this result.</summary>
++    public int taskId { get; set; }
++
++    /// <summary>Original AutoUse activation item.</summary>
++    public int itemId { get; set; }
++
++    /// <summary>Actual activated or duplicate hero.</summary>
++    public int heroId { get; set; }
++
++    /// <summary>Whether this result added a new owned hero.</summary>
++    public bool newHero { get; set; }
++
++    /// <summary>Fragments committed for duplicate units of this result.</summary>
++    public long fragments { get; set; }
++}
++
+ /// <summary>Recruitment receipts committed with village inventory and rewards.</summary>
+ public sealed class RecruitSave
+ {
++    /// <summary>Reward results awaiting acknowledgement, separate from paid normal-call results.</summary>
++    public List<HeroRewardReceipt> pendingRewards
++    { get; set; } = new List<HeroRewardReceipt>();
++
+     /// <summary>Completed interaction IDs; task rewards retain their separate existing receipts.</summary>
+     public HashSet<int> completed
+     { get; set; } = new HashSet<int>();

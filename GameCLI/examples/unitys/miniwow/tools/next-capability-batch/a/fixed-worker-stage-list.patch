@@ -1,0 +1,11 @@
+--- a/examples/unitys/miniwow/client/Assets/Editor/MiniwowFixedBattleSetup.cs
++++ b/examples/unitys/miniwow/client/Assets/Editor/MiniwowFixedBattleSetup.cs
+@@ -278,6 +278,8 @@
+                 result = Install(dryRun);
+             else if (operation == "install-pool")
+                 result = InstallPool(dryRun);
++            else if (operation == "stage-list")
++                result = MiniwowBattleStageListSetup.Install(dryRun);
+             else
+                 throw new InvalidOperationException("Unsupported fixed battle setup operation: " + operation);
+ 

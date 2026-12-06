@@ -1,0 +1,50 @@
+{
+  "formalPath": "examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs",
+  "formalSha256": "a49d801dc0dfaf9ae9c2f862f2659117aa94c7824ea131f988c211f6a6a80f00",
+  "candidateSha256": "2569b067bfe5bfaa96e503ce596509add9d4c4e9f1067e7461296a85445eb7db",
+  "patchSha256": "bebfccd3133d67e1314e1e015b245836f2804683197a1f131230b5d7354ca51c",
+  "reviewedSources": [
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "sha256": "56ff1f03647e30ee951810503e87246b17b8de8057abebb9e5c0209bb9a18eea"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskCollectionEntity.cs",
+      "sha256": "a91227f584d4bacc25c3f790a9a7c319081340a2fecfd5102f70c72718f077bf"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskSystem.cs",
+      "sha256": "d4a02ada5b8eec56685f57f8538edc118bb52d18acdf55421d31d89bfc281fe8"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskEvents.cs",
+      "sha256": "6adac5944d448f589cde2d681ead31394c72e0a0d112cd3121b5f99bc78079a8"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "sha256": "9c1c5fdff6b98d8358d2261a5882eb7bc3d63432e2913195f33b07d680c6587d"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/TaskConfig.bytes",
+      "sha256": "c2163dcd9284e31534530a3e55dbd3f61287ce40e495cc9de8840eaaa8af6628"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/TaskChapterConfig.bytes",
+      "sha256": "aa38292487fb941c244781c1a8afc92b412eeb57cdcd5c2991c8d173a1056e8f"
+    },
+    {
+      "path": "research/config-study/tables/tbtask.json",
+      "sha256": "7d53a8e02a33ef2cc97bee2ab2cb8a26ba5208edf107d114531f5b108624a4a7"
+    }
+  ],
+  "checks": {
+    "methodHarnessPassed": 11,
+    "methodHarnessTotal": 11,
+    "roslynFiles": 9,
+    "roslynIssues": 0,
+    "offlineCompilationFiles": 311,
+    "offlineCompilationErrors": 0,
+    "offlineCompilationWarnings": 2,
+    "dynamicUnityAcceptance": false
+  }
+}

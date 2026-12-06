@@ -290,6 +290,14 @@ public sealed class BlacksmithSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         ReportConstructionTask(home.village);
         var saved = home.village.Snapshot().blacksmith;
+        var blacksmith = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+        XPluginUtility.FireEvent(new TaskProgressReported {
+            condition = Config.ETaskConditionType.HeroEquipmentLevel,
+            param1 = 1,
+            param2 = 0,
+            param3 = 1,
+            value = blacksmith.CountEquippedHeroes(home.village)
+        });
         long count = saved.forged.Values.Sum();
         XPluginUtility.FireEvent(new TaskProgressReported {
             condition = Config.ETaskConditionType.BuildEquipmentTimes,

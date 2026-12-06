@@ -7,9 +7,6 @@ public partial class VMBattleEntry : VM
     [Binding]
     ButtonClick stageClick;
 
-    /// <summary>First available stage selection.</summary>
-    [Binding]
-    ButtonClick selectClick;
 
     /// <summary>Gather intention.</summary>
     [Binding]
@@ -35,9 +32,6 @@ public partial class VMBattleEntry : VM
     [Binding(typeof(SyncText))]
     string stageName;
 
-    /// <summary>First-clear marker for a stage without a durable pass receipt.</summary>
-    [Binding(typeof(SyncVisible))]
-    bool newStageVisible;
 
     /// <summary>Original area description.</summary>
     [Binding(typeof(SyncText))]
@@ -79,9 +73,6 @@ public partial class VMBattleEntry : VM
     [Binding(typeof(SyncText))]
     string mapResource;
 
-    /// <summary>Item preview displayed by the fourth encounter.</summary>
-    [Binding]
-    ButtonClick fourthStageDrop;
 
     /// <summary>Closes the item description.</summary>
     [Binding]
@@ -103,11 +94,12 @@ public partial class VMBattleEntry : VM
     [Binding(typeof(SyncVisible))]
     bool stageVisible;
 
-    /// <summary>Second configured boss selection, independent of the currently displayed map caption.</summary>
-    [Binding]
-    ButtonClick oldRoadClick;
 
-    /// <summary>Stable first boss caption in the original multi-row boss list.</summary>
+    /// <summary>Original reusable boss list in configured area order.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMBattleStage> stages;
+
+    /// <summary>Original parameterized special-item explanation.</summary>
     [Binding(typeof(SyncText))]
-    string firstStageName;
+    string dropTipText;
 }

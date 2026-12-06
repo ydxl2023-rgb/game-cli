@@ -35,10 +35,14 @@ for row in tables['RecruitStep'].values():
 results = json.loads((args.output / 'json/RecruitResultConfig.bytes').read_text(encoding='utf8'))['data']
 heroes = {row['ID']: row for row in json.loads((root / 'research/config-study/tables/tbhero.json').read_text())}
 stars = {row['ID']: row for row in json.loads((root / 'research/config-study/tables/tbherostar.json').read_text())}
-assert set(results) == {'143', '127', '139'}
+assert set(results) == {'143', '127', '139', '138'}
+items = {row['Id']: row for row in json.loads((root / 'research/config-study/tables/tbitem.json').read_text())}
 for row in results.values():
     hero = heroes[row['ID']]
     assert row['InitialStar'] == hero['InitStar'] == 1
     assert row['ChipID'] == hero['ChipID']
     assert row['StarCost'] == stars[hero['StarGroup'] * 1000 + hero['InitStar']]['CostValue'] > 0
+    activation = items[row['AutoUseItemID']]
+    assert activation['AutoUse'] and activation['UseAble']
+    assert activation['UseEffect']['HeroId'] == row['ID']
 print(json.dumps({'passed':True,'tables':{key:len(value) for key,value in tables.items()}}))

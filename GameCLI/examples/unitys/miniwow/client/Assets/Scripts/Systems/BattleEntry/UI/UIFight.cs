@@ -175,16 +175,17 @@ public sealed class UIFight : UIWidget<VMFight>
     }
 
     /// <summary>Connects a room camera and labels its lane.</summary>
+    /// <param name="stageId">Stage identity frozen in the current report.</param>
     /// <param name="index">Display index.</param>
     /// <param name="laneNumber">Configured team number.</param>
-    /// <param name="texture">Live camera output.</param>
     /// <param name="power">Frozen team combat power.</param>
-    internal void ShowLane(int index, int laneNumber, int power, RenderTexture texture)
+    /// <param name="texture">Live camera output.</param>
+    internal void ShowLane(int stageId, int index, int laneNumber, int power, RenderTexture texture)
     {
         surfaces[index].texture = texture;
         teams[index].text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_TEAM), laneNumber);
         combatPowers[index].text = power.ToString();
-        stages[index].text = CommonText.Get(Config.Excel.TEXT_FIGHT_STAGE);
+        stages[index].text = CommonText.Get(Config.Excel.battleEntryConfig[stageId].NameTextID);
         cleared[index].SetActive(false);
         fallen[index].SetActive(false);
     }

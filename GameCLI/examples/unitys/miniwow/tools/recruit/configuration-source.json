@@ -38,6 +38,10 @@
         [
           "AutoClaim",
           "int"
+        ],
+        [
+          "RequiredBuildingLevel",
+          "int"
         ]
       ],
       "rows": [
@@ -47,6 +51,7 @@
           60021,
           60105,
           3028,
+          0,
           0,
           0,
           0,
@@ -61,7 +66,8 @@
           0,
           83010,
           1,
-          1
+          1,
+          0
         ],
         [
           60113,
@@ -72,7 +78,8 @@
           129,
           0,
           0,
-          1
+          1,
+          0
         ],
         [
           60114,
@@ -83,7 +90,8 @@
           133,
           0,
           0,
-          1
+          1,
+          0
         ],
         [
           60217,
@@ -91,6 +99,7 @@
           60021,
           60212,
           3032,
+          0,
           0,
           0,
           0,
@@ -105,6 +114,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         [
@@ -116,7 +126,8 @@
           0,
           0,
           0,
-          1
+          1,
+          0
         ],
         [
           60219,
@@ -127,6 +138,31 @@
           139,
           81001,
           1,
+          0,
+          0
+        ],
+        [
+          60432,
+          1,
+          60002,
+          60329,
+          3036,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          60644,
+          1,
+          60004,
+          60651,
+          3041,
+          0,
+          0,
+          0,
+          0,
           0
         ]
       ]
@@ -222,6 +258,38 @@
           16074002,
           16074003,
           "Assets/Data/Widgets/Recruit/Portraits/Conversation_brother_1.png",
+          0
+        ],
+        [
+          3036001,
+          3036,
+          309500,
+          309501,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_forgingtable.png",
+          0
+        ],
+        [
+          3036002,
+          3036,
+          309502,
+          309503,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_forgingtable.png",
+          0
+        ],
+        [
+          3041001,
+          3041,
+          309504,
+          309505,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_doghouse_1.png",
+          0
+        ],
+        [
+          3041002,
+          3041,
+          309506,
+          309507,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_doghouse_1.png",
           0
         ]
       ]
@@ -366,6 +434,22 @@
           0,
           100,
           500000
+        ],
+        [
+          138,
+          0,
+          0,
+          307138,
+          "hero_20038",
+          "Assets/Data/Scenes/FirstBattle/hero_20038/Skeleton.asset",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0
         ]
       ]
     },
@@ -403,6 +487,10 @@
         [
           "DescriptionTextID",
           "int"
+        ],
+        [
+          "DropTipItemID",
+          "int"
         ]
       ],
       "rows": [
@@ -414,7 +502,8 @@
           370,
           308001,
           308002,
-          308003
+          308003,
+          0
         ],
         [
           101002,
@@ -424,7 +513,30 @@
           752,
           308001,
           308020,
-          308003
+          308003,
+          0
+        ],
+        [
+          101003,
+          1,
+          60101,
+          60543,
+          954,
+          308001,
+          16074004,
+          308003,
+          0
+        ],
+        [
+          101004,
+          1,
+          60101,
+          60756,
+          970,
+          308001,
+          16074005,
+          308003,
+          83003
         ]
       ]
     }
@@ -654,6 +766,161 @@
       308026,
       "TEXT_RECRUIT_PIECES",
       "{0}/{1}"
+    ],
+    [
+      16074004,
+      "TEXT_BATTLE_STAGE_101003",
+      "3.碎石坡"
+    ],
+    [
+      16074005,
+      "TEXT_BATTLE_STAGE_101004",
+      "4.林间岔路"
+    ],
+    [
+      309500,
+      "TEXT_CONVERSATION_3036001_SPEAKERTEXTID",
+      "铁匠"
+    ],
+    [
+      309501,
+      "TEXT_CONVERSATION_3036001_CONTENTTEXTID",
+      "炉子是修好了，可光有炉火打不出装备。铜锭、部件、金币，哪一样都少不了。"
+    ],
+    [
+      309502,
+      "TEXT_CONVERSATION_3036002_SPEAKERTEXTID",
+      "铁匠"
+    ],
+    [
+      309503,
+      "TEXT_CONVERSATION_3036002_CONTENTTEXTID",
+      "村外那些怪物抢走了不少物资，顺路还能挣些金币回来。带人出去打一趟吧。带点材料回来，我就给你开第一炉。"
+    ],
+    [
+      309504,
+      "TEXT_CONVERSATION_3041001_SPEAKERTEXTID",
+      "狮鹫管理员"
+    ],
+    [
+      309505,
+      "TEXT_CONVERSATION_3041001_CONTENTTEXTID",
+      "狮鹫哨还能响，说明你们运气不坏。每次吹响它，我都能放出急召信使。"
+    ],
+    [
+      309506,
+      "TEXT_CONVERSATION_3041002_SPEAKERTEXTID",
+      "狮鹫管理员"
+    ],
+    [
+      309507,
+      "TEXT_CONVERSATION_3041002_CONTENTTEXTID",
+      "信使会带回三名愿意支援斯坦恩村的人。但谁先踏进村门，就得看命运和狮鹫的眼光了。"
+    ],
+    [
+      16074006,
+      "TEXT_BATTLE_STAGE_DROP_TIP",
+      "从本层开始，{0}掉落概率提升。"
+    ],
+    [
+      16074007,
+      "TEXT_ITEM_83003_NAME",
+      "新生之证"
+    ],
+    [
+      16074008,
+      "TEXT_ITEM_83003_DESC",
+      "开拓新生平原的证明，通关霍尔山集结获取。用于提升新生平原地图的探索等级，提升地图出现稀有副本的概率"
+    ],
+    [
+      307138,
+      "TEXT_RECRUIT_HERO_138",
+      "奥术科恩"
+    ],
+    [
+      9071300,
+      "TEXT_HERO_REWARD_SKILL_LEVEL",
+      "1级"
+    ],
+    [
+      9071301,
+      "TEXT_HERO_REWARD_SKILL_LOCKED",
+      "{0}星解锁"
+    ],
+    [
+      91970101,
+      "TEXT_HERO_REWARD_SKILL_1270101",
+      "狂怒反击"
+    ],
+    [
+      91970102,
+      "TEXT_HERO_REWARD_SKILL_1270102",
+      "愈战愈勇"
+    ],
+    [
+      91970103,
+      "TEXT_HERO_REWARD_SKILL_1270103",
+      "身强体壮"
+    ],
+    [
+      9071320,
+      "TEXT_HERO_REWARD_TRADE_0",
+      "盾战"
+    ],
+    [
+      92090101,
+      "TEXT_HERO_REWARD_SKILL_1390101",
+      "奥能静默"
+    ],
+    [
+      92090102,
+      "TEXT_HERO_REWARD_SKILL_1390102",
+      "奥能蓄守"
+    ],
+    [
+      92090103,
+      "TEXT_HERO_REWARD_SKILL_1390103",
+      "法力澎湃"
+    ],
+    [
+      9071323,
+      "TEXT_HERO_REWARD_TRADE_3",
+      "法师"
+    ],
+    [
+      92130101,
+      "TEXT_HERO_REWARD_SKILL_1430101",
+      "圣光惠泽"
+    ],
+    [
+      92130102,
+      "TEXT_HERO_REWARD_SKILL_1430102",
+      "救赎之誓"
+    ],
+    [
+      92130103,
+      "TEXT_HERO_REWARD_SKILL_1430103",
+      "生命赐福"
+    ],
+    [
+      9071324,
+      "TEXT_HERO_REWARD_TRADE_4",
+      "牧师"
+    ],
+    [
+      92080101,
+      "TEXT_HERO_REWARD_SKILL_1380101",
+      "法术散射"
+    ],
+    [
+      92080102,
+      "TEXT_HERO_REWARD_SKILL_1380102",
+      "术式聚能"
+    ],
+    [
+      92080103,
+      "TEXT_HERO_REWARD_SKILL_1380103",
+      "法力澎湃"
     ]
   ],
   "sources": [

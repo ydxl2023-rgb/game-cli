@@ -731,6 +731,19 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (!recruit.Call(next, step, tasks, transactionId))
             return false;
 
+        if (state.recruit.regularCount == 0 && next.recruit.pendingCallNewHero)
+        {
+            var roster = new HeroCollectionEntity(next);
+            try
+            {
+                BattleDeploymentEntity.Execute(next, roster, next.recruit.pendingCall, true);
+            }
+            finally
+            {
+                roster.Destroy();
+            }
+        }
+
         Commit(next);
 
         return true;
@@ -894,10 +907,34 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
 
         var next = Snapshot();
         foreach (var reward in definition.Rewards)
-            Add(next, reward.Id, reward.Num);
+        {
+            var activation = Config.Excel.recruitResultConfig.Values
+                .SingleOrDefault(result => result.AutoUseItemID > 0 && result.AutoUseItemID == reward.Id);
+            if (activation != null)
+                heroes.ActivateReward(next, activation, reward.Num, definition.ID);
+            else
+                Add(next, reward.Id, reward.Num);
+        }
 
         next.questValue = checked(next.questValue + definition.QuestValue);
         next.receipts.Add(definition.ID);
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Acknowledges only the currently displayed durable hero-reward result.</summary>
+    /// <param name="taskId">Task receipt captured by the visible widget.</param>
+    /// <param name="itemId">Activation item captured by the visible widget.</param>
+    /// <returns>Whether the first pending result matched and was removed exactly once.</returns>
+    public bool AcknowledgeHeroReward(int taskId, int itemId)
+    {
+        var pending = state.recruit.pendingRewards.FirstOrDefault();
+        if (pending == null || pending.taskId != taskId || pending.itemId != itemId)
+            return false;
+
+        var next = Snapshot();
+        next.recruit.pendingRewards.RemoveAt(0);
         Commit(next);
 
         return true;

@@ -302,6 +302,13 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="message">The resident entrance intention.</param>
     private void OnResidentVisit(ReqHomeResidentVisit message)
     {
+        if (HasResidentConversation(message.buildingId))
+        {
+            XPluginUtility.FireEvent(new RecruitOpenRequested { buildingId = message.buildingId });
+
+            return;
+        }
+
         if (message.buildingId == 60002)
         {
             XPluginUtility.FireEvent(new SystemActive { id = 10008, complete = new BlacksmithOpenRequested() });
@@ -506,6 +513,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         if (message.result != TaskClaimResult.Claimed)
             return;
 
+        XPluginUtility.FireEvent(new HomeVillageChanged());
         var configuration = Config.Excel.taskConfig[message.taskId];
         if (configuration.Rewards.Count == 0)
             return;
@@ -590,11 +598,27 @@ public sealed partial class HomeSystem : RuntimeSystem
         if (buildingId != 60017 && buildingId != 60019 && buildingId != 60002)
             return;
 
+        if (HasResidentConversation(buildingId))
+            return;
+
         var runtime = GetRuntime();
         runtime.CancelResidentNavigation();
         message.accepted = true;
         residentGuide = message.action;
         runtime.NavigateResident(buildingId, residentGuide);
+    }
+
+    /// <summary>Lets an available configured conversation own its resident before ordinary facility navigation.</summary>
+    /// <param name="buildingId">Original resident destination.</param>
+    /// <returns>Whether the conversation module has an available interaction.</returns>
+    private static bool HasResidentConversation(int buildingId)
+    {
+        var manager = XEntityManager.GetSingleton();
+        var home = manager.QueryEntity<HomeEntity>();
+        var tasks = manager.QueryEntity<TaskCollectionEntity>();
+        var recruit = manager.QueryEntity<RecruitEntity>();
+
+        return recruit.FindStep(buildingId, home.village.Snapshot(), tasks) != null;
     }
 
     /// <summary>Executes navigation without taking ownership of another module's interaction.</summary>

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -65,12 +66,17 @@ public sealed partial class UIHomeOpening
                 yield return null;
 
             var configuration = pendingRewards.Dequeue();
+            var rewards = configuration.Rewards.Where(reward => !Config.Excel.recruitResultConfig.Values
+                .Any(result => result.AutoUseItemID > 0 && result.AutoUseItemID == reward.Id)).ToArray();
+            if (rewards.Length == 0)
+                continue;
+
             var icons = new List<Image>();
             var ends = new List<Vector3>();
             var positions = new List<Vector3>();
             Vector3 origin = openingScene.GetOpeningPlayerPosition();
             var captions = new List<Text>();
-            foreach (var reward in configuration.Rewards)
+            foreach (var reward in rewards)
             {
                 int slot = System.Array.IndexOf(rewardItemIds, reward.Id);
                 for (int index = 0; index < System.Math.Min(6, reward.Num); index++)

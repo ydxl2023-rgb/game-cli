@@ -68,8 +68,14 @@ def audit_effects(report, frozen):
                             assert not (model["LifeStealBps"] and active_lifesteal and prior_damage is not None), "Missing ordered lifesteal heal before the next damage group."
                             selected = [row["instanceId"] for row in opposition if hp[row["instanceId"]] > 0]
                             amount = model["SkillTargetCount"] if skill else 1
-                            selected = selected if amount == 0 else selected[:amount]
-                            assert [target["instanceId"] for target in targets] == selected, ("live ordered targets", selected, targets)
+                            actual = [target["instanceId"] for target in targets]
+                            if skill and model.get("SkillRandomTargets", False):
+                                expected_count = len(selected) if amount == 0 else min(amount, len(selected))
+                                assert len(actual) == len(set(actual)) == expected_count, ("distinct random target count", selected, targets)
+                                assert set(actual) <= set(selected), ("live opposing random targets", selected, targets)
+                            else:
+                                selected = selected if amount == 0 else selected[:amount]
+                                assert actual == selected, ("live ordered targets", selected, targets)
                             coefficient = model["SkillDamageBps"] if skill else rule["BasisPoints"]
                             divisor = 1 if caster > 0 else waves[action["waveId"]]["DamageDivisor"]
                             dealt = 0

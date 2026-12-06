@@ -268,7 +268,7 @@ public sealed class BattleDeploymentEntity
         var reordered = party.Select(lane => lane.ToArray()).ToArray();
         reordered[origin.lane][origin.slot] = target.member;
         reordered[target.lane][target.slot] = origin.member;
-        var result = FightResolver.Resolve(stageId, reordered, inputs);
+        var result = FightResolver.Resolve(stageId, reordered, inputs, attemptId);
         result.attemptId = attemptId;
         party = result.Capture().formation.OrderBy(lane => lane.number)
             .Select(lane => lane.GetMembers()).ToArray();

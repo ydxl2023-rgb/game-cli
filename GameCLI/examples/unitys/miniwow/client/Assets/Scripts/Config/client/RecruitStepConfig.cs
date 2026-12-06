@@ -61,6 +61,12 @@ namespace Config
         public int AutoClaim { get; private set; }
 
         /// <summary>
+        /// Constructed facility level required by this interaction
+        /// </summary>
+        [JsonProperty]
+        public int RequiredBuildingLevel { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (RecruitStep exists)

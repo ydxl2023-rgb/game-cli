@@ -91,6 +91,12 @@ namespace Config
         public int PartyActionCharges { get; private set; }
 
         /// <summary>
+        /// Original special item shown on this stage row
+        /// </summary>
+        [JsonProperty]
+        public int DropTipItemID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BattleEntry exists)

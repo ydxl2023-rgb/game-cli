@@ -1,0 +1,151 @@
+{
+  "package": {
+    "name": "Hero",
+    "sha256": "59b8019f98083562b67d299f2fbca6a8e47a0d27351223631031cf4eb456b182"
+  },
+  "controllers": [
+    {
+      "name": "quality",
+      "autoRadio": false,
+      "pages": [
+        [
+          "0",
+          ""
+        ],
+        [
+          "1",
+          ""
+        ],
+        [
+          "2",
+          ""
+        ],
+        [
+          "3",
+          ""
+        ],
+        [
+          "4",
+          ""
+        ]
+      ]
+    },
+    {
+      "name": "limit",
+      "autoRadio": false,
+      "pages": [
+        [
+          "0",
+          ""
+        ],
+        [
+          "1",
+          ""
+        ]
+      ]
+    }
+  ],
+  "qualityIcon": {
+    "kind": 4,
+    "source": null,
+    "package": "e31fc1kb",
+    "id": "n4_k25z",
+    "name": "qualityIcon",
+    "x": 242,
+    "y": 273,
+    "size": [
+      236,
+      112
+    ],
+    "pivot": [
+      0.5,
+      0.5,
+      false
+    ],
+    "alpha": 1.0,
+    "rotation": 0.0,
+    "visible": true,
+    "touchable": false,
+    "gray": false,
+    "relations": [],
+    "loader": {
+      "url": "ui://e31fc1kbd23kbk34de",
+      "align": 1,
+      "vertical": 1,
+      "fill": 0,
+      "shrink": false,
+      "auto": false
+    },
+    "gears": [
+      {
+        "kind": 7,
+        "controller": 0,
+        "values": {
+          "0": "ui://e31fc1kbd23kbk34d6",
+          "1": "ui://e31fc1kbd23kbk34d8",
+          "3": "ui://e31fc1kbd23kbk34dc",
+          "4": "ui://e31fc1kbd23kbk34de"
+        },
+        "default": "ui://e31fc1kbd23kbk34da"
+      }
+    ]
+  },
+  "resolved": [
+    {
+      "page": "0",
+      "url": "ui://e31fc1kbd23kbk34d6",
+      "id": "d23kbk34d6",
+      "name": "card_1_0",
+      "width": 236,
+      "height": 112
+    },
+    {
+      "page": "1",
+      "url": "ui://e31fc1kbd23kbk34d8",
+      "id": "d23kbk34d8",
+      "name": "card_2_0",
+      "width": 236,
+      "height": 112
+    },
+    {
+      "page": "3",
+      "url": "ui://e31fc1kbd23kbk34dc",
+      "id": "d23kbk34dc",
+      "name": "card_4_0",
+      "width": 236,
+      "height": 112
+    },
+    {
+      "page": "4",
+      "url": "ui://e31fc1kbd23kbk34de",
+      "id": "d23kbk34de",
+      "name": "card_5_0",
+      "width": 235,
+      "height": 112
+    }
+  ],
+  "page2Default": {
+    "url": "ui://e31fc1kbd23kbk34da",
+    "source": "extracted-resources/fairygui/Hero/Imgs/card_3_0.png",
+    "sourceItemId": "d23kbk34da",
+    "sourceMetaSha256": "0cd105b5c39ad9edb43e072e96ea0ac6d29e6e1ed3f959df8700f2062ba215e9",
+    "nativeSize": [
+      236,
+      112
+    ],
+    "output": {
+      "source": "extracted-resources/fairygui/Hero/Imgs/card_3_0.png",
+      "sourceSha256": "1a6d9ae5864a46993492bbeb35d5f398a305ad08f1e08c95a100f9bd208c9459",
+      "sourceAssetID": "bd9e62216529a59d0a904876aae75b5804cce62afb71c568961e9a282f08b47b",
+      "sourcePackageID": "e31fc1kb",
+      "sourceItemID": "d23kbk34da",
+      "output": "tools/next-capability-batch/b/assets/hero_quality_epic_native.png",
+      "destination": "Assets/Data/Widgets/Recruit/HeroReward/hero_quality_epic_native.png",
+      "sha256": "edc00e7e00d6688403d17f19eaf97976b0960eff66f68f8dbea24595eb3519d5",
+      "nativeSize": [
+        236,
+        112
+      ]
+    }
+  }
+}

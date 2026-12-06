@@ -175,6 +175,12 @@ namespace Config
         public int EnemyArmor { get; private set; }
 
         /// <summary>
+        /// Select distinct living random enemies once per configured cast
+        /// </summary>
+        [JsonProperty]
+        public bool SkillRandomTargets { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightModel exists)

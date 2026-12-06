@@ -19,9 +19,32 @@ public enum RecruitStepKind
     Call
 }
 
+/// <summary>A committed hero activation reward still awaiting presentation acknowledgement.</summary>
+public sealed class HeroRewardReceipt
+{
+    /// <summary>Task receipt that atomically owns this result.</summary>
+    public int taskId { get; set; }
+
+    /// <summary>Original AutoUse activation item.</summary>
+    public int itemId { get; set; }
+
+    /// <summary>Actual activated or duplicate hero.</summary>
+    public int heroId { get; set; }
+
+    /// <summary>Whether this result added a new owned hero.</summary>
+    public bool newHero { get; set; }
+
+    /// <summary>Fragments committed for duplicate units of this result.</summary>
+    public long fragments { get; set; }
+}
+
 /// <summary>Recruitment receipts committed with village inventory and rewards.</summary>
 public sealed class RecruitSave
 {
+    /// <summary>Reward results awaiting acknowledgement, separate from paid normal-call results.</summary>
+    public List<HeroRewardReceipt> pendingRewards
+    { get; set; } = new List<HeroRewardReceipt>();
+
     /// <summary>Completed interaction IDs; task rewards retain their separate existing receipts.</summary>
     public HashSet<int> completed
     { get; set; } = new HashSet<int>();
@@ -95,7 +118,8 @@ public sealed class RecruitEntity : XEntity
     {
         var introduction = Excel.recruitStepConfig.Values.FirstOrDefault(step => step.BuildingID == buildingId
             && tasks.IsClaimed(step.RequiredTaskID) && !saved.recruit.completed.Contains(step.ID)
-            && tasks.GetTask(step.ID).status == TaskStatus.Active);
+            && HasRequiredBuilding(saved, step)
+            && tasks.GetTasks().Any(task => task.configuration.ID == step.ID && task.status == TaskStatus.Active));
         if (introduction != null)
             return introduction;
 
@@ -150,7 +174,9 @@ public sealed class RecruitEntity : XEntity
     /// <returns>Whether ownership or conversation state changed.</returns>
     public bool Execute(HomeVillageSave next, RecruitStep step, TaskCollectionEntity tasks)
     {
-        if (!tasks.IsClaimed(step.RequiredTaskID) || tasks.GetTask(step.ID).status != TaskStatus.Active
+        if (!tasks.IsClaimed(step.RequiredTaskID)
+            || !tasks.GetTasks().Any(task => task.configuration.ID == step.ID && task.status == TaskStatus.Active)
+            || !HasRequiredBuilding(next, step)
             || next.recruit.completed.Contains(step.ID))
             return false;
 
@@ -270,6 +296,16 @@ public sealed class RecruitEntity : XEntity
         next.recruit.pendingHorn = 0;
 
         return true;
+    }
+
+    /// <summary>Checks the configured facility prerequisite before offering or committing its conversation.</summary>
+    /// <param name="saved">Current detached village state.</param>
+    /// <param name="step">Original interaction and its facility requirement.</param>
+    /// <returns>Whether the conversation can use the constructed facility.</returns>
+    private static bool HasRequiredBuilding(HomeVillageSave saved, RecruitStep step)
+    {
+        return step.RequiredBuildingLevel <= 0
+            || saved.buildings.TryGetValue(step.BuildingID, out int level) && level >= step.RequiredBuildingLevel;
     }
 
     /// <summary>Advances the persisted local LCG and selects a configured weight without modulo bias.</summary>

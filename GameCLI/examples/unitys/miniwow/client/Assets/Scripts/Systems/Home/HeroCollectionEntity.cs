@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Oathx.Entity;
@@ -61,6 +62,35 @@ public sealed class HeroCollectionEntity : XEntity
             ids.Insert(0, primary.configurationId);
 
         return ids.ToArray();
+    }
+
+    /// <summary>Applies a configured AutoUse hero reward inside the caller's aggregate transaction.</summary>
+    /// <param name="next">Detached village candidate, including other rewards in the same batch.</param>
+    /// <param name="result">Existing recruitment result definition and original activation item.</param>
+    /// <param name="amount">Number of activation items in this reward.</param>
+    /// <param name="taskId">Task receipt committed by the caller with the complete batch.</param>
+    public void ActivateReward(HomeVillageSave next, Config.RecruitResult result, long amount, int taskId)
+    {
+        if (amount <= 0 || result.AutoUseItemID <= 0 || result.ChipID <= 0 || result.DuplicateFragments <= 0
+            || !Config.Excel.recruitHeroConfig.ContainsKey(result.ID)
+            || !Config.Excel.blacksmithHeroConfig.ContainsKey(result.ID))
+            throw new InvalidOperationException("Hero activation reward configuration is incomplete.");
+
+        bool owned = next.heroId == result.ID || next.recruit.heroes.Contains(result.ID);
+        long duplicates = amount - (owned ? 0 : 1);
+        long fragments = checked(duplicates * result.DuplicateFragments);
+        next.items.TryGetValue(result.ChipID, out long pieces);
+        next.items[result.ChipID] = checked(pieces + fragments);
+        if (!owned)
+            next.recruit.heroes.Add(result.ID);
+
+        next.recruit.pendingRewards.Add(new HeroRewardReceipt {
+            taskId = taskId,
+            itemId = result.AutoUseItemID,
+            heroId = result.ID,
+            newHero = !owned,
+            fragments = fragments
+        });
     }
 
     /// <summary>Updates primary data and materializes newly committed recruits.</summary>

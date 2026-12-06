@@ -55,6 +55,42 @@ namespace Config
         public string TradeIconPath { get; private set; }
 
         /// <summary>
+        /// Original AutoUse HeroActiveEffect item; 0 means no item mapping
+        /// </summary>
+        [JsonProperty]
+        public int AutoUseItemID { get; private set; }
+
+        /// <summary>
+        /// RewardTradeTextID
+        /// </summary>
+        [JsonProperty]
+        public int RewardTradeTextID { get; private set; }
+
+        /// <summary>
+        /// RewardQualityIconPath
+        /// </summary>
+        [JsonProperty]
+        public string RewardQualityIconPath { get; private set; }
+
+        /// <summary>
+        /// RewardSkillTextIDs
+        /// </summary>
+        [JsonProperty]
+        public List<int> RewardSkillTextIDs { get; private set; }
+
+        /// <summary>
+        /// RewardSkillIconPaths
+        /// </summary>
+        [JsonProperty]
+        public List<string> RewardSkillIconPaths { get; private set; }
+
+        /// <summary>
+        /// RewardSkillUnlockStars
+        /// </summary>
+        [JsonProperty]
+        public List<int> RewardSkillUnlockStars { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (RecruitResult exists)
