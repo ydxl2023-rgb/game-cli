@@ -48,4 +48,3 @@ namespace UnityEngine
         public static void LogWarning(object value) { }
     }
 }
-

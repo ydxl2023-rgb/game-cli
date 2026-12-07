@@ -31,6 +31,3 @@ using(var storage=new DataBaseService(legacy)){Check(Snap(storage.Login(account,
 using(var sql=SqlDatabase.Open(legacy)){Check(sql.schemaVersion==3,"migration version 3");foreach(var table in new[]{"item_attributes","item_sockets","item_skills","item_extensions"}){foreach(var r in baseline[table]){var guid=(string)r["guid"];var rows=sql.Query("SELECT * FROM "+table+" WHERE guid=?",guid);Check(rows.Count>0,"legacy child retained "+table);foreach(var field in ((JObject)r).Properties()){var row=rows[0];var actual=row.IsNull(field.Name)?null:(field.Value.Type==JTokenType.Integer?row.GetInt64(field.Name).ToString():row.GetString(field.Name));Check(actual==(field.Value.Type==JTokenType.Null?null:field.Value.ToString()),"legacy child exact value "+table+"."+field.Name);}}}Check(sql.Query("PRAGMA foreign_key_check").Count==0,"foreign key integrity");}
 var rollback=Path.Combine(root,"rollback.db");File.Copy("legacy-v2.db",rollback);try{using var storage=new DataBaseService(rollback);storage.Login(account,1,()=>throw new InvalidOperationException("fixture failure"));throw new Exception("Expected failure");}catch(InvalidOperationException){}using(var sql=SqlDatabase.Open(rollback)){Check(sql.schemaVersion==2&&(long)sql.Scalar("SELECT count(*) FROM server_hero")==1,"failed upgrade rolls back schema and hero");}
 Console.WriteLine("PASS ALL");}}
-
-
-

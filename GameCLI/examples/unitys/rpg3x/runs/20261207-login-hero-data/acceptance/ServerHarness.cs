@@ -118,7 +118,7 @@ public sealed class ServerHarness : IDisposable
 
     public void UpdateServer()
     {
-        
+
     }
 
     public void Pump(params Task[] tasks)
@@ -129,7 +129,7 @@ public sealed class ServerHarness : IDisposable
             if (timer.Elapsed > TimeSpan.FromSeconds(10))
                 throw new TimeoutException("Serialized RPC did not complete.");
 
-            
+
             XNetRpc.Update(0);
             Thread.Sleep(1);
         }
@@ -144,5 +144,3 @@ public sealed class ServerHarness : IDisposable
         XNetRpc.Shutdown();
     }
 }
-
-
