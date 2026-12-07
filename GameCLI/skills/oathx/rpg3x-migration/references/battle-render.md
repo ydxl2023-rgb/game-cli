@@ -196,3 +196,17 @@ rpg3x 本地 Core 的 ActionStateNormal（进入/退出）、ActionStateUpdate �
 原ACHero控制器从Fight按speed>0.1进入Run，同时Run在run=false且fight=true时立即返回Fight。ActorShape.SetLocomotion必须同步speed与run（阈值与原控制器0.1一致），停止时清run，不通过逐帧Play重启动画。
 
 真实Home验收应同时检查状态时间连续推进、多个非整周期采样点的实际蒙皮变形、松开输入回到持武器待机；仅检查speed>0或Animator当前状态不能证明动作正常。整周期前后模型姿态可能相同，变形检查需跨多个采样点。此次真实Home全流程PASS ALL，Console错误0。
+
+## MasterActorFactory 归属（2026-12-07）
+
+通用MasterActorFactory与MasterActor共同归入Oathx.Battle，创建MasterActor并安装AIMaster，不依赖Home、HeroEntity或Unity。HomeVirtualWorld只负责注册工厂及按世界配置添加角色、设置出生与导航。不能因Home当前是唯一调用方而把通用角色工厂放回Home目录。
+
+## 登录数据与战斗外实体（2026-12-07）
+
+按用户修正，战斗外实体只管理内存中的角色/道具/技能/天赋；SQL归LocalServer持有的DataBaseService。登录立即返回全量强类型角色图，客户端初始化后才发LoginSucceeded并创建Home；Home不再请求角色快照。协议及验证规则见../../rpc-protocol/SKILL.md的“登录全量初始化与实体边界”。不得恢复Entity直连SQL或ItemSchema的业务JSON转换。
+
+## 玩家数据根 MasterEntity（2026-12-07，覆盖单Hero的HomeEntity归属）
+
+按旧XMasterEntity，MasterEntity持有pid/vip/resources/heros/chapters；HeroEntity拥有装备、技能和天赋。HomeWorld仅借用mainHeroId对应HeroEntity，不负责玩家根数据生命周期。GetHero按持久化ID，GetHeroByConfiguration按配置ID；不可再混用这两种身份。
+
+登录下发MasterData完整图，由MasterEntity.ApplyData初始化所有英雄和章节资源后再进入Home。新玩家服务器建立配置中的锁定英雄目录，仅解锁初始英雄；不得把用户“40英雄”的举例变成默认赠送40英雄。数据库需要支持多英雄所有权，并迁移保留旧单角色及装备数据。旧Master对背包/商店/引导是转发同步，不代表将全部玩法集中进一个实体。

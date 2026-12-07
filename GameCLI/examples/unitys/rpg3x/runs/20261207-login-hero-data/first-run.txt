@@ -1,0 +1,74 @@
+RUNNING
+PASS DisplayWorld owns presentation in Assembly-CSharp
+PASS VirtualWorld directly inherits state machine
+PASS DisplayWorld directly inherits state machine
+PASS PlayWorld directly inherits state machine
+PASS Login exists
+PASS protocol rejection keeps Login available
+PASS Login exists
+PASS Host Login enters running Home
+PASS moved camera and joystick scripts remain bound
+PASS moved scene bindings remain attached
+PASS login applies server authorization
+PASS login RPC includes full hero data
+PASS client hero initialized during login before Home construction
+PASS all typed equipment initialized
+PASS all skills initialized
+PASS all talents initialized
+PASS client entity owns copies of RPC data
+PASS legacy missing scale defaults to one
+PASS default five body elements and two attachments
+PASS off hand selects sword and shield stance
+PASS prepared shape activated by spawn frame
+PASS equipped controller installed before Home ready
+PASS spawn activation preserves armed stance
+PASS shield and sword attached to original authored points
+PASS no missing legacy scripts
+PASS merged bone and bind pose counts agree
+PASS merged weights reference valid bones
+PASS assembled body has plausible humanoid bounds Center: (0.00, 0.90, 0.02), Extents: (1.11, 0.92, 0.33)
+PASS PlayWorld accepts WorldConfigure
+PASS VirtualWorld accepts WorldConfigure
+PASS DisplayWorld accepts WorldConfigure
+PASS legacy lifecycle entry points removed
+PASS center dead zone
+PASS second pointer cannot steal or release first
+center=(540.00, 230.00) edge=(790.00, 230.00) scale=(1.00, 1.00, 1.00) pointer=101
+PASS serialized pad and handle references restored
+refs=Joystick (UnityEngine.RectTransform)/Handle (UnityEngine.RectTransform) pressed=True id=101 dispatched=True converted=True local=(250.00, 0.00) camera=
+pad=(x:-130.00, y:-130.00, width:260.00, height:260.00) handle=(x:-50.00, y:-50.00, width:100.00, height:100.00) axis=(1.00, 0.00) offset=(80.00, 0.00)
+PASS outside drag yields full direction and moves handle
+PASS pointer capture continues outside pad
+PASS shared prefab instances keep independent input
+PASS disabling one instance releases only its own input
+PASS shared joystick still moves Home actor
+PASS movement drives walking animation
+PASS movement animation advances without state restart 0
+PASS movement animation advances without state restart 1
+PASS movement animation advances without state restart 2
+PASS movement animation advances without state restart 3
+PASS movement animation advances without state restart 4
+PASS moving animation deforms the real Home actor
+PASS outside release resets control
+PASS press and release notify exactly once
+PASS armed stance survives disable/enable 0
+PASS idle has stopped locomotion 0
+PASS release returns to armed idle 0
+PASS idle weapons remain at hands 0 sword=0.1702908 shield=0.1704978
+PASS armed stance survives disable/enable 1
+PASS idle has stopped locomotion 1
+PASS release returns to armed idle 1
+PASS idle weapons remain at hands 1 sword=0.1705592 shield=0.1705601
+PASS armed stance survives disable/enable 2
+PASS idle has stopped locomotion 2
+PASS release returns to armed idle 2
+PASS idle weapons remain at hands 2 sword=0.1705592 shield=0.1705601
+PASS return restores Login
+PASS world unload releases shared joystick instance
+PASS Login exists
+PASS reentry creates Home 0
+PASS cancel during loading
+FAIL System.Exception: cleanup restores retryable Login 0
+  at HomePartitionProbe.Require (System.Boolean ok, System.String name) [0x00024] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:326 
+  at HomePartitionProbe+<Verify>d__7.MoveNext () [0x0174c] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:253 
+  at HomePartitionProbe+<Guard>d__6.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:62 

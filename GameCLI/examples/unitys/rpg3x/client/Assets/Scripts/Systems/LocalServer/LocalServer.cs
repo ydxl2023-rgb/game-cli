@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Oathx.Rpc;
 
 /// <summary>
@@ -22,21 +23,6 @@ public sealed class LocalServer : IDisposable
     /// Outstanding one-time host grants.
     /// </summary>
     private readonly Dictionary<string, HostGrant> grants = new Dictionary<string, HostGrant>();
-
-    /// <summary>
-    /// Latest authorized session.
-    /// </summary>
-    private string sessionToken;
-
-    /// <summary>
-    /// Authorized player identity.
-    /// </summary>
-    private int playerId;
-
-    /// <summary>
-    /// Authorized server selection.
-    /// </summary>
-    private int serverId;
 
     /// <summary>
     /// Whether this protocol implementation has closed.
@@ -65,9 +51,6 @@ public sealed class LocalServer : IDisposable
 
         disposed = true;
         grants.Clear();
-        sessionToken = null;
-        playerId = 0;
-        serverId = 0;
 
         database.Dispose();
     }
@@ -139,15 +122,13 @@ public sealed class LocalServer : IDisposable
             {
                 try
                 {
-                    var account = database.Login(request.accountId, request.serverId, CreateInitialHero);
+                    var account = database.Login(request.accountId, request.serverId, CreateInitialMaster);
                     grants.Remove(request.ticket);
-                    sessionToken = Guid.NewGuid().ToString("N");
-                    playerId = account.pid;
-                    serverId = request.serverId;
                     response.pid = account.pid;
                     response.tmcreate = account.tmcreate;
                     response.loginAt = account.loginAt;
-                    response.sessionToken = sessionToken;
+                    response.sessionToken = Guid.NewGuid().ToString("N");
+                    response.data = account.data;
                 }
                 catch (Exception exception)
                 {
@@ -164,64 +145,57 @@ public sealed class LocalServer : IDisposable
     }
 
     /// <summary>
-    /// Read the authorized hero and post its committed state to the client.
+    /// Initialize the complete locked roster and chapter list, unlocking the configured starter.
     /// </summary>
-    /// <param name="request">Decoded identity and hero selection.</param>
-    [RpcOfflineCallLocal]
-    public void EnterHome(ReqEnterHome request)
+    /// <returns>Detached initial player data for the login transaction.</returns>
+    private static MasterData CreateInitialMaster()
     {
-        RequireAvailable();
-        var response = new HomeServerReply { requestId = request.requestId };
-        if (string.IsNullOrWhiteSpace(request.requestId))
-        {
-            response.error = ServerError.InvalidRequest;
-            response.message = "A request identity is required.";
-        }
-        else if (string.IsNullOrEmpty(sessionToken) || request.sessionToken != sessionToken
-            || request.pid != playerId || request.serverId != serverId)
-        {
-            response.error = ServerError.Unauthorized;
-            response.message = "Login is required before entering Home.";
-        }
-        else
-        {
-            try
-            {
-                response.data = database.EnterHome();
-            }
-            catch (Exception error)
-            {
-                response.error = ServerError.StorageFailure;
-                response.message = error.Message;
-            }
-        }
-
-        Rpc.Post(XRpcType.Tcp, nameof(EnterHome), response);
-    }
-
-    /// <summary>
-    /// Create the first authoritative hero from server initialization constants.
-    /// </summary>
-    /// <returns>Detached initial progression for the login transaction.</returns>
-    private static HeroData CreateInitialHero()
-    {
-        var identity = int.Parse(Config.Excel.propConstById(Config.Excel.CONST_INITIAL_HERO_ID).Value,
+        var starter = int.Parse(Config.Excel.propConstById(Config.Excel.CONST_INITIAL_HERO_ID).Value,
             System.Globalization.CultureInfo.InvariantCulture);
         var level = int.Parse(Config.Excel.propConstById(Config.Excel.CONST_INITIAL_HERO_LEVEL).Value,
             System.Globalization.CultureInfo.InvariantCulture);
-        if (identity <= 0 || !Config.Excel.characterConfig.TryGetValue(identity, out var character)
-            || character.Type != 1)
-            throw new InvalidOperationException("Invalid initial hero configuration.");
 
-        if (level <= 0 || !Config.Excel.attrConfig.TryGetValue(checked(character.Attr + level), out var attributes)
-            || attributes.Level != level)
-            throw new InvalidOperationException("Invalid initial hero level.");
+        var data = new MasterData
+        {
+            pid = 1,
+            revision = 1
+        };
 
-        var hero = new HeroData {
+        foreach (var character in Config.Excel.characterConfig.Values.Where(value => value.Type == 1)
+            .OrderBy(value => value.ID))
+        {
+            var hero = CreateHero(data.heros.Count + 1, character.ID, character.ID == starter ? level : 1);
+            hero.unlocked = character.ID == starter;
+            data.heros.Add(hero);
+            if (hero.unlocked)
+                data.mainHeroId = hero.heroId;
+        }
+
+        if (data.mainHeroId == 0)
+            throw new InvalidOperationException("The configured starter is not in the hero roster.");
+
+        foreach (var chapter in Config.Excel.chapterConfig.Values.OrderBy(value => value.ID))
+            data.chapters.Add(chapter.ID, new ChapterData { chapterId = chapter.ID });
+
+        return data;
+    }
+
+    /// <summary>
+    /// Create detached hero defaults without constructing client entities.
+    /// </summary>
+    /// <param name="identity">Persistent roster identity.</param>
+    /// <param name="configurationId">Character configuration identity.</param>
+    /// <param name="level">Initial progression level.</param>
+    /// <returns>Typed hero progression and equipment.</returns>
+    private static HeroData CreateHero(int identity, int configurationId, int level)
+    {
+        var character = Config.Excel.characterConfig[configurationId];
+
+        var hero = new HeroData
+        {
             heroId = identity,
-            configurationId = identity,
-            level = level,
-            unlocked = true
+            configurationId = configurationId,
+            level = level
         };
 
         foreach (var skill in character.Skills)
@@ -229,8 +203,13 @@ public sealed class LocalServer : IDisposable
 
         foreach (var equipment in character.Equips)
         {
-            var item = new ItemEntity(equipment);
-            hero.equipment.Add(item.partType, ItemSchema.Write(item.Capture()));
+            var item = new ItemData
+            {
+                propId = equipment,
+                guid = Guid.NewGuid().ToString("N")
+            };
+
+            hero.equipment.Add(Config.Excel.itemConfig[equipment].PartType, item);
         }
 
         var talents = Newtonsoft.Json.Linq.JToken.Parse(character.Talents);

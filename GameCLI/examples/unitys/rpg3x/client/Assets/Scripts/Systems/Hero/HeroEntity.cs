@@ -104,7 +104,7 @@ public sealed class HeroEntity : UnitEntity
         foreach (var itemId in character.Equips)
         {
             var item = new ItemEntity(itemId);
-            initial.equipment.Add(item.partType, ItemSchema.Write(item.Capture()));
+            initial.equipment.Add(item.partType, item.Capture());
         }
 
         foreach (var talentId in GetTalentSlots().Values)
@@ -114,7 +114,17 @@ public sealed class HeroEntity : UnitEntity
     }
 
     /// <summary>
-    /// Export detached progression, including opaque rolled equipment data.
+    /// Initialize an out-of-battle hero directly from authoritative data.
+    /// </summary>
+    /// <param name="snapshot">Complete server-owned progression snapshot.</param>
+    public HeroEntity(HeroData snapshot) : base(snapshot.heroId, snapshot.configurationId)
+    {
+        heroId = snapshot.heroId;
+        Install(snapshot);
+    }
+
+    /// <summary>
+    /// Export detached progression, including typed equipment, skills and talents.
     /// </summary>
     /// <returns>A snapshot that may be edited without mutating this hero.</returns>
     public HeroData Capture()
@@ -126,7 +136,7 @@ public sealed class HeroEntity : UnitEntity
             level = level,
             experience = experience,
             unlocked = unlocked,
-            equipment = equipment.ToDictionary(pair => pair.Key, pair => ItemSchema.Write(pair.Value.Capture())),
+            equipment = equipment.ToDictionary(pair => pair.Key, pair => pair.Value.Capture()),
             skills = skills.ToDictionary(pair => pair.Key, pair => pair.Value.level),
             talents = talents.ToDictionary(pair => pair.Key, pair => pair.Value.level)
         };
@@ -200,7 +210,7 @@ public sealed class HeroEntity : UnitEntity
     /// <param name="snapshot">Same-identity progression snapshot.</param>
     public void Restore(HeroData snapshot)
     {
-        Install(Copy(snapshot));
+        Install(snapshot);
         dirty = true;
     }
 
@@ -419,30 +429,14 @@ public sealed class HeroEntity : UnitEntity
     /// </summary>
     /// <param name="partType">Configured equipment slot.</param>
     /// <param name="item">Item snapshot; the caller retains ownership of its instance.</param>
-    /// <returns>Whether equipment changed.</returns>
+    /// <returns>True after the supplied equipment snapshot has been installed.</returns>
     public bool SetEquipment(int partType, ItemEntity item)
     {
-        var schema = ItemSchema.Write(item.Capture());
-        if (equipment.TryGetValue(partType, out var current)
-            && JToken.DeepEquals(ItemSchema.Write(current.Capture()), schema))
-            return false;
-
         var candidate = Capture();
-        candidate.equipment[partType] = schema;
+        candidate.equipment[partType] = item.Capture();
         Restore(candidate);
 
         return true;
-    }
-
-    /// <summary>
-    /// Import legacy equipment schemas at the compatibility boundary.
-    /// </summary>
-    /// <param name="partType">Configured equipment slot.</param>
-    /// <param name="schema">Complete legacy item schema.</param>
-    /// <returns>Whether equipment changed.</returns>
-    public bool SetEquipment(int partType, JObject schema)
-    {
-        return SetEquipment(partType, new ItemEntity(ItemSchema.Read(schema)));
     }
 
     /// <summary>
@@ -469,7 +463,7 @@ public sealed class HeroEntity : UnitEntity
     private void Install(HeroData candidate)
     {
         var nextEquipment = candidate.equipment.ToDictionary(
-            pair => pair.Key, pair => new ItemEntity(ItemSchema.Read(pair.Value)));
+            pair => pair.Key, pair => new ItemEntity(pair.Value));
         var nextSkills = candidate.skills.ToDictionary(pair => pair.Key, pair => new SkillEntity(pair.Key, pair.Value));
         var nextTalents = candidate.talents.ToDictionary(
             pair => pair.Key, pair => new TalentEntity(pair.Key, pair.Value));
@@ -554,90 +548,5 @@ public sealed class HeroEntity : UnitEntity
         }
     }
 
-    /// <summary>
-    /// Deep-copy the complete persistence contract including nested item tokens.
-    /// </summary>
-    /// <param name="source">Snapshot to copy.</param>
-    /// <returns>Detached progression.</returns>
-    private static HeroData Copy(HeroData source)
-    {
-        return JsonConvert.DeserializeObject<HeroData>(JsonConvert.SerializeObject(source), new JsonSerializerSettings
-        {
-            FloatParseHandling = FloatParseHandling.Decimal
-        });
-    }
-}
 
-/// <summary>
-/// Versioned progression snapshot; equipment schemas preserve all original rolled fields.
-/// </summary>
-public sealed class HeroData
-{
-    /// <summary>
-    /// Supported persistence schema.
-    /// </summary>
-    public const int currentVersion = 1;
-
-    /// <summary>
-    /// Snapshot schema version.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public int version
-    { get; set; } = currentVersion;
-
-    /// <summary>
-    /// Persistent roster identity.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public int heroId
-    { get; set; }
-
-    /// <summary>
-    /// Character configuration identity.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public int configurationId
-    { get; set; }
-
-    /// <summary>
-    /// Progression level.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public int level
-    { get; set; }
-
-    /// <summary>
-    /// Unspent experience at this level.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public long experience
-    { get; set; }
-
-    /// <summary>
-    /// Persistent unlock state.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public bool unlocked
-    { get; set; }
-
-    /// <summary>
-    /// Learned skill IDs and ranks, without runtime cooldowns.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public Dictionary<int, int> skills
-    { get; set; } = new Dictionary<int, int>();
-
-    /// <summary>
-    /// Talent IDs and ranks; sparse display slots come from configuration.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public Dictionary<int, int> talents
-    { get; set; } = new Dictionary<int, int>();
-
-    /// <summary>
-    /// Equipment by part type; each schema is independently owned.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public Dictionary<int, JObject> equipment
-    { get; set; } = new Dictionary<int, JObject>();
 }

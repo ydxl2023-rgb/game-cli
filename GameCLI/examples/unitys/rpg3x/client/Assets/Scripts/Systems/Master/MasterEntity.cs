@@ -1,0 +1,269 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Oathx.Entity;
+
+/// <summary>
+/// Owns the player's out-of-battle heroes, resources and chapter progress.
+/// </summary>
+[Initialize]
+public sealed class MasterEntity : XEntity
+{
+    /// <summary>
+    /// Owned heroes indexed by persistent roster identity.
+    /// </summary>
+    private Dictionary<int, HeroEntity> heros = new Dictionary<int, HeroEntity>();
+
+    /// <summary>
+    /// Player resource quantities.
+    /// </summary>
+    private Dictionary<int, long> resources = new Dictionary<int, long>();
+
+    /// <summary>
+    /// Independent chapter progress records.
+    /// </summary>
+    private Dictionary<int, ChapterData> chapters = new Dictionary<int, ChapterData>();
+
+    /// <summary>
+    /// Persistent player identity.
+    /// </summary>
+    public int pid
+    { get; private set; }
+
+    /// <summary>
+    /// Current player VIP level.
+    /// </summary>
+    public int vip
+    { get; private set; }
+
+    /// <summary>
+    /// Persistent identity of the manually controlled Home hero.
+    /// </summary>
+    public int mainHeroId
+    { get; private set; }
+
+    /// <summary>
+    /// Last applied authoritative player revision.
+    /// </summary>
+    public long revision
+    { get; private set; }
+
+    /// <summary>
+    /// Whether the stored player originated from an imported legacy save.
+    /// </summary>
+    public bool importedLegacy
+    { get; private set; }
+
+    /// <summary>
+    /// Whether the original import recovered a backup.
+    /// </summary>
+    public bool recoveredFromBackup
+    { get; private set; }
+
+    /// <summary>
+    /// Initialize the complete player graph from the successful login reply.
+    /// </summary>
+    /// <param name="data">Detached server snapshot.</param>
+    /// <returns>True when the complete snapshot was accepted.</returns>
+    public bool ApplyData(MasterData data)
+    {
+        if (data.pid <= 0 || data.revision <= 0)
+            throw new InvalidOperationException("Player identity and revision must be positive.");
+        if (data.pid == pid && data.revision < revision)
+            return false;
+
+        var nextHeros = new Dictionary<int, HeroEntity>();
+        var nextResources = new Dictionary<int, long>(data.resources);
+        var nextChapters = data.chapters.ToDictionary(pair => pair.Key, pair => CopyChapter(pair.Value));
+        try
+        {
+            foreach (var snapshot in data.heros)
+            {
+                var hero = new HeroEntity(snapshot);
+                hero.dirty = false;
+                nextHeros.Add(hero.heroId, hero);
+            }
+
+            if (!nextHeros.TryGetValue(data.mainHeroId, out var mainHero) || !mainHero.unlocked)
+                throw new InvalidOperationException("The main hero must belong to the unlocked roster.");
+        }
+        catch
+        {
+            foreach (var hero in nextHeros.Values)
+                hero.Destroy();
+
+            throw;
+        }
+
+        foreach (var hero in heros.Values)
+            hero.Destroy();
+
+        heros = nextHeros;
+        resources = nextResources;
+        chapters = nextChapters;
+        pid = data.pid;
+        vip = data.vip;
+        mainHeroId = data.mainHeroId;
+        revision = data.revision;
+        importedLegacy = data.importedLegacy;
+        recoveredFromBackup = data.recoveredFromBackup;
+
+        return true;
+    }
+
+    /// <summary>
+    /// Read owned hero handles in persistent identity order.
+    /// </summary>
+    /// <returns>An independent array of owned entity references.</returns>
+    public HeroEntity[] GetHeros()
+    {
+        return heros.OrderBy(pair => pair.Key).Select(pair => pair.Value).ToArray();
+    }
+
+    /// <summary>
+    /// Find a hero by persistent identity.
+    /// </summary>
+    /// <param name="heroId">Persistent roster identity.</param>
+    /// <returns>The owned hero, or null when absent.</returns>
+    public HeroEntity GetHero(int heroId)
+    {
+        heros.TryGetValue(heroId, out var hero);
+
+        return hero;
+    }
+
+    /// <summary>
+    /// Find an owned hero without exposing the roster dictionary.
+    /// </summary>
+    /// <param name="heroId">Persistent roster identity.</param>
+    /// <param name="hero">Owned hero when found.</param>
+    /// <returns>Whether the roster contains this hero.</returns>
+    public bool TryGetHero(int heroId, out HeroEntity hero)
+    {
+        return heros.TryGetValue(heroId, out hero);
+    }
+
+    /// <summary>
+    /// Find the first hero using a character configuration.
+    /// </summary>
+    /// <param name="configurationId">Character configuration identity.</param>
+    /// <returns>The matching owned entity, or null.</returns>
+    public HeroEntity GetHeroByConfiguration(int configurationId)
+    {
+        return heros.Values.FirstOrDefault(hero => hero.configurationId == configurationId);
+    }
+
+    /// <summary>
+    /// Read heroes available for play.
+    /// </summary>
+    /// <returns>Unlocked owned hero handles.</returns>
+    public HeroEntity[] GetUnlockHeros()
+    {
+        return GetHeros().Where(hero => hero.unlocked).ToArray();
+    }
+
+    /// <summary>
+    /// Read locked catalog entries in the roster.
+    /// </summary>
+    /// <returns>Locked owned hero handles.</returns>
+    public HeroEntity[] GetLockHeros()
+    {
+        return GetHeros().Where(hero => !hero.unlocked).ToArray();
+    }
+
+    /// <summary>
+    /// Read a player resource quantity.
+    /// </summary>
+    /// <param name="configurationId">Resource configuration identity.</param>
+    /// <returns>The stored quantity, or zero when absent.</returns>
+    public long GetResourceValue(int configurationId)
+    {
+        resources.TryGetValue(configurationId, out var number);
+
+        return number;
+    }
+
+    /// <summary>
+    /// Read detached player resources.
+    /// </summary>
+    /// <returns>Independent resource quantities.</returns>
+    public Dictionary<int, long> GetResources()
+    {
+        return new Dictionary<int, long>(resources);
+    }
+
+    /// <summary>
+    /// Read detached chapter progress.
+    /// </summary>
+    /// <returns>Chapter snapshots ordered by configuration identity.</returns>
+    public ChapterData[] GetChapters()
+    {
+        return chapters.OrderBy(pair => pair.Key).Select(pair => CopyChapter(pair.Value)).ToArray();
+    }
+
+    /// <summary>
+    /// Find chapter progress by configuration identity.
+    /// </summary>
+    /// <param name="chapterId">Chapter configuration identity.</param>
+    /// <returns>A detached chapter record, or null.</returns>
+    public ChapterData GetChapterById(int chapterId)
+    {
+        return chapters.TryGetValue(chapterId, out var chapter) ? CopyChapter(chapter) : null;
+    }
+
+    /// <summary>
+    /// Export a detached complete player graph.
+    /// </summary>
+    /// <returns>Independent progression and nested collections.</returns>
+    public MasterData Capture()
+    {
+        return new MasterData
+        {
+            pid = pid,
+            vip = vip,
+            mainHeroId = mainHeroId,
+            revision = revision,
+            importedLegacy = importedLegacy,
+            recoveredFromBackup = recoveredFromBackup,
+            heros = GetHeros().Select(hero => hero.Capture()).ToList(),
+            resources = GetResources(),
+            chapters = GetChapters().ToDictionary(chapter => chapter.chapterId)
+        };
+    }
+
+    /// <summary>
+    /// Release the complete player graph at entity manager shutdown.
+    /// </summary>
+    public override void Destroy()
+    {
+        foreach (var hero in heros.Values)
+            hero.Destroy();
+
+        heros.Clear();
+        resources.Clear();
+        chapters.Clear();
+        pid = 0;
+        vip = 0;
+        mainHeroId = 0;
+        revision = 0;
+        importedLegacy = false;
+        recoveredFromBackup = false;
+        base.Destroy();
+    }
+
+    /// <summary>
+    /// Copy the scalar chapter progression contract.
+    /// </summary>
+    /// <param name="chapter">Source progress.</param>
+    /// <returns>Independent chapter progress.</returns>
+    private static ChapterData CopyChapter(ChapterData chapter)
+    {
+        return new ChapterData
+        {
+            chapterId = chapter.chapterId,
+            curLayer = chapter.curLayer,
+            maxLayer = chapter.maxLayer,
+            curLevel = chapter.curLevel
+        };
+    }
+}

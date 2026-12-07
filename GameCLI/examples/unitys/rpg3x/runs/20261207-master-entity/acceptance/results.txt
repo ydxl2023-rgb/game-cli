@@ -1,0 +1,56 @@
+roster=5 configured=5
+PASS all configured heroes delivered
+PASS only starter unlocked
+PASS unique hero identities
+PASS equipment GUIDs unique across heroes
+PASS each hero complete
+PASS MasterEntity initializes
+PASS master queries partition roster
+PASS main hero owned and unlocked
+PASS entity detached from received graph
+PASS reopen preserves complete configured hero graph
+PASS large resource integer preserved via RPC
+PASS all chapter fields read
+PASS resource chapter graph detached
+PASS synthetic 40 hero SQL roster delivered through RPC
+PASS 40 distinct client entities
+PASS same-template heroes own independent equipment
+PASS 40-hero skill talent equipment copy isolation
+PASS v2 migration preserves identity and expands roster
+PASS migration keeps unlock state only
+PASS legacy equipment identity preserved
+PASS legacy equipment identity preserved
+PASS legacy equipment identity preserved
+PASS legacy equipment identity preserved
+PASS legacy equipment identity preserved
+PASS legacy equipment identity preserved
+PASS legacy equipment identity preserved
+PASS v3 reopen does not regenerate graph
+PASS migration version 3
+PASS legacy child retained item_attributes
+PASS legacy child exact value item_attributes.guid
+PASS legacy child exact value item_attributes.grp
+PASS legacy child exact value item_attributes.ordinal
+PASS legacy child exact value item_attributes.attr
+PASS legacy child exact value item_attributes.operation
+PASS legacy child exact value item_attributes.value
+PASS legacy child exact value item_attributes.entry
+PASS legacy child exact value item_attributes.effect
+PASS legacy child retained item_sockets
+PASS legacy child exact value item_sockets.guid
+PASS legacy child exact value item_sockets.ordinal
+PASS legacy child exact value item_sockets.type
+PASS legacy child exact value item_sockets.value
+PASS legacy child retained item_skills
+PASS legacy child exact value item_skills.guid
+PASS legacy child exact value item_skills.ordinal
+PASS legacy child exact value item_skills.entry
+PASS legacy child exact value item_skills.effect
+PASS legacy child exact value item_skills.skill
+PASS legacy child retained item_extensions
+PASS legacy child exact value item_extensions.guid
+PASS legacy child exact value item_extensions.name
+PASS legacy child exact value item_extensions.value
+PASS foreign key integrity
+PASS failed upgrade rolls back schema and hero
+PASS ALL
