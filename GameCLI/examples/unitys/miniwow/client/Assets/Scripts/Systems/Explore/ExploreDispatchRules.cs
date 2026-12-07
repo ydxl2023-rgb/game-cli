@@ -10,8 +10,9 @@ public sealed partial class ExploreEntity
     /// <param name="saved">Current committed village state.</param>
     /// <param name="paused">Whether a live battle currently owns the heroes.</param>
     /// <param name="now">Current UTC time.</param>
+    /// <param name="busyHeroes">Heroes reserved by an original counter action, including its final wait.</param>
     /// <returns>Whether a detached transaction should be evaluated.</returns>
-    public bool NeedsDispatchUpdate(HomeVillageSave saved, bool paused, long now)
+    public bool NeedsDispatchUpdate(HomeVillageSave saved, bool paused, long now, int[] busyHeroes = null)
     {
         var setting = Config.Excel.exploreDispatchSettingConfig[1];
         if (!saved.receipts.Contains(setting.RequiredTaskID))
@@ -35,7 +36,7 @@ public sealed partial class ExploreEntity
 
         foreach (var definition in Config.Excel.exploreDispatchHeroConfig.Values)
         {
-            if (!Eligible(saved, definition.ID))
+            if (busyHeroes != null && busyHeroes.Contains(definition.ID) || !Eligible(saved, definition.ID))
                 continue;
 
             if (dispatches == null || !dispatches.TryGetValue(definition.ID, out var hero))
@@ -57,8 +58,9 @@ public sealed partial class ExploreEntity
     /// <param name="next">Detached village transaction.</param>
     /// <param name="paused">Whether a live battle owns the heroes.</param>
     /// <param name="now">Current UTC time.</param>
+    /// <param name="busyHeroes">Heroes reserved by an original counter action, including its final wait.</param>
     /// <returns>Whether this transaction contains an accepted change.</returns>
-    public bool AdvanceDispatches(HomeVillageSave next, bool paused, long now)
+    public bool AdvanceDispatches(HomeVillageSave next, bool paused, long now, int[] busyHeroes = null)
     {
         var setting = Config.Excel.exploreDispatchSettingConfig[1];
         if (!next.receipts.Contains(setting.RequiredTaskID))
@@ -106,6 +108,7 @@ public sealed partial class ExploreEntity
                         int type = Config.Excel.exploreDispatchEventConfig[hero.eventId].EventType;
                         next.explore.counts.TryGetValue(type, out long count);
                         next.explore.counts[type] = checked(count + 1);
+                        DiscoverRandomEvent(next, hero.areaId, hero.targetX, hero.targetY);
                         if (hero.stamina > 0)
                             BeginMapMove(hero, boundary, new Vector2(hero.targetX, hero.targetY));
                         else
@@ -126,7 +129,7 @@ public sealed partial class ExploreEntity
 
         foreach (var definition in Config.Excel.exploreDispatchHeroConfig.Values)
         {
-            if (!Eligible(next, definition.ID))
+            if (busyHeroes != null && busyHeroes.Contains(definition.ID) || !Eligible(next, definition.ID))
                 continue;
 
             var dispatches = next.explore.dispatches;
@@ -190,10 +193,29 @@ public sealed partial class ExploreEntity
 
             return true;
         }
-        if (phase != ExploreDispatchPhase.Returning)
+        if (phase != ExploreDispatchPhase.Returning && phase != ExploreDispatchPhase.Recalling)
             return false;
 
         hero.phase = ExploreDispatchPhase.Home;
+        hero.endTicks = 0;
+
+        return true;
+    }
+
+    /// <summary>Interrupts an unfinished exploration action without manufacturing its result or energy cost.</summary>
+    /// <param name="next">Existing detached village transaction.</param>
+    /// <param name="heroId">Actual buyer leaving its map activity.</param>
+    /// <returns>Whether a current dispatch was interrupted.</returns>
+    public bool RecallForPurchase(HomeVillageSave next, int heroId)
+    {
+        if (next.explore.dispatches == null || !next.explore.dispatches.TryGetValue(heroId, out var hero)
+            || hero.phase == ExploreDispatchPhase.Home || hero.phase == ExploreDispatchPhase.Recalling
+            || hero.phase == ExploreDispatchPhase.Returning
+            || hero.phase == ExploreDispatchPhase.Suspended)
+            return false;
+
+        hero.phase = IsTimed(hero.phase) ? ExploreDispatchPhase.Recalling : ExploreDispatchPhase.Home;
+        hero.dispatchId = Guid.NewGuid().ToString("N");
         hero.endTicks = 0;
 
         return true;
@@ -231,6 +253,9 @@ public sealed partial class ExploreEntity
     /// <returns>Whether that hero is healthy and free of mutually exclusive services.</returns>
     private static bool Eligible(HomeVillageSave saved, int heroId)
     {
+        if (saved.tax.entries.Values.Any(entry => entry.heroId == heroId && entry.tax > 0 && !entry.submitted))
+            return false;
+
         if (heroId == saved.heroId)
             return saved.healthPercent == 100 && saved.recovery == HeroRecoveryPhase.Complete
                 && saved.innRestEndTicks == 0;

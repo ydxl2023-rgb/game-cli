@@ -1,0 +1,24 @@
+{
+  "capturedUtc": "2026-12-06T10:23:37.860072+00:00",
+  "files": [
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeSystem.Tax.cs",
+      "baseSha256": "0a82994d2b56d3a5c4bcb1e910699db37f7c162dbcd468379c4d0d7ed97077f5",
+      "candidateContentSha256": "6055de6a484b8a007f58f14b0e24bf615cc856614210dfaaeb2f5450a5584b0d"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "baseSha256": "73682c76271442d2b8e8ef3179c96ed55f522ccd03c4c1652e94dc6fc92bb59c",
+      "candidateContentSha256": "f8cd786514866a834e189baba1c064831e81b3bad57fba4f60ab079bf893e760"
+    }
+  ],
+  "reason": "No producer in formal Assets or executable batch tools; real resident button and guide arrival already invoke the same OpenTax operation.",
+  "unchanged": [
+    "ReqHomeResidentVisit(60020)",
+    "OpenTax",
+    "TaskPresentation Navigate(60020) arrival hook",
+    "UIHomeTax lifecycle and receipts"
+  ],
+  "productWritten": false,
+  "unityOperated": false
+}

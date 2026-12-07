@@ -91,6 +91,12 @@ namespace Config
         public float HospitalZ { get; private set; }
 
         /// <summary>
+        /// GemID
+        /// </summary>
+        [JsonProperty]
+        public int GemID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (VillageSetting exists)

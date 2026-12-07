@@ -1,10 +1,28 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 /// <summary>Retains detached local resolution inputs for edits within one match response.</summary>
 internal sealed class FightRuleSnapshot
 {
+    /// <summary>Original fixed or random battle classification.</summary>
+    internal FightMode mode
+    { get; private set; }
+
+    /// <summary>Actual exploration event instance that owns this random attempt.</summary>
+    internal string eventId
+    { get; private set; }
+
+    /// <summary>Original exploration event definition.</summary>
+    internal int defId
+    { get; private set; }
+
+    /// <summary>Village tax percentage captured for this attempt.</summary>
+    internal int taxRate
+    { get; private set; }
+
     /// <summary>Frozen stage outcome and reward rules.</summary>
     internal Config.FightRule rule
     { get; private set; }
@@ -33,6 +51,7 @@ internal sealed class FightRuleSnapshot
     /// <param name="stageId">Requested stage.</param>
     internal FightRuleSnapshot(int stageId)
     {
+        mode = (FightMode)Config.Excel.battleEntryConfig[stageId].Mode;
         rule = Copy(Config.Excel.fightRuleConfig[stageId]);
         lanes = Copy(Config.Excel.fightLaneConfig.Values.Where(row => row.StageID == stageId)
             .OrderBy(row => row.Lane).ToArray());
@@ -40,6 +59,8 @@ internal sealed class FightRuleSnapshot
             .OrderBy(row => row.Wave).ToArray());
         models = Copy(Config.Excel.fightModelConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
         plays = Copy(Config.Excel.fightPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        if (mode == FightMode.Random)
+            FreezeRandomWaves();
     }
 
     /// <summary>Freezes owned attribute inputs without retaining caller-owned arrays or equipment identities.</summary>
@@ -50,10 +71,27 @@ internal sealed class FightRuleSnapshot
         attributes = Copy(owned.ToDictionary(row => row.heroId, row => row));
     }
 
+    /// <summary>Captures the actual exploration event and village tax with the random encounter.</summary>
+    /// <param name="stageId">Configured random battle.</param>
+    /// <param name="owned">Actual equipment attribute inputs.</param>
+    /// <param name="randomEvent">Actual detached discovery instance.</param>
+    /// <param name="rate">Current village tax percentage.</param>
+    internal FightRuleSnapshot(int stageId, BlacksmithAttributes[] owned, ExploreRandomEventSave randomEvent,
+        int rate) : this(stageId, owned)
+    {
+        eventId = randomEvent.eventId;
+        defId = randomEvent.defId;
+        taxRate = rate;
+    }
+
     /// <summary>Copies frozen inputs without reading subsequently installed configuration.</summary>
     /// <param name="original">Previously captured match inputs.</param>
     private FightRuleSnapshot(FightRuleSnapshot original)
     {
+        mode = original.mode;
+        eventId = original.eventId;
+        defId = original.defId;
+        taxRate = original.taxRate;
         rule = Copy(original.rule);
         lanes = Copy(original.lanes);
         waves = Copy(original.waves);
@@ -67,6 +105,57 @@ internal sealed class FightRuleSnapshot
     internal FightRuleSnapshot Capture()
     {
         return new FightRuleSnapshot(this);
+    }
+
+    /// <summary>Draws each original lane and wave once before any deployment editing or playback.</summary>
+    private void FreezeRandomWaves()
+    {
+        var random = new Random(Guid.NewGuid().GetHashCode());
+        for (int index = 0; index < waves.Length; index++)
+        {
+            var wave = waves[index];
+            if (wave.MinCount <= 0 || wave.MaxCount < wave.MinCount
+                || wave.WaveRule < 1 || wave.WaveRule > 3)
+                throw new InvalidOperationException("Invalid random dungeon wave range or rule.");
+
+            var value = JObject.FromObject(wave);
+            string[] names = { nameof(wave.Monsters), nameof(wave.MiddleMonsters), nameof(wave.LowerMonsters) };
+            foreach (string name in names)
+            {
+                int count = random.Next(wave.MinCount, checked(wave.MaxCount + 1));
+                var lineup = new List<int>();
+                for (int slot = 0; slot < count; slot++)
+                {
+                    bool elite = wave.WaveRule == 3 || wave.WaveRule == 2 && slot == 0;
+                    lineup.Add(DrawMonster(elite ? wave.EliteMonsters : wave.NormalMonsters,
+                        elite ? wave.EliteWeights : wave.NormalWeights, random));
+                }
+                value[name] = JArray.FromObject(lineup);
+            }
+            waves[index] = value.ToObject<Config.FightWave>();
+        }
+    }
+
+    /// <summary>Uses original configured weights without altering any other product random stream.</summary>
+    /// <param name="pool">Original monster identities in source order.</param>
+    /// <param name="weights">Original nonnegative selection weights.</param>
+    /// <param name="random">This encounter's local draw source.</param>
+    /// <returns>One actual configured monster identity.</returns>
+    private int DrawMonster(List<int> pool, List<int> weights, Random random)
+    {
+        if (pool.Count == 0 || pool.Count != weights.Count || weights.Any(weight => weight < 0)
+            || weights.Sum() <= 0 || pool.Any(id => !models.ContainsKey(id)))
+            throw new InvalidOperationException("Invalid original random dungeon monster pool.");
+
+        int choice = random.Next(weights.Sum());
+        for (int index = 0; index < pool.Count; index++)
+        {
+            choice -= weights[index];
+            if (choice < 0)
+                return pool[index];
+        }
+
+        throw new InvalidOperationException("Random dungeon monster selection did not resolve.");
     }
 
     /// <summary>Uses generated JSON contracts to copy nested mutable configuration lists.</summary>

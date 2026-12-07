@@ -1,6 +1,7 @@
 """Check source-to-export fidelity and recruitment prerequisites before installing tables."""
 import argparse
 import json
+import math
 from pathlib import Path
 
 parser = argparse.ArgumentParser()
@@ -15,7 +16,11 @@ for sheet in source['sheets']:
     assert len(data) == len(sheet['rows'])
     for row in sheet['rows']:
         for column, value in zip(sheet['columns'],row):
-            assert data[str(row[0])][column[0]] == value, (sheet['name'],row[0],column[0])
+            actual = data[str(row[0])][column[0]]
+            if column[1] == 'float':
+                assert math.isfinite(actual) and math.isclose(actual, value, rel_tol=1e-6, abs_tol=1e-5), (sheet['name'],row[0],column[0])
+            else:
+                assert actual == value, (sheet['name'],row[0],column[0])
 tasks = json.loads((args.output / 'json/TaskConfig.bytes').read_text(encoding='utf8'))['data']
 groups = {row['GroupID'] for row in tables['RecruitDialogue'].values()}
 for row in tables['RecruitStep'].values():

@@ -1,0 +1,78 @@
+--- a/client/Assets/Editor/MiniwowBattleMapSetup.cs
++++ b/client/Assets/Editor/MiniwowBattleMapSetup.cs
+@@ -751,6 +751,24 @@
+             case 26:
+                 float shifted = progress - 1;
+                 return 1 + 2.70158f * shifted * shifted * shifted + 1.70158f * shifted * shifted;
++            case 29:
++                if (progress < 1f / 2.75f)
++                    return 7.5625f * progress * progress;
++                if (progress < 2f / 2.75f)
++                {
++                    progress -= 1.5f / 2.75f;
++
++                    return 7.5625f * progress * progress + .75f;
++                }
++                if (progress < 2.5f / 2.75f)
++                {
++                    progress -= 2.25f / 2.75f;
++
++                    return 7.5625f * progress * progress + .9375f;
++                }
++                progress -= 2.625f / 2.75f;
++
++                return 7.5625f * progress * progress + .984375f;
+             case 31:
+                 var points = track["customEase"];
+                 Vector2 start = ReadPoint(points[0]["point"]);
+--- a/client/Assets/Editor/MiniwowEquipmentPurchaseSetup.cs
++++ b/client/Assets/Editor/MiniwowEquipmentPurchaseSetup.cs
+@@ -76,6 +76,8 @@
+             throw new InvalidOperationException("Equipment purchase authoring requires the exclusive stopped Editor.");
+ 
+         var source = JObject.Parse(File.ReadAllText(inputPath + "source-ui.json"));
++        ValidateTransitions(source);
++        ValidateResultSprites();
+         var inputs = JArray.Parse(File.ReadAllText(inputPath + "imports.json"));
+         foreach (var input in inputs)
+             if (!File.Exists((string)input["input"]))
+@@ -270,6 +272,39 @@
+         }
+     }
+ 
++    /// <summary>Exercises the actual native curve evaluator for every original tween before authoring begins.</summary>
++    /// <param name="source">Complete reviewed source components and transitions.</param>
++    private static void ValidateTransitions(JToken source)
++    {
++        foreach (var component in source["components"])
++            foreach (var transition in component["transitions"])
++                foreach (var track in transition["items"].Where(item => item["duration"] != null))
++                    foreach (float progress in new[] { 0f, .25f, .5f, .75f, 1f })
++                    {
++                        float value = MiniwowBattleMapSetup.Ease(track, progress);
++                        if (float.IsNaN(value) || float.IsInfinity(value))
++                            throw new InvalidDataException("Original purchase tween produced a nonfinite value: "
++                                + component["name"] + "/" + transition["name"] + "/" + track["name"]);
++                    }
++    }
++
++    /// <summary>Requires native shared sprites used by the original result bubble before returning a dry-run success.</summary>
++    private static void ValidateResultSprites()
++    {
++        foreach (string path in new[]
++        {
++            "Assets/Data/Widgets/Common/Icons/big_gold.png",
++            "Assets/Data/Widgets/Common/Icons/small_gold.png",
++            "Assets/Data/Widgets/Home/Story/common_bg_13.png",
++            "Assets/Data/Widgets/Common/Icons/common_bg_21.png",
++            "Assets/Data/Widgets/Common/Icons/Equipment_110001.png",
++            "Assets/Data/Widgets/Common/Icons/shop_title_1.png",
++            "Assets/Data/Widgets/Common/Icons/HeroStarTier1.png"
++        })
++            if (!AssetDatabase.LoadAssetAtPath<Sprite>(path))
++                throw new InvalidDataException("A shared original purchase Sprite is missing: " + path);
++    }
++
+     /// <summary>Reads one original decoded component without inventing alternate geometry.</summary>
+     /// <param name="source">Reviewed package component input.</param>
+     /// <param name="name">Exact original component identity.</param>

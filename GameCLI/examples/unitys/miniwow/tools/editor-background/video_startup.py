@@ -9,8 +9,9 @@ import time
 class VideoStartupGuard:
     """Briefly activate only this Editor during the first second of its paid movie."""
 
-    def __init__(self):
+    def __init__(self, names=("UIRecruit",)):
         self.attempted = set()
+        self.names = frozenset(names)
 
     def observe(self, session, summary):
         if sys.platform != "win32":
@@ -19,7 +20,7 @@ class VideoStartupGuard:
         if state.get("paused"):
             return summary
         candidates = [movie for movie in state.get("movies", [])
-                      if movie.get("name") == "UIRecruit" and movie.get("active")
+                      if movie.get("name") in self.names and movie.get("active")
                       and movie.get("enabled") and movie.get("clip")
                       and (movie.get("isPaused") or movie.get("isPlaying"))
                       and movie.get("time", 0) <= 1]

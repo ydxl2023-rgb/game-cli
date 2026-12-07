@@ -31,6 +31,20 @@ public sealed class ReqBattleEntryDropTip : UIRequestEvent
 /// <summary>Starts the unlocked first stage.</summary>
 public sealed class ReqBattleEntryGather : UIRequestEvent { }
 
+/// <summary>Selects an actual discovered event on its original map cell.</summary>
+public sealed class ReqBattleRandomEvent : UIRequestEvent
+{
+    /// <summary>Actual discovery instance selected by the native raycast button.</summary>
+    public string eventId { get; set; }
+}
+
+/// <summary>Requests gathering for the actual event displayed by the original popup.</summary>
+public sealed class ReqBattleRandomGather : UIRequestEvent
+{
+    /// <summary>Actual discovery instance displayed by the originating popup.</summary>
+    public string eventId { get; set; }
+}
+
 /// <summary>Closes exploration entry.</summary>
 public sealed class ReqBattleEntryClose : UIRequestEvent { }
 
@@ -38,6 +52,17 @@ public sealed class ReqBattleEntryClose : UIRequestEvent { }
 [Config("Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
 {
+    /// <summary>Original map-cell subtree for the actual single unhandled discovery.</summary>
+    [SerializeField]
+    private BattleRandomMapCellView randomEventCell;
+
+    /// <summary>Original BossEntrancePage popup authored as part of this map page.</summary>
+    [SerializeField]
+    private BattleRandomEntranceView randomEntrance;
+
+    /// <summary>Actual discovery displayed by the currently open random preview.</summary>
+    private string displayedRandomEvent;
+
     /// <summary>Native animation clip generated from the original map transition tracks.</summary>
     [SerializeField]
     private Animation mapEntrance;
@@ -121,6 +146,30 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     public void InvalidateRoster(HeroCollectionEntity roster, ExploreMapHeroSnapshot[] explorers, int areaId)
     {
         mapRoster.Show(roster, explorers, areaId);
+    }
+
+    /// <summary>Projects actual discoveries without creating a fixed boss or a reward from a preview.</summary>
+    /// <param name="events">Detached actual discovery instances.</param>
+    public void InvalidateRandomEvents(ExploreRandomEventSave[] events)
+    {
+        var current = events.FirstOrDefault(item => item.status != ExploreRandomEventStatus.Claimed);
+        randomEventCell.Show(current, OnRandomEvent);
+        if (!string.IsNullOrEmpty(displayedRandomEvent)
+            && (current == null || current.eventId != displayedRandomEvent
+                || current.status != ExploreRandomEventStatus.Available))
+            CloseRandomEntrance();
+    }
+
+    /// <summary>Opens the original preview with the selected actual event identity and real horn balance.</summary>
+    /// <param name="current">Actual selected discovery.</param>
+    /// <param name="definition">Original configured battle.</param>
+    /// <param name="source">Original configured discovery definition.</param>
+    /// <param name="balance">Actual horn inventory, without charging.</param>
+    public void ShowRandomEntrance(ExploreRandomEventSave current, Config.BattleEntry definition,
+        Config.ExploreRandomEvent source, long balance)
+    {
+        displayedRandomEvent = current.eventId;
+        randomEntrance.Show(definition, source, balance, OnRandomGather, CloseRandomEntrance);
     }
 
     /// <summary>Maps an entry decision to the configured feedback.</summary>
@@ -245,6 +294,7 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
             return true;
         };
         vm.DropTipVisible = false;
+        randomEntrance.gameObject.SetActive(false);
         vm.StageClick = Send<ReqBattleEntryStage>;
         vm.GatherClick = Send<ReqBattleEntryGather>;
         vm.StageBackClick = button =>
@@ -266,7 +316,8 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         if (vm.Stages == null)
             vm.Stages = new VList<VMBattleStage>();
 
-        var definitions = Config.Excel.battleEntryConfig.Values.Where(row => row.AreaID == selected.AreaID).ToArray();
+        var definitions = Config.Excel.battleEntryConfig.Values.Where(row => row.AreaID == selected.AreaID
+            && row.Mode == (int)FightMode.Fixed).ToArray();
         for (int index = 0; index < definitions.Length; index++)
         {
             var definition = definitions[index];
@@ -289,6 +340,26 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         }
         while (vm.Stages.Count > definitions.Length)
             vm.Stages.RemoveAt(vm.Stages.Count - 1);
+    }
+
+    /// <summary>Sends the native map button's actual discovery instance.</summary>
+    /// <param name="eventId">Displayed actual discovery.</param>
+    private void OnRandomEvent(string eventId)
+    {
+        Send(new ReqBattleRandomEvent { eventId = eventId });
+    }
+
+    /// <summary>Sends the popup's actual identity without retrying any business intention.</summary>
+    private void OnRandomGather()
+    {
+        Send(new ReqBattleRandomGather { eventId = displayedRandomEvent });
+    }
+
+    /// <summary>Dismisses the original preview without consuming its horn or removing the discovery.</summary>
+    private void CloseRandomEntrance()
+    {
+        displayedRandomEvent = null;
+        randomEntrance.gameObject.SetActive(false);
     }
 
     /// <summary>Resolves area previews through the existing product item catalogs.</summary>

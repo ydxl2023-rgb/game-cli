@@ -1,0 +1,227 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIHomeTax",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "UIHomeTax",
+      "name": "UIHomeTax",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      "children": [
+        {
+          "id": "Shade",
+          "name": "Shade",
+          "element": "Image",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "children": []
+        },
+        {
+          "id": "Panel",
+          "name": "Panel",
+          "element": "Image",
+          "rect": {
+            "x": 33.0,
+            "y": 210.0,
+            "width": 1014.0,
+            "height": 1524.0
+          },
+          "children": []
+        },
+        {
+          "id": "Title",
+          "name": "Title",
+          "element": "Text",
+          "rect": {
+            "x": 183,
+            "y": 237,
+            "width": 714,
+            "height": 74
+          },
+          "children": [],
+          "text": {
+            "content": "村庄收入",
+            "fontSize": 54,
+            "alignment": "center",
+            "color": "#FFD900"
+          }
+        },
+        {
+          "id": "CloseClick",
+          "name": "CloseClick",
+          "element": "Button",
+          "rect": {
+            "x": 481.5,
+            "y": 1750.5,
+            "width": 120,
+            "height": 127.5
+          },
+          "children": []
+        },
+        {
+          "id": "TaxBackground",
+          "name": "TaxBackground",
+          "element": "Image",
+          "rect": {
+            "x": 97.5,
+            "y": 853.5,
+            "width": 888.0,
+            "height": 462.0
+          },
+          "children": []
+        },
+        {
+          "id": "TaxAmountBackground",
+          "name": "TaxAmountBackground",
+          "element": "Image",
+          "rect": {
+            "x": 235.5,
+            "y": 1033.5,
+            "width": 609.0,
+            "height": 103.5
+          },
+          "children": []
+        },
+        {
+          "id": "RateLabel",
+          "name": "RateLabel",
+          "element": "Text",
+          "rect": {
+            "x": 433.5,
+            "y": 966.0,
+            "width": 90.0,
+            "height": 51.0
+          },
+          "children": [],
+          "text": {
+            "content": "税率:",
+            "fontSize": 36,
+            "alignment": "left",
+            "color": "#602706"
+          }
+        },
+        {
+          "id": "Rate",
+          "name": "Rate",
+          "element": "Text",
+          "rect": {
+            "x": 526.5,
+            "y": 966.0,
+            "width": 88.5,
+            "height": 51.0
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 36,
+            "alignment": "left",
+            "color": "#206100"
+          }
+        },
+        {
+          "id": "GoldIcon",
+          "name": "GoldIcon",
+          "element": "Image",
+          "rect": {
+            "x": 505.5,
+            "y": 1048.5,
+            "width": 72.0,
+            "height": 72.0
+          },
+          "children": []
+        },
+        {
+          "id": "Balance",
+          "name": "Balance",
+          "element": "Text",
+          "rect": {
+            "x": 585.0,
+            "y": 1039.5,
+            "width": 139.5,
+            "height": 81.0
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 60,
+            "alignment": "left",
+            "color": "#4FEC18"
+          }
+        },
+        {
+          "id": "BalanceLabel",
+          "name": "BalanceLabel",
+          "element": "Text",
+          "rect": {
+            "x": 358.5,
+            "y": 1039.5,
+            "width": 142.5,
+            "height": 81.0
+          },
+          "children": [],
+          "text": {
+            "content": "税收:",
+            "fontSize": 60,
+            "alignment": "left",
+            "color": "#FFF5E4"
+          }
+        },
+        {
+          "id": "ReceiveButton",
+          "name": "ReceiveButton",
+          "element": "Button",
+          "rect": {
+            "x": 324.0,
+            "y": 1353.0,
+            "width": 420.0,
+            "height": 166.5
+          },
+          "children": []
+        },
+        {
+          "id": "ReceiveLabel",
+          "name": "ReceiveLabel",
+          "element": "Text",
+          "rect": {
+            "x": 324,
+            "y": 1353,
+            "width": 420,
+            "height": 166.5
+          },
+          "children": [],
+          "text": {
+            "content": "领取",
+            "fontSize": 69,
+            "alignment": "center",
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "id": "ReportClick",
+          "name": "ReportClick",
+          "element": "Button",
+          "rect": {
+            "x": 817.5,
+            "y": 1371.0,
+            "width": 123.0,
+            "height": 129.0
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

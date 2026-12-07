@@ -97,6 +97,12 @@ namespace Config
         public int DropTipItemID { get; private set; }
 
         /// <summary>
+        /// Mode
+        /// </summary>
+        [JsonProperty]
+        public int Mode { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BattleEntry exists)

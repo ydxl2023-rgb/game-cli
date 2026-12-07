@@ -95,7 +95,13 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
         else if (tab == 1)
         {
             foreach (var item in saved.blacksmith.shelf)
-                entries.Add(CreateEntry(Config.Excel.blacksmithRecipeConfig[item.recipeId], item.id, true));
+            {
+                var entry = CreateEntry(Config.Excel.blacksmithRecipeConfig[item.recipeId], item.id, true);
+                if (forge.CapturePurchases().Any(order => order.equipmentId == item.id && !order.committed))
+                    entry.ActionText = CommonText.Get(Config.Excel.TEXT_BLACKSMITH_BUSY);
+
+                entries.Add(entry);
+            }
         }
 
         if (vm.Entries == null)
@@ -106,6 +112,9 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
             foreach (VMBlacksmithEntry entry in entries)
                 vm.Entries.Add(entry);
         }
+        else
+            for (int index = 0; index < entries.Count; index++)
+                vm.Entries[index].ActionText = entries[index].ActionText;
 
         RefreshHeroes(village);
 

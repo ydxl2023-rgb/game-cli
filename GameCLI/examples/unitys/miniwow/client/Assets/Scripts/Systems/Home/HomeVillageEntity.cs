@@ -36,6 +36,10 @@ public enum HeroRecoveryPhase
 /// <summary>Atomic local save for village costs, results and reward receipts.</summary>
 public sealed class HomeVillageSave
 {
+    /// <summary>Battle income, pending deliveries and collected village tax.</summary>
+    public HomeTaxSave tax
+    { get; set; } = new HomeTaxSave();
+
     /// <summary>Original settlement progression level; zero denotes saves written before settlement support.</summary>
     public int settlementLevel
     { get; set; }
@@ -159,7 +163,7 @@ public sealed class HomeVillageSave
 }
 
 /// <summary>Owns village transactions and persists their results before reporting task observations.</summary>
-public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
+public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
 {
     /// <summary>Current committed data, never exposed to callers.</summary>
     private HomeVillageSave state;
@@ -244,6 +248,16 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
 
         buildings = new BuildingEntity(state.buildings);
         heroes = new HeroCollectionEntity(state);
+        if (state.explore.randomEvents.Values.Any(item => item.status == ExploreRandomEventStatus.Assembled))
+        {
+            var next = Snapshot();
+            foreach (var item in next.explore.randomEvents.Values)
+                if (item.status == ExploreRandomEventStatus.Assembled)
+                    item.status = ExploreRandomEventStatus.Available;
+
+            Commit(next);
+        }
+
         if (state.recruit.heroes.Any(id => id != state.heroId
             && (state.heroGoldById == null || !state.heroGoldById.ContainsKey(id))))
         {
@@ -284,7 +298,11 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
         var next = Snapshot();
         var result = entry.ExecuteDeployment(next, heroes, heroId, deploy);
         if (result == BattleDeploymentStatus.Applied)
+        {
             Commit(next);
+            var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+            forge.CancelPurchases(new[] { heroId });
+        }
 
         return result;
     }
@@ -297,7 +315,11 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
         var next = Snapshot();
         var result = entry.FastDeploy(next, heroes);
         if (result == BattleDeploymentStatus.Applied)
+        {
             Commit(next);
+            var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+            forge.CancelPurchases(next.deployment.slots.Select(slot => slot.ownedHeroId));
+        }
 
         return result;
     }
@@ -351,15 +373,16 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <summary>Commits actual dispatch transitions with energy and absolute event observations.</summary>
     /// <param name="explore">Existing exploration rule owner.</param>
     /// <param name="paused">Whether a live battle owns these heroes.</param>
+    /// <param name="busyHeroes">Actual forge reservation owners excluded from new automatic departures.</param>
     /// <returns>Whether a real dispatch transaction was committed.</returns>
-    public bool AdvanceDispatches(ExploreEntity explore, bool paused)
+    public bool AdvanceDispatches(ExploreEntity explore, bool paused, int[] busyHeroes = null)
     {
         long now = DateTime.UtcNow.Ticks;
-        if (!explore.NeedsDispatchUpdate(state, paused, now))
+        if (!explore.NeedsDispatchUpdate(state, paused, now, busyHeroes))
             return false;
 
         var next = Snapshot();
-        if (!explore.AdvanceDispatches(next, paused, now))
+        if (!explore.AdvanceDispatches(next, paused, now, busyHeroes))
             return false;
 
         Commit(next);
@@ -564,6 +587,9 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether this previously uncommitted attempt was persisted.</returns>
     public bool SettleFight(FightReport report)
     {
+        if (report.mode == FightMode.Random)
+            return SettleRandomFight(report);
+
         if (state.lastFight?.attemptId == report.attemptId || state.fightReceipts.Contains(report.attemptId))
             return false;
 
@@ -648,6 +674,9 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether this exact assembly attempt was newly committed.</returns>
     public bool RecordAssembly(FightReport report)
     {
+        if (report.mode == FightMode.Random)
+            return RecordRandomAssembly(report);
+
         if (string.IsNullOrEmpty(report.attemptId) || report.formation.Count == 0
             || report.formation.Any(lane => lane.GetMembers().Length == 0)
             || report.formation.SelectMany(lane => lane.GetMembers())
@@ -844,15 +873,68 @@ public sealed class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Zero on success or a localized rejection.</returns>
     public int ExecuteBlacksmith(BlacksmithEntity forge, BlacksmithAction action, TaskCollectionEntity tasks)
     {
+        if (action == BlacksmithAction.Sell && RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
+            return Config.Excel.TEXT_BLACKSMITH_BUSY;
+
         var next = Snapshot();
         int result = forge.Execute(action, next, tasks);
         if (result != 0)
             return result;
 
-        Commit(next);
+        if (action != BlacksmithAction.Sell)
+            Commit(next);
         forge.Cancel();
 
         return 0;
+    }
+
+    /// <summary>Commits the exact counter action using the existing single village transaction.</summary>
+    /// <param name="forge">Owner of the current transient reservation.</param>
+    /// <param name="purchaseId">Exact purchase whose actor arrived at the counter.</param>
+    /// <returns>Zero only when the exchange committed.</returns>
+    public int CompleteEquipmentPurchase(BlacksmithEntity forge, string purchaseId)
+    {
+        if (RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
+            return Config.Excel.TEXT_BLACKSMITH_BUSY;
+
+        var order = forge.CapturePurchases().FirstOrDefault(item => item.purchaseId == purchaseId);
+        if (order != null && (order.heroId == state.heroId
+            && (state.innRestEndTicks != 0 || state.recovery == HeroRecoveryPhase.Healing)
+            || state.tax.entries.Values.Any(entry => entry.heroId == order.heroId && entry.tax > 0 && !entry.submitted)
+            || state.explore.dispatches != null && state.explore.dispatches.TryGetValue(order.heroId, out var dispatch)
+            && dispatch.phase != ExploreDispatchPhase.Home))
+            return Config.Excel.TEXT_BLACKSMITH_BUSY;
+
+        var next = Snapshot();
+        int result = forge.CompletePurchase(next, purchaseId);
+        if (result != 0)
+            return result;
+
+        Commit(next);
+        forge.MarkPurchaseCommitted(purchaseId);
+
+        return 0;
+    }
+
+    /// <summary>Removes only an interrupted map action before its original world return route.</summary>
+    /// <param name="explore">Existing exploration rule owner.</param>
+    /// <param name="heroId">Actual buyer being recalled.</param>
+    /// <returns>Whether an existing dispatch changed.</returns>
+    public bool RecallEquipmentBuyer(ExploreEntity explore, int heroId)
+    {
+        if (state.explore.dispatches == null || !state.explore.dispatches.TryGetValue(heroId, out var dispatch)
+            || dispatch.phase == ExploreDispatchPhase.Home || dispatch.phase == ExploreDispatchPhase.Recalling
+            || dispatch.phase == ExploreDispatchPhase.Returning
+            || dispatch.phase == ExploreDispatchPhase.Suspended)
+            return false;
+
+        var next = Snapshot();
+        if (!explore.RecallForPurchase(next, heroId))
+            return false;
+
+        Commit(next);
+
+        return true;
     }
 
     /// <summary>Consumes medicine only after the logical actor actually reaches the hospital.</summary>

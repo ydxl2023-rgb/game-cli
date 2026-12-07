@@ -19,6 +19,10 @@ public sealed class ReqFightSwap : UIRequestEvent
 [Config("Assets/Data/Widgets/BattleEntry/UIFight.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIFight : UIWidget<VMFight>
 {
+    /// <summary>Original map_11 room template used only by actual random encounters.</summary>
+    [SerializeField]
+    private BattleLaneView randomRoom;
+
     /// <summary>First-stage room template.</summary>
     [SerializeField]
     private BattleLaneView room;
@@ -145,10 +149,11 @@ public sealed class UIFight : UIWidget<VMFight>
     }
 
     /// <summary>Authored lane template.</summary>
+    /// <param name="report">Actual frozen battle classification.</param>
     /// <returns>Room template bound in the HUD prefab.</returns>
-    internal BattleLaneView GetRoom()
+    internal BattleLaneView GetRoom(FightReport report)
     {
-        return room;
+        return report.mode == FightMode.Random ? randomRoom : room;
     }
 
     /// <summary>Looks up the authored hero model by configuration key.</summary>

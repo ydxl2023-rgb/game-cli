@@ -23,6 +23,10 @@ public sealed class BattleEntryEntity : XEntity
     public int selectedId
     { get; private set; }
 
+    /// <summary>Selected actual discovery instance; null denotes a fixed stage.</summary>
+    public string selectedEventId
+    { get; private set; }
+
     /// <summary>Checks the original feature prerequisite and actual roster.</summary>
     /// <param name="definition">Configured stage.</param>
     /// <param name="tasks">Actual reward receipts.</param>
@@ -38,7 +42,8 @@ public sealed class BattleEntryEntity : XEntity
         if (heroes.count == 0)
             return BattleEntryStatus.MissingHero;
 
-        var previous = Config.Excel.battleEntryConfig.Values.TakeWhile(row => row.ID != definition.ID).LastOrDefault();
+        var previous = definition.Mode == 0 ? Config.Excel.battleEntryConfig.Values
+            .Where(row => row.Mode == 0).TakeWhile(row => row.ID != definition.ID).LastOrDefault() : null;
         if (previous != null && (passedStages == null || !passedStages.Contains(previous.ID)))
             return BattleEntryStatus.Locked;
 
@@ -59,6 +64,31 @@ public sealed class BattleEntryEntity : XEntity
             return result;
 
         selectedId = definition.ID;
+        selectedEventId = null;
+
+        return BattleEntryStatus.Available;
+    }
+
+    /// <summary>Selects an actual unhandled exploration event without charging or resolving it.</summary>
+    /// <param name="randomEvent">Actual detached discovery instance.</param>
+    /// <param name="tasks">Actual reward receipts.</param>
+    /// <param name="heroes">Actually recruited heroes.</param>
+    /// <returns>Available only for an existing retryable configured random event.</returns>
+    public BattleEntryStatus SelectRandom(ExploreRandomEventSave randomEvent, TaskCollectionEntity tasks,
+        HeroCollectionEntity heroes)
+    {
+        if (randomEvent == null || randomEvent.status != ExploreRandomEventStatus.Available
+            || !Config.Excel.exploreRandomEventConfig.TryGetValue(randomEvent.defId, out var source)
+            || !Config.Excel.battleEntryConfig.TryGetValue(source.BattleID, out var definition)
+            || definition.Mode != 1 || definition.AreaID != randomEvent.areaId)
+            return BattleEntryStatus.Locked;
+
+        var result = Check(definition, tasks, heroes);
+        if (result != BattleEntryStatus.Available)
+            return result;
+
+        selectedId = definition.ID;
+        selectedEventId = randomEvent.eventId;
 
         return BattleEntryStatus.Available;
     }
@@ -128,7 +158,24 @@ public sealed class BattleEntryEntity : XEntity
         if (attributes.Any(row => row == null))
             return null;
 
-        return FightResolver.Resolve(selectedId, party, attributes);
+        if (Config.Excel.battleEntryConfig[selectedId].Mode == 0)
+        {
+            blacksmith.CancelPurchases(deployment.slots.Select(slot => slot.ownedHeroId));
+
+            return FightResolver.Resolve(selectedId, party, attributes);
+        }
+
+        var randomEvent = village.ReadRandomEvent(selectedEventId);
+        if (randomEvent == null || randomEvent.status != ExploreRandomEventStatus.Available
+            || Config.Excel.exploreRandomEventConfig[randomEvent.defId].BattleID != selectedId)
+            return null;
+
+        blacksmith.CancelPurchases(deployment.slots.Select(slot => slot.ownedHeroId));
+
+        var inputs = new FightRuleSnapshot(selectedId, attributes, randomEvent,
+            Config.Excel.homeSettlementConfig[saved.settlementLevel].Tax);
+
+        return FightResolver.Resolve(selectedId, party, inputs);
     }
 
     /// <summary>Retains the existing single-member first-stage probe boundary.</summary>
@@ -154,5 +201,6 @@ public sealed class BattleEntryEntity : XEntity
     public void Clear()
     {
         selectedId = 0;
+        selectedEventId = null;
     }
 }

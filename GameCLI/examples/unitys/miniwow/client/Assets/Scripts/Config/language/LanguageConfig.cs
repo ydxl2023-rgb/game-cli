@@ -2833,6 +2833,78 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext69520 = 601583388;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130104-Context-698-2-0
+        /// 黑嚎兽栏-普通
+        /// </summary>
+        public const int LGCommonTextContext69820 = 1110322677;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130105-Context-699-2-0
+        /// 消耗副本号角 ×{0}
+        /// </summary>
+        public const int LGCommonTextContext69920 = 2060901841;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130106-Context-700-2-0
+        /// 探索事件奖励：20钻石、500金币（胜利后手动领取）
+        /// </summary>
+        public const int LGCommonTextContext70020 = 943101533;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130107-Context-701-2-0
+        /// 获胜路怪物金币分给参战英雄，回村交税
+        /// </summary>
+        public const int LGCommonTextContext70120 = 1737968749;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130108-Context-702-2-0
+        /// 副本号角不足
+        /// </summary>
+        public const int LGCommonTextContext70220 = 1642425845;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130109-Context-703-2-0
+        /// 村庄收入
+        /// </summary>
+        public const int LGCommonTextContext70320 = 1488671277;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130111-Context-705-2-0
+        /// {0} 在集结战斗中收获金币 {1}，净收益 {2}，缴纳税金 {3}
+        /// </summary>
+        public const int LGCommonTextContext70520 = 210920446;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130112-Context-706-2-0
+        /// {0} 在集结战斗中收获金币 {1}，净收益 {2}，待交税金 {3}
+        /// </summary>
+        public const int LGCommonTextContext70620 = 137953394;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130113-Context-707-2-0
+        /// 消耗{0}，持有{1}
+        /// </summary>
+        public const int LGCommonTextContext70720 = 1612195930;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130115-Context-709-2-0
+        /// 英雄正在前往柜台购买装备
+        /// </summary>
+        public const int LGCommonTextContext70920 = 988042998;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130116-Context-710-2-0
+        /// 英雄或装备正在交易中
+        /// </summary>
+        public const int LGCommonTextContext71020 = 391291713;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130117-Context-711-2-0
+        /// 攻击 {0}→{1}
+        /// 生命 {2}→{3}
+        /// 护甲 {4}→{5}
+        /// </summary>
+        public const int LGCommonTextContext71120 = 1564601821;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130118-Context-712-2-0
+        /// 这才是像样的装备！
+        /// </summary>
+        public const int LGCommonTextContext71220 = 5703301;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130119-Context-713-2-0
+        /// 暂时无法前往铁匠柜台，请稍后重试
+        /// </summary>
+        public const int LGCommonTextContext71320 = 1315268073;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

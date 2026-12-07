@@ -751,6 +751,24 @@ public static class MiniwowBattleMapSetup
             case 26:
                 float shifted = progress - 1;
                 return 1 + 2.70158f * shifted * shifted * shifted + 1.70158f * shifted * shifted;
+            case 29:
+                if (progress < 1f / 2.75f)
+                    return 7.5625f * progress * progress;
+                if (progress < 2f / 2.75f)
+                {
+                    progress -= 1.5f / 2.75f;
+
+                    return 7.5625f * progress * progress + .75f;
+                }
+                if (progress < 2.5f / 2.75f)
+                {
+                    progress -= 2.25f / 2.75f;
+
+                    return 7.5625f * progress * progress + .9375f;
+                }
+                progress -= 2.625f / 2.75f;
+
+                return 7.5625f * progress * progress + .984375f;
             case 31:
                 var points = track["customEase"];
                 Vector2 start = ReadPoint(points[0]["point"]);

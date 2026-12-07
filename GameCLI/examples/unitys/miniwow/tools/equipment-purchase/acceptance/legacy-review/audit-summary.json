@@ -1,0 +1,128 @@
+{
+  "archives": [
+    {
+      "versions": [
+        2,
+        3
+      ],
+      "actions": 56,
+      "sourceHashMatches": true,
+      "preserved": true,
+      "canonical": true
+    },
+    {
+      "versions": [
+        2,
+        4
+      ],
+      "actions": 56,
+      "sourceHashMatches": true,
+      "preserved": true,
+      "canonical": true
+    },
+    {
+      "versions": [
+        3,
+        5
+      ],
+      "actions": 62,
+      "sourceHashMatches": true,
+      "preserved": true,
+      "canonical": true
+    },
+    {
+      "versions": [
+        3,
+        5
+      ],
+      "actions": 62,
+      "sourceHashMatches": true,
+      "preserved": true,
+      "canonical": true
+    }
+  ],
+  "mismatches": [],
+  "contracts": [
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "ccc1a70b3aa798965007fdca66f76fe5e72a35bd308227e38d52dd5d0d77c841",
+      "equipment04": "ccc1a70b3aa798965007fdca66f76fe5e72a35bd308227e38d52dd5d0d77c841"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightRuleSnapshot.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "6d0c5ff716f53197cbf88ee7fa23a0e9289829a92cb6a8e172d7477dfe49d333",
+      "equipment04": "6d0c5ff716f53197cbf88ee7fa23a0e9289829a92cb6a8e172d7477dfe49d333"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightResolver.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "9578f0f377b3c428936e179e9ee078d784323b72288ff7d2ae2550842cdbd98f",
+      "equipment04": "9578f0f377b3c428936e179e9ee078d784323b72288ff7d2ae2550842cdbd98f"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageDungeon.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "bb8b762a69cd31d88cac8540f1ad1cdf99f63b0811251009e5caff2f01752ed7",
+      "equipment04": "bb8b762a69cd31d88cac8540f1ad1cdf99f63b0811251009e5caff2f01752ed7"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreRandomEventRules.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "db61e9eaec8b19eb4f0014f50c2b02de6427faf00306c5bb396a6e6d7e36aca4",
+      "equipment04": "db61e9eaec8b19eb4f0014f50c2b02de6427faf00306c5bb396a6e6d7e36aca4"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreRandomEvent.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "0492e95e9d0ccdec48e78a7a15168d39fefebb2115df4cfd0a9a44260fa0251b",
+      "equipment04": "0492e95e9d0ccdec48e78a7a15168d39fefebb2115df4cfd0a9a44260fa0251b"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.entity/Runtime/XEntity.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "821a70f05e71de3e38c3d849b59ce9754174388ca9b4f58d45d4f0bdf973a63a",
+      "equipment04": "821a70f05e71de3e38c3d849b59ce9754174388ca9b4f58d45d4f0bdf973a63a"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.entity/Runtime/XEntityManager.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "bdb6dc4b786b0be664e4a1904498f14524342abb413d4d3bc45f0bf2a715922e",
+      "equipment04": "bdb6dc4b786b0be664e4a1904498f14524342abb413d4d3bc45f0bf2a715922e"
+    }
+  ],
+  "changed": 31,
+  "added": 34,
+  "removed": 4,
+  "protected": {
+    "path": "client/Library/GameCLI/EquipmentPurchase/20261207-current-user-protected/typed-after-normal-return.json",
+    "bytes": 159070,
+    "sha256": "4d6970b59c764502f40cf801b8fc9301103560e8d5f1ffe9319ed65cdad5d8bc",
+    "lastFightVersions": [
+      {
+        "stageId": 201001,
+        "ruleVersion": 3,
+        "formatVersion": 5
+      }
+    ],
+    "blacksmithSaveKeys": [
+      "equipped",
+      "forged",
+      "nextId",
+      "revenue",
+      "shelf",
+      "sold"
+    ],
+    "runtimeReservationFieldsAbsent": true,
+    "evidenceKind": "read protected file only; restoration execution belongs to parent R"
+  }
+}

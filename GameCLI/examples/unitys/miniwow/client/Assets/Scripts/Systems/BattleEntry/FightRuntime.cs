@@ -100,7 +100,7 @@ public sealed class FightRuntime : GameRuntime
             }
             if (!screen.Passage().TickGather(deltaTime))
                 return;
-            if (assemblyOnly)
+            if (assemblyOnly || !GetCurrentState().state.Equals(RuntimeState.Load))
                 return;
             OpenRooms();
         }
@@ -176,6 +176,16 @@ public sealed class FightRuntime : GameRuntime
     public FightReport CaptureGatheredReport()
     {
         return gathered ? report.Capture() : null;
+    }
+
+    /// <summary>Retains the aggregate's accepted tax snapshot after the actual assembly commit.</summary>
+    /// <param name="accepted">Same-attempt formation returned by the aggregate commit.</param>
+    public void ApplyAssembly(FightReport accepted)
+    {
+        if (!gathered || accepted.attemptId != report.attemptId || accepted.eventId != report.eventId)
+            throw new System.InvalidOperationException("Assembly does not belong to the current runtime.");
+
+        report.taxRate = accepted.taxRate;
     }
 
     /// <summary>Accepts an exchange only while the current deployment still owns the controls.</summary>
@@ -300,7 +310,7 @@ public sealed class FightRuntime : GameRuntime
     /// <summary>Creates one room per configured lane and attaches its camera to the HUD.</summary>
     private void OpenRooms()
     {
-        var room = screen.GetRoom();
+        var room = screen.GetRoom(report);
         battlefield = SceneManager.CreateScene("GroupBattle_" + report.attemptId);
         lanes = new BattleLaneView[report.formation.Count];
         var ordered = report.formation.OrderBy(path => path.displayOrder).ToArray();

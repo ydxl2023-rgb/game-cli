@@ -701,6 +701,22 @@ namespace Config
         public const int TEXT_HERO_REWARD_SKILL_1380102 = 92080102;
         public const int TEXT_HERO_REWARD_SKILL_1380103 = 92080103;
         public const int TEXT_REWARD_ITEM_76001_DESCRIPTION = 309508;
+        public const int TEXT_RANDOM_DUNGEON_NAME = 92130104;
+        public const int TEXT_RANDOM_DUNGEON_COST = 92130105;
+        public const int TEXT_RANDOM_DUNGEON_REWARD = 92130106;
+        public const int TEXT_RANDOM_DUNGEON_GOLD = 92130107;
+        public const int TEXT_RANDOM_DUNGEON_HORN = 92130108;
+        public const int TEXT_TAX_TITLE = 92130109;
+        public const int TEXT_TAX_RATE = 92130110;
+        public const int TEXT_TAX_ROW = 92130111;
+        public const int TEXT_TAX_PENDING_ROW = 92130112;
+        public const int TEXT_DUNGEON_COST = 92130113;
+        public const int TEXT_DUNGEON_HORN_LACK = 92130114;
+        public const int TEXT_BLACKSMITH_PURCHASING = 92130115;
+        public const int TEXT_BLACKSMITH_BUSY = 92130116;
+        public const int TEXT_EQUIPMENT_ATTRIBUTES = 92130117;
+        public const int TEXT_EQUIPMENT_PURCHASE_PRAISE = 92130118;
+        public const int TEXT_BLACKSMITH_COUNTER_UNAVAILABLE = 92130119;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

@@ -55,4 +55,7 @@ public partial class VMHomeHospitalEntry : VM
     [Binding(typeof(SyncText))]
     string hospitalRevenueCount;
 
+    /// <summary>Requests entry to the original tax collection building.</summary>
+    [Binding]
+    ButtonClick taxClick;
 }

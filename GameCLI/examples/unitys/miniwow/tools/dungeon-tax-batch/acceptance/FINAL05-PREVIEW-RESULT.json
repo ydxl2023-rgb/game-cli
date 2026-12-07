@@ -1,0 +1,71 @@
+{
+  "implementationIndependent": true,
+  "candidateSha256": "5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176",
+  "passed": true,
+  "scope": "D-PREVIEW-LAYOUT final native source-field/visual/six viewport pointer and map-lifetime impact checks only",
+  "naturalArchiveOrBattlePassed": false,
+  "actualCases": [
+    {
+      "height": 1920,
+      "safe": false,
+      "actualPointers": true,
+      "nativeSourceLayoutFields": true
+    },
+    {
+      "height": 1920,
+      "safe": true,
+      "actualPointers": true,
+      "nativeSourceLayoutFields": true
+    },
+    {
+      "height": 2400,
+      "safe": false,
+      "actualPointers": true,
+      "nativeSourceLayoutFields": true
+    },
+    {
+      "height": 2400,
+      "safe": true,
+      "actualPointers": true,
+      "nativeSourceLayoutFields": true
+    },
+    {
+      "height": 2160,
+      "safe": false,
+      "actualPointers": true,
+      "nativeSourceLayoutFields": true
+    },
+    {
+      "height": 2340,
+      "safe": false,
+      "actualPointers": true,
+      "nativeSourceLayoutFields": true
+    }
+  ],
+  "original1920FullAnd2400SafePngRead": true,
+  "allSixGeometryContactRead": true,
+  "twoVideoScansAtlasAndTextRead": true,
+  "openProductDefectsInThisScope": [],
+  "raw": [
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184050-party-dungeon-final-preview\\final-preview-native-layout-result.json",
+      "sha256": "106b1e61d8ca6a7834a7f53d1beb50c6ae652a911dba783eb0919b25fceecf10"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184050-party-dungeon-final-preview\\final-preview-map-lifetime-result.json",
+      "sha256": "74957995c422b77d8ceb754c519fd388ca2e596a35140dbb6ae09abd51854568"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184050-party-dungeon-final-preview\\restoration-summary.json",
+      "sha256": "4ea402f9127e732e6084cc4951588932054b49eb83cc69ea5e53ef16eb603ad3"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184050-party-dungeon-final-preview\\final-editor-status.json",
+      "sha256": "92ce5f8191f1aa80dc55be247f0c18dc159ef91db126eb03aef7136079a76e65"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184050-party-dungeon-final-preview\\candidate-after.json",
+      "sha256": "2ca4832abf7a766962cbf3e14b979ba47f8c6cbec3f5ec97087fdf6065ae6844"
+    }
+  ]
+}

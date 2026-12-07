@@ -1,3 +1,4 @@
+using System.Linq;
 using Oathx.Core;
 using Oathx.Entity;
 using UnityEngine;
@@ -32,8 +33,17 @@ public sealed class HomeVillageRuntime
     /// <summary>Actual per-hero dispatch world routes, independent from hidden or rebuilt shapes.</summary>
     private readonly HomeExploreDispatchRuntime dispatch;
 
+    /// <summary>Actual tax point routes owned by this Home scene attachment.</summary>
+    private readonly HomeTaxRuntime tax;
+
+    /// <summary>Original purchase route and counter presentation owned by this Home attachment.</summary>
+    private readonly HomeEquipmentPurchaseRuntime purchase;
+
     /// <summary>Whether this scene instance installed the persisted travel intent.</summary>
     private bool traveling;
+
+    /// <summary>Actual navigation endpoint held by the installed hospital route.</summary>
+    private Vector3 hospitalDestination;
 
     /// <summary>Whether the player was already inside the hospital interaction range on the preceding world tick.</summary>
     private bool insideHospital;
@@ -59,6 +69,8 @@ public sealed class HomeVillageRuntime
     {
         scene = context;
         dispatch = new HomeExploreDispatchRuntime(context);
+        tax = new HomeTaxRuntime(context);
+        purchase = new HomeEquipmentPurchaseRuntime(context, tax);
     }
 
     /// <summary>Runs navigation and time-based treatment independently of Shape visibility.</summary>
@@ -75,8 +87,32 @@ public sealed class HomeVillageRuntime
 
         insideHospital = atHospital;
         MoveExplorer(home);
+        purchase.Recall(home);
+        bool hospitalWalkAvailable = village.recovery == HeroRecoveryPhase.Traveling;
+        if (hospitalWalkAvailable)
+        {
+            var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+            hospitalWalkAvailable = !scene.IsGatheringPresented()
+                && !RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()
+                && !forge.HasPurchase(village.configuration.HeroID)
+                && !village.CapturePendingTaxes().Any(entry => entry.heroId == village.configuration.HeroID)
+                && !village.CaptureDispatches().Any(hero => hero.heroId == village.configuration.HeroID
+                    && hero.phase != ExploreDispatchPhase.Home);
+        }
+
+        if (traveling && !hospitalWalkAvailable)
+        {
+            if (village.recovery == HeroRecoveryPhase.Traveling)
+            {
+                var patient = home.FindActor(village.configuration.ActorID);
+                patient.FollowRoute(new[] { patient.position });
+            }
+            traveling = false;
+        }
+
         dispatch.Tick(home);
-        if (village.recovery == HeroRecoveryPhase.Traveling)
+        tax.Tick(home, elapsed);
+        if (hospitalWalkAvailable)
         {
             var actor = home.FindActor(village.configuration.ActorID);
             if (!traveling)
@@ -90,13 +126,23 @@ public sealed class HomeVillageRuntime
                 if (!actor.FollowRoute(corners))
                     throw new System.InvalidOperationException("The hospital visitor rejected its navigation path.");
 
+                hospitalDestination = corners[corners.Length - 1];
                 traveling = true;
             }
 
-            if (actor.phase == ActorPhase.Waiting)
+            if (traveling && actor.phase == ActorPhase.Waiting
+                && (actor.position - hospitalDestination).sqrMagnitude <= .04f)
                 XPluginUtility.FireEvent(new HospitalPatientArrived());
         }
 
+        purchase.Tick(home, elapsed);
+    }
+
+    /// <summary>Releases counter effects and routes before the existing Home actors are released.</summary>
+    public void Release()
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        purchase.Clear(home);
     }
 
     /// <summary>Requests a real player route on the recovered navigation mesh.</summary>

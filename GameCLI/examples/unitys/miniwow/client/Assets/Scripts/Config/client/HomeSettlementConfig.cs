@@ -109,6 +109,12 @@ namespace Config
         public int RequiredBossConditionTextID { get; private set; }
 
         /// <summary>
+        /// Tax
+        /// </summary>
+        [JsonProperty]
+        public int Tax { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeSettlement exists)

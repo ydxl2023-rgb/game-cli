@@ -1,0 +1,506 @@
+--- a/client/Assets/Scripts/Systems/Home/HomeSystem.cs
++++ b/client/Assets/Scripts/Systems/Home/HomeSystem.cs
+@@ -60,6 +60,12 @@
+         Subscribe<ReqHomeSettlementUpgrade>(OnSettlementUpgrade);
+         Subscribe<ReqHomeSettlementResultClose>(OnSettlementResultClose);
+         Subscribe<HomeBuildingUpgradeRequested>(OnBuildingUpgrade);
++        Subscribe<HomeTaxOpenRequested>(OnTaxOpen);
++        Subscribe<HomeHeroTaxArrived>(OnHeroTaxArrived);
++        Subscribe<ReqHomeTaxReceive>(OnTaxReceive);
++        Subscribe<ReqHomeTaxClose>(OnTaxClose);
++        Subscribe<ReqHomeTaxReport>(OnTaxReport);
++        Subscribe<ReqHomeTaxReportClose>(OnTaxReportClose);
+ 
+         return InstallHome();
+     }
+@@ -220,7 +226,9 @@
+             typeof(UIHomeHospitalEntry),
+             typeof(UIHomeRecruitEntry),
+             typeof(UIHomeSettlement),
+-            typeof(UIHomeSettlementUpgrade)
++            typeof(UIHomeSettlementUpgrade),
++            typeof(UIHomeTaxReport),
++            typeof(UIHomeTax)
+         };
+ 
+         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+@@ -302,6 +310,13 @@
+     /// <param name="message">The resident entrance intention.</param>
+     private void OnResidentVisit(ReqHomeResidentVisit message)
+     {
++        if (message.buildingId == 60020)
++        {
++            OpenTax();
++
++            return;
++        }
++
+         if (HasResidentConversation(message.buildingId))
+         {
+             XPluginUtility.FireEvent(new RecruitOpenRequested { buildingId = message.buildingId });
+@@ -470,6 +485,7 @@
+         if (ui.TryGetWidget<UIHomeHospitalEntry>(out var entry))
+             entry.Invalidate(entity.village, tasks);
+ 
++        RefreshTaxPages(entity.village);
+     }
+ 
+     /// <summary>Updates transient countdown text without resetting scene input.</summary>
+@@ -595,7 +611,7 @@
+             return;
+ 
+         int buildingId = checked((int)message.action.argument.AsNumber());
+-        if (buildingId != 60017 && buildingId != 60019 && buildingId != 60002)
++        if (buildingId != 60017 && buildingId != 60019 && buildingId != 60002 && buildingId != 60020)
+             return;
+ 
+         if (HasResidentConversation(buildingId))
+@@ -660,6 +676,17 @@
+         {
+             residentGuide.Complete(false);
+             residentGuide = null;
++
++            return;
++        }
++
++        if (message.buildingId == 60020)
++        {
++            if (!OpenTax(residentGuide))
++            {
++                residentGuide.Complete(false);
++                residentGuide = null;
++            }
+ 
+             return;
+         }
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Home/HomeSystem.Tax.cs
+@@ -0,0 +1,163 @@
++using Oathx.Core;
++using Oathx.Entity;
++using Oathx.Widget;
++
++/// <summary>Requests the original village income page from an available Home entrance.</summary>
++public sealed class HomeTaxOpenRequested : IEvent { }
++
++/// <summary>Coordinates original tax pages and actual arrival receipts within the existing Home owner.</summary>
++public sealed partial class HomeSystem
++{
++    /// <summary>Opens tax income through a normal configured entrance.</summary>
++    /// <param name="message">Village income entrance intention.</param>
++    /// <returns>Whether the original income page was requested.</returns>
++    private bool OnTaxOpen(HomeTaxOpenRequested message)
++    {
++        return OpenTax();
++    }
++
++    /// <summary>Opens the original income page after checking its actual feature prerequisite.</summary>
++    /// <param name="guide">Optional exact navigation presentation that reached the tax building.</param>
++    /// <returns>Whether the page load was requested.</returns>
++    private bool OpenTax(TaskPresentationAction guide = null)
++    {
++        if (!IsActive())
++            return false;
++
++        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
++        if (!tasks)
++            return false;
++
++        if (!tasks.IsClaimed(Config.Excel.homeTaxSettingConfig[60020].RequiredTaskID))
++            return false;
++
++        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10003, visible = true });
++
++        return UISystem.GetSingleton().OpenWidget<UIHomeTax>(widget => OnTaxOpened(widget, guide));
++    }
++
++    /// <summary>Projects the income page only after the existing widget loader completes.</summary>
++    /// <param name="widget">Loaded page, or null after an actual loading failure.</param>
++    /// <param name="guide">Navigation owner frozen when this particular open was requested.</param>
++    private void OnTaxOpened(UIHomeTax widget, TaskPresentationAction guide)
++    {
++        if (widget)
++        {
++            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++            if (home)
++                widget.Invalidate(home.village);
++        }
++        else
++            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10003, visible = false });
++
++        if (guide != null)
++            XPluginUtility.FireEvent(new HomeFacilityOpened { action = guide, succeeded = widget });
++    }
++
++    /// <summary>Commits only the pending receipt whose actual hero reached an original tax point.</summary>
++    /// <param name="message">Actual endpoint notification from the owned Home scene.</param>
++    /// <returns>Whether the pending tax was moved to the submitted balance.</returns>
++    private bool OnHeroTaxArrived(HomeHeroTaxArrived message)
++    {
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        if (!home)
++            return false;
++
++        if (!home.village.SubmitHeroTax(message.heroId, message.receiptId))
++            return false;
++
++        XPluginUtility.FireEvent(new HomeVillageChanged());
++
++        return true;
++    }
++
++    /// <summary>Collects actual submitted tax independently from the event reward and hero wallets.</summary>
++    /// <param name="message">Frozen displayed collection and its receipt.</param>
++    /// <returns>Whether this nonempty collection committed.</returns>
++    private bool OnTaxReceive(ReqHomeTaxReceive message)
++    {
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        if (!home)
++            return false;
++
++        if (!home.village.ReceiveTax(message.receiptId, message.amount))
++            return false;
++
++        XPluginUtility.FireEvent(new HomeVillageChanged());
++
++        var rewards = new FightReward[]
++        {
++            new FightReward
++            {
++                itemId = home.village.configuration.GoldID,
++                amount = message.amount
++            }
++        };
++
++        XPluginUtility.FireEvent(new HomeRewardsGranted { rewards = rewards });
++
++        return true;
++    }
++
++    /// <summary>Opens actual cumulative tax records from the income page.</summary>
++    /// <param name="message">Original report button intention.</param>
++    /// <returns>Whether the report load was requested.</returns>
++    private bool OnTaxReport(ReqHomeTaxReport message)
++    {
++        if (!IsActive())
++            return false;
++
++        return UISystem.GetSingleton().OpenWidget<UIHomeTaxReport>(OnTaxReportOpened);
++    }
++
++    /// <summary>Projects real records after the existing report widget becomes ready.</summary>
++    /// <param name="widget">Loaded record page.</param>
++    private void OnTaxReportOpened(UIHomeTaxReport widget)
++    {
++        if (widget)
++        {
++            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++            if (home)
++                widget.Invalidate(home.village);
++        }
++    }
++
++    /// <summary>Returns from records to the current income page.</summary>
++    /// <param name="message">Original report close intention.</param>
++    private void OnTaxReportClose(ReqHomeTaxReportClose message)
++    {
++        System.Type[] widgets = new System.Type[]
++        {
++            typeof(UIHomeTaxReport)
++        };
++
++        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
++    }
++
++    /// <summary>Cancels page loads and closes only the income pages owned by Home.</summary>
++    /// <param name="message">Original income close intention.</param>
++    private void OnTaxClose(ReqHomeTaxClose message)
++    {
++        System.Type[] widgets = new System.Type[]
++        {
++            typeof(UIHomeTaxReport),
++            typeof(UIHomeTax)
++        };
++
++        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
++
++        XPluginUtility.FireEvent(new TaskGuideCancelled());
++        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10003, visible = false });
++    }
++
++    /// <summary>Refreshes opened tax views from committed village data without reopening them.</summary>
++    /// <param name="village">Current authoritative village aggregate.</param>
++    private void RefreshTaxPages(HomeVillageEntity village)
++    {
++        var ui = UISystem.GetSingleton();
++        if (ui.TryGetWidget<UIHomeTax>(out var income))
++            income.Invalidate(village);
++        if (ui.TryGetWidget<UIHomeTaxReport>(out var report))
++            report.Invalidate(village);
++    }
++}
+--- a/client/Assets/Scripts/Systems/Home/UI/UIHomeHospitalEntry.cs
++++ b/client/Assets/Scripts/Systems/Home/UI/UIHomeHospitalEntry.cs
+@@ -50,6 +50,13 @@
+     /// <summary>Original hotel entrance projected onto its scene mount.</summary>
+     [SerializeField]
+     private RectTransform hotelEntry;
++
++    /// <summary>Original tax entrance projected onto its scene-authored mount.</summary>
++    [SerializeField]
++    private RectTransform taxEntry;
++
++    /// <summary>Whether the original tax feature prerequisite has actually been claimed.</summary>
++    private bool taxAvailable;
+ 
+     /// <summary>Authored currency flight display.</summary>
+     [SerializeField]
+@@ -185,6 +192,7 @@
+             village.hospitalPatientCount);
+         vm.HospitalRevenueCount = village.hospitalStoredRevenue.ToString();
+         revenueAvailable = village.hospitalStoredRevenue > 0;
++        taxAvailable = tasks.IsClaimed(Config.Excel.homeTaxSettingConfig[60020].RequiredTaskID);
+     }
+ 
+     /// <summary>Shows a failed affordability check without changing the building.</summary>
+@@ -224,6 +232,7 @@
+         vm.MerchantClick = OnMerchantClick;
+         vm.ForgeClick = OnForgeClick;
+         vm.HotelClick = OnHotelClick;
++        vm.TaxClick = OnTaxClick;
+         coin.gameObject.SetActive(false);
+ 
+         return true;
+@@ -248,6 +257,10 @@
+         RefreshResidentEntry(merchantEntry, 60019);
+         RefreshResidentEntry(forgeEntry, 60002);
+         RefreshResidentEntry(hotelEntry, 60017);
++        if (taxAvailable)
++            RefreshResidentEntry(taxEntry, 60020);
++        else
++            taxEntry.gameObject.SetActive(false);
+         if (!scene.AcceptsInput() && flight != null)
+         {
+             StopCoroutine(flight);
+@@ -317,6 +330,14 @@
+     private bool OnHotelClick(Button button)
+     {
+         return Send(new ReqHomeResidentVisit { buildingId = 60017 });
++    }
++
++    /// <summary>Requests the original village tax income interface.</summary>
++    /// <param name="button">The actual tax entrance button.</param>
++    /// <returns>Whether the intention was sent.</returns>
++    private bool OnTaxClick(Button button)
++    {
++        return Send(new ReqHomeResidentVisit { buildingId = 60020 });
+     }
+ 
+     /// <summary>Projects a resident entry using the shared original proximity rule.</summary>
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Home/UI/UIHomeTax.cs
+@@ -0,0 +1,78 @@
++using System;
++using Oathx.Widget;
++
++/// <summary>Requests closing the village income pages.</summary>
++public sealed class ReqHomeTaxClose : UIRequestEvent { }
++
++/// <summary>Requests a collection of the displayed, already submitted tax balance.</summary>
++public sealed class ReqHomeTaxReceive : UIRequestEvent
++{
++    /// <summary>Identity of this displayed collection intention.</summary>
++    public string receiptId
++    { get; set; }
++
++    /// <summary>Submitted balance frozen when the intention was displayed.</summary>
++    public long amount
++    { get; set; }
++}
++
++/// <summary>Requests the original tax records page.</summary>
++public sealed class ReqHomeTaxReport : UIRequestEvent { }
++
++/// <summary>Requests return from tax records to the village income page.</summary>
++public sealed class ReqHomeTaxReportClose : UIRequestEvent { }
++
++/// <summary>Projects actual village tax receipts without displaying unsupported idle production.</summary>
++[Config("Assets/Data/Widgets/Home/UIHomeTax.prefab", WidgetLayer.dialog, cacheWidget: false)]
++public sealed class UIHomeTax : UIWidget<VMHomeTax>
++{
++    /// <summary>Displayed collection amount, independent of future tax submissions.</summary>
++    private long collectionAmount;
++
++    /// <summary>Identity shared by repeated clicks on the same displayed balance.</summary>
++    private string collectionReceipt;
++
++    /// <summary>Projects the current tax rate and actually submitted balance.</summary>
++    /// <param name="village">Committed village economy.</param>
++    public void Invalidate(HomeVillageEntity village)
++    {
++        if (!vm)
++            return;
++
++        if (collectionReceipt == null || collectionAmount != village.taxBalance)
++        {
++            collectionAmount = village.taxBalance;
++            collectionReceipt = Guid.NewGuid().ToString("N");
++        }
++
++        vm.Rate = string.Format(CommonText.Get(Config.Excel.TEXT_TAX_RATE),
++            Config.Excel.homeSettlementConfig[village.settlementLevel].Tax);
++        vm.Balance = village.taxBalance.ToString();
++        vm.ReceiveInteractable = village.taxBalance > 0;
++    }
++
++    /// <summary>Binds actual collection, report and close intentions once.</summary>
++    /// <returns>Whether the page bindings were installed.</returns>
++    protected override bool Bind()
++    {
++        vm.CloseClick = Send<ReqHomeTaxClose>;
++        vm.ReportClick = Send<ReqHomeTaxReport>;
++        vm.ReceiveClick = OnReceive;
++
++        return true;
++    }
++
++    /// <summary>Submits only the amount and identity belonging to the visible collection.</summary>
++    /// <param name="button">Original collection button that sent the intention.</param>
++    /// <returns>Whether the intention was dispatched.</returns>
++    private bool OnReceive(UnityEngine.UI.Button button)
++    {
++        var request = new ReqHomeTaxReceive
++        {
++            receiptId = collectionReceipt,
++            amount = collectionAmount
++        };
++
++        return Send(request);
++    }
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Home/UI/UIHomeTaxRecord.cs
+@@ -0,0 +1,4 @@
++using Oathx.Widget;
++
++/// <summary>Projects one real hero income and tax receipt through the existing list binder.</summary>
++public sealed class UIHomeTaxRecord : UIWidget<VMHomeTaxRecord> { }
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Home/UI/UIHomeTaxReport.cs
+@@ -0,0 +1,42 @@
++using System.Linq;
++using Oathx.Widget;
++
++/// <summary>Projects actual cumulative tax receipts in the original report layout.</summary>
++[Config("Assets/Data/Widgets/Home/UIHomeTaxReport.prefab", WidgetLayer.dialog, cacheWidget: false)]
++public sealed class UIHomeTaxReport : UIWidget<VMHomeTaxReport>
++{
++    /// <summary>Projects actual committed entries without a fabricated daily reset or idle income.</summary>
++    /// <param name="village">Committed village tax ledger.</param>
++    public void Invalidate(HomeVillageEntity village)
++    {
++        if (!vm)
++            return;
++
++        var entries = village.CaptureTaxes();
++        vm.Total = entries.Where(entry => entry.submitted).Sum(entry => entry.tax).ToString();
++        for (int index = 0; index < entries.Length; index++)
++        {
++            var entry = entries[index];
++            var row = index < vm.Rows.Count ? vm.Rows[index] : new VMHomeTaxRecord();
++            int nameId = Config.Excel.blacksmithHeroConfig[entry.heroId].NameTextID;
++            int textId = entry.submitted ? Config.Excel.TEXT_TAX_ROW : Config.Excel.TEXT_TAX_PENDING_ROW;
++            row.Text = string.Format(CommonText.Get(textId), CommonText.Get(nameId),
++                entry.gross, entry.net, entry.tax);
++            if (index == vm.Rows.Count)
++                vm.Rows.Add(row);
++        }
++
++        while (vm.Rows.Count > entries.Length)
++            vm.Rows.RemoveAt(vm.Rows.Count - 1);
++    }
++
++    /// <summary>Binds the report return and its existing dynamic list once.</summary>
++    /// <returns>Whether report bindings were installed.</returns>
++    protected override bool Bind()
++    {
++        vm.CloseClick = Send<ReqHomeTaxReportClose>;
++        vm.Rows = new VList<VMHomeTaxRecord>();
++
++        return true;
++    }
++}
+--- a/client/Assets/Scripts/Systems/Home/VM/VMHomeHospitalEntry.cs
++++ b/client/Assets/Scripts/Systems/Home/VM/VMHomeHospitalEntry.cs
+@@ -55,4 +55,7 @@
+     [Binding(typeof(SyncText))]
+     string hospitalRevenueCount;
+ 
++    /// <summary>Requests entry to the original tax collection building.</summary>
++    [Binding]
++    ButtonClick taxClick;
+ }
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Home/VM/VMHomeTax.cs
+@@ -0,0 +1,29 @@
++using Oathx.Widget;
++
++/// <summary>Bindings for the supported original village tax income section.</summary>
++public partial class VMHomeTax : VM
++{
++    /// <summary>Closes the income page.</summary>
++    [Binding]
++    ButtonClick closeClick;
++
++    /// <summary>Collects the currently displayed submitted balance.</summary>
++    [Binding]
++    ButtonClick receiveClick;
++
++    /// <summary>Opens actual tax records.</summary>
++    [Binding]
++    ButtonClick reportClick;
++
++    /// <summary>Current village tax configuration.</summary>
++    [Binding(typeof(SyncText))]
++    string rate;
++
++    /// <summary>Actually submitted and uncollected tax.</summary>
++    [Binding(typeof(SyncText))]
++    string balance;
++
++    /// <summary>Whether a nonempty submitted balance can be collected.</summary>
++    [Binding(typeof(SyncInteractable))]
++    bool receiveInteractable;
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Home/VM/VMHomeTaxRecord.cs
+@@ -0,0 +1,9 @@
++using Oathx.Widget;
++
++/// <summary>One actual hero receipt in the original tax report list.</summary>
++public partial class VMHomeTaxRecord : VM
++{
++    /// <summary>Localized source, hero identity, gross income, net income and tax state.</summary>
++    [Binding(typeof(SyncText))]
++    string text;
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Home/VM/VMHomeTaxReport.cs
+@@ -0,0 +1,17 @@
++using Oathx.Widget;
++
++/// <summary>Bindings for the original tax record summary and native scrolling list.</summary>
++public partial class VMHomeTaxReport : VM
++{
++    /// <summary>Returns to the income page.</summary>
++    [Binding]
++    ButtonClick closeClick;
++
++    /// <summary>Actually submitted cumulative tax amount.</summary>
++    [Binding(typeof(SyncText))]
++    string total;
++
++    /// <summary>Actual immutable income receipts and their current submission states.</summary>
++    [Binding(typeof(SyncScrollRect))]
++    VList<VMHomeTaxRecord> rows;
++}

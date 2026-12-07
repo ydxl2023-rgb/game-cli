@@ -239,6 +239,7 @@ public sealed class HomeRuntime : GameRuntime
     /// <summary>Stops gestures immediately before asynchronous scene release.</summary>
     protected override void OnUnloadEnter()
     {
+        village?.Release();
         if (context)
             context.Release();
 

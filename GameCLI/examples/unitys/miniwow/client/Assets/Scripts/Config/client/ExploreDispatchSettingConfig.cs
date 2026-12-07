@@ -91,6 +91,18 @@ namespace Config
         public float TransferZ { get; private set; }
 
         /// <summary>
+        /// ReturnMoveSpeed
+        /// </summary>
+        [JsonProperty]
+        public float ReturnMoveSpeed { get; private set; }
+
+        /// <summary>
+        /// WorldHeroMoveSpeed
+        /// </summary>
+        [JsonProperty]
+        public float WorldHeroMoveSpeed { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (ExploreDispatchSetting exists)

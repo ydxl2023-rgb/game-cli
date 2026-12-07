@@ -51,6 +51,13 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     [SerializeField]
     private RectTransform hotelEntry;
 
+    /// <summary>Original tax entrance projected onto its scene-authored mount.</summary>
+    [SerializeField]
+    private RectTransform taxEntry;
+
+    /// <summary>Whether the original tax feature prerequisite has actually been claimed.</summary>
+    private bool taxAvailable;
+
     /// <summary>Authored currency flight display.</summary>
     [SerializeField]
     private RectTransform coin;
@@ -185,6 +192,7 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
             village.hospitalPatientCount);
         vm.HospitalRevenueCount = village.hospitalStoredRevenue.ToString();
         revenueAvailable = village.hospitalStoredRevenue > 0;
+        taxAvailable = tasks.IsClaimed(Config.Excel.homeTaxSettingConfig[60020].RequiredTaskID);
     }
 
     /// <summary>Shows a failed affordability check without changing the building.</summary>
@@ -224,6 +232,7 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         vm.MerchantClick = OnMerchantClick;
         vm.ForgeClick = OnForgeClick;
         vm.HotelClick = OnHotelClick;
+        vm.TaxClick = OnTaxClick;
         coin.gameObject.SetActive(false);
 
         return true;
@@ -248,6 +257,10 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         RefreshResidentEntry(merchantEntry, 60019);
         RefreshResidentEntry(forgeEntry, 60002);
         RefreshResidentEntry(hotelEntry, 60017);
+        if (taxAvailable)
+            RefreshResidentEntry(taxEntry, 60020);
+        else
+            taxEntry.gameObject.SetActive(false);
         if (!scene.AcceptsInput() && flight != null)
         {
             StopCoroutine(flight);
@@ -317,6 +330,14 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     private bool OnHotelClick(Button button)
     {
         return Send(new ReqHomeResidentVisit { buildingId = 60017 });
+    }
+
+    /// <summary>Requests the original village tax income interface.</summary>
+    /// <param name="button">The actual tax entrance button.</param>
+    /// <returns>Whether the intention was sent.</returns>
+    private bool OnTaxClick(Button button)
+    {
+        return Send(new ReqHomeResidentVisit { buildingId = 60020 });
     }
 
     /// <summary>Projects a resident entry using the shared original proximity rule.</summary>

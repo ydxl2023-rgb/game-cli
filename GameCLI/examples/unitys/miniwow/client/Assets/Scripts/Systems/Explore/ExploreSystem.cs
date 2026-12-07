@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using Oathx.Core;
 using Oathx.Entity;
 using UnityEngine;
@@ -180,7 +181,9 @@ public sealed class ExploreSystem : RuntimeSystem
         {
             bool changed = false;
             bool paused = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>() != null;
-            changed |= home.village.AdvanceDispatches(explore, paused);
+            var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+            int[] busyHeroes = forge.CapturePurchases().Select(order => order.heroId).ToArray();
+            changed |= home.village.AdvanceDispatches(explore, paused, busyHeroes);
             if (home.village.exploration == ExplorePhase.Traveling
                 || home.village.exploration == ExplorePhase.Executing)
             {

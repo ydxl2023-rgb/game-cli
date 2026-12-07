@@ -1,0 +1,51 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs
+@@ -1,4 +1,5 @@
+ using System.Collections.Generic;
++using System.Linq;
+ using Oathx.Core;
+ using UnityEngine;
+ 
+@@ -22,6 +23,9 @@
+     {
+         /// <summary>Income receipt that owns the installed route.</summary>
+         public string receiptId;
++
++        /// <summary>Exact purchase that last forced this tax action to reenter at its original speed.</summary>
++        public string purchaseId;
+ 
+         /// <summary>Existing logical actor following the route.</summary>
+         public int actorId;
+@@ -58,6 +62,8 @@
+             return;
+         }
+ 
++        var forge = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
++        var purchases = forge.CapturePurchases();
+         var pending = home.village.CapturePendingTaxes();
+         var active = new HashSet<int>();
+         var dispatches = home.village.CaptureDispatches();
+@@ -85,11 +91,12 @@
+             if (!actor)
+                 continue;
+ 
+-            if (!routes.TryGetValue(entry.heroId, out var route) || route.receiptId != entry.receiptId)
++            var purchase = purchases.FirstOrDefault(order => order.heroId == entry.heroId && !order.committed);
++            if (!routes.TryGetValue(entry.heroId, out var route) || route.receiptId != entry.receiptId
++                || purchase != null && route.purchaseId != purchase.purchaseId)
+             {
+                 var corners = scene.CalculateTaxRoute(actor.position, entry.slot);
+-                var forge = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+-                float speed = forge.HasPurchase(entry.heroId)
++                float speed = purchase != null
+                     ? Config.Excel.blacksmithSettingConfig[60002].PurchaseMoveSpeed : 1f;
+                 if (corners.Length == 0 || !actor.FollowRoute(corners, speed))
+                     throw new System.InvalidOperationException("An owned hero cannot reach its original tax point.");
+@@ -97,6 +104,7 @@
+                 route = new TaxRoute
+                 {
+                     receiptId = entry.receiptId,
++                    purchaseId = purchase != null ? purchase.purchaseId : null,
+                     actorId = actorId,
+                     destination = corners[corners.Length - 1]
+                 };

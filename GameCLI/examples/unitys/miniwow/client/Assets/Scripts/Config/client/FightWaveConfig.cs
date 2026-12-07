@@ -55,6 +55,48 @@ namespace Config
         public List<int> LowerMonsters { get; private set; }
 
         /// <summary>
+        /// MinCount
+        /// </summary>
+        [JsonProperty]
+        public int MinCount { get; private set; }
+
+        /// <summary>
+        /// MaxCount
+        /// </summary>
+        [JsonProperty]
+        public int MaxCount { get; private set; }
+
+        /// <summary>
+        /// WaveRule
+        /// </summary>
+        [JsonProperty]
+        public int WaveRule { get; private set; }
+
+        /// <summary>
+        /// NormalMonsters
+        /// </summary>
+        [JsonProperty]
+        public List<int> NormalMonsters { get; private set; }
+
+        /// <summary>
+        /// NormalWeights
+        /// </summary>
+        [JsonProperty]
+        public List<int> NormalWeights { get; private set; }
+
+        /// <summary>
+        /// EliteMonsters
+        /// </summary>
+        [JsonProperty]
+        public List<int> EliteMonsters { get; private set; }
+
+        /// <summary>
+        /// EliteWeights
+        /// </summary>
+        [JsonProperty]
+        public List<int> EliteWeights { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightWave exists)

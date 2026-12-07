@@ -56,10 +56,41 @@ public sealed class BlacksmithSave
     { get; set; }
 }
 
+/// <summary>Transient reservation retained until the original counter action finishes.</summary>
+public sealed class BlacksmithPurchase
+{
+    /// <summary>Unique identity of this particular accepted purchase.</summary>
+    public string purchaseId
+    { get; set; }
+
+    /// <summary>Actual shelf equipment instance reserved by the buyer.</summary>
+    public long equipmentId
+    { get; set; }
+
+    /// <summary>Actually owned hero whose personal wallet pays.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Original recipe frozen when the reservation was accepted.</summary>
+    public int recipeId
+    { get; set; }
+
+    /// <summary>Original personal price frozen before navigation.</summary>
+    public long price
+    { get; set; }
+
+    /// <summary>Whether durable exchange committed and only the final wait remains.</summary>
+    public bool committed
+    { get; set; }
+}
+
 /// <summary>Owns forge selections and validates complete economy transactions.</summary>
 [Initialize(InstallType.Startup, true)]
 public sealed class BlacksmithEntity : XEntity
 {
+    /// <summary>Single owner of accepted reservations and their final counter wait.</summary>
+    private readonly List<BlacksmithPurchase> orders = new List<BlacksmithPurchase>();
+
     /// <summary>Owned hero explicitly selected for the current trading page.</summary>
     public int selectedHero
     { get; private set; }
@@ -239,6 +270,103 @@ public sealed class BlacksmithEntity : XEntity
         quantity = 0;
     }
 
+    /// <summary>Captures accepted counter actions without exposing their mutable ownership.</summary>
+    /// <returns>Detached reservations, including committed actions still waiting.</returns>
+    public BlacksmithPurchase[] CapturePurchases()
+    {
+        return orders.Select(order => new BlacksmithPurchase {
+            purchaseId = order.purchaseId,
+            equipmentId = order.equipmentId,
+            heroId = order.heroId,
+            recipeId = order.recipeId,
+            price = order.price,
+            committed = order.committed
+        }).ToArray();
+    }
+
+    /// <summary>Checks whether one hero is reserved or completing the original final wait.</summary>
+    /// <param name="heroId">Actually owned buyer identity.</param>
+    /// <returns>Whether this hero still owns a counter action.</returns>
+    public bool HasPurchase(int heroId)
+    {
+        return orders.Any(order => order.heroId == heroId);
+    }
+
+    /// <summary>Releases only the matching reservation or completed counter action.</summary>
+    /// <param name="purchaseId">Original accepted action identity.</param>
+    /// <returns>Whether this action was released.</returns>
+    public bool CancelPurchase(string purchaseId)
+    {
+        return orders.RemoveAll(order => order.purchaseId == purchaseId) != 0;
+    }
+
+    /// <summary>Releases selected heroes' actions, or every action when the session ends.</summary>
+    /// <param name="heroIds">Heroes being taken over, or null for all actions.</param>
+    public void CancelPurchases(IEnumerable<int> heroIds = null)
+    {
+        if (heroIds == null)
+            orders.Clear();
+        else
+        {
+            var selected = new HashSet<int>(heroIds);
+            orders.RemoveAll(order => selected.Contains(order.heroId));
+        }
+    }
+
+    /// <summary>Retains a committed exchange only for the original final presentation wait.</summary>
+    /// <param name="purchaseId">Action whose village transaction already committed.</param>
+    /// <returns>Whether the current uncommitted action was marked.</returns>
+    public bool MarkPurchaseCommitted(string purchaseId)
+    {
+        var order = orders.FirstOrDefault(item => item.purchaseId == purchaseId);
+        if (order == null || order.committed)
+            return false;
+
+        order.committed = true;
+
+        return true;
+    }
+
+    /// <summary>Exchanges the exact reserved instance on a detached village candidate.</summary>
+    /// <param name="next">Candidate committed by the village owner only on success.</param>
+    /// <param name="purchaseId">Counter action that actually arrived and finished its initial wait.</param>
+    /// <returns>Zero on success, otherwise a localized rejection.</returns>
+    public int CompletePurchase(HomeVillageSave next, string purchaseId)
+    {
+        var order = orders.FirstOrDefault(item => item.purchaseId == purchaseId);
+        if (order == null || order.committed)
+            return Config.Excel.TEXT_BLACKSMITH_NO_SELECTION;
+
+        if (!next.buildings.ContainsKey(60002))
+            return Config.Excel.TEXT_BLACKSMITH_REPAIR_FIRST;
+
+        var equipment = next.blacksmith.shelf.FirstOrDefault(item => item.id == order.equipmentId);
+        if (equipment == null || equipment.recipeId != order.recipeId)
+            return Config.Excel.TEXT_BLACKSMITH_NO_STOCK;
+
+        if (order.heroId != next.heroId && !next.recruit.heroes.Contains(order.heroId))
+            return Config.Excel.TEXT_BLACKSMITH_NO_HERO;
+
+        var recipe = Config.Excel.blacksmithRecipeConfig[order.recipeId];
+        var hero = Config.Excel.blacksmithHeroConfig[order.heroId];
+        if (recipe.Trade != (int)BlacksmithTrade.Common && recipe.Trade != hero.Trade)
+            return Config.Excel.TEXT_BLACKSMITH_INCOMPATIBLE;
+
+        if (!HomeVillageEntity.SpendHeroGold(next, order.heroId, order.price))
+            return Config.Excel.TEXT_BLACKSMITH_NO_GOLD;
+
+        next.blacksmith.revenue = checked(next.blacksmith.revenue + order.price);
+        next.blacksmith.shelf.Remove(equipment);
+        if (next.blacksmith.equipped.TryGetValue(order.heroId, out var previous))
+            next.blacksmith.shelf.Add(previous);
+
+        next.blacksmith.equipped[order.heroId] = equipment;
+        next.blacksmith.sold.TryGetValue(recipe.ID, out long count);
+        next.blacksmith.sold[recipe.ID] = checked(count + 1);
+
+        return 0;
+    }
+
     /// <summary>Validates and mutates only an isolated save candidate.</summary>
     /// <param name="action">Requested operation.</param>
     /// <param name="next">Detached save candidate.</param>
@@ -272,7 +400,7 @@ public sealed class BlacksmithEntity : XEntity
             case BlacksmithAction.Forge:
                 return Forge(next);
             case BlacksmithAction.Sell:
-                return Sell(next);
+                return ReservePurchase(next);
             case BlacksmithAction.Collect:
                 next.items.TryGetValue(setting.RepairCurrencyID, out long current);
                 next.items[setting.RepairCurrencyID] = checked(current + next.blacksmith.revenue);
@@ -323,10 +451,10 @@ public sealed class BlacksmithEntity : XEntity
         return 0;
     }
 
-    /// <summary>Exchanges one compatible weapon and hero currency atomically.</summary>
-    /// <param name="next">Detached save candidate.</param>
-    /// <returns>Localized rejection or zero.</returns>
-    private int Sell(HomeVillageSave next)
+    /// <summary>Reserves one compatible actual shelf instance without spending personal currency.</summary>
+    /// <param name="next">Current detached village state used to validate the quote.</param>
+    /// <returns>Localized rejection or zero when the original counter action was accepted.</returns>
+    private int ReservePurchase(HomeVillageSave next)
     {
         var equipment = next.blacksmith.shelf.FirstOrDefault(item => item.id == selectedEquipment);
         if (equipment == null)
@@ -336,22 +464,24 @@ public sealed class BlacksmithEntity : XEntity
         if (buyer == 0 || (buyer != next.heroId && !next.recruit.heroes.Contains(buyer)))
             return Config.Excel.TEXT_BLACKSMITH_NO_HERO;
 
+        if (orders.Any(order => order.heroId == buyer || order.equipmentId == equipment.id))
+            return Config.Excel.TEXT_BLACKSMITH_BUSY;
+
         var recipe = Config.Excel.blacksmithRecipeConfig[equipment.recipeId];
         var hero = Config.Excel.blacksmithHeroConfig[buyer];
         if (recipe.Trade != (int)BlacksmithTrade.Common && recipe.Trade != hero.Trade)
             return Config.Excel.TEXT_BLACKSMITH_INCOMPATIBLE;
 
-        if (!HomeVillageEntity.SpendHeroGold(next, buyer, recipe.Price))
+        if (HomeVillageEntity.ReadHeroGold(next, buyer) < recipe.Price)
             return Config.Excel.TEXT_BLACKSMITH_NO_GOLD;
 
-        next.blacksmith.revenue = checked(next.blacksmith.revenue + recipe.Price);
-        next.blacksmith.shelf.Remove(equipment);
-        if (next.blacksmith.equipped.TryGetValue(buyer, out var previous))
-            next.blacksmith.shelf.Add(previous);
-
-        next.blacksmith.equipped[buyer] = equipment;
-        next.blacksmith.sold.TryGetValue(recipe.ID, out long count);
-        next.blacksmith.sold[recipe.ID] = checked(count + 1);
+        orders.Add(new BlacksmithPurchase {
+            purchaseId = Guid.NewGuid().ToString("N"),
+            equipmentId = equipment.id,
+            heroId = buyer,
+            recipeId = recipe.ID,
+            price = recipe.Price
+        });
 
         return 0;
     }

@@ -111,13 +111,18 @@ public static partial class FightResolver
             inputs = inputs,
             attemptId = attemptId ?? Guid.NewGuid().ToString("N"),
             stageId = stageId,
+            mode = inputs.mode,
+            eventId = inputs.eventId,
+            defId = inputs.defId,
+            taxRate = inputs.taxRate,
             ruleVersion = rule.Version,
             formatVersion = 5,
             lanes = party.Length
         };
 
-        report.firstClearRewards.Add(new FightReward { itemId = rule.RewardItemID, amount = rule.RewardAmount });
-        if (rule.ExtraRewardItemID > 0 && rule.ExtraRewardAmount > 0)
+        if (inputs.mode == FightMode.Fixed)
+            report.firstClearRewards.Add(new FightReward { itemId = rule.RewardItemID, amount = rule.RewardAmount });
+        if (inputs.mode == FightMode.Fixed && rule.ExtraRewardItemID > 0 && rule.ExtraRewardAmount > 0)
             report.firstClearRewards.Add(new FightReward {
                 itemId = rule.ExtraRewardItemID,
                 amount = rule.ExtraRewardAmount
@@ -268,6 +273,7 @@ public static partial class FightResolver
         var participant = new FightParticipant {
             instanceId = identity,
             modelId = modelId,
+            gold = model.Gold,
             slot = slot + 1,
             maxHealth = maximum,
             health = maximum,

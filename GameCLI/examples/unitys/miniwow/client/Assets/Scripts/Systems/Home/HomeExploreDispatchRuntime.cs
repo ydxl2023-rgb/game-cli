@@ -23,6 +23,12 @@ public sealed class HomeExploreDispatchRuntime
     /// <summary>Actual route identities owned by this particular Home scene attachment.</summary>
     private readonly Dictionary<int, WorldRoute> routes = new Dictionary<int, WorldRoute>();
 
+    /// <summary>Original entrance offset sequence for interrupted map heroes.</summary>
+    private int entranceIndex;
+
+    /// <summary>Original low-discrepancy transfer position sequence.</summary>
+    private int transferIndex;
+
     /// <summary>Attaches actual exploration navigation to the existing scene.</summary>
     /// <param name="context">Existing ready Home scene.</param>
     public HomeExploreDispatchRuntime(HomeScene context)
@@ -50,8 +56,14 @@ public sealed class HomeExploreDispatchRuntime
         {
             var definition = Config.Excel.exploreDispatchHeroConfig[hero.heroId];
             int actorId = definition.ActorID;
-            if (hero.phase != ExploreDispatchPhase.Departing && hero.phase != ExploreDispatchPhase.Returning)
+            if (hero.phase != ExploreDispatchPhase.Departing && hero.phase != ExploreDispatchPhase.Returning
+                && hero.phase != ExploreDispatchPhase.Recalling)
             {
+                if (routes.ContainsKey(actorId))
+                {
+                    var retired = home.FindActor(actorId);
+                    retired.FollowRoute(new[] { retired.position });
+                }
                 routes.Remove(actorId);
                 continue;
             }
@@ -59,11 +71,22 @@ public sealed class HomeExploreDispatchRuntime
             if (!routes.TryGetValue(actorId, out var route) || route.dispatchId != hero.dispatchId
                 || route.phase != hero.phase)
             {
-                var target = hero.phase == ExploreDispatchPhase.Departing
-                    ? new Vector3(setting.ExitX, setting.ExitY, setting.ExitZ)
-                    : new Vector3(definition.ReturnX, definition.ReturnY, definition.ReturnZ);
+                var target = new Vector3(setting.ExitX, setting.ExitY, setting.ExitZ);
                 Vector3[] corners;
-                if (hero.phase == ExploreDispatchPhase.Departing)
+                if (hero.phase == ExploreDispatchPhase.Recalling || hero.phase == ExploreDispatchPhase.Returning)
+                {
+                    if (hero.phase == ExploreDispatchPhase.Recalling)
+                    {
+                        int index = entranceIndex++ % 15;
+                        var exit = new Vector3(setting.ExitX + (index % 3 - 2) * .3f
+                            + Random.Range(-.1f, .1f), setting.ExitY,
+                            setting.ExitZ + index / 3 * .4f + Random.Range(-.2f, .2f));
+                        actor.WarpTo(exit);
+                    }
+                    target = GetTransferPosition(setting);
+                    corners = scene.CalculateActorRoute(actor.position, target);
+                }
+                else
                 {
                     var transfer = new Vector3(setting.TransferX, setting.TransferY, setting.TransferZ);
                     var first = scene.CalculateActorRoute(actor.position, transfer);
@@ -75,9 +98,12 @@ public sealed class HomeExploreDispatchRuntime
                     combined.AddRange(second);
                     corners = combined.ToArray();
                 }
-                else
-                    corners = scene.CalculateActorRoute(actor.position, target);
-                if (corners.Length == 0 || !actor.FollowRoute(corners))
+                float speed = hero.phase == ExploreDispatchPhase.Recalling
+                    ? Config.Excel.blacksmithSettingConfig[60002].PurchaseMoveSpeed
+                    : hero.phase == ExploreDispatchPhase.Returning ? setting.ReturnMoveSpeed : 1f;
+                float sourceSpeed = hero.phase == ExploreDispatchPhase.Returning
+                    || hero.phase == ExploreDispatchPhase.Recalling ? setting.WorldHeroMoveSpeed : 0f;
+                if (corners.Length == 0 || !actor.FollowRoute(corners, speed, sourceSpeed))
                     throw new System.InvalidOperationException(
                         "An actual dispatched actor rejected its original navigation route.");
 
@@ -93,6 +119,25 @@ public sealed class HomeExploreDispatchRuntime
                 dispatchId = route.dispatchId,
                 phase = route.phase
             });
+            routes.Remove(actorId);
         }
+    }
+
+    /// <summary>Returns the next original shared transfer offset for a real world return action.</summary>
+    /// <param name="setting">Original source-derived transfer point configuration.</param>
+    /// <returns>World transfer destination matching BuildingGameMode.GetTransferHeroPos.</returns>
+    private Vector3 GetTransferPosition(Config.ExploreDispatchSetting setting)
+    {
+        int index = transferIndex++ % 15;
+        float radical = 0;
+        float fraction = .5f;
+        for (int value = index; value > 0; value >>= 1)
+        {
+            radical += (value & 1) * fraction;
+            fraction *= .5f;
+        }
+
+        return new Vector3(setting.TransferX + (index / 15f * 2 - 1) * 2.5f,
+            setting.TransferY, setting.TransferZ + (radical * 2 - 1) * 2.5f);
     }
 }

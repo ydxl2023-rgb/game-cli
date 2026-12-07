@@ -1,0 +1,1101 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
+using Oathx.Entity;
+using UnityEngine;
+
+/// <summary>Configured village operations, distinct from task completion.</summary>
+public enum HomeVillageAction
+{
+    /// <summary>Receives the rescued hero.</summary>
+    Recruit = 1,
+    /// <summary>Constructs the hospital.</summary>
+    Repair,
+    /// <summary>Purchases one herb.</summary>
+    Purchase,
+    /// <summary>Produces one configured batch.</summary>
+    Craft,
+    /// <summary>Requests hospital attendance.</summary>
+    Heal
+}
+
+/// <summary>Durable recovery phase; scene movement is recreated from this intent.</summary>
+public enum HeroRecoveryPhase
+{
+    /// <summary>No hospital visit has been requested.</summary>
+    Idle,
+    /// <summary>The hero is walking to the hospital.</summary>
+    Traveling,
+    /// <summary>The potion has been consumed and treatment is in progress.</summary>
+    Healing,
+    /// <summary>Treatment has completed.</summary>
+    Complete
+}
+
+/// <summary>Atomic local save for village costs, results and reward receipts.</summary>
+public sealed class HomeVillageSave
+{
+    /// <summary>Battle income, pending deliveries and collected village tax.</summary>
+    public HomeTaxSave tax
+    { get; set; } = new HomeTaxSave();
+
+    /// <summary>Original settlement progression level; zero denotes saves written before settlement support.</summary>
+    public int settlementLevel
+    { get; set; }
+
+    /// <summary>Recruitment ownership and interaction receipts.</summary>
+    public RecruitSave recruit
+    { get; set; } = new RecruitSave();
+
+    /// <summary>Explicit ordered deployment, or null before the player first customizes it.</summary>
+    public BattleDeploymentSave deployment
+    { get; set; }
+
+    /// <summary>Exploration results committed with village receipts.</summary>
+    public ExploreSave explore
+    { get; set; } = new ExploreSave();
+
+    /// <summary>Forge inventory and receipts committed with shared costs.</summary>
+    public BlacksmithSave blacksmith
+    { get; set; } = new BlacksmithSave();
+
+    /// <summary>Inventory quantities keyed by item ID.</summary>
+    public Dictionary<int, long> items
+    { get; set; } = new Dictionary<int, long>();
+
+    /// <summary>Constructed building levels.</summary>
+    public Dictionary<int, int> buildings
+    { get; set; } = new Dictionary<int, int>();
+
+    /// <summary>Reward transactions already committed.</summary>
+    public HashSet<int> receipts
+    { get; set; } = new HashSet<int>();
+
+    /// <summary>Owned hero configuration ID.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Normalized health for the offline recovery demonstration.</summary>
+    public int healthPercent
+    { get; set; }
+
+    /// <summary>Personal hero currency.</summary>
+    public long heroGold
+    { get; set; }
+
+    /// <summary>Personal balances of additional owned heroes, initialized once on recruitment or migration.</summary>
+    public Dictionary<int, long> heroGoldById
+    { get; set; } = new Dictionary<int, long>();
+
+    /// <summary>Whether the obtained-hero presentation has been acknowledged.</summary>
+    public bool recruitmentAcknowledged
+    { get; set; }
+
+    /// <summary>Cumulative herbs purchased, independent of current stock.</summary>
+    public long purchases
+    { get; set; }
+
+    /// <summary>Fixed stages passed across all attempts.</summary>
+    public HashSet<int> passedStages { get; set; } = new HashSet<int>();
+
+    /// <summary>Successful assembly attempt receipts, distinct from stage victories.</summary>
+    public Dictionary<int, HashSet<string>> assemblies
+    { get; set; } = new Dictionary<int, HashSet<string>>();
+
+    /// <summary>Previously committed battle attempts.</summary>
+    public HashSet<string> fightReceipts { get; set; } = new HashSet<string>();
+
+    /// <summary>Most recent settled local battle.</summary>
+    public FightReport lastFight { get; set; }
+
+    /// <summary>Committed purchase quantities by original shop offer ID.</summary>
+    public Dictionary<int, long> shopPurchases
+    { get; set; } = new Dictionary<int, long>();
+
+    /// <summary>Cumulative production batches.</summary>
+    public long crafts
+    { get; set; }
+
+    /// <summary>Current recovery operation.</summary>
+    public HeroRecoveryPhase recovery
+    { get; set; }
+
+    /// <summary>UTC treatment deadline, preserved across scene and application restarts.</summary>
+    public long healingEndTicks
+    { get; set; }
+
+    /// <summary>Hospital revenue awaiting collection, distinct from player currency.</summary>
+    public long hospitalRevenue
+    { get; set; }
+
+    /// <summary>Successful nonempty hospital collections, preserved independently of the uncollected balance.</summary>
+    public long hospitalCollections
+    { get; set; }
+
+    /// <summary>Whether the local inn energy field has been migrated.</summary>
+    public bool innEnergyInitialized
+    { get; set; }
+
+    /// <summary>Cumulative paid meals, independent of current food stock.</summary>
+    public long innMeals
+    { get; set; }
+
+    /// <summary>Local normalized hero energy for the inn service.</summary>
+    public int energyPercent
+    { get; set; }
+
+    /// <summary>UTC meal deadline; zero means no meal is active.</summary>
+    public long innRestEndTicks
+    { get; set; }
+
+    /// <summary>Cumulative committed food batches.</summary>
+    public long innCrafts
+    { get; set; }
+
+    /// <summary>Inn service revenue retained independently of player gold.</summary>
+    public long innRevenue
+    { get; set; }
+
+    /// <summary>Accumulated task quest value.</summary>
+    public long questValue
+    { get; set; }
+}
+
+/// <summary>Owns village transactions and persists their results before reporting task observations.</summary>
+public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
+{
+    /// <summary>Current committed data, never exposed to callers.</summary>
+    private HomeVillageSave state;
+
+    /// <summary>Local persistence key using the existing product storage convention.</summary>
+    private readonly string storageKey = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
+
+    /// <summary>Exported prices, recipe and recovery values.</summary>
+    public Config.VillageSetting configuration
+    { get; private set; }
+
+    /// <summary>Read-only building collection from the committed transaction.</summary>
+    public BuildingEntity buildings
+    { get; private set; }
+
+    /// <summary>Persistent hero data, separate from its actor and shape.</summary>
+    public HeroEntity hero
+    { get { return heroes.primary; } }
+
+    /// <summary>Owned persistent heroes, independent of world presentation.</summary>
+    public HeroCollectionEntity heroes
+    { get; private set; }
+
+    /// <summary>Current recovery operation.</summary>
+    public HeroRecoveryPhase recovery
+    { get { return hero.recovery; } }
+
+    /// <summary>Current durable excursion stage.</summary>
+    public ExplorePhase exploration
+    { get { return state.explore.phase; } }
+
+    /// <summary>Current excursion configuration identity.</summary>
+    public int journeyId
+    { get { return state.explore.journeyId; } }
+
+    /// <summary>Whether the obtained-hero page is awaiting confirmation.</summary>
+    public bool awaitingRecruitmentConfirmation
+    { get { return state.heroId != 0 && !state.recruitmentAcknowledged; } }
+
+    /// <summary>Whether the rescued hero has been received and its presentation acknowledged.</summary>
+    public bool initialRecruitmentComplete
+    { get { return state.heroId != 0 && state.recruitmentAcknowledged; } }
+
+    /// <summary>Remaining real-time treatment duration.</summary>
+    public float remainingSeconds
+    { get { return hero.remainingSeconds; } }
+
+    /// <summary>Whether the hero owns a paid meal that has not completed yet.</summary>
+    public bool dining
+    { get { return state.innRestEndTicks != 0; } }
+
+    /// <summary>Paid patients currently using the implemented single-hero hospital service.</summary>
+    public int hospitalPatientCount
+    { get { return state.recovery == HeroRecoveryPhase.Healing ? 1 : 0; } }
+
+    /// <summary>Committed service income awaiting collection, separate from player currency.</summary>
+    public long hospitalStoredRevenue
+    { get { return state.hospitalRevenue; } }
+
+    /// <summary>Durable hospital collection observations for task restoration.</summary>
+    public long hospitalCollectionCount
+    { get { return state.hospitalCollections; } }
+
+    /// <summary>Current configured hospital medicine and service values.</summary>
+    public HomeHospitalService service
+    { get { return buildings.GetService(configuration.BuildingID); } }
+
+    /// <summary>Reads the original settlement level without allocating a save snapshot.</summary>
+    public int settlementLevel
+    { get { return state.settlementLevel; } }
+
+    /// <summary>Restores local transactions or starts with the existing Home-configured balance.</summary>
+    /// <param name="initialGold">Existing product Home configuration balance.</param>
+    public HomeVillageEntity(long initialGold)
+    {
+        configuration = Config.Excel.villageSettingConfig[1];
+        state = PlayerPrefs.HasKey(storageKey)
+            ? JsonConvert.DeserializeObject<HomeVillageSave>(PlayerPrefs.GetString(storageKey))
+            : new HomeVillageSave();
+        if (!PlayerPrefs.HasKey(storageKey))
+            state.items.Add(configuration.GoldID, initialGold);
+
+        buildings = new BuildingEntity(state.buildings);
+        heroes = new HeroCollectionEntity(state);
+        if (state.explore.randomEvents.Values.Any(item => item.status == ExploreRandomEventStatus.Assembled))
+        {
+            var next = Snapshot();
+            foreach (var item in next.explore.randomEvents.Values)
+                if (item.status == ExploreRandomEventStatus.Assembled)
+                    item.status = ExploreRandomEventStatus.Available;
+
+            Commit(next);
+        }
+
+        if (state.recruit.heroes.Any(id => id != state.heroId
+            && (state.heroGoldById == null || !state.heroGoldById.ContainsKey(id))))
+        {
+            var next = Snapshot();
+            Commit(next);
+        }
+
+        if (state.settlementLevel == 0)
+        {
+            var next = Snapshot();
+            next.settlementLevel = Config.Excel.homeSettlementConfig.Keys.Min();
+            Commit(next);
+        }
+
+        if (!state.innEnergyInitialized)
+        {
+            var next = Snapshot();
+            next.energyPercent = Config.Excel.homeInnSettingConfig[60017].InitialEnergyPercent;
+            next.innEnergyInitialized = true;
+            Commit(next);
+        }
+    }
+
+    /// <summary>Returns a detached diagnostic or persistence snapshot.</summary>
+    /// <returns>A copy that cannot mutate live state.</returns>
+    public HomeVillageSave Snapshot()
+    {
+        return JsonConvert.DeserializeObject<HomeVillageSave>(JsonConvert.SerializeObject(state));
+    }
+
+    /// <summary>Commits one valid immediate deploy or undeploy operation.</summary>
+    /// <param name="entry">Owner of deployment validation and local rules.</param>
+    /// <param name="heroId">Actually owned hero selected by the player.</param>
+    /// <param name="deploy">Desired membership.</param>
+    /// <returns>The business outcome without committing rejected or unchanged input.</returns>
+    public BattleDeploymentStatus ExecuteDeployment(BattleEntryEntity entry, int heroId, bool deploy)
+    {
+        var next = Snapshot();
+        var result = entry.ExecuteDeployment(next, heroes, heroId, deploy);
+        if (result == BattleDeploymentStatus.Applied)
+        {
+            Commit(next);
+            var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+            forge.CancelPurchases(new[] { heroId });
+        }
+
+        return result;
+    }
+
+    /// <summary>Commits one changed fast-deploy arrangement from the same rule owner.</summary>
+    /// <param name="entry">Owner of actual eligibility and capacity rules.</param>
+    /// <returns>The business outcome without spending resources for rejected or unchanged input.</returns>
+    public BattleDeploymentStatus FastDeploy(BattleEntryEntity entry)
+    {
+        var next = Snapshot();
+        var result = entry.FastDeploy(next, heroes);
+        if (result == BattleDeploymentStatus.Applied)
+        {
+            Commit(next);
+            var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+            forge.CancelPurchases(next.deployment.slots.Select(slot => slot.ownedHeroId));
+        }
+
+        return result;
+    }
+
+    /// <summary>Persists positions after the runtime accepts a same-attempt frozen arrangement.</summary>
+    /// <param name="entry">Owner of saved formation validation.</param>
+    /// <param name="report">Accepted report retaining each participant's frozen attributes.</param>
+    /// <returns>Whether a valid changed arrangement committed.</returns>
+    public bool SaveDeployment(BattleEntryEntity entry, FightReport report)
+    {
+        var next = Snapshot();
+        if (!entry.SaveDeployment(next, heroes, report))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Reads one owned hero's committed personal balance.</summary>
+    /// <param name="heroId">Owned hero identity.</param>
+    /// <returns>The saved personal balance, or zero for an unowned hero.</returns>
+    public long ReadHeroGold(int heroId)
+    {
+        return ReadHeroGold(state, heroId);
+    }
+
+    /// <summary>Reads real dispatch routes without cloning the unrelated full battle report every world frame.</summary>
+    /// <returns>Detached per-hero dispatch records.</returns>
+    public ExploreDispatchSave[] CaptureDispatches()
+    {
+        if (state.explore.dispatches == null)
+            return Array.Empty<ExploreDispatchSave>();
+
+        return JsonConvert.DeserializeObject<ExploreDispatchSave[]>(
+            JsonConvert.SerializeObject(state.explore.dispatches.Values));
+    }
+
+    /// <summary>Checks whether a real map instance currently owns a hero's village presentation.</summary>
+    /// <param name="heroId">Owned hero identity.</param>
+    /// <returns>Whether this hero is absent from the village or owned by gathering.</returns>
+    public bool IsDispatchHidden(int heroId)
+    {
+        if (state.explore.dispatches == null || !state.explore.dispatches.TryGetValue(heroId, out var hero))
+            return false;
+
+        return hero.phase == ExploreDispatchPhase.Moving || hero.phase == ExploreDispatchPhase.Executing
+            || hero.phase == ExploreDispatchPhase.LeavingMap || hero.phase == ExploreDispatchPhase.Suspended;
+    }
+
+    /// <summary>Commits actual dispatch transitions with energy and absolute event observations.</summary>
+    /// <param name="explore">Existing exploration rule owner.</param>
+    /// <param name="paused">Whether a live battle owns these heroes.</param>
+    /// <param name="busyHeroes">Actual forge reservation owners excluded from new automatic departures.</param>
+    /// <returns>Whether a real dispatch transaction was committed.</returns>
+    public bool AdvanceDispatches(ExploreEntity explore, bool paused, int[] busyHeroes = null)
+    {
+        long now = DateTime.UtcNow.Ticks;
+        if (!explore.NeedsDispatchUpdate(state, paused, now, busyHeroes))
+            return false;
+
+        var next = Snapshot();
+        if (!explore.AdvanceDispatches(next, paused, now, busyHeroes))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Commits a current dispatch's actual world arrival once.</summary>
+    /// <param name="explore">Existing exploration rule owner.</param>
+    /// <param name="heroId">Actually arrived hero identity.</param>
+    /// <param name="dispatchId">Departure identity frozen before navigation.</param>
+    /// <param name="phase">Expected route-owning phase.</param>
+    /// <returns>Whether the current dispatch accepted this arrival.</returns>
+    public bool ArriveDispatch(ExploreEntity explore, int heroId, string dispatchId, ExploreDispatchPhase phase)
+    {
+        var next = Snapshot();
+        if (!explore.ArriveDispatch(next, heroId, dispatchId, phase, DateTime.UtcNow.Ticks))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Checks the next settlement against committed task and stage-clear receipts.</summary>
+    /// <param name="tasks">Current chapter task data.</param>
+    /// <returns>Whether all currently supported prerequisites have been fulfilled.</returns>
+    public bool CanUpgradeSettlement(TaskCollectionEntity tasks)
+    {
+        if (!Config.Excel.homeSettlementConfig.TryGetValue(state.settlementLevel + 1, out var next))
+            return false;
+
+        if (next.RequiredBossID != 0 && !state.passedStages.Contains(next.RequiredBossID))
+            return false;
+
+        return next.RequiredTaskID == 0 || tasks.IsClaimed(next.RequiredTaskID);
+    }
+
+    /// <summary>Commits the original settlement cost and level in one save transaction.</summary>
+    /// <param name="tasks">Authoritative chapter receipts.</param>
+    /// <returns>Zero on success, otherwise the localized rejection.</returns>
+    public int UpgradeSettlement(TaskCollectionEntity tasks)
+    {
+        if (!CanUpgradeSettlement(tasks))
+            return Config.Excel.TEXT_SETTLEMENT_UNMET;
+
+        var definition = Config.Excel.homeSettlementConfig[state.settlementLevel + 1];
+        if (Count(definition.CostItemID) < definition.Cost)
+            return Config.Excel.TEXT_SETTLEMENT_GOLD;
+
+        var next = Snapshot();
+        next.items[definition.CostItemID] -= definition.Cost;
+        next.settlementLevel = definition.ID;
+        Commit(next);
+
+        return 0;
+    }
+
+    /// <summary>Commits an available building upgrade with its original costs.</summary>
+    /// <param name="buildingId">The building being upgraded.</param>
+    /// <param name="tasks">Authoritative task receipts.</param>
+    /// <returns>Whether the upgrade was committed.</returns>
+    public bool UpgradeBuilding(int buildingId, TaskCollectionEntity tasks)
+    {
+        if (buildings.GetUpgradeRequirement(buildingId, state.settlementLevel, tasks) != null)
+            return false;
+
+        int target = buildingId * 1000 + buildings.Level(buildingId) + 1;
+        if (!Config.Excel.homeBuildingLevelConfig.ContainsKey(target))
+            return false;
+
+        var costs = Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == target).ToArray();
+        if (costs.Any(row => Count(row.ItemID) < row.Amount))
+            return false;
+
+        var next = Snapshot();
+        foreach (var cost in costs)
+            next.items[cost.ItemID] -= cost.Amount;
+
+        next.buildings[buildingId]++;
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Reads current inventory independently of purchase and production counters.</summary>
+    /// <param name="itemId">Configured item ID.</param>
+    /// <returns>Current quantity, or zero for an unowned item.</returns>
+    public long Count(int itemId)
+    {
+        return state.items.TryGetValue(itemId, out long count) ? count : 0;
+    }
+
+    /// <summary>Executes one unlocked business operation with its actual costs and outputs.</summary>
+    /// <param name="taskId">Configured onboarding operation requested by the page.</param>
+    /// <param name="tasks">Authoritative task collection used only for prerequisite checks.</param>
+    /// <returns>Whether a transaction was committed.</returns>
+    public bool Execute(int taskId, TaskCollectionEntity tasks)
+    {
+        if (!Config.Excel.villageTaskConfig.TryGetValue(taskId, out var step)
+            || tasks.GetTask(step.RequiredTaskID).status != TaskStatus.Claimed)
+            return false;
+
+        return Execute((HomeVillageAction)step.Action, tasks);
+    }
+
+    /// <summary>Executes an available village operation independently of the tracked task.</summary>
+    /// <param name="action">Typed business intention.</param>
+    /// <param name="tasks">Current feature prerequisites.</param>
+    /// <returns>Whether a transaction committed.</returns>
+    public bool Execute(HomeVillageAction action, TaskCollectionEntity tasks)
+    {
+        if ((action == HomeVillageAction.Repair || action == HomeVillageAction.Craft)
+            && !buildings.IsAvailable(configuration.BuildingID, tasks))
+            return false;
+
+        var next = Snapshot();
+        switch (action)
+        {
+            case HomeVillageAction.Recruit:
+                if (!hero.Recruit(next, configuration))
+                    return false;
+                break;
+            case HomeVillageAction.Repair:
+                if (!buildings.Construct(next, configuration.BuildingID))
+                    return false;
+                break;
+            case HomeVillageAction.Purchase:
+                throw new InvalidOperationException("Purchases require the trading system's explicit confirmation.");
+            case HomeVillageAction.Craft:
+                if (buildings.Level(configuration.BuildingID) == 0
+                    || Count(service.materialId) < configuration.MaterialCost)
+                    return false;
+
+                next.items[service.materialId] -= configuration.MaterialCost;
+                Add(next, service.productId, configuration.OutputCount);
+                next.crafts++;
+                break;
+            case HomeVillageAction.Heal:
+                if (!hero.RequestTreatment(next, service))
+                    return false;
+                break;
+            default:
+                throw new InvalidOperationException("Unsupported village action: " + action);
+        }
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Persists acknowledgment independently of the task reward receipt.</summary>
+    public void ConfirmRecruitment()
+    {
+        var next = Snapshot();
+        next.recruitmentAcknowledged = true;
+        Commit(next);
+    }
+
+    /// <summary>Reads committed offer usage, including the original onboarding purchase.</summary>
+    /// <param name="offer">Original configured offer.</param>
+    /// <returns>Total purchased packs.</returns>
+    public long Purchased(Config.ShopGoods offer)
+    {
+        if (state.shopPurchases.TryGetValue(offer.ID, out long count))
+            return count;
+
+        return offer.ItemID == configuration.MaterialID ? state.purchases : 0;
+    }
+
+    /// <summary>Commits price, delivered items and offer usage in the same existing save.</summary>
+    /// <param name="offer">Validated configured offer.</param>
+    /// <param name="quantity">Requested pack count.</param>
+    /// <returns>The atomic transaction result.</returns>
+    public ShopPurchaseResult Purchase(Config.ShopGoods offer, int quantity)
+    {
+        if (quantity <= 0)
+            return ShopPurchaseResult.InvalidQuantity;
+
+        long purchased = Purchased(offer);
+        if (quantity > offer.Limit - purchased)
+            return ShopPurchaseResult.SoldOut;
+
+        long cost = checked((long)offer.Price * quantity);
+        if (Count(offer.CurrencyID) < cost)
+            return ShopPurchaseResult.NoGold;
+
+        var next = Snapshot();
+        next.items[offer.CurrencyID] -= cost;
+        Add(next, offer.ItemID, checked((long)offer.Amount * quantity));
+        next.shopPurchases[offer.ID] = checked(purchased + quantity);
+        if (offer.ItemID == configuration.MaterialID)
+            next.purchases = checked(next.purchases + quantity);
+
+        Commit(next);
+
+        return ShopPurchaseResult.Success;
+    }
+
+    /// <summary>Persists the report and the monotonic set of cleared stages together.</summary>
+    /// <param name="report">Battle accepted by the runtime.</param>
+    /// <returns>Whether this previously uncommitted attempt was persisted.</returns>
+    public bool SettleFight(FightReport report)
+    {
+        if (report.mode == FightMode.Random)
+            return SettleRandomFight(report);
+
+        if (state.lastFight?.attemptId == report.attemptId || state.fightReceipts.Contains(report.attemptId))
+            return false;
+
+        var settled = report.Capture();
+        if (string.IsNullOrWhiteSpace(settled.attemptId) || settled.stageId <= 0)
+            throw new InvalidOperationException("A battle settlement requires a valid attempt and stage.");
+
+        bool firstClear = settled.won && !state.passedStages.Contains(settled.stageId);
+        var firstRewards = settled.firstClearRewards != null && settled.firstClearRewards.Count > 0
+            ? settled.firstClearRewards.ToArray()
+            : settled.firstClearReward != null ? new[] { settled.firstClearReward } : Array.Empty<FightReward>();
+        var regularRewards = settled.regularRewards?.ToArray() ?? Array.Empty<FightReward>();
+        if (firstClear && (firstRewards.Length == 0
+            || firstRewards.Any(reward => reward == null || reward.itemId <= 0 || reward.amount < 0)))
+            throw new InvalidOperationException("First-clear settlement requires frozen valid rewards.");
+        if (settled.won && regularRewards.Any(reward => reward == null || reward.itemId <= 0 || reward.amount < 0))
+            throw new InvalidOperationException("Regular settlement requires frozen valid rewards.");
+
+        settled.rewardCount = 0;
+        settled.grantedRewards = new List<FightReward>();
+        var next = Snapshot();
+        if (state.lastFight != null)
+            next.fightReceipts.Add(state.lastFight.attemptId);
+        next.fightReceipts.Add(settled.attemptId);
+        next.lastFight = settled;
+        if (firstClear)
+        {
+            foreach (var reward in firstRewards)
+            {
+                if (reward.amount == 0)
+                    continue;
+
+                Add(next, reward.itemId, reward.amount);
+                settled.grantedRewards.Add(new FightReward { itemId = reward.itemId, amount = reward.amount });
+            }
+            next.passedStages.Add(settled.stageId);
+            settled.rewardCount = firstRewards[0].amount;
+        }
+        if (settled.won)
+            foreach (var reward in regularRewards)
+            {
+                if (reward.amount == 0)
+                    continue;
+
+                Add(next, reward.itemId, reward.amount);
+                settled.grantedRewards.Add(new FightReward { itemId = reward.itemId, amount = reward.amount });
+            }
+
+        Commit(next);
+        report.rewardCount = settled.rewardCount;
+        report.grantedRewards = settled.grantedRewards.Select(reward => new FightReward {
+            itemId = reward.itemId,
+            amount = reward.amount
+        }).ToList();
+
+        return true;
+    }
+
+    /// <summary>Transfers the current hospital ledger into player gold in one durable village transaction.</summary>
+    /// <param name="tasks">Current building feature prerequisites.</param>
+    /// <param name="amount">Ledger quantity captured when the original collection presentation started.</param>
+    /// <returns>Whether a nonempty collection committed.</returns>
+    public bool ReceiveHospitalIncome(TaskCollectionEntity tasks, long amount)
+    {
+        int buildingId = configuration.BuildingID;
+        if (buildings.Level(buildingId) <= 0 || !buildings.IsAvailable(buildingId, tasks)
+            || amount <= 0 || amount > state.hospitalRevenue)
+            return false;
+
+        var next = Snapshot();
+        Add(next, configuration.GoldID, amount);
+        next.hospitalRevenue -= amount;
+        next.hospitalCollections = checked(next.hospitalCollections + 1);
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Records an actual eligible assembly without granting a victory or combat reward.</summary>
+    /// <param name="report">Current runtime-owned assembly snapshot.</param>
+    /// <returns>Whether this exact assembly attempt was newly committed.</returns>
+    public bool RecordAssembly(FightReport report)
+    {
+        if (report.mode == FightMode.Random)
+            return RecordRandomAssembly(report);
+
+        if (string.IsNullOrEmpty(report.attemptId) || report.formation.Count == 0
+            || report.formation.Any(lane => lane.GetMembers().Length == 0)
+            || report.formation.SelectMany(lane => lane.GetMembers())
+                .Any(member => !heroes.Contains(member.ownedHeroId > 0 ? member.ownedHeroId : member.modelId)))
+            return false;
+
+        if (state.assemblies.TryGetValue(report.stageId, out var receipts) && receipts.Contains(report.attemptId))
+            return false;
+
+        var next = Snapshot();
+        if (!next.assemblies.TryGetValue(report.stageId, out var nextReceipts))
+        {
+            nextReceipts = new HashSet<string>();
+            next.assemblies.Add(report.stageId, nextReceipts);
+        }
+
+        nextReceipts.Add(report.attemptId);
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Commits a recruitment intention with inventory and ownership.</summary>
+    /// <param name="recruit">Recruitment rule owner.</param>
+    /// <param name="step">Configured interaction.</param>
+    /// <param name="tasks">Current task receipts.</param>
+    /// <returns>Whether the interaction committed.</returns>
+    public bool ExecuteRecruit(RecruitEntity recruit, Config.RecruitStep step, TaskCollectionEntity tasks)
+    {
+        var next = Snapshot();
+        if (!recruit.Execute(next, step, tasks))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Reads a committed recruitment receipt without copying the entire village.</summary>
+    /// <param name="stepId">Configured interaction identity.</param>
+    /// <returns>Whether the interaction has committed.</returns>
+    public bool HasRecruitmentReceipt(int stepId)
+    {
+        return state.recruit.completed.Contains(stepId);
+    }
+
+    /// <summary>Finishes the original recruitment movie with no second item deduction.</summary>
+    /// <param name="recruit">Recruitment rule owner.</param>
+    /// <returns>Whether the pending horn operation completed.</returns>
+    public bool CompleteRecruitHorn(RecruitEntity recruit)
+    {
+        var next = Snapshot();
+        if (!recruit.CompleteHorn(next))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Commits the first normal-call cost, hero, result and count together.</summary>
+    /// <param name="recruit">Configured recruitment rule owner.</param>
+    /// <param name="step">Actual first-call configuration.</param>
+    /// <param name="tasks">Current prerequisites and task states.</param>
+    /// <returns>Whether the normal recruitment committed.</returns>
+    public bool ExecuteRecruitCall(RecruitEntity recruit, Config.RecruitStep step, TaskCollectionEntity tasks)
+    {
+        return ExecuteRecruitCall(recruit, step, tasks, Guid.NewGuid().ToString("N"));
+    }
+
+    /// <summary>Commits one identified draw with its output, random state and persistent receipt.</summary>
+    /// <param name="recruit">Configured recruitment rule owner.</param>
+    /// <param name="step">Source-backed call definition.</param>
+    /// <param name="tasks">Current prerequisite and task receipts.</param>
+    /// <param name="transactionId">Stable identity shared by retries of this operation.</param>
+    /// <returns>Whether this new draw committed.</returns>
+    public bool ExecuteRecruitCall(RecruitEntity recruit, Config.RecruitStep step,
+        TaskCollectionEntity tasks, string transactionId)
+    {
+        var next = Snapshot();
+        if (!recruit.Call(next, step, tasks, transactionId))
+            return false;
+
+        if (state.recruit.regularCount == 0 && next.recruit.pendingCallNewHero)
+        {
+            var roster = new HeroCollectionEntity(next);
+            try
+            {
+                BattleDeploymentEntity.Execute(next, roster, next.recruit.pendingCall, true);
+            }
+            finally
+            {
+                roster.Destroy();
+            }
+        }
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Acknowledges only the presentation of an already committed normal-call result.</summary>
+    /// <returns>Whether a pending result was acknowledged.</returns>
+    public bool AcknowledgeRecruitCall()
+    {
+        return AcknowledgeRecruitCall(state.recruit.pendingCallReceipt);
+    }
+
+    /// <summary>Acknowledges only the displayed committed result, preserving older unlabelled first results.</summary>
+    /// <param name="transactionId">Receipt identity captured by the displayed result.</param>
+    /// <returns>Whether the current pending result was acknowledged.</returns>
+    public bool AcknowledgeRecruitCall(string transactionId)
+    {
+        if (state.recruit.pendingCall == 0 || transactionId != state.recruit.pendingCallReceipt)
+            return false;
+
+        var next = Snapshot();
+        next.recruit.pendingCall = 0;
+        next.recruit.pendingCallReceipt = string.Empty;
+        next.recruit.pendingCallNewHero = false;
+        next.recruit.pendingCallFragments = 0;
+        next.recruit.pendingCallRuleVersion = 0;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Commits a configured exploration departure without changing task progress.</summary>
+    /// <param name="explore">Excursion rule owner.</param>
+    /// <param name="definition">Configured introductory route.</param>
+    /// <returns>Whether the departure committed.</returns>
+    public bool BeginExplore(ExploreEntity explore, Config.ExploreJourney definition)
+    {
+        var next = Snapshot();
+        if (!explore.Begin(next, definition))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Commits actual scene arrival in the same save as exploration state.</summary>
+    /// <param name="explore">Excursion rule owner.</param>
+    /// <param name="definition">Current configured route.</param>
+    /// <returns>Whether the arrival committed.</returns>
+    public bool ArriveExplore(ExploreEntity explore, Config.ExploreJourney definition)
+    {
+        var next = Snapshot();
+        if (!explore.Arrive(next, definition, DateTime.UtcNow.Ticks))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Commits elapsed exploration results once across reloads.</summary>
+    /// <param name="explore">Excursion rule owner.</param>
+    /// <param name="definition">Current configured route.</param>
+    /// <returns>Whether the timed stage committed.</returns>
+    public bool AdvanceExplore(ExploreEntity explore, Config.ExploreJourney definition)
+    {
+        var next = Snapshot();
+        if (!explore.Advance(next, definition, DateTime.UtcNow.Ticks))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Commits an inn operation with inventory and hero costs in one durable save.</summary>
+    /// <param name="inn">Inn rule owner.</param>
+    /// <param name="action">Requested transaction.</param>
+    /// <param name="tasks">Current task prerequisites.</param>
+    /// <returns>Whether the transaction committed.</returns>
+    public bool ExecuteInn(InnEntity inn, InnAction action, TaskCollectionEntity tasks)
+    {
+        var next = Snapshot();
+        if (!inn.Execute(action, next, this, tasks))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Persists forge costs and ownership changes in the village transaction.</summary>
+    /// <param name="forge">Forge rule owner.</param>
+    /// <param name="action">Requested business operation.</param>
+    /// <param name="tasks">Current task prerequisites.</param>
+    /// <returns>Zero on success or a localized rejection.</returns>
+    public int ExecuteBlacksmith(BlacksmithEntity forge, BlacksmithAction action, TaskCollectionEntity tasks)
+    {
+        if (action == BlacksmithAction.Sell && RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
+            return Config.Excel.TEXT_BLACKSMITH_BUSY;
+
+        var next = Snapshot();
+        int result = forge.Execute(action, next, tasks);
+        if (result != 0)
+            return result;
+
+        if (action != BlacksmithAction.Sell)
+            Commit(next);
+        forge.Cancel();
+
+        return 0;
+    }
+
+    /// <summary>Commits the exact counter action using the existing single village transaction.</summary>
+    /// <param name="forge">Owner of the current transient reservation.</param>
+    /// <param name="purchaseId">Exact purchase whose actor arrived at the counter.</param>
+    /// <returns>Zero only when the exchange committed.</returns>
+    public int CompleteEquipmentPurchase(BlacksmithEntity forge, string purchaseId)
+    {
+        if (RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
+            return Config.Excel.TEXT_BLACKSMITH_BUSY;
+
+        var order = forge.CapturePurchases().FirstOrDefault(item => item.purchaseId == purchaseId);
+        if (order != null && (order.heroId == state.heroId
+            && (state.innRestEndTicks != 0 || state.recovery != HeroRecoveryPhase.Complete)
+            || state.tax.entries.Values.Any(entry => entry.heroId == order.heroId && entry.tax > 0 && !entry.submitted)
+            || state.explore.dispatches != null && state.explore.dispatches.TryGetValue(order.heroId, out var dispatch)
+            && dispatch.phase != ExploreDispatchPhase.Home))
+            return Config.Excel.TEXT_BLACKSMITH_BUSY;
+
+        var next = Snapshot();
+        int result = forge.CompletePurchase(next, purchaseId);
+        if (result != 0)
+            return result;
+
+        Commit(next);
+        forge.MarkPurchaseCommitted(purchaseId);
+
+        return 0;
+    }
+
+    /// <summary>Removes only an interrupted map action before its original world return route.</summary>
+    /// <param name="explore">Existing exploration rule owner.</param>
+    /// <param name="heroId">Actual buyer being recalled.</param>
+    /// <returns>Whether an existing dispatch changed.</returns>
+    public bool RecallEquipmentBuyer(ExploreEntity explore, int heroId)
+    {
+        if (state.explore.dispatches == null || !state.explore.dispatches.TryGetValue(heroId, out var dispatch)
+            || dispatch.phase == ExploreDispatchPhase.Home || dispatch.phase == ExploreDispatchPhase.Recalling
+            || dispatch.phase == ExploreDispatchPhase.Returning
+            || dispatch.phase == ExploreDispatchPhase.Suspended)
+            return false;
+
+        var next = Snapshot();
+        if (!explore.RecallForPurchase(next, heroId))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Consumes medicine only after the logical actor actually reaches the hospital.</summary>
+    /// <returns>Whether treatment started.</returns>
+    public bool BeginHealing()
+    {
+        var next = Snapshot();
+        if (!hero.BeginTreatment(next, service))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Completes elapsed treatment without consuming a second potion after reconnecting.</summary>
+    /// <returns>Whether recovery completed now.</returns>
+    public bool CompleteHealing()
+    {
+        var next = Snapshot();
+        if (!hero.CompleteTreatment(next, service))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Reads actual committed business progress for the configured task adapter.</summary>
+    /// <param name="action">Business observation kind.</param>
+    /// <returns>Absolute completion evidence.</returns>
+    public long Progress(HomeVillageAction action)
+    {
+        switch (action)
+        {
+            case HomeVillageAction.Recruit: return state.heroId == configuration.HeroID ? 1 : 0;
+            case HomeVillageAction.Repair: return buildings.Level(configuration.BuildingID);
+            case HomeVillageAction.Purchase: return state.purchases;
+            case HomeVillageAction.Craft: return state.crafts;
+            case HomeVillageAction.Heal: return state.recovery == HeroRecoveryPhase.Complete ? 1 : 0;
+            default: throw new InvalidOperationException("Unsupported village observation: " + action);
+        }
+    }
+
+    /// <summary>Commits an entire reward batch and its receipt in the same local save.</summary>
+    /// <param name="definition">Task rewards and idempotency key.</param>
+    /// <returns>True after this batch or its prior receipt is durable.</returns>
+    public bool Grant(Config.Task definition)
+    {
+        if (state.receipts.Contains(definition.ID))
+            return true;
+
+        var next = Snapshot();
+        foreach (var reward in definition.Rewards)
+        {
+            var activation = Config.Excel.recruitResultConfig.Values
+                .SingleOrDefault(result => result.AutoUseItemID > 0 && result.AutoUseItemID == reward.Id);
+            if (activation != null)
+                heroes.ActivateReward(next, activation, reward.Num, definition.ID);
+            else
+                Add(next, reward.Id, reward.Num);
+        }
+
+        next.questValue = checked(next.questValue + definition.QuestValue);
+        next.receipts.Add(definition.ID);
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Acknowledges only the currently displayed durable hero-reward result.</summary>
+    /// <param name="taskId">Task receipt captured by the visible widget.</param>
+    /// <param name="itemId">Activation item captured by the visible widget.</param>
+    /// <returns>Whether the first pending result matched and was removed exactly once.</returns>
+    public bool AcknowledgeHeroReward(int taskId, int itemId)
+    {
+        var pending = state.recruit.pendingRewards.FirstOrDefault();
+        if (pending == null || pending.taskId != taskId || pending.itemId != itemId)
+            return false;
+
+        var next = Snapshot();
+        next.recruit.pendingRewards.RemoveAt(0);
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Releases the owned entity projections.</summary>
+    public override void Destroy()
+    {
+        buildings.Destroy();
+        heroes.Destroy();
+
+        base.Destroy();
+    }
+
+    /// <summary>Reads a personal balance from an isolated village transaction.</summary>
+    /// <param name="next">Detached transaction candidate.</param>
+    /// <param name="heroId">Owned hero identity.</param>
+    /// <returns>The candidate balance, or zero for an unowned hero.</returns>
+    internal static long ReadHeroGold(HomeVillageSave next, int heroId)
+    {
+        if (heroId <= 0)
+            return 0;
+
+        if (heroId == next.heroId)
+            return next.heroGold;
+
+        return next.recruit.heroes.Contains(heroId)
+            && next.heroGoldById.TryGetValue(heroId, out long balance) ? balance : 0;
+    }
+
+    /// <summary>Deducts one owned hero's personal currency only after validating the full amount.</summary>
+    /// <param name="next">Detached village candidate committed by the caller after all transaction checks.</param>
+    /// <param name="heroId">Actual equipment buyer identity.</param>
+    /// <param name="amount">Nonnegative configured price.</param>
+    /// <returns>Whether the candidate contains the complete valid payment.</returns>
+    internal static bool SpendHeroGold(HomeVillageSave next, int heroId, long amount)
+    {
+        if (heroId <= 0 || amount < 0 || (heroId != next.heroId && !next.recruit.heroes.Contains(heroId))
+            || ReadHeroGold(next, heroId) < amount)
+            return false;
+
+        if (heroId == next.heroId)
+            next.heroGold -= amount;
+        else
+            next.heroGoldById[heroId] -= amount;
+
+        return true;
+    }
+
+    /// <summary>Adds a nonnegative quantity to an isolated transaction candidate.</summary>
+    /// <param name="next">Detached transaction candidate.</param>
+    /// <param name="itemId">Item identity.</param>
+    /// <param name="amount">Quantity to add.</param>
+    private static void Add(HomeVillageSave next, int itemId, long amount)
+    {
+        if (amount < 0)
+            throw new InvalidOperationException("Village rewards cannot remove items.");
+
+        next.items.TryGetValue(itemId, out long current);
+        next.items[itemId] = checked(current + amount);
+    }
+
+    /// <summary>Persists costs and outputs together before publishing the new state.</summary>
+    /// <param name="next">Fully calculated transaction candidate.</param>
+    private void Commit(HomeVillageSave next)
+    {
+        if (next.heroGoldById == null)
+            next.heroGoldById = new Dictionary<int, long>();
+
+        foreach (int id in next.recruit.heroes)
+        {
+            if (id != next.heroId && !next.heroGoldById.ContainsKey(id))
+                next.heroGoldById.Add(id, Config.Excel.recruitHeroConfig[id].InitialGold);
+        }
+
+        PlayerPrefs.SetString(storageKey, JsonConvert.SerializeObject(next));
+        PlayerPrefs.Save();
+        state = next;
+        buildings.Restore(state.buildings);
+        heroes.Restore(state);
+    }
+}

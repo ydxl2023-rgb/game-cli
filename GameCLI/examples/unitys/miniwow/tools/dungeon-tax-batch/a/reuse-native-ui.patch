@@ -1,0 +1,16 @@
+--- a/client/Assets/Editor/MiniwowRandomBattleUiSetup.cs
++++ b/client/Assets/Editor/MiniwowRandomBattleUiSetup.cs
+@@ -256,7 +256,12 @@
+     /// <summary>Imports the recovered original padded pixels and original nine-slice borders.</summary>
+     private static Sprite Import(JToken source)
+     {
+-        string path = folder + (string)source["output"];
++        string reused = (string)source["reusePath"];
++        if (!string.IsNullOrEmpty(reused))
++            return AssetDatabase.LoadAssetAtPath<Sprite>(reused);
++
++        string path = (string)source["destination"];
++        Directory.CreateDirectory(Path.GetDirectoryName(path));
+         File.Copy("../tools/dungeon-tax-batch/a/ui-assets/" + (string)source["output"], path, true);
+         AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+         var importer = (TextureImporter)AssetImporter.GetAtPath(path);

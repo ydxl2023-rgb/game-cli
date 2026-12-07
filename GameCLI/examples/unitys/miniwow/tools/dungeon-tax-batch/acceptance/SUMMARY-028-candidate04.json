@@ -1,0 +1,60 @@
+{
+  "workOrder": "MW-028",
+  "implementationIndependent": true,
+  "passed": false,
+  "requiredCount": 7,
+  "requiredPassed": 6,
+  "requiredFailed": 1,
+  "requiredIncomplete": 0,
+  "candidateSha256": "c3ca415164ada893abeb9a4538016ad5fc9151eebb058d01be4ecc5d9d86aaad",
+  "definitionSha256": "f2c3d3018a91aae439d676ca6dbe916cc0d5b195f475a907885f236516f7db02",
+  "finalCandidateSigned": false,
+  "interim": true,
+  "requirements": [
+    {
+      "index": 1,
+      "requirement": "集结/副本结算/税金领取分别计数",
+      "status": "passed",
+      "evidence": "Natural separate assembly/victory/tax collection counts"
+    },
+    {
+      "index": 2,
+      "requirement": "110004和110003装备目标按任务参数验证",
+      "status": "passed",
+      "evidence": "Natural110004→139 and110003→133"
+    },
+    {
+      "index": 3,
+      "requirement": "交易时货币、库存与英雄装备同步且可恢复",
+      "status": "passed",
+      "evidence": "Natural typed equipment/inventory/individual wallets and actual Return/restart recovery; precise prior transaction reuse"
+    },
+    {
+      "index": 4,
+      "requirement": "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "status": "passed",
+      "evidence": "MECHANISMS.md and actual source/target overload review"
+    },
+    {
+      "index": 5,
+      "requirement": "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "status": "passed",
+      "evidence": "Natural chapter4 actual successes/hand receipts; declared shortage/cancel/restart"
+    },
+    {
+      "index": 6,
+      "requirement": "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "status": "passed",
+      "evidence": "Actual5/7 and6 members,21/22%, original weighted waves; no task-ID branch"
+    },
+    {
+      "index": 7,
+      "requirement": "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "status": "failed",
+      "evidence": "D-PREVIEW-LAYOUT still open; sizes/loading remainder not signed"
+    }
+  ],
+  "dbStatusModifiedByReviewer": false,
+  "runIndex": "RUN-INDEX.json",
+  "report": "REPORT.md"
+}

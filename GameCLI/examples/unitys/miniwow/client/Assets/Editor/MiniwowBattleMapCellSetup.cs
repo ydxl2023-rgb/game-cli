@@ -230,7 +230,7 @@ public static class MiniwowBattleMapCellSetup
     }
 
     /// <summary>Samples the actual fixed-event tracks while excluding controller-hidden random variants.</summary>
-    private static AnimationClip BuildClip(string name, JToken transition,
+    internal static AnimationClip BuildClip(string name, JToken transition,
         Dictionary<string, RectTransform> targets, RectTransform cell, JToken source)
     {
         var clip = new AnimationClip

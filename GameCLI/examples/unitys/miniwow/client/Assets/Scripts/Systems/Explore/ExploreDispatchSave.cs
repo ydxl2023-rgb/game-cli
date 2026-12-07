@@ -16,7 +16,9 @@ public enum ExploreDispatchPhase
     /// <summary>The original world actor is returning from the exit to its village position.</summary>
     Returning,
     /// <summary>A live battle owns the heroes, so exploration cannot issue world routes.</summary>
-    Suspended
+    Suspended,
+    /// <summary>An interrupted map instance has returned its world actor for the original transfer walk.</summary>
+    Recalling
 }
 
 /// <summary>Detached persisted state of one real dispatch, using plain numeric coordinates.</summary>

@@ -1,0 +1,58 @@
+{
+  "verifierSelfcheckOnly": true,
+  "syntheticEvidence": true,
+  "unityOperated": false,
+  "productAcceptancePassed": false,
+  "checks": [
+    {
+      "label": "complete-exact-instance",
+      "expectedRejection": false,
+      "observedRejection": null
+    },
+    {
+      "label": "cancelled-no-economic-change",
+      "expectedRejection": false,
+      "observedRejection": null
+    },
+    {
+      "label": "early-commit",
+      "expectedRejection": true,
+      "observedRejection": "Economy changed before original arrival delay."
+    },
+    {
+      "label": "wrong-payer",
+      "expectedRejection": true,
+      "observedRejection": "Non-atomic trade, wrong payer/amount, or an unrelated economic mutation."
+    },
+    {
+      "label": "duplicated-instance",
+      "expectedRejection": true,
+      "observedRejection": "Duplicate equipment instance across shelf/owners."
+    },
+    {
+      "label": "missing-actual-contract",
+      "expectedRejection": true,
+      "observedRejection": "Missing actual owner or purchase contract."
+    },
+    {
+      "label": "no-pre-delay-window",
+      "expectedRejection": true,
+      "observedRejection": "No observed pre-0.5s arrival window; timing evidence incomplete."
+    },
+    {
+      "label": "late-duplicate-credit",
+      "expectedRejection": true,
+      "observedRejection": "Late duplicate trade or unrelated mutation; inspect and split scope."
+    },
+    {
+      "label": "cancelled-wallet-mutated",
+      "expectedRejection": true,
+      "observedRejection": "Cancelled reservation changed captured economy."
+    },
+    {
+      "label": "residual-result-owner",
+      "expectedRejection": true,
+      "observedRejection": "Actual coin/bubble/result owner remains; wait for natural cleanup."
+    }
+  ]
+}

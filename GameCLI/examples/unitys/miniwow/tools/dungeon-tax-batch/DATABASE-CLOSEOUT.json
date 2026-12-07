@@ -1,0 +1,123 @@
+{
+  "candidateSha256": "5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176",
+  "updatedBy": "M after independent R final acceptance",
+  "statuses": [
+    {
+      "id": "MW-061",
+      "status": "done",
+      "definitionSha256": "57cf60d12ce1a027f44302322f94f4220947564221805933b8409c7182b982e6"
+    },
+    {
+      "id": "MW-028",
+      "status": "done",
+      "definitionSha256": "f2c3d3018a91aae439d676ca6dbe916cc0d5b195f475a907885f236516f7db02"
+    },
+    {
+      "id": "MW-029",
+      "status": "done",
+      "definitionSha256": "44bd0e0135d4e67740af9126a274b01b0315bd72ffb41b323505b4220fa9fb9c"
+    },
+    {
+      "id": "MW-031",
+      "status": "done",
+      "definitionSha256": "66418492d7d5bad7ace82dfae2c927f6bc7e028bbfaf97d8af14ad02dd6dbf64"
+    },
+    {
+      "id": "MW-058",
+      "status": "done",
+      "definitionSha256": "98628db3a8477a47c8a3860d0b8a0e9de3b71fc56a3f106fceb77a76dba0519d"
+    },
+    {
+      "id": "MW-027",
+      "status": "done",
+      "definitionSha256": "7f268e69251a5cb4c1a69893433e551d5c34a15600a54edbedd4bf57323e8c6a"
+    },
+    {
+      "id": "MW-059",
+      "status": "done",
+      "definitionSha256": "391ace3f967b420cb4d762523776032dd434678dc005ffa21463b8c33115e622"
+    },
+    {
+      "id": "MW-060",
+      "status": "done",
+      "definitionSha256": "93dc7c024a2fba64374e207b91cfd4d941d861183cfa95fea362e7ea7bd9aa49"
+    },
+    {
+      "id": "MW-062",
+      "status": "done",
+      "definitionSha256": "1e542f7f2025355c1104de9f9760edc8debf0877d4ad669a14cdc955f29a9cd7"
+    },
+    {
+      "id": "MW-063",
+      "status": "done",
+      "definitionSha256": "36f0ecb2039f873e7556b73360c969d151cec87de525f7ef0ee024397bcc6e64"
+    }
+  ],
+  "transactions": [
+    "client/Library/GameCLI/DungeonTaxBatch/database/MW-028-accepted-1796555896484.json",
+    "client/Library/GameCLI/DungeonTaxBatch/database/MW-029-accepted-1796555897310.json",
+    "client/Library/GameCLI/DungeonTaxBatch/database/MW-031-accepted-1796555898161.json",
+    "client/Library/GameCLI/DungeonTaxBatch/database/MW-061-accepted-1796555895639.json"
+  ],
+  "check": {
+    "table": "miniwow_resources.development_tasks",
+    "count": 63,
+    "missing": [],
+    "changed": [],
+    "dangling": [],
+    "counts": [
+      {
+        "milestone": "M0",
+        "status": "in_progress",
+        "count": 3
+      },
+      {
+        "milestone": "M0",
+        "status": "planned",
+        "count": 5
+      },
+      {
+        "milestone": "M1",
+        "status": "done",
+        "count": 2
+      },
+      {
+        "milestone": "M1",
+        "status": "in_progress",
+        "count": 2
+      },
+      {
+        "milestone": "M1",
+        "status": "review",
+        "count": 3
+      },
+      {
+        "milestone": "M2",
+        "status": "done",
+        "count": 5
+      },
+      {
+        "milestone": "M2",
+        "status": "in_progress",
+        "count": 2
+      },
+      {
+        "milestone": "M2",
+        "status": "review",
+        "count": 3
+      },
+      {
+        "milestone": "M3",
+        "status": "done",
+        "count": 11
+      },
+      {
+        "milestone": "M4",
+        "status": "planned",
+        "count": 27
+      }
+    ]
+  },
+  "proof": "acceptance/FINAL05-INDEPENDENT-RESULT.json",
+  "currentWorkspaceIntegrity": "client/Library/GameCLI/DungeonTaxBatch/candidate05/final-integrity-and-user-state.json"
+}

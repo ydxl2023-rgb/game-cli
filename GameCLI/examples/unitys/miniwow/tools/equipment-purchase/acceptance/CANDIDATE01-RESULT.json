@@ -1,0 +1,484 @@
+{
+  "candidateSha256": "6bbb6460902b4a175d4655da4ce641558edaa11fe43e02d1251972639fd2d7b8",
+  "candidateFiles": 6373,
+  "candidateProductAccepted": false,
+  "realChains": [
+    {
+      "trace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-104831-party-equipment-purchase-current-chain\\hero139-real-frames.jsonl",
+      "sha256": "fe1eb85e1ba5e1428e0ed73bad160f4766afcec038184317c8c73d1307f1027d",
+      "hero": 139,
+      "equipmentId": 1,
+      "recipeId": 110004,
+      "price": 113,
+      "purchaseId": "0770cd53afd84bb590f66f8000478cc0",
+      "outcome": "success",
+      "samples": 427,
+      "reservationFrame": 571,
+      "scope": "real-frame owner/economy evidence only; provenance, media and full case verdict separate",
+      "arrivalFrame": 692,
+      "commitFrame": 715,
+      "ownerSecondsAtCommit": 0.5024278,
+      "retiredFrame": 802,
+      "personalGoldBefore": 500072,
+      "personalGoldAfter": 499959,
+      "actorId": 10,
+      "destination": [
+        -2.06,
+        35.1613922,
+        26.14
+      ],
+      "assertionsPassed": true,
+      "productAcceptancePassed": false
+    },
+    {
+      "trace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-105504-party-equipment-purchase-current-chain\\hero133-real-frames.jsonl",
+      "sha256": "b00c8e79d1782cb7ba6ced5e87144b746d9d4a2c8ca0a778d92a13d73051802c",
+      "hero": 133,
+      "equipmentId": 2,
+      "recipeId": 110003,
+      "price": 113,
+      "purchaseId": "57ab694ed9a3432192d4c17fb1b25fe7",
+      "outcome": "success",
+      "samples": 426,
+      "reservationFrame": 739,
+      "scope": "real-frame owner/economy evidence only; provenance, media and full case verdict separate",
+      "arrivalFrame": 857,
+      "commitFrame": 881,
+      "ownerSecondsAtCommit": 0.5265583,
+      "retiredFrame": 961,
+      "personalGoldBefore": 500072,
+      "personalGoldAfter": 499959,
+      "actorId": 7,
+      "destination": [
+        -2.06,
+        35.1613922,
+        26.14
+      ],
+      "assertionsPassed": true,
+      "productAcceptancePassed": false
+    }
+  ],
+  "actualPosition": {
+    "chapter": 5,
+    "tracked": 60437
+  },
+  "retainedPreviousSixChapterReportUnmodified": true,
+  "reranSixChapters": false,
+  "ledger": {
+    "heroGold": {
+      "before": 499916,
+      "after": 499916
+    },
+    "heroGoldById": {
+      "before": {
+        "129": 500058,
+        "133": 500072,
+        "139": 500072,
+        "143": 500057
+      },
+      "after": {
+        "129": 500058,
+        "133": 499959,
+        "139": 499959,
+        "143": 500057
+      }
+    },
+    "blacksmith": {
+      "before": {
+        "nextId": 2,
+        "shelf": [
+          {
+            "id": 1,
+            "recipeId": 110004
+          }
+        ],
+        "equipped": {},
+        "forged": {
+          "110004": 1
+        },
+        "sold": {},
+        "revenue": 0
+      },
+      "after": {
+        "nextId": 3,
+        "shelf": [],
+        "equipped": {
+          "139": {
+            "id": 1,
+            "recipeId": 110004
+          },
+          "133": {
+            "id": 2,
+            "recipeId": 110003
+          }
+        },
+        "forged": {
+          "110004": 1,
+          "110003": 1
+        },
+        "sold": {
+          "110004": 1,
+          "110003": 1
+        },
+        "revenue": 226
+      }
+    },
+    "tax": {
+      "before": {
+        "balance": 0,
+        "collections": 1,
+        "entries": {
+          "5606d5c7d38b42b9877328041064fe75:133": {
+            "receiptId": "5606d5c7d38b42b9877328041064fe75:133",
+            "eventId": "ac1b50432c854164832c11e21d6572f9",
+            "attemptId": "5606d5c7d38b42b9877328041064fe75",
+            "heroId": 133,
+            "lane": 20100101,
+            "slot": 1,
+            "gross": 90,
+            "net": 72,
+            "tax": 18,
+            "submitted": true
+          },
+          "5606d5c7d38b42b9877328041064fe75:139": {
+            "receiptId": "5606d5c7d38b42b9877328041064fe75:139",
+            "eventId": "ac1b50432c854164832c11e21d6572f9",
+            "attemptId": "5606d5c7d38b42b9877328041064fe75",
+            "heroId": 139,
+            "lane": 20100101,
+            "slot": 2,
+            "gross": 90,
+            "net": 72,
+            "tax": 18,
+            "submitted": true
+          },
+          "5606d5c7d38b42b9877328041064fe75:129": {
+            "receiptId": "5606d5c7d38b42b9877328041064fe75:129",
+            "eventId": "ac1b50432c854164832c11e21d6572f9",
+            "attemptId": "5606d5c7d38b42b9877328041064fe75",
+            "heroId": 129,
+            "lane": 20100102,
+            "slot": 1,
+            "gross": 73,
+            "net": 58,
+            "tax": 15,
+            "submitted": true
+          },
+          "5606d5c7d38b42b9877328041064fe75:143": {
+            "receiptId": "5606d5c7d38b42b9877328041064fe75:143",
+            "eventId": "ac1b50432c854164832c11e21d6572f9",
+            "attemptId": "5606d5c7d38b42b9877328041064fe75",
+            "heroId": 143,
+            "lane": 20100102,
+            "slot": 2,
+            "gross": 72,
+            "net": 57,
+            "tax": 15,
+            "submitted": true
+          }
+        },
+        "collectionReceipts": {
+          "3e8998e6467f4588a164928f07a74bfe": 66
+        }
+      },
+      "after": {
+        "balance": 0,
+        "collections": 1,
+        "entries": {
+          "5606d5c7d38b42b9877328041064fe75:133": {
+            "receiptId": "5606d5c7d38b42b9877328041064fe75:133",
+            "eventId": "ac1b50432c854164832c11e21d6572f9",
+            "attemptId": "5606d5c7d38b42b9877328041064fe75",
+            "heroId": 133,
+            "lane": 20100101,
+            "slot": 1,
+            "gross": 90,
+            "net": 72,
+            "tax": 18,
+            "submitted": true
+          },
+          "5606d5c7d38b42b9877328041064fe75:139": {
+            "receiptId": "5606d5c7d38b42b9877328041064fe75:139",
+            "eventId": "ac1b50432c854164832c11e21d6572f9",
+            "attemptId": "5606d5c7d38b42b9877328041064fe75",
+            "heroId": 139,
+            "lane": 20100101,
+            "slot": 2,
+            "gross": 90,
+            "net": 72,
+            "tax": 18,
+            "submitted": true
+          },
+          "5606d5c7d38b42b9877328041064fe75:129": {
+            "receiptId": "5606d5c7d38b42b9877328041064fe75:129",
+            "eventId": "ac1b50432c854164832c11e21d6572f9",
+            "attemptId": "5606d5c7d38b42b9877328041064fe75",
+            "heroId": 129,
+            "lane": 20100102,
+            "slot": 1,
+            "gross": 73,
+            "net": 58,
+            "tax": 15,
+            "submitted": true
+          },
+          "5606d5c7d38b42b9877328041064fe75:143": {
+            "receiptId": "5606d5c7d38b42b9877328041064fe75:143",
+            "eventId": "ac1b50432c854164832c11e21d6572f9",
+            "attemptId": "5606d5c7d38b42b9877328041064fe75",
+            "heroId": 143,
+            "lane": 20100102,
+            "slot": 2,
+            "gross": 72,
+            "net": 57,
+            "tax": 15,
+            "submitted": true
+          }
+        },
+        "collectionReceipts": {
+          "3e8998e6467f4588a164928f07a74bfe": 66
+        }
+      }
+    },
+    "items": {
+      "before": {
+        "70001": 19929,
+        "77001": 50,
+        "77101": 0,
+        "83010": 0,
+        "77011": 47,
+        "77111": 2,
+        "81001": 5,
+        "70008": 400,
+        "31139": 10,
+        "83008": 2,
+        "76002": 20,
+        "81005": 100,
+        "76001": 18
+      },
+      "after": {
+        "70001": 19882,
+        "77001": 50,
+        "77101": 0,
+        "83010": 0,
+        "77011": 47,
+        "77111": 2,
+        "81001": 5,
+        "70008": 400,
+        "31139": 10,
+        "83008": 2,
+        "76002": 15,
+        "81005": 100,
+        "76001": 6
+      }
+    },
+    "receipts": {
+      "before": [
+        60101,
+        60102,
+        60103,
+        60104,
+        60105,
+        60106,
+        60112,
+        60113,
+        60114,
+        60107,
+        60108,
+        60109,
+        60110,
+        60111,
+        60212,
+        60217,
+        60218,
+        60219,
+        60220,
+        60321,
+        60325,
+        60327,
+        60329,
+        10010,
+        60432,
+        60330,
+        60431
+      ],
+      "after": [
+        60101,
+        60102,
+        60103,
+        60104,
+        60105,
+        60106,
+        60112,
+        60113,
+        60114,
+        60107,
+        60108,
+        60109,
+        60110,
+        60111,
+        60212,
+        60217,
+        60218,
+        60219,
+        60220,
+        60321,
+        60325,
+        60327,
+        60329,
+        10010,
+        60432,
+        60330,
+        60431,
+        60434,
+        60435
+      ]
+    }
+  },
+  "runDirectories": [
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-104831-party-equipment-purchase-current-chain",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-105504-party-equipment-purchase-current-chain"
+  ],
+  "protectionSource": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\20261207-current-user-protected\\protection.json",
+  "restorations": [
+    {
+      "exactNamespaceRestored": true,
+      "nativeValues": 7,
+      "soleRestorationSource": "client\\Library\\GameCLI\\EquipmentPurchase\\20261207-current-user-protected\\protection.json",
+      "activeBackup": false
+    },
+    {
+      "exactNamespaceRestored": true,
+      "nativeValues": 7,
+      "soleRestorationSource": "client\\Library\\GameCLI\\EquipmentPurchase\\20261207-current-user-protected\\protection.json",
+      "activeBackup": false
+    }
+  ],
+  "stopped": [
+    {
+      "action": "status",
+      "isPlaying": false,
+      "isPaused": false,
+      "isPlayingOrWillChangePlaymode": false,
+      "respondedAtUtc": "2026-12-07T02:51:52.1008043Z"
+    },
+    {
+      "action": "status",
+      "isPlaying": false,
+      "isPaused": false,
+      "isPlayingOrWillChangePlaymode": false,
+      "respondedAtUtc": "2026-12-07T02:58:01.9614541Z"
+    }
+  ],
+  "openDefects": [
+    {
+      "id": "EP-01",
+      "kind": "observed-runtime",
+      "detail": "Closed blacksmith purchase success opens blocking UIHome feedback modal absent from original OnSellEquipment world-only feedback."
+    },
+    {
+      "id": "EP-02",
+      "kind": "observed-video",
+      "detail": "Expanded attribute banner clips life/armor values beyond right screen at1080x1920. scan/inspect/full-frame17.696 confirm."
+    },
+    {
+      "id": "EP-03",
+      "kind": "source-review-returned-by-M-B",
+      "detail": "Existing natural Returning uses hero.ReturnX home target instead of original Transfer speed3; not independently runtime-covered."
+    },
+    {
+      "id": "EP-04",
+      "kind": "source-review-returned-by-M-B",
+      "detail": "Existing tax route is not force-reentered at3.5 and arrival clock0 for newly accepted purchase; final candidate requires runtime coverage."
+    }
+  ],
+  "notYetRun": [
+    "walking/arrival-window cancellation",
+    "A→B late isolation",
+    "pre/postcommit Return and full restart for new mechanism",
+    "unfunded/path-load failures",
+    "Returning/Recalling/tax competition",
+    "2400/safe-area and2160/2340 geometry"
+  ],
+  "media": [
+    {
+      "hero": 139,
+      "command": [
+        "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+        "-hide_banner",
+        "-n",
+        "-safe",
+        "0",
+        "-f",
+        "concat",
+        "-i",
+        "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\media-candidate01-hero139\\actual-timestamps.concat.txt",
+        "-vf",
+        "vflip",
+        "-fps_mode",
+        "vfr",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "2",
+        "-preset",
+        "fast",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\media-candidate01-hero139\\review.mp4"
+      ],
+      "exit": 0,
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\5f52b1a8f8ee42ebbf4f0829e358452e",
+      "sourceManifestSha256": "f2f01809d7bbb03a6d0e4eb0a202419f711795bb4279209d08ce968f268f215e",
+      "sourceFramesUnchanged": true,
+      "viewingOnlyVerticalFlip": true,
+      "actualTimestamps": true,
+      "frames": 356,
+      "seconds": 22.9829559,
+      "sha256": "269693957001d98b094820f18ffe864d230f1351f416c230359ac8848e09c42f"
+    },
+    {
+      "hero": 133,
+      "command": [
+        "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+        "-hide_banner",
+        "-n",
+        "-safe",
+        "0",
+        "-f",
+        "concat",
+        "-i",
+        "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\media-candidate01-hero133\\actual-timestamps.concat.txt",
+        "-vf",
+        "vflip",
+        "-fps_mode",
+        "vfr",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "2",
+        "-preset",
+        "fast",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\media-candidate01-hero133\\review.mp4"
+      ],
+      "exit": 0,
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\3d162dff1ad94243850a9ad564c5b741",
+      "sourceManifestSha256": "9e564490f23c73903edaa13b4a93d9fa4563dd6477bb28deb029771ad298deeb",
+      "sourceFramesUnchanged": true,
+      "viewingOnlyVerticalFlip": true,
+      "actualTimestamps": true,
+      "frames": 351,
+      "seconds": 22.930748,
+      "sha256": "a5095ee4440d8093bfd2612c48d646d6aec9ce810921670bb732cc40dfcf6202"
+    }
+  ]
+}

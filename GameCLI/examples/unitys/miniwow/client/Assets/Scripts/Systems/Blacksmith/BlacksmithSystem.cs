@@ -28,6 +28,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
         Subscribe<ReqBlacksmithQuantity>(OnQuantity);
         Subscribe<ReqBlacksmithAction>(OnAction);
         Subscribe<ReqBlacksmithCancel>(OnCancel);
+        Subscribe<BlacksmithPurchaseFinished>(OnPurchaseFinished);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<HomeSessionClosing>(OnSessionClosing);
@@ -41,6 +42,8 @@ public sealed class BlacksmithSystem : RuntimeSystem
     {
         UnsubscribeAll();
 
+        var entity = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+        entity.CancelPurchases();
         CloseBlacksmith();
     }
 
@@ -166,6 +169,8 @@ public sealed class BlacksmithSystem : RuntimeSystem
     /// <param name="message">Closing session.</param>
     private void OnSessionClosing(HomeSessionClosing message)
     {
+        var entity = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+        entity.CancelPurchases();
         CloseBlacksmith();
     }
 
@@ -245,9 +250,13 @@ public sealed class BlacksmithSystem : RuntimeSystem
         if (result == 0)
         {
             CloseConfirmation();
-            XPluginUtility.FireEvent(new HomeVillageChanged());
+            if (message.action == BlacksmithAction.Sell)
+                RefreshBlacksmith();
+            else
+                XPluginUtility.FireEvent(new HomeVillageChanged());
+
             int feedback = message.action == BlacksmithAction.Forge ? Config.Excel.TEXT_BLACKSMITH_SUCCESS
-                : message.action == BlacksmithAction.Sell ? Config.Excel.TEXT_BLACKSMITH_SOLD
+                : message.action == BlacksmithAction.Sell ? Config.Excel.TEXT_BLACKSMITH_PURCHASING
                 : message.action == BlacksmithAction.Repair ? Config.Excel.TEXT_BLACKSMITH_REPAIRED : 0;
             if (feedback != 0 && ui.TryGetWidget<UIBlacksmith>(out var page))
             {
@@ -260,6 +269,23 @@ public sealed class BlacksmithSystem : RuntimeSystem
             confirmation.ShowFeedback(result);
         else if (ui.TryGetWidget<UIBlacksmith>(out var page))
             page.ShowFeedback(result);
+    }
+
+    /// <summary>Reports a completed counter exchange after the village owner committed it.</summary>
+    /// <param name="message">Exact counter action and its terminal business result.</param>
+    private void OnPurchaseFinished(BlacksmithPurchaseFinished message)
+    {
+        if (message.result == 0)
+            XPluginUtility.FireEvent(new HomeVillageChanged());
+        else
+            RefreshBlacksmith();
+
+        int feedback = message.result == 0 ? Config.Excel.TEXT_BLACKSMITH_SOLD : message.result;
+        var ui = UISystem.GetSingleton();
+        if (ui.TryGetWidget<UIBlacksmith>(out var page))
+            page.ShowFeedback(feedback);
+        else if (message.result != 0 && ui.TryGetWidget<UIHome>(out var home))
+            home.ShowFeedback(feedback);
     }
 
     /// <summary>Cancels the transaction selection.</summary>

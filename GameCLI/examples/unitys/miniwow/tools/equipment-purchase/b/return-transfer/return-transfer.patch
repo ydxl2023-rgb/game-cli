@@ -1,0 +1,79 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs
+@@ -71,30 +71,22 @@
+             if (!routes.TryGetValue(actorId, out var route) || route.dispatchId != hero.dispatchId
+                 || route.phase != hero.phase)
+             {
+-                var target = hero.phase == ExploreDispatchPhase.Departing
+-                    ? new Vector3(setting.ExitX, setting.ExitY, setting.ExitZ)
+-                    : new Vector3(definition.ReturnX, definition.ReturnY, definition.ReturnZ);
++                var target = new Vector3(setting.ExitX, setting.ExitY, setting.ExitZ);
+                 Vector3[] corners;
+-                if (hero.phase == ExploreDispatchPhase.Recalling)
++                if (hero.phase == ExploreDispatchPhase.Recalling || hero.phase == ExploreDispatchPhase.Returning)
+                 {
+-                    int index = entranceIndex++ % 15;
+-                    var exit = new Vector3(setting.ExitX + (index % 3 - 2) * .3f
+-                        + Random.Range(-.1f, .1f), setting.ExitY,
+-                        setting.ExitZ + index / 3 * .4f + Random.Range(-.2f, .2f));
+-                    actor.WarpTo(exit);
+-                    int transfer = transferIndex++ % 15;
+-                    float radical = 0;
+-                    float fraction = .5f;
+-                    for (int value = transfer; value > 0; value >>= 1)
++                    if (hero.phase == ExploreDispatchPhase.Recalling)
+                     {
+-                        radical += (value & 1) * fraction;
+-                        fraction *= .5f;
++                        int index = entranceIndex++ % 15;
++                        var exit = new Vector3(setting.ExitX + (index % 3 - 2) * .3f
++                            + Random.Range(-.1f, .1f), setting.ExitY,
++                            setting.ExitZ + index / 3 * .4f + Random.Range(-.2f, .2f));
++                        actor.WarpTo(exit);
+                     }
+-                    target = new Vector3(setting.TransferX + (transfer / 15f * 2 - 1) * 2.5f,
+-                        setting.TransferY, setting.TransferZ + (radical * 2 - 1) * 2.5f);
++                    target = GetTransferPosition(setting);
+                     corners = scene.CalculateActorRoute(actor.position, target);
+                 }
+-                else if (hero.phase == ExploreDispatchPhase.Departing)
++                else
+                 {
+                     var transfer = new Vector3(setting.TransferX, setting.TransferY, setting.TransferZ);
+                     var first = scene.CalculateActorRoute(actor.position, transfer);
+@@ -106,10 +98,9 @@
+                     combined.AddRange(second);
+                     corners = combined.ToArray();
+                 }
+-                else
+-                    corners = scene.CalculateActorRoute(actor.position, target);
+                 float speed = hero.phase == ExploreDispatchPhase.Recalling
+-                    ? Config.Excel.blacksmithSettingConfig[60002].PurchaseMoveSpeed : 1f;
++                    ? Config.Excel.blacksmithSettingConfig[60002].PurchaseMoveSpeed
++                    : hero.phase == ExploreDispatchPhase.Returning ? setting.ReturnMoveSpeed : 1f;
+                 if (corners.Length == 0 || !actor.FollowRoute(corners, speed))
+                     throw new System.InvalidOperationException(
+                         "An actual dispatched actor rejected its original navigation route.");
+@@ -129,4 +120,22 @@
+             routes.Remove(actorId);
+         }
+     }
++
++    /// <summary>Returns the next original shared transfer offset for a real world return action.</summary>
++    /// <param name="setting">Original source-derived transfer point configuration.</param>
++    /// <returns>World transfer destination matching BuildingGameMode.GetTransferHeroPos.</returns>
++    private Vector3 GetTransferPosition(Config.ExploreDispatchSetting setting)
++    {
++        int index = transferIndex++ % 15;
++        float radical = 0;
++        float fraction = .5f;
++        for (int value = index; value > 0; value >>= 1)
++        {
++            radical += (value & 1) * fraction;
++            fraction *= .5f;
++        }
++
++        return new Vector3(setting.TransferX + (index / 15f * 2 - 1) * 2.5f,
++            setting.TransferY, setting.TransferZ + (radical * 2 - 1) * 2.5f);
++    }
+ }

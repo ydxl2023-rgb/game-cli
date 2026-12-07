@@ -7,6 +7,26 @@ using UnityEngine;
 /// <summary>Reports that Home resources and its initialized main page are ready.</summary>
 public sealed class HomeReady : IEvent { }
 
+/// <summary>Actual item quantity queued for the existing Home reward presentation.</summary>
+public sealed class HomeReward
+{
+    /// <summary>Committed inventory item identity.</summary>
+    public int itemId
+    { get; set; }
+
+    /// <summary>Committed quantity, retaining the existing task and tax ledger range.</summary>
+    public long amount
+    { get; set; }
+}
+
+/// <summary>Displays actual inventory rewards after their distinct transaction has committed.</summary>
+public sealed class HomeRewardsGranted : IEvent
+{
+    /// <summary>Detached committed item quantities for the existing Home reward queue.</summary>
+    public HomeReward[] rewards
+    { get; set; }
+}
+
 /// <summary>Owns the Home page and its scene runtime.</summary>
 public sealed partial class HomeSystem : RuntimeSystem
 {
@@ -32,6 +52,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HomeOpeningOperationProgress>(OnOpeningOperationProgress);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<TaskClaimed>(OnTaskClaimed);
+        Subscribe<HomeRewardsGranted>(OnRewardsGranted);
         Subscribe<ReqHomeVillageAction>(OnVillageAction);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<HomeVillageTreatmentProgress>(OnVillageTreatmentProgress);
@@ -60,6 +81,11 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<ReqHomeSettlementUpgrade>(OnSettlementUpgrade);
         Subscribe<ReqHomeSettlementResultClose>(OnSettlementResultClose);
         Subscribe<HomeBuildingUpgradeRequested>(OnBuildingUpgrade);
+        Subscribe<HomeHeroTaxArrived>(OnHeroTaxArrived);
+        Subscribe<ReqHomeTaxReceive>(OnTaxReceive);
+        Subscribe<ReqHomeTaxClose>(OnTaxClose);
+        Subscribe<ReqHomeTaxReport>(OnTaxReport);
+        Subscribe<ReqHomeTaxReportClose>(OnTaxReportClose);
 
         return InstallHome();
     }
@@ -220,7 +246,9 @@ public sealed partial class HomeSystem : RuntimeSystem
             typeof(UIHomeHospitalEntry),
             typeof(UIHomeRecruitEntry),
             typeof(UIHomeSettlement),
-            typeof(UIHomeSettlementUpgrade)
+            typeof(UIHomeSettlementUpgrade),
+            typeof(UIHomeTaxReport),
+            typeof(UIHomeTax)
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
@@ -302,6 +330,13 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="message">The resident entrance intention.</param>
     private void OnResidentVisit(ReqHomeResidentVisit message)
     {
+        if (message.buildingId == 60020)
+        {
+            OpenTax();
+
+            return;
+        }
+
         if (HasResidentConversation(message.buildingId))
         {
             XPluginUtility.FireEvent(new RecruitOpenRequested { buildingId = message.buildingId });
@@ -456,7 +491,8 @@ public sealed partial class HomeSystem : RuntimeSystem
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var snapshot = entity.Snapshot();
-        entity.UpdateResources(entity.village.Count(entity.village.configuration.GoldID), snapshot.profile.gem,
+        entity.UpdateResources(entity.village.Count(entity.village.configuration.GoldID),
+            entity.village.Count(entity.village.configuration.GemID),
             snapshot.profile.energy, snapshot.profile.energyLimit);
         Refresh();
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
@@ -470,6 +506,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         if (ui.TryGetWidget<UIHomeHospitalEntry>(out var entry))
             entry.Invalidate(entity.village, tasks);
 
+        RefreshTaxPages(entity.village);
     }
 
     /// <summary>Updates transient countdown text without resetting scene input.</summary>
@@ -520,6 +557,14 @@ public sealed partial class HomeSystem : RuntimeSystem
 
         if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
             overlay.PlayTaskRewards(configuration);
+    }
+
+    /// <summary>Reuses the task reward presentation for actual dungeon and tax receipts.</summary>
+    /// <param name="message">Committed rewards from the owning transaction.</param>
+    private void OnRewardsGranted(HomeRewardsGranted message)
+    {
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
+            overlay.PlayRewards(message.rewards);
     }
 
     /// <summary>Projects entity progress to Home without accessing either view model.</summary>
@@ -584,6 +629,14 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         if (message.action.operation == TaskPresentation.ShowMain)
         {
+            System.Type[] widgets = new System.Type[]
+            {
+                typeof(UIHomeTaxReport),
+                typeof(UIHomeTax)
+            };
+
+            UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10003, visible = false });
             XPluginUtility.FireEvent(new HomeMainRequested());
             message.accepted = true;
             message.action.Complete(true);
@@ -595,7 +648,7 @@ public sealed partial class HomeSystem : RuntimeSystem
             return;
 
         int buildingId = checked((int)message.action.argument.AsNumber());
-        if (buildingId != 60017 && buildingId != 60019 && buildingId != 60002)
+        if (buildingId != 60017 && buildingId != 60019 && buildingId != 60002 && buildingId != 60020)
             return;
 
         if (HasResidentConversation(buildingId))
@@ -660,6 +713,17 @@ public sealed partial class HomeSystem : RuntimeSystem
         {
             residentGuide.Complete(false);
             residentGuide = null;
+
+            return;
+        }
+
+        if (message.buildingId == 60020)
+        {
+            if (!OpenTax(residentGuide))
+            {
+                residentGuide.Complete(false);
+                residentGuide = null;
+            }
 
             return;
         }

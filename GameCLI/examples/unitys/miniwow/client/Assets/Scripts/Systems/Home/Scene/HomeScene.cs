@@ -18,6 +18,22 @@ public sealed class HomeScene : MonoBehaviour
     [SerializeField]
     private Transform hospitalAnchor;
 
+    /// <summary>Original TaxPoint1 and TaxPoint2 destinations, bound through native scene authoring.</summary>
+    [SerializeField]
+    private Transform[] taxPoints;
+
+    /// <summary>Original counter purchase effects owned by this Home scene.</summary>
+    [SerializeField]
+    private HomeEquipmentPurchaseView purchaseView;
+
+    /// <summary>Original Point_60002 counter destination.</summary>
+    [SerializeField]
+    private Transform equipmentCounter;
+
+    /// <summary>Original smith title point used by income and facing feedback.</summary>
+    [SerializeField]
+    private Transform blacksmithTitlePoint;
+
     /// <summary>Original building tips point used by its NPC title.</summary>
     [SerializeField]
     private Transform hospitalTitleAnchor;
@@ -169,6 +185,28 @@ public sealed class HomeScene : MonoBehaviour
         return recruitment;
     }
 
+    /// <summary>Reads the native purchase projection without exposing its bound transforms.</summary>
+    /// <returns>Scene-owned original purchase effects.</returns>
+    public HomeEquipmentPurchaseView GetPurchaseView()
+    {
+        return purchaseView;
+    }
+
+    /// <summary>Calculates the real counter route on the original navigation mesh.</summary>
+    /// <param name="origin">Existing hero's logical world position.</param>
+    /// <returns>Reachable native corners, or empty when the original binding is unavailable.</returns>
+    public Vector3[] CalculateEquipmentCounterRoute(Vector3 origin)
+    {
+        return equipmentCounter ? CalculateActorRoute(origin, equipmentCounter.position) : new Vector3[0];
+    }
+
+    /// <summary>Faces the original smith building after actual counter arrival.</summary>
+    /// <param name="actor">Actual buyer at the counter.</param>
+    public void FaceEquipmentCounter(ActorEntity actor)
+    {
+        actor.Face(blacksmithTitlePoint.position);
+    }
+
     /// <summary>Frames a resident in the upper page viewport or resumes player following.</summary>
     /// <param name="buildingId">Resident identity, or zero to restore player following.</param>
     public void FocusFacility(int buildingId)
@@ -198,6 +236,9 @@ public sealed class HomeScene : MonoBehaviour
     /// <param name="visible">Whether gathering owns the camera.</param>
     public void FocusGathering(bool visible)
     {
+        if (visible && purchaseView)
+            purchaseView.Clear();
+
         gatheringPresentation = visible;
         foreach (var binding in actors)
             binding.ShowOutsideGathering(!visible, visitorId);
@@ -444,6 +485,22 @@ public sealed class HomeScene : MonoBehaviour
             return System.Array.Empty<Vector3>();
 
         return path.corners;
+    }
+
+    /// <summary>Calculates a real hero route to one of the two original tax anchors.</summary>
+    /// <param name="origin">Current authoritative hero position.</param>
+    /// <param name="slot">Frozen participant slot used to choose the original destination.</param>
+    /// <returns>Native route corners, or an empty array when the binding or route is unavailable.</returns>
+    public Vector3[] CalculateTaxRoute(Vector3 origin, int slot)
+    {
+        if (taxPoints == null || taxPoints.Length != 2)
+            return System.Array.Empty<Vector3>();
+
+        var target = taxPoints[Mathf.Abs(slot % taxPoints.Length)];
+        if (!target)
+            return System.Array.Empty<Vector3>();
+
+        return CalculateActorRoute(origin, target.position);
     }
 
     /// <summary>Projects committed village state and disables the superseded prototype visitor interaction.</summary>

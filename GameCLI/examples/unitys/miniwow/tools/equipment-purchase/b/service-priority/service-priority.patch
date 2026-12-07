@@ -1,0 +1,118 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs
+@@ -80,7 +80,7 @@
+             if (!order.committed && routes.ContainsKey(order.heroId)
+                 && (pendingTaxes.Any(entry => entry.heroId == order.heroId)
+                     || order.heroId == home.village.configuration.HeroID
+-                    && (home.village.dining || home.village.recovery != HeroRecoveryPhase.Complete)))
++                    && (home.village.dining || home.village.recovery == HeroRecoveryPhase.Healing)))
+                 Remove(home, order.heroId);
+ 
+             if (!order.committed)
+@@ -117,7 +117,7 @@
+                     continue;
+ 
+                 if (order.heroId == home.village.configuration.HeroID
+-                    && (home.village.recovery != HeroRecoveryPhase.Complete || home.village.dining))
++                    && (home.village.recovery == HeroRecoveryPhase.Healing || home.village.dining))
+                     continue;
+ 
+                 int actorId = order.heroId == home.village.configuration.HeroID
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs
+@@ -899,7 +899,7 @@
+ 
+         var order = forge.CapturePurchases().FirstOrDefault(item => item.purchaseId == purchaseId);
+         if (order != null && (order.heroId == state.heroId
+-            && (state.innRestEndTicks != 0 || state.recovery != HeroRecoveryPhase.Complete)
++            && (state.innRestEndTicks != 0 || state.recovery == HeroRecoveryPhase.Healing)
+             || state.tax.entries.Values.Any(entry => entry.heroId == order.heroId && entry.tax > 0 && !entry.submitted)
+             || state.explore.dispatches != null && state.explore.dispatches.TryGetValue(order.heroId, out var dispatch)
+             && dispatch.phase != ExploreDispatchPhase.Home))
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs
+@@ -74,6 +74,20 @@
+         {
+             if (!active.Add(entry.heroId))
+                 continue;
++
++            if (entry.heroId == home.village.configuration.HeroID
++                && (home.village.dining || home.village.recovery == HeroRecoveryPhase.Healing))
++            {
++                if (routes.TryGetValue(entry.heroId, out var paused))
++                {
++                    var serving = home.FindActor(paused.actorId);
++                    if (serving)
++                        serving.FollowRoute(new[] { serving.position });
++                    routes.Remove(entry.heroId);
++                }
++
++                continue;
++            }
+ 
+             bool atHome = true;
+             foreach (var dispatch in dispatches)
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs
+@@ -1,3 +1,4 @@
++using System.Linq;
+ using Oathx.Core;
+ using Oathx.Entity;
+ using UnityEngine;
+@@ -40,6 +41,9 @@
+ 
+     /// <summary>Whether this scene instance installed the persisted travel intent.</summary>
+     private bool traveling;
++
++    /// <summary>Actual navigation endpoint held by the installed hospital route.</summary>
++    private Vector3 hospitalDestination;
+ 
+     /// <summary>Whether the player was already inside the hospital interaction range on the preceding world tick.</summary>
+     private bool insideHospital;
+@@ -84,9 +88,31 @@
+         insideHospital = atHospital;
+         MoveExplorer(home);
+         purchase.Recall(home);
++        bool hospitalWalkAvailable = village.recovery == HeroRecoveryPhase.Traveling;
++        if (hospitalWalkAvailable)
++        {
++            var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
++            hospitalWalkAvailable = !scene.IsGatheringPresented()
++                && !RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()
++                && !forge.HasPurchase(village.configuration.HeroID)
++                && !village.CapturePendingTaxes().Any(entry => entry.heroId == village.configuration.HeroID)
++                && !village.CaptureDispatches().Any(hero => hero.heroId == village.configuration.HeroID
++                    && hero.phase != ExploreDispatchPhase.Home);
++        }
++
++        if (traveling && !hospitalWalkAvailable)
++        {
++            if (village.recovery == HeroRecoveryPhase.Traveling)
++            {
++                var patient = home.FindActor(village.configuration.ActorID);
++                patient.FollowRoute(new[] { patient.position });
++            }
++            traveling = false;
++        }
++
+         dispatch.Tick(home);
+         tax.Tick(home, elapsed);
+-        if (village.recovery == HeroRecoveryPhase.Traveling)
++        if (hospitalWalkAvailable)
+         {
+             var actor = home.FindActor(village.configuration.ActorID);
+             if (!traveling)
+@@ -100,10 +126,12 @@
+                 if (!actor.FollowRoute(corners))
+                     throw new System.InvalidOperationException("The hospital visitor rejected its navigation path.");
+ 
++                hospitalDestination = corners[corners.Length - 1];
+                 traveling = true;
+             }
+ 
+-            if (actor.phase == ActorPhase.Waiting)
++            if (traveling && actor.phase == ActorPhase.Waiting
++                && (actor.position - hospitalDestination).sqrMagnitude <= .04f)
+                 XPluginUtility.FireEvent(new HospitalPatientArrived());
+         }
+ 

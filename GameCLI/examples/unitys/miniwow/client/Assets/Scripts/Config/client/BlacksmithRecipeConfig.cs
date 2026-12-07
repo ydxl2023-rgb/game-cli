@@ -67,6 +67,24 @@ namespace Config
         public int Armor { get; private set; }
 
         /// <summary>
+        /// Quality
+        /// </summary>
+        [JsonProperty]
+        public int Quality { get; private set; }
+
+        /// <summary>
+        /// Tier
+        /// </summary>
+        [JsonProperty]
+        public int Tier { get; private set; }
+
+        /// <summary>
+        /// Stars
+        /// </summary>
+        [JsonProperty]
+        public int Stars { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BlacksmithRecipe exists)

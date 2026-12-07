@@ -25,6 +25,8 @@ public sealed class BattleEntrySystem : RuntimeSystem
         Subscribe<ReqBattleDeploymentToggle>(OnDeploymentToggle);
         Subscribe<ReqBattleDeploymentFast>(OnDeploymentFast);
         Subscribe<ReqBattleEntryClose>(OnClose);
+        Subscribe<ReqBattleRandomEvent>(OnRandomEvent);
+        Subscribe<ReqBattleRandomGather>(OnRandomGather);
         Subscribe<ReqBattleEntryStage>(OnStage);
         Subscribe<ReqBattleEntryGather>(OnGather);
         Subscribe<ReqBattleEntrySelect>(OnSelect);
@@ -87,6 +89,11 @@ public sealed class BattleEntrySystem : RuntimeSystem
         ReportProgress();
         if (UISystem.GetSingleton().TryGetWidget<UIBattleDeployment>(out var widget))
             RefreshDeployment(widget);
+        if (UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var map))
+        {
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            map.InvalidateRandomEvents(home.village.CaptureRandomEvents());
+        }
     }
 
     /// <summary>Submits original immediate deploy or undeploy semantics through one aggregate commit.</summary>
@@ -160,7 +167,7 @@ public sealed class BattleEntrySystem : RuntimeSystem
         var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        var definition = Config.Excel.battleEntryConfig.Values.First();
+        var definition = Config.Excel.battleEntryConfig.Values.First(row => row.Mode == (int)FightMode.Fixed);
         var result = entry.Check(definition, tasks, home.village.heroes, home.village.Snapshot().passedStages);
         if (result != 0)
         {
@@ -199,9 +206,10 @@ public sealed class BattleEntrySystem : RuntimeSystem
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var passed = home.village.Snapshot().passedStages;
-        var definition = Config.Excel.battleEntryConfig.Values.FirstOrDefault(row => !passed.Contains(row.ID))
-            ?? Config.Excel.battleEntryConfig.Values.Last();
+        var fixedStages = Config.Excel.battleEntryConfig.Values.Where(row => row.Mode == (int)FightMode.Fixed);
+        var definition = fixedStages.FirstOrDefault(row => !passed.Contains(row.ID)) ?? fixedStages.Last();
         widget.Invalidate(definition, passed);
+        widget.InvalidateRandomEvents(home.village.CaptureRandomEvents());
         widget.InvalidateResource(home.village.Count(definition.MapResourceItemID), definition.MapResourceLimit);
         RefreshExplorers(widget, home);
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
@@ -219,6 +227,7 @@ public sealed class BattleEntrySystem : RuntimeSystem
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         RefreshExplorers(widget, home);
+        widget.InvalidateRandomEvents(home.village.CaptureRandomEvents());
     }
 
     /// <summary>Projects actual explorers rather than all heroes in the owned roster.</summary>
@@ -247,6 +256,64 @@ public sealed class BattleEntrySystem : RuntimeSystem
         widget.ShowStage(true);
     }
 
+    /// <summary>Opens the original random entrance or manually claims a victorious map instance.</summary>
+    /// <param name="message">Actual map-cell identity selected by its native button.</param>
+    private void OnRandomEvent(ReqBattleRandomEvent message)
+    {
+        if (RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()
+            || !UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var current = home.village.ReadRandomEvent(message.eventId);
+        if (current == null)
+            return;
+
+        if (current.status == ExploreRandomEventStatus.Reward)
+        {
+            if (home.village.ClaimRandomEvent(current.eventId))
+            {
+                var source = Config.Excel.exploreRandomEventConfig[current.defId];
+                XPluginUtility.FireEvent(new HomeRewardsGranted
+                {
+                    rewards = source.RewardItemIDs.Select((id, index) => new HomeReward
+                    {
+                        itemId = id,
+                        amount = source.RewardAmounts[index]
+                    }).ToArray()
+                });
+                XPluginUtility.FireEvent(new HomeVillageChanged());
+            }
+
+            return;
+        }
+
+        var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var result = entry.SelectRandom(current, tasks, home.village.heroes);
+        if (result != BattleEntryStatus.Available)
+        {
+            widget.ShowFeedback(UIBattleEntry.TextFor(result));
+
+            return;
+        }
+
+        var definition = Config.Excel.exploreRandomEventConfig[current.defId];
+        widget.ShowRandomEntrance(current, Config.Excel.battleEntryConfig[definition.BattleID], definition,
+            home.village.Count(definition.CostItemID));
+    }
+
+    /// <summary>Accepts only the currently displayed actual discovery before gathering.</summary>
+    /// <param name="message">Original entrance button intention carrying its event identity.</param>
+    private void OnRandomGather(ReqBattleRandomGather message)
+    {
+        var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
+        if (entry.selectedEventId != message.eventId)
+            return;
+
+        OnGather(new ReqBattleEntryGather());
+    }
+
     /// <summary>Shows original stage information without selecting or starting a battle.</summary>
     /// <param name="message">Item identity represented by the original row.</param>
     private void OnDropTip(ReqBattleEntryDropTip message)
@@ -263,6 +330,7 @@ public sealed class BattleEntrySystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         if (!Config.Excel.battleEntryConfig.TryGetValue(message.stageId, out var definition)
+            || definition.Mode != (int)FightMode.Fixed
             || !UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
             return;
 
@@ -292,6 +360,20 @@ public sealed class BattleEntrySystem : RuntimeSystem
             widget.ShowFeedback(UIBattleEntry.TextFor(BattleEntryStatus.InvalidParty));
 
             return;
+        }
+        if (definition.Mode == (int)FightMode.Random)
+        {
+            var current = village.ReadRandomEvent(entry.selectedEventId);
+            if (current == null || current.status != ExploreRandomEventStatus.Available)
+                return;
+
+            var source = Config.Excel.exploreRandomEventConfig[current.defId];
+            if (village.Count(source.CostItemID) < source.CostAmount)
+            {
+                widget.ShowFeedback(Config.Excel.TEXT_DUNGEON_HORN_LACK);
+
+                return;
+            }
         }
         var reason = entry.Check(definition, tasks, village.heroes, village.Snapshot().passedStages);
         var blacksmith = entities.QueryEntity<BlacksmithEntity>();
@@ -333,8 +415,10 @@ public sealed class BattleEntrySystem : RuntimeSystem
             completed.rewardCount = 0;
             completed.grantedRewards = new System.Collections.Generic.List<FightReward>();
         }
-        if (committed && completed.won)
+        if (committed && completed.won && completed.mode == FightMode.Fixed)
             ReportPassed(completed.stageId);
+        if (committed)
+            XPluginUtility.FireEvent(new HomeVillageChanged());
 
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var definition = Config.Excel.battleEntryConfig[completed.stageId];
@@ -383,6 +467,12 @@ public sealed class BattleEntrySystem : RuntimeSystem
 
         foreach (var assembly in saved.assemblies)
             ReportAssembly(assembly.Key, assembly.Value.Count);
+
+        XPluginUtility.FireEvent(new TaskProgressReported
+        {
+            condition = Config.ETaskConditionType.AssembleRandomBossTimes,
+            value = home.village.CaptureRandomEvents().Sum(item => item.victories)
+        });
     }
 
     /// <summary>Accepts only the current runtime's actual ready formation as an assembly observation.</summary>
@@ -399,9 +489,16 @@ public sealed class BattleEntrySystem : RuntimeSystem
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         if (!home.village.RecordAssembly(report))
-            return;
+        {
+            if (report.mode == FightMode.Random)
+                CloseEntry();
 
-        ReportAssembly(report.stageId, home.village.Snapshot().assemblies[report.stageId].Count);
+            return;
+        }
+
+        runtime.ApplyAssembly(report);
+        if (report.mode == FightMode.Fixed)
+            ReportAssembly(report.stageId, home.village.Snapshot().assemblies[report.stageId].Count);
         XPluginUtility.FireEvent(new HomeVillageChanged());
     }
 
@@ -451,7 +548,11 @@ public sealed class BattleEntrySystem : RuntimeSystem
         var home = entities.QueryEntity<HomeEntity>();
         var entry = entities.QueryEntity<BattleEntryEntity>();
         if (home.village.SaveDeployment(entry, report))
+        {
+            if (report.mode == FightMode.Random && home.village.RecordAssembly(report))
+                runtime.ApplyAssembly(report);
             XPluginUtility.FireEvent(new HomeVillageChanged());
+        }
     }
 
     /// <summary>Releases the fight and restores town input.</summary>
@@ -489,7 +590,15 @@ public sealed class BattleEntrySystem : RuntimeSystem
     private void CloseEntry()
     {
         openingRequest = null;
-        RuntimeManager.GetSingleton().DestroyRuntime<FightRuntime>();
+        var manager = RuntimeManager.GetSingleton();
+        var runtime = manager.QueryRuntime<FightRuntime>();
+        var gathered = runtime ? runtime.CaptureGatheredReport() : null;
+        if (gathered != null && gathered.mode == FightMode.Random)
+        {
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            home.village.CancelRandomAssembly(gathered.eventId, gathered.attemptId);
+        }
+        manager.DestroyRuntime<FightRuntime>();
 
         System.Type[] widgets = new System.Type[] {
             typeof(UIBattleEntry),

@@ -3,6 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
 
+/// <summary>Original business classification retained across report capture and persistence.</summary>
+public enum FightMode
+{
+    /// <summary>Fixed stage with independent pass and first-clear receipts.</summary>
+    Fixed,
+
+    /// <summary>Actual discovery instance with hero earnings and a separate event reward.</summary>
+    Random
+}
+
 /// <summary>Persistent outcome and ordered HP changes for one local attempt.</summary>
 public sealed class FightReport
 {
@@ -13,6 +23,18 @@ public sealed class FightReport
 
     /// <summary>Unique identity of this attempt.</summary>
     public string attemptId { get; set; }
+
+    /// <summary>Battle classification; zero retains fixed-stage legacy behavior.</summary>
+    public FightMode mode { get; set; }
+
+    /// <summary>Actual exploration event instance, absent from fixed and legacy reports.</summary>
+    public string eventId { get; set; }
+
+    /// <summary>Original exploration event definition.</summary>
+    public int defId { get; set; }
+
+    /// <summary>Village tax percentage frozen with this random attempt.</summary>
+    public int taxRate { get; set; }
 
     /// <summary>Selected stage configuration ID.</summary>
     public int stageId { get; set; }
@@ -190,6 +212,9 @@ public sealed class FightParticipant
 
     /// <summary>Configuration key used to bind the model.</summary>
     public int modelId { get; set; }
+
+    /// <summary>Original monster Gold frozen for this unique battle participant.</summary>
+    public long gold { get; set; }
 
     /// <summary>Formation power at deployment.</summary>
     public int power { get; set; }

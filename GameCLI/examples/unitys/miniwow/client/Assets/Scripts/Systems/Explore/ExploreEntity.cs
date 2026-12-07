@@ -42,6 +42,10 @@ public enum ExplorePhase
 /// <summary>Saved excursion intent, independent of its current scene presentation.</summary>
 public sealed class ExploreSave
 {
+    /// <summary>Discovered event instances; legacy archives start with an empty collection.</summary>
+    public Dictionary<string, ExploreRandomEventSave> randomEvents
+    { get; set; } = new Dictionary<string, ExploreRandomEventSave>();
+
     /// <summary>Optional real per-hero dispatches; legacy saves omit this field until an accepted dispatch.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public Dictionary<int, ExploreDispatchSave> dispatches
@@ -217,6 +221,7 @@ public sealed partial class ExploreEntity : XEntity
         {
             saved.counts.TryGetValue(definition.EventType, out long count);
             saved.counts[definition.EventType] = checked(count + 1);
+            DiscoverRandomEvent(next, definition.AreaID, 345, 698);
             saved.phase = ExplorePhase.Returning;
             saved.endTicks = 0;
             changed = true;

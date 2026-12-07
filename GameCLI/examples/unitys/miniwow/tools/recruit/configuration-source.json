@@ -389,65 +389,65 @@
         ],
         [
           143,
-          0,
+          11,
           60219,
           307143,
           "hero_20043",
           "Assets/Data/Scenes/Town/Spine/hero_20043/Skeleton.asset",
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          -27.9899979,
+          35.3,
+          9.320002,
+          -27.9899979,
+          35.3,
+          9.320002,
           100,
           500000
         ],
         [
           127,
-          0,
+          9,
           60219,
           307127,
           "hero_20027",
           "Assets/Data/Scenes/Town/Spine/hero_20027/Skeleton.asset",
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          -29.46,
+          35.3,
+          4.01,
+          -29.46,
+          35.3,
+          4.01,
           100,
           500000
         ],
         [
           139,
-          0,
+          10,
           60219,
           307139,
           "hero_20039",
           "Assets/Data/Scenes/Town/Spine/hero_20039/Skeleton.asset",
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          -23.71,
+          35.3,
+          4.940002,
+          -23.71,
+          35.3,
+          4.940002,
           100,
           500000
         ],
         [
           138,
-          0,
+          12,
           0,
           307138,
           "hero_20038",
           "Assets/Data/Scenes/FirstBattle/hero_20038/Skeleton.asset",
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          -19.59,
+          35.3,
+          -5.33,
+          -19.59,
+          35.3,
+          -5.33,
           100,
           0
         ]
@@ -489,7 +489,35 @@
           "int"
         ],
         [
+          "AreaTitleTextID",
+          "int"
+        ],
+        [
+          "PreviewItemIDs",
+          "List<int>"
+        ],
+        [
+          "DescriptionSourceTextID",
+          "int"
+        ],
+        [
+          "MapResourceItemID",
+          "int"
+        ],
+        [
+          "MapResourceLimit",
+          "int"
+        ],
+        [
+          "PartyActionCharges",
+          "int"
+        ],
+        [
           "DropTipItemID",
+          "int"
+        ],
+        [
+          "Mode",
           "int"
         ]
       ],
@@ -503,6 +531,17 @@
           308001,
           308002,
           308003,
+          319125,
+          [
+            77001,
+            77011,
+            76001
+          ],
+          319128,
+          83008,
+          20,
+          3,
+          0,
           0
         ],
         [
@@ -514,6 +553,17 @@
           308001,
           308020,
           308003,
+          319125,
+          [
+            77001,
+            77011,
+            76001
+          ],
+          319128,
+          83008,
+          20,
+          3,
+          0,
           0
         ],
         [
@@ -525,6 +575,17 @@
           308001,
           16074004,
           308003,
+          319125,
+          [
+            77001,
+            77011,
+            76001
+          ],
+          319128,
+          83008,
+          20,
+          3,
+          0,
           0
         ],
         [
@@ -536,7 +597,36 @@
           308001,
           16074005,
           308003,
-          83003
+          319125,
+          [
+            77001,
+            77011,
+            76001
+          ],
+          319128,
+          83008,
+          20,
+          3,
+          83003,
+          0
+        ],
+        [
+          201001,
+          1,
+          60432,
+          60330,
+          809,
+          308001,
+          92130104,
+          92130107,
+          319125,
+          [],
+          92130106,
+          83008,
+          20,
+          3,
+          0,
+          1
         ]
       ]
     }
@@ -964,5 +1054,6 @@
   "adaptations": [
     "New recruits use the existing local normalized health and starting hero currency model.",
     "Battle entry exposes original first-stage availability; no combat outcome or victory reward is fabricated."
-  ]
+  ],
+  "dungeonTaxActorDifference": "Native scene actor8 already owns recruitment NPC; owned 127/139/143/138 map to9/10/11/12. No added auto-exploration or ownership. Event201001 is separate Mode1 and requires claimed60432."
 }

@@ -1,0 +1,21 @@
+--- a/client/Assets/Editor/MiniwowEquipmentPurchaseSetup.cs
++++ b/client/Assets/Editor/MiniwowEquipmentPurchaseSetup.cs
+@@ -162,14 +162,16 @@
+             targets.Add("gold", label.rectTransform);
+             var attributeSource = Component(source, "HeroPowerUpBubble");
+             var attributes = Template("OriginalPowerFeedbackAttributes", root, attributeSource);
++            attributes.sizeDelta = new Vector2(305, 160) * units;
+             var attributeBacking = Picture(attributes, Child(attributeSource, "n9"),
+                 outputPath + "Images/common_title_22_0.png");
+-            attributeBacking.sizeDelta = new Vector2(340, 96) * units;
++            attributeBacking.sizeDelta = new Vector2(240, 120) * units;
+             Picture(attributes, Child(attributeSource, "n2"), outputPath + "Images/common_title_23.png");
+             var attributeText = Caption(attributes, Child(attributeSource, "Power"));
+             var attributeFitter = attributeText.GetComponent<ContentSizeFitter>();
+             Object.DestroyImmediate(attributeFitter);
+-            attributeText.rectTransform.sizeDelta = new Vector2(300, 90) * units;
++            attributeText.rectTransform.anchoredPosition = new Vector2(84, -38) * units;
++            attributeText.rectTransform.sizeDelta = new Vector2(210, 112) * units;
+             attributeText.horizontalOverflow = HorizontalWrapMode.Wrap;
+             var attributeCaption = attributes.gameObject.AddComponent<HomeEquipmentPurchaseCaption>();
+             var attributeFields = new SerializedObject(attributeCaption);

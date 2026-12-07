@@ -1,0 +1,81 @@
+{
+  "implementationIndependent": true,
+  "candidateSha256": "5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176",
+  "passed": true,
+  "finalCandidateSigned": true,
+  "MW031NewArchiveConditionSatisfied": true,
+  "summaries": [
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\SUMMARY-061.json",
+      "sha256": "1d45311602f40e5a2ae03d1acbf9a3e7cdbcc51b69de48aed8bf57a08dc965ac"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\SUMMARY-028.json",
+      "sha256": "040361304ea4ae17a51b4321560b3b665223c7af5081623c2cfdb96a20c4deda"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\SUMMARY-029.json",
+      "sha256": "bef632772be98410ff50f3ae2d643e3fc6b0706db5b34dcc9f8b86ce9c63de2b"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\SUMMARY-031.json",
+      "sha256": "9a6613c5086a9385dc49b63b59f8c5e9976fdb52f6763d68ce2d771d1e26e49f"
+    }
+  ],
+  "proof": [
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\natural-result.json",
+      "sha256": "b084c1d90ad83d80f38d9e5ae002b6c0b17a96fcd9aa7ec7e0b1033e789d9033"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\restoration-summary.json",
+      "sha256": "90e73308ac2768257c08a6177144e5a120afb05863076801e6a284c3c4764ff1"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\final-editor-status.json",
+      "sha256": "17af87cb7187b30a8b6f02ebeef83370ed5b6feacd5ec54785aca39307d24bd7"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\execution-contract.json",
+      "sha256": "b8b209d889af078baeadea087cbfd464f271c177ee513cce0f3b4c63e7f11fad"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\candidate-after.json",
+      "sha256": "2ca4832abf7a766962cbf3e14b979ba47f8c6cbec3f5ec97087fdf6065ae6844"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\339-final-same-play-console.json",
+      "sha256": "dcb3fa585713b5b4df23434fed890ea6f9874be0d30f181f287dfdb8d8bdd186"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\NATURAL-FINAL05-LEDGER.json",
+      "sha256": "f2ac0880c31215feff53a5729e5b54757cae4f936b26ea159f78bd0e913fe37f"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\FINAL05-PREVIEW-RESULT.json",
+      "sha256": "9872ad24bbf0a7f25db086287e51f44e06b8f30feb322b978a1f585065edd93d"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\reuse-final-candidate05.json",
+      "sha256": "f30ce0210e2d83b9023a743af19942078b9b02c950735d7c971b4d454f183c18"
+    }
+  ],
+  "finalUserRestoration": {
+    "exactNamespaceRestored": true,
+    "nativeValues": 7,
+    "soleRestorationSource": "client\\Library\\GameCLI\\DungeonTaxBatch\\acceptance\\20261206-r-final05-sole-fresh-current-user\\protection.json",
+    "activeBackup": false
+  },
+  "finalEditorStatus": {
+    "action": "status",
+    "isPlaying": false,
+    "isPaused": false,
+    "isPlayingOrWillChangePlaymode": false,
+    "respondedAtUtc": "2026-12-06T11:06:37.1478947Z"
+  },
+  "candidateFileCount": 6343,
+  "changed": [],
+  "dbUpdatedByReviewer": false,
+  "openProductDefects": [],
+  "InspectorVisualCoverage": "incomplete, explicitly limited"
+}

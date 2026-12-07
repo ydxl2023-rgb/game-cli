@@ -181,6 +181,12 @@ namespace Config
         public bool SkillRandomTargets { get; private set; }
 
         /// <summary>
+        /// Gold
+        /// </summary>
+        [JsonProperty]
+        public int Gold { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightModel exists)
