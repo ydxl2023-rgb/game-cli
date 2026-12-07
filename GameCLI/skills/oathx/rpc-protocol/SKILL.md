@@ -91,3 +91,17 @@ HomeWorld 等非 System 的动态对象，仍按自身生命周期注册和注�
 协议接口与 DTO 本来就是人工声明，生成器只补发送实现。当前部署 WidgetGenerator 的最小编译验证：DTO 可以放在命名空间，生成参数保留限定类型；IRpcInterface 直接放入命名空间会失败，因为生成的 RpcInterface/Rpc 位于全局空间且接口基类使用短名称。完整协议命名空间需要修正生成器的命名空间输出，不能仅包裹手写文件。此轮只确认边界，未修改生成器或给产品加入命名空间。证据见产品 runs/20261204-protocol-names/namespace-probe。
 
 本地存储的同步事务结果优先直接使用 Transaction<T> 返回，命名读取方法可写 database.Transaction(Read)，不要仅为取结果建立闭包外变量。事务委托表示同步执行范围，不是异步调度；保留提交后才返回、异常回滚和一致性读取。
+
+## 登录全量初始化与实体边界（2026-12-07）
+
+ItemEntity、HeroEntity、SkillEntity、TalentEntity是战斗外内存实体，不读写SQL。LocalServer通过DataBaseService读取服务器数据，客户端通过RPC获得强类型快照再初始化实体；禁止把数据库访问移入这些客户端Entity。
+
+当前LoginResponse.data携带ServerHeroData（角色进度、全部已装备ItemData及其属性/插槽/技能/奖励、技能等级、天赋等级、版本）。DataBaseService在登录事务中创建缺失数据并读取完整图，事务提交后LocalServer才投递回复。LoginSystem先验证登录身份，再应用角色图，全部成功后才发布LoginSucceeded。HomeWorld直接使用HomeEntity.hero，不再注册或发送EnterHome取数据协议。
+
+HeroData、ItemData及子数据类型集中定义于Protocols.cs。实体构造/Restore必须复制嵌套集合，不保留协议对象的可变引用。数据库与协议之间不经JObject转换；JSON可用于RPC解析器和已有配置字段解析，不作为业务实体数据容器。删除ItemSchema及无调用方的HeroStore文件存档/ImportLegacy入口，现有SQL表及已存字段保持可读，不重置玩家数据库。
+
+验收：实际生成RPC入口→本地会话→SQL→登录回复；确认Home创建前实体就绪，重复登录/数据库重开不重建装备GUID，数值精度及全部子集合保留，客户端与DTO隔离，失败登录不进入Home。证据runs/20261207-login-hero-data。本次是现有单角色数据模型，不代表未来多角色阵容或远端服务器已实现。
+
+## 登录玩家根数据（2026-12-07，替代单角色回复）
+
+LoginResponse.data改为MasterData，包含玩家pid/vip/mainHeroId、完整heros列表、resources和chapters，以及revision。每个HeroData保留独立heroId、configurationId及其全部装备技能天赋；禁止仍用单Hero或把heroId强制等同配置ID。客户端LoginSystem初始化MasterEntity后才发LoginSucceeded；Home只借用主控英雄。SQL多英雄升级必须保留既有存档并验证回滚，不能删库重建。

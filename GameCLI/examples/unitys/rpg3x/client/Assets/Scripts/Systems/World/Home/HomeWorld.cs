@@ -1,6 +1,5 @@
 using System;
 using Oathx.Core;
-using Oathx.Rpc;
 using Oathx.Entity;
 using System.Globalization;
 using Oathx.Battle;
@@ -47,14 +46,9 @@ public sealed class HomeWorld : PlayWorld
     private IInput previousInput;
 
     /// <summary>
-    /// Application-owned Home data; this world does not own its persistent hero.
+    /// Borrowed main hero owned by the application master entity.
     /// </summary>
-    private HomeEntity home;
-
-    /// <summary>
-    /// Authoritative hero request awaited during the Load state.
-    /// </summary>
-    private HomeServerReply loadingHero;
+    private HeroEntity hero;
 
     /// <summary>
     /// Actor presentation transform.
@@ -103,33 +97,8 @@ public sealed class HomeWorld : PlayWorld
     {
         setting = (HomeWorldConfigure)configure;
 
-        home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-    }
-
-    /// <summary>
-    /// Wait for authoritative data before loading any scene resources.
-    /// </summary>
-    /// <param name="deltaTime">Application frame duration.</param>
-    /// <returns>Whether the state callback completed.</returns>
-    protected override bool OnLoadUpdate(float deltaTime)
-    {
-        if (loadingHero != null)
-        {
-            var reply = loadingHero;
-            loadingHero = null;
-            XNetRpc.UnregisterProtocol(this);
-
-            if (reply.error != ServerError.None)
-                throw new InvalidOperationException("EnterHome failed: " + reply.error + ": " + reply.message);
-
-            home.ApplyHero(reply.data);
-            if (reply.data.recoveredFromBackup)
-                Debug.LogWarning("LocalServer recovered the legacy hero backup.");
-
-            LoadPresentation();
-        }
-
-        return base.OnLoadUpdate(deltaTime);
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        hero = master.GetHero(master.mainHeroId);
     }
 
     /// <summary>
@@ -191,22 +160,11 @@ public sealed class HomeWorld : PlayWorld
     }
 
     /// <summary>
-    /// Subscribe to the server response before sending the generated request.
+    /// Load the presentation using the hero initialized during login.
     /// </summary>
     protected override void BeginLoad()
     {
-        XNetRpc.RegisterProtocol(this);
-
-        var login = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
-
-        var request = new ReqEnterHome {
-            requestId = Guid.NewGuid().ToString("N"),
-            pid = login.pid,
-            serverId = login.selectedServer,
-            sessionToken = login.sessionToken
-        };
-
-        Rpc.EnterHome(request);
+        LoadPresentation();
     }
 
     /// <summary>
@@ -226,10 +184,8 @@ public sealed class HomeWorld : PlayWorld
             logic = null;
             virtualWorld = null;
             previousInput = null;
-            loadingHero = null;
-            XNetRpc.UnregisterProtocol(this);
 
-            home = null;
+            hero = null;
             accumulated = 0;
             keyboardMoving = false;
             pointerPressed = false;
@@ -270,22 +226,6 @@ public sealed class HomeWorld : PlayWorld
     }
 
     /// <summary>
-    /// Receive authoritative data through the original server-to-client protocol dispatcher.
-    /// </summary>
-    /// <param name="reply">Authoritative response received while Home is loading.</param>
-    /// <returns>True when the reply was accepted for loading.</returns>
-    [RpcServerCallClient(XRpcType.Tcp)]
-    public bool EnterHome(HomeServerReply reply)
-    {
-        if (state != PlayWorldState.Load)
-            return false;
-
-        loadingHero = reply;
-
-        return true;
-    }
-
-    /// <summary>
     /// Submit a world destination through the current manual input.
     /// </summary>
     /// <param name="worldPosition">World point picked by the user.</param>
@@ -309,11 +249,11 @@ public sealed class HomeWorld : PlayWorld
     }
 
     /// <summary>
-    /// Begin presentation loading only after the server reply has been applied.
+    /// Begin presentation loading from the initialized out-of-battle hero.
     /// </summary>
     private void LoadPresentation()
     {
-        presentation = new HomeDisplayWorld(home.hero.GetAvatar(), InstallLogic, BindControls);
+        presentation = new HomeDisplayWorld(hero.GetAvatar(), InstallLogic, BindControls);
         displayWorld = presentation;
 
         presentation.failed += Fail;
@@ -339,7 +279,7 @@ public sealed class HomeWorld : PlayWorld
             campId = setting.campId,
             map = map,
             spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw),
-            speed = ToFixed(home.hero.GetPropertyValue(UnitProperty.Speed))
+            speed = ToFixed(hero.GetPropertyValue(UnitProperty.Speed))
         };
 
         logic = new HomeVirtualWorld();

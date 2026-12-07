@@ -398,3 +398,27 @@ ActorShape保留Animator禁用前状态，修复真实Home的AddShape/Spawn清�
 真实Home验收PASS ALL：连续5次Run时间递增、蒙皮顶点实际变形、停止后恢复Fight、3次禁用/激活后剑盾仍在左右手、退出重进、加载取消及失败恢复。Console错误0，code/architecture检查无issue。临时Editor脚本已归档移出Assets。证据runs/20261207-locomotion-fix；配置和迁移证据runs/20261207-equipment-data。
 
 范围仍为Boy01与Weapons依赖闭包；未宣称全部英雄资源迁移或Player发布验证完成。
+
+## 2026-12-07：MasterActorFactory 迁入 Battle（self-tested）
+
+沿用IActorFactory.CreateActor/DestroyActor契约与原创建逻辑；脚本通过UnityCLI移动到Scripts/Systems/Fight/Battle，保留GUID，命名空间改为Oathx.Battle。HomeVirtualWorld原有using和注册调用保持有效，不新增包装或依赖。源码漂移检查559项current；Unity编译通过、Console错误0、代码与架构检查无issue。本轮仅模块归属调整，未重复运行Home交互验收。
+
+## 2026-12-07：登录下发全量角色并初始化内存实体（self-tested）
+
+LocalServer.Login通过DataBaseService.Login在同一SQL事务读取完整角色图，LoginResponse.data直接下发；客户端LoginSystem验证登录身份并应用HomeEntity，初始化HeroEntity及装备ItemEntity、SkillEntity、TalentEntity，全部完成后发LoginSucceeded。HomeWorld直接使用已初始化角色，移除EnterHome RPC及等待字段。
+
+HeroData.equipment改Dictionary<int, ItemData>，所有数据契约集中Protocols.cs。HeroEntity直接从快照构造，Restore/装备替换使用类型化数据及嵌套复制，不再JSON深拷贝或比较。ItemSchema、HeroStore及未使用的ImportLegacy删除；LocalServer创建默认数据不实例化客户端Entity。SQL schema不变、现有数据不重置；legacyFields作为已有SQL存量字段保留。
+
+验证：独立真实生成RPC+XLocalSession+XNetRpc+SQLite链路12项PASS ALL，含精确decimal/18KB数据/子集合/数据库重开/失败回复/客户端隔离。Unity真实登录在Home构造前完成实体初始化；失败及缺数据拒绝、移动动画、装备待机、取消加载、退出重进与失败恢复PASS ALL。最终编译、Console错误0、代码与架构检查0issue。证据runs/20261207-login-hero-data。
+
+范围为现有单主角模型的完整数据，未接实际远端服务器。本轮未新增装备修改协议。临时探针已归档，首次验收的异步取消检查改为等待LoginEntryReset完成，而非假定一个固定帧即完成。
+
+## 2026-12-07：按旧XMasterEntity重构玩家数据根（self-tested）
+
+MasterEntity替代HomeEntity，持有pid/vip、多英雄实体、资源、章节及mainHeroId。LoginResponse.data为MasterData，完整初始化后才发登录成功；HomeWorld借用主控HeroEntity不拥有玩家存档。英雄持久化ID与配置ID分离，兼容GetHeroByConfiguration查询。旧Master转发到背包/商店等实体的边界保留为后续模块范围，不将它们混入本次根实体。
+
+LocalServer按已导配置初始化完整锁定目录（实际5种英雄）、仅解锁初始英雄，章节默认采用旧curLayer/maxLayer/curLevel。SQL v3解除单英雄约束，为装备/技能/天赋加hero_id，增加玩家资源/章节表。事务升级保留旧heroId、主控、解锁、装备GUID、全部道具子表，补齐缺失锁定目录；数据库文件名不变。实际玩家升级前备份位于runs/20261207-master-entity/player-before-v3.sqlite3（忽略提交）。
+
+独立验收：真实SQLite、生成RPC及MasterEntity，合成40独立英雄全量与隔离；大整数资源、章节、重启、v2子表逐字段保留、外键、失败回滚全部PASS。Unity实际登录、完整5英雄/章节初始化先于Home、模型动画/装备、加载取消、退出重进及失败恢复PASS ALL。首次探针从错误启动场景运行未加载GamePlugin，正确设置App启动场景后重跑通过；保留诊断记录。最终Unity编译通过、Console错误0、code/architecture无issue。验证与来源记录runs/20261207-master-entity，模块说明migration/modules/master-entity。
+
+未实现真实远端服务器、招募/主控切换协议、背包商店玩法；40英雄为隔离测试数据，不是默认赠送或新增40种美术配置。
