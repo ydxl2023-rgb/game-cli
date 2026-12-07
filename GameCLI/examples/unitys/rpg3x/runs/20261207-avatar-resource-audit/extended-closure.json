@@ -1,0 +1,822 @@
+{
+  "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets",
+  "roots": [
+    "Resources/Heros/Boy01/Boy01.prefab",
+    "Resources/Heros/Boy01/element/Cloth1.asset",
+    "Resources/Heros/Boy01/element/Face1.asset",
+    "Resources/Heros/Boy01/element/Glove1.asset",
+    "Resources/Heros/Boy01/element/Hair1.asset",
+    "Resources/Heros/Boy01/element/Shoe1.asset",
+    "Resources/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController",
+    "Resources/Weapons/Prefabs/element/Sword01.asset",
+    "Resources/Weapons/Prefabs/element/Shield01.asset",
+    "Resources/Prefabs/Common/common_unit_foot_shadow.prefab",
+    "Resources/Heros/Boy01/animatoroverridecontroller/NoWeapon.OverrideController",
+    "Resources/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+    "Resources/Heros/Boy01/element/Cloth3.asset"
+  ],
+  "files": [
+    "Art/Controller/ACHero.controller",
+    "Art/Controller/Animations/General@Attack1.FBX",
+    "Art/Controller/Animations/General@Attack2.FBX",
+    "Art/Controller/Animations/General@Attack3.FBX",
+    "Art/Controller/Animations/General@Attack4.FBX",
+    "Art/Controller/Animations/General@Attack5.FBX",
+    "Art/Controller/Animations/General@Attack6.FBX",
+    "Art/Controller/Animations/General@Attack7.FBX",
+    "Art/Controller/Animations/General@Attack8.FBX",
+    "Art/Controller/Animations/General@Attack9.FBX",
+    "Art/Controller/Animations/General@Block.FBX",
+    "Art/Controller/Animations/General@BlockHit.FBX",
+    "Art/Controller/Animations/General@Born.FBX",
+    "Art/Controller/Animations/General@Charge.FBX",
+    "Art/Controller/Animations/General@Dash.FBX",
+    "Art/Controller/Animations/General@Dead.FBX",
+    "Art/Controller/Animations/General@Drink.FBX",
+    "Art/Controller/Animations/General@Fight.FBX",
+    "Art/Controller/Animations/General@HeavyHit.FBX",
+    "Art/Controller/Animations/General@Hit.FBX",
+    "Art/Controller/Animations/General@Idle.FBX",
+    "Art/Controller/Animations/General@Magic1.FBX",
+    "Art/Controller/Animations/General@Magic2.FBX",
+    "Art/Controller/Animations/General@Magic3.FBX",
+    "Art/Controller/Animations/General@Pickup.FBX",
+    "Art/Controller/Animations/General@Rebirth.FBX",
+    "Art/Controller/Animations/General@Roll.FBX",
+    "Art/Controller/Animations/General@Run.FBX",
+    "Art/Controller/Animations/General@Stand.FBX",
+    "Art/Controller/Animations/General@Stun.FBX",
+    "Art/Controller/Animations/General@Victory.FBX",
+    "Art/Controller/Animations/General@VictoryMaintain.FBX",
+    "Art/Controller/Animations/General@Walk.FBX",
+    "Art/Controller/Animations/General@WalkBack.FBX",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack1.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack2.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack3.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack4.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack5.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack6.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack7.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Born.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Charge.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Dash.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Dead.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Fight.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@HeavyHit.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Hit.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Idle.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Rebirth.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Roll.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Run.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Stand.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Stun.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Victory.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@VictoryMaintain.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Walk.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@WalkBack.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Born.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Dash.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Dead.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Drink.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Fight.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@HeavyHit.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Hit.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Idle.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@PickUp.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Rebirth.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Roll.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Run.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Stand.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Stun.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Victory.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@VictoryMaintain.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Walk.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack1.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack2.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack3.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack4.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack5.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack6.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack7.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Block.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@BlockHit.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Born.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Charge.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Dash.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Dead.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Fight.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@HeavyHit.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Hit.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Idle.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Rebirth.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Roll.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Run.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Stand.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Stun.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Victory.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@VictoryMaintain.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Walk.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@WalkBack.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack1.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack2.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack3.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack4.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack5.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack6.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack7.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Born.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Dash.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Dead.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Fight.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@HeavyHit.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Hit.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Idle.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Rebirth.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Roll.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Run.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Stand.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Stun.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Victory.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@VictoryMaintain.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Walk.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@WalkBack.fbx",
+    "Art/Heros/Boy01/Boy01.fbx",
+    "Art/Heros/Boy01/Boy01.mask",
+    "Art/Heros/Boy01/Boy01.prefab",
+    "Art/Heros/Boy01/Materials/Belt1.mat",
+    "Art/Heros/Boy01/Materials/Belt2.mat",
+    "Art/Heros/Boy01/Materials/Belt3.mat",
+    "Art/Heros/Boy01/Materials/Cloth1.mat",
+    "Art/Heros/Boy01/Materials/Cloth2.mat",
+    "Art/Heros/Boy01/Materials/Cloth3.mat",
+    "Art/Heros/Boy01/Materials/Cloth4.mat",
+    "Art/Heros/Boy01/Materials/Cloth5.mat",
+    "Art/Heros/Boy01/Materials/Cloth6.mat",
+    "Art/Heros/Boy01/Materials/Crown1.mat",
+    "Art/Heros/Boy01/Materials/Crown2.mat",
+    "Art/Heros/Boy01/Materials/Crown3.mat",
+    "Art/Heros/Boy01/Materials/Crown4.mat",
+    "Art/Heros/Boy01/Materials/Face1.mat",
+    "Art/Heros/Boy01/Materials/Face2.mat",
+    "Art/Heros/Boy01/Materials/Face3.mat",
+    "Art/Heros/Boy01/Materials/Face4.mat",
+    "Art/Heros/Boy01/Materials/Glove1.mat",
+    "Art/Heros/Boy01/Materials/Glove2.mat",
+    "Art/Heros/Boy01/Materials/Glove3.mat",
+    "Art/Heros/Boy01/Materials/Glove4.mat",
+    "Art/Heros/Boy01/Materials/Glove5.mat",
+    "Art/Heros/Boy01/Materials/Glove6.mat",
+    "Art/Heros/Boy01/Materials/Hair1.mat",
+    "Art/Heros/Boy01/Materials/Hair1Half.mat",
+    "Art/Heros/Boy01/Materials/Hair2.mat",
+    "Art/Heros/Boy01/Materials/Hair2Half.mat",
+    "Art/Heros/Boy01/Materials/Hair3.mat",
+    "Art/Heros/Boy01/Materials/Hair3Half.mat",
+    "Art/Heros/Boy01/Materials/Hair4.mat",
+    "Art/Heros/Boy01/Materials/Hair4Half.mat",
+    "Art/Heros/Boy01/Materials/Hair5.mat",
+    "Art/Heros/Boy01/Materials/Hair5Half.mat",
+    "Art/Heros/Boy01/Materials/Hat1.mat",
+    "Art/Heros/Boy01/Materials/Hat2.mat",
+    "Art/Heros/Boy01/Materials/Hat3.mat",
+    "Art/Heros/Boy01/Materials/Helm1.mat",
+    "Art/Heros/Boy01/Materials/Helm2.mat",
+    "Art/Heros/Boy01/Materials/Helm3.mat",
+    "Art/Heros/Boy01/Materials/Helm4.mat",
+    "Art/Heros/Boy01/Materials/Helm5.mat",
+    "Art/Heros/Boy01/Materials/Helm6.mat",
+    "Art/Heros/Boy01/Materials/Helm7.mat",
+    "Art/Heros/Boy01/Materials/Shoe1.mat",
+    "Art/Heros/Boy01/Materials/Shoe2.mat",
+    "Art/Heros/Boy01/Materials/Shoe3.mat",
+    "Art/Heros/Boy01/Materials/Shoe4.mat",
+    "Art/Heros/Boy01/Materials/Shoe5.mat",
+    "Art/Heros/Boy01/Materials/Shoe6.mat",
+    "Art/Heros/Boy01/Materials/ShoulderPad1.mat",
+    "Art/Heros/Boy01/Materials/ShoulderPad2.mat",
+    "Art/Heros/Boy01/Materials/ShoulderPad3.mat",
+    "Art/Heros/Boy01/Materials/ShoulderPad4.mat",
+    "Art/Heros/Boy01/Materials/ShoulderPad5.mat",
+    "Art/Heros/Boy01/Materials/ShoulderPad6.mat",
+    "Art/Heros/Boy01/Texture/MaskTintPBR/BodyParts_Albedo.png",
+    "Art/Heros/Boy01/Texture/MaskTintPBR/BodyParts_SAM.png",
+    "Art/Heros/Boy01/Texture/MaskTintPBR/Costumes_Mask.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/BodyParts_AO.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/BodyParts_Albedo.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/BodyParts_MetallicSmoothness.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/BodyParts_Normal.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/Costumes_AO.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/Costumes_Albedo.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/Costumes_MetallicSmoothness.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/Costumes_Normal.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/HeadParts_AO.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/HeadParts_Albedo.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/HeadParts_MetallicSmoothness.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/HeadParts_Normal.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/Weapons_AO.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/Weapons_Albedo.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/Weapons_MetallicSmoothness.png",
+    "Art/Heros/Boy01/Texture/RegularPBR/Weapons_Normal.png",
+    "Art/Textures/Common/foot_shaow.png",
+    "Art/Weapons/Materials/Shield01.mat",
+    "Art/Weapons/Materials/Sword01.mat",
+    "Art/Weapons/Meshs/Shield01.fbx",
+    "Art/Weapons/Meshs/Sword01.fbx",
+    "Code/Sources/Core/XAvatar/XAvatarAttachElement.cs",
+    "Code/Sources/Core/XAvatar/XAvatarElement.cs",
+    "Code/Sources/Core/XUnit/XActorPreload.cs",
+    "Code/Sources/Core/XUnit/XHumanComponent.cs",
+    "Resources/Heros/Boy01/Boy01.prefab",
+    "Resources/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+    "Resources/Heros/Boy01/animatoroverridecontroller/NoWeapon.OverrideController",
+    "Resources/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController",
+    "Resources/Heros/Boy01/animatoroverridecontroller/TwoHandSword.OverrideController",
+    "Resources/Heros/Boy01/element/Cloth1.asset",
+    "Resources/Heros/Boy01/element/Cloth3.asset",
+    "Resources/Heros/Boy01/element/Face1.asset",
+    "Resources/Heros/Boy01/element/Glove1.asset",
+    "Resources/Heros/Boy01/element/Hair1.asset",
+    "Resources/Heros/Boy01/element/Shoe1.asset",
+    "Resources/Heros/Boy01/prefabs/Cloth1.prefab",
+    "Resources/Heros/Boy01/prefabs/Cloth3.prefab",
+    "Resources/Heros/Boy01/prefabs/Face1.prefab",
+    "Resources/Heros/Boy01/prefabs/Glove1.prefab",
+    "Resources/Heros/Boy01/prefabs/Hair1.prefab",
+    "Resources/Heros/Boy01/prefabs/Shoe1.prefab",
+    "Resources/Materials/Common/FootShadw.mat",
+    "Resources/Prefabs/Common/common_unit_foot_shadow.prefab",
+    "Resources/Weapons/Prefabs/element/Shield01.asset",
+    "Resources/Weapons/Prefabs/element/Sword01.asset",
+    "Resources/Weapons/Prefabs/prefab/Shield01.prefab",
+    "Resources/Weapons/Prefabs/prefab/Sword01.prefab"
+  ],
+  "excludeScripts": [
+    "Code/Sources/Core/XAvatar/XAvatarAttachElement.cs",
+    "Code/Sources/Core/XAvatar/XAvatarElement.cs",
+    "Code/Sources/Core/XUnit/XActorPreload.cs",
+    "Code/Sources/Core/XUnit/XHumanComponent.cs"
+  ],
+  "stripAnimationEvents": [
+    "Art/Controller/Animations/General@Attack1.FBX",
+    "Art/Controller/Animations/General@Attack2.FBX",
+    "Art/Controller/Animations/General@Attack3.FBX",
+    "Art/Controller/Animations/General@Attack4.FBX",
+    "Art/Controller/Animations/General@Attack5.FBX",
+    "Art/Controller/Animations/General@Attack6.FBX",
+    "Art/Controller/Animations/General@Attack7.FBX",
+    "Art/Controller/Animations/General@Attack8.FBX",
+    "Art/Controller/Animations/General@Attack9.FBX",
+    "Art/Controller/Animations/General@Block.FBX",
+    "Art/Controller/Animations/General@BlockHit.FBX",
+    "Art/Controller/Animations/General@Born.FBX",
+    "Art/Controller/Animations/General@Charge.FBX",
+    "Art/Controller/Animations/General@Dash.FBX",
+    "Art/Controller/Animations/General@Dead.FBX",
+    "Art/Controller/Animations/General@Drink.FBX",
+    "Art/Controller/Animations/General@Fight.FBX",
+    "Art/Controller/Animations/General@HeavyHit.FBX",
+    "Art/Controller/Animations/General@Hit.FBX",
+    "Art/Controller/Animations/General@Idle.FBX",
+    "Art/Controller/Animations/General@Magic1.FBX",
+    "Art/Controller/Animations/General@Magic2.FBX",
+    "Art/Controller/Animations/General@Magic3.FBX",
+    "Art/Controller/Animations/General@Pickup.FBX",
+    "Art/Controller/Animations/General@Rebirth.FBX",
+    "Art/Controller/Animations/General@Roll.FBX",
+    "Art/Controller/Animations/General@Run.FBX",
+    "Art/Controller/Animations/General@Stand.FBX",
+    "Art/Controller/Animations/General@Stun.FBX",
+    "Art/Controller/Animations/General@Victory.FBX",
+    "Art/Controller/Animations/General@VictoryMaintain.FBX",
+    "Art/Controller/Animations/General@Walk.FBX",
+    "Art/Controller/Animations/General@WalkBack.FBX",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack1.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack2.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack3.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack4.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack5.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack6.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Attack7.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Born.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Charge.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Dash.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Dead.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Fight.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@HeavyHit.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Hit.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Idle.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Rebirth.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Roll.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Run.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Stand.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Stun.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Victory.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@VictoryMaintain.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@Walk.fbx",
+    "Art/Heros/Boy01/Animations/DoubleSword/Boy01@WalkBack.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Born.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Dash.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Dead.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Drink.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Fight.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@HeavyHit.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Hit.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Idle.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@PickUp.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Rebirth.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Roll.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Run.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Stand.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Stun.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Victory.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@VictoryMaintain.fbx",
+    "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Walk.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack1.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack2.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack3.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack4.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack5.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack6.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack7.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Block.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@BlockHit.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Born.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Charge.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Dash.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Dead.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Fight.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@HeavyHit.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Hit.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Idle.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Rebirth.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Roll.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Run.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Stand.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Stun.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Victory.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@VictoryMaintain.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@Walk.fbx",
+    "Art/Heros/Boy01/Animations/SwordShield/Boy01@WalkBack.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack1.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack2.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack3.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack4.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack5.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack6.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Attack7.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Born.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Dash.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Dead.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Fight.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@HeavyHit.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Hit.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Idle.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Rebirth.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Roll.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Run.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Stand.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Stun.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Victory.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@VictoryMaintain.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@Walk.fbx",
+    "Art/Heros/Boy01/Animations/TwoHandSword/Boy01@WalkBack.fbx",
+    "Art/Heros/Boy01/Boy01.fbx",
+    "Art/Weapons/Meshs/Shield01.fbx",
+    "Art/Weapons/Meshs/Sword01.fbx"
+  ],
+  "excludedEventDependencies": [
+    "Art/Heros/Boy01/EventObject/Attack/Attack1.asset",
+    "Art/Heros/Boy01/EventObject/Attack/Attack12.asset",
+    "Art/Heros/Boy01/EventObject/Attack/Attack13.asset",
+    "Art/Heros/Boy01/EventObject/Attack/Attack2.asset",
+    "Art/Heros/Boy01/EventObject/Attack/Attack22.asset",
+    "Art/Heros/Boy01/EventObject/Attack/Attack23.asset",
+    "Art/Heros/Boy01/EventObject/Attack/Attack3.asset",
+    "Art/Heros/Boy01/EventObject/Attack/boy01_attack3.asset",
+    "Art/Heros/Boy01/EventObject/Move/Dead1.asset",
+    "Art/Heros/Boy01/EventObject/Move/Dead3.asset",
+    "Art/Heros/Boy01/EventObject/Move/Dead4.asset",
+    "Art/Heros/Boy01/EventObject/Move/HeavyHit2.asset",
+    "Art/Heros/Boy01/EventObject/Move/HeavyHit4.asset",
+    "Art/Heros/Boy01/EventObject/Move/HeavyHit5.asset",
+    "Art/Heros/Boy01/EventObject/Move/HeavyHit6.asset",
+    "Art/Heros/Boy01/EventObject/Move/boy01_roll.asset",
+    "Art/Heros/Boy01/EventObject/Warn/Attack1.asset",
+    "Resources/Audio/Fight/Sword/chagreStart.prefab",
+    "Resources/Audio/Fight/Sword/jian1jineng.prefab",
+    "Resources/Audio/Fight/Sword/jian_qing.prefab",
+    "Resources/Audio/Fight/Sword/jian_qing2.prefab",
+    "Resources/Audio/Fight/Sword/jian_zhong.prefab",
+    "Resources/Effects/configs/common/effect_rebirth.asset",
+    "Resources/Effects/configs/skills/doublesword_attack01.asset",
+    "Resources/Effects/configs/skills/doublesword_attack02.asset",
+    "Resources/Effects/configs/skills/doublesword_attack03.asset",
+    "Resources/Effects/configs/skills/doublesword_attack04.asset",
+    "Resources/Effects/configs/skills/doublesword_attack05.asset",
+    "Resources/Effects/configs/skills/doublesword_attack06.asset",
+    "Resources/Effects/configs/skills/doublesword_attack07.asset",
+    "Resources/Effects/configs/skills/sword01_attack01.asset",
+    "Resources/Effects/configs/skills/sword01_attack02.asset",
+    "Resources/Effects/configs/skills/sword01_attack03.asset",
+    "Resources/Effects/configs/skills/sword01_attack04.asset",
+    "Resources/Effects/configs/skills/sword01_attack04_xishou.asset",
+    "Resources/Effects/configs/skills/sword01_attack05.asset",
+    "Resources/Effects/configs/skills/sword01_attack06.asset",
+    "Resources/Effects/configs/skills/sword01_attack07.asset",
+    "Resources/Effects/configs/skills/sword01_charge.asset"
+  ],
+  "reuseExistingGuid": [
+    {
+      "guid": "69bf31389295da3448369bcedf3d63b5",
+      "source": "Art/Controller/ACHero.controller",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/ACHero.controller"
+      ]
+    },
+    {
+      "guid": "71db4ddde84397b4e862be064ad62f3a",
+      "source": "Art/Controller/Animations/General@Attack1.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Attack1.FBX"
+      ]
+    },
+    {
+      "guid": "5ed56c58977a47143b66a1ee9616dd72",
+      "source": "Art/Controller/Animations/General@Attack2.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Attack2.FBX"
+      ]
+    },
+    {
+      "guid": "48b8556c67feccb4482b3f1dd55d128a",
+      "source": "Art/Controller/Animations/General@Attack3.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Attack3.FBX"
+      ]
+    },
+    {
+      "guid": "30e0c73ddf6cc4d49a126e531a6ae392",
+      "source": "Art/Controller/Animations/General@Attack4.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Attack4.FBX"
+      ]
+    },
+    {
+      "guid": "f33e3491dcfdd9747a9c59cc262ea964",
+      "source": "Art/Controller/Animations/General@Attack5.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Attack5.FBX"
+      ]
+    },
+    {
+      "guid": "09f08661994573f43bad02a523ff130f",
+      "source": "Art/Controller/Animations/General@Attack6.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Attack6.FBX"
+      ]
+    },
+    {
+      "guid": "0bc764c90f8267b43b137546ec3fa280",
+      "source": "Art/Controller/Animations/General@Attack7.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Attack7.FBX"
+      ]
+    },
+    {
+      "guid": "9ac289080dffd70429481bcac9221410",
+      "source": "Art/Controller/Animations/General@Attack8.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Attack8.FBX"
+      ]
+    },
+    {
+      "guid": "f6b2bbad7660dd04e9ffac251e4c598b",
+      "source": "Art/Controller/Animations/General@Attack9.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Attack9.FBX"
+      ]
+    },
+    {
+      "guid": "a28e5c8c79d6f6b48858462ff345e417",
+      "source": "Art/Controller/Animations/General@Block.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Block.FBX"
+      ]
+    },
+    {
+      "guid": "4bcbba95bf48285478776f74c003c7ff",
+      "source": "Art/Controller/Animations/General@BlockHit.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@BlockHit.FBX"
+      ]
+    },
+    {
+      "guid": "12b44f602693ce442a214226bfd1dc93",
+      "source": "Art/Controller/Animations/General@Born.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Born.FBX"
+      ]
+    },
+    {
+      "guid": "95cb5f5969c8e2b4cb94e94041fea1e9",
+      "source": "Art/Controller/Animations/General@Charge.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Charge.FBX"
+      ]
+    },
+    {
+      "guid": "ce9956b18472ba9479f4c8bd53200d55",
+      "source": "Art/Controller/Animations/General@Dash.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Dash.FBX"
+      ]
+    },
+    {
+      "guid": "9c24b5650d5ebc645a24f170aa753d0c",
+      "source": "Art/Controller/Animations/General@Dead.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Dead.FBX"
+      ]
+    },
+    {
+      "guid": "ecf614508e85c0b4f974cb22cb10eecc",
+      "source": "Art/Controller/Animations/General@Drink.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Drink.FBX"
+      ]
+    },
+    {
+      "guid": "b603ecaf2055d0343b50f38383da76f8",
+      "source": "Art/Controller/Animations/General@Fight.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Fight.FBX"
+      ]
+    },
+    {
+      "guid": "75b1c39552a4e8f42ab0790ff1e849fb",
+      "source": "Art/Controller/Animations/General@HeavyHit.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@HeavyHit.FBX"
+      ]
+    },
+    {
+      "guid": "3aaf6726f5e94124a9eb744c49a7089d",
+      "source": "Art/Controller/Animations/General@Hit.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Hit.FBX"
+      ]
+    },
+    {
+      "guid": "2c4eccc96ba6ab34db9528c1c3470418",
+      "source": "Art/Controller/Animations/General@Idle.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Idle.FBX"
+      ]
+    },
+    {
+      "guid": "2704554246035ea43910a2416f976c29",
+      "source": "Art/Controller/Animations/General@Magic1.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Magic1.FBX"
+      ]
+    },
+    {
+      "guid": "0084adbf2d6c0b94d839917d7ccac2c4",
+      "source": "Art/Controller/Animations/General@Magic2.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Magic2.FBX"
+      ]
+    },
+    {
+      "guid": "90d982ccee06daa4286e50a716b4bb7f",
+      "source": "Art/Controller/Animations/General@Magic3.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Magic3.FBX"
+      ]
+    },
+    {
+      "guid": "2947555b53548bd41a2588fde0671f94",
+      "source": "Art/Controller/Animations/General@Pickup.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Pickup.FBX"
+      ]
+    },
+    {
+      "guid": "30b563703af941b4b9ffa5dc87f68cc3",
+      "source": "Art/Controller/Animations/General@Rebirth.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Rebirth.FBX"
+      ]
+    },
+    {
+      "guid": "d4fa6fea0056e2142be87810c3988202",
+      "source": "Art/Controller/Animations/General@Roll.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Roll.FBX"
+      ]
+    },
+    {
+      "guid": "b359b43381022fb46af2a28d37d248dd",
+      "source": "Art/Controller/Animations/General@Run.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Run.FBX"
+      ]
+    },
+    {
+      "guid": "d8d93f65a2dc44a4e963867a916879c4",
+      "source": "Art/Controller/Animations/General@Stand.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Stand.FBX"
+      ]
+    },
+    {
+      "guid": "ef04fdd4758669b40a7cb6dcfc30eba0",
+      "source": "Art/Controller/Animations/General@Stun.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Stun.FBX"
+      ]
+    },
+    {
+      "guid": "4cd74992dca78544da47cb71e03d6681",
+      "source": "Art/Controller/Animations/General@Victory.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Victory.FBX"
+      ]
+    },
+    {
+      "guid": "332bba28496c0524c808a6e645817fcc",
+      "source": "Art/Controller/Animations/General@VictoryMaintain.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@VictoryMaintain.FBX"
+      ]
+    },
+    {
+      "guid": "4d46fc7982c916a42856efafba34acf2",
+      "source": "Art/Controller/Animations/General@Walk.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@Walk.FBX"
+      ]
+    },
+    {
+      "guid": "a1d98f01f907c3e4a94baddea6026f96",
+      "source": "Art/Controller/Animations/General@WalkBack.FBX",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Controller/Animations/General@WalkBack.FBX"
+      ]
+    },
+    {
+      "guid": "4610701a26b395741aae760781b07745",
+      "source": "Art/Heros/Boy01/Boy01.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Boy01.fbx"
+      ]
+    },
+    {
+      "guid": "23178090f030bb14ab312ec54cfc8499",
+      "source": "Art/Heros/Boy01/Boy01.mask",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Boy01.mask"
+      ]
+    },
+    {
+      "guid": "6712a67d68795914c98724184c18d2f8",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Born.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Born.fbx"
+      ]
+    },
+    {
+      "guid": "d40e49f8cdb5d8f4c8122a8b1a765c87",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Dash.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Dash.fbx"
+      ]
+    },
+    {
+      "guid": "c3f3a16e8a7c3b049a7bb68277b48692",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Dead.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Dead.fbx"
+      ]
+    },
+    {
+      "guid": "becbd8a62be6bdc4abceee2e68c64156",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Drink.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Drink.fbx"
+      ]
+    },
+    {
+      "guid": "18dc90e1d1b9c6a4e94e63f0c4cd17a9",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Fight.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Fight.fbx"
+      ]
+    },
+    {
+      "guid": "c9f94ec62a0880041a36f9fd6dd9655d",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@HeavyHit.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@HeavyHit.fbx"
+      ]
+    },
+    {
+      "guid": "01c3e1aede89ec441ba33287c38a0ec2",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Hit.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Hit.fbx"
+      ]
+    },
+    {
+      "guid": "936e0c59e52e3704e8d0e9ccea90b959",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Idle.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Idle.fbx"
+      ]
+    },
+    {
+      "guid": "d793f8e03b08dbc4b8025184559764dd",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@PickUp.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@PickUp.fbx"
+      ]
+    },
+    {
+      "guid": "2938ac469c99a1c47a71400329a9636d",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Rebirth.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Rebirth.fbx"
+      ]
+    },
+    {
+      "guid": "b44e40250773f7e439c7e2859faa96c6",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Roll.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Roll.fbx"
+      ]
+    },
+    {
+      "guid": "c6a8d07eb2c754948b47ed8087dc5b2d",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Run.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Run.fbx"
+      ]
+    },
+    {
+      "guid": "b0d9f206530b5ab438e68a6fba6bd5c6",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Stand.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Stand.fbx"
+      ]
+    },
+    {
+      "guid": "1fb255996a5d9fc478ffa43a79f179e1",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Stun.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Stun.fbx"
+      ]
+    },
+    {
+      "guid": "6f8a915bdfbdf2e43bc27de7f5b53367",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Victory.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Victory.fbx"
+      ]
+    },
+    {
+      "guid": "482606c94dfc31644a2e7f93c2587a3d",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@VictoryMaintain.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@VictoryMaintain.fbx"
+      ]
+    },
+    {
+      "guid": "0cd44551110184d468e3b277efa988ae",
+      "source": "Art/Heros/Boy01/Animations/NoWeapon/Boy01@Walk.fbx",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Animations/NoWeapon/Boy01@Walk.fbx"
+      ]
+    },
+    {
+      "guid": "b2473067442cf014ca3400e5a2d1d86a",
+      "source": "Code/Sources/Core/XAvatar/XAvatarAttachElement.cs",
+      "target": [
+        "LocalPackages/com.oathx.avatar/Runtime/Avatar/XAvatarAttachElement.cs"
+      ]
+    },
+    {
+      "guid": "d0bf1872780d1824287bbd404af46958",
+      "source": "Code/Sources/Core/XAvatar/XAvatarElement.cs",
+      "target": [
+        "LocalPackages/com.oathx.avatar/Runtime/Avatar/XAvatarElement.cs"
+      ]
+    },
+    {
+      "guid": "961028ed79811364d999b238d5e0047b",
+      "source": "Resources/Heros/Boy01/animatoroverridecontroller/NoWeapon.OverrideController",
+      "target": [
+        "Assets/Models/Hero/LegacyAnimation/Resources/Heros/Boy01/AnimatorOverrideController/NoWeapon.OverrideController"
+      ]
+    }
+  ]
+}

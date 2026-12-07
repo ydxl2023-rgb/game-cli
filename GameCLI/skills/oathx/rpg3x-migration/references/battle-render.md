@@ -134,3 +134,65 @@ GamePlugin 启动 IGameServer/LocalServer，XLocalRpc 专属工作线程持有 S
 HomeJoystick 已抽取为 Systems/Common/UI/UIJoystick.cs，预制为 Assets/Data/Widgets/Common/Micros/Joystick.prefab。组件只输出 pad-local axis、pressed、pressedChanged，提供 Cancel/BlocksPointer，不依赖 Home、Battle、Actor 或相机。主场景与未来战斗各自消费输入、转换相机方向、驱动角色并管理实例和订阅；不复制摇杆实现、不增加空接口或继承层。HomeWorld/HomeRenderWorld 已使用公共组件。移资产保留GUID及序列化字段。
 
 Unity脚本改名并移动后，除GUID外必须实际核对预制实例的序列化引用；遇到源资源引用存在但导入缓存失效，重新导入关联预制/场景并验证，不在运行时增加查找补丁掩盖资源问题。
+
+## 2026-12-07：渲染归入客户端程序集
+
+用户确认取消 rpg3x 独立渲染程序集。IRenderWorld.cs、ActorShape.cs（含 IActorShape）、XFightRenderer.cs 位于 client/Assets/Scripts/World/，编译到 Assembly-CSharp；删除 Systems/Fight/Render 和 oathx.battle.render.asmdef。保留 Oathx.Battle.Render 命名空间只是源码组织，不代表独立库。禁止重新创建独立渲染 asmdef/包。
+
+世界集成 PlayWorld/HomeWorld/HomeRenderWorld 仍位于 Systems/World；本次仅迁移渲染接口与公共实现。Oathx.Battle 仍是独立纯逻辑程序集，帧协议留在 Battle，渲染消费它，不引入反向依赖。资产迁移通过 AssetDatabase 保留原脚本 GUID，不改变现有接口及动画逻辑。
+
+## 2026-12-07：世界改为基类与虚方法
+
+用户确认：PlayWorld、VirtualWorld、DisplayWorld 直接继承 XActionStateMachine，不再保留 ILogicWorld/IRenderWorld 或新的世界接口。HomeVirtualWorld : VirtualWorld；HomeDisplayWorld : DisplayWorld；PlayWorld 持有 virtualWorld/displayWorld 基类句柄。LogicWorld/RenderWorld 及相应状态枚举、Home 子类已改名。
+
+VirtualWorld 在 Battle 内保留角色/工厂/帧管理和 Update(f64)，由状态机管理 Created/Initializing/Ready/Running/Paused/Stopped，state 从 GetCurrentState 读取，不维护第二套状态字段。Battle 引用 Oathx.Core 以继承原有纯 C# XActionStateMachine，仍保持 noEngineReferences；不将定点步长转换成 float。DisplayWorld 位于 Scripts/World，共享状态注册、Run/Pause、失败与关闭通知；Home 子类重写帧消费、显示更新和资源释放。公共行为使用 virtual，必须由子类提供的显示操作使用 abstract/override，不恢复接口包装。
+
+本条覆盖前文世界接口约定。保留 Home 实际场景加载/释放及帧消费顺序；未新增世界防御标记。
+
+## 2026-12-07：外部配置与统一生命周期
+
+PlayWorld、VirtualWorld、DisplayWorld 的初始化入口统一 Startup(WorldConfigure configuration)，更新为 Update，释放统一 Shutdown。删除世界的 Start/Close/Dispose/Load 旧入口，不添加兼容别名。虚拟世界保持 Update(f64)，显示世界保持 Update(float, float interpolation)，PlayWorld 保持 Update(float)。Shutdown 的返回不代表 Unity 异步卸载结束，完成仍通过 closed 通知。
+
+WorldConfigure 位于 Battle，包含 fightId 与 f64 deltaTime，不引用 Unity。HomeSystem 读取配置表构造 HomeWorldConfigure（场景、角色、出生点、tickRate），计算定点步长后传给 HomeWorld；HomeDisplayWorld 使用同一配置。导航和服务器角色数据就绪后，HomeWorld 构造 HomeVirtualWorldConfigure 并传入虚拟世界。世界内部不自行读取常量或场景配置表，构造函数不再接收世界 ID、步长和出生配置。HomeDisplayWorld 构造函数只绑定场景装配回调。
+
+## 2026-12-07：状态回调显式 bool 结果
+
+rpg3x 本地 Core 的 ActionStateNormal（进入/退出）、ActionStateUpdate 改为 bool，PlayWorld 及 Home 的状态回调同步改为 bool，拒绝处理用 return false，正常完成用 return true。禁止添加 void 适配层丢弃结果。UpdateMachine 返回更新结果，PlayWorld.Update 同步返回 bool；状态变更通知 ActionStateChanged 仍是 void 通知，不是可拒绝的操作回调。
+
+进入回调 false：移除未完成的新状态，不通知其已进入；PushState/SetState 返回 false。退出先移除状态再调用清理，退出 false 表示清理结果失败，不回滚已释放资源；PopState 返回结果。ClearOrBlockState 继续清理快照中其他状态并聚合结果，空栈清理成功；SetState 在清理失败时不进入新状态。Update false 仅报告本次未处理，不隐式退出、重试或添加防御状态。回调自身可能切换状态，必须保留其实际状态结果。
+
+验收覆盖拒绝进入、更新结果、失败退出、重入切换、关闭中的回调及实际 Home 重进；证据 runs/20261207-state-bool。此修改仅作用 rpg3x 的 LocalPackages，不自动修改 development 或其他产品。
+
+
+## 2026-12-07：按旧 UnitShape 装配角色
+
+- Entity.GetAvatar 只解析并输出外观数据；默认装备 → 当前装备覆盖 → IgnoreParts → 骨架/网格/挂点/控制器。空 Scale 在旧表代表未指定，保留默认 1。副手覆盖主手的顺序必须确定，不依赖字典迭代。
+- DisplayWorld 通过公共 ActorShapeFactory 异步装配，完成后 AddShape，再将对应 Actor 加入 VirtualWorld。不能恢复统一固定 prefab 的 Spawn 实现，不能把 Unity 形象放进 Battle Actor。
+- ActorShape 管模型、骨骼挂点、动画和姿态插值；旧 Shape 的 AI、NavMeshAgent 和伤害逻辑不迁入表现层。使用控制器已有武器姿态参数，不能把表现参数当作逻辑战斗状态。
+- XAvatarSystem 回调给出借用的缓存模板，调用方必须在回调内立即实例化，不能跨 yield 借用可能被 LRU 淘汰的对象。生成网格由缓存与活实例共享，最后持有者释放；不可淘汰缓存时直接销毁仍被实例引用的 Mesh。
+- 资源导入先做 GUID 闭包/冲突检查，复用已有包类型及已有资源；用 Unity API 清旧脚本、旧事件和处理材质。检查动画非人形曲线路径是否与最终骨架一致，不只验证 Animator 正在播放。
+- 装配验收必须含：外观覆盖/卸装回退、真实蒙皮运动、武器挂接、并发同/不同外观、缓存淘汰后的实例存活、加载中关闭、缺资源失败和最终生成 Mesh 释放。新资源只导入已验证的角色切片，不宣称所有装备均已迁移。
+
+
+## 2026-12-07：渲染消费合并到 DisplayWorld
+
+按用户要求删除 XFightRenderer（含脚本meta），不保留包装或兼容类。DisplayWorld 直接拥有 ActorShape 字典及 nextTick，提供虚方法 AddShape、Apply、Update、TryGetView、Shutdown。fightId 使用 Startup 传入的 configure，不增加镜像字段；释放状态使用现有状态机，不保留 disposed 标记。
+
+基类 Shutdown 进入 Unloading 并释放所有形象，再调用 OnShutdown；默认直接 CompleteClose。HomeDisplayWorld 仅重写 OnStartup/OnShutdown，处理场景、摇杆、相机和角色资源装配，异步卸载完毕后 CompleteClose。逻辑世界最终 Despawn 帧仍在显示世界 Shutdown 之前消费。
+
+验证：Unity 编译、角色外观、摇杆移动与动画、退出重进、加载取消及失败恢复 PASS ALL；code/architecture检查无issue；Assets内无XFightRenderer源码引用。证据 runs/20261207-display-world-merge。
+
+
+## 2026-12-07：Home 待机武器脱手的实际复现
+
+独立 Shape 截图不能代替 Home 接入验收。已确认 AddShape 禁用模型、Spawn 再激活会在默认设置下清掉 Animator 的 fight 参数，导致持武器角色退回无武器 Idle。ActorShape 应使用当前 Unity API keepAnimatorStateOnDisable 保留状态；验收必须在真实 Home 中检查 Spawn 后、停止移动后及反复禁用/激活后 GetBool(fight) 与左右手挂点位置。
+
+用户新要求：使用旧已生成的 Heros/Boy01 与 Weapons 资源，内部层级原样迁到 Assets/Data，依赖归 Data/Art 等目录。装备表 Elements 仍指向 XAvatarElement/XAvatarAttachElement .asset，不改成直接 prefab。修改 propCharacter.xlsx/propItem.xlsx 后正式导表；通过 XRes 读取含扩展名的 Assets/Data 完整路径。不要重新创建资源GUID，已导入资源用AssetDatabase.MoveAsset。
+
+配置1646处变更与导出一致性、467项Data资源路径与GUID、真实Home停止移动及3次禁用/激活后持武器待机均已验证。证据runs/20261207-equipment-data与runs/20261207-locomotion-fix。
+
+## 2026-12-07：移动动画验收不能只检查 speed
+
+原ACHero控制器从Fight按speed>0.1进入Run，同时Run在run=false且fight=true时立即返回Fight。ActorShape.SetLocomotion必须同步speed与run（阈值与原控制器0.1一致），停止时清run，不通过逐帧Play重启动画。
+
+真实Home验收应同时检查状态时间连续推进、多个非整周期采样点的实际蒙皮变形、松开输入回到持武器待机；仅检查speed>0或Animator当前状态不能证明动作正常。整周期前后模型姿态可能相同，变形检查需跨多个采样点。此次真实Home全流程PASS ALL，Console错误0。

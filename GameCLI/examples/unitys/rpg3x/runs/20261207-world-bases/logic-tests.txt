@@ -1,0 +1,71 @@
+PASS dispose before initialization
+PASS stopped cannot restart
+CORE PASS duplicate factory
+CORE PASS stable roster
+CORE PASS relations
+CORE PASS lookup
+CORE PASS missing lookup
+CORE PASS duplicate actor
+CORE PASS live factory protected
+CORE PASS camp relation refresh
+CORE PASS missing input waits
+CORE PASS duplicate queued frame
+CORE PASS unknown input actor
+CORE PASS duplicate input actor
+CORE PASS queued input protects roster
+CORE PASS ordered frames drain
+CORE PASS old input rejected
+CORE PASS destroy releases and refreshes
+CORE PASS repeat destroy harmless
+CORE PASS shutdown owns cleanup
+CORE PASS shutdown idempotent
+CORE PASS removed references cleared
+CORE PASS cleanup reports errors
+CORE PASS cleanup drains all actors after input and factory exceptions
+CORE PASS failed cleanup never repeats release
+CORE PASS actor mutation forbidden during tick
+CORE PASS shutdown forbidden during tick
+CORE PASS recursive tick forbidden
+CORE PASS caught reentry leaves valid step
+CORE PASS ALL 27
+PASS step before start rejected
+PASS constructor only captures configuration
+PASS run before ready rejected
+PASS start ends ready
+PASS ready does not simulate
+PASS startup emits ordered initial and spawn pose
+PASS double start rejected
+PASS manual movement does not search
+PASS manual position advances
+PASS paused update preserves tick and position
+PASS release stops without grid finish
+PASS invalid dt leaves tick and position unchanged
+PASS click route accepted
+PASS input replacement stops prior route
+PASS dispose terminal stopped
+PASS dispose emits despawn
+PASS dispose idempotent
+PASS disposed update rejected
+PASS all output ticks contiguous
+PASS step before start rejected
+PASS constructor only captures configuration
+PASS run before ready rejected
+PASS start ends ready
+PASS ready does not simulate
+PASS startup emits ordered initial and spawn pose
+PASS double start rejected
+PASS manual movement does not search
+PASS manual position advances
+PASS paused update preserves tick and position
+PASS release stops without grid finish
+PASS invalid dt leaves tick and position unchanged
+PASS click route accepted
+PASS input replacement stops prior route
+PASS dispose terminal stopped
+PASS dispose emits despawn
+PASS dispose idempotent
+PASS disposed update rejected
+PASS all output ticks contiguous
+PASS identical inputs reproduce command stream
+PASS FightFrame copies caller array
+PASS ALL 42

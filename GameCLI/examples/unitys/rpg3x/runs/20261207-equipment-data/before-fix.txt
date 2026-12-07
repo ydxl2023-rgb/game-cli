@@ -1,0 +1,21 @@
+RUNNING
+PASS DisplayWorld owns presentation in Assembly-CSharp
+PASS VirtualWorld directly inherits state machine
+PASS DisplayWorld directly inherits state machine
+PASS PlayWorld directly inherits state machine
+PASS Login exists
+PASS protocol rejection keeps Login available
+PASS Login exists
+PASS Host Login enters running Home
+PASS moved camera and joystick scripts remain bound
+PASS moved scene bindings remain attached
+PASS login applies server authorization
+PASS legacy missing scale defaults to one
+PASS default five body elements and two attachments
+PASS off hand selects sword and shield stance
+PASS prepared shape activated by spawn frame
+PASS equipped controller installed before Home ready
+FAIL System.Exception: spawn activation preserves armed stance
+  at HomePartitionProbe.Require (System.Boolean ok, System.String name) [0x00024] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:275 
+  at HomePartitionProbe+<Verify>d__7.MoveNext () [0x0039d] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:100 
+  at HomePartitionProbe+<Guard>d__6.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:62 

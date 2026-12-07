@@ -1,0 +1,280 @@
+using System;
+using System.Collections.Generic;
+using Oathx.Core;
+using UnityEngine;
+
+namespace Oathx.Battle.Render
+{
+    /// <summary>
+    /// Resource lifecycle independent from gameplay state.
+    /// </summary>
+    public enum DisplayWorldState
+    {
+        /// <summary>
+        /// Created presentation phase.
+        /// </summary>
+        Created,
+
+        /// <summary>
+        /// Loading presentation phase.
+        /// </summary>
+        Loading,
+
+        /// <summary>
+        /// Ready presentation phase.
+        /// </summary>
+        Ready,
+
+        /// <summary>
+        /// Running presentation phase.
+        /// </summary>
+        Running,
+
+        /// <summary>
+        /// Unloading presentation phase.
+        /// </summary>
+        Unloading,
+
+        /// <summary>
+        /// Closed presentation phase.
+        /// </summary>
+        Closed,
+
+        /// <summary>
+        /// Failed presentation phase.
+        /// </summary>
+        Failed
+    }
+
+    /// <summary>
+    /// Owns shared presentation lifecycle and overridable frame consumption.
+    /// </summary>
+    public abstract class DisplayWorld : XActionStateMachine
+    {
+        /// <summary>
+        /// Owned actor shapes indexed by logical identity.
+        /// </summary>
+        private readonly Dictionary<int, ActorShape> shapes = new Dictionary<int, ActorShape>();
+
+        /// <summary>
+        /// Next expected simulation frame.
+        /// </summary>
+        private long nextTick;
+
+        /// <summary>
+        /// Configuration supplied by the world owner.
+        /// </summary>
+        protected WorldConfigure configure
+        { get; private set; }
+
+        /// <summary>
+        /// Current presentation phase.
+        /// </summary>
+        public DisplayWorldState state
+        {
+            get
+            {
+                return (DisplayWorldState)GetCurrentState().state;
+            }
+        }
+
+        /// <summary>
+        /// Resource unloading completion.
+        /// </summary>
+        public event Action closed;
+
+        /// <summary>
+        /// Loading failure.
+        /// </summary>
+        public event Action<Exception> failed;
+
+        /// <summary>
+        /// Register presentation phases without acquiring scene resources.
+        /// </summary>
+        protected DisplayWorld()
+        {
+            foreach (DisplayWorldState value in Enum.GetValues(typeof(DisplayWorldState)))
+                AddState(value, null);
+            SetState(DisplayWorldState.Created);
+        }
+
+        /// <summary>
+        /// Begin presentation loading with caller-owned configuration.
+        /// </summary>
+        /// <param name="configuration">World configuration supplied by the caller.</param>
+        public virtual void Startup(WorldConfigure configuration)
+        {
+            if (state != DisplayWorldState.Created)
+                throw new InvalidOperationException("Presentation can only start once.");
+
+            configure = configuration;
+            SetState(DisplayWorldState.Loading);
+            OnStartup();
+        }
+
+        /// <summary>
+        /// Enable presentation advancement after composition is ready.
+        /// </summary>
+        public virtual void Run()
+        {
+            if (state != DisplayWorldState.Ready)
+                throw new InvalidOperationException("Presentation is not ready.");
+
+            SetState(DisplayWorldState.Running);
+        }
+
+        /// <summary>
+        /// Suspend presentation advancement while retaining resources.
+        /// </summary>
+        public virtual void Pause()
+        {
+            if (state == DisplayWorldState.Running)
+                SetState(DisplayWorldState.Ready);
+        }
+
+        /// <summary>
+        /// Transfer a loaded shape before its actor is registered in the virtual world.
+        /// </summary>
+        /// <param name="actorId">Logical actor identity.</param>
+        /// <param name="shape">Owned actor presentation.</param>
+        public virtual void AddShape(int actorId, ActorShape shape)
+        {
+            shapes.Add(actorId, shape);
+            shape.transform.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// Consume an ordered simulation frame.
+        /// </summary>
+        /// <param name="frame">Presentation commands.</param>
+        public virtual void Apply(FightFrame frame)
+        {
+            if (state == DisplayWorldState.Unloading || state == DisplayWorldState.Closed)
+                throw new InvalidOperationException("Presentation cannot accept frames.");
+
+            if (frame == null || frame.fightId != configure.fightId || frame.tick != nextTick)
+                throw new InvalidOperationException("Expected the next frame of this fight.");
+
+            foreach (var cmd in frame.commands)
+            {
+                if (cmd.op == RenderOp.Despawn)
+                {
+                    shapes[cmd.actorId].Dispose();
+                    shapes.Remove(cmd.actorId);
+                    continue;
+                }
+
+                if (cmd.op == RenderOp.Spawn)
+                    shapes[cmd.actorId].transform.gameObject.SetActive(true);
+
+                var shape = shapes[cmd.actorId];
+                if (cmd.op == RenderOp.Pose)
+                    shape.Sample(new Vector3(cmd.position.X.Float, cmd.position.Y.Float, cmd.position.Z.Float),
+                        new Vector3(cmd.direction.X.Float, cmd.direction.Y.Float, cmd.direction.Z.Float));
+                else if (cmd.op == RenderOp.Locomotion)
+                    shape.SetLocomotion(cmd.speed.Float);
+                else if (cmd.op == RenderOp.PlayAnimation)
+                    shape.Play(cmd.animationName);
+                else
+                    shape.SetPosition(new Vector3(cmd.x.Float, shape.transform.localPosition.y, cmd.z.Float));
+            }
+
+            nextTick++;
+        }
+
+        /// <summary>
+        /// Advance presentation with fixed-step interpolation.
+        /// </summary>
+        /// <param name="deltaTime">Display frame duration.</param>
+        /// <param name="interpolation">Simulation remainder fraction.</param>
+        public virtual void Update(float deltaTime, float interpolation)
+        {
+            if (state == DisplayWorldState.Running)
+            {
+                foreach (var shape in shapes.Values)
+                    shape.Update(deltaTime, interpolation);
+            }
+        }
+
+        /// <summary>
+        /// Resolve an actor view.
+        /// </summary>
+        /// <param name="id">Actor identity.</param>
+        /// <param name="view">Matching transform.</param>
+        /// <returns>Whether the view exists.</returns>
+        public virtual bool TryGetView(int id, out Transform view)
+        {
+            bool found = shapes.TryGetValue(id, out var shape);
+            view = found ? shape.transform : null;
+
+            return found;
+        }
+
+        /// <summary>
+        /// Release owned presentation resources.
+        /// </summary>
+        public virtual void Shutdown()
+        {
+            if (state != DisplayWorldState.Unloading && state != DisplayWorldState.Closed)
+            {
+                SetState(DisplayWorldState.Unloading);
+
+                foreach (var shape in shapes.Values)
+                    shape.Dispose();
+
+                shapes.Clear();
+                OnShutdown();
+            }
+        }
+
+        /// <summary>
+        /// Acquire product presentation resources.
+        /// </summary>
+        protected abstract void OnStartup();
+
+        /// <summary>
+        /// Finish unloading after shared actor presentation has been released.
+        /// </summary>
+        protected virtual void OnShutdown()
+        {
+            CompleteClose();
+        }
+
+        /// <summary>
+        /// Report failure and guarantee owned resource cleanup.
+        /// </summary>
+        /// <param name="error">Failure encountered during presentation preparation.</param>
+        protected virtual void Fail(Exception error)
+        {
+            if (state != DisplayWorldState.Loading)
+                return;
+
+            SetState(DisplayWorldState.Failed);
+            try
+            {
+                failed?.Invoke(error);
+            }
+            finally
+            {
+                Shutdown();
+            }
+        }
+
+        /// <summary>
+        /// Complete resource unloading and release lifecycle observers.
+        /// </summary>
+        protected virtual void CompleteClose()
+        {
+            SetState(DisplayWorldState.Closed);
+            try
+            {
+                closed?.Invoke();
+            }
+            finally
+            {
+                closed = null;
+                failed = null;
+            }
+        }
+    }
+}
