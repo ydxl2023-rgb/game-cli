@@ -356,3 +356,11 @@ Master 不得再维护 homeRequested、homeCreated、closing、failed 等 Home �
 注册/注销允许重复时，不另加 responseRegistered；一次性 Home 回复在 Update 消费时注销协议，避免在 RPC 遍历中修改订阅。PlayWorld 是否启动使用已有 state，不另加 started。当前本地流程不额外建立请求 ID 跟踪；未来远端需求以实际通信契约单独设计。
 
 此修正覆盖先前 systems-style 审查中把 Master 四个字段判为必需状态的结论。审查应先检查框架已有职责，不以旧测试证明多余状态合理。输入历史、资源所有权和真实异步释放阶段需按实际用途区分，不机械删除所有 bool。
+
+## 2026-12-07：状态回调显式 bool 结果
+
+rpg3x 本地 Core 的 ActionStateNormal（进入/退出）、ActionStateUpdate 改为 bool，PlayWorld 及 Home 的状态回调同步改为 bool，拒绝处理用 return false，正常完成用 return true。禁止添加 void 适配层丢弃结果。UpdateMachine 返回更新结果，PlayWorld.Update 同步返回 bool；状态变更通知 ActionStateChanged 仍是 void 通知，不是可拒绝的操作回调。
+
+进入回调 false：移除未完成的新状态，不通知其已进入；PushState/SetState 返回 false。退出先移除状态再调用清理，退出 false 表示清理结果失败，不回滚已释放资源；PopState 返回结果。ClearOrBlockState 继续清理快照中其他状态并聚合结果，空栈清理成功；SetState 在清理失败时不进入新状态。Update false 仅报告本次未处理，不隐式退出、重试或添加防御状态。回调自身可能切换状态，必须保留其实际状态结果。
+
+验收覆盖拒绝进入、更新结果、失败退出、重入切换、关闭中的回调及实际 Home 重进；证据 runs/20261207-state-bool。此修改仅作用 rpg3x 的 LocalPackages，不自动修改 development 或其他产品。

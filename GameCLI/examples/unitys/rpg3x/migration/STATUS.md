@@ -334,3 +334,67 @@ Removed Master homeRequested/homeCreated/closing/failed, HomeWorld heroRequestId
 Validation: 28 PlayWorld lifecycle checks passed; real Unity login, rejection/retry, joystick movement/animation, normal return, cancellation during Load, injected running-world failure, and reentry passed. CodeVerify policy12 code and architecture checks: no errors. Console recorded one temporary test-marker sharing violation (HomePartitionProbe.Check), not a product exception; probe subsequently completed PASS ALL and has been removed. The injected failure is intentionally logged as a warning. No remote stale-response isolation is claimed.
 
 Evidence: runs/20261204-direct-system-flow. This supersedes the prior systems-style review that justified Master's mirrored lifecycle fields.
+
+## 2026-12-07 Render migration — self-tested
+
+Moved IRenderWorld, ActorShape and XFightRenderer from Systems/Fight/Render to Assets/Scripts/World using AssetDatabase with GUID checks. Deleted the independent oathx.battle.render asmdef and old folder; retained namespaces and APIs. Existing Home/PlayWorld integration stays under Systems/World. Battle frame contracts remain in the independent pure logic assembly. No gameplay changes or new wrappers.
+
+Verified: actual renderer assembly is Assembly-CSharp; Unity Login/Home entry, joystick motion and animation, return, loading cancellation, injected failure recovery and reentry PASS ALL. Console has zero errors. CodeVerify code and architecture checks have zero errors. Source drift check current (559 files). Temporary Editor migration/test helpers archived and removed. Historical runs retain their original paths as evidence of earlier revisions.
+
+Evidence: runs/20261207-render-migration.
+
+## 2026-12-07 World base classes — self-tested
+
+Renamed LogicWorld/HomeLogicWorld to VirtualWorld/HomeVirtualWorld and RenderWorld/HomeRenderWorld to DisplayWorld/HomeDisplayWorld. Removed world interfaces. PlayWorld owns VirtualWorld and DisplayWorld handles. All three bases directly inherit XActionStateMachine. VirtualWorld now reads lifecycle from that state machine while retaining f64 simulation updates, factory/actor ownership and ordered frames. Added Oathx.Core reference to Battle for its non-MonoBehaviour state machine; noEngineReferences remains true. DisplayWorld shares lifecycle registration, run/pause and failure/closed notifications; Home overrides presentation operations and owns scene resources. No interface adapters or mirrored lifecycle flags added.
+
+Reference: existing XActionStateMachine AddState/SetState/GetCurrentState; existing Home loading/disposal sequence retained. AssetDatabase moves preserved script GUIDs. Source drift: current, 559 files.
+
+Validation: 27 core + 42 Home simulation checks pass; Unity checks direct base types and completes real Login/Home, joystick motion/animation, loading cancellation, failure cleanup and reentry (PASS ALL). Console zero errors. CodeVerify code/architecture zero errors. Evidence and adapted repeatable pure logic tests are in runs/20261207-world-bases. Temporary Editor probe removed. Earlier historical test projects retain old class paths and should not be used for the current revision.
+
+## 2026-12-07 Unified world startup — self-tested
+
+World lifecycle entry points are Startup(WorldConfigure), Update and Shutdown. Removed PlayWorld Start/Close and display Load/Dispose entry points. WorldConfigure supplies fightId and fixed deltaTime. HomeSystem resolves Excel settings into HomeWorldConfigure; HomeWorld forwards it to display startup and creates HomeVirtualWorldConfigure after navigation/server hero data are ready. VirtualWorld constructor now only registers states. No new lifecycle mirror fields or compatibility wrappers.
+
+Validation: 27 core + 42 Home logic tests; Unity configuration signature assertions and real Login/Home movement/animation, loading cancellation, failure cleanup, reentry all passed. Console zero errors; CodeVerify code/architecture zero errors. Generated VS projects include all three configuration files. Temporary Editor probe archived and removed. Updated tests for this lifecycle revision live in runs/20261207-world-startup/LogicTests; older runs are historical.
+
+## 2026-12-07 State callback bool results — self-tested
+
+Changed rpg3x Core ActionStateNormal and ActionStateUpdate delegates to bool. PlayWorld registered state callbacks and Home overrides return explicit outcomes; OnReadyEnter rejects closing/closed worlds with false. UpdateMachine and PlayWorld.Update propagate the update result. PushState removes rejected entry; SetState stops after unsuccessful exit cleanup. Pop/Clear return cleanup outcomes and never restore already-released resources. No extra flags, retry loops or void adapters. State-change notification remains a void observation.
+
+13 focused Core tests pass (accepted/rejected entry, update propagation, exit failure/draining, empty operations, exception and reentrant transitions). Existing 27 core roster + 42 Home logic checks pass. Unity real login, movement/animation, normal return, loading cancellation, injected failure recovery and reentry PASS ALL. CodeVerify code including modified Core and architecture: zero errors. Console zero errors. Temporary Editor probe archived then removed. Only rpg3x LocalPackages changed; development and other products untouched.
+
+Evidence: runs/20261207-state-bool. ClearOrBlockState now returns successful cleanup (empty stack true), superseding old changed-any-state semantics; current call sites were audited.
+
+
+## 2026-12-07：角色外观装配（self-tested）
+
+按旧 XUnitEntity.GetAvatar → XAvatarSystem → XShapeFactory/XUnitShape 迁移当前 Home 角色加载链：
+- HeroEntity.GetAvatar 输出纯数据 UnitAvatar：默认装备、当前装备覆盖、IgnoreParts、骨架、部件、挂点、控制器、缩放和脚底效果。副手控制器确定性覆盖主手；旧 Scale 缺失按 1 处理。
+- ActorShapeFactory 异步加载 Resources 依赖，复用 Oathx.Avatar 的骨架/换装模板，在缓存回调内立即实例化，再装配附件与控制器。HomeDisplayWorld 完成装配后把 Shape 交给 XFightRenderer，再启动 VirtualWorld；Spawn 激活已装配实例，不再为所有 Actor 复制固定 HomeHero.prefab。
+- ActorShape 仅负责模型、骨骼挂点、Animator 和帧插值。Battle Actor 不持有 Unity、Entity 或资源加载器。按原控制器 fight 参数选择持武器姿态，这是动画参数，不修改逻辑战斗状态。
+- 导入默认 10001 的部件/剑盾/动画/脚底效果以及 Cloth3 换装验证依赖，复用已有 GUID；清理旧脚本、NavMeshAgent、旧动画事件，材质适配 URP。骨架 root 调整为 Animator 的直接子节点，保持世界变换，使 root/... 武器曲线实际命中，避免武器悬空。
+- Avatar 合并网格修复骨骼索引偏移、bindposes 写回和并发加载签名匹配。XAvatarRenderer 对缓存和实例共享的生成 Mesh 计数，最后持有者释放；不允许缓存淘汰破坏仍显示的实例。
+
+验证：Unity 编译及错误控制台通过；Home 登录、移动动画、摇杆、退出重进、加载取消及失败恢复 PASS；默认外观、Cloth3 更换/卸装恢复、并发不同/相同外观、缓存容量 1 淘汰、实例隔离、缺资源失败、取消安装和最终 Mesh 释放 PASS。证据位于 runs/20261207-actor-appearance；独立只读审查与资源闭包位于 runs/20261207-avatar-resource-audit。
+
+边界：本轮未实现战斗血条、伤害/特效事件、装备界面实时刷新，以及全部英雄/装备资源导入。现有 Player 配置打包未完成的限制不因本轮 Resources 加载可运行而改变。
+
+
+## 2026-12-07：渲染消费合并到 DisplayWorld
+
+按用户要求删除 XFightRenderer（含脚本meta），不保留包装或兼容类。DisplayWorld 直接拥有 ActorShape 字典及 nextTick，提供虚方法 AddShape、Apply、Update、TryGetView、Shutdown。fightId 使用 Startup 传入的 configure，不增加镜像字段；释放状态使用现有状态机，不保留 disposed 标记。
+
+基类 Shutdown 进入 Unloading 并释放所有形象，再调用 OnShutdown；默认直接 CompleteClose。HomeDisplayWorld 仅重写 OnStartup/OnShutdown，处理场景、摇杆、相机和角色资源装配，异步卸载完毕后 CompleteClose。逻辑世界最终 Despawn 帧仍在显示世界 Shutdown 之前消费。
+
+验证：Unity 编译、角色外观、摇杆移动与动画、退出重进、加载取消及失败恢复 PASS ALL；code/architecture检查无issue；Assets内无XFightRenderer源码引用。证据 runs/20261207-display-world-merge。
+
+
+## 2026-12-07：装备资源归入 Data、待机与移动动画修复（self-tested）
+
+467项旧生成角色装备资源及依赖已归入Assets/Data，保留内部层级和原GUID；逐项路径/GUID检查通过。propCharacter/propItem共1646处路径完成更新、导出及运行数据一致性验证，资源入口统一XRes。
+
+ActorShape保留Animator禁用前状态，修复真实Home的AddShape/Spawn清掉fight造成待机脱手。移动同时设置speed与run，满足原控制器的Run/Fight过渡条件；此前仅设置speed导致Run刚进入即退出，动画时间反复归零。
+
+真实Home验收PASS ALL：连续5次Run时间递增、蒙皮顶点实际变形、停止后恢复Fight、3次禁用/激活后剑盾仍在左右手、退出重进、加载取消及失败恢复。Console错误0，code/architecture检查无issue。临时Editor脚本已归档移出Assets。证据runs/20261207-locomotion-fix；配置和迁移证据runs/20261207-equipment-data。
+
+范围仍为Boy01与Weapons依赖闭包；未宣称全部英雄资源迁移或Player发布验证完成。

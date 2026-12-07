@@ -17,3 +17,23 @@ Use PowerShell 7 (`pwsh.exe`). Never modify development as a side effect. Rpg3xS
 Current UI orientation (user correction, 2026-12-01): **1080×1920 portrait**. This supersedes the earlier landscape login request. Keep Login prefab layout, CanvasScaler reference resolution, Game View, Player screen orientation and UIStudio design consistent. Do not rerun historical landscape preparation scripts on current assets.
 
 World integration code lives in `client/Assets/Scripts/Systems/World/`: shared `PlayWorld.cs`, and one subdirectory per world (`Home/` initially). Do not restore IPlayWorld. HomeSystem/HomeEntity remain under Systems/Home. Preserve script GUIDs using AssetDatabase when reorganizing Unity assets.
+
+## 2026-12-07：渲染归入客户端程序集
+
+用户确认取消 rpg3x 独立渲染程序集。IRenderWorld.cs、ActorShape.cs（含 IActorShape）、XFightRenderer.cs 位于 client/Assets/Scripts/World/，编译到 Assembly-CSharp；删除 Systems/Fight/Render 和 oathx.battle.render.asmdef。保留 Oathx.Battle.Render 命名空间只是源码组织，不代表独立库。禁止重新创建独立渲染 asmdef/包。
+
+世界集成 PlayWorld/HomeWorld/HomeRenderWorld 仍位于 Systems/World；本次仅迁移渲染接口与公共实现。Oathx.Battle 仍是独立纯逻辑程序集，帧协议留在 Battle，渲染消费它，不引入反向依赖。资产迁移通过 AssetDatabase 保留原脚本 GUID，不改变现有接口及动画逻辑。
+
+## 2026-12-07：世界改为基类与虚方法
+
+用户确认：PlayWorld、VirtualWorld、DisplayWorld 直接继承 XActionStateMachine，不再保留 ILogicWorld/IRenderWorld 或新的世界接口。HomeVirtualWorld : VirtualWorld；HomeDisplayWorld : DisplayWorld；PlayWorld 持有 virtualWorld/displayWorld 基类句柄。LogicWorld/RenderWorld 及相应状态枚举、Home 子类已改名。
+
+VirtualWorld 在 Battle 内保留角色/工厂/帧管理和 Update(f64)，由状态机管理 Created/Initializing/Ready/Running/Paused/Stopped，state 从 GetCurrentState 读取，不维护第二套状态字段。Battle 引用 Oathx.Core 以继承原有纯 C# XActionStateMachine，仍保持 noEngineReferences；不将定点步长转换成 float。DisplayWorld 位于 Scripts/World，共享状态注册、Run/Pause、失败与关闭通知；Home 子类重写帧消费、显示更新和资源释放。公共行为使用 virtual，必须由子类提供的显示操作使用 abstract/override，不恢复接口包装。
+
+本条覆盖前文世界接口约定。保留 Home 实际场景加载/释放及帧消费顺序；未新增世界防御标记。
+
+## 2026-12-07：外部配置与统一生命周期
+
+PlayWorld、VirtualWorld、DisplayWorld 的初始化入口统一 Startup(WorldConfigure configuration)，更新为 Update，释放统一 Shutdown。删除世界的 Start/Close/Dispose/Load 旧入口，不添加兼容别名。虚拟世界保持 Update(f64)，显示世界保持 Update(float, float interpolation)，PlayWorld 保持 Update(float)。Shutdown 的返回不代表 Unity 异步卸载结束，完成仍通过 closed 通知。
+
+WorldConfigure 位于 Battle，包含 fightId 与 f64 deltaTime，不引用 Unity。HomeSystem 读取配置表构造 HomeWorldConfigure（场景、角色、出生点、tickRate），计算定点步长后传给 HomeWorld；HomeDisplayWorld 使用同一配置。导航和服务器角色数据就绪后，HomeWorld 构造 HomeVirtualWorldConfigure 并传入虚拟世界。世界内部不自行读取常量或场景配置表，构造函数不再接收世界 ID、步长和出生配置。HomeDisplayWorld 构造函数只绑定场景装配回调。

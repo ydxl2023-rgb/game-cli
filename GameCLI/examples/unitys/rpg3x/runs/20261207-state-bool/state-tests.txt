@@ -1,0 +1,14 @@
+PASS empty update returns false
+PASS accepted entry activates state
+PASS update result returned without implicit transition
+PASS rejected push preserves existing stack and suppresses notification
+PASS rejected replacement does not restore exited resources
+PASS empty clear succeeds and empty pop returns false
+PASS failed exit drains stack and blocks next entry
+PASS pop reports failed cleanup without restoring state
+PASS reentrant entry preserves actual current state
+PASS missing update callback succeeds
+PASS entry cancellation remains closed
+PASS exception removes incomplete entry
+PASS reentrant cleanup does not repeat exit
+PASS ALL 13

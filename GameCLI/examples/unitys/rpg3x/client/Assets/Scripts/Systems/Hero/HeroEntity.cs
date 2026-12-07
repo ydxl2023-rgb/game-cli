@@ -133,6 +133,68 @@ public sealed class HeroEntity : UnitEntity
     }
 
     /// <summary>
+    /// Resolve default parts, equipped replacements and hidden parts like the original unit entity.
+    /// </summary>
+    /// <returns>A detached appearance description without scene objects.</returns>
+    public UnitAvatar GetAvatar()
+    {
+        var character = GetCharacter();
+
+        var avatar = new UnitAvatar
+        {
+            skeleton = character.Skeleton,
+            overrideController = character.OverrideController,
+            scale = character.MissingFields.Split(',').Contains("Scale") ? 1 : character.Scale,
+            shadow = character.Shadow
+        };
+
+        var parts = new SortedDictionary<int, Config.Item>();
+        foreach (var id in character.Equips)
+        {
+            var item = Config.Excel.itemConfig[id];
+            parts[item.PartType] = item;
+        }
+
+        foreach (var item in equipment.Values)
+            parts[item.partType] = Config.Excel.itemConfig[item.configurationId];
+
+        foreach (var item in equipment.Values)
+        {
+            foreach (var part in Config.Excel.itemConfig[item.configurationId].IgnoreParts)
+                parts.Remove(part);
+        }
+
+        foreach (var item in parts.Values)
+        {
+            // Main hand precedes off hand, which selects the combined weapon stance.
+            if ((item.PartType == UnitEquipmentParts.weapon || item.PartType == UnitEquipmentParts.assistant)
+                && !string.IsNullOrEmpty(item.OverrideController))
+            {
+                avatar.overrideController = item.OverrideController;
+                avatar.armed = true;
+            }
+
+            var elements = JsonConvert.DeserializeObject<string[]>(item.Elements);
+            if (item.BoneNogPoint == 0)
+            {
+                avatar.elements.AddRange(elements);
+            }
+            else
+            {
+                if (!avatar.attachments.TryGetValue(item.BoneNogPoint, out var attachments))
+                {
+                    attachments = new List<string>();
+                    avatar.attachments.Add(item.BoneNogPoint, attachments);
+                }
+
+                attachments.AddRange(elements);
+            }
+        }
+
+        return avatar;
+    }
+
+    /// <summary>
     /// Restore a complete snapshot after validating it without partial mutation.
     /// </summary>
     /// <param name="snapshot">Same-identity progression snapshot.</param>

@@ -1,4 +1,6 @@
 using System;
+using Newtonsoft.Json;
+using Oathx.Battle.Maths;
 using Oathx.Core;
 using UnityEngine;
 
@@ -45,11 +47,19 @@ public sealed class HomeSystem : RuntimeSystem
     /// <returns>Whether asynchronous loading was started.</returns>
     private bool InstallHome()
     {
+        var configure = JsonConvert.DeserializeObject<HomeWorldConfigure>(
+            Config.Excel.propConstById(Config.Excel.CONST_HOME_RUNTIME).Value);
+        if (configure.tickRate <= 0 || configure.tickRate > 120)
+            throw new InvalidOperationException("Invalid Home fixed tick rate.");
+
+        configure.scenePath = Config.Excel.propSceneById(Config.Excel.SCENE_HOME).Path;
+        configure.deltaTime = f64.Ratio(1, configure.tickRate);
+
         world = new HomeWorld();
         world.ready += OnReady;
         world.failed += OnFailure;
         world.closed += OnClosed;
-        world.Start();
+        world.Startup(configure);
 
         return true;
     }
@@ -59,7 +69,7 @@ public sealed class HomeSystem : RuntimeSystem
     /// </summary>
     private void UninstallHome()
     {
-        world?.Close();
+        world?.Shutdown();
     }
 
     /// <summary>

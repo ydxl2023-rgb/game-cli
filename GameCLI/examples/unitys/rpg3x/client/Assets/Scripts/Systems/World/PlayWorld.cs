@@ -50,6 +50,12 @@ public enum PlayWorldState
 public abstract class PlayWorld : XActionStateMachine
 {
     /// <summary>
+    /// Configuration supplied by the world owner.
+    /// </summary>
+    protected WorldConfigure configure
+    { get; private set; }
+
+    /// <summary>
     /// Active gameplay state, or None before startup and during disposal.
     /// </summary>
     public PlayWorldState state
@@ -77,13 +83,13 @@ public abstract class PlayWorld : XActionStateMachine
     /// <summary>
     /// Installed logic instance.
     /// </summary>
-    public ILogicWorld logicWorld
+    public VirtualWorld virtualWorld
     { get; protected set; }
 
     /// <summary>
     /// Installed presentation instance.
     /// </summary>
-    public IRenderWorld renderWorld
+    public DisplayWorld displayWorld
     { get; protected set; }
 
     /// <summary>
@@ -112,13 +118,15 @@ public abstract class PlayWorld : XActionStateMachine
     /// <summary>
     /// Prepare actors before entering the legacy Load state.
     /// </summary>
-    public void Start()
+    /// <param name="configuration">World configuration supplied by the caller.</param>
+    public virtual void Startup(WorldConfigure configuration)
     {
         if (state != PlayWorldState.None || isClosing || isClosed)
             throw new InvalidOperationException("A play world can only start once.");
 
         try
         {
+            configure = configuration;
             PrepareActors();
             if (isClosing || isClosed)
                 return;
@@ -134,7 +142,7 @@ public abstract class PlayWorld : XActionStateMachine
     /// <summary>
     /// Begin active gameplay only after readiness.
     /// </summary>
-    public void Run()
+    public virtual void Run()
     {
         if (isClosing || isClosed || state != PlayWorldState.Ready)
             throw new InvalidOperationException("Gameplay requires a ready world.");
@@ -153,28 +161,31 @@ public abstract class PlayWorld : XActionStateMachine
     /// Update the current gameplay state while the world is alive.
     /// </summary>
     /// <param name="deltaTime">Nonnegative finite application frame duration.</param>
-    public void Update(float deltaTime)
+    /// <returns>Whether the current state handled the update.</returns>
+    public virtual bool Update(float deltaTime)
     {
         if (float.IsNaN(deltaTime) || float.IsInfinity(deltaTime) || deltaTime < 0f)
             throw new ArgumentOutOfRangeException(nameof(deltaTime));
 
         if (state == PlayWorldState.None || isClosing || isClosed)
-            return;
+            return false;
 
         try
         {
-            UpdateMachine(deltaTime);
+            return UpdateMachine(deltaTime);
         }
         catch (Exception error)
         {
             Fail(error);
+
+            return false;
         }
     }
 
     /// <summary>
     /// Leave the active gameplay state before starting asynchronous cleanup once.
     /// </summary>
-    public void Close()
+    public virtual void Shutdown()
     {
         if (isClosing || isClosed)
             return;
@@ -221,145 +232,181 @@ public abstract class PlayWorld : XActionStateMachine
     /// <summary>
     /// Begin the Load phase.
     /// </summary>
-    protected virtual void OnLoadEnter()
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnLoadEnter()
     {
         BeginLoad();
+
+        return true;
     }
 
     /// <summary>
     /// Wait for the independent worlds without inspecting their loading details.
     /// </summary>
     /// <param name="deltaTime">Application frame duration.</param>
-    protected virtual void OnLoadUpdate(float deltaTime)
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnLoadUpdate(float deltaTime)
     {
-        if (logicWorld?.state == LogicWorldState.Ready && renderWorld?.state == RenderWorldState.Ready)
-            SetState(PlayWorldState.Ready);
+        if (virtualWorld?.state == VirtualWorldState.Ready && displayWorld?.state == DisplayWorldState.Ready)
+            return SetState(PlayWorldState.Ready);
+
+        return true;
     }
 
     /// <summary>
     /// Release loading-only presentation when leaving Load.
     /// </summary>
-    protected virtual void OnLoadExit()
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnLoadExit()
     {
+        return true;
     }
 
     /// <summary>
     /// Publish readiness; derived worlds choose when Run is invoked.
     /// </summary>
-    protected virtual void OnReadyEnter()
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnReadyEnter()
     {
         if (isClosing || isClosed)
-        {
-            ClearOrBlockState(null);
-
-            return;
-        }
+            return false;
 
         ready?.Invoke();
+
+        return true;
     }
 
     /// <summary>
     /// Advance ready-state presentation if required by the product.
     /// </summary>
     /// <param name="deltaTime">Application frame duration.</param>
-    protected virtual void OnReadyUpdate(float deltaTime)
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnReadyUpdate(float deltaTime)
     {
+        return true;
     }
 
     /// <summary>
     /// Release ready-only bindings.
     /// </summary>
-    protected virtual void OnReadyExit()
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnReadyExit()
     {
+        return true;
     }
 
     /// <summary>
     /// Install gameplay input and events.
     /// </summary>
-    protected virtual void OnFightEnter()
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnFightEnter()
     {
+        return true;
     }
 
     /// <summary>
     /// Advance active gameplay.
     /// </summary>
     /// <param name="deltaTime">Application frame duration.</param>
-    protected virtual void OnFightUpdate(float deltaTime)
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnFightUpdate(float deltaTime)
     {
         Advance(deltaTime);
+
+        return true;
     }
 
     /// <summary>
     /// Release gameplay input and events without unloading the scene.
     /// </summary>
-    protected virtual void OnFightExit()
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnFightExit()
     {
+        return true;
     }
 
     /// <summary>
     /// Product-specific death entry; no death rules are assumed by the base.
     /// </summary>
-    protected virtual void OnDeadEnter()
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnDeadEnter()
     {
+        return true;
     }
 
     /// <summary>
     /// Product-specific death update.
     /// </summary>
     /// <param name="deltaTime">Application frame duration.</param>
-    protected virtual void OnDeadUpdate(float deltaTime)
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnDeadUpdate(float deltaTime)
     {
+        return true;
     }
 
     /// <summary>
     /// Product-specific death exit.
     /// </summary>
-    protected virtual void OnDeadExit()
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnDeadExit()
     {
+        return true;
     }
 
     /// <summary>
     /// Product-specific reset entry.
     /// </summary>
-    protected virtual void OnResetEnter()
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnResetEnter()
     {
+        return true;
     }
 
     /// <summary>
     /// Product-specific reset update.
     /// </summary>
     /// <param name="deltaTime">Application frame duration.</param>
-    protected virtual void OnResetUpdate(float deltaTime)
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnResetUpdate(float deltaTime)
     {
+        return true;
     }
 
     /// <summary>
     /// Product-specific reset exit.
     /// </summary>
-    protected virtual void OnResetExit()
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnResetExit()
     {
+        return true;
     }
 
     /// <summary>
     /// Product-specific completion entry; this is not scene disposal.
     /// </summary>
-    protected virtual void OnOverEnter()
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnOverEnter()
     {
+        return true;
     }
 
     /// <summary>
     /// Product-specific completion update.
     /// </summary>
     /// <param name="deltaTime">Application frame duration.</param>
-    protected virtual void OnOverUpdate(float deltaTime)
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnOverUpdate(float deltaTime)
     {
+        return true;
     }
 
     /// <summary>
     /// Product-specific completion exit.
     /// </summary>
-    protected virtual void OnOverExit()
+    /// <returns>Whether the state callback completed.</returns>
+    protected virtual bool OnOverExit()
     {
+        return true;
     }
 
     /// <summary>
@@ -399,7 +446,7 @@ public abstract class PlayWorld : XActionStateMachine
         }
         finally
         {
-            Close();
+            Shutdown();
         }
     }
 
@@ -419,22 +466,26 @@ public abstract class PlayWorld : XActionStateMachine
     /// <summary>
     /// Start both worlds before enabling product input.
     /// </summary>
-    private void EnterFight()
+    /// <returns>Whether the state callback completed.</returns>
+    private bool EnterFight()
     {
         if (isClosing || isClosed)
-        {
-            ClearOrBlockState(null);
-
-            return;
-        }
-        if (logicWorld == null || renderWorld == null)
+            return false;
+        if (virtualWorld == null || displayWorld == null)
             throw new InvalidOperationException("Gameplay requires both worlds.");
 
         try
         {
-            logicWorld.Run();
-            renderWorld.Run();
-            OnFightEnter();
+            virtualWorld.Run();
+            displayWorld.Run();
+            if (!OnFightEnter())
+            {
+                ExitFight();
+
+                return false;
+            }
+
+            return true;
         }
         catch
         {
@@ -446,23 +497,24 @@ public abstract class PlayWorld : XActionStateMachine
     /// <summary>
     /// Detach product input and suspend both worlds when leaving active gameplay.
     /// </summary>
-    private void ExitFight()
+    /// <returns>Whether the state callback completed.</returns>
+    private bool ExitFight()
     {
         try
         {
-            OnFightExit();
+            return OnFightExit();
         }
         finally
         {
             try
             {
-                if (logicWorld?.state == LogicWorldState.Running)
-                    logicWorld.Pause();
+                if (virtualWorld?.state == VirtualWorldState.Running)
+                    virtualWorld.Pause();
             }
             finally
             {
-                if (renderWorld?.state == RenderWorldState.Running)
-                    renderWorld.Pause();
+                if (displayWorld?.state == DisplayWorldState.Running)
+                    displayWorld.Pause();
             }
         }
     }

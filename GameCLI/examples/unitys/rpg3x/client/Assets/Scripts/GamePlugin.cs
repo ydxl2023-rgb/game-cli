@@ -22,12 +22,15 @@ public class GamePlugin : XPlugin
     /// <returns>True when initialization completes.</returns>
     public override bool Install()
     {
+        Oathx.Avatar.XAvatarSystem.Initialize(new Oathx.Battle.Render.ActorAvatarLoader());
+
         return InstallUISystem();
     }
 
     /// <summary>Release plugin registration resources.</summary>
     public override void Uninstall()
     {
+        Oathx.Avatar.XAvatarSystem.DestroyAllAvatar();
     }
 
     /// <summary>Load configuration, entities and configured product systems.</summary>

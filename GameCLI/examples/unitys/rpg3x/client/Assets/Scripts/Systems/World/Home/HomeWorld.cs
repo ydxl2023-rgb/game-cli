@@ -3,7 +3,6 @@ using Oathx.Core;
 using Oathx.Rpc;
 using Oathx.Entity;
 using System.Globalization;
-using Newtonsoft.Json;
 using Oathx.Battle;
 using Oathx.Battle.Maths;
 using Oathx.Expression;
@@ -20,12 +19,12 @@ public sealed class HomeWorld : PlayWorld
     /// <summary>
     /// Configured Home defaults prepared before scene loading.
     /// </summary>
-    private HomeRuntimeSetting setting;
+    private HomeWorldConfigure setting;
 
     /// <summary>
     /// Presentation owner responsible for loading and unloading Unity resources.
     /// </summary>
-    private HomeRenderWorld presentation;
+    private HomeDisplayWorld presentation;
 
     /// <summary>
     /// Last observed application focus.
@@ -35,7 +34,7 @@ public sealed class HomeWorld : PlayWorld
     /// <summary>
     /// Pure logic owner for the loaded Home scene.
     /// </summary>
-    private HomeLogicWorld logic;
+    private HomeVirtualWorld logic;
 
     /// <summary>
     /// Current directional pointer control.
@@ -102,10 +101,7 @@ public sealed class HomeWorld : PlayWorld
     /// </summary>
     protected override void PrepareActors()
     {
-        setting = JsonConvert.DeserializeObject<HomeRuntimeSetting>(
-            Config.Excel.propConstById(Config.Excel.CONST_HOME_RUNTIME).Value);
-        if (setting.tickRate <= 0 || setting.tickRate > 120)
-            throw new InvalidOperationException("Invalid Home fixed tick rate.");
+        setting = (HomeWorldConfigure)configure;
 
         home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
     }
@@ -114,7 +110,8 @@ public sealed class HomeWorld : PlayWorld
     /// Wait for authoritative data before loading any scene resources.
     /// </summary>
     /// <param name="deltaTime">Application frame duration.</param>
-    protected override void OnLoadUpdate(float deltaTime)
+    /// <returns>Whether the state callback completed.</returns>
+    protected override bool OnLoadUpdate(float deltaTime)
     {
         if (loadingHero != null)
         {
@@ -132,29 +129,28 @@ public sealed class HomeWorld : PlayWorld
             LoadPresentation();
         }
 
-        base.OnLoadUpdate(deltaTime);
+        return base.OnLoadUpdate(deltaTime);
     }
 
     /// <summary>
     /// Home enters interactive play immediately after loading dependencies complete.
     /// </summary>
-    protected override void OnReadyEnter()
+    /// <returns>Whether the state callback completed.</returns>
+    protected override bool OnReadyEnter()
     {
         if (isClosing || isClosed)
-        {
-            base.OnReadyEnter();
-
-            return;
-        }
+            return false;
 
         Run();
-        base.OnReadyEnter();
+
+        return base.OnReadyEnter();
     }
 
     /// <summary>
     /// Enable manual control only after entering Fight.
     /// </summary>
-    protected override void OnFightEnter()
+    /// <returns>Whether the state callback completed.</returns>
+    protected override bool OnFightEnter()
     {
         logic.actor.SetInput(new AIMaster(logic.actor));
         previousInput = logic.actor.input;
@@ -162,12 +158,15 @@ public sealed class HomeWorld : PlayWorld
         cameraController.Follow(actorView);
         joystick.pressedChanged += OnJoystickPressedChanged;
         cameraController.SetPointerBlocker(joystick.BlocksPointer);
+
+        return true;
     }
 
     /// <summary>
     /// Detach active controls while keeping loaded scene resources intact.
     /// </summary>
-    protected override void OnFightExit()
+    /// <returns>Whether the state callback completed.</returns>
+    protected override bool OnFightExit()
     {
         if (joystick)
         {
@@ -187,6 +186,8 @@ public sealed class HomeWorld : PlayWorld
         pointerPressed = false;
         keyboardMoving = false;
         accumulated = 0;
+
+        return true;
     }
 
     /// <summary>
@@ -223,7 +224,7 @@ public sealed class HomeWorld : PlayWorld
             if (logic != null && presentation != null)
                 logic.frameProduced -= presentation.Apply;
             logic = null;
-            logicWorld = null;
+            virtualWorld = null;
             previousInput = null;
             loadingHero = null;
             XNetRpc.UnregisterProtocol(this);
@@ -233,7 +234,7 @@ public sealed class HomeWorld : PlayWorld
             keyboardMoving = false;
             pointerPressed = false;
             if (presentation != null)
-                presentation.Dispose();
+                presentation.Shutdown();
             else
                 CompleteClose();
         }
@@ -265,7 +266,7 @@ public sealed class HomeWorld : PlayWorld
             accumulated -= step;
         }
 
-        renderWorld.Update(deltaTime, (float)(accumulated / step));
+        displayWorld.Update(deltaTime, (float)(accumulated / step));
     }
 
     /// <summary>
@@ -312,14 +313,13 @@ public sealed class HomeWorld : PlayWorld
     /// </summary>
     private void LoadPresentation()
     {
-        presentation = new HomeRenderWorld(setting.fightId, setting.actorId);
-        renderWorld = presentation;
+        presentation = new HomeDisplayWorld(home.hero.GetAvatar(), InstallLogic, BindControls);
+        displayWorld = presentation;
 
         presentation.failed += Fail;
         presentation.closed += OnRenderClosed;
 
-        presentation.Load(Config.Excel.propSceneById(Config.Excel.SCENE_HOME).Path,
-            InstallLogic, BindControls);
+        presentation.Startup(setting);
     }
 
     /// <summary>
@@ -331,13 +331,21 @@ public sealed class HomeWorld : PlayWorld
         if (isClosing || isClosed)
             return;
 
-        var spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw);
-        logic = new HomeLogicWorld(map, setting.fightId, setting.actorId,
-            setting.campId, spawn, ToFixed(home.hero.GetPropertyValue(UnitProperty.Speed)),
-            f64.Ratio(1, setting.tickRate));
-        logicWorld = logic;
+        var configuration = new HomeVirtualWorldConfigure
+        {
+            fightId = setting.fightId,
+            deltaTime = setting.deltaTime,
+            actorId = setting.actorId,
+            campId = setting.campId,
+            map = map,
+            spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw),
+            speed = ToFixed(home.hero.GetPropertyValue(UnitProperty.Speed))
+        };
+
+        logic = new HomeVirtualWorld();
+        virtualWorld = logic;
         logic.frameProduced += presentation.Apply;
-        logic.Startup();
+        logic.Startup(configuration);
         logic.actor.SetInput(null);
         previousInput = null;
     }
@@ -364,7 +372,7 @@ public sealed class HomeWorld : PlayWorld
         presentation.failed -= Fail;
         presentation.closed -= OnRenderClosed;
         presentation = null;
-        renderWorld = null;
+        displayWorld = null;
         joystick = null;
         actorView = null;
         cameraController = null;
@@ -511,46 +519,4 @@ public sealed class HomeWorld : PlayWorld
     {
         return ExpressionFixed.Parse(value.ToString("R", CultureInfo.InvariantCulture));
     }
-}
-
-/// <summary>
-/// Local Home defaults exported from the product constant table.
-/// </summary>
-public sealed class HomeRuntimeSetting
-{
-    /// <summary>
-    /// Local actor identity.
-    /// </summary>
-    public int actorId
-    { get; set; }
-
-    /// <summary>
-    /// Local fight identity.
-    /// </summary>
-    public int fightId
-    { get; set; }
-
-    /// <summary>
-    /// Player camp.
-    /// </summary>
-    public int campId
-    { get; set; }
-
-    /// <summary>
-    /// Configured spawn X.
-    /// </summary>
-    public double spawnX
-    { get; set; }
-
-    /// <summary>
-    /// Configured spawn Z.
-    /// </summary>
-    public double spawnZ
-    { get; set; }
-
-    /// <summary>
-    /// Fixed logic frames per second.
-    /// </summary>
-    public int tickRate
-    { get; set; }
 }
