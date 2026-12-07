@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json.Linq;
+using Oathx.Widget.Editor;
 using Spine.Unity;
 using UnityEditor;
 using UnityEngine;
@@ -23,6 +24,132 @@ public static class MiniwowChapterSetup
         EditorApplication.update += Poll;
     }
 
+    /// <summary>Binds only the three existing source probability labels on the current recruitment page.</summary>
+    /// <param name="dryRun">Whether to report the exact aliases without changing the asset.</param>
+    /// <returns>The native label plan and formal Metadata generation result.</returns>
+    public static string BindCallProbabilities(bool dryRun)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+            throw new InvalidOperationException("Stop Play Mode before authoring recruitment bindings.");
+
+        string path = folder + "/UIRecruitCall.prefab";
+        var rows = new JArray();
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var nodes = root.GetComponentsInChildren<Transform>(true);
+            string[] aliases = { "FirstProbability", "SecondProbability", "ThirdProbability" };
+            string[] markers = { "FirstUnavailableVisible", "SecondUnavailableVisible",
+                "ThirdUnavailableVisible" };
+            for (int index = 0; index < aliases.Length; index++)
+            {
+                string original = "Call_heroSpine_" + index + "_probTxt";
+                string alias = aliases[index];
+                var label = nodes.Single(node => node.name == original || node.name == alias);
+                if (!label.GetComponent<Text>())
+                    throw new InvalidOperationException("Original probability label has no Text: " + original);
+
+                rows.Add(new JObject {
+                    ["source"] = original,
+                    ["currentName"] = label.name,
+                    ["bindingName"] = alias,
+                    ["zeroMarker"] = markers[index]
+                });
+                if (!dryRun)
+                {
+                    label.name = alias;
+                    RestoreCallUnavailable((RectTransform)label, markers[index]);
+                }
+            }
+
+            if (!dryRun)
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        var report = new JObject {
+            ["ok"] = true,
+            ["dryRun"] = dryRun,
+            ["path"] = path,
+            ["guid"] = AssetDatabase.AssetPathToGUID(path),
+            ["labels"] = rows
+        };
+        if (dryRun)
+            return report.ToString();
+
+        var preview = JObject.FromObject(WidgetMetadataPrefabGenerator.Generate(
+            path, nameof(UIRecruitCall), nameof(VMRecruitCall), true));
+        if (!(bool)preview["ok"])
+            throw new InvalidOperationException(preview.ToString());
+
+        var metadata = JObject.FromObject(WidgetMetadataPrefabGenerator.Generate(
+            path, nameof(UIRecruitCall), nameof(VMRecruitCall), false));
+        if (!(bool)metadata["ok"])
+            throw new InvalidOperationException(metadata.ToString());
+
+        AssetDatabase.SaveAssets();
+        report["metadataPreview"] = preview;
+        report["metadata"] = metadata;
+
+        return report.ToString();
+    }
+
+    /// <summary>Restores the source call-controller check marker using already imported independent sprites.</summary>
+    /// <param name="probability">Existing source label locating the unchanged candidate geometry.</param>
+    /// <param name="alias">Metadata name of the candidate's zero-chance container.</param>
+    private static void RestoreCallUnavailable(RectTransform probability, string alias)
+    {
+        var container = probability.parent.Find(alias) as RectTransform;
+        if (!container)
+        {
+            container = new GameObject(alias, typeof(RectTransform)).GetComponent<RectTransform>();
+            container.SetParent(probability.parent, false);
+        }
+
+        container.gameObject.layer = probability.gameObject.layer;
+        container.anchorMin = probability.anchorMin;
+        container.anchorMax = probability.anchorMax;
+        container.pivot = Vector2.up;
+        container.sizeDelta = new Vector2(120f, 120f);
+        // Source probability center (111,342); marker top-left (72,-6), both scaled by 1.5.
+        container.anchoredPosition = probability.anchoredPosition + new Vector2(-58.5f, 522f);
+        container.SetSiblingIndex(probability.GetSiblingIndex() + 1);
+        string[] names = { "SourceCallBackground", "SourceCallCheck" };
+        string[] images = { "common_bg_4", "common_icon_4_0" };
+        Vector2[] positions = { Vector2.zero, new Vector2(28.5f, -25.5f) };
+        Vector2[] sizes = { new Vector2(120f, 120f), new Vector2(70.5f, 58.5f) };
+        for (int index = 0; index < names.Length; index++)
+        {
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(folder + "/Call/" + images[index] + ".png");
+            if (!sprite)
+                throw new InvalidOperationException("Source call marker sprite is missing: " + images[index]);
+
+            var node = container.Find(names[index]) as RectTransform;
+            if (!node)
+            {
+                node = new GameObject(names[index], typeof(RectTransform), typeof(Image))
+                    .GetComponent<RectTransform>();
+                node.SetParent(container, false);
+            }
+
+            node.gameObject.layer = probability.gameObject.layer;
+            node.anchorMin = Vector2.up;
+            node.anchorMax = Vector2.up;
+            node.pivot = Vector2.up;
+            node.anchoredPosition = positions[index];
+            node.sizeDelta = sizes[index];
+            var image = node.GetComponent<Image>();
+            image.sprite = sprite;
+            image.raycastTarget = false;
+        }
+
+        container.gameObject.SetActive(false);
+    }
+
     /// <summary>Consumes one source-backed authoring request outside Play Mode.</summary>
     private static void Poll()
     {
@@ -34,10 +161,15 @@ public static class MiniwowChapterSetup
         try
         {
             AssetDatabase.Refresh();
+            JToken details = null;
             if (operation == "whistle")
                 InstallWhistle();
             else if (operation == "call")
                 InstallCall();
+            else if (operation == "call-probabilities-plan")
+                details = JObject.Parse(BindCallProbabilities(true));
+            else if (operation == "call-probabilities")
+                details = JObject.Parse(BindCallProbabilities(false));
             else if (operation == "map")
             {
                 InstallMap();
@@ -48,7 +180,7 @@ public static class MiniwowChapterSetup
 
             AssetDatabase.SaveAssets();
             File.WriteAllText("../tools/chapter-two/install-result.json",
-                new JObject { ["ok"] = true, ["operation"] = operation }.ToString());
+                new JObject { ["ok"] = true, ["operation"] = operation, ["details"] = details }.ToString());
         }
         catch (Exception error)
         {

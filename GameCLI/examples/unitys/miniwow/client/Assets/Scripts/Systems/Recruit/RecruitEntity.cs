@@ -84,7 +84,7 @@ public sealed class RecruitSave
     public int pendingCallFragments
     { get; set; }
 
-    /// <summary>Version of the approved local fixed-pool rule used by the pending result.</summary>
+    /// <summary>Version of the local starter-pool rule used by the pending result.</summary>
     public int pendingCallRuleVersion
     { get; set; }
 
@@ -167,6 +167,24 @@ public sealed class RecruitEntity : XEntity
         dialogueIndex = 0;
     }
 
+    /// <summary>Reads the current starter-pool probability without advancing its random stream.</summary>
+    /// <param name="saved">Detached ownership and recruitment state.</param>
+    /// <param name="step">Configured starter call and guaranteed first result.</param>
+    /// <param name="heroId">Actual candidate identity shown by the page.</param>
+    /// <returns>The candidate's probability between zero and one.</returns>
+    public float GetCallProbability(HomeVillageSave saved, RecruitStep step, int heroId)
+    {
+        if (saved.recruit.regularCount == 0)
+            return heroId == step.HeroID ? 1 : 0;
+
+        var rules = Excel.recruitHeroConfig.Values.Where(hero => hero.TaskID == step.ID)
+            .Select(hero => Excel.recruitResultConfig[hero.ID]).ToArray();
+        var available = GetAvailableCallRules(saved, rules);
+        var candidate = available.FirstOrDefault(rule => rule.ID == heroId);
+
+        return candidate == null ? 0 : (float)candidate.RepeatWeight / available.Sum(rule => rule.RepeatWeight);
+    }
+
     /// <summary>Commits the final conversation intention on an isolated village candidate.</summary>
     /// <param name="next">Detached transaction candidate.</param>
     /// <param name="step">Selected operation.</param>
@@ -217,7 +235,7 @@ public sealed class RecruitEntity : XEntity
         return Call(next, step, tasks, Guid.NewGuid().ToString("N"));
     }
 
-    /// <summary>Commits one idempotent fixed-pool draw using the approved local repeat rule.</summary>
+    /// <summary>Completes the configured starter roster before allowing repeat results.</summary>
     /// <param name="next">Detached inventory, ownership and receipt transaction.</param>
     /// <param name="step">Original cost and guaranteed first-result definition.</param>
     /// <param name="tasks">Current prerequisite receipts.</param>
@@ -253,7 +271,7 @@ public sealed class RecruitEntity : XEntity
 
         uint state = next.recruit.randomInitialized ? next.recruit.randomState
             : BitConverter.ToUInt32(Guid.NewGuid().ToByteArray(), 0);
-        int heroId = first ? step.HeroID : Draw(rules, ref state);
+        int heroId = first ? step.HeroID : Draw(GetAvailableCallRules(next, rules), ref state);
         bool owned = next.heroId == heroId || next.recruit.heroes.Contains(heroId);
         if (first && owned)
             return false;
@@ -275,7 +293,7 @@ public sealed class RecruitEntity : XEntity
         next.recruit.pendingCallReceipt = transactionId;
         next.recruit.pendingCallNewHero = !owned;
         next.recruit.pendingCallFragments = fragments;
-        next.recruit.pendingCallRuleVersion = 1;
+        next.recruit.pendingCallRuleVersion = 2;
         next.recruit.randomState = state;
         next.recruit.randomInitialized = true;
         next.recruit.callReceipts.Add(transactionId);
@@ -306,6 +324,18 @@ public sealed class RecruitEntity : XEntity
     {
         return step.RequiredBuildingLevel <= 0
             || saved.buildings.TryGetValue(step.BuildingID, out int level) && level >= step.RequiredBuildingLevel;
+    }
+
+    /// <summary>Keeps the original starter pool limited to missing heroes until its roster is complete.</summary>
+    /// <param name="saved">Actual ownership, independent of historical call count.</param>
+    /// <param name="rules">Configured original candidate weights.</param>
+    /// <returns>Missing starter candidates, or the repeat pool after all candidates are owned.</returns>
+    private static RecruitResult[] GetAvailableCallRules(HomeVillageSave saved, RecruitResult[] rules)
+    {
+        var missing = rules.Where(rule => rule.ID != saved.heroId
+            && !saved.recruit.heroes.Contains(rule.ID)).ToArray();
+
+        return missing.Length > 0 ? missing : rules;
     }
 
     /// <summary>Advances the persisted local LCG and selects a configured weight without modulo bias.</summary>

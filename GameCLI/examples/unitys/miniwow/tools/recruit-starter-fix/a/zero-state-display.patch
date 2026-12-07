@@ -1,0 +1,140 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/UI/UIRecruitCall.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/UI/UIRecruitCall.cs
+@@ -66,9 +66,15 @@
+         vm.FirstName = CommonText.Get(candidates[0].NameTextID);
+         vm.SecondName = CommonText.Get(candidates[1].NameTextID);
+         vm.ThirdName = CommonText.Get(candidates[2].NameTextID);
+-        vm.FirstProbability = FormatProbability(recruit.GetCallProbability(saved, step, candidates[0].ID));
+-        vm.SecondProbability = FormatProbability(recruit.GetCallProbability(saved, step, candidates[1].ID));
+-        vm.ThirdProbability = FormatProbability(recruit.GetCallProbability(saved, step, candidates[2].ID));
++        float firstProbability = recruit.GetCallProbability(saved, step, candidates[0].ID);
++        float secondProbability = recruit.GetCallProbability(saved, step, candidates[1].ID);
++        float thirdProbability = recruit.GetCallProbability(saved, step, candidates[2].ID);
++        vm.FirstProbability = FormatProbability(firstProbability);
++        vm.SecondProbability = FormatProbability(secondProbability);
++        vm.ThirdProbability = FormatProbability(thirdProbability);
++        vm.FirstUnavailableVisible = firstProbability <= 0;
++        vm.SecondUnavailableVisible = secondProbability <= 0;
++        vm.ThirdUnavailableVisible = thirdProbability <= 0;
+         bool result = saved.recruit.pendingCall != 0;
+         resultReceipt = saved.recruit.pendingCallReceipt;
+         vm.CallVisible = !result || calling.IsPlaying();
+@@ -162,9 +168,12 @@
+ 
+     /// <summary>Formats the source rounded basis-point probability without deciding the recruitment rule.</summary>
+     /// <param name="fraction">Effective probability supplied by the rule owner.</param>
+-    /// <returns>The source two-decimal percentage, including an explicit zero chance.</returns>
++    /// <returns>The source two-decimal percentage, or no text for the source unavailable state.</returns>
+     private static string FormatProbability(float fraction)
+     {
++        if (fraction <= 0)
++            return string.Empty;
++
+         double basisPoints = System.Math.Round(fraction * 10000d);
+ 
+         return (basisPoints / 100d).ToString("F2") + "%";
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/VM/VMRecruitCall.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/VM/VMRecruitCall.cs
+@@ -118,4 +118,16 @@
+     /// <summary>Current effective chance of the third source candidate.</summary>
+     [Binding(typeof(SyncText))]
+     string thirdProbability;
++
++    /// <summary>Whether the first candidate uses the original zero-chance check marker.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool firstUnavailableVisible;
++
++    /// <summary>Whether the second candidate uses the original zero-chance check marker.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool secondUnavailableVisible;
++
++    /// <summary>Whether the third candidate uses the original zero-chance check marker.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool thirdUnavailableVisible;
+ }
+--- a/examples/unitys/miniwow/client/Assets/Editor/MiniwowChapterSetup.cs
++++ b/examples/unitys/miniwow/client/Assets/Editor/MiniwowChapterSetup.cs
+@@ -40,6 +40,8 @@
+         {
+             var nodes = root.GetComponentsInChildren<Transform>(true);
+             string[] aliases = { "FirstProbability", "SecondProbability", "ThirdProbability" };
++            string[] markers = { "FirstUnavailableVisible", "SecondUnavailableVisible",
++                "ThirdUnavailableVisible" };
+             for (int index = 0; index < aliases.Length; index++)
+             {
+                 string original = "Call_heroSpine_" + index + "_probTxt";
+@@ -51,10 +53,14 @@
+                 rows.Add(new JObject {
+                     ["source"] = original,
+                     ["currentName"] = label.name,
+-                    ["bindingName"] = alias
++                    ["bindingName"] = alias,
++                    ["zeroMarker"] = markers[index]
+                 });
+                 if (!dryRun)
++                {
+                     label.name = alias;
++                    RestoreCallUnavailable((RectTransform)label, markers[index]);
++                }
+             }
+ 
+             if (!dryRun)
+@@ -90,6 +96,58 @@
+         report["metadata"] = metadata;
+ 
+         return report.ToString();
++    }
++
++    /// <summary>Restores the source call-controller check marker using already imported independent sprites.</summary>
++    /// <param name="probability">Existing source label locating the unchanged candidate geometry.</param>
++    /// <param name="alias">Metadata name of the candidate's zero-chance container.</param>
++    private static void RestoreCallUnavailable(RectTransform probability, string alias)
++    {
++        var container = probability.parent.Find(alias) as RectTransform;
++        if (!container)
++        {
++            container = new GameObject(alias, typeof(RectTransform)).GetComponent<RectTransform>();
++            container.SetParent(probability.parent, false);
++        }
++
++        container.gameObject.layer = probability.gameObject.layer;
++        container.anchorMin = probability.anchorMin;
++        container.anchorMax = probability.anchorMax;
++        container.pivot = Vector2.up;
++        container.sizeDelta = new Vector2(120f, 120f);
++        // Source probability center (111,342); marker top-left (72,-6), both scaled by 1.5.
++        container.anchoredPosition = probability.anchoredPosition + new Vector2(-58.5f, 522f);
++        container.SetSiblingIndex(probability.GetSiblingIndex() + 1);
++        string[] names = { "SourceCallBackground", "SourceCallCheck" };
++        string[] images = { "common_bg_4", "common_icon_4_0" };
++        Vector2[] positions = { Vector2.zero, new Vector2(28.5f, -25.5f) };
++        Vector2[] sizes = { new Vector2(120f, 120f), new Vector2(70.5f, 58.5f) };
++        for (int index = 0; index < names.Length; index++)
++        {
++            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(folder + "/Call/" + images[index] + ".png");
++            if (!sprite)
++                throw new InvalidOperationException("Source call marker sprite is missing: " + images[index]);
++
++            var node = container.Find(names[index]) as RectTransform;
++            if (!node)
++            {
++                node = new GameObject(names[index], typeof(RectTransform), typeof(Image))
++                    .GetComponent<RectTransform>();
++                node.SetParent(container, false);
++            }
++
++            node.gameObject.layer = probability.gameObject.layer;
++            node.anchorMin = Vector2.up;
++            node.anchorMax = Vector2.up;
++            node.pivot = Vector2.up;
++            node.anchoredPosition = positions[index];
++            node.sizeDelta = sizes[index];
++            var image = node.GetComponent<Image>();
++            image.sprite = sprite;
++            image.raycastTarget = false;
++        }
++
++        container.gameObject.SetActive(false);
+     }
+ 
+     /// <summary>Consumes one source-backed authoring request outside Play Mode.</summary>

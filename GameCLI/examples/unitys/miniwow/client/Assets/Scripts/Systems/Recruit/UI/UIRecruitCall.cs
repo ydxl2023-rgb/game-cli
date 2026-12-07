@@ -50,9 +50,10 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
 
     /// <summary>Projects authoritative inventory, original candidates and the saved result.</summary>
     /// <param name="village">Actual shared inventory and hero ownership.</param>
+    /// <param name="recruit">Rule owner supplying the current effective call probabilities.</param>
     /// <param name="step">Source-backed first-call rule.</param>
     /// <param name="gems">Current product Home premium-currency balance.</param>
-    public void Invalidate(HomeVillageEntity village, Config.RecruitStep step, long gems)
+    public void Invalidate(HomeVillageEntity village, RecruitEntity recruit, Config.RecruitStep step, long gems)
     {
         if (!vm)
             return;
@@ -65,6 +66,15 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         vm.FirstName = CommonText.Get(candidates[0].NameTextID);
         vm.SecondName = CommonText.Get(candidates[1].NameTextID);
         vm.ThirdName = CommonText.Get(candidates[2].NameTextID);
+        float firstProbability = recruit.GetCallProbability(saved, step, candidates[0].ID);
+        float secondProbability = recruit.GetCallProbability(saved, step, candidates[1].ID);
+        float thirdProbability = recruit.GetCallProbability(saved, step, candidates[2].ID);
+        vm.FirstProbability = FormatProbability(firstProbability);
+        vm.SecondProbability = FormatProbability(secondProbability);
+        vm.ThirdProbability = FormatProbability(thirdProbability);
+        vm.FirstUnavailableVisible = firstProbability <= 0;
+        vm.SecondUnavailableVisible = secondProbability <= 0;
+        vm.ThirdUnavailableVisible = thirdProbability <= 0;
         bool result = saved.recruit.pendingCall != 0;
         resultReceipt = saved.recruit.pendingCallReceipt;
         vm.CallVisible = !result || calling.IsPlaying();
@@ -154,6 +164,19 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         vm.CallingSkipClick = SkipCalling;
 
         return true;
+    }
+
+    /// <summary>Formats the source rounded basis-point probability without deciding the recruitment rule.</summary>
+    /// <param name="fraction">Effective probability supplied by the rule owner.</param>
+    /// <returns>The source two-decimal percentage, or no text for the source unavailable state.</returns>
+    private static string FormatProbability(float fraction)
+    {
+        if (fraction <= 0)
+            return string.Empty;
+
+        double basisPoints = System.Math.Round(fraction * 10000d);
+
+        return (basisPoints / 100d).ToString("F2") + "%";
     }
 
     /// <summary>Sends the displayed result identity without starting another economic operation.</summary>

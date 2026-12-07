@@ -106,4 +106,28 @@ public partial class VMRecruitCall : VM
     /// <summary>Original profession badge for the actual result hero.</summary>
     [Binding(typeof(SyncSprite))]
     string resultTradeIcon;
+
+    /// <summary>Current effective chance of the first source candidate.</summary>
+    [Binding(typeof(SyncText))]
+    string firstProbability;
+
+    /// <summary>Current effective chance of the second source candidate.</summary>
+    [Binding(typeof(SyncText))]
+    string secondProbability;
+
+    /// <summary>Current effective chance of the third source candidate.</summary>
+    [Binding(typeof(SyncText))]
+    string thirdProbability;
+
+    /// <summary>Whether the first candidate uses the original zero-chance check marker.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool firstUnavailableVisible;
+
+    /// <summary>Whether the second candidate uses the original zero-chance check marker.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool secondUnavailableVisible;
+
+    /// <summary>Whether the third candidate uses the original zero-chance check marker.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool thirdUnavailableVisible;
 }

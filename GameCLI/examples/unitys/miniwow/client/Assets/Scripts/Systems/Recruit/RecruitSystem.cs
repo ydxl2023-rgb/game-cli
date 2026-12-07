@@ -448,7 +448,7 @@ public sealed class RecruitSystem : RuntimeSystem
         {
             var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
             var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
-            widget.Invalidate(home.village, Config.Excel.recruitStepConfig[recruit.selectedStep],
+            widget.Invalidate(home.village, recruit, Config.Excel.recruitStepConfig[recruit.selectedStep],
                 home.Snapshot().profile.gem);
             var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
             widget.InvalidateTask(tasks.GetTrackedTask());
@@ -487,7 +487,7 @@ public sealed class RecruitSystem : RuntimeSystem
         }
 
         widget.PlayCalling(home.village.Snapshot().recruit.pendingCall);
-        widget.Invalidate(home.village, step, home.Snapshot().profile.gem);
+        widget.Invalidate(home.village, recruit, step, home.Snapshot().profile.gem);
         ReportProgress();
         XPluginUtility.FireEvent(new HomeVillageChanged());
     }
@@ -515,7 +515,7 @@ public sealed class RecruitSystem : RuntimeSystem
             return;
 
         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
-        widget.Invalidate(home.village, Config.Excel.recruitStepConfig[recruit.selectedStep],
+        widget.Invalidate(home.village, recruit, Config.Excel.recruitStepConfig[recruit.selectedStep],
             home.Snapshot().profile.gem);
     }
 

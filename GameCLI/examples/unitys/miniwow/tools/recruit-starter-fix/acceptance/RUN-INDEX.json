@@ -1,0 +1,1007 @@
+{
+  "sealedUtc": "2026-12-07T06:47:40.892004+00:00",
+  "overallAccepted": true,
+  "scope": "approved local starter-six pool repair, old count>=3 missing127, original probability/zero-marker UI, pending restart, original repeat fragments",
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\candidate01\\manifest.json",
+    "sha256": "2ee0bdac9b8227e07c1e21219cf4eca28e311955f645ba1e7de29202d6c28e4f",
+    "fileCount": 6373,
+    "changed": []
+  },
+  "finalIndependentState": {
+    "capturedUtc": "2026-12-07T06:35:06.278074+00:00",
+    "independentReadOnlyFinalCheck": true,
+    "candidate": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\candidate01\\manifest.json",
+      "sha256": "2ee0bdac9b8227e07c1e21219cf4eca28e311955f645ba1e7de29202d6c28e4f",
+      "fileCount": 6373,
+      "changed": []
+    },
+    "unityCLICommand": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "run",
+      "status"
+    ],
+    "unityCLIRawStdout": "{\"ok\":true,\"status\":\"completed\",\"message\":\"editor run state changed\",\"data\":{\"action\":\"status\",\"isPlaying\":false,\"isPaused\":false,\"isPlayingOrWillChangePlaymode\":false,\"respondedAtUtc\":\"2026-12-07T06:35:05.7161278Z\"},\"error\":{\"code\":\"\",\"message\":\"\"}}\n",
+    "unityCLIStderr": "",
+    "stopped": true,
+    "exactNativeNamespaceEqual": true,
+    "nativeValues": 7,
+    "activeBackup": false,
+    "userOriginalStillFiveHeroesFiveWhistles": true,
+    "protectedSourceNamespace": {
+      "path": "client/Library/GameCLI/RecruitStarterFix/20261207-135844-recruit-current-user-protected/full-native-namespace-stopped.json",
+      "bytes": 286991,
+      "sha256": "65d232fc2fc434950abc93dbda811719bb35d9015cacdfdf7ec6d5ac354dcfc1"
+    },
+    "latestNativeRead": {
+      "path": "client/Library/GameCLI/RecruitStarterFix/acceptance/final-native-namespace.json",
+      "bytes": 287019,
+      "sha256": "64557014f989c01dfbdd92819167bd84fe1b3b4212e397d5c46227be2bfcec33"
+    },
+    "dualArchives": [
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\20261207-135844\\native-original.json",
+        "sha256": "3c8c594383dae0e35b1df107cb6efc9c5427cb32ad9dc66060c94c4536578169"
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\local-backups\\20261207-135844\\native-original.json",
+        "sha256": "3c8c594383dae0e35b1df107cb6efc9c5427cb32ad9dc66060c94c4536578169"
+      }
+    ]
+  },
+  "realRoute": {
+    "source": "current protected chapter5-2 user copy",
+    "ownedHeroCounts": [
+      5,
+      6,
+      6
+    ],
+    "whistles": [
+      5,
+      4,
+      3
+    ],
+    "regularCounts": [
+      3,
+      4,
+      5
+    ],
+    "results": [
+      127,
+      127
+    ],
+    "fragments": [
+      0,
+      10
+    ],
+    "originalUserRestored": "five heroes/five whistles; next legitimate one-whistle draw yields127",
+    "task60540": "unchanged Active2/6",
+    "deploymentCount": 5
+  },
+  "inputProvenance": {
+    "source": {
+      "path": "client/Library/GameCLI/RecruitStarterFix/20261207-135844-recruit-current-user-protected/full-native-namespace-stopped.json",
+      "bytes": 286991,
+      "sha256": "65d232fc2fc434950abc93dbda811719bb35d9015cacdfdf7ec6d5ac354dcfc1"
+    },
+    "derivedTyped": {
+      "path": "client/Library/GameCLI/RecruitStarterFix/acceptance/current-native-derived-input-135844.json",
+      "bytes": 243502,
+      "sha256": "10f409aefde2df54f94918a77538315bac224f043cc507e42caf4007076746fe"
+    },
+    "nativeReadFromFileOnly": true,
+    "unityOperated": false,
+    "registryOperated": false,
+    "originalNativeIsRestorationAuthority": true,
+    "notOlderLiveObservation": true,
+    "current": {
+      "chapterId": 5,
+      "heroId": 125,
+      "heroes": [
+        129,
+        133,
+        139,
+        143
+      ],
+      "regularCount": 3,
+      "pendingCall": 0,
+      "whistles": 5,
+      "fragments139": 10,
+      "nativeEntries": 7
+    },
+    "rawUserInputKeptOutsideFormalTools": true
+  },
+  "runs": [
+    {
+      "run": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save",
+      "hasFailure": true,
+      "candidateBefore": {
+        "path": "client\\Library\\GameCLI\\RecruitStarterFix\\candidate01\\manifest.json",
+        "sha256": "2ee0bdac9b8227e07c1e21219cf4eca28e311955f645ba1e7de29202d6c28e4f",
+        "fileCount": 6373,
+        "changed": []
+      },
+      "candidateAfter": {
+        "path": "client\\Library\\GameCLI\\RecruitStarterFix\\candidate01\\manifest.json",
+        "sha256": "2ee0bdac9b8227e07c1e21219cf4eca28e311955f645ba1e7de29202d6c28e4f",
+        "fileCount": 6373,
+        "changed": []
+      },
+      "restoration": {
+        "exactNamespaceRestored": true,
+        "nativeValues": 7,
+        "soleRestorationSource": "client\\Library\\GameCLI\\RecruitStarterFix\\20261207-135844-recruit-current-user-protected\\protection.json",
+        "activeBackup": false
+      },
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/actual-current-input-before-recruitment.json",
+          "bytes": 728422,
+          "sha256": "b4371f1fb400cb0b406623a63faad41bc3d4124f1a94f3e0b5c7b97844eb40be"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/actual-detached-starter-boundaries.json",
+          "bytes": 14155,
+          "sha256": "dd2440e6c3e8cf84d59a3566d0ff954a0504d5f0c0472036037d6cc9acba03d2"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/business-console-baseline.json",
+          "bytes": 176,
+          "sha256": "a5236e6e71bdf080b7ba39e41c04dc6d12c69b3fb275ca6cc562e6c5ce7474af"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/candidate-after.json",
+          "bytes": 210,
+          "sha256": "9537d2374ca18654fbebbf3ad920bad9cbe96bb15151f3320c11c90952e8e22a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/candidate-before.json",
+          "bytes": 210,
+          "sha256": "9537d2374ca18654fbebbf3ad920bad9cbe96bb15151f3320c11c90952e8e22a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/domain-window-restored-3286617495890800.png",
+          "bytes": 489746,
+          "sha256": "a812298353ed8fecee5ede1a7cf2168d35f6ee10654b37985f07e2b3215094f2"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/domain-window-restored-3286627905430700.png",
+          "bytes": 481273,
+          "sha256": "a568d9d30e95b00e9c19e21881bac218180230424fa0f3fb32fe35954bf395fd"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/domain-window-restored-3286629290450900.png",
+          "bytes": 489463,
+          "sha256": "5c273cc18280a1d8ea2377e9ba489e7ef30a38c100dc47818dcf2b51ffd92016"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/exact-input-actually-loaded.json",
+          "bytes": 728421,
+          "sha256": "d4375044ae8d4a672e3c530ef7fcac50e41d49270412375a0538144443f27fd0"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/execution-contract.json",
+          "bytes": 442,
+          "sha256": "5a3cc33bf83158c51b54a3c8ef3666e64d94a293262d9aaeeafa273af42bae61"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/failure.json",
+          "bytes": 1726,
+          "sha256": "ba8b8847eca5dffc7540f52b48a957d81b22dfb144413cffbfd93bddc9d967b1"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/final-editor-status.json",
+          "bytes": 167,
+          "sha256": "2a27c7379f9cb054e120f697bb62b02f491ddb0a0459bfeda55faaa6e9b6838e"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/fixture-preferences.json",
+          "bytes": 243502,
+          "sha256": "00af98ae043da0ce54e9dbfd123447a223354adf7b860993bf6534cdd549f292"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/full-native-after.json",
+          "bytes": 287019,
+          "sha256": "64557014f989c01dfbdd92819167bd84fe1b3b4212e397d5c46227be2bfcec33"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/full-native-namespace-restored.json",
+          "bytes": 287019,
+          "sha256": "64557014f989c01dfbdd92819167bd84fe1b3b4212e397d5c46227be2bfcec33"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/input-opening-attributes.json",
+          "bytes": 722163,
+          "sha256": "b3aef3fb88dd413c3847b312ebf10ae46195a4bebdd1b9b462f40222728f2a85"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/input-provenance.json",
+          "bytes": 474,
+          "sha256": "63a65718ec0bc6512e45ec66c4e279d193584f8ed547e689a8f4f7795f8e46c1"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/mandatory-restoration-native-window.png",
+          "bytes": 325337,
+          "sha256": "772f8ac52a17c7b198d720cd949de324fd90b3e59f0b47288a9c3d62d7558e9d"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/native-after.json",
+          "bytes": 112,
+          "sha256": "68cb84d075fe045040b47c33c57faac144d54c4556d7c883dfbc939c0ef79be2"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/native-before.json",
+          "bytes": 112,
+          "sha256": "68cb84d075fe045040b47c33c57faac144d54c4556d7c883dfbc939c0ef79be2"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/native-cache-match.json",
+          "bytes": 110,
+          "sha256": "6d389d0efaf0033ab9b328a97fd79c50de1a8463dbe2935cc168d1eb54c00c5c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/original-play-console-before-teardown.json",
+          "bytes": 176,
+          "sha256": "ce56518a75be17c8bc61280b1881e1055cb3109809c994c801b5c6dcf1078420"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/party-observations.jsonl",
+          "bytes": 490157,
+          "sha256": "80696a4c0ad53bd72c25e19ab5620ae174cb32fcff6b1f2b5f821fa5a6b3338a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/pre-login-environment-3286625741616300.json",
+          "bytes": 55,
+          "sha256": "e7d015cb07f2e42749f139911e1fdcce53b8edddfe4adbae24f93fccdaad6953"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/pre-login-environment-3286628321535700.json",
+          "bytes": 56,
+          "sha256": "3f399c19bb85eeb98419efe73c0a33a58b08b28f9f4ba94a50871e7015ca550c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/pre-login-environment-3286708254785500.json",
+          "bytes": 55,
+          "sha256": "082f9886b116ffca7caa689229cf603e4499d985976d00bf7cfe357c55d57552"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/protection.json",
+          "bytes": 490,
+          "sha256": "b71a6197419bcd36021e8ee5a25d46f9cfd0272502c4ebbcbad33749c7918855"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/restart-viewport-environment-3286710315042200.json",
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/restoration-summary.json",
+          "bytes": 226,
+          "sha256": "393562c9b8c3c67eb1e1ef0797dc00bb086dd20f60ddf4ed1bcfb9871c442705"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/setup-console-before-business.json",
+          "bytes": 176,
+          "sha256": "be2e3ba6d6eee33e4bc4e14897ab7e8b6b1e7f31f65c4ee0f360d0b966d6bdbd"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/typed-backup.json",
+          "bytes": 429,
+          "sha256": "fc965cd2e738bcfe5c3392e1e8583a96cbe3540b2d0d7b5bc1dbf198d2dcef87"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/typed-restored.json",
+          "bytes": 372,
+          "sha256": "e977b7c09a54170633a6c05e3f891854f06360f871fccbd04d82e04c88532341"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/unity.jsonl",
+          "bytes": 1423411,
+          "sha256": "36827d722bc61a983e502ca45ff2c9f1bd07e06e403d7699400e338001b521b0"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/viewport-3286627685695100.json",
+          "bytes": 55,
+          "sha256": "8e878449582cf34e7e5f5fc2326068a920dd0578f614c404bf1bbace82534ead"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/viewport-3286628501587400.json",
+          "bytes": 56,
+          "sha256": "bb40a2c5d9cc124ae406f009e19eb7b9cf1d2b8913804e6f2e853e6411ef1262"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/viewport-3286710314744300.json",
+          "bytes": 56,
+          "sha256": "99c5aff8b271f054a954d53133c3cea8be6e3fef8d41fe7682045229098b7b5b"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/visible-editor-before-play.png",
+          "bytes": 487173,
+          "sha256": "531148eb18dbeb13c3f7cdc431c52eb5962745c1f593dd5344c0f13ced09b923"
+        }
+      ],
+      "runnerSources": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/starter-runner-sources-at-start/compile_observer.py",
+          "bytes": 2215,
+          "sha256": "acb1e12099b4ff415fd9df4edfe61a0d04e23c360627670e9648252c8a5873b6"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/starter-runner-sources-at-start/run_current.py",
+          "bytes": 8781,
+          "sha256": "7ea7c3b391b2509b492914d1445281e665b034963332bb4b9be364bea290fa3b"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-141844-party-recruit-starter-current-old-save/starter-runner-sources-at-start/StarterRecruitReviewObserver.cs",
+          "bytes": 14004,
+          "sha256": "2e2686a66e4cd6342c47c2ddee67db5641d5d7538fe257f004a3772c8934adf2"
+        }
+      ]
+    },
+    {
+      "run": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save",
+      "hasFailure": false,
+      "candidateBefore": {
+        "path": "client\\Library\\GameCLI\\RecruitStarterFix\\candidate01\\manifest.json",
+        "sha256": "2ee0bdac9b8227e07c1e21219cf4eca28e311955f645ba1e7de29202d6c28e4f",
+        "fileCount": 6373,
+        "changed": []
+      },
+      "candidateAfter": {
+        "path": "client\\Library\\GameCLI\\RecruitStarterFix\\candidate01\\manifest.json",
+        "sha256": "2ee0bdac9b8227e07c1e21219cf4eca28e311955f645ba1e7de29202d6c28e4f",
+        "fileCount": 6373,
+        "changed": []
+      },
+      "restoration": {
+        "exactNamespaceRestored": true,
+        "nativeValues": 7,
+        "soleRestorationSource": "client\\Library\\GameCLI\\RecruitStarterFix\\20261207-135844-recruit-current-user-protected\\protection.json",
+        "activeBackup": false
+      },
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/001-single-native-pointer-HornClick.json",
+          "bytes": 50,
+          "sha256": "ae16fdea9a73bc077f157e6391221f3742d87c642105588941dab182d351cadc"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/002-single-native-pointer-DrawClick.json",
+          "bytes": 50,
+          "sha256": "25c61c766fcfbb7f342d3d733b7bc1f58ab41771f951ca33968fecad45c55649"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/003-single-native-pointer-ResultCloseClick.json",
+          "bytes": 57,
+          "sha256": "22fe8ac3f16c5e23d1d19ec2fef4ef86e29be2957eb19b99f8318481e0e9e054"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/004-single-native-pointer-DrawClick.json",
+          "bytes": 50,
+          "sha256": "25c61c766fcfbb7f342d3d733b7bc1f58ab41771f951ca33968fecad45c55649"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/005-single-native-pointer-ResultCloseClick.json",
+          "bytes": 57,
+          "sha256": "22fe8ac3f16c5e23d1d19ec2fef4ef86e29be2957eb19b99f8318481e0e9e054"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/006-single-native-pointer-CloseClick.json",
+          "bytes": 51,
+          "sha256": "1294bd28b99bb568d59b43aeb75d8108670b2fc45e962a4781dc3448213f5135"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/actual-complete-starter-pool-image.json",
+          "bytes": 105,
+          "sha256": "363dc1c0b5211f87673377392c90b4408ae9f948c60499839828032075d3c1d8"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/actual-complete-starter-pool.png",
+          "bytes": 1647172,
+          "sha256": "5a38296c76c253b0deec5f54840aced09e2d335c3ed6ecdb664459327d248ac1"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/actual-current-input-before-recruitment.json",
+          "bytes": 728421,
+          "sha256": "b0c396d1234a1ddd89d47a419ce0e00e3f07d48bd36cafc079aa70efc57e664d"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/actual-horn-raycast-after-real-walking.json",
+          "bytes": 244,
+          "sha256": "2237a08e982dcc6245e956fefdab892d245d59fdeaa69cf2b1dfd5ae6d0d4494"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/actual127-result-before-acknowledgement-image.json",
+          "bytes": 104,
+          "sha256": "00180a23b4f1b028adfee92609a76956e13fd2dc8be53d3e03c09c774aa1cbc8"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/actual127-result-before-acknowledgement.png",
+          "bytes": 892031,
+          "sha256": "fa09dabb055efa3baa446d1dd5228fdd018d41732620ac0bca7574b2a68214a5"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/actual127-result-native-projection.json",
+          "bytes": 737391,
+          "sha256": "26ca8593d92f4149c91c93b9e4378594f53cd02dd4a03c7096e705ea58b660c1"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/business-console-baseline.json",
+          "bytes": 176,
+          "sha256": "4ac77b81847e799f54d4c50648e9185fc8367ecacaa6ed70ada0f79005e462bc"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/candidate-after.json",
+          "bytes": 210,
+          "sha256": "9537d2374ca18654fbebbf3ad920bad9cbe96bb15151f3320c11c90952e8e22a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/candidate-before.json",
+          "bytes": 210,
+          "sha256": "9537d2374ca18654fbebbf3ad920bad9cbe96bb15151f3320c11c90952e8e22a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/domain-window-restored-3286993588443000.png",
+          "bytes": 489746,
+          "sha256": "a812298353ed8fecee5ede1a7cf2168d35f6ee10654b37985f07e2b3215094f2"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/domain-window-restored-3287010654817500.png",
+          "bytes": 481273,
+          "sha256": "a568d9d30e95b00e9c19e21881bac218180230424fa0f3fb32fe35954bf395fd"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/domain-window-restored-3287012107636100.png",
+          "bytes": 489463,
+          "sha256": "5c273cc18280a1d8ea2377e9ba489e7ef30a38c100dc47818dcf2b51ffd92016"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/domain-window-restored-3287132665820300.png",
+          "bytes": 489463,
+          "sha256": "5c273cc18280a1d8ea2377e9ba489e7ef30a38c100dc47818dcf2b51ffd92016"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/exact-candidate-detached-boundaries-reused.json",
+          "bytes": 560,
+          "sha256": "11082f2ee55f775416f3bb07491500d661764441a86d5a93bda51ee4592af4e8"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/exact-input-actually-loaded.json",
+          "bytes": 728420,
+          "sha256": "4fbf1d70dc493a8b25252aba0dcebb7a8a8206ce91186558d5d582b40bc52afa"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/execution-contract.json",
+          "bytes": 442,
+          "sha256": "5a3cc33bf83158c51b54a3c8ef3666e64d94a293262d9aaeeafa273af42bae61"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/final-editor-status.json",
+          "bytes": 167,
+          "sha256": "7df0ee4b0032a579c55b0eb85e2b2ef2899055c0b4714ca439ba3a3d052089c9"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/first-real-call-acknowledged-once.json",
+          "bytes": 728522,
+          "sha256": "a7833613d5e34c2ee9d0834393651b0d6b8f72cd2752dd2e3c3b4355ac8d97d1"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/first-real-call-committed-before-original-reveal.json",
+          "bytes": 728935,
+          "sha256": "ee64bd9ae9830cf6700983e0ec066b38b79fda7dffbc528eeee844d09b206d8b"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/fixture-preferences.json",
+          "bytes": 243608,
+          "sha256": "55f96d4a70a66c8fd55b4fdb1f7d5e48f3daf8a55dc30e309166ba6d099fa815"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/full-native-after.json",
+          "bytes": 287019,
+          "sha256": "64557014f989c01dfbdd92819167bd84fe1b3b4212e397d5c46227be2bfcec33"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/full-native-namespace-restored.json",
+          "bytes": 287019,
+          "sha256": "64557014f989c01dfbdd92819167bd84fe1b3b4212e397d5c46227be2bfcec33"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/independent-whole-village-ledger-audit.json",
+          "bytes": 1904,
+          "sha256": "7c81c60ea0e4bac5020cf20bbe8f41f5de04636474da8b24d23f84cc1c9e671b"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/input-opening-attributes.json",
+          "bytes": 722163,
+          "sha256": "b3aef3fb88dd413c3847b312ebf10ae46195a4bebdd1b9b462f40222728f2a85"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/input-provenance.json",
+          "bytes": 474,
+          "sha256": "63a65718ec0bc6512e45ec66c4e279d193584f8ed547e689a8f4f7795f8e46c1"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/mandatory-restoration-native-window.png",
+          "bytes": 327182,
+          "sha256": "884efd307d2d1d09a23c1d97cf2871410cef68ca6b320d04441ddc121ccc9c34"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/native-after.json",
+          "bytes": 112,
+          "sha256": "d0d2246eaa6eb1a8a8fc647017a4783603ccbd109e894b6da727ec90d7826abc"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/native-before.json",
+          "bytes": 112,
+          "sha256": "d0d2246eaa6eb1a8a8fc647017a4783603ccbd109e894b6da727ec90d7826abc"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/native-cache-match.json",
+          "bytes": 110,
+          "sha256": "ec89690d8aeda41b562b85debe90ec5fed79658e83d93eac04d704954f8a872c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/native-complete-pool-after-repeat-ack.json",
+          "bytes": 737394,
+          "sha256": "8bc1ee03fe7acbd98a6cfac4e2b48bc6c41e629a786363823e1dd118c320de6e"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/native-complete-roster-probabilities.json",
+          "bytes": 737324,
+          "sha256": "d6816fa4921375806ec520be8afdce94500cd4ba55ba9d1319056a0297105a6c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/native-missing127-probabilities-and-zero-markers.json",
+          "bytes": 737143,
+          "sha256": "109d974562719c4a519f8b35c48a7f8cd7de59ba19f4abda0b8e5afb5e9c656f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/natural-arrival-60004-image.json",
+          "bytes": 105,
+          "sha256": "49eca009ef418ead908d8a43e09f9a7ca9e88d7118302f531ac1c6726e609f08"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/natural-arrival-60004.png",
+          "bytes": 1825318,
+          "sha256": "4899ca30d79a67fd0bc6e091178db90d4c0f84d34a92754da9a4b9d0131d0296"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/observations.jsonl",
+          "bytes": 974008,
+          "sha256": "d5d67f8ce711bf99c4ad7607c848eec5566146f6c8ac72d714c8be408f7f7414"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/old-save-before-first-real-call.json",
+          "bytes": 728443,
+          "sha256": "174edf9d01e452d1098adf82b4a49a10512c1ddec562a2496bed6e030e777d81"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/party-observations.jsonl",
+          "bytes": 1961712,
+          "sha256": "4b24cf35a574de5aa10183aba57fbdbf25b3cbee6e2abf1ab75e6b33a60a6289"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/pending127-after-full-stop-play.json",
+          "bytes": 728554,
+          "sha256": "c584f8ecbae9fe45a65bfed05a6c2266f1619600920d305170020006d2d85e7a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/pre-login-environment-3287010211960300.json",
+          "bytes": 55,
+          "sha256": "989397072e837f4f1110c2d30c129ce4786c932a64b717b42bba3b62f0617eb2"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/pre-login-environment-3287011117907500.json",
+          "bytes": 56,
+          "sha256": "38c45c32a1f9fd2539fd2d3c6a76ba62b95fe37ffb73d6d0e3d199fb03bf457a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/pre-login-environment-3287094161987800.json",
+          "bytes": 55,
+          "sha256": "082f9886b116ffca7caa689229cf603e4499d985976d00bf7cfe357c55d57552"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/pre-login-environment-3287213529033200.json",
+          "bytes": 55,
+          "sha256": "082f9886b116ffca7caa689229cf603e4499d985976d00bf7cfe357c55d57552"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/protection.json",
+          "bytes": 490,
+          "sha256": "e69aa571cc331f4a88e3473f5468145d06402a1c2cc02834f0cd5cf940565055"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/real-complete-roster-original-repeat-to-fragments-raw-manifest.json",
+          "bytes": 37518,
+          "sha256": "7c170e60ca59f6de45eb2d9f5bbdcb7e886a1afda57636c95b0af43aa8b76582"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/real-complete-roster-original-repeat-to-fragments-raw-source.json",
+          "bytes": 188,
+          "sha256": "b5b7c4e341a6c752e5d3a8275ba35daeac4c8dd1638266efa149aa0f0459b296"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/real-current-old-save-missing127-original-reveal-raw-manifest.json",
+          "bytes": 35418,
+          "sha256": "1c320f298e56cbda3acc66dd23009273573a200cbd764938da51f893505db955"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/real-current-old-save-missing127-original-reveal-raw-source.json",
+          "bytes": 188,
+          "sha256": "c33f0a9b56feeda0bd00142be3d2ac10a6238f44cb852b6d9e2a67386a5d5848"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/real-pending127-acknowledgement-and-complete-pool-raw-manifest.json",
+          "bytes": 7366,
+          "sha256": "18079315475e36bffeb83b03cebe39da2644cc303a30b4674b2c29ca2ca814fc"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/real-pending127-acknowledgement-and-complete-pool-raw-source.json",
+          "bytes": 188,
+          "sha256": "cb637ec54848df649a281ff5d34894cafd7bafe4d5d984ff88351125976a6ff6"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/recruit-result-complete-roster-repeat-image.json",
+          "bytes": 104,
+          "sha256": "c12c9a6f206a50be42abe5b80b3fa612addee51bebdea95e57045fc323ff51af"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/recruit-result-complete-roster-repeat.png",
+          "bytes": 863211,
+          "sha256": "8288d8f2af9fef0d51a81e6ec18dee766e3eec4d1beb73c008bca26b56a67daa"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/recruit-result-restored127-image.json",
+          "bytes": 104,
+          "sha256": "85be4b2cf443620a60cebddc2aac1a9b4bbd6b879ace891f51078f415346e9fb"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/recruit-result-restored127.png",
+          "bytes": 860361,
+          "sha256": "704b572682550b954bfabb80559e905223cd66c8cf7c917c76c646f9188bd4a1"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/restart-viewport-environment-3287096190822500.json",
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/restart-viewport-environment-3287215531440600.json",
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/restoration-summary.json",
+          "bytes": 226,
+          "sha256": "393562c9b8c3c67eb1e1ef0797dc00bb086dd20f60ddf4ed1bcfb9871c442705"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/same-play-after-original127-reveal.json",
+          "bytes": 176,
+          "sha256": "44b25a18f096af9d9e047c03b1e3e9d1e2beb12226d06177912486ebb8156742"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/same-play-after-recruitment-page-natural-cleanup.json",
+          "bytes": 176,
+          "sha256": "a7aec68e09de1a0785edc6811d6bed7dafeab674014e42429b901efc28efd57e"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/scoped-result.json",
+          "bytes": 587,
+          "sha256": "3a59252d350a0311039a7376b01ac765b9b6463245837c093ebed1c424fe051a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/second-real-call-complete-roster-committed.json",
+          "bytes": 729003,
+          "sha256": "c7a9db8b281629add644ba66e5c9f4952dd06eee1240782192e59a956db611b0"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/setup-console-before-business.json",
+          "bytes": 176,
+          "sha256": "334865b7dacfe74bb51f7dc21bc9456ae27b88640c6460892a39023f0ea57143"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/two-real-calls-original-results-acknowledged.json",
+          "bytes": 728589,
+          "sha256": "2d407204cc9eb6f69f2c05bcc4673376dbe1bd998c31432bde826676bd4fd911"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/typed-backup.json",
+          "bytes": 429,
+          "sha256": "1317452ea3f052d76a16be49a9d4341cee0377258b0038f9f5f8059cae74a0e7"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/typed-restored.json",
+          "bytes": 372,
+          "sha256": "e977b7c09a54170633a6c05e3f891854f06360f871fccbd04d82e04c88532341"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/unity.jsonl",
+          "bytes": 6078985,
+          "sha256": "bba533256f4928ef4f15f01f4addaf4eeaa1e7f89348b9fa5c7edefa81d47cf3"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/viewport-3287010430951900.json",
+          "bytes": 56,
+          "sha256": "d95d3d30df5dc32b4e2f1c0c1dede141c4c9792a4f0190bb402cdfc22075688c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/viewport-3287011321119800.json",
+          "bytes": 56,
+          "sha256": "020621b3600a6e04199206dd40c7f7db50c724998b5e267d90515721a03b02cb"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/viewport-3287096190562700.json",
+          "bytes": 56,
+          "sha256": "99c5aff8b271f054a954d53133c3cea8be6e3fef8d41fe7682045229098b7b5b"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/viewport-3287215531186900.json",
+          "bytes": 56,
+          "sha256": "65c023fc2149a1c5154debb87eb6ce9a3af0ecc6ccc4eacf389c1329303222a8"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/visible-editor-before-play.png",
+          "bytes": 489083,
+          "sha256": "2689f9a2efbe0def09c0297f318c392d6a30087d09682e136789b6cb4bc4f1cb"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-0-pointer.json",
+          "bytes": 402,
+          "sha256": "b14d8937d22007fd3b06f4763228dfd2c3127815cfcb0d23a56a80df92109dfc"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-0.json",
+          "bytes": 1157,
+          "sha256": "5ace1ecd8e198ab419bfa4a97b071275a47c6d07715aca9a15c844765faf9b9a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-1-pointer.json",
+          "bytes": 402,
+          "sha256": "785e9e1308ca0c663b1fee71a13e4da0ce4de1e8536d83524350bbbc6f2d67ec"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-1.json",
+          "bytes": 1159,
+          "sha256": "fc34633c1696642888483923ead8b94d92e275ab4c2885d4128b953e090091d0"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-2-pointer.json",
+          "bytes": 403,
+          "sha256": "36470bc1301f7e5edfb985c21aa25966c03db7999c9bcb901047fbd888ebc987"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-2.json",
+          "bytes": 1158,
+          "sha256": "95d1f4b7413936275dadeb7d7453d829faff15e588a5858faec2ff5e14ef19b7"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-3-pointer.json",
+          "bytes": 403,
+          "sha256": "8cac2f10a93fea88e8589b07a21bb1af2eea77f1f9c726956ed0befba028d630"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-3.json",
+          "bytes": 1161,
+          "sha256": "c5b8986315e2740466c07f5a65c671746ddf9ec94ed99f5a984f6a904d82a6ed"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-4-pointer.json",
+          "bytes": 404,
+          "sha256": "11a9361b3d0976339891b5cc2e86ddf2138bb202d7be70cf55a58070ea68cf71"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-4.json",
+          "bytes": 1161,
+          "sha256": "1e57e031c13b3a002f8c1ca60f22c72e262b631c3d540924d42a33626d914fa7"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-5-pointer.json",
+          "bytes": 404,
+          "sha256": "328d92423fb4979e8c122602aaafa9aa9663ae1b73a01dee10d31dd0c9e2cff8"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-5.json",
+          "bytes": 1160,
+          "sha256": "e724b1112d7ffe3a114676bbd49b02e511b44c6c9a7b9805cd1a8845715f8b62"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/walk-60004-6.json",
+          "bytes": 1161,
+          "sha256": "01e21f4edb70a070a1e76226798df64d207c1b522c4d303340e43101a0caa511"
+        }
+      ],
+      "runnerSources": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/starter-runner-sources-at-start/compile_observer.py",
+          "bytes": 2215,
+          "sha256": "acb1e12099b4ff415fd9df4edfe61a0d04e23c360627670e9648252c8a5873b6"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/starter-runner-sources-at-start/run_current.py",
+          "bytes": 10241,
+          "sha256": "da4810c3b66f11d9fb2c2beb06c649267f463e7007d04a4d9b947729e58ba22d"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-142515-party-recruit-starter-current-old-save/starter-runner-sources-at-start/StarterRecruitReviewObserver.cs",
+          "bytes": 14004,
+          "sha256": "2e2686a66e4cd6342c47c2ddee67db5641d5d7538fe257f004a3772c8934adf2"
+        }
+      ]
+    }
+  ],
+  "implementationEvidence": [
+    {
+      "path": "client/Library/GameCLI/RecruitStarterFix/code-final.json",
+      "bytes": 268860,
+      "sha256": "eaa8024260ffab2c7f33c29fecee911f26bfe78e5d2defadb105876744497250"
+    },
+    {
+      "path": "client/Library/GameCLI/RecruitStarterFix/architecture-final.json",
+      "bytes": 37364,
+      "sha256": "afef0dc333909a9257feb2add0cf4035cdf8450a18840067026050b4a5d666b6"
+    },
+    {
+      "path": "client/Library/GameCLI/RecruitStarterFix/compile-author.json",
+      "bytes": 199,
+      "sha256": "a3a0e7390202c2e0f41b551d63ab93340b59989e80350101bcb291b695c5380a"
+    },
+    {
+      "path": "client/Library/GameCLI/RecruitStarterFix/console-before-review.json",
+      "bytes": 239,
+      "sha256": "f817780fb9e309cdf5253b1957280471b1b92c353c7fc5a518ed41147108d4ef"
+    },
+    {
+      "path": "client/Library/GameCLI/RecruitStarterFix/setup-plan-native.json",
+      "bytes": 893,
+      "sha256": "a4006840dee6ffe6c2eae34f01bcfd9a7f5f63b0acde99c817f4d299f5681be5"
+    },
+    {
+      "path": "client/Library/GameCLI/RecruitStarterFix/setup-apply-native.json",
+      "bytes": 1924,
+      "sha256": "cc5b6b2d67b79ec0455a8ac3804e610b629262cd1f03fa0f84a310ea787c82e3"
+    }
+  ],
+  "productReportsAtSeal": [
+    {
+      "path": "tools/recruit-starter-fix/CANDIDATE.json",
+      "bytes": 689,
+      "sha256": "0e9837001a81b50b3f3845ab0ce4428a5e082d0a660dbfd1e170d784797ae18c"
+    },
+    {
+      "path": "tools/recruit-starter-fix/FINAL-INTEGRITY.json",
+      "bytes": 908,
+      "sha256": "a585b42d80bc506bb916d4657876528d193cdc988f823c9973b01fb4bed13475"
+    },
+    {
+      "path": "tools/recruit-starter-fix/IMPLEMENTATION-REVIEW.md",
+      "bytes": 2564,
+      "sha256": "4bd9b452d1658bc017dec07f3c34995988078c8c1617e614220a26594a41f32a"
+    },
+    {
+      "path": "tools/recruit-starter-fix/MECHANISMS.md",
+      "bytes": 3907,
+      "sha256": "9ff36deb5cb90f20a95fd5bd5e6d12779365948f71e71c1cfd91a04c2ed9d885"
+    },
+    {
+      "path": "tools/recruit-starter-fix/SOURCE-HASHES.json",
+      "bytes": 2550,
+      "sha256": "7585d8a9d7a1cb8ec769355ff52091bef3264dc208f988d35549098fd8bd8bc7"
+    },
+    {
+      "path": "tools/recruit-starter-fix/TOOL-FAILURES.json",
+      "bytes": 1332,
+      "sha256": "49c77119e6cdb32cc863373178b7df2499204d9da9a9b9547c5278b4ca91c59c"
+    }
+  ],
+  "independentToolsAndReports": [
+    {
+      "path": "tools/recruit-starter-fix/acceptance/audit_current.py",
+      "bytes": 6806,
+      "sha256": "daa19c9d58905728deae055f7067c93056144e75f225a202392eaea1ec2af329"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/compile_observer.py",
+      "bytes": 2215,
+      "sha256": "acb1e12099b4ff415fd9df4edfe61a0d04e23c360627670e9648252c8a5873b6"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/development-drift.json",
+      "bytes": 13925,
+      "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/FINAL-STATE.json",
+      "bytes": 2247,
+      "sha256": "54f8fd3542435d02299331c35f522bd1ac5ebf7b055299dc715ef3217425c547"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/INPUT-PROVENANCE.json",
+      "bytes": 982,
+      "sha256": "299d54deae4cace0a9d7a39f664d32e057685798b8c29bb5aebb8f1242747c67"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/PLAN.md",
+      "bytes": 7658,
+      "sha256": "f65f70f8ad12a317c1a5f9b9f064d1c35a7baee9d9a4bed661515548298666f2"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/PREPARATION-COMPILE.json",
+      "bytes": 815,
+      "sha256": "d08d973991eb64ad21247051e53ac34ff02597c2b9869276b9a5ad90c9b00418"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/PREPARATION-INDEX.json",
+      "bytes": 2201,
+      "sha256": "a6f62264d62f546bf2de83136a51dc857daad1b52ee6dc52cc09f9fc7c175cab"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/REPORT.md",
+      "bytes": 11498,
+      "sha256": "1eb67432df82b82ccd9b04e45a96f3283fa19e03630471c7cc7422e47c7fd427"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/run_current.py",
+      "bytes": 10241,
+      "sha256": "da4810c3b66f11d9fb2c2beb06c649267f463e7007d04a4d9b947729e58ba22d"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/seal_evidence.py",
+      "bytes": 8043,
+      "sha256": "d89ca569e9f851518cd86c376c2375e64be0c02316c40beb64d7c6acb990023b"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/SOURCE-REVIEW-FINAL.json",
+      "bytes": 5014,
+      "sha256": "fec2b6f0c721e599c06933fd507e979bc2e1ee340673e0bab691677792fc49fc"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/SOURCE-REVIEW.json",
+      "bytes": 6868,
+      "sha256": "077857336b9b1800b49cf738760d38890d05e8919c04ec156db8ef2ae644aee5"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/StarterRecruitReviewObserver.cs",
+      "bytes": 14004,
+      "sha256": "2e2686a66e4cd6342c47c2ddee67db5641d5d7538fe257f004a3772c8934adf2"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/STATIC-PREFAB-DELTA.json",
+      "bytes": 1341,
+      "sha256": "509fabccadfe8ea57fc3629d4546062ba8d12b7eb6533b0fd8941ae82acf2966"
+    }
+  ],
+  "mediaReview": [
+    {
+      "path": "tools/recruit-starter-fix/acceptance/media-review/build_index.py",
+      "bytes": 3699,
+      "sha256": "3c09ecec53605e7a5b441370fb22f09859559a34d965d2391a58a5162ecd4d8f"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/media-review/INDEX.json",
+      "bytes": 15160,
+      "sha256": "0364d093e7de7dcb7a9298e9e8ff2444f923511b27fb3802572989dc6930be46"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/media-review/REPORT.md",
+      "bytes": 2313,
+      "sha256": "99adb84d8d2652f81f6e5750b2e892f1a0340976541deca282aa6439087bf7f5"
+    }
+  ],
+  "limitations": [
+    "No original server algorithm or fixed order of143/127 is claimed",
+    "First139 and both next orders verified on detached actual transactions; not a new natural six-chapter run",
+    "Actual UI runtime covers missing127 and complete pool; initial139/two-missing probabilities have detached API and shared binding/source review",
+    "Old rule1/empty-receipt pending has detached JSON/rejection and unchanged production acknowledgement review; actual restart case is new rule2 result",
+    "No new all-size matrix or whole Inspector visual audit; three source text geometry/fonts remain exact and current real1080x1920 was observed",
+    "Existing127InitialGold500000 source/config unchanged; this repair adds no new wallet rule or purchased resources",
+    "No task database, Git commit/push or release actions"
+  ],
+  "toolFailures": "Retained failed141844 entry attempt, domain-token transitions, preparation compile reference limitation and M TOOL-FAILURES.json; none count as product passes",
+  "rawUserNamespaceKeptOutsideTools": true
+}

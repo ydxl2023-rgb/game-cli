@@ -1,0 +1,301 @@
+{
+  "reviewer": "R-media",
+  "status": "assigned-media-scope-complete-no-confirmed-visual-defect",
+  "unityProductOrUserSaveWrites": false,
+  "videoFullFramesExtracted": 1,
+  "cases": [
+    {
+      "label": "c01-missing127-reveal",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-142515-party-recruit-starter-current-old-save\\real-current-old-save-missing127-original-reveal-raw-manifest.json",
+        "sha256": "1c320f298e56cbda3acc66dd23009273573a200cbd764938da51f893505db955"
+      },
+      "encodedVideo": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-missing127-reveal\\review.mp4",
+        "sha256": "7e14767e6c51ea55df054570169b931ae690f0b4b72801547dedd000a3e3400c"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-missing127-reveal\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-missing127-reveal\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\890e996f68f14890bf9eb40b0948cc0b",
+        "sourceManifestSha256": "1c320f298e56cbda3acc66dd23009273573a200cbd764938da51f893505db955",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 232,
+        "seconds": 13.0086975,
+        "sha256": "7e14767e6c51ea55df054570169b931ae690f0b4b72801547dedd000a3e3400c"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-missing127-reveal\\scan.json",
+        "sha256": "d6e393d621ffa7486caba9339f9036bd7331f6f748537d1e1551e4e339b1a2da"
+      },
+      "metadata": {
+        "duration_seconds": 13.04,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 17.868,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\recruit-starter-fix-rmedia-c01-missing127-reveal\\quick\\timeline-atlas-01.jpg",
+          "sha256": "9f931eb6f2b944bc081504712472b8d2c764a70590ea770a4a7d09ec9ab8db35",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\recruit-starter-fix-rmedia-c01-missing127-reveal\\quick\\timeline-atlas-01.txt",
+            "sha256": "76af78a2b9f68130675c9c77de1f830d406e76363b20555fd3056e1cd85ff671"
+          }
+        }
+      ],
+      "inspect": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-missing127-reveal\\inspect.json",
+        "sha256": "92e9261732dbd92bca0ad2f6b5f81d77e650df0d795bc757dbe4c26e26a7faa9"
+      },
+      "readEventAtlas": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\recruit-starter-fix-rmedia-c01-missing127-reveal\\quick\\event-atlas-0007800-0012900ms.jpg",
+        "sha256": "06f8c87c79a85928d333d446500d6e942354ee1902e047a72a5c97386df4636f",
+        "textIndex": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\recruit-starter-fix-rmedia-c01-missing127-reveal\\quick\\event-atlas-0007800-0012900ms.txt",
+          "sha256": "3541dd8b9baf995e493bc5b03ed8757a38da225a4b224413cc4077ad2ddffda4"
+        },
+        "startSeconds": 7.8,
+        "endSeconds": 12.9
+      },
+      "necessaryFullFrame": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\recruit-starter-fix-rmedia-c01-missing127-reveal\\quick\\full-frame-000000000ms.png",
+        "sha256": "55db07233ecf35f11836523ef39e6ff0d8b3deba13618ed7be19de8587488882",
+        "timestampSeconds": 0.0,
+        "reason": "Timeline01 full-view probability and two zero-state marks are too small to verify complete 100.00 percent text or marker clipping; one full frame resolves this specific visibility gap.",
+        "toolOutput": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-missing127-reveal\\frame.json",
+          "sha256": "026f2886df53fa528e063c4acce4b0d9c12e90711c7ae610e1e52ef8fdbfc63d"
+        }
+      }
+    },
+    {
+      "label": "c01-pending127-ack",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-142515-party-recruit-starter-current-old-save\\real-pending127-acknowledgement-and-complete-pool-raw-manifest.json",
+        "sha256": "18079315475e36bffeb83b03cebe39da2644cc303a30b4674b2c29ca2ca814fc"
+      },
+      "encodedVideo": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-pending127-ack\\review.mp4",
+        "sha256": "eecad79719322b75d94db8e70e452e4acd5448aaed41b5a540ea0549c146305d"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-pending127-ack\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-pending127-ack\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\4b7b19165dde4726bda5baab9e9f2eae",
+        "sourceManifestSha256": "18079315475e36bffeb83b03cebe39da2644cc303a30b4674b2c29ca2ca814fc",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 45,
+        "seconds": 2.5504837,
+        "sha256": "eecad79719322b75d94db8e70e452e4acd5448aaed41b5a540ea0549c146305d"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-pending127-ack\\scan.json",
+        "sha256": "048bcdc6211f367c47e4044101ffe22fad497dde0a4f76c85ea545cae7e3e5cb"
+      },
+      "metadata": {
+        "duration_seconds": 2.6,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 17.424,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\recruit-starter-fix-rmedia-c01-pending127-ack\\quick\\timeline-atlas-01.jpg",
+          "sha256": "a6081334b39cca2f3ad7b7b7482c941d4e40ad115627a776b710edc364bd7170",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\recruit-starter-fix-rmedia-c01-pending127-ack\\quick\\timeline-atlas-01.txt",
+            "sha256": "2da88ea11950b43f02021f2a23d11e9ba15758fbedec920b4d907b8ee9e3c91e"
+          }
+        }
+      ],
+      "inspect": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-pending127-ack\\inspect.json",
+        "sha256": "6bd54fcfdcde88233f42925135acdb1ae3ee6d354403e27d73c7c259fd1a33dc"
+      },
+      "readEventAtlas": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\recruit-starter-fix-rmedia-c01-pending127-ack\\quick\\event-atlas-0000650-0002500ms.jpg",
+        "sha256": "ac0a5d3b4a6e9a849d2594f420ffe246da6dd82db1bd72d4b9927033e9e4ee37",
+        "textIndex": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\recruit-starter-fix-rmedia-c01-pending127-ack\\quick\\event-atlas-0000650-0002500ms.txt",
+          "sha256": "8fc21232ceb54ad1cfdf3db3bab5a11a1f6bc701de4722a0f8731f202b39236c"
+        },
+        "startSeconds": 0.65,
+        "endSeconds": 2.5
+      }
+    },
+    {
+      "label": "c01-complete-repeat",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-142515-party-recruit-starter-current-old-save\\real-complete-roster-original-repeat-to-fragments-raw-manifest.json",
+        "sha256": "7c170e60ca59f6de45eb2d9f5bbdcb7e886a1afda57636c95b0af43aa8b76582"
+      },
+      "encodedVideo": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-complete-repeat\\review.mp4",
+        "sha256": "95e93ea2d5c9c1fd1394a4c4c7a269fc3b85b0dcb02083f02fb646f29e9d1f64"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-complete-repeat\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-complete-repeat\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\34e35c5714564ba9b893eddde6d241a0",
+        "sourceManifestSha256": "7c170e60ca59f6de45eb2d9f5bbdcb7e886a1afda57636c95b0af43aa8b76582",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 246,
+        "seconds": 13.6312256,
+        "sha256": "95e93ea2d5c9c1fd1394a4c4c7a269fc3b85b0dcb02083f02fb646f29e9d1f64"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\acceptance\\independent-media\\c01-complete-repeat\\scan.json",
+        "sha256": "f783ca7b64c7908fecba44fbd1415c4c8aae328ecfc2280d08070f6b3a3b4c7d"
+      },
+      "metadata": {
+        "duration_seconds": 13.68,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 18.056,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\recruit-starter-fix-rmedia-c01-complete-repeat\\quick\\timeline-atlas-01.jpg",
+          "sha256": "93050ce967df7fb43349cdac656bf7181238126c53782f5e004f1eace267afed",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\recruit-starter-fix-rmedia-c01-complete-repeat\\quick\\timeline-atlas-01.txt",
+            "sha256": "28ece9120ce64bdf3b48376b5c18854a15141551290ed7bd524f3a91a82fedf2"
+          }
+        }
+      ]
+    }
+  ],
+  "readNativePoolImage": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-142515-party-recruit-starter-current-old-save\\actual-complete-starter-pool.png",
+    "sha256": "5a38296c76c253b0deec5f54840aced09e2d335c3ed6ecdb664459327d248ac1",
+    "dimensions": [
+      1080,
+      1920
+    ]
+  },
+  "candidateManifest": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\candidate01\\manifest.json",
+    "sha256": "2ee0bdac9b8227e07c1e21219cf4eca28e311955f645ba1e7de29202d6c28e4f"
+  },
+  "readMechanismSources": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\recruit-starter-fix\\MECHANISMS.md",
+      "sha256": "9ff36deb5cb90f20a95fd5bd5e6d12779365948f71e71c1cfd91a04c2ed9d885"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\recruit-starter-fix\\a\\MECHANISMS.md",
+      "sha256": "b291740048f048cb24f2305b4bbbc158aea7c700224c05490a378b2a1469841b"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\recruit-starter-fix\\a\\ZERO-STATE.md",
+      "sha256": "c620e692ad7206a03344b8f072bd0f0543c837a79df9bbe228888bb2e59b63ff"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-two\\source-controller-states.json",
+      "sha256": "7fe6bafedb37f3c713b75583897e7c6c72e02d714e0570d78ea0b55bbe84ddeb"
+    }
+  ],
+  "preservedEntryToolFailures": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-141844-party-recruit-starter-current-old-save\\failure.json",
+      "sha256": "ba8b8847eca5dffc7540f52b48a957d81b22dfb144413cffbfd93bddc9d967b1"
+    }
+  ],
+  "limitations": [
+    "Videos are 720x1280, native pool PNG is 1080x1920; no additional size matrix or Inspector session.",
+    "Exact economic values, receipt, no reroll across Stop/Play and runtime cleanup are independently audited by R, not inferred from media.",
+    "This natural UI chain covers missing127 100% and complete roster three33.33%; first139 and intermediate50% groups are not claimed as natural media coverage.",
+    "Original client pool/probability presentation is referenced; no original server selection algorithm is claimed."
+  ]
+}

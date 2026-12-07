@@ -73,6 +73,12 @@ public static class MiniwowRecruitTransactionProbe
             var candidate = home.village.Snapshot();
             candidate.heroId = 125;
             candidate.recruit.heroes = new HashSet<int> { 129, 133, 139 };
+            if (input.alreadyOwned)
+            {
+                candidate.recruit.heroes.Add(127);
+                candidate.recruit.heroes.Add(143);
+            }
+
             candidate.recruit.regularCount = 1;
             candidate.recruit.completed.Add(step.ID);
             candidate.recruit.pendingCall = 0;
