@@ -422,3 +422,73 @@ LocalServer按已导配置初始化完整锁定目录（实际5种英雄）、�
 独立验收：真实SQLite、生成RPC及MasterEntity，合成40独立英雄全量与隔离；大整数资源、章节、重启、v2子表逐字段保留、外键、失败回滚全部PASS。Unity实际登录、完整5英雄/章节初始化先于Home、模型动画/装备、加载取消、退出重进及失败恢复PASS ALL。首次探针从错误启动场景运行未加载GamePlugin，正确设置App启动场景后重跑通过；保留诊断记录。最终Unity编译通过、Console错误0、code/architecture无issue。验证与来源记录runs/20261207-master-entity，模块说明migration/modules/master-entity。
 
 未实现真实远端服务器、招募/主控切换协议、背包商店玩法；40英雄为隔离测试数据，不是默认赠送或新增40种美术配置。
+
+
+## 2026-12-07：TaskSystem 主流程驱动（self-tested，独立规则验收通过）
+
+新增TaskSystem/TaskEntity/TaskEvents，MasterEntity持有任务实体，英雄职责保留MasterSystem。propTask.xlsx导入小骑士第一章18条原始任务及章节顺序，TaskSystem由FunctionSystem配置启动。登录快照包含任务；HomeReady发布当前任务，完成与领奖分开；领奖提交后推进，60003/60004自动领取。TaskFinishTalk只接受当前FinishTalk任务，其他业务待后续服务端验证操作接入AdvanceTask，不提供任意客户端完成入口。
+
+SQL v4新增master_tasks，旧v3升级保留完整英雄、资源、章节及玩家身份。进度、奖励、领取状态和revision事务提交；重复领奖不重复奖励。TaskResponse只更新任务和资源，保留HeroEntity句柄。RPC回复沿用请求同名方法，修复首次验收发现未注册TaskUpdate hash的问题，未修改RPC库或生成器。
+
+独立真实SQL/生成RPC验收29项PASS，含奖励溢出回滚、幂等、v3升级；Unity独立存档实际登录Home、任务事件推进、退出/重开数据库再登录恢复PASS ALL。代码及架构检查无issue。临时Editor探针已移除。证据runs/20261207-task-system，说明migration/modules/task-system/index.html。
+
+范围：任务核心与流程接口，无任务面板、救火/建筑/招募玩法、通用条件求值；第一章其他业务不会自动完成。原奖励ID后续需与产品物品目录映射。未做Player发布验证，现有配置打包限制仍保留。Target采用原int类型（当前e2cs标量long会导出0）；18条目标均为1，已逐条对照。此轮未提交推送。
+
+
+## 2026-12-07：原作UIHome主界面迁移（self-tested）
+
+UIHome.prefab按小骑士MainPage原始结构与独立拆图构建，1080×1920参考、189节点；原字体、资源栏、头像区、活动/功能入口、底部导航、任务栏。正式GameCLI ugui dry-run后生成，UnityCLI导入字体并绑定10个VM字段，Metadata无缺失。第三资源经tbglobal和tbitem核对为83008副本号角，使用small_horn；金币70001、晶钻70008。玩家无昵称字段时用CommonText的ID显示，不伪造战力或运营数据。
+
+HomeSystem随HomeReady开窗并消费TaskChanged，退出关闭及迟到回调清理；UI任务按钮通过ReqHomeTask转TaskActionRequested。任务描述、进度、领取状态和章节编号来自现有实体与配置。未实现的其他按钮禁用；前往暂发引导请求，后续Guide/Story接入。原开场IsGuide/VisibleTaskCom显隐与世界气泡未实现，不声称完整原作体验。
+
+真实Unity独立测试存档：登录、任务按钮实际射线点击、领取刷新/推进、重复请求、退出清理、重开数据库重登恢复及HUD单实例PASS；居中摇杆首命中/捕获/拖动方向PASS。最终编译、Console错误0、代码/架构无issue、Metadata10字段无缺失。临时探针归档并移除。证据runs/20261207-home-ui，制作输入client/UNITY-CLI/UIHome，说明migration/modules/home-ui/index.html。截图为506×857实际GameView窗口，参考布局为1080×1920；未做Player发布或设备安全区实机验收。本轮未提交推送。
+
+## 2026-12-07：Home 顶栏修正
+
+按用户要求移除Header和空LeaderPlate装饰面板，货币栏距安全区顶部16设计单位，头像在其下方78处、ID垂直对齐头像。更新UIHome.payload并通过正式ugui重新生成187节点和10字段Metadata，保留原字体及安全区。
+
+
+顶部布局最终验收：实际Screen=1080x1920，三个货币栏top=1904（顶部16），头像top=1842，在货币栏下方20间距；ID与头像中心对齐。完整ScreenCapture证据client/UNITY-CLI/UIHome/top-render.png显示全部货币栏，先前506x857窗口截图裁切不代表实际渲染缺失。任务/摇杆/退出重入测试PASS ALL，诊断脚本归档后移除。
+
+
+## 2026-12-08：Home按钮上移
+左侧活动Entry101–105顶部从342改为215，右上Entry301–303从225改为78（1080×1920设计单位），保留组内间距。通过正式ugui重新生成并恢复10字段Metadata和字体；实际运行截图buttons-raised.png确认，任务点击、摇杆和退出重进PASS ALL。
+
+
+## 2026-12-08：Home 运行时寻路显示
+
+按用户确认同时显示网格和路线。HomeGridView以已安装GridMap绘制角色附近绿色可行走网格，半径18世界单位、最多每方向32格；只在角色换格时重建单个Mesh，按实际origin/cellSize及地形高度绘制，不渲染整张1024×1024地图。展示静态烘焙可行走数据，不代替动态障碍可视化。
+
+PathfinderService.CopyAgentPath只读复制当前保留段和剩余规划路线，不重新求路；HomeWorld将定点路径交给HomePathView绘制较粗亮绿色线，起点使用插值后的角色位置。到达/停止/摇杆接管随实际导航清空，退出释放Mesh、Material和GameObject。未修改寻路算法、平滑设置、角色移动和动画行为。
+
+独立本地存档真实Unity登录Home验收：4484个网格顶点、shader有效、请求目的地、10个路径点逐点一致、角色实际移动、摇杆接管清线及退出清理全部PASS。1080×1920完整截图与探针归档在runs/20261208-navigation-view。本轮8文件CodeVerify代码/架构检查无issue；架构静态检查不替代世界职责人工核对。尚未验证Player构建。本轮未提交推送。
+
+## 2026-12-08：平地实际路线平滑（self-tested）
+
+Home原来smoothPaths=false且公共平滑仅前看8节点，空地保留格子折线。现在Home开启smoothPaths，显式shortcutLookAhead=0用于单主角整路直达；公共默认仍8，保留多人短预约范围。GridPathSmoother检查整数扫掠走廊（半格半径）、平地高度与中心线墙距偏好，安全才合并；不使用渲染曲线隐藏逻辑折线。预先生成corners，实际移动和CopyAgentPath共用，障碍版本变化/相邻回退后更新。
+
+长solo路段换目标立即停止旧段，保留连续position，不回拉起点格中心；实际起点偏离中心时扩大硬碰撞走廊检测。普通移动、坡地与墙角约束保持；多人仍默认8格预约。0设置仅用于当前单主角Home，未来多人Home需恢复有限预约或另做短期走廊预约，不能直接复用无限预约。
+
+验证：100×63格空地仅2点，实际偏离直线小于1e-8单位；中途换目标及时且速度连续；墙体绕行、半格贴墙、连续起点旁障碍反例、坡地、多人交叉、动态重算、确定性与100例加权Dijkstra回归PASS。1024格跨度100次走廊检查约25ms（本机.NET测试，非Unity帧耗时）。真实Unity独立存档进入Home，非45°目标(-5,-8)实际2点直线，渲染与导航一致、摇杆接管及退出清理PASS。证据runs/20261208-path-smoothing；未做Player构建或全面性能重测，未提交推送。
+
+### 2026-12-08：Home 取消靠墙惩罚试验
+
+按用户要求将HomeVirtualWorld的PathfinderOptions.wallPenalty显式设为f64.Zero。仅改变Home实例，不修改公共默认值；保留障碍、角色半径、墙角及高差检查。Unity编译与Console错误检查通过，单文件代码/架构检查无issue；本次未重新做运行路线验收，需重进Home创建新的导航实例观察效果。
+
+## 2026-12-08：有限圆角的性能评估与Home接入（self-tested）
+
+用户要求先衡量成本，若大幅增加则不做。参考本地NarDevGH快照SimpleSmoothModifier/AIPath的后处理和距离推进机制，未照搬逐帧转向漂移或整路细分。独立原型比较逐段精确碰撞与控制点包围范围一次验证；采用后者，仅每个安全拐角8个定点二次Bezier样点，倒角最大0.4格且不超过相邻边1/4，最多3次减小，失败保留原折线。直线不细分。
+
+GridCornerRounder只在生成路径时运行。roundSoloCorners默认false，Home显式true，沿用wallPenalty=0；仅solo且shortcutLookAhead=0生成。GridAIAgent沿样点按距离预算移动，CopyAgentPath及绿色路线共享真实样点。整路加半格足迹预约交Free/TrySetObstacle共同使用；动态变更重算，安全预约外放置不额外重算且不掩盖旧未验证版本；StopAgent/StopImmediately可立即停圆角。第二角色成功加入前按实际足迹检查，加入后取消solo圆角并恢复8格预约。多人暂不启用圆角，不能将本次数字解释为多人圆角成本。
+
+性能证据runs/20261208-curve-cost：Unity Editor Mono，128²地图长墙绕行，7组×100次，另100次预热；完整寻路+首帧中位数1.46443ms→1.51013ms，+0.04570ms约3.1%，组间区间重叠，不声称所有地图恒定增加3%。.NET Release集成对比每路径分配28672→29872字节，多1200字节；采样点8→32。200角色回退模式180tick结果hash相同，P95约0.046ms，两开关接近；非整场战斗或设备性能结论。未做Player/IL2CPP/移动设备测试。
+
+功能：位精确重复、拒绝不安全圆角、速度预算/终点、换目标、完整预约、动态变更、预约内远处加入新actor与公开Stop接口PASS；旧平滑/多人交叉/确定性回归PASS。真实Unity独立存档Home35个剩余样点，显示逐点匹配、实际移动、摇杆清线及退出释放PASS。代码与架构检查无issue，独立审查问题已修复。无临时Editor探针残留。本轮未提交推送。
+
+## 2026-12-08：按用户反馈撤回弧线圆角（当前生效）
+
+用户实看认为改善不大，要求恢复。已删除运行时GridCornerRounder及roundSoloCorners选项，撤回圆角专用整路预约、动态版本处理和多人切换分支，恢复弧线前的GridCrowd逻辑。Home继续使用直线平滑（smoothPaths=true、shortcutLookAhead=0）、wallPenalty=f64.Zero，保留运行时绿色网格/实际路线显示。
+
+弧线实现仅存runs/20261208-curve-cost/ArchivedRuntime作为历史研究证据，其Bench/Integration工程改为引用该隔离快照，不参与Unity编译。此前“Home圆角已启用”的记录已被本条覆盖，不得再次自动启用。
+
+恢复后Unity编译与Console错误0；原直线长路、连续换目标、墙角/半径和绕障测试通过；原多人平滑/动态重算回归通过；代码/架构检查无issue。证据runs/20261208-curve-revert。未提交推送。

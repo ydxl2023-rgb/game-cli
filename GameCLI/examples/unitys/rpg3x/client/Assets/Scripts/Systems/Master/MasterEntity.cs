@@ -9,6 +9,10 @@ using Oathx.Entity;
 [Initialize]
 public sealed class MasterEntity : XEntity
 {
+    /// <summary>Owned main task progression.</summary>
+    public TaskEntity tasks
+    { get; private set; } = new TaskEntity();
+
     /// <summary>
     /// Owned heroes indexed by persistent roster identity.
     /// </summary>
@@ -98,6 +102,7 @@ public sealed class MasterEntity : XEntity
         foreach (var hero in heros.Values)
             hero.Destroy();
 
+        tasks.Apply(data.tasks);
         heros = nextHeros;
         resources = nextResources;
         chapters = nextChapters;
@@ -107,6 +112,21 @@ public sealed class MasterEntity : XEntity
         revision = data.revision;
         importedLegacy = data.importedLegacy;
         recoveredFromBackup = data.recoveredFromBackup;
+
+        return true;
+    }
+
+    /// <summary>Apply task and resource changes without rebuilding live hero handles.</summary>
+    /// <param name="response">Committed task result.</param>
+    /// <returns>True when this result advances the player revision.</returns>
+    public bool ApplyTasks(TaskResponse response)
+    {
+        if (response.revision <= revision)
+            return false;
+
+        tasks.Apply(response.tasks);
+        resources = new Dictionary<int, long>(response.resources);
+        revision = response.revision;
 
         return true;
     }
@@ -219,6 +239,7 @@ public sealed class MasterEntity : XEntity
     {
         return new MasterData
         {
+            tasks = tasks.Capture(),
             pid = pid,
             vip = vip,
             mainHeroId = mainHeroId,
@@ -236,6 +257,7 @@ public sealed class MasterEntity : XEntity
     /// </summary>
     public override void Destroy()
     {
+        tasks.Destroy();
         foreach (var hero in heros.Values)
             hero.Destroy();
 

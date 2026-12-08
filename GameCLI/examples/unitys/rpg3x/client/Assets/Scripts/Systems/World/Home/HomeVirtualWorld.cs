@@ -99,7 +99,9 @@ public sealed class HomeVirtualWorld : VirtualWorld
         {
             algorithm = PathfinderAlgorithm.Partitioned,
             clusterSize = 32,
-            smoothPaths = false
+            wallPenalty = f64.Zero,
+            smoothPaths = true,
+            shortcutLookAhead = 0
         });
         if (!navigation.TryAddAgent(actorId, spawn, speed))
             throw new InvalidOperationException("Configured Home spawn is not walkable.");
@@ -214,6 +216,16 @@ public sealed class HomeVirtualWorld : VirtualWorld
         RequireRunning();
         if (actor?.input is AIMaster manual)
             manual.SetMoveDirection(direction);
+    }
+
+    /// <summary>
+    /// Copy the active navigation route for presentation.
+    /// </summary>
+    /// <param name="points">Reusable output buffer.</param>
+    /// <returns>Whether the actor has a route to display.</returns>
+    public bool CopyMovePath(System.Collections.Generic.List<F64Vector3D> points)
+    {
+        return navigation.CopyAgentPath(actorId, points);
     }
 
     /// <summary>

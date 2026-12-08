@@ -2,6 +2,8 @@ using System;
 using Newtonsoft.Json;
 using Oathx.Battle.Maths;
 using Oathx.Core;
+using Oathx.Entity;
+using Oathx.Widget;
 using UnityEngine;
 
 /// <summary>
@@ -20,6 +22,10 @@ public sealed class HomeSystem : RuntimeSystem
     /// <returns>Whether startup was accepted.</returns>
     public override bool OnActive()
     {
+        Subscribe<HomeReady>(OnHomeReady);
+        Subscribe<TaskChanged>(OnTaskChanged);
+        Subscribe<ReqHomeTask>(OnTask);
+
         return InstallHome();
     }
 
@@ -69,7 +75,57 @@ public sealed class HomeSystem : RuntimeSystem
     /// </summary>
     private void UninstallHome()
     {
+        Type[] widgets = new Type[]
+        {
+            typeof(UIHome)
+        };
+
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         world?.Shutdown();
+    }
+
+    /// <summary>Open the HUD only after the Home scene is ready.</summary>
+    /// <param name="result">Home readiness notification.</param>
+    /// <returns>Whether widget loading was accepted.</returns>
+    private bool OnHomeReady(HomeReady result)
+    {
+        return UISystem.GetSingleton().OpenWidget<UIHome>(widget =>
+        {
+            if (widget && IsActive())
+            {
+                var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+                widget.Invalidate(master);
+            }
+            else if (widget)
+            {
+                Type[] widgets = new Type[]
+                {
+                    typeof(UIHome)
+                };
+
+                UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+            }
+        });
+    }
+
+    /// <summary>Refresh the HUD after committed task progression.</summary>
+    /// <param name="result">Task change notification.</param>
+    /// <returns>True when an open HUD was refreshed.</returns>
+    private bool OnTaskChanged(TaskChanged result)
+    {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+
+        return UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget) && widget.Invalidate(master);
+    }
+
+    /// <summary>Forward the task UI intention to the task system event boundary.</summary>
+    /// <param name="request">HUD task action.</param>
+    /// <returns>True after publishing the intention.</returns>
+    private bool OnTask(ReqHomeTask request)
+    {
+        XPluginUtility.FireEvent(new TaskActionRequested());
+
+        return true;
     }
 
     /// <summary>

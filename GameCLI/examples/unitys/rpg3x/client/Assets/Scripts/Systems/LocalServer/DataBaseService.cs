@@ -88,6 +88,12 @@ public sealed class DataBaseService : IDisposable
             if ((long)session.Scalar("SELECT count(*) FROM master_player") == 0)
                 InsertMaster(session, createMaster());
 
+            foreach (var chapter in Config.Excel.taskChapterConfig.Values)
+            {
+                foreach (var taskId in chapter.TaskIDs)
+                    session.Execute("INSERT OR IGNORE INTO master_tasks VALUES(?,0,0)", taskId);
+            }
+
             return new LocalAccountData {
                 pid = 1,
                 tmcreate = created,
@@ -95,6 +101,148 @@ public sealed class DataBaseService : IDisposable
                 data = Read(session)
             };
         });
+    }
+
+    /// <summary>Complete the current scripted task using its configured target.</summary>
+    /// <param name="taskId">Scripted task identity.</param>
+    /// <returns>Committed snapshot, or null for a non-scripted task.</returns>
+    public TaskResponse FinishTaskTalk(int taskId)
+    {
+        if (!Config.Excel.taskConfig.TryGetValue(taskId, out var config) || config.Condition != "FinishTalk")
+            return null;
+
+        return AdvanceTask(taskId, config.Target);
+    }
+
+    /// <summary>Commit progress validated by a server gameplay operation; this is not a client RPC.</summary>
+    /// <param name="taskId">Task evaluated by the server gameplay handler.</param>
+    /// <param name="progress">Absolute condition progress, not a retry-sensitive increment.</param>
+    /// <returns>Committed snapshot, or null when the task cannot advance.</returns>
+    public TaskResponse AdvanceTask(int taskId, long progress)
+    {
+        return database.Transaction(session =>
+        {
+            var tasks = ReadTasks(session);
+            var task = tasks.FirstOrDefault(value => value.taskId == taskId);
+            if (task == null || progress < 0)
+                return null;
+
+            if (task.claimed)
+                return ReadTaskResponse(session);
+
+            if (CurrentTask(tasks) != taskId)
+                return null;
+
+            var config = Config.Excel.taskConfig[taskId];
+            var next = Math.Min(progress, config.Target);
+            if (next <= task.progress)
+                return ReadTaskResponse(session);
+
+            session.Execute("UPDATE master_tasks SET progress=? WHERE task_id=?", next, taskId);
+            if (next == config.Target && config.AutoReceive != 0)
+                ReceiveTaskReward(session, taskId);
+
+            session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
+
+            return ReadTaskResponse(session);
+        });
+    }
+
+    /// <summary>Receive a pending reward exactly once in the same transaction as task advancement.</summary>
+    /// <param name="taskId">Task to receive.</param>
+    /// <returns>Committed snapshot, or null when the reward is not available.</returns>
+    public TaskResponse ReceiveTask(int taskId)
+    {
+        return database.Transaction(session =>
+        {
+            var tasks = ReadTasks(session);
+            var task = tasks.FirstOrDefault(value => value.taskId == taskId);
+            if (task == null)
+                return null;
+
+            if (task.claimed)
+                return ReadTaskResponse(session);
+
+            if (CurrentTask(tasks) != taskId || task.progress < Config.Excel.taskConfig[taskId].Target)
+                return null;
+
+            ReceiveTaskReward(session, taskId);
+            session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
+
+            return ReadTaskResponse(session);
+        });
+    }
+
+    /// <summary>Create task storage without resetting existing player data.</summary>
+    /// <param name="session">Schema migration transaction.</param>
+    private static void CreateTaskSchema(ISqlSession session)
+    {
+        session.Execute("CREATE TABLE master_tasks(task_id INTEGER PRIMARY KEY,"
+            + "progress INTEGER NOT NULL CHECK(progress>=0),claimed INTEGER NOT NULL CHECK(claimed IN(0,1)))");
+    }
+
+    /// <summary>Read detached task progress.</summary>
+    /// <param name="session">Current transaction.</param>
+    /// <returns>Stored task records.</returns>
+    private static System.Collections.Generic.List<TaskData> ReadTasks(ISqlSession session)
+    {
+        return session.Query("SELECT * FROM master_tasks ORDER BY task_id").Select(row => new TaskData
+        {
+            taskId = Int(row, "task_id"),
+            progress = row.GetInt64("progress"),
+            claimed = row.GetInt64("claimed") != 0
+        }).ToList();
+    }
+
+    /// <summary>Resolve the first unclaimed configured task.</summary>
+    /// <param name="tasks">Current progress records.</param>
+    /// <returns>Task identity, or zero after all configured chapters finish.</returns>
+    private static int CurrentTask(System.Collections.Generic.List<TaskData> tasks)
+    {
+        var progress = tasks.ToDictionary(value => value.taskId);
+        foreach (var chapter in Config.Excel.taskChapterConfig.Values.OrderBy(value => value.ID))
+        {
+            foreach (var id in chapter.TaskIDs)
+            {
+                if (!progress[id].claimed)
+                    return id;
+            }
+        }
+
+        return 0;
+    }
+
+    /// <summary>Commit configured resource rewards and the receipt together.</summary>
+    /// <param name="session">Active transaction.</param>
+    /// <param name="taskId">Validated task identity.</param>
+    private static void ReceiveTaskReward(ISqlSession session, int taskId)
+    {
+        foreach (var reward in Config.Excel.taskConfig[taskId].Rewards)
+        {
+            var rows = session.Query("SELECT number FROM master_resources WHERE prop_id=?", reward.Id);
+            var previous = rows.Count == 0 ? 0 : rows[0].GetInt64("number");
+            var number = checked(previous + reward.Num);
+            session.Execute("INSERT OR REPLACE INTO master_resources VALUES(?,?)", reward.Id, number);
+        }
+
+        session.Execute("UPDATE master_tasks SET claimed=1 WHERE task_id=?", taskId);
+    }
+
+    /// <summary>Read task progress and balances from one committed-operation transaction.</summary>
+    /// <param name="session">Active transaction.</param>
+    /// <returns>Detached task and resource snapshot.</returns>
+    private static TaskResponse ReadTaskResponse(ISqlSession session)
+    {
+        var response = new TaskResponse
+        {
+            revision = (long)session.Scalar("SELECT revision FROM master_player WHERE pid=1"),
+            tasks = ReadTasks(session)
+        };
+
+        foreach (var row in session.Query("SELECT * FROM master_resources ORDER BY prop_id"))
+            response.resources.Add(Int(row, "prop_id"), row.GetInt64("number"));
+
+        return response;
     }
 
     /// <summary>
@@ -111,12 +259,13 @@ public sealed class DataBaseService : IDisposable
         database = SqlDatabase.Open(databasePath);
         try
         {
-            if (database.schemaVersion > 3)
+            if (database.schemaVersion > 4)
                 throw new InvalidOperationException("Unsupported future local server schema.");
 
             database.Migrate(1, CreateSchema);
             database.Migrate(2, CreateAccountSchema);
             database.Migrate(3, session => UpgradeMaster(session, createMaster));
+            database.Migrate(4, CreateTaskSchema);
         }
         catch
         {
@@ -324,6 +473,7 @@ public sealed class DataBaseService : IDisposable
 
         var data = new MasterData
         {
+            tasks = ReadTasks(session),
             pid = Int(row, "pid"),
             vip = Int(row, "vip"),
             mainHeroId = Int(row, "main_hero_id"),

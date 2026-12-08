@@ -1,0 +1,1691 @@
+[
+  {
+    "args": [
+      "widget-metadata",
+      "UIHome",
+      "--vm",
+      "VMHome",
+      "--prefab",
+      "Assets/Data/Widgets/Home/UIHome.prefab"
+    ],
+    "result": {
+      "ok": true,
+      "status": "generated",
+      "message": "Widget metadata generation passed",
+      "data": {
+        "uiName": "UIHome",
+        "vmName": "VMHome",
+        "prefabPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "dryRun": false,
+        "metadataAdded": true,
+        "fieldCount": 10,
+        "boundTargetCount": 10,
+        "issues": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "components",
+      "add",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea",
+      "--component",
+      "Oathx.UnityCLI.UnityCliSafeArea"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component added",
+      "data": {
+        "action": "add",
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 607516,
+        "objectPath": "UIHome/SafeArea",
+        "requestedComponent": "Oathx.UnityCLI.UnityCliSafeArea",
+        "resolvedComponent": "Oathx.UnityCLI.UnityCliSafeArea",
+        "componentInstanceId": -645218,
+        "added": true,
+        "removed": false,
+        "respondedAtUtc": "2026-12-08T06:38:07.7047321Z"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/GoldRail/GoldText",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 609876,
+        "objectPath": "UIHome/SafeArea/CampVisible/GoldRail/GoldText",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/GemRail/DiamondText",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 611976,
+        "objectPath": "UIHome/SafeArea/CampVisible/GemRail/DiamondText",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/EnergyRail/HornText",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 614212,
+        "objectPath": "UIHome/SafeArea/CampVisible/EnergyRail/HornText",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/PlayerName",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 617470,
+        "objectPath": "UIHome/SafeArea/CampVisible/PlayerName",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry101/Position/Visible/OpenClick/Entry101Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 619696,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry101/Position/Visible/OpenClick/Entry101Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry102/Position/Visible/OpenClick/Entry102Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 622958,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry102/Position/Visible/OpenClick/Entry102Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry103/Position/Visible/OpenClick/Entry103Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 624456,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry103/Position/Visible/OpenClick/Entry103Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry104/Position/Visible/OpenClick/Entry104Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 627004,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry104/Position/Visible/OpenClick/Entry104Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry105/Position/Visible/OpenClick/Entry105Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 629642,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry105/Position/Visible/OpenClick/Entry105Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry201/Position/Visible/OpenClick/Entry201Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 633242,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry201/Position/Visible/OpenClick/Entry201Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry202/Position/Visible/OpenClick/Entry202Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 635680,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry202/Position/Visible/OpenClick/Entry202Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry203/Position/Visible/OpenClick/Entry203Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 637616,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry203/Position/Visible/OpenClick/Entry203Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry204/Position/Visible/OpenClick/Entry204Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 641030,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry204/Position/Visible/OpenClick/Entry204Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry205/Position/Visible/OpenClick/Entry205Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 642524,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry205/Position/Visible/OpenClick/Entry205Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry401/Position/Visible/OpenClick/Entry401Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 645766,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry401/Position/Visible/OpenClick/Entry401Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "hanyijingkai (Font, 181938)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry402/Position/Visible/OpenClick/Entry402Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 648828,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry402/Position/Visible/OpenClick/Entry402Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "hanyijingkai (Font, 181938)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry403/Position/Visible/OpenClick/Entry403Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 651024,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry403/Position/Visible/OpenClick/Entry403Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "hanyijingkai (Font, 181938)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry404/Position/Visible/OpenClick/Entry404Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 652912,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry404/Position/Visible/OpenClick/Entry404Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "hanyijingkai (Font, 181938)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry405/Position/Visible/OpenClick/Entry405Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 655406,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry405/Position/Visible/OpenClick/Entry405Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "hanyijingkai (Font, 181938)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry406/Position/Visible/OpenClick/Entry406Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 658880,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry406/Position/Visible/OpenClick/Entry406Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "hanyijingkai (Font, 181938)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry501/Position/Visible/OpenClick/Entry501Label",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 660836,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry501/Position/Visible/OpenClick/Entry501Label",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/TaskVisible/TaskClick/TaskText",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 663692,
+        "objectPath": "UIHome/SafeArea/CampVisible/TaskVisible/TaskClick/TaskText",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/ChatClick/Channel",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 666380,
+        "objectPath": "UIHome/SafeArea/CampVisible/ChatClick/Channel",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/ChatClick/Chat",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 669104,
+        "objectPath": "UIHome/SafeArea/CampVisible/ChatClick/Chat",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/TaskVisible/TaskClick/TaskProgress",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 671642,
+        "objectPath": "UIHome/SafeArea/CampVisible/TaskVisible/TaskClick/TaskProgress",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/TaskVisible/TaskClick/TaskAction",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 674466,
+        "objectPath": "UIHome/SafeArea/CampVisible/TaskVisible/TaskClick/TaskAction",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/TaskVisible/TaskClick/TaskIcon/ChapterText",
+      "--component",
+      "Text",
+      "--property",
+      "m_FontData.m_Font",
+      "--value",
+      "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 676610,
+        "objectPath": "UIHome/SafeArea/CampVisible/TaskVisible/TaskClick/TaskIcon/ChapterText",
+        "component": "UnityEngine.UI.Text",
+        "property": "m_FontData.m_Font",
+        "propertyType": "ObjectReference",
+        "oldValue": "LegacyRuntime (Font, 676)",
+        "newValue": "fangzhenglanting (Font, 181930)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry101/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 679160,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry101/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry102/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 681578,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry102/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry103/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 684444,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry103/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry104/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 687036,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry104/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry105/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 689030,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry105/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry201/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 691418,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry201/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry202/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 695236,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry202/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry203/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 696688,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry203/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry204/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 699378,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry204/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry205/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 702026,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry205/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry301/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 704716,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry301/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry302/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 707342,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry302/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry303/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 709516,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry303/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry401/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 712086,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry401/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry402/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 715150,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry402/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry403/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 717860,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry403/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry404/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 720818,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry404/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry405/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 722700,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry405/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry406/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 725928,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry406/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "modify",
+      "--asset",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "--path",
+      "UIHome/SafeArea/CampVisible/Entries/Entry501/Position/Visible/OpenClick/Locked",
+      "--component",
+      "Image",
+      "--property",
+      "m_Color",
+      "--value",
+      "0.086,0.075,0.051,0.35"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "component property modified",
+      "data": {
+        "assetPath": "Assets/Data/Widgets/Home/UIHome.prefab",
+        "instanceId": 728188,
+        "objectPath": "UIHome/SafeArea/CampVisible/Entries/Entry501/Position/Visible/OpenClick/Locked",
+        "component": "UnityEngine.UI.Image",
+        "property": "m_Color",
+        "propertyType": "Color",
+        "oldValue": "RGBA(0.086, 0.075, 0.051, 1.000)",
+        "newValue": "RGBA(0.086, 0.075, 0.051, 0.350)"
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  },
+  {
+    "args": [
+      "save"
+    ],
+    "result": {
+      "ok": true,
+      "status": "completed",
+      "message": "scene/asset save completed",
+      "data": {
+        "scenesSavedCount": 0,
+        "scenesSkippedCount": 1,
+        "assetsSaved": true,
+        "respondedAtUtc": "2026-12-08T06:38:23.0885241Z",
+        "scenes": [
+          {
+            "name": "App",
+            "path": "Assets/Scenes/App.unity",
+            "wasDirty": false,
+            "saved": false,
+            "skipReason": "not dirty"
+          }
+        ]
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    }
+  }
+]

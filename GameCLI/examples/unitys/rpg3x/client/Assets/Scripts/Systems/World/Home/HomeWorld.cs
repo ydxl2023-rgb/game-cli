@@ -26,6 +26,17 @@ public sealed class HomeWorld : PlayWorld
     private HomeDisplayWorld presentation;
 
     /// <summary>
+    /// Runtime display of the actual accepted navigation route.
+    /// </summary>
+    private HomePathView pathView;
+
+    /// <summary>
+    /// Reused fixed-point route transfer buffer.
+    /// </summary>
+    private readonly System.Collections.Generic.List<F64Vector3D> pathPoints =
+        new System.Collections.Generic.List<F64Vector3D>();
+
+    /// <summary>
     /// Last observed application focus.
     /// </summary>
     private bool focused = Application.isFocused;
@@ -181,6 +192,9 @@ public sealed class HomeWorld : PlayWorld
         {
             if (logic != null && presentation != null)
                 logic.frameProduced -= presentation.Apply;
+            pathView?.Dispose();
+            pathView = null;
+            pathPoints.Clear();
             logic = null;
             virtualWorld = null;
             previousInput = null;
@@ -223,6 +237,20 @@ public sealed class HomeWorld : PlayWorld
         }
 
         displayWorld.Update(deltaTime, (float)(accumulated / step));
+        logic.CopyMovePath(pathPoints);
+
+        if (presentation.TryGetView(setting.actorId, out var view))
+        {
+            if (pathView == null)
+                pathView = new HomePathView(view.parent);
+
+            pathView.Update(pathPoints, view.position);
+        }
+        else
+        {
+            pathPoints.Clear();
+            pathView?.Update(pathPoints, Vector3.zero);
+        }
     }
 
     /// <summary>

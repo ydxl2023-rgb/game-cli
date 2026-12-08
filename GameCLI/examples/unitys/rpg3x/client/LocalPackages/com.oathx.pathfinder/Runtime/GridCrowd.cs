@@ -43,6 +43,9 @@ namespace Oathx.Pathfinder
 
             /// <summary>Next unreserved cell index in the accepted route.</summary>
             public int index;
+
+            /// <summary>Accepted turning-point indices into the original route.</summary>
+            public readonly List<int> corners = new List<int>();
         }
 
         /// <summary>Immutable navigation grid shared by all agents.</summary>
@@ -56,6 +59,9 @@ namespace Oathx.Pathfinder
 
         /// <summary>Whether to reserve safe multi-cell shortcuts.</summary>
         private readonly bool smoothing;
+
+        /// <summary>Shortcut reservation horizon; zero is intended for solo navigation.</summary>
+        private readonly int shortcutLookAhead;
 
         /// <summary>Wall preference preserved by shortcuts.</summary>
         private readonly GridClearance wallClearance;
@@ -94,14 +100,16 @@ namespace Oathx.Pathfinder
         /// <param name="layer">Obstacle layer shared with the pathfinder.</param>
         /// <param name="search">Pathfinder used for budgeted route requests.</param>
         /// <param name="smoothPaths">Enable conservative flat-ground shortcuts.</param>
+        /// <param name="lookAhead">Maximum shortcut edges; zero enables full solo routes.</param>
         /// <param name="clearance">Optional matching wall preference.</param>
         public GridCrowd(GridMap grid, DynamicGrid layer, IPathfinder search,
-            bool smoothPaths = false, GridClearance clearance = null)
+            bool smoothPaths = false, GridClearance clearance = null, int lookAhead = 8)
         {
             map = grid;
             obstacles = layer;
             finder = search;
             smoothing = smoothPaths;
+            shortcutLookAhead = lookAhead;
             wallClearance = clearance;
         }
 
@@ -131,7 +139,7 @@ namespace Oathx.Pathfinder
             return entries[id].active;
         }
 
-        /// <summary>Replace the destination, completing any reserved segment before replanning.</summary>
+        /// <summary>Replace the destination; full-length solo shortcuts are interrupted immediately.</summary>
         /// <param name="id">Registered agent identifier.</param>
         /// <param name="x">Destination column.</param>
         /// <param name="z">Destination row.</param>
@@ -140,10 +148,45 @@ namespace Oathx.Pathfinder
             var entry = entries[id];
             if (!map.IsWalkable(x, z))
                 throw new ArgumentException("Invalid destination.");
+            if (smoothing && shortcutLookAhead == 0 && entry.moving)
+            {
+                entry.agent.StopImmediately();
+                entry.moving = false;
+            }
+
             entry.goal = new GridCell(x, z);
             entry.active = true;
             entry.route = null;
             entry.retry = f64.Zero;
+        }
+
+        /// <summary>Copy the reserved segment and remaining accepted route.</summary>
+        /// <param name="id">Registered agent identifier.</param>
+        /// <param name="points">Reusable destination buffer.</param>
+        public void CopyPath(int id, List<F64Vector3D> points)
+        {
+            var entry = entries[id];
+            entry.agent.CopyPath(points);
+
+            if (entry.active && entry.route != null)
+            {
+                if (points.Count == 0)
+                    points.Add(entry.agent.position);
+
+                if (smoothing)
+                {
+                    foreach (int index in entry.corners)
+                    {
+                        if (index >= entry.index)
+                            points.Add(entry.route.points[index]);
+                    }
+                }
+                else
+                {
+                    for (int index = entry.index; index < entry.route.points.Count; index++)
+                        points.Add(entry.route.points[index]);
+                }
+            }
         }
 
         /// <summary>Read a future route cell relative to the next unreserved waypoint.</summary>
@@ -243,6 +286,10 @@ namespace Oathx.Pathfinder
                         }
                         entry.revision = obstacles.revision;
                         entry.retry = f64.Zero;
+
+                        if (smoothing && entry.route != null)
+                            GridPathSmoother.BuildCorners(map, obstacles, entry.route, wallClearance,
+                                entry.corners, Math.Max(0, entry.index - 1), shortcutLookAhead);
                     }
                     if (entry.route == null)
                         ScheduleSearches(ref searchBudget);
@@ -250,29 +297,42 @@ namespace Oathx.Pathfinder
                         break;
                     if (smoothing)
                     {
-                        bool started = false;
-                        int last = Math.Min(entry.index + 7, entry.route.cells.Count - 1);
+                        int target = entry.index;
+                        foreach (int corner in entry.corners)
+                        {
+                            if (corner >= entry.index)
+                            {
+                                target = corner;
+                                break;
+                            }
+                        }
+
                         var start = new GridCell(x, z);
-                        for (int target = last; target > entry.index; target--)
+                        if (target > entry.index)
                         {
                             var endpoint = entry.route.cells[target];
-                            if (!Free(pair.Key, x, z, endpoint.x, endpoint.z) ||
-                                !GridPathSmoother.CanShortcut(map, obstacles, start, endpoint, wallClearance))
+                            if (Free(pair.Key, x, z, endpoint.x, endpoint.z) &&
+                                GridPathSmoother.CanShortcut(map, obstacles, start, endpoint, wallClearance,
+                                    entry.agent.position != map.GetCenter(x, z)))
+                            {
+                                Move(pair.Key, entry, endpoint, true);
+                                skippedWaypoints += target - entry.index;
+                                entry.index = target + 1;
+                                entry.waiting = f64.Zero;
+
                                 continue;
-                            Move(pair.Key, entry, endpoint, true);
-                            skippedWaypoints += target - entry.index;
-                            entry.index = target + 1;
-                            entry.waiting = f64.Zero;
-                            started = true;
-                            break;
+                            }
                         }
-                        if (started)
-                            continue;
                     }
                     var next = entry.route.cells[entry.index];
                     if (obstacles.CanTraverse(x, z, next.x, next.z) && Free(pair.Key, x, z, next.x, next.z))
                     {
                         Move(pair.Key, entry, next);
+
+                        if (smoothing)
+                            GridPathSmoother.BuildCorners(map, obstacles, entry.route, wallClearance,
+                                entry.corners, entry.index, shortcutLookAhead);
+
                         entry.index++;
                         entry.waiting = f64.Zero;
                     }
@@ -374,6 +434,10 @@ namespace Oathx.Pathfinder
                 {
                     entry.route = path;
                     entry.index = 1;
+
+                    if (smoothing)
+                        GridPathSmoother.BuildCorners(map, obstacles, path, wallClearance,
+                            entry.corners, 0, shortcutLookAhead);
                 }
             }
         }

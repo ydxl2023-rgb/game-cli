@@ -39,6 +39,11 @@ public sealed class HomeDisplayWorld : DisplayWorld
     private GameObject root;
 
     /// <summary>
+    /// Runtime walkable grid presentation.
+    /// </summary>
+    private HomeGridView gridView;
+
+    /// <summary>
     /// Owned controls root.
     /// </summary>
     private GameObject joystickRoot;
@@ -96,6 +101,8 @@ public sealed class HomeDisplayWorld : DisplayWorld
     {
         installLogic = null;
         bindControls = null;
+        gridView?.Dispose();
+        gridView = null;
 
         if (root)
             UnityEngine.Object.Destroy(root);
@@ -104,6 +111,19 @@ public sealed class HomeDisplayWorld : DisplayWorld
             UnityEngine.Object.Destroy(joystickRoot);
 
         XCoroutine.Run(CloseScene());
+    }
+
+    /// <summary>
+    /// Advance actor presentation and the surrounding navigation patch.
+    /// </summary>
+    /// <param name="deltaTime">Display frame duration.</param>
+    /// <param name="interpolation">Simulation remainder fraction.</param>
+    public override void Update(float deltaTime, float interpolation)
+    {
+        base.Update(deltaTime, interpolation);
+
+        if (state == DisplayWorldState.Running && TryGetView(actorId, out var view))
+            gridView?.Update(view.position);
     }
 
     /// <summary>
@@ -132,7 +152,10 @@ public sealed class HomeDisplayWorld : DisplayWorld
                 return false;
 
             AddShape(actorId, shape);
-            installLogic(navigation.CreateMap());
+            var map = navigation.CreateMap();
+            gridView = new HomeGridView(map, root.transform);
+            gridView.Update(shape.transform.position);
+            installLogic(map);
             bindControls(joystick, camera, shape.transform);
             installLogic = null;
             bindControls = null;

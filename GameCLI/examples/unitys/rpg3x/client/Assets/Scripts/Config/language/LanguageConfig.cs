@@ -137,6 +137,16 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext2120 = 1324081981;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-1017-Context-22-2-0
+        /// 前往
+        /// </summary>
+        public const int LGCommonTextContext2220 = 1154527365;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1018-Context-23-2-0
+        /// 领取
+        /// </summary>
+        public const int LGCommonTextContext2320 = 1789045257;
+        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
         /// </summary>
@@ -1476,6 +1486,96 @@ namespace Config
         /// 12 区 · 本地演示
         /// </summary>
         public const int LGLoginServerName1420 = 2090455522;
+        /// <summary>
+        /// LG-TaskConfig-Task-60001-Description-3-3-0
+        /// 打水去交易行救火
+        /// </summary>
+        public const int LGTaskDescription330 = 1366865192;
+        /// <summary>
+        /// LG-TaskConfig-Task-60002-Description-4-3-0
+        /// 打水去旅店和医院救火
+        /// </summary>
+        public const int LGTaskDescription430 = 1539230652;
+        /// <summary>
+        /// LG-TaskConfig-Task-60003-Description-5-3-0
+        /// 救出受困的英雄
+        /// </summary>
+        public const int LGTaskDescription530 = 1368361596;
+        /// <summary>
+        /// LG-TaskConfig-Task-60004-Description-6-3-0
+        /// 招募石盾加伦
+        /// </summary>
+        public const int LGTaskDescription630 = 805490824;
+        /// <summary>
+        /// LG-TaskConfig-Task-60101-Description-7-3-0
+        /// 使用退伍金修复医院
+        /// </summary>
+        public const int LGTaskDescription730 = 556928055;
+        /// <summary>
+        /// LG-TaskConfig-Task-60102-Description-8-3-0
+        /// 购买宁神花
+        /// </summary>
+        public const int LGTaskDescription830 = 1091331411;
+        /// <summary>
+        /// LG-TaskConfig-Task-60103-Description-9-3-0
+        /// 生产微效药剂
+        /// </summary>
+        public const int LGTaskDescription930 = 894911315;
+        /// <summary>
+        /// LG-TaskConfig-Task-60104-Description-10-3-0
+        /// 等待加伦疗伤
+        /// </summary>
+        public const int LGTaskDescription1030 = 607372364;
+        /// <summary>
+        /// LG-TaskConfig-Task-60105-Description-11-3-0
+        /// 观察加伦前往探索
+        /// </summary>
+        public const int LGTaskDescription1130 = 341246218;
+        /// <summary>
+        /// LG-TaskConfig-Task-60106-Description-12-3-0
+        /// 与兄弟对话
+        /// </summary>
+        public const int LGTaskDescription1230 = 704308476;
+        /// <summary>
+        /// LG-TaskConfig-Task-60112-Description-13-3-0
+        /// 去狮鹫管理员吹响哨子
+        /// </summary>
+        public const int LGTaskDescription1330 = 1600615988;
+        /// <summary>
+        /// LG-TaskConfig-Task-60113-Description-14-3-0
+        /// 招募影刃凯
+        /// </summary>
+        public const int LGTaskDescription1430 = 352205968;
+        /// <summary>
+        /// LG-TaskConfig-Task-60114-Description-15-3-0
+        /// 招募快枪托比
+        /// </summary>
+        public const int LGTaskDescription1530 = 976223176;
+        /// <summary>
+        /// LG-TaskConfig-Task-60107-Description-16-3-0
+        /// 为英雄们修复旅店
+        /// </summary>
+        public const int LGTaskDescription1630 = 1574041541;
+        /// <summary>
+        /// LG-TaskConfig-Task-60108-Description-17-3-0
+        /// 购买1个美味小鱼
+        /// </summary>
+        public const int LGTaskDescription1730 = 1275395789;
+        /// <summary>
+        /// LG-TaskConfig-Task-60109-Description-18-3-0
+        /// 找旅店老板生产炸鱼
+        /// </summary>
+        public const int LGTaskDescription1830 = 1368390401;
+        /// <summary>
+        /// LG-TaskConfig-Task-60110-Description-19-3-0
+        /// 等待他们享用炸鱼
+        /// </summary>
+        public const int LGTaskDescription1930 = 1564160488;
+        /// <summary>
+        /// LG-TaskConfig-Task-60111-Description-20-3-0
+        /// 通关霍尔山1.山脚
+        /// </summary>
+        public const int LGTaskDescription2030 = 505057981;
         /// <summary>
         /// config data table
         /// </summary>

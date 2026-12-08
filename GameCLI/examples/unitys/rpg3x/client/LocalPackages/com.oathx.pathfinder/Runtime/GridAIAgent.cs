@@ -92,6 +92,21 @@ namespace Oathx.Pathfinder
                 CompleteRoute();
         }
 
+        /// <summary>Copy the remaining accepted route into a reusable buffer.</summary>
+        /// <param name="points">Destination buffer, cleared before copying.</param>
+        public void CopyPath(System.Collections.Generic.List<F64Vector3D> points)
+        {
+            points.Clear();
+
+            if (!needsPath)
+            {
+                points.Add(position);
+
+                for (int index = waypoint; index < route.points.Count; index++)
+                    points.Add(route.points[index]);
+            }
+        }
+
         /// <summary>Advance along all waypoints covered by this simulation interval.</summary>
         /// <param name="deltaTime">Nonnegative simulation time in seconds.</param>
         public void Update(f64 deltaTime)
@@ -155,7 +170,8 @@ namespace Oathx.Pathfinder
                 throw new InvalidOperationException("Agent is still moving.");
             stopRequested = false;
             route = path;
-            waypoint = position == path.points[0] ? 1 : 0;
+            // The conservative corridor includes the continuous position inside the start cell.
+            waypoint = 1;
             needsPath = false;
         }
 

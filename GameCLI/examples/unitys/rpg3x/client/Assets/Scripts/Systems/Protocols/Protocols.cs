@@ -25,6 +25,17 @@ public interface IRpcInterface
     [RpcClientCallServer(XRpcType.Http)]
     void Login(ReqLogin request, Action<int, LoginResponse> complete);
 
+    /// <summary>Report completion of a scripted FinishTalk task.</summary>
+    /// <param name="request">Current task and authenticated session.</param>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void TaskFinishTalk(ReqTaskFinishTalk request);
+
+    /// <summary>Receive a completed task reward and advance the configured flow.</summary>
+    /// <param name="request">Completed task and authenticated session.</param>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void TaskReceive(ReqTaskReceive request);
+
+
 
 }
 
@@ -239,6 +250,10 @@ public sealed class LoginResponse
 /// </summary>
 public sealed class MasterData
 {
+    /// <summary>Authoritative main task progress.</summary>
+    public List<TaskData> tasks
+    { get; set; } = new List<TaskData>();
+
     /// <summary>
     /// Persistent player identity.
     /// </summary>
@@ -603,4 +618,60 @@ public sealed class ChapterData
     /// </summary>
     public int curLevel
     { get; set; } = 1;
+}
+
+/// <summary>Task progress persisted independently from its presentation.</summary>
+public sealed class TaskData
+{
+    /// <summary>Configuration identity.</summary>
+    public int taskId
+    { get; set; }
+
+    /// <summary>Committed condition progress.</summary>
+    public long progress
+    { get; set; }
+
+    /// <summary>Whether the reward transaction completed.</summary>
+    public bool claimed
+    { get; set; }
+}
+
+/// <summary>Scripted interaction completion request.</summary>
+public sealed class ReqTaskFinishTalk
+{
+    /// <summary>Current task identity.</summary>
+    public int taskId
+    { get; set; }
+
+    /// <summary>Session issued by login.</summary>
+    public string sessionToken
+    { get; set; }
+}
+
+/// <summary>Pending task reward request.</summary>
+public sealed class ReqTaskReceive
+{
+    /// <summary>Completed task identity.</summary>
+    public int taskId
+    { get; set; }
+
+    /// <summary>Session issued by login.</summary>
+    public string sessionToken
+    { get; set; }
+}
+
+/// <summary>Committed task progress and resource balances without replacing hero entities.</summary>
+public sealed class TaskResponse
+{
+    /// <summary>Player revision after the transaction.</summary>
+    public long revision
+    { get; set; }
+
+    /// <summary>Complete main task progress.</summary>
+    public List<TaskData> tasks
+    { get; set; } = new List<TaskData>();
+
+    /// <summary>Authoritative balances after any task rewards.</summary>
+    public Dictionary<int, long> resources
+    { get; set; } = new Dictionary<int, long>();
 }

@@ -65,6 +65,9 @@ namespace Config
         public const int LOGIN_CONNECTING = 1014;
         public const int LOGIN_AUTHENTICATING = 1015;
         public const int LOGIN_AUTH_FAILED = 1016;
+        public const int HOME_TASK_GO = 1017;
+        public const int HOME_TASK_RECEIVE = 1018;
+        public const int HOME_PLAYER_ID = 1019;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

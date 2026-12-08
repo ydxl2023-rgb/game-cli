@@ -1,0 +1,16 @@
+RUNNING
+PASS TaskSystem installed from configuration
+PASS Login widget available
+PASS HomeReady resumes first task exactly once
+PASS login initializes 18 active/locked tasks
+PASS active task action publishes story guidance with guide ID zero
+PASS out of order story completion rejected
+PASS completed task waits for reward
+PASS reward commit advances to next configured task
+PASS repeated reply does not restart flow consumers
+PASS task update preserves live hero handle
+PASS rescue task auto receipt advances to recruitment
+PASS recruitment cannot be completed as dialogue
+PASS Login widget available
+PASS relogin after database reopen resumes committed task
+PASS ALL

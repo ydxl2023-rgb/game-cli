@@ -14,6 +14,9 @@ public sealed class LocalServer : IDisposable
     /// </summary>
     private readonly DataBaseService database;
 
+    /// <summary>Session authorized to mutate the local player.</summary>
+    private string sessionToken;
+
     /// <summary>
     /// Expected client build.
     /// </summary>
@@ -51,6 +54,7 @@ public sealed class LocalServer : IDisposable
 
         disposed = true;
         grants.Clear();
+        sessionToken = null;
 
         database.Dispose();
     }
@@ -129,6 +133,7 @@ public sealed class LocalServer : IDisposable
                     response.loginAt = account.loginAt;
                     response.sessionToken = Guid.NewGuid().ToString("N");
                     response.data = account.data;
+                    sessionToken = response.sessionToken;
                 }
                 catch (Exception exception)
                 {
@@ -142,6 +147,49 @@ public sealed class LocalServer : IDisposable
             response.message = "The discovery grant or selected server is no longer valid.";
 
         Rpc.Post(XRpcType.Http, nameof(Login), (int)error, response);
+    }
+
+    /// <summary>Complete a scripted interaction through the original task condition.</summary>
+    /// <param name="request">Current task and login session.</param>
+    [RpcOfflineCallLocal]
+    public void TaskFinishTalk(ReqTaskFinishTalk request)
+    {
+        ReplyTask(nameof(TaskFinishTalk), request.sessionToken, () => database.FinishTaskTalk(request.taskId));
+    }
+
+    /// <summary>Receive a task reward after its condition has completed.</summary>
+    /// <param name="request">Completed task and login session.</param>
+    [RpcOfflineCallLocal]
+    public void TaskReceive(ReqTaskReceive request)
+    {
+        ReplyTask(nameof(TaskReceive), request.sessionToken, () => database.ReceiveTask(request.taskId));
+    }
+
+    /// <summary>Validate login, commit the operation and queue its result.</summary>
+    /// <param name="method">Registered request and reply method.</param>
+    /// <param name="token">Caller session.</param>
+    /// <param name="operation">Synchronous database operation.</param>
+    private void ReplyTask(string method, string token, Func<TaskResponse> operation)
+    {
+        RequireAvailable();
+        if (string.IsNullOrEmpty(sessionToken) || token != sessionToken)
+        {
+            Rpc.Post(XRpcType.Tcp, method, (int)ServerError.Unauthorized, new TaskResponse());
+        }
+        else
+        {
+            try
+            {
+                var response = operation();
+                var error = response == null ? ServerError.InvalidRequest : ServerError.None;
+                Rpc.Post(XRpcType.Tcp, method, (int)error, response ?? new TaskResponse());
+            }
+            catch (Exception exception)
+            {
+                UnityEngine.Debug.LogWarning("Task storage failed: " + exception.Message);
+                Rpc.Post(XRpcType.Tcp, method, (int)ServerError.StorageFailure, new TaskResponse());
+            }
+        }
     }
 
     /// <summary>
