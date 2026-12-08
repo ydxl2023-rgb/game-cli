@@ -260,12 +260,15 @@ public sealed partial class ExploreEntity
     /// <returns>Whether that hero is healthy and free of mutually exclusive services.</returns>
     private static bool Eligible(HomeVillageSave saved, int heroId)
     {
+        if (InnEntity.IsVisiting(saved, heroId))
+            return false;
+
         if (saved.tax.entries.Values.Any(entry => entry.heroId == heroId && entry.tax > 0 && !entry.submitted))
             return false;
 
         if (heroId == saved.heroId)
             return saved.healthPercent == 100 && saved.recovery == HeroRecoveryPhase.Complete
-                && saved.innRestEndTicks == 0;
+                && !InnEntity.IsServing(saved, heroId);
 
         if (!saved.recruit.heroes.Contains(heroId))
             return false;

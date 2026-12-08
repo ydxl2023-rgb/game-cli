@@ -111,6 +111,8 @@
 
 2026-12-01 用户确认，形参与成员使用不同且有意义的名字，禁止用 `this.member` 消除同名歧义。开发规范“方法与属性语法”记录示例。oathx-code/12 的 OX035 检查方法及构造函数中的同名形参访问，正反例覆盖直接赋值、转换后赋值、方法、改名形参、注释、字符串、扩展方法和 this 对象参数。嵌套局部参数作用域按规则说明人工复核。
 
+2026-12-08 旅店集成时修正工具覆盖：目标 GameRuntime 的 OnLoadLeave/OnReadyLeave、OnUnloadEnter/OnUnloadUpdate/OnUnloadLeave 是实际生命周期 override，沿既有生命周期优先规则排在普通 public 方法前。oathx-code/13 的 OX007 补齐这些名称；不把同名普通方法识别成生命周期。`clis/code-verify/tests/runtime_member_order.py` 覆盖20项正反例。此为既有约定的检测修复，不新增产品行为或通用状态机。
+
 风格分析器仅处理默认激活的 C# 分支和语法，不加载 Unity 程序集。OX026/OX030 仅识别直接 RuntimeSystem 子类；OX025/OX028 为保守候选。OX024 依据 DispatchEvent 方法名，若业务另有同名非应用事件 API，需人工确认并改善识别，不能静默降级整个规则。架构检查可分析源码符号，但不能保证动态/反射完整覆盖。历史文件不会因新规则自动被修复；本次应单独列出工具测试结果和 miniwow 复查结果。
 
 ## 回调排版自动门禁（2026-12-04）

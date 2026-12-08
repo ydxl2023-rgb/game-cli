@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Linq;
 
 /// <summary>Displays authored fire effects and the current objective in the Home scene.</summary>
 public sealed class HomeOpeningScene : MonoBehaviour
@@ -262,7 +263,9 @@ public sealed class HomeOpeningScene : MonoBehaviour
         }
 
         garen.gameObject.SetActive(opening.phase == HomeOpeningPhase.AwaitRecruit
-            && village.recovery != HeroRecoveryPhase.Healing && !village.dining
+            && village.recovery != HeroRecoveryPhase.Healing
+            && !village.CaptureInnVisits().Any(visit => visit.heroId == village.configuration.HeroID
+                && visit.phase == InnVisitPhase.Dining)
             && !village.IsDispatchHidden(village.configuration.HeroID)
             && village.exploration != ExplorePhase.Traveling && village.exploration != ExplorePhase.Executing);
     }

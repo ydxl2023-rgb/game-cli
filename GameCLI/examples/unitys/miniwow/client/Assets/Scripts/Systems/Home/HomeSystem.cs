@@ -64,6 +64,8 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HomeSessionRequested>(OnSessionRequested);
         Subscribe<HospitalRepairPresentationRequested>(OnHospitalRepairPresentation);
         Subscribe<HospitalIncomePresentationRequested>(OnHospitalIncomePresentation);
+        Subscribe<InnIncomePresentationRequested>(OnInnIncomePresentation);
+        Subscribe<InnIncomeCollected>(OnInnIncomeCollected);
         Subscribe<ReqHomeMap>(OnHomeMap);
         Subscribe<ReqHomeCamp>(OnHomeCamp);
         Subscribe<ReqHomeEntry>(OnHomeEntry);
@@ -864,6 +866,25 @@ public sealed partial class HomeSystem : RuntimeSystem
             return;
 
         XPluginUtility.FireEvent(new HospitalIncomePresentationFinished { request = message, succeeded = false });
+    }
+
+    /// <summary>Delegates the original inn collection flight to the existing Home-owned Widget.</summary>
+    /// <param name="message">Exact frozen inn collection request.</param>
+    private void OnInnIncomePresentation(InnIncomePresentationRequested message)
+    {
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry)
+            && entry.PlayIncome(message))
+            return;
+
+        XPluginUtility.FireEvent(new InnIncomePresentationFinished { request = message, succeeded = false });
+    }
+
+    /// <summary>Projects original player money feedback only after the inn transfer committed.</summary>
+    /// <param name="message">Actual credited income.</param>
+    private void OnInnIncomeCollected(InnIncomeCollected message)
+    {
+        var runtime = GetRuntime();
+        runtime.ShowInnCollected(message.amount);
     }
 
     /// <summary>Plays scene-owned construction feedback requested by the hospital.</summary>

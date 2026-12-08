@@ -1,0 +1,45 @@
+# final03 独立离线源码与原生保存复核（R2）
+
+本报告仅签所列静态机制、保存数据及已留存CLI证据；不签运行时、不关闭MEDIA-R2-04/05或INN-R04，不代表MW-064整体完成。R2未调用Unity、未使用computer use、未改产品/冻结输入/用户档。
+
+候选manifest：`client/Library/GameCLI/InnSystem/final03/manifest.json`，6725文件，SHA256 `35b02fefff630af21c380aa25824a3b8f765717c6417bf66b761bfb7977cde9b`。
+
+## 路由退役顺序
+
+直接比对integration/before的实际两源文件，当前HomeInnRuntime唯一机制改动是把原有四行过期visit/phase清理从Tick提为RetireRoutes；HomeVillageRuntime在取得home/village之后、ShowVillage以及所有新行动导航之前调用它。Remove仍用实际ActorEntity.FollowRoute(Vector3[],float=1,float=0)安装当前位置单点路径并删除旧owner，没有新AI、存档、收据或经济写入。
+
+实际ActorEntity.FollowRoute会替换仍在Moving的route并重新设置waypoint/phase，故旧Inn.Tick晚于purchase.Tick时确能覆盖新购装路线；本次前移直接针对已实证INN-R04。原ConditionStateMachine.OnUpdate确为旧curCell.OnBreak在新curCell.OnEnter之前；BuildingHeroStateGotoRest.OnBreak调用hero.StopMove。这里沿用退旧后建新的顺序，仍使用本地既有Home适配器，未引入第二套状态机。原源码引用及哈希保存在integration/route-retirement-source-review.json；本次读了实际方法及目标重载。
+
+静态因果检查通过。动态必须重放同帧取消转购装，验证实际柜台到达/成交和退出路线；仅Moving或Console0不能关闭R04。
+
+## 原颜色与作者保护
+
+实际MiniwowInnSystemSetup.Picture新增五行读取source.imageColor到Color32，缺失时白色，未额外乘source.alpha；对象alpha/CanvasGroup/动画所有权不变。与已独立解码原Consumable一致：n30为167/143/97/255，n33为126/99/55/255。独立读取正式UIInn保存Image，两者RGBA均精确对应/255；原浅色价格文字不改。运行时可读性须新候选截图和媒体复验。
+
+MiniwowBattleMapExplorerSetup实际before/after均选择EditorJsonUtility输出的MonoBehaviour层，再仅剔除modelIds、portraits、rawPortraits、portraitQualities、backings、portraitBackings。原失败诊断before/after只在这六字段变化；修复未扩大允许集。原诊断SHA `fd3db457f11cb41ca7c3e32372ef4814802db04ca0473af63e338de0df8e7032`继续保留。该JSON本地引用为instanceID0，因此其本身不能证明引用保全；不以Import生命周期猜测替代已观察的JSON层级问题。
+
+## 独立保存数据重算
+
+R2另写只读审计脚本`client/Library/GameCLI/InnSystem/final03/r2-native-audit.py`，对当前实际prefab重新解析并重算，而非只接受A/M的通过数。结果`r2-native-audit.json`为20/20通过：
+
+- 全6725候选文件SHA保持；独立工程identity与既有候选绑定。
+- 地图1507保存对象逐对象语义摘要与事前final02基线一致，仅唯一roster排除原六字段。其余改变fileID为空，maskedSHA仍`7a338486bb4e29a53dd7c9a5659b5df190192158e21e12ff65472921b52055c1`。未重采before。
+- modelIds实际125/129/133/138，quality实际1/1/1/2；六条backings实际fileID逐项解析到各原occupied/Frame Image，不依赖instanceID0作者保护。
+- 两处原色已正式保存。保留M的127项原生检查、A的119项离线检查并读其检查实现/原始结果；未将两者统计充作R2动态验收。
+- 留存官方recursive inspect：Inn161节点/477组件、Map392节点/1191组件，均valid、0 missing reference/script、无issues。原08:08:27 UTC stopped状态及Console0只证明当时，不冒称当前Play Console结果。
+
+heroArea方法体/坐标与已独立审阅草稿一致，原三层Spine/Room保护在A的全对象/子树检查中保留；完整图形边界仍需R实跑采样，逻辑几何不能替代实际动态遮挡。
+
+三处英文XML调整已比对：UIInnDiner.Bind返回值说明、InstallRoster root/parent/returns、LocalSyncScrollRect.Remove说明与参数。与已审草稿的方法体相比无新增行为；地图身份及heroArea的其他实质变化属于先前独立报告覆盖范围，未误称整个文件只有注释变化。
+
+## 剩余工具快审
+
+读了当前run_final03_batch.py及扩展cancel-exit：入口在执行前检查manifest SHA和每个文件、当前保护namespace一致、formal138须正式Actor12配置；每scope输入哈希固定并完整重启，失败原始输出独立保存，最外finally走现有恢复流程。14scope未启动旧139输入，不将声明夹具冒称自然来源。
+
+cancel-exit要求GoingToWait时实际native取消，保存原owner及真实private route样本；地图状态出现前须actor到正式配置Exit点XZ距离<.2，并在Departing实见多点route末点同Exit。Moving状态单独不会通过。三人Clear在实际3个绑定仍存在时关页再开，要求观测3/2/1/0；实际付费deadline和经济账本不变。自然链结束前另外等待所有实际已付费visit Complete及独立float清空。没有发现这批入口的静态阻断；实跑结果仍须逐scope复核。
+
+还直接复核：Gather覆盖accepted到真实补货的整个trace窗口，按实际report成员拒绝GoingToRest/Dining；auto重启在Login前挂trace，比较最早新work及首output与原结束deadline，迟读不被误当追产；legacy用Application.logMessageReceived同步读取已有MINIWOW_TOWN_READY，真实出生坐标与原deadline可据此验证，marker先于首次ShowVillage/Shape投影，不能要求该瞬间已隐藏。Diners只读原VM/实例/parent content，外层heroArea仍需原生geometry互证。
+
+本次已读工具SHA256：run_final03_batch.py `39d0cd75135e608f30145a82cfd19208b157f0fcb5c341732debacfadb9a980d`；run_extended_boundaries.py `e527d52d1c601f20080fd04c3511641d14232c6699f09cb1855b033a85ab8882`；InnFinalReadReview.cs `8841f36467f9448fc451fe7c24e9dc56548ec664eff39b9d744989df23e9cb84`；run_final_supported_natural.py `a025858ee0444fa163782f40683d8ee620b2e8b27e4cf56dfe07887c2f37aecc`。批已归档工具，不在活动run期间编辑这些输入。
+
+有效final02证据按原候选和范围复用；其失败/工具无效捕获记录继续保留，不能自动晋升为final03通过。

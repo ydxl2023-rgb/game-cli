@@ -1,4 +1,6 @@
 using System.Collections;
+using System;
+using System.Linq;
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
@@ -13,6 +15,9 @@ public sealed class InnSystem : RuntimeSystem
     /// <summary>Request whose page load is still owned by this system.</summary>
     private InnOpenRequested openingRequest;
 
+    /// <summary>Exact currently owned original income presentation.</summary>
+    private InnIncomePresentationRequested incomeFlight;
+
     /// <summary>Subscribes inn intentions and installs the owned clock.</summary>
     /// <returns>Whether the system installed successfully.</returns>
     public override bool OnActive()
@@ -23,6 +28,13 @@ public sealed class InnSystem : RuntimeSystem
         Subscribe<ReqInnRepair>(OnRepair);
         Subscribe<ReqInnCraft>(OnCraft);
         Subscribe<ReqInnRest>(OnRest);
+        Subscribe<ReqInnAuto>(OnAutomatic);
+        Subscribe<ReqInnCancelRest>(OnCancelRest);
+        Subscribe<InnHeroArrived>(OnHeroArrived);
+        Subscribe<InnIncomeEntered>(OnIncomeEntered);
+        Subscribe<InnIncomePresentationFinished>(OnIncomePresentationFinished);
+        Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
+        Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
         Subscribe<ReqInnClaim>(OnClaim);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
@@ -69,7 +81,10 @@ public sealed class InnSystem : RuntimeSystem
     private void StartMeals()
     {
         if (meals != null)
-            XCoroutine.StopCoroutine(meals);
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        home.village.ResetInnOnlineWork();
 
         meals = XCoroutine.Run(UpdateMeals());
         ReportProgress();
@@ -86,9 +101,14 @@ public sealed class InnSystem : RuntimeSystem
     private void UninstallInn()
     {
         if (meals != null)
+        {
             XCoroutine.StopCoroutine(meals);
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            home.village.ResetInnOnlineWork();
+        }
 
         meals = null;
+        incomeFlight = null;
         CloseInn();
     }
 
@@ -207,26 +227,131 @@ public sealed class InnSystem : RuntimeSystem
         Execute(InnAction.Repair, Config.Excel.TEXT_INN_REPAIRED, Config.Excel.TEXT_INN_NO_GOLD);
     }
 
+    /// <summary>Plays the original consumable upgrade feedback only for a committed inn level.</summary>
+    /// <param name="message">Actual shared building transaction result.</param>
+    private void OnBuildingUpgraded(HomeBuildingUpgraded message)
+    {
+        if (message.buildingId != 60017 || !UISystem.GetSingleton().TryGetWidget<UIInn>(out var widget))
+            return;
+
+        widget.PlayUpgrade();
+        widget.ShowFeedback(Config.Excel.TEXT_BUILDING_UPGRADE_SUCCESS);
+    }
+
+    /// <summary>Shows the localized unchanged result of a rejected inn upgrade.</summary>
+    /// <param name="message">Rejected shared building request.</param>
+    private void OnBuildingUpgradeRejected(HomeBuildingUpgradeRejected message)
+    {
+        if (message.buildingId == 60017 && UISystem.GetSingleton().TryGetWidget<UIInn>(out var widget))
+            widget.ShowFeedback(Config.Excel.TEXT_BUILDING_UPGRADE_REJECTED);
+    }
+
     /// <summary>Commits one food recipe.</summary>
     /// <param name="message">Material click intention.</param>
     private void OnCraft(ReqInnCraft message)
     {
-        Execute(InnAction.Craft, Config.Excel.TEXT_INN_CRAFTED, Config.Excel.TEXT_INN_NO_MATERIAL);
+        Execute(InnAction.Craft, Config.Excel.TEXT_INN_CRAFTED, Config.Excel.TEXT_INN_NO_MATERIAL,
+            message.productId);
     }
 
     /// <summary>Starts a paid meal without directly completing recovery.</summary>
     /// <param name="message">Owned hero meal intention.</param>
     private void OnRest(ReqInnRest message)
     {
-        Execute(InnAction.Rest, Config.Excel.TEXT_INN_REST, Config.Excel.TEXT_INN_REST_UNAVAILABLE);
+        Execute(InnAction.Rest, Config.Excel.TEXT_INN_REST, Config.Excel.TEXT_INN_REST_UNAVAILABLE,
+            heroId: message.heroId);
+    }
+
+    /// <summary>Changes the persistent production switch independently of page closure.</summary>
+    /// <param name="message">Explicit desired switch.</param>
+    private void OnAutomatic(ReqInnAuto message)
+    {
+        var inn = XEntityManager.GetSingleton().QueryEntity<InnEntity>();
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (home.village.SetInnAutomatic(inn, message.enabled, tasks))
+            XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
+    /// <summary>Cancels only an unpaid current visit.</summary>
+    /// <param name="message">Actual visitor selected by the page.</param>
+    private void OnCancelRest(ReqInnCancelRest message)
+    {
+        var inn = XEntityManager.GetSingleton().QueryEntity<InnEntity>();
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (home.village.CancelInn(inn, message.heroId))
+            XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
+    /// <summary>Revalidates and commits only a real current route arrival.</summary>
+    /// <param name="message">Actual world route owner and phase.</param>
+    private void OnHeroArrived(InnHeroArrived message)
+    {
+        var runtime = RuntimeManager.GetSingleton().QueryRuntime<HomeRuntime>();
+        if (meals == null || !runtime || !runtime.OwnsInnRoute(message.routeOwner))
+            return;
+
+        var inn = XEntityManager.GetSingleton().QueryEntity<InnEntity>();
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (home.village.ArriveInn(inn, tasks, message))
+            XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
+    /// <summary>Starts a single original world flight for frozen service income.</summary>
+    /// <param name="message">Actual collection range entry.</param>
+    private void OnIncomeEntered(InnIncomeEntered message)
+    {
+        var runtime = RuntimeManager.GetSingleton().QueryRuntime<HomeRuntime>();
+        if (meals == null || !runtime || !runtime.OwnsInnRoute(message.routeOwner))
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        long amount = home.village.Snapshot().innRevenue;
+        if (incomeFlight != null || amount <= 0)
+            return;
+
+        incomeFlight = new InnIncomePresentationRequested
+        {
+            amount = amount,
+            receiptId = Guid.NewGuid().ToString("N")
+        };
+
+        XPluginUtility.FireEvent(incomeFlight);
+    }
+
+    /// <summary>Credits only the currently owned successfully completed income flight.</summary>
+    /// <param name="message">Exact original presentation completion.</param>
+    private void OnIncomePresentationFinished(InnIncomePresentationFinished message)
+    {
+        if (incomeFlight == null || !ReferenceEquals(incomeFlight, message.request))
+            return;
+
+        var request = incomeFlight;
+        incomeFlight = null;
+        if (!message.succeeded)
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (home.village.ReceiveInnIncome(request.receiptId, request.amount, tasks))
+        {
+            XPluginUtility.FireEvent(new HomeVillageChanged());
+            XPluginUtility.FireEvent(new InnIncomeCollected
+            {
+                amount = request.amount
+            });
+        }
     }
 
     /// <summary>Commits through the shared atomic owner and refreshes presentation.</summary>
     /// <param name="action">Typed inn operation.</param>
     /// <param name="successText">Localized success response.</param>
     /// <param name="failureText">Localized unavailable response.</param>
+    /// <param name="productId">Actual recipe identity, or zero for the historical first recipe.</param>
+    /// <param name="heroId">Actual visitor identity, or zero for the primary hero.</param>
     /// <returns>Whether the requested business transaction committed.</returns>
-    private bool Execute(InnAction action, int successText, int failureText)
+    private bool Execute(InnAction action, int successText, int failureText, int productId = 0, int heroId = 0)
     {
         if (!UISystem.GetSingleton().TryGetWidget<UIInn>(out var widget))
             return false;
@@ -234,13 +359,13 @@ public sealed class InnSystem : RuntimeSystem
         var inn = XEntityManager.GetSingleton().QueryEntity<InnEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        bool committed = home.village.ExecuteInn(inn, action, tasks);
+        bool committed = home.village.ExecuteInn(inn, action, tasks, productId, heroId);
         if (committed)
             XPluginUtility.FireEvent(new HomeVillageChanged());
 
         widget.ShowFeedback(committed ? successText : failureText);
         if (committed && action == InnAction.Craft)
-            widget.PlayProduction();
+            widget.PlayProduction(productId, manual: true);
 
         return committed;
     }
@@ -259,22 +384,29 @@ public sealed class InnSystem : RuntimeSystem
         var inn = XEntityManager.GetSingleton().QueryEntity<InnEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var state = home.village.Snapshot();
-        var service = home.village.buildings.GetService(inn.buildingId);
 
         XPluginUtility.FireEvent(new TaskProgressReported {
             condition = Config.ETaskConditionType.BuildingUpLevelTo,
             param1 = inn.buildingId,
             value = home.village.buildings.Level(inn.buildingId)
         });
-        XPluginUtility.FireEvent(new TaskProgressReported {
-            condition = Config.ETaskConditionType.CumulativeBuildItemTimes,
-            param1 = service.productId,
-            value = state.innCrafts
-        });
+        foreach (var product in state.inn.crafts)
+            XPluginUtility.FireEvent(new TaskProgressReported
+            {
+                condition = Config.ETaskConditionType.CumulativeBuildItemTimes,
+                param1 = product.Key,
+                value = product.Value
+            });
         XPluginUtility.FireEvent(new TaskProgressReported {
             condition = Config.ETaskConditionType.UseCostItem,
             param1 = inn.buildingId,
             value = state.innMeals
+        });
+        XPluginUtility.FireEvent(new TaskProgressReported
+        {
+            condition = Config.ETaskConditionType.ReceiveBuildingGold,
+            param1 = inn.buildingId,
+            value = state.inn.collectionReceipts.Count
         });
     }
 
@@ -320,9 +452,23 @@ public sealed class InnSystem : RuntimeSystem
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         while (true)
         {
-            var state = home.village.Snapshot();
-            if (state.innRestEndTicks != 0 && home.village.ExecuteInn(inn, InnAction.Complete, tasks))
+            var before = home.village.Snapshot();
+            var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+            int[] busyHeroes = forge.CapturePurchases().Select(order => order.heroId)
+                .Concat(home.village.CapturePendingTaxes().Select(entry => entry.heroId)).Distinct().ToArray();
+            bool paused = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>() != null;
+            if (home.village.AdvanceInn(inn, tasks, busyHeroes, paused))
+            {
                 XPluginUtility.FireEvent(new HomeVillageChanged());
+                var after = home.village.Snapshot();
+                if (UISystem.GetSingleton().TryGetWidget<UIInn>(out var widget))
+                    foreach (var product in after.inn.crafts)
+                    {
+                        before.inn.crafts.TryGetValue(product.Key, out long previous);
+                        if (product.Value > previous)
+                            widget.PlayProduction(product.Key);
+                    }
+            }
 
             RefreshInn();
 

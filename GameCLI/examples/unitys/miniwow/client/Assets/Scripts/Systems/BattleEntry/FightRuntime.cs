@@ -153,6 +153,34 @@ public sealed class FightRuntime : GameRuntime
         }
     }
 
+    /// <summary>Closes the report and releases its state.</summary>
+    protected override void OnUnloadEnter()
+    {
+        if (lanes != null)
+            foreach (var lane in lanes)
+                if (lane)
+                    lane.Close();
+        if (screen)
+            screen.Passage().StopBossHealth();
+        UISystem.GetSingleton().CloseWidget(typeof(UIFight), immediate: true);
+        screen = null;
+        report = null;
+        completionNotice = null;
+        lanes = null;
+        if (battlefield.IsValid() && battlefield.isLoaded)
+            unloading = SceneManager.UnloadSceneAsync(battlefield);
+        else
+            SetState(RuntimeState.Stopped);
+    }
+
+    /// <summary>Completes shutdown after Unity releases all scene objects.</summary>
+    /// <param name="deltaTime">Elapsed frame time.</param>
+    protected override void OnUnloadUpdate(float deltaTime)
+    {
+        if (unloading == null || unloading.isDone)
+            SetState(RuntimeState.Stopped);
+    }
+
     /// <summary>Attaches the proposed report before the first loading tick.</summary>
     /// <param name="battle">Calculated attempt.</param>
     public void Prepare(FightReport battle)
@@ -269,34 +297,6 @@ public sealed class FightRuntime : GameRuntime
             amount = reward.amount
         }).ToList();
         screen.ShowResult(settled.Capture(), task);
-    }
-
-    /// <summary>Closes the report and releases its state.</summary>
-    protected override void OnUnloadEnter()
-    {
-        if (lanes != null)
-            foreach (var lane in lanes)
-                if (lane)
-                    lane.Close();
-        if (screen)
-            screen.Passage().StopBossHealth();
-        UISystem.GetSingleton().CloseWidget(typeof(UIFight), immediate: true);
-        screen = null;
-        report = null;
-        completionNotice = null;
-        lanes = null;
-        if (battlefield.IsValid() && battlefield.isLoaded)
-            unloading = SceneManager.UnloadSceneAsync(battlefield);
-        else
-            SetState(RuntimeState.Stopped);
-    }
-
-    /// <summary>Completes shutdown after Unity releases all scene objects.</summary>
-    /// <param name="deltaTime">Elapsed frame time.</param>
-    protected override void OnUnloadUpdate(float deltaTime)
-    {
-        if (unloading == null || unloading.isDone)
-            SetState(RuntimeState.Stopped);
     }
 
     /// <summary>Notifies the town camera after the active deployment reaches its ready state.</summary>

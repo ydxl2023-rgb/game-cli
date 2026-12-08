@@ -1,0 +1,472 @@
+{
+  "reviewer": "/root/inn_residual_review",
+  "utc": "2026-12-08T10:05:51.602219+00:00",
+  "candidateManifest": "client/Library/GameCLI/InnSystem/final03/manifest.json",
+  "candidateSHA256": "35b02fefff630af21c380aa25824a3b8f765717c6417bf66b761bfb7977cde9b",
+  "rawRecordingFilesVerified": 1810,
+  "scanAtlasesRead": 9,
+  "inspectAtlasesRead": 5,
+  "videoCompleteFramesExtracted": 0,
+  "nativeOriginalScreenshotRead": "q1/01-locked/008-actual-locked-localized-feedback.png",
+  "unityOperated": false,
+  "computerUse": false,
+  "formalInputsChanged": false,
+  "completeSystemAccepted": false,
+  "records": [
+    {
+      "name": "q1-locked",
+      "scope": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-173123-party-ix-q1/01-locked",
+      "rawAudit": {
+        "scope": "01-locked",
+        "rawFileCount": 167,
+        "frames": 164,
+        "firstTime": 0.0130767822,
+        "lastTime": 9.930008,
+        "rawManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\01-locked\\004-actual-locked-raw-manifest.json",
+        "rawManifestSHA256": "d5abb901f66ded1ee39e3aa1211d083cdd592fa4f0d56ca0f8dbf4b986e988c5",
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\427267764e98407788295d4d5eda9c7b",
+        "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\01-locked\\media-r3\\final03-qualification-locked-r3.mp4",
+        "videoSHA256": "bc96f500b1f02291b90c7f2e99131a611da4fc4c3379af1d1f63f88bdc0dfd0a"
+      },
+      "derivedFiles": [
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-qualification-locked-r3\\quick\\event-atlas-0007400-0009950ms.jpg",
+          "bytes": 188907,
+          "sha256": "5659bf51e34b741ec67f6e7ed43ba52cf32a2b1d9a660616ae10fcb3fd5f86c5"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-qualification-locked-r3\\quick\\event-atlas-0007400-0009950ms.txt",
+          "bytes": 668,
+          "sha256": "e428e03de0f97ae054791cb7e7100c5cb5b8e6b12dda4ef1062489eb0e219476"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-qualification-locked-r3\\quick\\timeline-atlas-01.jpg",
+          "bytes": 189828,
+          "sha256": "72ca471f3765df8f2c6f349b634a588ac14e7409baee84160dc6aa00ac4f54f0"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-qualification-locked-r3\\quick\\timeline-atlas-01.txt",
+          "bytes": 1081,
+          "sha256": "e041b4d4f193c869c6c23a888b437cbcc735435a097ed34441ca63c36ca74002"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\01-locked\\media-r3\\audit-qualification-r3.py",
+          "bytes": 5824,
+          "sha256": "3f1386565002cf110ae2b9a4d75b852c349607586ac68698e541895894083268"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\01-locked\\media-r3\\data-audit-r3.json",
+          "bytes": 2218,
+          "sha256": "2795acb2fb538792226981188f31e79a5d4d3e89fcc3cbd243bc86e1e588a7eb"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\01-locked\\media-r3\\encode.log",
+          "bytes": 3797,
+          "sha256": "405920e2bae887e737cdf6efeb1ab814299f2baf0eb2daf9b9eaf4e87dc8a09f"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\01-locked\\media-r3\\encoded-concat.txt",
+          "bytes": 25366,
+          "sha256": "36aed3c8f17e9cb269df2bc1f208c8ad3dd4bd2cb991d6cbb708954f05276fb7"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\01-locked\\media-r3\\final03-qualification-locked-r3.mp4",
+          "bytes": 2406084,
+          "sha256": "bc96f500b1f02291b90c7f2e99131a611da4fc4c3379af1d1f63f88bdc0dfd0a"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\01-locked\\media-r3\\inspect.json",
+          "bytes": 1295,
+          "sha256": "2c846f965e6bcfff62fe4bd4e4555e5699c3fbfffd931e4d2d02429170ed5240"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\01-locked\\media-r3\\raw-audit-r3.json",
+          "bytes": 875,
+          "sha256": "b8a89cd1b62490f22c323b3b78627c148f9da192341e6127480273673f56fad5"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\01-locked\\media-r3\\review-video.json",
+          "bytes": 374,
+          "sha256": "41edd96982e4c92c8bf40ab9a1ccb00077502d8465332d2e0831cd8c7f5a9022"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\01-locked\\media-r3\\scan.json",
+          "bytes": 1868,
+          "sha256": "c8658527a8620917d321a021d2fdeaa10f25743fc843ab422569be56b6779c48"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\01-locked\\media-r3\\source.txt",
+          "bytes": 113,
+          "sha256": "bfc00949348fb7279ca7259bc9caca0267d083e2e80a99864d60592c9faccb8e"
+        }
+      ]
+    },
+    {
+      "name": "q1-arrival-health",
+      "scope": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-173123-party-ix-q1/02-arrival-health",
+      "rawAudit": {
+        "scope": "02-arrival-health",
+        "rawFileCount": 290,
+        "frames": 287,
+        "firstTime": 0.07078552,
+        "lastTime": 29.4054871,
+        "rawManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\02-arrival-health\\012-actual-arrival-health-raw-manifest.json",
+        "rawManifestSHA256": "05afaaad7b0f05181c13a1e06c1073f4049a974f1830d2c6e924a72f816ab014",
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\9d7f431b91b949039ec6d56e09201767",
+        "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\02-arrival-health\\media-r3\\final03-qualification-arrival-health-r3.mp4",
+        "videoSHA256": "a033150057a3a56561d1b34c7636e382f8d6d4691278ef2671d3e5beee1d5238"
+      },
+      "derivedFiles": [
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-qualification-arrival-health-r3\\quick\\event-atlas-0020000-0029300ms.jpg",
+          "bytes": 226788,
+          "sha256": "65850807301d0525ee0abc16509e61b9c6a0ef4e1489afba6f17feaa60f2cc98"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-qualification-arrival-health-r3\\quick\\event-atlas-0020000-0029300ms.txt",
+          "bytes": 668,
+          "sha256": "7f5e90783549989f90423cafa1c7d2a2b886d9264d9c3ebc4c087c911ae308a3"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-qualification-arrival-health-r3\\quick\\timeline-atlas-01.jpg",
+          "bytes": 201947,
+          "sha256": "71372e01bef775fa58e079fa11ccc158b0f5a2687490ed629e52e910fc1b9fab"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-qualification-arrival-health-r3\\quick\\timeline-atlas-01.txt",
+          "bytes": 1081,
+          "sha256": "b7f6f9b97e130335afec34ac6195754aa7929e389d6387ee2d64c70e4ca69305"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\02-arrival-health\\media-r3\\data-audit-r3.json",
+          "bytes": 3219,
+          "sha256": "9d47fcba3bb8c9e255b621243c2e920443c2c1e25b6ddff88077e13b6644ca3a"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\02-arrival-health\\media-r3\\encode.log",
+          "bytes": 3811,
+          "sha256": "1b539ad5c345b5e2b061434b755228e9799c25aa55b848408ce6f75bdbb29819"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\02-arrival-health\\media-r3\\encoded-concat.txt",
+          "bytes": 44308,
+          "sha256": "c54c4f4a7b134b9bd06b5841964f9b8f9d973b01674fd27444d61618f6fe0403"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\02-arrival-health\\media-r3\\final03-qualification-arrival-health-r3.mp4",
+          "bytes": 3525566,
+          "sha256": "a033150057a3a56561d1b34c7636e382f8d6d4691278ef2671d3e5beee1d5238"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\02-arrival-health\\media-r3\\inspect.json",
+          "bytes": 1351,
+          "sha256": "80543002dac30f25a7bbc68acae38a100d6d78934a343cd7b79747659e10b7c4"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\02-arrival-health\\media-r3\\raw-audit-r3.json",
+          "bytes": 915,
+          "sha256": "400465822ad8abbdfe3ec16452a3ac84c4453a5cbbc00142da5dbfee2ad5525b"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\02-arrival-health\\media-r3\\review-video.json",
+          "bytes": 382,
+          "sha256": "1ccfd03494d17a0d73e13f0dd3a9e963adb36eee62d619dd73a8b8333bab64bc"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\02-arrival-health\\media-r3\\scan.json",
+          "bytes": 3355,
+          "sha256": "16a31d2962cc95b2b6f9befcb296a0821d37d35c8e6cbbdf584b4fa7be933c21"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\02-arrival-health\\media-r3\\source.txt",
+          "bytes": 113,
+          "sha256": "642820c59fe610123088629ce55900606b0979c42978cb9efaac688de97d530b"
+        }
+      ]
+    },
+    {
+      "name": "q1-hospital-limited",
+      "scope": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-173123-party-ix-q1/03-hospital",
+      "rawAudit": {
+        "files": 711,
+        "frames": 708,
+        "first": 0.0205078125,
+        "last": 64.28822,
+        "rawManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\03-hospital\\020-actual-hospital-raw-manifest.json",
+        "rawManifestSHA256": "ef034bd43143b224067524e786cd022537cb0402df77a4e523e641aebb28717b",
+        "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\03-hospital\\media-r3\\final03-hospital-q1-r3.mp4",
+        "videoSHA256": "cd7f81a58ba1834c94273decd42e955b7d3b22f33139d0c5b18292c3ee0313b9"
+      },
+      "derivedFiles": [
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q1-r3\\quick\\timeline-atlas-01.jpg",
+          "bytes": 196119,
+          "sha256": "9ceabc9140a9b959517d80dccd51249122eb69524ac894a31211e31f60874606"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q1-r3\\quick\\timeline-atlas-01.txt",
+          "bytes": 1081,
+          "sha256": "f244133ff1f7849a2348d63ef84d51c019af7bc56f61aabbfa014d95191646b7"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q1-r3\\quick\\timeline-atlas-02.jpg",
+          "bytes": 166977,
+          "sha256": "75ec9979fbdb678598cfb4ded5db6bde5a7bbbd4ab7242adcbe56e43fc82912b"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q1-r3\\quick\\timeline-atlas-02.txt",
+          "bytes": 1005,
+          "sha256": "64b9abb9a382f49c7f63c879a2cf98fdc9888e4147d073dfc1bdc1ae6f00a692"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q1-r3\\quick\\timeline-atlas-03.jpg",
+          "bytes": 125857,
+          "sha256": "0a427df6ec89768df8a436ccbf3f2bed383c7304cbeba3fe72ece83523c55158"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q1-r3\\quick\\timeline-atlas-03.txt",
+          "bytes": 723,
+          "sha256": "2887e98c75af26db8714884d89902b80404c9d34607c192a347e7900b9c4f21b"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\03-hospital\\media-r3\\encode.log",
+          "bytes": 3999,
+          "sha256": "23b6f13758099fb7aaec042bd7c1f1201440cebeea51fb3d7c0ffe32d623b354"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\03-hospital\\media-r3\\encoded-concat.txt",
+          "bytes": 109142,
+          "sha256": "143e9fc12ec0d83fc100e30ae7289de933aa9817d5e835577ea7a36eae53d6ca"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\03-hospital\\media-r3\\final03-hospital-q1-r3.mp4",
+          "bytes": 5062787,
+          "sha256": "cd7f81a58ba1834c94273decd42e955b7d3b22f33139d0c5b18292c3ee0313b9"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\03-hospital\\media-r3\\raw-audit-r3.json",
+          "bytes": 692,
+          "sha256": "e5b744b1cd2c855c6d38a19828fda1805492caf0cd4e12f4dbe73f9d68749b92"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\03-hospital\\media-r3\\review-video.json",
+          "bytes": 376,
+          "sha256": "04f9d7f5571e6fe7c7db5353abaf61b01646b2de6523795e14a0833143b33961"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\03-hospital\\media-r3\\scan.json",
+          "bytes": 4844,
+          "sha256": "44d88a4990d94e2be53f70d3b8468354cc739020a15a1e33f5585f8bf6d4c101"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-173123-party-ix-q1\\03-hospital\\media-r3\\source.txt",
+          "bytes": 113,
+          "sha256": "adb971fe6709f7c9e006c87c769bfecaac3314b9dd544eb57dbc1fc549b31ab9"
+        }
+      ]
+    },
+    {
+      "name": "q2-hospital",
+      "scope": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-174715-party-ix-q2/01-hospital",
+      "rawAudit": {
+        "files": 376,
+        "frames": 373,
+        "first": 0.0192108154,
+        "last": 35.01494,
+        "rawManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\004-actual-hospital-raw-manifest.json",
+        "rawManifestSHA256": "b128fd8423af087c6279d33c19af74edbcd230786fc452815d83c2afc9619533",
+        "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\media-r3\\final03-hospital-q2-r3.mp4",
+        "videoSHA256": "113cdd056218960e65de0d7711fd3a7a9c7ac00253a2b9ee216fa382114fec5b"
+      },
+      "derivedFiles": [
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q2-r3\\quick\\event-atlas-0018200-0023500ms.jpg",
+          "bytes": 229027,
+          "sha256": "60ca909c249b990d7d9d584f2000af4ff0df712dde70bba66ba61cae5d6cd3a3"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q2-r3\\quick\\event-atlas-0018200-0023500ms.txt",
+          "bytes": 668,
+          "sha256": "cbad97da5a1b9d051ff9ddee1f33617050e830a9cf230fda9085a6a5d573e88e"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q2-r3\\quick\\event-atlas-0032800-0035050ms.jpg",
+          "bytes": 243730,
+          "sha256": "50066a45089916f9104563024158d258fc875667ad5b53c58e0a1e2ea20a95b5"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q2-r3\\quick\\event-atlas-0032800-0035050ms.txt",
+          "bytes": 668,
+          "sha256": "e161d39c37043d59ee55e0e40716d0af1498fbb4aa7e2cc762dab1e449e0d1c1"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q2-r3\\quick\\timeline-atlas-01.jpg",
+          "bytes": 208236,
+          "sha256": "848041212e3fac0fb61f7b967e1b9edf2f19ca997c3b0a4f6aad9339c790c613"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q2-r3\\quick\\timeline-atlas-01.txt",
+          "bytes": 1099,
+          "sha256": "f425bb10ab00e9e1407af6bd37ae2d57fe82bed7c401506b10db02822a358440"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q2-r3\\quick\\timeline-atlas-02.jpg",
+          "bytes": 188317,
+          "sha256": "1cc7cbeccec7ebeb1f0ad01704bce2a464ee26ad46f253a1127bc66db8b1604f"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-hospital-q2-r3\\quick\\timeline-atlas-02.txt",
+          "bytes": 1099,
+          "sha256": "5977b363d6abaca6bb2d31baadf0b7d9825e01f7e945866c559b836e8538cd02"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\media-r3\\audit-hospital-r3.py",
+          "bytes": 4508,
+          "sha256": "3a8e9db1e5c1b03840fd2c10ece8d1a0a16d915af892bce9b4f743e5e2eb41ff"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\media-r3\\data-audit-r3.json",
+          "bytes": 4077,
+          "sha256": "36c4e14c571440fe2ff1519584f7ce8aba00436086bf341da87ab6a0773487ce"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\media-r3\\encode.log",
+          "bytes": 3899,
+          "sha256": "55ebfb9092a9d2f9b688a978f7c9e21e93c639ba15bb7d57057e23566816a1aa"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\media-r3\\encoded-concat.txt",
+          "bytes": 57552,
+          "sha256": "f845356866a76083108a28e83c90678b6ef5fbd052c0f098417a2a15a8a563cb"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\media-r3\\final03-hospital-q2-r3.mp4",
+          "bytes": 3868050,
+          "sha256": "113cdd056218960e65de0d7711fd3a7a9c7ac00253a2b9ee216fa382114fec5b"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\media-r3\\inspect-close.json",
+          "bytes": 1246,
+          "sha256": "85f71816cef4c2a615c456c13e1d98db214b861b369959a26146da17e97fa8a7"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\media-r3\\inspect-handoff.json",
+          "bytes": 1245,
+          "sha256": "44b95a9b97dae230de3dc548242afe61c4a38869b8ac4dc2d9520006929b1fe2"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\media-r3\\raw-audit-r3.json",
+          "bytes": 692,
+          "sha256": "b0167c4b26f89ed082fb521a2cbc134278298f8d2dde78d4b90c0d44951885b0"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\media-r3\\review-video.json",
+          "bytes": 376,
+          "sha256": "d87df55188ec8991377baba1b148efb2cfeecf4ab6338296e683bf24cddfeeab"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\media-r3\\scan.json",
+          "bytes": 4365,
+          "sha256": "8d3210f94c6d34db8c747d2ab1923dc70999f5d6843bf450c9d264fbe27d0162"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-174715-party-ix-q2\\01-hospital\\media-r3\\source.txt",
+          "bytes": 113,
+          "sha256": "5bfcab12639b32cd43bc8849ab1ef4b97f623ba98687980eaf81f71a599e717e"
+        }
+      ]
+    },
+    {
+      "name": "recovery50",
+      "scope": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-175505-party-ix-natural",
+      "rawAudit": {
+        "files": 266,
+        "frames": 263,
+        "first": 0.08888245,
+        "last": 31.4871216,
+        "rawManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-175505-party-ix-natural\\004-actual-main-and-secondary50percent-raw-manifest.json",
+        "rawManifestSHA256": "7eeb7fbcd3626f43876e92eea996a671bcefe14dda4fc7368ac920e9d08bbc80",
+        "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-175505-party-ix-natural\\media-r3\\final03-recovery50-r3.mp4",
+        "videoSHA256": "ada3a4c016c32c0c7a86e2ca2c506885b956d4527e43fc498e1b8f6449357309"
+      },
+      "derivedFiles": [
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-recovery50-r3\\quick\\event-atlas-0021800-0031400ms.jpg",
+          "bytes": 240571,
+          "sha256": "7a2c7f6d4c4e25b9d12101511495880c4d574d66166067432ef54e0377760dff"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-recovery50-r3\\quick\\event-atlas-0021800-0031400ms.txt",
+          "bytes": 668,
+          "sha256": "9f0ff6e5a5bf9e7bc6c6d5574f3db418f72c58f34354a569b4ac7fa7189e8edd"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-recovery50-r3\\quick\\timeline-atlas-01.jpg",
+          "bytes": 172852,
+          "sha256": "213e1abd311462cfe22c1a9c307828b01f05f18d8b21b6a544b302628c192a56"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-recovery50-r3\\quick\\timeline-atlas-01.txt",
+          "bytes": 864,
+          "sha256": "ea5ef6cc2f9231d43f23e896b92b342cafaff504fee9c55f55bc206c9be8116b"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-recovery50-r3\\quick\\timeline-atlas-02.jpg",
+          "bytes": 202027,
+          "sha256": "25452271cdf4ee7358e57edcfb999de7ad39f67b7b5e9d2cbb630fd0ae460b12"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\final03-recovery50-r3\\quick\\timeline-atlas-02.txt",
+          "bytes": 1081,
+          "sha256": "2d258564b5b3ff15e1cee867ef26648d021a81b4cb92f57b26d86a1952512095"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-175505-party-ix-natural\\media-r3\\data-audit-r3.json",
+          "bytes": 3423,
+          "sha256": "adeb250f822ad38303d87d3920a684bc312d3a60d8504b5747ee1fb52ffc787f"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-175505-party-ix-natural\\media-r3\\encode.log",
+          "bytes": 3785,
+          "sha256": "a6e1c033baa0ece90a93996af18b6053f29dab05a8fbf8f02643cb9dcc0ef3c6"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-175505-party-ix-natural\\media-r3\\encoded-concat.txt",
+          "bytes": 40612,
+          "sha256": "39c60d0ba257a1c33077345aa7a99ff9ec56b135e694edf4cc5e3462fca2b7bb"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-175505-party-ix-natural\\media-r3\\final03-recovery50-r3.mp4",
+          "bytes": 3070689,
+          "sha256": "ada3a4c016c32c0c7a86e2ca2c506885b956d4527e43fc498e1b8f6449357309"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-175505-party-ix-natural\\media-r3\\inspect.json",
+          "bytes": 1230,
+          "sha256": "9bc9392cd12052703b3a929ef1cafa27d32662990bf5b069ad6269ac54f1f893"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-175505-party-ix-natural\\media-r3\\raw-audit-r3.json",
+          "bytes": 694,
+          "sha256": "5531db444b99d1c842af0bfd5acf27073c8c4dcd6cf107515a38bd8465459bd2"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-175505-party-ix-natural\\media-r3\\review-video.json",
+          "bytes": 368,
+          "sha256": "371cf61e5469ce86edf975b08991565f45d92349ac86458551142549c2c406b4"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-175505-party-ix-natural\\media-r3\\scan.json",
+          "bytes": 4565,
+          "sha256": "85eaea4bbc122775a38f493df720770fc16fe98d7414dd45bf41d573967088bf"
+        },
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261208-175505-party-ix-natural\\media-r3\\source.txt",
+          "bytes": 113,
+          "sha256": "f839688efda52b81e23f6b2086a72dad7bd1052d789c35d59fc5cb277710921c"
+        }
+      ]
+    }
+  ],
+  "includesRecovery50": true
+}

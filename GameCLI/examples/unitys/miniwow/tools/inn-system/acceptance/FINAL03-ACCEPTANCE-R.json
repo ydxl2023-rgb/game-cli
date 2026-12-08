@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "miniwow-complete-inn-independent-acceptance/1",
+  "reviewer": "R /root/inn_acceptance",
+  "implementerSeparate": true,
+  "supportingIndependentReviewers": [
+    "R2 /root/inn_media_review",
+    "R3 /root/inn_residual_review"
+  ],
+  "candidateManifest": "client/Library/GameCLI/InnSystem/final03/manifest.json",
+  "candidateSha256": "35b02fefff630af21c380aa25824a3b8f765717c6417bf66b761bfb7977cde9b",
+  "candidateFiles": 6725,
+  "result": "passed",
+  "wholeSystemAccepted": true,
+  "requiredCriteria": 35,
+  "allRequiredCriteriaPassed": true,
+  "signatures": {
+    "functionality": "passed",
+    "originalProcessAndUi": "passed",
+    "codeConventions": "passed"
+  },
+  "mw064": {
+    "result": "passed",
+    "completeInn": true,
+    "eligibleForDone": true,
+    "databaseWrittenByR": false
+  },
+  "mw022": {
+    "result": "passed",
+    "ownDefinitionOnly": true,
+    "taskIDs": [
+      60107,
+      60108,
+      60109,
+      60110
+    ],
+    "actualClaimedThenTracked": 60111,
+    "notReplacementForMW064": true,
+    "unchangedDependencies": "client/Library/GameCLI/InnSystem/acceptance/independent-mw022-unchanged-dependencies.json"
+  },
+  "openRequiredProductDefects": [],
+  "closedProductDefects": [
+    "INN-R01",
+    "INN-R02",
+    "INN-R03",
+    "INN-R04",
+    "MEDIA-R2-04",
+    "MEDIA-R2-05"
+  ],
+  "originalToolFailuresPreserved": [
+    "161700/04 fixed original consumer order",
+    "161700/08 serial observation window",
+    "q1/03 underlying Close and no-medicine confound"
+  ],
+  "classification": "client/Library/GameCLI/InnSystem/acceptance/independent-final03-closed-scopes-classification.json",
+  "finalUserArchive": {
+    "candidate": "final03",
+    "candidateSha256": "35b02fefff630af21c380aa25824a3b8f765717c6417bf66b761bfb7977cde9b",
+    "native7ExactlyRestored": true,
+    "typedThreeValuesDecodedExactlyRestored": true,
+    "nativeNameTypeValueChecked": true,
+    "mirrorBytesEqual": true,
+    "activeBackup": false,
+    "stoppedUnpaused": true,
+    "consoleErrors": 0,
+    "verifiedUtc": "2026-12-08T10:26:27.8562258Z",
+    "soleCurrentUserProtection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\InnSystem\\20261208-030725Z-current-user-protected",
+    "nativeCanonicalSha256": "a653acdb0d3d6956ae4b9b879275261cb99a6e76880a0d768e8e85bb2bc9e6ca",
+    "typedSourceSha256": "4c6c2ecb7fcea31cf73979b2d81ce2e936e065fb80513de5f07907b1e6ed015a",
+    "noBusinessOperationsAfterRestoration": true,
+    "officialReadOnlyConsoleAndStatusOnly": true
+  },
+  "finalGatePath": "client/Library/GameCLI/InnSystem/acceptance/final03-final-gates-r02/result.json",
+  "codeAndArchitecture": {
+    "passed": true,
+    "currentSourceSHAEqual": true,
+    "handwrittenFiles": 209,
+    "architectureFiles": 260,
+    "systems": 11,
+    "evidence": "client/Library/GameCLI/InnSystem/acceptance/final03-verify-current-source-report.json",
+    "sourceDrift": "stale559/196; relevant actual methods reviewed; baseline not refreshed"
+  },
+  "compile": "Actual successful CLI requests and current runtime/editor/Widget assembly coverage plus independent Play; initial canceled requests preserved as failures, not claimed successful.",
+  "independentReports": [
+    {
+      "path": "tools/inn-system/acceptance/FINAL03-STATIC-NATIVE-R2.md",
+      "sha256": "df6e50af64571087c5213ac8edcec7b56c601c115fb507d0688c044c64a3a26a"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL03-NATURAL-HANDOFF-R2.md",
+      "sha256": "9571046304e5cbc39ae3662c1064d9a3f015d0652470c05d2e7e5e1b07faf501"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL03-CANCEL-EXIT-R2.md",
+      "sha256": "d35c876e29906e19f01699a47fb90f02ae41d7b2be469a128015cb4abbf2ba31"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL03-CAPACITY-FAILURE-INCOME-R2.md",
+      "sha256": "bd7320abed58a7cd50b787a4c12b20db3fccf0d2faab9bd16c7f43cce0ce9fca"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL03-AUTO-TARGET-LIFECYCLE-R2.md",
+      "sha256": "57e1ff3d0f814e1e4338a6cc743f581c57450475327e7bf54a77b43ad1edc0f2"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL03-THREE-CAPTURE-LEGACY-R2.md",
+      "sha256": "7f8042d9d010986064dc5dcc1fca2b045581ad7df5b7708380a667ba04731943"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL03-LIFECYCLE-COMPETITION-RECIPES-R2.md",
+      "sha256": "51197e33c88e130ab043e16c5482e411f706e98f7be005f2fdda4aab3945b07a"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL03-COUNTER-VISIBLE-REUSE-R2.md",
+      "sha256": "af68c0c61a4fac15a8401e2ef58daa577ade8b1b9f9d63711ed76f4a949bb8d8"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL03-CAPACITY-THREE-FOLLOWUPS-R2.md",
+      "sha256": "5affc50c594aadadda7107579c8a487f48d7ea030fbfe30867e7001f39bbcaca"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL03-QUALIFICATION-HOSPITAL-R3.md",
+      "sha256": "87e1f50911df42a6cca75cdec8afc4fdf681117a3084a08c53c0422de826b8a1"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL03-CODE-CONVENTIONS-R.md",
+      "sha256": "aef562852030edccfffc4893b117c1c76d61a2fc4ab6c70ea8bc26847dde877e"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL02-FIRST-GUIDE-LEGACY-R2.md",
+      "sha256": "fd235060f6c9978d6fd56dafe57887c18a646cd14c373f680162e5209364c7da"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL02-PARTIAL-LOW-R2.md",
+      "sha256": "b3d6640a4c2db06584064460862a083d2c7357d5a89f0ca5ec87bb8286b2bc3b"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL02-AUTO-INCOME-UI-R2.md",
+      "sha256": "40a469e6651dbeac5c0110a5aa4be7830a22dd59460d5c1872adb8a169b613f8"
+    },
+    {
+      "path": "tools/inn-system/acceptance/FINAL02-CANCEL-REFILL-R2.md",
+      "sha256": "f221b797236007cadc36a0e1587ca4737bd6244a09572a919ba2c7ce5f671fb9"
+    }
+  ],
+  "matrix": "tools/inn-system/acceptance/FINAL03-MATRIX-R.json",
+  "matrixSha256": "8319dc86cfc4fa93d05471f1d2587cf179de98cf27a6929e63a6d2e407d1eb7c",
+  "evidenceIndex": "tools/inn-system/acceptance/FINAL03-INDEPENDENT-EVIDENCE-INDEX.json",
+  "necessaryApprovedDifferences": [
+    "manual1:1 immediate commit then3s presentation",
+    "six-food51+5/5/15/50/80/100",
+    "auto recipe order target10,3s1:1,exit no offline catchup",
+    "secondary Ceil(capacity*percentage/100) capped"
+  ],
+  "sourceAndFixtureBoundaries": "Future levels/materials/qualification/Home/tax concurrency boundaries labelled; positive fish and personal money from retained actual sources, no gifts or selected seeds. Old visible process only exact unchanged dependencies; current inn behavior separately replayed.",
+  "noNextSystemStarted": true,
+  "noBatchChapterConfiguration": true,
+  "noGitCommitPushPublishOrOriginalServiceCalls": true,
+  "signedUtc": "2026-12-08T10:29:46.778738+00:00"
+}

@@ -95,6 +95,11 @@ public static class MiniwowBattleSceneSetup
                 File.WriteAllText(result, MiniwowBattleMapCellSetup.Install(operation == "map-cell-plan"));
                 return;
             }
+            if (operation == "map-identities-plan" || operation == "map-identities")
+            {
+                File.WriteAllText(result, MiniwowBattleMapExplorerSetup.InstallIdentities(operation == "map-identities-plan"));
+                return;
+            }
             if (operation == "map-explorer-plan" || operation == "map-explorer")
             {
                 File.WriteAllText(result, MiniwowBattleMapExplorerSetup.Install(operation == "map-explorer-plan"));

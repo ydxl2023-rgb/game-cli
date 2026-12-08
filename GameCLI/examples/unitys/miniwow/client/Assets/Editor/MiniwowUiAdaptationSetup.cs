@@ -59,6 +59,8 @@ public static class MiniwowUiAdaptationSetup
             if (operation == "audit") Audit();
             else if (operation == "before" || operation == "after" || operation == "after-safe") RenderPages(operation);
             else if (operation == "dry-run" || operation == "apply") ApplyLayouts(operation == "dry-run");
+            else if (operation == "inn-dry-run" || operation == "inn-apply")
+                ApplyInnLayouts(operation == "inn-dry-run");
             else if (operation == "validate") ValidateAssets();
             else if (operation == "repair-dry-run" || operation == "repair-apply")
                 ApplyLayouts(operation == "repair-dry-run", true);
@@ -169,6 +171,19 @@ public static class MiniwowUiAdaptationSetup
         ApplyLayouts(dryRun, assetNames: assets);
     }
 
+    /// <summary>Reapplies only the complete inn page and its existing Home marker owner.</summary>
+    /// <param name="dryRun">Whether to validate without saving native assets.</param>
+    public static void ApplyInnLayouts(bool dryRun)
+    {
+        string[] assets = new[]
+        {
+            "UIInn",
+            "UIHomeHospitalEntry"
+        };
+
+        ApplyLayouts(dryRun, assetNames: assets, reportPrefix: "inn-");
+    }
+
     /// <summary>Reapplies installed forge layout rules after rebuilding the original buyer page.</summary>
     /// <param name="dryRun">Whether to inspect the reconstructed assets without saving changes.</param>
     public static void ApplyEquipmentLayouts(bool dryRun)
@@ -187,7 +202,9 @@ public static class MiniwowUiAdaptationSetup
     /// <param name="dryRun">Whether to inspect the result without saving assets.</param>
     /// <param name="repairOnly">Whether to save only reviewed problem prefabs.</param>
     /// <param name="assetNames">Optional explicit reconstruction scope, excluding scene canvases.</param>
-    private static void ApplyLayouts(bool dryRun, bool repairOnly = false, string[] assetNames = null)
+    /// <param name="reportPrefix">Optional system-specific raw report prefix.</param>
+    private static void ApplyLayouts(bool dryRun, bool repairOnly = false, string[] assetNames = null,
+        string reportPrefix = null)
     {
         var rules = JArray.Parse(File.ReadAllText(evidencePath + "layout-rules.json"));
         var report = new JArray();
@@ -325,7 +342,7 @@ public static class MiniwowUiAdaptationSetup
             }
         }
         if (!repairOnly && assetNames == null) ApplySceneCanvases(dryRun);
-        string prefix = assetNames != null ? "hospital-" : repairOnly ? "repair-" : string.Empty;
+        string prefix = reportPrefix ?? (assetNames != null ? "hospital-" : repairOnly ? "repair-" : string.Empty);
         File.WriteAllText(evidencePath + prefix + (dryRun ? "dry-run.json" : "applied.json"), report.ToString());
     }
 

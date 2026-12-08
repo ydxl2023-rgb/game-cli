@@ -184,6 +184,7 @@ foreach (var file in input.Files)
                     MethodDeclarationSyntax m when m.Modifiers.Any(SyntaxKind.OverrideKeyword) && new[]{"OnActive","OnDetive","Install","Uninstall","Startup","Shutdown","Update","Awake","Start","OnEnable","OnDisable","OnDestroy","OnValidate","OnCanvasHierarchyChanged","OnTransformParentChanged","OnRectTransformDimensionsChange","Reset",
                         "OnStartup","OnUpdate","OnShutdown","OnActorDestroyed","PrepareActors","BeginLoad","Advance","BeginClose",
                         "OnLoadEnter","OnLoadUpdate","OnLoadExit","OnReadyEnter","OnReadyUpdate","OnReadyExit",
+                        "OnLoadLeave","OnReadyLeave","OnUnloadEnter","OnUnloadUpdate","OnUnloadLeave",
                         "OnFightEnter","OnFightUpdate","OnFightExit","OnDeadEnter","OnDeadUpdate","OnDeadExit",
                         "OnResetEnter","OnResetUpdate","OnResetExit","OnOverEnter","OnOverUpdate","OnOverExit"}.Contains(m.Identifier.ValueText) => 2,
                     MethodDeclarationSyntax m when m.Modifiers.Any(SyntaxKind.PublicKeyword) => 3,

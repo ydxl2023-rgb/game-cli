@@ -584,6 +584,9 @@ public static class MiniwowBattleMapSetup
     }
 
     /// <summary>Authors actual roster slots using the recovered DispatchButton and HeroHeadPro geometry.</summary>
+    /// <param name="root">Loaded map page that owns the roster projection.</param>
+    /// <param name="parent">Existing footer mount for the original six slots.</param>
+    /// <returns>The roster component with its native slot and identity bindings.</returns>
     private static BattleMapRosterView InstallRoster(GameObject root, RectTransform parent)
     {
         foreach (Transform child in parent)
@@ -598,7 +601,7 @@ public static class MiniwowBattleMapSetup
         var selection = Import("MapSelectedDispatch.png");
         var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf");
         if (!font) throw new InvalidDataException("Original map font FangZhengLanTing is missing.");
-        var fields = new[] { "occupied", "empty", "heads", "trades", "levels", "names", "selections" };
+        var fields = new[] { "occupied", "empty", "heads", "trades", "levels", "names", "selections", "backings" };
         var starSource = JObject.Parse(File.ReadAllText(
             "../tools/first-battle/fidelity/exact/map-roster-star-source.json"));
         int maxTierStar = (int)starSource["maxTierStar"];
@@ -620,7 +623,7 @@ public static class MiniwowBattleMapSetup
             var empty = Picture("Empty", slot, emptySprite, 0, 0, 89, 87);
             var occupied = Rect("Occupied", slot, 0, 0, 89, 87);
             var selected = Picture("Selected", occupied, selection, -10, -18, 108.6f, 105);
-            Picture("Frame", occupied, frame, -5, -14, 96, 96);
+            var backing = Picture("Frame", occupied, frame, -5, -14, 96, 96);
             var head = Picture("Head", occupied, frame, -5, -14, 96, 96);
             var trade = Picture("Trade", occupied, shield, .4f, -12.2f, 30, 29.4f);
             Picture("LevelBadge", occupied, shield, 73, 59.2f, 42, 42);
@@ -644,6 +647,7 @@ public static class MiniwowBattleMapSetup
             Set("occupied", occupied.gameObject);
             Set("empty", empty.gameObject);
             Set("heads", head);
+            Set("backings", backing);
             Set("trades", trade);
             Set("levels", level);
             Set("names", name);
@@ -658,16 +662,22 @@ public static class MiniwowBattleMapSetup
         for (int index = 0; index < 5; index++)
             data.FindProperty("tradeIcons").GetArrayElementAtIndex(index).objectReferenceValue =
                 Import("MapTrade" + index + ".png");
-        var ids = new[] { 125, 129, 133 };
-        data.FindProperty("modelIds").arraySize = ids.Length;
-        data.FindProperty("portraits").arraySize = ids.Length;
-        for (int index = 0; index < ids.Length; index++)
+        var portraits = JObject.Parse(File.ReadAllText(
+            "../tools/first-battle/fidelity/exact/map-explorer-assets/binding.json"))["portraits"];
+        data.FindProperty("modelIds").arraySize = portraits.Count();
+        data.FindProperty("portraits").arraySize = portraits.Count();
+        data.FindProperty("portraitBackings").arraySize = portraits.Count();
+        for (int index = 0; index < portraits.Count(); index++)
         {
-            data.FindProperty("modelIds").GetArrayElementAtIndex(index).intValue = ids[index];
-            var portrait = AssetDatabase.LoadAssetAtPath<Sprite>(
-                folder + "hero_head_" + (20000 + ids[index] - 100) + "_native.png");
-            if (!portrait) throw new InvalidDataException("Missing native map portrait: " + ids[index]);
+            var row = portraits[index];
+            data.FindProperty("modelIds").GetArrayElementAtIndex(index).intValue = (int)row["heroId"];
+            var portrait = AssetDatabase.LoadAssetAtPath<Sprite>((string)row["footerPath"]);
+            var backing = AssetDatabase.LoadAssetAtPath<Sprite>((string)row["qualityFramePath"]);
+            if (!portrait || !backing)
+                throw new InvalidDataException("Missing native map portrait or quality backing: " + row["heroId"]);
+
             data.FindProperty("portraits").GetArrayElementAtIndex(index).objectReferenceValue = portrait;
+            data.FindProperty("portraitBackings").GetArrayElementAtIndex(index).objectReferenceValue = backing;
         }
         data.ApplyModifiedPropertiesWithoutUndo();
 

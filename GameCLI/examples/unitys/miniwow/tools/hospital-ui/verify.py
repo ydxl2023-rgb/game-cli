@@ -1,4 +1,4 @@
-"""Verify e2cs output against original tables, including unresolved source evidence."""
+"""Verify e2cs output, preserving hospital gaps and the approved six-food inn correction."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -13,6 +13,13 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     manifest = json.loads((DIRECTORY/'configuration-source.json').read_text(encoding='utf-8'))
+    source_directory = ROOT/'research/config-study/tables'
+    original = [r for r in json.loads((source_directory/'tbbuildinglevel.json').read_text())
+                if r['ID']//1000 in (60017,60018)]
+    # Only the inn's oldest good in the six-good rows received the 2026-12-08 correction.
+    approved_inn_recovery = {row['ID']*10+1 for row in original
+                             if row['ID']//1000 == 60017 and len(row['Effect']['Goods']) == 6}
+    assert len(approved_inn_recovery) == 150
     actual = {}
     for source in manifest['sources']:
         assert hashlib.sha256((ROOT/source['path']).read_bytes()).hexdigest() == source['sha256'], source['path']
@@ -22,6 +29,10 @@ def main():
         for row in sheet['rows']:
             exported = data[str(row[0])]
             for column, value in zip(sheet['columns'], row):
+                if (sheet['name'] == 'HomeBuildingGoods' and column[0] == 'RecoveryPercent'
+                        and row[0] in approved_inn_recovery):
+                    assert value in (-1, 5)
+                    value = 5
                 assert exported[column[0]] == value, (sheet['name'], row[0], column[0])
         actual[sheet['name']] = data
     level = actual['HomeBuildingLevel']
@@ -32,11 +43,9 @@ def main():
         assert str(row['LevelID']) in level and str(row['MaterialID']) in items and str(row['ProductID']) in items
     for row in level.values():
         assert row['ID'] == row['BuildingID']*1000+row['Level']
-    source = ROOT/'research/config-study/tables'
-    original = [r for r in json.loads((source/'tbbuildinglevel.json').read_text()) if r['ID']//1000 in (60017,60018)]
     assert len([row for row in level.values() if row['BuildingID'] in (60017, 60018)]) == len(original) == 400
     assert len(level) == 402
-    response = json.loads((source/'tbglobal.json').read_text())[0]['ResponseEffect']
+    response = json.loads((source_directory/'tbglobal.json').read_text())[0]['ResponseEffect']
     failures = []
     for row in original:
         goods = sorted((g for g in actual['HomeBuildingGoods'].values() if g['LevelID']==row['ID']),
@@ -48,10 +57,15 @@ def main():
             position = len(response)-len(goods)+index
             if position < 0:
                 failures.append(product['ID'])
-                assert product['RecoveryPercent']==-1
+                assert product['RecoveryPercent'] == (5 if product['ID'] in approved_inn_recovery else -1)
             else:
                 assert product['RecoveryPercent']==response[position]
     assert sorted(failures) == sorted(r['goodsID'] for r in manifest['unresolved'])
+    # Historical manifests keep raw -1 evidence; new provenance marks only the approved local resolution.
+    for evidence in manifest['unresolved']:
+        if evidence.get('resolved'):
+            assert evidence['goodsID'] in approved_inn_recovery
+            assert evidence['responseIndex'] == -1 and evidence['recoveryPercent'] == 5
     inn = actual['HomeBuildingGoods']['600170011']
     assert inn['RecoveryPercent']==100 and inn['ServiceBasePrice']==17
     assert inn['MaterialID']==77011 and inn['ProductID']==77111
@@ -71,8 +85,11 @@ def main():
     report = dict(exportStatus='passed',scope='configuration-only',
                   tables={name:len(rows) for name,rows in actual.items()},
                   firstLevel=dict(repairGold=280,serviceGold=50,useSeconds=4,recoveryPercent=100),
-                  unresolvedOriginalGoods=len(failures),
-                  limitation='Level 51-200 first good has negative original ResponseEffect index; not executable.')
+                  originalNegativeIndexGoods=len(failures),
+                  approvedInnRecoveryCorrections=len(approved_inn_recovery),
+                  unresolvedOriginalGoods=len(failures)-len(approved_inn_recovery),
+                  limitation='Hospital level 51-200 first-good recovery remains unresolved; inn uses the '
+                             '2026-12-08 approved six-food mapping. Configuration validation is not runtime acceptance.')
     (DIRECTORY/'configuration-validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False))
 

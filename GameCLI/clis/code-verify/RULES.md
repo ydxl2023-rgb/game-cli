@@ -92,6 +92,8 @@ OX035 为 error。方法和构造函数内显式访问 `this.member`，且 membe
 
 World lifecycle overrides (OX007): `OnStartup/OnUpdate/OnShutdown/OnActorDestroyed` and the PlayWorld preparation, loading, advancement, closing and gameplay-state callback triplets are lifecycle overrides. They precede ordinary public methods when declared with `override`. Ordinary methods with these names are not classified as lifecycle overrides. Regression fixtures: `examples/unitys/rpg3x/runs/20261204-battle-render-style/check_lifecycle_order.py`.
 
+`oathx-code/13` also recognizes the actual `GameRuntime` callbacks `OnLoadLeave`, `OnReadyLeave`, and `OnUnloadEnter/OnUnloadUpdate/OnUnloadLeave`. These overrides belong before ordinary public methods. The previous omission incorrectly reported correctly ordered Home unload cleanup and missed battle unload callbacks placed after public methods. Regression: `tests/runtime_member_order.py`, covering both valid and invalid order and ordinary methods with the same names.
+
 ## OX032–OX034：回调换行与空行（oathx-code/11）
 
 - OX032/error：所有块 Lambda 和匿名委托开括号独占新行；表达式 Lambda 不受影响。

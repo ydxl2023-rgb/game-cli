@@ -1,0 +1,569 @@
+{
+  "scope": "early01 independent integration; not final MW-064 acceptance",
+  "candidateManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\InnSystem\\early01\\manifest.json",
+  "candidateSha256": "0eb1e1fe30761f29e71f0fbe82a5c53889f9cae6d5c7b8b159b10138b7907c1a",
+  "mediaAuditCompleted": true,
+  "completeSystemAccepted": false,
+  "logicalViewport": [
+    1080,
+    1920
+  ],
+  "reviewVideo": [
+    720,
+    1280
+  ],
+  "sourceFramesUnmodified": true,
+  "reviewTransform": "D3D11 vertical flip and review scaling only, actual capture timestamps",
+  "files": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/001-actual-pointer-UILogin-EnterClick.json",
+      "bytes": 818,
+      "sha256": "d9f74c2ab96ee2af4ece19ffd894ee9d1ad442a4693bc8818bc2a571ceca1680"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/002-legal-input-loaded-before-food.json",
+      "bytes": 19175,
+      "sha256": "f574f5a2879c748c4313ebde96c4def560c0648d162b7aa5601c67d7ae136c1f"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/003-legal-food-crafting-and-first-nonprimary-paid-services-raw-manifest.json",
+      "bytes": 62718,
+      "sha256": "27b930db7782a93ea47bb7aa10c606637154e1e8fbaf8df16e212ab001d5ba67"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/003-legal-food-crafting-and-first-nonprimary-paid-services-raw-source.json",
+      "bytes": 188,
+      "sha256": "4239dc0248f7efd0685df3c726cbd9de4369d3cabd053f069d11102b69b48a4f"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/004-actual-pointer-UIHomeHospitalEntry-HotelClick.json",
+      "bytes": 22583,
+      "sha256": "6afe7b57ca9a7a6e79443f05208692ba410799ed8460fa4d7832cddde1cec49e"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/005-before-craft-1.json",
+      "bytes": 19215,
+      "sha256": "8d508dd2bf95928b905c99833d2ff588adf52c73f7cad733acd1835bd4dcbf36"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/006-actual-pointer-UIInn-CraftClick.json",
+      "bytes": 41937,
+      "sha256": "8ba52fb30150f4146cd39ea38df30ef3d8bd2384d9f11b7a40a2a6a4f0bedbf3"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/007-after-craft-1.json",
+      "bytes": 19212,
+      "sha256": "b853491de7184e5fdd7a26c919bbac76dfbe267352b5f9fb063fe2aac3a98c0d"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/008-before-craft-2.json",
+      "bytes": 19229,
+      "sha256": "591098d47a5a145d3665d89d4960cc84a76796e3e82537d68fd5c7a4fb62790f"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/009-actual-pointer-UIInn-CraftClick.json",
+      "bytes": 41920,
+      "sha256": "e834cbc6dd1dab612bf17af23018ae47bd4c93037751d6358f4a3f692cf72a4e"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/010-after-craft-2.json",
+      "bytes": 19190,
+      "sha256": "a6d5f62d857e262ae91c4bb124341a09e002a176ae1f5a77d03723ef83fec7b9"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/011-before-craft-3.json",
+      "bytes": 19335,
+      "sha256": "5b09e05b7dee8c5ea6ffecd1365faab62151b9097b0d7cba18f75aff45e73317"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/012-actual-pointer-UIInn-CraftClick.json",
+      "bytes": 42200,
+      "sha256": "fd5f54629bb5ff8ed0034c4bd884e7bdeae9f1c7538e3dc8ee1f9f992991ffa3"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/013-after-craft-3.json",
+      "bytes": 19339,
+      "sha256": "fd68ca764da782bc61f82b00c545dc578af5eecbbc693a85fe8646442530897f"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/014-before-craft-4.json",
+      "bytes": 19469,
+      "sha256": "275a1ef5e38095f4f3ce9b04b13fb21dc70232e67390d72d56be051d5916c462"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/015-actual-pointer-UIInn-CraftClick.json",
+      "bytes": 42495,
+      "sha256": "bb1d50ce627c694653f462fc95f986b96687c0b467963f51dabc471c9b4262c5"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/016-after-craft-4.json",
+      "bytes": 19486,
+      "sha256": "6e236084c70ea6669d7ac02649bc6a7c10a585aec06370b25d0778f82cc496db"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/017-before-craft-5.json",
+      "bytes": 19471,
+      "sha256": "0b9ddeb73a3bca49f3e13614c5b923ac7f78b193d4a614f4118934a309cdcc31"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/018-actual-pointer-UIInn-CraftClick.json",
+      "bytes": 42468,
+      "sha256": "51fd5c27597415f15dd9458630bd3622ad114e2c5a7f9fc8db079f15f3c1b9ec"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/019-after-craft-5.json",
+      "bytes": 19473,
+      "sha256": "ee0fe2f5ae0356fe95c89feff93251c138db47d1fcc2833386609ea13a151317"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/020-before-craft-6.json",
+      "bytes": 19476,
+      "sha256": "f0879b2c4d086807397869202a46f8ede9c2f1e39700b78acd3d400141425649"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/021-actual-pointer-UIInn-CraftClick.json",
+      "bytes": 42501,
+      "sha256": "f20b53785329661fbfaf9cd35a8c9eec590a6f845f9d3b582114a5e0e48077ec"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/022-after-craft-6.json",
+      "bytes": 19494,
+      "sha256": "6d708cebfe4e517d4b412ad319f7f103640bf2f8e1445611bfe1c938fec21b5b"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/023-before-craft-7.json",
+      "bytes": 19494,
+      "sha256": "c183ed99ddacb8855a5236841c2452a084eca922178f1eb410403f9f023ed674"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/024-actual-pointer-UIInn-CraftClick.json",
+      "bytes": 42522,
+      "sha256": "cccca499d9f0e5c79772dc5f159e567f2270f94f25432713f4c43d4d8d417624"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/025-after-craft-7.json",
+      "bytes": 19496,
+      "sha256": "25092b93928f302358a0e746d328d4504809b3db14328cbb80af0483e67720a3"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/026-before-craft-8.json",
+      "bytes": 19504,
+      "sha256": "bc1ecf0ca2a5d9698fbb200b0b2f4de933fafb043c70193a48d31835fff8cd55"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/027-actual-pointer-UIInn-CraftClick.json",
+      "bytes": 42524,
+      "sha256": "d0a04aebd47c53c2b5c6315d17a30f298cbf27de0c199f04c014c55f69be78d7"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/028-after-craft-8.json",
+      "bytes": 19504,
+      "sha256": "3ee780b75a83f7a7d1e75ca3500643769eaa81263a197f20ddc962e21742a891"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/029-actual-pointer-UIInn-CloseClick.json",
+      "bytes": 42558,
+      "sha256": "ac34a099b1a358c13a20a5ebbbb06bafac9bbbeefaf0600a224ef612b15d92da"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/030-actual-nonprimary-explore-depletion-return-rest-and-departure-raw-manifest.json",
+      "bytes": 60918,
+      "sha256": "d4738d5d7550be58385b539a0303d47a192817571acf8291b4a968e049d0427f"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/030-actual-nonprimary-explore-depletion-return-rest-and-departure-raw-source.json",
+      "bytes": 188,
+      "sha256": "0c576f377991665ec0a9784ed98b9e5c317cb4e13c8a66f64ea158bc5d23bacc"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/031-actual-pointer-UIHome-MapClick.json",
+      "bytes": 22624,
+      "sha256": "f0ff76d359b01d38521ac3f1810882ad952e5672e54927629a7eaa383a27f52d"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/032-actual-pointer-UIBattleEntry-CloseClick.json",
+      "bytes": 22637,
+      "sha256": "c0d210724e8271bd02f09be181e64e6a391b12da0054774177c9a61d7c85c7c5"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/033-real-nonprimary-paid-recovery-and-next-departure-complete.json",
+      "bytes": 20319,
+      "sha256": "5866c68914676af1111377e46f28cb0d3b983bcbc14ab31d32225c64e7a9a781"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/actual-early-nonprimary-loop-complete-checkpoint-origin.json",
+      "bytes": 417,
+      "sha256": "92f27e11b0f07e1c967ba405ef2f82c0fdb328fac87acbc3c9364c29f24f1ab9"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/actual-early-nonprimary-loop-complete-natural-preferences.json",
+      "bytes": 292907,
+      "sha256": "41e30017037be99e840e7bef2dd3594d8b22ea7e2bfeb0285a9698edce04b325"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/actual-early-nonprimary-loop-complete-state.json",
+      "bytes": 882997,
+      "sha256": "1e77bb1d1d6647c789bb36db36f1180d8aa1e4c6b586a9207e56550c67e7fe22"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/actual-inn-world-frames.jsonl",
+      "bytes": 9511960,
+      "sha256": "d355902b459dcf9aa5ca5f284ee4378a8d6237a8ed46c1b0f733cd31138a8596"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/actual-two-nonprimary-completed-visits.json",
+      "bytes": 1397,
+      "sha256": "b4a2a5719df2e8459531ac7bf80b82ec1b29941e3e795e6a3c74d1f293a4151d"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/actual-world-bindings.json",
+      "bytes": 595,
+      "sha256": "4dae5b0ed4b58bf2f939570a98df114a5dd956c5233239f219331c35bb676759"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/actual-wrong-viewport-before-one-native-size-change-3363493899079700.json",
+      "bytes": 55,
+      "sha256": "a3615853a05c06fcb4eb0d185ff301a5d5f53e7c9d5d89d7d1b9fc95fa4f948b"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/business-console-baseline.json",
+      "bytes": 176,
+      "sha256": "62882643da0b94b72e9d6a3a096e49154a322f423abf87825ad4fafa19d8638c"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/candidate-after.json",
+      "bytes": 225,
+      "sha256": "f7ae1037466dbaf812df03795f9c52f42c817762a1168d62fc5e7e637a7a5ca6"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/early-chain-result.json",
+      "bytes": 2334,
+      "sha256": "203eec3870bae97b6aa6f085655f0bbaa2e2a818d559e68c9324c1e14b457dd1"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/early-trace-independent-audit.json",
+      "bytes": 46875,
+      "sha256": "4d5e843b3f2c410e58d3511203bd61490d9a9b9f112af60306481a7177bbc670"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/exact-input-actually-loaded.json",
+      "bytes": 882194,
+      "sha256": "3d76c996ae1bdc67b71ab94d8a9096ba46c4b9248f140df5e4435d75494ec450"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/execution-contract.json",
+      "bytes": 469,
+      "sha256": "7cde9e7f5a2c4211ea8908114000e0ce98e841a6db8ae5b3afce37f7650eba03"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/final-editor-status.json",
+      "bytes": 167,
+      "sha256": "b5f477c55bb62dfd55a50b9a6ee84a0ef9992d8c3d9ab384664fa9bb138d483a"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/fixture-preferences.json",
+      "bytes": 292907,
+      "sha256": "41e30017037be99e840e7bef2dd3594d8b22ea7e2bfeb0285a9698edce04b325"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/full-native-after.json",
+      "bytes": 287019,
+      "sha256": "3a3bd773485da2d4dba197477bc8b5e60bdad5e722485109775bc6339a91ae64"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/full-native-namespace-restored.json",
+      "bytes": 287019,
+      "sha256": "3a3bd773485da2d4dba197477bc8b5e60bdad5e722485109775bc6339a91ae64"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/inn-early-execution-contract.json",
+      "bytes": 742,
+      "sha256": "0c4c91c907100eedea9395395b421e9939f6b57cc42aca9ad763a1ea4bb3d8ce"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/inn-observations.jsonl",
+      "bytes": 1552758,
+      "sha256": "371729ab26fb1df60fd67c864d5e6e9c3b469a42ba8026b3db5c6e48887b1866"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/input-opening-attributes.json",
+      "bytes": 876010,
+      "sha256": "c07bb7e475802946d90c3b1877f89fdb065e1d992032b9b237683361edba6044"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/input-provenance.json",
+      "bytes": 542,
+      "sha256": "fff0ee199d81e986931d5265e796bcc6ad4a51c9a9e8ed8311d595078b2068c3"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/01-crafting-and-first-paid-service/analysis/event-atlas-0008000-0014000ms.jpg",
+      "bytes": 220322,
+      "sha256": "9601b5dc55e64019b06a9c7f21ed3e1510926e3303dc5e3fc9f2609e23df805f"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/01-crafting-and-first-paid-service/analysis/event-atlas-0008000-0014000ms.txt",
+      "bytes": 668,
+      "sha256": "e20fd7bae4f71e9cb45af2a2b51caf43e7d271d80ed77b557723d3f98761446d"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/01-crafting-and-first-paid-service/analysis/timeline-atlas-01.jpg",
+      "bytes": 185179,
+      "sha256": "2229f32969768676d2bb444be47dd4ac96ee992a91c7677b63b315133530d852"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/01-crafting-and-first-paid-service/analysis/timeline-atlas-01.txt",
+      "bytes": 1063,
+      "sha256": "9068081212f838427abea38ca44fe86237efa958463125ce10d4dfcb45f1e575"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/01-crafting-and-first-paid-service/analysis/timeline-atlas-02.jpg",
+      "bytes": 181928,
+      "sha256": "f2fe403987857fec68cc6fafe029ce3ce8f38e3c3c3b314296a38864ae3ad228"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/01-crafting-and-first-paid-service/analysis/timeline-atlas-02.txt",
+      "bytes": 1099,
+      "sha256": "51f8483c911faebfb2bcc127f3e04413b4caf2d44bf289697c70173ca6019c27"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/01-crafting-and-first-paid-service/encode.log",
+      "bytes": 3969,
+      "sha256": "b3ab6a60bc574a2ce9da25f868207b376e73b46997d3b10982443b6173f7b083"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/01-crafting-and-first-paid-service/encoded-concat.txt",
+      "bytes": 63866,
+      "sha256": "fd54c8c64b460fc88f9467f593e2281149543faa566e563f6cfeb02af0072c4a"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/01-crafting-and-first-paid-service/review-video.json",
+      "bytes": 411,
+      "sha256": "a12dc176deb4a61ddd1faa9c59b291dfba929a820a27d3aa1199ffb318364d70"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/01-crafting-and-first-paid-service/review.mp4",
+      "bytes": 3240616,
+      "sha256": "bf708a1f95cb15b10e73450f5f32e7605d6c0d166a54f9870c2d40b14829aca7"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/01-crafting-and-first-paid-service/source.txt",
+      "bytes": 113,
+      "sha256": "7ddbaa22d7172e2e2eed3d5d67499c8ee925d7477661f5e5abfa225f0598c488"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/analysis/cache.txt",
+      "bytes": 2040,
+      "sha256": "52b13dd7d376a8a41722706ea2f6c8454a83c9c053244c0e317c8ab70cadfa9a"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/analysis/event-atlas-0043000-0053400ms.jpg",
+      "bytes": 274274,
+      "sha256": "d361c29b40082938939943237110197c88a9ac2e33083ec59b78847375568dbb"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/analysis/event-atlas-0043000-0053400ms.txt",
+      "bytes": 668,
+      "sha256": "5c095fa60f9ca4dfb539dadad6340477ab9ddf1cc3a53c01354805db38898981"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/analysis/timeline-atlas-01.jpg",
+      "bytes": 228049,
+      "sha256": "3bd3c991214a93dc3c79e62a78403f90c3661af887b71da99b8cdd41b8c3f718"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/analysis/timeline-atlas-01.txt",
+      "bytes": 1099,
+      "sha256": "f8d831962019ad032c74d36bbc19ec21cad9cbe305444bd6ae3db4f71847b4f3"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/analysis/timeline-atlas-02.jpg",
+      "bytes": 228463,
+      "sha256": "b51dca4d9bc73ae8c82f992e3beec47142e40550350745e041cb87613567a0ab"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/analysis/timeline-atlas-02.txt",
+      "bytes": 1099,
+      "sha256": "a84022a58fe5810c8936312064a11b70e157bcd058bef30c2580ff34ab7c16fc"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/encode.log",
+      "bytes": 3981,
+      "sha256": "be3e34720625265ac5c2ac33d406a87bc0af648337a14cc01b43ff6fbb974795"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/encoded-concat.txt",
+      "bytes": 62018,
+      "sha256": "cffaf730489e9cf021b2d54851a2033e77051bced3f5c650e72eb7c7d07815ef"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/inn-early01-cycle.mp4",
+      "bytes": 3575808,
+      "sha256": "eded96c2b78139ddcdca0531486aac1024252430b33312ae0f8b99d9ff9a64cc"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/review-video.json",
+      "bytes": 417,
+      "sha256": "a08711306e8860f65127289f7ec935dc1a326445ad6605ea0a8fa611326dcf92"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/review.mp4",
+      "bytes": 3575808,
+      "sha256": "eded96c2b78139ddcdca0531486aac1024252430b33312ae0f8b99d9ff9a64cc"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/media/02-real-depletion-return-and-second-meal/source.txt",
+      "bytes": 113,
+      "sha256": "ed3312deae5bd5144fcf11221b78408ba2089149c03261cbde7ed9f3f1744c7f"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/native-after.json",
+      "bytes": 112,
+      "sha256": "1bdb22e08d34758c35c1c88a6171d0731daba44cbb41d3da5d852bffde5413da"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/native-before.json",
+      "bytes": 112,
+      "sha256": "1bdb22e08d34758c35c1c88a6171d0731daba44cbb41d3da5d852bffde5413da"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/native-cache-match.json",
+      "bytes": 110,
+      "sha256": "1814f964744412d80d4f4964e33f45d76757d32d658e81defa6ca4f6403f0334"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/natural-arrival-60017-image.json",
+      "bytes": 105,
+      "sha256": "5ffd3f86e998195bd4788bac7451c1f498292fb6d3872de53c44b007552d5c5a"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/original-early-chain-console.json",
+      "bytes": 176,
+      "sha256": "1cff1e636d007ba7b5e7a15a16e3451e1f5e53b11378facc44b14ca53676b86a"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/party-observations.jsonl",
+      "bytes": 587888,
+      "sha256": "23739f651f19667a67378a015b81d031e8f876fe5b9e1e4fba93ac01189a0133"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/pre-login-environment-3363490989451600.json",
+      "bytes": 55,
+      "sha256": "9d4935a8c8b6ffceb1b779347a925948b703ade638feedad8a8a10356581060a"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/pre-login-environment-3363494777252800.json",
+      "bytes": 56,
+      "sha256": "f6c94238ca3cd7514670c6ee5cb43c6efe2a235f2e74d32476230ad6fdda355c"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/pre-login-environment-3363609207675600.json",
+      "bytes": 55,
+      "sha256": "082f9886b116ffca7caa689229cf603e4499d985976d00bf7cfe357c55d57552"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/protection.json",
+      "bytes": 490,
+      "sha256": "70117b122b30d79aaeaa530d055f26863f6185c1bfcc1a6d616f5b1d0f819f74"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/restart-viewport-environment-3363612277506300.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/restoration-summary.json",
+      "bytes": 238,
+      "sha256": "61618d8cfae60384df05c30e3fde363ace48b004a17f9b6b995b841fc4e77931"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/setup-console-before-business.json",
+      "bytes": 176,
+      "sha256": "7bfeee9a18624c3ace345489e5921a22f1fc72a71efb79124b50155641234658"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/typed-backup.json",
+      "bytes": 429,
+      "sha256": "a76361b9d22af6105c138e26f8e47a0a87e4dc5b39970d4ce536bd4102544833"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/typed-restored.json",
+      "bytes": 372,
+      "sha256": "e977b7c09a54170633a6c05e3f891854f06360f871fccbd04d82e04c88532341"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/unity.jsonl",
+      "bytes": 4843033,
+      "sha256": "dec92066afbbfa2a88b15a6b9e0977ce3c10c3f6ad6d1d2c267760e696811071"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/viewport-3363494087912000.json",
+      "bytes": 56,
+      "sha256": "ca8b8498c4c3cd4afd0c5503e8eaf50400ef4ed7fdf8f3238ab8fda49f4e7844"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/viewport-3363494981536700.json",
+      "bytes": 56,
+      "sha256": "9576c5dafccc1d0b3bb063fd86fd6bc26d2a82112edd7380d7aa1f6c0dd8df5d"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/viewport-3363612277145000.json",
+      "bytes": 56,
+      "sha256": "99c5aff8b271f054a954d53133c3cea8be6e3fef8d41fe7682045229098b7b5b"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/walk-60017-0-pointer.json",
+      "bytes": 401,
+      "sha256": "7f4e3b6301ccefb85491a029a88349c6df40dc9cdbaa69f5718fd9812df025f3"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/walk-60017-0.json",
+      "bytes": 1354,
+      "sha256": "aa5d2605fc32fb72aa6ffb41cd80b2c76fc46619c80acbb3e46385ca70fc73dc"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/walk-60017-1-pointer.json",
+      "bytes": 400,
+      "sha256": "d66a9681ffa6b96030479a251f4c6290150c9fae88f9b1b5e511c9b0187c7af3"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/walk-60017-1.json",
+      "bytes": 1357,
+      "sha256": "3aeaff487e2ce02640174359ab28cfa56c8624107ef1f5de80597d3c7a626ebb"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/walk-60017-2-pointer.json",
+      "bytes": 402,
+      "sha256": "b230a42fc5a2a2aa33a2bcf2e9c2fb0b85a09f729aed4f5633a7d5e5694c15e6"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/walk-60017-2.json",
+      "bytes": 1348,
+      "sha256": "5b3e1effecf30c5395affd520d03940595feb0b8ab741692eca4642c8f3a7765"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/walk-60017-3-pointer.json",
+      "bytes": 407,
+      "sha256": "d99472568c938481242cd93636cf33cabafddcad340ff4c6467ad8d12f9c7266"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/walk-60017-3.json",
+      "bytes": 1361,
+      "sha256": "75f0370ed779182ce69bdd7492adb995d76beebce3a91a6f6fe25f1616da1051"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/walk-60017-4-pointer.json",
+      "bytes": 411,
+      "sha256": "8ed13e4220a3e6e8ebe2c8914e61a492d9bce2b0088540d094cb0cb64e2ee45e"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/walk-60017-4.json",
+      "bytes": 1354,
+      "sha256": "7bf926a3dcab7a74227b35cb7e64b47f37fcd07f6d9c5c152e526ca86b8040f6"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261208-113923-party-inn-early-nonprimary/walk-60017-5.json",
+      "bytes": 1360,
+      "sha256": "ec28c8becb7e66fa25ebb5a8d71ee928037237dd76d223034f5c324606f7fb78"
+    }
+  ]
+}

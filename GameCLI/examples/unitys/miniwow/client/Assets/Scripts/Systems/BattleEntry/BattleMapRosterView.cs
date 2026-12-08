@@ -69,6 +69,14 @@ public sealed class BattleMapRosterView : MonoBehaviour
     [SerializeField]
     private int[] portraitQualities;
 
+    /// <summary>Existing quality backings in the original fixed footer slots.</summary>
+    [SerializeField]
+    private Image[] backings;
+
+    /// <summary>Original quality backings paired with the serialized model identities.</summary>
+    [SerializeField]
+    private Sprite[] portraitBackings;
+
     /// <summary>Actual selected identity, retained through refreshes and reordered snapshots.</summary>
     private int selectedId;
 
@@ -118,7 +126,9 @@ public sealed class BattleMapRosterView : MonoBehaviour
             var hero = roster.Find(id);
             int starCount = (hero.initialStar - 1) % maxTierStar + 1;
             int tier = (hero.initialStar - 1) / maxTierStar + 1;
-            heads[index].sprite = portraits[Array.IndexOf(modelIds, id)];
+            int modelIndex = Array.IndexOf(modelIds, id);
+            heads[index].sprite = portraits[modelIndex];
+            backings[index].sprite = portraitBackings[modelIndex];
             trades[index].sprite = tradeIcons[Config.Excel.fightModelConfig[id].TradeType];
             levels[index].text = Config.Excel.fightModelConfig[id].Level.ToString();
             names[index].text = CommonText.Get(Config.Excel.blacksmithHeroConfig[id].NameTextID);

@@ -181,7 +181,7 @@ test('multiline initialized locals require separation on both sides, including c
   ['nested-lambda',wrap(`Register();\nSystem.Action callback = () => {\n${initializer}\n};\nRegister();`),0],
  ];
  const report=await analyzeCode(cases.map(([name,content])=>({path:name+'.cs',content})));
- assert.equal(report.policy,'oathx-code/12');
+ assert.equal(report.policy,'oathx-code/13');
  assert.match(report.policySha256,/^[a-f0-9]{64}$/);
  assert.equal(report.rules.length,36);
  for(const [name,,expected] of cases)assert.equal(report.issues.filter(i=>i.file===name+'.cs'&&i.rule==='OX018').length,expected,name);

@@ -79,6 +79,12 @@ namespace Config
         public int BaseLevel { get; private set; }
 
         /// <summary>
+        /// BodyIconPath
+        /// </summary>
+        [JsonProperty]
+        public string BodyIconPath { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BlacksmithHero exists)

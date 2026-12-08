@@ -119,6 +119,12 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
         fill.fillAmount = Mathf.Clamp01(fraction);
     }
 
+    /// <summary>Displays original details selected by an actual consumable list cell.</summary>
+    public void SelectProduct()
+    {
+        details.SetActive(true);
+    }
+
     /// <summary>Projects the next level's actual requirement and original contextual guide.</summary>
     /// <param name="village">Authoritative village data.</param>
     /// <param name="tasks">Actual task receipts.</param>
@@ -145,6 +151,8 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
         if ((HomeBuildingConditionType)requirement.Type == HomeBuildingConditionType.GuildLevel)
             upgradeRequirement.text = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_REQUIREMENT),
                 CommonText.Get(Config.Excel.homeSettlementConfig[requirement.Value].NameTextID));
+        else if ((HomeBuildingConditionType)requirement.Type == HomeBuildingConditionType.MapId)
+            upgradeRequirement.text = CommonText.Get(requirement.DescriptionTextID);
         else
             upgradeRequirement.text = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_TASK_REQUIREMENT),
                 Config.Excel.taskConfig[requirement.Value].Name);

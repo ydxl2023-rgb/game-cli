@@ -18,6 +18,28 @@ public sealed class HomeScene : MonoBehaviour
     [SerializeField]
     private Transform hospitalAnchor;
 
+    /// <summary>Original hero waiting point in front of the inn.</summary>
+    [SerializeField]
+    private Transform innWaitPoint;
+
+    /// <summary>Original hero arrival and exit point at the inn.</summary>
+    [SerializeField]
+    private Transform innRestPoint;
+
+    /// <summary>Original building income mount for the inn.</summary>
+    [SerializeField]
+    private Transform innPeopleAnchor;
+
+    /// <summary>Original inn waiting and recovery feedback.</summary>
+    [SerializeField]
+    private HomeInnWorldView innView;
+
+    /// <summary>Current paid-dining actor identities projected from the existing village.</summary>
+    private readonly HashSet<int> innDiningActors = new HashSet<int>();
+
+    /// <summary>Original fifteen-position hotel exit offset sequence.</summary>
+    private int innExitIndex;
+
     /// <summary>Original TaxPoint1 and TaxPoint2 destinations, bound through native scene authoring.</summary>
     [SerializeField]
     private Transform[] taxPoints;
@@ -192,6 +214,39 @@ public sealed class HomeScene : MonoBehaviour
         return purchaseView;
     }
 
+    /// <summary>Reads the original scene-owned inn feedback.</summary>
+    /// <returns>World feedback belonging to this Home scene.</returns>
+    public HomeInnWorldView GetInnView()
+    {
+        return innView;
+    }
+
+    /// <summary>Calculates the actual hero route to an original inn point.</summary>
+    /// <param name="origin">Existing actor position.</param>
+    /// <param name="waiting">Whether the visitor is approaching the original wait point.</param>
+    /// <returns>Complete original navigation corners.</returns>
+    public Vector3[] CalculateInnRoute(Vector3 origin, bool waiting)
+    {
+        var point = waiting ? innWaitPoint : innRestPoint;
+        if (!point)
+            return System.Array.Empty<Vector3>();
+
+        Vector2 offset = waiting ? UnityEngine.Random.insideUnitCircle * 2f : Vector2.zero;
+
+        return CalculateActorRoute(origin, point.position + new Vector3(offset.x, 0, offset.y));
+    }
+
+    /// <summary>Returns the original hotel exit offset after actual paid recovery.</summary>
+    /// <returns>RestPoint plus BaseBuildingController.GetExecuteHeroOffsetPos's hotel offset.</returns>
+    public Vector3 GetInnExitPosition()
+    {
+        int index = innExitIndex++ % 15;
+        float x = (index % 3 - 2) * .5f + UnityEngine.Random.Range(-.1f, .1f);
+        float z = index / 3 * .5f + UnityEngine.Random.Range(-.2f, .2f);
+
+        return innRestPoint.position + new Vector3(x, 0, z);
+    }
+
     /// <summary>Calculates the real counter route on the original navigation mesh.</summary>
     /// <param name="origin">Existing hero's logical world position.</param>
     /// <returns>Reachable native corners, or empty when the original binding is unavailable.</returns>
@@ -241,7 +296,7 @@ public sealed class HomeScene : MonoBehaviour
 
         gatheringPresentation = visible;
         foreach (var binding in actors)
-            binding.ShowOutsideGathering(!visible, visitorId);
+            binding.ShowOutsideGathering(!visible, visitorId, innDiningActors);
 
         if (!visible)
         {
@@ -364,6 +419,7 @@ public sealed class HomeScene : MonoBehaviour
         var home = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var village = home.village;
         var dispatched = village.CaptureDispatches();
+        var innVisits = village.CaptureInnVisits();
         for (int index = 0; index < actors.Length; index++)
         {
             ActorSpawn spawn = actors[index]?.CreateDefinition();
@@ -448,6 +504,23 @@ public sealed class HomeScene : MonoBehaviour
 
                 spawn.route = new[] { exit.position };
             }
+            foreach (var visit in innVisits)
+            {
+                if (visit.phase != InnVisitPhase.Dining && visit.phase != InnVisitPhase.Leaving)
+                    continue;
+
+                int innActorId = visit.heroId == village.configuration.HeroID
+                    ? village.configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID;
+                if (spawn.actorId != innActorId)
+                    continue;
+
+                if (!innRestPoint
+                    || !NavMesh.SamplePosition(innRestPoint.position, out var innPoint, 3f, NavMesh.AllAreas))
+                    throw new System.InvalidOperationException(
+                        "Paid inn restoration requires the original reachable RestPoint.");
+
+                spawn.route = new[] { innPoint.position };
+            }
             definitions[index] = spawn;
         }
 
@@ -509,6 +582,11 @@ public sealed class HomeScene : MonoBehaviour
     public void ShowVillage(HomeOpening opening, HomeVillageEntity village)
     {
         openingScene.ShowVillage(opening, village);
+        innDiningActors.Clear();
+        foreach (var visit in village.CaptureInnVisits())
+            if (visit.phase == InnVisitPhase.Dining)
+                innDiningActors.Add(visit.heroId == village.configuration.HeroID
+                    ? village.configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID);
         buildingCollider.enabled = false;
         visitorCollider.enabled = false;
     }
@@ -757,6 +835,23 @@ public sealed class HomeScene : MonoBehaviour
         return sceneCamera.WorldToScreenPoint(position);
     }
 
+    /// <summary>Projects original inn people and pending-income markers.</summary>
+    /// <param name="revenue">Whether to apply the original income offset.</param>
+    /// <returns>Actual camera projection of the original mount.</returns>
+    public Vector3 GetInnPeopleScreenPoint(bool revenue)
+    {
+        Vector3 position = innPeopleAnchor.position + (revenue ? Vector3.up * 1.5f : Vector3.zero);
+
+        return sceneCamera.WorldToScreenPoint(position);
+    }
+
+    /// <summary>Displays the original player money float after a successful collection callback.</summary>
+    /// <param name="amount">Actual frozen collected income.</param>
+    public void ShowInnCollected(long amount)
+    {
+        innView.ShowCollection(amount);
+    }
+
     /// <summary>Projects a restored resident's original title mount.</summary>
     /// <param name="index">Resident index in the authored scene bindings.</param>
     /// <returns>The screen position including camera depth.</returns>
@@ -807,6 +902,29 @@ public sealed class HomeScene : MonoBehaviour
     public Vector3 GetHospitalIncomeFlightScreenPoint(float progress)
     {
         Vector3 start = hospitalPeopleAnchor.position + Vector3.up * 1.5f;
+        Vector3 end = player.position + Vector3.up;
+        Vector3 control = (start + end) * .5f + Vector3.up * 2;
+        Vector3 point = (1 - progress) * (1 - progress) * start
+            + 2 * (1 - progress) * progress * control + progress * progress * end;
+
+        return sceneCamera.WorldToScreenPoint(point);
+    }
+
+    /// <summary>Tests the original inn interaction range without opening its page.</summary>
+    /// <returns>Whether the player is inside the original inn collection range.</returns>
+    public bool IsPlayerAtInn()
+    {
+        var resident = GetResident(60017);
+
+        return resident.IsNearby(player.position, playerConfig.AgentRadius, playerConfig.AgentHeight);
+    }
+
+    /// <summary>Projects the original inn income arc toward the real player.</summary>
+    /// <param name="progress">Original quarter-second flight progress.</param>
+    /// <returns>The native camera projection.</returns>
+    public Vector3 GetInnIncomeFlightScreenPoint(float progress)
+    {
+        Vector3 start = innPeopleAnchor.position + Vector3.up * 1.5f;
         Vector3 end = player.position + Vector3.up;
         Vector3 control = (start + end) * .5f + Vector3.up * 2;
         Vector3 point = (1 - progress) * (1 - progress) * start
@@ -912,7 +1030,7 @@ public sealed class HomeScene : MonoBehaviour
             return;
 
         foreach (var binding in actors)
-            binding.ShowOutsideGathering(!gatheringPresentation, visitorId);
+            binding.ShowOutsideGathering(!gatheringPresentation, visitorId, innDiningActors);
 
         Transform handle = sceneCamera.transform.parent;
         float follow = gatheringPresentation ? gatheringCameraSpeed * 5f * Time.deltaTime
@@ -1047,10 +1165,11 @@ public sealed class TownActorBinding
     /// <summary>Gives party rendering to deployment while preserving native actor updates.</summary>
     /// <param name="visible">Whether the world presentation owns the party.</param>
     /// <param name="gatheringActorId">The original visitor instance representing the first hero.</param>
-    public void ShowOutsideGathering(bool visible, int gatheringActorId)
+    /// <param name="diningActors">Actual paid inn occupants hidden until their recovery commits.</param>
+    public void ShowOutsideGathering(bool visible, int gatheringActorId, ISet<int> diningActors)
     {
         if (actorId == gatheringActorId || Config.Excel.fightModelConfig.ContainsKey(configId))
-            shape.SetPresentationVisible(visible);
+            shape.SetPresentationVisible(visible && !diningActors.Contains(actorId));
     }
 
     /// <summary>Clears only the presentation binding.</summary>

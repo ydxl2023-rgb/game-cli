@@ -1,9 +1,13 @@
 """Build explicit native RectTransform edits from the frozen Editor hierarchy audit."""
 import copy
+import argparse
 import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--asset", help="Regenerate only this prefab stem while preserving other installed rules.")
+arguments = parser.parse_args()
 audit = json.loads((HERE / "native-audit.json").read_text(encoding="utf-8-sig"))
 rules = []
 
@@ -95,7 +99,7 @@ for asset in audit:
             if name == "UIHomeHospital":
                 r.update(anchorMin=[.5, 0], anchorMax=[.5, 0], position=[-2.5, 252])
             if name == "UIInn":
-                # Reserve a separate service action row between products and materials.
+                # Keep the complete inn catalog above its details and bottom material strip.
                 edit(prefix + "BonusPanel")["size"][1] = 190
                 for path in nodes:
                     if path.startswith(prefix + "BonusPanel/") and path.count("/") == 2:
@@ -106,11 +110,13 @@ for asset in audit:
                             child["position"][1] += 36
                 product.update(position=[27, -302], size=[1020, -922])
                 r = edit(prefix + "ProductPanel/ProductsVisible")
-                r.update(anchorMin=[.5, 1], anchorMax=[.5, 1], position=[0, -132])
+                r.update(anchorMin=[.5, 1], anchorMax=[.5, 1], position=[0, -182])
                 r = edit("RestVisible")
-                r.update(anchorMin=[0, 0], anchorMax=[0, 0], position=[230, 595])
+                r.update(path="Header/RestVisible", anchorMin=[0, 1], anchorMax=[0, 1],
+                         pivot=[0, 1], position=[345, -8], size=[300, 64])
                 r = edit("ProductDetails")
-                r.update(anchorMin=[.5, .648], anchorMax=[.5, .648], position=[-2.5, -412])
+                r.update(path=prefix + "ProductPanel/ProductDetails", anchorMin=[0, 0], anchorMax=[1, 0],
+                         pivot=[0, 1], position=[0, -15], size=[0, 175])
         safe_region(*[p for p in nodes if "/" not in p and p not in {
             "", "PageBackground", "Background", "PageBase", "Room", "Information", "FlyingMaterial"}])
         if name == "UIShop":
@@ -313,12 +319,24 @@ for asset in audit:
             r["position"][1] = 83
             safe_region("Overview")
 
+    if name == "UIInn":
+        # These now inherit their parent's safe-area mapping instead of applying it twice.
+        safe = [path for path in safe if path not in {"ProductDetails", "RestVisible"}]
+        safe.append("HeroesVisible/HeroPanel")
+
     rules.append({"asset": asset["asset"], "rectangles": [
         {k: row[k] for k in ["path", "anchorMin", "anchorMax", "pivot", "position", "size"]}
         for row in edits.values()], "coverImages": covers, "safeRegions": sorted(set(safe)),
         "sectionLayouts": sections})
     rules[-1].update(coverAspectRatios=aspects, fullScreenRegions=full_screen, separateBackdrops=separate,
                      disabledGraphics=disabled, bottomBleedRegions=bottom_bleed, labelParents=label_parents)
+
+if arguments.asset:
+    existing = json.loads((HERE / "layout-rules.json").read_text(encoding="utf-8"))
+    selected = [rule for rule in rules if Path(rule["asset"]).stem == arguments.asset]
+    if len(selected) != 1:
+        raise ValueError("Expected exactly one existing prefab stem: " + arguments.asset)
+    rules = [selected[0] if rule["asset"] == selected[0]["asset"] else rule for rule in existing]
 
 (HERE / "layout-rules.json").write_text(json.dumps(rules, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(json.dumps({"assets": len(rules), "rectangles": sum(len(r["rectangles"]) for r in rules),

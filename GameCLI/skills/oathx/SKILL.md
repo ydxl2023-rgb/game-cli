@@ -33,6 +33,7 @@ description: 整理和使用 com.oathx.* Unity 框架的开发规范，按框架
 | system/function | Function：[开发](system/function/development/SKILL.md) / [验收](system/function/acceptance/SKILL.md) |
 | system/red-dot | RedDot：[开发](system/red-dot/development/SKILL.md) / [验收](system/red-dot/acceptance/SKILL.md) |
 | system/shop | Shop：[开发](system/shop/development/SKILL.md) / [验收](system/shop/acceptance/SKILL.md) |
+| system/inn | Inn：[开发](system/inn/development/SKILL.md) / [验收](system/inn/acceptance/SKILL.md) |
 | system/notice | Notice：[开发](system/notice/development/SKILL.md) / [验收](system/notice/acceptance/SKILL.md) |
 | system/mail | Mail：[开发](system/mail/development/SKILL.md) / [验收](system/mail/acceptance/SKILL.md) |
 | system/settings | Settings：[开发](system/settings/development/SKILL.md) / [验收](system/settings/acceptance/SKILL.md) |

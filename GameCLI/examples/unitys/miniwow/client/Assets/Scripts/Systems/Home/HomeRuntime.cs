@@ -76,6 +76,17 @@ public sealed class HomeRuntime : GameRuntime
         recruitment.Tick();
     }
 
+    /// <summary>Stops gestures and releases owned world feedback before asynchronous scene release.</summary>
+    protected override void OnUnloadEnter()
+    {
+        village?.Release();
+        if (context)
+            context.Release();
+
+        ReleaseActors();
+        RequestTransition();
+    }
+
     /// <summary>Accepts a building interaction without changing building ownership or level.</summary>
     /// <param name="buildingId">Stable building instance identifier.</param>
     /// <returns>Whether the authored NPC route was started.</returns>
@@ -216,6 +227,22 @@ public sealed class HomeRuntime : GameRuntime
         context.FocusFacility(buildingId);
     }
 
+    /// <summary>Projects actual inn collection feedback through the existing Home scene.</summary>
+    /// <param name="amount">Actual credited income.</param>
+    public void ShowInnCollected(long amount)
+    {
+        if (IsReady())
+            context.ShowInnCollected(amount);
+    }
+
+    /// <summary>Authenticates only the ready world's current inn route attachment.</summary>
+    /// <param name="owner">Actual world route attachment carried by the notification.</param>
+    /// <returns>Whether this ready runtime owns that exact current inn world attachment.</returns>
+    public bool OwnsInnRoute(HomeInnRuntime owner)
+    {
+        return IsReady() && village != null && village.OwnsInnRoute(owner);
+    }
+
     /// <summary>Transfers gathering camera ownership to the existing Home scene.</summary>
     /// <param name="visible">Whether the battle entrance owns the camera.</param>
     public void FocusGathering(bool visible)
@@ -234,17 +261,6 @@ public sealed class HomeRuntime : GameRuntime
     public void FinishGathering()
     {
         context.FinishGathering();
-    }
-
-    /// <summary>Stops gestures immediately before asynchronous scene release.</summary>
-    protected override void OnUnloadEnter()
-    {
-        village?.Release();
-        if (context)
-            context.Release();
-
-        ReleaseActors();
-        RequestTransition();
     }
 
     /// <summary>Resets the cross-instance gate even when domain reload is disabled.</summary>

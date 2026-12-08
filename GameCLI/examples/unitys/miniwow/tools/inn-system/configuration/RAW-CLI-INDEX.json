@@ -1,0 +1,3362 @@
+{
+  "schemaVersion": 1,
+  "capturedAtUtc": "2026-12-08T03:24:39.356675+00:00",
+  "scope": "M source merge and official export; not runtime or independent acceptance",
+  "sourceRun": "client/Library/GameCLI/InnSystem/configuration/20261208-110918",
+  "successfulDryRunCalls": 176,
+  "successfulApplyCalls": 176,
+  "rawCliCalls": [
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/000-apply.json",
+      "sha256": "49b94d4603e1e4f297d406cb90d7b5780c4b45d5a8de649c4822dbd14ecbc4c8",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/000-dry.json",
+      "sha256": "2357aabea324caf5ed2a6392673bca8f287bd432ac61831b05569c806fe25c78",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/001-apply.json",
+      "sha256": "8996fa282c93a51c8673cb996fadd9d2ca3f8ba7be54fc8442987c03202b0505",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/001-dry.json",
+      "sha256": "90c9113a33eaed91ae74140bd5e9dfa459f4a40be35ddf351a4c35f06863f624",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/002-apply.json",
+      "sha256": "68ad6a9d9f029eede7315848a02b71633b6306395cc8d7ba18a2f77f908a1377",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/002-dry.json",
+      "sha256": "9f7bb133a804f6c2548a37a7e28adba8a8a7af2a412805ee88e20174c1fc481e",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/003-apply.json",
+      "sha256": "2057b845a7ae8f93f5abfd5c617c797df42b0ea66433807a3b1d9ee35c835c5b",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/003-dry.json",
+      "sha256": "80ea777fbe9bcfdf6471fdde4e83a71991694c4c32fede717c1627aa46d21d9d",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/004-apply.json",
+      "sha256": "09986c6da551bab973bf422354557b4590643067100ccf40567ae0acf5c902fe",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/004-dry.json",
+      "sha256": "4693d4fa1ae5da3e0c42521aab1fa2b6450236a1ba73219b581927a070000bbc",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/005-apply.json",
+      "sha256": "b436af9f507587be72254dcf91dd62422009dfde6f3ff69ebef19579d825c04e",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/005-dry.json",
+      "sha256": "953dd56b1ceeab0ef0c1cee266c7a40f923f46366bc8221334cf5e273decdd3c",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/006-apply.json",
+      "sha256": "b069b4d7dbe33bac58b86f85b0b12b4f439134ccd683fe942f9aafed2edaaaa0",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/006-dry.json",
+      "sha256": "40755092f29e4e753622426146dbc35e667930ea3dccca046f895fe54a2df312",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/007-apply.json",
+      "sha256": "a529e96cb905dda822220099cc2752e7c47ea26739d0e07c133afd06941a1351",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/007-dry.json",
+      "sha256": "f245cddafbbc721de76a98878558132fdecaff20dac1372aec84455049319ddb",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/008-apply.json",
+      "sha256": "f8aca42c3ecdba8bfd146343d924f2659bb63e0ed4f04261ed13ccff03dc0494",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/008-dry.json",
+      "sha256": "04569b7e3a88d562754d3381d92ce9a8fa0e4fed3a0468787dd9f685e33f0090",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/009-apply.json",
+      "sha256": "898b22555c9ea1fc734136df8e3777105460fdf0f0f9e4916a9d576933e70c03",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/009-dry.json",
+      "sha256": "61a7c992b78afd4ebac282eef25fdd3b9406c26d84e18229b60d9f9a43591533",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/010-apply.json",
+      "sha256": "bf6bae223fbc68d5e0fae61a207e12400f342e533e075752a09ff39efce6b530",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/010-dry.json",
+      "sha256": "43421888d9748485ab9710d16ce833dde8a47e43c96ec871f83fec741ed96159",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/011-apply.json",
+      "sha256": "b30256208bb350778d04916050f28f22ffa06c2a9f2a0d707aaac7f0eda0800c",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/011-dry.json",
+      "sha256": "13680ed2e5d838a1e98a3857919d227bcf1bf6368da416e343e5af4134aa469b",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/012-apply.json",
+      "sha256": "833f0282b53b351b105caf0ee0bcadd493c7ab5afe22749e8b6a80429bf07430",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/012-dry.json",
+      "sha256": "aa596cae741cd84ea719388a7fa41be69ce1793a0134bc61aedbbf64d643229b",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/013-apply.json",
+      "sha256": "4ed6bda5e3f7859d6a200ae71d5d296122254b1ddf4567e8dde401bd4224e3fa",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/013-dry.json",
+      "sha256": "b794d2a312ae553ff2e0c931a4369b72eb5dca1db4cccba5098d908d1517ea49",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/014-apply.json",
+      "sha256": "6103b9ca3d12812cbf862348181a9e75cee9ac5a84cab6cd30d919a16ade3e64",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/014-dry.json",
+      "sha256": "8a7267fb79285f2c27d8e45d1cf339ce1e7779e55777c449278416c5034b6e13",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/015-apply.json",
+      "sha256": "24071acace761249481b5cc61f48e5660dbae6e78358fbdfb34b446f9cea2294",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/015-dry.json",
+      "sha256": "a2a36f7edcaecd431cd2b0b445ec82844b57275e47287540d2c929fa9625f932",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/016-apply.json",
+      "sha256": "24e6a73647dc6426dd7b65d9890b9e6e5792ef24286ff211384e1b9b46885ae3",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/016-dry.json",
+      "sha256": "9f6e4be30629ea5e5753db8f7a41c74d5eb36bd52037076e7f175e59a8b303bc",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/017-apply.json",
+      "sha256": "f26aa02493f5ce5ebdbd1080d50a4d564d1e75fa3c2db9c14ce6580b5dd4d86a",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/017-dry.json",
+      "sha256": "b1590f440a6483c18541b067a7bbd2619167444c7d9e9072a76893722e881758",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/018-apply.json",
+      "sha256": "c2370b3608d05238516bf80020d14b85e4c7ee907685c8286e6b24a43e563416",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/018-dry.json",
+      "sha256": "dfe1abb45405abc17db942480ac110b74729bea9e562ed886b4323b9f030d7d4",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/019-apply.json",
+      "sha256": "cb3c814228a5e2d2baf4af53b10c132f5b50ad33e7db89a17aa1bc7b21f2c68b",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/019-dry.json",
+      "sha256": "a866fc839fb4f540cdd73e099e6ba9a4a429f6bb8ab4c640c97b30462da48806",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/020-apply.json",
+      "sha256": "b359985741b28c40361879ff99176064a068c2a451e75ff45a6db0a26224be61",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/020-dry.json",
+      "sha256": "2a55f9805c1489e97a05cb7d1861b218c4ef595287e1f9abc8c3f185dc426abd",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/021-apply.json",
+      "sha256": "34b5262195d19b46d282ce78f30ab7def6df491fa4e98600ad3732d8bfadfca6",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/021-dry.json",
+      "sha256": "0cec313a8b948841e6412f4334359bf97485cc3031c596431fd295fe5092dfdf",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/022-apply.json",
+      "sha256": "0bbfb146461a5b0ce4fc81d3f919e6c4e8d23d919ed54530a14138edffd7a176",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/022-dry.json",
+      "sha256": "d9f7cd56104e2f3200911c650376718a470913d50e591bf8e24f319232641860",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/023-apply.json",
+      "sha256": "06f7a57d1956128648260678120fea15f1c6a814a35652d5f8f2de6a9c9a25cf",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/023-dry.json",
+      "sha256": "327d135729050618d5b3b29b4639534d05ef7e572b0feebf473386a7d0e68bd7",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/024-apply.json",
+      "sha256": "9a0ae896dcf452a910b209d9dd110f9a41ed38ebe584df5021c9c6066fb4322e",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/024-dry.json",
+      "sha256": "772615bc4930512c97f8666e709db10d9748e8132bf5db772aa9d873ef6adbcb",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/025-apply.json",
+      "sha256": "fa1dbf65e3d67fc6eb450a1c2bcd61ebd89993c0229fb347f63bc65c93c4c644",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/025-dry.json",
+      "sha256": "872768c98d823996c5193bf4f4213451e46f55b03d91e030220eff122c2871a6",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/026-apply.json",
+      "sha256": "3d769875690dbd5a886b17d0b6dbf7c230b6cea0884d2d7b0e63cfc249df52e2",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/026-dry.json",
+      "sha256": "3a37832c1262daf09d26ae70ddba63065cf26ef7517a50905f25335b2c0e7f79",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/027-apply.json",
+      "sha256": "47b86011dee332e13709aa8df5d7bbeb565e3fb5a1dcf2af788abddccd481a10",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/027-dry.json",
+      "sha256": "7cbdf233463c56d4dccf1272e0131341e070089c2449b133a07af441baea2398",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/028-apply.json",
+      "sha256": "1dad996f837d728988d904158546351e05d4d6451d0353391d76c1c14a6c3fd6",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/028-dry.json",
+      "sha256": "b10ff05cf4fdffbaa83e6b00a552e74a527c2935b7e8b7077e8d45b30c6c286c",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/029-apply.json",
+      "sha256": "d1f21d36decee034f9d74d905340c47b07158ed0f0fd67c9964b809907f13d6f",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/029-dry.json",
+      "sha256": "dfd5b6ab2abb0c8e18a9e37e0e420ca508f07417a314dbab54fa8850cd22f878",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/030-apply.json",
+      "sha256": "e2169a70013d7022c6d8d6bf009804f684f917a46fd79a7c923c1c59e1f5157b",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/030-dry.json",
+      "sha256": "354cc1fe9d9288c1df16e2d9b40153a21036797903ee298de8c2de668d6bdbb9",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/031-apply.json",
+      "sha256": "95b601a21e307c1f6ce4591b91d7ac573a8d00ab40823a7cad0ee9e581b7380a",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/031-dry.json",
+      "sha256": "52062dd65729783cd535ef90859453811ecdf24c64d01cd31911264aae4ef317",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/032-apply.json",
+      "sha256": "ab242ca93265e24b78834943944a6977105ee1b67ffdd0a9faef6aac4580ed84",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/032-dry.json",
+      "sha256": "9df5db94fdabfc54d58f35efc595efc293be80516372a98ca66599941b110d6b",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/033-apply.json",
+      "sha256": "78266a55139401bc3fbab94b3036b14470d7a289c7969b87035cf6a5224d346c",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/033-dry.json",
+      "sha256": "bcc7f31d4bce2332dcc43e36e4591c551265556e9e9eb99cb508b8ae5d909175",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/034-apply.json",
+      "sha256": "a68aa0985eff77ab89f575a22572b4660a967e473961425a22fd77162c815674",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/034-dry.json",
+      "sha256": "9d96ae49279b5354157659575ee4938b3c5807b11ffaedae865fbfb6c4281178",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/035-apply.json",
+      "sha256": "05aa17896a28781eff6247463bdfdf31dc68a791828da8cecc25ca9994f3281a",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/035-dry.json",
+      "sha256": "31c56141876700cc4e4e53b96454e372ea3623eaed22459a710d37080fd83c84",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/036-apply.json",
+      "sha256": "c740d0cb74cd1970bc9851f82f6a9b335a8e96aa49edbb4eb3cff22ea0522997",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/036-dry.json",
+      "sha256": "7f0b3617910a1ce41b4e06c67be4f7ceea673dd35d36e0407f357310aa9d3d5b",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/037-apply.json",
+      "sha256": "596a98519391ce106006a8e420b6150d98693bc84e86c4bdaa63200ad9135592",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/037-dry.json",
+      "sha256": "ca6ae18878b42577789d7e596b132410fccdaceafb763819fd66085a50c58325",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/038-apply.json",
+      "sha256": "fae9336bf5325e2ce0dd2d82d196d9fcb422d26d9be8538cf5612feaa9dff560",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/038-dry.json",
+      "sha256": "5ef4be7eb1d4f86f43e88c41de6898ddf79b269c39af6a31e0ad76416e7eff47",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/039-apply.json",
+      "sha256": "dff170c6e8f1c7d02496381432527caea76e40d8dbe6ecd17edfbb2c1a3a8d3d",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/039-dry.json",
+      "sha256": "0b5a6ec11fe45e8f7b1dbdba6b2cfc2869c5923333397f6a7d30940b563a42ed",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/040-apply.json",
+      "sha256": "b4cc32d6ed31a249c982eb1afb0c5744ef7d641fb74898ee57781d06476edafa",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/040-dry.json",
+      "sha256": "68cab577ac448b8dc7ee191bb7d1764fcbf7cbb3ba2515aad7cf7a39377cac52",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/041-apply.json",
+      "sha256": "6570ec5d7891f50866dd844297b797a33af08dda0ca659a2ad32b984370473c5",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/041-dry.json",
+      "sha256": "07324d9fbe61c7c3a8df651396e4e1e1c2756b12713b9d669418950f2c54a04f",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/042-apply.json",
+      "sha256": "b60a552d51efa7080d3e20a75a7214a21fa2603f210bca6df7d8ae56569f5bb9",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/042-dry.json",
+      "sha256": "c992f06ab848c77ec0f54426a476dec313ad4b92a4bcf80738a4028cafa0bacd",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/043-apply.json",
+      "sha256": "8048215f0ea31ccaed9bd8385b352b8456d6339924e84b3bb8a74067de0574f8",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/043-dry.json",
+      "sha256": "9537b79b9133bf1289b8904ac3eaf0da89f4aff9119e128e5de1734ac7b2dd1b",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/044-apply.json",
+      "sha256": "67c6e2c2badbf7b05a0721913d7474062daa29f8a186217feaa19d3cbba0cd9d",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/044-dry.json",
+      "sha256": "ba661e753314bcc5fd03a84c07674b9c03da2753be815619960100e955ba8e50",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/045-apply.json",
+      "sha256": "81401b312e9218a8502c8d47e9e88d276b1524832fe40634eb5d6ccda8f8e3e8",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/045-dry.json",
+      "sha256": "f7787c4c46e7393943f6120fe489ccc822773c5751c53ca2117bc6009c6c66f9",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/046-apply.json",
+      "sha256": "18d58b94e6a0fd91874c9e2c67f4da986ee81009a6a38b536d1307e9cc74b948",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/046-dry.json",
+      "sha256": "9f0e9a4a192d770e180fec6332646f7315602916d09de9c7ff21108f37c972b6",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/047-apply.json",
+      "sha256": "3f42f331dfda7aa325ed21474aa19a3ec27d063f10ab388ee05c6877b583c0fd",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/047-dry.json",
+      "sha256": "7dae7db25384064ccb6ee0ff5e328c455d25ff30234c7c2c9563f9fb8677bbc3",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/048-apply.json",
+      "sha256": "ff894c411666db4b5eca9cf3d45d7315edb1cbcfa693e2ce4cbde66a4fc22850",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/048-dry.json",
+      "sha256": "6c552d36693acd78d6461306bc64d29b274c9f737b8876b3adbc32cc59167f47",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/049-apply.json",
+      "sha256": "9b5686ea564cc5d21ec17ebd208bfdfa75e0c6fc415fca722a69b9c507c9ea5e",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/049-dry.json",
+      "sha256": "e4cd477e3c337e47650fb4611313a60803cda6ce4e9edc68815acc0e2a8a5561",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/050-apply.json",
+      "sha256": "fbec064ff94d8e89bb6155f51cb68755231eeaa6435e95a5dc76b7aae5fd2afb",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/050-dry.json",
+      "sha256": "0f0351afb6bc8968413795859fedc5355a91eb6b926ca82e33b025c0e196614a",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/051-apply.json",
+      "sha256": "469bf146ea2eeea384a909b5e89ea2aa3d06c5e5bc4ef39fa3178c0088599617",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/051-dry.json",
+      "sha256": "37d448312abd41f36dca7e4ca5dd102cf310991cd6db1e14df79fe44294a1469",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/052-apply.json",
+      "sha256": "d1c08181c092da9d1f86184651e2a1ecd1791fcd2634889dc3ad4beaa0615d0c",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/052-dry.json",
+      "sha256": "5e6f52d0e0e4bb7ee9dd5ba9ed33def1888f136412dc4b567af2b920a98bbc49",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/053-apply.json",
+      "sha256": "173ec9ff1da69a4271fbfc891a790033f7dbe05be518459aa6b081e22b622327",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/053-dry.json",
+      "sha256": "2b96aef4981b6797d7c108772fa07193aa4944aa991d608ac406d5a6622ac64d",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/054-apply.json",
+      "sha256": "18174d61d9ced88510910101552ce23395a22588d2d696b779b885d148412ab4",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/054-dry.json",
+      "sha256": "32aa3cbb21f8e3078389f3d05bcced66617d60478d4fa8afa2f59edd6f7c6a7d",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/055-apply.json",
+      "sha256": "21b41c432b33202878d79d323b44807bc8100177fe3daa3033c9e4f7c0086651",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/055-dry.json",
+      "sha256": "04537da2b92ab23c96a4a1f82510b4d45dce719199c0d2e99b91792bd90f334b",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/056-apply.json",
+      "sha256": "33c7616ead633f67461cca2990b937011cb1a03d90c709561f70e97010c67c03",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/056-dry.json",
+      "sha256": "de89cde9a27976f164a41d642b865a931c7c454d28b95511c6bc2488b9d8e56d",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/057-apply.json",
+      "sha256": "f61bb09114fbfe036196f38c539e5fb00295ca7370a1ab7dc504725521a402ff",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/057-dry.json",
+      "sha256": "742fbc3326f90369648e3c3a3b891e0c6fa199f5b18c4101f543ec19ff7de061",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/058-apply.json",
+      "sha256": "1e23d5218eb4f1f54f4398ab90e7103f02c7e1684c23e0575347421ec1fc9012",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/058-dry.json",
+      "sha256": "974d2dcab6ca97480c1ec615ee21ea462d606749b526efe18d4617d3b3481057",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/059-apply.json",
+      "sha256": "41d022d292e095a538b844beb599d85542613467069c17ca96a04eebf3e5fe87",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/059-dry.json",
+      "sha256": "dd2b0fdd7266269e77ec1c6aead7ea9f5bfbd6df013ead964443c35a1d67b1ae",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/060-apply.json",
+      "sha256": "cff9cf5445528b2f37727a37e3ebe1cd7acdf0a71aa89814c05a956f13e38de1",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/060-dry.json",
+      "sha256": "ba8884155682f2029eeda41c5e4484b6578b307f2182ddfdab0d230be4099f9b",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/061-apply.json",
+      "sha256": "70acb9f56b645e36add638e4fa9b0a2e3aadea7ebbe5ec4c59136c5f9741a3fb",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/061-dry.json",
+      "sha256": "1ea7adf57f5b1b617036977ce9600ac6dd5e5c4bed2ce0f3ff0518ebd9bb6bd7",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/062-apply.json",
+      "sha256": "af482876b3e82fe87e0a1ce6bca4111445ea9d8f2fc03d66e7626190e20e3d4f",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/062-dry.json",
+      "sha256": "32c8d0cb0b7db9009c0725245607c0a3226f36d64ab0e2c8180261c20dfa446e",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/063-apply.json",
+      "sha256": "4e8542c41e2c01954a014634f9055e1a4c54f0be353894f031ed9633253a92c1",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/063-dry.json",
+      "sha256": "7a70d7f6be1f0e50a03a6b43fe4b08ae0cd9483bb162aa00fa34d96551a4b986",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/064-apply.json",
+      "sha256": "391a1cc54e1b39daa4b71a231b54552f51cc65c7ade31cb951cf98dc1646607e",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/064-dry.json",
+      "sha256": "718c69b22c01ca0d39853c86de59cb8a12a85ca1a0d10607b5f8c503aa4cb2fa",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/065-apply.json",
+      "sha256": "8afc804554a07be5776bd7e27239f432ab293b0af30c5ca5ef78f3c2a4d4df5c",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/065-dry.json",
+      "sha256": "1505965ddb3653a0010f5385550c7e02669c085a0de0e0badb75b52f6ffd003f",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/066-apply.json",
+      "sha256": "bce6f5d34c70480ea07ee45471867a838b8ad4476089b73bdbf66ca4871993d2",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/066-dry.json",
+      "sha256": "519c2e4240831a67ca8f443577b3b1e7ba87daeb7cb411289450594ccf34739b",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/067-apply.json",
+      "sha256": "5828f52ca232aebe02c38ebdba511c6345e4c539562524f01d58cebb4cb33244",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/067-dry.json",
+      "sha256": "9bba16d10eb63e0c617d4b68318cea04e3409b3e1f1f3a9a29ecd55c73f78369",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/068-apply.json",
+      "sha256": "26eb360d79649ac2d69e9e0a2a5c253d2a2ab4a63b00ebeb0b8a345a02a8c817",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/068-dry.json",
+      "sha256": "150caec879148867532b74d3a076a6ca361a082d2f34c4d5fe72a897513ab77f",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/069-apply.json",
+      "sha256": "11fc56aeceac45468dbdcd25e9ca70d4fa4f31d3cd97832f28581298c319b90d",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/069-dry.json",
+      "sha256": "9292af0aab0a5e9568522a7a6a0f64044159de5e7197ea9d67773afb0b569152",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/070-apply.json",
+      "sha256": "febf45aba465b8a0a2f76c2a76b3342f05de3bce2a1882edcfef9f286567d6a9",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/070-dry.json",
+      "sha256": "be976cfe97178c6f2d2fbb95aa67a010ac57f49a6ca56cba906644430e31370b",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/071-apply.json",
+      "sha256": "6f2d3a58d7f96e2b3ce6e54ae8c7c3a78dfe14df05d5076c57aba5d314cfa520",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/071-dry.json",
+      "sha256": "7f1a064a08488a33b80604d3e3679404ececed01496f7f4aa95ef1db38cc7a0f",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/072-apply.json",
+      "sha256": "667bab9fdaecf554cefec33af3635803c3ae9baa4aa9a259dcf6eb09f0a54c60",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/072-dry.json",
+      "sha256": "f2dfbe18689349670bc76d0802ff9d4e1fa0cb6d180e023f794e225f8ed401cd",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/073-apply.json",
+      "sha256": "7de47baac31961c7cf0ee06d516d766a61e6d897826aba1c1fab4a4b71e32828",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/073-dry.json",
+      "sha256": "0ba7e34d936730abf28520108fa1d1b320d655249df0a065b36aafc81f1d670d",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/074-apply.json",
+      "sha256": "7825e3e5b8759cf3c37af72de6f5d2794ca54723b9c2ec2bfd9c1642792b54bf",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/074-dry.json",
+      "sha256": "d17475aaf78da251ea98587403d9cfbf6c550f4c7cfacaba619caeaaa7a5c2a7",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/075-apply.json",
+      "sha256": "483c8210403eea6e1d48d51ffc1d40b379dfcb0815788241cc13ea159d0e61ac",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/075-dry.json",
+      "sha256": "b4faf093bc29f6d9d840108305ef2cc1d4c9fa14fc73e8568a389b90e3fe4cf1",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/076-apply.json",
+      "sha256": "354f4c7f93eff6c3f381808319b2ab536661e9fbaf9c795e29db58d7a1fb4c22",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/076-dry.json",
+      "sha256": "502b387744a4e6c4684269cdafde76a1145b9c0d3ea6e24af51f1dc79ca8a514",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/077-apply.json",
+      "sha256": "870c2c1af299341732f4d8bfb6d38052f78b7a495f6934abf683965414842da3",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/077-dry.json",
+      "sha256": "e01b482c043b0cb73567f048dad0715d8ff5c2d7c1cbbe53f40e138721de4315",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/078-apply.json",
+      "sha256": "733f44aab368e5d76c39198f0f8ed6fcaed5eb880f3a79fd63d519a372eda145",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/078-dry.json",
+      "sha256": "a0c27c86b4448061ae0fc4ab9c7306ef09175e2c1319341199768501a86825f5",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/079-apply.json",
+      "sha256": "726fcd1ff501066a7a5b8b5ea05765946744e58f0dc771b308e50815e62c7564",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/079-dry.json",
+      "sha256": "a71ba75e63b89b22638adacf589e147ad1945435f12e93bff7a4e3fbbf543b3b",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/080-apply.json",
+      "sha256": "6c8bc10bf6d4974863b76cbdf9ea55fd61147c65f9f0b65c0e6f8a37c1da2699",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/080-dry.json",
+      "sha256": "b14fa224e5e1b3be3fd26fd9cd09f3f1462d5533ab71f5898f4b95913316e34f",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/081-apply.json",
+      "sha256": "aae7925ecd4228500b4d4755c5345898b675b9d74df1673d89878e6eba28b13a",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/081-dry.json",
+      "sha256": "b7b3892a6c208d395b464f9094779d93d64a0d6e218a5ba957e52a63485cf097",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/082-apply.json",
+      "sha256": "4b7098bd820e909c66f15b87b113b0230abd7712c3f931cf39a8d7954659d9cc",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/082-dry.json",
+      "sha256": "0c835c432368d0f35bf81f83363d224ec5d02780075f284ef5439ca2a705dc27",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/083-apply.json",
+      "sha256": "9c469b0b60ba8e6b1feb323fba9118a3b7bc5b95827e76bbb537b6aa97846bab",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/083-dry.json",
+      "sha256": "6bb28814ba9aee49d9fc68213ec7626bc3dd6ecd40aeda9229f48ea161f73cf8",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/084-apply.json",
+      "sha256": "cdac04d6a3ba47a832c71fa220d8e76c172264ae995d2bc87a58b20246999724",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/084-dry.json",
+      "sha256": "2b8556404b1b16f407de8bb8ada4cac2de25265015e643d005c27e85c1f4a959",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/085-apply.json",
+      "sha256": "6f0fd24cc16a606fd6261ac6bd5b90485a1a2cbb7336cc059e2cca8464740483",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/085-dry.json",
+      "sha256": "ad519ab1836e93fc5c4410e2bf73cfaa00aca356c3288157657fbab7be1823bc",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/086-apply.json",
+      "sha256": "6ad684677fd2b582eef713cf4b369166f42ab5f332fb4f3aece62f98cab0bb5f",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/086-dry.json",
+      "sha256": "4538e9f442bd99e374889a8f0c677bf2907fe08bbd2cc1a42d8e6be1882f81da",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/087-apply.json",
+      "sha256": "65fd31d103f98616e6a42a467a1477306be02f89d0b67a6283947e7e28132125",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/087-dry.json",
+      "sha256": "bcaf0de0421d5e73d24f4740f7f39a248620cb2f3c9bf156d89d9b3c85678282",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/088-apply.json",
+      "sha256": "71af851816918d04fc62ad13027a38e96892c3c22cb13bcab0e749a2d335d016",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/088-dry.json",
+      "sha256": "3368370a9717ac0bd40ceefb9755e0ff585965be89c916098ee3da100f250b05",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/089-apply.json",
+      "sha256": "93c98823171fe82e2b22ed34cf15669b8f500f8f7956582806f08e7ea60d9d44",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/089-dry.json",
+      "sha256": "119b886771c820978a8aaf955a191e8074ca6e817cef3af670a4a7ef73f135ec",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/090-apply.json",
+      "sha256": "a42e21f8f2fde4b8938dec73e8783e64881bcb9b8041c4bf31d2d2641bc06643",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/090-dry.json",
+      "sha256": "8ecf0e614cb2ae6f0f959900f051c2bf7827f8fd1c5fcbaaa7fed4be40113f90",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/091-apply.json",
+      "sha256": "d1446e24e665a295edb0b7197cf8c745a8bf5ad144c3a21687239b96675e0ab8",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/091-dry.json",
+      "sha256": "f91a789f16ca67a87002507946b33926bf345ce55af6236e3c13feb05df372f3",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/092-apply.json",
+      "sha256": "1684dd03e399c07da0fd2bbaf73d76f332a85cdd8ee9d9e702bcaaf60bd1b103",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/092-dry.json",
+      "sha256": "fd41afc245eaeb59361b7b2a44c822d1fbbfd2f50ff5209f046eff38357e7e54",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/093-apply.json",
+      "sha256": "6a11195fd36f1d1cdaca7c8d27be4b158bd466be7ec81c2a4e0d41aec115ede4",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/093-dry.json",
+      "sha256": "c72a25d84dd113481c7120d77b75630faa616bd57f654dfcb79165242e626836",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/094-apply.json",
+      "sha256": "27214f4ca17d7406e1b37227411aaa97b137ec3c8d9fe16a47d029e388ad999b",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/094-dry.json",
+      "sha256": "cd343ec97b5688f89e1b47aa1e9738fcc9136c65996ff21e0020582460462b8f",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/095-apply.json",
+      "sha256": "4c1644907367a71d3ff5c0087841971ed5638892fc846cd3a02556687e46b1a6",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/095-dry.json",
+      "sha256": "ac945d3b5b35d4bf61b6aeb9c3c39de17ab7ee3290661c8f59754d600b97194a",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/096-apply.json",
+      "sha256": "5a352a6869f2adc40cca45430605bc930ff798c4261f7feac7d5b8a6887f2a39",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/096-dry.json",
+      "sha256": "5fd31b3e47618a41b21940048812334629ea5df2bf682c1a9953b17a533cf055",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/097-apply.json",
+      "sha256": "ffb17036bb50e0dcc839925655e16ab8ca8ba0099781629043baa42af04b2868",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/097-dry.json",
+      "sha256": "5ed96b01dffaac4a06fc8567dc789ee9fe0725279d41e5ab28f6c544a74692d2",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/098-apply.json",
+      "sha256": "d57d17acb83a802ca230fabef9f17de367b992d817e91ff89ac03af2cd0fbe1e",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/098-dry.json",
+      "sha256": "10aad724a12f2426229119db09a5ed7689a0c92c0c1b8ba8f7e59af790cf5aa6",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/099-apply.json",
+      "sha256": "047f21fa5a7696fcd82a7c288d879908c022b1ba60288f976f57b786a153eee3",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/099-dry.json",
+      "sha256": "07a39aa0d6eff4685c9e842b4714ad1ad613de0a933c8d326e4ade76d1f2ec03",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/100-apply.json",
+      "sha256": "48fda942c9347b12aa57245ece922dd60bcf895b47360a742fad895773717a24",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/100-dry.json",
+      "sha256": "880e7d52135aa70c613245cb3198f1740b767803ed627dd5949389d7c5848511",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/101-apply.json",
+      "sha256": "157e9795affda8ab059d2e196d110f13caa19e628f4070b0c60842935901b044",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/101-dry.json",
+      "sha256": "19de043ec722fd231fa382586ae21baded735a276b76141617dd1c04e50e1ccf",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/102-apply.json",
+      "sha256": "e1bfa6a88257eefbd26a77c1e043de2ab07fe1213aa6a53e7069682f22c276da",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/102-dry.json",
+      "sha256": "4a723c4478f88eaa80fa83b785bff07bec80c293187233f1c580d2b415d09aa4",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/103-apply.json",
+      "sha256": "b7c8859d579806fb12e78f844d310f343af4030b77ffaf486b07fd3fe1b5b401",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/103-dry.json",
+      "sha256": "b0472025e03094baeb2da5b7692a0b946cfcb9a3380bdcca22889142b7db95cf",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/104-apply.json",
+      "sha256": "c40902bbe46ca681212812f7f1bbce74d1de0188bb088cd3afbef30bee5ceb99",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/104-dry.json",
+      "sha256": "28ba925682a4fc54c15fcc20f0beaf23a1ddbd510840092ec476735893ce41ae",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/105-apply.json",
+      "sha256": "323b3c81a5e2dfdb8954046adb083406c3904a4c8e559172c100acdeb1196639",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/105-dry.json",
+      "sha256": "ec90db1fe9652c111abaee7112c3cce4d49b1531a434a69d2d9e4968edb27e02",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/106-apply.json",
+      "sha256": "070524d96bcf67ec3d21bbe0d66f26c4e400a5ce856244fe015d1c706c3c85b9",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/106-dry.json",
+      "sha256": "dfc4af079ec38061d97329eacd814a95cf064788c5d787857f0b0d37b68fb89c",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/107-apply.json",
+      "sha256": "515219a36c6ad72ab10467bc2cbe0c028490d72f7cdc04029f061a6ad337908d",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/107-dry.json",
+      "sha256": "a6682e6ea13fdd809ab605ea0992466489181579028da11edf0261a7bd0d3431",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/108-apply.json",
+      "sha256": "c6e23fd431880a87f94c888bc3fbb33180cc0625a7f8c3d2627d38ca1710f4d8",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/108-dry.json",
+      "sha256": "489bfa3d4dbab733ae0931cc40bfa888f7afa26a53f98e0c3ac93fffcd7155ba",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/109-apply.json",
+      "sha256": "3b15b0586d6c9bc26a98b47dabc83db5ae495e31eef560b559e6e9f75774d53a",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/109-dry.json",
+      "sha256": "c145bd192e498658863b58fd6f05f00d64c653bc92cb16d49eea08823dee35a5",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/110-apply.json",
+      "sha256": "e337a3ccbcf426fefab8f4c7f0fbd9e41b97d8e33eae6330c2a4a2dd14fccf95",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/110-dry.json",
+      "sha256": "24cea8ea82a53f8c47d7dd1b3c6101c7b58b0b25eb18895bdf0a381f4fe03e1e",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/111-apply.json",
+      "sha256": "741504e1ec8767fca3ffd8a0d0d020a9f550962f25dc398dc9673a1e044004e1",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/111-dry.json",
+      "sha256": "957302f0b911ca65b81202a60da526d69faba37fdce289254d15f39a9fc275ac",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/112-apply.json",
+      "sha256": "54c4ba9d79c660cf92a943b5d797d23638d9f5fce0542af851c3949755593ff3",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/112-dry.json",
+      "sha256": "2edfbe3dcede616f89d9171dbc010309de25abc970027238e3fd9db58a2bdc1c",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/113-apply.json",
+      "sha256": "833cab1b1a260aca2476b321a19ffaa9db6a668680ffe561fc2c544d78c4fd76",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/113-dry.json",
+      "sha256": "092eab72d84320e153f5beb5ce1563dac6498a118b9b4245007ebc2e2c2e3265",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/114-apply.json",
+      "sha256": "91193e7ceefc1f61be2608c17deab0bb675eecad70a9553fa915d44932d5749e",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/114-dry.json",
+      "sha256": "e6396d7e91738e373fb505068d6415a3b0ca09a31fe6b184eab1231d8ffdf8e7",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/115-apply.json",
+      "sha256": "b4c7d7eaa9dc9e37c5e48513837260c3a98292d4f55da5e94cefd8173b9a9704",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/115-dry.json",
+      "sha256": "bee0e34c7b0380426faf9d83fb62081c070f59a02f8335ed6290c26021d2e04d",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/116-apply.json",
+      "sha256": "6731d9a0281f106ef8a74f782cc2b6f3fbe2eeb35862db71dd881100ee6cc42a",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/116-dry.json",
+      "sha256": "31204ddd0cedaa3b12c9213896efd6fb08e673c157dcad126b7677380ffaa2b3",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/117-apply.json",
+      "sha256": "689f2733a479695f588ebf645d7a296a8ce6a916d219a425ec4cb0496c596d4d",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/117-dry.json",
+      "sha256": "b451b2359bb91435dddfca46288467518c8c494801feb3994b35794c064d639d",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/118-apply.json",
+      "sha256": "f50adc9bb56c6c18fb557379e2e2142a31414bf06150f9f954e1cf71707aad1d",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/118-dry.json",
+      "sha256": "89b9209e1b07847817984a214deefcd19b16fe54cc82c1fd7e543ea4aabe5e1d",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/119-apply.json",
+      "sha256": "5d8dabea41f0df5c1c1639e65395c8387287c3b869fdaa881ecc3ff8ca4f36d3",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/119-dry.json",
+      "sha256": "9c2c5c60058ab7b88c1f5e6726e35786e1e6e88c8d215970abe9d75df916eff6",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/120-apply.json",
+      "sha256": "37d9a3b5a0a90dd8137763ae5e6f67abfa2f9440f59438b9decd8231e4398b4c",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/120-dry.json",
+      "sha256": "ee9bcdcf725059668010131163f10b33d5b62ba886da96a1f8f7d56c8570bff8",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/121-apply.json",
+      "sha256": "58124c0efc0867991544ce88773d805da9604a2bcebe619a0c85b704ffc16472",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/121-dry.json",
+      "sha256": "bee640b1412dd58ec82953a136291c1713c89a34aeb74b07c7a3178dcdfb6c57",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/122-apply.json",
+      "sha256": "59aa1c18d3dd41f656ff3e6fa7c48e917d1b6bccd9d47cd594275069aad676cf",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/122-dry.json",
+      "sha256": "aa29b97e1d208641e740dbdafa0490b5754bdae10b3129d1a17ec9be210d2e3e",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/123-apply.json",
+      "sha256": "2b7066b5d50e424d500598eb4330530a8cf127c223e32b266dca56cbd34b8f20",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/123-dry.json",
+      "sha256": "b3daf849efa4b1c452ff51c696564dc12ac6894bad9cd8dc7b92375177fc56b0",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/124-apply.json",
+      "sha256": "e0c1a50d1356fc3893aae98943afc92f2fe0f4e402a5cf4ecd87ab068a56779b",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/124-dry.json",
+      "sha256": "a274d4829fe21befe6f965a4f1c4eca674620a652ca59bc559010b875f42d533",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/125-apply.json",
+      "sha256": "5fe0654b370977273bf4bfca2eb3fca2c30432b819e2998bc684579c09db4560",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/125-dry.json",
+      "sha256": "eeca26261d987a3efadd9cc6010dbf6a5264141b4f200a696b60ce30a067267f",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/126-apply.json",
+      "sha256": "701e2868cb16a6a16288facca094c81be7b4ebe50105c7b00fcb4508e6b67cba",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/126-dry.json",
+      "sha256": "df635e06b27e8ae10b5f631ff7eebe9d6a4bed61f49bf9c26a309b44f03254f1",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/127-apply.json",
+      "sha256": "055d95b0d0dad30a8fca8504b3328f9219c4e167f0111019c5002e7faf4e0442",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/127-dry.json",
+      "sha256": "ea28b95bfef17363f5a988de27737c64d54c0613d9f59b38a160ab48e315a53a",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/128-apply.json",
+      "sha256": "1324317f5985910c18aa0a5a2fa122766de6367b5962c632a8c1792f8dc70f3e",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/128-dry.json",
+      "sha256": "f9cb6a94b4cf6a49464d24467e730f3f32364108d6b4ea88404ce330042947bd",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/129-apply.json",
+      "sha256": "7b90aae5a32fd0b6a58e32dd0c3918a04c6cc8b95e51cc532f436c08e80b149c",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/129-dry.json",
+      "sha256": "587efa0ab3b78d13bf879a3ed11f11b31ed463e242add321856e1cbe6c269f8b",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/130-apply.json",
+      "sha256": "0556da8277418d1cefa3ddcfd8069f2263a6073b5528bcb7eb7f1337fff85cd0",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/130-dry.json",
+      "sha256": "fe16719af1e412173bf7ebc94e7ea6c5fae9c8c6a543ac2f41887f07b4c98999",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/131-apply.json",
+      "sha256": "e659d0bd812392dd374e883abbc69825036f0f859e70a8d606371db0bb8f9034",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/131-dry.json",
+      "sha256": "7f40f5dc91d7ecd84455af2546ffb5918d1f1aa9f013c71ff0853f34610c15bc",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/132-apply.json",
+      "sha256": "82c0515c4a8de4470b4b30bd483f50e2e7b3c3556e897edbc23e538d27111b20",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/132-dry.json",
+      "sha256": "60724af9d92072d6c5ff190c8f6d3e7767893ceab60d58eaee1a7d6e47478ca2",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/133-apply.json",
+      "sha256": "d9c5d750feb274a85a03d6c6b1382d63b69d7da96bd6432323d31d896d36fec0",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/133-dry.json",
+      "sha256": "1fd8c4937168e251e85ac2f758a249fd5bbad0c05d84b1be3fd1816cd89f5818",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/134-apply.json",
+      "sha256": "400a020ac403285e7c8e9543ad279bee679e42256590f96d6e5675e0f365201c",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/134-dry.json",
+      "sha256": "d06f31bc885a4a1f83ad63638166f956ed732dd6f0be7197e71ca1946321aef8",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/135-apply.json",
+      "sha256": "769e0432e121384d05854500201a10a030dfa5708f125f6a68ab815349ca0b9f",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/135-dry.json",
+      "sha256": "6d3b645f0543c3b9f3e90e875d678dbbb4fa436d60fc45b0fbd40cf1ae668d9b",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/136-apply.json",
+      "sha256": "c7e5c479a52de10d81e61ffd0f26b945ffaf201f9e03a3effcd7c5a1a94fa0d4",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/136-dry.json",
+      "sha256": "49adb2656e79cbe48d976a36680fe57cca54b50011469703796c3f0c0d405438",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/137-apply.json",
+      "sha256": "d592040674f5449fb6109ffd97daf1db906abf83e98085e21c323586b13a3968",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/137-dry.json",
+      "sha256": "73221aaa5bfcb5c347ee43108c8fa66d5cc3402bf6a8e91d9de54a5a2e62dbde",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/138-apply.json",
+      "sha256": "27d9d25148a59f8538b96d89340d4c6f6046c4a7c6fcfb57d96475f5ad0a6784",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/138-dry.json",
+      "sha256": "f8828d2018f10000c286d81ae05f07b9d3e834360961453241c42a0ab4f26774",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/139-apply.json",
+      "sha256": "72bb382d2309f071a3e441f01240e08d9f15fc9ecea74e0a1a492f418d21029d",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/139-dry.json",
+      "sha256": "b7f4dad53f50f6f1175915ef34d78e3827641628835a119e84d6fe102fbe8aa4",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/140-apply.json",
+      "sha256": "65c1d26178a0166c6f47c236384b087efb8be16743040db6a3c25a991759393e",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/140-dry.json",
+      "sha256": "f84dbdad78d1e6bea4c09bcb5bae395049a23f44e68748a7ba80c0fcebb0fffd",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/141-apply.json",
+      "sha256": "7afa8cc7a72d3a9f26bfecc0ec1a1d0281d643893626076d13b8fc18c4793730",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/141-dry.json",
+      "sha256": "8482da21d1f416767350d60e88db1dcedd440266ff8756785d18e0774f0f85fd",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/142-apply.json",
+      "sha256": "8c88a2bad1e2633b321c3d071b79db6cf7598af8cc0a28f3d62eb45435234636",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/142-dry.json",
+      "sha256": "33b86f8b04dade26ffe2753589558affc8df8344cc9c067d47fa04775d517adc",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/143-apply.json",
+      "sha256": "6c3e012a8da3776d15d8a9a79ddab244605b1053244ab3ea59b24f281b7b8f33",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/143-dry.json",
+      "sha256": "7a8cb79b0212ba8b288bc8ab9f2518b698f34635418d3d63bf2d6ff23951a523",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/144-apply.json",
+      "sha256": "c0c7962384b9f783b04973abefb19658b350dccfd1bb381396f53532ef444237",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/144-dry.json",
+      "sha256": "8f623670cd560d47716066a629bfe876d8b55141b5459fc8b0c8dd8311f6258e",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/145-apply.json",
+      "sha256": "d7f87330f2af68a90b13f5aa1b6cc909935e428491d475c7355a2aa6c4c4c101",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/145-dry.json",
+      "sha256": "f13b350416fc336099a0b016dde97bd162393199684eb2a00af8eabc53d3528f",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/146-apply.json",
+      "sha256": "8e8ed02374a7546bb9ab4c311b7590d86d4b0a5734a487d1f8563c32c2cfaec3",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/146-dry.json",
+      "sha256": "972b118ac809451a249e33f7a4091936dbf3b8083fe7b13bd8f806e4126bf7fb",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/147-apply.json",
+      "sha256": "ecfee2c3b990932027630bed0afa385d23c3e17d49f630eec0577937323a61c9",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/147-dry.json",
+      "sha256": "6fc5f867dc9952f063c09f673861ffae606e82dfd607acd1349450610ef9752f",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/148-apply.json",
+      "sha256": "7e72f455f49b20bc5c77d009df1198383ed0753e73476cc14234052551e89fb8",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/148-dry.json",
+      "sha256": "0dfcc51ccb472f8ea8db907a4ec44ee91a5ba01ff84db4fcf1747cbe9c35e0bc",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/149-apply.json",
+      "sha256": "b641cf0073203bb05d25b6011a35e99fd681b833df4036fe96eb5ab51a41fe46",
+      "bytes": 2608,
+      "dryRun": false,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/149-dry.json",
+      "sha256": "92ba5b0190404040561eeef30943c40631dc2336ded38ae329e081a365798857",
+      "bytes": 2601,
+      "dryRun": true,
+      "sheet": "HomeBuildingGoods",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/150-apply.json",
+      "sha256": "34304354af9a8dc3e1e5d909e68e8a896660356922bb09f805fe67d75be6616b",
+      "bytes": 2710,
+      "dryRun": false,
+      "sheet": "HomeInnSetting",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/150-dry.json",
+      "sha256": "e137700467c7ddf3458d7b556880dfc78acaef57ebc1bb7720ffb5924466e43a",
+      "bytes": 2706,
+      "dryRun": true,
+      "sheet": "HomeInnSetting",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/151-apply.json",
+      "sha256": "f6fa7b35e99c2d53651bd26448c4b891abea448823a6ece12b7242825f98dc81",
+      "bytes": 2712,
+      "dryRun": false,
+      "sheet": "HomeInnSetting",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/151-dry.json",
+      "sha256": "9101d45f456cb807d19818bf5b8bea07cba1ec4be8ca3ced548509f9f714df95",
+      "bytes": 2708,
+      "dryRun": true,
+      "sheet": "HomeInnSetting",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/152-apply.json",
+      "sha256": "0bada040cc3aeb880ef351add945cff4eb909d23b80b93f4f1c30b5e2b47cd00",
+      "bytes": 2704,
+      "dryRun": false,
+      "sheet": "HomeInnSetting",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/152-dry.json",
+      "sha256": "c9d2bf558c4682b464ca9f7a113fa81c2066c0bd0edd99d3e91780955699db96",
+      "bytes": 2700,
+      "dryRun": true,
+      "sheet": "HomeInnSetting",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/153-apply.json",
+      "sha256": "385162ae36afeaf713a0405c3a86bffb7119cdda37cc5e9cfe811f60efc333c4",
+      "bytes": 3306,
+      "dryRun": false,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/153-dry.json",
+      "sha256": "baedee9912889e81653f3ead4086fe09980c0a46f24cf79cca5843522c7cd66f",
+      "bytes": 3302,
+      "dryRun": true,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/154-apply.json",
+      "sha256": "cced2440d4e6fa010a6b814efedb84a2b55ff75584e661ee692945cba3cc70cd",
+      "bytes": 3306,
+      "dryRun": false,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/154-dry.json",
+      "sha256": "7fecd6fe04855048fc227e1497328f7a126f0299268a7892c26f302a29cee37d",
+      "bytes": 3302,
+      "dryRun": true,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/155-apply.json",
+      "sha256": "cc61adb100a23772bb522425000fcfc68b7b381e787fa8b520a2630256258023",
+      "bytes": 3306,
+      "dryRun": false,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/155-dry.json",
+      "sha256": "a639c3d82e3333c0c93898071a3341ad39015c81505eb79b1154a94fff37ff87",
+      "bytes": 3302,
+      "dryRun": true,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/156-apply.json",
+      "sha256": "d3a85ee2763134bfba8eb311c69aa2ed2497c5ae1eb91f0760bb03e2789ccb45",
+      "bytes": 3311,
+      "dryRun": false,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/156-dry.json",
+      "sha256": "c056d13e4202f10f246f17f904d2d3342c811dd2022c8e973f53fe8881610073",
+      "bytes": 3306,
+      "dryRun": true,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/157-apply.json",
+      "sha256": "df3197002d9f997ecd7808c346b16710b5f199b79cdb0f4e5e70e0188a94e7a7",
+      "bytes": 3312,
+      "dryRun": false,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/157-dry.json",
+      "sha256": "711e7a1465c9ffc11844c6b90f5dd47acc2db4388ec70213718240d1443b1478",
+      "bytes": 3307,
+      "dryRun": true,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/158-apply.json",
+      "sha256": "959c950de7b2d8a050d87db8619281f5e0a4b678228cb713386e4f02663de9ae",
+      "bytes": 3312,
+      "dryRun": false,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/158-dry.json",
+      "sha256": "f1c6a0914ff8e4ec6f92c6f8d6aa4028d11388d982840843e1b5172ec5f1a972",
+      "bytes": 3307,
+      "dryRun": true,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/159-apply.json",
+      "sha256": "9d88b9a5b948e07942cefee40a96ec3d45150307490bfe941009c5dddf187b7f",
+      "bytes": 3312,
+      "dryRun": false,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/159-dry.json",
+      "sha256": "724a9d4f08425788c5dc334a9d1de7f06b23d5db7ab56c966cdd34f7f992b344",
+      "bytes": 3307,
+      "dryRun": true,
+      "sheet": "BlacksmithHero",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/160-apply.json",
+      "sha256": "20b51964d186c0f28b170734e23908ee67a674005f21a48ba3191d9282f15116",
+      "bytes": 2318,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/160-dry.json",
+      "sha256": "1945bd8314d13321b1bc8f1b17fa7b4e69b346396fe4847a31679efe0ee58965",
+      "bytes": 2308,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/161-apply.json",
+      "sha256": "4b474fb9a72e2414a243fd5e75b0689fd0048d71d2b8172100c8b47e8150ad6a",
+      "bytes": 2320,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/161-dry.json",
+      "sha256": "26941a70fc174defcc8068d5e988b960f6c5b6881ea39578320322ec1522738a",
+      "bytes": 2310,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/162-apply.json",
+      "sha256": "f1854170ce99e857f662d4e073f614fb865640a372859bd60003211a43bae14c",
+      "bytes": 2322,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/162-dry.json",
+      "sha256": "bc2a7941a9d2e172602330b948a679f6ada4053183cdb87583076c9b08bfaeb3",
+      "bytes": 2312,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/163-apply.json",
+      "sha256": "22755b36478a30bbde0646da90db62df72c69787b4fbaad2cc13841ad9cad233",
+      "bytes": 2328,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/163-dry.json",
+      "sha256": "b82a2283ede27203c17592d4e73c1641bcfa9120a7c551cd1fb780771c43d65a",
+      "bytes": 2318,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/164-apply.json",
+      "sha256": "c8b041b9d7f28c9ac778f4dcd969b5e8abdc38402d05d77bf0593829c05d98fd",
+      "bytes": 2346,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/164-dry.json",
+      "sha256": "eaf2cabce45f3ca04989400f17864a92d9b6a30cb94cc35f178677d23fbf72f9",
+      "bytes": 2336,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/165-apply.json",
+      "sha256": "23bfb509a185dff17547c9af8c3b924b7c80410bfb429572122e7eaf7c2e83aa",
+      "bytes": 2322,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/165-dry.json",
+      "sha256": "523cf78f6c54f5d6ccc4a0df5c21b343b403c267af615a6159d7e74899aa6039",
+      "bytes": 2312,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/166-apply.json",
+      "sha256": "2f6d67af9d6c8309a2b33abb39a0fef0055344254b610252652a885e2ff4dada",
+      "bytes": 2366,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/166-dry.json",
+      "sha256": "8a1d15935895773d4449254daf35c713e6fc61cd3198c4d64a2d9e3da92d994c",
+      "bytes": 2356,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/167-apply.json",
+      "sha256": "dd4d8de5e48afccba09eb41795fedb80f708e22c5dc318da5bc512cf7a521279",
+      "bytes": 2306,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/167-dry.json",
+      "sha256": "5ddc819c95c58835c49aacfa8f444be7245c02ce7013541ab4c8c11c3c7d36ba",
+      "bytes": 2296,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/168-apply.json",
+      "sha256": "186f0b39f8fa51d14590d471f52e7ddf31bf852f7fe5e356026b4b3ef810c313",
+      "bytes": 2292,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/168-dry.json",
+      "sha256": "aa4e76544b4d3ac09bcfbe5c9f6d7b6e8859b4d310483979e0db424d3835242d",
+      "bytes": 2282,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/169-apply.json",
+      "sha256": "d19f25ec777d22791811efbc4fe1d81324820f6ab47cad345896971d8a3f2baf",
+      "bytes": 2304,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/169-dry.json",
+      "sha256": "0b99edd37ac358e9a235fd18fed672955e515929227cee0c6d2aa1239a3734fd",
+      "bytes": 2294,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/170-apply.json",
+      "sha256": "000b5a888118906a8d435c0da2fd8bcc8330fe251aff1be21b559519f89edbf3",
+      "bytes": 2354,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/170-dry.json",
+      "sha256": "599b88a356885d6c0eedae6828f1e3db0e50504ca09ff9c3c753b2815e8223be",
+      "bytes": 2344,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/171-apply.json",
+      "sha256": "b060ee3cc2ee965d057ba0ef31e0edaa7ea097c90efc955986ab32e1fab1f93c",
+      "bytes": 2306,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/171-dry.json",
+      "sha256": "6e299f8aa2facf40a7cae7de9b95335978a4d584e80575ac646e02da74aed9f8",
+      "bytes": 2296,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/172-apply.json",
+      "sha256": "01131487241e0be921c25f2f3b20e5d01291886b5d5f832cb9b83edeb1d56601",
+      "bytes": 2322,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/172-dry.json",
+      "sha256": "04356b8752fc0339b669f4179d71e1afd6b600a08b8eb0309fd54f90fb724ce1",
+      "bytes": 2312,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/173-apply.json",
+      "sha256": "5cd3e5d6b735dd1a90263de3ff46dd3080ba846d0e308a2821c52cf49ec1f217",
+      "bytes": 2316,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/173-dry.json",
+      "sha256": "811e50211f5642c5823001794b76ac80bf221c3ee1b08a2681f7bfecb688f002",
+      "bytes": 2306,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/174-apply.json",
+      "sha256": "b75f36c51111da0da9e7f986bcd1e439caf388f8152f248327f8bb946f271596",
+      "bytes": 2302,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/174-dry.json",
+      "sha256": "99001a9523db71b31eeea09be4c0d3199afb6f65a187534f254c5dbe633b6aa1",
+      "bytes": 2292,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/175-apply.json",
+      "sha256": "0a06bb3e8bb092fd01cd160bd85bdde43297b1ec1a62c2b912ce83215b52856c",
+      "bytes": 2330,
+      "dryRun": false,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/175-dry.json",
+      "sha256": "3947be47870c7bdbdb40588a88e59d8afc3d2b868dd7547476fcf00836e3103e",
+      "bytes": 2320,
+      "dryRun": true,
+      "sheet": "CommonText",
+      "exitCode": 0,
+      "ok": true
+    }
+  ],
+  "supportingReceipts": [
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/before-hashes.json",
+      "sha256": "f687562a515d50325656fe06284888ff2b901ca1c6a246ff8d83a04cfcb6330a"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/before-values.json",
+      "sha256": "12bd8b24302d679f3ea57364c89393270d05801f6631dbb33adb0b1ffb043adf"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/BlacksmithHero-schema.json",
+      "sha256": "dfc739c63ee2c816b037e5bc8118d0abc6a5ce7ef770ab622ca03781d6ca8b53"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/empty-cell-restore-apply.json",
+      "sha256": "fc083310840dd79a17be859b41c01bf67055f02f22bccabbc53508c1bbb837a5"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/empty-cell-restore-plan.json",
+      "sha256": "637ca3cea2b14e5f554a764ebdb3f6b38c3dcaa27c2fc9655bf6390a99236ec5"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/HomeInnSetting-schema.json",
+      "sha256": "6c09490a97d051b69ac32669af043ae7494f7c0fea84c0470f0c7263d063d74f"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/configuration/20261208-110918/planned-actions.json",
+      "sha256": "4264fe6bfc11388b5bed5a1cd5c6669f273adad2baec22b708b9be3062ee5195"
+    }
+  ],
+  "sourceWorkbooks": [
+    {
+      "path": "config/propHomeBuilding.xlsx",
+      "sha256": "68e0bf44e27c784d5d4266c794a7f5aefbdcd42a48eae75129a4906d72f42b32"
+    },
+    {
+      "path": "config/propBlacksmith.xlsx",
+      "sha256": "37f488a4e7f89b94f3c046ab7ac0082d6b23d63285ff15eaa5decf0e3a3f62d8"
+    },
+    {
+      "path": "config/propCommonText.xlsx",
+      "sha256": "45c11fbd8d0c31d6833c54b28d1ff224f4b7e4b086f5d7017131bb1e9991bcb7"
+    },
+    {
+      "path": "config/propLanguage.xlsx",
+      "sha256": "aa6c00454bb1728a2e39528321a8264074183988f22da63b970e26fd1ff2b70b"
+    }
+  ],
+  "installedExports": [
+    {
+      "table": "HomeBuildingLevel",
+      "exportPath": "client/Library/SceneConfigExport/output/json/HomeBuildingLevelConfig.bytes",
+      "installedPath": "client/Assets/Data/Jsons/Excels/HomeBuildingLevelConfig.bytes",
+      "sha256": "67b1ef9e2b7e4a7f2f50fad93d7c87797c1adc170c9e60b02a8790be71649dde",
+      "installedIdentical": true
+    },
+    {
+      "table": "HomeBuildingGoods",
+      "exportPath": "client/Library/SceneConfigExport/output/json/HomeBuildingGoodsConfig.bytes",
+      "installedPath": "client/Assets/Data/Jsons/Excels/HomeBuildingGoodsConfig.bytes",
+      "sha256": "24df4c77b3f28d934b60e245944c2a18b0d458b6a76276067547391ce4d8f0ba",
+      "installedIdentical": true
+    },
+    {
+      "table": "HomeBuildingItem",
+      "exportPath": "client/Library/SceneConfigExport/output/json/HomeBuildingItemConfig.bytes",
+      "installedPath": "client/Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes",
+      "sha256": "b866d1595cfc863412f21e659454fbe3ccd69a1c2be6a0307aa33d1dcedf3ba8",
+      "installedIdentical": true
+    },
+    {
+      "table": "HomeBuildingCost",
+      "exportPath": "client/Library/SceneConfigExport/output/json/HomeBuildingCostConfig.bytes",
+      "installedPath": "client/Assets/Data/Jsons/Excels/HomeBuildingCostConfig.bytes",
+      "sha256": "130c937129c0dcb53e1d0b657991f99373bd83c5414f2985630c75349dca5f74",
+      "installedIdentical": true
+    },
+    {
+      "table": "HomeBuildingCondition",
+      "exportPath": "client/Library/SceneConfigExport/output/json/HomeBuildingConditionConfig.bytes",
+      "installedPath": "client/Assets/Data/Jsons/Excels/HomeBuildingConditionConfig.bytes",
+      "sha256": "696919ef3638e67ca288912fefe12a1614b8dcefc8e5c5ea0c4d27d73cc57290",
+      "installedIdentical": true
+    },
+    {
+      "table": "HomeInnSetting",
+      "exportPath": "client/Library/SceneConfigExport/output/json/HomeInnSettingConfig.bytes",
+      "installedPath": "client/Assets/Data/Jsons/Excels/HomeInnSettingConfig.bytes",
+      "sha256": "e2bf33f506bac84cbf0593dbaf76590e2c0d8ba1554f1bf69a56799bb336a00f",
+      "installedIdentical": true
+    },
+    {
+      "table": "BlacksmithHero",
+      "exportPath": "client/Library/SceneConfigExport/output/json/BlacksmithHeroConfig.bytes",
+      "installedPath": "client/Assets/Data/Jsons/Excels/BlacksmithHeroConfig.bytes",
+      "sha256": "96f2b096f08f3faf14a98a295dee1c10153d0fd743bc4378d867dbe6ccea3f6f",
+      "installedIdentical": true
+    },
+    {
+      "table": "CommonText",
+      "exportPath": "client/Library/SceneConfigExport/output/json/CommonTextConfig.bytes",
+      "installedPath": "client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes",
+      "sha256": "5f198a3a029bce44c7bb9b01cb65871fd463b5771d13477d0818f612411627ee",
+      "installedIdentical": true
+    },
+    {
+      "table": "Language",
+      "exportPath": "client/Library/SceneConfigExport/output/json/LanguageConfig.bytes",
+      "installedPath": "client/Assets/Data/Jsons/Excels/LanguageConfig.bytes",
+      "sha256": "d867b723cd5d0fc6bb5a3510038d120e3056bb7ac950074fabc963cf69588b32",
+      "installedIdentical": true
+    }
+  ],
+  "configurationVerification": {
+    "status": "passed",
+    "dataStatus": "passed",
+    "resourceStatus": "passed",
+    "missingAssets": [],
+    "scope": "configuration and installed resource references only; not service/runtime acceptance",
+    "innLevels": 200,
+    "innGoods": 1050,
+    "approvedSixTierCorrections": 150,
+    "zeroSecondServices": 150,
+    "existingHeroBodyIcons": 7,
+    "localizedTextCount": 16,
+    "automaticTarget": 10,
+    "automaticBatchSeconds": 3.0
+  },
+  "languagePreservation": "tools/inn-system/configuration/language-preservation.json",
+  "postRepairBaseline": "tools/inn-system/configuration/post-repair-source-validation.json",
+  "knownInitialMergeFailure": "All CLI writes succeeded; strict postcondition rejected two preexisting empty strings normalized to None by openpyxl schema save. Original failure retained by M; two-cell restoration and full baseline recheck recorded in raw source run.",
+  "newIconFilesAndMetadata": [
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/ApItem_2.png",
+      "sha256": "74a9e51f23cc8b85682eeda71ffaf34764560e63b754687db9519ce355edb52f",
+      "metaSHA256": "c015b803dad45054f3d58c5fe590cc221ff3c7524afc19976519e850c4281a97"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/ApItem_3.png",
+      "sha256": "720131eebcef2889e14b7fbe48015f3c0c97e8695d03cdb3be3970e047c765d1",
+      "metaSHA256": "41b4d6427530e9b158fbe7c926bc7290d1dd9dfdf8b2cf88426f868fada750e7"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/ApItem_4.png",
+      "sha256": "8d9cf4243b9ab4aa97a48b96218fee4230bdb3842e3e620079ff01b1327047eb",
+      "metaSHA256": "af061cd9ea562bfc749a2cfbdb721f960fd51b95394bd066fb66359bbe9da832"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/ApItem_5.png",
+      "sha256": "95323311072412a88ec50abd7ecb8403fe5a862fa92e3512c080a9002e273310",
+      "metaSHA256": "cf41bcbaf8bce2d7d0691eb8afa1472ec2e9866d3d3eb8829f86468c03c58b94"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/ApItem_6.png",
+      "sha256": "8d42ffbd4192f43f65e41396ed791dae2ded7fff914646d8785edff5a086f826",
+      "metaSHA256": "88aee96e524065bc617a8d93ca84ac3db17de230d3a2535589709aaf5ac1c12b"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/ApMaterial_2.png",
+      "sha256": "89057078834c4b6fa7389ad6add103d50c5f407e33764b10b56cfcbed0457d13",
+      "metaSHA256": "157d76180000d55ac7d30687d104b4f24548eed253f7e05d593ae76380e7a74d"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/ApMaterial_3.png",
+      "sha256": "faaa709b0c00941398f4a79465107a632b55c69f5abe4a562c50f144a5bdbb0f",
+      "metaSHA256": "d238b176ee4cfd1f6dd1183b04138c4e74be0e00149aeb162d7e83cbc132c42e"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/ApMaterial_4.png",
+      "sha256": "6ae1b1637f255f29cb379f75120ee45ecb54bee4ef3200a495ec08618992dfa7",
+      "metaSHA256": "432201f0e54e9174fc59d27cdd1c90aa877c511d84f2db173aef61ee9c9b615d"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/ApMaterial_5.png",
+      "sha256": "8383843b5129a95e3ad0eb9d18907ef1a39bddc9e61b44db89e7c2ea3cd8231a",
+      "metaSHA256": "28a331640a1f2fd2c1c3d29ec2244f54c4480260eead96da7b041b1246f4417e"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/ApMaterial_6.png",
+      "sha256": "c000adb236cf07b55f972b061561b280378b1c988fa8fdccbf08e59a1cb455ec",
+      "metaSHA256": "b3a4594eab356593e1c171530b93bb81d32093417c047ab0701da0ce80319a8f"
+    }
+  ],
+  "updatedAtUtc": "2026-12-08T03:33:39.287163+00:00"
+}

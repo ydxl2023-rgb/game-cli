@@ -3105,6 +3105,161 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext76020 = 1152618119;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-30515-Context-761-2-0
+        /// 自动生产：已开启
+        /// </summary>
+        public const int LGCommonTextContext76120 = 343860412;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30516-Context-762-2-0
+        /// 自动生产：已关闭
+        /// </summary>
+        public const int LGCommonTextContext76220 = 287905876;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30517-Context-763-2-0
+        /// {0}正在等候用餐
+        /// </summary>
+        public const int LGCommonTextContext76320 = 2061399336;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30518-Context-764-2-0
+        /// {0}正在前往旅店
+        /// </summary>
+        public const int LGCommonTextContext76420 = 504606912;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30519-Context-765-2-0
+        /// {0}用餐中，剩余{1:0.0}秒
+        /// </summary>
+        public const int LGCommonTextContext76520 = 90786836;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30520-Context-766-2-0
+        /// {0}已完成用餐
+        /// </summary>
+        public const int LGCommonTextContext76620 = 894264121;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30521-Context-767-2-0
+        /// {0} · 行动力 {1}/{2} · 本人金币 {3}
+        /// </summary>
+        public const int LGCommonTextContext76720 = 168661685;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30522-Context-768-2-0
+        /// 领取旅店收入
+        /// </summary>
+        public const int LGCommonTextContext76820 = 1680952433;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30523-Context-769-2-0
+        /// 取消等候
+        /// </summary>
+        public const int LGCommonTextContext76920 = 2143171661;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30524-Context-770-2-0
+        /// 行动力 +{0}
+        /// </summary>
+        public const int LGCommonTextContext77020 = 1436806398;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30525-Context-771-2-0
+        /// 吃完快出来啊！要饿死了！
+        /// </summary>
+        public const int LGCommonTextContext77120 = 252308350;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30526-Context-772-2-0
+        /// 该补货了！
+        /// </summary>
+        public const int LGCommonTextContext77220 = 1387272686;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30527-Context-773-2-0
+        /// 我破产了，打钱！
+        /// </summary>
+        public const int LGCommonTextContext77320 = 1830807478;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30528-Context-774-2-0
+        /// 旅馆快开门吧！
+        /// </summary>
+        public const int LGCommonTextContext77420 = 1764675622;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30529-Context-775-2-0
+        /// 旅店收入 {0}
+        /// </summary>
+        public const int LGCommonTextContext77520 = 132271238;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30530-Context-776-2-0
+        /// {0}已恢复行动力
+        /// </summary>
+        public const int LGCommonTextContext77620 = 368281137;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30531-Context-777-2-0
+        /// 到达灰烬矿脊
+        /// </summary>
+        public const int LGCommonTextContext77720 = 1302605881;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30532-Context-778-2-0
+        /// 到达风暴海岸
+        /// </summary>
+        public const int LGCommonTextContext77820 = 1087717381;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30533-Context-779-2-0
+        /// 到达赤沙荒原
+        /// </summary>
+        public const int LGCommonTextContext77920 = 550205573;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30534-Context-780-2-0
+        /// 到达冰霜高地
+        /// </summary>
+        public const int LGCommonTextContext78020 = 1342184568;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30535-Context-781-2-0
+        /// 到达巨魔台地
+        /// </summary>
+        public const int LGCommonTextContext78120 = 2037633440;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30536-Context-782-2-0
+        /// 到达月影废墟
+        /// </summary>
+        public const int LGCommonTextContext78220 = 698881148;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30537-Context-783-2-0
+        /// 到达断矛峡谷
+        /// </summary>
+        public const int LGCommonTextContext78320 = 656046204;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30538-Context-784-2-0
+        /// 到达黑铁堡垒
+        /// </summary>
+        public const int LGCommonTextContext78420 = 1163076872;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30539-Context-785-2-0
+        /// 到达迷雾群岛
+        /// </summary>
+        public const int LGCommonTextContext78520 = 704552736;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30540-Context-786-2-0
+        /// 到达龙骨荒丘
+        /// </summary>
+        public const int LGCommonTextContext78620 = 1340388141;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30541-Context-787-2-0
+        /// 到达风暴尖塔
+        /// </summary>
+        public const int LGCommonTextContext78720 = 1517816869;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30542-Context-788-2-0
+        /// 到达熔火裂谷
+        /// </summary>
+        public const int LGCommonTextContext78820 = 1603587453;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30543-Context-789-2-0
+        /// 到达永夜冰原
+        /// </summary>
+        public const int LGCommonTextContext78920 = 1032130877;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30544-Context-790-2-0
+        /// 到达星陨荒庭
+        /// </summary>
+        public const int LGCommonTextContext79020 = 1324815898;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30545-Context-791-2-0
+        /// 到达世界之门
+        /// </summary>
+        public const int LGCommonTextContext79120 = 584693518;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

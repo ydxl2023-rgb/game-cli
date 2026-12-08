@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "capturedAtUtc": "2026-12-08T04:38:54.188770+00:00",
+  "associatedManifest": {
+    "path": "client/Library/GameCLI/InnSystem/final01/manifest.json",
+    "sha256": "1671865a09f472511caaeb8da4b060af0fca8811767179689b19fc8833b10f91",
+    "files": 6710
+  },
+  "status": "Read-only supplemental provenance; no acceptance pass claimed",
+  "externalInputs": [
+    {
+      "path": "tools/ui-adaptation/native-audit.json",
+      "bytes": 1166474,
+      "sha256": "ca7b72e1811e17e305cdba6d06378a8e17527f77da15e42318542162ed83e7a0",
+      "includedInFrozenManifest": false,
+      "purpose": "Direct audit input read by frozen tools/ui-adaptation/build_rules.py when regenerating layout-rules.json",
+      "coverageBoundary": "Current final01 uses frozen layout-rules.json and formal Assets; this source audit is outside the 6710-file fingerprint and was only read for this report.",
+      "executedThisPass": false
+    },
+    {
+      "path": "tools/hospital-ui/configuration-source.json",
+      "bytes": 508523,
+      "sha256": "c1491782bf5a284ae347807ad56a0102f02025cf00b04367190ae82c41a41f2e",
+      "includedInFrozenManifest": false,
+      "purpose": "Expected-row/source-hash input read by frozen tools/hospital-ui/verify.py in the export validation chain",
+      "coverageBoundary": "Current final01 formal Excel and generated outputs are frozen; this auxiliary verifier manifest is outside the 6710-file fingerprint, so the report does not claim it was frozen or revalidated now.",
+      "executedThisPass": false
+    }
+  ],
+  "historicalRepairAttachment": {
+    "path": "tools/inn-system/configuration/restore_empty_cells.py",
+    "sha256": "bae37f424c4c610f059a0d245502231d44a4cb1e760bb12abf5c20714f7b00cc",
+    "includedInFrozenManifest": false,
+    "purpose": "Restores the two original empty-string XLSX nodes from the first merge backup; retained as historical repair evidence, not used by the current installer",
+    "rawIndex": "tools/inn-system/configuration/RAW-CLI-INDEX.json"
+  },
+  "candidateChanged": false,
+  "freezerChanged": false,
+  "unityOperated": false,
+  "computerUseOperated": false,
+  "recommendation": "Do not invalidate the current R run for this provenance supplement. If a product repair creates a later candidate, include these two transitive inputs in that candidate fingerprint."
+}

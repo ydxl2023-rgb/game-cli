@@ -75,8 +75,9 @@ public sealed class HomeTaxRuntime
             if (!active.Add(entry.heroId))
                 continue;
 
-            if (entry.heroId == home.village.configuration.HeroID
-                && (home.village.dining || home.village.recovery == HeroRecoveryPhase.Healing))
+            if (home.village.IsInnServing(entry.heroId)
+                || entry.heroId == home.village.configuration.HeroID
+                && home.village.recovery == HeroRecoveryPhase.Healing)
             {
                 if (routes.TryGetValue(entry.heroId, out var paused))
                 {

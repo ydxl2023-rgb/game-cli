@@ -58,4 +58,12 @@ public partial class VMHomeHospitalEntry : VM
     /// <summary>Requests entry to the original tax collection building.</summary>
     [Binding]
     ButtonClick taxClick;
+
+    /// <summary>Actual occupied inn places, including heroes walking to a reserved place.</summary>
+    [Binding(typeof(SyncText))]
+    string innPeopleCount;
+
+    /// <summary>Actual stored inn income awaiting the original collection flow.</summary>
+    [Binding(typeof(SyncText))]
+    string innRevenueCount;
 }

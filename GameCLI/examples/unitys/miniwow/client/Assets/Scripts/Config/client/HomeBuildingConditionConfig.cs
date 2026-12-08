@@ -37,6 +37,12 @@ namespace Config
         public int Value { get; private set; }
 
         /// <summary>
+        /// Localized condition description
+        /// </summary>
+        [JsonProperty]
+        public int DescriptionTextID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeBuildingCondition exists)

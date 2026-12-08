@@ -32,11 +32,14 @@ for prefix, name in (("Exit", "ExplorePoint"), ("Transfer", "TransferPoint")):
     for axis in "XYZ":
         assert math.isclose(setting[prefix + axis], point[axis.lower()], abs_tol=.0001)
 heroes = table("ExploreDispatchHero")
-assert set(heroes) == {"125", "129", "133"}
-assert len({row["ActorID"] for row in heroes.values()}) == 3
+# Hero 138 is one representative inn consumer, not the complete original roster.
+assert set(heroes) == {"125", "129", "133", "138"}
+assert len({row["ActorID"] for row in heroes.values()}) == 4
 assert heroes["125"]["ActorID"] == table("VillageSetting")["1"]["ActorID"]
-for identity in ("129", "133"):
+for identity in ("129", "133", "138"):
     assert heroes[identity]["ActorID"] == table("RecruitHero")[identity]["ActorID"]
+for axis in "XYZ":
+    assert math.isclose(heroes["138"]["Return" + axis], table("RecruitHero")["138"]["End" + axis], abs_tol=.000001)
 definitions = table("ExploreDispatchEvent")
 assert set(definitions) == {"2", "3", "4"}
 for row in definitions.values():
@@ -47,4 +50,6 @@ for row in definitions.values():
     assert math.isclose(row["ExecuteSeconds"], native["AdventureEventExecuteTime"][source["EventType"]["name"]] / 1000, abs_tol=.000001)
 print(json.dumps({"passed": True, "sourceHeroes": len(heroes), "gatheringEvents": len(definitions),
                   "nativeCapacity": 6, "nativeInitialPower": 5, "offlineEventPowerCost": 1,
+                  "heroScope": "Configured representative consumers, not the complete original roster",
+                  "representativeHero138": True,
                   "passiveCombatAndRewardsImplemented": False}))

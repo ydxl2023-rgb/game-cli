@@ -16,6 +16,9 @@ public enum HomeBuildingConditionOwner
 /// <summary>Original building condition categories used by the first hospital.</summary>
 public enum HomeBuildingConditionType
 {
+    /// <summary>The exploration-owned unlocked-area set contains the configured region.</summary>
+    MapId = 1,
+
     /// <summary>A chapter task reward has been accepted.</summary>
     ChapterTask = 6,
     /// <summary>The guild has reached the specified level.</summary>
@@ -78,9 +81,11 @@ public sealed class BuildingEntity : XEntity
     /// <param name="settlementLevel">Committed village progression level.</param>
     /// <param name="tasks">Authoritative chapter reward receipts.</param>
     /// <param name="passedStages">Authoritative committed stage clears, without a second pass ledger.</param>
+    /// <param name="unlockedAreas">Exploration-owned unlock input; absent future-area support stays locked.</param>
     /// <returns>The unmet configured condition, or null when all conditions are satisfied.</returns>
     public Config.HomeBuildingCondition GetUpgradeRequirement(int buildingId, int settlementLevel,
-        TaskCollectionEntity tasks, IReadOnlyCollection<int> passedStages)
+        TaskCollectionEntity tasks, IReadOnlyCollection<int> passedStages,
+        IReadOnlyCollection<int> unlockedAreas = null)
     {
         int nextLevel = buildingId * 1000 + Level(buildingId) + 1;
         foreach (var condition in Config.Excel.homeBuildingConditionConfig.Values.OrderBy(row => row.ID))
@@ -91,6 +96,10 @@ public sealed class BuildingEntity : XEntity
 
             switch ((HomeBuildingConditionType)condition.Type)
             {
+                case HomeBuildingConditionType.MapId:
+                    if (unlockedAreas == null || !unlockedAreas.Contains(condition.Value))
+                        return condition;
+                    break;
                 case HomeBuildingConditionType.GuildLevel:
                     if (settlementLevel < condition.Value)
                         return condition;
@@ -150,25 +159,39 @@ public sealed class BuildingEntity : XEntity
     /// <returns>The current first service, or the initial service before construction.</returns>
     public HomeHospitalService GetService(int buildingId)
     {
+        return GetServices(buildingId)[0];
+    }
+
+    /// <summary>Resolves every current food or medicine in the original goods order.</summary>
+    /// <param name="buildingId">Configured service building.</param>
+    /// <returns>Detached values derived from the actual building level.</returns>
+    public HomeHospitalService[] GetServices(int buildingId)
+    {
         int levelId = buildingId * 1000 + Math.Max(1, Level(buildingId));
         var level = Config.Excel.homeBuildingLevelConfig[levelId];
-        var good = Config.Excel.homeBuildingGoodsConfig.Values
-            .Where(row => row.LevelID == levelId).OrderBy(row => row.Order).First();
-        if (good.RecoveryPercent < 0)
-            throw new InvalidOperationException("Hospital recovery configuration is unresolved: " + good.ID);
+        var services = new List<HomeHospitalService>();
+        foreach (var good in Config.Excel.homeBuildingGoodsConfig.Values
+            .Where(row => row.LevelID == levelId).OrderBy(row => row.Order))
+        {
+            if (good.RecoveryPercent < 0)
+                throw new InvalidOperationException("Service recovery configuration is unresolved: " + good.ID);
 
-        var item = Config.Excel.homeBuildingItemConfig[good.ProductID];
+            var item = Config.Excel.homeBuildingItemConfig[good.ProductID];
 
-        var service = new HomeHospitalService {
-            buildingId = buildingId,
-            materialId = good.MaterialID,
-            productId = good.ProductID,
-            price = Mathf.RoundToInt(good.ServiceBasePrice * (1f + level.PricePercent / 100f)),
-            seconds = item.UseSeconds - level.CutSeconds,
-            recoveryPercent = good.RecoveryPercent
-        };
+            var service = new HomeHospitalService
+            {
+                buildingId = buildingId,
+                materialId = good.MaterialID,
+                productId = good.ProductID,
+                price = Mathf.RoundToInt(good.ServiceBasePrice * (1f + level.PricePercent / 100f)),
+                seconds = item.UseSeconds - level.CutSeconds,
+                recoveryPercent = good.RecoveryPercent
+            };
 
-        return service;
+            services.Add(service);
+        }
+
+        return services.ToArray();
     }
 
     /// <summary>Validates construction and writes its cost and result into an isolated transaction.</summary>

@@ -39,6 +39,12 @@ public sealed class HomeVillageRuntime
     /// <summary>Original purchase route and counter presentation owned by this Home attachment.</summary>
     private readonly HomeEquipmentPurchaseRuntime purchase;
 
+    /// <summary>Original inn waiting and rest routes owned by this Home scene.</summary>
+    private readonly HomeInnRuntime inn;
+
+    /// <summary>Whether the player was inside the original inn collection range on the preceding tick.</summary>
+    private bool insideInn;
+
     /// <summary>Whether this scene instance installed the persisted travel intent.</summary>
     private bool traveling;
 
@@ -71,6 +77,7 @@ public sealed class HomeVillageRuntime
         dispatch = new HomeExploreDispatchRuntime(context);
         tax = new HomeTaxRuntime(context);
         purchase = new HomeEquipmentPurchaseRuntime(context, tax);
+        inn = new HomeInnRuntime(context);
     }
 
     /// <summary>Runs navigation and time-based treatment independently of Shape visibility.</summary>
@@ -79,6 +86,7 @@ public sealed class HomeVillageRuntime
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var village = home.village;
+        inn.RetireRoutes(home);
         scene.ShowVillage(home.opening, village);
         MoveToDestination(home.FindActor(scene.GetPlayerId()), elapsed);
         bool atHospital = scene.IsPlayerAtHospital();
@@ -86,6 +94,11 @@ public sealed class HomeVillageRuntime
             XPluginUtility.PostEvent(new HospitalIncomeEntered());
 
         insideHospital = atHospital;
+        bool atInn = scene.IsPlayerAtInn();
+        if (atInn && !insideInn)
+            XPluginUtility.PostEvent(new InnIncomeEntered { routeOwner = inn });
+
+        insideInn = atInn;
         MoveExplorer(home);
         purchase.Recall(home);
         bool hospitalWalkAvailable = village.recovery == HeroRecoveryPhase.Traveling;
@@ -136,6 +149,7 @@ public sealed class HomeVillageRuntime
         }
 
         purchase.Tick(home, elapsed);
+        inn.Tick(home, elapsed);
     }
 
     /// <summary>Releases counter effects and routes before the existing Home actors are released.</summary>
@@ -143,6 +157,15 @@ public sealed class HomeVillageRuntime
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         purchase.Clear(home);
+        inn.Clear(home);
+    }
+
+    /// <summary>Checks the actual inn world attachment without creating a parallel session identity.</summary>
+    /// <param name="owner">World attachment carried by an actual route notification.</param>
+    /// <returns>Whether this live Home village owns that exact inn route attachment.</returns>
+    public bool OwnsInnRoute(HomeInnRuntime owner)
+    {
+        return ReferenceEquals(inn, owner);
     }
 
     /// <summary>Requests a real player route on the recovered navigation mesh.</summary>

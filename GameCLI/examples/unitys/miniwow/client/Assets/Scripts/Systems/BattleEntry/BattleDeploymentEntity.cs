@@ -287,7 +287,7 @@ public sealed class BattleDeploymentEntity
             && hero.recovery != HeroRecoveryPhase.Healing && hero.recovery != HeroRecoveryPhase.Traveling
             && !(saved.explore.IsAway()
                 && Config.Excel.exploreJourneyConfig[saved.explore.journeyId].HeroID == hero.configurationId)
-            && (hero.configurationId != saved.heroId || saved.innRestEndTicks == 0)
+            && !InnEntity.IsServing(saved, hero.configurationId)
             && Config.Excel.fightModelConfig.ContainsKey(hero.configurationId)
             && Config.Excel.blacksmithHeroConfig.ContainsKey(hero.configurationId);
     }

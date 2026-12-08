@@ -36,6 +36,10 @@ public enum HeroRecoveryPhase
 /// <summary>Atomic local save for village costs, results and reward receipts.</summary>
 public sealed class HomeVillageSave
 {
+    /// <summary>Per-hero inn service and production records in the existing atomic save.</summary>
+    public InnSave inn
+    { get; set; }
+
     /// <summary>Battle income, pending deliveries and collected village tax.</summary>
     public HomeTaxSave tax
     { get; set; } = new HomeTaxSave();
@@ -213,7 +217,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
 
     /// <summary>Whether the hero owns a paid meal that has not completed yet.</summary>
     public bool dining
-    { get { return state.innRestEndTicks != 0; } }
+    { get { return IsInnServing(state.heroId); } }
 
     /// <summary>Paid patients currently using the implemented single-hero hospital service.</summary>
     public int hospitalPatientCount
@@ -277,6 +281,13 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             var next = Snapshot();
             next.energyPercent = Config.Excel.homeInnSettingConfig[60017].InitialEnergyPercent;
             next.innEnergyInitialized = true;
+            Commit(next);
+        }
+
+        if (state.inn == null)
+        {
+            var next = Snapshot();
+            InnEntity.Migrate(next, buildings.GetService(60017));
             Commit(next);
         }
     }
@@ -866,11 +877,14 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <param name="inn">Inn rule owner.</param>
     /// <param name="action">Requested transaction.</param>
     /// <param name="tasks">Current task prerequisites.</param>
+    /// <param name="productId">Actual unlocked food identity.</param>
+    /// <param name="heroId">Actual visitor identity.</param>
     /// <returns>Whether the transaction committed.</returns>
-    public bool ExecuteInn(InnEntity inn, InnAction action, TaskCollectionEntity tasks)
+    public bool ExecuteInn(InnEntity inn, InnAction action, TaskCollectionEntity tasks,
+        int productId = 0, int heroId = 0)
     {
         var next = Snapshot();
-        if (!inn.Execute(action, next, this, tasks))
+        if (!inn.Execute(action, next, this, tasks, productId, heroId))
             return false;
 
         Commit(next);
@@ -910,8 +924,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
         var order = forge.CapturePurchases().FirstOrDefault(item => item.purchaseId == purchaseId);
-        if (order != null && (order.heroId == state.heroId
-            && (state.innRestEndTicks != 0 || state.recovery == HeroRecoveryPhase.Healing)
+        if (order != null && (InnEntity.IsServing(state, order.heroId) || order.heroId == state.heroId
+            && state.recovery == HeroRecoveryPhase.Healing
             || state.tax.entries.Values.Any(entry => entry.heroId == order.heroId && entry.tax > 0 && !entry.submitted)
             || state.explore.dispatches != null && state.explore.dispatches.TryGetValue(order.heroId, out var dispatch)
             && dispatch.phase != ExploreDispatchPhase.Home))

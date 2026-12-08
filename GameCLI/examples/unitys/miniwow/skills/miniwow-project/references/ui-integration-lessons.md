@@ -31,3 +31,22 @@
 本次耗时不能全部归因于Unity编译：已观测单次相关编译约十几秒，主要返工来自输入、创建顺序和运行绑定问题依次暴露。优先减少这种失败轮次，不承诺未经测量的固定提速比例。
 
 依据：[当前运行时约定](runtime-conventions.md)、[项目规范](../SKILL.md)、[多人任务执行流程](../../../tools/development-tasks/NEXT-BATTLE-WORKFLOW.md)、[原作资源与UI门槛](../../../tools/development-tasks/NEXT-BATTLE-RESOURCE-UI.md)。
+
+## 旅店接续发现（2026-12-08）
+
+以下为MW-064实际发现，系统仍在独立验收，记录事实与下轮预检，不代签交付。
+
+- **组件根头也是原始布局数据。** 旧解码列出了ShopHero子节点，漏了GComponent block0的pivot(.5,.89,asAnchor=true)。原AddHero的x/y定位的是该轴点；只读子节点、width/height与文件索引不能证明完整坐标。新组件先核实际ConstructFromResource/Setup调用、根头、pivotAsAnchor、关系与子节点，声明已读范围；不拿缺字段当默认轴点。见[区域复核](../../../tools/inn-system/a/HERO-AREA-REVIEW.md)。
+- **布局比例不能凭观感凑两遍。** 旅店容器锚点后再缩小随机范围，使实际范围只有原宽83%；它不是像素微差。原范围可读时从源参数生成，响应式Room的必要映射明确记录，不冒称原FGUI关系等价，也不非等比缩放人物和字体。
+- **冷图片与删除身份一起验。** 当前SyncSprite异步返回前，空Image会绘制默认白矩形；目标原列表每次创建新实例，修复保留加载器，仅在真实Sprite就绪且VM仍绑定时显示。原Y视觉排序还会打破SyncScrollRect按child index删除的假设；本产品窄改实际VM身份匹配后，仍须真实多人增删/Clear及现有列表复验。不将本产品补丁推定所有包都已升级，不为不存在的跨VM复用额外建加载框架。
+- **换typed不等于换实际实体。** 本次Return后写入typed，HomeEntity仍缓存前一输入；相关scope判无效并恢复，不报产品失败。当前受测路径改回完整Stop/Play，业务前核实际hero/building/dispatch和库存/个人钱包等必要字段。仅typed字节相等不足以继续点击。
+- **制作、编译和CLI等待分别留据。** 发布Editor request用临时文件写完再Move，避免Poll读到写入中的文件。当前静态call有Play限制，资产作者用已有Stopped Editor队列；不为制作进入Play。compile等待超时保留原失败，待真实域重载/导入结束后核程序集覆盖、Console和当前代码实际运行，不能把超时报告改成成功。
+
+本轮最终候选的完整链及差异复验以[旅店交付](../../../tools/inn-system/DELIVERY.md)和独立报告为准。修复过程中的源码判断、数学包络及开发自测均不代替当前候选动态签字。
+
+
+## 旅店最终集成：序列化层级与非FIFO验收（2026-12-08）
+
+本次目标版本的`EditorJsonUtility.ToJson(BattleMapRosterView)`实际返回`MonoBehaviour`包装。只在外层Remove允许字段会一个都没删，导致窄作者把全部六项正常身份变化误报成覆盖。先保留实际before/after、读取具体包装，再在同一层剔原允许字段严格比较；不扩大白名单，也不先猜Import副作用。该JSON把本地对象引用保存成instanceID0，不能靠它证明引用保全。另以保存预制全部1507对象语义和实际fileID逐槽比较确认，原始保护失败保留。见`tools/inn-system/a/MAP-IDENTITY-PRESERVATION-REVIEW.md`。
+
+旅店`GoingToRest`占容量不代表预留某份食物，也没有原严格FIFO保证。final03真实四人试验中，三人先持名额，125先结束后近处138获得释放名额，并在仍走路的133之前到达付费；133到达时再次复核缺货，回等待且未扣。验收不能硬等最初三个身份先吃完再补货，应按实际任意三笔收据和本人身份审账，再真实制作一份唤醒剩余等待者。脚本顺序假设错误与业务缺陷分开记录，不改产品迎合脚本；原失败与有效容量/释放/到达重检证据一起保留。

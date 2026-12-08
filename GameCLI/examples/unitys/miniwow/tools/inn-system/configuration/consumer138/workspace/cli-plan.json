@@ -1,0 +1,37 @@
+{
+  "dryRun": [
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+    "--project",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+    "--format",
+    "json",
+    "excel",
+    "insert",
+    "--file",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propExploreDispatch.xlsx",
+    "--sheet",
+    "ExploreDispatchHero",
+    "--header-row",
+    "2",
+    "--values-json",
+    "{\"ID\":138,\"ActorID\":12,\"ReturnX\":-19.59,\"ReturnY\":35.3,\"ReturnZ\":-5.33}",
+    "--dry-run"
+  ],
+  "write": [
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+    "--project",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+    "--format",
+    "json",
+    "excel",
+    "insert",
+    "--file",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propExploreDispatch.xlsx",
+    "--sheet",
+    "ExploreDispatchHero",
+    "--header-row",
+    "2",
+    "--values-json",
+    "{\"ID\":138,\"ActorID\":12,\"ReturnX\":-19.59,\"ReturnY\":35.3,\"ReturnZ\":-5.33}"
+  ]
+}

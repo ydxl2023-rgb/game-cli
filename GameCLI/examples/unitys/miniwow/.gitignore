@@ -162,3 +162,21 @@ __pycache__/
 /tools/first-battle/fidelity/strict/**/*.jpg
 /tools/first-battle/mw024/**/*.jsonl
 /tools/first-battle/mw024/**/*.png
+
+# Local compiler checks; retain formal Unity Assets and required package assemblies
+/tools/**/checks/*.dll
+/tools/**/checks/*.pdb
+/tools/**/checks/*.rsp
+
+# Inn development drafts and downloaded reference copies; formal sources live in client/
+/tools/inn-system/a/workspace/
+/tools/inn-system/m/workspace/
+/tools/inn-system/configuration/consumer138/workspace/dispatch-source-verifier.patch
+/tools/inn-system/configuration/consumer138/workspace/verifier-draft-review.json
+
+# Keep consumer138/workspace's frozen configuration contract and verifier baselines.
+# They are required inputs of freeze_candidate.py and verify.py, not user save archives.
+
+# Reproducible local layout execution results, matching the hospital result policy above
+/tools/ui-adaptation/inn-applied.json
+/tools/ui-adaptation/inn-dry-run.json

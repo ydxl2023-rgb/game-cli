@@ -17,7 +17,17 @@ def main():
     source = ROOT / "research/config-study/tables/tbhero.json"
     heroes = {row["ID"]: row for row in json.loads(source.read_text(encoding="utf8"))}
     rows = []
-    for identity in (125, 129, 133):
+    footerPaths = {
+        125: "Assets/Data/Widgets/BattleEntry/Images/hero_head_20025_native.png",
+        129: "Assets/Data/Widgets/BattleEntry/Images/hero_head_20029_native.png",
+        133: "Assets/Data/Widgets/BattleEntry/Images/hero_head_20033_native.png",
+        138: "Assets/Data/Widgets/Common/Icons/hero_head_20038_native.png"
+    }
+    qualityFrames = {
+        1: "Assets/Data/Widgets/BattleEntry/Images/hero_head_frame_native.png",
+        2: "Assets/Data/Widgets/BattleEntry/Images/hero_head_epic_frame_native.png"
+    }
+    for identity, footer in footerPaths.items():
         hero = heroes[identity]
         name = hero["HeadIcon"].split("/")[-1]
         path = ROOT / "extracted-resources/fairygui/CharacterIcon/HeroHead" / (name + ".png")
@@ -31,7 +41,8 @@ def main():
         native.save(output)
         rows.append({"heroId": identity, "quality": hero["HeroQuality"]["value"],
                      "source": path.relative_to(ROOT).as_posix(), "sourceSha256": digest(path),
-                     "output": output.name, "size": list(native.size), "outputSha256": digest(output)})
+                     "output": output.name, "size": list(native.size), "outputSha256": digest(output),
+                     "footerPath": footer, "qualityFramePath": qualityFrames[hero["HeroQuality"]["value"]]})
 
     record = {"source": source.relative_to(ROOT).as_posix(), "sourceSha256": digest(source),
               "portraits": rows, "workbookModified": False,

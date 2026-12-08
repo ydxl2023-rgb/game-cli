@@ -764,6 +764,37 @@ namespace Config
         public const int TEXT_EXPLORE_NUMBER_WAN = 92130157;
         public const int TEXT_EXPLORE_NUMBER_YI = 92130158;
         public const int TEXT_EXPLORE_NUMBER_ZHAO = 92130159;
+        public const int TEXT_INN_AUTO_ON = 30515;
+        public const int TEXT_INN_AUTO_OFF = 30516;
+        public const int TEXT_INN_SERVICE_WAIT = 30517;
+        public const int TEXT_INN_SERVICE_TO_REST = 30518;
+        public const int TEXT_INN_SERVICE_DINING = 30519;
+        public const int TEXT_INN_SERVICE_LEAVING = 30520;
+        public const int TEXT_INN_HERO_STATUS = 30521;
+        public const int TEXT_INN_COLLECT = 30522;
+        public const int TEXT_INN_CANCEL = 30523;
+        public const int TEXT_INN_POWER_GAIN = 30524;
+        public const int TEXT_INN_WAIT_CAPACITY = 30525;
+        public const int TEXT_INN_WAIT_STOCK = 30526;
+        public const int TEXT_INN_WAIT_GOLD = 30527;
+        public const int TEXT_INN_WAIT_OPEN = 30528;
+        public const int TEXT_INN_REVENUE = 30529;
+        public const int TEXT_INN_SERVICE_FINISHED = 30530;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_6 = 30531;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_7 = 30532;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_8 = 30533;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_9 = 30534;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_10 = 30535;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_11 = 30536;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_12 = 30537;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_13 = 30538;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_14 = 30539;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_15 = 30540;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_16 = 30541;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_17 = 30542;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_18 = 30543;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_19 = 30544;
+        public const int TEXT_BUILDING_AREA_REQUIREMENT_20 = 30545;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

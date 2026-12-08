@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using Oathx.Core;
 using Oathx.Widget;
 using UnityEngine;
@@ -34,6 +35,20 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     /// <summary>Passive stored-income indicator, independent of entrance input.</summary>
     [SerializeField]
     private RectTransform hospitalRevenue;
+
+    /// <summary>Original inn people indicator on its own scene mount.</summary>
+    [SerializeField]
+    private RectTransform innPeople;
+
+    /// <summary>Original inn stored-income indicator.</summary>
+    [SerializeField]
+    private RectTransform innRevenue;
+
+    /// <summary>Whether the actual inn is available and constructed.</summary>
+    private bool innAvailable;
+
+    /// <summary>Whether the actual inn ledger is nonempty.</summary>
+    private bool innRevenueAvailable;
 
     /// <summary>Resident titles ordered by the shared scene binding manifest.</summary>
     [SerializeField]
@@ -116,6 +131,9 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     /// <summary>Exact hospital request owning this source presentation.</summary>
     private HospitalIncomePresentationRequested incomeRequest;
 
+    /// <summary>Exact inn request using the same original world collection presentation.</summary>
+    private InnIncomePresentationRequested innIncomeRequest;
+
     /// <summary>Five temporary original coin graphics released with this Widget.</summary>
     private readonly System.Collections.Generic.List<RectTransform> incomeCoins
         = new System.Collections.Generic.List<RectTransform>();
@@ -138,6 +156,14 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
             });
 
         incomeRequest = null;
+        if (innIncomeRequest != null)
+            XPluginUtility.FireEvent(new InnIncomePresentationFinished
+            {
+                request = innIncomeRequest,
+                succeeded = false
+            });
+
+        innIncomeRequest = null;
         if (flight != null)
             StopCoroutine(flight);
 
@@ -192,6 +218,13 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
             village.hospitalPatientCount);
         vm.HospitalRevenueCount = village.hospitalStoredRevenue.ToString();
         revenueAvailable = village.hospitalStoredRevenue > 0;
+        innAvailable = village.buildings.Level(60017) > 0 && village.buildings.IsAvailable(60017, tasks);
+        var visits = village.CaptureInnVisits();
+        vm.InnPeopleCount = string.Format(CommonText.Get(Config.Excel.TEXT_HOME_PATIENT_COUNT),
+            visits.Count(visit => visit.phase == InnVisitPhase.GoingToRest || visit.phase == InnVisitPhase.Dining));
+        long innIncome = village.Snapshot().innRevenue;
+        vm.InnRevenueCount = innIncome.ToString();
+        innRevenueAvailable = innIncome > 0;
         taxAvailable = tasks.IsClaimed(Config.Excel.homeTaxSettingConfig[60020].RequiredTaskID);
     }
 
@@ -214,10 +247,24 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     /// <returns>Whether the actual scene presentation was started.</returns>
     public bool PlayIncome(HospitalIncomePresentationRequested request)
     {
-        if (!scene || incomeFlight != null || incomeRequest != null)
+        if (!scene || incomeFlight != null || incomeRequest != null || innIncomeRequest != null)
             return false;
 
         incomeRequest = request;
+        incomeFlight = StartCoroutine(FlyIncome());
+
+        return true;
+    }
+
+    /// <summary>Reuses the original five-coin presentation for an exact inn ledger collection.</summary>
+    /// <param name="request">Frozen inn ledger and transaction identity.</param>
+    /// <returns>Whether the existing scene presentation accepted ownership.</returns>
+    public bool PlayIncome(InnIncomePresentationRequested request)
+    {
+        if (!scene || incomeFlight != null || incomeRequest != null || innIncomeRequest != null)
+            return false;
+
+        innIncomeRequest = request;
         incomeFlight = StartCoroutine(FlyIncome());
 
         return true;
@@ -253,6 +300,7 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         buildingTitle.gameObject.SetActive(!mapVisible && !facilityVisible && titleScreen.z > 0f);
         buildingTitle.anchoredPosition = ToLocal(titleScreen);
         RefreshHospitalMarkers();
+        RefreshInnMarkers();
         RefreshResidentTitles();
         RefreshResidentEntry(merchantEntry, 60019);
         RefreshResidentEntry(forgeEntry, 60002);
@@ -293,6 +341,18 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         hospitalRevenue.gameObject.SetActive(visible && revenueAvailable && revenueScreen.z > 0f);
         hospitalPeople.anchoredPosition = ToLocal(peopleScreen);
         hospitalRevenue.anchoredPosition = ToLocal(revenueScreen);
+    }
+
+    /// <summary>Projects the original inn occupancy and pending-income markers.</summary>
+    private void RefreshInnMarkers()
+    {
+        Vector3 peopleScreen = scene.GetInnPeopleScreenPoint(false);
+        Vector3 revenueScreen = scene.GetInnPeopleScreenPoint(true);
+        bool visible = innAvailable && !mapVisible && !facilityVisible;
+        innPeople.gameObject.SetActive(visible && peopleScreen.z > 0);
+        innRevenue.gameObject.SetActive(visible && innRevenueAvailable && revenueScreen.z > 0);
+        innPeople.anchoredPosition = ToLocal(peopleScreen);
+        innRevenue.anchoredPosition = ToLocal(revenueScreen);
     }
 
     /// <summary>Tracks resident titles independently of hospital availability and proximity.</summary>
@@ -387,18 +447,31 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
                 var graphic = incomeCoins[index];
                 graphic.gameObject.SetActive(progress >= 0 && progress < 1);
                 float value = Mathf.Clamp01(progress);
-                graphic.anchoredPosition = ToLocal(scene.GetHospitalIncomeFlightScreenPoint(value));
+                graphic.anchoredPosition = ToLocal(innIncomeRequest != null
+                    ? scene.GetInnIncomeFlightScreenPoint(value) : scene.GetHospitalIncomeFlightScreenPoint(value));
             }
 
             if (!reported && elapsed >= interval * count)
             {
                 reported = true;
-                var request = incomeRequest;
-                incomeRequest = null;
-                XPluginUtility.FireEvent(new HospitalIncomePresentationFinished {
-                    request = request,
-                    succeeded = true
-                });
+                if (innIncomeRequest != null)
+                {
+                    var request = innIncomeRequest;
+                    XPluginUtility.FireEvent(new InnIncomePresentationFinished
+                    {
+                        request = request,
+                        succeeded = true
+                    });
+                }
+                else
+                {
+                    var request = incomeRequest;
+                    XPluginUtility.FireEvent(new HospitalIncomePresentationFinished
+                    {
+                        request = request,
+                        succeeded = true
+                    });
+                }
             }
 
             yield return null;
@@ -408,6 +481,8 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
             Destroy(graphic.gameObject);
 
         incomeCoins.Clear();
+        incomeRequest = null;
+        innIncomeRequest = null;
         incomeFlight = null;
     }
 

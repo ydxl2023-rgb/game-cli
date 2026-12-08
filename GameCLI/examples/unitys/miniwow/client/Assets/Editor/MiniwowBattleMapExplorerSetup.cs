@@ -55,6 +55,106 @@ public static class MiniwowBattleMapExplorerSetup
         return result.ToString();
     }
 
+    /// <summary>Updates supported identity artwork without rebuilding map nodes or dispatch slots.</summary>
+    /// <param name="dryRun">Whether to validate and report without importing or saving assets.</param>
+    /// <returns>Identity, GUID and untouched-field preservation evidence.</returns>
+    public static string InstallIdentities(bool dryRun)
+    {
+        const string page = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+        var binding = JObject.Parse(File.ReadAllText(evidence + "map-explorer-assets/binding.json"));
+        var rows = binding["portraits"];
+        foreach (var row in rows)
+        {
+            string rawSource = evidence + "map-explorer-assets/" + (string)row["output"];
+            string rawDestination = "Assets/Data/Widgets/Common/Icons/" + (string)row["output"];
+            if (!File.Exists(rawSource))
+                throw new FileNotFoundException("Missing original padded map portrait.", rawSource);
+            if (File.Exists(rawDestination)
+                && !File.ReadAllBytes(rawSource).SequenceEqual(File.ReadAllBytes(rawDestination)))
+                throw new InvalidDataException("Existing padded map portrait differs from its original source: "
+                    + rawDestination);
+            if (!AssetDatabase.LoadAssetAtPath<Sprite>((string)row["footerPath"])
+                || !AssetDatabase.LoadAssetAtPath<Sprite>((string)row["qualityFramePath"]))
+                throw new InvalidDataException("Missing source-verified footer portrait or quality backing: "
+                    + row["heroId"]);
+        }
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(page);
+        var previous = new SerializedObject(prefab.GetComponent<BattleMapRosterView>());
+        var result = new JObject
+        {
+            ["ok"] = true,
+            ["dryRun"] = dryRun,
+            ["prefab"] = page,
+            ["guid"] = AssetDatabase.AssetPathToGUID(page),
+            ["mapping"] = rows.DeepClone(),
+            ["slotCount"] = previous.FindProperty("occupied").arraySize,
+            ["markerCount"] = previous.FindProperty("markers").arraySize
+        };
+        if (dryRun)
+            return result.ToString();
+
+        imported.Clear();
+        var root = PrefabUtility.LoadPrefabContents(page);
+        try
+        {
+            var roster = root.GetComponent<BattleMapRosterView>();
+            var before = (JObject)JObject.Parse(EditorJsonUtility.ToJson(roster))["MonoBehaviour"];
+            var data = new SerializedObject(roster);
+            var changed = new[] { "modelIds", "portraits", "rawPortraits", "portraitQualities",
+                "backings", "portraitBackings" };
+            foreach (string field in changed)
+                data.FindProperty(field).arraySize = field == "backings"
+                    ? data.FindProperty("occupied").arraySize : rows.Count();
+            for (int index = 0; index < rows.Count(); index++)
+            {
+                var row = rows[index];
+                string rawPath = "Assets/Data/Widgets/Common/Icons/" + (string)row["output"];
+                var raw = AssetDatabase.LoadAssetAtPath<Sprite>(rawPath);
+                if (!raw)
+                    raw = Import((string)row["output"], rawPath);
+
+                data.FindProperty("modelIds").GetArrayElementAtIndex(index).intValue = (int)row["heroId"];
+                data.FindProperty("portraits").GetArrayElementAtIndex(index).objectReferenceValue =
+                    AssetDatabase.LoadAssetAtPath<Sprite>((string)row["footerPath"]);
+                data.FindProperty("rawPortraits").GetArrayElementAtIndex(index).objectReferenceValue = raw;
+                data.FindProperty("portraitQualities").GetArrayElementAtIndex(index).intValue = (int)row["quality"];
+                data.FindProperty("portraitBackings").GetArrayElementAtIndex(index).objectReferenceValue =
+                    AssetDatabase.LoadAssetAtPath<Sprite>((string)row["qualityFramePath"]);
+            }
+            for (int index = 0; index < data.FindProperty("occupied").arraySize; index++)
+            {
+                var occupied = (GameObject)data.FindProperty("occupied").GetArrayElementAtIndex(index)
+                    .objectReferenceValue;
+                data.FindProperty("backings").GetArrayElementAtIndex(index).objectReferenceValue =
+                    occupied.transform.Find("Frame").GetComponent<Image>();
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+            var after = (JObject)JObject.Parse(EditorJsonUtility.ToJson(roster))["MonoBehaviour"];
+            foreach (string field in changed)
+            {
+                before.Remove(field);
+                after.Remove(field);
+            }
+            File.WriteAllText("Library/GameCLI/InnSystem/map-identity-preservation.json", new JObject
+            {
+                ["before"] = before.DeepClone(),
+                ["after"] = after.DeepClone()
+            }.ToString());
+            if (!JToken.DeepEquals(before, after))
+                throw new InvalidDataException("Identity-only map author changed an unrelated roster field.");
+
+            result["untouchedRosterFieldsPreserved"] = true;
+            PrefabUtility.SaveAsPrefabAsset(root, page);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+        AssetDatabase.SaveAssets();
+
+        return result.ToString();
+    }
+
     /// <summary>Reapplies original markers after the existing map author regenerates its footer.</summary>
     /// <param name="root">Loaded actual map prefab contents.</param>
     public static void Apply(GameObject root)

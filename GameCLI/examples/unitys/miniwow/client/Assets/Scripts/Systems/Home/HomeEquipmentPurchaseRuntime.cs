@@ -79,8 +79,9 @@ public sealed class HomeEquipmentPurchaseRuntime
         {
             if (!order.committed && routes.ContainsKey(order.heroId)
                 && (pendingTaxes.Any(entry => entry.heroId == order.heroId)
+                    || home.village.IsInnServing(order.heroId)
                     || order.heroId == home.village.configuration.HeroID
-                    && (home.village.dining || home.village.recovery == HeroRecoveryPhase.Healing)))
+                    && home.village.recovery == HeroRecoveryPhase.Healing))
                 Remove(home, order.heroId);
 
             if (!order.committed)
@@ -116,8 +117,9 @@ public sealed class HomeEquipmentPurchaseRuntime
                     || pendingTaxes.Any(entry => entry.heroId == order.heroId) || tax.HasRoute(order.heroId))
                     continue;
 
-                if (order.heroId == home.village.configuration.HeroID
-                    && (home.village.recovery == HeroRecoveryPhase.Healing || home.village.dining))
+                if (home.village.IsInnServing(order.heroId)
+                    || order.heroId == home.village.configuration.HeroID
+                    && home.village.recovery == HeroRecoveryPhase.Healing)
                     continue;
 
                 int actorId = order.heroId == home.village.configuration.HeroID
