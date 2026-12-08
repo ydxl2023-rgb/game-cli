@@ -13,10 +13,10 @@ using Object = UnityEngine.Object;
 public static class MiniwowBattleStageListSetup
 {
     /// <summary>Existing native page whose identity remains stable.</summary>
-    private const string page = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+    private const string page = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
 
     /// <summary>System-owned original reusable row.</summary>
-    private const string rowPath = "Assets/Data/Widgets/BattleEntry/UIBattleStage.prefab";
+    private const string rowPath = "Assets/Data/Widgets/Battle/UIBattleStage.prefab";
 
     /// <summary>Original package geometry and exact source-to-native image mappings.</summary>
     private const string sourcePath = "../tools/next-capability-batch/a/ui/original-stage-list.json";
@@ -192,9 +192,9 @@ public static class MiniwowBattleStageListSetup
             throw new InvalidOperationException("Original battle page identity or widget changed.");
 
         var pageVm = AssetDatabase.LoadAssetAtPath<MonoScript>(
-            "Assets/Scripts/Systems/BattleEntry/VM/VMBattleEntry.cs");
+            "Assets/Scripts/Systems/Battle/VM/VMBattleEntry.cs");
         var rowVm = AssetDatabase.LoadAssetAtPath<MonoScript>(
-            "Assets/Scripts/Systems/BattleEntry/VM/VMBattleStage.cs");
+            "Assets/Scripts/Systems/Battle/VM/VMBattleStage.cs");
         if (!pageVm || pageVm.GetClass() != typeof(VMBattleEntry)
             || !rowVm || rowVm.GetClass() != typeof(VMBattleStage))
             throw new InvalidOperationException("Import the reviewed page and row VM types before authoring.");

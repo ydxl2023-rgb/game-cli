@@ -28,7 +28,7 @@ for row in rows:
                    sprite=metadata["sprite"])
 for name in ["extra-effects-source.json", "extra-effects-02-source.json", "extra-effects-03-source.json"]:
     for source in json.loads((FOLDER / name).read_text(encoding="utf8")):
-        installed = identity("Assets/Data/Widgets/BattleEntry/RecoveredSkills/" + source["name"] + ".prefab")
+        installed = identity("Assets/Data/Widgets/Battle/RecoveredSkills/" + source["name"] + ".prefab")
         rows.append(dict(**installed, sourceIdentity=source["sourceIdentity"], sourceManifest=name))
 for model in json.loads((FOLDER / "b/native-model-layout.json").read_text(encoding="utf8"))["models"]:
     folder = "Town/Spine" if model["model"].startswith("hero_") else "FirstBattle"

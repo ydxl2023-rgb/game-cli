@@ -18,7 +18,7 @@ sys.argv = [str(ROOT / "tools/prebattle-fidelity/recover-assets.py"),
     *["assets_data_effects_prefabs_" + name.replace("/", "_") + ".bundle" for name in names]]
 recovery.main()
 subprocess.run([sys.executable, str(ROOT / "tools/prebattle-fidelity/collect-effects.py"), *names,
-    "--folder", "Assets/Data/Widgets/BattleEntry/RecoveredSkills", "--mesh-identity-paths",
+    "--folder", "Assets/Data/Widgets/Battle/RecoveredSkills", "--mesh-identity-paths",
     "--bundle-directory", str(HERE / "recovery/research/downloaded-bundles"),
     "--output-root", str(HERE / "recovery"),
     "--evidence-prefix", "tools/next-capability-batch/b/hero138-effects"], check=True)

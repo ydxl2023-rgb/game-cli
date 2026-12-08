@@ -12,7 +12,7 @@ public static class MiniwowBattleViewportSetup
     private const string requestPath = "Library/miniwow-battle-viewport.request";
 
     /// <summary>Existing product page whose asset identity must be preserved.</summary>
-    private const string prefabPath = "Assets/Data/Widgets/BattleEntry/UIFight.prefab";
+    private const string prefabPath = "Assets/Data/Widgets/Battle/UIFight.prefab";
 
     /// <summary>Registers the existing edit-mode request mechanism.</summary>
     static MiniwowBattleViewportSetup()

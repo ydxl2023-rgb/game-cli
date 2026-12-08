@@ -17,7 +17,7 @@ public static class MiniwowFixedBattleSetup
     private const string roomPath = "Assets/Data/Scenes/FirstBattle/map_0.prefab";
 
     /// <summary>Existing battle page holding the independent reward icon catalog.</summary>
-    private const string pagePath = "Assets/Data/Widgets/BattleEntry/UIFight.prefab";
+    private const string pagePath = "Assets/Data/Widgets/Battle/UIFight.prefab";
 
     /// <summary>Single integration-owned edit-mode request.</summary>
     private const string requestPath = "Library/GameCLI/NextCapabilityBatch/fixed-setup.request";

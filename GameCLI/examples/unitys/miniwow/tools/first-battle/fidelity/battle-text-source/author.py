@@ -24,9 +24,9 @@ for operation in sys.argv[1:] or ['battle-numbers-plan', 'battle-numbers', 'batt
         time.sleep(.1)
     else:
         raise RuntimeError('Native author did not finish: ' + operation)
-    paths = [ROOT / 'client/Assets/Data/Widgets/BattleEntry/UIFight.prefab',
+    paths = [ROOT / 'client/Assets/Data/Widgets/Battle/UIFight.prefab',
              ROOT / 'client/Assets/Data/Scenes/FirstBattle/map_0.prefab']
-    paths += sorted((ROOT / 'client/Assets/Data/Widgets/BattleEntry/Numbers').glob('*'))
+    paths += sorted((ROOT / 'client/Assets/Data/Widgets/Battle/Numbers').glob('*'))
     files = {path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
              for path in paths if path.is_file()}
     record = {'operation': operation, 'result': value, 'files': files}

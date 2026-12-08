@@ -24,13 +24,13 @@ public static class MiniwowRandomBattleUiSetup
     private const string previewMaterialPath = "Assets/Data/Widgets/Inn/Resources/e_ui_bg_hotel_1/Interior.mat";
 
     /// <summary>Existing map page whose fixed bindings remain untouched.</summary>
-    private const string page = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+    private const string page = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
 
     /// <summary>Selected original decoded component and sprite inputs.</summary>
     private const string sourcePath = "../tools/dungeon-tax-batch/a/random-ui-source.json";
 
     /// <summary>Product-owned directory for the original random-page artwork and clips.</summary>
-    private const string folder = "Assets/Data/Widgets/BattleEntry/Random/";
+    private const string folder = "Assets/Data/Widgets/Battle/Random/";
 
     /// <summary>Original720-wide coordinates mapped to the approved1080-wide canvas.</summary>
     private const float units = 1.5f;

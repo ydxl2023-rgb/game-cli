@@ -10,7 +10,7 @@ using UnityEngine.UI;
 public static class MiniwowBattleTransitionSetup
 {
     /// <summary>Existing complete battle page, including its passage overlay.</summary>
-    private const string page = "Assets/Data/Widgets/BattleEntry/UIFight.prefab";
+    private const string page = "Assets/Data/Widgets/Battle/UIFight.prefab";
 
     /// <summary>Plans or authors calibrated source-pixel and loading presentation values.</summary>
     /// <param name="dryRun">Whether to inspect without modifying assets.</param>

@@ -10,7 +10,7 @@ using UnityEngine.UI;
 public static class MiniwowBattleMapRewardSetup
 {
     /// <summary>Existing map page whose image paths remain VM-bound.</summary>
-    private const string page = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+    private const string page = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
 
     /// <summary>Shared source artwork destination.</summary>
     private const string icons = "Assets/Data/Widgets/Common/Icons/";
@@ -50,7 +50,7 @@ public static class MiniwowBattleMapRewardSetup
             plan["migratedGuid"] = guid;
         }
         if (!File.Exists(destination)) throw new FileNotFoundException("Missing native tier artwork.", destination);
-        string borderPrevious = "Assets/Data/Widgets/BattleEntry/Images/common_bg_21.png";
+        string borderPrevious = "Assets/Data/Widgets/Battle/Images/common_bg_21.png";
         string borderDestination = icons + "common_bg_21.png";
         if (File.Exists(borderPrevious))
         {
@@ -108,7 +108,7 @@ public static class MiniwowBattleMapRewardSetup
         nodes["DropCaption"].gameObject.SetActive(false);
         var caption = Node("MapRewardCaption", owner).gameObject;
         var captionImage = caption.GetComponent<Image>() ?? caption.AddComponent<Image>();
-        Configure(captionImage, "Assets/Data/Widgets/BattleEntry/Images/expl_bg_50.png");
+        Configure(captionImage, "Assets/Data/Widgets/Battle/Images/expl_bg_50.png");
         OnPage((RectTransform)caption.transform, 11, 430, 58, 25);
         caption.transform.SetSiblingIndex(1);
 

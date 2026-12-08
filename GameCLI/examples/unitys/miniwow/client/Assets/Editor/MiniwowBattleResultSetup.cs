@@ -37,7 +37,7 @@ public static class MiniwowBattleResultSetup
         {
             string name = (string)asset["output"];
             bool shared = (string)asset["name"] == "common_bg_24" || (string)asset["name"] == "big_whistle";
-            string previous = "Assets/Data/Widgets/BattleEntry/Images/" + name;
+            string previous = "Assets/Data/Widgets/Battle/Images/" + name;
             string destination = shared ? "Assets/Data/Widgets/Common/Icons/" + name : previous;
             if (shared && File.Exists(previous))
             {
@@ -74,7 +74,7 @@ public static class MiniwowBattleResultSetup
         var pages = new JArray();
         foreach (string page in new[] { "UIBattlePassage", "UIFight" })
         {
-            string path = "Assets/Data/Widgets/BattleEntry/" + page + ".prefab";
+            string path = "Assets/Data/Widgets/Battle/" + page + ".prefab";
             var root = PrefabUtility.LoadPrefabContents(path);
             try
             {
@@ -124,7 +124,7 @@ public static class MiniwowBattleResultSetup
         var caption = nodes["RewardCaption"].GetComponent<Text>();
         StyleText(caption, owner, Child(overview, "n99"), centerOffset);
         var backing = nodes["RewardBacking"].GetComponent<Image>();
-        ConfigureImage(backing, "Assets/Data/Widgets/BattleEntry/Images/common_bg_6.png");
+        ConfigureImage(backing, "Assets/Data/Widgets/Battle/Images/common_bg_6.png");
         backing.type = Image.Type.Sliced;
         backing.pixelsPerUnitMultiplier = 1 / units;
         backing.color = ReadColor(Child(overview, "n98")["imageColor"]);
@@ -134,7 +134,7 @@ public static class MiniwowBattleResultSetup
         var dividerSize = dividerSource["sourceSize"];
         Place(divider, owner, (float)dividerSource["x"], (float)dividerSource["y"] + centerOffset,
             (float)dividerSize[0], (float)dividerSize[1]);
-        ConfigureImage(divider.GetComponent<Image>(), "Assets/Data/Widgets/BattleEntry/Images/fight_line_1.png");
+        ConfigureImage(divider.GetComponent<Image>(), "Assets/Data/Widgets/Battle/Images/fight_line_1.png");
         divider.SetSiblingIndex(backing.transform.GetSiblingIndex() + 1);
         StyleText(nodes["LoadingLabel"].GetComponent<Text>(), nodes["ReturnLoading"], Child(loading, "n0"),
             viewport - (float)loading["height"]);

@@ -135,7 +135,7 @@ public static class MiniwowBattleNumberProbe
             BattleNumberAnimationNames.dodge, BattleNumberAnimationNames.skillName,
             BattleNumberAnimationNames.beneficialBuff })
         {
-            string path = "Assets/Data/Widgets/BattleEntry/Numbers/" + name + ".prefab";
+            string path = "Assets/Data/Widgets/Battle/Numbers/" + name + ".prefab";
             var root = PrefabUtility.LoadPrefabContents(path);
             try
             {

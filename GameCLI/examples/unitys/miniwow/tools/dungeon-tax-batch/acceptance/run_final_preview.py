@@ -56,7 +56,7 @@ class FinalPreview(pages.PageCases):
             "visualReviewPending": True, "naturalSourceEvidence": False, "battleOrEconomyReplay": False})
 
     def map_lifetime(self):
-        path = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab"
+        path = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab"
         self.begin_recording(self.stamp("final-map-null-and-late"))
         self.gate("Arm", path)
         self.click("MapClick")

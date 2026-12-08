@@ -299,7 +299,7 @@ public static class MiniwowBattleGatheringGeometry
             var canvasObject = new GameObject("PreviewCanvas", typeof(RectTransform), typeof(Canvas));
             canvasObject.transform.SetParent(root.transform, false);
             canvasObject.layer = 5;
-            var template = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/BattleEntry/UIFight.prefab");
+            var template = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/Battle/UIFight.prefab");
             var hud = UnityEngine.Object.Instantiate(template, canvasObject.transform, false);
             var screen = hud.GetComponent<UIFight>();
             passage = (BattlePassageView)typeof(UIFight).GetField("passage", flags).GetValue(screen);

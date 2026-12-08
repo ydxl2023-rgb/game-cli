@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 /// <summary>Binds the imported UGUI overlay and the native room effects.</summary>
 public static class MiniwowBattlePassageSetup
 {
-    private const string widgets = "Assets/Data/Widgets/BattleEntry/";
+    private const string widgets = "Assets/Data/Widgets/Battle/";
     private const string scene = "Assets/Data/Scenes/FirstBattle/";
 
     public static void Install(GameObject hud, SerializedObject hudData)

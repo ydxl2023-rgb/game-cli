@@ -23,7 +23,7 @@ public static class MiniwowGrowthBattleSetup
     private const string sourcePath = "../tools/growth-capability-batch/m/battle-ui-source.json";
 
     /// <summary>Existing map page, preserving all accepted fixed and ordinary UI.</summary>
-    private const string page = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+    private const string page = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
 
     /// <summary>Original pixels mapped to the existing product canvas width.</summary>
     private const float units = 1.5f;
@@ -154,11 +154,11 @@ public static class MiniwowGrowthBattleSetup
             var cell = root.GetComponentInChildren<BattleRandomMapCellView>(true);
             var cellFields = new SerializedObject(cell);
             SetSprites(cellFields.FindProperty("qualityIcons"),
-                "Assets/Data/Widgets/BattleEntry/Random/expl_icon_45.png",
-                "Assets/Data/Widgets/BattleEntry/Images/expl_icon_45_1.png");
+                "Assets/Data/Widgets/Battle/Random/expl_icon_45.png",
+                "Assets/Data/Widgets/Battle/Images/expl_icon_45_1.png");
             SetSprites(cellFields.FindProperty("qualityMarkers"),
-                "Assets/Data/Widgets/BattleEntry/Random/expl_icon_42_1.png",
-                "Assets/Data/Widgets/BattleEntry/Images/expl_icon_42_2.png");
+                "Assets/Data/Widgets/Battle/Random/expl_icon_42_1.png",
+                "Assets/Data/Widgets/Battle/Images/expl_icon_42_2.png");
             cellFields.FindProperty("icon").objectReferenceValue = cell.GetComponentsInChildren<Image>(true)
                 .Single(image => image.name == "Icon");
             cellFields.FindProperty("qualityMarker").objectReferenceValue = cell.GetComponentsInChildren<Image>(true)

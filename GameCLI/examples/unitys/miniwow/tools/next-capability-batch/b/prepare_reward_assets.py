@@ -68,10 +68,10 @@ imports.append({"source": "extracted-resources/fairygui/CharacterIcon/HeroHead/h
     "destination": "Assets/Data/Widgets/Common/Icons/hero_head_20038_native.png",
     "nativeLoaderOffset": [-33, -34], "nativeLoaderSize": [160, 160]})
 bodyPath = stage(sources / "CharacterIcon/Hero/hero_20038.png",
-                 "Assets/Data/Widgets/BattleEntry/Images/hero_20038_body.png")
+                 "Assets/Data/Widgets/Battle/Images/hero_20038_body.png")
 body, _ = source_image(sources / "CharacterIcon/Hero/hero_20038.png")
 halfPath = stage(sources / "CharacterIcon/HeroGallery/Illus_hero_20038.png",
-                 "Assets/Data/Widgets/BattleEntry/Images/hero_20038_half.png")
+                 "Assets/Data/Widgets/Battle/Images/hero_20038_half.png")
 modelFolder = ROOT / "extracted-resources/assets/data/spines/hero_20038"
 nodes = json.loads((HERE / "hero138-resource-request.json").read_text(encoding="utf-8"))["nodes"]
 meshTransform = json.loads((ROOT / nodes[1]["source"]).read_text(encoding="utf-8"))
@@ -82,7 +82,7 @@ meshOrder = next(row["m_SortingOrder"] for row in renderers if row["m_GameObject
 (HERE / "hero138-presentation-input.json").write_text(json.dumps({
     "id": 138, "model": "hero_20038", "head": "Assets/Data/Widgets/Common/Icons/hero_head_20038_native.png",
     "body": bodyPath, "bodySize": body.size, "half": halfPath,
-    "sameQualityReference": 127, "frame": "Assets/Data/Widgets/BattleEntry/Images/hero_head_epic_frame_native.png",
+    "sameQualityReference": 127, "frame": "Assets/Data/Widgets/Battle/Images/hero_head_epic_frame_native.png",
     "skeletonPath": "Assets/Data/Scenes/FirstBattle/hero_20038/Skeleton.asset",
     "gatheringPartScale": 1, "text": [0, 1.4, 0], "buff": [0, .5, 0], "foot": [0, 0, 0],
     "meshPosition": [0, -.04500000178813934, 0], "meshScale": [1, 1, 1],

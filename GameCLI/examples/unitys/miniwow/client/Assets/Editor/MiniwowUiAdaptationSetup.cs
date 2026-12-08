@@ -34,7 +34,7 @@ public static class MiniwowUiAdaptationSetup
         "Launch/Launch", "Login/UILogin", "Home/UIHome", "Home/UIHomeOpening", "Home/UIHomeSettlement",
         "Hospital/UIHomeHospital", "Inn/UIInn", "Recruit/UIRecruit", "Blacksmith/UIBlacksmith",
         "Blacksmith/UIBlacksmithConfirm", "Shop/UIShop", "Shop/UIShopPurchase", "Task/UITaskFinish",
-        "BattleEntry/UIBattleEntry", "BattleEntry/UIFight", "BattleEntry/UIBattlePassage"
+        "Battle/UIBattleEntry", "Battle/UIFight", "Battle/UIBattlePassage"
     };
 
     /// <summary>Registers the same explicit request mechanism as existing product authors.</summary>
@@ -112,7 +112,7 @@ public static class MiniwowUiAdaptationSetup
             }
         }
 
-        var fight = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/BattleEntry/UIFight.prefab");
+        var fight = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/Battle/UIFight.prefab");
         var room = (BattleLaneView)new SerializedObject(fight.GetComponent<UIFight>())
             .FindProperty("room").objectReferenceValue;
         var instance = Object.Instantiate(room.gameObject);

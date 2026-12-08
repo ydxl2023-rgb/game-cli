@@ -71,7 +71,7 @@ manifest=json.loads(MANIFEST.read_text(encoding="utf8"))
 for asset in manifest["assets"]:
     if "PlayerMarker" in asset["usedBy"]:
         asset["file"]="../../extracted-resources/fairygui/CharacterIcon/HeroHead/hero_head_20029.png"
-        asset["path"]="Assets/Data/Widgets/BattleEntry/Images/hero_head_20029.png"
+        asset["path"]="Assets/Data/Widgets/Battle/Images/hero_head_20029.png"
         asset["id"]="hero_head_20029-map"
 MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf8")
 
@@ -103,7 +103,7 @@ def add_asset(name, path, targets):
     if any(row["id"]==name for row in manifest["assets"]):
         return
     destination = "Assets/Data/Widgets/Common/Icons/" if Path(path).name == "common_bg_24.png" \
-        else "Assets/Data/Widgets/BattleEntry/Images/"
+        else "Assets/Data/Widgets/Battle/Images/"
     manifest["assets"].append(dict(id=name,file="../../extracted-resources/fairygui/"+path,
         path=destination+Path(path).name,usedBy=targets))
 add_asset("common_bg_24","Common/images/common_bg_24.png",["PreviewFrame"])
@@ -116,11 +116,11 @@ MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="u
 for asset in manifest["assets"]:
     if "SelectClick" in asset["usedBy"]:
         asset["file"]="../../extracted-resources/fairygui/Level/images/expl_bg_4.png"
-        asset["path"]="Assets/Data/Widgets/BattleEntry/Images/expl_bg_4.png"
+        asset["path"]="Assets/Data/Widgets/Battle/Images/expl_bg_4.png"
         asset["id"]="expl_bg_4-selected"
     if "StageBackClick" in asset["usedBy"]:
         asset["file"]="../../extracted-resources/fairygui/Common/images/common_button_1.png"
-        asset["path"]="Assets/Data/Widgets/BattleEntry/Images/common_button_1.png"
+        asset["path"]="Assets/Data/Widgets/Battle/Images/common_button_1.png"
         asset["id"]="common_button_1-stage"
 place("StageBackClick",485,2120,110,110)
 LAYOUT.write_text(json.dumps(doc,ensure_ascii=False,indent=2),encoding="utf8")
@@ -183,7 +183,7 @@ for asset in manifest["assets"]:
         asset["usedBy"].remove("RegionLabel")
     if "SelectBacking" in asset["usedBy"]:
         asset["file"]="../../extracted-resources/fairygui/Level/images/expl_bg_3.png"
-        asset["path"]="Assets/Data/Widgets/BattleEntry/Images/expl_bg_3.png"
+        asset["path"]="Assets/Data/Widgets/Battle/Images/expl_bg_3.png"
     if asset["id"]=="map_queue_circle":
         asset["usedBy"]=["QueueCircle"+str(i) for i in range(6)]
     if asset["id"]=="map_queue_empty":
@@ -197,7 +197,7 @@ add_asset("map_marker_glow","Level/images/expl_bg_40.png",["MapGlow"])
 if not any(a["id"]=="map_landscape" for a in manifest["assets"]):
     manifest["assets"].append(dict(id="map_landscape",
         file="../first-battle/fidelity/strict/AreaLandscape.png",
-        path="Assets/Data/Widgets/BattleEntry/Images/AreaLandscape.png",usedBy=["AreaLandscape"]))
+        path="Assets/Data/Widgets/Battle/Images/AreaLandscape.png",usedBy=["AreaLandscape"]))
 LAYOUT.write_text(json.dumps(doc,ensure_ascii=False,indent=2),encoding="utf8")
 MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf8")
 
@@ -215,7 +215,7 @@ add_asset("area_drop_caption","Level/images/expl_bg_50.png",["DropCaption"])
 for a in manifest["assets"]:
     if a["id"]=="map_queue_empty":
         a["file"]="../../extracted-resources/fairygui/Level/images/expl_bg_38.png"
-        a["path"]="Assets/Data/Widgets/BattleEntry/Images/expl_bg_38.png"
+        a["path"]="Assets/Data/Widgets/Battle/Images/expl_bg_38.png"
 LAYOUT.write_text(json.dumps(doc,ensure_ascii=False,indent=2),encoding="utf8")
 MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf8")
 

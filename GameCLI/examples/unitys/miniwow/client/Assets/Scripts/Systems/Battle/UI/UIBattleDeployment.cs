@@ -38,7 +38,7 @@ public enum BattleDeploymentTradeFilter
 }
 
 /// <summary>Projects source DeployHeroPage from actual owned heroes and the single saved arrangement.</summary>
-[Config("Assets/Data/Widgets/BattleEntry/UIBattleDeployment.prefab", WidgetLayer.dialog, cacheWidget: false)]
+[Config("Assets/Data/Widgets/Battle/UIBattleDeployment.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
 {
     /// <summary>Six supported exact source hero identities, paired with appearance paths.</summary>

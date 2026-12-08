@@ -11,8 +11,8 @@ using Object = UnityEngine.Object;
 /// <summary>Authors the recovered map entrance as a native Unity animation with explicit source bindings.</summary>
 public static class MiniwowBattleMapSetup
 {
-    private const string page = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
-    private const string clipPath = "Assets/Data/Widgets/BattleEntry/ExploreMapEntrance.anim";
+    private const string page = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
+    private const string clipPath = "Assets/Data/Widgets/Battle/ExploreMapEntrance.anim";
     private const float units = 1.5f;
 
     /// <summary>Shared source HeroStar artwork reused by hero presentation systems.</summary>
@@ -29,7 +29,7 @@ public static class MiniwowBattleMapSetup
         foreach (var asset in source["assets"])
         {
             string name = (string)asset["output"];
-            string previous = "Assets/Data/Widgets/BattleEntry/Images/" + name;
+            string previous = "Assets/Data/Widgets/Battle/Images/" + name;
             string destination = commonIcons + name.Replace("MapStarTier", "HeroStarTier");
             bool originalExists = File.Exists(previous);
             if (originalExists && File.Exists(destination))
@@ -259,7 +259,7 @@ public static class MiniwowBattleMapSetup
     {
         RestoreMapShader();
         PreviewSourceLandscape();
-        const string path = "Assets/Data/Widgets/BattleEntry/Images/MapSourceLandscape.png";
+        const string path = "Assets/Data/Widgets/Battle/Images/MapSourceLandscape.png";
         File.Copy("../tools/first-battle/fidelity/exact/map-source-preview.png", path, true);
         AssetDatabase.ImportAsset(path);
         var importer = (TextureImporter)AssetImporter.GetAtPath(path);
@@ -594,7 +594,7 @@ public static class MiniwowBattleMapSetup
         var roster = root.GetComponent<BattleMapRosterView>();
         if (!roster) roster = root.AddComponent<BattleMapRosterView>();
         var data = new SerializedObject(roster);
-        string folder = "Assets/Data/Widgets/BattleEntry/Images/";
+        string folder = "Assets/Data/Widgets/Battle/Images/";
         var frame = AssetDatabase.LoadAssetAtPath<Sprite>(folder + "hero_head_frame_native.png");
         var shield = Import("MapLevelShield.png");
         var emptySprite = Import("MapEmptyDispatch.png");

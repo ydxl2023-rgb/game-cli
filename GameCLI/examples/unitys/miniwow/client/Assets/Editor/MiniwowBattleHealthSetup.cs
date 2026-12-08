@@ -13,8 +13,8 @@ public static class MiniwowBattleHealthSetup
     /// <summary>Inspected native original components and unchanged padded texture inputs.</summary>
     private const string source = "../tools/first-battle/fidelity/presentation-source/";
 
-    /// <summary>Original attribute component resources owned by BattleEntry.</summary>
-    private const string folder = "Assets/Data/Widgets/BattleEntry/Health/";
+    /// <summary>Original attribute component resources owned by Battle.</summary>
+    private const string folder = "Assets/Data/Widgets/Battle/Health/";
 
     /// <summary>Stable native original attribute component asset.</summary>
     private const string template = folder + "BattleCharacterAttr.prefab";

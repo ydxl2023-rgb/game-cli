@@ -132,7 +132,7 @@ change("client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs", [
         });
         long count = saved.forged.Values.Sum();""")])
 
-change("client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs", [
+change("client/Assets/Scripts/Systems/Battle/BattleSystem.cs", [
     ("        Subscribe<HomeVillageChanged>(OnVillageChanged);", """        Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<TaskChanged>(OnTaskChanged);"""),
     ("    private void OnVillageChanged(HomeVillageChanged message)\n    {", """    private void OnVillageChanged(HomeVillageChanged message)

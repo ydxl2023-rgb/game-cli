@@ -7,8 +7,8 @@ using Oathx.Widget;
 /// <summary>Requests the original exploration-to-stage entry page.</summary>
 public sealed class BattleEntryOpenRequested : IEvent { }
 
-/// <summary>Owns the unlocked first-stage entry without fabricating combat results.</summary>
-public sealed class BattleEntrySystem : RuntimeSystem
+/// <summary>Coordinates battle entry, deployment, gathering, playback settlement and return.</summary>
+public sealed class BattleSystem : RuntimeSystem
 {
     /// <summary>Opening intention retained only until its page resource completes.</summary>
     private BattleEntryOpenRequested openingRequest;

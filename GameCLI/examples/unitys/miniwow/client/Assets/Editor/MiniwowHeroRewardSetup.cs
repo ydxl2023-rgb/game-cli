@@ -303,8 +303,8 @@ public static class MiniwowHeroRewardSetup
         int identity = (int)input["id"];
         string model = (string)input["model"];
         string roomPath = "Assets/Data/Scenes/FirstBattle/map_0.prefab";
-        string fightPath = "Assets/Data/Widgets/BattleEntry/UIFight.prefab";
-        string deploymentPath = "Assets/Data/Widgets/BattleEntry/UIBattleDeployment.prefab";
+        string fightPath = "Assets/Data/Widgets/Battle/UIFight.prefab";
+        string deploymentPath = "Assets/Data/Widgets/Battle/UIBattleDeployment.prefab";
         foreach (string path in new[] { roomPath, fightPath, deploymentPath })
             if (!AssetDatabase.LoadAssetAtPath<GameObject>(path))
                 throw new InvalidOperationException("Missing existing native battle authoring target: " + path);
@@ -453,7 +453,7 @@ public static class MiniwowHeroRewardSetup
             try
             {
                 PrefabUtility.SaveAsPrefabAsset(root,
-                    "Assets/Data/Widgets/BattleEntry/RecoveredSkills/" + root.name + ".prefab");
+                    "Assets/Data/Widgets/Battle/RecoveredSkills/" + root.name + ".prefab");
             }
             finally
             {
@@ -588,7 +588,7 @@ public static class MiniwowHeroRewardSetup
     private static GameObject Effect(string source)
     {
         var result = AssetDatabase.LoadAssetAtPath<GameObject>(
-            "Assets/Data/Widgets/BattleEntry/RecoveredSkills/" + Path.GetFileName(source) + ".prefab");
+            "Assets/Data/Widgets/Battle/RecoveredSkills/" + Path.GetFileName(source) + ".prefab");
         if (!result)
             throw new InvalidOperationException("Missing original hero reward effect: " + source);
 

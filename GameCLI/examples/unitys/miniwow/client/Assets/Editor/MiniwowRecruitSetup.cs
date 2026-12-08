@@ -369,7 +369,7 @@ public static class MiniwowRecruitSetup
             PrefabUtility.UnloadPrefabContents(root);
         }
 
-        path = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+        path = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
         root = PrefabUtility.LoadPrefabContents(path);
         try
         {

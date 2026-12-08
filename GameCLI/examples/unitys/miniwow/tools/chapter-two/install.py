@@ -70,7 +70,7 @@ while not target.exists():
 authored = json.loads(target.read_text(encoding='utf8'))
 assert authored['ok'] and authored['operation'] == 'map', authored
 metadata = ['widget-metadata', 'UIBattleEntry', '--vm', 'VMBattleEntry',
-            '--prefab', 'Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab']
+            '--prefab', 'Assets/Data/Widgets/Battle/UIBattleEntry.prefab']
 preview = cli(*metadata, '--dry-run')
 assert not preview.get('issues'), preview
 cli(*metadata)

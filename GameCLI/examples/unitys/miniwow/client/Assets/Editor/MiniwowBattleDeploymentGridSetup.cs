@@ -10,10 +10,10 @@ using Object = UnityEngine.Object;
 public static class MiniwowBattleDeploymentGridSetup
 {
     /// <summary>The single existing deployment page, without reauthoring its source structure or images.</summary>
-    private const string page = "Assets/Data/Widgets/BattleEntry/UIBattleDeployment.prefab";
+    private const string page = "Assets/Data/Widgets/Battle/UIBattleDeployment.prefab";
 
     /// <summary>The product resize consumer source, validated by its actual MonoScript class.</summary>
-    private const string resizeScript = "Assets/Scripts/Systems/BattleEntry/BattleDeploymentGrid.cs";
+    private const string resizeScript = "Assets/Scripts/Systems/Battle/BattleDeploymentGrid.cs";
 
     /// <summary>Actual inherited serialized grid settings, copied without changing source anchors or dimensions.</summary>
     private static readonly string[] fields = {

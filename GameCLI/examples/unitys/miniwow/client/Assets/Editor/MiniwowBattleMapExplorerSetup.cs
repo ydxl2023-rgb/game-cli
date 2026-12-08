@@ -40,7 +40,7 @@ public static class MiniwowBattleMapExplorerSetup
         if (dryRun)
             return result.ToString();
 
-        const string page = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+        const string page = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
         var root = PrefabUtility.LoadPrefabContents(page);
         try
         {
@@ -60,7 +60,7 @@ public static class MiniwowBattleMapExplorerSetup
     /// <returns>Identity, GUID and untouched-field preservation evidence.</returns>
     public static string InstallIdentities(bool dryRun)
     {
-        const string page = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+        const string page = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
         var binding = JObject.Parse(File.ReadAllText(evidence + "map-explorer-assets/binding.json"));
         var rows = binding["portraits"];
         foreach (var row in rows)
@@ -178,11 +178,11 @@ public static class MiniwowBattleMapExplorerSetup
                 || ((string)asset["source"]).Contains("/CommonIcon/")
                 || (string)asset["node"]["sourceName"] == "common_bg_27";
             string destination = shared ? "Assets/Data/Widgets/Common/Icons/" + name
-                : "Assets/Data/Widgets/BattleEntry/MapExplorer/" + name;
+                : "Assets/Data/Widgets/Battle/MapExplorer/" + name;
             sprites.Add((string)asset["node"]["name"], Import(name, destination));
         }
         var segment = Import((string)source["actionPower"]["nativeItem"]["output"],
-            "Assets/Data/Widgets/BattleEntry/MapExplorer/action_power_segment.png");
+            "Assets/Data/Widgets/Battle/MapExplorer/action_power_segment.png");
         var roster = root.GetComponent<BattleMapRosterView>();
         var rosterData = new SerializedObject(roster);
         rosterData.FindProperty("rawPortraits").arraySize = binding["portraits"].Count();
@@ -252,7 +252,7 @@ public static class MiniwowBattleMapExplorerSetup
                     {
                         string output = (string)frames[frameIndex]["output"];
                         clipData.FindPropertyRelative("frames").GetArrayElementAtIndex(frameIndex)
-                            .objectReferenceValue = Import(output, "Assets/Data/Widgets/BattleEntry/MapExplorer/" + output);
+                            .objectReferenceValue = Import(output, "Assets/Data/Widgets/Battle/MapExplorer/" + output);
                         clipData.FindPropertyRelative("durations").GetArrayElementAtIndex(frameIndex).floatValue =
                             ((float)native["intervalMs"] + (float)frames[frameIndex]["addDelayMs"]) / 1000;
                     }

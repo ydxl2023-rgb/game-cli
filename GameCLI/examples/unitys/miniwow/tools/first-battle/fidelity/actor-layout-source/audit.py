@@ -74,9 +74,9 @@ source_paths = [
     'research/code-study/managed/decompiled/HotUpdate/Zombie/ModelTools.cs',
     'research/code-study/managed/decompiled/HotUpdate/Zombie/UIBattleCharacterAttr.cs',
     'research/code-study/managed/decompiled/HotUpdate/Zombie/UIUtils.cs',
-    'client/Assets/Scripts/Systems/BattleEntry/BattleLaneView.cs',
-    'client/Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs',
-    'client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs',
+    'client/Assets/Scripts/Systems/Battle/BattleLaneView.cs',
+    'client/Assets/Scripts/Systems/Battle/BattlePassageView.cs',
+    'client/Assets/Scripts/Systems/Battle/FightRuntime.cs',
     'client/Assets/Data/Jsons/Excels/FightModelConfig.bytes']
 report = {
     'scope': 'Offline original-prefab/source audit only; no delivery edits or Unity commands',

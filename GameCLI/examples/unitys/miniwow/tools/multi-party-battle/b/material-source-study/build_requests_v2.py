@@ -19,7 +19,7 @@ def sha(path):
 
 source_item = next(row for row in read("research/config-study/tables/tbitem.json") if row["Id"] == 83008)
 meta = read("extracted-resources/fairygui/CommonIcon/big_horn.json")
-current = "Assets/Data/Widgets/BattleEntry/Images/big_horn.png"
+current = "Assets/Data/Widgets/Battle/Images/big_horn.png"
 target = current
 guid = re.search(r"^guid: (.+)$", (ROOT / "client" / (current + ".meta")).read_text(), re.M).group(1)
 request = json.loads((HERE / "source-table-request-v1.json").read_text(encoding="utf-8"))

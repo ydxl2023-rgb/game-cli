@@ -33,7 +33,7 @@ public static class MiniwowBattleNumberSetup
     private const string evidence = "../tools/first-battle/fidelity/battle-text-source/";
 
     /// <summary>Page-specific native templates and motion clips.</summary>
-    private const string folder = "Assets/Data/Widgets/BattleEntry/Numbers/";
+    private const string folder = "Assets/Data/Widgets/Battle/Numbers/";
 
     /// <summary>Shared original number atlas, including the original neighboring texels.</summary>
     private const string fontAtlas = "Assets/Data/Widgets/Common/Fonts/BattleFont.atlas.png";
@@ -108,7 +108,7 @@ public static class MiniwowBattleNumberSetup
             PrefabUtility.SaveAsPrefabAsset(laneRoot, room);
         }
         finally { PrefabUtility.UnloadPrefabContents(laneRoot); }
-        const string page = "Assets/Data/Widgets/BattleEntry/UIFight.prefab";
+        const string page = "Assets/Data/Widgets/Battle/UIFight.prefab";
         var root = PrefabUtility.LoadPrefabContents(page);
         try
         {

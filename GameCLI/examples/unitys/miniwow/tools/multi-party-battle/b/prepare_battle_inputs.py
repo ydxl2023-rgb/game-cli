@@ -45,12 +45,12 @@ def main():
   output=OUT/(name+'.png');image.save(output)
   imports.append(dict(source=str(source.relative_to(ROOT)),sourceAssetID=metadata['id'],packageId=metadata['package_id'],itemId=metadata['metadata']['id'],sourceSha256=sha(source),output=str(output.relative_to(ROOT)),sha256=sha(output),destination=destination))
   return image,imports[-1]
- native('Common/images/common_bg_4_1.png','hero_head_epic_frame_native','Assets/Data/Widgets/BattleEntry/Images/hero_head_epic_frame_native.png')
+ native('Common/images/common_bg_4_1.png','hero_head_epic_frame_native','Assets/Data/Widgets/Battle/Images/hero_head_epic_frame_native.png')
  heroes=[]
  for mid in [125,127,129,133,139,143]:
   model=20000+mid-100
-  headpath='Assets/Data/Widgets/BattleEntry/Images/hero_head_'+str(model)+'_native.png'
-  bodypath='Assets/Data/Widgets/BattleEntry/Images/hero_'+str(model)+'_body.png'
+  headpath='Assets/Data/Widgets/Battle/Images/hero_head_'+str(model)+'_native.png'
+  bodypath='Assets/Data/Widgets/Battle/Images/hero_'+str(model)+'_body.png'
   if mid in [127,139,143]:
    head,record=native('CharacterIcon/HeroHead/hero_head_'+str(model)+'.png','head_source_'+str(model),headpath)
    maskpath=ROOT/'extracted-resources/fairygui/Common/images/hero_head_01.png';meta=json.loads(maskpath.with_suffix('.json').read_text(encoding='utf-8'))
@@ -62,10 +62,10 @@ def main():
    size=list(body.size)
   else:
    meta=json.loads((ROOT/f'extracted-resources/fairygui/CharacterIcon/Hero/hero_{model}.json').read_text(encoding='utf-8'));size=meta['sprite']['original_size']
-  heroes.append(dict(id=mid,head=headpath,frame='Assets/Data/Widgets/BattleEntry/Images/'+('hero_head_epic_frame_native.png' if mid in [127,139,143] else 'hero_head_frame_native.png'),body=bodypath,bodySize=size,model='hero_'+str(model),gatheringPartScale=next((m['mesh']['scale']['x'] for m in source_models if m['id']==mid),1.053 if mid==125 else 1)))
+  heroes.append(dict(id=mid,head=headpath,frame='Assets/Data/Widgets/Battle/Images/'+('hero_head_epic_frame_native.png' if mid in [127,139,143] else 'hero_head_frame_native.png'),body=bodypath,bodySize=size,model='hero_'+str(model),gatheringPartScale=next((m['mesh']['scale']['x'] for m in source_models if m['id']==mid),1.053 if mid==125 else 1)))
  rewards=[]
  for iid,name in [(81001,'big_whistle'),(70008,'big_zuanshi')]:
-  path='Assets/Data/Widgets/BattleEntry/Images/reward_'+name+'_native.png';_,record=native('CommonIcon/'+name+'.png','reward_'+name+'_native',path);rewards.append(dict(id=iid,icon=path))
+  path='Assets/Data/Widgets/Battle/Images/reward_'+name+'_native.png';_,record=native('CommonIcon/'+name+'.png','reward_'+name+'_native',path);rewards.append(dict(id=iid,icon=path))
  playids={r['ID'] for r in req['sheets'][-1]['mergeRows']}
  sourceplay=json.loads((ROOT/'research/config-study/tables/tbskillplay.json').read_text(encoding='utf-8'))
  plays=[]

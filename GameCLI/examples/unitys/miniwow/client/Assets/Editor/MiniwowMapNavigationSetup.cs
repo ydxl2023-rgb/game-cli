@@ -12,7 +12,7 @@ public static class MiniwowMapNavigationSetup
     private const string requestPath = "Library/miniwow-map-navigation.request";
 
     /// <summary>Product map prefab whose GUID and Metadata remain owned by Unity.</summary>
-    private const string prefabPath = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+    private const string prefabPath = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
 
     /// <summary>Registers an edit-mode request handler.</summary>
     static MiniwowMapNavigationSetup()

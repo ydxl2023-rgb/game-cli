@@ -13,10 +13,10 @@ using Object = UnityEngine.Object;
 public static class MiniwowBattleMapCellSetup
 {
     /// <summary>Existing Widget prefab whose Metadata bindings remain authoritative.</summary>
-    private const string page = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+    private const string page = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
 
     /// <summary>System-owned asset directory for original cell art and native clips.</summary>
-    private const string folder = "Assets/Data/Widgets/BattleEntry/";
+    private const string folder = "Assets/Data/Widgets/Battle/";
 
     /// <summary>Recovered source records and authoring evidence.</summary>
     private const string evidence = "../tools/first-battle/fidelity/exact/";

@@ -97,10 +97,10 @@ for height in [1920, 2160, 2340, 2400]:
 
 sources = list(CLIENT.glob("Assets/Editor/MiniwowUiAdaptation*.cs")) + [
     CLIENT / "Assets/Scripts/Common/SafeAreaLayout.cs",
-    CLIENT / "Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs",
-    CLIENT / "Assets/Scripts/Systems/BattleEntry/UI/UIBattleEntry.cs",
-    CLIENT / "Assets/Scripts/Systems/BattleEntry/BattleLaneView.cs",
-    CLIENT / "Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs",
+    CLIENT / "Assets/Scripts/Systems/Battle/UI/UIFight.cs",
+    CLIENT / "Assets/Scripts/Systems/Battle/UI/UIBattleEntry.cs",
+    CLIENT / "Assets/Scripts/Systems/Battle/BattleLaneView.cs",
+    CLIENT / "Assets/Scripts/Systems/Battle/BattlePassageView.cs",
 ]
 summary = {
     "scope": "Editor layout, references, isolated room resize, plus live login/opening observations",

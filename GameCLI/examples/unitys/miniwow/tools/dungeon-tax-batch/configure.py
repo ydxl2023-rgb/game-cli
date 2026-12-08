@@ -162,7 +162,7 @@ def main():
     merge(sheet, [dict(ID=event['ID'], BattleID=201001, RequiredTaskID=60432, AreaID=event['AreaId'],
           CostItemID=battle['BattleGroupCost']['Id'], CostAmount=battle['BattleGroupCost']['Num'],
           RewardItemIDs=[item['Id'] for item in event['Reward']], RewardAmounts=[item['Num'] for item in event['Reward']],
-          IconPath='Assets/Data/Widgets/BattleEntry/Images/expl_icon_45.png')])
+          IconPath='Assets/Data/Widgets/Battle/Images/expl_icon_45.png')])
     save(book, ROOT / 'config/propExplore.xlsx')
     book = load_workbook(ROOT / 'config/propVillage.xlsx')
     columns(book['VillageSetting'], [('GemID', 'int')])

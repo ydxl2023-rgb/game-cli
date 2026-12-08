@@ -85,7 +85,7 @@ sources = [
     "client/LocalPackages/com.oathx.widget/Runtime/Metadata/MetadataSyncFactory.cs",
     "client/Assets/Scripts/Common/SafeAreaLayout.cs",
     "client/Assets/Scripts/GamePlugin.cs",
-    "client/Assets/Scripts/Systems/BattleEntry/BattleMapCellView.cs",
+    "client/Assets/Scripts/Systems/Battle/BattleMapCellView.cs",
 ]
 evidence = [
     "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/027-actual-level-insufficient-after-actual-refusal.json",

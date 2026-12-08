@@ -77,7 +77,7 @@ def collect():
     for identity in [125, 127, 129, 133, 138, 139, 143]:
         hero = heroes[identity]
         icon = hero['BodyIcon'].split('/')[-1]
-        body_path = 'Assets/Data/Widgets/BattleEntry/Images/' + icon + '_body.png'
+        body_path = 'Assets/Data/Widgets/Battle/Images/' + icon + '_body.png'
         assert (ROOT / 'client' / body_path).is_file(), body_path
         body_rows.append(dict(ID=identity, BodyIconPath=body_path))
     book = load_workbook(ROOT / 'config/propCommonText.xlsx', data_only=True)

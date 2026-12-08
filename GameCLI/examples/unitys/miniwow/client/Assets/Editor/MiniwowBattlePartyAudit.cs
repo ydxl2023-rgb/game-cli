@@ -17,7 +17,7 @@ public static class MiniwowBattlePartyAudit
     private const string evidence = "../tools/multi-party-battle/b/";
 
     /// <summary>Installed battle widget directory.</summary>
-    private const string widgets = "Assets/Data/Widgets/BattleEntry/";
+    private const string widgets = "Assets/Data/Widgets/Battle/";
 
     /// <summary>Installed original battle room directory.</summary>
     private const string scene = "Assets/Data/Scenes/FirstBattle/";

@@ -268,7 +268,7 @@ public static class MiniwowOpeningEffectsSetup
         var data = source["material"];
         bool standard = (string)data["m_Name"] == "Default-ParticleSystem";
         string destination = (string)source["outputFolder"] ?? folder;
-        bool battle = destination == "Assets/Data/Widgets/BattleEntry/RecoveredSkills";
+        bool battle = destination == "Assets/Data/Widgets/Battle/RecoveredSkills";
         string shaderName = standard ? "Particles/Standard Unlit"
             : battle ? "Miniwow/SourceBattleParticle" : "Miniwow/RecoveredOpeningParticle";
         var shader = Shader.Find(shaderName);

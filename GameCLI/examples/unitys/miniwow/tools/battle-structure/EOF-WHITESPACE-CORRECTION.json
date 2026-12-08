@@ -1,0 +1,31 @@
+{
+  "purpose": "Remove only the extra blank line at the new Legacy file EOF before commit",
+  "methodsAndNonTerminalWhitespaceUnchanged": true,
+  "oneTerminalNewline": true,
+  "previousStagedNormalizedSha256": "d112b88ae9c1d43c769954378c7f9d4610d5704576dc7374cf63f3c0ca1038cb",
+  "currentNormalizedSha256": "b2c55fefdf2e3e7af18f9181cbb9139ed786bc59bea9edbbf4171e59fd71d5fd",
+  "currentSourceSha256": "5a5c54fa1736dad8f5087b460d79f0fcbac425b1fc1480ffe0f259d10ea856ee",
+  "currentChecks": {
+    "final-code.json": true,
+    "final-architecture.json": true
+  },
+  "previousReportsPreservedWithPrefix": "pre-eof-",
+  "runtimeAcceptanceReused": "EOF whitespace only; no Play, save, or product behavior changes",
+  "candidateSha256": "f4357efce8d9ab933b2cc8e31891160f7ab6884be1c949fb0518fa7789a6676e",
+  "realCheckSourceAudit": "EOF-CHECK-SOURCE-AUDIT.json",
+  "firstSameOutputAttemptRejected": "EEXIST, create-new output protection; old passed report was initially mistaken for a fresh result. Preserved failure stdout and genuinely regenerated reports.",
+  "rawSourceChecks": [
+    {
+      "kind": "code",
+      "exit": 0,
+      "verified": 42,
+      "mismatches": []
+    },
+    {
+      "kind": "architecture",
+      "exit": 0,
+      "verified": 261,
+      "mismatches": []
+    }
+  ]
+}

@@ -186,7 +186,7 @@ public static class MiniwowDungeonTaxSetup
         {
             PrefabUtility.UnloadPrefabContents(root);
         }
-        string pagePath = "Assets/Data/Widgets/BattleEntry/UIFight.prefab";
+        string pagePath = "Assets/Data/Widgets/Battle/UIFight.prefab";
         var page = PrefabUtility.LoadPrefabContents(pagePath);
         try
         {

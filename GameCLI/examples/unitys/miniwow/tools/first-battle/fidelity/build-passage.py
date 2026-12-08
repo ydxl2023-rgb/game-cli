@@ -7,7 +7,7 @@ root = Path(__file__).resolve().parents[3]
 out = Path(__file__).resolve().parent
 art = root / 'extracted-resources'
 fg = art / 'fairygui'
-dest = 'Assets/Data/Widgets/BattleEntry/Images'
+dest = 'Assets/Data/Widgets/Battle/Images'
 assets = {}
 def node(name, kind, rect, parent=None, sprite=None, size=30, color='#FFEDC6'):
     x,y,w,h = rect

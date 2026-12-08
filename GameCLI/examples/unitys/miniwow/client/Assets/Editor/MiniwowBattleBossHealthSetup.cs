@@ -13,7 +13,7 @@ public static class MiniwowBattleBossHealthSetup
     private const string source = "../tools/first-battle/fidelity/presentation-source/";
 
     /// <summary>Native Boss resources owned by the battle page.</summary>
-    private const string folder = "Assets/Data/Widgets/BattleEntry/Health/Boss/";
+    private const string folder = "Assets/Data/Widgets/Battle/Health/Boss/";
 
     /// <summary>Original source pixels expressed in the native 1080 canvas.</summary>
     private const float units = 1.5f;

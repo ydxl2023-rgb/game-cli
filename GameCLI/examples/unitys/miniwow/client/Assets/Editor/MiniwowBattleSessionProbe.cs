@@ -380,7 +380,7 @@ public static class MiniwowBattleSessionProbe
     /// <summary>Reads each displayed target bar and pauses the first real Spine track while advancing the view clock.</summary>
     private static object Playback(FightLane path, int speed)
     {
-        var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/BattleEntry/UIFight.prefab").GetComponent<UIFight>();
+        var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/Battle/UIFight.prefab").GetComponent<UIFight>();
         var model = (SkeletonDataAsset)typeof(UIFight).GetMethod("FindModel", flags | BindingFlags.Public).Invoke(prefab, new object[] { path.hero.modelId });
         var template = Field<BattleLaneView>(prefab, "room");
         var lane = UnityEngine.Object.Instantiate(template);

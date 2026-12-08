@@ -57,9 +57,9 @@ sources = [
     'research/code-study/managed/decompiled/HotUpdate/Zombie/DungeonProxy.cs',
     'research/code-study/managed/decompiled/HotUpdate/Zombie/SceneManager.cs',
     'research/code-study/managed/decompiled/HotUpdate/Zombie/UILoadingFadeOutView.cs',
-    'client/Assets/Scripts/Systems/BattleEntry/BattleLaneView.cs',
-    'client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs',
-    'client/Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs',
+    'client/Assets/Scripts/Systems/Battle/BattleLaneView.cs',
+    'client/Assets/Scripts/Systems/Battle/FightRuntime.cs',
+    'client/Assets/Scripts/Systems/Battle/BattlePassageView.cs',
     'client/Assets/Plugins/DOTween/DOTween.dll']
 source_records = [{'path': relative, 'sha256': hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()}
                   for relative in sources]

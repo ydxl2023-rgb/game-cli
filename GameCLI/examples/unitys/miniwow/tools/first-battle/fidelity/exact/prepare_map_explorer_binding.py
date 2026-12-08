@@ -18,14 +18,14 @@ def main():
     heroes = {row["ID"]: row for row in json.loads(source.read_text(encoding="utf8"))}
     rows = []
     footerPaths = {
-        125: "Assets/Data/Widgets/BattleEntry/Images/hero_head_20025_native.png",
-        129: "Assets/Data/Widgets/BattleEntry/Images/hero_head_20029_native.png",
-        133: "Assets/Data/Widgets/BattleEntry/Images/hero_head_20033_native.png",
+        125: "Assets/Data/Widgets/Battle/Images/hero_head_20025_native.png",
+        129: "Assets/Data/Widgets/Battle/Images/hero_head_20029_native.png",
+        133: "Assets/Data/Widgets/Battle/Images/hero_head_20033_native.png",
         138: "Assets/Data/Widgets/Common/Icons/hero_head_20038_native.png"
     }
     qualityFrames = {
-        1: "Assets/Data/Widgets/BattleEntry/Images/hero_head_frame_native.png",
-        2: "Assets/Data/Widgets/BattleEntry/Images/hero_head_epic_frame_native.png"
+        1: "Assets/Data/Widgets/Battle/Images/hero_head_frame_native.png",
+        2: "Assets/Data/Widgets/Battle/Images/hero_head_epic_frame_native.png"
     }
     for identity, footer in footerPaths.items():
         hero = heroes[identity]

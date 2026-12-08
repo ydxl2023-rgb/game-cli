@@ -52,9 +52,9 @@ for url in sorted(urls):
                    "scaleOption": item.get("scaleOption", 0), "scale9Grid": item.get("scale9Grid")})
 for asset in assets:
     asset["destination"] = ("Assets/Data/Widgets/Common/Icons/" if asset["name"].startswith("common_")
-                            else "Assets/Data/Widgets/BattleEntry/Random/") + asset["output"]
+                            else "Assets/Data/Widgets/Battle/Random/") + asset["output"]
     candidates = [ROOT / "client/Assets/Data/Widgets/Common/Icons" / asset["output"],
-                  ROOT / "client/Assets/Data/Widgets/BattleEntry/Images" / asset["output"]]
+                  ROOT / "client/Assets/Data/Widgets/Battle/Images" / asset["output"]]
     existing = next((path for path in candidates if path.exists()
                      and hashlib.sha256(path.read_bytes()).hexdigest() == asset["outputSha256"]), None)
     asset["reusePath"] = existing.relative_to(ROOT / "client").as_posix() if existing else None

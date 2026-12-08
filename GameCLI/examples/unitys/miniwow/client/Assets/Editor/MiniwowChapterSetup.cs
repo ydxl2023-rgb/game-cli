@@ -619,7 +619,7 @@ public static class MiniwowChapterSetup
     /// <summary>Enables the original second boss row without rebuilding the already accepted map.</summary>
     private static void InstallMap()
     {
-        string path = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+        string path = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
         try
         {

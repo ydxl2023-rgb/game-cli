@@ -108,7 +108,7 @@ def main():
     ids=[item["Id"] for gid in battle["NormalMonsterGroup"]+battle["EliteMonsterGroup"] for item in groups[gid]["Monster"]]+[battle["MonsterShow"]]
     nativeModels=json.loads((ROOT/"client/Assets/Data/Jsons/Excels/FightModelConfig.bytes").read_text(encoding="utf8"))["data"]
     nativePlays=json.loads((ROOT/"client/Assets/Data/Jsons/Excels/FightPlayConfig.bytes").read_text(encoding="utf8"))["data"]
-    laneScriptGuid=guid(ROOT/"client/Assets/Scripts/Systems/BattleEntry/BattleLaneView.cs")
+    laneScriptGuid=guid(ROOT/"client/Assets/Scripts/Systems/Battle/BattleLaneView.cs")
     roomDocs=documents(ROOT/"client/Assets/Data/Scenes/FirstBattle/map_0.prefab")
     lane=next(x["data"] for x in roomDocs.values() if x["data"].get("m_Script",{}).get("guid")==laneScriptGuid)
     for field in ["monsterIds","sourceEffectKeys"]:

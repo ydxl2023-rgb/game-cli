@@ -49,7 +49,7 @@ public sealed class ReqBattleRandomGather : UIRequestEvent
 public sealed class ReqBattleEntryClose : UIRequestEvent { }
 
 /// <summary>Displays original entry assets and emits explicit selection intentions.</summary>
-[Config("Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab", WidgetLayer.dialog, cacheWidget: false)]
+[Config("Assets/Data/Widgets/Battle/UIBattleEntry.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
 {
     /// <summary>Original map-cell subtree for the actual single unhandled discovery.</summary>

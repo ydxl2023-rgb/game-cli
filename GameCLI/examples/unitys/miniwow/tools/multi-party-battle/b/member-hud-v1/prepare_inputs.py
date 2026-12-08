@@ -60,7 +60,7 @@ for key, (path, meta) in metadata.items():
         native_source = chosen.relative_to(ROOT).as_posix()
         native_hash = hashlib.sha256(chosen.read_bytes()).hexdigest()
     else:
-        destination = "Assets/Data/Widgets/BattleEntry/MemberHud/" + meta["name"] + ".png"
+        destination = "Assets/Data/Widgets/Battle/MemberHud/" + meta["name"] + ".png"
         guid = None
         action = "native import exact deterministic original atlas crop padded to original canvas"
         native_source = target.relative_to(ROOT).as_posix()

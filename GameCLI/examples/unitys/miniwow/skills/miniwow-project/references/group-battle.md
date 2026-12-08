@@ -10,11 +10,11 @@
 | DungeonProxy.EnterGroupBattle / RecordProgress / FinishGroupBattles | 入场取得战报、记录播放进度、接受最终结果有独立时点。各路结束后处理最终结果，固定 Boss 获胜才记通关。离线预计算得到胜负时，进度仍要等最终结算提交。 |
 | 原表 tbbattle[101001]、tbtask[60111] | 首关至少赢两路。首次入场至结算提交前观察未通关，胜利后回城手动领取 400 金币。重复领取余额不变。另验战败、中途退出和重新登录。 |
 
-上述路线下标错配、开战即通关是早期MW-024的历史缺陷，不能继续当作当前实现事实。当前FightRuntime.OpenRooms按冻结formation中的成员身份/模型创建房间；BattleEntrySystem.OnFinished先核当前Runtime真实完成身份，再沿HomeVillage.SettleFight按场次提交，胜利才报告通关。换位、结算前不通关和重复/迟到拒绝仍是回归判据，但不得为复现旧设计而改回现有机制。既有首关资料见[首战交付记录](../../../tools/first-battle/README.md)；后续多人、101003/101004与英雄138增量见[能力批次交付](../../../tools/next-capability-batch/DELIVERY.md)及其独立报告。能力专项通过不等于自然第四至六章通过。随机材料副本与税金已按2026-12-06用户修订答复批准，其精确本地规则以[本批方案](../../../tools/development-tasks/NEXT-DUNGEON-TAX-BATCH-PLAN.md)为准；旧报告的未批准描述仅保留历史边界，不重复询问。
+上述路线下标错配、开战即通关是早期MW-024的历史缺陷，不能继续当作当前实现事实。当前FightRuntime.OpenRooms按冻结formation中的成员身份/模型创建房间；BattleSystem.OnFinished先核当前Runtime真实完成身份，再沿HomeVillage.SettleFight按场次提交，胜利才报告通关。换位、结算前不通关和重复/迟到拒绝仍是回归判据，但不得为复现旧设计而改回现有机制。既有首关资料见[首战交付记录](../../../tools/first-battle/README.md)；后续多人、101003/101004与英雄138增量见[能力批次交付](../../../tools/next-capability-batch/DELIVERY.md)及其独立报告。能力专项通过不等于自然第四至六章通过。随机材料副本与税金已按2026-12-06用户修订答复批准，其精确本地规则以[本批方案](../../../tools/development-tasks/NEXT-DUNGEON-TAX-BATCH-PLAN.md)为准；旧报告的未批准描述仅保留历史边界，不重复询问。
 
 ## 本地计算如何接入项目规范
 
-沿用[共享编码规范](../../../../../../skills/oathx/development-rules/SKILL.md)和[运行时约定](runtime-conventions.md)。手写类型按现有系统目录放置，沿用命名、私有序列化字段、英文 XML 注释、枚举、导表和 VM 绑定约定。BattleEntryEntity 校验出战资格并返回业务状态，BattleEntrySystem 编排请求与结果通知，FightRuntime 持有场景和播放资源，Widget 负责显示和输入。业务通知走既有应用事件；战报中的每次攻击和受击是可保存的数据记录。可独立验证的纯数值公式允许使用普通 C# 方法。
+沿用[共享编码规范](../../../../../../skills/oathx/development-rules/SKILL.md)和[运行时约定](runtime-conventions.md)。手写类型按现有系统目录放置，沿用命名、私有序列化字段、英文 XML 注释、枚举、导表和 VM 绑定约定。BattleEntryEntity 校验出战资格并返回业务状态，BattleSystem 编排请求与结果通知，FightRuntime 持有场景和播放资源，Widget 负责显示和输入。业务通知走既有应用事件；战报中的每次攻击和受击是可保存的数据记录。可独立验证的纯数值公式允许使用普通 C# 方法。
 
 本地计算增加以下审查项，按实际交付范围验证：
 

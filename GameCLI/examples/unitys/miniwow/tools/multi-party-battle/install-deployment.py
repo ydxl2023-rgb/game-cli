@@ -14,8 +14,23 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def current_manifest(path):
+    # Historical source manifests remain immutable. Only the current installation path is adapted.
+    manifest = json.loads(path.read_text(encoding="utf8"))
+    for asset in manifest["assets"]:
+        asset["path"] = asset["path"].replace("Assets/Data/Widgets/BattleEntry/", "Assets/Data/Widgets/Battle/")
+        asset["file"] = str((path.parent / asset["file"]).resolve())
+    destination = OUTPUT.parent / (path.stem + ".current.json")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf8")
+    records.append({"sourceManifest": str(path), "sourceSha256": digest(path),
+                    "installationManifest": str(destination), "installationSha256": digest(destination)})
+    return destination
+
+
 assert not cli("run", "status")["isPlaying"]
 for row in json.loads((FOLDER / "imports.json").read_text(encoding="utf8")):
+    row["destination"] = row["destination"].replace("Assets/Data/Widgets/BattleEntry/", "Assets/Data/Widgets/Battle/")
     source = ROOT / row["source"]
     metadata = json.loads((ROOT / row["sourceMetadata"]).read_text(encoding="utf8"))
     assert metadata["id"] == row["sourceAssetID"]
@@ -34,9 +49,9 @@ cli("compile", "--wait")
 errors = cli("console", "--type", "error", "--count", "40")
 assert errors["totalCount"] == 0, errors
 for name in ["UIBattleDeploymentSlot", "UIBattleDeploymentHero", "UIBattleDeployment"]:
-    prefab = "Assets/Data/Widgets/BattleEntry/" + name + ".prefab"
+    prefab = "Assets/Data/Widgets/Battle/" + name + ".prefab"
     command = ["ugui", name, "--json", str(FOLDER / (name + ".json")), "--manifest",
-               str(FOLDER / (name + ".materials.json")), "--prefab", prefab, "--no-scene-replace"]
+               str(current_manifest(FOLDER / (name + ".materials.json"))), "--prefab", prefab, "--no-scene-replace"]
     preview = cli(*command, "--dry-run")
     assert not preview.get("issues"), preview
     records.append({"name": name, "preview": preview, "generated": cli(*command)})

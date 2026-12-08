@@ -43,8 +43,8 @@ for record in imports["assets"]:
     original = objects[(record["source_file"], record["path_id"])].read_typetree()
     samplers.append({"destination": record["destination"], "sourceCAB": record["source_file"],
                      "sourcePathID": record["path_id"], "settings": original["m_TextureSettings"]})
-proof = {"shader": "Assets/Data/Widgets/BattleEntry/SourceBattleParticle.shader",
-         "shaderSha256": hashlib.sha256((ROOT / "client/Assets/Data/Widgets/BattleEntry/SourceBattleParticle.shader").read_bytes()).hexdigest(),
+proof = {"shader": "Assets/Data/Widgets/Battle/SourceBattleParticle.shader",
+         "shaderSha256": hashlib.sha256((ROOT / "client/Assets/Data/Widgets/Battle/SourceBattleParticle.shader").read_bytes()).hexdigest(),
          "originalShaderSha256": known["sourceSha256"], "materials": materials, "samplers": samplers,
          "imports": assetImports, "limitation": "Keyword/program reuse is static evidence; R still checks rendered particles and cleanup."}
 (HERE / "hero138-effect-proof.json").write_text(json.dumps(proof, indent=2), encoding="utf-8")

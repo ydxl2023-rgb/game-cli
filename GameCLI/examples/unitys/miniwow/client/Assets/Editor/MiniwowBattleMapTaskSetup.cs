@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 public static class MiniwowBattleMapTaskSetup
 {
     /// <summary>Existing page whose task text remains bound to its VM.</summary>
-    private const string page = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+    private const string page = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
 
     /// <summary>Retained original TaskCom records and padded source images.</summary>
     private const string evidence = "../tools/first-battle/fidelity/exact/";

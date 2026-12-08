@@ -16,7 +16,7 @@ public sealed class ReqFightSwap : UIRequestEvent
 }
 
 /// <summary>Displays the three live room cameras in the group battle HUD.</summary>
-[Config("Assets/Data/Widgets/BattleEntry/UIFight.prefab", WidgetLayer.dialog, cacheWidget: false)]
+[Config("Assets/Data/Widgets/Battle/UIFight.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIFight : UIWidget<VMFight>
 {
     /// <summary>Original map_11 room template used only by actual random encounters.</summary>

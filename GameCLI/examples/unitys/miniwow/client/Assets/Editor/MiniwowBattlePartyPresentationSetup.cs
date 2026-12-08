@@ -20,7 +20,7 @@ public static class MiniwowBattlePartyPresentationSetup
     private const string scene = "Assets/Data/Scenes/FirstBattle/";
 
     /// <summary>Existing battle page folder.</summary>
-    private const string widgets = "Assets/Data/Widgets/BattleEntry/";
+    private const string widgets = "Assets/Data/Widgets/Battle/";
 
     /// <summary>Plans or applies the frozen original bindings without resetting prior room authoring.</summary>
     /// <param name="dryRun">Whether only reviewed source and destination bindings are returned.</param>
@@ -122,7 +122,7 @@ public static class MiniwowBattlePartyPresentationSetup
     /// <returns>Validated input counts and the exact reused hero GUIDs.</returns>
     private static JObject ValidateInputs(JObject inputs)
     {
-        Required<Shader>("Assets/Data/Widgets/BattleEntry/SourceBattleParticle.shader");
+        Required<Shader>("Assets/Data/Widgets/Battle/SourceBattleParticle.shader");
         VerifyHash("../tools/multi-party-battle/b/source-skill-shader-v10/samplers.json",
             "371e7f7c1b6702f1d4d09a3855b56b9c25966089edc9b9a0117a060d62d450c9", false);
         var reused = new JArray();
@@ -527,7 +527,7 @@ public static class MiniwowBattlePartyPresentationSetup
             var root = MiniwowOpeningEffectsSetup.CreateEffect(sourceEffect);
             try
             {
-                string path = "Assets/Data/Widgets/BattleEntry/RecoveredSkills/" + root.name + ".prefab";
+                string path = "Assets/Data/Widgets/Battle/RecoveredSkills/" + root.name + ".prefab";
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally { Object.DestroyImmediate(root); }
@@ -544,7 +544,7 @@ public static class MiniwowBattlePartyPresentationSetup
 
         string file = Path.GetFileName(name);
         string folder = file == "ef_yx_1_attack" || file == "ef_yx_1_attack_hit"
-            ? scene + "Effects/" : "Assets/Data/Widgets/BattleEntry/RecoveredSkills/";
+            ? scene + "Effects/" : "Assets/Data/Widgets/Battle/RecoveredSkills/";
 
         return Required<GameObject>(folder + file + ".prefab");
     }

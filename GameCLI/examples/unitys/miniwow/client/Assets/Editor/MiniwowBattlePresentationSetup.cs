@@ -43,7 +43,7 @@ public static class MiniwowBattlePresentationSetup
         var pages = new JArray();
         foreach (string name in new[] { "UIBattlePassage", "UIFight" })
         {
-            string path = "Assets/Data/Widgets/BattleEntry/" + name + ".prefab";
+            string path = "Assets/Data/Widgets/Battle/" + name + ".prefab";
             var root = PrefabUtility.LoadPrefabContents(path);
             try
             {

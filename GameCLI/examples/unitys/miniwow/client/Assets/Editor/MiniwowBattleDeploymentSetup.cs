@@ -16,7 +16,7 @@ public static class MiniwowBattleDeploymentSetup
     private const string input = "../tools/multi-party-battle/a/formation-design/ui-input-v6/";
 
     /// <summary>Product-owned deployment prefab folder.</summary>
-    private const string folder = "Assets/Data/Widgets/BattleEntry/";
+    private const string folder = "Assets/Data/Widgets/Battle/";
 
     /// <summary>Plans or binds the three formally imported source deployment prefabs.</summary>
     /// <param name="dryRun">Whether only inputs and required formal prefabs are returned.</param>

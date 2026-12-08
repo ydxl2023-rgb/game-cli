@@ -29,6 +29,9 @@ def main():
         for row in sheet['rows']:
             exported = data[str(row[0])]
             for column, value in zip(sheet['columns'], row):
+                # Preserve the historical source manifest while comparing the current asset location.
+                if isinstance(value, str):
+                    value = value.replace('Assets/Data/Widgets/BattleEntry/', 'Assets/Data/Widgets/Battle/')
                 if (sheet['name'] == 'HomeBuildingGoods' and column[0] == 'RecoveryPercent'
                         and row[0] in approved_inn_recovery):
                     assert value in (-1, 5)

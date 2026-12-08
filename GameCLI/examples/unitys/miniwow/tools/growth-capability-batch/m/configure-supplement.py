@@ -24,7 +24,7 @@ horn = dict(ID=1, CostItemID=native['CostItemID'], CostAmount=native['CostItemNu
             ResetUtcOffsetHours=8)
 columns('propExplore.xlsx', 'ExploreHornSetting', [(key, 'int') for key in horn])
 merge('propExplore.xlsx', 'ExploreHornSetting', [horn])
-merge('propExplore.xlsx', 'ExploreRandomEvent', [dict(ID=1, IconPath='Assets/Data/Widgets/BattleEntry/Random/expl_icon_45.png')])
+merge('propExplore.xlsx', 'ExploreRandomEvent', [dict(ID=1, IconPath='Assets/Data/Widgets/Battle/Random/expl_icon_45.png')])
 building = contract['homeBuildingOriginal']
 merge('propHomeBuilding.xlsx', 'HomeBuilding', [dict(ID=60002, FeatureID=building['Feature']['value'],
       NameTextID=30601, NpcNameTextID=30642, InitialModel=building['InitialModelPath'],

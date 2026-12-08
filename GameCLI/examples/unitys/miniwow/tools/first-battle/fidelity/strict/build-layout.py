@@ -211,7 +211,7 @@ manifest = json.loads((FOLDER/"UIFight.materials.json").read_text(encoding="utf8
 if not any(a["id"]=="lane_edge_mask" for a in manifest["assets"]):
     manifest["assets"].append(dict(id="lane_edge_mask",
         file="../../extracted-resources/fairygui/GroupBattle/Imgs/fight_bg_23.png",
-        path="Assets/Data/Widgets/BattleEntry/Images/fight_bg_23.png",
+        path="Assets/Data/Widgets/Battle/Images/fight_bg_23.png",
         usedBy=["LaneVignette"+str(i) for i in range(3)]))
 (FOLDER/"UIFight.materials.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf8")
 path=FOLDER/"fidelity/BattlePassage.json"
@@ -262,7 +262,7 @@ def asset(identity,source,names):
     if not any(a["id"]==identity for a in manifest["assets"]):
         manifest["assets"].append(dict(id=identity,
             file="../../../extracted-resources/fairygui/"+source,
-            path="Assets/Data/Widgets/BattleEntry/Images/"+Path(source).name,usedBy=names))
+            path="Assets/Data/Widgets/Battle/Images/"+Path(source).name,usedBy=names))
 asset("route_health_back","GroupBattle/Imgs/fight_bg_1.png",["RouteHealthBack"+str(i) for i in range(3)])
 asset("route_health","Level/images/expl_bg_52.png",["RouteHealth"+str(i) for i in range(3)])
 asset("detail_drawer","GroupBattle/Imgs/expl_bg_49.png",["DetailToggle"])

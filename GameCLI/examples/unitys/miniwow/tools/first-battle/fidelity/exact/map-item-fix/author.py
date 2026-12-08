@@ -28,11 +28,11 @@ for operation in operations:
     else:
         raise RuntimeError('Native author did not complete: ' + operation)
     record = {'operation': operation, 'result': value,
-              'mapSha256': hashlib.sha256((ROOT / 'client/Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab').read_bytes()).hexdigest(),
-              'fightSha256': hashlib.sha256((ROOT / 'client/Assets/Data/Widgets/BattleEntry/UIFight.prefab').read_bytes()).hexdigest()}
+              'mapSha256': hashlib.sha256((ROOT / 'client/Assets/Data/Widgets/Battle/UIBattleEntry.prefab').read_bytes()).hexdigest(),
+              'fightSha256': hashlib.sha256((ROOT / 'client/Assets/Data/Widgets/Battle/UIFight.prefab').read_bytes()).hexdigest()}
     results.append(record)
     (HERE / f'{output_name}.{len(results)}.prefab-snapshot.txt').write_bytes(
-        (ROOT / 'client/Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab').read_bytes())
+        (ROOT / 'client/Assets/Data/Widgets/Battle/UIBattleEntry.prefab').read_bytes())
     (HERE / output_name).write_text(json.dumps(results, indent=2), encoding='utf8')
     print(json.dumps(record), flush=True)
 if len(results) >= 2 and operations[-1] == operations[-2]:

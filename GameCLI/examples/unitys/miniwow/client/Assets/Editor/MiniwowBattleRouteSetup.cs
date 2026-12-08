@@ -14,8 +14,8 @@ public static class MiniwowBattleRouteSetup
     /// <summary>Decoded original component and source provenance.</summary>
     private const string source = "../tools/first-battle/fidelity/room-flow-source/source.json";
 
-    /// <summary>Native source-style route clips owned by the BattleEntry module.</summary>
-    private const string folder = "Assets/Data/Widgets/BattleEntry/Route/";
+    /// <summary>Native source-style route clips owned by the Battle module.</summary>
+    private const string folder = "Assets/Data/Widgets/Battle/Route/";
 
     /// <summary>Original pixel to current canvas conversion retained by the other native components.</summary>
     private const float units = 1.5f;
@@ -62,7 +62,7 @@ public static class MiniwowBattleRouteSetup
         var pages = new JArray();
         foreach (string name in new[] { "UIBattlePassage", "UIFight" })
         {
-            string path = "Assets/Data/Widgets/BattleEntry/" + name + ".prefab";
+            string path = "Assets/Data/Widgets/Battle/" + name + ".prefab";
             var root = PrefabUtility.LoadPrefabContents(path);
             try
             {

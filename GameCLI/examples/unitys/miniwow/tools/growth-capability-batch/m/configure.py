@@ -105,7 +105,7 @@ merge('propExplore.xlsx', 'ExploreRandomEvent', [dict(ID=row['ID'], BattleID=row
       CostItemID=battles[row['TypeEffect']['BattleId']]['BattleGroupCost']['Id'],
       CostAmount=battles[row['TypeEffect']['BattleId']]['BattleGroupCost']['Num'],
       RewardItemIDs=[r['Id'] for r in row['Reward']], RewardAmounts=[r['Num'] for r in row['Reward']],
-      IconPath='Assets/Data/Widgets/BattleEntry/' + ('Images/expl_icon_45_1.png' if row['Quality']
+      IconPath='Assets/Data/Widgets/Battle/' + ('Images/expl_icon_45_1.png' if row['Quality']
                                                  else 'Random/expl_icon_45.png'))
       for row in events])
 

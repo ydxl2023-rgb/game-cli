@@ -75,7 +75,7 @@ def verify(directory):
     heroes = read_table(directory, 'BlacksmithHero')
     original_heroes = {row['ID']: row for row in source('tbhero')}
     for identity in [125, 127, 129, 133, 138, 139, 143]:
-        expected = 'Assets/Data/Widgets/BattleEntry/Images/' + original_heroes[identity]['BodyIcon'].split('/')[-1] + '_body.png'
+        expected = 'Assets/Data/Widgets/Battle/Images/' + original_heroes[identity]['BodyIcon'].split('/')[-1] + '_body.png'
         assert heroes[str(identity)]['BodyIconPath'] == expected
         if not (ROOT / 'client' / expected).is_file():
             missing_assets.add(expected)

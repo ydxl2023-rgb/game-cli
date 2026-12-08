@@ -11,7 +11,7 @@ using UnityEngine.UI;
 public static class MiniwowBattleSceneSetup
 {
     private const string folder = "Assets/Data/Scenes/FirstBattle/";
-    private const string page = "Assets/Data/Widgets/BattleEntry/UIFight.prefab";
+    private const string page = "Assets/Data/Widgets/Battle/UIFight.prefab";
     private const string request = "Library/MW024/rebuild.request";
     private const string result = "Library/MW024/rebuild.result";
 
@@ -326,7 +326,7 @@ public static class MiniwowBattleSceneSetup
             }
             MiniwowBattlePassageSetup.Install(hud,data);
             data.ApplyModifiedPropertiesWithoutUndo();
-            if (File.Exists("Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.prefab"))
+            if (File.Exists("Assets/Data/Widgets/Battle/Numbers/BattleText_Damage.prefab"))
                 MiniwowBattleNumberSetup.Apply(hud);
             PrefabUtility.SaveAsPrefabAsset(hud,page);
         }

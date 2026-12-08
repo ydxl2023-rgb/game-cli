@@ -295,11 +295,11 @@ for model in (20025,20029,20033):
     if row is None:
         row=dict(id=name,usedBy=[])
         manifest["assets"].append(row)
-    row.update(file=f"exact/{name}.png",path=f"Assets/Data/Widgets/BattleEntry/Images/{name}.png")
+    row.update(file=f"exact/{name}.png",path=f"Assets/Data/Widgets/Battle/Images/{name}.png")
 art(manifest,"exact_head_frame","Common/images/common_bg_4_0.png",
     [prefix+"HeadFrame"+str(i) for prefix in ("Gather","Result") for i in range(3)],"../../../")
 row=next(a for a in manifest["assets"] if a["id"]=="exact_head_frame")
-row.update(file="exact/hero_head_frame_native.png",path="Assets/Data/Widgets/BattleEntry/Images/hero_head_frame_native.png")
+row.update(file="exact/hero_head_frame_native.png",path="Assets/Data/Widgets/Battle/Images/hero_head_frame_native.png")
 art(manifest,"exact_level_shield","Building/images/jijie_icon_6.png",
     [prefix+"LevelShield"+str(i) for prefix in ("Gather","Result") for i in range(3)],"../../../")
 
@@ -349,7 +349,7 @@ for model in (20025,20029,20033):
     name=f"hero_{model}_body"
     if not any(a["id"]==name for a in manifest["assets"]):
         manifest["assets"].append(dict(id=name,file=f"strict/../exact/hero_{model}_padded.png",
-            path=f"Assets/Data/Widgets/BattleEntry/Images/{name}.png",usedBy=[]))
+            path=f"Assets/Data/Widgets/Battle/Images/{name}.png",usedBy=[]))
 for parent in (gather,result,*(items["GatherTeamGroup"+str(i)] for i in range(3))):
     glow_nodes=[n for n in parent["children"] if n["name"].endswith(("Glow0","Glow1","Glow2"))]
     for n in glow_nodes:

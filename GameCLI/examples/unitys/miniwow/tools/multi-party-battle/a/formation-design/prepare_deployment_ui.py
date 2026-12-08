@@ -74,7 +74,7 @@ def asset(pid,iid,targets=(),name=None):
   out=OUT/(name+'.png');sprite=meta['sprite'];native=Image.new('RGBA',tuple(sprite['original_size']))
   with Image.open(path) as packed:native.alpha_composite(packed.convert('RGBA'),tuple(sprite['offset']))
   native.save(out)
-  dest='Assets/Data/Widgets/BattleEntry/Deployment/Images/'+name+'.png'
+  dest='Assets/Data/Widgets/Battle/Deployment/Images/'+name+'.png'
   IMPORTS[key]=dict(source=str(path.relative_to(ROOT)),sourceMetadata=str(path.with_suffix('.json').relative_to(ROOT)),
    sourceAssetID=meta['id'],sourceParentAssetID=meta['parent_asset_id'],sourceId=meta['source_id'],
    packageId=pid,itemId=iid,atlasAssetId=meta['atlas_texture_asset_id'],sourceSha256=digest(path),

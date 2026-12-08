@@ -1,0 +1,605 @@
+{
+  "role": "implementation-side complete migration regression; independent final review belongs to parent",
+  "rawRuntimeDirectory": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review",
+  "rawCli": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\unity.jsonl",
+  "migrationCli": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-structure\\migration-cli.jsonl",
+  "runtimeFiles": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\actual-deployment-asset-and-cells.json",
+      "sha256": "7620da2328d4d18a126ce2a432498045eb82575652e863a3d4fa9c049f90877a",
+      "bytes": 45732
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\actual-detail-drawer2400.json",
+      "sha256": "b7e08d688754af72c2ebb5bfee9ddc52e4b6022c70f9a056bdf071edbbd86195",
+      "bytes": 1235799
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\actual-fixed-selected.json",
+      "sha256": "3a3bbefa57b3673856c7a034cefd01f3f0d58e07bbaab9a7c32ac9427480001d",
+      "bytes": 876841
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\actual-fixed-stage-list.json",
+      "sha256": "1f6edc1224ede8c1682d89b5a253e4043144e1cd2964fe934b8e3428c48d5758",
+      "bytes": 876841
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\actual-gathering.json",
+      "sha256": "f11581e8ae36e351e3eb4cd9baa3646ae4afb671b46e9346d295aee2cec6da48",
+      "bytes": 1001226
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\actual-hero-operation.json",
+      "sha256": "69666911d46610e6312d9f90eff55a37aed99d03e8d59bc4bbf0abcf94a9c57c",
+      "bytes": 1001846
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\actual-home-heroes-entry.json",
+      "sha256": "559ed7a4a26fd7b4d1e5770fa34973464d95c110ca9dc645bf130d79b1b584ce",
+      "bytes": 3263
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\actual-map.json",
+      "sha256": "8027e2df5b1e4dd1b280fa2d02ebe572c0f3d1ab4af9a94f4bbe5fb812c937bb",
+      "bytes": 875550
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\actual-random-map.json",
+      "sha256": "e2cafad151b34f772a6f7fa04ad66ee54c78819e3fcda368515ed81b5312aede",
+      "bytes": 860284
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\actual-random-preview.json",
+      "sha256": "73ae63986ee6eb5e283adc851614e2dc20a1bd1a0025dadda1754a78e85e0f55",
+      "bytes": 860608
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\after-gather-cancel.json",
+      "sha256": "141a064b649e509b88648e1c5d56fce2f19da8a8509a2d8890118bedc0e75fe1",
+      "bytes": 878727
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\after-interruption-late-owner-cancel-clean.json",
+      "sha256": "8cf03ca2fc002eaece9587846668e5fb61190d6d6fdcca0be7a2624479c307ac",
+      "bytes": 1130596
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\after-real-swap.json",
+      "sha256": "85ed405f0d99e3ec7e46a830b1b2ad1fe3261f9f7fb0431c11ae60230b0c5c6c",
+      "bytes": 1003914
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\completed-fixed-capture.json",
+      "sha256": "d3f41ca7b882c06b059e223ea8a8b4db5188971e7ccb32653e8ba5e5d39f5da0",
+      "bytes": 108539
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\completed-fixed-duplicate.json",
+      "sha256": "f750152e45dc306510411df12c3a41943775140f9788649c4810b85ab9d9ba32",
+      "bytes": 27
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\contracts.json",
+      "sha256": "120bb2f672bc12ef663e4ede03b49cd22ef54ffd836372fcd2aa7ad6ff078b9c",
+      "bytes": 3072
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\current-playback.json",
+      "sha256": "42e9790082ccb58e2b043594d226ed9641727fced783b1c46c326f4ccdd9b64a",
+      "bytes": 984018
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\deployment-tank-filter.json",
+      "sha256": "39c5d995d2d94dbac37dc3d670ea525a999c16c805c7f0129d554dcf5a4969c6",
+      "bytes": 31422
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\deployment2400-loaded.json",
+      "sha256": "9ec1d1e3b76e9ff5bed57a93f925f48ba34f736e8dc93dfbc720bd1d8d3e82d3",
+      "bytes": 1132359
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\final-deployment-after-restart.json",
+      "sha256": "95bcf083c2227686821c2baaacee5c2df30a2d0ba44fce5fb157eacc137c91ed",
+      "bytes": 45732
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\final-inspector-console.json",
+      "sha256": "1d1afddd121bacbc6ba201d80b9dc51e2c074676689a180d19583b8a04114e0d",
+      "bytes": 178
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\final-inspector-UIBattleDeployment.json",
+      "sha256": "2100886e13029cb9716f906c200ae4775bcd8164a61307e0fe505ce648184de6",
+      "bytes": 226143
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\final-inspector-UIBattleEntry.json",
+      "sha256": "22f78ccbdb0f6e2c334eaa8582e49e2f575dd941be15458a0bb496edbadebd2b",
+      "bytes": 47019
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\final-inspector-UIFight.json",
+      "sha256": "145544f3167cee84682c41cdba7573a7b7be249aa2cdf976a807a44d554d60a7",
+      "bytes": 5334
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\fixed101001-actual-playback.json",
+      "sha256": "42468ff39d23a1a72c445ec43feabb44ad784abcb264d6bb2e53ca6dcbbe06b6",
+      "bytes": 984020
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\fixed101001-before-depart.json",
+      "sha256": "3e8db50219ae726bc01f2dd44cd1a41ac13ed302dc4408f260309bbbd66c0ee0",
+      "bytes": 986570
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\fixed101001-real-settlement.json",
+      "sha256": "d29e74ddd02e3e175c8682c8d2a7ecf582a6ad4bb4e67f50227ef0e193e210f4",
+      "bytes": 968626
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\fixed101001-returned.json",
+      "sha256": "001564ee5cfc1b103cdf1014abc9c3aee24607b7a512ae8a3eaed0ced34c32b6",
+      "bytes": 863066
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\fixed101001-stage-pointer.json",
+      "sha256": "f7af09a499f4706582d6fa8aedf2386164bf01fd5a6a8c230e063e868f2d820b",
+      "bytes": 70
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\fresh-stage-pointer.json",
+      "sha256": "117eed213a4ae47481a9c3e986584dcc98680d94bffaa2aff7bdae172784db85",
+      "bytes": 455
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\full-restart-installed-checkpoint.json",
+      "sha256": "cbf8ee54a7d1dfa62023ebdb46500e479e489ce2a311ede7ca825602480f8322",
+      "bytes": 375328
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\full-restart-persistence-contract.json",
+      "sha256": "ad5cc1e60d3e1ce84ea331a230c034bbd3dceb7786ac704451de16f31a2153dc",
+      "bytes": 124
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\full-restart-real-data.json",
+      "sha256": "cda49f34d55c30c947af89d1eccfd3956a36ded9e7da2977c017bfeba06313a5",
+      "bytes": 1130597
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\full-restart-state-verified.json",
+      "sha256": "8ffa314abd08c95cc01d3c6a9d33055a05fe400b49f66573cc7486b751fcc309",
+      "bytes": 1130595
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\home-before-normal-restore.json",
+      "sha256": "4340adc69333f258eea55fec9b0eae1f439fadac3179d8dbc73f27b3789b078f",
+      "bytes": 1130596
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\initial-home.json",
+      "sha256": "d5a26b4362aae675a0900c42baf691d1dc1031769154b7e8a73301b3dd211990",
+      "bytes": 877978
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\inn-loaded-shared-icons.json",
+      "sha256": "0cc4fab6b079d5d231dd36a174851479fa30e1440bd887290456372d3b52b694",
+      "bytes": 10336
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\inn-unaffected-world.json",
+      "sha256": "12b01a8fe920465de06303e6dbdc42191427494368822a7fc2cd0fe753668fbd",
+      "bytes": 25770
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\input-origin.json",
+      "sha256": "f48df6126ed3ed666863f1b7b484ab8f9fe9ca53a77541d5bbc208a5d6fe48bc",
+      "bytes": 409
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\interrupt-stage-pointer.json",
+      "sha256": "ff2e4d82573812ccefc34935ea500f3a9304ee09e5244e090302c5aa2e6c0880",
+      "bytes": 455
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\interrupted-town.json",
+      "sha256": "8b83e858c5ae2867687cd74597b4517e4dbd53d0d05ad39755ebc2b1e1834d4d",
+      "bytes": 1130551
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\legacy-current.json",
+      "sha256": "afd7fc9f12557c5720039a4ef0bf373ac669267a03c628e2287b7eee18cae047",
+      "bytes": 1130508
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\legacy-format3-actual-archived-prepare.json",
+      "sha256": "706969615329a60f235be59bf2b25950c93c6d6c2ad041c0956ce30a14699a9d",
+      "bytes": 140621
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\legacy-format3-native-gathering.json",
+      "sha256": "180be66d8b72d842955e6ab129596dc273e459f9ad41dabf50bc5074ae98c7bb",
+      "bytes": 1320116
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\legacy-format3-real-finished.json",
+      "sha256": "1b4d0124ebe6a9be72cb7c8dde91b61dc10c2a0aa4b7af42cde4c2c14fb0ec2d",
+      "bytes": 1142435
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\legacy-format3-return.json",
+      "sha256": "5db5a0c883bd9527da43f316ee15727b73653a2160448495405fbdb2782a4f66",
+      "bytes": 1130506
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\legacy-format3-source.json",
+      "sha256": "01e6c7209c8917ef7a65aabc9e7e8b4ca659a962d029a1b10f3fc8390e62db13",
+      "bytes": 381
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\legacy-stage-pointer.json",
+      "sha256": "be82d6b9ec937eb87ed18befb29bcd37b35c263d38165e4e57807851bb45a852",
+      "bytes": 455
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\metadata-UIBattleDeployment.json",
+      "sha256": "c6f671b82f0d2e72cd84b2af382fec3ceee016e175e0fb40ffd35c67e1cd35ed",
+      "bytes": 226045
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\metadata-UIBattleEntry.json",
+      "sha256": "7bc950f06fc703e70c2519114ebdc896525fb1c27b0326b6b9bead562a092006",
+      "bytes": 46921
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\metadata-UIFight.json",
+      "sha256": "d4db5342054964ce6dfa676394aec3fb9b057a21c0575b368af8efaf65cf5330",
+      "bytes": 5236
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\native-inspector-configuration-before-after.json",
+      "sha256": "2dc639fd1fcfe5db404eed9f55846d8d4c5b48e67594f07a4d158a34d60d8d9d",
+      "bytes": 244
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\old-report-detached-duplicate.json",
+      "sha256": "f750152e45dc306510411df12c3a41943775140f9788649c4810b85ab9d9ba32",
+      "bytes": 27
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\old-report-json-capture.json",
+      "sha256": "004b4737db92ffd3bda2234085f95a08e2f462706fb4befb053e2e7ce6184cca",
+      "bytes": 123504
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\original-hero-operation.json",
+      "sha256": "c9a7eb02e07d04762d54733d734d52b155efb0afad24329501bc4a54fde2e4e3",
+      "bytes": 1001351
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391413680388300-UILogin-EnterClick.json",
+      "sha256": "79fb06040b0e569ec71c79bba4d1d849ae337b620eb79468d05fd2e73852b794",
+      "bytes": 245
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391446016463900-UIHome-MapClick.json",
+      "sha256": "5902ea2acbf38271c78574b836a27bf56c1638a58819d571deb1ceedc8f96fc1",
+      "bytes": 239
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391451006415500-UIBattleEntry-StageClick.json",
+      "sha256": "f9b854f7b434683f42f8495cc0cbb2200f76063050c837f0493fabae8ce009c2",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391478260965700-UIBattleEntry-GatherClick.json",
+      "sha256": "95c9b5b4c36a71c46c333effce5af9bdcdda925b77fb90daa56c647c781a95fe",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391555634514100-UIFight-HeroSwap.json",
+      "sha256": "e5bdcf3623b090669e19c9943036c14f6efc192ae6bb650f3d65d7a2c62cf067",
+      "bytes": 251
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391556976089400-UIFight-GatherBack.json",
+      "sha256": "4f1eab730c1072a2d2741ff35b88e42c0468a947fd5042bcda5765a8622e4caa",
+      "bytes": 245
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391575698202700-UIHome-MapClick.json",
+      "sha256": "5902ea2acbf38271c78574b836a27bf56c1638a58819d571deb1ceedc8f96fc1",
+      "bytes": 239
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391577212875100-UIBattleEntry-StageClick.json",
+      "sha256": "f9b854f7b434683f42f8495cc0cbb2200f76063050c837f0493fabae8ce009c2",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391578425891800-UIBattleEntry-GatherClick.json",
+      "sha256": "95c9b5b4c36a71c46c333effce5af9bdcdda925b77fb90daa56c647c781a95fe",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391580037777100-UIFight-DepartClick.json",
+      "sha256": "33bf0a8bd0d19a85bf31f80d8dec85e4079a10bb58686100201276a2c12f8eae",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391585601706400-UIFight-ContinueClick.json",
+      "sha256": "fd54ed56b5dd1d8f9be42533058437704bfc7d0844ad352b49f681b9709910f4",
+      "bytes": 255
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391614102116000-UIFight-ContinueClick.json",
+      "sha256": "a79ab2a17a758b948c736298829f77630aa7aafc046e9ab7b6c94698f133e2ce",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391622125294000-UIFight-ContinueClick.json",
+      "sha256": "315122bd6c9fcd884e83afb8ef4b6a4de94b917ea2c830cee072659f8f5242c0",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391681339731800-UIHome-MapClick.json",
+      "sha256": "5902ea2acbf38271c78574b836a27bf56c1638a58819d571deb1ceedc8f96fc1",
+      "bytes": 239
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391693340553900-UIBattleEntry-RandomEventClick.json",
+      "sha256": "ab86359bd7f985ba58f85c87df514139e6848c9412881032aea09a516bb96fda",
+      "bytes": 275
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391711445523100-UIBattleEntry-RandomGatherClick.json",
+      "sha256": "ae4c936c1dbc0123fa8532074bcb3bdd2afc8b1a55e6dcc32349afc73eef31f7",
+      "bytes": 261
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391713848429400-UIFight-DepartClick.json",
+      "sha256": "33bf0a8bd0d19a85bf31f80d8dec85e4079a10bb58686100201276a2c12f8eae",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391720175906800-UIFight-ContinueClick.json",
+      "sha256": "a79ab2a17a758b948c736298829f77630aa7aafc046e9ab7b6c94698f133e2ce",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391753941941600-UIFight-ContinueClick.json",
+      "sha256": "315122bd6c9fcd884e83afb8ef4b6a4de94b917ea2c830cee072659f8f5242c0",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391802239590400-UIHome-MapClick.json",
+      "sha256": "5902ea2acbf38271c78574b836a27bf56c1638a58819d571deb1ceedc8f96fc1",
+      "bytes": 239
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391803083329000-UIBattleEntry-StageClick.json",
+      "sha256": "f9b854f7b434683f42f8495cc0cbb2200f76063050c837f0493fabae8ce009c2",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391806072884600-UIFight-DepartClick.json",
+      "sha256": "33bf0a8bd0d19a85bf31f80d8dec85e4079a10bb58686100201276a2c12f8eae",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391811098608900-UIFight-ContinueClick.json",
+      "sha256": "a79ab2a17a758b948c736298829f77630aa7aafc046e9ab7b6c94698f133e2ce",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391839193265900-UIFight-ContinueClick.json",
+      "sha256": "315122bd6c9fcd884e83afb8ef4b6a4de94b917ea2c830cee072659f8f5242c0",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391891165080100-UIBattleDeployment-TankClick.json",
+      "sha256": "2053880b8433a4f47578a665eab58f58a208d33fe8b59fb4d17af533597e8da9",
+      "bytes": 245
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391892125368800-UIBattleDeployment-AllClick.json",
+      "sha256": "9beaa22bbafaf8d075f21fdb9b369b81a787235491816f24b7ba137c0d6b90e1",
+      "bytes": 241
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391892450635600-UIBattleDeployment-CloseClick.json",
+      "sha256": "4f8b86e746ba07b1927056dcf5cbef1c5d8f9bae5db287f33e136be4f3ecf3f0",
+      "bytes": 247
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391892977582100-UIHome-MapClick.json",
+      "sha256": "632a5c713243134bacc0d8e7072243cc40dc45c3c110313b02dc3218eab321f5",
+      "bytes": 239
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391894071456500-UIBattleEntry-StageClick.json",
+      "sha256": "1ae982cb06de0213cad898c5f0dcfb21399dafb7aea38a88aa10665ed15dcae9",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391894978913600-UIBattleEntry-GatherClick.json",
+      "sha256": "b171a4ca873bdb9ddc25afed201e902d83b6cfeda39f92621624b6a764e99623",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391929357250000-UIFight-DepartClick.json",
+      "sha256": "33bf0a8bd0d19a85bf31f80d8dec85e4079a10bb58686100201276a2c12f8eae",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391936719597600-UIFight-DetailToggle.json",
+      "sha256": "ed4b6cf0ed8ab9112ebcbecc76c016205217483dba3ab0447a61703c3f6e6e48",
+      "bytes": 245
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391939088750400-UIHome-MapClick.json",
+      "sha256": "632a5c713243134bacc0d8e7072243cc40dc45c3c110313b02dc3218eab321f5",
+      "bytes": 239
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391940078014100-UIBattleEntry-StageClick.json",
+      "sha256": "1ae982cb06de0213cad898c5f0dcfb21399dafb7aea38a88aa10665ed15dcae9",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391941241756000-UIBattleEntry-GatherClick.json",
+      "sha256": "b171a4ca873bdb9ddc25afed201e902d83b6cfeda39f92621624b6a764e99623",
+      "bytes": 249
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391945337039100-UIFight-GatherBack.json",
+      "sha256": "4f1eab730c1072a2d2741ff35b88e42c0468a947fd5042bcda5765a8622e4caa",
+      "bytes": 245
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3391979834212400-UIInn-CloseClick.json",
+      "sha256": "cd644e6b9ee33c35f24c3f001bf6c323f77a904cd7d40387e28de3d490c9891d",
+      "bytes": 241
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3392286702844500-UILogin-EnterClick.json",
+      "sha256": "79fb06040b0e569ec71c79bba4d1d849ae337b620eb79468d05fd2e73852b794",
+      "bytes": 245
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3392329552116200-UIHome-MapClick.json",
+      "sha256": "632a5c713243134bacc0d8e7072243cc40dc45c3c110313b02dc3218eab321f5",
+      "bytes": 239
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3392330386296200-UIBattleEntry-CloseClick.json",
+      "sha256": "fced4028f414549591623194988ef482937bdc23ac5d062e154dc9e2b71635c8",
+      "bytes": 243
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\pointer-3392332108060100-UIBattleDeployment-CloseClick.json",
+      "sha256": "4f8b86e746ba07b1927056dcf5cbef1c5d8f9bae5db287f33e136be4f3ecf3f0",
+      "bytes": 247
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\post-restart-system-assets.json",
+      "sha256": "120bb2f672bc12ef663e4ede03b49cd22ef54ffd836372fcd2aa7ad6ff078b9c",
+      "bytes": 3072
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\random-current.json",
+      "sha256": "c306f6c7d026ab2ba8d126e2be66f6bbe9c746240d3fec0a573331b2e1f341c8",
+      "bytes": 1278921
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\random-duplicate-finished.json",
+      "sha256": "f750152e45dc306510411df12c3a41943775140f9788649c4810b85ab9d9ba32",
+      "bytes": 27
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\random-real-gathering-ready.json",
+      "sha256": "4faa54915e6e431c5c25d0cf076a753ae3d9cae4b3a51b560c88d9a40c4fe1b2",
+      "bytes": 1281473
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\random-real-returned.json",
+      "sha256": "97dc0ea6e0bff2c1a0da107b59680885632f63c11530b7e8a823e32d4d81c3a3",
+      "bytes": 1181143
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\random-real-settlement.json",
+      "sha256": "4d2266d946e6a538e04804f76d699bddcfc21ee02eab239477408c88c6ec6f32",
+      "bytes": 1366371
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\random-report-capture.json",
+      "sha256": "d7ab47987d60b75e6bcb4d9d57c7e043454b2488841eb24a6766c66b475a28d3",
+      "bytes": 188205
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\random-source-before.json",
+      "sha256": "257479ca28322d31702a0c9f6dcb9e0d5237b48b0ae86faec4864e858e52cfd2",
+      "bytes": 862040
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\ready-gathering.json",
+      "sha256": "d79043e4b341fb8991c8e18af27e34012e736845ec8b3810c5c1f3838020294c",
+      "bytes": 1001351
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\real-midfight-close.json",
+      "sha256": "36a4e369c9d6b22ab0fee379b6779ac9d6c3fa1afc6ad0fce60b5f9060383ae0",
+      "bytes": 1691
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\real-retired-owner-late-callbacks.json",
+      "sha256": "86fd6a58fbd412ecc2f46cd7d4432480a06f59003bac2444b0190c3df3ddff85",
+      "bytes": 2253523
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\recording-deployment-and-interruption2400.json",
+      "sha256": "9b10808aa15a134da5977c4bfbe772a91b9002328ab5d57430dba8924c4ac04a",
+      "bytes": 192
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\recording-fixed-map-gathering.json",
+      "sha256": "2a7020af989b9e87de36ffa1f93e40833c809a9c140a74eef06a9fb7bc397d98",
+      "bytes": 180
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\recording-fixed101001-playback.json",
+      "sha256": "5472263460c7dc3ce4c6d1b9beabf27b0bbd4c8035db03316f55675f53095436",
+      "bytes": 181
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\recording-legacy-format3-playback.json",
+      "sha256": "111326a8960e91605c3d114783afe14d0cce8fbca4fd9962f12c5d8f5a2afa76",
+      "bytes": 184
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\recording-random201001-original.json",
+      "sha256": "a4d59257ce623a870fcd00942ed2bb8e5f5d27b490709ef54c1093c40231b5cd",
+      "bytes": 182
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\restoration-summary.json",
+      "sha256": "45b27927a42a14e632d01739e8a6f85353a4c0f3b4c5bd2389bec7f5892234e7",
+      "bytes": 964
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\retained-real-owner.json",
+      "sha256": "a6573df45a54f76288448fd2a4061885283ea4761f57d08b25a25b9406df24c0",
+      "bytes": 55
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\test-checkpoint-before-user-restore.json",
+      "sha256": "cbf8ee54a7d1dfa62023ebdb46500e479e489ce2a311ede7ca825602480f8322",
+      "bytes": 375328
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\unity.jsonl",
+      "sha256": "6168cefcbe4aefa437de3460b6fa37b932508610aebd6cf49244ab839fa4b962",
+      "bytes": 146033583
+    }
+  ],
+  "mediaIndex": "MEDIA-INDEX.json",
+  "nativeExcelValidation": "EXCEL-NATIVE-VALIDATION.json",
+  "candidate": {
+    "path": "FINAL-CANDIDATE.json",
+    "sha256": "f4357efce8d9ab933b2cc8e31891160f7ab6884be1c949fb0518fa7789a6676e"
+  },
+  "protection": "USER-PROTECTION.json",
+  "restoration": "USER-RESTORATION.json",
+  "sourceDrift": "source-drift.json",
+  "code": "final-code.json",
+  "architecture": "final-architecture.json",
+  "compilation": "final-unity-compile.json",
+  "preservedOriginalInspectorErrors": "runtime-console-before-final.json",
+  "nativeInspectorBeforeAfter": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleStructure\\runtime-review\\native-inspector-configuration-before-after.json",
+  "unityCliSkill": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\LocalPackages\\com.oathx.unitycli\\unity-cli\\SKILL.md",
+  "pureEofWhitespaceCorrection": "EOF-WHITESPACE-CORRECTION.json",
+  "pureEofRawSourceAudit": "EOF-CHECK-SOURCE-AUDIT.json"
+}

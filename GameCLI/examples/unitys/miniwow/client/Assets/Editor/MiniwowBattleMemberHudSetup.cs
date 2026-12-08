@@ -16,7 +16,7 @@ public static class MiniwowBattleMemberHudSetup
     private const string inputsPath = "../tools/multi-party-battle/b/member-hud-v1/inputs.json";
 
     /// <summary>The actual page owning the active passage consumer.</summary>
-    private const string pagePath = "Assets/Data/Widgets/BattleEntry/UIFight.prefab";
+    private const string pagePath = "Assets/Data/Widgets/Battle/UIFight.prefab";
 
     /// <summary>Original source pixel to current canvas-unit ratio.</summary>
     private const float units = 1.5f;
