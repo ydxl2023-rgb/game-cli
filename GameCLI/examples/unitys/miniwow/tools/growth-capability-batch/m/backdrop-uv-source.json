@@ -1,0 +1,63 @@
+{
+  "original": "UIManager.BlurPage renders the Stage camera into RT then plain Graphics.Blit; SetBlurBG feeds NTexture/GLoader. This is not a capture of the rendered backbuffer.",
+  "target": "Overlay UI is captured by ScreenCapture.CaptureScreenshotIntoRenderTexture then plain Blit. RawImage.OnPopulateMesh samples uvRect directly; it does not apply the backbuffer API orientation conversion.",
+  "observed": {
+    "graphicsDeviceType": "Direct3D11",
+    "graphicsUVStartsAtTop": true,
+    "platform": "WindowsEditor",
+    "uvRect": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "localScale": [
+      1,
+      1
+    ],
+    "surface": [
+      720,
+      1280
+    ],
+    "issue": "Actual rendered background is vertically inverted while foreground is upright."
+  },
+  "targetConvention": "Installed URP Blitter and RenderingUtils explicitly use graphicsUVStartsAtTop for render-target/backbuffer vertical orientation.",
+  "scope": "Five original screenshot backgrounds only; not camera-rendered particle surfaces or global RawImage behavior.",
+  "validation": "Independent C06 visual direction check pending at freeze. Exact C05 geometry/resources/Inspector dependencies remain unchanged; final acceptance is recorded separately.",
+  "sources": [
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIManager.cs",
+      "sha256": "0a7034c11dff8898d5f9a047e2d28df0dbdf943d784e884b529140efbc5ce304"
+    },
+    {
+      "path": "client/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/RawImage.cs",
+      "sha256": "38b92260bcc7d7b793b95375f9b3aa9ca896a0e775f20d244c1cb9d38042f02b"
+    },
+    {
+      "path": "client/Library/PackageCache/com.unity.render-pipelines.core@14.0.12/Runtime/Utilities/Blitter.cs",
+      "sha256": "b65e0c2f316e245c7cc595f400d75a7f9e1908b998eef227cfc1feea44960402"
+    },
+    {
+      "path": "client/Library/PackageCache/com.unity.render-pipelines.universal@14.0.12/Runtime/RenderingUtils.cs",
+      "sha256": "be0db696787713f024494f487c03b73e042026de6dc077abdbb1f68fc52ba65f"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBattleNumberSetup.cs",
+      "sha256": "0148627399b52f2828690c612dbbd93f3bc18c5360d364dc93dfd3be21e10f4d"
+    },
+    {
+      "path": "client/Assets/Scripts/Common/GrowthPopupBackdrop.cs",
+      "sha256": "a553cc2cebfd4eb3b5a72c220c8c741baa0229615525fa2967c7d5dedbb180ef"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-215039-party-growth-popup-tail-hero139/actual-UIExploreLevel-1920-full-actual-graphics-api-and-uv.json",
+      "sha256": "0f7cb103e325d4d70d28c39aa1765219c63f2916dd5af13df6d4f212dd4020bf"
+    }
+  ],
+  "reviewedCandidate": {
+    "id": "05",
+    "manifestSha256": "1dd534c064a9a129a0e14bb23ee5b8bdffa12b60babe15c0bce799d515b355dc"
+  },
+  "sourceHashesScope": "Actual sources and reviewer metadata read before the UV repair; the product source entry deliberately identifies reviewed C05 base, not the following C06 implementation.",
+  "implementedAdapter": "Set only GrowthPopupBackdrop.snapshot.uvRect at capture submission to (0,1,1,-1) on graphicsUVStartsAtTop APIs, otherwise (0,0,1,1). Keep plain Blit, texture bytes, size, original0.8 shade, parent ownership and cleanup unchanged."
+}

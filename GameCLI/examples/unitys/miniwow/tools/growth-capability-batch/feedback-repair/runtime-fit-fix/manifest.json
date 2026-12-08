@@ -1,0 +1,50 @@
+{
+  "baseManifest": "client/Library/GameCLI/GrowthCapability/candidate04/manifest.json",
+  "baseManifestSha256": "bce0e99bbfaf1ef2f77c0e61ce88645231da32aaabf091b80a6905e017ebd0af",
+  "files": [
+    {
+      "target": "client/Assets/Scripts/Common/GrowthFeedbackMotion.cs",
+      "staged": "tools/growth-capability-batch/feedback-repair/runtime-fit-fix/candidate/client/Assets/Scripts/Common/GrowthFeedbackMotion.cs",
+      "baseSha256": "91a1a4cb7eabf464e999e35bbae07feab7117779b6ea54122246dbe1c0fed492",
+      "newSha256": "824f8a64d4b23489e85a58290a85701142c8210adf29edfc0949e5acd62af3d3"
+    },
+    {
+      "target": "client/Assets/Editor/MiniwowGrowthFeedbackSetup.cs",
+      "staged": "tools/growth-capability-batch/feedback-repair/runtime-fit-fix/candidate/client/Assets/Editor/MiniwowGrowthFeedbackSetup.cs",
+      "baseSha256": "8f42d411e47be019087cf9dd0c7f165e2c77ba38b4defa90a010587981c0d198",
+      "newSha256": "16657424a16b15f8f8557eae73c594c1ffcf9237127d465738814571641d7cd1"
+    }
+  ],
+  "sourceHashes": {
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/UIUtils.cs": "58cfd98ebcbaa0de8716d2422710567e5eba80ef4a0a2e6fd7fb2db467fad03a",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/UIManager.cs": "0a7034c11dff8898d5f9a047e2d28df0dbdf943d784e884b529140efbc5ce304",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/UITipsBar.cs": "103ac71c553cf006f84b3866f03d08513ce99016e5b1cc7713d2ae5aa5fa1a11",
+    "client/LocalPackages/com.oathx.widget.extension/Runtime/Scripts/UISystem.cs": "ca5ad74e067b179be1acc37b40e7a7b3ea46553d46baf354ccdf711e811ba637",
+    "client/LocalPackages/com.oathx.widget/Runtime/IWidget.cs": "d256ee0af13ce4c92d249d03189c6fdec4593be994b9a8f372e5bbdfa60de21f",
+    "client/LocalPackages/com.oathx.widget/Runtime/UIWidget.cs": "9e68c8cad4021eaf93f79f3fe105a15028a9d48d744cc467d2960ef43acaa6b7",
+    "client/LocalPackages/com.oathx.widget/Runtime/Metadata/MetadataSyncFactory.cs": "f5ae974c653e7fd4c42e3388a8bd6dd39602680e90f221e0838191df2352f125",
+    "client/Assets/Scripts/Common/SafeAreaLayout.cs": "07ce7d7ae95b2229c3ad2dfa5a453e1cb554b03f699aa78faa590854869cebc0",
+    "client/Assets/Scripts/GamePlugin.cs": "7ce195885ca99ffc2fe1ee7d492f0843b22af1b5e00407d13957740f84552312",
+    "client/Assets/Scripts/Systems/BattleEntry/BattleMapCellView.cs": "de04475d899866ab1d8b28b44dea606ec77d16731308be3f1627f4329418bdf1"
+  },
+  "failureEvidence": {
+    "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/027-actual-level-insufficient-after-actual-refusal.json": "743fcf6df5cfc877aa0cf12211c338297b5e7744b0c0ba5a1a19651a21bcb2da",
+    "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-210209-party-growth-presentation-hero139/actual-forge-insufficient1100-real-feedback-lifecycle.json": "e18a77368ecf5bb47e1fed89813c7a668b32e7073ea21d30e6cf7a713e980bb3"
+  },
+  "nativeInputs": [
+    {
+      "path": "tools/growth-capability-batch/feedback-repair/runtime-fit-fix/prepare.py",
+      "sha256": "12641d24f3ad113e2759dfcbf40139d9ca780949dca4449ee4c7c83455d5eeb5"
+    }
+  ],
+  "scope": "Actual viewport mapping and activation-time Top+499 for the five existing page-owned tips only.",
+  "unchanged": [
+    "Original four animation curves and native controller",
+    "VMs and Metadata field definitions",
+    "Existing economic entities, costs, receipts, task observers and transaction call order",
+    "Popup backdrop and shared UI root/framework"
+  ],
+  "sharedUnityOperated": false,
+  "playerStorageOperated": false,
+  "acceptancePassed": false
+}

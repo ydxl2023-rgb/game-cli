@@ -1,0 +1,1361 @@
+{
+  "utc": "2026-12-07T12:31:56.034844+00:00",
+  "ComputerUse": false,
+  "UnityOperated": false,
+  "oldManifest": {
+    "path": "client/Library/GameCLI/EquipmentPurchase/candidate04/manifest.json",
+    "sha256": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c"
+  },
+  "currentC03Manifest": {
+    "path": "client/Library/GameCLI/GrowthCapability/candidate03/manifest.json",
+    "sha256": "9ac53835bf6a51fc55ac00fd9539c00f1cdfb9150e740ab96bd9b31ff0a86b4c"
+  },
+  "unchangedDependencies": [
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs",
+      "sha256": "e9270d324308d280859a301661168d4e9fd3096b35ec906330d778ed0557a90b"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs",
+      "sha256": "42c935a5886fb89b863370855a2e6425dc197a45f68751f47897750cb0359b61"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs",
+      "sha256": "9e8293aef287c0006aa1d7fcc62661f13402451c0dea06e3a9fe27b1a74650fd"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Actor/ActorEntity.cs",
+      "sha256": "45fd5fbf161eef91b6a25bd7a011e4d8bc212f6c276f70e87f122840edabe30b"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageDungeon.cs",
+      "sha256": "bb8b762a69cd31d88cac8540f1ad1cdf99f63b0811251009e5caff2f01752ed7"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+      "sha256": "ccc1a70b3aa798965007fdca66f76fe5e72a35bd308227e38d52dd5d0d77c841"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightResolver.cs",
+      "sha256": "9578f0f377b3c428936e179e9ee078d784323b72288ff7d2ae2550842cdbd98f"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/BlacksmithHeroConfig.bytes",
+      "sha256": "4981e553c104a38760d852d2a3e2d72b1982e1d0e546a2d89529df2c68a649e1"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/BlacksmithSettingConfig.bytes",
+      "sha256": "72151dab01994c063c18f0c2a745a11b86324eca1848d649d40899702545cad3"
+    }
+  ],
+  "changedFilesWithExactOldProductionBase": [
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs",
+      "oldProductionBase": "tools/growth-capability-batch/b/base/client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs",
+      "oldSha256": "d82f15c61c692a890e46e541c2dcf22b6114c1616515974908092897fc0eaf9e",
+      "currentSha256": "00968fc0dbff1dbb1136b94d352a551e2062d8c1aed5e4c45eca4d8cf109dc48",
+      "scopedDelta": "only config-classification count additions",
+      "diff": "tools/growth-capability-batch/acceptance/REUSE-BlacksmithEntity.diff"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "oldProductionBase": "tools/growth-capability-batch/b/base/client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "oldSha256": "77792a65cd52931a49cdde76142677053219abbab7b00a3f7dfc369f3250fd13",
+      "currentSha256": "35e661cd71e6917ac82cf34e6b5cd4a344af423bce2f5e76f4dcf132b4cd6090",
+      "scopedDelta": "only building upgrade validation/parameters;equipment/recall/wallet/Commit untouched",
+      "diff": "tools/growth-capability-batch/acceptance/REUSE-HomeVillageEntity.diff"
+    }
+  ],
+  "retainedIndependentRuns": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112440-party-equipment-purchase-boundary-arrival-cancel",
+      "candidate": "5a631dc36eda708466980263a288d8097ffb02cd6dc92a40b4f66a7c2866428a",
+      "scopeResults": {
+        "arrival-cancel-and-restart-result.json": {
+          "cancelled": {
+            "purchaseId": "da5bb4e06a6647cc83f5671f5e2cb6f4",
+            "equipmentId": 2,
+            "heroId": 133,
+            "recipeId": 110003,
+            "price": 113,
+            "committed": false
+          },
+          "actualSecondsAtCancellation": 0.1056758,
+          "economicFieldsEqual": true,
+          "noOldOrderAfterRestart": true
+        },
+        "independent-motion-audit.json": {
+          "trace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-112440-party-equipment-purchase-boundary-arrival-cancel\\arrival-cancel-real-frames.jsonl",
+          "hero": 133,
+          "actor": 7,
+          "observations": {
+            "purchase": {
+              "samples": 91,
+              "first": {
+                "frame": 614,
+                "gameTime": 16.398844648501836,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 0.0,
+                "position": [
+                  -25.37,
+                  35.3,
+                  40.38
+                ],
+                "route": [
+                  [
+                    -25.37,
+                    35.1613922,
+                    40.38
+                  ],
+                  [
+                    -16.333334,
+                    35.1613922,
+                    31.1666679
+                  ],
+                  [
+                    -4.666668,
+                    35.1613922,
+                    28.833334
+                  ],
+                  [
+                    -3.666668,
+                    35.1613922,
+                    28.0
+                  ],
+                  [
+                    -2.06,
+                    35.1613922,
+                    26.14
+                  ]
+                ],
+                "waypoint": 0
+              },
+              "last": {
+                "frame": 704,
+                "gameTime": 18.78701924852794,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 5.572406,
+                "position": [
+                  -3.3370645,
+                  35.1613922,
+                  27.6184273
+                ],
+                "route": [
+                  [
+                    -25.37,
+                    35.1613922,
+                    40.38
+                  ],
+                  [
+                    -16.333334,
+                    35.1613922,
+                    31.1666679
+                  ],
+                  [
+                    -4.666668,
+                    35.1613922,
+                    28.833334
+                  ],
+                  [
+                    -3.666668,
+                    35.1613922,
+                    28.0
+                  ],
+                  [
+                    -2.06,
+                    35.1613922,
+                    26.14
+                  ]
+                ],
+                "waypoint": 4
+              }
+            },
+            "tax-ordinary": {
+              "samples": 0,
+              "first": null,
+              "last": null
+            },
+            "tax-purchase": {
+              "samples": 0,
+              "first": null,
+              "last": null
+            },
+            "Returning": {
+              "samples": 0,
+              "first": null,
+              "last": null
+            },
+            "Recalling": {
+              "samples": 0,
+              "first": null,
+              "last": null
+            },
+            "idle": {
+              "samples": 2,
+              "first": {
+                "frame": 705,
+                "animation": "idle",
+                "effectiveTimeScale": 1.0
+              },
+              "last": {
+                "frame": 706,
+                "animation": "idle",
+                "effectiveTimeScale": 1.0
+              }
+            }
+          },
+          "expectedKinds": [
+            "purchase"
+          ],
+          "assertionsPassed": true,
+          "productAcceptancePassed": false,
+          "scope": "Actual authoritative speed, actual installed Spine gait/multipliers/clocks and positions only."
+        },
+        "scoped-result.json": {
+          "case": "arrival-cancel",
+          "assertionsPassed": true,
+          "productAcceptancePassed": false,
+          "scope": "declared scoped boundary only; independent trace/media review remains required"
+        }
+      },
+      "exactProtectedNamespaceRestored": true,
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112440-party-equipment-purchase-boundary-arrival-cancel/arrival-cancel-and-restart-result.json",
+          "sha256": "448975b169d622da94ca6f3de5a77c0221760650681a691636c4302feafeab3c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112440-party-equipment-purchase-boundary-arrival-cancel/independent-motion-audit.json",
+          "sha256": "a950a6efaff5475ee0750a69823c181572b78631eb146f75f62467020cbd0ad8"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112440-party-equipment-purchase-boundary-arrival-cancel/scoped-result.json",
+          "sha256": "564fdb130aa7c7e004d0bf9a15b5e1ccdaa762cf9c34e82dbbd7620c3bbdf886"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112440-party-equipment-purchase-boundary-arrival-cancel/candidate-before.json",
+          "sha256": "2a9b32fa7472a19137b2c31b2105579ef516672d2bc14a0394b9fbd46d2a2390"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112440-party-equipment-purchase-boundary-arrival-cancel/candidate-after.json",
+          "sha256": "2a9b32fa7472a19137b2c31b2105579ef516672d2bc14a0394b9fbd46d2a2390"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112440-party-equipment-purchase-boundary-arrival-cancel/restoration-summary.json",
+          "sha256": "85381fe93cd4f8c669c72078dcfef5cd15f22791af8b80bc2e41aa37b7e1e07f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112440-party-equipment-purchase-boundary-arrival-cancel/final-editor-status.json",
+          "sha256": "bdc84a109e0acdd463fbebd97fad59b456c678f20aa1741428e85bd1ef8efd06"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112934-party-equipment-purchase-boundary-returning-tax",
+      "candidate": "5a631dc36eda708466980263a288d8097ffb02cd6dc92a40b4f66a7c2866428a",
+      "scopeResults": {
+        "independent-motion-audit.json": {
+          "trace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-112934-party-equipment-purchase-boundary-returning-tax\\returning-tax-real-frames.jsonl",
+          "hero": 133,
+          "actor": 7,
+          "observations": {
+            "purchase": {
+              "samples": 75,
+              "first": {
+                "frame": 1121,
+                "gameTime": 26.532992348540574,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 0.0,
+                "position": [
+                  -19.79,
+                  35.1613922,
+                  16.78
+                ],
+                "route": [
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ],
+                  [
+                    -2.06,
+                    35.1613922,
+                    26.14
+                  ]
+                ],
+                "waypoint": 0
+              },
+              "last": {
+                "frame": 1195,
+                "gameTime": 28.311828348552808,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 4.150617,
+                "position": [
+                  -2.17146134,
+                  35.1613922,
+                  26.0811577
+                ],
+                "route": [
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ],
+                  [
+                    -2.06,
+                    35.1613922,
+                    26.14
+                  ]
+                ],
+                "waypoint": 1
+              }
+            },
+            "tax-ordinary": {
+              "samples": 0,
+              "first": null,
+              "last": null
+            },
+            "tax-purchase": {
+              "samples": 51,
+              "first": {
+                "frame": 1044,
+                "gameTime": 24.509633648500312,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 1.95676267,
+                "position": [
+                  -32.9466667,
+                  35.1613922,
+                  7.68
+                ],
+                "route": [
+                  [
+                    -32.9466667,
+                    35.1613922,
+                    7.68
+                  ],
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ]
+                ],
+                "waypoint": 0
+              },
+              "last": {
+                "frame": 1094,
+                "gameTime": 25.929275148548186,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 5.26925945,
+                "position": [
+                  -19.86989,
+                  35.1613922,
+                  16.7247429
+                ],
+                "route": [
+                  [
+                    -32.9466667,
+                    35.1613922,
+                    7.68
+                  ],
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ]
+                ],
+                "waypoint": 1
+              }
+            },
+            "Returning": {
+              "samples": 32,
+              "first": {
+                "frame": 1012,
+                "gameTime": 23.53125220525544,
+                "speed": 9.6,
+                "animation": "run",
+                "effectiveTimeScale": 2.0,
+                "trackTime": 0.0,
+                "position": [
+                  -41.97,
+                  35.1613922,
+                  6.18
+                ],
+                "route": [
+                  [
+                    -41.97,
+                    35.1613922,
+                    6.18
+                  ],
+                  [
+                    -32.9466667,
+                    35.1613922,
+                    7.68
+                  ]
+                ],
+                "waypoint": 0
+              },
+              "last": {
+                "frame": 1043,
+                "gameTime": 24.481584948545787,
+                "speed": 9.6,
+                "animation": "run",
+                "effectiveTimeScale": 2.0,
+                "trackTime": 1.90066528,
+                "position": [
+                  -32.97031,
+                  35.1613922,
+                  7.67606926
+                ],
+                "route": [
+                  [
+                    -41.97,
+                    35.1613922,
+                    6.18
+                  ],
+                  [
+                    -32.9466667,
+                    35.1613922,
+                    7.68
+                  ]
+                ],
+                "waypoint": 1
+              }
+            },
+            "Recalling": {
+              "samples": 0,
+              "first": null,
+              "last": null
+            },
+            "idle": {
+              "samples": 292,
+              "first": {
+                "frame": 1095,
+                "animation": "idle",
+                "effectiveTimeScale": 1.0
+              },
+              "last": {
+                "frame": 1462,
+                "animation": "idle",
+                "effectiveTimeScale": 1.0
+              }
+            }
+          },
+          "expectedKinds": [
+            "Returning",
+            "tax-purchase",
+            "purchase"
+          ],
+          "assertionsPassed": true,
+          "productAcceptancePassed": false,
+          "scope": "Actual authoritative speed, actual installed Spine gait/multipliers/clocks and positions only."
+        },
+        "independent-queue-audit.json": {
+          "trace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-112934-party-equipment-purchase-boundary-returning-tax\\returning-tax-real-frames.jsonl",
+          "sha256": "952f398d06057889a8a9985acba95c752e90dc9c4be1f89fc5fd61fed537b02f",
+          "mode": "returning",
+          "hero": 133,
+          "actor": 7,
+          "purchaseId": "e9299823c9fd40b4b1be308a65e651c1",
+          "receiptId": "5606d5c7d38b42b9877328041064fe75:133",
+          "acceptedFrame": 1014,
+          "taxSubmittedFrame": 1120,
+          "actualTaxSecondsAtSubmission": 0.51269263,
+          "counterStartedFrame": 1121,
+          "receiptGrossNetTax": [
+            90,
+            72,
+            18
+          ],
+          "scope": "Declared boundary queues/receipts only; no natural income/chapter certification.",
+          "productAcceptancePassed": false,
+          "originalTransferEndpoint": [
+            -32.9466667,
+            35.1613922,
+            7.68
+          ],
+          "stableWorldDispatchId": "b1467fa6620d4941af3289031a32cd73",
+          "worldSamples": 32,
+          "nonmovingDispatchIntentSamples": 1,
+          "assertionsPassed": true
+        },
+        "scoped-result.json": {
+          "case": "returning-tax",
+          "assertionsPassed": true,
+          "productAcceptancePassed": false,
+          "scope": "declared scoped boundary only; independent trace/media review remains required"
+        }
+      },
+      "exactProtectedNamespaceRestored": true,
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112934-party-equipment-purchase-boundary-returning-tax/independent-motion-audit.json",
+          "sha256": "3ea405bcda790cd33f55b6ce557e7c248d23ecc0f37a87cca890d1f6016a309b"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112934-party-equipment-purchase-boundary-returning-tax/independent-queue-audit.json",
+          "sha256": "aec02b357048f5efee225efebd67cc25ccbf4c52f0f15d3955b9b6d66fb2a125"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112934-party-equipment-purchase-boundary-returning-tax/scoped-result.json",
+          "sha256": "e45bf2aa0b12320c24777416d28d30fee1899b85f7ff61e952a55989952dad3d"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112934-party-equipment-purchase-boundary-returning-tax/candidate-before.json",
+          "sha256": "2a9b32fa7472a19137b2c31b2105579ef516672d2bc14a0394b9fbd46d2a2390"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112934-party-equipment-purchase-boundary-returning-tax/candidate-after.json",
+          "sha256": "2a9b32fa7472a19137b2c31b2105579ef516672d2bc14a0394b9fbd46d2a2390"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112934-party-equipment-purchase-boundary-returning-tax/restoration-summary.json",
+          "sha256": "85381fe93cd4f8c669c72078dcfef5cd15f22791af8b80bc2e41aa37b7e1e07f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-112934-party-equipment-purchase-boundary-returning-tax/final-editor-status.json",
+          "sha256": "efab689bc0eb0a323514f801a3a792b26fdb7cdf86f0923d7f06a0dd080e568c"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-113401-party-equipment-purchase-boundary-recalling-tax",
+      "candidate": "5a631dc36eda708466980263a288d8097ffb02cd6dc92a40b4f66a7c2866428a",
+      "scopeResults": {
+        "independent-motion-audit.json": {
+          "trace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-113401-party-equipment-purchase-boundary-recalling-tax\\recalling-tax-real-frames.jsonl",
+          "hero": 133,
+          "actor": 7,
+          "observations": {
+            "purchase": {
+              "samples": 77,
+              "first": {
+                "frame": 730,
+                "gameTime": 18.888384048535954,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 0.0,
+                "position": [
+                  -19.79,
+                  35.1613922,
+                  16.78
+                ],
+                "route": [
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ],
+                  [
+                    -2.06,
+                    35.1613922,
+                    26.14
+                  ]
+                ],
+                "waypoint": 0
+              },
+              "last": {
+                "frame": 806,
+                "gameTime": 20.666385448537767,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 4.14866972,
+                "position": [
+                  -2.17972875,
+                  35.1613922,
+                  26.0767918
+                ],
+                "route": [
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ],
+                  [
+                    -2.06,
+                    35.1613922,
+                    26.14
+                  ]
+                ],
+                "waypoint": 1
+              }
+            },
+            "tax-ordinary": {
+              "samples": 0,
+              "first": null,
+              "last": null
+            },
+            "tax-purchase": {
+              "samples": 52,
+              "first": {
+                "frame": 653,
+                "gameTime": 16.854350948531646,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 2.088912,
+                "position": [
+                  -32.9466667,
+                  35.1613922,
+                  7.68
+                ],
+                "route": [
+                  [
+                    -32.9466667,
+                    35.1613922,
+                    7.68
+                  ],
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ]
+                ],
+                "waypoint": 0
+              },
+              "last": {
+                "frame": 704,
+                "gameTime": 18.279943848552648,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 5.415295,
+                "position": [
+                  -19.81507,
+                  35.1613922,
+                  16.7626629
+                ],
+                "route": [
+                  [
+                    -32.9466667,
+                    35.1613922,
+                    7.68
+                  ],
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ]
+                ],
+                "waypoint": 1
+              }
+            },
+            "Returning": {
+              "samples": 0,
+              "first": null,
+              "last": null
+            },
+            "Recalling": {
+              "samples": 37,
+              "first": {
+                "frame": 616,
+                "gameTime": 15.959102948545478,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 0.0,
+                "position": [
+                  -42.5895424,
+                  35.3,
+                  6.24761438
+                ],
+                "route": [
+                  [
+                    -42.5895424,
+                    35.1613922,
+                    6.24761438
+                  ],
+                  [
+                    -32.9466667,
+                    35.1613922,
+                    7.68
+                  ]
+                ],
+                "waypoint": 0
+              },
+              "last": {
+                "frame": 652,
+                "gameTime": 16.840696748520713,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 2.05705214,
+                "position": [
+                  -32.95995,
+                  35.1613922,
+                  7.678027
+                ],
+                "route": [
+                  [
+                    -42.5895424,
+                    35.1613922,
+                    6.24761438
+                  ],
+                  [
+                    -32.9466667,
+                    35.1613922,
+                    7.68
+                  ]
+                ],
+                "waypoint": 1
+              }
+            },
+            "idle": {
+              "samples": 286,
+              "first": {
+                "frame": 705,
+                "animation": "idle",
+                "effectiveTimeScale": 1.0
+              },
+              "last": {
+                "frame": 1068,
+                "animation": "idle",
+                "effectiveTimeScale": 1.0
+              }
+            }
+          },
+          "expectedKinds": [
+            "Recalling",
+            "tax-purchase",
+            "purchase"
+          ],
+          "assertionsPassed": true,
+          "productAcceptancePassed": false,
+          "scope": "Actual authoritative speed, actual installed Spine gait/multipliers/clocks and positions only."
+        },
+        "independent-queue-audit.json": {
+          "trace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-113401-party-equipment-purchase-boundary-recalling-tax\\recalling-tax-real-frames.jsonl",
+          "sha256": "cf349f52b464705a8b6fb2386af47c40be1b1a4b0f33005bffc7a5fca87da5c9",
+          "mode": "recalling",
+          "hero": 133,
+          "actor": 7,
+          "purchaseId": "85e91b91e7544076a5a70264e7701a0f",
+          "receiptId": "5606d5c7d38b42b9877328041064fe75:133",
+          "acceptedFrame": 615,
+          "taxSubmittedFrame": 729,
+          "actualTaxSecondsAtSubmission": 0.503258169,
+          "counterStartedFrame": 730,
+          "receiptGrossNetTax": [
+            90,
+            72,
+            18
+          ],
+          "scope": "Declared boundary queues/receipts only; no natural income/chapter certification.",
+          "productAcceptancePassed": false,
+          "originalTransferEndpoint": [
+            -32.9466667,
+            35.1613922,
+            7.68
+          ],
+          "stableWorldDispatchId": "629111edd5c74b0c8fdda43e90b90a37",
+          "worldSamples": 37,
+          "nonmovingDispatchIntentSamples": 0,
+          "assertionsPassed": true
+        },
+        "scoped-result.json": {
+          "case": "recalling-tax",
+          "assertionsPassed": true,
+          "productAcceptancePassed": false,
+          "scope": "declared scoped boundary only; independent trace/media review remains required"
+        }
+      },
+      "exactProtectedNamespaceRestored": true,
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-113401-party-equipment-purchase-boundary-recalling-tax/independent-motion-audit.json",
+          "sha256": "6c0bc4d8a22b200c96cb00b9a585f1ff54a9e0f2da62da5c0bb8cd8c74faea72"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-113401-party-equipment-purchase-boundary-recalling-tax/independent-queue-audit.json",
+          "sha256": "feebb8129336dc036ad027efa782b0663383291f03a2022bc11ea526fa228b45"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-113401-party-equipment-purchase-boundary-recalling-tax/scoped-result.json",
+          "sha256": "269d51acd59e4d02c607908878105f2e8bccbd0033074e4ef86efb46611c5940"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-113401-party-equipment-purchase-boundary-recalling-tax/candidate-before.json",
+          "sha256": "2a9b32fa7472a19137b2c31b2105579ef516672d2bc14a0394b9fbd46d2a2390"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-113401-party-equipment-purchase-boundary-recalling-tax/candidate-after.json",
+          "sha256": "2a9b32fa7472a19137b2c31b2105579ef516672d2bc14a0394b9fbd46d2a2390"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-113401-party-equipment-purchase-boundary-recalling-tax/restoration-summary.json",
+          "sha256": "85381fe93cd4f8c669c72078dcfef5cd15f22791af8b80bc2e41aa37b7e1e07f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-113401-party-equipment-purchase-boundary-recalling-tax/final-editor-status.json",
+          "sha256": "7dc35c4e5f8b06bf84baa7ae9ad346c1c75a91ce7fe857d7f7f75d097f297e86"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax",
+      "candidate": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+      "scopeResults": {
+        "independent-rest-queue-ledger-audit.json": {
+          "assertionsPassed": true,
+          "scope": "declared receipt and aggregate overlap after actual paid Rest; not natural income",
+          "sourceHashes": {
+            "rest-tax-priority-verdict.json": "bfe0765ffd8df280958dae55a9d867e158996532ce75c045867896bb07c57db3",
+            "rest-tax-real-frames.jsonl": "877c2b7842664233cd327947f1fc3ae478954b86b3c700449b3870253f0da550",
+            "rest-tax-resumed-real-frames.jsonl": "77041bf2129df181d8738905372b348ec77bbeff0693dd82c76cbbafca2e738c"
+          },
+          "actualRestCharge": 17,
+          "consumedOriginalMeal": 1,
+          "activeRestSamples": 101,
+          "restCompletedFrame": 1470,
+          "taxSubmittedFrame": 1498,
+          "taxClock": 0.506474257,
+          "sameReceiptConservation": [
+            90,
+            72,
+            18
+          ],
+          "counterCommittedFrame": 1621,
+          "counterClock": 0.5106143,
+          "actualSalePrice": 113,
+          "heroWalletBefore": 499916,
+          "heroWalletAfter": 499786,
+          "retiredFrame": 1723,
+          "naturalVisualCleanup": true
+        },
+        "scoped-result.json": {
+          "case": "rest-tax",
+          "assertionsPassed": true,
+          "productAcceptancePassed": false,
+          "scope": "declared scoped boundary only; independent trace/media review remains required"
+        }
+      },
+      "exactProtectedNamespaceRestored": true,
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/independent-rest-queue-ledger-audit.json",
+          "sha256": "7a5ec36f5696d0ad1b3b8f225fa9b6139dffa2045aad1f05d27033d53f1b742f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/scoped-result.json",
+          "sha256": "7b165c920e33ae4f37ecb1cb8352cd7d1cfd98faa74a604c194b3c594d453be5"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/candidate-before.json",
+          "sha256": "d6ec689d88117f84233fef23bb9d466ceb8a4a63cb9ba413c03ad434c65bb635"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/candidate-after.json",
+          "sha256": "d6ec689d88117f84233fef23bb9d466ceb8a4a63cb9ba413c03ad434c65bb635"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/restoration-summary.json",
+          "sha256": "85381fe93cd4f8c669c72078dcfef5cd15f22791af8b80bc2e41aa37b7e1e07f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/final-editor-status.json",
+          "sha256": "03a14af9748f054190a5ea2957445b36586826857aab98e1e1a56ed8bfad9e1a"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120317-party-equipment-purchase-boundary-tax-force",
+      "candidate": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+      "scopeResults": {
+        "independent-motion-audit.json": {
+          "trace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-120317-party-equipment-purchase-boundary-tax-force\\tax-force-real-frames.jsonl",
+          "hero": 133,
+          "actor": 7,
+          "observations": {
+            "purchase": {
+              "samples": 83,
+              "first": {
+                "frame": 1372,
+                "gameTime": 29.11522970540682,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 0.0,
+                "position": [
+                  -19.79,
+                  35.1613922,
+                  16.78
+                ],
+                "route": [
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ],
+                  [
+                    -2.06,
+                    35.1613922,
+                    26.14
+                  ]
+                ],
+                "waypoint": 0
+              },
+              "last": {
+                "frame": 1454,
+                "gameTime": 30.89724600536283,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 4.15803862,
+                "position": [
+                  -2.1399622,
+                  35.1613922,
+                  26.0977859
+                ],
+                "route": [
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ],
+                  [
+                    -2.06,
+                    35.1613922,
+                    26.14
+                  ]
+                ],
+                "waypoint": 1
+              }
+            },
+            "tax-ordinary": {
+              "samples": 280,
+              "first": {
+                "frame": 1048,
+                "gameTime": 23.17331860534614,
+                "speed": 3.2,
+                "animation": "walk",
+                "effectiveTimeScale": 1.0,
+                "trackTime": 0.0,
+                "position": [
+                  -32.9466667,
+                  35.1613922,
+                  7.68
+                ],
+                "route": [
+                  [
+                    -32.9466667,
+                    35.1613922,
+                    7.68
+                  ],
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ]
+                ],
+                "waypoint": 0
+              },
+              "last": {
+                "frame": 1327,
+                "gameTime": 28.157138505368493,
+                "speed": 3.2,
+                "animation": "walk",
+                "effectiveTimeScale": 1.0,
+                "trackTime": 4.983821,
+                "position": [
+                  -19.8302116,
+                  35.1613922,
+                  16.75219
+                ],
+                "route": [
+                  [
+                    -32.9466667,
+                    35.1613922,
+                    7.68
+                  ],
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ]
+                ],
+                "waypoint": 1
+              }
+            },
+            "tax-purchase": {
+              "samples": 1,
+              "first": {
+                "frame": 1347,
+                "gameTime": 28.480276405403856,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 0.0,
+                "position": [
+                  -19.79,
+                  35.1613922,
+                  16.78
+                ],
+                "route": [
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ]
+                ],
+                "waypoint": 0
+              },
+              "last": {
+                "frame": 1347,
+                "gameTime": 28.480276405403856,
+                "speed": 11.2,
+                "animation": "run",
+                "effectiveTimeScale": 2.33333325,
+                "trackTime": 0.0,
+                "position": [
+                  -19.79,
+                  35.1613922,
+                  16.78
+                ],
+                "route": [
+                  [
+                    -19.79,
+                    35.1613922,
+                    16.78
+                  ]
+                ],
+                "waypoint": 0
+              }
+            },
+            "Returning": {
+              "samples": 55,
+              "first": {
+                "frame": 993,
+                "gameTime": 22.201418705342803,
+                "speed": 9.6,
+                "animation": "run",
+                "effectiveTimeScale": 2.0,
+                "trackTime": 0.0,
+                "position": [
+                  -41.97,
+                  35.1613922,
+                  6.18
+                ],
+                "route": [
+                  [
+                    -41.97,
+                    35.1613922,
+                    6.18
+                  ],
+                  [
+                    -32.9466667,
+                    35.1613922,
+                    7.68
+                  ]
+                ],
+                "waypoint": 0
+              },
+              "last": {
+                "frame": 1047,
+                "gameTime": 23.144248005351983,
+                "speed": 9.6,
+                "animation": "run",
+                "effectiveTimeScale": 2.0,
+                "trackTime": 1.88565826,
+                "position": [
+                  -33.0413551,
+                  35.1613922,
+                  7.664259
+                ],
+                "route": [
+                  [
+                    -41.97,
+                    35.1613922,
+                    6.18
+                  ],
+                  [
+                    -32.9466667,
+                    35.1613922,
+                    7.68
+                  ]
+                ],
+                "waypoint": 1
+              }
+            },
+            "Recalling": {
+              "samples": 0,
+              "first": null,
+              "last": null
+            },
+            "idle": {
+              "samples": 341,
+              "first": {
+                "frame": 1328,
+                "animation": "idle",
+                "effectiveTimeScale": 1.0
+              },
+              "last": {
+                "frame": 1753,
+                "animation": "idle",
+                "effectiveTimeScale": 1.0
+              }
+            }
+          },
+          "expectedKinds": [
+            "Returning",
+            "tax-ordinary",
+            "purchase"
+          ],
+          "assertionsPassed": true,
+          "productAcceptancePassed": false,
+          "scope": "Actual authoritative speed, actual installed Spine gait/multipliers/clocks and positions only."
+        },
+        "independent-queue-audit.json": {
+          "trace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-120317-party-equipment-purchase-boundary-tax-force\\tax-force-real-frames.jsonl",
+          "sha256": "a2820497e2965b2a9992a97dd3998fa1c0e042ca33ee5fe6734e1a0e35b2a558",
+          "mode": "tax-force",
+          "hero": 133,
+          "actor": 7,
+          "purchaseId": "5dfd2ee912d945d49b6e512f3b839fcf",
+          "receiptId": "5606d5c7d38b42b9877328041064fe75:133",
+          "acceptedFrame": 1347,
+          "taxSubmittedFrame": 1371,
+          "actualTaxSecondsAtSubmission": 0.5197858,
+          "counterStartedFrame": 1372,
+          "receiptGrossNetTax": [
+            90,
+            72,
+            18
+          ],
+          "scope": "Declared boundary queues/receipts only; no natural income/chapter certification.",
+          "productAcceptancePassed": false,
+          "forceReentryFrame": 1347,
+          "newTaxClockStartedAtZero": true,
+          "assertionsPassed": true
+        },
+        "scoped-result.json": {
+          "case": "tax-force",
+          "assertionsPassed": true,
+          "productAcceptancePassed": false,
+          "scope": "declared scoped boundary only; independent trace/media review remains required"
+        }
+      },
+      "exactProtectedNamespaceRestored": true,
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120317-party-equipment-purchase-boundary-tax-force/independent-motion-audit.json",
+          "sha256": "bca9a5e652a8bf09314f554bf0fc0ad0c6492eab0c2ca073a69d56f3e807204d"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120317-party-equipment-purchase-boundary-tax-force/independent-queue-audit.json",
+          "sha256": "09bf7ed04714ca47662b29310f5fb677e05dec8b4f33a3e609a76d7718d6d7a2"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120317-party-equipment-purchase-boundary-tax-force/scoped-result.json",
+          "sha256": "ec75f61c54b9e0b5b6d8f0562dbccc9084abd55ce3a177a6700ced0c119c10e0"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120317-party-equipment-purchase-boundary-tax-force/candidate-before.json",
+          "sha256": "d6ec689d88117f84233fef23bb9d466ceb8a4a63cb9ba413c03ad434c65bb635"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120317-party-equipment-purchase-boundary-tax-force/candidate-after.json",
+          "sha256": "d6ec689d88117f84233fef23bb9d466ceb8a4a63cb9ba413c03ad434c65bb635"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120317-party-equipment-purchase-boundary-tax-force/restoration-summary.json",
+          "sha256": "85381fe93cd4f8c669c72078dcfef5cd15f22791af8b80bc2e41aa37b7e1e07f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120317-party-equipment-purchase-boundary-tax-force/final-editor-status.json",
+          "sha256": "76e62b1c7102ce7e3d748ec26e85da16c0b32250741f6545e4993a5d4228eb59"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120854-party-equipment-purchase-hospital-priority",
+      "candidate": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+      "scopeResults": {
+        "hospital-priority-scoped-result.json": {
+          "assertionsPassed": true,
+          "actualHospitalDestination": [
+            -26.63,
+            35.1613922,
+            -2.43
+          ],
+          "actualMedicinePrice": 50,
+          "exactMedicineId": 77101,
+          "unpaidTravelWasDeferred": true,
+          "declaredQueueBoundary": true,
+          "naturalIncomeOrChapterClaimed": false,
+          "productAcceptancePassed": false
+        },
+        "independent-hospital-queue-ledger-audit.json": {
+          "assertionsPassed": true,
+          "productAcceptancePassed": false,
+          "scope": "declared unpaid hospital queue; genuine preproduction; actual ordered receipts and original fees, not natural chapter funding",
+          "taxFrame": 262,
+          "tradeFrame": 370,
+          "healingChargeFrame": 979,
+          "actualHospitalPosition": [
+            -26.63,
+            35.1613922,
+            -2.43
+          ],
+          "medicineId": 77101,
+          "medicineConsumed": 1,
+          "personalTrade113": 113,
+          "personalHospital50": 50,
+          "hospitalRevenueBeforeAfter": [
+            0,
+            50
+          ],
+          "blacksmithRevenueBeforeAfter": [
+            0,
+            113
+          ],
+          "traceSha256": "825e14468d2d44da960cf8db6e0a6673b3b150f96f5de2c3dc57e7b6e38f412e"
+        }
+      },
+      "exactProtectedNamespaceRestored": true,
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120854-party-equipment-purchase-hospital-priority/hospital-priority-scoped-result.json",
+          "sha256": "275b9bfa74f9e005c191ebedbc128fea67e4396af9d8f0dc65f20174758693d0"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120854-party-equipment-purchase-hospital-priority/independent-hospital-queue-ledger-audit.json",
+          "sha256": "10b27b0ea57927852e126e7a771e7f9f156b0506b3cc8ce721887688b1bb0801"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120854-party-equipment-purchase-hospital-priority/candidate-before.json",
+          "sha256": "d6ec689d88117f84233fef23bb9d466ceb8a4a63cb9ba413c03ad434c65bb635"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120854-party-equipment-purchase-hospital-priority/candidate-after.json",
+          "sha256": "d6ec689d88117f84233fef23bb9d466ceb8a4a63cb9ba413c03ad434c65bb635"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120854-party-equipment-purchase-hospital-priority/restoration-summary.json",
+          "sha256": "85381fe93cd4f8c669c72078dcfef5cd15f22791af8b80bc2e41aa37b7e1e07f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-120854-party-equipment-purchase-hospital-priority/final-editor-status.json",
+          "sha256": "5ba647d33085446724f3c7b9342f35f9c1a901b2ba12ef8d57b3f9ac316a910d"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart",
+      "candidate": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+      "scopeResults": {
+        "scoped-result.json": {
+          "case": "postcommit-restart",
+          "assertionsPassed": true,
+          "productAcceptancePassed": false,
+          "scope": "declared scoped boundary only; independent trace/media review remains required"
+        }
+      },
+      "exactProtectedNamespaceRestored": true,
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/scoped-result.json",
+          "sha256": "f2003075b348153b0a4504657d795368bca7c65e09411e7894fb46a5da33792e"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/candidate-before.json",
+          "sha256": "709e81580884215c3630cef36a9a4da5ba8392061bd04db9dba4e928c9bf636c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/candidate-after.json",
+          "sha256": "709e81580884215c3630cef36a9a4da5ba8392061bd04db9dba4e928c9bf636c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/restoration-summary.json",
+          "sha256": "b2baf1ece3dbf53918a58830172c041af63e9365ae6c1a903b62c29dcc620710"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/final-editor-status.json",
+          "sha256": "f65d61751c2542fe35d60e8030662940d93962d0a674357a00ced14cebfbfd21"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-124957-party-equipment-purchase-display-contention",
+      "candidate": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+      "scopeResults": {
+        "display-and-contention-scoped-result.json": {
+          "assertionsPassed": true,
+          "originalShowHeroModelChildSemantics": true,
+          "logicAndProjectionAdvancedWhileModelHidden": true,
+          "sameActorCurrentPositionAfterDisplayReturn": true,
+          "duplicateAndOtherHeroSameInstanceRejected": true,
+          "sameHeroDifferentRealInstanceRejected": true,
+          "retiredAUnableToAffectNewB": true,
+          "detachedInsufficientAndNoShelfRevalidationRejectedWithoutMutation": true,
+          "actualSaleRepeated": false,
+          "wholeShapeProjectionDisabledClaimed": false,
+          "productAcceptancePassed": false
+        },
+        "independent-display-and-order-audit.json": {
+          "assertionsPassed": true,
+          "traceSha256": "211462ed4a1959b3cfd389335f8b03cbaf7b4bb83fc26aa0c84164d9a58f0fc9",
+          "realHomeSamples": 109,
+          "modelHiddenSamples": 48,
+          "hiddenFirstFrame": 894,
+          "hiddenLastFrame": 941,
+          "actualHiddenTravelDistance": 17.37029459261314,
+          "modelRestoredFrame": 942,
+          "displayOnlyChildDisabled": true,
+          "wholeShapeDisabledClaimed": false,
+          "saleRepeated": false,
+          "retiredA": "c6f5569eb11f45bebeb3250fd931a866",
+          "newB": "b4f9c8eb93cc4e739b9d00ec845eadc4",
+          "scope": "actual UI original A plus declared aggregate competition, actual negative settlement on detached candidates"
+        }
+      },
+      "exactProtectedNamespaceRestored": true,
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-124957-party-equipment-purchase-display-contention/display-and-contention-scoped-result.json",
+          "sha256": "6f43f3224f17fa398b64c6aa4b65e96b2690aa03bf1696498a5cac769fc6d19f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-124957-party-equipment-purchase-display-contention/independent-display-and-order-audit.json",
+          "sha256": "15a49f6d0f98e8d131481883c9327fc6d0c395ced8beec4c40032db2463a03bb"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-124957-party-equipment-purchase-display-contention/candidate-before.json",
+          "sha256": "d6ec689d88117f84233fef23bb9d466ceb8a4a63cb9ba413c03ad434c65bb635"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-124957-party-equipment-purchase-display-contention/candidate-after.json",
+          "sha256": "d6ec689d88117f84233fef23bb9d466ceb8a4a63cb9ba413c03ad434c65bb635"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-124957-party-equipment-purchase-display-contention/restoration-summary.json",
+          "sha256": "85381fe93cd4f8c669c72078dcfef5cd15f22791af8b80bc2e41aa37b7e1e07f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-124957-party-equipment-purchase-display-contention/final-editor-status.json",
+          "sha256": "555d171289ecc59960fb4e4774c2ec6e85d45f4edee7bb28cc9fe65bc0541e93"
+        }
+      ]
+    }
+  ],
+  "newDispatchTimingRechecked": "193421 realReturn/fullRestart plus5detached recall/deadline checks",
+  "currentGreenPriceAndQualityRechecked": "175625 hero139/110104 and181906 hero125/110101 actual0.5s chains;two separate legal sources",
+  "limits": [
+    "Historical cancelled reservations used ordinary113-price weapons;do not claim new green185 cancellation was reexecuted",
+    "Hospital service priority retained historicallevel1/50;current level2/52service actual separately190742",
+    "C04 feedback/condition changed presentation must be independently verified after freeze;not covered here"
+  ],
+  "overallProductAcceptancePassed": false
+}

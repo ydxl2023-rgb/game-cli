@@ -85,6 +85,12 @@ namespace Config
         public int Stars { get; private set; }
 
         /// <summary>
+        /// QualityFramePath
+        /// </summary>
+        [JsonProperty]
+        public string QualityFramePath { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BlacksmithRecipe exists)

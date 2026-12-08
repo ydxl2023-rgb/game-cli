@@ -49,6 +49,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Multi-hero exploration configuration verificat
 if ($LASTEXITCODE -ne 0) { throw 'Recruitment configuration verification failed.' }
 & python -X utf8 "$root/tools/dungeon-tax-batch/verify.py" --output $outputDirectory
 if ($LASTEXITCODE -ne 0) { throw 'Random dungeon and tax source fidelity failed.' }
+& python -X utf8 "$root/tools/growth-capability-batch/m/verify.py" --output $outputDirectory
+if ($LASTEXITCODE -ne 0) { throw 'Exploration growth, green dungeon and representative-task source fidelity failed.' }
 $table = Get-Content -Raw "$outputDirectory/json/SceneConfig.bytes" | ConvertFrom-Json
 if (!$table.data.'10001'.Path -or !$table.data.'10002'.Path) { throw 'Required scene entries are missing.' }
 foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/FunctionSystemConfig.cs', 'client/CommonTextConfig.cs', 'client/TaskConfig.cs', 'client/TaskChapterConfig.cs', 'client/TaskUnlockConfig.cs', 'client/TaskGuideConfig.cs', 'client/TaskSettingConfig.cs', 'client/HomeInnSettingConfig.cs', 'client/HomeHospitalSettingConfig.cs', 'client/HomeBuildingConfig.cs', 'client/HomeBuildingLevelConfig.cs', 'client/HomeBuildingCostConfig.cs', 'client/HomeBuildingConditionConfig.cs', 'client/HomeBuildingGoodsConfig.cs', 'client/HomeBuildingItemConfig.cs', 'client/VillageSettingConfig.cs', 'client/VillageTaskConfig.cs', 'client/HomeOpeningConfig.cs', 'client/OpeningDialogueConfig.cs', 'client/OpeningRescueConfig.cs', 'client/ExcelEnumDefine.cs', 'language/LanguageConfig.cs', 'common/Excel.cs')) {
@@ -57,7 +59,7 @@ foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/Fu
     Copy-Item -LiteralPath "$outputDirectory/csharp/$file" -Destination $target -Force
 }
 $destination = "$root/client/Assets/Data/Jsons/Excels"
-foreach ($name in @('RecruitStep', 'RecruitDialogue', 'RecruitHero', 'RecruitResult', 'BattleEntry', 'FightLane', 'FightRule', 'FightWave', 'FightModel', 'FightPlay', 'HomeSettlement', 'ExploreRandomEvent', 'HomeTaxSetting')) {
+foreach ($name in @('RecruitStep', 'RecruitDialogue', 'RecruitHero', 'RecruitResult', 'BattleEntry', 'FightLane', 'FightRule', 'FightWave', 'FightModel', 'FightPlay', 'HomeSettlement', 'ExploreRandomEvent', 'ExploreLevel', 'ExploreHornSetting', 'HomeTaxSetting')) {
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client/${name}Config.cs" -Force
     Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination "$destination/${name}Config.bytes" -Force
 }

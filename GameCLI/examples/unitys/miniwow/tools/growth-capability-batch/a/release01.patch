@@ -1,0 +1,1121 @@
+--- /dev/null
++++ b/client/Assets/Editor/MiniwowExploreLevelSetup.cs
+@@ -0,0 +1,481 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using Newtonsoft.Json.Linq;
++using UnityEditor;
++using UnityEngine;
++using UnityEngine.UI;
++using Object = UnityEngine.Object;
++
++/// <summary>Authors original exploration-level popups from decoded FGUI components through AssetDatabase.</summary>
++public static class MiniwowExploreLevelSetup
++{
++    /// <summary>Reviewed original geometry and padded image manifest.</summary>
++    private const string sourcePath = "../tools/growth-capability-batch/a/level-ui-source.json";
++
++    /// <summary>Only selected, recovered original bitmap inputs.</summary>
++    private const string inputFolder = "../tools/growth-capability-batch/a/ui-assets/";
++
++    /// <summary>Product-owned popup directory.</summary>
++    private const string folder = "Assets/Data/Widgets/Explore/";
++
++    /// <summary>Original720-wide coordinates mapped to the approved1080-wide canvas.</summary>
++    private const float units = 1.5f;
++
++    /// <summary>Plans or saves only the explicitly requested popup assets.</summary>
++    /// <param name="dryRun">Whether to validate source inputs without writing assets.</param>
++    /// <returns>Authoring evidence for the formal CLI and Metadata step.</returns>
++    public static string Install(bool dryRun)
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        var source = JObject.Parse(File.ReadAllText(sourcePath));
++        foreach (var asset in source["assets"])
++        {
++            if (!File.Exists(inputFolder + (string)asset["output"]))
++                throw new FileNotFoundException("Original exploration upgrade image is missing.");
++        }
++
++        var evidence = new JObject
++        {
++            ["dryRun"] = dryRun,
++            ["source"] = sourcePath,
++            ["referenceResolution"] = "1080x1920",
++            ["matchWidth"] = 0,
++            ["pages"] = new JArray(folder + "UIExploreLevel.prefab", folder + "UIExploreLevelTips.prefab"),
++            ["assets"] = source["assets"].Count()
++        };
++        if (dryRun)
++            return evidence.ToString();
++
++        if (EditorApplication.isPlayingOrWillChangePlaymode)
++            throw new InvalidOperationException("Exploration page authoring requires exclusive edit mode.");
++
++        Directory.CreateDirectory(folder);
++        AssetDatabase.Refresh();
++        var sprites = new Dictionary<string, Sprite>();
++        foreach (var asset in source["assets"])
++            sprites[(string)asset["name"]] = Import(asset);
++
++        BuildLevel(source, sprites);
++        BuildTips(source, sprites);
++        AssetDatabase.SaveAssets();
++
++        return evidence.ToString();
++    }
++
++    /// <summary>Builds the original manual-level card and five original probability rows.</summary>
++    /// <param name="source">Decoded original components.</param>
++    /// <param name="sprites">Original padded bitmap assets.</param>
++    private static void BuildLevel(JObject source, Dictionary<string, Sprite> sprites)
++    {
++        var original = Component(source, "ExploreUpgradeLevelPage");
++        var root = Page("UIExploreLevel", false);
++        root.AddComponent<UIExploreLevel>();
++        try
++        {
++            var canvas = SourceCanvas(root);
++            var panel = Child(original, "Panel");
++            var panelRect = Node("Panel", canvas, panel);
++            Picture("PanelBacking", panelRect, Component(source, "CommonPopupMiddle")["children"][0],
++                sprites["common_bg_9_1"], new Vector2(676, 943));
++            var popup = Component(source, "CommonPopupMiddle");
++            Picture("PanelRibbon", panelRect, Child(popup, "n2"), sprites["common_title_21"]);
++            var title = Label("PanelTitle", panelRect, Child(popup, "title"), "新生平原");
++            title.rectTransform.sizeDelta = new Vector2(330, title.rectTransform.sizeDelta.y);
++            foreach (string name in new[] { "n29", "n30", "n18", "n8" })
++                Picture(name, canvas, Child(original, name), sprites[(string)Child(original, name)["sourceName"]]);
++
++            Label("ProbabilityCaption", canvas, Child(original, "n11"), (string)Child(original, "n11")["text"]);
++            Label("CostCaption", canvas, Child(original, "n15"), (string)Child(original, "n15")["text"]);
++            var nextVisible = Full("NextLevelVisible", canvas);
++            LevelBadge("SourceCurrent", canvas, Child(original, "CurrentLevel"), source, sprites, "CurrentLevel");
++            LevelBadge("SourceNext", nextVisible, Child(original, "NextLevel"), source, sprites, "NextLevel");
++            var arrow = canvas.Cast<Transform>().Single(item => item.name == "n8");
++            arrow.SetParent(nextVisible, false);
++
++            var cost = Node("CostItem", canvas, Child(original, "UpgradeCostItem"));
++            var itemSource = Component(source, "CommonItem");
++            Picture("CostBorder", cost, Child(itemSource, "border"), sprites["common_bg_21"]);
++            var icon = Node("CostIcon", cost, Child(itemSource, "icon"));
++            var iconImage = icon.gameObject.AddComponent<Image>();
++            iconImage.preserveAspect = true;
++            iconImage.raycastTarget = false;
++            var costLabel = Label("Cost", canvas, Child(original, "UpgradeCostCount"), string.Empty);
++            costLabel.rectTransform.sizeDelta = new Vector2(240, costLabel.rectTransform.sizeDelta.y);
++            costLabel.rectTransform.anchoredPosition += new Vector2(-70, 0);
++            costLabel.alignment = TextAnchor.MiddleCenter;
++
++            var probabilities = Node("Probabilities", canvas, Child(original, "UpgradeProbs"));
++            string[] backings = { "zhaomu_bg_17", "zhaomu_bg_18", "zhaomu_bg_19", "zhaomu_bg_20", "zhaomu_bg_21" };
++            var rowSource = Component(source, "UpgradeProbItem");
++            for (int quality = 0; quality < 5; quality++)
++            {
++                var row = Rect("Quality" + quality, probabilities);
++                row.anchoredPosition = new Vector2(0, -quality * 69 * units);
++                row.sizeDelta = new Vector2(487, 64) * units;
++                row.gameObject.AddComponent<UIExploreProbability>();
++                Picture("Backing", row, Child(rowSource, "n5"), sprites[backings[quality]]);
++                Label("CurrentProbability", row, Child(rowSource, "prob1"), string.Empty);
++                var next = Full("NextVisible", row);
++                Label("NextProbability", next, Child(rowSource, "prob2"), string.Empty);
++            }
++
++            var upgrade = Node("UpgradeBtn", canvas, Child(original, "UpgradeBtn"));
++            var buttonSource = Component(source, "CommonButtonBig");
++            Picture("Backing", upgrade, Child(buttonSource, "back"), sprites["common_button_2"]);
++            var upgradeLabel = Label("Title", upgrade, Child(buttonSource, "title"), "升级");
++            upgradeLabel.rectTransform.pivot = new Vector2(.5f, .5f);
++            upgradeLabel.rectTransform.anchoredPosition = new Vector2(140, -55.5f) * units;
++            upgradeLabel.alignment = TextAnchor.MiddleCenter;
++            Hit("UpgradeClick", upgrade);
++            var close = Node("CloseBtn", canvas, Child(original, "CloseBtn"));
++            var closeSource = Component(source, "CloseButton");
++            foreach (var child in closeSource["children"].Where(item => item["sourceName"] != null))
++                Picture((string)child["name"], close, child, sprites[(string)child["sourceName"]]);
++            Hit("CloseClick", close);
++            var feedback = Rect("Feedback", canvas);
++            feedback.anchoredPosition = new Vector2(100, -1150) * units;
++            feedback.sizeDelta = new Vector2(520, 52) * units;
++            var message = feedback.gameObject.AddComponent<Text>();
++            ApplyText(message, Child(original, "n15"));
++            message.alignment = TextAnchor.MiddleCenter;
++            message.fontSize = 28;
++            message.text = string.Empty;
++            Save(root, "UIExploreLevel");
++        }
++        finally
++        {
++            Object.DestroyImmediate(root);
++        }
++    }
++
++    /// <summary>Builds the original success overlay, quality flags and actual-reward list template.</summary>
++    /// <param name="source">Decoded original components.</param>
++    /// <param name="sprites">Original padded bitmap assets.</param>
++    private static void BuildTips(JObject source, Dictionary<string, Sprite> sprites)
++    {
++        var original = Component(source, "ExploreUpgradeLevelTipsPage");
++        var root = Page("UIExploreLevelTips", true);
++        root.AddComponent<UIExploreLevelTips>();
++        try
++        {
++            var canvas = SourceCanvas(root);
++            foreach (var child in original["children"].Where(item => (int)item["kind"] == 0))
++                Picture((string)child["name"], canvas, child, sprites[(string)child["sourceName"]]);
++            foreach (var child in original["children"].Where(item => (int)item["kind"] == 6))
++                Label((string)child["name"] == "Level" ? "Level" : (string)child["name"],
++                    canvas, child, (string)child["text"] ?? string.Empty);
++
++            var qualities = Node("Qualities", canvas, Child(original, "Battles"));
++            var layout = qualities.gameObject.AddComponent<HorizontalLayoutGroup>();
++            layout.childAlignment = TextAnchor.UpperCenter;
++            layout.childControlWidth = false;
++            layout.childControlHeight = false;
++            layout.childForceExpandWidth = false;
++            layout.childForceExpandHeight = false;
++            layout.spacing = 23 * units;
++            var qualitySource = Component(source, "UpgradeLevelBattleCom");
++            string[] icons = { "expl_icon_45", "expl_icon_45_1", "expl_icon_45_2", "expl_icon_38_4", "expl_icon_38_5" };
++            for (int quality = 0; quality < 5; quality++)
++            {
++                var row = Rect("Visible", qualities);
++                row.sizeDelta = new Vector2(93, 94) * units;
++                row.gameObject.AddComponent<UIExploreQuality>();
++                Picture("Icon", row, Child(qualitySource, "Icon"), sprites[icons[quality]]);
++                Picture("NewVisible", row, Child(qualitySource, "n1"), sprites["common_icon_7"]);
++                var increase = Rect("IncreasedVisible", row);
++                increase.sizeDelta = row.sizeDelta;
++                Picture("IncreaseMark", increase, Child(qualitySource, "n2"), sprites["common_icon_7_0"]);
++                Picture("IncreaseArrow", increase, Child(qualitySource, "n3"), sprites["common_icon_3_1"]);
++            }
++
++            var rewards = Node("Rewards", canvas, Child(original, "Rewards"));
++            rewards.sizeDelta = new Vector2(669, 115) * units;
++            var viewport = Full("Viewport", rewards);
++            var content = Full("Content", viewport);
++            var rewardLayout = content.gameObject.AddComponent<HorizontalLayoutGroup>();
++            rewardLayout.childAlignment = TextAnchor.UpperCenter;
++            rewardLayout.childControlWidth = false;
++            rewardLayout.childControlHeight = false;
++            rewardLayout.childForceExpandWidth = false;
++            rewardLayout.childForceExpandHeight = false;
++            rewardLayout.spacing = 24 * units;
++            var scroll = rewards.gameObject.AddComponent<ScrollRect>();
++            scroll.viewport = viewport;
++            scroll.content = content;
++            scroll.horizontal = false;
++            scroll.vertical = false;
++            var template = Rect("RewardTemplate", viewport);
++            template.sizeDelta = new Vector2(154, 157) * units * .6f;
++            template.gameObject.AddComponent<UIExploreReward>();
++            var itemSource = Component(source, "CommonItem");
++            var border = Picture("Border", template, Child(itemSource, "border"), sprites["common_bg_21"]);
++            border.rectTransform.sizeDelta *= .6f;
++            var icon = Full("Icon", template).gameObject.AddComponent<Image>();
++            icon.preserveAspect = true;
++            icon.raycastTarget = false;
++            var amount = Rect("Amount", template);
++            amount.anchorMin = amount.anchorMax = new Vector2(1, 0);
++            amount.pivot = Vector2.one;
++            amount.sizeDelta = new Vector2(120, 40);
++            var count = amount.gameObject.AddComponent<Text>();
++            ApplyText(count, Child(original, "n17"));
++            count.fontSize = 30;
++            count.alignment = TextAnchor.MiddleRight;
++            template.gameObject.SetActive(false);
++            Save(root, "UIExploreLevelTips");
++        }
++        finally
++        {
++            Object.DestroyImmediate(root);
++        }
++    }
++
++    /// <summary>Creates a full-screen approved portrait canvas with the existing safe-area component.</summary>
++    /// <param name="name">Formal page identity.</param>
++    /// <param name="dismiss">Whether the original background dismisses this overlay.</param>
++    /// <returns>The temporary native page root.</returns>
++    private static GameObject Page(string name, bool dismiss)
++    {
++        var root = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
++        var canvas = root.GetComponent<Canvas>();
++        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
++        var scaler = root.GetComponent<CanvasScaler>();
++        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
++        scaler.referenceResolution = new Vector2(1080, 1920);
++        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
++        scaler.matchWidthOrHeight = 0;
++        var shade = Full(dismiss ? "CloseClick" : "BlurBG", root.transform);
++        var image = shade.gameObject.AddComponent<Image>();
++        image.color = new Color(0, 0, 0, .65f);
++        image.raycastTarget = true;
++        if (dismiss)
++            shade.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
++
++        var safe = Full("SafeArea", root.transform);
++        safe.gameObject.AddComponent<HomeSafeArea>();
++
++        return root;
++    }
++
++    /// <summary>Preserves original source vertical-center relations without a fixed2340-high global page.</summary>
++    /// <param name="root">Approved page root.</param>
++    /// <returns>The original coordinate reference within the stretched safe region.</returns>
++    private static RectTransform SourceCanvas(GameObject root)
++    {
++        var safe = root.transform.Cast<Transform>().Single(item => item.name == "SafeArea");
++        var canvas = Rect("SourceCanvas", safe);
++        canvas.anchorMin = canvas.anchorMax = new Vector2(.5f, .5f);
++        canvas.pivot = new Vector2(.5f, .5f);
++        canvas.sizeDelta = new Vector2(720, 1560) * units;
++
++        return canvas;
++    }
++
++    /// <summary>Authors the source level shield and binds only its numerical text.</summary>
++    /// <param name="name">Stable original badge group.</param>
++    /// <param name="parent">Original coordinate parent.</param>
++    /// <param name="node">Original badge placement.</param>
++    /// <param name="source">Decoded original badge.</param>
++    /// <param name="sprites">Imported original source artwork.</param>
++    /// <param name="textName">Unique formal Metadata target.</param>
++    private static void LevelBadge(string name, Transform parent, JToken node, JObject source,
++        Dictionary<string, Sprite> sprites, string textName)
++    {
++        var group = Node(name, parent, node);
++        var badge = Component(source, "ExploreLevel");
++        Picture("Shield", group, Child(badge, "n5"), sprites["hero_icon_3"]);
++        Label(textName, group, Child(badge, "title"), string.Empty);
++    }
++
++    /// <summary>Imports a selected original bitmap while preserving existing exact shared assets.</summary>
++    /// <param name="source">Reviewed original image manifest row.</param>
++    /// <returns>Formal native Sprite.</returns>
++    private static Sprite Import(JToken source)
++    {
++        string reused = (string)source["reusePath"];
++        if (!string.IsNullOrEmpty(reused))
++            return AssetDatabase.LoadAssetAtPath<Sprite>(reused);
++
++        string path = (string)source["destination"];
++        Directory.CreateDirectory(Path.GetDirectoryName(path));
++        File.Copy(inputFolder + (string)source["output"], path, true);
++        AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
++        var importer = (TextureImporter)AssetImporter.GetAtPath(path);
++        importer.textureType = TextureImporterType.Sprite;
++        importer.spriteImportMode = SpriteImportMode.Single;
++        importer.mipmapEnabled = false;
++        importer.alphaIsTransparency = true;
++        importer.textureCompression = TextureImporterCompression.Uncompressed;
++        if ((int)source["scaleOption"] == 1)
++        {
++            var grid = source["scale9Grid"];
++            var size = source["size"];
++            importer.spriteBorder = new Vector4((float)grid[0], (float)size[1] - (float)grid[1] - (float)grid[3],
++                (float)size[0] - (float)grid[0] - (float)grid[2], (float)grid[1]);
++        }
++        importer.SaveAndReimport();
++
++        return AssetDatabase.LoadAssetAtPath<Sprite>(path);
++    }
++
++    /// <summary>Creates one source-derived native image with original crop padding and tint.</summary>
++    /// <param name="name">Native authoring identity.</param>
++    /// <param name="parent">Authored source parent.</param>
++    /// <param name="source">Original placement.</param>
++    /// <param name="sprite">Recovered exact source pixels.</param>
++    /// <param name="size">Optional source relation target dimensions.</param>
++    /// <returns>The native image.</returns>
++    private static Image Picture(string name, Transform parent, JToken source, Sprite sprite, Vector2? size = null)
++    {
++        var rectangle = Node(name, parent, source);
++        if (size.HasValue)
++            rectangle.sizeDelta = size.Value * units;
++
++        var image = rectangle.gameObject.AddComponent<Image>();
++        image.sprite = sprite;
++        image.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
++        image.pixelsPerUnitMultiplier = 1 / units;
++        image.raycastTarget = false;
++        if (source["imageColor"] is JArray color)
++            image.color = new Color32((byte)color[0], (byte)color[1], (byte)color[2], (byte)color[3]);
++
++        var tint = image.color;
++        tint.a *= (float?)source["alpha"] ?? 1;
++        image.color = tint;
++        if ((int?)source["flip"] == 1)
++            rectangle.localScale = new Vector3(-rectangle.localScale.x, rectangle.localScale.y, 1);
++
++        return image;
++    }
++
++    /// <summary>Creates a source-styled text with only genuine fixed text or empty dynamic content.</summary>
++    /// <param name="name">Formal Metadata target or original fixed label.</param>
++    /// <param name="parent">Authored source parent.</param>
++    /// <param name="source">Original text placement and format.</param>
++    /// <param name="text">Original static caption or empty bound text.</param>
++    /// <returns>The native label.</returns>
++    private static Text Label(string name, Transform parent, JToken source, string text)
++    {
++        var label = Node(name, parent, source).gameObject.AddComponent<Text>();
++        ApplyText(label, source);
++        label.text = text;
++
++        return label;
++    }
++
++    /// <summary>Applies original font, size, alignment, color and outline.</summary>
++    /// <param name="label">Native text target.</param>
++    /// <param name="source">Original text format record.</param>
++    private static void ApplyText(Text label, JToken source)
++    {
++        var format = source["textFormat"];
++        string font = (string)format["font"] == "HanYiJingKai" ? "hanyijingkai" : "fangzhenglanting";
++        label.font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/" + font + ".ttf");
++        label.fontSize = Mathf.RoundToInt((float)format["size"] * units);
++        var color = format["color"];
++        label.color = new Color32((byte)color[0], (byte)color[1], (byte)color[2], (byte)color[3]);
++        label.alignment = (TextAnchor)((int)format["vertical"] * 3 + (int)format["align"]);
++        label.horizontalOverflow = HorizontalWrapMode.Wrap;
++        label.verticalOverflow = VerticalWrapMode.Overflow;
++        label.raycastTarget = false;
++        if (format["outline"] is JArray outline)
++        {
++            var effect = label.gameObject.AddComponent<Outline>();
++            var stroke = outline[0];
++            effect.effectColor = new Color32((byte)stroke[0], (byte)stroke[1], (byte)stroke[2], (byte)stroke[3]);
++            effect.effectDistance = new Vector2((float)outline[1], -(float)outline[1]) * units;
++        }
++    }
++
++    /// <summary>Creates a full-size transparent real raycast button under original artwork.</summary>
++    /// <param name="name">Unique formal Metadata target.</param>
++    /// <param name="parent">Original button rectangle.</param>
++    private static void Hit(string name, Transform parent)
++    {
++        var rectangle = Full(name, parent);
++        var image = rectangle.gameObject.AddComponent<Image>();
++        image.color = Color.clear;
++        image.raycastTarget = true;
++        rectangle.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
++    }
++
++    /// <summary>Creates one native rectangle in original top-left source coordinates.</summary>
++    /// <param name="name">Native object identity.</param>
++    /// <param name="parent">Original source parent.</param>
++    /// <param name="source">Original position, dimensions, pivot and scale.</param>
++    /// <returns>Source-derived rectangle.</returns>
++    private static RectTransform Node(string name, Transform parent, JToken source)
++    {
++        var rectangle = Rect(name, parent);
++        var size = source["size"] ?? source["sourceSize"];
++        rectangle.sizeDelta = new Vector2((float)size[0], (float)size[1]) * units;
++        if (source["pivot"] is JArray pivot)
++            rectangle.pivot = new Vector2((float)pivot[0], 1 - (float)pivot[1]);
++
++        rectangle.anchoredPosition = new Vector2((float)source["x"], -(float)source["y"]) * units;
++        if (!(source["pivot"] is JArray anchorPivot) || !(bool)anchorPivot[2])
++            rectangle.anchoredPosition += new Vector2(rectangle.sizeDelta.x * rectangle.pivot.x,
++                -rectangle.sizeDelta.y * (1 - rectangle.pivot.y));
++        if (source["scale"] is JArray scale)
++            rectangle.localScale = new Vector3((float)scale[0], (float)scale[1], 1);
++
++        return rectangle;
++    }
++
++    /// <summary>Creates a top-left native rectangle.</summary>
++    /// <param name="name">Native object identity.</param>
++    /// <param name="parent">Native parent transform.</param>
++    /// <returns>The newly owned rectangle.</returns>
++    private static RectTransform Rect(string name, Transform parent)
++    {
++        var rectangle = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
++        rectangle.SetParent(parent, false);
++        rectangle.anchorMin = rectangle.anchorMax = new Vector2(0, 1);
++        rectangle.pivot = new Vector2(0, 1);
++
++        return rectangle;
++    }
++
++    /// <summary>Creates a stretched native rectangle without changing the parent's source coordinates.</summary>
++    /// <param name="name">Native object identity.</param>
++    /// <param name="parent">Native parent transform.</param>
++    /// <returns>The newly owned stretched rectangle.</returns>
++    private static RectTransform Full(string name, Transform parent)
++    {
++        var rectangle = Rect(name, parent);
++        rectangle.anchorMin = Vector2.zero;
++        rectangle.anchorMax = Vector2.one;
++        rectangle.offsetMin = Vector2.zero;
++        rectangle.offsetMax = Vector2.zero;
++
++        return rectangle;
++    }
++
++    /// <summary>Finds one reviewed original component by its declared name.</summary>
++    /// <param name="source">Decoded package component collection.</param>
++    /// <param name="name">Original component name.</param>
++    /// <returns>The original component record.</returns>
++    private static JToken Component(JObject source, string name)
++    {
++        return source["components"].Single(item => (string)item["name"] == name);
++    }
++
++    /// <summary>Finds one original child by its declared component-local name.</summary>
++    /// <param name="source">Original component record.</param>
++    /// <param name="name">Original child name.</param>
++    /// <returns>The original placement record.</returns>
++    private static JToken Child(JToken source, string name)
++    {
++        return source["children"].Single(item => (string)item["name"] == name);
++    }
++
++    /// <summary>Saves through PrefabUtility, retaining a preexisting formal asset's GUID.</summary>
++    /// <param name="root">Temporary authored page.</param>
++    /// <param name="name">Formal page identity.</param>
++    private static void Save(GameObject root, string name)
++    {
++        PrefabUtility.SaveAsPrefabAsset(root, folder + name + ".prefab");
++    }
++}
+--- a/client/Assets/Scripts/Systems/Explore/ExploreDispatchRules.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreDispatchRules.cs
+@@ -105,9 +105,16 @@
+                         if (hero.heroId == next.heroId)
+                             next.energyPercent = Math.Max(0, next.energyPercent
+                                 - consumed * 100 / hero.staminaCapacity);
+-                        int type = Config.Excel.exploreDispatchEventConfig[hero.eventId].EventType;
++                        var completed = Config.Excel.exploreDispatchEventConfig[hero.eventId];
++                        int type = completed.EventType;
+                         next.explore.counts.TryGetValue(type, out long count);
+                         next.explore.counts[type] = checked(count + 1);
++                        if (completed.RewardItemID != 0 && completed.RewardAmount > 0)
++                        {
++                            next.items.TryGetValue(completed.RewardItemID, out long amount);
++                            next.items[completed.RewardItemID] = checked(amount + completed.RewardAmount);
++                        }
++
+                         DiscoverRandomEvent(next, hero.areaId, hero.targetX, hero.targetY);
+                         if (hero.stamina > 0)
+                             BeginMapMove(hero, boundary, new Vector2(hero.targetX, hero.targetY));
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/ExploreLevelPresentation.cs
+@@ -0,0 +1,109 @@
++using Oathx.Core;
++using Oathx.Entity;
++using Oathx.Widget;
++
++/// <summary>Owns the original level popup through existing Widget loading and cancellation contracts.</summary>
++public sealed partial class ExploreSystem
++{
++    /// <summary>Opens the original level popup only from a live map.</summary>
++    /// <param name="message">Actual map button intention.</param>
++    private void OnLevelOpen(ReqExploreLevelOpen message)
++    {
++        if (!IsActive() || !UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out _)
++            || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
++            return;
++
++        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        if (explore.ReadLevel(home.village.Snapshot(), message.areaId) == null)
++            return;
++
++        UISystem.GetSingleton().OpenWidget<UIExploreLevel>(widget =>
++        {
++            if (widget)
++                widget.Invalidate(explore, home.village, message.areaId);
++        });
++    }
++
++    /// <summary>Commits the one displayed transition through the existing village economy transaction.</summary>
++    /// <param name="message">Actual upgrade button carrying the original current row.</param>
++    private void OnLevelUpgrade(ReqExploreLevelUpgrade message)
++    {
++        if (!UISystem.GetSingleton().TryGetWidget<UIExploreLevel>(out var widget)
++            || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
++            return;
++
++        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        var previous = explore.ReadLevel(home.village.Snapshot(), message.areaId);
++        var status = home.village.UpgradeExploreLevel(explore, message.areaId, message.currentId);
++        widget.Invalidate(explore, home.village, widget.ReadArea());
++        if (status != ExploreUpgradeStatus.Applied)
++        {
++            widget.ShowFeedback(status);
++
++            return;
++        }
++
++        var current = explore.ReadLevel(home.village.Snapshot(), message.areaId);
++        ReportProgress();
++        XPluginUtility.FireEvent(new HomeVillageChanged());
++        if (!IsActive())
++            return;
++
++        UISystem.GetSingleton().OpenWidget<UIExploreLevelTips>(tips =>
++        {
++            if (tips)
++                tips.Invalidate(previous, current);
++        });
++    }
++
++    /// <summary>Refreshes inventory and the actual current row on an already loaded popup.</summary>
++    private void RefreshLevelPage()
++    {
++        if (!UISystem.GetSingleton().TryGetWidget<UIExploreLevel>(out var widget))
++            return;
++
++        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        widget.Invalidate(explore, home.village, widget.ReadArea());
++    }
++
++    /// <summary>Dismisses the level popup and any owned success overlay.</summary>
++    /// <param name="message">Actual original close control intention.</param>
++    private void OnLevelClose(ReqExploreLevelClose message)
++    {
++        CloseLevelPages();
++    }
++
++    /// <summary>Dismisses only the original success overlay.</summary>
++    /// <param name="message">Actual original overlay background intention.</param>
++    private void OnLevelTipsClose(ReqExploreLevelTipsClose message)
++    {
++        System.Type[] widgets = new System.Type[]
++        {
++            typeof(UIExploreLevelTips)
++        };
++
++        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
++    }
++
++    /// <summary>Releases owned child pages when the map returns to Home.</summary>
++    /// <param name="message">Actual map close intention.</param>
++    private void OnMapClose(ReqBattleEntryClose message)
++    {
++        CloseLevelPages();
++    }
++
++    /// <summary>Closes loaded pages and cancels in-flight loads using the existing UISystem owner map.</summary>
++    private void CloseLevelPages()
++    {
++        System.Type[] widgets = new System.Type[]
++        {
++            typeof(UIExploreLevelTips),
++            typeof(UIExploreLevel)
++        };
++
++        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
++    }
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/ExploreLevelRules.cs
+@@ -0,0 +1,80 @@
++using System.Collections.Generic;
++using System.Linq;
++
++/// <summary>Result of the explicit player request to advance one original exploration level.</summary>
++public enum ExploreUpgradeStatus
++{
++    /// <summary>The current cost and next-level rewards committed together.</summary>
++    Applied,
++    /// <summary>The original current configuration has no next row.</summary>
++    MaxLevel,
++    /// <summary>The current inventory cannot pay the configured cost.</summary>
++    Insufficient,
++    /// <summary>The displayed current row no longer matches the saved level.</summary>
++    Stale,
++    /// <summary>This stage does not implement the requested transition.</summary>
++    Unavailable
++}
++
++/// <summary>Reads original region levels and applies manual upgrades to the existing village aggregate.</summary>
++public sealed partial class ExploreEntity
++{
++    /// <summary>Reads the saved original row, using the original first level for legacy archives.</summary>
++    /// <param name="saved">Current detached or committed village archive.</param>
++    /// <param name="areaId">Original area whose level is requested.</param>
++    /// <returns>The original level row, or null for an unsupported area.</returns>
++    public Config.ExploreLevel ReadLevel(HomeVillageSave saved, int areaId)
++    {
++        if (saved.explore.areaLevels != null && saved.explore.areaLevels.TryGetValue(areaId, out int levelId))
++            return Config.Excel.exploreLevelConfig.TryGetValue(levelId, out var current)
++                && current.AreaID == areaId ? current : null;
++
++        return Config.Excel.exploreLevelConfig.Values.Where(row => row.AreaID == areaId)
++            .OrderBy(row => row.Level).FirstOrDefault();
++    }
++
++    /// <summary>Reads the actual original next row without treating the batch limit as an original maximum.</summary>
++    /// <param name="current">Current original configuration row.</param>
++    /// <returns>The next row or null at the original maximum.</returns>
++    public Config.ExploreLevel NextLevel(Config.ExploreLevel current)
++    {
++        return current != null && Config.Excel.exploreLevelConfig.TryGetValue(current.NextID, out var next)
++            && next.AreaID == current.AreaID && next.Level > current.Level ? next : null;
++    }
++
++    /// <summary>Applies one player-approved transition, with its current cost and actual next-level reward.</summary>
++    /// <param name="next">Detached village transaction committed only when this result is Applied.</param>
++    /// <param name="areaId">Original displayed exploration area.</param>
++    /// <param name="expectedCurrentId">Original current row frozen by the actual upgrade button.</param>
++    /// <returns>The exact acceptance or rejection status.</returns>
++    public ExploreUpgradeStatus UpgradeLevel(HomeVillageSave next, int areaId, int expectedCurrentId)
++    {
++        var current = ReadLevel(next, areaId);
++        if (current == null)
++            return ExploreUpgradeStatus.Unavailable;
++        if (current.ID != expectedCurrentId)
++            return ExploreUpgradeStatus.Stale;
++
++        var target = NextLevel(current);
++        if (target == null)
++            return ExploreUpgradeStatus.MaxLevel;
++        if (!current.AllowUpgrade)
++            return ExploreUpgradeStatus.Unavailable;
++        if (!next.items.TryGetValue(current.CostItemID, out long balance) || balance < current.CostAmount)
++            return ExploreUpgradeStatus.Insufficient;
++
++        next.items[current.CostItemID] = balance - current.CostAmount;
++        if (next.explore.areaLevels == null)
++            next.explore.areaLevels = new Dictionary<int, int>();
++
++        next.explore.areaLevels[areaId] = target.ID;
++        for (int index = 0; index < target.RewardItemIDs.Count; index++)
++        {
++            int itemId = target.RewardItemIDs[index];
++            next.items.TryGetValue(itemId, out long count);
++            next.items[itemId] = checked(count + target.RewardAmounts[index]);
++        }
++
++        return ExploreUpgradeStatus.Applied;
++    }
++}
+--- a/client/Assets/Scripts/Systems/Explore/ExploreRandomEventRules.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreRandomEventRules.cs
+@@ -17,8 +17,22 @@
+             && next.explore.randomEvents.Values.Any(item => item.status != ExploreRandomEventStatus.Claimed))
+             return false;
+ 
+-        var definition = Config.Excel.exploreRandomEventConfig.Values
+-            .FirstOrDefault(item => item.AreaID == areaId && next.receipts.Contains(item.RequiredTaskID));
++        var level = ReadLevel(next, areaId);
++        if (level == null || level.QualityWeights.Sum() <= 0)
++            return false;
++
++        var random = new Random(Guid.NewGuid().GetHashCode());
++        int choice = random.Next(level.QualityWeights.Sum());
++        int quality = 0;
++        for (; quality < level.QualityWeights.Count; quality++)
++        {
++            choice -= level.QualityWeights[quality];
++            if (choice < 0)
++                break;
++        }
++        var definitions = Config.Excel.exploreRandomEventConfig.Values.Where(item => item.AreaID == areaId
++            && item.Quality == quality && next.receipts.Contains(item.RequiredTaskID)).ToArray();
++        var definition = definitions.Length == 0 ? null : definitions[random.Next(definitions.Length)];
+         if (definition == null)
+             return false;
+ 
+--- a/client/Assets/Scripts/Systems/Explore/ExploreSystem.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreSystem.cs
+@@ -32,7 +32,7 @@
+ }
+ 
+ /// <summary>Schedules introductory exploration independently from Home presentation.</summary>
+-public sealed class ExploreSystem : RuntimeSystem
++public sealed partial class ExploreSystem : RuntimeSystem
+ {
+     /// <summary>Owned clock for the currently attached Home session.</summary>
+     private Coroutine clock;
+@@ -48,6 +48,11 @@
+         Subscribe<ExploreDispatchArrived>(OnDispatchArrived);
+         Subscribe<TaskClaimed>(OnTaskClaimed);
+         Subscribe<HomeVillageChanged>(OnVillageChanged);
++        Subscribe<ReqExploreLevelOpen>(OnLevelOpen);
++        Subscribe<ReqExploreLevelUpgrade>(OnLevelUpgrade);
++        Subscribe<ReqExploreLevelClose>(OnLevelClose);
++        Subscribe<ReqExploreLevelTipsClose>(OnLevelTipsClose);
++        Subscribe<ReqBattleEntryClose>(OnMapClose);
+ 
+         return InstallExplore();
+     }
+@@ -58,6 +63,7 @@
+         UnsubscribeAll();
+ 
+         UninstallExplore();
++        CloseLevelPages();
+     }
+ 
+     /// <summary>Attaches to an existing session without loading another gameplay system.</summary>
+@@ -97,6 +103,7 @@
+     private void OnSessionClosing(HomeSessionClosing message)
+     {
+         UninstallExplore();
++        CloseLevelPages();
+     }
+ 
+     /// <summary>Replaces the owned session clock and replays committed observations.</summary>
+@@ -121,6 +128,7 @@
+     private void OnVillageChanged(HomeVillageChanged message)
+     {
+         BeginExplore();
++        RefreshLevelPage();
+     }
+ 
+     /// <summary>Issues the first eligible configured excursion after a business change.</summary>
+@@ -207,6 +215,21 @@
+     {
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+         var saved = home.village.Snapshot();
++        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
++        foreach (int areaId in Config.Excel.exploreLevelConfig.Values.Select(row => row.AreaID).Distinct())
++        {
++            var level = explore.ReadLevel(saved, areaId);
++            if (level == null)
++                continue;
++
++            XPluginUtility.FireEvent(new TaskProgressReported
++            {
++                condition = Config.ETaskConditionType.AreaExploreLevelTo,
++                param1 = areaId,
++                value = level.Level
++            });
++        }
++
+         foreach (var count in saved.explore.counts)
+         {
+             var observation = new TaskProgressReported {
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs
+@@ -0,0 +1,126 @@
++using System.Linq;
++using Oathx.Widget;
++using UnityEngine.UI;
++
++/// <summary>Requests the level popup from the real exploration map.</summary>
++public sealed class ReqExploreLevelOpen : UIRequestEvent
++{
++    /// <summary>Original area displayed by the map.</summary>
++    public int areaId
++    { get; set; }
++}
++
++/// <summary>Requests one manual transition frozen by the displayed current row.</summary>
++public sealed class ReqExploreLevelUpgrade : UIRequestEvent
++{
++    /// <summary>Original area displayed by the popup.</summary>
++    public int areaId
++    { get; set; }
++
++    /// <summary>Actual displayed current configuration identity.</summary>
++    public int currentId
++    { get; set; }
++}
++
++/// <summary>Closes the original exploration-level popup without spending anything.</summary>
++public sealed class ReqExploreLevelClose : UIRequestEvent { }
++
++/// <summary>Closes only the original success overlay.</summary>
++public sealed class ReqExploreLevelTipsClose : UIRequestEvent { }
++
++/// <summary>Projects original current/next levels, cost and quality weights from actual state.</summary>
++[Config("Assets/Data/Widgets/Explore/UIExploreLevel.prefab", WidgetLayer.dialog, cacheWidget: false)]
++public sealed class UIExploreLevel : UIWidget<VMExploreLevel>
++{
++    /// <summary>Original current row frozen by the current real button projection.</summary>
++    private int currentId;
++
++    /// <summary>Original displayed map area.</summary>
++    private int areaId;
++
++    /// <summary>Reads the area for ordinary inventory or progress refreshes.</summary>
++    /// <returns>Original displayed area.</returns>
++    public int ReadArea()
++    {
++        return areaId;
++    }
++
++    /// <summary>Projects current inventory and both genuine configuration rows.</summary>
++    /// <param name="explore">Existing level rule owner.</param>
++    /// <param name="village">Current authoritative village aggregate.</param>
++    /// <param name="area">Original map area.</param>
++    public void Invalidate(ExploreEntity explore, HomeVillageEntity village, int area)
++    {
++        if (!vm)
++            return;
++
++        var current = explore.ReadLevel(village.Snapshot(), area);
++        var next = explore.NextLevel(current);
++        areaId = area;
++        currentId = current.ID;
++        vm.CurrentLevel = current.Level.ToString();
++        vm.NextLevel = next == null ? string.Empty : next.Level.ToString();
++        vm.NextLevelVisible = next != null;
++        vm.CostIcon = Config.Excel.homeBuildingItemConfig[current.CostItemID].IconPath;
++        long balance = village.Count(current.CostItemID);
++        vm.Cost = CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_COST, balance, current.CostAmount);
++        vm.Feedback = next != null && !current.AllowUpgrade
++            ? CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_LIMIT) : string.Empty;
++
++        if (vm.Probabilities == null)
++        {
++            var rows = new VList<VMExploreProbability>();
++            for (int quality = 0; quality < current.QualityWeights.Count; quality++)
++                rows.Add(new VMExploreProbability());
++
++            vm.Probabilities = rows;
++        }
++        float total = current.QualityWeights.Sum();
++        float nextTotal = next == null ? 0 : next.QualityWeights.Sum();
++        for (int quality = 0; quality < current.QualityWeights.Count; quality++)
++        {
++            var row = vm.Probabilities[quality];
++            row.CurrentProbability = CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_PROBABILITY,
++                total > 0 ? current.QualityWeights[quality] * 100f / total : 0f);
++            row.NextProbability = nextTotal > 0 ? CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_PROBABILITY,
++                next.QualityWeights[quality] * 100f / nextTotal) : string.Empty;
++            row.NextVisible = next != null;
++        }
++    }
++
++    /// <summary>Shows the real rejected transaction without inventing a level change.</summary>
++    /// <param name="status">Actual aggregate transaction status.</param>
++    public void ShowFeedback(ExploreUpgradeStatus status)
++    {
++        if (!vm)
++            return;
++
++        int textId = status == ExploreUpgradeStatus.MaxLevel ? Config.Excel.TEXT_EXPLORE_LEVEL_MAX
++            : status == ExploreUpgradeStatus.Insufficient ? Config.Excel.TEXT_EXPLORE_LEVEL_INSUFFICIENT
++            : status == ExploreUpgradeStatus.Stale ? Config.Excel.TEXT_EXPLORE_LEVEL_CHANGED
++            : Config.Excel.TEXT_EXPLORE_LEVEL_LIMIT;
++        vm.Feedback = CommonText.Get(textId);
++    }
++
++    /// <summary>Binds only player intentions; opening or closing never submits an upgrade.</summary>
++    /// <returns>Whether the original controls were bound.</returns>
++    protected override bool Bind()
++    {
++        vm.CloseClick = Send<ReqExploreLevelClose>;
++        vm.UpgradeClick = OnUpgrade;
++
++        return true;
++    }
++
++    /// <summary>Freezes the current projection for the transaction's duplicate/stale check.</summary>
++    /// <param name="button">Actual raycast upgrade button.</param>
++    /// <returns>Whether the intention was sent.</returns>
++    private bool OnUpgrade(Button button)
++    {
++        return Send(new ReqExploreLevelUpgrade
++        {
++            areaId = areaId,
++            currentId = currentId
++        });
++    }
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevelTips.cs
+@@ -0,0 +1,49 @@
++using Oathx.Widget;
++
++/// <summary>Displays the actual committed level and rewards with original change flags.</summary>
++[Config("Assets/Data/Widgets/Explore/UIExploreLevelTips.prefab", WidgetLayer.dialog, cacheWidget: false)]
++public sealed class UIExploreLevelTips : UIWidget<VMExploreLevelTips>
++{
++    /// <summary>Projects only the accepted transaction's actual old and new configuration rows.</summary>
++    /// <param name="previous">The genuine configuration row before the accepted commit.</param>
++    /// <param name="current">The genuine configuration row entered by the accepted commit.</param>
++    public void Invalidate(Config.ExploreLevel previous, Config.ExploreLevel current)
++    {
++        if (!vm)
++            return;
++
++        vm.Level = current.Level.ToString();
++        var qualities = new VList<VMExploreQuality>();
++        for (int index = 0; index < current.QualityWeights.Count; index++)
++        {
++            var row = new VMExploreQuality();
++            row.Visible = current.QualityWeights[index] > 0;
++            row.NewVisible = row.Visible && previous.QualityWeights[index] == 0;
++            row.IncreasedVisible = previous.QualityWeights[index] > 0
++                && current.QualityWeights[index] > previous.QualityWeights[index];
++            qualities.Add(row);
++        }
++
++        vm.Qualities = qualities;
++        var rewards = new VList<VMExploreReward>();
++        for (int index = 0; index < current.RewardItemIDs.Count; index++)
++        {
++            int itemId = current.RewardItemIDs[index];
++            var row = new VMExploreReward();
++            row.Icon = Config.Excel.homeBuildingItemConfig[itemId].IconPath;
++            row.Amount = current.RewardAmounts[index].ToString();
++            rewards.Add(row);
++        }
++
++        vm.Rewards = rewards;
++    }
++
++    /// <summary>Binds the source background dismissal.</summary>
++    /// <returns>Whether the original success overlay was bound.</returns>
++    protected override bool Bind()
++    {
++        vm.CloseClick = Send<ReqExploreLevelTipsClose>;
++
++        return true;
++    }
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreProbability.cs
+@@ -0,0 +1,4 @@
++using Oathx.Widget;
++
++/// <summary>Displays a fixed original quality probability row through Metadata.</summary>
++public sealed class UIExploreProbability : UIWidget<VMExploreProbability> { }
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreQuality.cs
+@@ -0,0 +1,4 @@
++using Oathx.Widget;
++
++/// <summary>Displays a fixed original success quality icon through Metadata.</summary>
++public sealed class UIExploreQuality : UIWidget<VMExploreQuality> { }
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreReward.cs
+@@ -0,0 +1,4 @@
++using Oathx.Widget;
++
++/// <summary>Displays an actual committed exploration reward through the existing list binding.</summary>
++public sealed class UIExploreReward : UIWidget<VMExploreReward> { }
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/VM/VMExploreLevel.cs
+@@ -0,0 +1,41 @@
++using Oathx.Widget;
++
++/// <summary>Bindings for the original manual exploration-level popup.</summary>
++public partial class VMExploreLevel : VM
++{
++    /// <summary>Closes only this popup.</summary>
++    [Binding]
++    ButtonClick closeClick;
++
++    /// <summary>Requests the exact displayed current-level transition.</summary>
++    [Binding]
++    ButtonClick upgradeClick;
++
++    /// <summary>Actual current original level.</summary>
++    [Binding(typeof(SyncText))]
++    string currentLevel;
++
++    /// <summary>Actual next original level, including the unimplemented following stage.</summary>
++    [Binding(typeof(SyncText))]
++    string nextLevel;
++
++    /// <summary>Current inventory and original current-row cost.</summary>
++    [Binding(typeof(SyncText))]
++    string cost;
++
++    /// <summary>Current original cost item.</summary>
++    [Binding(typeof(SyncSprite))]
++    string costIcon;
++
++    /// <summary>Last rejection or product support boundary.</summary>
++    [Binding(typeof(SyncText))]
++    string feedback;
++
++    /// <summary>Original maximum state; batch limits do not set this flag.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool nextLevelVisible;
++
++    /// <summary>Fixed original quality rows in source quality order.</summary>
++    [Binding(typeof(SyncGroup))]
++    VList<VMExploreProbability> probabilities;
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/VM/VMExploreLevelTips.cs
+@@ -0,0 +1,21 @@
++using Oathx.Widget;
++
++/// <summary>Original success popup, projected from the actual accepted upgrade result.</summary>
++public partial class VMExploreLevelTips : VM
++{
++    /// <summary>Dismisses the original overlay.</summary>
++    [Binding]
++    ButtonClick closeClick;
++
++    /// <summary>Actually committed new exploration level.</summary>
++    [Binding(typeof(SyncText))]
++    string level;
++
++    /// <summary>Fixed quality icons with original newly enabled and increased flags.</summary>
++    [Binding(typeof(SyncGroup))]
++    VList<VMExploreQuality> qualities;
++
++    /// <summary>Actual reward items from the accepted next-level configuration.</summary>
++    [Binding(typeof(SyncScrollRect))]
++    VList<VMExploreReward> rewards;
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/VM/VMExploreProbability.cs
+@@ -0,0 +1,17 @@
++using Oathx.Widget;
++
++/// <summary>One fixed original quality row with current and actual next probabilities.</summary>
++public partial class VMExploreProbability : VM
++{
++    /// <summary>Current quality probability.</summary>
++    [Binding(typeof(SyncText))]
++    string currentProbability;
++
++    /// <summary>Actual next quality probability.</summary>
++    [Binding(typeof(SyncText))]
++    string nextProbability;
++
++    /// <summary>Whether an actual next row exists.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool nextVisible;
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/VM/VMExploreQuality.cs
+@@ -0,0 +1,17 @@
++using Oathx.Widget;
++
++/// <summary>One original post-upgrade quality icon and change markers.</summary>
++public partial class VMExploreQuality : VM
++{
++    /// <summary>Whether the committed level can produce this quality.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool visible;
++
++    /// <summary>Original new-quality marker.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool newVisible;
++
++    /// <summary>Original increased-probability marker.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool increasedVisible;
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/VM/VMExploreReward.cs
+@@ -0,0 +1,13 @@
++using Oathx.Widget;
++
++/// <summary>One actual reward included in the committed exploration upgrade.</summary>
++public partial class VMExploreReward : VM
++{
++    /// <summary>Source-backed item icon loaded by the shared sprite synchronizer.</summary>
++    [Binding(typeof(SyncSprite))]
++    string icon;
++
++    /// <summary>Actual committed reward amount.</summary>
++    [Binding(typeof(SyncText))]
++    string amount;
++}

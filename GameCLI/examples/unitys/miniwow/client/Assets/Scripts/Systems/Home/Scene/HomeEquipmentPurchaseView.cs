@@ -95,6 +95,9 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         /// <summary>Original recipe equipment icon already installed by the product.</summary>
         public Sprite icon;
 
+        /// <summary>Original configured quality-controller frame for this actual recipe.</summary>
+        public Sprite qualityFrame;
+
         /// <summary>Original configuration tier, displayed as tier multiplied by ten.</summary>
         public int tier;
 
@@ -232,7 +235,7 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
             before.baseHealth + before.equipmentHealth, after.baseHealth + after.equipmentHealth,
             before.baseArmor + before.equipmentArmor, after.baseArmor + after.equipmentArmor));
         var result = Instantiate(resultTemplate, transform, false);
-        result.Show(source.icon, source.tier, source.stars,
+        result.Show(source.icon, source.qualityFrame, source.tier, source.stars,
             CommonText.Get(Config.Excel.TEXT_EQUIPMENT_PURCHASE_PRAISE));
         result.gameObject.SetActive(false);
         attributes.gameObject.SetActive(true);

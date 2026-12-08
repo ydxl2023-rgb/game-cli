@@ -6,6 +6,14 @@ using UnityEngine.UI;
 /// <summary>Displays the original shared consumable card, details and production progress.</summary>
 public sealed class ConsumablePagePresentation : MonoBehaviour
 {
+    /// <summary>Original affordability glow whose surface follows this page's visible lifetime.</summary>
+    [SerializeField]
+    private BuildingUpgradeEffect upgradeGlow;
+
+    /// <summary>Original one-shot successful-upgrade presentation.</summary>
+    [SerializeField]
+    private BuildingUpgradeEffect upgradeEffect;
+
     /// <summary>Original selectable product card.</summary>
     [SerializeField]
     private Button product;
@@ -119,12 +127,17 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
         Config.HomeBuildingLevel level)
     {
         buildingLevel = level;
-        var requirement = village.buildings.GetUpgradeRequirement(level.BuildingID, village.settlementLevel, tasks);
+        var requirement = village.GetBuildingUpgradeRequirement(level.BuildingID, tasks);
         bool blocked = requirement != null;
         upgradeAvailable.SetActive(!blocked && Config.Excel.homeBuildingLevelConfig.ContainsKey(level.ID + 1));
         upgradeRequirement.gameObject.SetActive(blocked);
         upgradeGo.gameObject.SetActive(blocked);
         upgradeButton.interactable = true;
+        if (upgradeGlow)
+            upgradeGlow.gameObject.SetActive(!blocked
+                && Config.Excel.homeBuildingLevelConfig.ContainsKey(level.ID + 1)
+                && Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == level.ID + 1)
+                    .All(row => village.Count(row.ItemID) >= row.Amount));
         goLabel.text = CommonText.Get(Config.Excel.TEXT_BUILDING_GO);
         if (!blocked)
             return;
@@ -135,6 +148,13 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
         else
             upgradeRequirement.text = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_TASK_REQUIREMENT),
                 Config.Excel.taskConfig[requirement.Value].Name);
+    }
+
+    /// <summary>Plays the original successful-upgrade effect without changing its already committed result.</summary>
+    public void PlayUpgrade()
+    {
+        if (upgradeEffect)
+            upgradeEffect.Play();
     }
 
     /// <summary>Installs the product selection interaction.</summary>
@@ -189,6 +209,9 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
     /// <summary>Requests an atomic building transaction without mutating state in the view.</summary>
     private void OnUpgradeClick()
     {
-        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested { buildingId = buildingLevel.BuildingID });
+        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested {
+            buildingId = buildingLevel.BuildingID,
+            expectedLevel = buildingLevel.Level
+        });
     }
 }

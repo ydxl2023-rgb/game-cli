@@ -1,0 +1,23 @@
+--- a/client/Assets/Scripts/Systems/Home/Scene/HomeOpeningScene.cs
++++ b/client/Assets/Scripts/Systems/Home/Scene/HomeOpeningScene.cs
+@@ -34,6 +34,10 @@
+     /// <summary>Original constructed forge model.</summary>
+     [SerializeField]
+     private GameObject blacksmithBuilt;
++
++    /// <summary>Original second-level forge model selected from the committed building level.</summary>
++    [SerializeField]
++    private GameObject blacksmithSecondLevel;
+ 
+     /// <summary>Original unrepaired forge model.</summary>
+     [SerializeField]
+@@ -236,7 +240,8 @@
+             resident.SetActive(village.initialRecruitmentComplete);
+ 
+         bool forgeBuilt = village.buildings.Level(60002) > 0;
+-        blacksmithBuilt.SetActive(forgeBuilt);
++        blacksmithBuilt.SetActive(forgeBuilt && village.buildings.Level(60002) == 1);
++        blacksmithSecondLevel.SetActive(village.buildings.Level(60002) >= 2);
+         blacksmithInitial.SetActive(!forgeBuilt);
+ 
+         bool innBuilt = village.buildings.Level(60017) > 0;

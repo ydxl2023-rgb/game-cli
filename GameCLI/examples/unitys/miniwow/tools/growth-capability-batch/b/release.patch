@@ -1,0 +1,1758 @@
+--- /dev/null
++++ b/examples/unitys/miniwow/client/Assets/Editor/MiniwowBuildingGrowthSetup.cs
+@@ -0,0 +1,699 @@
++using System;
++using System.IO;
++using System.Linq;
++using System.Security.Cryptography;
++using Newtonsoft.Json.Linq;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++using UnityEngine.UI;
++
++/// <summary>Installs only the exact recovered level-two forge model using existing native mesh identities.</summary>
++public static class MiniwowBuildingGrowthSetup
++{
++    /// <summary>Original recovered second-level transform graph and source receipts.</summary>
++    private const string modelSource = "../tools/growth-capability-batch/b/weapon-level-two/scene.json";
++
++    /// <summary>Already installed original mesh and material dependencies, reused without duplication.</summary>
++    private const string modelAssets = "Assets/Data/Scenes/Home/Opening/weapon-built/";
++
++    /// <summary>Existing forge page whose original building panel gains its actual upgrade control.</summary>
++    private const string forgePath = "Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab";
++
++    /// <summary>Formally imported original forge upgrade result page.</summary>
++    private const string resultPath = "Assets/Data/Widgets/Blacksmith/UIBlacksmithUpgrade.prefab";
++
++    /// <summary>Formally imported reusable original new-formula cell.</summary>
++    private const string entryPath = "Assets/Data/Widgets/Common/Micros/UIBlacksmithUpgradeEntry.prefab";
++
++    /// <summary>Scoped source modules collected from the two verified original upgrade bundles.</summary>
++    private const string effectsSource = "../tools/growth-capability-batch/b/building-upgrade-effects-source.json";
++
++    /// <summary>Common original building upgrade effects shared by the hospital and forge.</summary>
++    private const string effectsFolder = "Assets/Data/Widgets/Common/Micros/BuildingUpgradeEffects/";
++
++    /// <summary>Imports only verified original recipe, material and result images as native sprites.</summary>
++    /// <returns>The source image identities and retained native GUIDs.</returns>
++    public static string ApplySpriteImports()
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        if (EditorApplication.isPlayingOrWillChangePlaymode)
++            throw new InvalidOperationException("Building sprite authoring requires exclusive edit mode.");
++
++        var rows = JArray.Parse(File.ReadAllText("../tools/growth-capability-batch/b/imports.json"));
++        var result = new JArray();
++        foreach (var row in rows)
++        {
++            string path = (string)row["destination"];
++            if (Hash(path) != (string)row["sha256"])
++                throw new InvalidDataException("A building sprite differs from its verified original bytes: " + path);
++
++            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
++            importer.textureType = TextureImporterType.Sprite;
++            importer.spriteImportMode = SpriteImportMode.Single;
++            importer.mipmapEnabled = false;
++            importer.alphaIsTransparency = true;
++            importer.SaveAndReimport();
++            result.Add(new JObject { ["path"] = path, ["guid"] = AssetDatabase.AssetPathToGUID(path) });
++        }
++
++        AssetDatabase.SaveAssets();
++
++        return result.ToString();
++    }
++
++    /// <summary>Inspects the source and actual native dependencies before authoring.</summary>
++    /// <returns>The immutable source hash and each resolved native asset identity.</returns>
++    public static string PreviewModel()
++    {
++        var data = JObject.Parse(File.ReadAllText(modelSource));
++        var dependencies = new JArray();
++        foreach (var mesh in data["meshes"])
++        {
++            string path = modelAssets + mesh["id"] + ".asset";
++            if (!AssetDatabase.LoadAssetAtPath<Mesh>(path))
++                throw new InvalidOperationException("Original second-level forge mesh is missing: " + path);
++
++            dependencies.Add(new JObject { ["path"] = path, ["guid"] = AssetDatabase.AssetPathToGUID(path) });
++        }
++
++        foreach (var material in data["materials"])
++        {
++            string path = modelAssets + material["id"] + ".mat";
++            if (!AssetDatabase.LoadAssetAtPath<Material>(path))
++                throw new InvalidOperationException("Original second-level forge material is missing: " + path);
++
++            dependencies.Add(new JObject { ["path"] = path, ["guid"] = AssetDatabase.AssetPathToGUID(path) });
++        }
++
++        return new JObject {
++            ["source"] = modelSource,
++            ["sha256"] = Hash(modelSource),
++            ["dependencies"] = dependencies,
++            ["nodes"] = data["nodes"].Count(),
++            ["scope"] = "Exact WeaponStore2 transforms; existing original mesh/material GUIDs retained"
++        }.ToString();
++    }
++
++    /// <summary>Installs the reviewed second-level model while retaining the current first-level model.</summary>
++    /// <param name="expectedSourceHash">Hash obtained from the immediately preceding source preview.</param>
++    /// <returns>The source and resolved dependency manifest used by this native installation.</returns>
++    public static string ApplyModel(string expectedSourceHash)
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        if (EditorApplication.isPlayingOrWillChangePlaymode)
++            throw new InvalidOperationException("Building model authoring requires exclusive edit mode.");
++        if (Hash(modelSource) != expectedSourceHash)
++            throw new InvalidOperationException("The recovered building graph changed after preview.");
++
++        PreviewModel();
++        var data = JObject.Parse(File.ReadAllText(modelSource));
++        var meshes = data["meshes"].ToDictionary(row => (string)row["id"], row =>
++            AssetDatabase.LoadAssetAtPath<Mesh>(modelAssets + row["id"] + ".asset"));
++        var materials = data["materials"].ToDictionary(row => (string)row["id"], row =>
++            AssetDatabase.LoadAssetAtPath<Material>(modelAssets + row["id"] + ".mat"));
++        var configured = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"));
++        var scene = EditorSceneManager.OpenScene((string)configured["data"]["10002"]["Path"]);
++        var transforms = scene.GetRootGameObjects()
++            .SelectMany(root => root.GetComponentsInChildren<Transform>(true)).ToArray();
++        var anchor = transforms.Single(node => node.name == "WeaponStore_60002").Find("Model");
++        MiniwowAuctionSetup.InstallModel(data, anchor, meshes, materials);
++        var second = anchor.Find((string)data["nodes"][0]["name"]);
++        second.gameObject.SetActive(false);
++        var opening = scene.GetRootGameObjects().Select(root => root.GetComponent<HomeOpeningScene>())
++            .Single(component => component);
++        var serialized = new SerializedObject(opening);
++        serialized.FindProperty("blacksmithSecondLevel").objectReferenceValue = second.gameObject;
++        serialized.ApplyModifiedPropertiesWithoutUndo();
++
++        EditorSceneManager.MarkSceneDirty(scene);
++        EditorSceneManager.SaveScene(scene);
++        AssetDatabase.SaveAssets();
++
++        return PreviewModel();
++    }
++
++    /// <summary>Inspects the exact prefabs before adding native references and original animation tracks.</summary>
++    /// <returns>The current asset hashes and new Metadata targets required by the formal binding step.</returns>
++    public static string PreviewUi()
++    {
++        return new JObject {
++            ["forgeHash"] = Hash(forgePath),
++            ["resultHash"] = Hash(resultPath),
++            ["entryHash"] = Hash(entryPath),
++            ["bindings"] = new JArray("title:Title", "upgradeVisible:UpgradeVisible",
++                "upgradeAvailable:UpgradeAvailable", "upgradeRequirementVisible:UpgradeRequirementVisible",
++                "upgradeCost:UpgradeCost", "upgradeRequirement:UpgradeRequirement", "upgradeClick:UpgradeClick",
++                "upgradeGo:UpgradeGo"),
++            ["qualityBindings"] = new JArray("VMBlacksmithEntry.itemFrame:ItemFrame",
++                "VMBlacksmithConfirm.resultFrame:ResultFrame,VMBlacksmithConfirm.paperFrame:PaperFrame",
++                "VMBlacksmithHero.equipmentFrame:EquipmentFrame")
++        }.ToString();
++    }
++
++    /// <summary>Binds only the reviewed forge upgrade region and formally imported result assets.</summary>
++    /// <param name="expectedForgeHash">Existing forge hash obtained from preview.</param>
++    /// <param name="expectedResultHash">New result hash obtained from preview.</param>
++    /// <param name="expectedEntryHash">New formula cell hash obtained from preview.</param>
++    /// <returns>The persisted prefab hashes and targets for formal Metadata generation.</returns>
++    public static string ApplyUi(string expectedForgeHash, string expectedResultHash, string expectedEntryHash)
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        if (EditorApplication.isPlayingOrWillChangePlaymode)
++            throw new InvalidOperationException("Building UI authoring requires exclusive edit mode.");
++        if (Hash(forgePath) != expectedForgeHash || Hash(resultPath) != expectedResultHash
++            || Hash(entryPath) != expectedEntryHash)
++            throw new InvalidOperationException("A building UI asset changed after preview.");
++
++        BindForgePanel();
++        BindUpgradeResult();
++        BindEffects(forgePath, true, 24000);
++        BindEffects("Assets/Data/Widgets/Hospital/UIHomeHospital.prefab", false, 26000);
++        AssetDatabase.SaveAssets();
++
++        return PreviewUi();
++    }
++
++    /// <summary>Inspects the current shared scene, actual recipe export and captured icon geometry before rebinding.</summary>
++    /// <returns>Current hashes required by the scoped native purchase binding operation.</returns>
++    public static string PreviewPurchaseBindings()
++    {
++        const string recipes = "Assets/Data/Jsons/Excels/BlacksmithRecipeConfig.bytes";
++        var configured = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"));
++        string scene = (string)configured["data"]["10002"]["Path"];
++
++        return new JObject {
++            ["scenePath"] = scene,
++            ["sceneHash"] = Hash(scene),
++            ["recipesHash"] = Hash(recipes),
++            ["geometryHash"] = Hash("../tools/growth-capability-batch/b/sprite-layout.json")
++        }.ToString();
++    }
++
++    /// <summary>Inspects the scoped original particle hierarchy before native reconstruction.</summary>
++    /// <returns>The exact source hash and two original effect identities.</returns>
++    public static string PreviewEffects()
++    {
++        var source = JArray.Parse(File.ReadAllText(effectsSource));
++
++        return new JObject {
++            ["sourceHash"] = Hash(effectsSource),
++            ["effects"] = new JArray(source.Select(row => (string)row["name"])),
++            ["mechanism"] = "Existing MiniwowOpeningEffectsSetup.CreateEffect and isolated transparent UI camera"
++        }.ToString();
++    }
++
++    /// <summary>Reuses the existing original particle importer for only the two actual building upgrade effects.</summary>
++    /// <param name="expectedSourceHash">Verified source graph hash from preview.</param>
++    /// <returns>The retained source hash and generated native prefab paths.</returns>
++    public static string ApplyEffects(string expectedSourceHash)
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        if (EditorApplication.isPlayingOrWillChangePlaymode)
++            throw new InvalidOperationException("Building effect authoring requires exclusive edit mode.");
++        if (Hash(effectsSource) != expectedSourceHash)
++            throw new InvalidOperationException("The verified original upgrade effect changed after preview.");
++
++        var source = JArray.Parse(File.ReadAllText(effectsSource));
++        var prefabs = new JArray();
++        foreach (var row in source)
++        {
++            var effect = MiniwowOpeningEffectsSetup.CreateEffect(row);
++            try
++            {
++                effect.SetActive(false);
++                string path = effectsFolder + effect.name + ".prefab";
++                PrefabUtility.SaveAsPrefabAsset(effect, path);
++                prefabs.Add(path);
++            }
++            finally
++            {
++                UnityEngine.Object.DestroyImmediate(effect);
++            }
++        }
++
++        AssetDatabase.SaveAssets();
++
++        return new JObject { ["sourceHash"] = Hash(effectsSource), ["prefabs"] = prefabs }.ToString();
++    }
++
++    /// <summary>Extends only actual product recipes and their original packed geometry in the existing scene adapter.</summary>
++    /// <param name="expectedSceneHash">Current shared-scene hash obtained from preview.</param>
++    /// <param name="expectedRecipesHash">Current formal recipe-export hash obtained from preview.</param>
++    /// <returns>The installed equipment identities and source-geometry hash.</returns>
++    public static string ApplyPurchaseBindings(string expectedSceneHash, string expectedRecipesHash)
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        if (EditorApplication.isPlayingOrWillChangePlaymode)
++            throw new InvalidOperationException("Purchase binding requires exclusive edit mode.");
++
++        var configured = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"));
++        string scenePath = (string)configured["data"]["10002"]["Path"];
++        if (Hash(scenePath) != expectedSceneHash
++            || Hash("Assets/Data/Jsons/Excels/BlacksmithRecipeConfig.bytes") != expectedRecipesHash)
++            throw new InvalidOperationException("The shared scene or recipe configuration changed after preview.");
++
++        var scene = EditorSceneManager.OpenScene(scenePath);
++        var view = scene.GetRootGameObjects()
++            .SelectMany(root => root.GetComponentsInChildren<HomeEquipmentPurchaseView>(true)).Single();
++        var fields = new SerializedObject(view);
++        var recipes = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/BlacksmithRecipeConfig.bytes"))
++            ["data"].Children<JProperty>().Select(property => property.Value).OrderBy(row => (int)row["ID"]).ToArray();
++        var entries = fields.FindProperty("equipment");
++        entries.arraySize = recipes.Length;
++        for (int index = 0; index < recipes.Length; index++)
++        {
++            var recipe = recipes[index];
++            var entry = entries.GetArrayElementAtIndex(index);
++            entry.FindPropertyRelative("recipeId").intValue = (int)recipe["ID"];
++            entry.FindPropertyRelative("tier").intValue = (int)recipe["Tier"];
++            entry.FindPropertyRelative("stars").intValue = (int)recipe["Stars"];
++            entry.FindPropertyRelative("icon").objectReferenceValue = RequiredSprite((string)recipe["IconPath"]);
++            entry.FindPropertyRelative("qualityFrame").objectReferenceValue =
++                RequiredSprite((string)recipe["QualityFramePath"]);
++        }
++
++        var result = (HomeEquipmentPurchaseResult)fields.FindProperty("resultTemplate").objectReferenceValue;
++        fields.ApplyModifiedPropertiesWithoutUndo();
++        var resultFields = new SerializedObject(result);
++        var equipment = (RectTransform)resultFields.FindProperty("equipment").objectReferenceValue;
++        resultFields.FindProperty("qualityFrame").objectReferenceValue =
++            equipment.Find("n1").GetComponentInChildren<Image>(true);
++        const string geometryPath = "../tools/growth-capability-batch/b/sprite-layout.json";
++        var source = JArray.Parse(File.ReadAllText(geometryPath));
++        var geometry = resultFields.FindProperty("iconGeometry");
++        geometry.arraySize = recipes.Length;
++        for (int index = 0; index < recipes.Length; index++)
++        {
++            string iconPath = (string)recipes[index]["IconPath"];
++            var original = source.Single(row => (string)row["path"] == iconPath);
++            var entry = geometry.GetArrayElementAtIndex(index);
++            entry.FindPropertyRelative("sprite").objectReferenceValue = RequiredSprite(iconPath);
++            entry.FindPropertyRelative("originalSize").vector2Value =
++                new Vector2((float)original["originalSize"][0], (float)original["originalSize"][1]);
++            entry.FindPropertyRelative("offset").vector2Value =
++                new Vector2((float)original["offset"][0], (float)original["offset"][1]);
++        }
++
++        resultFields.ApplyModifiedPropertiesWithoutUndo();
++        EditorSceneManager.MarkSceneDirty(scene);
++        EditorSceneManager.SaveScene(scene);
++        AssetDatabase.SaveAssets();
++
++        return new JObject {
++            ["recipes"] = new JArray(recipes.Select(recipe => (int)recipe["ID"])),
++            ["geometryHash"] = Hash(geometryPath),
++            ["preserved"] = "Counter route, coin timing, result clocks, actor references and their original templates"
++        }.ToString();
++    }
++
++    /// <summary>Adds the original BuildingPanel cost and upgrade control to the retained forge page.</summary>
++    private static void BindForgePanel()
++    {
++        var root = PrefabUtility.LoadPrefabContents(forgePath);
++        try
++        {
++            var nodes = root.GetComponentsInChildren<Transform>(true).ToDictionary(node => node.name);
++            var header = (RectTransform)nodes["Header"];
++            var title = nodes["Title"].GetComponent<Text>();
++            title.rectTransform.sizeDelta = new Vector2(282, 73.5f);
++            var collect = (RectTransform)nodes["CollectClick"];
++            collect.SetParent(root.transform, false);
++            collect.anchorMin = Vector2.one;
++            collect.anchorMax = Vector2.one;
++            collect.pivot = Vector2.one;
++            collect.anchoredPosition = new Vector2(-25, -145);
++            collect.sizeDelta = new Vector2(190, 55);
++            var visible = EnsureRect("UpgradeVisible", header);
++            Stretch(visible);
++            var available = EnsureRect("UpgradeAvailable", visible);
++            Stretch(available);
++            var blocked = EnsureRect("UpgradeRequirementVisible", visible);
++            Stretch(blocked);
++            var cost = EnsureText("UpgradeCost", available, title);
++            Place(cost.rectTransform, 604.5f, 13.5f, 213, 72);
++            cost.fontSize = 36;
++            cost.alignment = TextAnchor.MiddleCenter;
++            cost.color = new Color32(246, 218, 167, 255);
++            var hospital = AssetDatabase.LoadAssetAtPath<GameObject>(
++                "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab");
++            var sourceButton = hospital.GetComponentsInChildren<Button>(true)
++                .Single(button => button.name == "UpgradeClick");
++            var button = available.GetComponentsInChildren<Button>(true)
++                .SingleOrDefault(item => item.name == "UpgradeClick");
++            if (!button)
++                button = UnityEngine.Object.Instantiate(sourceButton, available, false);
++
++            button.name = "UpgradeClick";
++            Place((RectTransform)button.transform, 832.5f, -12, 238.5f, 124.5f);
++            var requirement = EnsureText("UpgradeRequirement", blocked, title);
++            Place(requirement.rectTransform, 463.5f, 25.5f, 417, 48);
++            requirement.fontSize = 30;
++            requirement.color = new Color32(253, 43, 43, 255);
++            var sourceGo = hospital.GetComponentsInChildren<Button>(true)
++                .Single(item => item.name == "UpgradeGo");
++            var go = blocked.GetComponentsInChildren<Button>(true)
++                .SingleOrDefault(item => item.name == "UpgradeGo");
++            if (!go)
++                go = UnityEngine.Object.Instantiate(sourceGo, blocked, false);
++
++            go.name = "UpgradeGo";
++            Place((RectTransform)go.transform, 907.5f, 6, 135, 84);
++            PrefabUtility.SaveAsPrefabAsset(root, forgePath);
++        }
++        finally
++        {
++            PrefabUtility.UnloadPrefabContents(root);
++        }
++    }
++
++    /// <summary>Binds the original completed-upgrade entrance and framework-owned formula list.</summary>
++    private static void BindUpgradeResult()
++    {
++        const string imagesFolder = "Assets/Data/Widgets/Blacksmith/Upgrade/";
++        var sliceSource = JObject.Parse(File.ReadAllText(
++            "../tools/growth-capability-batch/b/reward-panel-source.json"));
++        foreach (var image in sliceSource["images"].Where(row => row["scale9Grid"] != null
++            && ((string)row["name"] == "common_bg_26" || (string)row["name"] == "common_title_14_11")))
++        {
++            var importer = (TextureImporter)AssetImporter.GetAtPath(imagesFolder + image["name"] + ".png");
++            var border = image["scale9Grid"];
++            importer.spriteBorder = new Vector4((float)border[0],
++                (float)image["height"] - (float)border[1] - (float)border[3],
++                (float)image["width"] - (float)border[0] - (float)border[2], (float)border[1]);
++            importer.SaveAndReimport();
++        }
++
++        var entry = PrefabUtility.LoadPrefabContents(entryPath);
++        try
++        {
++            foreach (var graphic in entry.GetComponentsInChildren<Graphic>(true))
++                graphic.raycastTarget = false;
++
++            var widget = entry.GetComponent<UIBlacksmithUpgradeEntry>();
++            if (!widget)
++                widget = entry.AddComponent<UIBlacksmithUpgradeEntry>();
++
++            var fields = new SerializedObject(widget);
++            fields.FindProperty("icon").objectReferenceValue = entry.GetComponentsInChildren<Image>(true)
++                .Single(image => image.name == "Icon").rectTransform;
++            var source = JArray.Parse(File.ReadAllText("../tools/growth-capability-batch/b/sprite-layout.json"));
++            var recipes = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/BlacksmithRecipeConfig.bytes"))
++                ["data"].Children<JProperty>().Select(property => property.Value).ToArray();
++            var geometry = fields.FindProperty("geometry");
++            geometry.arraySize = recipes.Length;
++            for (int index = 0; index < recipes.Length; index++)
++            {
++                var recipe = recipes[index];
++                var original = source.Single(row => (string)row["path"] == (string)recipe["IconPath"]);
++                var row = geometry.GetArrayElementAtIndex(index);
++                row.FindPropertyRelative("recipeId").intValue = (int)recipe["ID"];
++                row.FindPropertyRelative("originalSize").vector2Value =
++                    new Vector2((float)original["originalSize"][0], (float)original["originalSize"][1]);
++                row.FindPropertyRelative("offset").vector2Value =
++                    new Vector2((float)original["offset"][0], (float)original["offset"][1]);
++                row.FindPropertyRelative("packedSize").vector2Value =
++                    new Vector2((float)original["packedSize"][0], (float)original["packedSize"][1]);
++            }
++
++            fields.ApplyModifiedPropertiesWithoutUndo();
++            PrefabUtility.SaveAsPrefabAsset(entry, entryPath);
++        }
++        finally
++        {
++            PrefabUtility.UnloadPrefabContents(entry);
++        }
++
++        var root = PrefabUtility.LoadPrefabContents(resultPath);
++        try
++        {
++            var nodes = root.GetComponentsInChildren<RectTransform>(true).ToDictionary(node => node.name);
++            foreach (var graphic in root.GetComponentsInChildren<Graphic>(true))
++                graphic.raycastTarget = graphic.name == "CloseClick";
++
++            var shade = nodes["CloseClick"].GetComponent<Image>();
++            shade.sprite = null;
++            shade.color = new Color(0, 0, 0, .65f);
++            Stretch(nodes["CloseClick"]);
++            var definition = JObject.Parse(File.ReadAllText(
++                "../tools/growth-capability-batch/b/UIBlacksmithUpgrade.json"));
++            foreach (var row in definition["nodes"][0]["children"].Where(row => (string)row["name"] != "CloseClick"))
++            {
++                string name = (string)row["name"];
++                var node = nodes[name];
++                var geometry = row["rect"];
++                node.anchorMin = Vector2.one * .5f;
++                node.anchorMax = node.anchorMin;
++                node.pivot = new Vector2(0, 1);
++                node.anchoredPosition = new Vector2((float)geometry["x"] - 540, 960 - (float)geometry["y"]);
++                node.sizeDelta = new Vector2((float)geometry["width"], (float)geometry["height"]);
++                if (name == "CloseHint")
++                {
++                    node.anchorMin = new Vector2(.5f, 0);
++                    node.anchorMax = node.anchorMin;
++                    node.anchoredPosition = new Vector2(node.anchoredPosition.x, 1920 - (float)geometry["y"]);
++                }
++            }
++
++            foreach (var label in root.GetComponentsInChildren<Text>(true))
++                label.font = AssetDatabase.LoadAssetAtPath<Font>(
++                    "Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
++
++            foreach (var image in root.GetComponentsInChildren<Image>(true).Where(image => image.sprite))
++            {
++                if (image.sprite.border != Vector4.zero)
++                {
++                    image.type = Image.Type.Sliced;
++                    image.pixelsPerUnitMultiplier = 2f / 3f;
++                }
++            }
++
++            var scroll = nodes["Recipes"].GetComponent<ScrollRect>();
++            if (!scroll)
++                scroll = nodes["Recipes"].gameObject.AddComponent<ScrollRect>();
++
++            scroll.viewport = nodes["RecipeViewport"];
++            scroll.content = nodes["RecipeContent"];
++            scroll.horizontal = true;
++            scroll.vertical = false;
++            var layout = scroll.content.GetComponent<HorizontalLayoutGroup>();
++            if (!layout)
++                layout = scroll.content.gameObject.AddComponent<HorizontalLayoutGroup>();
++
++            layout.childControlWidth = false;
++            layout.childControlHeight = false;
++            layout.childForceExpandWidth = false;
++            layout.childForceExpandHeight = false;
++            layout.childAlignment = TextAnchor.MiddleCenter;
++            layout.spacing = -36;
++            Stretch(scroll.viewport);
++            Stretch(scroll.content);
++            var source = AssetDatabase.LoadAssetAtPath<GameObject>(entryPath);
++            var existing = scroll.viewport.GetComponentsInChildren<UIBlacksmithUpgradeEntry>(true);
++            foreach (var item in existing)
++                UnityEngine.Object.DestroyImmediate(item.gameObject);
++
++            var cell = (GameObject)PrefabUtility.InstantiatePrefab(source);
++            cell.transform.SetParent(scroll.viewport, false);
++            cell.name = "Template";
++            cell.SetActive(false);
++            var transition = JObject.Parse(File.ReadAllText(
++                "../tools/growth-capability-batch/b/upgrade-animation.json"));
++            var sourceChildren = new JArray(nodes.Select(pair => new JObject {
++                ["name"] = pair.Key,
++                ["x"] = 0,
++                ["y"] = 0
++            }));
++
++            var clip = MiniwowBattleMapCellSetup.BuildClip(BlacksmithUpgradeAnimationNames.entrance,
++                transition, nodes, (RectTransform)root.transform, new JObject { ["children"] = sourceChildren });
++            const string clipPath = "Assets/Data/Widgets/Blacksmith/Upgrade/BlacksmithUpgradeEntrance.anim";
++            var installed = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
++            if (installed)
++            {
++                EditorUtility.CopySerialized(clip, installed);
++                UnityEngine.Object.DestroyImmediate(clip);
++                clip = installed;
++            }
++            else
++                AssetDatabase.CreateAsset(clip, clipPath);
++
++            var animation = root.GetComponent<Animation>();
++            if (!animation)
++                animation = root.AddComponent<Animation>();
++
++            animation.playAutomatically = false;
++            animation.AddClip(clip, BlacksmithUpgradeAnimationNames.entrance);
++            animation.clip = clip;
++            var widget = root.GetComponent<UIBlacksmithUpgrade>();
++            if (!widget)
++                widget = root.AddComponent<UIBlacksmithUpgrade>();
++
++            var fields = new SerializedObject(widget);
++            fields.FindProperty("entrance").objectReferenceValue = animation;
++            fields.ApplyModifiedPropertiesWithoutUndo();
++            PrefabUtility.SaveAsPrefabAsset(root, resultPath);
++        }
++        finally
++        {
++            PrefabUtility.UnloadPrefabContents(root);
++        }
++    }
++
++    /// <summary>Binds each existing page's original loop and committed one-shot with separate camera ownership.</summary>
++    /// <param name="path">Existing forge or hospital prefab.</param>
++    /// <param name="forge">Whether this is the forge's original building strip.</param>
++    /// <param name="stageCoordinate">Authored isolated stage coordinate for this actual page owner.</param>
++    private static void BindEffects(string path, bool forge, float stageCoordinate)
++    {
++        var root = PrefabUtility.LoadPrefabContents(path);
++        try
++        {
++            var nodes = root.GetComponentsInChildren<Transform>(true).ToDictionary(node => node.name);
++            var button = (RectTransform)nodes["UpgradeClick"];
++            var loop = Effect("UpgradeGlow", button, false, stageCoordinate);
++            loop.anchorMin = Vector2.one * .5f;
++            loop.anchorMax = loop.anchorMin;
++            loop.pivot = Vector2.one * .5f;
++            loop.anchoredPosition = Vector2.zero;
++            loop.sizeDelta = new Vector2(500, 500);
++            var commit = Effect("UpgradeCommitEffect", (RectTransform)nodes["Header"], true, stageCoordinate + 30);
++            Place(commit, 0, -261, 1080, 600);
++            var commitFields = new SerializedObject(commit.GetComponent<BuildingUpgradeEffect>());
++            commitFields.FindProperty("effectOffset").vector2Value = new Vector2(-540, 0);
++            commitFields.ApplyModifiedPropertiesWithoutUndo();
++            Component owner = forge ? (Component)root.GetComponent<UIBlacksmith>()
++                : root.GetComponent<ConsumablePagePresentation>();
++            var fields = new SerializedObject(owner);
++            fields.FindProperty("upgradeGlow").objectReferenceValue = loop.GetComponent<BuildingUpgradeEffect>();
++            fields.FindProperty("upgradeEffect").objectReferenceValue = commit.GetComponent<BuildingUpgradeEffect>();
++            fields.ApplyModifiedPropertiesWithoutUndo();
++            PrefabUtility.SaveAsPrefabAsset(root, path);
++        }
++        finally
++        {
++            PrefabUtility.UnloadPrefabContents(root);
++        }
++    }
++
++    /// <summary>Authors one inactive original effect surface using the existing isolated UI camera contract.</summary>
++    /// <param name="name">Stable new serialized component target.</param>
++    /// <param name="parent">Original button or committed-upgrade graph region.</param>
++    /// <param name="oneShot">Whether this owns the original committed one-shot.</param>
++    /// <param name="coordinate">Authored isolated position distinct from other current UI stages.</param>
++    /// <returns>The authored inactive surface rectangle.</returns>
++    private static RectTransform Effect(string name, RectTransform parent, bool oneShot, float coordinate)
++    {
++        var rectangle = EnsureRect(name, parent);
++        rectangle.gameObject.SetActive(false);
++        var image = rectangle.GetComponent<RawImage>();
++        if (!image)
++            image = rectangle.gameObject.AddComponent<RawImage>();
++
++        image.raycastTarget = false;
++        var effect = rectangle.GetComponent<BuildingUpgradeEffect>();
++        if (!effect)
++            effect = rectangle.gameObject.AddComponent<BuildingUpgradeEffect>();
++
++        var fields = new SerializedObject(effect);
++        string source = effectsFolder + (oneShot ? "e_ui_shangdian_shengji_2" : "e_ui_shangdian_shengji_1") + ".prefab";
++        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(source);
++        if (!prefab)
++            throw new InvalidDataException("Verified original building upgrade effect is not installed: " + source);
++
++        fields.FindProperty("effectPrefab").objectReferenceValue = prefab;
++        fields.FindProperty("pixelsPerUnit").floatValue = 234;
++        fields.FindProperty("effectOffset").vector2Value = Vector2.zero;
++        fields.FindProperty("stagePosition").vector3Value = new Vector3(coordinate, coordinate, coordinate);
++        fields.FindProperty("oneShot").boolValue = oneShot;
++        fields.ApplyModifiedPropertiesWithoutUndo();
++
++        return rectangle;
++    }
++
++    /// <summary>Finds or creates one native authoring rectangle, without runtime hierarchy binding.</summary>
++    /// <param name="name">Stable new binding target.</param>
++    /// <param name="parent">Existing authored parent.</param>
++    /// <returns>The existing or newly authored rectangle.</returns>
++    private static RectTransform EnsureRect(string name, RectTransform parent)
++    {
++        var existing = parent.GetComponentsInChildren<RectTransform>(true).SingleOrDefault(node => node.name == name);
++        if (existing)
++            return existing;
++
++        var node = new GameObject(name, typeof(RectTransform));
++        node.layer = parent.gameObject.layer;
++        var rectangle = (RectTransform)node.transform;
++        rectangle.SetParent(parent, false);
++
++        return rectangle;
++    }
++
++    /// <summary>Creates one new dynamic text target with the page's original authored font.</summary>
++    /// <param name="name">Stable Metadata target.</param>
++    /// <param name="parent">Existing authored parent.</param>
++    /// <param name="style">Original page heading used only for font reference.</param>
++    /// <returns>The native text component for formal binding.</returns>
++    private static Text EnsureText(string name, RectTransform parent, Text style)
++    {
++        var rectangle = EnsureRect(name, parent);
++        var text = rectangle.GetComponent<Text>();
++        if (!text)
++            text = rectangle.gameObject.AddComponent<Text>();
++
++        text.font = style.font;
++        text.raycastTarget = false;
++        text.supportRichText = true;
++
++        return text;
++    }
++
++    /// <summary>Places one original top-left rectangle in the corresponding local authoring coordinates.</summary>
++    /// <param name="rectangle">Native target.</param>
++    /// <param name="x">Original scaled left.</param>
++    /// <param name="y">Original scaled top.</param>
++    /// <param name="width">Original scaled width.</param>
++    /// <param name="height">Original scaled height.</param>
++    private static void Place(RectTransform rectangle, float x, float y, float width, float height)
++    {
++        rectangle.anchorMin = new Vector2(0, 1);
++        rectangle.anchorMax = rectangle.anchorMin;
++        rectangle.pivot = new Vector2(0, 1);
++        rectangle.anchoredPosition = new Vector2(x, -y);
++        rectangle.sizeDelta = new Vector2(width, height);
++    }
++
++    /// <summary>Preserves the full authored parent area.</summary>
++    /// <param name="rectangle">Native stretch target.</param>
++    private static void Stretch(RectTransform rectangle)
++    {
++        rectangle.anchorMin = Vector2.zero;
++        rectangle.anchorMax = Vector2.one;
++        rectangle.offsetMin = Vector2.zero;
++        rectangle.offsetMax = Vector2.zero;
++    }
++
++    /// <summary>Rejects missing actual recipe artwork instead of substituting another icon.</summary>
++    /// <param name="path">Original configured native sprite.</param>
++    /// <returns>The verified original sprite.</returns>
++    private static Sprite RequiredSprite(string path)
++    {
++        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
++        if (!sprite)
++            throw new InvalidDataException("Original configured building artwork is missing: " + path);
++
++        return sprite;
++    }
++
++    /// <summary>Hashes the exact captured source graph before native authoring.</summary>
++    /// <param name="path">Actual local file.</param>
++    /// <returns>The lowercase SHA256 digest.</returns>
++    private static string Hash(string path)
++    {
++        using (var sha = SHA256.Create())
++        {
++            return BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(path))).Replace("-", "")
++                .ToLowerInvariant();
++        }
++    }
++}
+--- /dev/null
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Common/BuildingUpgradeEffect.cs
+@@ -0,0 +1,115 @@
++using System.Linq;
++using UnityEngine;
++using UnityEngine.UI;
++
++/// <summary>Renders an original building upgrade effect with the existing isolated UI camera mechanism.</summary>
++[RequireComponent(typeof(RawImage))]
++public sealed class BuildingUpgradeEffect : MonoBehaviour
++{
++    /// <summary>Exact recovered source hierarchy, particle modules and native materials.</summary>
++    [SerializeField]
++    private GameObject effectPrefab;
++
++    /// <summary>Original UI camera conversion after the product's established 1.5 design scale.</summary>
++    [SerializeField]
++    private float pixelsPerUnit;
++
++    /// <summary>Original GGraph origin relative to this native surface's center in design pixels.</summary>
++    [SerializeField]
++    private Vector2 effectOffset;
++
++    /// <summary>Authored isolated stage location, distinct from other existing UI particle owners.</summary>
++    [SerializeField]
++    private Vector3 stagePosition;
++
++    /// <summary>Whether the original one-shot releases its surface after every emitter finishes.</summary>
++    [SerializeField]
++    private bool oneShot;
++
++    /// <summary>Actual isolated scene object owned by this visible surface.</summary>
++    private GameObject stage;
++
++    /// <summary>Actual transparent render target owned by this visible surface.</summary>
++    private RenderTexture surface;
++
++    /// <summary>Recovered emitters used only to replay and release this actual presentation.</summary>
++    private ParticleSystem[] particles;
++
++    /// <summary>Replays only an actual successful upgrade presentation.</summary>
++    public void Play()
++    {
++        if (!gameObject.activeSelf)
++            gameObject.SetActive(true);
++        else
++        {
++            foreach (var emitter in particles)
++            {
++                emitter.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
++                emitter.Play(false);
++            }
++        }
++    }
++
++    /// <summary>Creates the same isolated transparent stage used by the existing original UI particles.</summary>
++    private void OnEnable()
++    {
++        var rectangle = (RectTransform)transform;
++        stage = new GameObject(nameof(BuildingUpgradeEffect));
++        stage.transform.position = stagePosition;
++        var effect = Instantiate(effectPrefab, stage.transform, false);
++        effect.transform.localPosition = new Vector3(effectOffset.x / pixelsPerUnit,
++            effectOffset.y / pixelsPerUnit, 0);
++        effect.transform.localRotation = Quaternion.identity;
++        effect.transform.localScale = Vector3.one;
++        foreach (var child in effect.GetComponentsInChildren<Transform>(true))
++            child.gameObject.layer = 31;
++
++        surface = new RenderTexture(Mathf.CeilToInt(rectangle.rect.width),
++            Mathf.CeilToInt(rectangle.rect.height), 24, RenderTextureFormat.ARGB32);
++        surface.Create();
++        var view = new GameObject(nameof(Camera));
++        view.transform.SetParent(stage.transform, false);
++        view.transform.localPosition = new Vector3(0, 0, -50);
++        var camera = view.AddComponent<Camera>();
++        camera.orthographic = true;
++        camera.orthographicSize = rectangle.rect.height / (2 * pixelsPerUnit);
++        camera.nearClipPlane = .1f;
++        camera.farClipPlane = 100;
++        camera.cullingMask = 1 << 31;
++        camera.clearFlags = CameraClearFlags.SolidColor;
++        camera.backgroundColor = Color.clear;
++        camera.targetTexture = surface;
++        var image = GetComponent<RawImage>();
++        image.texture = surface;
++        image.raycastTarget = false;
++        effect.SetActive(true);
++        particles = effect.GetComponentsInChildren<ParticleSystem>(true);
++        foreach (var emitter in particles)
++            emitter.Play(false);
++    }
++
++    /// <summary>Uses actual original emitter completion instead of inventing a display timeout.</summary>
++    private void Update()
++    {
++        if (oneShot && particles.All(emitter => !emitter.IsAlive(true)))
++            gameObject.SetActive(false);
++    }
++
++    /// <summary>Releases the original emitters, camera and render target whenever the owner closes.</summary>
++    private void OnDisable()
++    {
++        GetComponent<RawImage>().texture = null;
++        if (stage)
++            Destroy(stage);
++
++        if (surface)
++        {
++            surface.Release();
++            Destroy(surface);
++        }
++
++        stage = null;
++        surface = null;
++        particles = null;
++    }
++}
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Common/ConsumablePagePresentation.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Common/ConsumablePagePresentation.cs
+@@ -6,6 +6,14 @@
+ /// <summary>Displays the original shared consumable card, details and production progress.</summary>
+ public sealed class ConsumablePagePresentation : MonoBehaviour
+ {
++    /// <summary>Original affordability glow whose surface follows this page's visible lifetime.</summary>
++    [SerializeField]
++    private BuildingUpgradeEffect upgradeGlow;
++
++    /// <summary>Original one-shot successful-upgrade presentation.</summary>
++    [SerializeField]
++    private BuildingUpgradeEffect upgradeEffect;
++
+     /// <summary>Original selectable product card.</summary>
+     [SerializeField]
+     private Button product;
+@@ -119,12 +127,17 @@
+         Config.HomeBuildingLevel level)
+     {
+         buildingLevel = level;
+-        var requirement = village.buildings.GetUpgradeRequirement(level.BuildingID, village.settlementLevel, tasks);
++        var requirement = village.GetBuildingUpgradeRequirement(level.BuildingID, tasks);
+         bool blocked = requirement != null;
+         upgradeAvailable.SetActive(!blocked && Config.Excel.homeBuildingLevelConfig.ContainsKey(level.ID + 1));
+         upgradeRequirement.gameObject.SetActive(blocked);
+         upgradeGo.gameObject.SetActive(blocked);
+         upgradeButton.interactable = true;
++        if (upgradeGlow)
++            upgradeGlow.gameObject.SetActive(!blocked
++                && Config.Excel.homeBuildingLevelConfig.ContainsKey(level.ID + 1)
++                && Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == level.ID + 1)
++                    .All(row => village.Count(row.ItemID) >= row.Amount));
+         goLabel.text = CommonText.Get(Config.Excel.TEXT_BUILDING_GO);
+         if (!blocked)
+             return;
+@@ -135,6 +148,13 @@
+         else
+             upgradeRequirement.text = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_TASK_REQUIREMENT),
+                 Config.Excel.taskConfig[requirement.Value].Name);
++    }
++
++    /// <summary>Plays the original successful-upgrade effect without changing its already committed result.</summary>
++    public void PlayUpgrade()
++    {
++        if (upgradeEffect)
++            upgradeEffect.Play();
+     }
+ 
+     /// <summary>Installs the product selection interaction.</summary>
+@@ -189,6 +209,9 @@
+     /// <summary>Requests an atomic building transaction without mutating state in the view.</summary>
+     private void OnUpgradeClick()
+     {
+-        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested { buildingId = buildingLevel.BuildingID });
++        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested {
++            buildingId = buildingLevel.BuildingID,
++            expectedLevel = buildingLevel.Level
++        });
+     }
+ }
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs
+@@ -146,6 +146,26 @@
+             .OrderBy(row => row.ID).ToArray();
+     }
+ 
++    /// <summary>Counts committed instances matching one original tier, quality and slot parameter tuple.</summary>
++    /// <param name="totals">Committed manufacture or counter-sale totals keyed by actual recipe.</param>
++    /// <param name="tier">Original equipment tier, displayed as ten levels per tier.</param>
++    /// <param name="quality">Original equipment quality.</param>
++    /// <param name="slot">Original equipment type.</param>
++    /// <returns>The cumulative count from the existing unique business ledger.</returns>
++    public long CountEquipment(System.Collections.Generic.IReadOnlyDictionary<int, long> totals,
++        int tier, int quality, int slot)
++    {
++        long result = 0;
++        foreach (var pair in totals)
++        {
++            var recipe = Config.Excel.blacksmithRecipeConfig[pair.Key];
++            if (recipe.Tier == tier && recipe.Quality == quality && recipe.Slot == slot)
++                result = checked(result + pair.Value);
++        }
++
++        return result;
++    }
++
+     /// <summary>Calculates the original maximum shortcut from recipe costs and available inventory.</summary>
+     /// <param name="village">Committed ingredient inventory.</param>
+     /// <returns>Maximum selectable quantity, keeping one selectable when materials are missing.</returns>
+@@ -227,6 +247,25 @@
+     public int CountEquippedHeroes(HomeVillageEntity village)
+     {
+         return village.Snapshot().blacksmith.equipped.Keys.Count(village.heroes.Contains);
++    }
++
++    /// <summary>Counts owned heroes whose committed weapon meets one original tier and quality requirement.</summary>
++    /// <param name="village">Authoritative ownership and equipment state.</param>
++    /// <param name="tier">Minimum original equipment tier.</param>
++    /// <param name="quality">Minimum original equipment quality.</param>
++    /// <param name="slot">Exact original equipment type.</param>
++    /// <returns>Owned heroes satisfying the actual configured equipment requirement.</returns>
++    public int CountEquippedHeroes(HomeVillageEntity village, int tier, int quality, int slot)
++    {
++        return village.Snapshot().blacksmith.equipped.Count(pair =>
++        {
++            if (!village.heroes.Contains(pair.Key))
++                return false;
++
++            var recipe = Config.Excel.blacksmithRecipeConfig[pair.Value.recipeId];
++
++            return recipe.Tier >= tier && recipe.Quality >= quality && recipe.Slot == slot;
++        });
+     }
+ 
+     /// <summary>Counts the real equipment instances worn by one owned hero.</summary>
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs
+@@ -28,6 +28,11 @@
+         Subscribe<ReqBlacksmithQuantity>(OnQuantity);
+         Subscribe<ReqBlacksmithAction>(OnAction);
+         Subscribe<ReqBlacksmithCancel>(OnCancel);
++        Subscribe<ReqBlacksmithUpgrade>(OnUpgrade);
++        Subscribe<ReqBlacksmithUpgradeGo>(OnUpgradeGo);
++        Subscribe<ReqBlacksmithUpgradeClose>(OnUpgradeClose);
++        Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
++        Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
+         Subscribe<BlacksmithPurchaseFinished>(OnPurchaseFinished);
+         Subscribe<HomeVillageChanged>(OnVillageChanged);
+         Subscribe<TaskChanged>(OnTaskChanged);
+@@ -156,6 +161,75 @@
+     {
+         if (openingRequest != null && ReferenceEquals(openingRequest.guide, message.action))
+             CloseBlacksmith();
++    }
++
++    /// <summary>Forwards a displayed forge upgrade to the unique village transaction owner.</summary>
++    /// <param name="message">Displayed input level captured by the actual original control.</param>
++    private void OnUpgrade(ReqBlacksmithUpgrade message)
++    {
++        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested {
++            buildingId = 60002,
++            expectedLevel = message.expectedLevel
++        });
++    }
++
++    /// <summary>Starts the original displayed building-level guide without changing any prerequisite.</summary>
++    /// <param name="message">Original condition-region navigation intention.</param>
++    private void OnUpgradeGo(ReqBlacksmithUpgradeGo message)
++    {
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        int levelId = 60002 * 1000 + home.village.buildings.Level(60002);
++        var definition = Config.Excel.homeBuildingLevelConfig[levelId];
++        XPluginUtility.FireEvent(new ContextGuideRequested { guideId = definition.JumpGuideID });
++    }
++
++    /// <summary>Shows the original new-formula result only after a successful forge commit.</summary>
++    /// <param name="message">Exact successful transaction output.</param>
++    private void OnBuildingUpgraded(HomeBuildingUpgraded message)
++    {
++        if (message.buildingId == 60002)
++        {
++            if (UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var page))
++                page.PlayUpgrade();
++
++            OpenUpgradeResult(message);
++        }
++    }
++
++    /// <summary>Opens the framework-owned result using the already committed level pair.</summary>
++    /// <param name="result">Immutable successful building output.</param>
++    /// <returns>Whether the asynchronous page request was accepted.</returns>
++    private bool OpenUpgradeResult(HomeBuildingUpgraded result)
++    {
++        if (!IsActive())
++            return false;
++
++        UISystem.GetSingleton().OpenWidget<UIBlacksmithUpgrade>(widget =>
++        {
++            if (widget)
++                widget.Invalidate(result.previousLevel, result.level);
++        });
++
++        return true;
++    }
++
++    /// <summary>Displays a real unchanged transaction result without granting or reverting resources.</summary>
++    /// <param name="message">Rejected building request.</param>
++    private void OnBuildingUpgradeRejected(HomeBuildingUpgradeRejected message)
++    {
++        if (message.buildingId == 60002 && UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var page))
++            page.ShowFeedback(Config.Excel.TEXT_BUILDING_UPGRADE_REJECTED);
++    }
++
++    /// <summary>Closes only the original forge upgrade result.</summary>
++    /// <param name="message">Completed-result background intention.</param>
++    private void OnUpgradeClose(ReqBlacksmithUpgradeClose message)
++    {
++        System.Type[] widgets = new System.Type[] {
++            typeof(UIBlacksmithUpgrade)
++        };
++
++        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+     }
+ 
+     /// <summary>Handles the page back intention.</summary>
+@@ -324,6 +398,40 @@
+             param3 = 1,
+             value = blacksmith.CountEquippedHeroes(home.village)
+         });
++        foreach (var parameters in Config.Excel.blacksmithRecipeConfig.Values
++            .Select(recipe => new { recipe.Tier, recipe.Quality, recipe.Slot }).Distinct())
++        {
++            XPluginUtility.FireEvent(new TaskProgressReported {
++                condition = Config.ETaskConditionType.HeroEquipmentLevel,
++                param1 = parameters.Tier,
++                param2 = parameters.Quality,
++                param3 = parameters.Slot,
++                value = blacksmith.CountEquippedHeroes(home.village,
++                    parameters.Tier, parameters.Quality, parameters.Slot)
++            });
++            XPluginUtility.FireEvent(new TaskProgressReported {
++                condition = Config.ETaskConditionType.CumulativeBuildEquipmentConditionTimes,
++                param1 = parameters.Tier,
++                param2 = parameters.Quality,
++                param3 = parameters.Slot,
++                value = blacksmith.CountEquipment(saved.forged,
++                    parameters.Tier, parameters.Quality, parameters.Slot)
++            });
++            XPluginUtility.FireEvent(new TaskProgressReported {
++                condition = Config.ETaskConditionType.CumulativeTradeEquipmentConditionTimes,
++                param1 = parameters.Tier,
++                param2 = parameters.Quality,
++                param3 = parameters.Slot,
++                value = blacksmith.CountEquipment(saved.sold,
++                    parameters.Tier, parameters.Quality, parameters.Slot)
++            });
++        }
++
++        XPluginUtility.FireEvent(new TaskProgressReported {
++            condition = Config.ETaskConditionType.BuildingUpLevelTo,
++            param1 = Config.Excel.blacksmithSettingConfig[60002].ID,
++            value = home.village.buildings.Level(60002)
++        });
+         long count = saved.forged.Values.Sum();
+         XPluginUtility.FireEvent(new TaskProgressReported {
+             condition = Config.ETaskConditionType.BuildEquipmentTimes,
+@@ -400,6 +508,7 @@
+         entity.Cancel();
+ 
+         System.Type[] widgets = new System.Type[] {
++            typeof(UIBlacksmithUpgrade),
+             typeof(UIBlacksmithConfirm),
+             typeof(UIBlacksmith)
+         };
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs
+@@ -46,10 +46,32 @@
+     { get; set; }
+ }
+ 
++/// <summary>Requests a forge upgrade from the level actually displayed by this page.</summary>
++public sealed class ReqBlacksmithUpgrade : UIRequestEvent
++{
++    /// <summary>Committed input level captured by the displayed original building panel.</summary>
++    public int expectedLevel
++    { get; set; }
++}
++
++/// <summary>Requests the original contextual guide for the displayed building's unmet prerequisite.</summary>
++public sealed class ReqBlacksmithUpgradeGo : UIRequestEvent { }
++
++/// <summary>Closes only the already committed forge upgrade result.</summary>
++public sealed class ReqBlacksmithUpgradeClose : UIRequestEvent { }
++
+ /// <summary>Displays recipes, saved equipment and the recruited hero.</summary>
+ [Config("Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab", WidgetLayer.dialog, cacheWidget: false)]
+ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
+ {
++    /// <summary>Original affordability glow released with its page-owned render surface.</summary>
++    [SerializeField]
++    private BuildingUpgradeEffect upgradeGlow;
++
++    /// <summary>Original successful-upgrade emitters released after completion or page closure.</summary>
++    [SerializeField]
++    private BuildingUpgradeEffect upgradeEffect;
++
+     /// <summary>Selected presentation tab, independent of saved game data.</summary>
+     private int tab;
+ 
+@@ -63,6 +85,8 @@
+             StopCoroutine(production);
+ 
+         production = null;
++        upgradeGlow.gameObject.SetActive(false);
++        upgradeEffect.gameObject.SetActive(false);
+ 
+         base.Deactive();
+     }
+@@ -80,7 +104,26 @@
+         var setting = Config.Excel.blacksmithSettingConfig[60002];
+         vm.Gold = village.Count(setting.RepairCurrencyID).ToString();
+         vm.RepairText = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_REPAIR), setting.RepairCost);
+-        vm.RepairVisible = village.buildings.Level(setting.ID) == 0;
++        vm.displayedLevel = village.buildings.Level(setting.ID);
++        vm.Title = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_LEVEL), vm.displayedLevel);
++        vm.RepairVisible = vm.displayedLevel == 0;
++        var tasks = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
++        var requirement = village.GetBuildingUpgradeRequirement(setting.ID, tasks);
++        int nextLevelId = setting.ID * 1000 + vm.displayedLevel + 1;
++        bool nextExists = Config.Excel.homeBuildingLevelConfig.ContainsKey(nextLevelId);
++        vm.UpgradeVisible = !vm.RepairVisible && nextExists;
++        vm.UpgradeAvailable = vm.UpgradeVisible && requirement == null;
++        vm.UpgradeRequirementVisible = vm.UpgradeVisible && requirement != null;
++        vm.UpgradeRequirement = string.Empty;
++        upgradeGlow.gameObject.SetActive(vm.UpgradeAvailable
++            && Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == nextLevelId)
++                .All(row => village.Count(row.ItemID) >= row.Amount));
++        vm.UpgradeCost = string.Join(" / ", Config.Excel.homeBuildingCostConfig.Values
++            .Where(row => row.LevelID == nextLevelId).OrderBy(row => row.ID).Select(row => row.Amount.ToString()));
++        if (requirement != null)
++            vm.UpgradeRequirement = requirement.Type == (int)HomeBuildingConditionType.PassedBoss
++                ? string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_BOSS_REQUIREMENT), requirement.Value)
++                : string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_TASK_REQUIREMENT), requirement.Value);
+         vm.CatalogVisible = !vm.RepairVisible && tab != 2;
+         vm.HeroVisible = !vm.RepairVisible && tab == 2;
+         vm.Revenue = saved.blacksmith.revenue.ToString();
+@@ -138,6 +181,12 @@
+         vm.Feedback = CommonText.Get(textId);
+     }
+ 
++    /// <summary>Plays only the actual original successful-upgrade particle hierarchy.</summary>
++    public void PlayUpgrade()
++    {
++        upgradeEffect.Play();
++    }
++
+     /// <summary>Plays the recovered one-second post-commit forge duration.</summary>
+     public void PlayProduction()
+     {
+@@ -157,6 +206,8 @@
+         vm.ShelfClick = OnShelfClick;
+         vm.HeroClick = OnHeroClick;
+         vm.CollectClick = OnCollectClick;
++        vm.UpgradeClick = OnUpgradeClick;
++        vm.UpgradeGo = Send<ReqBlacksmithUpgradeGo>;
+ 
+         return true;
+     }
+@@ -194,8 +245,9 @@
+             if (item != null)
+             {
+                 row.Equipment = Config.Excel.blacksmithRecipeConfig[item.recipeId].IconPath;
++                row.EquipmentFrame = Config.Excel.blacksmithRecipeConfig[item.recipeId].QualityFramePath;
+                 row.EquipmentTier = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_EQUIPMENT_LEVEL),
+-                    Config.Excel.blacksmithRecipeConfig[item.recipeId].Level * 10);
++                    Config.Excel.blacksmithRecipeConfig[item.recipeId].Tier * 10);
+             }
+ 
+             if (index == vm.Heroes.Count)
+@@ -247,6 +299,7 @@
+             shelf = shelf,
+             Title = CommonText.Get(recipe.NameTextID),
+             Icon = recipe.IconPath,
++            ItemFrame = recipe.QualityFramePath,
+             Detail = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_PRICE), recipe.Price),
+             ActionText = CommonText.Get(shelf ? Config.Excel.TEXT_BLACKSMITH_SELL : Config.Excel.TEXT_BLACKSMITH_FORGE)
+         };
+@@ -299,6 +352,17 @@
+         return SelectTab(2);
+     }
+ 
++    /// <summary>Requests the displayed upgrade without spending in the view.</summary>
++    /// <param name="button">Original upgrade control.</param>
++    /// <returns>Whether this fresh intention was dispatched.</returns>
++    private bool OnUpgradeClick(Button button)
++    {
++        if (!vm)
++            return false;
++
++        return Send(new ReqBlacksmithUpgrade { expectedLevel = vm.displayedLevel });
++    }
++
+     /// <summary>Requests collection of earned income.</summary>
+     /// <param name="button">Clicked control.</param>
+     /// <returns>Whether sent.</returns>
+@@ -307,3 +371,4 @@
+         return Send(new ReqBlacksmithAction { action = BlacksmithAction.Collect });
+     }
+ }
++
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs
+@@ -44,6 +44,8 @@
+         var recipe = Config.Excel.blacksmithRecipeConfig[recipeId];
+         vm.Title = CommonText.Get(recipe.NameTextID);
+         vm.EquipmentIcon = recipe.IconPath;
++        vm.ResultFrame = recipe.QualityFramePath;
++        vm.PaperFrame = recipe.QualityFramePath;
+         vm.PaperIcon = recipe.IconPath;
+         vm.QuantityVisible = action == BlacksmithAction.Forge;
+         vm.Quantity = forge.quantity.ToString();
+--- /dev/null
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithUpgrade.cs
+@@ -0,0 +1,93 @@
++using System.Linq;
++using Oathx.Widget;
++using UnityEngine;
++
++/// <summary>Original forge-upgrade result animation names shared with native authoring.</summary>
++public static class BlacksmithUpgradeAnimationNames
++{
++    /// <summary>Original ShopUpgradePage and nested RewardPanel entrance tracks.</summary>
++    public const string entrance = "BlacksmithUpgradeEntrance";
++}
++
++/// <summary>Shows the original upgrade result only after the village transaction commits.</summary>
++[Config("Assets/Data/Widgets/Blacksmith/UIBlacksmithUpgrade.prefab", WidgetLayer.topmost, cacheWidget: false)]
++public sealed class UIBlacksmithUpgrade : UIWidget<VMBlacksmithUpgrade>
++{
++    /// <summary>Native animation authored from the source FGUI entrance tracks.</summary>
++    [SerializeField]
++    private Animation entrance;
++
++    /// <summary>Plays the original entrance once when this result opens.</summary>
++    /// <returns>Whether the framework activated this actual result page.</returns>
++    public override bool Active()
++    {
++        if (!base.Active())
++            return false;
++
++        entrance.Play(BlacksmithUpgradeAnimationNames.entrance);
++
++        return true;
++    }
++
++    /// <summary>Stops page-owned tracks before releasing its bindings.</summary>
++    public override void Deactive()
++    {
++        entrance.Stop();
++
++        base.Deactive();
++    }
++
++    /// <summary>Projects the newly available formulas from the committed building-level boundary.</summary>
++    /// <param name="previous">The exact successful input level.</param>
++    /// <param name="current">The exact successful output level.</param>
++    /// <returns>Whether the bound result accepted its projection.</returns>
++    public bool Invalidate(int previous, int current)
++    {
++        if (!vm)
++            return false;
++
++        vm.PreviousLevel = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_LEVEL), previous);
++        vm.NextLevel = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_LEVEL), current);
++        var entries = new VList<VMBlacksmithUpgradeEntry>();
++        foreach (var recipe in Config.Excel.blacksmithRecipeConfig.Values
++            .Where(row => row.Level > previous && row.Level <= current).OrderBy(row => row.ID))
++        {
++            var entry = new VMBlacksmithUpgradeEntry {
++                recipeId = recipe.ID,
++                Icon = recipe.IconPath
++            };
++
++            entries.Add(entry);
++        }
++
++        if (vm.Recipes == null)
++            vm.Recipes = entries;
++        else
++        {
++            for (int index = 0; index < entries.Count; index++)
++            {
++                if (index == vm.Recipes.Count)
++                    vm.Recipes.Add(entries[index]);
++                else
++                {
++                    vm.Recipes[index].recipeId = entries[index].recipeId;
++                    vm.Recipes[index].Icon = entries[index].Icon;
++                }
++            }
++
++            while (vm.Recipes.Count > entries.Count)
++                vm.Recipes.RemoveAt(vm.Recipes.Count - 1);
++        }
++
++        return true;
++    }
++
++    /// <summary>Binds only the result background close intention.</summary>
++    /// <returns>Whether the result interaction was bound.</returns>
++    protected override bool Bind()
++    {
++        vm.CloseClick = Send<ReqBlacksmithUpgradeClose>;
++
++        return true;
++    }
++}
+--- /dev/null
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithUpgradeEntry.cs
+@@ -0,0 +1,50 @@
++using System;
++using Oathx.Widget;
++using UnityEngine;
++
++/// <summary>Projects one formula unlocked by an already committed forge upgrade.</summary>
++public sealed class UIBlacksmithUpgradeEntry : UIWidget<VMBlacksmithUpgradeEntry>
++{
++    /// <summary>Original packed icon rectangle inside the untrimmed CommonEquipment canvas.</summary>
++    [SerializeField]
++    private RectTransform icon;
++
++    /// <summary>Original packed geometry for the configured product formulas.</summary>
++    [SerializeField]
++    private IconGeometry[] geometry;
++
++    /// <summary>Original sprite dimensions keyed by stable recipe identity.</summary>
++    [Serializable]
++    private sealed class IconGeometry
++    {
++        /// <summary>Actual configured recipe identity.</summary>
++        public int recipeId;
++
++        /// <summary>Original untrimmed image dimensions.</summary>
++        public Vector2 originalSize;
++
++        /// <summary>Original top-left trim offset.</summary>
++        public Vector2 offset;
++
++        /// <summary>Actual packed sprite dimensions.</summary>
++        public Vector2 packedSize;
++    }
++
++    /// <summary>Preserves the source sprite's trim margins after the framework binds its actual icon.</summary>
++    /// <returns>Whether the original packed geometry was applied.</returns>
++    protected override bool Bind()
++    {
++        var original = Array.Find(geometry, row => row.recipeId == vm.recipeId);
++        if (original == null)
++            throw new InvalidOperationException("A configured upgrade formula has no original sprite geometry.");
++
++        icon.anchorMin = new Vector2(original.offset.x / original.originalSize.x,
++            1 - (original.offset.y + original.packedSize.y) / original.originalSize.y);
++        icon.anchorMax = new Vector2((original.offset.x + original.packedSize.x) / original.originalSize.x,
++            1 - original.offset.y / original.originalSize.y);
++        icon.offsetMin = Vector2.zero;
++        icon.offsetMax = Vector2.zero;
++
++        return true;
++    }
++}
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmith.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmith.cs
+@@ -3,6 +3,10 @@
+ /// <summary>Bindings for the forge presentation.</summary>
+ public partial class VMBlacksmith : VM
+ {
++    /// <summary>Committed input level displayed by the original building panel.</summary>
++    public int displayedLevel
++    { get; set; }
++
+     /// <summary>Displays or submits entries.</summary>
+     [Binding(typeof(SyncScrollRect))]
+     VList<VMBlacksmithEntry> entries;
+@@ -67,4 +71,36 @@
+     [Binding(typeof(SyncScrollRect))]
+     VList<VMBlacksmithHero> heroes;
+ 
++    /// <summary>Original building title including its actual committed level.</summary>
++    [Binding(typeof(SyncText))]
++    string title;
++
++    /// <summary>Whether another configured forge level exists.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool upgradeVisible;
++
++    /// <summary>Original cost and upgrade control shown when prerequisites are met.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool upgradeAvailable;
++
++    /// <summary>Original requirement region shown when prerequisites are unmet.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool upgradeRequirementVisible;
++
++    /// <summary>Actual next-level cost from the existing shared building source table.</summary>
++    [Binding(typeof(SyncText))]
++    string upgradeCost;
++
++    /// <summary>First actual unmet requirement of the displayed next level.</summary>
++    [Binding(typeof(SyncText))]
++    string upgradeRequirement;
++
++    /// <summary>Requests upgrading the displayed current level.</summary>
++    [Binding]
++    ButtonClick upgradeClick;
++
++    /// <summary>Follows the original current-level contextual guide when an upgrade requirement is unmet.</summary>
++    [Binding]
++    ButtonClick upgradeGo;
+ }
++
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithConfirm.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithConfirm.cs
+@@ -59,4 +59,11 @@
+     [Binding(typeof(SyncVisible))]
+     bool saleVisible;
+ 
++    /// <summary>Original configured equipment-quality frame for the actual recipe.</summary>
++    [Binding(typeof(SyncSprite))]
++    string resultFrame;
++
++    /// <summary>Original configured quality-controller frame for the selected formula.</summary>
++    [Binding(typeof(SyncSprite))]
++    string paperFrame;
+ }
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithEntry.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithEntry.cs
+@@ -31,4 +31,7 @@
+     [Binding]
+     ButtonClick selectClick;
+ 
++    /// <summary>Original configured equipment-quality frame for the actual recipe.</summary>
++    [Binding(typeof(SyncSprite))]
++    string itemFrame;
+ }
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithHero.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithHero.cs
+@@ -70,4 +70,8 @@
+     /// <summary>Original first-tier weapon level derived from the actual recipe tier.</summary>
+     [Binding(typeof(SyncText))]
+     string equipmentTier;
++
++    /// <summary>Original configured equipment-quality frame for the actual recipe.</summary>
++    [Binding(typeof(SyncSprite))]
++    string equipmentFrame;
+ }
+--- /dev/null
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithUpgrade.cs
+@@ -0,0 +1,21 @@
++using Oathx.Widget;
++
++/// <summary>Bindings for the original completed forge upgrade page.</summary>
++public partial class VMBlacksmithUpgrade : VM
++{
++    /// <summary>Closes the completed result without reverting its transaction.</summary>
++    [Binding]
++    ButtonClick closeClick;
++
++    /// <summary>The previous committed building level and name.</summary>
++    [Binding(typeof(SyncText))]
++    string previousLevel;
++
++    /// <summary>The resulting committed building level and name.</summary>
++    [Binding(typeof(SyncText))]
++    string nextLevel;
++
++    /// <summary>Only the recipes newly available at the committed building level.</summary>
++    [Binding(typeof(SyncScrollRect))]
++    VList<VMBlacksmithUpgradeEntry> recipes;
++}
+--- /dev/null
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithUpgradeEntry.cs
+@@ -0,0 +1,14 @@
++using Oathx.Widget;
++
++/// <summary>Bindings for one original newly unlocked equipment formula.</summary>
++public partial class VMBlacksmithUpgradeEntry : VM
++{
++    /// <summary>Actual configured formula identity represented by this reusable original icon.</summary>
++    public int recipeId
++    { get; set; }
++
++    /// <summary>Original configured equipment icon.</summary>
++    [Binding(typeof(SyncSprite))]
++    string icon;
++
++}
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/BuildingEntity.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/BuildingEntity.cs
+@@ -19,7 +19,9 @@
+     /// <summary>A chapter task reward has been accepted.</summary>
+     ChapterTask = 6,
+     /// <summary>The guild has reached the specified level.</summary>
+-    GuildLevel = 7
++    GuildLevel = 7,
++    /// <summary>The authoritative stage-clear collection includes the required boss.</summary>
++    PassedBoss = 8
+ }
+ 
+ /// <summary>Resolved hospital service values derived from the current building level.</summary>
+@@ -75,9 +77,10 @@
+     /// <param name="buildingId">Configured building identity.</param>
+     /// <param name="settlementLevel">Committed village progression level.</param>
+     /// <param name="tasks">Authoritative chapter reward receipts.</param>
++    /// <param name="passedStages">Authoritative committed stage clears, without a second pass ledger.</param>
+     /// <returns>The unmet configured condition, or null when all conditions are satisfied.</returns>
+     public Config.HomeBuildingCondition GetUpgradeRequirement(int buildingId, int settlementLevel,
+-        TaskCollectionEntity tasks)
++        TaskCollectionEntity tasks, IReadOnlyCollection<int> passedStages)
+     {
+         int nextLevel = buildingId * 1000 + Level(buildingId) + 1;
+         foreach (var condition in Config.Excel.homeBuildingConditionConfig.Values.OrderBy(row => row.ID))
+@@ -96,6 +99,10 @@
+                     if (!tasks.IsClaimed(condition.Value))
+                         return condition;
+                     break;
++                case HomeBuildingConditionType.PassedBoss:
++                    if (!passedStages.Contains(condition.Value))
++                        return condition;
++                    break;
+                 default:
+                     throw new NotSupportedException("Unsupported building upgrade condition: " + condition.Type);
+             }
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeSystem.Settlement.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeSystem.Settlement.cs
+@@ -9,6 +9,34 @@
+ public sealed class HomeBuildingUpgradeRequested : IEvent
+ {
+     /// <summary>Stable building instance identity.</summary>
++    public int buildingId
++    { get; set; }
++
++    /// <summary>Displayed current level captured before the intention is sent.</summary>
++    public int expectedLevel
++    { get; set; }
++}
++
++/// <summary>Reports the exact committed building level change for owned presentation.</summary>
++public sealed class HomeBuildingUpgraded : IEvent
++{
++    /// <summary>Original building identity.</summary>
++    public int buildingId
++    { get; set; }
++
++    /// <summary>Committed input level.</summary>
++    public int previousLevel
++    { get; set; }
++
++    /// <summary>Committed output level.</summary>
++    public int level
++    { get; set; }
++}
++
++/// <summary>Reports an unchanged building after a rejected upgrade intention.</summary>
++public sealed class HomeBuildingUpgradeRejected : IEvent
++{
++    /// <summary>Original building identity.</summary>
+     public int buildingId
+     { get; set; }
+ }
+@@ -131,7 +159,16 @@
+     {
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+-        if (home.village.UpgradeBuilding(message.buildingId, tasks))
++        if (home.village.UpgradeBuilding(message.buildingId, tasks, message.expectedLevel))
++        {
+             XPluginUtility.FireEvent(new HomeVillageChanged());
++            XPluginUtility.FireEvent(new HomeBuildingUpgraded {
++                buildingId = message.buildingId,
++                previousLevel = message.expectedLevel,
++                level = home.village.buildings.Level(message.buildingId)
++            });
++        }
++        else
++            XPluginUtility.FireEvent(new HomeBuildingUpgradeRejected { buildingId = message.buildingId });
+     }
+ }
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs
+@@ -441,17 +441,29 @@
+         return 0;
+     }
+ 
+-    /// <summary>Commits an available building upgrade with its original costs.</summary>
++    /// <summary>Evaluates an upgrade against the unique committed task and stage-clear inputs.</summary>
++    /// <param name="buildingId">Original building identity.</param>
++    /// <param name="tasks">Authoritative task receipts.</param>
++    /// <returns>The first unmet configured requirement, or null.</returns>
++    public Config.HomeBuildingCondition GetBuildingUpgradeRequirement(int buildingId, TaskCollectionEntity tasks)
++    {
++        return buildings.GetUpgradeRequirement(buildingId, state.settlementLevel, tasks, state.passedStages);
++    }
++
++    /// <summary>Commits an available zero-duration building upgrade with its original costs.</summary>
+     /// <param name="buildingId">The building being upgraded.</param>
+     /// <param name="tasks">Authoritative task receipts.</param>
++    /// <param name="expectedLevel">Displayed input level; a repeated or stale request cannot upgrade again.</param>
+     /// <returns>Whether the upgrade was committed.</returns>
+-    public bool UpgradeBuilding(int buildingId, TaskCollectionEntity tasks)
+-    {
+-        if (buildings.GetUpgradeRequirement(buildingId, state.settlementLevel, tasks) != null)
++    public bool UpgradeBuilding(int buildingId, TaskCollectionEntity tasks, int expectedLevel)
++    {
++        if (expectedLevel <= 0 || buildings.Level(buildingId) != expectedLevel
++            || GetBuildingUpgradeRequirement(buildingId, tasks) != null)
+             return false;
+ 
+         int target = buildingId * 1000 + buildings.Level(buildingId) + 1;
+-        if (!Config.Excel.homeBuildingLevelConfig.ContainsKey(target))
++        if (!Config.Excel.homeBuildingLevelConfig.TryGetValue(target, out var definition)
++            || definition.BuildSeconds != 0)
+             return false;
+ 
+         var costs = Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == target).ToArray();
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs
+@@ -20,6 +20,10 @@
+     /// <summary>Original item icon inside the source quality frame.</summary>
+     [SerializeField]
+     private Image icon;
++
++    /// <summary>Original CommonEquipment quality-controller frame bound by native authoring.</summary>
++    [SerializeField]
++    private Image qualityFrame;
+ 
+     /// <summary>Original tier label within CommonEquipment.</summary>
+     [SerializeField]
+@@ -57,12 +61,14 @@
+ 
+     /// <summary>Shows only the actual equipped item and its original static configuration inputs.</summary>
+     /// <param name="sprite">Original equipped item icon.</param>
++    /// <param name="frame">Original configured equipment quality frame.</param>
+     /// <param name="sourceTier">Original equipment tier.</param>
+     /// <param name="sourceStars">Original equipment star count.</param>
+     /// <param name="praise">Product-localized original praise phrase.</param>
+-    public void Show(Sprite sprite, int sourceTier, int sourceStars, string praise)
++    public void Show(Sprite sprite, Sprite frame, int sourceTier, int sourceStars, string praise)
+     {
+         icon.sprite = sprite;
++        qualityFrame.sprite = frame;
+         var geometry = Array.Find(iconGeometry, item => item.sprite == sprite);
+         if (geometry == null)
+         {
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs
+@@ -94,6 +94,9 @@
+ 
+         /// <summary>Original recipe equipment icon already installed by the product.</summary>
+         public Sprite icon;
++
++        /// <summary>Original configured quality-controller frame for this actual recipe.</summary>
++        public Sprite qualityFrame;
+ 
+         /// <summary>Original configuration tier, displayed as tier multiplied by ten.</summary>
+         public int tier;
+@@ -232,7 +235,7 @@
+             before.baseHealth + before.equipmentHealth, after.baseHealth + after.equipmentHealth,
+             before.baseArmor + before.equipmentArmor, after.baseArmor + after.equipmentArmor));
+         var result = Instantiate(resultTemplate, transform, false);
+-        result.Show(source.icon, source.tier, source.stars,
++        result.Show(source.icon, source.qualityFrame, source.tier, source.stars,
+             CommonText.Get(Config.Excel.TEXT_EQUIPMENT_PURCHASE_PRAISE));
+         result.gameObject.SetActive(false);
+         attributes.gameObject.SetActive(true);
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Scene/HomeOpeningScene.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Scene/HomeOpeningScene.cs
+@@ -34,6 +34,10 @@
+     /// <summary>Original constructed forge model.</summary>
+     [SerializeField]
+     private GameObject blacksmithBuilt;
++
++    /// <summary>Original second-level forge model selected from the committed building level.</summary>
++    [SerializeField]
++    private GameObject blacksmithSecondLevel;
+ 
+     /// <summary>Original unrepaired forge model.</summary>
+     [SerializeField]
+@@ -236,7 +240,8 @@
+             resident.SetActive(village.initialRecruitmentComplete);
+ 
+         bool forgeBuilt = village.buildings.Level(60002) > 0;
+-        blacksmithBuilt.SetActive(forgeBuilt);
++        blacksmithBuilt.SetActive(forgeBuilt && village.buildings.Level(60002) == 1);
++        blacksmithSecondLevel.SetActive(village.buildings.Level(60002) >= 2);
+         blacksmithInitial.SetActive(!forgeBuilt);
+ 
+         bool innBuilt = village.buildings.Level(60017) > 0;
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Hospital/HospitalSystem.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Hospital/HospitalSystem.cs
+@@ -28,6 +28,8 @@
+         Subscribe<HomeMainRequested>(OnMainRequested);
+         Subscribe<ReqHomeHospitalClaim>(OnHospitalClaim);
+         Subscribe<HomeVillageChanged>(OnVillageChanged);
++        Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
++        Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
+         Subscribe<TaskChanged>(OnTaskChanged);
+         Subscribe<HomeReady>(OnHomeReady);
+         Subscribe<HomeSessionAvailable>(OnSessionAvailable);
+@@ -192,6 +194,26 @@
+     private void OnVillageChanged(HomeVillageChanged message)
+     {
+         RefreshHospital();
++    }
++
++    /// <summary>Plays the original page feedback only for an actually committed hospital upgrade.</summary>
++    /// <param name="message">Exact committed building output.</param>
++    private void OnBuildingUpgraded(HomeBuildingUpgraded message)
++    {
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        if (message.buildingId == home.village.configuration.BuildingID
++            && UISystem.GetSingleton().TryGetWidget<UIHomeHospital>(out var page))
++            page.ShowUpgrade(true);
++    }
++
++    /// <summary>Shows an unchanged hospital after the unique transaction owner rejected an upgrade.</summary>
++    /// <param name="message">Exact rejected building identity.</param>
++    private void OnBuildingUpgradeRejected(HomeBuildingUpgradeRejected message)
++    {
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        if (message.buildingId == home.village.configuration.BuildingID
++            && UISystem.GetSingleton().TryGetWidget<UIHomeHospital>(out var page))
++            page.ShowUpgrade(false);
+     }
+ 
+     /// <summary>Refreshes the task panel after progression or reward changes.</summary>
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Hospital/UI/UIHomeHospital.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Hospital/UI/UIHomeHospital.cs
+@@ -117,6 +117,19 @@
+             vm.Treatment = string.Empty;
+     }
+ 
++    /// <summary>Reports the actual upgrade outcome through this page's existing feedback region.</summary>
++    /// <param name="succeeded">Whether the unique village owner committed the upgrade.</param>
++    public void ShowUpgrade(bool succeeded)
++    {
++        if (!vm)
++            return;
++
++        vm.Feedback = CommonText.Get(succeeded
++            ? Config.Excel.TEXT_BUILDING_UPGRADE_SUCCESS : Config.Excel.TEXT_BUILDING_UPGRADE_REJECTED);
++        if (succeeded)
++            presentation.PlayUpgrade();
++    }
++
+     /// <summary>Displays a real transaction rejection.</summary>
+     public void ShowMissingMaterial()
+     {

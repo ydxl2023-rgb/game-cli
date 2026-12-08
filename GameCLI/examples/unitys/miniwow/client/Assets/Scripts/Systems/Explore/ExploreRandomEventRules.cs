@@ -17,8 +17,22 @@ public sealed partial class ExploreEntity
             && next.explore.randomEvents.Values.Any(item => item.status != ExploreRandomEventStatus.Claimed))
             return false;
 
-        var definition = Config.Excel.exploreRandomEventConfig.Values
-            .FirstOrDefault(item => item.AreaID == areaId && next.receipts.Contains(item.RequiredTaskID));
+        var level = ReadLevel(next, areaId);
+        if (level == null || level.QualityWeights.Sum() <= 0)
+            return false;
+
+        var random = new Random(Guid.NewGuid().GetHashCode());
+        int choice = random.Next(level.QualityWeights.Sum());
+        int quality = 0;
+        for (; quality < level.QualityWeights.Count; quality++)
+        {
+            choice -= level.QualityWeights[quality];
+            if (choice < 0)
+                break;
+        }
+        var definitions = Config.Excel.exploreRandomEventConfig.Values.Where(item => item.AreaID == areaId
+            && item.Quality == quality && next.receipts.Contains(item.RequiredTaskID)).ToArray();
+        var definition = definitions.Length == 0 ? null : definitions[random.Next(definitions.Length)];
         if (definition == null)
             return false;
 

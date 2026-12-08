@@ -35,6 +35,10 @@ public sealed class HomeOpeningScene : MonoBehaviour
     [SerializeField]
     private GameObject blacksmithBuilt;
 
+    /// <summary>Original second-level forge model selected from the committed building level.</summary>
+    [SerializeField]
+    private GameObject blacksmithSecondLevel;
+
     /// <summary>Original unrepaired forge model.</summary>
     [SerializeField]
     private GameObject blacksmithInitial;
@@ -236,7 +240,8 @@ public sealed class HomeOpeningScene : MonoBehaviour
             resident.SetActive(village.initialRecruitmentComplete);
 
         bool forgeBuilt = village.buildings.Level(60002) > 0;
-        blacksmithBuilt.SetActive(forgeBuilt);
+        blacksmithBuilt.SetActive(forgeBuilt && village.buildings.Level(60002) == 1);
+        blacksmithSecondLevel.SetActive(village.buildings.Level(60002) >= 2);
         blacksmithInitial.SetActive(!forgeBuilt);
 
         bool innBuilt = village.buildings.Level(60017) > 0;

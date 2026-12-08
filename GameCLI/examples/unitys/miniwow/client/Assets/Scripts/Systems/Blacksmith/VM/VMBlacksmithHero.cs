@@ -70,4 +70,8 @@ public partial class VMBlacksmithHero : VM
     /// <summary>Original first-tier weapon level derived from the actual recipe tier.</summary>
     [Binding(typeof(SyncText))]
     string equipmentTier;
+
+    /// <summary>Original configured equipment-quality frame for the actual recipe.</summary>
+    [Binding(typeof(SyncSprite))]
+    string equipmentFrame;
 }

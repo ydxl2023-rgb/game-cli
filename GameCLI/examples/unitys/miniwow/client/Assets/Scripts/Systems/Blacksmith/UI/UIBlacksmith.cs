@@ -46,10 +46,36 @@ public sealed class ReqBlacksmithSelectHero : UIRequestEvent
     { get; set; }
 }
 
+/// <summary>Requests a forge upgrade from the level actually displayed by this page.</summary>
+public sealed class ReqBlacksmithUpgrade : UIRequestEvent
+{
+    /// <summary>Committed input level captured by the displayed original building panel.</summary>
+    public int expectedLevel
+    { get; set; }
+}
+
+/// <summary>Requests the original contextual guide for the displayed building's unmet prerequisite.</summary>
+public sealed class ReqBlacksmithUpgradeGo : UIRequestEvent { }
+
+/// <summary>Closes only the already committed forge upgrade result.</summary>
+public sealed class ReqBlacksmithUpgradeClose : UIRequestEvent { }
+
 /// <summary>Displays recipes, saved equipment and the recruited hero.</summary>
 [Config("Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
 {
+    /// <summary>Original transient refusal bar, owned and cancelled with this actual page.</summary>
+    [SerializeField]
+    private GrowthFeedbackMotion feedbackMotion;
+
+    /// <summary>Original affordability glow released with its page-owned render surface.</summary>
+    [SerializeField]
+    private BuildingUpgradeEffect upgradeGlow;
+
+    /// <summary>Original successful-upgrade emitters released after completion or page closure.</summary>
+    [SerializeField]
+    private BuildingUpgradeEffect upgradeEffect;
+
     /// <summary>Selected presentation tab, independent of saved game data.</summary>
     private int tab;
 
@@ -63,6 +89,8 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
             StopCoroutine(production);
 
         production = null;
+        upgradeGlow.gameObject.SetActive(false);
+        upgradeEffect.gameObject.SetActive(false);
 
         base.Deactive();
     }
@@ -80,7 +108,43 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
         var setting = Config.Excel.blacksmithSettingConfig[60002];
         vm.Gold = village.Count(setting.RepairCurrencyID).ToString();
         vm.RepairText = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_REPAIR), setting.RepairCost);
-        vm.RepairVisible = village.buildings.Level(setting.ID) == 0;
+        vm.displayedLevel = village.buildings.Level(setting.ID);
+        vm.BuildingTitle = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_LEVEL), vm.displayedLevel);
+        vm.RepairVisible = vm.displayedLevel == 0;
+        var tasks = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var requirement = village.GetBuildingUpgradeRequirement(setting.ID, tasks);
+        int nextLevelId = setting.ID * 1000 + vm.displayedLevel + 1;
+        bool nextExists = Config.Excel.homeBuildingLevelConfig.ContainsKey(nextLevelId);
+        vm.UpgradeVisible = !vm.RepairVisible && nextExists;
+        vm.UpgradeAvailable = vm.UpgradeVisible && requirement == null;
+        vm.UpgradeRequirementVisible = vm.UpgradeVisible && requirement != null;
+        vm.UpgradeRequirement = string.Empty;
+        var costs = Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == nextLevelId)
+            .OrderBy(row => row.ID).ToArray();
+        bool enough = costs.All(row => village.Count(row.ItemID) >= row.Amount);
+        upgradeGlow.gameObject.SetActive(vm.UpgradeAvailable && enough);
+        string cost = string.Join(" / ", costs.Select(row => row.Amount.ToString()));
+        vm.UpgradeCost = enough ? "<color=#FFF5E4>" + cost + "</color>"
+            : "<color=#FD2B2B>" + cost + "</color>";
+        if (requirement != null)
+        {
+            switch ((HomeBuildingConditionType)requirement.Type)
+            {
+                case HomeBuildingConditionType.PassedBoss:
+                    var battle = Config.Excel.battleEntryConfig[requirement.Value];
+                    vm.UpgradeRequirement = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_BOSS_REQUIREMENT),
+                        CommonText.Get(battle.TitleTextID), CommonText.Get(battle.NameTextID));
+                    break;
+                case HomeBuildingConditionType.GuildLevel:
+                    vm.UpgradeRequirement = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_REQUIREMENT),
+                        CommonText.Get(Config.Excel.homeSettlementConfig[requirement.Value].NameTextID));
+                    break;
+                case HomeBuildingConditionType.ChapterTask:
+                    vm.UpgradeRequirement = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_TASK_REQUIREMENT),
+                        Config.Excel.taskConfig[requirement.Value].Name);
+                    break;
+            }
+        }
         vm.CatalogVisible = !vm.RepairVisible && tab != 2;
         vm.HeroVisible = !vm.RepairVisible && tab == 2;
         vm.Revenue = saved.blacksmith.revenue.ToString();
@@ -138,6 +202,25 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
         vm.Feedback = CommonText.Get(textId);
     }
 
+    /// <summary>Shows only a rejected building upgrade through the original transient TipsBar.</summary>
+    /// <returns>Whether the actual page displayed its current rejection.</returns>
+    public bool ShowUpgradeRejected()
+    {
+        if (!vm)
+            return false;
+
+        vm.TransientFeedback = CommonText.Get(Config.Excel.TEXT_BUILDING_UPGRADE_REJECTED);
+        feedbackMotion.Play();
+
+        return true;
+    }
+
+    /// <summary>Plays only the actual original successful-upgrade particle hierarchy.</summary>
+    public void PlayUpgrade()
+    {
+        upgradeEffect.Play();
+    }
+
     /// <summary>Plays the recovered one-second post-commit forge duration.</summary>
     public void PlayProduction()
     {
@@ -157,6 +240,8 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
         vm.ShelfClick = OnShelfClick;
         vm.HeroClick = OnHeroClick;
         vm.CollectClick = OnCollectClick;
+        vm.UpgradeClick = OnUpgradeClick;
+        vm.UpgradeGo = Send<ReqBlacksmithUpgradeGo>;
 
         return true;
     }
@@ -194,8 +279,9 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
             if (item != null)
             {
                 row.Equipment = Config.Excel.blacksmithRecipeConfig[item.recipeId].IconPath;
+                row.EquipmentFrame = Config.Excel.blacksmithRecipeConfig[item.recipeId].QualityFramePath;
                 row.EquipmentTier = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_EQUIPMENT_LEVEL),
-                    Config.Excel.blacksmithRecipeConfig[item.recipeId].Level * 10);
+                    Config.Excel.blacksmithRecipeConfig[item.recipeId].Tier * 10);
             }
 
             if (index == vm.Heroes.Count)
@@ -247,6 +333,7 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
             shelf = shelf,
             Title = CommonText.Get(recipe.NameTextID),
             Icon = recipe.IconPath,
+            ItemFrame = recipe.QualityFramePath,
             Detail = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_PRICE), recipe.Price),
             ActionText = CommonText.Get(shelf ? Config.Excel.TEXT_BLACKSMITH_SELL : Config.Excel.TEXT_BLACKSMITH_FORGE)
         };
@@ -299,6 +386,17 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
         return SelectTab(2);
     }
 
+    /// <summary>Requests the displayed upgrade without spending in the view.</summary>
+    /// <param name="button">Original upgrade control.</param>
+    /// <returns>Whether this fresh intention was dispatched.</returns>
+    private bool OnUpgradeClick(Button button)
+    {
+        if (!vm)
+            return false;
+
+        return Send(new ReqBlacksmithUpgrade { expectedLevel = vm.displayedLevel });
+    }
+
     /// <summary>Requests collection of earned income.</summary>
     /// <param name="button">Clicked control.</param>
     /// <returns>Whether sent.</returns>
@@ -307,3 +405,4 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
         return Send(new ReqBlacksmithAction { action = BlacksmithAction.Collect });
     }
 }
+

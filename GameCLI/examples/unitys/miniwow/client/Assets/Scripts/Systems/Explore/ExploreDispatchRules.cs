@@ -105,9 +105,16 @@ public sealed partial class ExploreEntity
                         if (hero.heroId == next.heroId)
                             next.energyPercent = Math.Max(0, next.energyPercent
                                 - consumed * 100 / hero.staminaCapacity);
-                        int type = Config.Excel.exploreDispatchEventConfig[hero.eventId].EventType;
+                        var completed = Config.Excel.exploreDispatchEventConfig[hero.eventId];
+                        int type = completed.EventType;
                         next.explore.counts.TryGetValue(type, out long count);
                         next.explore.counts[type] = checked(count + 1);
+                        if (completed.RewardItemID != 0 && completed.RewardAmount > 0)
+                        {
+                            next.items.TryGetValue(completed.RewardItemID, out long amount);
+                            next.items[completed.RewardItemID] = checked(amount + completed.RewardAmount);
+                        }
+
                         DiscoverRandomEvent(next, hero.areaId, hero.targetX, hero.targetY);
                         if (hero.stamina > 0)
                             BeginMapMove(hero, boundary, new Vector2(hero.targetX, hero.targetY));

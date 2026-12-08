@@ -1,0 +1,70 @@
+{
+  "name": "exploreLevelConfig",
+  "data": {
+    "1": {
+      "ID": 1,
+      "AreaID": 1,
+      "Level": 1,
+      "NextID": 2,
+      "CostItemID": 83003,
+      "CostAmount": 1,
+      "QualityWeights": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "RewardItemIDs": [],
+      "RewardAmounts": [],
+      "AllowUpgrade": true,
+      "RequiredTaskID": 60756
+    },
+    "2": {
+      "ID": 2,
+      "AreaID": 1,
+      "Level": 2,
+      "NextID": 3,
+      "CostItemID": 83003,
+      "CostAmount": 1,
+      "QualityWeights": [
+        20,
+        80,
+        0,
+        0,
+        0
+      ],
+      "RewardItemIDs": [
+        70008
+      ],
+      "RewardAmounts": [
+        50
+      ],
+      "AllowUpgrade": false,
+      "RequiredTaskID": 60756
+    },
+    "3": {
+      "ID": 3,
+      "AreaID": 1,
+      "Level": 3,
+      "NextID": 0,
+      "CostItemID": 83003,
+      "CostAmount": 1,
+      "QualityWeights": [
+        0,
+        0,
+        100,
+        0,
+        0
+      ],
+      "RewardItemIDs": [
+        70008
+      ],
+      "RewardAmounts": [
+        50
+      ],
+      "AllowUpgrade": false,
+      "RequiredTaskID": 60756
+    }
+  }
+}

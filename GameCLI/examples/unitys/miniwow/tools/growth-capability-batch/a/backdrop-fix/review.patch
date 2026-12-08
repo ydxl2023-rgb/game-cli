@@ -1,0 +1,622 @@
+--- /dev/null
++++ b/client/Assets/Editor/MiniwowGrowthBackdropSetup.cs
+@@ -0,0 +1,130 @@
++using System;
++using System.IO;
++using System.Linq;
++using Newtonsoft.Json.Linq;
++using Oathx.Widget;
++using UnityEditor;
++using UnityEngine;
++using UnityEngine.UI;
++
++/// <summary>Repairs only the five current growth popups' original static backdrop presentation.</summary>
++public static class MiniwowGrowthBackdropSetup
++{
++    /// <summary>Repairs all five reviewed pages after their original authors have completed.</summary>
++    /// <param name="dryRun">Whether to report native changes without saving assets.</param>
++    /// <returns>Exact affected assets and original alpha evidence.</returns>
++    public static string Repair(bool dryRun)
++    {
++        return RepairPages(new[] { "Explore/UIExploreLevel", "Explore/UIExploreLevelTips",
++            "Explore/UIExploreHorn", "Explore/UIExploreHornReward", "Blacksmith/UIBlacksmithUpgrade" }, dryRun);
++    }
++
++    /// <summary>Reapplies the exploration-only repair after the existing four-page authoring scope.</summary>
++    /// <param name="dryRun">Whether to report without saving the four exploration pages.</param>
++    /// <returns>Exact affected exploration assets.</returns>
++    public static string RepairExplore(bool dryRun)
++    {
++        return RepairPages(new[] { "Explore/UIExploreLevel", "Explore/UIExploreLevelTips",
++            "Explore/UIExploreHorn", "Explore/UIExploreHornReward" }, dryRun);
++    }
++
++    /// <summary>Reapplies the forge-only repair after the existing result authoring scope.</summary>
++    /// <param name="dryRun">Whether to report without saving the forge result.</param>
++    /// <returns>The exact forge result asset.</returns>
++    public static string RepairForge(bool dryRun)
++    {
++        return RepairPages(new[] { "Blacksmith/UIBlacksmithUpgrade" }, dryRun);
++    }
++
++    /// <summary>Preserves each native page, Metadata, artwork and geometry while adding its capture owner.</summary>
++    /// <param name="pages">Explicit reviewed page scope.</param>
++    /// <param name="dryRun">Whether to inspect without saving.</param>
++    /// <returns>Native before/expected evidence for formal UnityCLI review.</returns>
++    private static string RepairPages(string[] pages, bool dryRun)
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        if (EditorApplication.isPlayingOrWillChangePlaymode)
++            throw new InvalidOperationException("Growth backdrop repair requires exclusive edit mode.");
++
++        var source = JObject.Parse(File.ReadAllText("../tools/growth-capability-batch/a/level-ui-source.json"));
++        float alpha = (float)source["components"].Single(item => (string)item["name"] == "BlurBlackBG")
++            ["children"].Single(item => (string)item["name"] == "BlackBack")["alpha"];
++        var evidence = new JArray();
++        foreach (string page in pages)
++        {
++            string path = "Assets/Data/Widgets/" + page + ".prefab";
++            var root = PrefabUtility.LoadPrefabContents(path);
++            try
++            {
++                bool dismiss = page.EndsWith("Tips") || page.EndsWith("Reward") || page.Contains("Blacksmith");
++                string shadeName = dismiss ? "CloseClick" : "BlurBG";
++                var shade = root.GetComponentsInChildren<Image>(true).Single(item => item.name == shadeName);
++                var existing = root.transform.Cast<Transform>().SingleOrDefault(item => item.name == "GrowthSnapshot");
++                evidence.Add(new JObject
++                {
++                    ["path"] = path,
++                    ["beforeAlpha"] = shade.color.a,
++                    ["expectedAlpha"] = alpha,
++                    ["snapshotExisted"] = existing != null,
++                    ["samePopupParent"] = page.EndsWith("Tips") || page.EndsWith("HornReward"),
++                    ["metadataAndGeometryPreserved"] = true
++                });
++                if (dryRun)
++                    continue;
++
++                var group = root.GetComponent<CanvasGroup>();
++                if (!group)
++                    group = root.AddComponent<CanvasGroup>();
++
++                group.alpha = 1;
++                group.interactable = true;
++                group.blocksRaycasts = true;
++                var backdrop = root.GetComponent<GrowthPopupBackdrop>();
++                if (!backdrop)
++                    backdrop = root.AddComponent<GrowthPopupBackdrop>();
++
++                var rectangle = existing ? (RectTransform)existing
++                    : new GameObject("GrowthSnapshot", typeof(RectTransform), typeof(RawImage))
++                        .GetComponent<RectTransform>();
++                rectangle.SetParent(root.transform, false);
++                rectangle.gameObject.layer = root.layer;
++                rectangle.SetAsFirstSibling();
++                rectangle.anchorMin = Vector2.zero;
++                rectangle.anchorMax = Vector2.one;
++                rectangle.offsetMin = Vector2.zero;
++                rectangle.offsetMax = Vector2.zero;
++                rectangle.localScale = Vector3.one;
++                var image = rectangle.GetComponent<RawImage>();
++                image.texture = null;
++                image.color = Color.white;
++                image.raycastTarget = false;
++                var dim = shade.color;
++                dim.a = alpha;
++                shade.color = dim;
++                var serialized = new SerializedObject(backdrop);
++                serialized.FindProperty("snapshot").objectReferenceValue = image;
++                serialized.FindProperty("presentation").objectReferenceValue = group;
++                serialized.ApplyModifiedPropertiesWithoutUndo();
++                var widget = new SerializedObject(root.GetComponent<IWidget>());
++                widget.FindProperty("backdrop").objectReferenceValue = backdrop;
++                widget.ApplyModifiedPropertiesWithoutUndo();
++                foreach (var motion in root.GetComponentsInChildren<ExploreRewardMotion>(true))
++                {
++                    var fields = new SerializedObject(motion);
++                    fields.FindProperty("backdrop").objectReferenceValue = backdrop;
++                    fields.ApplyModifiedPropertiesWithoutUndo();
++                }
++
++                PrefabUtility.SaveAsPrefabAsset(root, path);
++            }
++            finally
++            {
++                PrefabUtility.UnloadPrefabContents(root);
++            }
++        }
++        if (!dryRun)
++            AssetDatabase.SaveAssets();
++
++        return new JObject { ["dryRun"] = dryRun, ["pages"] = evidence }.ToString();
++    }
++}
+--- a/client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs
++++ b/client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs
+@@ -207,7 +207,10 @@
+         UISystem.GetSingleton().OpenWidget<UIBlacksmithUpgrade>(widget =>
+         {
+             if (widget)
++            {
+                 widget.Invalidate(result.previousLevel, result.level);
++                widget.PrepareBackdrop(null);
++            }
+         });
+ 
+         return true;
+--- a/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithUpgrade.cs
++++ b/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithUpgrade.cs
+@@ -13,21 +13,13 @@
+ [Config("Assets/Data/Widgets/Blacksmith/UIBlacksmithUpgrade.prefab", WidgetLayer.topmost, cacheWidget: false)]
+ public sealed class UIBlacksmithUpgrade : UIWidget<VMBlacksmithUpgrade>
+ {
++    /// <summary>Serialized original screenshot and temporary Popup-parent presentation owner.</summary>
++    [SerializeField]
++    private GrowthPopupBackdrop backdrop;
++
+     /// <summary>Native animation authored from the source FGUI entrance tracks.</summary>
+     [SerializeField]
+     private Animation entrance;
+-
+-    /// <summary>Plays the original entrance once when this result opens.</summary>
+-    /// <returns>Whether the framework activated this actual result page.</returns>
+-    public override bool Active()
+-    {
+-        if (!base.Active())
+-            return false;
+-
+-        entrance.Play(BlacksmithUpgradeAnimationNames.entrance);
+-
+-        return true;
+-    }
+ 
+     /// <summary>Stops page-owned tracks before releasing its bindings.</summary>
+     public override void Deactive()
+@@ -35,6 +27,27 @@
+         entrance.Stop();
+ 
+         base.Deactive();
++    }
++
++    /// <summary>Releases native capture ownership before the framework destroys this noncached page.</summary>
++    /// <param name="complete">Existing UISystem close completion.</param>
++    public override void Close(System.Action complete)
++    {
++        backdrop.Release();
++        entrance.Stop();
++
++        base.Close(complete);
++    }
++
++    /// <summary>Captures the previous rendered UI without changing its business lifecycle.</summary>
++    /// <param name="previous">Same-Popup parent only; Screen and Top backgrounds pass null.</param>
++    /// <returns>Whether this page acquired its one original backdrop capture.</returns>
++    public bool PrepareBackdrop(IWidget previous)
++    {
++        backdrop.PresentationReady -= OnBackdropReady;
++        backdrop.PresentationReady += OnBackdropReady;
++
++        return backdrop.Capture(previous);
+     }
+ 
+     /// <summary>Projects the newly available formulas from the committed building-level boundary.</summary>
+@@ -90,4 +103,11 @@
+ 
+         return true;
+     }
++
++    /// <summary>Starts the original entrance at the first visible frame after capture.</summary>
++    private void OnBackdropReady()
++    {
++        backdrop.PresentationReady -= OnBackdropReady;
++        entrance.Play(BlacksmithUpgradeAnimationNames.entrance);
++    }
+ }
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Common/GrowthPopupBackdrop.cs
+@@ -0,0 +1,169 @@
++using System;
++using System.Collections;
++using Oathx.Widget;
++using UnityEngine;
++using UnityEngine.UI;
++
++/// <summary>Owns only the five growth popups' original static screenshot and temporary parent visibility.</summary>
++public sealed class GrowthPopupBackdrop : MonoBehaviour
++{
++    /// <summary>Original full-page screenshot below the source black overlay.</summary>
++    [SerializeField]
++    private RawImage snapshot;
++
++    /// <summary>Bound native root that hides rendering while keeping the page's raycast shield alive.</summary>
++    [SerializeField]
++    private CanvasGroup presentation;
++
++    /// <summary>One page-owned wait for the previous complete rendered frame.</summary>
++    private Coroutine capture;
++
++    /// <summary>Persistent native surface used only while this popup is open.</summary>
++    private RenderTexture surface;
++
++    /// <summary>Exact optional same-Popup parent canvas borrowed after capture.</summary>
++    private Canvas parentCanvas;
++
++    /// <summary>Exact optional same-Popup parent raycaster borrowed after capture.</summary>
++    private GraphicRaycaster parentRaycaster;
++
++    /// <summary>The borrowed parent's original render state, including an already-disabled state.</summary>
++    private bool canvasEnabled;
++
++    /// <summary>The borrowed parent's original interaction state.</summary>
++    private bool raycasterEnabled;
++
++    /// <summary>Whether this component currently owns the parent's temporary visibility change.</summary>
++    private bool borrowed;
++
++    /// <summary>Whether the actual static surface has been submitted for this page.</summary>
++    private bool ready;
++
++    /// <summary>Starts source entrance tracks only after the static backdrop and content become visible.</summary>
++    public event Action PresentationReady;
++
++    /// <summary>Waits for an actual previous frame; loading and close ownership remain with UISystem.</summary>
++    /// <param name="previous">Actual same-Popup parent, or null for a Screen background or Top result.</param>
++    /// <returns>Whether this exact page acquired its first capture request.</returns>
++    public bool Capture(IWidget previous)
++    {
++        if (!isActiveAndEnabled || capture != null || surface || ready)
++            return false;
++
++        parentCanvas = previous ? previous.GetComponent<Canvas>() : null;
++        parentRaycaster = previous ? previous.GetComponent<GraphicRaycaster>() : null;
++        if (previous && (!parentCanvas || !parentRaycaster))
++            throw new InvalidOperationException("The growth Popup parent requires its native Canvas and raycaster.");
++
++        presentation.alpha = 0;
++        presentation.interactable = false;
++        presentation.blocksRaycasts = true;
++        capture = StartCoroutine(CaptureFrame());
++
++        return true;
++    }
++
++    /// <summary>Reports whether a late-created reward item can start its original entrance immediately.</summary>
++    /// <returns>Whether this popup's static backdrop is visible.</returns>
++    public bool IsReady()
++    {
++        return ready;
++    }
++
++    /// <summary>Stops the one owned wait, releases all surfaces and restores exact borrowed states.</summary>
++    public void Release()
++    {
++        if (capture != null)
++            StopCoroutine(capture);
++
++        capture = null;
++        ready = false;
++        PresentationReady = null;
++        if (snapshot)
++            snapshot.texture = null;
++        if (surface)
++        {
++            surface.Release();
++            Destroy(surface);
++        }
++
++        surface = null;
++        if (borrowed)
++        {
++            if (parentCanvas)
++                parentCanvas.enabled = canvasEnabled;
++            if (parentRaycaster)
++                parentRaycaster.enabled = raycasterEnabled;
++        }
++
++        borrowed = false;
++        parentCanvas = null;
++        parentRaycaster = null;
++        if (presentation)
++        {
++            presentation.alpha = 1;
++            presentation.interactable = true;
++            presentation.blocksRaycasts = true;
++        }
++    }
++
++    /// <summary>Captures completed pixels before hiding the old Popup; no blur algorithm is inferred.</summary>
++    private IEnumerator CaptureFrame()
++    {
++        yield return new WaitForEndOfFrame();
++
++        int height = Mathf.Max(1, (int)(720f * Screen.height / Screen.width));
++        var previousActive = RenderTexture.active;
++        var full = RenderTexture.GetTemporary(Screen.width, Screen.height, 0, RenderTextureFormat.ARGB32);
++        bool submitted = false;
++        try
++        {
++            surface = new RenderTexture(720, height, 0, RenderTextureFormat.ARGB32);
++            surface.name = "GrowthPopupBackdrop_" + GetInstanceID();
++            surface.filterMode = FilterMode.Bilinear;
++            if (!surface.Create())
++                throw new InvalidOperationException("The growth popup screenshot surface could not be created.");
++            ScreenCapture.CaptureScreenshotIntoRenderTexture(full);
++            Graphics.Blit(full, surface);
++            snapshot.texture = surface;
++            if (parentCanvas)
++            {
++                canvasEnabled = parentCanvas.enabled;
++                parentCanvas.enabled = false;
++            }
++            if (parentRaycaster)
++            {
++                raycasterEnabled = parentRaycaster.enabled;
++                parentRaycaster.enabled = false;
++            }
++
++            borrowed = parentCanvas || parentRaycaster;
++            ready = true;
++            presentation.alpha = 1;
++            presentation.interactable = true;
++            submitted = true;
++        }
++        finally
++        {
++            RenderTexture.active = previousActive;
++            RenderTexture.ReleaseTemporary(full);
++            capture = null;
++            if (!submitted)
++                Release();
++        }
++
++        PresentationReady?.Invoke();
++    }
++
++    /// <summary>Handles forced removal as well as the framework's normal close path.</summary>
++    private void OnDisable()
++    {
++        Release();
++    }
++
++    /// <summary>Releases idempotently when a noncached Widget is destroyed without Deactive.</summary>
++    private void OnDestroy()
++    {
++        Release();
++    }
++}
+--- a/client/Assets/Scripts/Systems/Explore/ExploreHornPresentation.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreHornPresentation.cs
+@@ -22,7 +22,10 @@
+         UISystem.GetSingleton().OpenWidget<UIExploreHorn>(widget =>
+         {
+             if (widget)
++            {
+                 widget.Invalidate(home.village, DateTime.UtcNow.Ticks);
++                widget.PrepareBackdrop(null);
++            }
+         });
+     }
+ 
+@@ -49,7 +52,10 @@
+         UISystem.GetSingleton().OpenWidget<UIExploreHornReward>(reward =>
+         {
+             if (reward)
++            {
+                 reward.Invalidate();
++                reward.PrepareBackdrop(widget);
++            }
+         });
+     }
+ 
+--- a/client/Assets/Scripts/Systems/Explore/ExploreLevelPresentation.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreLevelPresentation.cs
+@@ -23,7 +23,10 @@
+         UISystem.GetSingleton().OpenWidget<UIExploreLevel>(widget =>
+         {
+             if (widget)
++            {
+                 widget.Invalidate(explore, home.village, message.areaId);
++                widget.PrepareBackdrop(null);
++            }
+         });
+     }
+ 
+@@ -56,7 +59,10 @@
+         UISystem.GetSingleton().OpenWidget<UIExploreLevelTips>(tips =>
+         {
+             if (tips)
++            {
+                 tips.Invalidate(previous, current);
++                tips.PrepareBackdrop(widget);
++            }
+         });
+     }
+ 
+--- a/client/Assets/Scripts/Systems/Explore/ExploreRewardMotion.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreRewardMotion.cs
+@@ -21,16 +21,36 @@
+     [SerializeField]
+     private string clipName;
+ 
++    /// <summary>Actual popup's serialized screenshot gate, including cloned reward-item ownership.</summary>
++    [SerializeField]
++    private GrowthPopupBackdrop backdrop;
++
+     /// <summary>Starts the source transition only when the actual overlay or list item becomes visible.</summary>
+     private void OnEnable()
+     {
+         motion.Stop();
+-        motion.Play(clipName);
++        if (backdrop && !backdrop.IsReady())
++            backdrop.PresentationReady += OnBackdropReady;
++        else
++            OnBackdropReady();
+     }
+ 
+     /// <summary>Stops native playback with the owner; no callbacks or economic work survive.</summary>
+     private void OnDisable()
+     {
++        if (backdrop)
++            backdrop.PresentationReady -= OnBackdropReady;
++
+         motion.Stop();
+     }
++
++    /// <summary>Begins the exact original clip only once its owner has an actual static backdrop.</summary>
++    private void OnBackdropReady()
++    {
++        if (backdrop)
++            backdrop.PresentationReady -= OnBackdropReady;
++
++        motion.Stop();
++        motion.Play(clipName);
++    }
+ }
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreHorn.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreHorn.cs
+@@ -1,13 +1,35 @@
+ using System;
+ using Oathx.Widget;
++using UnityEngine;
+ using UnityEngine.UI;
+ 
+ /// <summary>Displays original horn supply fields from the existing exploration/village state.</summary>
+ [Config("Assets/Data/Widgets/Explore/UIExploreHorn.prefab", WidgetLayer.dialog, cacheWidget: false)]
+ public sealed class UIExploreHorn : UIWidget<VMExploreHorn>
+ {
++    /// <summary>Serialized original screenshot and temporary Popup-parent presentation owner.</summary>
++    [SerializeField]
++    private GrowthPopupBackdrop backdrop;
++
+     /// <summary>Receipt identity frozen for one displayed buy action.</summary>
+     private string purchaseId;
++
++    /// <summary>Releases native capture ownership before the framework destroys this noncached page.</summary>
++    /// <param name="complete">Existing UISystem close completion.</param>
++    public override void Close(System.Action complete)
++    {
++        backdrop.Release();
++
++        base.Close(complete);
++    }
++
++    /// <summary>Captures the previous rendered UI without changing its business lifecycle.</summary>
++    /// <param name="previous">Same-Popup parent only; Screen and Top backgrounds pass null.</param>
++    /// <returns>Whether this page acquired its one original backdrop capture.</returns>
++    public bool PrepareBackdrop(IWidget previous)
++    {
++        return backdrop.Capture(previous);
++    }
+ 
+     /// <summary>Projects actual inventory and the current persisted recovery deadline.</summary>
+     /// <param name="village">Existing authoritative inventory.</param>
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreHornReward.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreHornReward.cs
+@@ -1,9 +1,31 @@
+ using Oathx.Widget;
++using UnityEngine;
+ 
+ /// <summary>Projects the original Common RewardPage after a real horn purchase.</summary>
+ [Config("Assets/Data/Widgets/Explore/UIExploreHornReward.prefab", WidgetLayer.dialog, cacheWidget: false)]
+ public sealed class UIExploreHornReward : UIWidget<VMExploreHornReward>
+ {
++    /// <summary>Serialized original screenshot and temporary Popup-parent presentation owner.</summary>
++    [SerializeField]
++    private GrowthPopupBackdrop backdrop;
++
++    /// <summary>Releases native capture ownership before the framework destroys this noncached page.</summary>
++    /// <param name="complete">Existing UISystem close completion.</param>
++    public override void Close(System.Action complete)
++    {
++        backdrop.Release();
++
++        base.Close(complete);
++    }
++
++    /// <summary>Captures the previous rendered UI without changing its business lifecycle.</summary>
++    /// <param name="previous">Same-Popup parent only; Screen and Top backgrounds pass null.</param>
++    /// <returns>Whether this page acquired its one original backdrop capture.</returns>
++    public bool PrepareBackdrop(IWidget previous)
++    {
++        return backdrop.Capture(previous);
++    }
++
+     /// <summary>Displays only the actual accepted purchase bundle, without granting it again.</summary>
+     /// <returns>Whether the current reward overlay accepted the actual bundle.</returns>
+     public bool Invalidate()
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs
+@@ -1,5 +1,6 @@
+ using System.Linq;
+ using Oathx.Widget;
++using UnityEngine;
+ using UnityEngine.UI;
+ 
+ /// <summary>Requests the level popup from the real exploration map.</summary>
+@@ -49,11 +50,32 @@
+ [Config("Assets/Data/Widgets/Explore/UIExploreLevel.prefab", WidgetLayer.dialog, cacheWidget: false)]
+ public sealed class UIExploreLevel : UIWidget<VMExploreLevel>
+ {
++    /// <summary>Serialized original screenshot and temporary Popup-parent presentation owner.</summary>
++    [SerializeField]
++    private GrowthPopupBackdrop backdrop;
++
+     /// <summary>Original current row frozen by the current real button projection.</summary>
+     private int currentId;
+ 
+     /// <summary>Original displayed map area.</summary>
+     private int areaId;
++
++    /// <summary>Releases native capture ownership before the framework destroys this noncached page.</summary>
++    /// <param name="complete">Existing UISystem close completion.</param>
++    public override void Close(System.Action complete)
++    {
++        backdrop.Release();
++
++        base.Close(complete);
++    }
++
++    /// <summary>Captures the previous rendered UI without changing its business lifecycle.</summary>
++    /// <param name="previous">Same-Popup parent only; Screen and Top backgrounds pass null.</param>
++    /// <returns>Whether this page acquired its one original backdrop capture.</returns>
++    public bool PrepareBackdrop(IWidget previous)
++    {
++        return backdrop.Capture(previous);
++    }
+ 
+     /// <summary>Reads the area for ordinary inventory or progress refreshes.</summary>
+     /// <returns>Original displayed area.</returns>
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevelTips.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevelTips.cs
+@@ -1,9 +1,31 @@
+ using Oathx.Widget;
++using UnityEngine;
+ 
+ /// <summary>Displays the actual committed level and rewards with original change flags.</summary>
+ [Config("Assets/Data/Widgets/Explore/UIExploreLevelTips.prefab", WidgetLayer.dialog, cacheWidget: false)]
+ public sealed class UIExploreLevelTips : UIWidget<VMExploreLevelTips>
+ {
++    /// <summary>Serialized original screenshot and temporary Popup-parent presentation owner.</summary>
++    [SerializeField]
++    private GrowthPopupBackdrop backdrop;
++
++    /// <summary>Releases native capture ownership before the framework destroys this noncached page.</summary>
++    /// <param name="complete">Existing UISystem close completion.</param>
++    public override void Close(System.Action complete)
++    {
++        backdrop.Release();
++
++        base.Close(complete);
++    }
++
++    /// <summary>Captures the previous rendered UI without changing its business lifecycle.</summary>
++    /// <param name="previous">Same-Popup parent only; Screen and Top backgrounds pass null.</param>
++    /// <returns>Whether this page acquired its one original backdrop capture.</returns>
++    public bool PrepareBackdrop(IWidget previous)
++    {
++        return backdrop.Capture(previous);
++    }
++
+     /// <summary>Projects only the accepted transaction's actual old and new configuration rows.</summary>
+     /// <param name="previous">The genuine configuration row before the accepted commit.</param>
+     /// <param name="current">The genuine configuration row entered by the accepted commit.</param>

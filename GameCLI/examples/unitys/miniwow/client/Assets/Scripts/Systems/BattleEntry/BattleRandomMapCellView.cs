@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>Projects one actual discovery into the original native MapCell subtree.</summary>
 public sealed class BattleRandomMapCellView : MonoBehaviour
@@ -26,6 +27,22 @@ public sealed class BattleRandomMapCellView : MonoBehaviour
     [SerializeField]
     private float units;
 
+    /// <summary>Original event icons indexed by the original quality controller.</summary>
+    [SerializeField]
+    private Sprite[] qualityIcons;
+
+    /// <summary>Original colored marker sprites indexed by the quality controller.</summary>
+    [SerializeField]
+    private Sprite[] qualityMarkers;
+
+    /// <summary>Original event icon kept on its existing animated transform.</summary>
+    [SerializeField]
+    private Image icon;
+
+    /// <summary>Original marker kept on the existing animation path.</summary>
+    [SerializeField]
+    private Image qualityMarker;
+
     /// <summary>Displayed actual event identity, independent from the reusable battle definition.</summary>
     private string eventId;
 
@@ -42,7 +59,8 @@ public sealed class BattleRandomMapCellView : MonoBehaviour
     /// <summary>Projects the single unhandled discovery without changing its business state.</summary>
     /// <param name="current">Actual current event, or null when no discovery exists.</param>
     /// <param name="selection">Parent Widget-owned selection callback.</param>
-    internal void Show(ExploreRandomEventSave current, Action<string> selection)
+    /// <returns>Whether an actual discovery was projected into the original cell.</returns>
+    internal bool Show(ExploreRandomEventSave current, Action<string> selection)
     {
         gameObject.SetActive(current != null);
         if (current != null && eventId != current.eventId)
@@ -54,11 +72,16 @@ public sealed class BattleRandomMapCellView : MonoBehaviour
         eventId = current?.eventId;
         selected = selection;
         if (current == null)
-            return;
+            return false;
 
+        int quality = Config.Excel.exploreRandomEventConfig[current.defId].Quality;
+        icon.sprite = qualityIcons[quality];
+        qualityMarker.sprite = qualityMarkers[quality];
         marker.anchoredPosition = new Vector2(current.x, -current.y) * units;
         foreach (var item in completed)
             item.SetActive(current.status == ExploreRandomEventStatus.Reward);
+
+        return true;
     }
 
     /// <summary>Hands the original entrance to its looping icon movement at the native delay.</summary>

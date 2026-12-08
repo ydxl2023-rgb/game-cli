@@ -43,6 +43,18 @@ namespace Config
         public int UseSeconds { get; private set; }
 
         /// <summary>
+        /// SmallIconPath
+        /// </summary>
+        [JsonProperty]
+        public string SmallIconPath { get; private set; }
+
+        /// <summary>
+        /// QualityFramePath
+        /// </summary>
+        [JsonProperty]
+        public string QualityFramePath { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeBuildingItem exists)

@@ -32,7 +32,7 @@ public sealed class ExploreDispatchArrived : IEvent
 }
 
 /// <summary>Schedules introductory exploration independently from Home presentation.</summary>
-public sealed class ExploreSystem : RuntimeSystem
+public sealed partial class ExploreSystem : RuntimeSystem
 {
     /// <summary>Owned clock for the currently attached Home session.</summary>
     private Coroutine clock;
@@ -47,7 +47,17 @@ public sealed class ExploreSystem : RuntimeSystem
         Subscribe<ExploreWorldArrived>(OnWorldArrived);
         Subscribe<ExploreDispatchArrived>(OnDispatchArrived);
         Subscribe<TaskClaimed>(OnTaskClaimed);
+        Subscribe<TaskChanged>(OnExploreTaskChanged);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
+        Subscribe<ReqExploreLevelOpen>(OnLevelOpen);
+        Subscribe<ReqExploreLevelUpgrade>(OnLevelUpgrade);
+        Subscribe<ReqExploreLevelClose>(OnLevelClose);
+        Subscribe<ReqExploreLevelTipsClose>(OnLevelTipsClose);
+        Subscribe<ReqBattleEntryClose>(OnMapClose);
+        Subscribe<ReqExploreHornOpen>(OnHornOpen);
+        Subscribe<ReqExploreHornBuy>(OnHornBuy);
+        Subscribe<ReqExploreHornClose>(OnHornClose);
+        Subscribe<ReqExploreHornRewardClose>(OnHornRewardClose);
 
         return InstallExplore();
     }
@@ -58,6 +68,7 @@ public sealed class ExploreSystem : RuntimeSystem
         UnsubscribeAll();
 
         UninstallExplore();
+        CloseLevelPages();
     }
 
     /// <summary>Attaches to an existing session without loading another gameplay system.</summary>
@@ -97,6 +108,7 @@ public sealed class ExploreSystem : RuntimeSystem
     private void OnSessionClosing(HomeSessionClosing message)
     {
         UninstallExplore();
+        CloseLevelPages();
     }
 
     /// <summary>Replaces the owned session clock and replays committed observations.</summary>
@@ -116,11 +128,20 @@ public sealed class ExploreSystem : RuntimeSystem
             BeginExplore();
     }
 
+    /// <summary>Replays absolute saved observations when a newly dispatched task starts observing.</summary>
+    /// <param name="message">Actual task collection change.</param>
+    private void OnExploreTaskChanged(TaskChanged message)
+    {
+        ReportProgress();
+    }
+
     /// <summary>Rechecks availability after treatment, meals, or another excursion completes.</summary>
     /// <param name="message">Committed village change.</param>
     private void OnVillageChanged(HomeVillageChanged message)
     {
         BeginExplore();
+        RefreshLevelPage();
+        RefreshHornPage();
     }
 
     /// <summary>Issues the first eligible configured excursion after a business change.</summary>
@@ -180,6 +201,7 @@ public sealed class ExploreSystem : RuntimeSystem
         while (true)
         {
             bool changed = false;
+            changed |= home.village.AdvanceExploreHorn(explore);
             bool paused = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>() != null;
             var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
             int[] busyHeroes = forge.CapturePurchases().Select(order => order.heroId).ToArray();
@@ -198,15 +220,35 @@ public sealed class ExploreSystem : RuntimeSystem
             }
 
             XPluginUtility.FireEvent(new ExploreMapPresentationChanged());
+            RefreshHornPage();
             yield return interval;
         }
     }
 
     /// <summary>Reports absolute event counts without targeting a particular task ID.</summary>
-    private void ReportProgress()
+    /// <returns>Whether the initialized village supplied absolute observations.</returns>
+    private bool ReportProgress()
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home || !home.IsInitialized())
+            return false;
+
         var saved = home.village.Snapshot();
+        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        foreach (int areaId in Config.Excel.exploreLevelConfig.Values.Select(row => row.AreaID).Distinct())
+        {
+            var level = explore.ReadLevel(saved, areaId);
+            if (level == null)
+                continue;
+
+            XPluginUtility.FireEvent(new TaskProgressReported
+            {
+                condition = Config.ETaskConditionType.AreaExploreLevelTo,
+                param1 = areaId,
+                value = level.Level
+            });
+        }
+
         foreach (var count in saved.explore.counts)
         {
             var observation = new TaskProgressReported {
@@ -217,5 +259,7 @@ public sealed class ExploreSystem : RuntimeSystem
 
             XPluginUtility.FireEvent(observation);
         }
+
+        return true;
     }
 }

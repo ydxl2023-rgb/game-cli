@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIBlacksmithUpgrade",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "UIBlacksmithUpgrade",
+      "name": "UIBlacksmithUpgrade",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      "children": [
+        {
+          "id": "CloseClick",
+          "name": "CloseClick",
+          "element": "Button",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "children": []
+        },
+        {
+          "id": "Panel",
+          "name": "Panel",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 627,
+            "width": 1080,
+            "height": 624
+          },
+          "children": [
+            {
+              "id": "PanelBack",
+              "name": "PanelBack",
+              "element": "Image",
+              "rect": {
+                "x": 0,
+                "y": 709.5,
+                "width": 1080,
+                "height": 615
+              },
+              "children": []
+            },
+            {
+              "id": "PanelGlow",
+              "name": "PanelGlow",
+              "element": "Image",
+              "rect": {
+                "x": 0,
+                "y": 712.5,
+                "width": 1080,
+                "height": 424.5
+              },
+              "children": []
+            },
+            {
+              "id": "PanelRibbon",
+              "name": "PanelRibbon",
+              "element": "Image",
+              "rect": {
+                "x": 1.5,
+                "y": 649.5,
+                "width": 1077,
+                "height": 130.5
+              },
+              "children": []
+            },
+            {
+              "id": "PanelTitle",
+              "name": "PanelTitle",
+              "element": "Text",
+              "rect": {
+                "x": 415.5,
+                "y": 678,
+                "width": 249,
+                "height": 61.5
+              },
+              "children": [],
+              "text": {
+                "content": "\u5347\u7ea7\u6210\u529f",
+                "fontSize": 45,
+                "alignment": "center",
+                "color": "#F6DAA7"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PreviousLevel",
+          "name": "PreviousLevel",
+          "element": "Text",
+          "rect": {
+            "x": 211.5,
+            "y": 799.5,
+            "width": 235.5,
+            "height": 63
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 45,
+            "alignment": "center",
+            "color": "#F6DAA7"
+          }
+        },
+        {
+          "id": "NextLevel",
+          "name": "NextLevel",
+          "element": "Text",
+          "rect": {
+            "x": 639,
+            "y": 799.5,
+            "width": 235.5,
+            "height": 63
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 45,
+            "alignment": "center",
+            "color": "#F6DAA7"
+          }
+        },
+        {
+          "id": "Arrow",
+          "name": "Arrow",
+          "element": "Image",
+          "rect": {
+            "x": 526.5,
+            "y": 819,
+            "width": 39,
+            "height": 43.5
+          },
+          "children": []
+        },
+        {
+          "id": "Recipes",
+          "name": "Recipes",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 912,
+            "width": 1080,
+            "height": 235.5
+          },
+          "children": [
+            {
+              "id": "RecipeViewport",
+              "name": "RecipeViewport",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 912,
+                "width": 1080,
+                "height": 235.5
+              },
+              "children": [
+                {
+                  "id": "RecipeContent",
+                  "name": "RecipeContent",
+                  "element": "Container",
+                  "rect": {
+                    "x": 0,
+                    "y": 912,
+                    "width": 1080,
+                    "height": 235.5
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CloseHint",
+          "name": "CloseHint",
+          "element": "Text",
+          "rect": {
+            "x": 409.5,
+            "y": 1788,
+            "width": 258,
+            "height": 51
+          },
+          "children": [],
+          "text": {
+            "content": "\u70b9\u51fb\u7a7a\u767d\u5904\u5173\u95ed",
+            "fontSize": 36,
+            "alignment": "center",
+            "color": "#F6DAA7"
+          }
+        }
+      ]
+    }
+  ]
+}

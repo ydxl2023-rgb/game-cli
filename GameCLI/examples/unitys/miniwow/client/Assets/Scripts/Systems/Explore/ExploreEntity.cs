@@ -42,6 +42,16 @@ public enum ExplorePhase
 /// <summary>Saved excursion intent, independent of its current scene presentation.</summary>
 public sealed class ExploreSave
 {
+    /// <summary>Original area-level configuration identities, omitted by legacy archives.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public Dictionary<int, int> areaLevels
+    { get; set; }
+
+    /// <summary>Original horn recovery, daily purchases and committed purchase identities.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public ExploreHornSave horn
+    { get; set; }
+
     /// <summary>Discovered event instances; legacy archives start with an empty collection.</summary>
     public Dictionary<string, ExploreRandomEventSave> randomEvents
     { get; set; } = new Dictionary<string, ExploreRandomEventSave>();

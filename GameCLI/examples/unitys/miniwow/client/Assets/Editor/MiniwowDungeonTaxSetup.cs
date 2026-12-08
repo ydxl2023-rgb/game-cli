@@ -326,7 +326,7 @@ public static class MiniwowDungeonTaxSetup
     }
 
     /// <summary>Copies installed exact-model resource entries to newly registered original identities.</summary>
-    private static void Alias(SerializedObject data, string keyName, string[] names, int id, int original)
+    internal static void Alias(SerializedObject data, string keyName, string[] names, int id, int original)
     {
         var keys = data.FindProperty(keyName);
         int from = -1;

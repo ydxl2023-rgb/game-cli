@@ -1,0 +1,232 @@
+{
+  "acceptedUtc": "2026-12-07T14:41:06.823678+00:00",
+  "reviewer": "R-independent-from-implementers;R2-independent-media",
+  "scopeTasks": [
+    "MW-032",
+    "MW-033"
+  ],
+  "candidate": {
+    "manifest": "client/Library/GameCLI/GrowthCapability/candidate07/manifest.json",
+    "manifestSha256": "dce61a68450a2c68904eedc6bcfee838793d6b87982c792a8a5b5937082033a0",
+    "files": 6790,
+    "scope": "Complete current MW032/MW033 definition only;no chapter/all21/nextbatch acceptance"
+  },
+  "functionalPassed": true,
+  "uiMotionPassed": true,
+  "codeStylePassed": true,
+  "exactUserNamespaceRestored": true,
+  "candidateUnchanged": true,
+  "activeBackup": false,
+  "stoppedUnpaused": true,
+  "computerUse": false,
+  "productAcceptancePassed": true,
+  "taskClosureAuthorized": [
+    "MW-032",
+    "MW-033"
+  ],
+  "remaining": [],
+  "defects": [],
+  "normalInputs": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261206-184623-party-dungeon-natural/337-60756-claimed-natural-preferences.json",
+      "sha256": "b2373e00a48897b89fed51726c7cd239ead2fcc9ad7dd9b6e1f97e06fbd7d425",
+      "hashAndLengthVerified": true,
+      "originLabelVerified": true,
+      "facts": {
+        "passed101004": true,
+        "claimed60756": true,
+        "actual83003": 1,
+        "noGreen110101or110104": true
+      }
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-175625-party-growth-first-weapon-hero139/growth-legitimate-first-weapon-complete-natural-preferences.json",
+      "sha256": "86ca05814d43d069f09909db99ef85b72f72ef232284047c5f9590f293840360",
+      "hashAndLengthVerified": true,
+      "originLabelVerified": true,
+      "facts": {
+        "buyerHero": 139,
+        "recipe": 110104,
+        "forged": 1,
+        "sold": 1,
+        "equipped": true,
+        "actualClaimedReceipts": [
+          60757,
+          60860,
+          60861,
+          60862
+        ],
+        "separateIndependentSource": true
+      }
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-181906-party-growth-first-weapon-hero125/growth-legitimate-first-weapon-complete-natural-preferences.json",
+      "sha256": "54ff47ee2086a85d72261f675e82be12994a54b6d3ab708354947e50e290ff35",
+      "hashAndLengthVerified": true,
+      "originLabelVerified": true,
+      "facts": {
+        "buyerHero": 125,
+        "recipe": 110101,
+        "forged": 1,
+        "sold": 1,
+        "equipped": true,
+        "actualClaimedReceipts": [
+          60757,
+          60860,
+          60861,
+          60862
+        ],
+        "separateIndependentSource": true
+      }
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-184220-party-growth-green-dungeon-hero139/051-60758-actual-hand-claimed-natural-preferences.json",
+      "sha256": "57e7d1eac0f0fbf719fef14bb8518408ec8366a4256cfdcf8158d6858304fb82",
+      "hashAndLengthVerified": true,
+      "originLabelVerified": true,
+      "facts": {
+        "actualStage": 201002,
+        "actualDef": 2,
+        "won": true,
+        "claimed60758": true
+      }
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-190742-party-growth-hospital-level2-service-hero139/actual-hospital-level2-and-legally-produced-medicine-natural-preferences.json",
+      "sha256": "b342170e7cbfb864fb0c4967573ad6bf242d218e25d76accb906e458020f7b54",
+      "hashAndLengthVerified": true,
+      "originLabelVerified": true,
+      "facts": {
+        "hospitalLevel": 2,
+        "actualMedicine77101": 1,
+        "actualCrafts": 2,
+        "health": 100,
+        "checkpointBeforeDeclaredWound": true
+      }
+    }
+  ],
+  "declaredFixtures": [
+    {
+      "kind": "Hospital-wound-only",
+      "scope": "After actual building upgrade and legal medicine;onlyhealth/recovery/deadline changed,real service thereafter",
+      "naturalInjuryClaimed": false
+    },
+    {
+      "kind": "Resource-zero-refusal",
+      "scope": "Onlyreduced70001/70008/83003;actualnormalUI refusals andnoexpense",
+      "naturalAcquisitionClaimed": false
+    },
+    {
+      "kind": "Retained-actual-result-UI-projection",
+      "source": {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-193421-party-growth-current-exploration-interruption-hero139/fixture-preferences.json",
+        "sha256": "e07a680c98fbaf7637bcf84ea86974a09dd70a17adf8aa3ec3656b812d6891cf",
+        "classification": "Retained actual results inheriting a historically declared wound fixture;used only declared UI projections and later isolated interruption testing,not advertised as pure natural next-input"
+      },
+      "scope": "UI-only replay of actual success receipts,noeconomic/reward method called;not pure natural input"
+    },
+    {
+      "kind": "Detached-rule-boundaries",
+      "scope": "19level/horn cases,5deadline/recall boundaries,4legacy roundtrips;fixtures notnaturalwholechapter"
+    },
+    {
+      "kind": "Native-Metadata-stale-hash",
+      "scope": "Unsaved formal-prefab previews;42actualGUI cases,Selection/EditorPrefs restored"
+    },
+    {
+      "kind": "Horn-UI-only-zero-partial-full",
+      "scope": "SetValueWithoutNotify0/.2/1;actualdimensions0/141.9/709.5x36;restoreoriginal.2 sameframe,economicbefore/afterequal",
+      "inventoryFieldsWritten": false
+    }
+  ],
+  "exactReuse": {
+    "historicalMechanisms": "REUSE-EVIDENCE.json",
+    "C02ToC05": "REUSE-CANDIDATE05.json",
+    "C05ToC06": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-220759-party-growth-orientation-hero139/exact-C05-unchanged-UI-assets-and-functional-mechanisms.json",
+    "C06ToC07": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-222214-party-growth-horn-fill-hero139/exact-C06-unchanged-other-assets-and-mechanisms.json",
+    "nativeInspector": "214636real42cases reused only because inspector/Metadata/GUID unchanged;C07formalrefs checked",
+    "changedUiRetested": true
+  },
+  "closedDefects": [
+    {
+      "id": "MEDIA01",
+      "fix": "C06graphics-originUV",
+      "revalidation": "220759fivepages/twoendpoints/Return andR2scan-inspect"
+    },
+    {
+      "id": "MEDIA02/MEDIA04",
+      "fix": "C05originalTipsfullwidth/top503",
+      "revalidation": "213331actualfourrefusals+215039realgreenmaterialrefusal"
+    },
+    {
+      "id": "MEDIA03",
+      "fix": "C04namedconditionvisible",
+      "revalidation": "205126sixnativeviews/pointers/geometry+R2"
+    },
+    {
+      "id": "MEDIA05/UI06-01",
+      "fix": "C07existingFilldelta/positionzero",
+      "revalidation": "222214natural4/20sixviews+declaredUI0/.2/1+fourclips/R2"
+    }
+  ],
+  "evidence": {
+    "report": "REPORT.md",
+    "matrix": "MATRIX.md",
+    "rawRunIndex": "RUN-INDEX.json",
+    "sourceStyle": "SOURCE-STYLE-REVIEW.md",
+    "static": "FINAL-STATIC-EVIDENCE.json",
+    "restoration": "FINAL-RESTORATION-EVIDENCE.json",
+    "nextInputs": "NEXT-INPUTS-AUDIT.json",
+    "mediaIndex": "media-independent/INDEX.json",
+    "mediaIndexSha256": "a6aa790ad399205f8e35c86b9adec5829c2ace8b84a3af66de21ff077635f33d",
+    "mediaReferenceHashVerification": {
+      "utc": "2026-12-07T14:36:46.738943+00:00",
+      "uniqueReferencedFiles": 440,
+      "conflictingIndexHashes": [],
+      "cases": 38,
+      "sourceFrames": 9741,
+      "allVideoSourceFramesUnchanged": true,
+      "scope": "Rehash all INDEX referenced original manifests/videos/analysis/native/observer files, not a new business run.",
+      "mismatchCount": 0
+    },
+    "mediaCases": 38,
+    "mediaRawFrames": 9741
+  },
+  "restorationEvidence": {
+    "utc": "2026-12-07T14:37:01.333260+00:00",
+    "candidateSha256": "dce61a68450a2c68904eedc6bcfee838793d6b87982c792a8a5b5937082033a0",
+    "sourceProtection": "client/Library/GameCLI/GrowthCapability/20261207-2221-candidate07-current-user-protected/protection.json",
+    "capturedUtc": "2026-12-07T14:20:41.684572+00:00",
+    "fullNativeValues": 7,
+    "exactNamespaceValuesRestored": true,
+    "protectedNamespaceFileSha256": "65d232fc2fc434950abc93dbda811719bb35d9015cacdfdf7ec6d5ac354dcfc1",
+    "restoredNamespaceFileSha256": "64557014f989c01dfbdd92819167bd84fe1b3b4212e397d5c46227be2bfcec33",
+    "protectedCanonicalNamespaceSha256": "f7fed530cbe0424d3f206ddacbb231cd0376085932d32993cb9b56d0f7c5cf14",
+    "restoredCanonicalNamespaceSha256": "f7fed530cbe0424d3f206ddacbb231cd0376085932d32993cb9b56d0f7c5cf14",
+    "canonicalHashEqual": true,
+    "namespaceExportSerialization": "Backup andrunner JSON formatting differs;allnative names/types/values match exactly,canonicalUTF8 object hashes equal",
+    "dualArchiveSha256": "a926602595aa51ac9b0634287a5e719570d5cb3a15b7647b7d3c19781a52dccf",
+    "bothArchiveCopiesVerified": true,
+    "activeBackup": false,
+    "stoppedUnpaused": true,
+    "candidateUnchanged": true,
+    "evidenceRoot": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-222214-party-growth-horn-fill-hero139",
+    "computerUse": false,
+    "liveNativeReadUtc": "2026-12-07T14:37:25.695769+00:00",
+    "finalLiveNamespaceEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-222214-party-growth-horn-fill-hero139/final-live-native-namespace.json",
+    "finalLiveNamespaceExact": true,
+    "finalLiveCanonicalNamespaceSha256": "f7fed530cbe0424d3f206ddacbb231cd0376085932d32993cb9b56d0f7c5cf14"
+  },
+  "limitations": [
+    "Onlymanualexplore1to2 andzero-timebuildingrepresentatives,notalllevels/timedupgrades",
+    "Twoindependentfirstweapons,notonesave14claws->16claws;noalllaterrare-materialloop",
+    "Tier1Lv10displayonly;noinventedhero10gate/affixes",
+    "Hospitalcapacity3config/display;single-primary/fullqueueinheritedlimitnotexpanded",
+    "Approvedofflineopportunity/yields/hornclock/localbattle/taxrules;unknownDropnotguessed",
+    "Source driftstale559/196 retained;relevantactualmethodsreviewed,notfull-sourceaudit",
+    "ActualgraphicsvisualvalidationWindowsEditorDirect3D11;noothergraphicsAPIexecutionclaimed"
+  ],
+  "chaptersOrRemaining21ItemsClaimed": false,
+  "nextBatchStarted": false,
+  "gitCommitPushPublishPerformed": false
+}

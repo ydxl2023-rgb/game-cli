@@ -1,0 +1,65 @@
+{
+  "candidateSha256": "0b1f0476eaa620dea7a7cc655f2082ec4410b2b76f5487dc1b7731a39adbd04f",
+  "productAcceptancePassed": false,
+  "openDefects": [
+    {
+      "id": "UI06-01",
+      "mediaId": "MEDIA05",
+      "page": "UIExploreHorn",
+      "state": "confirmed",
+      "input": "Actual retained real4/20 inventory;no synthetic resource field or UI slider value assigned",
+      "actual": {
+        "frame": 171,
+        "value": 0.2,
+        "track": [
+          709.5,
+          36
+        ],
+        "fill": [
+          851.4,
+          72
+        ],
+        "fillSizeDelta": [
+          709.5,
+          36
+        ],
+        "fillAnchors": [
+          [
+            0,
+            0
+          ],
+          [
+            0.2,
+            1
+          ]
+        ],
+        "backgroundScreen": [
+          184.5,
+          894,
+          894,
+          930
+        ],
+        "fillScreen": [
+          184.5,
+          858,
+          1035.9,
+          930
+        ]
+      },
+      "expected": "Original StaminaBar full473x24;20percent fills20percent width and same track height,does not extend beyond track",
+      "mechanism": "MiniwowExploreSupplySetup.Picture preserves fixed fill sizeDelta then Slider rewrites anchors;sizeDelta adds100percent width and one track height",
+      "rawEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-220759-party-growth-orientation-hero139/supplement-readonly-slider-actual-orientation-UIExploreHorn-1920-full-actual-graphics-api-and-uv.json",
+      "nativeImage": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-220759-party-growth-orientation-hero139/013-actual-orientation-UIExploreHorn-1920-full.png",
+      "developerAction": "Fix the existing author and formal prefab fill normalization;no economy or new framework",
+      "requiredRecheck": "Natural4/20 plus declared UI-only0/1 fill boundaries;1920 and2400safe image/geometry/normalclose;sameMetadata/config dependencies exact"
+    }
+  ],
+  "resolvedPendingIndependentMedia": [
+    {
+      "id": "UI05-01",
+      "source": "Two-line actual graphicsUVStartsAtTop uvRect adapter,all otherAssets identical",
+      "runtime": "C06 allfive pages/endpoints/Topparent/staticpixels/Return/reopen passed,Rdirect006native backgroundupright",
+      "mediaVerdict": "R2 final C06 scan/inspect pending"
+    }
+  ]
+}

@@ -441,17 +441,29 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         return 0;
     }
 
-    /// <summary>Commits an available building upgrade with its original costs.</summary>
+    /// <summary>Evaluates an upgrade against the unique committed task and stage-clear inputs.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <param name="tasks">Authoritative task receipts.</param>
+    /// <returns>The first unmet configured requirement, or null.</returns>
+    public Config.HomeBuildingCondition GetBuildingUpgradeRequirement(int buildingId, TaskCollectionEntity tasks)
+    {
+        return buildings.GetUpgradeRequirement(buildingId, state.settlementLevel, tasks, state.passedStages);
+    }
+
+    /// <summary>Commits an available zero-duration building upgrade with its original costs.</summary>
     /// <param name="buildingId">The building being upgraded.</param>
     /// <param name="tasks">Authoritative task receipts.</param>
+    /// <param name="expectedLevel">Displayed input level; a repeated or stale request cannot upgrade again.</param>
     /// <returns>Whether the upgrade was committed.</returns>
-    public bool UpgradeBuilding(int buildingId, TaskCollectionEntity tasks)
+    public bool UpgradeBuilding(int buildingId, TaskCollectionEntity tasks, int expectedLevel)
     {
-        if (buildings.GetUpgradeRequirement(buildingId, state.settlementLevel, tasks) != null)
+        if (expectedLevel <= 0 || buildings.Level(buildingId) != expectedLevel
+            || GetBuildingUpgradeRequirement(buildingId, tasks) != null)
             return false;
 
         int target = buildingId * 1000 + buildings.Level(buildingId) + 1;
-        if (!Config.Excel.homeBuildingLevelConfig.ContainsKey(target))
+        if (!Config.Excel.homeBuildingLevelConfig.TryGetValue(target, out var definition)
+            || definition.BuildSeconds != 0)
             return false;
 
         var costs = Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == target).ToArray();

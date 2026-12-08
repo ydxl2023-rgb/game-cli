@@ -21,7 +21,7 @@ for row in tables['BlacksmithCost'].values():
 assert tables['BlacksmithSetting']['60002']['RequiredTaskID']==60329
 assert tables['BlacksmithSetting']['60002']['RepairCost']==1100
 assert tables['BlacksmithHero']['125']['Trade']==0
-assert len(tables['BlacksmithRecipe'])==5
+assert len(tables['BlacksmithRecipe'])==10
 common=json.loads((args.output/'json/CommonTextConfig.bytes').read_text(encoding='utf-8-sig'))['data']
 language=json.loads((args.output/'json/LanguageConfig.bytes').read_text(encoding='utf-8-sig'))['data']
 for id,alias,text in manifest['languages']:

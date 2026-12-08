@@ -2905,6 +2905,206 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext71320 = 1315268073;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-710101-Context-714-2-0
+        /// 铁刃大剑
+        /// </summary>
+        public const int LGCommonTextContext71420 = 877720206;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710102-Context-715-2-0
+        /// 锋锐匕首
+        /// </summary>
+        public const int LGCommonTextContext71520 = 1555392740;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710103-Context-716-2-0
+        /// 硬木火枪
+        /// </summary>
+        public const int LGCommonTextContext71620 = 1619481166;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710104-Context-717-2-0
+        /// 藤蔓法杖
+        /// </summary>
+        public const int LGCommonTextContext71720 = 248284888;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710105-Context-718-2-0
+        /// 灵语魔导书
+        /// </summary>
+        public const int LGCommonTextContext71820 = 579504926;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-876005-Context-719-2-0
+        /// 坚硬的兽爪
+        /// </summary>
+        public const int LGCommonTextContext71920 = 931970065;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130120-Context-720-2-0
+        /// 探索等级
+        /// </summary>
+        public const int LGCommonTextContext72020 = 1664694827;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130122-Context-722-2-0
+        /// 当前等级
+        /// </summary>
+        public const int LGCommonTextContext72220 = 1103711407;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130123-Context-723-2-0
+        /// 下级等级
+        /// </summary>
+        public const int LGCommonTextContext72320 = 298657987;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130125-Context-725-2-0
+        /// 升级
+        /// </summary>
+        public const int LGCommonTextContext72520 = 1458993639;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130126-Context-726-2-0
+        /// 本阶段暂未开放更高探索等级
+        /// </summary>
+        public const int LGCommonTextContext72620 = 1836636439;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130127-Context-727-2-0
+        /// 已经升级到最高等级
+        /// </summary>
+        public const int LGCommonTextContext72720 = 1919945827;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130128-Context-728-2-0
+        /// {0}不足！
+        /// </summary>
+        public const int LGCommonTextContext72820 = 721072731;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130129-Context-729-2-0
+        /// 探索等级已变化，请重试
+        /// </summary>
+        public const int LGCommonTextContext72920 = 94734895;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130130-Context-730-2-0
+        /// 探索等级提升
+        /// </summary>
+        public const int LGCommonTextContext73020 = 462597123;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130132-Context-732-2-0
+        /// 新解锁
+        /// </summary>
+        public const int LGCommonTextContext73220 = 275140715;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130133-Context-733-2-0
+        /// 概率提升
+        /// </summary>
+        public const int LGCommonTextContext73320 = 294771979;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130134-Context-734-2-0
+        /// 获得奖励
+        /// </summary>
+        public const int LGCommonTextContext73420 = 1866873315;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130137-Context-737-2-0
+        /// 普通
+        /// </summary>
+        public const int LGCommonTextContext73720 = 823389323;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130138-Context-738-2-0
+        /// 绿色
+        /// </summary>
+        public const int LGCommonTextContext73820 = 590640131;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130139-Context-739-2-0
+        /// 蓝色
+        /// </summary>
+        public const int LGCommonTextContext73920 = 1524100419;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130140-Context-740-2-0
+        /// 紫色
+        /// </summary>
+        public const int LGCommonTextContext74020 = 165010823;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130141-Context-741-2-0
+        /// 橙色
+        /// </summary>
+        public const int LGCommonTextContext74120 = 298975975;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130142-Context-742-2-0
+        /// 黑嚎兽栏-困难
+        /// </summary>
+        public const int LGCommonTextContext74220 = 1151424443;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130143-Context-743-2-0
+        /// 探索事件奖励：40钻石、1000金币（胜利后手动领取）
+        /// </summary>
+        public const int LGCommonTextContext74320 = 1909962635;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130144-Context-744-2-0
+        /// {0}已达上限
+        /// </summary>
+        public const int LGCommonTextContext74420 = 920767151;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130145-Context-745-2-0
+        /// 购买次数不足
+        /// </summary>
+        public const int LGCommonTextContext74520 = 96051967;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130146-Context-746-2-0
+        /// {0}不足
+        /// </summary>
+        public const int LGCommonTextContext74620 = 1862289643;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130149-Context-749-2-0
+        /// 每日限购:{0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext74920 = 406067719;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130150-Context-750-2-0
+        /// {0}分钟后，会恢复{1}个{2}
+        /// </summary>
+        public const int LGCommonTextContext75020 = 1919669511;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130151-Context-751-2-0
+        /// 已购买{0}个{1}
+        /// </summary>
+        public const int LGCommonTextContext75120 = 71318443;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130152-Context-752-2-0
+        /// {0}购买已结算，请勿重复领取
+        /// </summary>
+        public const int LGCommonTextContext75220 = 972669551;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130153-Context-753-2-0
+        /// {0}级 铁匠铺
+        /// </summary>
+        public const int LGCommonTextContext75320 = 2059474995;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130154-Context-754-2-0
+        /// 升级条件: &lt;color=#FD2B2B&gt;{0}{1}通关&lt;/color&gt;
+        /// </summary>
+        public const int LGCommonTextContext75420 = 53678071;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130155-Context-755-2-0
+        /// 升级未完成，请检查升级条件、金币和当前等级
+        /// </summary>
+        public const int LGCommonTextContext75520 = 1825983699;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130156-Context-756-2-0
+        /// 建筑升级完成
+        /// </summary>
+        public const int LGCommonTextContext75620 = 1594128959;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-252011-Context-757-2-0
+        /// 打造10级绿品武器的材料，凶猛野兽的利爪经风干硬化后坚锐无比，常被用于武器尖端或护手，增强武器的撕裂伤害与耐用性。
+        /// </summary>
+        public const int LGCommonTextContext75720 = 1603554314;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130157-Context-758-2-0
+        /// {0}万
+        /// </summary>
+        public const int LGCommonTextContext75820 = 1200893498;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130158-Context-759-2-0
+        /// {0}亿
+        /// </summary>
+        public const int LGCommonTextContext75920 = 828762572;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130159-Context-760-2-0
+        /// {0}兆
+        /// </summary>
+        public const int LGCommonTextContext76020 = 1152618119;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>
@@ -7474,11 +7674,6 @@ namespace Config
         /// {0}个章节任务后解锁
         /// </summary>
         public const int LGTaskDescription116030 = 579809684;
-        /// <summary>
-        /// LG-TaskConfig-Task-70002-Name-1161-2-0
-        /// 探索等级
-        /// </summary>
-        public const int LGTaskName116120 = 1735780834;
         /// <summary>
         /// LG-TaskConfig-Task-70003-Name-1162-2-0
         /// 日常任务

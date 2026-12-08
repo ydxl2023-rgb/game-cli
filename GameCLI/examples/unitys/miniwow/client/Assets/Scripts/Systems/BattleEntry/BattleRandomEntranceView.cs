@@ -24,6 +24,14 @@ public sealed class BattleRandomEntranceView : MonoBehaviour
     [SerializeField]
     private Text cost;
 
+    /// <summary>Actual configured event reward, separate from undisclosed monster drops.</summary>
+    [SerializeField]
+    private Text reward;
+
+    /// <summary>Original MonsterShow models indexed by supported event quality.</summary>
+    [SerializeField]
+    private GameObject[] qualityPreviews;
+
     /// <summary>Parent Widget-owned original gather intention.</summary>
     private Action gather;
 
@@ -55,6 +63,9 @@ public sealed class BattleRandomEntranceView : MonoBehaviour
         close = closed;
         battleName.text = CommonText.Get(definition.NameTextID);
         cost.text = string.Format(CommonText.Get(Config.Excel.TEXT_DUNGEON_COST), source.CostAmount, balance);
+        reward.text = CommonText.Get(definition.DescriptionSourceTextID);
+        for (int index = 0; index < qualityPreviews.Length; index++)
+            qualityPreviews[index].SetActive(index == source.Quality);
         gameObject.SetActive(true);
         motion.Play(BattleRandomEntranceAnimationNames.entrance, PlayMode.StopAll);
     }

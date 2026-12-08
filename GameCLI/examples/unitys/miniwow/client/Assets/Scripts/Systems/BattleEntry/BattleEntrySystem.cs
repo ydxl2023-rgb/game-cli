@@ -93,6 +93,7 @@ public sealed class BattleEntrySystem : RuntimeSystem
         {
             var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
             map.InvalidateRandomEvents(home.village.CaptureRandomEvents());
+            RefreshExplorers(map, home);
         }
     }
 
@@ -236,7 +237,13 @@ public sealed class BattleEntrySystem : RuntimeSystem
     private void RefreshExplorers(UIBattleEntry widget, HomeEntity home)
     {
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
-        var actual = explore.CaptureMapHeroes(home.village.Snapshot(), DateTime.UtcNow.Ticks);
+        int areaId = Config.Excel.battleEntryConfig[widget.DisplayedStage()].AreaID;
+        var saved = home.village.Snapshot();
+        var level = explore.ReadLevel(saved, areaId);
+        widget.InvalidateExploreLevel(level.Level, saved.receipts.Contains(level.RequiredTaskID));
+        var definition = Config.Excel.battleEntryConfig[widget.DisplayedStage()];
+        widget.InvalidateResource(home.village.Count(definition.MapResourceItemID), definition.MapResourceLimit);
+        var actual = explore.CaptureMapHeroes(saved, DateTime.UtcNow.Ticks);
         widget.InvalidateRoster(home.village.heroes, actual,
             Config.Excel.battleEntryConfig[widget.DisplayedStage()].AreaID);
     }

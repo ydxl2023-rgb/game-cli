@@ -28,6 +28,8 @@ public sealed class HospitalSystem : RuntimeSystem
         Subscribe<HomeMainRequested>(OnMainRequested);
         Subscribe<ReqHomeHospitalClaim>(OnHospitalClaim);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
+        Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
+        Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HomeSessionAvailable>(OnSessionAvailable);
@@ -192,6 +194,26 @@ public sealed class HospitalSystem : RuntimeSystem
     private void OnVillageChanged(HomeVillageChanged message)
     {
         RefreshHospital();
+    }
+
+    /// <summary>Plays the original page feedback only for an actually committed hospital upgrade.</summary>
+    /// <param name="message">Exact committed building output.</param>
+    private void OnBuildingUpgraded(HomeBuildingUpgraded message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (message.buildingId == home.village.configuration.BuildingID
+            && UISystem.GetSingleton().TryGetWidget<UIHomeHospital>(out var page))
+            page.ShowUpgrade(true);
+    }
+
+    /// <summary>Shows an unchanged hospital after the unique transaction owner rejected an upgrade.</summary>
+    /// <param name="message">Exact rejected building identity.</param>
+    private void OnBuildingUpgradeRejected(HomeBuildingUpgradeRejected message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (message.buildingId == home.village.configuration.BuildingID
+            && UISystem.GetSingleton().TryGetWidget<UIHomeHospital>(out var page))
+            page.ShowUpgrade(false);
     }
 
     /// <summary>Refreshes the task panel after progression or reward changes.</summary>

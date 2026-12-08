@@ -19,7 +19,9 @@ public enum HomeBuildingConditionType
     /// <summary>A chapter task reward has been accepted.</summary>
     ChapterTask = 6,
     /// <summary>The guild has reached the specified level.</summary>
-    GuildLevel = 7
+    GuildLevel = 7,
+    /// <summary>The authoritative stage-clear collection includes the required boss.</summary>
+    PassedBoss = 8
 }
 
 /// <summary>Resolved hospital service values derived from the current building level.</summary>
@@ -75,9 +77,10 @@ public sealed class BuildingEntity : XEntity
     /// <param name="buildingId">Configured building identity.</param>
     /// <param name="settlementLevel">Committed village progression level.</param>
     /// <param name="tasks">Authoritative chapter reward receipts.</param>
+    /// <param name="passedStages">Authoritative committed stage clears, without a second pass ledger.</param>
     /// <returns>The unmet configured condition, or null when all conditions are satisfied.</returns>
     public Config.HomeBuildingCondition GetUpgradeRequirement(int buildingId, int settlementLevel,
-        TaskCollectionEntity tasks)
+        TaskCollectionEntity tasks, IReadOnlyCollection<int> passedStages)
     {
         int nextLevel = buildingId * 1000 + Level(buildingId) + 1;
         foreach (var condition in Config.Excel.homeBuildingConditionConfig.Values.OrderBy(row => row.ID))
@@ -94,6 +97,10 @@ public sealed class BuildingEntity : XEntity
                     break;
                 case HomeBuildingConditionType.ChapterTask:
                     if (!tasks.IsClaimed(condition.Value))
+                        return condition;
+                    break;
+                case HomeBuildingConditionType.PassedBoss:
+                    if (!passedStages.Contains(condition.Value))
                         return condition;
                     break;
                 default:

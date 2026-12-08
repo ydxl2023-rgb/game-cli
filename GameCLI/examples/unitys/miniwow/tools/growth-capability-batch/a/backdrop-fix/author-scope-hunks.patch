@@ -1,0 +1,20 @@
+--- a/client/Assets/Editor/MiniwowExploreLevelSetup.cs
++++ b/client/Assets/Editor/MiniwowExploreLevelSetup.cs
+@@ -60,6 +60,7 @@
+         BuildLevel(source, sprites);
+         BuildTips(source, sprites);
+         MiniwowExploreSupplySetup.Build(source, sprites);
++        MiniwowGrowthBackdropSetup.RepairExplore(false);
+         AssetDatabase.SaveAssets();
+ 
+         return evidence.ToString();
+--- a/client/Assets/Editor/MiniwowBuildingGrowthSetup.cs
++++ b/client/Assets/Editor/MiniwowBuildingGrowthSetup.cs
+@@ -167,6 +167,7 @@
+ 
+         BindForgePanel();
+         BindUpgradeResult();
++        MiniwowGrowthBackdropSetup.RepairForge(false);
+         BindEffects(forgePath, true, 24000);
+         BindEffects("Assets/Data/Widgets/Hospital/UIHomeHospital.prefab", false, 26000);
+         AssetDatabase.SaveAssets();

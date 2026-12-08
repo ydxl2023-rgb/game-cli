@@ -1,0 +1,53 @@
+--- a/client/Assets/Scripts/Common/GrowthFeedbackMotion.cs
++++ b/client/Assets/Scripts/Common/GrowthFeedbackMotion.cs
+@@ -1,3 +1,4 @@
++using Oathx.Widget;
+ using UnityEngine;
+ 
+ /// <summary>Stable native state identity for the original TipsBar transition.</summary>
+@@ -10,6 +11,10 @@
+ /// <summary>Plays the original two-second TipsBar transition without owning any gameplay state.</summary>
+ public sealed class GrowthFeedbackMotion : MonoBehaviour
+ {
++    /// <summary>Actual nested canvas assigned after the owning page has been attached and activated.</summary>
++    [SerializeField]
++    private Canvas layer;
++
+     /// <summary>Page-owned native playback, disabled with the actual feedback owner.</summary>
+     [SerializeField]
+     private Animator motion;
+@@ -18,10 +23,24 @@
+     public void Play()
+     {
+         gameObject.SetActive(true);
++        var rectangle = (RectTransform)transform;
++        rectangle.anchorMin = Vector2.zero;
++        rectangle.anchorMax = Vector2.one;
++        rectangle.pivot = new Vector2(.5f, .5f);
++        var parent = (RectTransform)rectangle.parent;
++        var viewport = (RectTransform)layer.rootCanvas.transform;
++        Vector2 lower = parent.InverseTransformPoint(viewport.TransformPoint(viewport.rect.min));
++        Vector2 upper = parent.InverseTransformPoint(viewport.TransformPoint(viewport.rect.max));
++        rectangle.offsetMin = lower - parent.rect.min;
++        rectangle.offsetMax = upper - parent.rect.max;
++
+         motion.enabled = true;
+         motion.Rebind();
+         motion.Play(GrowthFeedbackAnimationNames.entrance, 0, 0f);
+         motion.Update(0f);
++
++        layer.overrideSorting = true;
++        layer.sortingOrder = (int)WidgetLayer.topmost + 499;
+     }
+ 
+     /// <summary>Closes the presentation when its actual native transition has completed.</summary>
+--- a/client/Assets/Editor/MiniwowGrowthFeedbackSetup.cs
++++ b/client/Assets/Editor/MiniwowGrowthFeedbackSetup.cs
+@@ -178,6 +178,7 @@
+             animator.enabled = false;
+             var motion = tip.gameObject.AddComponent<GrowthFeedbackMotion>();
+             SetReference(motion, "motion", animator);
++            SetReference(motion, "layer", canvas);
+             var widget = root.GetComponent<IWidget>();
+             SetReference(widget, "feedbackMotion", motion);
+             foreach (var child in tip.GetComponentsInChildren<Transform>(true))

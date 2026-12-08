@@ -7,6 +7,10 @@ using UnityEngine.UI;
 [Config("Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
 {
+    /// <summary>Original transient refusal bar, owned and cancelled with this actual page.</summary>
+    [SerializeField]
+    private GrowthFeedbackMotion feedbackMotion;
+
     /// <summary>Original whole-item quantity slider.</summary>
     [SerializeField]
     private Slider quantitySlider;
@@ -44,6 +48,8 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
         var recipe = Config.Excel.blacksmithRecipeConfig[recipeId];
         vm.Title = CommonText.Get(recipe.NameTextID);
         vm.EquipmentIcon = recipe.IconPath;
+        vm.ResultFrame = recipe.QualityFramePath;
+        vm.PaperFrame = recipe.QualityFramePath;
         vm.PaperIcon = recipe.IconPath;
         vm.QuantityVisible = action == BlacksmithAction.Forge;
         vm.Quantity = forge.quantity.ToString();
@@ -93,7 +99,13 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
     /// <param name="textId">Feedback identity.</param>
     public void ShowFeedback(int textId)
     {
-        vm.Feedback = CommonText.Get(textId);
+        if (action == BlacksmithAction.Forge && textId == Config.Excel.TEXT_BLACKSMITH_NO_MATERIAL)
+        {
+            vm.TransientFeedback = CommonText.Get(textId);
+            feedbackMotion.Play();
+        }
+        else
+            vm.Feedback = CommonText.Get(textId);
     }
 
     /// <summary>Releases page-owned quantity callbacks.</summary>

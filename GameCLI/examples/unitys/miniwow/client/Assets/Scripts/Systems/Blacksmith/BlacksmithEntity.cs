@@ -146,6 +146,26 @@ public sealed class BlacksmithEntity : XEntity
             .OrderBy(row => row.ID).ToArray();
     }
 
+    /// <summary>Counts committed instances matching one original tier, quality and slot parameter tuple.</summary>
+    /// <param name="totals">Committed manufacture or counter-sale totals keyed by actual recipe.</param>
+    /// <param name="tier">Original equipment tier, displayed as ten levels per tier.</param>
+    /// <param name="quality">Original equipment quality.</param>
+    /// <param name="slot">Original equipment type.</param>
+    /// <returns>The cumulative count from the existing unique business ledger.</returns>
+    public long CountEquipment(System.Collections.Generic.IReadOnlyDictionary<int, long> totals,
+        int tier, int quality, int slot)
+    {
+        long result = 0;
+        foreach (var pair in totals)
+        {
+            var recipe = Config.Excel.blacksmithRecipeConfig[pair.Key];
+            if (recipe.Tier == tier && recipe.Quality == quality && recipe.Slot == slot)
+                result = checked(result + pair.Value);
+        }
+
+        return result;
+    }
+
     /// <summary>Calculates the original maximum shortcut from recipe costs and available inventory.</summary>
     /// <param name="village">Committed ingredient inventory.</param>
     /// <returns>Maximum selectable quantity, keeping one selectable when materials are missing.</returns>
@@ -227,6 +247,25 @@ public sealed class BlacksmithEntity : XEntity
     public int CountEquippedHeroes(HomeVillageEntity village)
     {
         return village.Snapshot().blacksmith.equipped.Keys.Count(village.heroes.Contains);
+    }
+
+    /// <summary>Counts owned heroes whose committed weapon meets one original tier and quality requirement.</summary>
+    /// <param name="village">Authoritative ownership and equipment state.</param>
+    /// <param name="tier">Minimum original equipment tier.</param>
+    /// <param name="quality">Minimum original equipment quality.</param>
+    /// <param name="slot">Exact original equipment type.</param>
+    /// <returns>Owned heroes satisfying the actual configured equipment requirement.</returns>
+    public int CountEquippedHeroes(HomeVillageEntity village, int tier, int quality, int slot)
+    {
+        return village.Snapshot().blacksmith.equipped.Count(pair =>
+        {
+            if (!village.heroes.Contains(pair.Key))
+                return false;
+
+            var recipe = Config.Excel.blacksmithRecipeConfig[pair.Value.recipeId];
+
+            return recipe.Tier >= tier && recipe.Quality >= quality && recipe.Slot == slot;
+        });
     }
 
     /// <summary>Counts the real equipment instances worn by one owned hero.</summary>

@@ -21,6 +21,10 @@ public sealed class HomeEquipmentPurchaseResult : MonoBehaviour
     [SerializeField]
     private Image icon;
 
+    /// <summary>Original CommonEquipment quality-controller frame bound by native authoring.</summary>
+    [SerializeField]
+    private Image qualityFrame;
+
     /// <summary>Original tier label within CommonEquipment.</summary>
     [SerializeField]
     private Text tier;
@@ -57,12 +61,14 @@ public sealed class HomeEquipmentPurchaseResult : MonoBehaviour
 
     /// <summary>Shows only the actual equipped item and its original static configuration inputs.</summary>
     /// <param name="sprite">Original equipped item icon.</param>
+    /// <param name="frame">Original configured equipment quality frame.</param>
     /// <param name="sourceTier">Original equipment tier.</param>
     /// <param name="sourceStars">Original equipment star count.</param>
     /// <param name="praise">Product-localized original praise phrase.</param>
-    public void Show(Sprite sprite, int sourceTier, int sourceStars, string praise)
+    public void Show(Sprite sprite, Sprite frame, int sourceTier, int sourceStars, string praise)
     {
         icon.sprite = sprite;
+        qualityFrame.sprite = frame;
         var geometry = Array.Find(iconGeometry, item => item.sprite == sprite);
         if (geometry == null)
         {

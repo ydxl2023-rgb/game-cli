@@ -1,0 +1,1105 @@
+--- a/client/Assets/Editor/MiniwowExploreLevelSetup.cs
++++ b/client/Assets/Editor/MiniwowExploreLevelSetup.cs
+@@ -59,6 +59,7 @@
+ 
+         BuildLevel(source, sprites);
+         BuildTips(source, sprites);
++        MiniwowExploreSupplySetup.Build(source, sprites);
+         AssetDatabase.SaveAssets();
+ 
+         return evidence.ToString();
+@@ -67,7 +68,7 @@
+     /// <summary>Builds the original manual-level card and five original probability rows.</summary>
+     /// <param name="source">Decoded original components.</param>
+     /// <param name="sprites">Original padded bitmap assets.</param>
+-    private static void BuildLevel(JObject source, Dictionary<string, Sprite> sprites)
++    internal static void BuildLevel(JObject source, Dictionary<string, Sprite> sprites)
+     {
+         var original = Component(source, "ExploreUpgradeLevelPage");
+         var root = Page("UIExploreLevel", false);
+@@ -153,7 +154,7 @@
+     /// <summary>Builds the original success overlay, quality flags and actual-reward list template.</summary>
+     /// <param name="source">Decoded original components.</param>
+     /// <param name="sprites">Original padded bitmap assets.</param>
+-    private static void BuildTips(JObject source, Dictionary<string, Sprite> sprites)
++    internal static void BuildTips(JObject source, Dictionary<string, Sprite> sprites)
+     {
+         var original = Component(source, "ExploreUpgradeLevelTipsPage");
+         var root = Page("UIExploreLevelTips", true);
+@@ -168,7 +169,14 @@
+                     canvas, child, (string)child["text"] ?? string.Empty);
+ 
+             var qualities = Node("Qualities", canvas, Child(original, "Battles"));
+-            var layout = qualities.gameObject.AddComponent<HorizontalLayoutGroup>();
++            var qualityViewport = Full("QualityViewport", qualities);
++            var qualityContent = Full("QualityContent", qualityViewport);
++            var qualityScroll = qualities.gameObject.AddComponent<ScrollRect>();
++            qualityScroll.viewport = qualityViewport;
++            qualityScroll.content = qualityContent;
++            qualityScroll.horizontal = false;
++            qualityScroll.vertical = false;
++            var layout = qualityContent.gameObject.AddComponent<HorizontalLayoutGroup>();
+             layout.childAlignment = TextAnchor.UpperCenter;
+             layout.childControlWidth = false;
+             layout.childControlHeight = false;
+@@ -177,17 +185,25 @@
+             layout.spacing = 23 * units;
+             var qualitySource = Component(source, "UpgradeLevelBattleCom");
+             string[] icons = { "expl_icon_45", "expl_icon_45_1", "expl_icon_45_2", "expl_icon_38_4", "expl_icon_38_5" };
+-            for (int quality = 0; quality < 5; quality++)
+             {
+-                var row = Rect("Visible", qualities);
++                var row = Rect("QualityTemplate", qualityViewport);
+                 row.sizeDelta = new Vector2(93, 94) * units;
+-                row.gameObject.AddComponent<UIExploreQuality>();
+-                Picture("Icon", row, Child(qualitySource, "Icon"), sprites[icons[quality]]);
++                var view = row.gameObject.AddComponent<UIExploreQuality>();
++                var icon = Picture("Icon", row, Child(qualitySource, "Icon"), sprites[icons[0]]);
+                 Picture("NewVisible", row, Child(qualitySource, "n1"), sprites["common_icon_7"]);
+                 var increase = Rect("IncreasedVisible", row);
+                 increase.sizeDelta = row.sizeDelta;
+                 Picture("IncreaseMark", increase, Child(qualitySource, "n2"), sprites["common_icon_7_0"]);
+                 Picture("IncreaseArrow", increase, Child(qualitySource, "n3"), sprites["common_icon_3_1"]);
++                var fields = new SerializedObject(view);
++                fields.FindProperty("icon").objectReferenceValue = icon;
++                fields.FindProperty("qualityIcons").arraySize = icons.Length;
++                for (int quality = 0; quality < icons.Length; quality++)
++                    fields.FindProperty("qualityIcons").GetArrayElementAtIndex(quality).objectReferenceValue
++                        = sprites[icons[quality]];
++
++                fields.ApplyModifiedPropertiesWithoutUndo();
++                row.gameObject.SetActive(false);
+             }
+ 
+             var rewards = Node("Rewards", canvas, Child(original, "Rewards"));
+@@ -236,9 +252,10 @@
+     /// <param name="name">Formal page identity.</param>
+     /// <param name="dismiss">Whether the original background dismisses this overlay.</param>
+     /// <returns>The temporary native page root.</returns>
+-    private static GameObject Page(string name, bool dismiss)
+-    {
+-        var root = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
++    internal static GameObject Page(string name, bool dismiss)
++    {
++        var root = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler),
++            typeof(GraphicRaycaster));
+         var canvas = root.GetComponent<Canvas>();
+         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+         var scaler = root.GetComponent<CanvasScaler>();
+@@ -262,7 +279,7 @@
+     /// <summary>Preserves original source vertical-center relations without a fixed2340-high global page.</summary>
+     /// <param name="root">Approved page root.</param>
+     /// <returns>The original coordinate reference within the stretched safe region.</returns>
+-    private static RectTransform SourceCanvas(GameObject root)
++    internal static RectTransform SourceCanvas(GameObject root)
+     {
+         var safe = root.transform.Cast<Transform>().Single(item => item.name == "SafeArea");
+         var canvas = Rect("SourceCanvas", safe);
+@@ -280,7 +297,7 @@
+     /// <param name="source">Decoded original badge.</param>
+     /// <param name="sprites">Imported original source artwork.</param>
+     /// <param name="textName">Unique formal Metadata target.</param>
+-    private static void LevelBadge(string name, Transform parent, JToken node, JObject source,
++    internal static void LevelBadge(string name, Transform parent, JToken node, JObject source,
+         Dictionary<string, Sprite> sprites, string textName)
+     {
+         var group = Node(name, parent, node);
+@@ -292,7 +309,7 @@
+     /// <summary>Imports a selected original bitmap while preserving existing exact shared assets.</summary>
+     /// <param name="source">Reviewed original image manifest row.</param>
+     /// <returns>Formal native Sprite.</returns>
+-    private static Sprite Import(JToken source)
++    internal static Sprite Import(JToken source)
+     {
+         string reused = (string)source["reusePath"];
+         if (!string.IsNullOrEmpty(reused))
+@@ -327,7 +344,7 @@
+     /// <param name="sprite">Recovered exact source pixels.</param>
+     /// <param name="size">Optional source relation target dimensions.</param>
+     /// <returns>The native image.</returns>
+-    private static Image Picture(string name, Transform parent, JToken source, Sprite sprite, Vector2? size = null)
++    internal static Image Picture(string name, Transform parent, JToken source, Sprite sprite, Vector2? size = null)
+     {
+         var rectangle = Node(name, parent, source);
+         if (size.HasValue)
+@@ -356,7 +373,7 @@
+     /// <param name="source">Original text placement and format.</param>
+     /// <param name="text">Original static caption or empty bound text.</param>
+     /// <returns>The native label.</returns>
+-    private static Text Label(string name, Transform parent, JToken source, string text)
++    internal static Text Label(string name, Transform parent, JToken source, string text)
+     {
+         var label = Node(name, parent, source).gameObject.AddComponent<Text>();
+         ApplyText(label, source);
+@@ -368,7 +385,7 @@
+     /// <summary>Applies original font, size, alignment, color and outline.</summary>
+     /// <param name="label">Native text target.</param>
+     /// <param name="source">Original text format record.</param>
+-    private static void ApplyText(Text label, JToken source)
++    internal static void ApplyText(Text label, JToken source)
+     {
+         var format = source["textFormat"];
+         string font = (string)format["font"] == "HanYiJingKai" ? "hanyijingkai" : "fangzhenglanting";
+@@ -392,7 +409,7 @@
+     /// <summary>Creates a full-size transparent real raycast button under original artwork.</summary>
+     /// <param name="name">Unique formal Metadata target.</param>
+     /// <param name="parent">Original button rectangle.</param>
+-    private static void Hit(string name, Transform parent)
++    internal static void Hit(string name, Transform parent)
+     {
+         var rectangle = Full(name, parent);
+         var image = rectangle.gameObject.AddComponent<Image>();
+@@ -406,7 +423,7 @@
+     /// <param name="parent">Original source parent.</param>
+     /// <param name="source">Original position, dimensions, pivot and scale.</param>
+     /// <returns>Source-derived rectangle.</returns>
+-    private static RectTransform Node(string name, Transform parent, JToken source)
++    internal static RectTransform Node(string name, Transform parent, JToken source)
+     {
+         var rectangle = Rect(name, parent);
+         var size = source["size"] ?? source["sourceSize"];
+@@ -428,7 +445,7 @@
+     /// <param name="name">Native object identity.</param>
+     /// <param name="parent">Native parent transform.</param>
+     /// <returns>The newly owned rectangle.</returns>
+-    private static RectTransform Rect(string name, Transform parent)
++    internal static RectTransform Rect(string name, Transform parent)
+     {
+         var rectangle = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+         rectangle.SetParent(parent, false);
+@@ -442,7 +459,7 @@
+     /// <param name="name">Native object identity.</param>
+     /// <param name="parent">Native parent transform.</param>
+     /// <returns>The newly owned stretched rectangle.</returns>
+-    private static RectTransform Full(string name, Transform parent)
++    internal static RectTransform Full(string name, Transform parent)
+     {
+         var rectangle = Rect(name, parent);
+         rectangle.anchorMin = Vector2.zero;
+@@ -457,7 +474,7 @@
+     /// <param name="source">Decoded package component collection.</param>
+     /// <param name="name">Original component name.</param>
+     /// <returns>The original component record.</returns>
+-    private static JToken Component(JObject source, string name)
++    internal static JToken Component(JObject source, string name)
+     {
+         return source["components"].Single(item => (string)item["name"] == name);
+     }
+@@ -466,7 +483,7 @@
+     /// <param name="source">Original component record.</param>
+     /// <param name="name">Original child name.</param>
+     /// <returns>The original placement record.</returns>
+-    private static JToken Child(JToken source, string name)
++    internal static JToken Child(JToken source, string name)
+     {
+         return source["children"].Single(item => (string)item["name"] == name);
+     }
+@@ -474,7 +491,7 @@
+     /// <summary>Saves through PrefabUtility, retaining a preexisting formal asset's GUID.</summary>
+     /// <param name="root">Temporary authored page.</param>
+     /// <param name="name">Formal page identity.</param>
+-    private static void Save(GameObject root, string name)
++    internal static void Save(GameObject root, string name)
+     {
+         PrefabUtility.SaveAsPrefabAsset(root, folder + name + ".prefab");
+     }
+--- /dev/null
++++ b/client/Assets/Editor/MiniwowExploreSupplySetup.cs
+@@ -0,0 +1,243 @@
++using System.Collections.Generic;
++using System.Linq;
++using Newtonsoft.Json.Linq;
++using UnityEditor;
++using UnityEngine;
++using UnityEngine.UI;
++using Object = UnityEngine.Object;
++using static MiniwowExploreLevelSetup;
++
++/// <summary>Authors the original BuyStrengthPage and Common RewardPage for the necessary horn supply.</summary>
++public static class MiniwowExploreSupplySetup
++{
++    /// <summary>Original720-wide source to approved1080-wide conversion.</summary>
++    private const float units = 1.5f;
++
++    /// <summary>Product-owned exploration assets.</summary>
++    private const string folder = "Assets/Data/Widgets/Explore/";
++
++    /// <summary>Saves only the reviewed supply popup and its original success overlay.</summary>
++    /// <param name="source">Selected decoded source components.</param>
++    /// <param name="sprites">Recovered original bitmap assets.</param>
++    internal static void Build(JObject source, Dictionary<string, Sprite> sprites)
++    {
++        BuildSupply(source, sprites);
++        BuildReward(source, sprites);
++    }
++
++    /// <summary>Authors original inventory, recovery, bundle, cost and daily-allowance sections.</summary>
++    /// <param name="source">Selected decoded source components.</param>
++    /// <param name="sprites">Recovered original bitmap assets.</param>
++    private static void BuildSupply(JObject source, Dictionary<string, Sprite> sprites)
++    {
++        var original = Component(source, "BuyStrengthPage");
++        var root = Page("UIExploreHorn", false);
++        root.AddComponent<UIExploreHorn>();
++        try
++        {
++            var canvas = SourceCanvas(root);
++            var panel = Node("Panel", canvas, Child(original, "n35"));
++            var popup = Component(source, "CommonPopupMiddle");
++            Picture("Backing", panel, Child(popup, "n0"), sprites["common_bg_9_1"], new Vector2(677, 682));
++            Picture("Ribbon", panel, Child(popup, "n2"), sprites["common_title_21"]);
++            var title = Label("PanelTitle", panel, Child(popup, "title"), "号角");
++            title.rectTransform.sizeDelta = new Vector2(330, title.rectTransform.sizeDelta.y);
++            foreach (var child in original["children"].Where(item => (int)item["kind"] == 0))
++                Picture((string)child["name"], canvas, child, sprites[(string)child["sourceName"]]);
++
++            Label("Recovery", canvas, Child(original, "descTxt"), string.Empty);
++            Label("ItemDescription", canvas, Child(original, "n43"), (string)Child(original, "n43")["text"]);
++            Label("Remaining", canvas, Child(original, "numTxt"), string.Empty);
++            var item = Node("Item", canvas, Child(original, "itemCom"));
++            Item(item, source, sprites);
++            var cost = Node("CostLabel", canvas, Child(original, "costLabel"));
++            var costSource = Component(source, "CostLabel");
++            var costIcon = Node("CostIcon", cost, Child(costSource, "icon")).gameObject.AddComponent<Image>();
++            costIcon.preserveAspect = true;
++            costIcon.raycastTarget = false;
++            var costLabel = Label("Cost", cost, Child(costSource, "title"), string.Empty);
++            costLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
++            var bar = Node("CapacityProgress", canvas, Child(original, "bar"));
++            var barSource = Component(source, "StaminaBar");
++            Picture("Background", bar, Child(barSource, "n0"), sprites["terr_bg_9"]);
++            var fill = Picture("Fill", bar, Child(barSource, "bar"), sprites["terr_bg_9_1"]);
++            var slider = bar.gameObject.AddComponent<Slider>();
++            slider.minValue = 0;
++            slider.maxValue = 1;
++            slider.interactable = false;
++            slider.transition = Selectable.Transition.None;
++            slider.fillRect = fill.rectTransform;
++            var capacity = Label("Capacity", bar, Child(barSource, "title"), string.Empty);
++            capacity.rectTransform.sizeDelta = new Vector2(240, capacity.rectTransform.sizeDelta.y);
++            capacity.rectTransform.pivot = new Vector2(.5f, .5f);
++            capacity.rectTransform.anchoredPosition = new Vector2(236.5f, -12) * units;
++            capacity.alignment = TextAnchor.MiddleCenter;
++
++            var buy = Node("BuyBtn", canvas, Child(original, "buyBtn"));
++            var buttonSource = Component(source, "CommonButtonBig");
++            Picture("Backing", buy, Child(buttonSource, "back"), sprites["common_button_2"]);
++            var buyLabel = Label("Title", buy, Child(buttonSource, "title"), "购买");
++            buyLabel.rectTransform.pivot = new Vector2(.5f, .5f);
++            buyLabel.rectTransform.anchoredPosition = new Vector2(140, -55.5f) * units;
++            buyLabel.alignment = TextAnchor.MiddleCenter;
++            Hit("BuyClick", buy);
++            var close = Node("CloseBtn", canvas, Child(original, "closeBtn"));
++            var closeSource = Component(source, "CloseButton");
++            foreach (var child in closeSource["children"].Where(item => item["sourceName"] != null))
++                Picture((string)child["name"], close, child, sprites[(string)child["sourceName"]]);
++
++            Hit("CloseClick", close);
++            var feedback = Rect("Feedback", canvas);
++            feedback.anchoredPosition = new Vector2(120, -1066) * units;
++            feedback.sizeDelta = new Vector2(480, 40) * units;
++            var message = feedback.gameObject.AddComponent<Text>();
++            ApplyText(message, Child(original, "descTxt"));
++            message.fontSize = 27;
++            message.alignment = TextAnchor.MiddleCenter;
++            message.text = string.Empty;
++            PrefabUtility.SaveAsPrefabAsset(root, folder + "UIExploreHorn.prefab");
++        }
++        finally
++        {
++            Object.DestroyImmediate(root);
++        }
++    }
++
++    /// <summary>Authors the source common reward panel, original arrival clips and one actual bundle row.</summary>
++    /// <param name="source">Selected decoded source components.</param>
++    /// <param name="sprites">Recovered original bitmap assets.</param>
++    private static void BuildReward(JObject source, Dictionary<string, Sprite> sprites)
++    {
++        var original = Component(source, "RewardPage");
++        var root = Page("UIExploreHornReward", true);
++        root.AddComponent<UIExploreHornReward>();
++        try
++        {
++            var canvas = SourceCanvas(root);
++            var panel = Node("Panel", canvas, Child(original, "n15"));
++            var panelSource = Component(source, "RewardPanel");
++            var targets = new Dictionary<string, RectTransform>();
++            foreach (var child in panelSource["children"])
++            {
++                string name = (string)child["name"];
++                Sprite sprite;
++                if ((int)child["kind"] == 0)
++                    sprite = sprites[(string)child["sourceName"]];
++                else
++                {
++                    string url = (string)child["loader"]?["url"];
++                    var asset = source["assets"].Single(item => (string)item["url"] == url);
++                    sprite = sprites[(string)asset["name"]];
++                }
++
++                var image = Picture(name, panel, child, sprite);
++                if (name == "n15")
++                    image.rectTransform.sizeDelta = new Vector2(720, 871) * units;
++
++                targets[name] = image.rectTransform;
++            }
++
++            Motion(panel, panelSource, targets, ExploreRewardAnimationNames.panel);
++            foreach (var child in original["children"].Where(item => (int)item["kind"] == 0))
++                Picture((string)child["name"], canvas, child, sprites[(string)child["sourceName"]]);
++            foreach (var child in original["children"].Where(item => (int)item["kind"] == 6))
++            {
++                var caption = Label((string)child["name"], canvas, child, (string)child["text"]);
++                if ((string)child["name"] == "n1")
++                {
++                    var rectangle = caption.rectTransform;
++                    rectangle.SetParent(canvas.parent, false);
++                    rectangle.anchorMin = rectangle.anchorMax = new Vector2(.5f, 0);
++                    rectangle.pivot = new Vector2(.5f, 0);
++                    rectangle.anchoredPosition = new Vector2(0, 66) * units;
++                    caption.alignment = TextAnchor.MiddleCenter;
++                }
++            }
++
++            var rewards = Node("Rewards", canvas, Child(original, "itemList"));
++            rewards.sizeDelta = new Vector2(168, 168) * units;
++            var viewport = Full("Viewport", rewards);
++            var content = Full("Content", viewport);
++            var layout = content.gameObject.AddComponent<HorizontalLayoutGroup>();
++            layout.childAlignment = TextAnchor.MiddleCenter;
++            layout.childControlWidth = false;
++            layout.childControlHeight = false;
++            layout.childForceExpandWidth = false;
++            layout.childForceExpandHeight = false;
++            var scroll = rewards.gameObject.AddComponent<ScrollRect>();
++            scroll.viewport = viewport;
++            scroll.content = content;
++            scroll.horizontal = false;
++            scroll.vertical = false;
++            var template = Rect("RewardTemplate", viewport);
++            template.sizeDelta = new Vector2(148, 148) * units;
++            template.gameObject.AddComponent<UIExploreReward>();
++            var itemSource = Component(source, "RewardItem");
++            var item = Node("item", template, Child(itemSource, "item"));
++            Item(item, source, sprites);
++            Motion(template, itemSource, new Dictionary<string, RectTransform>
++            {
++                ["item"] = item
++            }, ExploreRewardAnimationNames.item);
++            template.gameObject.SetActive(false);
++            PrefabUtility.SaveAsPrefabAsset(root, folder + "UIExploreHornReward.prefab");
++        }
++        finally
++        {
++            Object.DestroyImmediate(root);
++        }
++    }
++
++    /// <summary>Authors the original item border, shared icon target and amount caption.</summary>
++    /// <param name="owner">Existing original item rectangle.</param>
++    /// <param name="source">Decoded original components.</param>
++    /// <param name="sprites">Recovered original bitmap assets.</param>
++    private static void Item(RectTransform owner, JObject source, Dictionary<string, Sprite> sprites)
++    {
++        var itemSource = Component(source, "CommonItem");
++        Picture("Border", owner, Child(itemSource, "border"), sprites["common_bg_21"]);
++        var icon = Full("Icon", owner).gameObject.AddComponent<Image>();
++        icon.preserveAspect = true;
++        icon.raycastTarget = false;
++        var amount = Rect("Amount", owner);
++        amount.anchorMin = amount.anchorMax = new Vector2(1, 0);
++        amount.pivot = new Vector2(1, 0);
++        amount.anchoredPosition = new Vector2(-12, 8);
++        amount.sizeDelta = new Vector2(140, 42);
++        var label = amount.gameObject.AddComponent<Text>();
++        ApplyText(label, Child(itemSource, "title"));
++        label.alignment = TextAnchor.MiddleRight;
++        label.text = string.Empty;
++    }
++
++    /// <summary>Reuses the existing original-track baker and target package's supported easing curves.</summary>
++    /// <param name="owner">Original motion owner.</param>
++    /// <param name="source">Original component transition definition.</param>
++    /// <param name="targets">Exact authored transition targets.</param>
++    /// <param name="name">Stable named animation clip.</param>
++    private static void Motion(RectTransform owner, JToken source,
++        Dictionary<string, RectTransform> targets, string name)
++    {
++        var transition = source["transitions"].Single(item => (string)item["name"] == "in");
++        var clip = MiniwowBattleMapCellSetup.BuildClip(name, transition, targets, owner, source);
++        string path = folder + name + ".anim";
++        var existing = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
++        if (existing)
++        {
++            EditorUtility.CopySerialized(clip, existing);
++            Object.DestroyImmediate(clip);
++            clip = existing;
++        }
++        else
++            AssetDatabase.CreateAsset(clip, path);
++
++        var motion = owner.gameObject.AddComponent<Animation>();
++        motion.playAutomatically = false;
++        motion.AddClip(clip, name);
++        var player = owner.gameObject.AddComponent<ExploreRewardMotion>();
++        var fields = new SerializedObject(player);
++        fields.FindProperty("motion").objectReferenceValue = motion;
++        fields.FindProperty("clipName").stringValue = name;
++        fields.ApplyModifiedPropertiesWithoutUndo();
++    }
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/ExploreHornPresentation.cs
+@@ -0,0 +1,90 @@
++using System;
++using Oathx.Core;
++using Oathx.Entity;
++using Oathx.Widget;
++
++/// <summary>Owns only the original horn popup and its actual purchase reward feedback.</summary>
++public sealed partial class ExploreSystem
++{
++    /// <summary>Opens the original supply popup only while the real exploration map is available.</summary>
++    /// <param name="message">Actual original StrengthBtn intention.</param>
++    private void OnHornOpen(ReqExploreHornOpen message)
++    {
++        if (!IsActive() || !UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out _)
++            || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
++            return;
++
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
++        if (home.village.AdvanceExploreHorn(explore))
++            XPluginUtility.FireEvent(new HomeVillageChanged());
++
++        UISystem.GetSingleton().OpenWidget<UIExploreHorn>(widget =>
++        {
++            if (widget)
++                widget.Invalidate(home.village, DateTime.UtcNow.Ticks);
++        });
++    }
++
++    /// <summary>Rechecks the real buy request and displays a reward only after a new unique commit.</summary>
++    /// <param name="message">Original real buy intention carrying its stable receipt.</param>
++    private void OnHornBuy(ReqExploreHornBuy message)
++    {
++        if (!UISystem.GetSingleton().TryGetWidget<UIExploreHorn>(out var widget)
++            || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
++            return;
++
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
++        var status = home.village.BuyExploreHorn(explore, message.purchaseId);
++        widget.Invalidate(home.village, DateTime.UtcNow.Ticks);
++        widget.ShowFeedback(status);
++        if (status != ExploreHornStatus.Applied)
++            return;
++
++        XPluginUtility.FireEvent(new HomeVillageChanged());
++        if (!IsActive())
++            return;
++
++        UISystem.GetSingleton().OpenWidget<UIExploreHornReward>(reward =>
++        {
++            if (reward)
++                reward.Invalidate();
++        });
++    }
++
++    /// <summary>Projects the existing deadline without starting a page-owned recovery timer.</summary>
++    private void RefreshHornPage()
++    {
++        if (!UISystem.GetSingleton().TryGetWidget<UIExploreHorn>(out var widget))
++            return;
++
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        widget.Invalidate(home.village, DateTime.UtcNow.Ticks);
++    }
++
++    /// <summary>Closes only the supply popup and any in-flight child reward.</summary>
++    /// <param name="message">Actual original close intention.</param>
++    private void OnHornClose(ReqExploreHornClose message)
++    {
++        System.Type[] widgets = new System.Type[]
++        {
++            typeof(UIExploreHornReward),
++            typeof(UIExploreHorn)
++        };
++
++        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
++    }
++
++    /// <summary>Dismisses the original reward overlay without touching its already committed inventory.</summary>
++    /// <param name="message">Actual original reward-background intention.</param>
++    private void OnHornRewardClose(ReqExploreHornRewardClose message)
++    {
++        System.Type[] widgets = new System.Type[]
++        {
++            typeof(UIExploreHornReward)
++        };
++
++        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
++    }
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/ExploreHornRules.cs
+@@ -0,0 +1,156 @@
++using System;
++using System.Collections.Generic;
++
++/// <summary>Durable original horn supply state inside the existing exploration aggregate.</summary>
++public sealed class ExploreHornSave
++{
++    /// <summary>UTC deadline of the next natural horn recovery, or zero while full.</summary>
++    public long nextRefreshTicks
++    { get; set; }
++
++    /// <summary>Product-confirmed local calendar day represented as an integer date key.</summary>
++    public long dayKey
++    { get; set; }
++
++    /// <summary>Actual paid buys committed during this local day.</summary>
++    public int purchased
++    { get; set; }
++
++    /// <summary>Actual purchase identities preventing replayed debit and repeated rewards.</summary>
++    public HashSet<string> purchases
++    { get; set; } = new HashSet<string>();
++}
++
++/// <summary>Result of a real horn purchase, independent of showing its reward feedback.</summary>
++public enum ExploreHornStatus
++{
++    /// <summary>The diamond debit and horn credit committed together.</summary>
++    Applied,
++    /// <summary>This exact request already committed.</summary>
++    AlreadyApplied,
++    /// <summary>The daily purchase allowance has been exhausted.</summary>
++    DailyLimit,
++    /// <summary>The actual diamond inventory cannot pay.</summary>
++    Insufficient,
++    /// <summary>The original horn capacity would be exceeded.</summary>
++    Capacity,
++    /// <summary>The request does not identify a real purchase.</summary>
++    Unavailable
++}
++
++/// <summary>Applies the original horn costs, capacity and timer through the existing save transaction.</summary>
++public sealed partial class ExploreEntity
++{
++    /// <summary>Checks whether a supply transaction is due without cloning the aggregate every frame.</summary>
++    /// <param name="saved">Current committed village state.</param>
++    /// <param name="now">Current UTC ticks.</param>
++    /// <returns>Whether the supply clock requires an actual transaction.</returns>
++    public bool NeedsHornUpdate(HomeVillageSave saved, long now)
++    {
++        var horn = saved.explore.horn;
++        if (horn == null)
++            return true;
++
++        var setting = Config.Excel.exploreHornSettingConfig[1];
++        long today = new DateTime(now, DateTimeKind.Utc).AddHours(setting.ResetUtcOffsetHours).Date.Ticks;
++        if (horn.dayKey < today)
++            return true;
++
++        saved.items.TryGetValue(setting.ItemID, out long count);
++
++        return count >= setting.Capacity ? horn.nextRefreshTicks != 0
++            : horn.nextRefreshTicks == 0 || horn.nextRefreshTicks <= now;
++    }
++
++    /// <summary>Advances natural recovery and the explicitly confirmed local daily boundary.</summary>
++    /// <param name="next">Detached village state, committed by its aggregate owner.</param>
++    /// <param name="now">Current UTC ticks.</param>
++    /// <returns>Whether this transaction changed the supply state or actual inventory.</returns>
++    public bool AdvanceHorn(HomeVillageSave next, long now)
++    {
++        var setting = Config.Excel.exploreHornSettingConfig[1];
++        long today = new DateTime(now, DateTimeKind.Utc).AddHours(setting.ResetUtcOffsetHours).Date.Ticks;
++        bool changed = false;
++        if (next.explore.horn == null)
++        {
++            next.explore.horn = new ExploreHornSave
++            {
++                dayKey = today
++            };
++
++            changed = true;
++        }
++
++        var horn = next.explore.horn;
++        if (horn.dayKey < today)
++        {
++            horn.dayKey = today;
++            horn.purchased = 0;
++            changed = true;
++        }
++
++        next.items.TryGetValue(setting.ItemID, out long count);
++        if (count >= setting.Capacity)
++        {
++            if (horn.nextRefreshTicks != 0)
++            {
++                horn.nextRefreshTicks = 0;
++                changed = true;
++            }
++
++            return changed;
++        }
++
++        long interval = setting.RefreshSeconds * TimeSpan.TicksPerSecond;
++        if (horn.nextRefreshTicks == 0)
++        {
++            horn.nextRefreshTicks = now + interval;
++
++            return true;
++        }
++        if (now < horn.nextRefreshTicks)
++            return changed;
++
++        long elapsed = 1 + (now - horn.nextRefreshTicks) / interval;
++        long recovered = Math.Min(setting.Capacity - count, checked(elapsed * setting.RefreshAmount));
++        next.items[setting.ItemID] = count + recovered;
++        horn.nextRefreshTicks = count + recovered >= setting.Capacity ? 0
++            : checked(horn.nextRefreshTicks + elapsed * interval);
++
++        return true;
++    }
++
++    /// <summary>Purchases one original supply bundle, with a durable request receipt.</summary>
++    /// <param name="next">Detached existing village transaction.</param>
++    /// <param name="purchaseId">Identity frozen by the actual original buy control.</param>
++    /// <param name="now">Current UTC ticks for recovery and the confirmed daily boundary.</param>
++    /// <returns>The exact purchase status.</returns>
++    public ExploreHornStatus BuyHorn(HomeVillageSave next, string purchaseId, long now)
++    {
++        if (string.IsNullOrEmpty(purchaseId))
++            return ExploreHornStatus.Unavailable;
++        if (next.explore.horn != null && next.explore.horn.purchases.Contains(purchaseId))
++            return ExploreHornStatus.AlreadyApplied;
++
++        AdvanceHorn(next, now);
++        var setting = Config.Excel.exploreHornSettingConfig[1];
++        var horn = next.explore.horn;
++        if (horn.purchased >= setting.DayBuyLimit)
++            return ExploreHornStatus.DailyLimit;
++
++        next.items.TryGetValue(setting.ItemID, out long count);
++        if (count + setting.OnceBuyNum > setting.Capacity)
++            return ExploreHornStatus.Capacity;
++        if (!next.items.TryGetValue(setting.CostItemID, out long balance) || balance < setting.CostAmount)
++            return ExploreHornStatus.Insufficient;
++
++        next.items[setting.CostItemID] = balance - setting.CostAmount;
++        next.items[setting.ItemID] = checked(count + setting.OnceBuyNum);
++        horn.purchased++;
++        horn.purchases.Add(purchaseId);
++        if (count + setting.OnceBuyNum >= setting.Capacity)
++            horn.nextRefreshTicks = 0;
++
++        return ExploreHornStatus.Applied;
++    }
++}
+--- a/client/Assets/Scripts/Systems/Explore/ExploreLevelPresentation.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreLevelPresentation.cs
+@@ -101,7 +101,9 @@
+         System.Type[] widgets = new System.Type[]
+         {
+             typeof(UIExploreLevelTips),
+-            typeof(UIExploreLevel)
++            typeof(UIExploreLevel),
++            typeof(UIExploreHornReward),
++            typeof(UIExploreHorn)
+         };
+ 
+         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/ExploreRewardMotion.cs
+@@ -0,0 +1,36 @@
++using UnityEngine;
++
++/// <summary>Stable original common-reward animation names.</summary>
++public static class ExploreRewardAnimationNames
++{
++    /// <summary>Original common reward-panel arrival.</summary>
++    public const string panel = "ExploreRewardPanelIn";
++
++    /// <summary>Original common reward-item arrival.</summary>
++    public const string item = "ExploreRewardItemIn";
++}
++
++/// <summary>Plays only the native baked original reward arrival and releases it with its actual owner.</summary>
++public sealed class ExploreRewardMotion : MonoBehaviour
++{
++    /// <summary>Native original-track animation owned by this object.</summary>
++    [SerializeField]
++    private Animation motion;
++
++    /// <summary>One of the formal original-track clip names.</summary>
++    [SerializeField]
++    private string clipName;
++
++    /// <summary>Starts the source transition only when the actual overlay or list item becomes visible.</summary>
++    private void OnEnable()
++    {
++        motion.Stop();
++        motion.Play(clipName);
++    }
++
++    /// <summary>Stops native playback with the owner; no callbacks or economic work survive.</summary>
++    private void OnDisable()
++    {
++        motion.Stop();
++    }
++}
+--- a/client/Assets/Scripts/Systems/Explore/ExploreSystem.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreSystem.cs
+@@ -47,12 +47,17 @@
+         Subscribe<ExploreWorldArrived>(OnWorldArrived);
+         Subscribe<ExploreDispatchArrived>(OnDispatchArrived);
+         Subscribe<TaskClaimed>(OnTaskClaimed);
++        Subscribe<TaskChanged>(OnExploreTaskChanged);
+         Subscribe<HomeVillageChanged>(OnVillageChanged);
+         Subscribe<ReqExploreLevelOpen>(OnLevelOpen);
+         Subscribe<ReqExploreLevelUpgrade>(OnLevelUpgrade);
+         Subscribe<ReqExploreLevelClose>(OnLevelClose);
+         Subscribe<ReqExploreLevelTipsClose>(OnLevelTipsClose);
+         Subscribe<ReqBattleEntryClose>(OnMapClose);
++        Subscribe<ReqExploreHornOpen>(OnHornOpen);
++        Subscribe<ReqExploreHornBuy>(OnHornBuy);
++        Subscribe<ReqExploreHornClose>(OnHornClose);
++        Subscribe<ReqExploreHornRewardClose>(OnHornRewardClose);
+ 
+         return InstallExplore();
+     }
+@@ -123,12 +128,20 @@
+             BeginExplore();
+     }
+ 
++    /// <summary>Replays absolute saved observations when a newly dispatched task starts observing.</summary>
++    /// <param name="message">Actual task collection change.</param>
++    private void OnExploreTaskChanged(TaskChanged message)
++    {
++        ReportProgress();
++    }
++
+     /// <summary>Rechecks availability after treatment, meals, or another excursion completes.</summary>
+     /// <param name="message">Committed village change.</param>
+     private void OnVillageChanged(HomeVillageChanged message)
+     {
+         BeginExplore();
+         RefreshLevelPage();
++        RefreshHornPage();
+     }
+ 
+     /// <summary>Issues the first eligible configured excursion after a business change.</summary>
+@@ -188,6 +201,7 @@
+         while (true)
+         {
+             bool changed = false;
++            changed |= home.village.AdvanceExploreHorn(explore);
+             bool paused = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>() != null;
+             var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+             int[] busyHeroes = forge.CapturePurchases().Select(order => order.heroId).ToArray();
+@@ -206,6 +220,7 @@
+             }
+ 
+             XPluginUtility.FireEvent(new ExploreMapPresentationChanged());
++            RefreshHornPage();
+             yield return interval;
+         }
+     }
+@@ -214,6 +229,9 @@
+     private void ReportProgress()
+     {
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        if (!home || !home.IsInitialized())
++            return;
++
+         var saved = home.village.Snapshot();
+         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+         foreach (int areaId in Config.Excel.exploreLevelConfig.Values.Select(row => row.AreaID).Distinct())
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreHorn.cs
+@@ -0,0 +1,91 @@
++using System;
++using Oathx.Widget;
++using UnityEngine.UI;
++
++/// <summary>Opens the original horn supply popup from the actual map strength control.</summary>
++public sealed class ReqExploreHornOpen : UIRequestEvent { }
++
++/// <summary>Requests one actual bundle with a stable receipt identity.</summary>
++public sealed class ReqExploreHornBuy : UIRequestEvent
++{
++    /// <summary>Actual click identity used by the existing village transaction.</summary>
++    public string purchaseId
++    { get; set; }
++}
++
++/// <summary>Closes the supply popup without changing the existing inventory or timer.</summary>
++public sealed class ReqExploreHornClose : UIRequestEvent { }
++
++/// <summary>Displays original horn supply fields from the existing exploration/village state.</summary>
++[Config("Assets/Data/Widgets/Explore/UIExploreHorn.prefab", WidgetLayer.dialog, cacheWidget: false)]
++public sealed class UIExploreHorn : UIWidget<VMExploreHorn>
++{
++    /// <summary>Receipt identity frozen for one displayed buy action.</summary>
++    private string purchaseId;
++
++    /// <summary>Projects actual inventory and the current persisted recovery deadline.</summary>
++    /// <param name="village">Existing authoritative inventory.</param>
++    /// <param name="now">Current UTC ticks.</param>
++    public void Invalidate(HomeVillageEntity village, long now)
++    {
++        if (!vm)
++            return;
++
++        var setting = Config.Excel.exploreHornSettingConfig[1];
++        var saved = village.Snapshot();
++        long count = village.Count(setting.ItemID);
++        long balance = village.Count(setting.CostItemID);
++        int remaining = setting.DayBuyLimit - (saved.explore.horn == null ? 0 : saved.explore.horn.purchased);
++        vm.Capacity = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_CAPACITY), count, setting.Capacity);
++        vm.CapacityProgress = (float)count / setting.Capacity;
++        vm.Amount = setting.OnceBuyNum.ToString();
++        vm.Cost = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_COST), balance, setting.CostAmount);
++        vm.Remaining = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_REMAINING),
++            remaining, setting.DayBuyLimit);
++        vm.Icon = Config.Excel.homeBuildingItemConfig[setting.ItemID].IconPath;
++        vm.CostIcon = Config.Excel.homeBuildingItemConfig[setting.CostItemID].IconPath;
++        long deadline = saved.explore.horn == null ? now : saved.explore.horn.nextRefreshTicks;
++        long minutes = Math.Max(1, (deadline - now) / TimeSpan.TicksPerMinute);
++        vm.Recovery = count >= setting.Capacity ? CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_LIMIT)
++            : string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_RECOVERY), minutes, setting.RefreshAmount);
++    }
++
++    /// <summary>Shows the actual committed result or localized refusal.</summary>
++    /// <param name="status">Real village transaction status.</param>
++    public void ShowFeedback(ExploreHornStatus status)
++    {
++        if (!vm)
++            return;
++
++        int textId = status == ExploreHornStatus.Applied ? Config.Excel.TEXT_EXPLORE_HORN_SUCCESS
++            : status == ExploreHornStatus.AlreadyApplied ? Config.Excel.TEXT_EXPLORE_HORN_REPLAY
++            : status == ExploreHornStatus.Capacity ? Config.Excel.TEXT_EXPLORE_HORN_LIMIT
++            : status == ExploreHornStatus.DailyLimit ? Config.Excel.TEXT_EXPLORE_HORN_DAILY
++            : Config.Excel.TEXT_EXPLORE_HORN_CURRENCY;
++        vm.Feedback = string.Format(CommonText.Get(textId), Config.Excel.exploreHornSettingConfig[1].OnceBuyNum);
++        if (status == ExploreHornStatus.Applied || status == ExploreHornStatus.AlreadyApplied)
++            purchaseId = Guid.NewGuid().ToString("N");
++    }
++
++    /// <summary>Binds the original real buy and close intentions.</summary>
++    /// <returns>Whether the source controls were bound.</returns>
++    protected override bool Bind()
++    {
++        purchaseId = Guid.NewGuid().ToString("N");
++        vm.CloseClick = Send<ReqExploreHornClose>;
++        vm.BuyClick = OnBuy;
++
++        return true;
++    }
++
++    /// <summary>Sends only the receipt identity; the entity rechecks every economic prerequisite.</summary>
++    /// <param name="button">Actual raycast buy control.</param>
++    /// <returns>Whether the real request was sent.</returns>
++    private bool OnBuy(Button button)
++    {
++        return Send(new ReqExploreHornBuy
++        {
++            purchaseId = purchaseId
++        });
++    }
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreHornReward.cs
+@@ -0,0 +1,33 @@
++using Oathx.Widget;
++
++/// <summary>Dismisses the original actual-reward overlay.</summary>
++public sealed class ReqExploreHornRewardClose : UIRequestEvent { }
++
++/// <summary>Projects the original Common RewardPage after a real horn purchase.</summary>
++[Config("Assets/Data/Widgets/Explore/UIExploreHornReward.prefab", WidgetLayer.dialog, cacheWidget: false)]
++public sealed class UIExploreHornReward : UIWidget<VMExploreHornReward>
++{
++    /// <summary>Displays only the actual accepted purchase bundle, without granting it again.</summary>
++    public void Invalidate()
++    {
++        if (!vm)
++            return;
++
++        var setting = Config.Excel.exploreHornSettingConfig[1];
++        var reward = new VMExploreReward();
++        reward.Icon = Config.Excel.homeBuildingItemConfig[setting.ItemID].IconPath;
++        reward.Amount = setting.OnceBuyNum.ToString();
++        var rewards = new VList<VMExploreReward>();
++        rewards.Add(reward);
++        vm.Rewards = rewards;
++    }
++
++    /// <summary>Binds the original background dismissal.</summary>
++    /// <returns>Whether the original control was bound.</returns>
++    protected override bool Bind()
++    {
++        vm.CloseClick = Send<ReqExploreHornRewardClose>;
++
++        return true;
++    }
++}
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs
+@@ -82,8 +82,9 @@
+             var row = vm.Probabilities[quality];
+             row.CurrentProbability = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_PROBABILITY),
+                 total > 0 ? current.QualityWeights[quality] * 100f / total : 0f);
+-            row.NextProbability = nextTotal > 0 ? string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_PROBABILITY),
+-                next.QualityWeights[quality] * 100f / nextTotal) : string.Empty;
++            row.NextProbability = nextTotal > 0
++                ? string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_PROBABILITY),
++                    next.QualityWeights[quality] * 100f / nextTotal) : string.Empty;
+             row.NextVisible = next != null;
+         }
+     }
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevelTips.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevelTips.cs
+@@ -16,9 +16,12 @@
+         var qualities = new VList<VMExploreQuality>();
+         for (int index = 0; index < current.QualityWeights.Count; index++)
+         {
++            if (current.QualityWeights[index] <= 0)
++                continue;
++
+             var row = new VMExploreQuality();
+-            row.Visible = current.QualityWeights[index] > 0;
+-            row.NewVisible = row.Visible && previous.QualityWeights[index] == 0;
++            row.quality = index;
++            row.NewVisible = previous.QualityWeights[index] == 0;
+             row.IncreasedVisible = previous.QualityWeights[index] > 0
+                 && current.QualityWeights[index] > previous.QualityWeights[index];
+             qualities.Add(row);
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreQuality.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreQuality.cs
+@@ -1,4 +1,24 @@
+ using Oathx.Widget;
++using UnityEngine;
++using UnityEngine.UI;
+ 
+ /// <summary>Displays a fixed original success quality icon through Metadata.</summary>
+-public sealed class UIExploreQuality : UIWidget<VMExploreQuality> { }
++public sealed class UIExploreQuality : UIWidget<VMExploreQuality>
++{
++    /// <summary>Original quality controller's native icon target.</summary>
++    [SerializeField]
++    private Image icon;
++
++    /// <summary>Exact original controller sprites in original quality-page order.</summary>
++    [SerializeField]
++    private Sprite[] qualityIcons;
++
++    /// <summary>Applies the original fixed controller page after the list binds this actual quality.</summary>
++    /// <returns>Whether the original source quality icon was selected.</returns>
++    protected override bool Bind()
++    {
++        icon.sprite = qualityIcons[vm.quality];
++
++        return true;
++    }
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/VM/VMExploreHorn.cs
+@@ -0,0 +1,49 @@
++using Oathx.Widget;
++
++/// <summary>Original horn supply page bindings.</summary>
++public partial class VMExploreHorn : VM
++{
++    /// <summary>Original close control.</summary>
++    [Binding]
++    ButtonClick closeClick;
++
++    /// <summary>Original buy control.</summary>
++    [Binding]
++    ButtonClick buyClick;
++
++    /// <summary>Actual horn inventory and original capacity.</summary>
++    [Binding(typeof(SyncText))]
++    string capacity;
++
++    /// <summary>Actual normalized original progress-bar value.</summary>
++    [Binding(typeof(SyncSlider))]
++    float capacityProgress;
++
++    /// <summary>Actual configured single-bundle item amount.</summary>
++    [Binding(typeof(SyncText))]
++    string amount;
++
++    /// <summary>Actual diamond balance and original single-bundle cost.</summary>
++    [Binding(typeof(SyncText))]
++    string cost;
++
++    /// <summary>Actual remaining daily allowance.</summary>
++    [Binding(typeof(SyncText))]
++    string remaining;
++
++    /// <summary>Actual persisted recovery deadline or original full-state message.</summary>
++    [Binding(typeof(SyncText))]
++    string recovery;
++
++    /// <summary>Single-bundle original horn icon.</summary>
++    [Binding(typeof(SyncSprite))]
++    string icon;
++
++    /// <summary>Actual payment currency icon.</summary>
++    [Binding(typeof(SyncSprite))]
++    string costIcon;
++
++    /// <summary>Last actual result, with no extra reward commit.</summary>
++    [Binding(typeof(SyncText))]
++    string feedback;
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/VM/VMExploreHornReward.cs
+@@ -0,0 +1,13 @@
++using Oathx.Widget;
++
++/// <summary>Original Common RewardPage bindings for a newly committed horn purchase.</summary>
++public partial class VMExploreHornReward : VM
++{
++    /// <summary>Original reward-background dismissal.</summary>
++    [Binding]
++    ButtonClick closeClick;
++
++    /// <summary>Actual committed horn bundle in the existing framework-owned reward list.</summary>
++    [Binding(typeof(SyncScrollRect))]
++    VList<VMExploreReward> rewards;
++}
+--- a/client/Assets/Scripts/Systems/Explore/VM/VMExploreLevelTips.cs
++++ b/client/Assets/Scripts/Systems/Explore/VM/VMExploreLevelTips.cs
+@@ -12,7 +12,7 @@
+     string level;
+ 
+     /// <summary>Fixed quality icons with original newly enabled and increased flags.</summary>
+-    [Binding(typeof(SyncGroup))]
++    [Binding(typeof(SyncScrollRect))]
+     VList<VMExploreQuality> qualities;
+ 
+     /// <summary>Actual reward items from the accepted next-level configuration.</summary>
+--- a/client/Assets/Scripts/Systems/Explore/VM/VMExploreQuality.cs
++++ b/client/Assets/Scripts/Systems/Explore/VM/VMExploreQuality.cs
+@@ -3,9 +3,9 @@
+ /// <summary>One original post-upgrade quality icon and change markers.</summary>
+ public partial class VMExploreQuality : VM
+ {
+-    /// <summary>Whether the committed level can produce this quality.</summary>
+-    [Binding(typeof(SyncVisible))]
+-    bool visible;
++    /// <summary>Original quality controller page assigned before this row is bound.</summary>
++    public int quality
++    { get; set; }
+ 
+     /// <summary>Original new-quality marker.</summary>
+     [Binding(typeof(SyncVisible))]

@@ -1,0 +1,28 @@
+{
+  "original": "UIBuyStrengthView.Refresh sets bar.max=cfg.Limit and bar.value=actual ItemProxy inventory; extracted StaminaBar Background/Fill both473x24 at0,0.",
+  "target": "UGUI Slider.UpdateVisuals drives normalized x anchors and stretch y anchors; it does not clear Image RectTransform fixed sizeDelta/anchoredPosition.",
+  "confirmed": "R actual4/20 gave anchors0..0.2 but sizeDelta709.5x36, yielding851.4x72 instead of141.9x36.",
+  "fix": "Original author clears Fill sizeDelta/anchoredPosition before assigning fillRect; existing formal prefab same two serialized properties via UnityCLI modify. No recreation, business/config/VM/Metadata/animation change.",
+  "preview": "Read-only recursive prefab inspect guarded exact prior size; formal modifier has no dry-run. Before/after native inspections compare every other node and binding; GUID/meta bytes preserved.",
+  "raw": "client/Library/GameCLI/GrowthCapability/horn-fill07",
+  "sourceHashes": [
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIBuyStrengthView.cs",
+      "sha256": "5c61024b2ab4e90515a58ca1cd16b3926d8319dd6d44321e1b82c14d582f138c"
+    },
+    {
+      "path": "tools/growth-capability-batch/a/level-ui-source.json",
+      "sha256": "42998f06932246a650fbda6138834d61530ddb319eaeaa94ae92565db3c50338"
+    },
+    {
+      "path": "client/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Slider.cs",
+      "sha256": "8903cfcc99fb46bd4376e87f533de56cb9c5ac015d9da47a34d29ede955fd271"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.unitycli/Editor/Services/UnityCliSceneComponentModifier.cs",
+      "sha256": "bd24c525fa5ee1af777db4858a49e8b39017a0f0c01dcd66835bdb653379c4d6"
+    }
+  ],
+  "drift": "stale559/196 retained; reviewed relevant current methods without refreshing baseline",
+  "independentRetestPending": true
+}

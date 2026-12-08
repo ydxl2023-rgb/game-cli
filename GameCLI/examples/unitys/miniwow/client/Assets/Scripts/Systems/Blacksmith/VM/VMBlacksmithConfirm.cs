@@ -59,4 +59,15 @@ public partial class VMBlacksmithConfirm : VM
     [Binding(typeof(SyncVisible))]
     bool saleVisible;
 
+    /// <summary>Original configured equipment-quality frame for the actual recipe.</summary>
+    [Binding(typeof(SyncSprite))]
+    string resultFrame;
+
+    /// <summary>Original configured quality-controller frame for the selected formula.</summary>
+    [Binding(typeof(SyncSprite))]
+    string paperFrame;
+
+    /// <summary>Actual refusal text shown by the original transient TipsBar presentation.</summary>
+    [Binding(typeof(SyncText))]
+    string transientFeedback;
 }

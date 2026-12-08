@@ -1,0 +1,117 @@
+{
+  "originalPackage": {
+    "g1d8o2bx": {
+      "name": "Common",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    }
+  },
+  "component": {
+    "package": "g1d8o2bx",
+    "id": "nl422z",
+    "name": "BuildingPanel",
+    "width": 720,
+    "height": 1123,
+    "extension": 0,
+    "controllers": [
+      {
+        "name": "lv",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            ""
+          ],
+          [
+            "1",
+            ""
+          ],
+          [
+            "2",
+            ""
+          ]
+        ]
+      },
+      {
+        "name": "bgType",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            ""
+          ],
+          [
+            "1",
+            ""
+          ]
+        ]
+      }
+    ],
+    "transitions": [],
+    "relations": []
+  },
+  "condition": {
+    "kind": 6,
+    "source": null,
+    "package": "g1d8o2bx",
+    "id": "n34_kzmr",
+    "name": "conditionTxt",
+    "x": 309,
+    "y": 102,
+    "size": [
+      278,
+      32
+    ],
+    "alpha": 1.0,
+    "rotation": 0.0,
+    "visible": true,
+    "touchable": true,
+    "gray": false,
+    "relations": [
+      {
+        "target": -1,
+        "kinds": [
+          [
+            6,
+            false
+          ]
+        ]
+      }
+    ],
+    "textFormat": {
+      "font": null,
+      "size": 22,
+      "color": [
+        255,
+        245,
+        228,
+        255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": true,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+    },
+    "text": "升级条件:  通关地下城3-24",
+    "gears": [
+      {
+        "kind": 0,
+        "controller": 0,
+        "pages": [
+          "1"
+        ]
+      }
+    ]
+  },
+  "defaultFontSource": "research/code-study/managed/decompiled/HotUpdate/Zombie/StartGame.cs:46; UIConfig.defaultFont=FangZhengLanTing",
+  "originalRefresh": "UIBuildingPanel.Refresh: condition text is full original PlayerProxy.GetConditionDesc with FD2B2B markup",
+  "targetConsumer": "UnityEngine.UI.Text.GetGenerationSettings and OnPopulateMesh pass fixed rect extents and overflow to TextGenerator; default wrapped/truncated 417x48 clips second line",
+  "adaptation": "Restore original default font and nominal22*1.5=33. Standard Text best-fit20..33 retains full text in the existing417x48 reserved region before Go; measured actual named condition uses28px and one line. No new layout/binding framework or business changes.",
+  "developmentMeasurement": "client/Library/GameCLI/GrowthCapability/condition-layout-study/measure-play-ready.json",
+  "independentAcceptance": "Pending C04 actual frame/geometry/color/raycast validation; source projection alone does not pass MEDIA03."
+}

@@ -72,7 +72,9 @@ public sealed class TaskSystem : RuntimeSystem
             collection.OpenChapter(settings.InitialChapterID);
         }
 
-        if (collection.AdvanceCompletedChapter())
+        bool changed = collection.AdvanceCompletedChapter();
+        changed |= collection.DispatchCapabilities(Config.Excel.taskSettingConfig[TaskConfigurationIds.settings]);
+        if (changed)
             collection.Save();
 
         UISystem.GetSingleton().OpenWidget<UITaskFinish>(OnAnnouncementsOpened);
@@ -200,6 +202,9 @@ public sealed class TaskSystem : RuntimeSystem
             guides.Cancel();
             guidedTaskId = 0;
         }
+
+        if (result == TaskClaimResult.Claimed)
+            collection.DispatchCapabilities(Config.Excel.taskSettingConfig[TaskConfigurationIds.settings]);
 
         collection.Save();
 

@@ -100,6 +100,21 @@ public sealed class TaskCollectionEntity : XEntity
         return true;
     }
 
+    /// <summary>Issues the configured representative tasks after their real prerequisite reward.</summary>
+    /// <param name="settings">Product task settings with the original task identities.</param>
+    /// <returns>Whether at least one previously unissued task was added.</returns>
+    public bool DispatchCapabilities(Config.TaskSetting settings)
+    {
+        if (!IsClaimed(settings.CapabilityRequiredTaskID))
+            return false;
+
+        bool changed = false;
+        foreach (int taskId in settings.CapabilityTaskIDs)
+            changed |= Dispatch(taskId);
+
+        return changed;
+    }
+
     /// <summary>Queries an issued instance; unknown IDs expose a caller error.</summary>
     /// <param name="id">Task configuration ID.</param>
     /// <returns>The task owned by this collection.</returns>
@@ -116,7 +131,7 @@ public sealed class TaskCollectionEntity : XEntity
         return tasks.TryGetValue(id, out var task) && task.status == TaskStatus.Claimed;
     }
 
-    /// <summary>Prioritizes chapter rewards, issued side rewards, then active tasks in chapter order.</summary>
+    /// <summary>Tracks chapter rewards, configured capability order, then remaining issued tasks.</summary>
     /// <returns>The selected task, or null when no supported task remains.</returns>
     public TaskEntity GetTrackedTask()
     {
@@ -124,6 +139,14 @@ public sealed class TaskCollectionEntity : XEntity
         {
             if (tasks[id].status == TaskStatus.Completed)
                 return tasks[id];
+        }
+
+        var settings = Excel.taskSettingConfig[TaskConfigurationIds.settings];
+        foreach (int id in settings.CapabilityTaskIDs)
+        {
+            if (tasks.TryGetValue(id, out var representative)
+                && representative.status != TaskStatus.Claimed)
+                return representative;
         }
 
         TaskEntity sideReward = null;

@@ -1,0 +1,90 @@
+{
+  "referenceMethods": [
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/PlayerProxy.cs:GetConditionDesc",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/UIBuildingPanel.cs:Refresh"
+  ],
+  "battles": [
+    {
+      "ID": 101001,
+      "sourceSceneName": "霍尔山",
+      "sourceBattleName": "1.山脚",
+      "TitleTextID": 308001,
+      "NameTextID": 308002,
+      "AreaTitleTextID": 319125,
+      "actualAreaTitle": "新生平原"
+    },
+    {
+      "ID": 101002,
+      "sourceSceneName": "霍尔山",
+      "sourceBattleName": "2.旧山道",
+      "TitleTextID": 308001,
+      "NameTextID": 308020,
+      "AreaTitleTextID": 319125,
+      "actualAreaTitle": "新生平原"
+    },
+    {
+      "ID": 101003,
+      "sourceSceneName": "霍尔山",
+      "sourceBattleName": "3.碎石坡",
+      "TitleTextID": 308001,
+      "NameTextID": 16074004,
+      "AreaTitleTextID": 319125,
+      "actualAreaTitle": "新生平原"
+    },
+    {
+      "ID": 101004,
+      "sourceSceneName": "霍尔山",
+      "sourceBattleName": "4.林间岔路",
+      "TitleTextID": 308001,
+      "NameTextID": 16074005,
+      "AreaTitleTextID": 319125,
+      "actualAreaTitle": "新生平原"
+    }
+  ],
+  "settlements": [
+    {
+      "ID": 1,
+      "NameTextID": 309101,
+      "name": "临时营地I"
+    },
+    {
+      "ID": 2,
+      "NameTextID": 309102,
+      "name": "临时营地II"
+    }
+  ],
+  "tasks": [
+    {
+      "ID": 60220,
+      "Name": "2-5"
+    },
+    {
+      "ID": 60756,
+      "Name": "6-4"
+    },
+    {
+      "ID": 60860,
+      "Name": "7-3"
+    },
+    {
+      "ID": 60861,
+      "Name": "7-4"
+    }
+  ],
+  "expected101004": "升级条件: <color=#FD2B2B>霍尔山4.林间岔路通关</color>",
+  "expectedGuildLevel2": "升级条件: <color=#FD2B2B>村庄达到临时营地II</color>",
+  "expectedChapterTask60220": "升级条件: <color=#FD2B2B>完成章节任务2-5</color>",
+  "difference": "AreaTitleTextID identifies 新生平原, whereas TitleTextID precisely carries the original battle SceneName 霍尔山. Reuse TitleTextID + NameTextID without adding configuration fields or exposing IDs.",
+  "sourceHashes": {
+    "research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\PlayerProxy.cs": "e6c8691c968e57d31c813cd53d75aa24cd1b1498a5917cf504de0de7e77d1c6e",
+    "research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIBuildingPanel.cs": "7ac0830f9f57c12023787c7b09c6c4b5eb240702995cd669e9ced4f09e54aad1",
+    "research\\config-study\\tables\\tbbattle.json": "a081ce415888441b6b1d59815b005524e00bf97b0b7d4f079c08bd00971757b2",
+    "research\\config-study\\tables\\tbguildlevel.json": "888b523afd72b55f6cd80096978289c04b1c61562a069fd7ed4062b79657b1af",
+    "research\\config-study\\tables\\tbtask.json": "7d53a8e02a33ef2cc97bee2ab2cb8a26ba5208edf107d114531f5b108624a4a7",
+    "client\\Assets\\Data\\Jsons\\Excels\\BattleEntryConfig.bytes": "733e325168ae3cd5cbba88a8498af39badcfc8f03451fff9823337a73fc1abca",
+    "client\\Assets\\Data\\Jsons\\Excels\\HomeSettlementConfig.bytes": "9a16d1bb196adecdc554d6ee1143b8a4321112d1388bd5f91d33167d8bdf9781",
+    "client\\Assets\\Data\\Jsons\\Excels\\TaskConfig.bytes": "42e18f09658f8df579323690bbf4413dc3e6dd35d6a5b47745eeda6186911a94",
+    "client\\Assets\\Data\\Jsons\\Excels\\CommonTextConfig.bytes": "9442bf1ec58216d947b70a147a6c0fea661490410ca85443e70a7d7b7f635436",
+    "client\\Assets\\Data\\Jsons\\Excels\\LanguageConfig.bytes": "1e0d1598d431b9546ba9cccd31445e652934be876419898d86a9533438ed1a24"
+  }
+}

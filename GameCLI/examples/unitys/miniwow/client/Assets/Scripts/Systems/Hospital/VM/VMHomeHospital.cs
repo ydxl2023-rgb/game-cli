@@ -95,4 +95,7 @@ public partial class VMHomeHospital : VM
     [Binding(typeof(SyncVisible))]
     bool taskVisible;
 
+    /// <summary>Actual refusal text shown by the original transient TipsBar presentation.</summary>
+    [Binding(typeof(SyncText))]
+    string transientFeedback;
 }

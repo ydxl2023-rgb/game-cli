@@ -11,6 +11,34 @@ public sealed class HomeBuildingUpgradeRequested : IEvent
     /// <summary>Stable building instance identity.</summary>
     public int buildingId
     { get; set; }
+
+    /// <summary>Displayed current level captured before the intention is sent.</summary>
+    public int expectedLevel
+    { get; set; }
+}
+
+/// <summary>Reports the exact committed building level change for owned presentation.</summary>
+public sealed class HomeBuildingUpgraded : IEvent
+{
+    /// <summary>Original building identity.</summary>
+    public int buildingId
+    { get; set; }
+
+    /// <summary>Committed input level.</summary>
+    public int previousLevel
+    { get; set; }
+
+    /// <summary>Committed output level.</summary>
+    public int level
+    { get; set; }
+}
+
+/// <summary>Reports an unchanged building after a rejected upgrade intention.</summary>
+public sealed class HomeBuildingUpgradeRejected : IEvent
+{
+    /// <summary>Original building identity.</summary>
+    public int buildingId
+    { get; set; }
 }
 
 /// <summary>Coordinates the village progression page without owning its economic rules.</summary>
@@ -131,7 +159,16 @@ public sealed partial class HomeSystem
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        if (home.village.UpgradeBuilding(message.buildingId, tasks))
+        if (home.village.UpgradeBuilding(message.buildingId, tasks, message.expectedLevel))
+        {
             XPluginUtility.FireEvent(new HomeVillageChanged());
+            XPluginUtility.FireEvent(new HomeBuildingUpgraded {
+                buildingId = message.buildingId,
+                previousLevel = message.expectedLevel,
+                level = home.village.buildings.Level(message.buildingId)
+            });
+        }
+        else
+            XPluginUtility.FireEvent(new HomeBuildingUpgradeRejected { buildingId = message.buildingId });
     }
 }

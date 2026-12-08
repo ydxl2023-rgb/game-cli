@@ -61,6 +61,12 @@ namespace Config
         public string IconPath { get; private set; }
 
         /// <summary>
+        /// Quality
+        /// </summary>
+        [JsonProperty]
+        public int Quality { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (ExploreRandomEvent exists)

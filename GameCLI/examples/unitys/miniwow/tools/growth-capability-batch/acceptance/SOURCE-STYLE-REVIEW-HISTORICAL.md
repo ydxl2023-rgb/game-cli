@@ -1,0 +1,39 @@
+# Historical source-review notes; current verdict is SOURCE-STYLE-REVIEW.md
+
+# R独立职责和原作风格审查
+
+2026-12-07。R与实现者不同，只读产品源码，改动仅在验收工具/报告。本次补读当前development-rules、AUTHOR-STYLE、development的CONFIGURATION/SYSTEMS/FRAMEWORK以及Home/Actor/Battle验收契约，重新执行source drift检查仍stale559/196，未刷新基线。下面是明确列出的方法审查，不声称全库逐行审计。当前C04仍由M集成，最终须核其新差异，本文暂不构成C04整体通过。
+
+|实际方法|职责和原机制复核|必要状态/差异与结论|
+|---|---|---|
+|原UIExploreUpgradeLevelView的UpgradeBtn、RefreshUpgradeCost；LevelProxy.RequestAdventureRandomEventLevelUp；目标ExploreLevelRules.ReadLevel/NextLevel/UpgradeLevel、HomeVillageExploreGrowth|当前行UpgradeNeed/库存→手动请求→响应奖励；目标只操作村庄detached Snapshot，Applied才Commit，System只协调，Widget只投影|areaLevels是原区域配置ID持久状态；expectedCurrentId阻止同次旧按钮重复扣费。没有探索经验、英雄10级门槛或60757业务特判。原next3仍读取展示，AllowUpgrade明确本批边界，不能称等级2原作封顶。|
+|原LevelProxy号角购买与ShowRewards；目标ExploreHornRules及包装事务|购买重查原100钻/1号角、日限、容量，Applied一次提交，真实成功后才投影奖励，页面不再发奖|唯一purchaseId/持久收据是本次明确重复安全要求；dayKey/deadline为原业务，UTC+8及首次从now是明确批准差异；不是System自建防御计时器。|
+|ExploreDispatchRules.AdvanceDispatches/ArriveDispatch/RecallForPurchase，HomeExploreDispatchRuntime.Tick/GetTransferPosition|世界真实到达才进地图，移动→执行deadline→同一事务能量/count/配置产出→返回；世界到达必须匹配hero/dispatchId/phase|dispatchId冻结真实路线，旧路线拒绝有当前193421证据；seed/sequence/path供确定恢复，不为UI关页重随机。while上界对应有限native power的已存在追赶机制；绝不越过Departing/Returning世界导航。产出/生成机会为用户逐项批准，不虚称原服务器算法。|
+|ExploreSystem.StartExplore/UninstallExplore/UpdateExplore/ReportProgress|沿用XCoroutine.Run/StopCoroutine句柄和HomeSessionAvailable/Closing事件，0.1秒推进实体，绝对任务观察按配置参数|clock成对归属，重复启动先停止旧clock；无重复active布尔/超时/代次。任务新激活重报绝对值，不用点击伪造任务次数。停用先Unsubscribe，再停clock/关闭本系统页面。|
+|BuildingEntity.GetUpgradeRequirement/GetService，HomeVillageEntity.UpgradeBuilding，HomeBuildingUpgradeRequested/Upgraded|集合建筑保持原实例ID，PassedBoss只读原passedStages，GuildLevel只读settlement；原配置成本/效果经唯一Snapshot/Commit|expectedLevel防旧显示重复升级，BuildSeconds非0明确拒绝本批未实现计时；医院服务由本级PricePercent/CutSeconds解析，实际52/4秒已验。不另建通关集合、经济存档或建筑框架。|
+|原UIManager.BlurPage/ShowView/HideTopView；GrowthPopupBackdrop.Capture/CaptureFrame/Release|原plain Blit静态720宽背景，没有实际使用blurMat卷积。Popup隐藏前一同栈显示，不调用业务OnHide；Top保留父页|目标Overlay在EndOfFrame截图后才借用当前父Canvas/Raycaster。capture/surface/ready/borrowed分别有实际协程/RT/入场/恢复消费者，不镜像UISystem.loadingMap。临时RT和RenderTexture.active在finally恢复，page.Close先Release，OnDisable/Destroy幂等释放。动态取消和真实像素仍交本轮运行验证。|
+|ExploreRewardMotion.OnEnable/OnBackdropReady/OnDisable；UIBlacksmithUpgrade.PrepareBackdrop/OnBackdropReady/Close|原RewardPanel/Item入场与Top升级动画在实际背景ready后开始；原本无入场的页不虚构动作|序列化引用、原生Animation常量、事件按owner订阅/取消，无经济回调。迟创建奖励项读取同一实际ready；关页停止动画并清回调。没有新增全局UI表、资源加载器或场景路径搜索。|
+|BuildingUpgradeEffect.Play/OnEnable/Update/OnDisable|复用原隔离UI粒子相机/透明RT；只有已提交结果触发，原发射器IsAlive决定完成|stage/surface/particles仅表现句柄。RequireComponent下GetComponent取同物件组件，不是路径绑定兜底；关闭释放纹理和相机。不能据此冒签当前五Popup资源实跑。|
+|BlacksmithEntity.CountEquipment/CountEquippedHeroes；HomeEquipmentPurchaseResult.Show|新任务按实际recipe的Tier/Quality/Slot聚合现有forged/sold/equipped，不另存计数；原Tier乘10是显示，职业/属性和售价来自配置|绿色反馈只新增质量框/Tier/星显示，不开发升星。原预约/柜台提交集合及唯一村庄事务保留。两职业首把用两个独立合法输入，不以14爪冒充同档16爪。|
+
+九项静态review独立复核：GamePlugin.ReadConfigFiles的null/空资产表示加载失败并阻止装配，catch位于配置输入边界并记异常，未吞成成功；ActorEntity.Initialize与HomeEntity.InitializeActors是一次输入集合校验且失败销毁候选；HomeScene.Initialize验证真实owner/序列化场景引用并Release失败绑定；BattleEntryEntity.SelectRandom的null是正常无事件拒绝；BattleRandomMapCellView.Show的null真实隐藏并解绑selection；TaskEntity.Claim的可选receiver仅有奖励时必需，finally把Claiming回到Completed、成功才Claimed；UIHome的“万”是现有动态数字单位而非本批新增固定文案。这些review需要具体契约解释，不因静态提示一概加判空或删除正常分支。
+
+目标框架实际读取UISystem.OpenWidget<T>(Action<T>,Transform)、LoadAsyncWidget(Type,...)、CloseWidget(Type[],...,immediate)/Type重载：loadingMap request身份拥有在途资源，关闭移除后迟到回调不创建旧页，业务不再复制代次；NotifyOpenWidget先Active/Dispatch再complete，所以新背景确实在实际加载完成回调Prepare。所有关闭仍走正式生命周期。UIWidget.Ref/Unref与Metadata由现有生成绑定处理，VList/SyncScrollRect负责动态项。
+
+旧购买精确复用审查：EquipmentPurchase/candidate04与本批C03的HomeEquipmentPurchaseRuntime、HomeTaxRuntime、HomeVillageRuntime、ActorEntity、HomeVillageDungeon、FightReport/Resolver、BlacksmithHero/Setting均字节相同。两个带改动的业务文件具有SHA匹配旧候选的真实base：BlacksmithEntity仅新增配置分类计数两方法；HomeVillageEntity仅新增本批建筑升级校验/参数，预约/购买提交/召回/钱包及Commit方法原文未改，差异保存在REUSE-*.diff。绿色新配方的价格/职业/图标变化由本批两实际0.5秒链验证；本批持续探索提交新增由193421的实际中断/重启及5个detached时点/召回负例验证。历史行走/0.1秒取消/旧A→B/服务优先级可复用其具体不变机制，不冒称当前新绿品又重跑了那些历史片段。最终C04差异仍须复核。
+
+独立结论：已阅读范围内的职责和必要状态有来源，没有发现另建业务真值、无依据的通用框架或原风格违背。C04新反馈条和最终代码/架构/编译/Console、UI绑定/资源/回调实跑尚待最终候选，不能提前签整体规范通过。
+
+随后已读正式合并的C04反馈14源：原UITipsBar.SetContent设置文本、播放in、完成CloseComponent；目标GrowthFeedbackMotion仅持有私有Animator，Play执行Rebind/从零播放原两秒曲线，Update按实际normalizedTime隐藏，OnDisable禁用动画。五个实际所属Widget通过既有VM.TransientFeedback同步文本后播放；等级/号角拒绝、两建筑升级拒绝及UIBlacksmithConfirm的Forge+NO_MATERIAL分支各来自实际业务返回值，交易其它反馈仍沿旧分支。没有新增经济结果、请求超时、全局提示队列或UI加载框架。原全局Component改为当前页原生子组件是本批局部表现所有权，关页/Return随owner停止；必须在最终记录中说明此范围，而不称已迁移所有UIUtils.Tips。
+
+独立指出的动画常量位置已由实现者修正为类声明之前的GrowthFeedbackAnimationNames；R未修改产品。五页/VM新增字段由M负责正式生成Metadata，R将在冻结后读取实际引用并结合正常入口/真实射线、原生截图、原曲线进度和Console验证。当前源审未发现新增职责/原风格缺陷，最终候选哈希和动态清理仍未签。
+
+
+C05独立增量复读：`GrowthPopupBackdrop`与`GrowthFeedbackMotion`完整方法、`MiniwowGrowthBackdropSetup`与`MiniwowGrowthFeedbackSetup`实际原生制作方法及其绑定。修改沿用现有rootCanvas/InverseTransformPoint机制，把snapshot/shade映射至完整视口；层级在实际Animator.Rebind/Update(0)后设置503。没有新增业务真值、全局提示/加载器或重复生命周期框架，新增shade/layer均私有SerializeField并由正式制作绑定。人工职责/简洁风格未发现新缺陷；背景Backbuffer/RT的方向缺陷属于当前真实渲染不符，必须修复和复验，不以源码风格通过掩盖。
+
+214636真实原生CustomEditor GUI独立通过：9正式prefab、42原值/声明stale-hash clone用例，1234 Layout+1234 Repaint，Metadata类型/GUID/hash/targets/components前后未变，无保存、预览Unload、Selection/EditorPrefs恢复、窗口0。此项为实际GUI副作用验证，没有使用CU或宣称人工观看Inspector。最终候选和Console/动态清理仍独立收口。
+
+
+C06/07独立机制复核：实际读RawImage.uvRect/OnPopulateMesh直接按m_UVRect写顶点UV，URP Blitter与RenderingUtils按graphicsUVStartsAtTop处理渲染目标方向；原FGUI Stage相机RT/Blit/NTexture与目标Overlay完帧Backbuffer/RT/RawImage的必要差异明确记录。C06只在真实截图提交后设置该RawImage的方向，不增加字段、缓冲面、协程或业务状态，C06实际两端五页/Return已通过运行复验，方向媒体另审。
+
+原StaminaBar满473×24，Unity Slider.UpdateVisuals只驱动anchors并保留sizeDelta，故C06正常4/20却实际120%宽/双高为真实制作缺陷。C07仅在既有Picture和Slider.fillRect之间清原固定sizeDelta/anchoredPosition，并正式修改同一原生prefab的两属性；不改VM、Metadata、图素、边距机制或库存。SetValueWithoutNotify实际调用Set(input,false)，R的0/.2/1测试仅声明UI显示边界、同帧恢复，独立比较经济真值未变，不能称自然获得0/20/20/20。源码职责/简洁风格未见新缺陷，最终动态与视觉仍由当前候选证据收口。

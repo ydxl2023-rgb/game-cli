@@ -34,7 +34,8 @@ def main():
         assert row['ID'] == row['BuildingID']*1000+row['Level']
     source = ROOT/'research/config-study/tables'
     original = [r for r in json.loads((source/'tbbuildinglevel.json').read_text()) if r['ID']//1000 in (60017,60018)]
-    assert len(level) == len(original) == 400
+    assert len([row for row in level.values() if row['BuildingID'] in (60017, 60018)]) == len(original) == 400
+    assert len(level) == 402
     response = json.loads((source/'tbglobal.json').read_text())[0]['ResponseEffect']
     failures = []
     for row in original:

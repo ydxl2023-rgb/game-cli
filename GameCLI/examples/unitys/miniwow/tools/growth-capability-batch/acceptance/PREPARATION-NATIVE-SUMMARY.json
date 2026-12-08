@@ -1,0 +1,223 @@
+{
+  "capturedUtc": "2026-12-07T07:32:27.866496+00:00",
+  "kind": "read-only native persisted snapshot; not a protection archive or live Play state",
+  "namespaceEntries": 7,
+  "villageSha256": "dc218dee511a255bfb894f181cf62f382af55cee6c8b977b36482f47522cda69",
+  "taskSha256": "4fdeb2e2377c6a0ca20955d8f74bd6acd8a7f1104e4e6b8ae8c7bebee6822137",
+  "chapterId": 5,
+  "unclaimedTasks": [
+    {
+      "id": 60540,
+      "progress": 2,
+      "status": 0
+    },
+    {
+      "id": 60543,
+      "progress": 0,
+      "status": 0
+    },
+    {
+      "id": 60651,
+      "progress": 2,
+      "status": 0
+    },
+    {
+      "id": 60644,
+      "progress": 0,
+      "status": 0
+    }
+  ],
+  "settlementLevel": 2,
+  "items": {
+    "70001": 20205,
+    "77001": 50,
+    "77101": 0,
+    "83010": 0,
+    "77011": 47,
+    "77111": 1,
+    "81001": 5,
+    "70008": 420,
+    "31139": 10,
+    "83008": 1,
+    "76002": 25,
+    "81005": 100,
+    "76001": 35
+  },
+  "passedStages": [
+    101001,
+    101002
+  ],
+  "receipts": [
+    60101,
+    60102,
+    60103,
+    60104,
+    60105,
+    60106,
+    60112,
+    60113,
+    60114,
+    60107,
+    60108,
+    60109,
+    60110,
+    60111,
+    60212,
+    60217,
+    60218,
+    60219,
+    60220,
+    60321,
+    60325,
+    60327,
+    60329,
+    10010,
+    60432,
+    60330,
+    60431,
+    60434,
+    60435,
+    60437
+  ],
+  "buildings": {
+    "60018": 1,
+    "60017": 1,
+    "60002": 1
+  },
+  "ownedHeroes": [
+    125,
+    129,
+    133,
+    139,
+    143
+  ],
+  "heroGold": 499899,
+  "heroGoldById": {
+    "129": 500058,
+    "133": 499959,
+    "139": 499959,
+    "143": 500057
+  },
+  "blacksmith": {
+    "nextId": 4,
+    "shelf": [
+      {
+        "id": 2,
+        "recipeId": 110004
+      }
+    ],
+    "equipped": {
+      "139": {
+        "id": 1,
+        "recipeId": 110004
+      },
+      "133": {
+        "id": 3,
+        "recipeId": 110003
+      }
+    },
+    "forged": {
+      "110004": 2,
+      "110003": 1
+    },
+    "sold": {
+      "110004": 1,
+      "110003": 1
+    },
+    "revenue": 226
+  },
+  "energyPercent": 0,
+  "dispatches": {
+    "125": {
+      "heroId": 125,
+      "dispatchId": "0bc32dafe523486bb6b812b3d05f22af",
+      "areaId": 1,
+      "phase": 0,
+      "stamina": 0,
+      "staminaCapacity": 5,
+      "eventId": 4,
+      "eventState": 3,
+      "pendingStamina": 0,
+      "seed": -1940513513,
+      "sequence": 4,
+      "startedTicks": 639322192508639874,
+      "endTicks": 0,
+      "startX": 314.5053,
+      "startY": 805.5798,
+      "controlX": 255.208588,
+      "controlY": 757.6016,
+      "targetX": 345.0,
+      "targetY": 698.0
+    },
+    "129": {
+      "heroId": 129,
+      "dispatchId": "ede89cd1b735461795692cfec594febf",
+      "areaId": 1,
+      "phase": 0,
+      "stamina": 0,
+      "staminaCapacity": 5,
+      "eventId": 3,
+      "eventState": 2,
+      "pendingStamina": 0,
+      "seed": 63066280,
+      "sequence": 2,
+      "startedTicks": 639320684636756090,
+      "endTicks": 0,
+      "startX": 306.087524,
+      "startY": 576.945557,
+      "controlX": 332.659821,
+      "controlY": 634.5728,
+      "targetX": 345.0,
+      "targetY": 698.0
+    },
+    "133": {
+      "heroId": 133,
+      "dispatchId": "b1467fa6620d4941af3289031a32cd73",
+      "areaId": 1,
+      "phase": 0,
+      "stamina": 0,
+      "staminaCapacity": 5,
+      "eventId": 4,
+      "eventState": 3,
+      "pendingStamina": 0,
+      "seed": 865345960,
+      "sequence": 5,
+      "startedTicks": 639320655716317679,
+      "endTicks": 0,
+      "startX": 387.878418,
+      "startY": 779.383,
+      "controlX": 402.639923,
+      "controlY": 738.7332,
+      "targetX": 345.0,
+      "targetY": 698.0
+    }
+  },
+  "randomEvents": [
+    {
+      "eventId": "ac1b50432c854164832c11e21d6572f9",
+      "defId": 1,
+      "areaId": 1,
+      "x": 369.543121,
+      "y": 813.285645,
+      "status": 3,
+      "attemptId": "5606d5c7d38b42b9877328041064fe75",
+      "assemblies": [
+        "5606d5c7d38b42b9877328041064fe75"
+      ],
+      "victories": 1
+    },
+    {
+      "eventId": "319086010bd0460a9fbac0d98da4aa58",
+      "defId": 1,
+      "areaId": 1,
+      "x": 369.543121,
+      "y": 813.285645,
+      "status": 0,
+      "attemptId": "146d8705bdfc46369f5597b24fa96e86",
+      "assemblies": [
+        "146d8705bdfc46369f5597b24fa96e86"
+      ],
+      "victories": 0
+    }
+  ]
+}

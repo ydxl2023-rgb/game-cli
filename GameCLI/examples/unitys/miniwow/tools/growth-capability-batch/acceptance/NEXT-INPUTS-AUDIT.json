@@ -1,0 +1,93 @@
+{
+  "utc": "2026-12-07T14:34:25.614765+00:00",
+  "sourceIndex": "tools/growth-capability-batch/NEXT-INPUTS.json",
+  "sourceIndexSha256": "3858a2aca4f554042ac6abea3097824475b1ea72cef4e6e0bf2c849e1f66ef1d",
+  "inputs": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261206-184623-party-dungeon-natural/337-60756-claimed-natural-preferences.json",
+      "sha256": "b2373e00a48897b89fed51726c7cd239ead2fcc9ad7dd9b6e1f97e06fbd7d425",
+      "hashAndLengthVerified": true,
+      "originLabelVerified": true,
+      "facts": {
+        "passed101004": true,
+        "claimed60756": true,
+        "actual83003": 1,
+        "noGreen110101or110104": true
+      }
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-175625-party-growth-first-weapon-hero139/growth-legitimate-first-weapon-complete-natural-preferences.json",
+      "sha256": "86ca05814d43d069f09909db99ef85b72f72ef232284047c5f9590f293840360",
+      "hashAndLengthVerified": true,
+      "originLabelVerified": true,
+      "facts": {
+        "buyerHero": 139,
+        "recipe": 110104,
+        "forged": 1,
+        "sold": 1,
+        "equipped": true,
+        "actualClaimedReceipts": [
+          60757,
+          60860,
+          60861,
+          60862
+        ],
+        "separateIndependentSource": true
+      }
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-181906-party-growth-first-weapon-hero125/growth-legitimate-first-weapon-complete-natural-preferences.json",
+      "sha256": "54ff47ee2086a85d72261f675e82be12994a54b6d3ab708354947e50e290ff35",
+      "hashAndLengthVerified": true,
+      "originLabelVerified": true,
+      "facts": {
+        "buyerHero": 125,
+        "recipe": 110101,
+        "forged": 1,
+        "sold": 1,
+        "equipped": true,
+        "actualClaimedReceipts": [
+          60757,
+          60860,
+          60861,
+          60862
+        ],
+        "separateIndependentSource": true
+      }
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-184220-party-growth-green-dungeon-hero139/051-60758-actual-hand-claimed-natural-preferences.json",
+      "sha256": "57e7d1eac0f0fbf719fef14bb8518408ec8366a4256cfdcf8158d6858304fb82",
+      "hashAndLengthVerified": true,
+      "originLabelVerified": true,
+      "facts": {
+        "actualStage": 201002,
+        "actualDef": 2,
+        "won": true,
+        "claimed60758": true
+      }
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-190742-party-growth-hospital-level2-service-hero139/actual-hospital-level2-and-legally-produced-medicine-natural-preferences.json",
+      "sha256": "b342170e7cbfb864fb0c4967573ad6bf242d218e25d76accb906e458020f7b54",
+      "hashAndLengthVerified": true,
+      "originLabelVerified": true,
+      "facts": {
+        "hospitalLevel": 2,
+        "actualMedicine77101": 1,
+        "actualCrafts": 2,
+        "health": 100,
+        "checkpointBeforeDeclaredWound": true
+      }
+    }
+  ],
+  "allFiveSourceLabelsVerified": true,
+  "notInstalledAsCurrentUser": true,
+  "notPureNaturalUiRetainedSource": {
+    "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-193421-party-growth-current-exploration-interruption-hero139/fixture-preferences.json",
+    "sha256": "e07a680c98fbaf7637bcf84ea86974a09dd70a17adf8aa3ec3656b812d6891cf",
+    "classification": "Retained actual results inheriting a historically declared wound fixture;used only declared UI projections and later isolated interruption testing,not advertised as pure natural next-input"
+  },
+  "newWorkStarted": false,
+  "computerUse": false
+}

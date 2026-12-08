@@ -1,0 +1,388 @@
+{
+  "utc": "2026-12-07T12:23:08.173797+00:00",
+  "readScope": "Specific mechanisms and nine static review sites; not a full-source audit",
+  "unityOperated": false,
+  "ComputerUse": false,
+  "finalCandidatePending": false,
+  "sourceDrift": {
+    "status": "stale",
+    "files": 559,
+    "changed": 196,
+    "baselineRefreshed": false
+  },
+  "sourceFiles": [
+    {
+      "path": "client/Assets/Scripts/Common/GrowthPopupBackdrop.cs",
+      "sha256": "36fec06143e317733e9014f56def64732c86c6f9b8d4f3d0202a07aa5a5cfb3f"
+    },
+    {
+      "path": "client/Assets/Scripts/Common/BuildingUpgradeEffect.cs",
+      "sha256": "0f93d0361ad3557477d93e82660f32122bd451c1c81106301d54ae089f59e1c3"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreLevelRules.cs",
+      "sha256": "0a635997974f632e2b319c40d2f4e62c55278301b61016d612c6190fbe7dbd76"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreHornRules.cs",
+      "sha256": "a847cce9ea2afc64eaa0f98d93585c1b1efd4e646ce238fd0eb807801176f5a5"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreDispatchRules.cs",
+      "sha256": "c229d276db672b1aac9410c458e5f5989b1a30354e3050204af27bbef1c28a57"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreRandomEventRules.cs",
+      "sha256": "3d18901df5c4845c939deb6d38944b3500d9ba1376be1ba700765c56e6a1d925"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreSystem.cs",
+      "sha256": "e9bb6dfd332afafec8ed000bec1b7affba9b73efc9b9e421a8ef1c1f7e8a2020"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreLevelPresentation.cs",
+      "sha256": "ef28dfa9a40cffca9b7f3c07342058ece49ec297d256f92a9ff42b87fe800e50"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreHornPresentation.cs",
+      "sha256": "efb34e0eedbc3dcfe9e5e8a0f82430ee7ddedc6e020926d74b5d8e867a8d54f7"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreRewardMotion.cs",
+      "sha256": "7c67650b23018d86447ab6b4cd57a8d6fcd7b0eeb71d170ece0c244005f3cf33"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs",
+      "sha256": "ed9006f7e04c4dd779a1fdb8bc982733f340e41134c1c469f7de05d6386137bc"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/UI/UIExploreLevelTips.cs",
+      "sha256": "9fe9291a10c37daeeeab25e673aff2cfee9b77651a9bd6df605b20cb08eaf7fe"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/UI/UIExploreHorn.cs",
+      "sha256": "df0a216e5bfec39a60151e2efdcd9b1d403c802faa87f6b49956111401f2830d"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/UI/UIExploreHornReward.cs",
+      "sha256": "b4b5582e861f39c6a1e1b4de10b7d9eafc5c3bea7e9ff74dc1b9ce7c75add941"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/BuildingEntity.cs",
+      "sha256": "9e58280f206bc125bd5df10564f4c1716b61f00db08a79e32c4a056708cb18ff"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageExploreGrowth.cs",
+      "sha256": "618057cd649f9d5064d01214899fa4d9e52a3359c4f945b4ae5e6816be5e120a"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "sha256": "35e661cd71e6917ac82cf34e6b5cd4a344af423bce2f5e76f4dcf132b4cd6090"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs",
+      "sha256": "256e5db8f6e4bcbb64657014dcdf857aad18cc8598cc65f7417d4c26dfcd5cab"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs",
+      "sha256": "00968fc0dbff1dbb1136b94d352a551e2062d8c1aed5e4c45eca4d8cf109dc48"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+      "sha256": "abc1684f899c79e86f692cabec79719b283b769bd020e100aaa94a3d7ed577d6"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithUpgrade.cs",
+      "sha256": "f6ded2890668f99445796468aa6c2f973eaf07d6ffcfdb6d35a72aa5c5ba76a2"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs",
+      "sha256": "e19d7b659b105bcd46b7e251a9fbd1069d4f815c37db6ea9fa4118f8e80b676e"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget.extension/Runtime/Scripts/UISystem.cs",
+      "sha256": "ca5ad74e067b179be1acc37b40e7a7b3ea46553d46baf354ccdf711e811ba637"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Runtime/UIWidget.cs",
+      "sha256": "9e68c8cad4021eaf93f79f3fe105a15028a9d48d744cc467d2960ef43acaa6b7"
+    },
+    {
+      "path": "client/Assets/Scripts/GamePlugin.cs",
+      "sha256": "7ce195885ca99ffc2fe1ee7d492f0843b22af1b5e00407d13957740f84552312"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Actor/ActorEntity.cs",
+      "sha256": "45fd5fbf161eef91b6a25bd7a011e4d8bc212f6c276f70e87f122840edabe30b"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeEntity.cs",
+      "sha256": "1105174d0b33196d068456b16df894918945a2a3a7caa2cb1e4a6684a67d1989"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+      "sha256": "41501c4c7b7f52269599f4cb1406330d030f79d2f551725c766a266e075b2628"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "sha256": "56ff1f03647e30ee951810503e87246b17b8de8057abebb9e5c0209bb9a18eea"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs",
+      "sha256": "371c2ea5499f4ec9a4f78d7f2961c242fb0164aff935c7177731323ea44a36e0"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleRandomMapCellView.cs",
+      "sha256": "8c5e2af99f17cec4932ff85a83543a0a3da728e3514cda9477642806ed6ee247"
+    },
+    {
+      "path": "client/Assets/Scripts/Common/GrowthFeedbackMotion.cs",
+      "sha256": "824f8a64d4b23489e85a58290a85701142c8210adf29edfc0949e5acd62af3d3"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs",
+      "sha256": "7b23fdd5307efce629e99cf6f6d9345b14a380eee952297bcf2db042d85f4760"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/UI/UIHomeHospital.cs",
+      "sha256": "a8a65a962fd42768f436c6a3a0e33d3705b6a360bc95b920ce971adc71691160"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/UI/UIHome.cs",
+      "sha256": "85ca7cea07cc1590ac39bb29479a0dec9dcb56dba989b19079317cb7007e6212"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowGrowthFeedbackSetup.cs",
+      "sha256": "16657424a16b15f8f8557eae73c594c1ffcf9237127d465738814571641d7cd1"
+    }
+  ],
+  "candidate": {
+    "path": "client\\Library\\GameCLI\\GrowthCapability\\candidate04\\manifest.json",
+    "sha256": "bce0e99bbfaf1ef2f77c0e61ce88645231da32aaabf091b80a6905e017ebd0af",
+    "fileCount": 6786,
+    "delta": "client\\Library\\GameCLI\\GrowthCapability\\candidate04\\delta-from03.json",
+    "economicEntitiesChanged": false
+  },
+  "independentManualSourceVerdict": "passed-specific-scope;runtime-cleanup-and-final-static-evidence-separate",
+  "candidate06And07MechanismReview": {
+    "candidate07Sha256": "dce61a68450a2c68904eedc6bcfee838793d6b87982c792a8a5b5937082033a0",
+    "readFiles": [
+      {
+        "path": "client/Assets/Scripts/Common/GrowthPopupBackdrop.cs",
+        "sha256": "36fec06143e317733e9014f56def64732c86c6f9b8d4f3d0202a07aa5a5cfb3f"
+      },
+      {
+        "path": "client/Assets/Editor/MiniwowExploreSupplySetup.cs",
+        "sha256": "3e81430db9508bdb45b3b9352446ed8bf65181631fa558dff682d407f90e80e3"
+      },
+      {
+        "path": "client/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/RawImage.cs",
+        "sha256": "38b92260bcc7d7b793b95375f9b3aa9ca896a0e775f20d244c1cb9d38042f02b"
+      },
+      {
+        "path": "client/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Slider.cs",
+        "sha256": "8903cfcc99fb46bd4376e87f533de56cb9c5ac015d9da47a34d29ede955fd271"
+      },
+      {
+        "path": "client/Library/PackageCache/com.unity.render-pipelines.core@14.0.12/Runtime/Utilities/Blitter.cs",
+        "sha256": "b65e0c2f316e245c7cc595f400d75a7f9e1908b998eef227cfc1feea44960402"
+      },
+      {
+        "path": "client/Library/PackageCache/com.unity.render-pipelines.universal@14.0.12/Runtime/RenderingUtils.cs",
+        "sha256": "be0db696787713f024494f487c03b73e042026de6dc077abdbb1f68fc52ba65f"
+      }
+    ],
+    "specificMethods": [
+      "RawImage.uvRect andOnPopulateMesh",
+      "URPBlitter graphicsUVStartsAtTop generatedUV;RenderingUtils scaleBias",
+      "Slider.SetValueWithoutNotify->Set(input,false);UpdateVisuals only drivesanchors",
+      "GrowthPopupBackdrop.CaptureFrame UV-only actualdevice-origin adaptation",
+      "MiniwowExploreSupplySetup originalPicture->normalizedfill->Slider.fillRect"
+    ],
+    "responsibilityAndStyleFinding": null,
+    "necessaryAdaptation": "Original FGUI stage-camera RT/Blit/NTexture becomes existingUGUI Overlay completed-backbuffer/RT/RawImage;actualAPI origin correction only. Original473x24 progress track normalized toSlider anchors withzero extra fixed delta. No business/config/event/lifecycle/assetloader replaced.",
+    "runtimeVerdict": "C06 direction/Return and C07 naturalHorn/UI-boundary/sixview checks passed;R2MEDIA01-05 passed,currentC07",
+    "finalCandidatePending": false
+  },
+  "finalCandidate": {
+    "manifestSha256": "dce61a68450a2c68904eedc6bcfee838793d6b87982c792a8a5b5937082033a0",
+    "codeStylePassed": true,
+    "evidence": "FINAL-STATIC-EVIDENCE.json",
+    "manualReviewScope": "Specific methods/responsibilities/necessary adaptations and9static review sites;not full-library audit",
+    "acceptedUtc": "2026-12-07T14:41:06.823678+00:00"
+  },
+  "historicalFirstReadSourceFiles": [
+    {
+      "path": "client/Assets/Scripts/Common/GrowthPopupBackdrop.cs",
+      "sha256": "1fc0ef8fa72460c422bb065b51423f72ea47c99ee93e3e11ab94e8ba81a191d9"
+    },
+    {
+      "path": "client/Assets/Scripts/Common/BuildingUpgradeEffect.cs",
+      "sha256": "0f93d0361ad3557477d93e82660f32122bd451c1c81106301d54ae089f59e1c3"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreLevelRules.cs",
+      "sha256": "0a635997974f632e2b319c40d2f4e62c55278301b61016d612c6190fbe7dbd76"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreHornRules.cs",
+      "sha256": "a847cce9ea2afc64eaa0f98d93585c1b1efd4e646ce238fd0eb807801176f5a5"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreDispatchRules.cs",
+      "sha256": "c229d276db672b1aac9410c458e5f5989b1a30354e3050204af27bbef1c28a57"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreRandomEventRules.cs",
+      "sha256": "3d18901df5c4845c939deb6d38944b3500d9ba1376be1ba700765c56e6a1d925"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreSystem.cs",
+      "sha256": "e9bb6dfd332afafec8ed000bec1b7affba9b73efc9b9e421a8ef1c1f7e8a2020"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreLevelPresentation.cs",
+      "sha256": "ef28dfa9a40cffca9b7f3c07342058ece49ec297d256f92a9ff42b87fe800e50"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreHornPresentation.cs",
+      "sha256": "efb34e0eedbc3dcfe9e5e8a0f82430ee7ddedc6e020926d74b5d8e867a8d54f7"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreRewardMotion.cs",
+      "sha256": "7c67650b23018d86447ab6b4cd57a8d6fcd7b0eeb71d170ece0c244005f3cf33"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs",
+      "sha256": "ed9006f7e04c4dd779a1fdb8bc982733f340e41134c1c469f7de05d6386137bc"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/UI/UIExploreLevelTips.cs",
+      "sha256": "9fe9291a10c37daeeeab25e673aff2cfee9b77651a9bd6df605b20cb08eaf7fe"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/UI/UIExploreHorn.cs",
+      "sha256": "df0a216e5bfec39a60151e2efdcd9b1d403c802faa87f6b49956111401f2830d"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/UI/UIExploreHornReward.cs",
+      "sha256": "b4b5582e861f39c6a1e1b4de10b7d9eafc5c3bea7e9ff74dc1b9ce7c75add941"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/BuildingEntity.cs",
+      "sha256": "9e58280f206bc125bd5df10564f4c1716b61f00db08a79e32c4a056708cb18ff"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageExploreGrowth.cs",
+      "sha256": "618057cd649f9d5064d01214899fa4d9e52a3359c4f945b4ae5e6816be5e120a"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "sha256": "35e661cd71e6917ac82cf34e6b5cd4a344af423bce2f5e76f4dcf132b4cd6090"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs",
+      "sha256": "256e5db8f6e4bcbb64657014dcdf857aad18cc8598cc65f7417d4c26dfcd5cab"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs",
+      "sha256": "00968fc0dbff1dbb1136b94d352a551e2062d8c1aed5e4c45eca4d8cf109dc48"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+      "sha256": "abc1684f899c79e86f692cabec79719b283b769bd020e100aaa94a3d7ed577d6"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithUpgrade.cs",
+      "sha256": "f6ded2890668f99445796468aa6c2f973eaf07d6ffcfdb6d35a72aa5c5ba76a2"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs",
+      "sha256": "e19d7b659b105bcd46b7e251a9fbd1069d4f815c37db6ea9fa4118f8e80b676e"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget.extension/Runtime/Scripts/UISystem.cs",
+      "sha256": "ca5ad74e067b179be1acc37b40e7a7b3ea46553d46baf354ccdf711e811ba637"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Runtime/UIWidget.cs",
+      "sha256": "9e68c8cad4021eaf93f79f3fe105a15028a9d48d744cc467d2960ef43acaa6b7"
+    },
+    {
+      "path": "client/Assets/Scripts/GamePlugin.cs",
+      "sha256": "7ce195885ca99ffc2fe1ee7d492f0843b22af1b5e00407d13957740f84552312"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Actor/ActorEntity.cs",
+      "sha256": "45fd5fbf161eef91b6a25bd7a011e4d8bc212f6c276f70e87f122840edabe30b"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeEntity.cs",
+      "sha256": "1105174d0b33196d068456b16df894918945a2a3a7caa2cb1e4a6684a67d1989"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+      "sha256": "41501c4c7b7f52269599f4cb1406330d030f79d2f551725c766a266e075b2628"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "sha256": "56ff1f03647e30ee951810503e87246b17b8de8057abebb9e5c0209bb9a18eea"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs",
+      "sha256": "371c2ea5499f4ec9a4f78d7f2961c242fb0164aff935c7177731323ea44a36e0"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleRandomMapCellView.cs",
+      "sha256": "8c5e2af99f17cec4932ff85a83543a0a3da728e3514cda9477642806ed6ee247"
+    },
+    {
+      "path": "client/Assets/Scripts/Common/GrowthFeedbackMotion.cs",
+      "sha256": "91a1a4cb7eabf464e999e35bbae07feab7117779b6ea54122246dbe1c0fed492"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs",
+      "sha256": "7b23fdd5307efce629e99cf6f6d9345b14a380eee952297bcf2db042d85f4760"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/UI/UIHomeHospital.cs",
+      "sha256": "a8a65a962fd42768f436c6a3a0e33d3705b6a360bc95b920ce971adc71691160"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/UI/UIHome.cs",
+      "sha256": "85ca7cea07cc1590ac39bb29479a0dec9dcb56dba989b19079317cb7007e6212"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowGrowthFeedbackSetup.cs",
+      "sha256": "8f42d411e47be019087cf9dd0c7f165e2c77ba38b4defa90a010587981c0d198"
+    }
+  ],
+  "historicalCandidate05DeltaReviewed": {
+    "candidateSha256": "1dd534c064a9a129a0e14bb23ee5b8bdffa12b60babe15c0bce799d515b355dc",
+    "sourceFiles": [
+      {
+        "path": "client/Assets/Scripts/Common/GrowthPopupBackdrop.cs",
+        "sha256": "a553cc2cebfd4eb3b5a72c220c8c741baa0229615525fa2967c7d5dedbb180ef"
+      },
+      {
+        "path": "client/Assets/Scripts/Common/GrowthFeedbackMotion.cs",
+        "sha256": "824f8a64d4b23489e85a58290a85701142c8210adf29edfc0949e5acd62af3d3"
+      },
+      {
+        "path": "client/Assets/Editor/MiniwowGrowthBackdropSetup.cs",
+        "sha256": "7ce3e1fb40502894ec6839e5af5d9ed3ff5c753bbd68142f6411f0280002a225"
+      },
+      {
+        "path": "client/Assets/Editor/MiniwowGrowthFeedbackSetup.cs",
+        "sha256": "16657424a16b15f8f8557eae73c594c1ffcf9237127d465738814571641d7cd1"
+      }
+    ],
+    "responsibilityAndStyleFinding": null,
+    "mechanism": "Existing rootCanvas/parent.InverseTransformPoint viewport mapping, private serialized shade/layer native refs. Actual Animator then503 sorting correction;original2s curves. No economic/config/lifecycle/UI-binding framework replaced.",
+    "remainingProductDefect": "ScreenCapture backbuffer->RT RawImage orientation shown inverted;rendering defect must be fixed and independently retested.",
+    "nativeMetadataGuiEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-214636-party-growth-native-inspector-hero139/actual-native-GUI-result-with-window-cleanup.json",
+    "nativeGuiCases": 42,
+    "nativeGuiPassed": true,
+    "deliveryCodeStylePassed": false
+  }
+}

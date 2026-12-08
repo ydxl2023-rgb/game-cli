@@ -1,0 +1,144 @@
+{
+  "source": "extracted-resources\\assets\\data\\ui\\atlas\\common\\common_fui.bytes",
+  "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202",
+  "component": [
+    {
+      "type": 3,
+      "id": "foui33de",
+      "name": "TipsBarCom",
+      "sourcePath": "/",
+      "file": null,
+      "exported": true,
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "type": 9,
+          "sourceId": "foui33dc",
+          "packageId": null,
+          "id": "n0_foui",
+          "name": "TipsBar",
+          "x": 0,
+          "y": 749,
+          "size": [
+            720,
+            63
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "sourceName": "TipsBar"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "name": "in",
+      "options": 0,
+      "auto": false,
+      "times": 1,
+      "delay": 0.0,
+      "items": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 0,
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 0.0,
+          "end": 1.0,
+          "path": []
+        },
+        {
+          "kind": 0,
+          "time": 0.0,
+          "target": 0,
+          "label": null,
+          "duration": 0.25,
+          "ease": 26,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": {
+            "enabled": [
+              false,
+              true
+            ],
+            "value": [
+              0.0,
+              813.0
+            ],
+            "percent": false
+          },
+          "end": {
+            "enabled": [
+              false,
+              true
+            ],
+            "value": [
+              0.0,
+              749.0
+            ],
+            "percent": false
+          },
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 1.5416667461395264,
+          "target": 0,
+          "label": null,
+          "duration": 0.2083333432674408,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": 1.0,
+          "end": 0.0,
+          "path": []
+        },
+        {
+          "kind": 0,
+          "time": 1.5416667461395264,
+          "target": 0,
+          "label": null,
+          "duration": 0.2083333432674408,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "start": {
+            "enabled": [
+              false,
+              true
+            ],
+            "value": [
+              0.0,
+              749.0
+            ],
+            "percent": false
+          },
+          "end": {
+            "enabled": [
+              false,
+              true
+            ],
+            "value": [
+              0.0,
+              687.0
+            ],
+            "percent": false
+          },
+          "path": []
+        }
+      ]
+    }
+  ]
+}

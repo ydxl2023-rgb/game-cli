@@ -20,6 +20,10 @@ public sealed class ReqHomeHospitalClaim : UIRequestEvent { }
 [Config("Assets/Data/Widgets/Hospital/UIHomeHospital.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
 {
+    /// <summary>Original transient refusal bar, owned and cancelled with this actual page.</summary>
+    [SerializeField]
+    private GrowthFeedbackMotion feedbackMotion;
+
     /// <summary>Original shared product and progress presentation.</summary>
     [SerializeField]
     private ConsumablePagePresentation presentation;
@@ -115,6 +119,26 @@ public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
         }
         else
             vm.Treatment = string.Empty;
+    }
+
+    /// <summary>Projects a committed upgrade or plays the original transient rejection.</summary>
+    /// <param name="succeeded">Whether the unique village owner committed the upgrade.</param>
+    public void ShowUpgrade(bool succeeded)
+    {
+        if (!vm)
+            return;
+
+        if (succeeded)
+        {
+            vm.Feedback = CommonText.Get(Config.Excel.TEXT_BUILDING_UPGRADE_SUCCESS);
+            presentation.PlayUpgrade();
+        }
+        else
+        {
+            vm.Feedback = string.Empty;
+            vm.TransientFeedback = CommonText.Get(Config.Excel.TEXT_BUILDING_UPGRADE_REJECTED);
+            feedbackMotion.Play();
+        }
     }
 
     /// <summary>Displays a real transaction rejection.</summary>

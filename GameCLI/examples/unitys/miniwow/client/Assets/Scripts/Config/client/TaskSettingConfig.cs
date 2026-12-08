@@ -19,6 +19,18 @@ namespace Config
         public int InitialChapterID { get; private set; }
 
         /// <summary>
+        /// CapabilityRequiredTaskID
+        /// </summary>
+        [JsonProperty]
+        public int CapabilityRequiredTaskID { get; private set; }
+
+        /// <summary>
+        /// CapabilityTaskIDs
+        /// </summary>
+        [JsonProperty]
+        public List<int> CapabilityTaskIDs { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (TaskSetting exists)

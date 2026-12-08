@@ -139,6 +139,21 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         return displayedStage;
     }
 
+    /// <summary>Projects the real regional level on the original map entry.</summary>
+    /// <param name="level">Current original configuration level.</param>
+    /// <param name="visible">Whether the original feature's real reward prerequisite is satisfied.</param>
+    /// <returns>Whether the current live binding received the original feature projection.</returns>
+    public bool InvalidateExploreLevel(int level, bool visible)
+    {
+        if (!vm)
+            return false;
+
+        vm.ExploreLevel = level.ToString();
+        vm.ExploreLevelVisible = visible;
+
+        return true;
+    }
+
     /// <summary>Projects actual dispatched explorers using owned appearance data.</summary>
     /// <param name="roster">Actual recruited hero appearances.</param>
     /// <param name="explorers">Actual exploring heroes, independent from ownership.</param>
@@ -304,6 +319,14 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
             return true;
         };
         vm.CloseClick = Send<ReqBattleEntryClose>;
+        vm.ExploreLevelClick = button =>
+        {
+            return Send(new ReqExploreLevelOpen
+            {
+                areaId = Config.Excel.battleEntryConfig[displayedStage].AreaID
+            });
+        };
+        vm.StrengthClick = Send<ReqExploreHornOpen>;
 
         return true;
     }

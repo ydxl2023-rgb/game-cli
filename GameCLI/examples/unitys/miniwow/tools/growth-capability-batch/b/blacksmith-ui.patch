@@ -1,0 +1,240 @@
+--- a/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs
++++ b/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs
+@@ -46,6 +46,17 @@
+     { get; set; }
+ }
+ 
++/// <summary>Requests a forge upgrade from the level actually displayed by this page.</summary>
++public sealed class ReqBlacksmithUpgrade : UIRequestEvent
++{
++    /// <summary>Committed input level captured by the displayed original building panel.</summary>
++    public int expectedLevel
++    { get; set; }
++}
++
++/// <summary>Closes only the already committed forge upgrade result.</summary>
++public sealed class ReqBlacksmithUpgradeClose : UIRequestEvent { }
++
+ /// <summary>Displays recipes, saved equipment and the recruited hero.</summary>
+ [Config("Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab", WidgetLayer.dialog, cacheWidget: false)]
+ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
+@@ -80,7 +91,23 @@
+         var setting = Config.Excel.blacksmithSettingConfig[60002];
+         vm.Gold = village.Count(setting.RepairCurrencyID).ToString();
+         vm.RepairText = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_REPAIR), setting.RepairCost);
+-        vm.RepairVisible = village.buildings.Level(setting.ID) == 0;
++        vm.DisplayedLevel = village.buildings.Level(setting.ID);
++        vm.BuildingTitle = CommonText.Get(Config.Excel.TEXT_BLACKSMITH_LEVEL, vm.DisplayedLevel);
++        vm.RepairVisible = vm.DisplayedLevel == 0;
++        var tasks = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
++        var requirement = village.GetBuildingUpgradeRequirement(setting.ID, tasks);
++        int nextLevelId = setting.ID * 1000 + vm.DisplayedLevel + 1;
++        bool nextExists = Config.Excel.homeBuildingLevelConfig.ContainsKey(nextLevelId);
++        vm.UpgradeVisible = !vm.RepairVisible && nextExists;
++        vm.UpgradeAvailable = vm.UpgradeVisible && requirement == null;
++        vm.UpgradeRequirementVisible = vm.UpgradeVisible && requirement != null;
++        vm.UpgradeRequirement = string.Empty;
++        vm.UpgradeCost = string.Join(" / ", Config.Excel.homeBuildingCostConfig.Values
++            .Where(row => row.LevelID == nextLevelId).OrderBy(row => row.ID).Select(row => row.Amount.ToString()));
++        if (requirement != null)
++            vm.UpgradeRequirement = requirement.Type == (int)HomeBuildingConditionType.PassedBoss
++                ? CommonText.Get(Config.Excel.TEXT_BUILDING_BOSS_REQUIREMENT, requirement.Value)
++                : CommonText.Get(Config.Excel.TEXT_BUILDING_TASK_REQUIREMENT, requirement.Value);
+         vm.CatalogVisible = !vm.RepairVisible && tab != 2;
+         vm.HeroVisible = !vm.RepairVisible && tab == 2;
+         vm.Revenue = saved.blacksmith.revenue.ToString();
+@@ -157,6 +184,7 @@
+         vm.ShelfClick = OnShelfClick;
+         vm.HeroClick = OnHeroClick;
+         vm.CollectClick = OnCollectClick;
++        vm.UpgradeClick = OnUpgradeClick;
+ 
+         return true;
+     }
+@@ -195,7 +223,7 @@
+             {
+                 row.Equipment = Config.Excel.blacksmithRecipeConfig[item.recipeId].IconPath;
+                 row.EquipmentTier = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_EQUIPMENT_LEVEL),
+-                    Config.Excel.blacksmithRecipeConfig[item.recipeId].Level * 10);
++                    Config.Excel.blacksmithRecipeConfig[item.recipeId].Tier * 10);
+             }
+ 
+             if (index == vm.Heroes.Count)
+@@ -299,6 +327,17 @@
+         return SelectTab(2);
+     }
+ 
++    /// <summary>Requests the displayed upgrade without spending in the view.</summary>
++    /// <param name="button">Original upgrade control.</param>
++    /// <returns>Whether this fresh intention was dispatched.</returns>
++    private bool OnUpgradeClick(Button button)
++    {
++        if (!vm)
++            return false;
++
++        return Send(new ReqBlacksmithUpgrade { expectedLevel = vm.DisplayedLevel });
++    }
++
+     /// <summary>Requests collection of earned income.</summary>
+     /// <param name="button">Clicked control.</param>
+     /// <returns>Whether sent.</returns>
+--- a/client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmith.cs
++++ b/client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmith.cs
+@@ -3,6 +3,10 @@
+ /// <summary>Bindings for the forge presentation.</summary>
+ public partial class VMBlacksmith : VM
+ {
++    /// <summary>Committed input level displayed by the original building panel.</summary>
++    public int DisplayedLevel
++    { get; set; }
++
+     /// <summary>Displays or submits entries.</summary>
+     [Binding(typeof(SyncScrollRect))]
+     VList<VMBlacksmithEntry> entries;
+@@ -67,4 +71,31 @@
+     [Binding(typeof(SyncScrollRect))]
+     VList<VMBlacksmithHero> heroes;
+ 
++    /// <summary>Original building title including its actual committed level.</summary>
++    [Binding(typeof(SyncText))]
++    string buildingTitle;
++
++    /// <summary>Whether another configured forge level exists.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool upgradeVisible;
++
++    /// <summary>Original cost and upgrade control shown when prerequisites are met.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool upgradeAvailable;
++
++    /// <summary>Original requirement region shown when prerequisites are unmet.</summary>
++    [Binding(typeof(SyncVisible))]
++    bool upgradeRequirementVisible;
++
++    /// <summary>Actual next-level cost from the existing shared building source table.</summary>
++    [Binding(typeof(SyncText))]
++    string upgradeCost;
++
++    /// <summary>First actual unmet requirement of the displayed next level.</summary>
++    [Binding(typeof(SyncText))]
++    string upgradeRequirement;
++
++    /// <summary>Requests upgrading the displayed current level.</summary>
++    [Binding]
++    ButtonClick upgradeClick;
+ }
+--- a/client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs
++++ b/client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs
+@@ -28,6 +28,10 @@
+         Subscribe<ReqBlacksmithQuantity>(OnQuantity);
+         Subscribe<ReqBlacksmithAction>(OnAction);
+         Subscribe<ReqBlacksmithCancel>(OnCancel);
++        Subscribe<ReqBlacksmithUpgrade>(OnUpgrade);
++        Subscribe<ReqBlacksmithUpgradeClose>(OnUpgradeClose);
++        Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
++        Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
+         Subscribe<BlacksmithPurchaseFinished>(OnPurchaseFinished);
+         Subscribe<HomeVillageChanged>(OnVillageChanged);
+         Subscribe<TaskChanged>(OnTaskChanged);
+@@ -156,6 +160,60 @@
+     {
+         if (openingRequest != null && ReferenceEquals(openingRequest.guide, message.action))
+             CloseBlacksmith();
++    }
++
++    /// <summary>Forwards a displayed forge upgrade to the unique village transaction owner.</summary>
++    /// <param name="message">Displayed input level captured by the actual original control.</param>
++    private void OnUpgrade(ReqBlacksmithUpgrade message)
++    {
++        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested {
++            buildingId = 60002,
++            expectedLevel = message.expectedLevel
++        });
++    }
++
++    /// <summary>Shows the original new-formula result only after a successful forge commit.</summary>
++    /// <param name="message">Exact successful transaction output.</param>
++    private void OnBuildingUpgraded(HomeBuildingUpgraded message)
++    {
++        if (message.buildingId == 60002)
++            OpenUpgradeResult(message);
++    }
++
++    /// <summary>Opens the framework-owned result using the already committed level pair.</summary>
++    /// <param name="result">Immutable successful building output.</param>
++    /// <returns>Whether the asynchronous page request was accepted.</returns>
++    private bool OpenUpgradeResult(HomeBuildingUpgraded result)
++    {
++        if (!IsActive())
++            return false;
++
++        UISystem.GetSingleton().OpenWidget<UIBlacksmithUpgrade>(widget =>
++        {
++            if (widget)
++                widget.Invalidate(result.previousLevel, result.level);
++        });
++
++        return true;
++    }
++
++    /// <summary>Displays a real unchanged transaction result without granting or reverting resources.</summary>
++    /// <param name="message">Rejected building request.</param>
++    private void OnBuildingUpgradeRejected(HomeBuildingUpgradeRejected message)
++    {
++        if (message.buildingId == 60002 && UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var page))
++            page.ShowFeedback(Config.Excel.TEXT_BUILDING_UPGRADE_REJECTED);
++    }
++
++    /// <summary>Closes only the original forge upgrade result.</summary>
++    /// <param name="message">Completed-result background intention.</param>
++    private void OnUpgradeClose(ReqBlacksmithUpgradeClose message)
++    {
++        System.Type[] widgets = new System.Type[] {
++            typeof(UIBlacksmithUpgrade)
++        };
++
++        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+     }
+ 
+     /// <summary>Handles the page back intention.</summary>
+@@ -324,6 +382,32 @@
+             param3 = 1,
+             value = blacksmith.CountEquippedHeroes(home.village)
+         });
++        foreach (var parameters in Config.Excel.blacksmithRecipeConfig.Values
++            .Select(recipe => new { recipe.Tier, recipe.Quality, recipe.Slot }).Distinct())
++        {
++            XPluginUtility.FireEvent(new TaskProgressReported {
++                condition = Config.ETaskConditionType.CumulativeBuildEquipmentConditionTimes,
++                param1 = parameters.Tier,
++                param2 = parameters.Quality,
++                param3 = parameters.Slot,
++                value = blacksmith.CountEquipment(saved.forged,
++                    parameters.Tier, parameters.Quality, parameters.Slot)
++            });
++            XPluginUtility.FireEvent(new TaskProgressReported {
++                condition = Config.ETaskConditionType.CumulativeTradeEquipmentConditionTimes,
++                param1 = parameters.Tier,
++                param2 = parameters.Quality,
++                param3 = parameters.Slot,
++                value = blacksmith.CountEquipment(saved.sold,
++                    parameters.Tier, parameters.Quality, parameters.Slot)
++            });
++        }
++
++        XPluginUtility.FireEvent(new TaskProgressReported {
++            condition = Config.ETaskConditionType.BuildingUpLevelTo,
++            param1 = Config.Excel.blacksmithSettingConfig[60002].ID,
++            value = home.village.buildings.Level(60002)
++        });
+         long count = saved.forged.Values.Sum();
+         XPluginUtility.FireEvent(new TaskProgressReported {
+             condition = Config.ETaskConditionType.BuildEquipmentTimes,
+@@ -400,6 +484,7 @@
+         entity.Cancel();
+ 
+         System.Type[] widgets = new System.Type[] {
++            typeof(UIBlacksmithUpgrade),
+             typeof(UIBlacksmithConfirm),
+             typeof(UIBlacksmith)
+         };

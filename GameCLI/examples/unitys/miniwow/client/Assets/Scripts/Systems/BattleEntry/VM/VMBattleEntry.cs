@@ -102,4 +102,20 @@ public partial class VMBattleEntry : VM
     /// <summary>Original parameterized special-item explanation.</summary>
     [Binding(typeof(SyncText))]
     string dropTipText;
+
+    /// <summary>Original map level button intention.</summary>
+    [Binding]
+    ButtonClick exploreLevelClick;
+
+    /// <summary>Original map horn-resource intention.</summary>
+    [Binding]
+    ButtonClick strengthClick;
+
+    /// <summary>Actual original regional exploration level.</summary>
+    [Binding(typeof(SyncText))]
+    string exploreLevel;
+
+    /// <summary>Original EventLevel feature gate projected from the committed prerequisite reward.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool exploreLevelVisible;
 }

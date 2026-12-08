@@ -1,0 +1,88 @@
+{
+  "utc": "2026-12-07T09:30:15.928247+00:00",
+  "reviewer": "R",
+  "stage": "offline-preparation-only",
+  "candidateFrozen": false,
+  "unityOperated": false,
+  "playerStorageOperated": false,
+  "productCodeModified": false,
+  "runtimeAcceptancePassed": false,
+  "observerCompiled": false,
+  "files": [
+    {
+      "path": "tools/growth-capability-batch/acceptance/freeze_candidate.py",
+      "sha256": "a7955295982ebbd392c4091255d8c2b13fdd405c224167c1126c5673fe875398",
+      "pythonSyntaxValid": true
+    },
+    {
+      "path": "tools/growth-capability-batch/acceptance/compile_observer.py",
+      "sha256": "e453a4867d41bb502c90c73cbc3bb947aebfb96a410df87e8caf89d24036441f",
+      "pythonSyntaxValid": true
+    },
+    {
+      "path": "tools/growth-capability-batch/acceptance/run_growth.py",
+      "sha256": "b06d8a94c2d3efc6ac75b8ccdba84c7bf122d390c43369260c0c4a1c46a8c327",
+      "pythonSyntaxValid": true
+    },
+    {
+      "path": "tools/growth-capability-batch/acceptance/run_green.py",
+      "sha256": "df5f5feaef52c3bae6fd8e94d1db2a3db635c65a220cbee46f0d2b8e6dff4076",
+      "pythonSyntaxValid": true
+    },
+    {
+      "path": "tools/growth-capability-batch/acceptance/audit_loop.py",
+      "sha256": "376042ce24bc80bdbd31cf2885610fbd6310b7eb088ceb2f188f9dab0e6ddc23",
+      "pythonSyntaxValid": true
+    },
+    {
+      "path": "tools/growth-capability-batch/acceptance/GrowthReviewObserver.cs",
+      "sha256": "ebb6f772f5e012c8bb663341c9ebf2765b12d5d5eaceecd9c5c11b1005467551",
+      "pythonSyntaxValid": null
+    },
+    {
+      "path": "tools/growth-capability-batch/acceptance/GrowthBoundaryObserver.cs",
+      "sha256": "7bdf14d37138c83c24e65f78034bbeca03709b290fd86442395717af83552bdc",
+      "pythonSyntaxValid": null
+    }
+  ],
+  "preFreezeSourceRead": [
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "sha256": "35e661cd71e6917ac82cf34e6b5cd4a344af423bce2f5e76f4dcf132b4cd6090"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/BuildingEntity.cs",
+      "sha256": "9e58280f206bc125bd5df10564f4c1716b61f00db08a79e32c4a056708cb18ff"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "sha256": "56ff1f03647e30ee951810503e87246b17b8de8057abebb9e5c0209bb9a18eea"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleRandomMapCellView.cs",
+      "sha256": "8c5e2af99f17cec4932ff85a83543a0a3da728e3514cda9477642806ed6ee247"
+    },
+    {
+      "path": "client/Assets/Scripts/Common/BuildingUpgradeEffect.cs",
+      "sha256": "0f93d0361ad3557477d93e82660f32122bd451c1c81106301d54ae089f59e1c3"
+    }
+  ],
+  "observations": [
+    "UpgradeBuilding checks expected level, original conditions and zero duration before Snapshot/Commit.",
+    "BuildingEntity reads authoritative passedStages for PassedBoss; current-level hospital service comes from existing level/goods/item definitions.",
+    "TaskEntity.Apply rejects equal or lower absolute progress; no synchronous task-observer recursion found in inspected PostEvent path.",
+    "Current BattleRandomMapCellView.Show signature is internal bool; null returns false. Prior summary signature statement retracted.",
+    "BuildingUpgradeEffect owns stage and RenderTexture; actual OnDisable and interrupted presentation cleanup remains untested.",
+    "Existing combined base observer source set already includes WidgetInspectorReviewObserver. Actual selection plus desktop Inspector examination remains pending."
+  ],
+  "requiredAfterLease": [
+    "Frozen candidate and independent observer compile with unchanged manifests",
+    "Fresh latest full user namespace protection",
+    "Two independent natural first-weapon runs and same-candidate green continuation",
+    "Hospital real service, rejection/cancellation/late callbacks/old-save cases",
+    "Actual prefab and child Widget Inspector, endpoints/safe areas/intermediate geometry",
+    "Video scan then inspect and ledger/clock correlation",
+    "Current code/architecture/compiler/Console evidence and independent responsibility review",
+    "Exact latest user namespace restoration and stopped state"
+  ]
+}

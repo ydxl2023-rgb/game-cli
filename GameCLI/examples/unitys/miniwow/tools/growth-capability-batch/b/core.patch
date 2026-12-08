@@ -1,0 +1,225 @@
+--- a/client/Assets/Scripts/Systems/Home/BuildingEntity.cs
++++ b/client/Assets/Scripts/Systems/Home/BuildingEntity.cs
+@@ -19,7 +19,9 @@
+     /// <summary>A chapter task reward has been accepted.</summary>
+     ChapterTask = 6,
+     /// <summary>The guild has reached the specified level.</summary>
+-    GuildLevel = 7
++    GuildLevel = 7,
++    /// <summary>The authoritative stage-clear collection includes the required boss.</summary>
++    PassedBoss = 8
+ }
+ 
+ /// <summary>Resolved hospital service values derived from the current building level.</summary>
+@@ -75,9 +77,10 @@
+     /// <param name="buildingId">Configured building identity.</param>
+     /// <param name="settlementLevel">Committed village progression level.</param>
+     /// <param name="tasks">Authoritative chapter reward receipts.</param>
++    /// <param name="passedStages">Authoritative committed stage clears, without a second pass ledger.</param>
+     /// <returns>The unmet configured condition, or null when all conditions are satisfied.</returns>
+     public Config.HomeBuildingCondition GetUpgradeRequirement(int buildingId, int settlementLevel,
+-        TaskCollectionEntity tasks)
++        TaskCollectionEntity tasks, IReadOnlyCollection<int> passedStages)
+     {
+         int nextLevel = buildingId * 1000 + Level(buildingId) + 1;
+         foreach (var condition in Config.Excel.homeBuildingConditionConfig.Values.OrderBy(row => row.ID))
+@@ -96,6 +99,10 @@
+                     if (!tasks.IsClaimed(condition.Value))
+                         return condition;
+                     break;
++                case HomeBuildingConditionType.PassedBoss:
++                    if (!passedStages.Contains(condition.Value))
++                        return condition;
++                    break;
+                 default:
+                     throw new NotSupportedException("Unsupported building upgrade condition: " + condition.Type);
+             }
+--- a/client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs
++++ b/client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs
+@@ -441,17 +441,29 @@
+         return 0;
+     }
+ 
+-    /// <summary>Commits an available building upgrade with its original costs.</summary>
++    /// <summary>Evaluates an upgrade against the unique committed task and stage-clear inputs.</summary>
++    /// <param name="buildingId">Original building identity.</param>
++    /// <param name="tasks">Authoritative task receipts.</param>
++    /// <returns>The first unmet configured requirement, or null.</returns>
++    public Config.HomeBuildingCondition GetBuildingUpgradeRequirement(int buildingId, TaskCollectionEntity tasks)
++    {
++        return buildings.GetUpgradeRequirement(buildingId, state.settlementLevel, tasks, state.passedStages);
++    }
++
++    /// <summary>Commits an available zero-duration building upgrade with its original costs.</summary>
+     /// <param name="buildingId">The building being upgraded.</param>
+     /// <param name="tasks">Authoritative task receipts.</param>
++    /// <param name="expectedLevel">Displayed input level; a repeated or stale request cannot upgrade again.</param>
+     /// <returns>Whether the upgrade was committed.</returns>
+-    public bool UpgradeBuilding(int buildingId, TaskCollectionEntity tasks)
+-    {
+-        if (buildings.GetUpgradeRequirement(buildingId, state.settlementLevel, tasks) != null)
++    public bool UpgradeBuilding(int buildingId, TaskCollectionEntity tasks, int expectedLevel)
++    {
++        if (expectedLevel <= 0 || buildings.Level(buildingId) != expectedLevel
++            || GetBuildingUpgradeRequirement(buildingId, tasks) != null)
+             return false;
+ 
+         int target = buildingId * 1000 + buildings.Level(buildingId) + 1;
+-        if (!Config.Excel.homeBuildingLevelConfig.ContainsKey(target))
++        if (!Config.Excel.homeBuildingLevelConfig.TryGetValue(target, out var definition)
++            || definition.BuildSeconds != 0)
+             return false;
+ 
+         var costs = Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == target).ToArray();
+--- a/client/Assets/Scripts/Systems/Home/HomeSystem.Settlement.cs
++++ b/client/Assets/Scripts/Systems/Home/HomeSystem.Settlement.cs
+@@ -9,6 +9,34 @@
+ public sealed class HomeBuildingUpgradeRequested : IEvent
+ {
+     /// <summary>Stable building instance identity.</summary>
++    public int buildingId
++    { get; set; }
++
++    /// <summary>Displayed current level captured before the intention is sent.</summary>
++    public int expectedLevel
++    { get; set; }
++}
++
++/// <summary>Reports the exact committed building level change for owned presentation.</summary>
++public sealed class HomeBuildingUpgraded : IEvent
++{
++    /// <summary>Original building identity.</summary>
++    public int buildingId
++    { get; set; }
++
++    /// <summary>Committed input level.</summary>
++    public int previousLevel
++    { get; set; }
++
++    /// <summary>Committed output level.</summary>
++    public int level
++    { get; set; }
++}
++
++/// <summary>Reports an unchanged building after a rejected upgrade intention.</summary>
++public sealed class HomeBuildingUpgradeRejected : IEvent
++{
++    /// <summary>Original building identity.</summary>
+     public int buildingId
+     { get; set; }
+ }
+@@ -131,7 +159,16 @@
+     {
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+-        if (home.village.UpgradeBuilding(message.buildingId, tasks))
++        if (home.village.UpgradeBuilding(message.buildingId, tasks, message.expectedLevel))
++        {
+             XPluginUtility.FireEvent(new HomeVillageChanged());
++            XPluginUtility.FireEvent(new HomeBuildingUpgraded {
++                buildingId = message.buildingId,
++                previousLevel = message.expectedLevel,
++                level = home.village.buildings.Level(message.buildingId)
++            });
++        }
++        else
++            XPluginUtility.FireEvent(new HomeBuildingUpgradeRejected { buildingId = message.buildingId });
+     }
+ }
+--- a/client/Assets/Scripts/Common/ConsumablePagePresentation.cs
++++ b/client/Assets/Scripts/Common/ConsumablePagePresentation.cs
+@@ -119,7 +119,7 @@
+         Config.HomeBuildingLevel level)
+     {
+         buildingLevel = level;
+-        var requirement = village.buildings.GetUpgradeRequirement(level.BuildingID, village.settlementLevel, tasks);
++        var requirement = village.GetBuildingUpgradeRequirement(level.BuildingID, tasks);
+         bool blocked = requirement != null;
+         upgradeAvailable.SetActive(!blocked && Config.Excel.homeBuildingLevelConfig.ContainsKey(level.ID + 1));
+         upgradeRequirement.gameObject.SetActive(blocked);
+@@ -189,6 +189,9 @@
+     /// <summary>Requests an atomic building transaction without mutating state in the view.</summary>
+     private void OnUpgradeClick()
+     {
+-        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested { buildingId = buildingLevel.BuildingID });
++        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested {
++            buildingId = buildingLevel.BuildingID,
++            expectedLevel = buildingLevel.Level
++        });
+     }
+ }
+--- a/client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs
++++ b/client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs
+@@ -146,6 +146,26 @@
+             .OrderBy(row => row.ID).ToArray();
+     }
+ 
++    /// <summary>Counts committed instances matching one original tier, quality and slot parameter tuple.</summary>
++    /// <param name="totals">Committed manufacture or counter-sale totals keyed by actual recipe.</param>
++    /// <param name="tier">Original equipment tier, displayed as ten levels per tier.</param>
++    /// <param name="quality">Original equipment quality.</param>
++    /// <param name="slot">Original equipment type.</param>
++    /// <returns>The cumulative count from the existing unique business ledger.</returns>
++    public long CountEquipment(System.Collections.Generic.IReadOnlyDictionary<int, long> totals,
++        int tier, int quality, int slot)
++    {
++        long result = 0;
++        foreach (var pair in totals)
++        {
++            var recipe = Config.Excel.blacksmithRecipeConfig[pair.Key];
++            if (recipe.Tier == tier && recipe.Quality == quality && recipe.Slot == slot)
++                result = checked(result + pair.Value);
++        }
++
++        return result;
++    }
++
+     /// <summary>Calculates the original maximum shortcut from recipe costs and available inventory.</summary>
+     /// <param name="village">Committed ingredient inventory.</param>
+     /// <returns>Maximum selectable quantity, keeping one selectable when materials are missing.</returns>
+--- a/client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs
++++ b/client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs
+@@ -324,6 +324,32 @@
+             param3 = 1,
+             value = blacksmith.CountEquippedHeroes(home.village)
+         });
++        foreach (var parameters in Config.Excel.blacksmithRecipeConfig.Values
++            .Select(recipe => new { recipe.Tier, recipe.Quality, recipe.Slot }).Distinct())
++        {
++            XPluginUtility.FireEvent(new TaskProgressReported {
++                condition = Config.ETaskConditionType.CumulativeBuildEquipmentConditionTimes,
++                param1 = parameters.Tier,
++                param2 = parameters.Quality,
++                param3 = parameters.Slot,
++                value = blacksmith.CountEquipment(saved.forged,
++                    parameters.Tier, parameters.Quality, parameters.Slot)
++            });
++            XPluginUtility.FireEvent(new TaskProgressReported {
++                condition = Config.ETaskConditionType.CumulativeTradeEquipmentConditionTimes,
++                param1 = parameters.Tier,
++                param2 = parameters.Quality,
++                param3 = parameters.Slot,
++                value = blacksmith.CountEquipment(saved.sold,
++                    parameters.Tier, parameters.Quality, parameters.Slot)
++            });
++        }
++
++        XPluginUtility.FireEvent(new TaskProgressReported {
++            condition = Config.ETaskConditionType.BuildingUpLevelTo,
++            param1 = Config.Excel.blacksmithSettingConfig[60002].ID,
++            value = home.village.buildings.Level(60002)
++        });
+         long count = saved.forged.Values.Sum();
+         XPluginUtility.FireEvent(new TaskProgressReported {
+             condition = Config.ETaskConditionType.BuildEquipmentTimes,
+--- a/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs
++++ b/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs
+@@ -195,7 +195,7 @@
+             {
+                 row.Equipment = Config.Excel.blacksmithRecipeConfig[item.recipeId].IconPath;
+                 row.EquipmentTier = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_EQUIPMENT_LEVEL),
+-                    Config.Excel.blacksmithRecipeConfig[item.recipeId].Level * 10);
++                    Config.Excel.blacksmithRecipeConfig[item.recipeId].Tier * 10);
+             }
+ 
+             if (index == vm.Heroes.Count)

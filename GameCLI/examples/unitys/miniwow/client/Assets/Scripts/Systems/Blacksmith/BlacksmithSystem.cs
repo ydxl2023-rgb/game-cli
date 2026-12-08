@@ -28,6 +28,11 @@ public sealed class BlacksmithSystem : RuntimeSystem
         Subscribe<ReqBlacksmithQuantity>(OnQuantity);
         Subscribe<ReqBlacksmithAction>(OnAction);
         Subscribe<ReqBlacksmithCancel>(OnCancel);
+        Subscribe<ReqBlacksmithUpgrade>(OnUpgrade);
+        Subscribe<ReqBlacksmithUpgradeGo>(OnUpgradeGo);
+        Subscribe<ReqBlacksmithUpgradeClose>(OnUpgradeClose);
+        Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
+        Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
         Subscribe<BlacksmithPurchaseFinished>(OnPurchaseFinished);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<TaskChanged>(OnTaskChanged);
@@ -156,6 +161,78 @@ public sealed class BlacksmithSystem : RuntimeSystem
     {
         if (openingRequest != null && ReferenceEquals(openingRequest.guide, message.action))
             CloseBlacksmith();
+    }
+
+    /// <summary>Forwards a displayed forge upgrade to the unique village transaction owner.</summary>
+    /// <param name="message">Displayed input level captured by the actual original control.</param>
+    private void OnUpgrade(ReqBlacksmithUpgrade message)
+    {
+        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested {
+            buildingId = 60002,
+            expectedLevel = message.expectedLevel
+        });
+    }
+
+    /// <summary>Starts the original displayed building-level guide without changing any prerequisite.</summary>
+    /// <param name="message">Original condition-region navigation intention.</param>
+    private void OnUpgradeGo(ReqBlacksmithUpgradeGo message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        int levelId = 60002 * 1000 + home.village.buildings.Level(60002);
+        var definition = Config.Excel.homeBuildingLevelConfig[levelId];
+        XPluginUtility.FireEvent(new ContextGuideRequested { guideId = definition.JumpGuideID });
+    }
+
+    /// <summary>Shows the original new-formula result only after a successful forge commit.</summary>
+    /// <param name="message">Exact successful transaction output.</param>
+    private void OnBuildingUpgraded(HomeBuildingUpgraded message)
+    {
+        if (message.buildingId == 60002)
+        {
+            if (UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var page))
+                page.PlayUpgrade();
+
+            OpenUpgradeResult(message);
+        }
+    }
+
+    /// <summary>Opens the framework-owned result using the already committed level pair.</summary>
+    /// <param name="result">Immutable successful building output.</param>
+    /// <returns>Whether the asynchronous page request was accepted.</returns>
+    private bool OpenUpgradeResult(HomeBuildingUpgraded result)
+    {
+        if (!IsActive())
+            return false;
+
+        UISystem.GetSingleton().OpenWidget<UIBlacksmithUpgrade>(widget =>
+        {
+            if (widget)
+            {
+                widget.Invalidate(result.previousLevel, result.level);
+                widget.PrepareBackdrop(null);
+            }
+        });
+
+        return true;
+    }
+
+    /// <summary>Displays a real unchanged transaction result without granting or reverting resources.</summary>
+    /// <param name="message">Rejected building request.</param>
+    private void OnBuildingUpgradeRejected(HomeBuildingUpgradeRejected message)
+    {
+        if (message.buildingId == 60002 && UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var page))
+            page.ShowUpgradeRejected();
+    }
+
+    /// <summary>Closes only the original forge upgrade result.</summary>
+    /// <param name="message">Completed-result background intention.</param>
+    private void OnUpgradeClose(ReqBlacksmithUpgradeClose message)
+    {
+        System.Type[] widgets = new System.Type[] {
+            typeof(UIBlacksmithUpgrade)
+        };
+
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
     }
 
     /// <summary>Handles the page back intention.</summary>
@@ -324,6 +401,40 @@ public sealed class BlacksmithSystem : RuntimeSystem
             param3 = 1,
             value = blacksmith.CountEquippedHeroes(home.village)
         });
+        foreach (var parameters in Config.Excel.blacksmithRecipeConfig.Values
+            .Select(recipe => new { recipe.Tier, recipe.Quality, recipe.Slot }).Distinct())
+        {
+            XPluginUtility.FireEvent(new TaskProgressReported {
+                condition = Config.ETaskConditionType.HeroEquipmentLevel,
+                param1 = parameters.Tier,
+                param2 = parameters.Quality,
+                param3 = parameters.Slot,
+                value = blacksmith.CountEquippedHeroes(home.village,
+                    parameters.Tier, parameters.Quality, parameters.Slot)
+            });
+            XPluginUtility.FireEvent(new TaskProgressReported {
+                condition = Config.ETaskConditionType.CumulativeBuildEquipmentConditionTimes,
+                param1 = parameters.Tier,
+                param2 = parameters.Quality,
+                param3 = parameters.Slot,
+                value = blacksmith.CountEquipment(saved.forged,
+                    parameters.Tier, parameters.Quality, parameters.Slot)
+            });
+            XPluginUtility.FireEvent(new TaskProgressReported {
+                condition = Config.ETaskConditionType.CumulativeTradeEquipmentConditionTimes,
+                param1 = parameters.Tier,
+                param2 = parameters.Quality,
+                param3 = parameters.Slot,
+                value = blacksmith.CountEquipment(saved.sold,
+                    parameters.Tier, parameters.Quality, parameters.Slot)
+            });
+        }
+
+        XPluginUtility.FireEvent(new TaskProgressReported {
+            condition = Config.ETaskConditionType.BuildingUpLevelTo,
+            param1 = Config.Excel.blacksmithSettingConfig[60002].ID,
+            value = home.village.buildings.Level(60002)
+        });
         long count = saved.forged.Values.Sum();
         XPluginUtility.FireEvent(new TaskProgressReported {
             condition = Config.ETaskConditionType.BuildEquipmentTimes,
@@ -400,6 +511,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
         entity.Cancel();
 
         System.Type[] widgets = new System.Type[] {
+            typeof(UIBlacksmithUpgrade),
             typeof(UIBlacksmithConfirm),
             typeof(UIBlacksmith)
         };

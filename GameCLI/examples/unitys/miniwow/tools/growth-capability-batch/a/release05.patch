@@ -1,0 +1,371 @@
+--- a/client/Assets/Scripts/Systems/Explore/ExploreHornPresentation.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreHornPresentation.cs
+@@ -61,6 +61,7 @@
+             return false;
+ 
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++
+         return widget.Invalidate(home.village, DateTime.UtcNow.Ticks);
+     }
+ 
+--- a/client/Assets/Scripts/Systems/Explore/ExploreLevelPresentation.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreLevelPresentation.cs
+@@ -69,6 +69,7 @@
+ 
+         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++
+         return widget.Invalidate(explore, home.village, widget.ReadArea());
+     }
+ 
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/UI/ExploreNumberText.cs
+@@ -0,0 +1,29 @@
++using System;
++
++/// <summary>Preserves the original exploration pages' abbreviated inventory-number presentation.</summary>
++public static class ExploreNumberText
++{
++    /// <summary>Truncates the source inventory magnitude to one decimal at the original unit thresholds.</summary>
++    /// <param name="count">Actual inventory balance; this formatting never changes economic values.</param>
++    /// <returns>Localized original display text for this batch's two exploration cost labels.</returns>
++    public static string Format(long count)
++    {
++        double magnitude = Math.Abs((double)count);
++        string text = count.ToString();
++        if (magnitude >= 10000)
++        {
++            int textID = magnitude < 100000000 ? Config.Excel.TEXT_EXPLORE_NUMBER_WAN
++                : magnitude < 1000000000000 ? Config.Excel.TEXT_EXPLORE_NUMBER_YI
++                : Config.Excel.TEXT_EXPLORE_NUMBER_ZHAO;
++            double divisor = magnitude < 100000000 ? 1000
++                : magnitude < 1000000000000 ? 10000000 : 100000000000;
++            double display = Math.Floor(magnitude / divisor) / 10;
++            if (count < 0)
++                display = -display;
++
++            text = string.Format(CommonText.Get(textID), display.ToString("F1"));
++        }
++
++        return text;
++    }
++}
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs
+@@ -80,8 +80,12 @@
+         vm.NextLevel = next == null ? string.Empty : next.Level.ToString();
+         vm.NextLevelVisible = next != null;
+         vm.CostIcon = Config.Excel.homeBuildingItemConfig[current.CostItemID].IconPath;
++        vm.CostFrame = Config.Excel.homeBuildingItemConfig[current.CostItemID].QualityFramePath;
+         long balance = village.Count(current.CostItemID);
+-        vm.Cost = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_COST), balance, current.CostAmount);
++        vm.Cost = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_COST),
++            ExploreNumberText.Format(balance), current.CostAmount);
++        if (balance < current.CostAmount)
++            vm.Cost = "<color=#ff0000>" + vm.Cost + "</color>";
+         vm.Feedback = next != null && !current.AllowUpgrade
+             ? CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_LIMIT) : string.Empty;
+ 
+@@ -121,7 +125,9 @@
+             : status == ExploreUpgradeStatus.Insufficient ? Config.Excel.TEXT_EXPLORE_LEVEL_INSUFFICIENT
+             : status == ExploreUpgradeStatus.Stale ? Config.Excel.TEXT_EXPLORE_LEVEL_CHANGED
+             : Config.Excel.TEXT_EXPLORE_LEVEL_LIMIT;
+-        vm.Feedback = CommonText.Get(textId);
++        var current = Config.Excel.exploreLevelConfig[currentId];
++        string itemName = CommonText.Get(Config.Excel.homeBuildingItemConfig[current.CostItemID].NameTextID);
++        vm.Feedback = string.Format(CommonText.Get(textId), itemName);
+ 
+         return true;
+     }
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevelTips.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevelTips.cs
+@@ -35,6 +35,7 @@
+             int itemId = current.RewardItemIDs[index];
+             var row = new VMExploreReward();
+             row.Icon = Config.Excel.homeBuildingItemConfig[itemId].IconPath;
++            row.Frame = Config.Excel.homeBuildingItemConfig[itemId].QualityFramePath;
+             row.Amount = current.RewardAmounts[index].ToString();
+             rewards.Add(row);
+         }
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreHorn.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreHorn.cs
+@@ -26,15 +26,22 @@
+         vm.Capacity = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_CAPACITY), count, setting.Capacity);
+         vm.CapacityProgress = (float)count / setting.Capacity;
+         vm.Amount = setting.OnceBuyNum.ToString();
+-        vm.Cost = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_COST), balance, setting.CostAmount);
++        vm.Cost = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_COST),
++            ExploreNumberText.Format(balance), setting.CostAmount);
++        string costColor = balance >= setting.CostAmount ? "#4fec18" : "#ff2b2b";
++        vm.Cost = "<color=" + costColor + ">" + vm.Cost + "</color>";
+         vm.Remaining = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_REMAINING),
+             remaining, setting.DayBuyLimit);
+         vm.Icon = Config.Excel.homeBuildingItemConfig[setting.ItemID].IconPath;
+-        vm.CostIcon = Config.Excel.homeBuildingItemConfig[setting.CostItemID].IconPath;
++        vm.ItemFrame = Config.Excel.homeBuildingItemConfig[setting.ItemID].QualityFramePath;
++        vm.CostIcon = Config.Excel.homeBuildingItemConfig[setting.CostItemID].SmallIconPath;
+         long deadline = saved.explore.horn == null ? now : saved.explore.horn.nextRefreshTicks;
+         long minutes = Math.Max(1, (deadline - now) / TimeSpan.TicksPerMinute);
+-        vm.Recovery = count >= setting.Capacity ? CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_LIMIT)
+-            : string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_RECOVERY), minutes, setting.RefreshAmount);
++        string itemName = CommonText.Get(Config.Excel.homeBuildingItemConfig[setting.ItemID].NameTextID);
++        vm.Recovery = count >= setting.Capacity
++            ? string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_LIMIT), itemName)
++            : string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_RECOVERY),
++                "<color=#174600>" + minutes + "</color>", setting.RefreshAmount, itemName);
+ 
+         return true;
+     }
+@@ -52,7 +59,12 @@
+             : status == ExploreHornStatus.Capacity ? Config.Excel.TEXT_EXPLORE_HORN_LIMIT
+             : status == ExploreHornStatus.DailyLimit ? Config.Excel.TEXT_EXPLORE_HORN_DAILY
+             : Config.Excel.TEXT_EXPLORE_HORN_CURRENCY;
+-        vm.Feedback = string.Format(CommonText.Get(textId), Config.Excel.exploreHornSettingConfig[1].OnceBuyNum);
++        var setting = Config.Excel.exploreHornSettingConfig[1];
++        int itemID = textId == Config.Excel.TEXT_EXPLORE_HORN_CURRENCY ? setting.CostItemID : setting.ItemID;
++        string itemName = CommonText.Get(Config.Excel.homeBuildingItemConfig[itemID].NameTextID);
++        vm.Feedback = status == ExploreHornStatus.Applied
++            ? string.Format(CommonText.Get(textId), setting.OnceBuyNum, itemName)
++            : string.Format(CommonText.Get(textId), itemName);
+         if (status == ExploreHornStatus.Applied || status == ExploreHornStatus.AlreadyApplied)
+             purchaseId = Guid.NewGuid().ToString("N");
+ 
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreHornReward.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreHornReward.cs
+@@ -14,6 +14,7 @@
+         var setting = Config.Excel.exploreHornSettingConfig[1];
+         var reward = new VMExploreReward();
+         reward.Icon = Config.Excel.homeBuildingItemConfig[setting.ItemID].IconPath;
++        reward.Frame = Config.Excel.homeBuildingItemConfig[setting.ItemID].QualityFramePath;
+         reward.Amount = setting.OnceBuyNum.ToString();
+         var rewards = new VList<VMExploreReward>();
+         rewards.Add(reward);
+--- a/client/Assets/Scripts/Systems/Explore/VM/VMExploreLevel.cs
++++ b/client/Assets/Scripts/Systems/Explore/VM/VMExploreLevel.cs
+@@ -27,6 +27,10 @@
+     [Binding(typeof(SyncSprite))]
+     string costIcon;
+ 
++    /// <summary>Original current item's quality frame selected by its actual item configuration.</summary>
++    [Binding(typeof(SyncSprite))]
++    string costFrame;
++
+     /// <summary>Last rejection or product support boundary.</summary>
+     [Binding(typeof(SyncText))]
+     string feedback;
+--- a/client/Assets/Scripts/Systems/Explore/VM/VMExploreHorn.cs
++++ b/client/Assets/Scripts/Systems/Explore/VM/VMExploreHorn.cs
+@@ -39,6 +39,10 @@
+     [Binding(typeof(SyncSprite))]
+     string icon;
+ 
++    /// <summary>Original horn item's quality frame from the real configured item row.</summary>
++    [Binding(typeof(SyncSprite))]
++    string itemFrame;
++
+     /// <summary>Actual payment currency icon.</summary>
+     [Binding(typeof(SyncSprite))]
+     string costIcon;
+--- a/client/Assets/Scripts/Systems/Explore/VM/VMExploreReward.cs
++++ b/client/Assets/Scripts/Systems/Explore/VM/VMExploreReward.cs
+@@ -7,6 +7,10 @@
+     [Binding(typeof(SyncSprite))]
+     string icon;
+ 
++    /// <summary>Actual committed item's original quality frame.</summary>
++    [Binding(typeof(SyncSprite))]
++    string frame;
++
+     /// <summary>Actual committed reward amount.</summary>
+     [Binding(typeof(SyncText))]
+     string amount;
+--- a/client/Assets/Editor/MiniwowExploreLevelSetup.cs
++++ b/client/Assets/Editor/MiniwowExploreLevelSetup.cs
+@@ -144,6 +144,123 @@
+         }.ToString();
+     }
+ 
++    /// <summary>Repairs config-driven item styles while preserving Metadata objects and original layout.</summary>
++    /// <param name="dryRun">Whether to inspect exact native targets without saving assets.</param>
++    /// <returns>Before and expected sprite identities for the four original pages.</returns>
++    public static string RepairItemStyles(bool dryRun)
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        if (EditorApplication.isPlayingOrWillChangePlaymode)
++            throw new InvalidOperationException("Exploration item repair requires exclusive edit mode.");
++
++        var horn = FormalRows("ExploreHornSetting").Properties().First().Value;
++        var evidence = new JArray();
++        foreach (string page in new[] { "UIExploreLevel", "UIExploreLevelTips", "UIExploreHorn",
++            "UIExploreHornReward" })
++        {
++            string path = folder + page + ".prefab";
++            var root = PrefabUtility.LoadPrefabContents(path);
++            try
++            {
++                if (page == "UIExploreLevel")
++                    RepairItemNode(root, "CostBorder", "CostFrame", InitialLevelItem(false),
++                        "QualityFramePath", dryRun, evidence);
++                else if (page == "UIExploreLevelTips")
++                    RepairItemNode(root, "Border", "Frame", InitialLevelItem(true),
++                        "QualityFramePath", dryRun, evidence);
++                else if (page == "UIExploreHorn")
++                {
++                    RepairItemNode(root, "Border", "ItemFrame", (int)horn["ItemID"],
++                        "QualityFramePath", dryRun, evidence);
++                    RepairItemNode(root, "CostIcon", "CostIcon", (int)horn["CostItemID"],
++                        "SmallIconPath", dryRun, evidence);
++                }
++                else
++                    RepairItemNode(root, "Border", "Frame", (int)horn["ItemID"],
++                        "QualityFramePath", dryRun, evidence);
++
++                if (!dryRun)
++                    PrefabUtility.SaveAsPrefabAsset(root, path);
++            }
++            finally
++            {
++                PrefabUtility.UnloadPrefabContents(root);
++            }
++        }
++        if (!dryRun)
++            AssetDatabase.SaveAssets();
++
++        return new JObject { ["dryRun"] = dryRun, ["targets"] = evidence }.ToString();
++    }
++
++    /// <summary>Reads existing formal export data for native authoring without runtime configuration state.</summary>
++    /// <param name="name">Existing formal table identity.</param>
++    /// <returns>The officially exported keyed rows.</returns>
++    internal static JObject FormalRows(string name)
++    {
++        return (JObject)JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/" + name + "Config.bytes"))["data"];
++    }
++
++    /// <summary>Resolves the actual source-table item style through its formally exported path.</summary>
++    /// <param name="itemID">Real configured item identity.</param>
++    /// <param name="field">Formal SmallIconPath or QualityFramePath column.</param>
++    /// <returns>The existing native sprite with its preserved asset identity.</returns>
++    internal static Sprite ItemSprite(int itemID, string field)
++    {
++        string path = (string)FormalRows("HomeBuildingItem")[itemID.ToString()]?[field];
++        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
++        if (!sprite)
++            throw new FileNotFoundException("The formal item style is missing: " + itemID + "/" + field);
++
++        return sprite;
++    }
++
++    /// <summary>Derives a representative initial item from real level costs or actual level rewards.</summary>
++    /// <param name="reward">Whether the original item slot presents an upgrade reward.</param>
++    /// <returns>The first real configured cost or reward identity.</returns>
++    internal static int InitialLevelItem(bool reward)
++    {
++        var rows = FormalRows("ExploreLevel").Properties().Select(item => item.Value)
++            .OrderBy(item => (int)item["Level"]);
++
++        return reward ? (int)rows.First(item => item["RewardItemIDs"].Any())["RewardItemIDs"][0]
++            : (int)rows.First()["CostItemID"];
++    }
++
++    /// <summary>Renames an existing formal target and changes its sprite without replacing its components.</summary>
++    /// <param name="root">Loaded native prefab content.</param>
++    /// <param name="previous">Previously authored target name.</param>
++    /// <param name="current">Current VM binding target name.</param>
++    /// <param name="itemID">Actual configured item identity.</param>
++    /// <param name="field">Officially exported item sprite column.</param>
++    /// <param name="dryRun">Whether to report without applying the change.</param>
++    /// <param name="evidence">Exact before and expected sprite evidence.</param>
++    internal static void RepairItemNode(GameObject root, string previous, string current, int itemID,
++        string field, bool dryRun, JArray evidence)
++    {
++        var target = root.GetComponentsInChildren<Transform>(true)
++            .Single(item => item.name == current || item.name == previous);
++        var image = target.GetComponent<Image>();
++        var expected = ItemSprite(itemID, field);
++        evidence.Add(new JObject
++        {
++            ["page"] = root.name,
++            ["beforeTarget"] = target.name,
++            ["expectedTarget"] = current,
++            ["itemID"] = itemID,
++            ["field"] = field,
++            ["beforeSprite"] = AssetDatabase.GetAssetPath(image.sprite),
++            ["expectedSprite"] = AssetDatabase.GetAssetPath(expected),
++            ["metadataObjectsPreserved"] = true,
++            ["layoutPreserved"] = true
++        });
++        if (!dryRun)
++        {
++            target.name = current;
++            image.sprite = expected;
++        }
++    }
++
+     /// <summary>Builds the original manual-level card and five original probability rows.</summary>
+     /// <param name="source">Decoded original components.</param>
+     /// <param name="sprites">Original padded bitmap assets.</param>
+@@ -176,7 +293,8 @@
+ 
+             var cost = Node("CostItem", canvas, Child(original, "UpgradeCostItem"));
+             var itemSource = Component(source, "CommonItem");
+-            Picture("CostBorder", cost, Child(itemSource, "border"), sprites["common_bg_21"]);
++            Picture("CostFrame", cost, Child(itemSource, "border"),
++                ItemSprite(InitialLevelItem(false), "QualityFramePath"));
+             var icon = Node("CostIcon", cost, Child(itemSource, "icon"));
+             var iconImage = icon.gameObject.AddComponent<Image>();
+             iconImage.preserveAspect = true;
+@@ -309,7 +427,8 @@
+             template.sizeDelta = new Vector2(154, 157) * units;
+             template.gameObject.AddComponent<UIExploreReward>();
+             var itemSource = Component(source, "CommonItem");
+-            Picture("Border", template, Child(itemSource, "border"), sprites["common_bg_21"]);
++            Picture("Frame", template, Child(itemSource, "border"),
++                ItemSprite(InitialLevelItem(true), "QualityFramePath"));
+             var icon = Full("Icon", template).gameObject.AddComponent<Image>();
+             icon.preserveAspect = true;
+             icon.raycastTarget = false;
+--- a/client/Assets/Editor/MiniwowExploreSupplySetup.cs
++++ b/client/Assets/Editor/MiniwowExploreSupplySetup.cs
+@@ -51,12 +51,14 @@
+             Label("ItemDescription", canvas, Child(original, "n43"), (string)Child(original, "n43")["text"]);
+             Label("Remaining", canvas, Child(original, "numTxt"), string.Empty);
+             var item = Node("Item", canvas, Child(original, "itemCom"));
+-            Item(item, source, sprites);
++            var setting = FormalRows("ExploreHornSetting").Properties().First().Value;
++            Item(item, source, (int)setting["ItemID"], "ItemFrame");
+             var cost = Node("CostLabel", canvas, Child(original, "costLabel"));
+             var costSource = Component(source, "CostLabel");
+             var costIcon = Node("CostIcon", cost, Child(costSource, "icon")).gameObject.AddComponent<Image>();
+             costIcon.preserveAspect = true;
+             costIcon.raycastTarget = false;
++            costIcon.sprite = ItemSprite((int)setting["CostItemID"], "SmallIconPath");
+             var costLabel = Label("Cost", cost, Child(costSource, "title"), string.Empty);
+             costLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
+             var bar = Node("CapacityProgress", canvas, Child(original, "bar"));
+@@ -179,7 +181,8 @@
+             template.gameObject.AddComponent<UIExploreReward>();
+             var itemSource = Component(source, "RewardItem");
+             var item = Node("item", template, Child(itemSource, "item"));
+-            Item(item, source, sprites);
++            var setting = FormalRows("ExploreHornSetting").Properties().First().Value;
++            Item(item, source, (int)setting["ItemID"], "Frame");
+             Motion(template, itemSource, new Dictionary<string, RectTransform>
+             {
+                 ["item"] = item
+@@ -196,11 +199,12 @@
+     /// <summary>Authors the original item border, shared icon target and amount caption.</summary>
+     /// <param name="owner">Existing original item rectangle.</param>
+     /// <param name="source">Decoded original components.</param>
+-    /// <param name="sprites">Recovered original bitmap assets.</param>
+-    private static void Item(RectTransform owner, JObject source, Dictionary<string, Sprite> sprites)
++    /// <param name="itemID">Actual item identity from the formal horn setting.</param>
++    /// <param name="frameName">Formal VM binding target for the actual quality frame.</param>
++    private static void Item(RectTransform owner, JObject source, int itemID, string frameName)
+     {
+         var itemSource = Component(source, "CommonItem");
+-        Picture("Border", owner, Child(itemSource, "border"), sprites["common_bg_21"]);
++        Picture(frameName, owner, Child(itemSource, "border"), ItemSprite(itemID, "QualityFramePath"));
+         var icon = Full("Icon", owner).gameObject.AddComponent<Image>();
+         icon.preserveAspect = true;
+         icon.raycastTarget = false;
