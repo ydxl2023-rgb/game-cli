@@ -1,4 +1,3 @@
-using Oathx.Entity;
 using System.Collections;
 using Oathx.Widget;
 using UnityEngine;
@@ -71,9 +70,9 @@ public sealed class UIHospital : UIWidget<VMHospital>
 
     /// <summary>Projects committed inventory, service attributes and the current task.</summary>
     /// <param name="village">Authoritative village state.</param>
-    /// <param name="task">Current tracked task.</param>
+    /// <param name="tasks">Current tracked task and upgrade prerequisites.</param>
     /// <param name="gems">Current Home gem balance.</param>
-    public void Invalidate(HomeVillageEntity village, TaskEntity task, long gems)
+    public void Invalidate(HomeVillageEntity village, TaskCollectionEntity tasks, long gems)
     {
         var service = village.service;
         int levelNumber = village.buildings.Level(service.buildingId);
@@ -96,8 +95,8 @@ public sealed class UIHospital : UIWidget<VMHospital>
             service.recoveryPercent, service.seconds, service.price);
         vm.Gold = village.Count(village.configuration.GoldID).ToString();
         presentation.Invalidate(level.ID, village.Count(service.productId), service.price);
-        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         presentation.InvalidateUpgrade(village, tasks, level);
+        var task = tasks.GetTrackedTask();
         bool relevant = task != null && task.configuration.TaskBuildingType == Config.ETaskBuildingType.Hospital;
         vm.TaskVisible = relevant;
         vm.TaskText = relevant

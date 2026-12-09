@@ -244,7 +244,7 @@ public sealed class HospitalSystem : RuntimeSystem
         {
             var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
             var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-            hospital.Invalidate(home.village, tasks.GetTrackedTask(), home.Snapshot().profile.gem);
+            hospital.Invalidate(home.village, tasks, home.Snapshot().profile.gem);
         }
     }
 
@@ -356,7 +356,7 @@ public sealed class HospitalSystem : RuntimeSystem
         {
             var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
             var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-            widget.Invalidate(entity.village, tasks.GetTrackedTask(), entity.Snapshot().profile.gem);
+            widget.Invalidate(entity.village, tasks, entity.Snapshot().profile.gem);
             CompleteNavigation(true);
         }
         else

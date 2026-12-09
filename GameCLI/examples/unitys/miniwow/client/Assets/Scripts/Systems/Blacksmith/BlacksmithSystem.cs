@@ -23,6 +23,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
     {
         Subscribe<BlacksmithOpenRequested>(OnOpen);
         Subscribe<ReqBlacksmithClose>(OnClose);
+        Subscribe<ReqBlacksmithRefresh>(OnRefresh);
         Subscribe<ReqBlacksmithSelect>(OnSelect);
         Subscribe<ReqBlacksmithSelectHero>(OnSelectHero);
         Subscribe<ReqBlacksmithQuantity>(OnQuantity);
@@ -477,14 +478,22 @@ public sealed class BlacksmithSystem : RuntimeSystem
         return true;
     }
 
+    /// <summary>Refreshes entity inputs after a presentation tab selection.</summary>
+    /// <param name="message">Page refresh intention.</param>
+    private void OnRefresh(ReqBlacksmithRefresh message)
+    {
+        RefreshBlacksmith();
+    }
+
     /// <summary>Projects entities through Widget APIs.</summary>
     private void RefreshBlacksmith()
     {
         var ui = UISystem.GetSingleton();
         var entity = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         if (ui.TryGetWidget<UIBlacksmith>(out var page))
-            page.Invalidate(entity, home.village);
+            page.Invalidate(entity, home.village, tasks);
 
         if ((entity.selectedRecipe != 0 || entity.selectedEquipment != 0)
             && ui.TryGetWidget<UIBlacksmithConfirm>(out var confirmation))

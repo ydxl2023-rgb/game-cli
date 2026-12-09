@@ -1,4 +1,3 @@
-using Oathx.Entity;
 using System;
 using System.Linq;
 using System.Collections;
@@ -9,6 +8,9 @@ using Oathx.Widget;
 
 /// <summary>Closes only the inn page.</summary>
 public sealed class ReqInnClose : UIRequestEvent { }
+
+/// <summary>Requests current entity inputs for the selected food details.</summary>
+public sealed class ReqInnRefresh : UIRequestEvent { }
 
 /// <summary>Requests first construction.</summary>
 public sealed class ReqInnRepair : UIRequestEvent { }
@@ -97,8 +99,8 @@ public sealed class UIInn : UIWidget<VMInn>
     /// <summary>Projects committed recipes, wallets and exact service identities.</summary>
     /// <param name="inn">Existing inn rules.</param>
     /// <param name="home">Existing aggregate owner.</param>
-    /// <param name="task">Tracked task, if one exists.</param>
-    public void Invalidate(InnEntity inn, HomeEntity home, TaskEntity task)
+    /// <param name="tasks">Current tracked task and upgrade prerequisites.</param>
+    public void Invalidate(InnEntity inn, HomeEntity home, TaskCollectionEntity tasks)
     {
         if (!vm)
             return;
@@ -116,12 +118,12 @@ public sealed class UIInn : UIWidget<VMInn>
         vm.Gold = village.Count(village.configuration.GoldID).ToString();
         vm.Gem = home.Snapshot().profile.gem.ToString();
         presentation.Invalidate(level.ID, services.Sum(service => village.Count(service.productId)), selected.price);
-        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         presentation.InvalidateUpgrade(village, tasks, level);
         vm.RepairVisible = levelNumber == 0;
         vm.BusinessVisible = levelNumber > 0;
         vm.RestVisible = levelNumber > 0;
         vm.Patient = false;
+        var task = tasks.GetTrackedTask();
         bool relevant = task != null && task.configuration.TaskBuildingType == Config.ETaskBuildingType.Hotel;
         vm.TaskVisible = relevant;
         vm.TaskText = relevant
@@ -378,17 +380,15 @@ public sealed class UIInn : UIWidget<VMInn>
     /// <summary>Selects an actual food card for detail display.</summary>
     /// <param name="productId">Selected product.</param>
     /// <param name="button">Original card.</param>
-    /// <returns>Whether selection was refreshed.</returns>
+    /// <returns>Whether the refresh intention was sent.</returns>
     private bool OnProduct(int productId, Button button)
     {
         selectedProductId = productId;
-        var inn = XEntityManager.GetSingleton().QueryEntity<InnEntity>();
-        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        Invalidate(inn, home, tasks.GetTrackedTask());
+
+        bool sent = Send(new ReqInnRefresh());
         presentation.SelectProduct();
 
-        return true;
+        return sent;
     }
 
     /// <summary>Sends the actual recipe identity; animation resolves that identity's current bound material card.</summary>

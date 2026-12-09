@@ -7,6 +7,9 @@ using System.Collections;
 /// <summary>Requests closing all forge pages.</summary>
 public sealed class ReqBlacksmithClose : UIRequestEvent { }
 
+/// <summary>Requests current entity inputs for the selected presentation tab.</summary>
+public sealed class ReqBlacksmithRefresh : UIRequestEvent { }
+
 /// <summary>Requests selection of a recipe or saved equipment.</summary>
 public sealed class ReqBlacksmithSelect : UIRequestEvent
 {
@@ -98,8 +101,9 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
     /// <summary>Projects committed entity data into the selected page.</summary>
     /// <param name="forge">Recipe and transaction rules.</param>
     /// <param name="village">Committed inventory.</param>
+    /// <param name="tasks">Current upgrade prerequisites.</param>
     /// <returns>Whether the current view accepted the projection.</returns>
-    public bool Invalidate(BlacksmithEntity forge, HomeVillageEntity village)
+    public bool Invalidate(BlacksmithEntity forge, HomeVillageEntity village, TaskCollectionEntity tasks)
     {
         if (!vm)
             return false;
@@ -111,7 +115,6 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
         vm.displayedLevel = village.buildings.Level(setting.ID);
         vm.BuildingTitle = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_LEVEL), vm.displayedLevel);
         vm.RepairVisible = vm.displayedLevel == 0;
-        var tasks = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var requirement = village.GetBuildingUpgradeRequirement(setting.ID, tasks);
         int nextLevelId = setting.ID * 1000 + vm.displayedLevel + 1;
         bool nextExists = Config.Excel.homeBuildingLevelConfig.ContainsKey(nextLevelId);
@@ -185,10 +188,10 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
         return true;
     }
 
-    /// <summary>Shows the current buyer's equipment choices after a real list selection.</summary>
+    /// <summary>Selects the buyer's equipment tab for the caller's subsequent Invalidate.</summary>
     public void ShowTradingShelf()
     {
-        SelectTab(1);
+        tab = 1;
     }
 
     /// <summary>Displays a localized transaction result.</summary>
@@ -341,17 +344,14 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
         return entry;
     }
 
-    /// <summary>Refreshes the chosen display tab from authoritative entities.</summary>
+    /// <summary>Selects the display tab and requests its current entity inputs.</summary>
     /// <param name="value">Presentation tab index.</param>
-    /// <returns>Whether the display was refreshed.</returns>
+    /// <returns>Whether the refresh intention was sent.</returns>
     private bool SelectTab(int value)
     {
         tab = value;
-        var forge = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
-        var home = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        Invalidate(forge, home.village);
 
-        return true;
+        return Send(new ReqBlacksmithRefresh());
     }
 
     /// <summary>Requests construction.</summary>

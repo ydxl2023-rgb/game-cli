@@ -24,6 +24,7 @@ public sealed class InnSystem : RuntimeSystem
     {
         Subscribe<InnOpenRequested>(OnOpen);
         Subscribe<ReqInnClose>(OnClose);
+        Subscribe<ReqInnRefresh>(OnRefresh);
         Subscribe<HomeMainRequested>(OnMainRequested);
         Subscribe<ReqInnRepair>(OnRepair);
         Subscribe<ReqInnCraft>(OnCraft);
@@ -428,6 +429,13 @@ public sealed class InnSystem : RuntimeSystem
         RefreshInn();
     }
 
+    /// <summary>Refreshes entity inputs after a presentation product selection.</summary>
+    /// <param name="message">Page refresh intention.</param>
+    private void OnRefresh(ReqInnRefresh message)
+    {
+        RefreshInn();
+    }
+
     /// <summary>Projects entities into the owned widget.</summary>
     /// <returns>Whether an open page was refreshed.</returns>
     private bool RefreshInn()
@@ -438,7 +446,7 @@ public sealed class InnSystem : RuntimeSystem
         var inn = XEntityManager.GetSingleton().QueryEntity<InnEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        widget.Invalidate(inn, home, tasks.GetTrackedTask());
+        widget.Invalidate(inn, home, tasks);
 
         return true;
     }
