@@ -164,7 +164,7 @@ public static class MiniwowUiAdaptationSetup
     public static void ApplyHospitalLayouts(bool dryRun)
     {
         string[] assets = new[] {
-            "UIHomeHospitalEntry",
+            "UIHomeBuildingEntries",
             "UIHomeHospital"
         };
 
@@ -178,7 +178,7 @@ public static class MiniwowUiAdaptationSetup
         string[] assets = new[]
         {
             "UIInn",
-            "UIHomeHospitalEntry"
+            "UIHomeBuildingEntries"
         };
 
         ApplyLayouts(dryRun, assetNames: assets, reportPrefix: "inn-");
@@ -627,7 +627,7 @@ public static class MiniwowUiAdaptationSetup
         var nodes = root.GetComponentsInChildren<RectTransform>(true)
             .ToDictionary(item => AnimationUtility.CalculateTransformPath(item, root.transform));
         foreach (var safe in root.GetComponentsInChildren<SafeAreaLayout>(true)) safe.Apply(safeArea);
-        foreach (var safe in root.GetComponentsInChildren<HomeSafeArea>(true))
+        foreach (var safe in root.GetComponentsInChildren<ViewportSafeArea>(true))
         {
             var rectangle = (RectTransform)safe.transform;
             rectangle.anchorMin = safeArea.min;

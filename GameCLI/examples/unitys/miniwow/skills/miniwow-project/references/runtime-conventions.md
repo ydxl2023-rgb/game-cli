@@ -33,7 +33,7 @@ CreateRuntime 复用活动实例；DestroyRuntime 先移出活动注册，再 Sh
 
 扩展 Runtime 时，重写 InitStateMachine 必须先调用基类注册公共状态，再注册业务状态。启动失败、加载中取消及正常退出最终都必须到达 Stopped，否则管理器会永久等待销毁。加载和清理所需场景路径在启动时从配置取得并由 Runtime 持有，不依赖退出时配置表仍可用；验收必须包含失败启动和加载中退出。
 
-HomeEntity 合并原 TownEntity 的角色集合，ClearActors 只释放角色，不重置 HomeSnapshot。HomeScene、HomeNavigation 放 Home/Scene；HomeSafeArea、HomeSceneCamera 放 Home/Common。迁移保留 GUID；导航资源的历史 Town 目录不等于还存在 TownSystem。
+HomeEntity 合并原 TownEntity 的角色集合，ClearActors 只释放角色，不重置 HomeSnapshot。HomeScene、HomeNavigation 放 Home/Scene；HomeSceneCamera、HomePopupFit放Home/Common；跨功能安全区/箭头组件为Scripts/Common下ViewportSafeArea、OperationArrowRenderer。迁移保留 GUID；导航资源的历史 Town 目录不等于还存在 TownSystem。
 
 ## 配置、路由和事件
 
@@ -65,3 +65,14 @@ BuildingEntity 作为建筑集合的设计已确认；建筑解锁、升级、�
 - GameCLI verify code + verify architecture：配合编译；不能用以前的通过记录替代本次验证。
 
 这些是复现入口，不表示本次文档整理重新执行了全部 Unity 运行验收。
+
+
+## Home职责整理（2026-12-08）
+
+Hero/Building目录只归类已有身份/集合与建筑规则，不新增System或存档。HospitalEntity拥有现有制作/治疗规则，RecruitEntity.Rewards拥有首次授予和任务激活/转片规则；村庄仍以同一Snapshot/Commit保存库存、个人钱包、deadline和收据。
+
+Opening目录持有HomeOpening与专属UI/VM，Home保留既有场景/动作完成编排，HomeEntity.OpeningStorageKey解析原home.homeentity.opening，未另建OpeningSystem。所有TaskClaimed/HomeRewardsGranted的世界奖励改由UIHome序列化HomeRewardView持有，独立于开场Widget和剧情状态；设施遮挡与关闭清理保持。
+
+TaxSystem（配置10012）随Home会话安装，HomeReady恢复观察，HomeSessionClosing关闭页面；普通税页关闭仍接收真实HomeHeroTaxArrived。HomeTaxRuntime继续实际走税点与0.5秒到达等待。Home向TaxOpenRequested转交原guide；Tax只在实际页面就绪后回复HomeFacilityOpened。TaxEntity规则修改同一村庄候选，不另存税金或钱包。
+
+VillageTaskObservations位于Task，负责原村庄任务观察/首招自动领奖衔接；HomeVillageRuntime只推进世界路线。UIHomeBuildingEntries替代旧医院限定名，仍投影医院、旅店、商店、铁匠和税所。详细证据见tools/home-structure的本轮交付，历史统计/报告保留其当时名称。

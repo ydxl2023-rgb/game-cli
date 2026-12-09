@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
@@ -83,11 +83,6 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<ReqHomeSettlementUpgrade>(OnSettlementUpgrade);
         Subscribe<ReqHomeSettlementResultClose>(OnSettlementResultClose);
         Subscribe<HomeBuildingUpgradeRequested>(OnBuildingUpgrade);
-        Subscribe<HomeHeroTaxArrived>(OnHeroTaxArrived);
-        Subscribe<ReqHomeTaxReceive>(OnTaxReceive);
-        Subscribe<ReqHomeTaxClose>(OnTaxClose);
-        Subscribe<ReqHomeTaxReport>(OnTaxReport);
-        Subscribe<ReqHomeTaxReportClose>(OnTaxReportClose);
 
         return InstallHome();
     }
@@ -132,7 +127,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         if (changed)
         {
             runtime.SetInputEnabled(!visible);
-            if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry))
+            if (UISystem.GetSingleton().TryGetWidget<UIHomeBuildingEntries>(out var entry))
                 entry.ShowMap(visible);
         }
 
@@ -245,12 +240,10 @@ public sealed partial class HomeSystem : RuntimeSystem
         {
             typeof(UIHome),
             typeof(UIHomeOpening),
-            typeof(UIHomeHospitalEntry),
+            typeof(UIHomeBuildingEntries),
             typeof(UIHomeRecruitEntry),
             typeof(UIHomeSettlement),
             typeof(UIHomeSettlementUpgrade),
-            typeof(UIHomeTaxReport),
-            typeof(UIHomeTax)
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
@@ -294,6 +287,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         widget.ShowMap(false);
 
         var runtime = GetRuntime();
+        runtime.BindHome(widget);
         runtime.SetInputEnabled(false);
         UISystem.GetSingleton().OpenWidget<UIHomeOpening>(OnOpeningOpened);
 
@@ -309,11 +303,11 @@ public sealed partial class HomeSystem : RuntimeSystem
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         entity.opening.Reconcile(tasks);
         XPluginUtility.FireEvent(new TaskRewardsRegistered { receiver = entity.village });
-        HomeVillageRuntime.ReportProgress(entity.village);
+        VillageTaskObservations.ReportProgress(entity.village);
         if (entity.opening.taskCompleted)
             HomeOpeningRuntime.ReportCompletion(entity.opening);
 
-        UISystem.GetSingleton().OpenWidget<UIHomeHospitalEntry>(OnHospitalEntryOpened);
+        UISystem.GetSingleton().OpenWidget<UIHomeBuildingEntries>(OnHospitalEntryOpened);
         UISystem.GetSingleton().OpenWidget<UIHomeRecruitEntry>(OnRecruitEntryOpened);
         RefreshOpening();
         XPluginUtility.FireEvent(new HomeReady());
@@ -420,7 +414,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         if (village.awaitingRecruitmentConfirmation)
         {
             village.ConfirmRecruitment();
-            HomeVillageRuntime.ReportProgress(village);
+            VillageTaskObservations.ReportProgress(village);
         }
         else if (task.status == TaskStatus.Completed)
         {
@@ -444,7 +438,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         }
         else if (village.Execute(task.configuration.ID, tasks))
         {
-            HomeVillageRuntime.ReportProgress(village);
+            VillageTaskObservations.ReportProgress(village);
         }
         else if (!Config.Excel.villageTaskConfig.ContainsKey(task.configuration.ID)
             && task.configuration.GuideID != 0)
@@ -473,7 +467,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     private void OnVillageChanged(HomeVillageChanged message)
     {
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        HomeVillageRuntime.ReportProgress(entity.village);
+        VillageTaskObservations.ReportProgress(entity.village);
         RefreshVillage();
     }
 
@@ -505,10 +499,9 @@ public sealed partial class HomeSystem : RuntimeSystem
             overlay.InvalidateVillage(entity.village, tasks.GetTrackedTask());
 
         var ui = UISystem.GetSingleton();
-        if (ui.TryGetWidget<UIHomeHospitalEntry>(out var entry))
+        if (ui.TryGetWidget<UIHomeBuildingEntries>(out var entry))
             entry.Invalidate(entity.village, tasks);
 
-        RefreshTaxPages(entity.village);
     }
 
     /// <summary>Updates transient countdown text without resetting scene input.</summary>
@@ -557,7 +550,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         if (configuration.Rewards.Count == 0)
             return;
 
-        if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
+        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var overlay))
             overlay.PlayTaskRewards(configuration);
     }
 
@@ -565,7 +558,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="message">Committed rewards from the owning transaction.</param>
     private void OnRewardsGranted(HomeRewardsGranted message)
     {
-        if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
+        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var overlay))
             overlay.PlayRewards(message.rewards);
     }
 
@@ -596,7 +589,7 @@ public sealed partial class HomeSystem : RuntimeSystem
 
     /// <summary>Connects the hospital entry to its scene and current feature state.</summary>
     /// <param name="widget">Newly initialized entry.</param>
-    private void OnHospitalEntryOpened(UIHomeHospitalEntry widget)
+    private void OnHospitalEntryOpened(UIHomeBuildingEntries widget)
     {
         if (widget)
         {
@@ -631,14 +624,6 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         if (message.action.operation == TaskPresentation.ShowMain)
         {
-            System.Type[] widgets = new System.Type[]
-            {
-                typeof(UIHomeTaxReport),
-                typeof(UIHomeTax)
-            };
-
-            UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
-            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10003, visible = false });
             XPluginUtility.FireEvent(new HomeMainRequested());
             message.accepted = true;
             message.action.Complete(true);
@@ -661,6 +646,17 @@ public sealed partial class HomeSystem : RuntimeSystem
         message.accepted = true;
         residentGuide = message.action;
         runtime.NavigateResident(buildingId, residentGuide);
+    }
+
+    /// <summary>Forwards a world entrance to the independent tax owner.</summary>
+    /// <param name="guide">Original optional navigation identity.</param>
+    /// <returns>Whether that owner accepted the intention.</returns>
+    private bool OpenTax(TaskPresentationAction guide = null)
+    {
+        var request = new TaxOpenRequested { guide = guide };
+        XPluginUtility.FireEvent(request);
+
+        return request.accepted;
     }
 
     /// <summary>Lets an available configured conversation own its resident before ordinary facility navigation.</summary>
@@ -796,7 +792,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         else
             facilityPages.Remove(message.systemId);
 
-        if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
+        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var overlay))
             overlay.CoverTaskRewards(facilityPages.Count > 0);
 
         if (message.systemId == 10008)
@@ -837,7 +833,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         bool gatheringOnly = facilityPages.Count == 1 && facilityPages.Contains(10011)
             && GetRuntime().IsGatheringPresented();
         bool covered = facilityPages.Count > 0 && !gatheringOnly;
-        if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry))
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeBuildingEntries>(out var entry))
             entry.ShowFacility(covered);
     }
 
@@ -861,7 +857,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="message">Exact hospital transaction presentation request.</param>
     private void OnHospitalIncomePresentation(HospitalIncomePresentationRequested message)
     {
-        if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry)
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeBuildingEntries>(out var entry)
             && entry.PlayIncome(message))
             return;
 
@@ -872,7 +868,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="message">Exact frozen inn collection request.</param>
     private void OnInnIncomePresentation(InnIncomePresentationRequested message)
     {
-        if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry)
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeBuildingEntries>(out var entry)
             && entry.PlayIncome(message))
             return;
 
@@ -892,7 +888,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     private void OnHospitalRepairPresentation(HospitalRepairPresentationRequested message)
     {
         var ui = UISystem.GetSingleton();
-        if (ui.TryGetWidget<UIHomeHospitalEntry>(out var entry))
+        if (ui.TryGetWidget<UIHomeBuildingEntries>(out var entry))
         {
             if (message.affordable)
                 entry.PlayRepair(message.buildingId);

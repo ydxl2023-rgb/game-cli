@@ -78,7 +78,7 @@ public static class MiniwowChapterProbe
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var scene = UnityEngine.Object.FindObjectOfType<HomeScene>();
-        var entry = UnityEngine.Object.FindObjectOfType<UIHomeHospitalEntry>();
+        var entry = UnityEngine.Object.FindObjectOfType<UIHomeBuildingEntries>();
         var save = home.village.Snapshot();
         var tracked = tasks.GetTrackedTask();
         var buttons = UnityEngine.Object.FindObjectsOfType<Button>();
@@ -136,7 +136,7 @@ public static class MiniwowChapterProbe
     /// <summary>Reads authored passive-marker visibility and geometry without changing bindings.</summary>
     /// <param name="entry">Live page owned by Home.</param>
     /// <returns>The actual root geometry, text and hit-test flags.</returns>
-    private static object Markers(UIHomeHospitalEntry entry)
+    private static object Markers(UIHomeBuildingEntries entry)
     {
         var binding = new SerializedObject(entry);
 

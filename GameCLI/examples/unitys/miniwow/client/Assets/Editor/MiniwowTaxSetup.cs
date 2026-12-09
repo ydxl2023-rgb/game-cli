@@ -14,10 +14,10 @@ public static class MiniwowTaxSetup
     private const string toolsPath = "../tools/dungeon-tax-batch/b/";
 
     /// <summary>Existing original Home entrance projection prefab.</summary>
-    private const string entryPath = "Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab";
+    private const string entryPath = "Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab";
 
     /// <summary>Native template consumed by the existing ScrollRect synchronizer.</summary>
-    private const string rowPath = "Assets/Data/Widgets/Home/Tax/UIHomeTaxRecord.prefab";
+    private const string rowPath = "Assets/Data/Widgets/Tax/Tax/UIHomeTaxRecord.prefab";
 
     /// <summary>Imports original sprites before the formal UGUI importer resolves their native references.</summary>
     /// <returns>Whether the native sprite import completed.</returns>
@@ -36,8 +36,8 @@ public static class MiniwowTaxSetup
         return new JObject
         {
             ["source"] = toolsPath + "source-tax-ui.json",
-            ["incomeExists"] = File.Exists("Assets/Data/Widgets/Home/UIHomeTax.prefab"),
-            ["reportExists"] = File.Exists("Assets/Data/Widgets/Home/UIHomeTaxReport.prefab"),
+            ["incomeExists"] = File.Exists("Assets/Data/Widgets/Tax/UIHomeTax.prefab"),
+            ["reportExists"] = File.Exists("Assets/Data/Widgets/Tax/UIHomeTaxReport.prefab"),
             ["rowExists"] = File.Exists(rowPath),
             ["scene"] = "Assets/Data/Jsons/Excels/SceneConfig.bytes",
             ["writes"] = new JArray("tax widgets", "Home tax points and entrance", entryPath)
@@ -248,7 +248,7 @@ public static class MiniwowTaxSetup
             var safe = root.transform.Find("TaxSafeArea") as RectTransform;
             if (!safe)
             {
-                safe = new GameObject("TaxSafeArea", typeof(RectTransform), typeof(HomeSafeArea))
+                safe = new GameObject("TaxSafeArea", typeof(RectTransform), typeof(ViewportSafeArea))
                     .GetComponent<RectTransform>();
                 safe.SetParent(root.transform, false);
             }
@@ -383,7 +383,7 @@ public static class MiniwowTaxSetup
         var root = PrefabUtility.LoadPrefabContents(entryPath);
         try
         {
-            var widget = root.GetComponent<UIHomeHospitalEntry>();
+            var widget = root.GetComponent<UIHomeBuildingEntries>();
             var fields = new SerializedObject(widget);
             var target = fields.FindProperty("taxEntry").objectReferenceValue as RectTransform;
             if (!target)

@@ -472,7 +472,7 @@ public static class MiniwowExploreLevelSetup
             shade.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
 
         var safe = Full("SafeArea", root.transform);
-        safe.gameObject.AddComponent<HomeSafeArea>();
+        safe.gameObject.AddComponent<ViewportSafeArea>();
 
         return root;
     }

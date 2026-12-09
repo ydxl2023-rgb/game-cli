@@ -26,7 +26,7 @@ def main():
     tasks = table("TaskConfig")
     items = table(args.item_table)
     rewards = sorted({reward["Id"] for ident in chapter for reward in tasks[str(ident)]["Rewards"]})
-    prefab = CLIENT / "Assets/Data/Widgets/Home/UIHomeOpening.prefab"
+    prefab = CLIENT / "Assets/Data/Widgets/Opening/UIHomeOpening.prefab"
     inputs.append(prefab)
     contents = prefab.read_text(encoding="utf-8")
     data = bytes.fromhex(re.search(r"^  rewardItemIds: ([0-9a-fA-F]+)$", contents, re.M)[1])

@@ -88,8 +88,8 @@ class PageCases(module.DungeonReview):
             "candidate04AllVisualsPassed": False})
 
     def exercise(self):
-        tax_path = "Assets/Data/Widgets/Home/UIHomeTax.prefab"
-        report_path = "Assets/Data/Widgets/Home/UIHomeTaxReport.prefab"
+        tax_path = "Assets/Data/Widgets/Tax/UIHomeTax.prefab"
+        report_path = "Assets/Data/Widgets/Tax/UIHomeTaxReport.prefab"
         map_path = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab"
         # Fail one real native tax load and then recover through its original entrance.
         self.begin_recording(self.stamp("actual-tax-page-null-and-late"))

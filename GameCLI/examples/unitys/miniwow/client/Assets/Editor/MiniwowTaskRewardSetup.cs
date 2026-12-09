@@ -67,7 +67,7 @@ public static class MiniwowTaskRewardSetup
             }
 
             bool dryRun = (bool)input["dryRun"];
-            const string prefabPath = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
+            const string prefabPath = "Assets/Data/Widgets/Opening/UIHomeOpening.prefab";
             string guid = AssetDatabase.AssetPathToGUID(prefabPath);
             if (!dryRun)
                 MiniwowStoryDetailsSetup.RefreshRewardItems();

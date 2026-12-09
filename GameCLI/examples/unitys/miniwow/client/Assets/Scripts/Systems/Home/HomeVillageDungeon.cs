@@ -3,70 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
 
-/// <summary>One hero's conserved share of a completed random-battle lane.</summary>
-public sealed class HomeHeroTaxSave
-{
-    /// <summary>Unique attempt and owned-hero income receipt.</summary>
-    public string receiptId
-    { get; set; }
-
-    /// <summary>Discovery instance that produced this share.</summary>
-    public string eventId
-    { get; set; }
-
-    /// <summary>Paid battle attempt that produced this share.</summary>
-    public string attemptId
-    { get; set; }
-
-    /// <summary>Actual participating owned hero.</summary>
-    public int heroId
-    { get; set; }
-
-    /// <summary>Frozen lane identity.</summary>
-    public int lane
-    { get; set; }
-
-    /// <summary>Frozen slot used to allocate the division remainder.</summary>
-    public int slot
-    { get; set; }
-
-    /// <summary>Gross gold allocated from unique killed enemy instances.</summary>
-    public long gross
-    { get; set; }
-
-    /// <summary>Net gold already committed to the personal hero wallet.</summary>
-    public long net
-    { get; set; }
-
-    /// <summary>Frozen floor-rounded tax withheld from gross gold.</summary>
-    public long tax
-    { get; set; }
-
-    /// <summary>Whether a real village tax-point arrival delivered this tax.</summary>
-    public bool submitted
-    { get; set; }
-}
-
-/// <summary>Tax ledger owned by the existing atomic village save.</summary>
-public sealed class HomeTaxSave
-{
-    /// <summary>Delivered tax available for manual collection.</summary>
-    public long balance
-    { get; set; }
-
-    /// <summary>Number of successful nonempty manual tax collections.</summary>
-    public long collections
-    { get; set; }
-
-    /// <summary>Individual conserved income and delivery receipts.</summary>
-    public Dictionary<string, HomeHeroTaxSave> entries
-    { get; set; } = new Dictionary<string, HomeHeroTaxSave>();
-
-    /// <summary>Manual collection receipts that prevent repeated credits.</summary>
-    public Dictionary<string, long> collectionReceipts
-    { get; set; } = new Dictionary<string, long>();
-}
-
 /// <summary>Random encounters and tax use the existing village transaction boundary.</summary>
 public sealed partial class HomeVillageEntity
 {
@@ -111,44 +47,6 @@ public sealed partial class HomeVillageEntity
         return CaptureTaxes().Where(entry => !entry.submitted && entry.tax > 0).ToArray();
     }
 
-    /// <summary>Moves withheld tax to the village balance exactly once after real arrival.</summary>
-    /// <param name="heroId">Actual hero at the original tax point.</param>
-    /// <param name="receiptId">Income receipt carried by this route.</param>
-    /// <returns>Whether this delivery committed.</returns>
-    public bool SubmitHeroTax(int heroId, string receiptId)
-    {
-        if (string.IsNullOrEmpty(receiptId) || !state.tax.entries.TryGetValue(receiptId, out var entry)
-            || entry.heroId != heroId || entry.submitted || entry.tax <= 0)
-            return false;
-
-        var next = Snapshot();
-        next.tax.entries[receiptId].submitted = true;
-        next.tax.balance = checked(next.tax.balance + entry.tax);
-        Commit(next);
-
-        return true;
-    }
-
-    /// <summary>Collects delivered tax with a separate nonempty collection receipt.</summary>
-    /// <param name="receiptId">Unique request identity retained for repeated delivery.</param>
-    /// <param name="amount">Balance frozen by the actual receive button.</param>
-    /// <returns>Whether player gold and the collection observation committed.</returns>
-    public bool ReceiveTax(string receiptId, long amount)
-    {
-        if (string.IsNullOrEmpty(receiptId) || state.tax.collectionReceipts.ContainsKey(receiptId)
-            || amount <= 0 || amount > state.tax.balance)
-            return false;
-
-        var next = Snapshot();
-        next.tax.balance -= amount;
-        next.tax.collections = checked(next.tax.collections + 1);
-        next.tax.collectionReceipts.Add(receiptId, amount);
-        Add(next, configuration.GoldID, amount);
-        Commit(next);
-
-        return true;
-    }
-
     /// <summary>Claims the original event reward separately from monster gold and tax.</summary>
     /// <param name="eventId">Victorious discovery instance selected on the original map.</param>
     /// <returns>Whether this one-time event claim committed.</returns>
@@ -181,6 +79,36 @@ public sealed partial class HomeVillageEntity
 
         var next = Snapshot();
         next.explore.randomEvents[eventId].status = ExploreRandomEventStatus.Available;
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Moves withheld tax to the village balance exactly once after real arrival.</summary>
+    /// <param name="heroId">Actual hero at the original tax point.</param>
+    /// <param name="receiptId">Income receipt carried by this route.</param>
+    /// <returns>Whether this delivery committed.</returns>
+    public bool SubmitHeroTax(int heroId, string receiptId)
+    {
+        var next = Snapshot();
+        if (!TaxEntity.SubmitHeroTax(next, heroId, receiptId))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Collects delivered tax with a separate nonempty collection receipt.</summary>
+    /// <param name="receiptId">Unique request identity retained for repeated delivery.</param>
+    /// <param name="amount">Balance frozen by the actual receive button.</param>
+    /// <returns>Whether player gold and the collection observation committed.</returns>
+    public bool ReceiveTax(string receiptId, long amount)
+    {
+        var next = Snapshot();
+        if (!TaxEntity.ReceiveTax(next, receiptId, amount, configuration.GoldID))
+            return false;
+
         Commit(next);
 
         return true;
@@ -240,42 +168,7 @@ public sealed partial class HomeVillageEntity
         var next = Snapshot();
         settled.rewardCount = 0;
         settled.grantedRewards = new List<FightReward>();
-        foreach (var lane in settled.formation.Where(lane => lane.won == true))
-        {
-            var killed = new HashSet<int>(lane.encounters.SelectMany(room => room.rounds)
-                .SelectMany(round => round.actions).SelectMany(action => action.effects)
-                .SelectMany(effect => effect.targets).Where(target => target.health == 0)
-                .Select(target => target.instanceId));
-            long gross = lane.encounters.SelectMany(room => room.enemies)
-                .Where(enemy => killed.Contains(enemy.instanceId)).GroupBy(enemy => enemy.instanceId)
-                .Sum(group => group.First().gold);
-            var members = lane.GetMembers().OrderBy(member => member.slot).ToArray();
-            for (int index = 0; index < members.Length; index++)
-            {
-                var member = members[index];
-                long share = gross / members.Length + (index < gross % members.Length ? 1 : 0);
-                long tax = checked(share * settled.taxRate) / 100;
-                long net = share - tax;
-                string receipt = settled.attemptId + ":" + member.ownedHeroId;
-                next.tax.entries.Add(receipt, new HomeHeroTaxSave
-                {
-                    receiptId = receipt,
-                    eventId = settled.eventId,
-                    attemptId = settled.attemptId,
-                    heroId = member.ownedHeroId,
-                    lane = lane.id,
-                    slot = member.slot,
-                    gross = share,
-                    net = net,
-                    tax = tax,
-                    submitted = tax == 0
-                });
-                if (member.ownedHeroId == next.heroId)
-                    next.heroGold = checked(next.heroGold + net);
-                else
-                    next.heroGoldById[member.ownedHeroId] = checked(ReadHeroGold(next, member.ownedHeroId) + net);
-            }
-        }
+        TaxEntity.AccrueBattleIncome(next, settled);
         var randomEvent = next.explore.randomEvents[report.eventId];
         randomEvent.status = settled.won ? ExploreRandomEventStatus.Reward : ExploreRandomEventStatus.Available;
         if (settled.won)

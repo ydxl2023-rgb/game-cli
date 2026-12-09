@@ -1,7 +1,7 @@
 from pathlib import Path
 import difflib,json
 root=Path.cwd();out=root/'tools/growth-capability-batch/b';base=out/'base';candidate=out/'candidate'
-paths=['client/Assets/Scripts/Systems/Home/BuildingEntity.cs','client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs','client/Assets/Scripts/Systems/Home/HomeSystem.Settlement.cs','client/Assets/Scripts/Common/ConsumablePagePresentation.cs','client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs','client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs','client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs','client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmith.cs']
+paths=['client/Assets/Scripts/Systems/Building/BuildingEntity.cs','client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs','client/Assets/Scripts/Systems/Home/HomeSystem.Settlement.cs','client/Assets/Scripts/Common/ConsumablePagePresentation.cs','client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs','client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs','client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs','client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmith.cs']
 for rel in paths:
  for folder in [base,candidate]:
   p=folder/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text((root/rel).read_text(encoding='utf8'),encoding='utf8')

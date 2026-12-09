@@ -84,6 +84,10 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     private string entryOrder;
 
+    /// <summary>Home-owned world reward scatter, independent of opening story lifetime.</summary>
+    [SerializeField]
+    private HomeRewardView rewards;
+
     /// <summary>Resets transient page presentation on activation.</summary>
     /// <returns>Whether the page became active.</returns>
     public override bool Active()
@@ -102,8 +106,37 @@ public sealed class UIHome : UIWidget<VMHome>
     public override void Unref(VM model)
     {
         settlementButton.onClick.RemoveListener(OnSettlementClick);
+        rewards.Clear();
 
         base.Unref(model);
+    }
+
+    /// <summary>Attaches the original Home world projection to its persistent reward view.</summary>
+    /// <param name="scene">Actual ready Home scene.</param>
+    public void BindWorld(HomeScene scene)
+    {
+        rewards.BindScene(scene);
+    }
+
+    /// <summary>Projects one committed task reward without changing inventory.</summary>
+    /// <param name="configuration">Claimed task configuration.</param>
+    public void PlayTaskRewards(Config.Task configuration)
+    {
+        rewards.PlayTaskRewards(configuration);
+    }
+
+    /// <summary>Projects already committed event or tax rewards.</summary>
+    /// <param name="values">Actual committed quantities.</param>
+    public void PlayRewards(HomeReward[] values)
+    {
+        rewards.PlayRewards(values);
+    }
+
+    /// <summary>Defers only reward animation while a facility covers the scene.</summary>
+    /// <param name="covered">Whether an interior owns the screen.</param>
+    public void CoverTaskRewards(bool covered)
+    {
+        rewards.CoverTaskRewards(covered);
     }
 
     /// <summary>Displays the authoritative selected task and opening HUD visibility.</summary>

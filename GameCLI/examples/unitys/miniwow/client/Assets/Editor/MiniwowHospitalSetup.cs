@@ -241,7 +241,7 @@ public static class MiniwowHospitalSetup
     /// <summary>Binds the world entry controls without changing its full-stretch root.</summary>
     private static void BindEntry()
     {
-        const string path = "Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab";
+        const string path = "Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
         try
         {
@@ -255,7 +255,7 @@ public static class MiniwowHospitalSetup
             var coin = (RectTransform)nodes["Coin"];
             coin.anchorMin = bubble.anchorMin;
             coin.anchorMax = bubble.anchorMax;
-            var binding = new SerializedObject(root.GetComponent<UIHomeHospitalEntry>());
+            var binding = new SerializedObject(root.GetComponent<UIHomeBuildingEntries>());
             binding.FindProperty("bubble").objectReferenceValue = bubble;
             binding.FindProperty("buildingTitle").objectReferenceValue = title.transform.parent;
             foreach (string name in new[] { "MerchantEntry", "ForgeEntry", "HotelEntry" })

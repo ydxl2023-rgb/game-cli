@@ -1,0 +1,51 @@
+{
+  "action": "scan",
+  "depth": "quick",
+  "mode": "ui-motion",
+  "cache_hit": false,
+  "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HomeStructure\\media\\tax-reward-final1920.mp4",
+  "project_root": "D:\\sv_client\\game-cli",
+  "output_dir": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\tax-reward-final1920\\quick",
+  "ffmpeg_source": "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin",
+  "metadata": {
+    "duration_seconds": 5.32,
+    "width": 720,
+    "height": 1280,
+    "frame_rate": 17.857,
+    "codec": "h264"
+  },
+  "timeline_atlases": [
+    {
+      "image": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\tax-reward-final1920\\quick\\timeline-atlas-01.jpg",
+      "index": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\tax-reward-final1920\\quick\\timeline-atlas-01.txt",
+      "frame_count": 20,
+      "start_seconds": 0.0,
+      "end_seconds": 5.32
+    }
+  ],
+  "candidates": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 2.3,
+      "duration_seconds": 2.3
+    },
+    {
+      "start_seconds": 2.6,
+      "end_seconds": 3.5,
+      "duration_seconds": 0.9
+    },
+    {
+      "start_seconds": 4.6,
+      "end_seconds": 5.32,
+      "duration_seconds": 0.72
+    }
+  ],
+  "candidate_count": 3,
+  "atlas_count": 1,
+  "image_files": [
+    "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\tax-reward-final1920\\quick\\timeline-atlas-01.jpg"
+  ],
+  "index_files": [
+    "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\tax-reward-final1920\\quick\\timeline-atlas-01.txt"
+  ]
+}

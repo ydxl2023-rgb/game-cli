@@ -102,7 +102,7 @@ Town 第一阶段已接入，见 [Town 开发与验收记录](../../tools/town/R
 
 - **Entity** 拥有业务状态、校验、规则、条件计算与事务；**System** 编排流程和通知；**UIWidget** 接收用户意图及刷新、维护 **VM** 的展示绑定。System 不读取或缓存 VM。
 - 产品业务系统统一继承 `Assets/Scripts/Systems/RuntimeSystem.cs`，由它继承 XEventModule；HomeSystem 已采用此结构，HomeRuntime 不继承系统基类。基类沿用 development 的 LoadSystem/UnloadSystem 调度接口，帧末回调不代表场景或 UI 异步就绪，HomeSystem 查询 RuntimeManager 中 HomeRuntime 的真实就绪状态。GamePlugin 仍负责初始装配，不为使用基类而重复加载系统。
-- 手写系统代码按 `<System>/<System>System.cs`、`<System>Entity.cs`、其他逻辑、`VM/`、`UI/` 组织。按用户约定，Home 的非业务通用组件（HomeSafeArea、HomeSceneCamera 等）放在 `Home/Common/`。GamePlugin 只承担插件生命周期与依赖装配，UISender 使用独立 GameUISender 类实现，不由 GamePlugin 直接实现；GameUISender 与 GameUILoader 均放在 GamePlugin.cs 中，独立职责不要求拆分文件。不要照搬原作 Proxy 单例或 FairyGUI 结构。
+- 手写系统代码按 `<System>/<System>System.cs`、`<System>Entity.cs`、其他逻辑、`VM/`、`UI/` 组织。按用户约定，Home专用技术组件（HomeSceneCamera、HomePopupFit）放在 `Home/Common/`；跨功能复用的ViewportSafeArea和OperationArrowRenderer放全局`Scripts/Common/`。GamePlugin 只承担插件生命周期与依赖装配，UISender 使用独立 GameUISender 类实现，不由 GamePlugin 直接实现；GameUISender 与 GameUILoader 均放在 GamePlugin.cs 中，独立职责不要求拆分文件。不要照搬原作 Proxy 单例或 FairyGUI 结构。
 - 数值、配方、开放条件、奖励和可配置展示先建立本产品 Excel 源表与稳定 ID，再导表并接入。固定文案遵循共享多语言规则；不要直接修改 development 的业务数据作为本产品实现，也不以运行时硬编码掩盖缺表。
 - 复杂构造与对象初始化器使用多行排版，每个成员赋值独占一行。配置对象先用有意义的局部变量构造，再传给 Startup 等方法；不要把嵌套构造、多项初始化与方法调用挤在同一行。
 - 优先复用现有框架的生命周期、事件、资源加载、Widget/VM 和列表能力。业务需求先在本产品实现；框架包修改须有具体缺口与影响范围，不顺手改其他项目。

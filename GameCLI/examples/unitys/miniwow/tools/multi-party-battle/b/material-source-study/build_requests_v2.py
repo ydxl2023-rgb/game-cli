@@ -49,7 +49,7 @@ resources.append(resource)
 (HERE / "resource-request-v2.json").write_text(json.dumps(resources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 display = read("client/Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes")["data"]
-prefab = (ROOT / "client/Assets/Data/Widgets/Home/UIHomeOpening.prefab").read_text(encoding="utf-8-sig")
+prefab = (ROOT / "client/Assets/Data/Widgets/Opening/UIHomeOpening.prefab").read_text(encoding="utf-8-sig")
 packed = re.search(r"^  rewardItemIds: ([0-9a-f]+)$", prefab, re.M).group(1)
 raw_ids = bytes.fromhex(packed)
 ids = [int.from_bytes(raw_ids[index:index + 4], "little") for index in range(0, len(raw_ids), 4)]

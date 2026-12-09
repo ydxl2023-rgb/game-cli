@@ -225,36 +225,6 @@ public sealed class HomeVillageRuntime
         return true;
     }
 
-    /// <summary>Replays absolute committed business observations after a transaction or restore.</summary>
-    /// <param name="village">Authoritative village state.</param>
-    public static void ReportProgress(HomeVillageEntity village)
-    {
-        var settlement = new TaskProgressReported {
-            condition = Config.ETaskConditionType.GuildLevelTo,
-            value = village.settlementLevel
-        };
-
-        XPluginUtility.FireEvent(settlement);
-
-        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        foreach (var step in Config.Excel.villageTaskConfig.Values)
-        {
-            var task = Config.Excel.taskConfig[step.ID];
-
-            var observation = new TaskProgressReported {
-                condition = task.TaskConditionType,
-                param1 = task.Param1,
-                value = village.Progress((HomeVillageAction)step.Action)
-            };
-
-            XPluginUtility.FireEvent(observation);
-            if ((HomeVillageAction)step.Action == HomeVillageAction.Recruit
-                && observation.value > 0 && !village.awaitingRecruitmentConfirmation
-                && tasks.GetTask(step.ID).status == TaskStatus.Completed)
-                XPluginUtility.PostEvent(new TaskClaimRequested { taskId = step.ID });
-        }
-    }
-
     /// <summary>Moves the excursion actor using the original village navigation.</summary>
     /// <param name="home">Current authoritative world data.</param>
     private void MoveExplorer(HomeEntity home)

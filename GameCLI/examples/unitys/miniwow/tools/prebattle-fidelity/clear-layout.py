@@ -19,6 +19,6 @@ layout=dict(schemaVersion='1',uiName='UIClearOperation',referenceResolution=dict
 assets=[]
 for name,file in [('ClearClick','Building/images/hub_button_15_1.png'),('OperationHintBackground','Guide/Images/hub_bg_23.png')]:
     assets.append(dict(id=name,file='../../extracted-resources/fairygui/'+file,
-                       path='Assets/Data/Widgets/Home/Opening/'+Path(file).name,usedBy=[name]))
+                       path='Assets/Data/Widgets/Opening/Opening/'+Path(file).name,usedBy=[name]))
 (OUT/'clear-ui.json').write_text(json.dumps(layout),encoding='utf8')
 (OUT/'clear-materials.json').write_text(json.dumps(dict(schemaVersion='1',uiName='UIClearOperation',assets=assets)),encoding='utf8')

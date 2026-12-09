@@ -164,7 +164,7 @@ public sealed class HomeScene : MonoBehaviour
 
     /// <summary>Explicit authoring bindings for logical actors and their views.</summary>
     [SerializeField]
-    private TownActorBinding[] actors;
+    private HomeActorBinding[] actors;
 
     /// <summary>Stable building instance identifier from the recovered building table.</summary>
     [SerializeField]
@@ -362,7 +362,7 @@ public sealed class HomeScene : MonoBehaviour
             || actors == null)
             return false;
 
-        foreach (TownActorBinding binding in actors)
+        foreach (HomeActorBinding binding in actors)
         {
             if (binding == null || !binding.Bind(entity))
             {
@@ -686,7 +686,7 @@ public sealed class HomeScene : MonoBehaviour
             playerNavigation.enabled = false;
         if (actors != null)
         {
-            foreach (TownActorBinding binding in actors)
+            foreach (HomeActorBinding binding in actors)
                 binding?.Unbind();
         }
     }
@@ -1103,7 +1103,7 @@ public sealed class HomeScene : MonoBehaviour
 
 /// <summary>Converts scene authoring into detached actor data and binds its view.</summary>
 [System.Serializable]
-public sealed class TownActorBinding
+public sealed class HomeActorBinding
 {
     /// <summary>Stable actor instance identity.</summary>
     [SerializeField]

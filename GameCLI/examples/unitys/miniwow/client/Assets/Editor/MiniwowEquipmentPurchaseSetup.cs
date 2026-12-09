@@ -298,7 +298,7 @@ public static class MiniwowEquipmentPurchaseSetup
         {
             "Assets/Data/Widgets/Common/Icons/big_gold.png",
             "Assets/Data/Widgets/Common/Icons/small_gold.png",
-            "Assets/Data/Widgets/Home/Story/common_bg_13.png",
+            "Assets/Data/Widgets/Opening/Story/common_bg_13.png",
             "Assets/Data/Widgets/Common/Icons/common_bg_21.png",
             "Assets/Data/Widgets/Common/Icons/Equipment_110001.png",
             "Assets/Data/Widgets/Common/Icons/shop_title_1.png",
@@ -483,7 +483,7 @@ public static class MiniwowEquipmentPurchaseSetup
         var original = Component(source, "BuyEquipmentBubble");
         var bubble = Template("OriginalBuyEquipmentBubble", root, original);
         var backdrop = Picture(bubble, Child(original, "n1"),
-            "Assets/Data/Widgets/Home/Story/common_bg_13.png");
+            "Assets/Data/Widgets/Opening/Story/common_bg_13.png");
         Picture(bubble, Child(original, "n2"), outputPath + "Images/common_bg_13_1_flipped.png");
         var content = Caption(bubble, Child(original, "Content"));
         var equipment = Rect("Equipment", bubble);

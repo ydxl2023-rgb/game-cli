@@ -99,7 +99,7 @@ public sealed class RecruitSave
 
 /// <summary>Owns interaction selection and atomic recruitment rules.</summary>
 [Initialize(InstallType.Startup, true)]
-public sealed class RecruitEntity : XEntity
+public sealed partial class RecruitEntity : XEntity
 {
     /// <summary>Selected conversation, or zero when no page owns a selection.</summary>
     public int selectedStep
@@ -314,6 +314,36 @@ public sealed class RecruitEntity : XEntity
         next.recruit.pendingHorn = 0;
 
         return true;
+    }
+
+    /// <summary>Computes the existing recruitment interaction eligibility independently of its screen projection.</summary>
+    /// <param name="stepId">Authored interaction configuration.</param>
+    /// <param name="resident">Whether the original resident conversation selects the current step.</param>
+    /// <param name="saved">Detached village data.</param>
+    /// <param name="tasks">Current claimed prerequisites.</param>
+    /// <param name="home">Existing actor identity owner for arrival qualification.</param>
+    /// <returns>Whether the existing world bubble is available.</returns>
+    public bool CanShowWorldEntry(int stepId, bool resident, HomeVillageSave saved,
+        TaskCollectionEntity tasks, HomeEntity home)
+    {
+        var step = Config.Excel.recruitStepConfig[stepId];
+        if (resident)
+            step = FindStep(step.BuildingID, saved, tasks);
+
+        if (step == null)
+            return false;
+
+        bool regular = (RecruitStepKind)step.Kind == RecruitStepKind.Call && saved.recruit.regularCount > 0;
+        bool visible = tasks.IsClaimed(step.RequiredTaskID)
+            && (regular || !saved.recruit.completed.Contains(step.ID));
+        if ((RecruitStepKind)step.Kind == RecruitStepKind.Receive)
+        {
+            var definition = Config.Excel.recruitHeroConfig[step.HeroID];
+            var actor = home.FindActor(definition.ActorID);
+            visible &= actor.phase == ActorPhase.Waiting;
+        }
+
+        return visible;
     }
 
     /// <summary>Checks the configured facility prerequisite before offering or committing its conversation.</summary>

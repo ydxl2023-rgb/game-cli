@@ -138,6 +138,13 @@ public sealed class HomeEntity : XEntity
         base.Destroy();
     }
 
+    /// <summary>Preserves the existing aggregate-owned opening key when its rule source moves directories.</summary>
+    /// <returns>The unchanged product storage key.</returns>
+    public static string OpeningStorageKey()
+    {
+        return StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening);
+    }
+
     /// <summary>Initializes once from the exported product workbook; invalid data never falls back.</summary>
     /// <param name="json">Exported Home configuration payload.</param>
     /// <returns>Whether configuration has been initialized.</returns>

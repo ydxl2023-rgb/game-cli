@@ -17,7 +17,7 @@ public static class MiniwowPrebattleSetup
     private const string request = "../tools/prebattle-fidelity/install.request";
 
     /// <summary>Formal opening widget asset.</summary>
-    private const string prefabPath = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
+    private const string prefabPath = "Assets/Data/Widgets/Opening/UIHomeOpening.prefab";
 
     /// <summary>Registers edit-time request handling.</summary>
     static MiniwowPrebattleSetup()
@@ -172,7 +172,7 @@ public static class MiniwowPrebattleSetup
         {
             var animator = effect.transform.Find("Effect/ui").gameObject.AddComponent<Animator>();
             animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
-                "Assets/Data/Widgets/Home/Opening/GuideArrow.controller");
+                "Assets/Data/Widgets/Opening/Opening/GuideArrow.controller");
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             animator.updateMode = AnimatorUpdateMode.UnscaledTime;
             PrefabUtility.SaveAsPrefabAsset(effect, arrowPath);
@@ -183,7 +183,7 @@ public static class MiniwowPrebattleSetup
         }
 
         var root = PrefabUtility.LoadPrefabContents(prefabPath);
-        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Home/Opening/UIClearOperation.prefab");
+        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Opening/Opening/UIClearOperation.prefab");
         try
         {
             var operation = root.GetComponentsInChildren<Transform>(true)
@@ -214,7 +214,7 @@ public static class MiniwowPrebattleSetup
             if (placeholder)
                 UnityEngine.Object.DestroyImmediate(placeholder);
 
-            const string surfaceMaterialPath = "Assets/Data/Widgets/Home/Opening/GuideArrowSurface.mat";
+            const string surfaceMaterialPath = "Assets/Data/Widgets/Opening/Opening/GuideArrowSurface.mat";
             var surfaceMaterial = AssetDatabase.LoadAssetAtPath<Material>(surfaceMaterialPath);
             if (!surfaceMaterial)
             {
@@ -222,7 +222,7 @@ public static class MiniwowPrebattleSetup
                 AssetDatabase.CreateAsset(surfaceMaterial, surfaceMaterialPath);
             }
 
-            var arrow = arrowObject.AddComponent<HomeOperationArrow>();
+            var arrow = arrowObject.AddComponent<OperationArrowRenderer>();
             arrowObject.GetComponent<RawImage>().material = surfaceMaterial;
             var arrowFields = new SerializedObject(arrow);
             arrowFields.FindProperty("effectPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(
@@ -329,7 +329,7 @@ public static class MiniwowPrebattleSetup
     /// <param name="name">Recovered original asset name.</param>
     private static void BindPortrait(SerializedObject binding, string field, string name)
     {
-        string path = "Assets/Data/Widgets/Home/Opening/" + name + ".png";
+        string path = "Assets/Data/Widgets/Opening/Opening/" + name + ".png";
         File.Copy("../extracted-resources/assets/data/ui/fullbody/" + name + ".png", path, true);
         AssetDatabase.ImportAsset(path);
 

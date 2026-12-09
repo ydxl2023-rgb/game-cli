@@ -124,7 +124,7 @@ def read_rectangles(path):
         rects[name]=data
     return rects
 
-home=CLIENT / "Assets/Data/Widgets/Home/UIHomeOpening.prefab"
+home=CLIENT / "Assets/Data/Widgets/Opening/UIHomeOpening.prefab"
 reward=CLIENT / "Assets/Data/Widgets/Recruit/UIHeroReward.prefab"
 source=read_rectangles(home)
 current=read_rectangles(reward)

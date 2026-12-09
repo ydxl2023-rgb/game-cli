@@ -232,7 +232,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     { get { return state.hospitalCollections; } }
 
     /// <summary>Current configured hospital medicine and service values.</summary>
-    public HomeHospitalService service
+    public BuildingService service
     { get { return buildings.GetService(configuration.BuildingID); } }
 
     /// <summary>Reads the original settlement level without allocating a save snapshot.</summary>
@@ -468,24 +468,10 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether the upgrade was committed.</returns>
     public bool UpgradeBuilding(int buildingId, TaskCollectionEntity tasks, int expectedLevel)
     {
-        if (expectedLevel <= 0 || buildings.Level(buildingId) != expectedLevel
-            || GetBuildingUpgradeRequirement(buildingId, tasks) != null)
-            return false;
-
-        int target = buildingId * 1000 + buildings.Level(buildingId) + 1;
-        if (!Config.Excel.homeBuildingLevelConfig.TryGetValue(target, out var definition)
-            || definition.BuildSeconds != 0)
-            return false;
-
-        var costs = Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == target).ToArray();
-        if (costs.Any(row => Count(row.ItemID) < row.Amount))
-            return false;
-
         var next = Snapshot();
-        foreach (var cost in costs)
-            next.items[cost.ItemID] -= cost.Amount;
+        if (!buildings.Upgrade(next, buildingId, tasks, expectedLevel))
+            return false;
 
-        next.buildings[buildingId]++;
         Commit(next);
 
         return true;
@@ -526,7 +512,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         switch (action)
         {
             case HomeVillageAction.Recruit:
-                if (!hero.Recruit(next, configuration))
+                if (!RecruitEntity.RecruitInitial(next, configuration))
                     return false;
                 break;
             case HomeVillageAction.Repair:
@@ -536,16 +522,11 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             case HomeVillageAction.Purchase:
                 throw new InvalidOperationException("Purchases require the trading system's explicit confirmation.");
             case HomeVillageAction.Craft:
-                if (buildings.Level(configuration.BuildingID) == 0
-                    || Count(service.materialId) < configuration.MaterialCost)
+                if (!HospitalEntity.Craft(next, buildings, service, configuration))
                     return false;
-
-                next.items[service.materialId] -= configuration.MaterialCost;
-                Add(next, service.productId, configuration.OutputCount);
-                next.crafts++;
                 break;
             case HomeVillageAction.Heal:
-                if (!hero.RequestTreatment(next, service))
+                if (!HospitalEntity.RequestTreatment(next, hero, service))
                     return false;
                 break;
             default:
@@ -968,7 +949,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public bool BeginHealing()
     {
         var next = Snapshot();
-        if (!hero.BeginTreatment(next, service))
+        if (!HospitalEntity.BeginTreatment(next, hero, service))
             return false;
 
         Commit(next);
@@ -981,7 +962,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public bool CompleteHealing()
     {
         var next = Snapshot();
-        if (!hero.CompleteTreatment(next, service))
+        if (!HospitalEntity.CompleteTreatment(next, hero, service))
             return false;
 
         Commit(next);
@@ -1019,7 +1000,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             var activation = Config.Excel.recruitResultConfig.Values
                 .SingleOrDefault(result => result.AutoUseItemID > 0 && result.AutoUseItemID == reward.Id);
             if (activation != null)
-                heroes.ActivateReward(next, activation, reward.Num, definition.ID);
+                RecruitEntity.ActivateReward(next, activation, reward.Num, definition.ID);
             else
                 Add(next, reward.Id, reward.Num);
         }

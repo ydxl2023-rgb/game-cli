@@ -10,7 +10,7 @@ for _ in range(b.read('H')):
   smooth=b.read('B');size=b.read('I');c=Reader(data[b.pos:b.pos+size]);c.strings=b.strings;break
  b.pos=end
 c.seek(0,0);interval=c.read('i')/1000;swing=c.read('B');delay=c.read('i')/1000;c.seek(0,1);frames=[]
-catalog=parse(p);sprites={x['item_id']:x for x in catalog['sprites']};atlas=Image.open(p.parent/'building_atlas0.png');out=r/'client/Assets/Data/Widgets/Home/Story/Power';out.mkdir(parents=True,exist_ok=True)
+catalog=parse(p);sprites={x['item_id']:x for x in catalog['sprites']};atlas=Image.open(p.parent/'building_atlas0.png');out=r/'client/Assets/Data/Widgets/Opening/Story/Power';out.mkdir(parents=True,exist_ok=True)
 for i in range(c.read('H')):
  size=c.read('H');end=c.pos+size;rect=[c.read('i') for _ in range(4)];add=c.read('i')/1000;spriteid=c.s();record=sprites[spriteid];x,y,sw,sh=record['rect'];im=atlas.crop((x,y,x+sw,y+sh))
  if record['rotated']:im=im.transpose(Image.Transpose.ROTATE_90)

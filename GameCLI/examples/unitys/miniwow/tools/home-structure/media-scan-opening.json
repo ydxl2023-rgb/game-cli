@@ -1,0 +1,66 @@
+{
+  "action": "scan",
+  "depth": "quick",
+  "mode": "ui-motion",
+  "cache_hit": false,
+  "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HomeStructure\\media\\fresh-opening-final-actions1920.mp4",
+  "project_root": "D:\\sv_client\\game-cli",
+  "output_dir": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\fresh-opening-final-actions1920\\quick",
+  "ffmpeg_source": "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin",
+  "metadata": {
+    "duration_seconds": 12.48,
+    "width": 720,
+    "height": 1280,
+    "frame_rate": 19.391,
+    "codec": "h264"
+  },
+  "timeline_atlases": [
+    {
+      "image": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\fresh-opening-final-actions1920\\quick\\timeline-atlas-01.jpg",
+      "index": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\fresh-opening-final-actions1920\\quick\\timeline-atlas-01.txt",
+      "frame_count": 24,
+      "start_seconds": 0.0,
+      "end_seconds": 12.48
+    }
+  ],
+  "candidates": [
+    {
+      "start_seconds": 0.3,
+      "end_seconds": 0.9,
+      "duration_seconds": 0.6
+    },
+    {
+      "start_seconds": 1.1,
+      "end_seconds": 1.9,
+      "duration_seconds": 0.8
+    },
+    {
+      "start_seconds": 2.2,
+      "end_seconds": 6.0,
+      "duration_seconds": 3.8
+    },
+    {
+      "start_seconds": 6.0,
+      "end_seconds": 8.1,
+      "duration_seconds": 2.1
+    },
+    {
+      "start_seconds": 8.3,
+      "end_seconds": 11.1,
+      "duration_seconds": 2.8
+    },
+    {
+      "start_seconds": 11.4,
+      "end_seconds": 12.48,
+      "duration_seconds": 1.08
+    }
+  ],
+  "candidate_count": 6,
+  "atlas_count": 1,
+  "image_files": [
+    "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\fresh-opening-final-actions1920\\quick\\timeline-atlas-01.jpg"
+  ],
+  "index_files": [
+    "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\fresh-opening-final-actions1920\\quick\\timeline-atlas-01.txt"
+  ]
+}

@@ -57,7 +57,7 @@ public sealed class HeroRewardReceipt
     { get; set; } = new List<HeroRewardReceipt>();
 """)])
 
-change("client/Assets/Scripts/Systems/Home/HeroCollectionEntity.cs", [
+change("client/Assets/Scripts/Systems/Hero/HeroCollectionEntity.cs", [
     ("using System.Collections.Generic;", "using System;\nusing System.Collections.Generic;"),
     ("    /// <summary>Updates primary data and materializes newly committed recruits.</summary>",
      """    /// <summary>Applies a configured AutoUse hero reward inside the caller's aggregate transaction.</summary>

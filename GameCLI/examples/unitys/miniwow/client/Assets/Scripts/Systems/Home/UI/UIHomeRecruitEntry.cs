@@ -61,27 +61,7 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
         var canvas = GetComponentInParent<Canvas>();
         for (int index = 0; index < steps.Length; index++)
         {
-            var step = Config.Excel.recruitStepConfig[steps[index]];
-            if (index < 2)
-                step = recruit.FindStep(step.BuildingID, saved, tasks);
-
-            if (step == null)
-            {
-                bubbles[index].gameObject.SetActive(false);
-
-                continue;
-            }
-
-            bool regular = (RecruitStepKind)step.Kind == RecruitStepKind.Call
-                && saved.recruit.regularCount > 0;
-            bool visible = scene.CanInteract() && tasks.IsClaimed(step.RequiredTaskID)
-                && (regular || !home.village.HasRecruitmentReceipt(step.ID));
-            if ((RecruitStepKind)step.Kind == RecruitStepKind.Receive)
-            {
-                var definition = Config.Excel.recruitHeroConfig[step.HeroID];
-                var actor = home.FindActor(definition.ActorID);
-                visible &= actor.phase == ActorPhase.Waiting;
-            }
+            bool visible = recruit.CanShowWorldEntry(steps[index], index < 2, saved, tasks, home);
 
             Vector3 point = scene.GetScreenPoint(index);
             bubbles[index].gameObject.SetActive(visible && point.z > 0);

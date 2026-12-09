@@ -22,7 +22,7 @@ public static class MiniwowHeroRewardSetup
     private const string resultPath = "Library/GameCLI/NextCapabilityBatch/hero-reward-setup-result.json";
 
     /// <summary>Existing source-derived presentation, without its rescue-story parent.</summary>
-    private const string sourcePath = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
+    private const string sourcePath = "Assets/Data/Widgets/Opening/UIHomeOpening.prefab";
 
     /// <summary>Independent product widget preserving its own GUID on regeneration.</summary>
     private const string targetPath = "Assets/Data/Widgets/Recruit/UIHeroReward.prefab";

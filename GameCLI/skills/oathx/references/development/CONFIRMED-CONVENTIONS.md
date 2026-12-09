@@ -34,7 +34,7 @@
 |P10|MainPage 更名 UIHome.prefab，理清预制和资源引用|Home Skill、IMPLEMENTATION；原生 AssetDatabase 保留 GUID，Metadata 和配置路径一致|
 |P11|按正式资源目录、CLI 制作资产，不手写 Unity YAML|共享开发规范、unity-cli；导入 dry-run、依赖检查、运行视觉验收|
 |P12|C# 工程文件随 Unity 导入更新|框架/工具文档；检查 Unity 编译和 IDE 工程同步，不把 .csproj 当业务源文件手工维护|
-|P13|HomeSafeArea、HomeSceneCamera 放 Home/Common；场景组件放 Home/Scene|项目 Skill；这是明确产品目录例外，不推广为所有系统必须设 Scene 子目录|
+|P13|HomeSceneCamera 放 Home/Common；场景组件放 Home/Scene。2026-12-08经用户授权按职责迁移后，通用 HomeSafeArea 更名 ViewportSafeArea 放全局 Common；无Home依赖的 OperationArrowRenderer 同归全局 Common|项目 Skill；Home专属目录例外保留，不推广为所有系统必须设 Scene 子目录；迁移依据见 miniwow/tools/home-structure/DELIVERY.md|
 |P14|Miniwow适配以锚点、伸缩关系、主要位置和可交互性为准，不逐分辨率逐像素细调|2026-12-03用户确认；[产品Skill](../../../../examples/unitys/miniwow/skills/miniwow-project/SKILL.md)及[适配验收规则](../../../../examples/unitys/miniwow/research/ui-adaptation/ACCEPTANCE-RULES.md)；人工检查1920/2400含安全区的主要边界/真实点击，2160/2340快速几何核对；局部改动按差异复验，不重复各高度完整业务；越界、遮挡、断带和明显变形仍退回，轻微像素差异不阻塞。非通用Oathx产品规则，无新增自动检测声明|
 
 ## 编码、格式和工具

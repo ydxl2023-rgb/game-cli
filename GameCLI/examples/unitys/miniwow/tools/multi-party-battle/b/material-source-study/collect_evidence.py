@@ -57,7 +57,7 @@ paths = [
     "client/Assets/Editor/MiniwowStoryDetailsSetup.cs",
     "client/LocalPackages/com.oathx.core/Runtime/XPluginManager.cs",
     "config/propBlacksmith.xlsx", "config/propHomeBuilding.xlsx", "config/propTask.xlsx",
-    "config/propCommonText.xlsx", "client/Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+    "config/propCommonText.xlsx", "client/Assets/Data/Widgets/Opening/UIHomeOpening.prefab",
 ]
 items = read_json("client/Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes")["data"]
 tasks = read_json("client/Assets/Data/Jsons/Excels/TaskConfig.bytes")["data"]

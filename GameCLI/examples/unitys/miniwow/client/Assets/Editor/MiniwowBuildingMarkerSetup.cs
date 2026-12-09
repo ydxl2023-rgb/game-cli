@@ -15,7 +15,7 @@ public static class MiniwowBuildingMarkerSetup
     private const string requestPath = "Library/GameCLI/ChapterOneCloseout/markers.request";
 
     /// <summary>Existing page whose GUID and metadata contract are retained.</summary>
-    private const string prefabPath = "Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab";
+    private const string prefabPath = "Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab";
 
     /// <summary>Installs the explicit native authoring request listener.</summary>
     static MiniwowBuildingMarkerSetup()
@@ -67,7 +67,7 @@ public static class MiniwowBuildingMarkerSetup
         {
             var titles = root.GetComponentsInChildren<Text>(true).Where(item =>
                 item.name == "BuildingName" || item.name.EndsWith("Title", StringComparison.Ordinal)).ToArray();
-            var binding = new SerializedObject(root.GetComponent<UIHomeHospitalEntry>());
+            var binding = new SerializedObject(root.GetComponent<UIHomeBuildingEntries>());
             var residentTitles = binding.FindProperty("residentTitles");
             for (int index = 0; index < residentTitles.arraySize; index++)
             {

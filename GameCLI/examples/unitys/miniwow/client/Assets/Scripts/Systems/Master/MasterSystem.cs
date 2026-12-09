@@ -88,6 +88,7 @@ public sealed class MasterSystem : RuntimeSystem
         RequestActivation(10009, null);
         RequestActivation(10010, null);
         RequestActivation(10011, null);
+        RequestActivation(10012, null);
         RequestActivation(Config.Excel.SYS_HOME, null);
     }
 

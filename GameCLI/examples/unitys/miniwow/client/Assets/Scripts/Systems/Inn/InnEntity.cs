@@ -140,7 +140,7 @@ public sealed class InnEntity : XEntity
     /// <summary>Reads every unlocked food in the original configured order.</summary>
     /// <param name="village">Current building collection.</param>
     /// <returns>Detached service definitions.</returns>
-    public HomeHospitalService[] CaptureServices(HomeVillageEntity village)
+    public BuildingService[] CaptureServices(HomeVillageEntity village)
     {
         return village.buildings.GetServices(buildingId);
     }
@@ -198,7 +198,7 @@ public sealed class InnEntity : XEntity
     /// <param name="next">Detached legacy village.</param>
     /// <param name="service">Historical first food resolved from the committed building.</param>
     /// <returns>Whether migration was required.</returns>
-    public static bool Migrate(HomeVillageSave next, HomeHospitalService service)
+    public static bool Migrate(HomeVillageSave next, BuildingService service)
     {
         if (next.inn != null)
             return false;
@@ -461,7 +461,7 @@ public sealed class InnEntity : XEntity
     /// <param name="food">First affordable stocked food in original order.</param>
     /// <returns>The actual rejection reason.</returns>
     private InnWaitReason CheckService(HomeVillageSave next, HomeVillageEntity village,
-        TaskCollectionEntity tasks, InnVisitSave visit, out HomeHospitalService food)
+        TaskCollectionEntity tasks, InnVisitSave visit, out BuildingService food)
     {
         food = null;
         int level = village.buildings.Level(buildingId);
@@ -500,7 +500,7 @@ public sealed class InnEntity : XEntity
     /// <param name="next">Detached village.</param>
     /// <param name="food">Unlocked recipe.</param>
     /// <returns>Whether material and output were exchanged.</returns>
-    private bool Craft(HomeVillageSave next, HomeHospitalService food)
+    private bool Craft(HomeVillageSave next, BuildingService food)
     {
         var setting = Config.Excel.homeInnSettingConfig[buildingId];
         if (!next.items.TryGetValue(food.materialId, out long material) || material < setting.MaterialCount)

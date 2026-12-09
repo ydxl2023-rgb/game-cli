@@ -23,13 +23,13 @@ for name,source,destination in [('WaterIcon','fairygui/CommonIcon/big_water.png'
     used=[name,'RescueWater',*['ResourceFly'+str(i) for i in range(5)]] if name=='WaterIcon' else [name]
     assets.append(dict(id=name,file='../../extracted-resources/'+source,path=destination,usedBy=used))
 assets.extend([
-    dict(id='DialogueVisible',file='../../extracted-resources/fairygui/Guide/Images/hub_bg_19.png',path='Assets/Data/Widgets/Home/Opening/dialogue.png',usedBy=['DialoguePanel','ConfirmPanel']),
-    dict(id='OpeningActionButton',file='../../extracted-resources/fairygui/Guide/Images/hub_bg_23.png',path='Assets/Data/Widgets/Home/Opening/button.png',usedBy=['ClaimClick','ConfirmClick','CancelClick','RetryClick','SkipClick'])
+    dict(id='DialogueVisible',file='../../extracted-resources/fairygui/Guide/Images/hub_bg_19.png',path='Assets/Data/Widgets/Opening/Opening/dialogue.png',usedBy=['DialoguePanel','ConfirmPanel']),
+    dict(id='OpeningActionButton',file='../../extracted-resources/fairygui/Guide/Images/hub_bg_23.png',path='Assets/Data/Widgets/Opening/Opening/button.png',usedBy=['ClaimClick','ConfirmClick','CancelClick','RetryClick','SkipClick'])
 ])
 for name,source in [('ResourceBackground','Building/images/hub_bg_4.png'),('DialogueSkipClick','Guide/Images/hub_bg_20.png'),('RescueClick','Building/images/hub_bg_4_1.png'),('NamePanel','Guide/Images/hub_title_1.png'),('DialogueLine','Guide/Images/hub_line_2.png'),('DialogueArrow','Common/images/common_icon_5_1.png'),('CountdownBackground','Building/images/guild_icon_3_1.png'),('CountdownFill','Building/images/guild_icon_3_2.png')]:
-    assets.append(dict(id=name,file='../../extracted-resources/fairygui/'+source,path='Assets/Data/Widgets/Home/Opening/'+Path(source).name,usedBy=[name]))
+    assets.append(dict(id=name,file='../../extracted-resources/fairygui/'+source,path='Assets/Data/Widgets/Opening/Opening/'+Path(source).name,usedBy=[name]))
 (root/'tools/opening/materials.json').write_text(json.dumps(dict(schemaVersion='1',uiName='UIHomeOpening',assets=assets),indent=2),encoding='utf-8')
-resources=[('videos/startVideo_a4476169985aaf668ab78b7e6f711507.mp4','Assets/Data/Widgets/Home/Opening/startVideo.mp4','Original opening movie'),('assets/data/effects/textures/ef_tex_fire_sequence_4x4_05.png','Assets/Data/Scenes/Home/Opening/fire.png','Recovered fire texture for native particle adaptation'),('fairygui/CharacterIcon/NPC/Conversation_auction.png','Assets/Data/Widgets/Common/Icons/Conversation_auction.png','Merchant portrait')]
+resources=[('videos/startVideo_a4476169985aaf668ab78b7e6f711507.mp4','Assets/Data/Widgets/Opening/Opening/startVideo.mp4','Original opening movie'),('assets/data/effects/textures/ef_tex_fire_sequence_4x4_05.png','Assets/Data/Scenes/Home/Opening/fire.png','Recovered fire texture for native particle adaptation'),('fairygui/CharacterIcon/NPC/Conversation_auction.png','Assets/Data/Widgets/Common/Icons/Conversation_auction.png','Merchant portrait')]
 records=[]
 for source,destination,use in resources:
     src=root/'extracted-resources'/source;dst=root/'client'/destination;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst)

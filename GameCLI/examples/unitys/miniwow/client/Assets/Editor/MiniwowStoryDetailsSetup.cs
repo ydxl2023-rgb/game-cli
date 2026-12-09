@@ -34,7 +34,7 @@ public static class MiniwowStoryDetailsSetup
     public static void RefreshRewardItems()
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
-        const string path = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
+        const string path = "Assets/Data/Widgets/Opening/UIHomeOpening.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
         try
         {
@@ -104,9 +104,9 @@ public static class MiniwowStoryDetailsSetup
     /// <summary>Restores the rescued-hero presentation and existing bubble typography.</summary>
     private static void InstallOpening()
     {
-        const string path = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
+        const string path = "Assets/Data/Widgets/Opening/UIHomeOpening.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
-        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Home/Story/UIHomeStory.prefab");
+        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab");
         try
         {
             var binding = new SerializedObject(root.GetComponent<UIHomeOpening>());
@@ -118,13 +118,13 @@ public static class MiniwowStoryDetailsSetup
             if (arrowPlaceholder)
                 UnityEngine.Object.DestroyImmediate(arrowPlaceholder);
 
-            var arrowRenderer = arrow.AddComponent<HomeOperationArrow>();
+            var arrowRenderer = arrow.AddComponent<OperationArrowRenderer>();
             var arrowFields = new SerializedObject(arrowRenderer);
             arrowFields.FindProperty("effectPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(
                 "Assets/Data/Scenes/Home/Opening/Recovered/e_ui_jiantou_1.prefab");
             arrowFields.ApplyModifiedPropertiesWithoutUndo();
             arrow.GetComponent<RawImage>().material = AssetDatabase.LoadAssetAtPath<Material>(
-                "Assets/Data/Widgets/Home/Opening/GuideArrowSurface.mat");
+                "Assets/Data/Widgets/Opening/Opening/GuideArrowSurface.mat");
             binding.FindProperty("recruitButton").objectReferenceValue = recruit;
             var presentation = Move(source, root.transform, "RecruitPresentation");
             Stretch(presentation);
@@ -133,7 +133,7 @@ public static class MiniwowStoryDetailsSetup
             if (placeholder)
                 UnityEngine.Object.DestroyImmediate(placeholder);
 
-            var renderer = raw.AddComponent<HomeOperationArrow>();
+            var renderer = raw.AddComponent<OperationArrowRenderer>();
             var fields = new SerializedObject(renderer);
             fields.FindProperty("effectPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(
                 "Assets/Data/Scenes/Home/Opening/Recovered/e_chouka_2.prefab");
@@ -141,14 +141,14 @@ public static class MiniwowStoryDetailsSetup
             fields.FindProperty("resolution").vector2IntValue = new Vector2Int(720, 1560);
             fields.ApplyModifiedPropertiesWithoutUndo();
             raw.GetComponent<RawImage>().material = AssetDatabase.LoadAssetAtPath<Material>(
-                "Assets/Data/Widgets/Home/Opening/GuideArrowSurface.mat");
+                "Assets/Data/Widgets/Opening/Opening/GuideArrowSurface.mat");
             Stretch((RectTransform)raw.transform);
             var hero = presentation.Find("RecruitHero");
             var spine = hero.gameObject.AddComponent<SkeletonGraphic>();
             spine.skeletonDataAsset = AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>(
                 "Assets/Data/Scenes/Town/Spine/hero_20025/Skeleton.asset");
             spine.material = AssetDatabase.LoadAssetAtPath<Material>(
-                "Assets/Data/Widgets/Home/Opening/GuideArrowSurface.mat");
+                "Assets/Data/Widgets/Opening/Opening/GuideArrowSurface.mat");
             spine.startingAnimation = ActorAnimationNames.idle;
             spine.startingLoop = true;
             spine.allowMultipleCanvasRenderers = true;
@@ -277,9 +277,9 @@ public static class MiniwowStoryDetailsSetup
     /// <summary>Restores repair pivot, original text colors, speech and construction progress.</summary>
     private static void InstallHospital()
     {
-        const string path = "Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab";
+        const string path = "Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
-        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Home/Story/UIHomeStory.prefab");
+        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab");
         try
         {
             var oldProgress = root.GetComponentsInChildren<Transform>(true)
@@ -307,7 +307,7 @@ public static class MiniwowStoryDetailsSetup
                 new Vector2(115.5f, -76.5f), new Vector2(85f, 48f));
             cost.color = new Color32(75, 213, 45, 255);
             cost.fontSize = 33;
-            var binding = new SerializedObject(root.GetComponent<UIHomeHospitalEntry>());
+            var binding = new SerializedObject(root.GetComponent<UIHomeBuildingEntries>());
             var patient = Move(source, root.transform, "PatientBubble");
             Slice(patient.GetComponent<Image>(), new Vector4(17f, 23f, 19f, 18f), 1.5f);
             patient.pivot = new Vector2(0.52f, 0f);
@@ -344,7 +344,7 @@ public static class MiniwowStoryDetailsSetup
     {
         const string path = "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
-        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Home/Story/UIHomeStory.prefab");
+        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab");
         try
         {
             var title = root.GetComponentsInChildren<Text>(true).Single(item => item.name == "Treatment");
@@ -427,7 +427,7 @@ public static class MiniwowStoryDetailsSetup
 
         const string homePath = "Assets/Data/Widgets/Home/UIHome.prefab";
         root = PrefabUtility.LoadPrefabContents(homePath);
-        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Home/Story/UIHomeStory.prefab");
+        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab");
         try
         {
             var task = root.GetComponentsInChildren<Transform>(true).Single(node => node.name == "TaskClick");

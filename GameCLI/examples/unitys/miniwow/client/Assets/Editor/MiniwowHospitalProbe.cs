@@ -182,7 +182,7 @@ public static class MiniwowHospitalProbe
         var scene = UnityEngine.Object.FindObjectOfType<HomeScene>();
         var binding = new UnityEditor.SerializedObject(scene);
         var selection = (GameObject)binding.FindProperty("hospitalSelection").objectReferenceValue;
-        var entry = UnityEngine.Object.FindObjectOfType<UIHomeHospitalEntry>();
+        var entry = UnityEngine.Object.FindObjectOfType<UIHomeBuildingEntries>();
         var nodes = entry.GetComponentsInChildren<Transform>(true);
 
         return JsonConvert.SerializeObject(new {
@@ -224,7 +224,7 @@ public static class MiniwowHospitalProbe
             taskStatus = tasks.GetTrackedTask().status.ToString(),
             village = home.village.Snapshot(),
             hospitalOpen = ui.TryGetWidget<UIHomeHospital>(out _),
-            entryOpen = ui.TryGetWidget<UIHomeHospitalEntry>(out _),
+            entryOpen = ui.TryGetWidget<UIHomeBuildingEntries>(out _),
             texts = texts
         };
 

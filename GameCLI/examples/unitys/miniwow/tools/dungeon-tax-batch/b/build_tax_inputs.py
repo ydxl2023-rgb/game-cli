@@ -51,7 +51,7 @@ def asset(package, name, targets):
     candidates.sort(key=lambda path: ("Common" not in path.parts, len(str(path))))
     destination = (candidates[0].relative_to(ROOT / "client").as_posix() if candidates
                    else f"Assets/Data/Widgets/Common/Icons/{name}.png" if package == "Common"
-                   else f"Assets/Data/Widgets/Home/Tax/Images/{name}.png")
+                   else f"Assets/Data/Widgets/Tax/Tax/Images/{name}.png")
     result = dict(id=name, file=os.path.relpath(source, OUT).replace("\\", "/"),
                   path=destination, usedBy=targets)
     IMPORTS.append(dict(source=source.relative_to(ROOT).as_posix(), sourceAssetID=metadata["id"],

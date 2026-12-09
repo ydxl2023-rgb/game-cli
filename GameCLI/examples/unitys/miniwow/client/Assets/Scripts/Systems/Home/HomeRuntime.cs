@@ -172,7 +172,7 @@ public sealed class HomeRuntime : GameRuntime
 
     /// <summary>Connects the world entry to this runtime's authored scene references.</summary>
     /// <param name="widget">Initialized entry widget.</param>
-    public void BindHospitalEntry(UIHomeHospitalEntry widget)
+    public void BindHospitalEntry(UIHomeBuildingEntries widget)
     {
         widget.BindScene(context);
     }
@@ -218,6 +218,13 @@ public sealed class HomeRuntime : GameRuntime
 
         if (context)
             context.SetInputEnabled(enabled && IsReady());
+    }
+
+    /// <summary>Binds Home-owned persistent reward projection independently of opening UI.</summary>
+    /// <param name="widget">Actual Home HUD.</param>
+    public void BindHome(UIHome widget)
+    {
+        widget.BindWorld(context);
     }
 
     /// <summary>Routes page-owned camera framing to the current scene.</summary>

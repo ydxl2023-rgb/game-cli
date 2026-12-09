@@ -145,8 +145,8 @@ public static class MiniwowInnSystemSetup
             var view = root.gameObject.AddComponent<HomeInnWorldView>();
             var chat = Component(source, "ChatCom");
             var speech = Template("OriginalInnChat", root, chat);
-            Picture(speech, Child(chat, "BG"), "Assets/Data/Widgets/Home/Story/common_bg_13.png");
-            Picture(speech, Child(chat, "n32"), "Assets/Data/Widgets/Home/Story/common_bg_13_1.png");
+            Picture(speech, Child(chat, "BG"), "Assets/Data/Widgets/Opening/Story/common_bg_13.png");
+            Picture(speech, Child(chat, "n32"), "Assets/Data/Widgets/Opening/Story/common_bg_13_1.png");
             var speechText = Caption(speech, Child(chat, "content"));
             var speechCaption = CaptionOwner(speech, speechText);
 
@@ -434,7 +434,7 @@ public static class MiniwowInnSystemSetup
             price.gameObject.SetActive(false);
             var bubbleSource = Component(source, "ChatCom");
             var backdrop = Picture(shortage, Child(bubbleSource, "BG"),
-                "Assets/Data/Widgets/Home/Story/common_bg_13.png");
+                "Assets/Data/Widgets/Opening/Story/common_bg_13.png");
             backdrop.sizeDelta = new Vector2(160, 50);
             var hint = Caption(shortage, Child(bubbleSource, "content"));
             hint.text = ReadText(Config.Excel.TEXT_INN_NO_MATERIAL);
@@ -629,11 +629,11 @@ public static class MiniwowInnSystemSetup
     /// <summary>Clones reviewed shared building markers while preserving original bindings.</summary>
     private static void InstallMarkers()
     {
-        const string path = "Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab";
+        const string path = "Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
         try
         {
-            var entry = root.GetComponent<UIHomeHospitalEntry>();
+            var entry = root.GetComponent<UIHomeBuildingEntries>();
             var fields = new SerializedObject(entry);
             foreach (string kind in new[] { "People", "Revenue" })
             {
@@ -656,7 +656,7 @@ public static class MiniwowInnSystemSetup
         {
             PrefabUtility.UnloadPrefabContents(root);
         }
-        Generate(path, "UIHomeHospitalEntry", "VMHomeHospitalEntry", null);
+        Generate(path, "UIHomeBuildingEntries", "VMHomeBuildingEntries", null);
     }
 
     /// <summary>Prevalidates only heroes actually supported by the existing Home actor configuration.</summary>

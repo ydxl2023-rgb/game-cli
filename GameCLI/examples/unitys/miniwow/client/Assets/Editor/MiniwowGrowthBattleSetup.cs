@@ -360,7 +360,7 @@ public static class MiniwowGrowthBattleSetup
                     ["dryRun"] = dryRun,
                     ["source"] = "HomeBuildingItemConfig",
                     ["addedItem"] = 76005,
-                    ["target"] = "Assets/Data/Widgets/Home/UIHomeOpening.prefab"
+                    ["target"] = "Assets/Data/Widgets/Opening/UIHomeOpening.prefab"
                 }.ToString();
             default:
                 throw new InvalidDataException("Unknown reviewed building authoring operation.");

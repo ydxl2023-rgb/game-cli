@@ -230,7 +230,7 @@ public static class MiniwowPartyBattleSetup
         destination.SaveAndReimport();
         MiniwowStoryDetailsSetup.RefreshRewardItems();
 
-        const string path = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
+        const string path = "Assets/Data/Widgets/Opening/UIHomeOpening.prefab";
         var root = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         var data = new SerializedObject(root.GetComponent<UIHomeOpening>());
         var ids = data.FindProperty("rewardItemIds");

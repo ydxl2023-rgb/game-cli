@@ -1,0 +1,1571 @@
+{
+  "scope": "Home source inventory and targeted responsibility review; no runtime acceptance or migration",
+  "baseHead": "331c4d7323f36adce9079f8161f034f0f283d06b",
+  "sourceDrift": {
+    "status": "stale",
+    "referenceFiles": 559,
+    "changedFiles": 196,
+    "baselineRefreshed": false
+  },
+  "sourceFiles": 58,
+  "physicalLines": 11345,
+  "folders": {
+    ".": {
+      "files": 20,
+      "lines": 5829
+    },
+    "Common": {
+      "files": 4,
+      "lines": 271
+    },
+    "Scene": {
+      "files": 10,
+      "lines": 2386
+    },
+    "UI": {
+      "files": 14,
+      "lines": 2300
+    },
+    "VM": {
+      "files": 10,
+      "lines": 559
+    }
+  },
+  "groups": [
+    {
+      "group": "主页与会话",
+      "files": 7,
+      "lines": 2157
+    },
+    {
+      "group": "共享事务与建筑/英雄实体",
+      "files": 7,
+      "lines": 2071
+    },
+    {
+      "group": "主场景、导航与建筑入口",
+      "files": 7,
+      "lines": 2291
+    },
+    {
+      "group": "跨系统世界接入",
+      "files": 8,
+      "lines": 1455
+    },
+    {
+      "group": "开场剧情与操作表现",
+      "files": 9,
+      "lines": 2064
+    },
+    {
+      "group": "招募世界表现",
+      "files": 4,
+      "lines": 265
+    },
+    {
+      "group": "村庄升级与建筑升级编排",
+      "files": 5,
+      "lines": 429
+    },
+    {
+      "group": "税金页面与编排",
+      "files": 7,
+      "lines": 342
+    },
+    {
+      "group": "Home公共组件",
+      "files": 4,
+      "lines": 271
+    }
+  ],
+  "homeSystemPartialLines": 1229,
+  "homeVillageEntityPartialLines": 1596,
+  "homeOpeningWidgetPartialLines": 1062,
+  "resources": {
+    "homeScene": "Assets/Scenes/Home.unity",
+    "widgetAssetFiles": 194,
+    "widgetMetaFiles": 207,
+    "prefabs": [
+      "Assets/Data/Widgets/Home/HomeEnvironment.prefab",
+      "Assets/Data/Widgets/Home/UIHome.prefab",
+      "Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab",
+      "Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+      "Assets/Data/Widgets/Home/UIHomeRecruitEntry.prefab",
+      "Assets/Data/Widgets/Home/UIHomeSettlement.prefab",
+      "Assets/Data/Widgets/Home/UIHomeSettlementUpgrade.prefab",
+      "Assets/Data/Widgets/Home/UIHomeTax.prefab",
+      "Assets/Data/Widgets/Home/UIHomeTaxReport.prefab",
+      "Assets/Data/Widgets/Home/Opening/UIClearOperation.prefab",
+      "Assets/Data/Widgets/Home/Story/UIHomeStory.prefab",
+      "Assets/Data/Widgets/Home/TaskBar/UIHomeTaskBar.prefab",
+      "Assets/Data/Widgets/Home/Tax/UIHomeTaxRecord.prefab"
+    ]
+  },
+  "commonActualReferences": [
+    {
+      "type": "HomeOperationArrow",
+      "guid": "d584771bd480836418a9aed3918f5fd5",
+      "assets": [
+        "Assets/Data/Widgets/Recruit/UIHeroReward.prefab",
+        "Assets/Data/Widgets/Home/UIHomeOpening.prefab"
+      ]
+    },
+    {
+      "type": "HomePopupFit",
+      "guid": "8e466ce2f11e1ba4880dfd1d519ec7e4",
+      "assets": [
+        "Assets/Data/Widgets/Home/UIHomeSettlement.prefab",
+        "Assets/Data/Widgets/Home/UIHomeTax.prefab",
+        "Assets/Data/Widgets/Home/UIHomeTaxReport.prefab"
+      ]
+    },
+    {
+      "type": "HomeSafeArea",
+      "guid": "5a57e79a3ed214a47bc2f9ed9664cd3e",
+      "assets": [
+        "Assets/Data/Widgets/Home/UIHomeTaxReport.prefab",
+        "Assets/Data/Widgets/Home/UIHomeTax.prefab",
+        "Assets/Data/Widgets/Home/UIHome.prefab",
+        "Assets/Data/Widgets/Explore/UIExploreLevelTips.prefab",
+        "Assets/Data/Widgets/Explore/UIExploreLevel.prefab",
+        "Assets/Data/Widgets/Explore/UIExploreHornReward.prefab",
+        "Assets/Data/Widgets/Explore/UIExploreHorn.prefab"
+      ]
+    },
+    {
+      "type": "HomeSceneCamera",
+      "guid": "7ac744f61ec618046ba4318b2e019069",
+      "assets": [
+        "Assets/Scenes/Home.unity"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "BuildingEntity.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/BuildingEntity.cs",
+      "group": "共享事务与建筑/英雄实体",
+      "lines": 229,
+      "types": [
+        {
+          "kind": "enum",
+          "name": "HomeBuildingConditionOwner",
+          "line": 8
+        },
+        {
+          "kind": "enum",
+          "name": "HomeBuildingConditionType",
+          "line": 17
+        },
+        {
+          "kind": "class",
+          "name": "HomeHospitalService",
+          "line": 31
+        },
+        {
+          "kind": "class",
+          "name": "BuildingEntity",
+          "line": 59
+        }
+      ],
+      "sha256": "bb6481287fb04eb0dbe39b7684602dd41cc8549a2075ce50323799e5f74c8049",
+      "guid": "de2e296b669d1e84d8d35d48c36f76a9",
+      "recommendation": "move-to-feature-and-extract-type",
+      "proposedPath": "Assets/Scripts/Systems/Building/BuildingEntity.cs + BuildingService.cs",
+      "reason": "建筑等级、条件、构建与服务参数属Building领域；服务DTO通用化；仅整理已有职责，不增加完整建筑玩法或BuildingSystem"
+    },
+    {
+      "path": "Common/HomeOperationArrow.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Common/HomeOperationArrow.cs",
+      "group": "Home公共组件",
+      "lines": 66,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeOperationArrow",
+          "line": 6
+        }
+      ],
+      "sha256": "f3c89b48cc6da09ae2bce87143b809c865eceb2357376df69bdae85d2784d26b",
+      "guid": "d584771bd480836418a9aed3918f5fd5",
+      "recommendation": "move-and-rename",
+      "proposedPath": "Assets/Scripts/Common/OperationArrowRenderer.cs",
+      "reason": "无Home业务依赖，HomeOpening与Recruit/UIHeroReward均实际引用"
+    },
+    {
+      "path": "Common/HomePopupFit.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Common/HomePopupFit.cs",
+      "group": "Home公共组件",
+      "lines": 35,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomePopupFit",
+          "line": 4
+        }
+      ],
+      "sha256": "8fc7d15120f57f7cba3470eeb95947d76a7e7bfae5f5ba479c9b7fd2d49df214",
+      "guid": "8e466ce2f11e1ba4880dfd1d519ec7e4",
+      "recommendation": "keep",
+      "proposedPath": "Common/HomePopupFit.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "Common/HomeSafeArea.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Common/HomeSafeArea.cs",
+      "group": "Home公共组件",
+      "lines": 45,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeSafeArea",
+          "line": 5
+        }
+      ],
+      "sha256": "05b271f8d6537f4d8cae44fc59a1294e9a7214dba0715c897cf623c89c1311e4",
+      "guid": "5a57e79a3ed214a47bc2f9ed9664cd3e",
+      "recommendation": "move-and-rename",
+      "proposedPath": "Assets/Scripts/Common/ViewportSafeArea.cs",
+      "reason": "无Home业务依赖，Home/Explore共7个正式prefab实际引用；与SafeAreaLayout不同机制"
+    },
+    {
+      "path": "Common/HomeSceneCamera.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Common/HomeSceneCamera.cs",
+      "group": "Home公共组件",
+      "lines": 125,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeSceneCamera",
+          "line": 5
+        }
+      ],
+      "sha256": "5e11c849331ae4f52c93ef85d37d4888d4bd3821ec02ca274ac7537043d8521b",
+      "guid": "7ac744f61ec618046ba4318b2e019069",
+      "recommendation": "keep",
+      "proposedPath": "Common/HomeSceneCamera.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "HeroCollectionEntity.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HeroCollectionEntity.cs",
+      "group": "共享事务与建筑/英雄实体",
+      "lines": 120,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HeroCollectionEntity",
+          "line": 7
+        }
+      ],
+      "sha256": "d89d59edeb983b80edc80607de1ba8e57b5f6175d16b94367a956a9a537e5d19",
+      "guid": "f2886dc73c1e65849872c87be3df7c42",
+      "recommendation": "move-to-feature",
+      "proposedPath": "Assets/Scripts/Systems/Hero/HeroCollectionEntity.cs",
+      "reason": "Hero身份与集合目录可成立；先区分ActivateReward激活/转片/收据规则与Recruit归口，村庄继续聚合持有并单次提交"
+    },
+    {
+      "path": "HeroEntity.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HeroEntity.cs",
+      "group": "共享事务与建筑/英雄实体",
+      "lines": 126,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HeroEntity",
+          "line": 5
+        }
+      ],
+      "sha256": "cdf2e1cc6b4cf500dd3e2054937b558d6f073041a37bad3c2da93f3c8abd655b",
+      "guid": "639db99ea5595fa408d81592947ba3b5",
+      "recommendation": "move-to-feature",
+      "proposedPath": "Assets/Scripts/Systems/Hero/HeroEntity.cs",
+      "reason": "英雄身份/成员集合供Battle、Recruit、Inn等共同使用，应归Hero；Home村庄继续持有实例与统一提交，HeroEntity中的医院专属规则另抽至Hospital"
+    },
+    {
+      "path": "HomeEntity.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeEntity.cs",
+      "group": "主页与会话",
+      "lines": 418,
+      "types": [
+        {
+          "kind": "enum",
+          "name": "HomeShortcut",
+          "line": 8
+        },
+        {
+          "kind": "enum",
+          "name": "HomeEntryRoute",
+          "line": 22
+        },
+        {
+          "kind": "enum",
+          "name": "HomeEntryResult",
+          "line": 89
+        },
+        {
+          "kind": "class",
+          "name": "HomeEntity",
+          "line": 103
+        },
+        {
+          "kind": "enum",
+          "name": "HomeEntryGroup",
+          "line": 306
+        },
+        {
+          "kind": "class",
+          "name": "HomeSnapshot",
+          "line": 325
+        },
+        {
+          "kind": "class",
+          "name": "HomeEntryData",
+          "line": 349
+        },
+        {
+          "kind": "class",
+          "name": "HomeProfileData",
+          "line": 381
+        }
+      ],
+      "sha256": "1105174d0b33196d068456b16df894918945a2a3a7caa2cb1e4a6684a67d1989",
+      "guid": "d69649f1178789a4da77c29d1a6f05e8",
+      "recommendation": "keep",
+      "proposedPath": "HomeEntity.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "HomeEquipmentPurchaseRuntime.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs",
+      "group": "跨系统世界接入",
+      "lines": 231,
+      "types": [
+        {
+          "kind": "class",
+          "name": "BlacksmithPurchaseFinished",
+          "line": 8
+        },
+        {
+          "kind": "class",
+          "name": "HomeEquipmentPurchaseRuntime",
+          "line": 24
+        },
+        {
+          "kind": "class",
+          "name": "CounterRoute",
+          "line": 27
+        }
+      ],
+      "sha256": "4d4c1f4afbd2fef3a7eb8c3aee52a41020cea6dec25fc50b3b65f58b6296b387",
+      "guid": "6a7bbb7d027e79549afe3c4e652a48ab",
+      "recommendation": "keep",
+      "proposedPath": "HomeEquipmentPurchaseRuntime.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "HomeExploreDispatchRuntime.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs",
+      "group": "跨系统世界接入",
+      "lines": 143,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeExploreDispatchRuntime",
+          "line": 6
+        },
+        {
+          "kind": "class",
+          "name": "WorldRoute",
+          "line": 9
+        }
+      ],
+      "sha256": "256e5db8f6e4bcbb64657014dcdf857aad18cc8598cc65f7417d4c26dfcd5cab",
+      "guid": "395a1a970bde8124e9d65d5d18403355",
+      "recommendation": "keep",
+      "proposedPath": "HomeExploreDispatchRuntime.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "HomeInnRuntime.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeInnRuntime.cs",
+      "group": "跨系统世界接入",
+      "lines": 179,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeInnRuntime",
+          "line": 8
+        },
+        {
+          "kind": "class",
+          "name": "InnRoute",
+          "line": 11
+        }
+      ],
+      "sha256": "befb073c75544bef4e0ffa77b421e2dd39b0af6723d5276cdf98909dae24d106",
+      "guid": "d502aca555fcc8843a319d29d6d61a32",
+      "recommendation": "keep",
+      "proposedPath": "HomeInnRuntime.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "HomeOpening.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeOpening.cs",
+      "group": "开场剧情与操作表现",
+      "lines": 286,
+      "types": [
+        {
+          "kind": "enum",
+          "name": "HomeOpeningPhase",
+          "line": 6
+        },
+        {
+          "kind": "class",
+          "name": "HomeOpeningChanged",
+          "line": 43
+        },
+        {
+          "kind": "class",
+          "name": "HomeOpening",
+          "line": 46
+        }
+      ],
+      "sha256": "5baa244f3da250ea11af0989e025efaa5a8249d7134c4ed39dba96e803fc3f70",
+      "guid": "c529277ed9c4d5f4c998e8ddf7541809",
+      "recommendation": "move-to-feature",
+      "proposedPath": "Assets/Scripts/Systems/Opening/HomeOpening.cs",
+      "reason": "开场持久阶段、剧情及专属页面归Opening；HomeOpeningRuntime/HomeOpeningScene真实世界执行留Home；旧storage key保持"
+    },
+    {
+      "path": "HomeOpeningRuntime.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeOpeningRuntime.cs",
+      "group": "开场剧情与操作表现",
+      "lines": 287,
+      "types": [
+        {
+          "kind": "enum",
+          "name": "HomeOpeningOperationPhase",
+          "line": 6
+        },
+        {
+          "kind": "class",
+          "name": "HomeOpeningRuntime",
+          "line": 22
+        },
+        {
+          "kind": "class",
+          "name": "HomeOpeningOperationProgress",
+          "line": 270
+        },
+        {
+          "kind": "class",
+          "name": "HomeOpeningResourceFlight",
+          "line": 282
+        }
+      ],
+      "sha256": "c05b1eddbf1cc0f6c29a6cec116ba5e06da7c19f883e38e17a474f2b291e158c",
+      "guid": "8c9b0ff1d2ba9e64b8dd71c790046c30",
+      "recommendation": "keep",
+      "proposedPath": "HomeOpeningRuntime.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "HomeRecruitRuntime.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeRecruitRuntime.cs",
+      "group": "招募世界表现",
+      "lines": 56,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeRecruitRuntime",
+          "line": 8
+        }
+      ],
+      "sha256": "ebba43b313466055898ef88fda8e3b6af76c8caef852d766093167accf281b26",
+      "guid": "c5ad3cf0db49cd548972482b0404ec17",
+      "recommendation": "keep",
+      "proposedPath": "HomeRecruitRuntime.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "HomeRuntime.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeRuntime.cs",
+      "group": "主页与会话",
+      "lines": 407,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeRuntime",
+          "line": 9
+        }
+      ],
+      "sha256": "05d52fa64c461ba8d801f69c406bd8eeae82cf53ca54268d6b078e40c964e69a",
+      "guid": "29f1feb2dcbc390488a1f283a73b4e95",
+      "recommendation": "keep",
+      "proposedPath": "HomeRuntime.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "HomeSystem.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "group": "主页与会话",
+      "lines": 903,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeReady",
+          "line": 8
+        },
+        {
+          "kind": "class",
+          "name": "HomeReward",
+          "line": 11
+        },
+        {
+          "kind": "class",
+          "name": "HomeRewardsGranted",
+          "line": 23
+        },
+        {
+          "kind": "class",
+          "name": "HomeSystem",
+          "line": 31
+        }
+      ],
+      "sha256": "10fff9b8fa517077c85a9572b52d7d6a01ae4b3851ae84c4d289a9abc9d961ba",
+      "guid": "78a90ba4be6e3814c9f14c13a94d1916",
+      "recommendation": "keep-world-extract-opening-orchestration",
+      "proposedPath": "HomeSystem.cs + Assets/Scripts/Systems/Opening/OpeningSystem.cs",
+      "reason": "Home会话与通用入口保留；OpeningSystem为可选职责重构，须明确世界完成提交、奖励常驻、输入解锁和会话交接，不能为目录强建System"
+    },
+    {
+      "path": "HomeSystem.Settlement.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeSystem.Settlement.cs",
+      "group": "村庄升级与建筑升级编排",
+      "lines": 174,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeMainRequested",
+          "line": 6
+        },
+        {
+          "kind": "class",
+          "name": "HomeBuildingUpgradeRequested",
+          "line": 9
+        },
+        {
+          "kind": "class",
+          "name": "HomeBuildingUpgraded",
+          "line": 21
+        },
+        {
+          "kind": "class",
+          "name": "HomeBuildingUpgradeRejected",
+          "line": 37
+        },
+        {
+          "kind": "class",
+          "name": "HomeSystem",
+          "line": 45
+        }
+      ],
+      "sha256": "3e635e48b87a293c9575007168a6c46c6156c23a97947af6736f81eae7ad30a0",
+      "guid": "5f8165fdae823704f80e12691c449100",
+      "recommendation": "keep",
+      "proposedPath": "HomeSystem.Settlement.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "HomeSystem.Tax.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeSystem.Tax.cs",
+      "group": "税金页面与编排",
+      "lines": 152,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeSystem",
+          "line": 6
+        }
+      ],
+      "sha256": "4c53efc6196e0e64e3ce714ab1671ba40fc398a1e42a6b4dc5944feb8f8e6163",
+      "guid": "219c01e935c0c4c42bff592c5be7fdd3",
+      "recommendation": "extract-feature-orchestration",
+      "proposedPath": "Assets/Scripts/Systems/Tax/TaxSystem.cs",
+      "reason": "可抽TaxSystem，但需覆盖整个Home会话接收交税到达；普通关页不停止处理，保留guide及设施显隐，统一村庄事务不变"
+    },
+    {
+      "path": "HomeTaxRuntime.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeTaxRuntime.cs",
+      "group": "跨系统世界接入",
+      "lines": 186,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeHeroTaxArrived",
+          "line": 7
+        },
+        {
+          "kind": "class",
+          "name": "HomeTaxRuntime",
+          "line": 19
+        },
+        {
+          "kind": "class",
+          "name": "TaxRoute",
+          "line": 22
+        }
+      ],
+      "sha256": "2d7458be2e03833d38fdd0cbe6a8724ece903d7925808c3a01ece7e317acab52",
+      "guid": "1193f1e9859e599489cbfc96b9b2a97a",
+      "recommendation": "keep",
+      "proposedPath": "HomeTaxRuntime.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "HomeVillageDungeon.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeVillageDungeon.cs",
+      "group": "共享事务与建筑/英雄实体",
+      "lines": 292,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeHeroTaxSave",
+          "line": 7
+        },
+        {
+          "kind": "class",
+          "name": "HomeTaxSave",
+          "line": 51
+        },
+        {
+          "kind": "class",
+          "name": "HomeVillageEntity",
+          "line": 71
+        }
+      ],
+      "sha256": "bb8b762a69cd31d88cac8540f1ad1cdf99f63b0811251009e5caff2f01752ed7",
+      "guid": "b631eee8c0fca2441b2eabf9d486a1a8",
+      "recommendation": "keep-transaction-extract-tax-rules",
+      "proposedPath": "HomeVillage.RandomBattle.cs + Assets/Scripts/Systems/Tax/TaxEntity.cs",
+      "reason": "税金DTO/规则归Tax，村庄只保留统一事务适配；随机战斗奖励/扣税同一提交，不能用两个功能存档分割"
+    },
+    {
+      "path": "HomeVillageEntity.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "group": "共享事务与建筑/英雄实体",
+      "lines": 1127,
+      "types": [
+        {
+          "kind": "enum",
+          "name": "HomeVillageAction",
+          "line": 9
+        },
+        {
+          "kind": "enum",
+          "name": "HeroRecoveryPhase",
+          "line": 24
+        },
+        {
+          "kind": "class",
+          "name": "HomeVillageSave",
+          "line": 37
+        },
+        {
+          "kind": "class",
+          "name": "HomeVillageEntity",
+          "line": 170
+        }
+      ],
+      "sha256": "07b5e1ce5573521b60cf170a813ad3b7843b4f4ae4596ed596d11808191bf272",
+      "guid": "9cb68b786c5e66a40bfe976d72ad4bbe",
+      "recommendation": "keep-commit-extract-domain-rules",
+      "proposedPath": "HomeVillageEntity.cs + Hospital/Recruit/Tax功能规则",
+      "reason": "保持单次Snapshot/Commit与聚合持有；制作/治疗规则抽Hospital，首次招募授予规则归Recruit，保留薄事务适配；不新建库存或钱包"
+    },
+    {
+      "path": "HomeVillageExploreGrowth.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeVillageExploreGrowth.cs",
+      "group": "共享事务与建筑/英雄实体",
+      "lines": 50,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeVillageEntity",
+          "line": 2
+        }
+      ],
+      "sha256": "618057cd649f9d5064d01214899fa4d9e52a3359c4f945b4ae5e6816be5e120a",
+      "guid": "30d951fe95f9f1e4bb083cb7bd28194d",
+      "recommendation": "keep",
+      "proposedPath": "HomeVillageExploreGrowth.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "HomeVillageInn.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeVillageInn.cs",
+      "group": "共享事务与建筑/英雄实体",
+      "lines": 127,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeVillageEntity",
+          "line": 6
+        }
+      ],
+      "sha256": "daa401e52d55cd2d43abb9ef8d3dd5f315b85a815a9a792fcde6a1cfd7b2a0b6",
+      "guid": "7c4e6143fdc452243943166def26a0ac",
+      "recommendation": "keep",
+      "proposedPath": "HomeVillageInn.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "HomeVillageRuntime.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/HomeVillageRuntime.cs",
+      "group": "主场景、导航与建筑入口",
+      "lines": 336,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeVillageChanged",
+          "line": 7
+        },
+        {
+          "kind": "class",
+          "name": "HomeVillageTreatmentProgress",
+          "line": 10
+        },
+        {
+          "kind": "class",
+          "name": "HomeHospitalArrived",
+          "line": 13
+        },
+        {
+          "kind": "class",
+          "name": "HospitalIncomeEntered",
+          "line": 25
+        },
+        {
+          "kind": "class",
+          "name": "HomeVillageRuntime",
+          "line": 28
+        }
+      ],
+      "sha256": "a5794457d8a1d94ae470ab450dbf248416afe31fc32190536a9f5060f2b19e43",
+      "guid": "88f15cadafd7aba43ada04a13c8abf99",
+      "recommendation": "keep-world-review-observation-method",
+      "proposedPath": "HomeVillageRuntime.cs",
+      "reason": "实际世界Tick与路线保留Home；ReportProgress含任务观察/首招自动领奖，须单列职责归口，不视为纯世界表现"
+    },
+    {
+      "path": "Scene/HomeEquipmentPurchaseCaption.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseCaption.cs",
+      "group": "跨系统世界接入",
+      "lines": 17,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeEquipmentPurchaseCaption",
+          "line": 5
+        }
+      ],
+      "sha256": "0e8ecb41cd08bb2f1837f7736c6f19cffaca54e345aaea53447d74df7c9441a2",
+      "guid": "c0a300b1b494d0b469a92ee5a1428741",
+      "recommendation": "keep",
+      "proposedPath": "Scene/HomeEquipmentPurchaseCaption.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "Scene/HomeEquipmentPurchaseResult.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs",
+      "group": "跨系统世界接入",
+      "lines": 96,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeEquipmentPurchaseResult",
+          "line": 6
+        },
+        {
+          "kind": "class",
+          "name": "IconGeometry",
+          "line": 50
+        }
+      ],
+      "sha256": "e19d7b659b105bcd46b7e251a9fbd1069d4f815c37db6ea9fa4118f8e80b676e",
+      "guid": "431b77a1960372c4d98893f56493eb1a",
+      "recommendation": "keep",
+      "proposedPath": "Scene/HomeEquipmentPurchaseResult.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "Scene/HomeEquipmentPurchaseView.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs",
+      "group": "跨系统世界接入",
+      "lines": 350,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeEquipmentPurchaseView",
+          "line": 8
+        },
+        {
+          "kind": "class",
+          "name": "EquipmentVisual",
+          "line": 90
+        },
+        {
+          "kind": "class",
+          "name": "ResultVisual",
+          "line": 109
+        },
+        {
+          "kind": "class",
+          "name": "PurchaseVisual",
+          "line": 125
+        }
+      ],
+      "sha256": "26235ce37d4fad8812979b008246d738c5cebbdda323246dcb028f88709b090d",
+      "guid": "ce7413d60d87c504bb439110fe625d6c",
+      "recommendation": "keep",
+      "proposedPath": "Scene/HomeEquipmentPurchaseView.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "Scene/HomeInnWorldView.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Scene/HomeInnWorldView.cs",
+      "group": "跨系统世界接入",
+      "lines": 253,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeInnWorldView",
+          "line": 6
+        },
+        {
+          "kind": "class",
+          "name": "VisitVisual",
+          "line": 59
+        },
+        {
+          "kind": "class",
+          "name": "FloatVisual",
+          "line": 73
+        }
+      ],
+      "sha256": "0fdbd8ddf2551b8f8fe0c87a063034af563c28f9c8ab54091c670e4e678afb5e",
+      "guid": "e9b62681720f71b4b8557430bca852bf",
+      "recommendation": "keep",
+      "proposedPath": "Scene/HomeInnWorldView.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "Scene/HomeNavigation.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Scene/HomeNavigation.cs",
+      "group": "主场景、导航与建筑入口",
+      "lines": 39,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeNavigation",
+          "line": 5
+        }
+      ],
+      "sha256": "f23a1e39b6dd1f9dc6e271c1c0ebda817af56d57f78c833da38b412db17b6959",
+      "guid": "e52a18cff99062b4e87539da2e0a0540",
+      "recommendation": "keep",
+      "proposedPath": "Scene/HomeNavigation.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "Scene/HomeNpcSelection.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Scene/HomeNpcSelection.cs",
+      "group": "主场景、导航与建筑入口",
+      "lines": 111,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeNpcSelection",
+          "line": 5
+        }
+      ],
+      "sha256": "0c422f27309201ed6e829b02cc85453c71edf0f8bb913b4e8cc2a61dd4ffed86",
+      "guid": "5cbd6d6034a10cc44a1cf1a9a52f18d0",
+      "recommendation": "keep",
+      "proposedPath": "Scene/HomeNpcSelection.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "Scene/HomeOpeningScene.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Scene/HomeOpeningScene.cs",
+      "group": "开场剧情与操作表现",
+      "lines": 272,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeOpeningScene",
+          "line": 5
+        }
+      ],
+      "sha256": "c51b54416ad94e84eebc72ab1be985545bf64fb9442bfdca0d15077310ca706e",
+      "guid": "6ec8c2b188c862e4f963cd8ac52bf2a7",
+      "recommendation": "keep",
+      "proposedPath": "Scene/HomeOpeningScene.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "Scene/HomeRecruitScene.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Scene/HomeRecruitScene.cs",
+      "group": "招募世界表现",
+      "lines": 43,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeRecruitScene",
+          "line": 4
+        }
+      ],
+      "sha256": "b4def8a8eb4ccd32a085c8b58caf609f782ac8021144d174495533c27c7c28f9",
+      "guid": "0a5b9a8f2946dfb488cb365f3f9394d1",
+      "recommendation": "keep",
+      "proposedPath": "Scene/HomeRecruitScene.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "Scene/HomeResidentNavigationRequested.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Scene/HomeResidentNavigationRequested.cs",
+      "group": "主场景、导航与建筑入口",
+      "lines": 21,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeResidentNavigationRequested",
+          "line": 4
+        },
+        {
+          "kind": "class",
+          "name": "HomeResidentNavigationCancelled",
+          "line": 16
+        }
+      ],
+      "sha256": "113615c00aaa22a639ffc90075feadcf4ba112b249d35d61a9fa3354e19c2edd",
+      "guid": "aa22d20decf53964190fe3b1020a9e7e",
+      "recommendation": "keep",
+      "proposedPath": "Scene/HomeResidentNavigationRequested.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "Scene/HomeScene.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+      "group": "主场景、导航与建筑入口",
+      "lines": 1184,
+      "types": [
+        {
+          "kind": "class",
+          "name": "HomeScene",
+          "line": 7
+        },
+        {
+          "kind": "class",
+          "name": "TownActorBinding",
+          "line": 1106
+        }
+      ],
+      "sha256": "3dd81fe2c24934c7ddeb76e6cf41153cd7204cd80f31cfe3b968680db6343690",
+      "guid": "46f0949bccb2f7242bb85bb29acd44f6",
+      "recommendation": "rename-contained-type",
+      "proposedPath": "Scene/HomeScene.cs",
+      "reason": "HomeScene保留；内部同文件TownActorBinding建议改为HomeActorBinding"
+    },
+    {
+      "path": "UI/UIHome.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+      "group": "主页与会话",
+      "lines": 304,
+      "types": [
+        {
+          "kind": "class",
+          "name": "ReqHomeSettlement",
+          "line": 10
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeSettlementClose",
+          "line": 13
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeSettlementUpgrade",
+          "line": 16
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeSettlementResultClose",
+          "line": 19
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeMap",
+          "line": 22
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeCamp",
+          "line": 25
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeEntry",
+          "line": 28
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeShortcut",
+          "line": 36
+        },
+        {
+          "kind": "class",
+          "name": "HomeShortcutRequested",
+          "line": 44
+        },
+        {
+          "kind": "class",
+          "name": "HomeEntryRequested",
+          "line": 52
+        },
+        {
+          "kind": "class",
+          "name": "UIHome",
+          "line": 65
+        }
+      ],
+      "sha256": "85ca7cea07cc1590ac39bb29479a0dec9dcb56dba989b19079317cb7007e6212",
+      "guid": "f58ac8b266e3e244ba88c2fbe8e5621e",
+      "recommendation": "keep",
+      "proposedPath": "UI/UIHome.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "UI/UIHomeEntry.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeEntry.cs",
+      "group": "主页与会话",
+      "lines": 14,
+      "types": [
+        {
+          "kind": "class",
+          "name": "UIHomeEntry",
+          "line": 4
+        }
+      ],
+      "sha256": "64d3148d98a1fa15a61a51dea7342d363ed5f418d29db26beddd89b00de23028",
+      "guid": "1bf309c20438870418ea02de034ca7c2",
+      "recommendation": "keep",
+      "proposedPath": "UI/UIHomeEntry.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "UI/UIHomeHospitalEntry.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeHospitalEntry.cs",
+      "group": "主场景、导航与建筑入口",
+      "lines": 531,
+      "types": [
+        {
+          "kind": "class",
+          "name": "ReqHomeHospitalRepair",
+          "line": 9
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeResidentVisit",
+          "line": 12
+        },
+        {
+          "kind": "class",
+          "name": "UIHomeHospitalEntry",
+          "line": 21
+        }
+      ],
+      "sha256": "b424279fda5cb5500130cc64833f0b150e3a997fd17f5f58dfe7b914d0135702",
+      "guid": "6999e6a621aa3e5419a581e8263fb032",
+      "recommendation": "rename",
+      "proposedPath": "UI/UIHomeBuildingEntries.cs",
+      "reason": "实际投影医院/旅店/商店/铁匠/税所入口及标记，保留Home归属"
+    },
+    {
+      "path": "UI/UIHomeOpening.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.cs",
+      "group": "开场剧情与操作表现",
+      "lines": 401,
+      "types": [
+        {
+          "kind": "class",
+          "name": "ReqHomeOpeningContinue",
+          "line": 8
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeOpeningRescue",
+          "line": 11
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeOpeningClaim",
+          "line": 14
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeVillageAction",
+          "line": 17
+        },
+        {
+          "kind": "class",
+          "name": "UIHomeOpening",
+          "line": 21
+        }
+      ],
+      "sha256": "c85e1e03725ca72b5632f81f81fbff19ceaa148584ed7d777180a892c1e42764",
+      "guid": "aacb01fd2295d57498f737b0ce4c17ce",
+      "recommendation": "conditional-feature-extraction",
+      "proposedPath": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.cs",
+      "reason": "Opening候选来源；先分离全村通用任务/税金/事件奖励世界表现，再确定可迁移页面/字段/资源，不能整体视为开场专属"
+    },
+    {
+      "path": "UI/UIHomeOpening.Dialogue.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.Dialogue.cs",
+      "group": "开场剧情与操作表现",
+      "lines": 66,
+      "types": [
+        {
+          "kind": "class",
+          "name": "UIHomeOpening",
+          "line": 5
+        }
+      ],
+      "sha256": "0cc19481463071629f1aca327e4b135aba9754c4963baeda3c111bb61688aa66",
+      "guid": "02e4a67a14b9def4193a7f31c2c586ea",
+      "recommendation": "conditional-feature-extraction",
+      "proposedPath": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Dialogue.cs",
+      "reason": "Opening候选来源；先分离全村通用任务/税金/事件奖励世界表现，再确定可迁移页面/字段/资源，不能整体视为开场专属"
+    },
+    {
+      "path": "UI/UIHomeOpening.Resources.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.Resources.cs",
+      "group": "开场剧情与操作表现",
+      "lines": 183,
+      "types": [
+        {
+          "kind": "class",
+          "name": "UIHomeOpening",
+          "line": 5
+        }
+      ],
+      "sha256": "91aeccce002ddd990bd73cf04318f2be8879776db8d15847c634b7e8d6fa37de",
+      "guid": "a23e4bd2ede365045863355251a8db4b",
+      "recommendation": "conditional-feature-extraction",
+      "proposedPath": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Resources.cs",
+      "reason": "Opening候选来源；先分离全村通用任务/税金/事件奖励世界表现，再确定可迁移页面/字段/资源，不能整体视为开场专属"
+    },
+    {
+      "path": "UI/UIHomeOpening.Rewards.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.Rewards.cs",
+      "group": "开场剧情与操作表现",
+      "lines": 221,
+      "types": [
+        {
+          "kind": "class",
+          "name": "UIHomeOpening",
+          "line": 8
+        }
+      ],
+      "sha256": "0f153f1ffb637ea4212a004df5f4a07ff25776322422aedef0cea87836f08484",
+      "guid": "588871a5d4f562140b4b9da7a7ad0895",
+      "recommendation": "conditional-feature-extraction",
+      "proposedPath": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Rewards.cs",
+      "reason": "Opening候选来源；先分离全村通用任务/税金/事件奖励世界表现，再确定可迁移页面/字段/资源，不能整体视为开场专属"
+    },
+    {
+      "path": "UI/UIHomeOpening.Story.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.Story.cs",
+      "group": "开场剧情与操作表现",
+      "lines": 191,
+      "types": [
+        {
+          "kind": "enum",
+          "name": "HomeStoryStep",
+          "line": 6
+        },
+        {
+          "kind": "class",
+          "name": "UIHomeOpening",
+          "line": 23
+        }
+      ],
+      "sha256": "2648c75f4e6b4c2af67deb237743f6bcc8d867d47aee41b89ab6aae014db2e96",
+      "guid": "1c7fbf17299e4b24cbd42f6a59570aa6",
+      "recommendation": "conditional-feature-extraction",
+      "proposedPath": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Story.cs",
+      "reason": "Opening候选来源；先分离全村通用任务/税金/事件奖励世界表现，再确定可迁移页面/字段/资源，不能整体视为开场专属"
+    },
+    {
+      "path": "UI/UIHomeRecruitEntry.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeRecruitEntry.cs",
+      "group": "招募世界表现",
+      "lines": 145,
+      "types": [
+        {
+          "kind": "class",
+          "name": "UIHomeRecruitEntry",
+          "line": 9
+        }
+      ],
+      "sha256": "4be1215314de973568ebba04ebd949b486d9595bdf1c9285acd0d8c938257bc8",
+      "guid": "aaa6a4ce77c6cfc4ab403c43d947a14a",
+      "recommendation": "keep",
+      "proposedPath": "UI/UIHomeRecruitEntry.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "UI/UIHomeSettlement.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeSettlement.cs",
+      "group": "村庄升级与建筑升级编排",
+      "lines": 71,
+      "types": [
+        {
+          "kind": "class",
+          "name": "UIHomeSettlement",
+          "line": 5
+        }
+      ],
+      "sha256": "a0e651739a707227824578451651b5a61eae2a0a686517a51084bd776cd38ec2",
+      "guid": "5b7e920a37cabd24f99a61eaaceed6c5",
+      "recommendation": "keep",
+      "proposedPath": "UI/UIHomeSettlement.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "UI/UIHomeSettlementUpgrade.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeSettlementUpgrade.cs",
+      "group": "村庄升级与建筑升级编排",
+      "lines": 38,
+      "types": [
+        {
+          "kind": "class",
+          "name": "UIHomeSettlementUpgrade",
+          "line": 5
+        }
+      ],
+      "sha256": "e66f71103b3667d67dba87d3f04273abaa8d406db7bb773af445055c34e2ea58",
+      "guid": "96d1e0a88f329e542ba4858df32d7318",
+      "recommendation": "keep",
+      "proposedPath": "UI/UIHomeSettlementUpgrade.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "UI/UIHomeTax.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeTax.cs",
+      "group": "税金页面与编排",
+      "lines": 78,
+      "types": [
+        {
+          "kind": "class",
+          "name": "ReqHomeTaxClose",
+          "line": 5
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeTaxReceive",
+          "line": 8
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeTaxReport",
+          "line": 20
+        },
+        {
+          "kind": "class",
+          "name": "ReqHomeTaxReportClose",
+          "line": 23
+        },
+        {
+          "kind": "class",
+          "name": "UIHomeTax",
+          "line": 27
+        }
+      ],
+      "sha256": "5506cfac927abbde7474b7b105a7c4e704e28dcd888efce8d24abd72e2d11e5f",
+      "guid": "578f24661104bfb46b792996f1a7cbbe",
+      "recommendation": "move-to-feature",
+      "proposedPath": "Assets/Scripts/Systems/Tax/UI/UITax.cs",
+      "reason": "税金业务页面/VM归Tax；原HomeSystem.Tax编排应抽成TaxSystem而非仅挪partial；HomeTaxRuntime真实交税路线留Home"
+    },
+    {
+      "path": "UI/UIHomeTaxRecord.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeTaxRecord.cs",
+      "group": "税金页面与编排",
+      "lines": 4,
+      "types": [
+        {
+          "kind": "class",
+          "name": "UIHomeTaxRecord",
+          "line": 4
+        }
+      ],
+      "sha256": "83af864cc530ebbc3bf6b01e242957a491d28f321969c7e35d3888b0d2d44e45",
+      "guid": "2765aca6771444e429dbd15ca82527b7",
+      "recommendation": "move-to-feature",
+      "proposedPath": "Assets/Scripts/Systems/Tax/UI/UITaxRecord.cs",
+      "reason": "税金业务页面/VM归Tax；原HomeSystem.Tax编排应抽成TaxSystem而非仅挪partial；HomeTaxRuntime真实交税路线留Home"
+    },
+    {
+      "path": "UI/UIHomeTaxReport.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/UI/UIHomeTaxReport.cs",
+      "group": "税金页面与编排",
+      "lines": 53,
+      "types": [
+        {
+          "kind": "class",
+          "name": "UIHomeTaxReport",
+          "line": 6
+        }
+      ],
+      "sha256": "729aa926e3a6241b5be374701694dfd54c80382e7dc2cea161c0ca2579b4cf77",
+      "guid": "c73fe41ef57f1c3408a193016e747b8b",
+      "recommendation": "move-to-feature",
+      "proposedPath": "Assets/Scripts/Systems/Tax/UI/UITaxReport.cs",
+      "reason": "税金业务页面/VM归Tax；原HomeSystem.Tax编排应抽成TaxSystem而非仅挪partial；HomeTaxRuntime真实交税路线留Home"
+    },
+    {
+      "path": "VM/VMHome.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/VM/VMHome.cs",
+      "group": "主页与会话",
+      "lines": 85,
+      "types": [
+        {
+          "kind": "class",
+          "name": "VMHome",
+          "line": 4
+        }
+      ],
+      "sha256": "335f560186e3acae8c0e333ae6d301aee4f2b76f953581edc0eb5566d95a8211",
+      "guid": "1986f804738a379408ae76726f70c801",
+      "recommendation": "keep",
+      "proposedPath": "VM/VMHome.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "VM/VMHomeEntry.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/VM/VMHomeEntry.cs",
+      "group": "主页与会话",
+      "lines": 26,
+      "types": [
+        {
+          "kind": "class",
+          "name": "VMHomeEntry",
+          "line": 5
+        }
+      ],
+      "sha256": "71c47985b237a925b1f0747354afe8af105df416e589d1bd67a89c9133b778e8",
+      "guid": "e4ff6801cc1eb8a4fa6441f48b008a82",
+      "recommendation": "keep",
+      "proposedPath": "VM/VMHomeEntry.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "VM/VMHomeHospitalEntry.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/VM/VMHomeHospitalEntry.cs",
+      "group": "主场景、导航与建筑入口",
+      "lines": 69,
+      "types": [
+        {
+          "kind": "class",
+          "name": "VMHomeHospitalEntry",
+          "line": 4
+        }
+      ],
+      "sha256": "f614180297593616fbc6b325c04e8e4cf523bd92ce06c6639e23c1cf32848ce6",
+      "guid": "15bcc97062a144149b7e6c98c7ab806b",
+      "recommendation": "rename",
+      "proposedPath": "VM/VMHomeBuildingEntries.cs",
+      "reason": "与建筑入口Widget配对，保留字段名、类型、顺序与Metadata"
+    },
+    {
+      "path": "VM/VMHomeOpening.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/VM/VMHomeOpening.cs",
+      "group": "开场剧情与操作表现",
+      "lines": 157,
+      "types": [
+        {
+          "kind": "class",
+          "name": "VMHomeOpening",
+          "line": 4
+        }
+      ],
+      "sha256": "e03e2a5a9ae850940abcce27129d7bd7e39e03447f196e9537443aabad885761",
+      "guid": "08de7cf01d89f6f4e86bd09725357364",
+      "recommendation": "conditional-feature-extraction",
+      "proposedPath": "Assets/Scripts/Systems/Opening/VM/VMHomeOpening.cs",
+      "reason": "Opening候选来源；先分离全村通用任务/税金/事件奖励世界表现，再确定可迁移页面/字段/资源，不能整体视为开场专属"
+    },
+    {
+      "path": "VM/VMHomeRecruitEntry.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/VM/VMHomeRecruitEntry.cs",
+      "group": "招募世界表现",
+      "lines": 21,
+      "types": [
+        {
+          "kind": "class",
+          "name": "VMHomeRecruitEntry",
+          "line": 4
+        }
+      ],
+      "sha256": "21d29f7582843a24c1096338c0ccc145086eaf97472474cf3a861ee00614812e",
+      "guid": "57924b4622dca234ab028f1b4ab91d16",
+      "recommendation": "keep",
+      "proposedPath": "VM/VMHomeRecruitEntry.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "VM/VMHomeSettlement.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/VM/VMHomeSettlement.cs",
+      "group": "村庄升级与建筑升级编排",
+      "lines": 101,
+      "types": [
+        {
+          "kind": "class",
+          "name": "VMHomeSettlement",
+          "line": 4
+        }
+      ],
+      "sha256": "649ebfa4b59d54f1d940d98ca58b5132447fe26ae837d89b5849629d5e147054",
+      "guid": "d31c023b22f64d844b4868755c25f925",
+      "recommendation": "keep",
+      "proposedPath": "VM/VMHomeSettlement.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "VM/VMHomeSettlementUpgrade.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/VM/VMHomeSettlementUpgrade.cs",
+      "group": "村庄升级与建筑升级编排",
+      "lines": 45,
+      "types": [
+        {
+          "kind": "class",
+          "name": "VMHomeSettlementUpgrade",
+          "line": 4
+        }
+      ],
+      "sha256": "de5cc8f3c6f6142d9544cec6ba9b9f0c269845c697fdb32c2440d1f6cce51979",
+      "guid": "bb56c42a06e7694438317b164a899dcb",
+      "recommendation": "keep",
+      "proposedPath": "VM/VMHomeSettlementUpgrade.cs",
+      "reason": "当前职责与Home归属相符；本轮只盘点，不实施迁移"
+    },
+    {
+      "path": "VM/VMHomeTax.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/VM/VMHomeTax.cs",
+      "group": "税金页面与编排",
+      "lines": 29,
+      "types": [
+        {
+          "kind": "class",
+          "name": "VMHomeTax",
+          "line": 4
+        }
+      ],
+      "sha256": "a459744379c17dab752fba981f650c5fdcfc5cdd3e0920558c4aa3b414fec28f",
+      "guid": "54061b06f6c70ef40b00962b72bcc492",
+      "recommendation": "move-to-feature",
+      "proposedPath": "Assets/Scripts/Systems/Tax/VM/VMTax.cs",
+      "reason": "税金业务页面/VM归Tax；原HomeSystem.Tax编排应抽成TaxSystem而非仅挪partial；HomeTaxRuntime真实交税路线留Home"
+    },
+    {
+      "path": "VM/VMHomeTaxRecord.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/VM/VMHomeTaxRecord.cs",
+      "group": "税金页面与编排",
+      "lines": 9,
+      "types": [
+        {
+          "kind": "class",
+          "name": "VMHomeTaxRecord",
+          "line": 4
+        }
+      ],
+      "sha256": "43c47a3e893e5159d1235b0940e8b11607408ee86264d4ec427d19060514960d",
+      "guid": "33d239381b15fd24496e03217d13226b",
+      "recommendation": "move-to-feature",
+      "proposedPath": "Assets/Scripts/Systems/Tax/VM/VMTaxRecord.cs",
+      "reason": "税金业务页面/VM归Tax；原HomeSystem.Tax编排应抽成TaxSystem而非仅挪partial；HomeTaxRuntime真实交税路线留Home"
+    },
+    {
+      "path": "VM/VMHomeTaxReport.cs",
+      "assetPath": "Assets/Scripts/Systems/Home/VM/VMHomeTaxReport.cs",
+      "group": "税金页面与编排",
+      "lines": 17,
+      "types": [
+        {
+          "kind": "class",
+          "name": "VMHomeTaxReport",
+          "line": 4
+        }
+      ],
+      "sha256": "98b4e940b0fac5c24374ccd3f3e992757033c5aca723f06ac36b10b14857785f",
+      "guid": "f440891e7f73d494895e87ce322449e3",
+      "recommendation": "move-to-feature",
+      "proposedPath": "Assets/Scripts/Systems/Tax/VM/VMTaxReport.cs",
+      "reason": "税金业务页面/VM归Tax；原HomeSystem.Tax编排应抽成TaxSystem而非仅挪partial；HomeTaxRuntime真实交税路线留Home"
+    }
+  ],
+  "functionalBoundaryReview": {
+    "supersedes": "Initial assumption that all non-world business must stay in Home because the aggregate owns persistence",
+    "notAnImplementationAuthorization": true,
+    "preserveAggregateAndStorageKeys": true,
+    "requiresOrchestrationExtraction": [
+      "HomeSystem opening handlers -> OpeningSystem",
+      "HomeSystem.Tax -> TaxSystem"
+    ],
+    "ruleFragments": [
+      "HeroEntity.RequestTreatment/BeginTreatment/CompleteTreatment -> Hospital rules",
+      "HomeVillageEntity.Execute Craft/Heal branches -> Hospital rules",
+      "HeroEntity.Recruit / initial Recruit branch -> Recruit rules",
+      "Tax validation and calculation -> Tax rules; Home retains atomic commit",
+      "HeroCollectionEntity.ActivateReward -> Recruit rules; task reward remains one atomic commit"
+    ],
+    "candidateSourceFilesForFurtherBoundaryReview": 16,
+    "candidateSourceGroups": {
+      "Hero": [
+        "HeroEntity.cs",
+        "HeroCollectionEntity.cs"
+      ],
+      "Building": [
+        "BuildingEntity.cs"
+      ],
+      "Opening": [
+        "HomeOpening.cs",
+        "UI/UIHomeOpening.cs",
+        "UI/UIHomeOpening.Dialogue.cs",
+        "UI/UIHomeOpening.Resources.cs",
+        "UI/UIHomeOpening.Rewards.cs",
+        "UI/UIHomeOpening.Story.cs",
+        "VM/VMHomeOpening.cs"
+      ],
+      "Tax": [
+        "UI/UIHomeTax.cs",
+        "UI/UIHomeTaxRecord.cs",
+        "UI/UIHomeTaxReport.cs",
+        "VM/VMHomeTax.cs",
+        "VM/VMHomeTaxRecord.cs",
+        "VM/VMHomeTaxReport.cs"
+      ]
+    },
+    "independentReview": "INDEPENDENT-REVIEW.md",
+    "decision": "partially reasonable; mixed responsibilities and lifecycle contracts must be resolved before implementation",
+    "openingSystem": "optional; not required by a directory move",
+    "taxSystem": "if adopted, receives actual tax arrivals for the complete Home session, independently of page visibility",
+    "additionalMixedResponsibilities": [
+      "UIHomeOpening.Rewards -> persistent Home world reward presentation",
+      "HomeVillageRuntime.ReportProgress -> task observation/initial recruitment claim boundary",
+      "UIHomeRecruitEntry eligibility -> Recruit-provided projection"
+    ]
+  }
+}

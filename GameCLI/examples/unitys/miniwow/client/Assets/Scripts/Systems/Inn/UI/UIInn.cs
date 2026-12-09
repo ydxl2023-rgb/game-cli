@@ -202,7 +202,7 @@ public sealed class UIInn : UIWidget<VMInn>
     /// <summary>Refreshes bound recipe cells; only changed configuration rebuilds membership.</summary>
     /// <param name="services">Original-order recipes.</param>
     /// <param name="village">Committed inventory.</param>
-    private void RefreshRecipes(HomeHospitalService[] services, HomeVillageEntity village)
+    private void RefreshRecipes(BuildingService[] services, HomeVillageEntity village)
     {
         foreach (int productId in manualCooldowns.Keys.ToArray())
             if (manualCooldowns[productId] <= Time.unscaledTime)
@@ -318,7 +318,7 @@ public sealed class UIInn : UIWidget<VMInn>
     /// <summary>Projects original selected-food details.</summary>
     /// <param name="service">Actual selected recipe.</param>
     /// <param name="village">Committed inventory.</param>
-    private void RefreshDetail(HomeHospitalService service, HomeVillageEntity village)
+    private void RefreshDetail(BuildingService service, HomeVillageEntity village)
     {
         var product = Config.Excel.homeBuildingItemConfig[service.productId];
         vm.ProductName = CommonText.Get(product.NameTextID);
