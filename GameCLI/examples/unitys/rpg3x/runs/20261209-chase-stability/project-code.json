@@ -1,0 +1,697 @@
+{
+  "schemaVersion": "gamecli-code-verification/1",
+  "projectId": "p-5ad999ec-60a7-4ffe-865d-68eee8a5c6c9",
+  "unityProjectId": "f07967e6-d02e-446b-a1da-374ec97b101c",
+  "system": null,
+  "scope": "project-handwritten",
+  "status": "passed",
+  "passed": true,
+  "policy": "oathx-code/11",
+  "policySha256": "c561327cfd3aa480dae269e8660ffe74d90cff58ec7afe2a853ce2e2f76289b7",
+  "rules": [
+    {
+      "id": "CS_PARSE",
+      "severity": "error",
+      "description": "C# 语法必须可解析"
+    },
+    {
+      "id": "OX001",
+      "severity": "error",
+      "description": "命名：camelCase / PascalCase"
+    },
+    {
+      "id": "OX002",
+      "severity": "error",
+      "description": "禁止表达式体"
+    },
+    {
+      "id": "OX003",
+      "severity": "error",
+      "description": "SerializeField 私有字段"
+    },
+    {
+      "id": "OX004",
+      "severity": "error",
+      "description": "Binding 独占一行"
+    },
+    {
+      "id": "OX005",
+      "severity": "error",
+      "description": "英文 XML summary"
+    },
+    {
+      "id": "OX006",
+      "severity": "error",
+      "description": "参数与返回值注释"
+    },
+    {
+      "id": "OX007",
+      "severity": "error",
+      "description": "成员声明顺序"
+    },
+    {
+      "id": "OX008",
+      "severity": "error",
+      "description": "成员注释前空行"
+    },
+    {
+      "id": "OX009",
+      "severity": "error",
+      "description": "VM / UI 目录"
+    },
+    {
+      "id": "OX010",
+      "severity": "error",
+      "description": "处理与 return 分组"
+    },
+    {
+      "id": "OX011",
+      "severity": "error",
+      "description": "默认参数禁止中文"
+    },
+    {
+      "id": "OX012",
+      "severity": "error",
+      "description": "OpenWidget 显式回调"
+    },
+    {
+      "id": "OX013",
+      "severity": "error",
+      "description": "CloseWidget 局部 widgets 数组"
+    },
+    {
+      "id": "OX014",
+      "severity": "error",
+      "description": "持久化键生成"
+    },
+    {
+      "id": "OX015",
+      "severity": "review",
+      "description": "运行时 UI 查找人工复核"
+    },
+    {
+      "id": "OX016",
+      "severity": "review",
+      "description": "中文文案归属人工复核"
+    },
+    {
+      "id": "OX017",
+      "severity": "review",
+      "description": "未激活预处理分支人工复核"
+    },
+    {
+      "id": "OX018",
+      "severity": "error",
+      "description": "多行对象或数组初始化局部声明前后空行"
+    },
+    {
+      "id": "OX019",
+      "severity": "error",
+      "description": "代码行不得超过配置列宽；长条件、参数和调用链换行"
+    },
+    {
+      "id": "OX020",
+      "severity": "review",
+      "description": "复核方法参数判空后直接返回或抛出 ArgumentNullException 的分支，包括 || 条件；仅保留有实际语义的判空"
+    },
+    {
+      "id": "OX021",
+      "severity": "error",
+      "description": "OnActive 禁止以 IsActive 或随生命周期翻转的字段重复拦截激活"
+    },
+    {
+      "id": "OX022",
+      "severity": "error",
+      "description": "Subscribe 事件回调必须直接传入 On 加 PascalCase 名称的方法组，禁止匿名回调"
+    },
+    {
+      "id": "OX023",
+      "severity": "error",
+      "description": "QueryEntity<T>() 结果先赋给局部变量，再访问成员或传给其他方法"
+    },
+    {
+      "id": "OX024",
+      "severity": "error",
+      "description": "应用事件统一使用 XPluginUtility，禁止直接 DispatchEvent"
+    },
+    {
+      "id": "OX025",
+      "severity": "review",
+      "description": "固定业务 route 的字符串比较应改为枚举，协议文本由人工分类"
+    },
+    {
+      "id": "OX026",
+      "severity": "error",
+      "description": "系统启动封装到带业务名的安装方法，禁止直接运行协程或隐藏 Install/Uninstall"
+    },
+    {
+      "id": "OX027",
+      "severity": "error",
+      "description": "场景资产路径必须读取配置表，不在业务代码硬编码"
+    },
+    {
+      "id": "OX028",
+      "severity": "review",
+      "description": "动画名使用类前常量类型，复核 SetAnimation/FindAnimation 字面量"
+    },
+    {
+      "id": "OX029",
+      "severity": "error",
+      "description": "每条字段或局部变量声明只允许一个变量"
+    },
+    {
+      "id": "OX030",
+      "severity": "review",
+      "description": "复核业务系统 generation/requestedActive 等重复生命周期字段"
+    },
+    {
+      "id": "OX031",
+      "severity": "error",
+      "description": "形参与成员重名时重命名形参，禁止使用 this. 消除歧义"
+    },
+    {
+      "id": "OX032",
+      "severity": "error",
+      "description": "块 Lambda 和匿名委托的开括号必须另起一行"
+    },
+    {
+      "id": "OX033",
+      "severity": "error",
+      "description": "控制语句的执行体必须换行，else if 保持连续"
+    },
+    {
+      "id": "OX034",
+      "severity": "error",
+      "description": "含块回调的独立调用与相邻语句之间必须空行"
+    }
+  ],
+  "issues": [
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 1,
+      "rule": "OX017",
+      "severity": "review",
+      "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Common/CommonText.cs",
+      "line": 39,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Fight/Battle/BattleEffect.cs",
+      "line": 936,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Fight/Battle/BattleEffect.cs",
+      "line": 1298,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Login/LoginEntity.cs",
+      "line": 135,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Master/MasterEntity.cs",
+      "line": 314,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    }
+  ],
+  "statistics": {
+    "files": 92,
+    "lines": 19879,
+    "blankLines": 2868,
+    "commentLines": 5338,
+    "members": 2015,
+    "documentedMembers": 2015,
+    "blankLineRate": 0.14427285074701945,
+    "commentLineRate": 0.26852457367070776,
+    "documentedMemberRate": 1
+  },
+  "excluded": [
+    "Assets/Scripts/Config/client/AIConfig.cs",
+    "Assets/Scripts/Config/client/AttrConfig.cs",
+    "Assets/Scripts/Config/client/AttrFactorConfig.cs",
+    "Assets/Scripts/Config/client/BuffConfig.cs",
+    "Assets/Scripts/Config/client/ChapterConfig.cs",
+    "Assets/Scripts/Config/client/CharacterConfig.cs",
+    "Assets/Scripts/Config/client/CommonTextConfig.cs",
+    "Assets/Scripts/Config/client/ConstConfig.cs",
+    "Assets/Scripts/Config/client/CopyConfig.cs",
+    "Assets/Scripts/Config/client/DropOutConfig.cs",
+    "Assets/Scripts/Config/client/EquipEntryConfig.cs",
+    "Assets/Scripts/Config/client/EquipMainAttrConfig.cs",
+    "Assets/Scripts/Config/client/EquipQualityRatioConfig.cs",
+    "Assets/Scripts/Config/client/ExcelEnumDefine.cs",
+    "Assets/Scripts/Config/client/FunctionSystemConfig.cs",
+    "Assets/Scripts/Config/client/ItemConfig.cs",
+    "Assets/Scripts/Config/client/LegacyLanguageConfig.cs",
+    "Assets/Scripts/Config/client/LevelConfig.cs",
+    "Assets/Scripts/Config/client/LoginServerConfig.cs",
+    "Assets/Scripts/Config/client/PlayModeConfig.cs",
+    "Assets/Scripts/Config/client/SceneConfig.cs",
+    "Assets/Scripts/Config/client/SkillAttrConfig.cs",
+    "Assets/Scripts/Config/client/SkillConfig.cs",
+    "Assets/Scripts/Config/client/TalentAttrConfig.cs",
+    "Assets/Scripts/Config/client/TalentConfig.cs",
+    "Assets/Scripts/Config/client/TaskChapterConfig.cs",
+    "Assets/Scripts/Config/client/TaskConfig.cs",
+    "Assets/Scripts/Config/client/WorldEventConfig.cs",
+    "Assets/Scripts/Config/client/WorldSpawnConfig.cs",
+    "Assets/Scripts/Config/common/Excel.cs",
+    "Assets/Scripts/Config/language/LanguageConfig.cs"
+  ],
+  "reviewRequired": [
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 1,
+      "rule": "OX017",
+      "severity": "review",
+      "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Common/CommonText.cs",
+      "line": 39,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Fight/Battle/BattleEffect.cs",
+      "line": 936,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Fight/Battle/BattleEffect.cs",
+      "line": 1298,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Login/LoginEntity.cs",
+      "line": 135,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Master/MasterEntity.cs",
+      "line": 314,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    }
+  ],
+  "limitations": [
+    "Syntax checks only; Unity compilation and business behavior are not verified.",
+    "Multiline initialized local boundaries, member spacing and return spacing are checked; other functional grouping, comment meaning, VM/entity null guards and framework lifecycle ownership require review.",
+    "Assets/Scripts/Config is the generated Excel directory and is excluded from project style checks; inspect excluded paths.",
+    "Only active default preprocessor branches and direct base-class declarations are analyzed."
+  ],
+  "sources": [
+    {
+      "path": "Assets/Scripts/GamePlugin.cs",
+      "sha256": "cf5c27adc7a881f84239c07a63c18bf64949482222f250962fae8e01167b0693"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Common/CommonText.cs",
+      "sha256": "85c5b1fd860deaf01b6d2d82cd98dde42f301c7b56dc46f5f3c4a80a4093efd6"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Common/HomeEvents.cs",
+      "sha256": "faa2bcace284ca147f96275cbce824a9e51cbd8a96aa66ccf849a71258480092"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Common/StorageKey.cs",
+      "sha256": "a0d50b32cb6ec34c60e3ddaf60993d46a5f4948cc015702fbcc9a01f48f4c61e"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Common/UI/UIJoystick.cs",
+      "sha256": "48e7bee992057409da45269540eb1d890b55ec79d36357a9518e013f187fdb85"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Common/UI/UIRequestEvent.cs",
+      "sha256": "4be38bed9a62812b6697a38d42077da7809cae5388bb64a477fd7df2a10ca270"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/ActorExpressionBinding.cs",
+      "sha256": "7ff46448867497c3fcf9c8d55dc7b66ded1b7e4212d2adaf6f2069d77311d15b"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/ActorSkill.cs",
+      "sha256": "d22f2bd9fb27bc414932e6721dd3d84ccdc8936e0e8428720beb2065dd206abb"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/ActorUtility.cs",
+      "sha256": "f95160765a99c688988cfe3f4ae0e52a7277760a1e70dc07cefe13461da2d299"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/BattleEffect.cs",
+      "sha256": "070e14ba9cf87bb28e71f1cfa7ef22d36511732ee30d8846f049de4500fc8bff"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/BehaviorAIAgent.cs",
+      "sha256": "39b008d737cb8744f8286613237bd6ed703d39448eb37dbe5acc54a7c43299c2"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/FightFrame.cs",
+      "sha256": "586dd63a5598d7c4f47ac4dd784bb2b2e8f1b7b14b380b4055692416264a32fa"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/IActor.cs",
+      "sha256": "4decc8e2c70bf735948caed9a4bd569b8a5e59213c76f5782b5769b3c06a6544"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/IActorFactory.cs",
+      "sha256": "788469b2a135fd167594cefd5e922f818e1c471a996d82f5af0622080ebfa926"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/IAIAgent.cs",
+      "sha256": "3c0a49c6c4bcc880de91fc78996760168dcf43e2434494a413752d222d53811a"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/IBuff.cs",
+      "sha256": "21debac881d055b0d74f73fddda36085388d965fa9a4346e5278d84b4afff70b"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/IInput.cs",
+      "sha256": "f2ea246db8be552f0c764e53167fddc0044e3fee2b043a9ee6871670ca346b62"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/IPropertyModifier.cs",
+      "sha256": "5676cb995c5adb1eadaf11f8353cc2126cd26f94dee1dab8cc387d6626324935"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/ISkill.cs",
+      "sha256": "bf933df5855019da75e9cca4fe499be6b4465690c1d8f9cf181b4d8c256ea093"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/MasterActor.cs",
+      "sha256": "156d1f2130ef30591400c7fd30f06dc4f21a6e4ffdec6ff874fd8bbda64714e3"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/MasterActorFactory.cs",
+      "sha256": "ccbfcc1ab33d8f2e4cf20e0062edb3e368bd1ca9bc2e8499095374c10dfcd9e2"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/MonsterBehavior.cs",
+      "sha256": "e82488686eb192cead2b198f87997f92251780a2b9e46e55eecfc81df0e5f3f3"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/Property.cs",
+      "sha256": "eddfb39db1d9bac46ce5b52044a0946ab14e2e9365d45b781f74b64db59b691c"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/SkillTimeline.cs",
+      "sha256": "885aa974594235574b0b19054651c306cdc4790aced732d8f8c28ac547ef8d11"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/VirtualWorld.cs",
+      "sha256": "ffa030e40070010bce6325d4dfcb929f15ba5155cc274179ae6a1d301dc78995"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/VirtualWorldState.cs",
+      "sha256": "d4f0f94a18f88180afd3f6f5399963ed7b61b70bb5b12321e4b251fc9ab42d7d"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/WorldClock.cs",
+      "sha256": "9644be79ea79e69af107b39c9b324e639a3dc935c3cb75038d4eddcc6428d0a8"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/WorldConfigure.cs",
+      "sha256": "de2db91fee74c655d3929f41a97f0eea69d8bbff9ac6c104c2eb480cd9df7072"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/WorldEvents.cs",
+      "sha256": "5c3a9942ff45516b933d0fa765823d4735a52d23a32005327cd0f29531ead0a6"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/WorldSpawnRandom.cs",
+      "sha256": "88317f3e56b8e8a47905a8e58ae1863e5c9f67d51d497925d2965179b542d867"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Fight/Battle/XActor.cs",
+      "sha256": "0de56036dff3c036b1af97b821fb1d6cc64cac295b9b03deb6f129a82c7845e6"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Hero/HeroEntity.cs",
+      "sha256": "cf11668c8f99a598ab1607624e903cd348b0fe10b69668c9cbc978912a3879b3"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Hero/ItemEntity.cs",
+      "sha256": "e64304267c0d661679d54af0e1a2197909168bd350e9950323aeb4da5039127f"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Hero/SkillEntity.cs",
+      "sha256": "ba253c2b1a44dca7938aad6385aea377a1812f43e58998894a2250ebb9ca7092"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Hero/TalentEntity.cs",
+      "sha256": "e6995dffcee79de89f5c0a704eef25925746934794834a6639f74c4580b23e9d"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Hero/UnitAvatar.cs",
+      "sha256": "7a1bcca874246311744726d39084b44fbe6ad7256c74d52bfb0e0511d761a4e5"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Hero/UnitEntity.cs",
+      "sha256": "d2dcd90830117c200ce4671eacf06e5c199bbb0de97f152d736c402e14987838"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Hero/UnitProperty.cs",
+      "sha256": "1dedf290378d600ad3bb9e8163faf8bafe1f05ea5e7413f0a009847186900611"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "sha256": "a7db31182e9c5b8455f2e08ef30e58a1d1beafc0d09057d81614decb8772dc41"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+      "sha256": "1f27075d75a2d9c48ff73a112fce5026c4a7bd747c04556271492ab88169faf4"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/UI/UIWorldTime.cs",
+      "sha256": "846f1a658d8c0cfd7ab6f0e9221c3702d75ebf8cff8b6aa98a79ec526de77343"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/VM/VMHome.cs",
+      "sha256": "48cf8b99a726e770c13a88f050505ab3335f7d50a5c93a0f7c5c9d4d0f89aadd"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Home/VM/VMWorldTime.cs",
+      "sha256": "045750aa86e177ea6c1fd83e8d341140b03198690e7d546dca03307b10411886"
+    },
+    {
+      "path": "Assets/Scripts/Systems/LocalServer/DataBaseService.cs",
+      "sha256": "52f747ec4f5ba58dfa7ab56ddabb8d14fccd0a56527279e5a2d84e6bf6252078"
+    },
+    {
+      "path": "Assets/Scripts/Systems/LocalServer/LocalServer.cs",
+      "sha256": "81bac752431bc50c6aaf439f07eb1e955ae85362d350754a41b41a6efe34d4e8"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Login/LoginEntity.cs",
+      "sha256": "b931584bfbf263faef760cc4d258aace642188b21453ddfc21d66685d1a299de"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Login/LoginSystem.cs",
+      "sha256": "df8c515866b05c6e45016ed11881d5bf0ae79b4448e3baebe5deccea6aa2f6ff"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Login/UI/UILogin.cs",
+      "sha256": "2eeeeff9bef40fcc82a2b5b2774595f74849ea2a6b60801919e26828c79437a2"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Login/VM/VMLogin.cs",
+      "sha256": "5708be7b81b07129cb53c5adb643c140ece4829d4472cd3ed0a9fd06904bf674"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Master/MasterEntity.cs",
+      "sha256": "e50a0057aee5f977a45faf16a9088ccde9192625e80cd002db4dca2811d167a9"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Master/MasterSystem.cs",
+      "sha256": "a98b80d878795d423cd58d73a89651ccfe6d7d0394fdfc85ac6b88f75df5acf6"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Master/UI/UISkill.cs",
+      "sha256": "1600df30c0256deb94fe27d4ec1a4ac2b1486d42b665ce44809487b0a241af8d"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Master/UI/UISkillEntry.cs",
+      "sha256": "ff6858a8354589119a2667fa8b78ba30d543be6fa128ba64ad8355515daec8f9"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Master/UI/UISkillHero.cs",
+      "sha256": "03334136a5df9562c15236f4cf14c883ac52ae16f150d232ea4078b305870b7e"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Master/VM/VMSkill.cs",
+      "sha256": "bdd7742ef26a4e780294f72e217eb05279c2cff45b575b99cebe4aa3765b597e"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Master/VM/VMSkillEntry.cs",
+      "sha256": "ab968d3f09e095f6a8babe54eb4b151f7cfe04cfae96d9245beaddb0c14cfeeb"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Master/VM/VMSkillHero.cs",
+      "sha256": "d4c04a02a2d659a550b5c10895d1da73b1aaf9f9b182d3c3296d63bb40270971"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Protocols/Protocols.cs",
+      "sha256": "ece65d9df1933efae81256bf33be16cc61781040804b5bc2674fdf6eaa5eafda"
+    },
+    {
+      "path": "Assets/Scripts/Systems/RuntimeSystem.cs",
+      "sha256": "c55de4fdea14d0f1822135884c48b49bcdbd3fb21a1cdc9bc49ac3bb18fd5e71"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "sha256": "12d9ba1ab461197f2473881e137ddebb4fea8b289738c02cc59ed9fd386e0a00"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Task/TaskEvents.cs",
+      "sha256": "bb76ba4ad0b09a47521bb2a002f958887877dd766b62fcc751be670f0c15feb5"
+    },
+    {
+      "path": "Assets/Scripts/Systems/Task/TaskSystem.cs",
+      "sha256": "c6eb5abab9588d522c46f13d0fa612b1eb3a70c2c77056516423ec8e7b3e6509"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Common/BattleEffectConfiguration.cs",
+      "sha256": "8e270341932763aed3a2df712e692dff308bb891ef1d403630be86993e1de43f"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/HomeCamera.cs",
+      "sha256": "4e5250ef2ac8896e3a2f32fae7350aa906fada2adfd7a802b098d0677ac9d77c"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/HomeDaylight.cs",
+      "sha256": "0181e910abe54f6c064d766af943178baa3d51b2118cd0d39c2db9814da71d07"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/HomeDisplayWorld.cs",
+      "sha256": "5a70998b44d8e655208c2a7c908dff2faa39f8208b8c95cb7fb9b3d311a8b50a"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/HomeGridView.cs",
+      "sha256": "cfd325c97572b11ec704b2f943b75937f862d6e5053f25b2f9b1bd3b84335cf9"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/HomePathView.cs",
+      "sha256": "691daa4ff07c9173a6286daeb33b86d263dabd2dffdeb86f4faf60955df4fdd3"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/HomeSceneBindings.cs",
+      "sha256": "08b7ffdd99c21d280d45df6f29937190576478ddc4070d1e1e15cc0e974656b4"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/HomeVirtualWorld.AI.cs",
+      "sha256": "0348360a195bc4696f0f795d3b95f0fd77009453b4efb614f674c2b5a00a296e"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/HomeVirtualWorld.cs",
+      "sha256": "ab9250c2579ad3218d10b341236a1c48a762b1b6423811e454cc12c3677a4fbd"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/HomeVirtualWorldConfigure.cs",
+      "sha256": "f836555ac18c4960d800004dd5d6f2ae8790dcab1647b4e9ee00ecd4d97f2e56"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/HomeWeaponPreview.cs",
+      "sha256": "700b41624869d16b76582d1da1cf86dc48cc3ea221e5fa50186683a5a3f31131"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/HomeWorld.cs",
+      "sha256": "f4015b367d526c79b3b0e4ffbca3876edddc2a461f5e668664397bc0c0650905"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/HomeWorldConfigure.cs",
+      "sha256": "b760ea7f746a6cca4b57f08118942c7a4f4d0f1cabe2f3a306c976b2773be283"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/WorldEventConfiguration.cs",
+      "sha256": "71861f7b1c9054872c7fa3fa162d0c26c38c7547f94b7b9836386aa5b9edae48"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/WorldEventUtility.cs",
+      "sha256": "735f715bb1c3fdc2d0532425a707221e7164bb9199c32c2311ea5ba178d0662a"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/Home/WorldSpawnConfigure.cs",
+      "sha256": "b075c16e4cbf43c100541f983eb79b5ea3a148e8ef850580b6c18749aacf972a"
+    },
+    {
+      "path": "Assets/Scripts/Systems/World/PlayWorld.cs",
+      "sha256": "40a9be604de03abb7f57aff130fb90dce268b0eeff0f4a58ff265e5d4ba95557"
+    },
+    {
+      "path": "Assets/Scripts/World/ActorShape.cs",
+      "sha256": "1a276f16dc9e77a76e6a36ec30e4e4fa052820ecb74aa29e565dddb683ce983d"
+    },
+    {
+      "path": "Assets/Scripts/World/ActorShapeFactory.cs",
+      "sha256": "6d3d3db2c84c64b6c1fa29ba058f5b74b39366f150f8799ea79513ec52cc0726"
+    },
+    {
+      "path": "Assets/Scripts/World/BattleDistortionMaterials.cs",
+      "sha256": "23279559a1b5794846d2eaebc585febded7790ddb0aec4df314aa1957c810c5c"
+    },
+    {
+      "path": "Assets/Scripts/World/BattlePresentation.cs",
+      "sha256": "5578fd4d7593d0405df34d46b1dd7a08e3d8dc29ee05f61aa1ce10792c82c394"
+    },
+    {
+      "path": "Assets/Scripts/World/BattlePresentationCatalog.cs",
+      "sha256": "0c60db00008425bd52a3c5ef2a4b9aa46866a53c84ad8ab61bfa8f4f4340ae01"
+    },
+    {
+      "path": "Assets/Scripts/World/BattleProjectileDefinition.cs",
+      "sha256": "667f336f3efab1989302bfaa187368d79a28d4afd65fed7bcfc20527ba572f7c"
+    },
+    {
+      "path": "Assets/Scripts/World/DisplayWorld.cs",
+      "sha256": "b7d5a360254ea4c2d85d354d984b890798ea164d29a57e02885ee1df04399b89"
+    },
+    {
+      "path": "Assets/Scripts/World/LegacyBulletSettings.cs",
+      "sha256": "36a547e8e7f8b3c11f2c85799273156262545bed98a2698536663dea36f95487"
+    },
+    {
+      "path": "Assets/Scripts/World/LegacyEffectSettings.cs",
+      "sha256": "a985da28a5e08109a3c9e043d7dabf49014c76105b8418e6c250dff68fb9869a"
+    },
+    {
+      "path": "Assets/Scripts/World/LegacyEffectTransform.cs",
+      "sha256": "65b21c841389e8c7293d710924bd90fa0f1ca4a8d9e759a24942b3d961ab7e24"
+    },
+    {
+      "path": "Assets/Scripts/World/LegacyLineSettings.cs",
+      "sha256": "d02a17aba1ca0c43105b6dcc81b95a4060c255b0c1aff3e13fa48183626ad6b1"
+    },
+    {
+      "path": "Assets/Scripts/World/LegacyUvChainSettings.cs",
+      "sha256": "0d0fe2b19ea4b7954a87aab3fb3ee024520bfa01736dc2a13b73aa08062ac646"
+    },
+    {
+      "path": "Assets/Scripts/World/SkillPresentation.cs",
+      "sha256": "fed1469046581f1c98a1033a9a3ce6520c15b926d9bf0b55296c32eaac132c3e"
+    }
+  ],
+  "evidenceDirectory": "G:\\Works\\GameCLI\\GameCLI\\examples\\unitys\\rpg3x\\client\\Library\\GameCLI\\Verify\\e6414b5f-5e3f-4150-8f8c-70e772179f64"
+}

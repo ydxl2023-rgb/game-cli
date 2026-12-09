@@ -16,6 +16,12 @@ public sealed class HomeSystem : RuntimeSystem
     /// </summary>
     private HomeWorld world;
 
+    /// <summary>Last checkpoint hour, used to avoid per-frame SQL writes.</summary>
+    private long savedHour;
+
+    /// <summary>Last checkpoint event revision.</summary>
+    private int savedEventRevision;
+
     /// <summary>
     /// Create the world and subscribe to the application clock.
     /// </summary>
@@ -45,6 +51,12 @@ public sealed class HomeSystem : RuntimeSystem
     public override void Update(float deltaTime)
     {
         world?.Update(deltaTime);
+        if (world != null && world.state == PlayWorldState.Fight)
+        {
+            long hour = world.displayWorld.worldTime.totalMinutes / 60;
+            if (hour != savedHour || world.eventRevision != savedEventRevision)
+                SaveCheckpoint();
+        }
     }
 
     /// <summary>
@@ -61,6 +73,8 @@ public sealed class HomeSystem : RuntimeSystem
         configure.scenePath = Config.Excel.propSceneById(Config.Excel.SCENE_HOME).Path;
         configure.deltaTime = f64.Ratio(1, configure.tickRate);
 
+        savedHour = -1;
+        savedEventRevision = -1;
         world = new HomeWorld();
         world.ready += OnReady;
         world.failed += OnFailure;
@@ -82,7 +96,28 @@ public sealed class HomeSystem : RuntimeSystem
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+        SaveCheckpoint();
         world?.Shutdown();
+    }
+
+    /// <summary>Persist a complete simulation boundary through the shared RPC entry.</summary>
+    /// <returns>Whether a checkpoint was available to send.</returns>
+    private bool SaveCheckpoint()
+    {
+        var checkpoint = world?.CaptureWorld();
+        if (checkpoint == null)
+            return false;
+
+        var login = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
+        Rpc.SaveWorld(new ReqSaveWorld
+        {
+            sessionToken = login.sessionToken,
+            checkpoint = checkpoint
+        });
+        savedHour = world.displayWorld.worldTime.totalMinutes / 60;
+        savedEventRevision = world.eventRevision;
+
+        return true;
     }
 
     /// <summary>Open the HUD only after the Home scene is ready.</summary>

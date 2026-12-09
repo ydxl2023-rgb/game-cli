@@ -1,0 +1,194 @@
+{
+  "blackboard": [ ],
+  "domain": 0,
+  "nodes": [
+    {
+      "children": [
+        "blocked",
+        "casting",
+        "combat"
+      ],
+      "expression": null,
+      "id": "root",
+      "kind": 2,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": null,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "children": [
+        "blockedGuard",
+        "halt"
+      ],
+      "expression": null,
+      "id": "blocked",
+      "kind": 0,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": null,
+      "x": 260,
+      "y": 0
+    },
+    {
+      "children": [ ],
+      "expression": null,
+      "id": "blockedGuard",
+      "kind": 3,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": "CannotAct",
+      "x": 520,
+      "y": 0
+    },
+    {
+      "children": [ ],
+      "expression": null,
+      "id": "halt",
+      "kind": 4,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": "Stop",
+      "x": 520,
+      "y": 120
+    },
+    {
+      "children": [
+        "castingGuard",
+        "waitCast"
+      ],
+      "expression": null,
+      "id": "casting",
+      "kind": 0,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": null,
+      "x": 260,
+      "y": 240
+    },
+    {
+      "children": [ ],
+      "expression": null,
+      "id": "castingGuard",
+      "kind": 3,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": "IsCasting",
+      "x": 520,
+      "y": 240
+    },
+    {
+      "children": [ ],
+      "expression": null,
+      "id": "waitCast",
+      "kind": 4,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": "Stop",
+      "x": 520,
+      "y": 360
+    },
+    {
+      "children": [
+        "combatGuard",
+        "select",
+        "engage"
+      ],
+      "expression": null,
+      "id": "combat",
+      "kind": 0,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": null,
+      "x": 260,
+      "y": 480
+    },
+    {
+      "children": [ ],
+      "expression": null,
+      "id": "combatGuard",
+      "kind": 3,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": "CanDecide",
+      "x": 520,
+      "y": 480
+    },
+    {
+      "children": [ ],
+      "expression": null,
+      "id": "select",
+      "kind": 4,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": "Select",
+      "x": 520,
+      "y": 600
+    },
+    {
+      "children": [
+        "attack",
+        "chase"
+      ],
+      "expression": null,
+      "id": "engage",
+      "kind": 1,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": null,
+      "x": 520,
+      "y": 720
+    },
+    {
+      "children": [
+        "range",
+        "cast"
+      ],
+      "expression": null,
+      "id": "attack",
+      "kind": 0,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": null,
+      "x": 780,
+      "y": 720
+    },
+    {
+      "children": [ ],
+      "expression": null,
+      "id": "range",
+      "kind": 3,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": "InRange",
+      "x": 1040,
+      "y": 720
+    },
+    {
+      "children": [ ],
+      "expression": null,
+      "id": "cast",
+      "kind": 4,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": "Cast",
+      "x": 1040,
+      "y": 840
+    },
+    {
+      "children": [ ],
+      "expression": null,
+      "id": "chase",
+      "kind": 4,
+      "parameters": [ ],
+      "resultKey": null,
+      "type": "Chase",
+      "x": 780,
+      "y": 960
+    }
+  ],
+  "rootId": "root",
+  "schemaVersion": 1,
+  "treeId": "MonsterCombat"
+}

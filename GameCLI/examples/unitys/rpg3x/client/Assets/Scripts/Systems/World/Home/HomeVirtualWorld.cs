@@ -4,12 +4,36 @@ using System.Linq;
 using Oathx.Battle;
 using Oathx.Battle.Maths;
 using Oathx.Pathfinder;
+using Oathx.Expression;
 
 /// <summary>
 /// Encapsulates the Home battle and navigation without Unity presentation dependencies.
 /// </summary>
-public sealed class HomeVirtualWorld : VirtualWorld
+public sealed partial class HomeVirtualWorld : VirtualWorld
 {
+    /// <summary>Actors whose terminal presentation has already been published.</summary>
+    private readonly HashSet<int> deadActors = new HashSet<int>();
+
+    /// <summary>Independent deterministic random stream used only for spawning.</summary>
+    private WorldSpawnRandom spawnRandom;
+
+    /// <summary>Sorted calendar event queue.</summary>
+    public WorldEventScheduler scheduler
+    { get; private set; }
+
+    /// <summary>Number of consumed occurrences in this session.</summary>
+    public int eventRevision
+    { get; private set; }
+
+    /// <summary>World-scoped expression method registry.</summary>
+    private ExpressionEngine eventEngine;
+
+    /// <summary>Reusable event expression variables.</summary>
+    private ExpressionContext eventContext;
+
+    /// <summary>Spawned actor identities mapped to character definitions.</summary>
+    private readonly SortedDictionary<int, int> monsters = new SortedDictionary<int, int>();
+
     /// <summary>World-owned calendar advanced with fixed simulation seconds.</summary>
     public WorldClock clock
     { get; private set; }
@@ -19,7 +43,8 @@ public sealed class HomeVirtualWorld : VirtualWorld
     { get; private set; }
 
     /// <summary>Execution-to-source ownership used for interruption.</summary>
-    private readonly Dictionary<long, long> effectSources = new Dictionary<long, long>();
+    private readonly Dictionary<(int actorId, long executionId), long> effectSources =
+        new Dictionary<(int, long), long>();
 
     /// <summary>Whether a configured movement effect owns navigation.</summary>
     private bool effectMoving;
@@ -116,7 +141,7 @@ public sealed class HomeVirtualWorld : VirtualWorld
     protected override void OnStartup()
     {
         var setting = (HomeVirtualWorldConfigure)configure;
-        clock = new WorldClock(setting.time);
+        clock = new WorldClock(setting.time, f64.FromRaw(setting.checkpoint?.elapsedRaw ?? 0));
         clock.minuteChanged += PublishTime;
         EmitCommand(RenderCommand.CreateWorldTime(clock.time));
         map = setting.map;
@@ -151,6 +176,7 @@ public sealed class HomeVirtualWorld : VirtualWorld
         SetActorPosition(actorId, position);
         EmitCommand(RenderCommand.CreatePose(actorId, position, facing));
         EmitCommand(RenderCommand.CreateLocomotion(actorId, f64.Zero));
+        InstallWorldEvents(setting);
     }
 
     /// <summary>
@@ -159,7 +185,19 @@ public sealed class HomeVirtualWorld : VirtualWorld
     /// <param name="removed">Actor removed from the world roster.</param>
     protected override void OnActorDestroyed(IActor removed)
     {
+        removed.InterruptSkill();
+        if (monsterUnbind.TryGetValue(removed.actorId, out var unbind))
+        {
+            unbind();
+            monsterUnbind.Remove(removed.actorId);
+        }
+
         effects?.RemoveActor(removed);
+        monsters.Remove(removed.actorId);
+        deadActors.Remove(removed.actorId);
+        monsterControls.Remove(removed.actorId);
+        monsterTargets.Remove(removed.actorId);
+        navigation?.RemoveAgent(removed.actorId);
         if (removed.actorId != actorId)
             return;
 
@@ -179,6 +217,13 @@ public sealed class HomeVirtualWorld : VirtualWorld
     {
         effects?.Shutdown();
         effectSources.Clear();
+        deadActors.Clear();
+        foreach (var unbind in monsterUnbind.Values)
+            unbind();
+
+        monsterUnbind.Clear();
+        monsterControls.Clear();
+        monsterTargets.Clear();
         navigation = null;
         previousInput = null;
         movementGoal = null;
@@ -191,6 +236,7 @@ public sealed class HomeVirtualWorld : VirtualWorld
     protected override void OnUpdate(f64 step)
     {
         clock.Update(step);
+        eventRevision += scheduler.Update(clock.time.totalMinutes, ExecuteWorldEvent);
 
         if (actor == null)
             return;
@@ -204,7 +250,8 @@ public sealed class HomeVirtualWorld : VirtualWorld
 
         var heading = F64Vector3D.Zero;
         bool directional = false;
-        if (!effectMoving && !effects.HasStatus(actor, stunStatus) && actor.input is AIMaster manual)
+        if (actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero && !effectMoving
+            && !effects.HasStatus(actor, stunStatus) && actor.input is AIMaster manual)
         {
             if (manual.TryTakeStop())
             {
@@ -228,14 +275,19 @@ public sealed class HomeVirtualWorld : VirtualWorld
         }
 
         effects.Update(step);
-        if (effects.HasStatus(actor, stunStatus))
+        PublishDeath(actor);
+        foreach (int id in monsters.Keys)
+            PublishDeath(FindActor(id));
+        if (effects.HasStatus(actor, stunStatus) || actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
         {
             navigation.StopAgentImmediately(actorId);
             movementGoal = null;
             locomotionGrace = f64.Zero;
         }
 
-        navigation.Update(step, 1);
+        UpdateMonsters(false);
+        navigation.Update(step, 4);
+        UpdateMonsters(true);
         UpdateEffectMovement();
         navigation.TryGetAgentState(actorId, out var navigationState);
         var displacement = F64Vector3D.FromRaw(navigationState.position.RawX - position.RawX, 0,
@@ -247,6 +299,89 @@ public sealed class HomeVirtualWorld : VirtualWorld
         bool walking = moved || (locomotionGrace > f64.Zero && navigation.HasDestination(actorId));
 
         Publish(navigationState.position, walking ? speed : f64.Zero);
+    }
+
+    /// <summary>Spawn every group member at validated navigation cells.</summary>
+    /// <param name="groupId">Configured group identity.</param>
+    /// <returns>Whether the entire group was created.</returns>
+    public bool SpawnGroup(int groupId)
+    {
+        if (state != VirtualWorldState.Running)
+            return false;
+
+        var setting = (HomeVirtualWorldConfigure)configure;
+        var group = setting.spawnGroups.Single(value => value.id == groupId);
+        var points = new List<F64Vector3D>();
+        try
+        {
+            for (int index = 0; index < group.count; index++)
+            {
+                var requested = new F64Vector3D(group.position.X + group.spacing * f64.FromInt(index),
+                    group.position.Y, group.position.Z);
+                if (!TryReserveMonsterSpawn(int.MinValue + index, requested, out var point))
+                    return false;
+
+                points.Add(point);
+            }
+        }
+        finally
+        {
+            for (int index = 0; index < points.Count; index++)
+                navigation.RemoveAgent(int.MinValue + index);
+        }
+
+        var selected = spawnRandom.Select(group.candidates.Select(value => value.characterId).ToArray(), group.count);
+        for (int index = 0; index < points.Count; index++)
+        {
+            int characterId = selected[index];
+            if (!TrySummonActor(characterId, group.campId, points[index], out var monster))
+                return false;
+
+            monsters.Add(monster.actorId, characterId);
+            InstallMonsterAI(monster, characterId);
+        }
+
+        return true;
+    }
+
+    /// <summary>Capture time, consumed events and living monsters as one checkpoint.</summary>
+    /// <returns>Detached data for the application persistence boundary.</returns>
+    public HomeWorldCheckpoint CaptureWorld()
+    {
+        var checkpoint = new HomeWorldCheckpoint
+        {
+            worldId = fightId,
+            elapsedRaw = clock.elapsedSeconds.Raw,
+            spawnRandomState = spawnRandom.state,
+            events = scheduler.Capture().Select(value => new WorldEventCheckpoint
+            {
+                eventId = value.eventId,
+                lastMinute = value.lastMinute,
+                completed = value.completed
+            }).ToList()
+        };
+
+        foreach (var pair in monsters)
+        {
+            var monster = FindActor(pair.Key);
+            var hp = monster.GetPropertyValue((int)UnitProperty.Hp);
+            if (hp <= f64.Zero)
+                continue;
+
+            var point = GetActorPosition(pair.Key);
+            checkpoint.monsters.Add(new WorldMonsterCheckpoint
+            {
+                actorId = pair.Key,
+                characterId = pair.Value,
+                campId = monster.campId,
+                xRaw = point.RawX,
+                yRaw = point.RawY,
+                zRaw = point.RawZ,
+                hpRaw = hp.Raw
+            });
+        }
+
+        return checkpoint;
     }
 
     /// <summary>Refresh skill stages when learned ranks change.</summary>
@@ -270,6 +405,9 @@ public sealed class HomeVirtualWorld : VirtualWorld
     /// <returns>The activation result without consuming cooldown on rejection.</returns>
     public SkillCastResult TryCastSkill(int skillId, bool force = false)
     {
+        if (actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+            return SkillCastResult.Unavailable;
+
         if (!force && (effects.HasStatus(actor, stunStatus) || effects.HasStatus(actor, silenceStatus)))
             return SkillCastResult.Unavailable;
         if (!actor.TryGetSkill(skillId, out var owned))
@@ -386,7 +524,7 @@ public sealed class HomeVirtualWorld : VirtualWorld
     {
         EmitCommand(RenderCommand.CreateSkillAnimation(
             actorId, execution.executionId, execution.animation, execution.speed));
-        BeginSkillEffects(execution);
+        BeginSkillEffects(actor, execution);
     }
 
     /// <summary>Keep hit timing in simulation and forward only presentation events.</summary>
@@ -396,7 +534,7 @@ public sealed class HomeVirtualWorld : VirtualWorld
     {
         if (entry.kind == SkillEventKind.Hit)
         {
-            ApplySkillFrameEffects(executionId);
+            ApplySkillFrameEffects(actor, executionId, entry);
             skillHit?.Invoke(actorId, executionId, entry.dataId);
         }
         else
@@ -408,7 +546,7 @@ public sealed class HomeVirtualWorld : VirtualWorld
     /// <param name="interrupted">Whether remaining events were canceled.</param>
     private void OnSkillEnded(long executionId, bool interrupted)
     {
-        EndSkillEffects(executionId, interrupted);
+        EndSkillEffects(actor, executionId, interrupted);
         if (state != VirtualWorldState.Stopped)
             EmitCommand(RenderCommand.CreateSkillEnd(actorId, executionId, interrupted));
     }
@@ -438,16 +576,71 @@ public sealed class HomeVirtualWorld : VirtualWorld
     private void Publish(F64Vector3D next, f64 animationSpeed)
     {
         var previous = position;
-        SubmitInputs(checked((int)currentTick + 1), new[]
-        {
-            new FightInput(actorId, next.X - previous.X, next.Z - previous.Z)
-        });
+        monsterMoves.Add(new FightInput(actorId, next.X - previous.X, next.Z - previous.Z));
+        SubmitInputs(checked((int)currentTick + 1), monsterMoves.ToArray());
         position = next;
 
         EmitCommand(RenderCommand.CreatePose(actorId, position, facing));
         EmitCommand(RenderCommand.CreateLocomotion(actorId, animationSpeed));
     }
 
+
+    /// <summary>Register factories and restore the atomic event checkpoint before play.</summary>
+    /// <param name="setting">Resolved logical configuration.</param>
+    private void InstallWorldEvents(HomeVirtualWorldConfigure setting)
+    {
+        uint seed = setting.checkpoint?.spawnRandomState ?? 0;
+        spawnRandom = new WorldSpawnRandom(seed == 0 ? (uint)fightId : seed);
+        foreach (var candidate in setting.spawnGroups.SelectMany(value => value.candidates))
+        {
+            if (!HasActorFactory(candidate.characterId))
+                RegisterActorFactory(candidate.characterId, new WorldMonsterFactory(candidate.properties));
+        }
+
+        if (setting.checkpoint != null)
+        {
+            foreach (var saved in setting.checkpoint.monsters.OrderBy(value => value.actorId))
+            {
+                var monster = AddActor(saved.characterId, saved.actorId, saved.campId);
+                monster.SetPropertyBaseValue((int)UnitProperty.Hp, f64.FromRaw(saved.hpRaw));
+                var requested = F64Vector3D.FromRaw(saved.xRaw, saved.yRaw, saved.zRaw);
+                if (!TryReserveMonsterSpawn(int.MinValue, requested, out var point))
+                    throw new InvalidOperationException("No free navigation cell near the saved monster position.");
+
+                navigation.RemoveAgent(int.MinValue);
+                SetActorPosition(saved.actorId, point);
+                EmitCommand(RenderCommand.CreatePose(saved.actorId, point, F64Vector3D.Zero));
+                monsters.Add(saved.actorId, saved.characterId);
+                InstallMonsterAI(monster, saved.characterId);
+            }
+        }
+
+        var savedEvents = setting.checkpoint?.events.Select(value => new WorldEventState
+        {
+            eventId = value.eventId,
+            lastMinute = value.lastMinute,
+            completed = value.completed
+        }).ToArray();
+        scheduler = new WorldEventScheduler(setting.events, setting.time, clock.time.totalMinutes, savedEvents);
+        eventEngine = WorldEventUtility.CreateEngine(this);
+        eventContext = eventEngine.CreateContext();
+        foreach (var item in setting.events)
+        {
+            if (!string.IsNullOrWhiteSpace(item.condition))
+                eventEngine.Compile(item.condition);
+
+            eventEngine.Compile(item.action + "(" + item.args + ")", ExpressionMode.Execute);
+        }
+    }
+
+    /// <summary>Run one due condition and action through the explicit expression catalog.</summary>
+    /// <param name="item">Timeline configuration.</param>
+    /// <param name="time">Due calendar time.</param>
+    /// <returns>Whether the configured action succeeded.</returns>
+    private bool ExecuteWorldEvent(WorldEventConfigure item, WorldTime time)
+    {
+        return WorldEventUtility.Execute(eventEngine, eventContext, item, time);
+    }
 
     /// <summary>Install detached attributes and effect services.</summary>
     /// <param name="setting">Prepared product data.</param>
@@ -469,45 +662,56 @@ public sealed class HomeVirtualWorld : VirtualWorld
 
     /// <summary>Run immediate effects before zero-time frame events.</summary>
     /// <param name="execution">Accepted skill instance.</param>
-    private void BeginSkillEffects(SkillExecution execution)
+    /// <param name="caster">Owner of this skill execution.</param>
+    private void BeginSkillEffects(IActor caster, SkillExecution execution)
     {
         long source = effects.AllocateSourceId();
-        effectSources.Add(execution.executionId, source);
-        var target = actor.enemies.FirstOrDefault(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero);
-        effects.SetTarget(actor, target);
+        effectSources.Add((caster.actorId, execution.executionId), source);
+        var target = GetSkillTarget(caster);
+        effects.SetTarget(caster, target);
         var setting = (HomeVirtualWorldConfigure)configure;
-        if (setting.skillEffects.TryGetValue(execution.skillId, out var definition))
-            BattleEffect.Execute(effects, target, actor, source, execution.skillId, definition.momentarys);
+        var monsterSkill = GetMonsterSkill(caster, execution.skillId);
+        var definition = monsterSkill?.effects;
+        if (definition != null || setting.skillEffects.TryGetValue(execution.skillId, out definition))
+            BattleEffect.Execute(effects, target, caster, source, execution.skillId, definition.momentarys);
     }
 
     /// <summary>Evaluate configured frame commands at the authoritative hit time.</summary>
     /// <param name="executionId">Current logical execution.</param>
-    private void ApplySkillFrameEffects(long executionId)
+    /// <param name="caster">Owner of this skill execution.</param>
+    /// <param name="entry">Authored frame retained for confirmed reaction effects.</param>
+    private void ApplySkillFrameEffects(IActor caster, long executionId, SkillFrameEvent entry)
     {
-        var execution = actor.currentSkillExecution;
+        var execution = caster.currentSkillExecution;
         var setting = (HomeVirtualWorldConfigure)configure;
-        if (setting.skillEffects.TryGetValue(execution.skillId, out var definition))
+        var monsterSkill = GetMonsterSkill(caster, execution.skillId);
+        var definition = monsterSkill?.effects;
+        if (definition != null || setting.skillEffects.TryGetValue(execution.skillId, out definition))
         {
-            var target = actor.enemies.FirstOrDefault(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero);
-            BattleEffect.Execute(effects, target, actor, effectSources[executionId],
+            var target = GetSkillTarget(caster);
+            BattleEffect.Execute(effects, target, caster, effectSources[(caster.actorId, executionId)],
                 execution.skillId, definition.frameEffects);
+
+            if (monsterSkill != null)
+                ApplyMonsterHit(caster, monsterSkill, executionId, entry);
         }
     }
 
     /// <summary>Revoke interrupted jobs while allowing completed effects their own lifetime.</summary>
     /// <param name="executionId">Ended logical execution.</param>
     /// <param name="interrupted">Whether pending effects were cancelled.</param>
-    private void EndSkillEffects(long executionId, bool interrupted)
+    /// <param name="caster">Owner of this skill execution.</param>
+    private void EndSkillEffects(IActor caster, long executionId, bool interrupted)
     {
-        if (effectSources.TryGetValue(executionId, out long source))
+        if (effectSources.TryGetValue((caster.actorId, executionId), out long source))
         {
             if (interrupted)
             {
-                BattleEffect.Execute(effects, null, actor, source, 0, Array.Empty<BattleEffectDefinition>(), false);
-                if (effectMoving)
+                BattleEffect.Execute(effects, null, caster, source, 0, Array.Empty<BattleEffectDefinition>(), false);
+                if (caster == actor && effectMoving)
                     navigation.StopAgentImmediately(actorId);
             }
-            effectSources.Remove(executionId);
+            effectSources.Remove((caster.actorId, executionId));
         }
     }
 
@@ -522,22 +726,42 @@ public sealed class HomeVirtualWorld : VirtualWorld
     private void OnEffectHit(IActor caster, IActor target, int skillId, f64 rate)
     {
         var setting = (HomeVirtualWorldConfigure)configure;
-        if (!setting.skillEffects.TryGetValue(skillId, out var definition))
+        var monsterSkill = GetMonsterSkill(caster, skillId);
+        var definition = monsterSkill?.effects;
+        if (definition == null && !setting.skillEffects.TryGetValue(skillId, out definition))
             throw new InvalidOperationException("Missing effect skill configuration: " + skillId);
 
         var attack = caster.GetPropertyValue((int)UnitProperty.Attack);
         var defense = target.GetPropertyValue((int)UnitProperty.Defense);
         var damage = f64.Max(attack - defense, attack * f64.Ratio(5, 100));
-        damage *= (f64.One + setting.damageRates[skillId] / f64.Ratio(100, 1)) * rate;
-        damage += effects.Evaluate(target, caster, setting.skillValues[skillId]) * rate;
+        damage *= (f64.One + (monsterSkill?.damageRate ?? setting.damageRates[skillId]) / f64.Ratio(100, 1)) * rate;
+        damage += effects.Evaluate(target, caster, monsterSkill?.value ?? setting.skillValues[skillId]) * rate;
         target.TryGetProperty((int)UnitProperty.Hp, out var health);
-        var delta = setting.skillTypes[skillId] == 2 ? damage : -damage;
+        var delta = (monsterSkill?.skillType ?? setting.skillTypes[skillId]) == 2 ? damage : -damage;
         var next = f64.Clamp(health.finalValue + delta, f64.Zero,
             target.GetPropertyValue((int)UnitProperty.MaxHp));
         target.SetPropertyBaseValue((int)UnitProperty.Hp,
             health.baseValue + (next - health.finalValue) / health.multiplyValue);
 
+        if (next == f64.Zero)
+            PublishDeath(target);
+
         BattleEffect.Execute(effects, target, caster, effects.AllocateSourceId(), skillId, definition.effects);
+    }
+
+    /// <summary>Stop a dead actor and publish death after interrupted skill cleanup.</summary>
+    /// <param name="value">Actor whose health changed or was sampled.</param>
+    private void PublishDeath(IActor value)
+    {
+        if (value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero || !deadActors.Add(value.actorId))
+            return;
+
+        if (navigation.TryGetAgentState(value.actorId, out _))
+            navigation.StopAgentImmediately(value.actorId);
+
+        value.InterruptSkill();
+        EmitCommand(RenderCommand.CreateLocomotion(value.actorId, f64.Zero));
+        EmitCommand(RenderCommand.CreateDeath(value.actorId));
     }
 
     /// <summary>Restore ordinary movement after an effect route ends.</summary>
@@ -576,6 +800,9 @@ public sealed class HomeVirtualWorld : VirtualWorld
         /// <returns>Current direction, or forward before the first movement.</returns>
         public override F64Vector3D GetFacing(IActor value)
         {
+            if (world.monsterControls.TryGetValue(value.actorId, out var monster))
+                return monster.facing;
+
             return value == world.actor && world.facing != F64Vector3D.Zero
                 ? world.facing : F64Vector3D.FromRaw(0, 0, f64.One.Raw);
         }

@@ -1,0 +1,23 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+WORLD FAILURE System.AggregateException: One or more errors occurred. (Expected the next frame of this fight.) ---> System.InvalidOperationException: Expected the next frame of this fight.
+  at Oathx.Battle.Render.DisplayWorld.Apply (Oathx.Battle.FightFrame frame) [0x0032e] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Scripts\World\DisplayWorld.cs:242 
+  at Oathx.Battle.VirtualWorld.Publish () [0x00028] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Scripts\Systems\Fight\Battle\VirtualWorld.cs:600 
+  at Oathx.Battle.VirtualWorld.Shutdown () [0x000ca] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Scripts\Systems\Fight\Battle\VirtualWorld.cs:300 
+   --- End of inner exception stack trace ---
+  at Oathx.Battle.VirtualWorld.Shutdown () [0x00100] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Scripts\Systems\Fight\Battle\VirtualWorld.cs:315 
+  at Oathx.Battle.VirtualWorld.Update (Oathx.Battle.Maths.f64 step) [0x0023b] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Scripts\Systems\Fight\Battle\VirtualWorld.cs:254 
+  at HomeWorld.Advance (System.Single deltaTime) [0x0006a] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Scripts\Systems\World\Home\HomeWorld.cs:269 
+  at PlayWorld.OnFightUpdate (System.Single deltaTime) [0x00000] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Scripts\Systems\World\PlayWorld.cs:314 
+  at Oathx.Core.XActionStateMachine.UpdateMachine (System.Single deltaTime) [0x00014] in .\LocalPackages\com.oathx.core\Runtime\XActionStateMachine.cs:247 
+  at PlayWorld.Update (System.Single deltaTime) [0x0003e] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Scripts\Systems\World\PlayWorld.cs:175 
+---> (Inner Exception #0) System.InvalidOperationException: Expected the next frame of this fight.
+  at Oathx.Battle.Render.DisplayWorld.Apply (Oathx.Battle.FightFrame frame) [0x0032e] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Scripts\World\DisplayWorld.cs:242 
+  at Oathx.Battle.VirtualWorld.Publish () [0x00028] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Scripts\Systems\Fight\Battle\VirtualWorld.cs:600 
+  at Oathx.Battle.VirtualWorld.Shutdown () [0x000ca] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Scripts\Systems\Fight\Battle\VirtualWorld.cs:300 <---
+
+FAIL System.NullReferenceException: Object reference not set to an instance of an object
+  at MonsterAIProbe+<Verify>d__7.MoveNext () [0x00302] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\MonsterAIProbe.cs:79 
+  at MonsterAIProbe+<Guard>d__6.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\MonsterAIProbe.cs:46 

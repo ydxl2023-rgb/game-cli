@@ -354,6 +354,7 @@
         }
       ],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -373,6 +374,15 @@
         }
       ],
       "effects": [],
+      "hitEffects": [
+        {
+          "id": 2,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
       "sounds": []
     },
     {
@@ -387,6 +397,7 @@
         }
       ],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -395,6 +406,7 @@
       "duration": 1.3333333730697632,
       "events": [],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -403,6 +415,7 @@
       "duration": 0.60000002384185791,
       "events": [],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -435,6 +448,22 @@
         {
           "id": 3,
           "path": "Assets/Data/Resources/Effects/Prefabs/Skills/DoubleSword_Attack01.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "hitEffects": [
+        {
+          "id": 4,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        },
+        {
+          "id": 5,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
           "bone": "6",
           "follow": 1,
           "duration": 0.0
@@ -473,6 +502,15 @@
         {
           "id": 3,
           "path": "Assets/Data/Resources/Effects/Prefabs/Skills/DoubleSword_Attack02.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "hitEffects": [
+        {
+          "id": 4,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
           "bone": "6",
           "follow": 1,
           "duration": 0.0
@@ -561,6 +599,43 @@
           "duration": 0.0
         }
       ],
+      "hitEffects": [
+        {
+          "id": 4,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        },
+        {
+          "id": 6,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        },
+        {
+          "id": 8,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        },
+        {
+          "id": 10,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        },
+        {
+          "id": 12,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
       "sounds": [
         {
           "id": 1,
@@ -614,6 +689,7 @@
           "duration": 0.0
         }
       ],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -636,6 +712,7 @@
           "duration": 0.0
         }
       ],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -658,6 +735,7 @@
           "duration": 0.0
         }
       ],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -680,6 +758,7 @@
           "duration": 0.0
         }
       ],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -694,6 +773,7 @@
         }
       ],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -708,6 +788,15 @@
         }
       ],
       "effects": [],
+      "hitEffects": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
       "sounds": []
     },
     {
@@ -732,6 +821,29 @@
         }
       ],
       "effects": [],
+      "hitEffects": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        },
+        {
+          "id": 2,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        },
+        {
+          "id": 3,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
       "sounds": []
     },
     {
@@ -746,6 +858,7 @@
         }
       ],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -760,6 +873,7 @@
         }
       ],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -768,6 +882,7 @@
       "duration": 0.43333336710929871,
       "events": [],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -776,6 +891,7 @@
       "duration": 0.43333336710929871,
       "events": [],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -813,6 +929,15 @@
         {
           "id": 5,
           "path": "Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack01.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "hitEffects": [
+        {
+          "id": 6,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
           "bone": "6",
           "follow": 1,
           "duration": 0.0
@@ -856,6 +981,15 @@
           "duration": 0.0
         }
       ],
+      "hitEffects": [
+        {
+          "id": 2,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
       "sounds": [
         {
           "id": 1,
@@ -889,6 +1023,15 @@
         {
           "id": 3,
           "path": "Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack03.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "hitEffects": [
+        {
+          "id": 4,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit.prefab",
           "bone": "6",
           "follow": 1,
           "duration": 0.0
@@ -939,6 +1082,7 @@
           "duration": 0.0
         }
       ],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -966,6 +1110,7 @@
           "duration": 0.0
         }
       ],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -993,6 +1138,7 @@
           "duration": 0.0
         }
       ],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -1015,6 +1161,7 @@
           "duration": 0.0
         }
       ],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -1042,6 +1189,7 @@
           "duration": 0.0
         }
       ],
+      "hitEffects": [],
       "sounds": [
         {
           "id": 3,
@@ -1062,6 +1210,7 @@
         }
       ],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -1076,6 +1225,7 @@
         }
       ],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -1084,6 +1234,7 @@
       "duration": 0.66666668653488159,
       "events": [],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -1092,6 +1243,7 @@
       "duration": 0.73333334922790527,
       "events": [],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -1100,6 +1252,7 @@
       "duration": 1.1666667461395264,
       "events": [],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -1108,6 +1261,7 @@
       "duration": 0.83333337306976318,
       "events": [],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     },
     {
@@ -1116,6 +1270,7 @@
       "duration": 1.3333333730697632,
       "events": [],
       "effects": [],
+      "hitEffects": [],
       "sounds": []
     }
   ]

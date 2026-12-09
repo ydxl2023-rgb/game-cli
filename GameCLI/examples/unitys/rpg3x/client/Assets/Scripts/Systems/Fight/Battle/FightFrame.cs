@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Oathx.Battle.Maths;
 
 namespace Oathx.Battle
@@ -85,7 +85,13 @@ namespace Oathx.Battle
         BattleVisual,
 
         /// <summary>Publish authoritative calendar state.</summary>
-        WorldTime
+        WorldTime,
+
+        /// <summary>Play the terminal death presentation.</summary>
+        Death,
+
+        /// <summary>Play the authored reaction on a confirmed direct-hit recipient.</summary>
+        Hit
     }
 
     /// <summary>
@@ -103,6 +109,14 @@ namespace Oathx.Battle
         /// Actor targeted by the command.
         /// </summary>
         public int actorId
+        { get; }
+
+        /// <summary>Source actor whose authored reaction belongs to a hit.</summary>
+        public int sourceActorId
+        { get; }
+
+        /// <summary>Factory identity carried by spawn commands.</summary>
+        public int actorType
         { get; }
 
         /// <summary>
@@ -168,10 +182,13 @@ namespace Oathx.Battle
         /// <param name="targetActorId">Target actor identifier.</param>
         /// <param name="positionX">Absolute x coordinate.</param>
         /// <param name="positionZ">Absolute z coordinate.</param>
-        internal RenderCommand(RenderOp operation, int targetActorId, f64 positionX, f64 positionZ)
+        /// <param name="type">Factory identity for spawn commands.</param>
+        internal RenderCommand(RenderOp operation, int targetActorId, f64 positionX, f64 positionZ, int type = 0)
         {
             op = operation;
             actorId = targetActorId;
+            actorType = type;
+            sourceActorId = 0;
             x = positionX;
             z = positionZ;
             position = default;
@@ -199,12 +216,15 @@ namespace Oathx.Battle
         /// <param name="cancelled">Whether execution was interrupted.</param>
         /// <param name="visual">Static effect presentation payload.</param>
         /// <param name="calendar">Immutable calendar sample.</param>
+        /// <param name="source">Source actor for confirmed hits.</param>
         private RenderCommand(RenderOp operation, int id, F64Vector3D point, F64Vector3D heading,
             f64 value, string state, long execution = 0, SkillFrameEvent entry = default,
-            bool cancelled = false, BattleVisualCommand visual = null, WorldTime calendar = default)
+            bool cancelled = false, BattleVisualCommand visual = null, WorldTime calendar = default, int source = 0)
         {
             op = operation;
             actorId = id;
+            actorType = 0;
+            sourceActorId = source;
             position = point;
             direction = heading;
             speed = value;
@@ -216,6 +236,27 @@ namespace Oathx.Battle
             worldTime = calendar;
             x = point.X;
             z = point.Z;
+        }
+
+        /// <summary>Capture a confirmed direct hit independently of animation callbacks.</summary>
+        /// <param name="targetActorId">Actual recipient.</param>
+        /// <param name="sourceActorId">Attacking actor.</param>
+        /// <param name="executionId">Source skill execution.</param>
+        /// <param name="entry">Authored hit frame.</param>
+        /// <returns>Recipient reaction command.</returns>
+        public static RenderCommand CreateHit(int targetActorId, int sourceActorId,
+            long executionId, SkillFrameEvent entry)
+        {
+            return new RenderCommand(RenderOp.Hit, targetActorId, default, default, default, null,
+                executionId, entry, source: sourceActorId);
+        }
+
+        /// <summary>Notify presentation of an authoritative death once.</summary>
+        /// <param name="actorId">Dead logical actor.</param>
+        /// <returns>A terminal presentation command.</returns>
+        public static RenderCommand CreateDeath(int actorId)
+        {
+            return new RenderCommand(RenderOp.Death, actorId, default, default, default, null);
         }
 
         /// <summary>Capture a calendar update without an actor target.</summary>

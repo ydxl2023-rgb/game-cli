@@ -1,0 +1,423 @@
+﻿using System;
+using Oathx.Behavior;
+using Oathx.Pathfinder;
+using System.Collections.Generic;
+using System.Linq;
+using Oathx.Battle;
+using Oathx.Battle.Maths;
+
+/// <summary>Actor-specific AI targets and logical skill presentation.</summary>
+public sealed partial class HomeVirtualWorld
+{
+    /// <summary>Targets selected by autonomous inputs.</summary>
+    private readonly Dictionary<int, IActor> monsterTargets = new Dictionary<int, IActor>();
+
+    /// <summary>Live autonomous movement and skill selection.</summary>
+    private readonly List<FightInput> monsterMoves = new List<FightInput>();
+
+    /// <summary>Active control bindings indexed by actor identity.</summary>
+    private readonly Dictionary<int, MonsterControl> monsterControls = new Dictionary<int, MonsterControl>();
+
+
+    /// <summary>Paired skill event cleanup owned by each installed actor.</summary>
+    private readonly Dictionary<int, Action> monsterUnbind = new Dictionary<int, Action>();
+
+    /// <summary>Reserve a deterministic nearby cell before mutating actors or spawn randomness.</summary>
+    /// <param name="reservationId">Temporary navigation identity.</param>
+    /// <param name="requested">Authored or saved position.</param>
+    /// <param name="point">Reserved walkable cell center.</param>
+    /// <returns>Whether a free cell was reserved within thirty-two cells.</returns>
+    private bool TryReserveMonsterSpawn(int reservationId, F64Vector3D requested, out F64Vector3D point)
+    {
+        point = F64Vector3D.Zero;
+        if (!navigation.TryWorldToCell(requested, out var origin))
+            return false;
+
+        for (int radius = 0; radius <= 32; radius++)
+        {
+            for (int z = -radius; z <= radius; z++)
+            {
+                for (int x = -radius; x <= radius; x++)
+                {
+                    if (Math.Max(Math.Abs(x), Math.Abs(z)) != radius)
+                        continue;
+                    if (!navigation.TryAddAgent(reservationId, origin.x + x, origin.z + z, f64.One))
+                        continue;
+
+                    navigation.TryGetAgentState(reservationId, out var state);
+                    point = state.position;
+
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>Read the target selected by AI, retaining manual untargeted casting.</summary>
+    /// <param name="caster">Skill owner.</param>
+    /// <returns>Selected live target.</returns>
+    private IActor GetSkillTarget(IActor caster)
+    {
+        if (monsterTargets.TryGetValue(caster.actorId, out var target))
+            return TryFindActor(target.actorId, out var current) && ReferenceEquals(current, target)
+                && target.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero ? target : null;
+
+        return caster.enemies.FirstOrDefault(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero);
+    }
+
+    /// <summary>Forward autonomous skill events with the owning actor identity.</summary>
+    /// <param name="monster">Autonomous actor.</param>
+    private void BindMonsterSkillEvents(IActor monster)
+    {
+        Action<SkillExecution> started = execution =>
+        {
+            EmitCommand(RenderCommand.CreateSkillAnimation(monster.actorId,
+                execution.executionId, execution.animation, execution.speed));
+
+            BeginSkillEffects(monster, execution);
+        };
+
+        Action<long, SkillFrameEvent> frame = (executionId, entry) =>
+        {
+            if (monster.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero || effects.HasStatus(monster, stunStatus))
+                return;
+
+            if (entry.kind == SkillEventKind.Hit)
+            {
+                ApplySkillFrameEffects(monster, executionId, entry);
+
+                skillHit?.Invoke(monster.actorId, executionId, entry.dataId);
+            }
+            else
+                EmitCommand(RenderCommand.CreateSkillEvent(monster.actorId, executionId, entry));
+        };
+
+        Action<long, bool> ended = (executionId, interrupted) =>
+        {
+            EndSkillEffects(monster, executionId, interrupted);
+
+            if (state != VirtualWorldState.Stopped)
+                EmitCommand(RenderCommand.CreateSkillEnd(monster.actorId, executionId, interrupted));
+        };
+
+        monster.skillStarted += started;
+        monster.skillEvent += frame;
+        monster.skillEnded += ended;
+
+        monsterUnbind.Add(monster.actorId, () =>
+        {
+            monster.skillStarted -= started;
+            monster.skillEvent -= frame;
+            monster.skillEnded -= ended;
+        });
+    }
+
+    /// <summary>Install a uniquely owned tree and skill collection.</summary>
+    /// <param name="value">Actor receiving a unique skill collection and input.</param>
+    /// <param name="characterId">Original character configuration identity.</param>
+    private void InstallMonsterAI(IActor value, int characterId)
+    {
+        var setting = (HomeVirtualWorldConfigure)configure;
+        var candidate = setting.spawnGroups.SelectMany(group => group.candidates)
+            .First(item => item.characterId == characterId);
+
+        foreach (var entry in candidate.skills)
+        {
+            var source = entry.skill;
+            value.AddSkill(new ActorSkill
+            {
+                ownerActorId = value.actorId,
+                skillId = source.skillId,
+                level = source.level,
+                isEnabled = source.isEnabled,
+                isPassive = source.isPassive,
+                cooldown = source.cooldown,
+                minDistance = source.minDistance,
+                maxDistance = source.maxDistance,
+                animation = source.animation,
+                timeline = source.timeline
+            });
+        }
+
+        navigation.AddAgent(value.actorId, GetActorPosition(value.actorId),
+            value.GetPropertyValue((int)UnitProperty.Speed));
+        BindMonsterSkillEvents(value);
+
+        var control = new MonsterControl(this, value, candidate);
+        monsterControls.Add(value.actorId, control);
+        value.SetInput(new AIInput(MonsterBehavior.Create(value, control.CanAct,
+            () => value.currentSkillExecution != null, control.Select, control.InRange,
+            control.Chase, control.Cast, control.Stop)));
+    }
+
+    /// <summary>Resolve actor-specific skill effects without player rank overrides.</summary>
+    /// <param name="caster">Skill owner.</param>
+    /// <param name="skillId">Original skill identity.</param>
+    /// <returns>Monster-specific skill definition, or null for the player.</returns>
+    private MonsterSkillConfigure GetMonsterSkill(IActor caster, int skillId)
+    {
+        if (monsterControls.TryGetValue(caster.actorId, out var control))
+            return control.candidate.skills.FirstOrDefault(value => value.skill.skillId == skillId);
+
+        return null;
+    }
+
+    /// <summary>Publish autonomous poses after navigation advances.</summary>
+    /// <param name="publish">Whether to publish poses after navigation advances.</param>
+    private void UpdateMonsters(bool publish)
+    {
+        if (publish)
+            monsterMoves.Clear();
+
+        foreach (var control in monsterControls.Values.OrderBy(item => item.owner.actorId))
+        {
+            var owner = control.owner;
+            if (!control.CanAct() || !(owner.input is AIInput input) || !input.agent.enabled)
+            {
+                control.Stop();
+                owner.InterruptSkill();
+            }
+
+            if (!publish)
+                continue;
+
+            navigation.TryGetAgentState(owner.actorId, out var sample);
+            var previous = GetActorPosition(owner.actorId);
+            var delta = sample.position - previous;
+            if (delta != F64Vector3D.Zero)
+                control.facing = delta;
+
+            monsterMoves.Add(new FightInput(owner.actorId, delta.X, delta.Z));
+            EmitCommand(RenderCommand.CreatePose(owner.actorId, sample.position, control.facing));
+            EmitCommand(RenderCommand.CreateLocomotion(owner.actorId,
+                delta == F64Vector3D.Zero ? f64.Zero : owner.GetPropertyValue((int)UnitProperty.Speed)));
+        }
+    }
+
+    /// <summary>Apply direct strikes when no projectile or area owns impact timing.</summary>
+    /// <param name="caster">Attacking actor.</param>
+    /// <param name="skill">Prepared monster skill.</param>
+    /// <param name="executionId">Source execution of the confirmed hit.</param>
+    /// <param name="entry">Authored reaction frame.</param>
+    private void ApplyMonsterHit(IActor caster, MonsterSkillConfigure skill,
+        long executionId, SkillFrameEvent entry)
+    {
+        if (skill.effects.momentarys.Concat(skill.effects.frameEffects).Any(value =>
+            value.kind == BattleEffectKind.Bullet || value.kind == BattleEffectKind.AOE
+                || value.kind == BattleEffectKind.Heal || value.kind == BattleEffectKind.HealChain))
+            return;
+
+        var target = GetSkillTarget(caster);
+        if (target == null)
+            return;
+
+        var origin = GetActorPosition(caster.actorId);
+        var heading = monsterControls[caster.actorId].facing;
+        IEnumerable<IActor> targets = skill.skillType == 2 || skill.checkType == 7
+            ? new[] { target } : caster.enemies;
+        int remaining = Math.Max(1, skill.checkCount);
+        foreach (var receiver in targets.OrderBy(value => value.actorId))
+        {
+            if (receiver.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+                continue;
+
+            var delta = GetActorPosition(receiver.actorId) - origin;
+            var distance = delta.X * delta.X + delta.Z * delta.Z;
+            if (distance > skill.skill.maxDistance * skill.skill.maxDistance
+                || distance < skill.skill.minDistance * skill.skill.minDistance)
+                continue;
+
+            if (skill.checkType == 0 || skill.checkType == 5)
+            {
+                var length = f64.Sqrt(distance * (heading.X * heading.X + heading.Z * heading.Z));
+                var cosine = f64.Cos(f64.DegToRad(skill.angle / f64.FromInt(2)));
+                if (length > f64.Zero && delta.X * heading.X + delta.Z * heading.Z < cosine * length)
+                    continue;
+            }
+
+            if (skill.skillType != 2)
+                EmitCommand(RenderCommand.CreateHit(receiver.actorId, caster.actorId, executionId, entry));
+
+            OnEffectHit(caster, receiver, skill.skill.skillId, f64.One);
+            remaining--;
+            if (remaining == 0)
+                break;
+        }
+    }
+
+    /// <summary>Instance-local decisions owned by one autonomous actor.</summary>
+    private sealed class MonsterControl
+    {
+        /// <summary>Actor receiving this input.</summary>
+        public readonly IActor owner;
+
+        /// <summary>Last logical heading retained while stationary.</summary>
+        public F64Vector3D facing;
+
+        /// <summary>World providing navigation and effect services.</summary>
+        private readonly HomeVirtualWorld world;
+
+        /// <summary>Detached profession and skill configuration.</summary>
+        public readonly WorldSpawnCandidate candidate;
+
+        /// <summary>Skill selected for the current engagement.</summary>
+        private ActorSkill selected;
+
+        /// <summary>Simulation seconds until the next path refresh.</summary>
+        private f64 repath;
+
+        /// <summary>Last accepted destination cell.</summary>
+        private GridCell? goal;
+
+        /// <summary>Bind one actor to its world and profession.</summary>
+        /// <param name="simulation">Owning logical world.</param>
+        /// <param name="actor">Controlled actor.</param>
+        /// <param name="definition">Profession configuration.</param>
+        public MonsterControl(HomeVirtualWorld simulation, IActor actor, WorldSpawnCandidate definition)
+        {
+            world = simulation;
+            owner = actor;
+            candidate = definition;
+        }
+
+        /// <summary>Check life and movement control restrictions.</summary>
+        /// <returns>Whether the actor can perform autonomous actions.</returns>
+        public bool CanAct()
+        {
+            return owner.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
+                && !world.effects.HasStatus(owner, stunStatus);
+        }
+
+        /// <summary>Choose an available skill with a legal target.</summary>
+        /// <returns>Whether a skill and target were selected.</returns>
+        public bool Select()
+        {
+            foreach (var entry in candidate.skills.OrderByDescending(value => value.priority)
+                .ThenBy(value => value.skill.cooldown).ThenBy(value => value.skill.skillId))
+            {
+                owner.TryGetSkill(entry.skill.skillId, out var owned);
+                var skill = (ActorSkill)owned;
+                if (!skill.isEnabled || skill.isPassive || skill.remainingCooldown > f64.Zero)
+                    continue;
+
+                IEnumerable<IActor> targets = owner.enemies;
+                if (entry.targetType == 0)
+                    targets = new[] { owner };
+                else if (entry.targetType == 5 || entry.targetType == 9)
+                    targets = owner.friends.Concat(new[] { owner });
+                else if (entry.targetType == 10)
+                    targets = owner.enemies.Concat(owner.friends).Concat(new[] { owner });
+
+                bool patient = entry.targetType == 9;
+                var target = targets.Where(value => world.TryFindActor(value.actorId, out var current)
+                        && ReferenceEquals(current, value) && value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
+                    .Where(value => !patient || value.GetPropertyValue((int)UnitProperty.Hp)
+                        < value.GetPropertyValue((int)UnitProperty.MaxHp))
+                    .OrderBy(value => patient ? value.GetPropertyValue((int)UnitProperty.Hp)
+                        : entry.targetType == 4 ? -Distance(value) : Distance(value))
+                    .ThenBy(value => value.actorId).FirstOrDefault();
+                if (target == null)
+                    continue;
+
+                selected = skill;
+                world.monsterTargets[owner.actorId] = target;
+
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>Check both minimum and maximum casting distance.</summary>
+        /// <returns>Whether the selected target is inside casting range.</returns>
+        public bool InRange()
+        {
+            var target = world.GetSkillTarget(owner);
+
+            return target != null && Distance(target) <= selected.maxDistance * selected.maxDistance
+                && Distance(target) >= selected.minDistance * selected.minDistance;
+        }
+
+        /// <summary>Approach or retreat to the selected casting range.</summary>
+        /// <param name="deltaTime">Fixed simulation step.</param>
+        /// <returns>Current pursuit status.</returns>
+        public BehaviorStatus Chase(f64 deltaTime)
+        {
+            var target = world.GetSkillTarget(owner);
+            if (target == null)
+                return BehaviorStatus.Failure;
+            if (InRange())
+                return BehaviorStatus.Success;
+
+            repath -= deltaTime;
+            if (repath <= f64.Zero)
+            {
+                repath = f64.Max(candidate.thinkTime, f64.Ratio(1, 5));
+                var destination = world.GetActorPosition(target.actorId);
+                if (Distance(target) < selected.minDistance * selected.minDistance)
+                {
+                    var away = world.GetActorPosition(owner.actorId) - destination;
+                    var length = f64.Sqrt(away.X * away.X + away.Z * away.Z);
+                    if (length == f64.Zero)
+                        away = new F64Vector3D(f64.One, f64.Zero, f64.Zero);
+                    else
+                        away = new F64Vector3D(away.X / length, f64.Zero, away.Z / length);
+
+                    var range = (selected.minDistance + selected.maxDistance) / f64.FromInt(2);
+                    destination = new F64Vector3D(destination.X + away.X * range,
+                        destination.Y, destination.Z + away.Z * range);
+                }
+
+                if (!world.navigation.TryWorldToCell(destination, out var cell))
+                    return BehaviorStatus.Failure;
+
+                bool changed = !goal.HasValue || goal.Value.x != cell.x || goal.Value.z != cell.z;
+                if (changed || !world.navigation.HasDestination(owner.actorId))
+                {
+                    if (!world.navigation.TrySetDestination(owner.actorId, cell))
+                        return BehaviorStatus.Failure;
+
+                    goal = cell;
+                }
+            }
+
+            return BehaviorStatus.Running;
+        }
+
+        /// <summary>Stop movement and begin the selected logical skill.</summary>
+        /// <returns>Whether the skill began successfully.</returns>
+        public BehaviorStatus Cast()
+        {
+            Stop();
+            if (!InRange() || world.effects.HasStatus(owner, silenceStatus))
+                return BehaviorStatus.Failure;
+
+            facing = world.GetActorPosition(world.GetSkillTarget(owner).actorId)
+                - world.GetActorPosition(owner.actorId);
+            world.EmitCommand(RenderCommand.CreatePose(owner.actorId, world.GetActorPosition(owner.actorId), facing));
+
+            return owner.TryStartSkill(selected.skillId, f64.One, out _)
+                ? BehaviorStatus.Success : BehaviorStatus.Failure;
+        }
+
+        /// <summary>Cancel the active navigation route.</summary>
+        public void Stop()
+        {
+            if (world.navigation != null && world.navigation.TryGetAgentState(owner.actorId, out _))
+                world.navigation.StopAgentImmediately(owner.actorId);
+        }
+
+        /// <summary>Compute squared planar distance to a live target.</summary>
+        /// <param name="target">Live target actor.</param>
+        /// <returns>Squared planar distance.</returns>
+        private f64 Distance(IActor target)
+        {
+            var delta = world.GetActorPosition(target.actorId) - world.GetActorPosition(owner.actorId);
+
+            return delta.X * delta.X + delta.Z * delta.Z;
+        }
+
+    }
+}

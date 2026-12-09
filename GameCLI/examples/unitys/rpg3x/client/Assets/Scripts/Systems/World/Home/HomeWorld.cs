@@ -119,6 +119,15 @@ public sealed class HomeWorld : PlayWorld
     /// </summary>
     private float pointerTravel;
 
+    /// <summary>Consumed timeline occurrences since this Home instance started.</summary>
+    public int eventRevision
+    {
+        get
+        {
+            return logic == null ? 0 : logic.eventRevision;
+        }
+    }
+
     /// <summary>
     /// Prepare persistent actors before entering the loading state.
     /// </summary>
@@ -278,6 +287,13 @@ public sealed class HomeWorld : PlayWorld
         }
     }
 
+    /// <summary>Capture a running world before application persistence.</summary>
+    /// <returns>Detached checkpoint, or null while loading.</returns>
+    public HomeWorldCheckpoint CaptureWorld()
+    {
+        return logic == null || logic.scheduler == null ? null : logic.CaptureWorld();
+    }
+
     /// <summary>
     /// Submit a world destination through the current manual input.
     /// </summary>
@@ -415,6 +431,8 @@ public sealed class HomeWorld : PlayWorld
         if (isClosing || isClosed)
             return;
 
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+
         var configuration = new HomeVirtualWorldConfigure
         {
             fightId = setting.fightId,
@@ -430,6 +448,9 @@ public sealed class HomeWorld : PlayWorld
                 duskStartHour = setting.duskStartHour,
                 nightStartHour = setting.nightStartHour
             },
+            events = WorldEventConfiguration.BuildEvents(setting.fightId),
+            spawnGroups = WorldEventConfiguration.BuildSpawnGroups(presentation.GetMonsterTemplate),
+            checkpoint = master.homeWorld,
             map = map,
             spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw),
             speed = ToFixed(hero.GetPropertyValue(UnitProperty.Speed))
