@@ -616,11 +616,25 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="widget">Newly initialized recruitment overlay.</param>
     private void OnRecruitEntryOpened(UIHomeRecruitEntry widget)
     {
-        if (!widget)
-            return;
+        if (widget)
+        {
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            if (!home)
+                return;
 
-        var runtime = GetRuntime();
-        runtime.BindRecruitEntry(widget);
+            var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+            if (!tasks)
+                return;
+
+            var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+            if (!recruit)
+                return;
+
+            widget.BindEntities(home, tasks, recruit);
+
+            var runtime = GetRuntime();
+            runtime.BindRecruitEntry(widget);
+        }
     }
 
 

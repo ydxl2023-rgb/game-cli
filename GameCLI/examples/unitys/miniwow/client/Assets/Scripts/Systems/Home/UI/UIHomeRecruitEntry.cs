@@ -1,5 +1,4 @@
 using Oathx.Core;
-using Oathx.Entity;
 using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,11 +18,31 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <summary>Presentation supplied by the scene owner.</summary>
     private HomeRecruitScene scene;
 
+    /// <summary>Current Home state supplied when this overlay opens.</summary>
+    private HomeEntity home;
+
+    /// <summary>Current task prerequisites supplied by the Home system.</summary>
+    private TaskCollectionEntity tasks;
+
+    /// <summary>Current recruitment rules supplied by the Home system.</summary>
+    private RecruitEntity recruit;
+
     /// <summary>Receives scene projection without hierarchy searches.</summary>
     /// <param name="context">Current recruitment scene.</param>
     public void BindScene(HomeRecruitScene context)
     {
         scene = context;
+    }
+
+    /// <summary>Retains live entity inputs for this overlay's world projection.</summary>
+    /// <param name="homeEntity">Current Home state and actor identities.</param>
+    /// <param name="taskCollection">Current task prerequisites.</param>
+    /// <param name="recruitEntity">Current recruitment rules.</param>
+    public void BindEntities(HomeEntity homeEntity, TaskCollectionEntity taskCollection, RecruitEntity recruitEntity)
+    {
+        home = homeEntity;
+        tasks = taskCollection;
+        recruit = recruitEntity;
     }
 
     /// <summary>Binds explicit interaction callbacks.</summary>
@@ -54,9 +73,6 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
             return;
         }
 
-        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
         var canvas = GetComponentInParent<Canvas>();
         for (int index = 0; index < steps.Length; index++)
         {
