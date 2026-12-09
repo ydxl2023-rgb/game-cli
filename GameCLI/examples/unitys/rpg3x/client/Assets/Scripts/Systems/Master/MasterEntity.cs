@@ -9,6 +9,22 @@ using Oathx.Entity;
 [Initialize]
 public sealed class MasterEntity : XEntity
 {
+    /// <summary>Owned committed checkpoint, detached from protocol buffers.</summary>
+    private HomeWorldCheckpoint worldCheckpoint;
+
+    /// <summary>Independent copy of the latest committed Home checkpoint.</summary>
+    public HomeWorldCheckpoint homeWorld
+    {
+        get
+        {
+            return CopyWorld(worldCheckpoint);
+        }
+        set
+        {
+            worldCheckpoint = CopyWorld(value);
+        }
+    }
+
     /// <summary>Owned main task progression.</summary>
     public TaskEntity tasks
     { get; private set; } = new TaskEntity();
@@ -103,6 +119,7 @@ public sealed class MasterEntity : XEntity
             hero.Destroy();
 
         tasks.Apply(data.tasks);
+        homeWorld = data.homeWorld;
         heros = nextHeros;
         resources = nextResources;
         chapters = nextChapters;
@@ -254,6 +271,7 @@ public sealed class MasterEntity : XEntity
         return new MasterData
         {
             tasks = tasks.Capture(),
+            homeWorld = homeWorld,
             pid = pid,
             vip = vip,
             mainHeroId = mainHeroId,
@@ -281,10 +299,53 @@ public sealed class MasterEntity : XEntity
         pid = 0;
         vip = 0;
         mainHeroId = 0;
+        homeWorld = null;
         revision = 0;
         importedLegacy = false;
         recoveredFromBackup = false;
         base.Destroy();
+    }
+
+    /// <summary>Detach checkpoint collections from received messages and callers.</summary>
+    /// <param name="source">Saved world state, or null before the first save.</param>
+    /// <returns>Independent checkpoint graph.</returns>
+    private static HomeWorldCheckpoint CopyWorld(HomeWorldCheckpoint source)
+    {
+        if (source == null)
+            return null;
+
+        var result = new HomeWorldCheckpoint
+        {
+            worldId = source.worldId,
+            elapsedRaw = source.elapsedRaw,
+            spawnRandomState = source.spawnRandomState
+        };
+
+        foreach (var value in source.events)
+        {
+            result.events.Add(new WorldEventCheckpoint
+            {
+                eventId = value.eventId,
+                lastMinute = value.lastMinute,
+                completed = value.completed
+            });
+        }
+
+        foreach (var value in source.monsters)
+        {
+            result.monsters.Add(new WorldMonsterCheckpoint
+            {
+                actorId = value.actorId,
+                characterId = value.characterId,
+                campId = value.campId,
+                xRaw = value.xRaw,
+                yRaw = value.yRaw,
+                zRaw = value.zRaw,
+                hpRaw = value.hpRaw
+            });
+        }
+
+        return result;
     }
 
     /// <summary>

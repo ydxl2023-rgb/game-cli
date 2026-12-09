@@ -287,6 +287,8 @@ namespace Oathx.Battle.Render
         /// <param name="instance">Inactive cloned prefab.</param>
         public static void PrepareInstance(GameObject instance)
         {
+            BattleDistortionMaterials.Prepare(instance);
+
             foreach (var component in instance.GetComponentsInChildren<MonoBehaviour>(true))
             {
                 var name = component.GetType().Name;

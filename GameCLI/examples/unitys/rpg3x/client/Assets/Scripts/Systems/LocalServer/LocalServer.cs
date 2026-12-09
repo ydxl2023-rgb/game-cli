@@ -149,6 +149,33 @@ public sealed class LocalServer : IDisposable
         Rpc.Post(XRpcType.Http, nameof(Login), (int)error, response);
     }
 
+    /// <summary>Commit an authorized local simulation checkpoint.</summary>
+    /// <param name="request">Session and completed world state.</param>
+    [RpcOfflineCallLocal]
+    public void SaveWorld(ReqSaveWorld request)
+    {
+        RequireAvailable();
+        var error = ServerError.Unauthorized;
+        var response = new SaveWorldResponse();
+        if (!string.IsNullOrEmpty(sessionToken) && request.sessionToken == sessionToken)
+        {
+            try
+            {
+                database.SaveWorld(request.checkpoint);
+                response.worldId = request.checkpoint.worldId;
+                response.checkpoint = request.checkpoint;
+                error = ServerError.None;
+            }
+            catch (Exception exception)
+            {
+                UnityEngine.Debug.LogWarning("World storage failed: " + exception.Message);
+                error = ServerError.StorageFailure;
+            }
+        }
+
+        Rpc.Post(XRpcType.Tcp, nameof(SaveWorld), (int)error, response);
+    }
+
     /// <summary>Commit skill learning before notifying the client.</summary>
     /// <param name="request">Hero, skill and login session.</param>
     [RpcOfflineCallLocal]

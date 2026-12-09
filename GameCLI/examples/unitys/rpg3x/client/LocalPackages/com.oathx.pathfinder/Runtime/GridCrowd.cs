@@ -139,7 +139,7 @@ namespace Oathx.Pathfinder
             return entries[id].active;
         }
 
-        /// <summary>Replace the destination; full-length solo shortcuts are interrupted immediately.</summary>
+        /// <summary>Retarget after the reserved adjacent edge; interrupt longer unlimited shortcuts immediately.</summary>
         /// <param name="id">Registered agent identifier.</param>
         /// <param name="x">Destination column.</param>
         /// <param name="z">Destination row.</param>
@@ -148,7 +148,9 @@ namespace Oathx.Pathfinder
             var entry = entries[id];
             if (!map.IsWalkable(x, z))
                 throw new ArgumentException("Invalid destination.");
-            if (smoothing && shortcutLookAhead == 0 && entry.moving)
+            if (smoothing && shortcutLookAhead == 0 && entry.moving
+                && (Math.Abs(entry.next.x - entry.agent.cellX) > 1
+                    || Math.Abs(entry.next.z - entry.agent.cellZ) > 1))
             {
                 entry.agent.StopImmediately();
                 entry.moving = false;
@@ -454,7 +456,9 @@ namespace Oathx.Pathfinder
             var points = new[] { map.GetCenter(start.x, start.z), map.GetCenter(next.x, next.z) };
             f64 cost = start.x != next.x && start.z != next.z ? f64.FromRaw(6074000999L) : f64.One;
             var segment = new GridPath(PathStatus.Success, cells, points, cost, 0);
-            if (shortcut)
+            bool continuous = !shortcut && entry.agent.position != points[0]
+                && GridPathSmoother.CanShortcut(map, obstacles, start, next, wallClearance, true);
+            if (shortcut || continuous)
                 entry.agent.SetReservedSegment(segment);
             else
                 entry.agent.SetPath(segment);

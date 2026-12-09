@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Oathx.Battle;
 using Oathx.Battle.Render;
 using Oathx.Core;
@@ -8,12 +9,16 @@ using Oathx.Widget;
 using Oathx.Pathfinder;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Owns scene loading, presentation readiness and asynchronous unloading.
 /// </summary>
 public sealed class HomeDisplayWorld : DisplayWorld
 {
+    /// <summary>Preloaded monster appearances cloned when spawn commands arrive.</summary>
+    private readonly Dictionary<int, ActorShape> monsterTemplates = new Dictionary<int, ActorShape>();
+
     /// <summary>Detached metadata for configured battle presentation.</summary>
     public Oathx.Battle.Render.BattlePresentationCatalog battlePresentation
     { get; private set; }
@@ -113,6 +118,10 @@ public sealed class HomeDisplayWorld : DisplayWorld
     {
         installLogic = null;
         bindControls = null;
+        foreach (var template in monsterTemplates.Values)
+            template.Dispose();
+
+        monsterTemplates.Clear();
         gridView?.Dispose();
         gridView = null;
         daylight?.Dispose();
@@ -162,6 +171,14 @@ public sealed class HomeDisplayWorld : DisplayWorld
         battlePresentation = shape.battlePresentation;
     }
 
+    /// <summary>Read a prepared character template for detached logic configuration.</summary>
+    /// <param name="characterId">Original character identity.</param>
+    /// <returns>World-owned presentation template.</returns>
+    public ActorShape GetMonsterTemplate(int characterId)
+    {
+        return monsterTemplates[characterId];
+    }
+
     /// <summary>
     /// Install authored presentation assets and initialize logic with detached navigation data.
     /// </summary>
@@ -174,6 +191,8 @@ public sealed class HomeDisplayWorld : DisplayWorld
     {
         if (!navigation || !controls)
             throw new InvalidOperationException("Home presentation assets are missing.");
+
+        camera.GetComponent<Camera>().GetUniversalAdditionalCameraData().requiresColorTexture = true;
 
         root = new GameObject("HomeActors");
         root.transform.SetParent(parent, false);
@@ -191,17 +210,18 @@ public sealed class HomeDisplayWorld : DisplayWorld
             battlePresentation = shape.battlePresentation;
             InstallBattlePresentation(shape.battlePresentation, shape.battleResources);
             skillPresentations = shape.skillPresentations;
-            var map = navigation.CreateMap();
-            gridView = new HomeGridView(map, root.transform);
-            gridView.Update(shape.transform.position);
-            installLogic(map);
-            bindControls(joystick, camera, shape.transform);
-            installLogic = null;
-            bindControls = null;
-            SetState(DisplayWorldState.Ready);
+            XCoroutine.Run(ReportPreparationErrors(PrepareMonsters(navigation, joystick, camera, shape)));
 
             return true;
         }, Fail);
+    }
+
+    /// <summary>Create a view only after its logical spawn command has arrived.</summary>
+    /// <param name="actorType">Original character identity.</param>
+    /// <returns>Owned presentation clone.</returns>
+    protected override ActorShape CreateShape(int actorType)
+    {
+        return monsterTemplates[actorType].Clone(root.transform);
     }
 
     /// <summary>Display time delivered by the logical frame stream.</summary>
@@ -211,6 +231,68 @@ public sealed class HomeDisplayWorld : DisplayWorld
         daylight?.SetTime(value);
         if (UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var widget))
             widget.ShowWorldTime(value);
+    }
+
+    /// <summary>Forward preparation errors to the existing world failure lifecycle.</summary>
+    /// <param name="preparation">Owned preparation sequence.</param>
+    /// <returns>Sequence with explicit failure reporting.</returns>
+    private IEnumerator ReportPreparationErrors(IEnumerator preparation)
+    {
+        while (true)
+        {
+            object pending;
+            try
+            {
+                if (!preparation.MoveNext())
+                    yield break;
+
+                pending = preparation.Current;
+            }
+            catch (Exception error)
+            {
+                Fail(error);
+                yield break;
+            }
+
+            yield return pending;
+        }
+    }
+
+    /// <summary>Preload every configured monster before starting the logical timeline.</summary>
+    /// <param name="navigation">Authored navigation asset.</param>
+    /// <param name="joystick">Loaded manual input.</param>
+    /// <param name="camera">Scene camera.</param>
+    /// <param name="hero">Loaded player shape.</param>
+    /// <returns>Resource preparation sequence.</returns>
+    private IEnumerator PrepareMonsters(GridMapAsset navigation, UIJoystick joystick,
+        HomeCamera camera, ActorShape hero)
+    {
+        foreach (int characterId in Config.Excel.worldSpawnConfig.Values
+            .SelectMany(value => value.CharacterIds).Distinct())
+        {
+            yield return ActorShapeFactory.LoadAsync(WorldEventConfiguration.BuildAvatar(characterId), root.transform,
+                shape =>
+                {
+                    if (state != DisplayWorldState.Loading)
+                        return false;
+
+                    shape.transform.gameObject.SetActive(false);
+                    monsterTemplates.Add(characterId, shape);
+
+                    return true;
+                }, Fail);
+            if (state != DisplayWorldState.Loading)
+                yield break;
+        }
+
+        var map = navigation.CreateMap();
+        gridView = new HomeGridView(map, root.transform);
+        gridView.Update(hero.transform.position);
+        installLogic(map);
+        bindControls(joystick, camera, hero.transform);
+        installLogic = null;
+        bindControls = null;
+        SetState(DisplayWorldState.Ready);
     }
 
     /// <summary>

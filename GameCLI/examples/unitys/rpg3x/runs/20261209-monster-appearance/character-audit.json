@@ -1,0 +1,69 @@
+{
+  "sourceFormat": "OLE compound BIFF XLS",
+  "sourceRowCount": 31,
+  "targetRowCount": 31,
+  "missingIds": [],
+  "missingFields": [],
+  "runtimeFields": [
+    "ID",
+    "Name",
+    "Attr",
+    "AttrFactor",
+    "Type",
+    "ProfessionType",
+    "AI",
+    "Scale",
+    "Skeleton",
+    "OverrideController",
+    "Equips",
+    "Talents",
+    "TalentLinks",
+    "Skills",
+    "SkillList",
+    "Healthbar",
+    "Shadow",
+    "Dissolve",
+    "HeadUrl"
+  ],
+  "monster21001": {
+    "ID": 21001,
+    "NumID": 21001,
+    "Name": 60018,
+    "Attr": 110000,
+    "AttrFactor": 100001,
+    "Type": 128,
+    "ProfessionType": 1,
+    "AI": "",
+    "Scale": 0.0,
+    "Skeleton": "Assets/Data/Heros/Boy01/Boy01.prefab",
+    "OverrideController": "Assets/Data/Heros/Boy01/animatoroverridecontroller/NoWeapon.OverrideController",
+    "Equips": [
+      2000019,
+      2000085,
+      2000109,
+      2000145,
+      2000265,
+      2000379,
+      2000349
+    ],
+    "Talents": "",
+    "TalentLinks": "",
+    "Skills": [
+      11001,
+      11002,
+      11003
+    ],
+    "SkillList": [],
+    "Healthbar": "widgets/msic/MonsterHealthBar",
+    "Shadow": "",
+    "Dissolve": "Materials/Common/Dissolve",
+    "HeadUrl": "ui/sprites/head/head_body",
+    "MissingFields": "AI,Scale,Talents,TalentLinks,SkillList,Shadow"
+  },
+  "sourceMonster21001": "[CHAR_MONSTER_WARRIOR01] = {CHAR_MONSTER_WARRIOR01, LG_NAME_WARRIOR, 110000, 100001, XActorType.Monster, XProfessionType.Warrior, nil, nil, \"Heros/Boy01/Boy01\", \"Heros/Boy01/AnimatorOverrideController/NoWeapon\", {CHAR_WARRIOR_CLOTH011,CHAR_WARRIOR_FACE011,CHAR_WARRIOR_GLOVE011, CHAR_WARRIOR_HAIR011, CHAR_WARRIOR_SHOE011,CHAR_WARRIOR_WEAPON_SWORD011, CHAR_WARRIOR_WEAPON_SHIELD011}, nil, nil, {11001,11002, 11003}, nil, \"widgets/msic/MonsterHealthBar\", nil, \"Materials/Common/Dissolve\", \"ui/sprites/head/head_body\", },",
+  "scope": "All row IDs and runtime fields audited. Existing resource path adaptations retained; no character source row replacement required. Numeric/list field values were not newly re-evaluated through Lua in this audit.",
+  "sourceHashes": {
+    "D:\\Works\\rpg3x\\master\\v0\\design\\config\\propCharacter.xls": "d7881a24ee3d3f6d84e814cac91b679269a1868480233d1f551250b0050ba06a",
+    "D:\\Works\\rpg3x\\master\\v0\\programmer\\config\\client\\prop_character.lua": "8eebf32fd13881dc2106688c28c71468e22c03da9683a60fc148ddf46a50b7c2"
+  }
+}

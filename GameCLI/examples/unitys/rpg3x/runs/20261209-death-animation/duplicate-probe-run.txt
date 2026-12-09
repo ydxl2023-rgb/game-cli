@@ -1,0 +1,23 @@
+RUNNING
+PASS URP distortion shader compiles
+PASS Login widget available
+FAIL System.Exception: button available: Enter
+  at DeathAnimationProbe.Require (System.Boolean condition, System.String message) [0x00024] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\DeathAnimationProbe.cs:164 
+  at DeathAnimationProbe.Click (UnityEngine.UI.Button button) [0x00000] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\DeathAnimationProbe.cs:145 
+  at DeathAnimationProbe.ClickLogin () [0x00015] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\DeathAnimationProbe.cs:158 
+  at DeathAnimationProbe+<Verify>d__7.MoveNext () [0x0012c] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\DeathAnimationProbe.cs:67 
+  at DeathAnimationProbe+<Guard>d__6.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\DeathAnimationProbe.cs:47 initial hp=283
+PASS natural monster attacks kill hero
+PASS hero dead animator parameter set
+PASS hero enters original Dead state
+PASS death clears locomotion
+PASS death interrupts logical skill
+PASS dead hero rejects skills
+PASS dead hero cannot move
+PASS corpse does not return to Fight or Idle
+PASS death clip progresses without repeated restart
+PASS death clip does not loop
+PASS monster corpse remains visible
+PASS monster uses same death presentation
+PASS shutdown releases dead actor view
+PASS ALL

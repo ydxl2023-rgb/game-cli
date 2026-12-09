@@ -241,17 +241,29 @@ namespace Oathx.Battle
                 foreach (var movement in movements)
                     positions[movement.actorId] = F64Vector3D.FromRaw(movement.x.Raw, 0, movement.z.Raw);
 
-                // Preserve spawn before movement and append product pose commands afterwards.
-                int insert = commands.FindIndex(value => value.op == RenderOp.Pose || value.op == RenderOp.Locomotion);
-                commands.InsertRange(insert < 0 ? commands.Count : insert, movements);
+                // Each actor must spawn before its first movement in a multi-actor frame.
+                foreach (var movement in movements)
+                {
+                    int insert = commands.FindIndex(value => value.actorId == movement.actorId
+                        && (value.op == RenderOp.Pose || value.op == RenderOp.Locomotion));
+                    commands.Insert(insert < 0 ? commands.Count : insert, movement);
+                }
                 pending.Remove(tick);
                 currentTick = tick;
 
                 Publish();
             }
-            catch
+            catch (Exception failure)
             {
-                Shutdown();
+                try
+                {
+                    Shutdown();
+                }
+                catch (Exception cleanup)
+                {
+                    throw new AggregateException(failure, cleanup);
+                }
+
                 throw;
             }
         }
@@ -583,7 +595,7 @@ namespace Oathx.Battle
             actorTypes.Add(actorId, actorType);
             positions.Add(actorId, point);
 
-            commands.Add(new RenderCommand(RenderOp.Spawn, actorId, point.X, point.Z));
+            commands.Add(new RenderCommand(RenderOp.Spawn, actorId, point.X, point.Z, actorType));
             RebuildRelations();
 
             return actor;

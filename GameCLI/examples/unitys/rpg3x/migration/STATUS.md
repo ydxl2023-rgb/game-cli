@@ -578,3 +578,52 @@ HomeDisplayWorld拥有HomeDaylight，消费既有WorldTime帧快照，平滑调�
 ## 2026-12-09：太阳移动与动态阴影 — self-tested
 
 HomeDaylight从WorldTime计算太阳方位和高度，清晨长影、午间短影、傍晚反向；夜间沿用原方向光模拟月光并降低阴影强度。表现插值不影响逻辑，关闭恢复原朝向/阴影强度，不增加灯光或提高阴影质量。真实Unity五时段、暂停和退出清理PASS ALL，独立边界/生命周期审查通过。更新CPU中位数约0.012–0.013ms，Editor GPU波动不足以量化性能差异；未做Player基准。证据runs/20261209-sun-motion，临时探针已归档移除。
+
+
+## 2026-12-09：世界时间事件与定时刷怪 — self-tested
+
+新增propWorldEvent/propWorldSpawn源表及正式导出，Battle有序日历调度支持年月日/季节过滤和一次、每日、每月、每年循环，既有定点表达式驱动纯条件和显式注册的SpawnGroup。Home每晚20:00敌人少于6时生成3个原作敌方战士，阻挡点整组拒绝；运行验证后将出生点调整至实际可走的(-16,10)。Spawn帧携带角色类型，显示世界预载外观、收到逻辑命令克隆，不让异步加载参与逻辑。
+
+SQL schema5同事务保存时间Raw、事件消费记录和存活怪物，整点/事件后/正常关闭保存；常驻Master接收成功确认再更新内存快照，登录恢复。调度跨年/跨世纪、条件消费/一次恢复与存储事务/升级测试通过；真实Unity两晚生成、第三晚跳过、数据库重开恢复6人且不重复PASS ALL，代码与架构检查passed，独立生命周期审查已修正。证据runs/20261209-world-events，说明migration/modules/world-events。当前敌方单位未接主动追击/攻击AI，不代表完整入侵战斗或完整战斗中途存档；未做Player/远端验收。
+
+
+## 2026-12-09：怪物持武器姿态与06:30测试刷怪 — self-tested
+
+用户反馈刷怪武器脱手。原因是ActorShape.Clone重建控制器后统一播放Idle且未恢复fight参数；现与原外观工厂一致，激活后复制持武器标记、选择Fight/Idle并评估初始动画。原角色表BIFF XLS与当前propCharacter.xlsx均31个ID，原Lua19个运行字段完整；21001基础NoWeapon+剑盾装备覆盖原配置正确，未擅自改基础控制器或重复覆盖既有路径适配。审计范围为全表ID/字段和21001源行，未重新执行全部Lua数值表达式。
+
+propWorldEvent源表通过UnityCLI单元格dry-run/写入并正式导出改为每日06:30。新世界06:00、8分钟/天时约10现实秒首次触发；既有存档仍等待下次匹配时刻，不重置。Unity自然推进刷出3人、Fight参数与状态、剑41/盾40挂点、近景握持截图、次日触发、条件跳过及SQL重开恢复全部PASS ALL；代码检查0问题，独立克隆状态/控制器所有权审查通过。临时探针已归档移除，证据runs/20261209-monster-appearance。
+
+
+## 2026-12-09：五职业随机刷怪 — self-tested
+
+propWorldSpawn.CharacterIds替代单角色ID，候选21001战士、22001法师、23001牧师、24001盗贼、25001猎人。每批3人采用逻辑层独立xorshift32部分洗牌无放回抽取，批内不重复；数量超过候选池时耗尽后重新一轮。06:30、出生点及存活数量条件保持。每职业独立属性工厂，表现预载全部候选并沿用原装备/持武器控制器。
+
+SQL schema6将spawnRandomState与同帧时间/事件/怪物原子保存；schema5旧存档保留数据，随机状态0回退稳定worldId种子。核心重复性/恢复/多轮池测试、14项存储升级/回滚测试通过；Unity自然06:30第一批猎人/牧师/法师，跨日条件、数据库重开后下一批与不中断序列一致，8批覆盖五职业模型与持武器姿态PASS ALL。正式代码与架构检查passed，变更检查0错误（可选空快照人工复核），临时探针归档移除。证据runs/20261209-random-spawn；本次未接主动战斗AI，未做Player构建。
+
+
+## 2026-12-09：Home 怪物行为树 AI — self-tested
+
+每个怪物独立绑定 AIInput/BehaviorAIAgent，按原角色配置初始化五职业技能和装备对应时间线。世界逻辑负责选目标、追击、施法、打击帧和治疗；多角色技能效果按角色与执行隔离。选择按Priority降序、CD升序、技能ID，同分目标以Actor ID排序。ThinkTime[0]用于重寻路间隔且至少0.2秒，不是全部决策降频。
+
+真实Unity PASS ALL：五职业分别真实扣血（含近战）、牧师治疗、暂停、禁用AI、死亡停止、占用出生点重复刷怪、退出和SQL重进恢复AI；核心14项测试通过，Console错误0，Combat截图已检查。变更文件CodeVerify无问题，正式项目code/architecture检查passed；项目既有人工复核提示和静态分析限制保留。证据归runs/20261209-monster-ai。
+
+URP旧GrabPass特效通过运行时私有材质克隆和Opaque Texture Shader适配，原资源不修改，克隆随实例释放。相机颜色拷贝成本未做性能对比，旧深度淡出未完整复刻。存档仅恢复存活身份/HP/位置及重新安装AI，未恢复技能冷却、BUFF、弹道。MP消耗、特殊Boss规则、完整死亡奖励清理重生、Player构建与联机不属于已完成范围。详见migration/modules/monster-ai/README.md。
+
+
+## 2026-12-09：主角和怪物死亡动画 — self-tested
+
+确认主角被攻击后停止是HP归零，原逻辑已禁止移动/施法但缺少死亡表现通知。HomeVirtualWorld现以HP为死亡依据，记录已发布通知的Actor ID，停止已注册导航、先中断技能，再发送一次Death帧命令；清理角色/世界时释放通知记录。DisplayWorld消费命令，ActorShape清除run/walk/block/stun、恢复动画速度并设置dead=true，播放原Dead状态，不增加另一套死亡计时。
+
+真实Unity确认主角自然HP283→0，Dead非循环动画持续推进且两秒内不重播，移动/技能被禁止；怪物HP归零同样播放Dead，退出清理通过，截图确认倒地。单次复测PASS ALL；控制台仅有测试触发文件读写竞争的IOException，无业务异常，原始记录保留在runs/20261209-death-animation。四个变更文件CodeVerify无问题，正式code/architecture检查通过。未实现复活、死亡奖励或尸体回收。
+
+## 2026-12-09：确认命中的原版 Hit 特效 — self-tested
+
+旧 OnAnimationAttackStart 引用的 react.hitEffects 曾在导出时遗漏。现导出34条武器时间线中的16条命中特效引用，保留原 effect_hit 资源、Center骨点6、follow=1，并在角色加载阶段预载。无参数打击帧仍保留逻辑Hit且不附加特效。实际怪物近战通过目标、范围与角度检查后发 RenderOp.Hit，表现从攻击者执行快照读取特效，在受击者挂点播放；粒子自然结束回收，不修改受击者动画。致命攻击Hit先于Death。弓Attack1原hitEffects为空，继续使用弹道真正到达时的bullet_bow_fire_hit，不重复添加通用特效。
+
+真实Unity隔离验证剑盾Attack1与猎人Attack1：HP降低、对应命令、原粒子实例播放、贴近受击者、致命Hit/Death同帧顺序与退出清理全部PASS；两类截图已检查，Console错误0。正式code/architecture检查passed，目录runs/20261209-hit-effects保存源码审计、探针、报告和截图。首次导出暴露空参数事件后已修复并重新导出。未扩展玩家直击伤害缺口、其他延迟AOE的通用受击配置传递、受击硬直、完整闪避/格挡或Player构建。
+
+## 2026-12-09：怪物追击摇摆修复 — self-tested
+
+定位到追击重定向先强停、非格心SetPath先回格心、相邻段再次被目标换格中断的组合。Home移除重定向前显式Stop；GridCrowd只中断无限平滑的长段，相邻预约段完成后接新路径。从连续位置接相邻段须通过continuousStart保守扫掠检查才能跳过回格心，不安全时保持原路径。未改转身速度、全局lookAhead、寻路算法或移除避让。
+
+独立测试重现X5.7→5.6倒退，修复后5.7→5.8前进；贴墙每0.2秒更新目标三秒内反向0；长段下一tick改向。原多人避让、确定性、动态阻挡、窄通道和坡高回归全PASS。Unity真实登录自然三怪，移动12秒+转向8秒+停止5秒的采样中，>120度方向变化从合计60次降为5次（760与759tick），>60度变化从60次降为7次。场景中仍包含避让和绕障的必要转向，不宣称全部路径零转向。证据runs/20261209-chase-stability及runs/20261209-chase-audit。运行Console0错误，变更CodeVerify无问题，正式项目code/architecture passed；临时探针已归档清理，未做Player构建。

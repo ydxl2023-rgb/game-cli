@@ -1,4 +1,4 @@
-﻿using Oathx.Battle;
+using Oathx.Battle;
 using System.Collections.Generic;
 using Oathx.Battle.Maths;
 using Oathx.Pathfinder;
@@ -8,6 +8,18 @@ using Oathx.Pathfinder;
 /// </summary>
 public sealed class HomeVirtualWorldConfigure : WorldConfigure
 {
+    /// <summary>Timeline definitions belonging to this world.</summary>
+    public WorldEventConfigure[] events
+    { get; set; } = System.Array.Empty<WorldEventConfigure>();
+
+    /// <summary>Detached spawn groups.</summary>
+    public WorldSpawnConfigure[] spawnGroups
+    { get; set; } = System.Array.Empty<WorldSpawnConfigure>();
+
+    /// <summary>Atomic saved time, event progress and surviving monsters.</summary>
+    public HomeWorldCheckpoint checkpoint
+    { get; set; }
+
     /// <summary>Calendar settings resolved by the product bridge.</summary>
     public WorldTimeConfigure time
     { get; set; } = new WorldTimeConfigure();

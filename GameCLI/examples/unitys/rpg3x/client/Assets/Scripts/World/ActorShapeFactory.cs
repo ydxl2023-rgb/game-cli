@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -86,6 +86,7 @@ namespace Oathx.Battle.Render
             foreach (var presentation in presentations)
             {
                 paths.AddRange(presentation.effects.Select(value => value.path));
+                paths.AddRange(presentation.hitEffects.Select(value => value.path));
                 paths.AddRange(presentation.sounds.Select(value => value.path));
             }
 

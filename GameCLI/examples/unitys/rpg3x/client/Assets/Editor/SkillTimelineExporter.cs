@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -123,6 +123,25 @@ public static class SkillTimelineExporter
                     {
                         case "OnAnimationAttackStart":
                             kind = SkillEventKind.Hit;
+                            var reactions = Regex.Match(parameter ?? string.Empty,
+                                @"(?ms)^    hitEffects:(.*?)(?=^    \w+:|\z)").Groups[1].Value;
+                            foreach (Match reaction in Regex.Matches(reactions, @"guid: (\w+)"))
+                            {
+                                var effect = File.ReadAllText(index[reaction.Groups[1].Value]);
+                                var effectPath = Regex.Match(effect, @"(?m)^  - (.+)$").Groups[1].Value.Trim();
+                                var effectFile = index.Values.Single(path => path.Replace('\\', '/').EndsWith(
+                                    "/Resources/" + effectPath + ".prefab", StringComparison.OrdinalIgnoreCase));
+                                definition.hitEffects.Add(new SkillEffectDefinition
+                                {
+                                    id = dataId,
+                                    path = "Assets/Data/"
+                                        + effectFile.Substring(sourceRoot.Length + 1).Replace('\\', '/'),
+                                    bone = Value(effect, "linkBone"),
+                                    follow = int.Parse(Value(effect, "follow"), CultureInfo.InvariantCulture),
+                                    duration = 0f
+                                });
+                            }
+
                             break;
                         case "OnAnimationAttackWarnStart":
                             kind = SkillEventKind.WarningStart;

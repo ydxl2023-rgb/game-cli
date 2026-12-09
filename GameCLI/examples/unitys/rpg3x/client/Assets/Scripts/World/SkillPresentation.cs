@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Oathx.Battle;
 using UnityEngine;
@@ -41,6 +41,10 @@ namespace Oathx.Battle.Render
 
         /// <summary>Authored effects value.</summary>
         public List<SkillEffectDefinition> effects
+        { get; set; } = new List<SkillEffectDefinition>();
+
+        /// <summary>Original reaction effects grouped by the logical hit frame identifier.</summary>
+        public List<SkillEffectDefinition> hitEffects
         { get; set; } = new List<SkillEffectDefinition>();
 
         /// <summary>Authored sounds value.</summary>

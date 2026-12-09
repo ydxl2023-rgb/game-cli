@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Oathx.Core;
 using UnityEngine;
@@ -210,10 +210,17 @@ namespace Oathx.Battle.Render
                 }
 
                 if (cmd.op == RenderOp.Spawn)
+                {
+                    if (!shapes.ContainsKey(cmd.actorId))
+                        AddShape(cmd.actorId, CreateShape(cmd.actorType));
+
                     shapes[cmd.actorId].transform.gameObject.SetActive(true);
+                }
 
                 var shape = shapes[cmd.actorId];
-                if (cmd.op == RenderOp.Pose)
+                if (cmd.op == RenderOp.Death)
+                    shape.PlayDeath();
+                else if (cmd.op == RenderOp.Pose)
                     shape.Sample(new Vector3(cmd.position.X.Float, cmd.position.Y.Float, cmd.position.Z.Float),
                         new Vector3(cmd.direction.X.Float, cmd.direction.Y.Float, cmd.direction.Z.Float));
                 else if (cmd.op == RenderOp.Locomotion)
@@ -225,6 +232,8 @@ namespace Oathx.Battle.Render
                     else
                         shape.Play(cmd.animationName);
                 }
+                else if (cmd.op == RenderOp.Hit)
+                    shapes[cmd.sourceActorId].PlayHit(shape, cmd.executionId, cmd.frameEvent);
                 else if (cmd.op == RenderOp.SkillEvent)
                     shape.ApplySkillEvent(cmd.executionId, cmd.frameEvent);
                 else if (cmd.op == RenderOp.SkillEnd)
@@ -282,6 +291,14 @@ namespace Oathx.Battle.Render
                 shapes.Clear();
                 OnShutdown();
             }
+        }
+
+        /// <summary>Create a dynamically spawned view from preloaded resources.</summary>
+        /// <param name="actorType">Factory identity received in the spawn command.</param>
+        /// <returns>The owned presentation instance.</returns>
+        protected virtual ActorShape CreateShape(int actorType)
+        {
+            throw new InvalidOperationException("No presentation configured for actor type " + actorType);
         }
 
         /// <summary>Present a received calendar update.</summary>

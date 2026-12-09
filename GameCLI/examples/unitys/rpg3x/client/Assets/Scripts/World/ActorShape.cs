@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Oathx.Avatar;
@@ -40,6 +40,12 @@ namespace Oathx.Battle.Render
         /// Armed resting animation state in the original controller.
         /// </summary>
         public const string fightState = "Fight";
+
+        /// <summary>Original death parameter.</summary>
+        public const string dead = "dead";
+
+        /// <summary>Original terminal animation state.</summary>
+        public const string deadState = "Dead";
     }
 
     /// <summary>
@@ -163,7 +169,7 @@ namespace Oathx.Battle.Render
         public ActorShape(GameObject instance)
         {
             model = instance;
-            animator = instance.GetComponentInChildren<Animator>();
+            animator = instance.GetComponentInChildren<Animator>(true);
             if (animator)
             {
                 animator.applyRootMotion = false;
@@ -171,6 +177,25 @@ namespace Oathx.Battle.Render
             }
 
             heading = transform.localRotation;
+        }
+
+        /// <summary>Clone a preloaded appearance without asynchronous gameplay dependencies.</summary>
+        /// <param name="parent">Presentation owner.</param>
+        /// <returns>An independently owned shape and animation controller.</returns>
+        public ActorShape Clone(Transform parent)
+        {
+            var instance = UnityEngine.Object.Instantiate(model, parent, false);
+            var shape = new ActorShape(instance);
+            shape.SetBattlePresentation(battlePresentation, battleResources);
+            shape.SetSkillPresentations(skillPresentations, skillResources);
+            instance.SetActive(true);
+            shape.EnableAnimator(true);
+            bool armed = animator.GetBool(ActorAnimationNames.fight);
+            shape.SetAnimationBool(ActorAnimationNames.fight, armed);
+            shape.Play(armed ? ActorAnimationNames.fightState : ActorAnimationNames.idle);
+            shape.animator.Update(0f);
+
+            return shape;
         }
 
         /// <summary>
@@ -221,6 +246,18 @@ namespace Oathx.Battle.Render
             animator.runtimeAnimatorController = skillController;
         }
 
+        /// <summary>Enter the original death state after logical skill cleanup.</summary>
+        public void PlayDeath()
+        {
+            SetLocomotion(0f);
+            animator.SetBool("walk", false);
+            animator.SetBool("block", false);
+            animator.SetBool("stun", false);
+            animator.speed = 1f;
+            animator.SetBool(ActorAnimationNames.dead, true);
+            animator.Play(ActorAnimationNames.deadState, 0, 0f);
+        }
+
         /// <summary>Play an authoritative skill animation.</summary>
         /// <param name="executionId">Owning execution.</param>
         /// <param name="state">Authored animation state.</param>
@@ -241,26 +278,7 @@ namespace Oathx.Battle.Render
             if (entry.kind == SkillEventKind.Effect)
             {
                 var definition = executionPresentations[executionId].effects.Single(value => value.id == entry.dataId);
-                var prefab = (GameObject)skillResources[definition.path];
-                var bone = GetBoneNogPoint(definition.bone);
-                var holder = new GameObject("SkillEffectPreparation");
-                holder.SetActive(false);
-                var instance = UnityEngine.Object.Instantiate(prefab, holder.transform, false);
-                BattlePresentation.PrepareInstance(instance);
-                instance.SetActive(false);
-                var settings = instance.GetComponent<LegacyEffectSettings>();
-                bool follow = definition.follow == 1 && !(settings && settings.forceUnfollow);
-                instance.transform.SetPositionAndRotation(bone.position,
-                    definition.follow == 1 ? bone.rotation : GetBoneNogPoint("6").rotation);
-                instance.transform.Rotate(prefab.transform.rotation.eulerAngles);
-                instance.transform.SetParent(follow ? bone : null, true);
-                if (definition.follow != 1)
-                    instance.transform.Translate(prefab.transform.position, Space.World);
-                instance.transform.localScale = prefab.transform.localScale;
-                instance.SetActive(true);
-                UnityEngine.Object.Destroy(holder);
-
-                skillVisuals.Add(new SkillVisual(executionId, instance, definition.duration));
+                PlayEffect(executionId, definition, (GameObject)skillResources[definition.path]);
             }
             else if (entry.kind == SkillEventKind.Sound)
             {
@@ -274,6 +292,17 @@ namespace Oathx.Battle.Render
                 skillVisuals.Add(new SkillVisual(executionId, instance,
                     definition.loop ? -1f : audio.clip.length));
             }
+        }
+
+        /// <summary>Play the source attack reaction on the actual recipient without changing its animation.</summary>
+        /// <param name="target">Recipient of the authoritative hit.</param>
+        /// <param name="executionId">Source execution holding the original weapon presentation.</param>
+        /// <param name="entry">Original logical hit frame.</param>
+        public void PlayHit(ActorShape target, long executionId, SkillFrameEvent entry)
+        {
+            var presentation = executionPresentations[executionId];
+            foreach (var definition in presentation.hitEffects.Where(value => value.id == entry.dataId))
+                target.PlayEffect(0, definition, (GameObject)skillResources[definition.path]);
         }
 
         /// <summary>Release execution-bound loops and interrupted presentation.</summary>
@@ -455,6 +484,33 @@ namespace Oathx.Battle.Render
                 UnityEngine.Object.Destroy(clip);
             UnityEngine.Object.Destroy(skillController);
             UnityEngine.Object.Destroy(model);
+        }
+
+        /// <summary>Mount an authored effect and track its particle or configured lifetime.</summary>
+        /// <param name="executionId">Owning execution, or zero for independent received hits.</param>
+        /// <param name="definition">Authored mount and completion policy.</param>
+        /// <param name="prefab">Preloaded source effect.</param>
+        private void PlayEffect(long executionId, SkillEffectDefinition definition, GameObject prefab)
+        {
+            var bone = GetBoneNogPoint(definition.bone);
+            var holder = new GameObject("SkillEffectPreparation");
+            holder.SetActive(false);
+            var instance = UnityEngine.Object.Instantiate(prefab, holder.transform, false);
+            BattlePresentation.PrepareInstance(instance);
+            instance.SetActive(false);
+            var settings = instance.GetComponent<LegacyEffectSettings>();
+            bool follow = definition.follow == 1 && !(settings && settings.forceUnfollow);
+            instance.transform.SetPositionAndRotation(bone.position,
+                definition.follow == 1 ? bone.rotation : GetBoneNogPoint("6").rotation);
+            instance.transform.Rotate(prefab.transform.rotation.eulerAngles);
+            instance.transform.SetParent(follow ? bone : null, true);
+            if (definition.follow != 1)
+                instance.transform.Translate(prefab.transform.position, Space.World);
+            instance.transform.localScale = prefab.transform.localScale;
+            instance.SetActive(true);
+            UnityEngine.Object.Destroy(holder);
+
+            skillVisuals.Add(new SkillVisual(executionId, instance, definition.duration));
         }
 
         /// <summary>Lifetime of one execution-owned visual.</summary>

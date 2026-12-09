@@ -103,6 +103,29 @@ public sealed class DataBaseService : IDisposable
         });
     }
 
+    /// <summary>Atomically store clock, event receipts and surviving monsters.</summary>
+    /// <param name="checkpoint">Complete state after a logical tick.</param>
+    public void SaveWorld(HomeWorldCheckpoint checkpoint)
+    {
+        if (checkpoint.worldId <= 0 || checkpoint.elapsedRaw < 0)
+            throw new ArgumentOutOfRangeException(nameof(checkpoint));
+
+        database.Transaction(session =>
+        {
+            session.Execute("DELETE FROM world_events WHERE world_id=?", checkpoint.worldId);
+            session.Execute("DELETE FROM world_monsters WHERE world_id=?", checkpoint.worldId);
+            session.Execute("INSERT OR REPLACE INTO world_clock(world_id,elapsed_raw,spawn_random_state) VALUES(?,?,?)",
+                checkpoint.worldId, checkpoint.elapsedRaw, (long)checkpoint.spawnRandomState);
+            foreach (var value in checkpoint.events)
+                session.Execute("INSERT INTO world_events VALUES(?,?,?,?)", checkpoint.worldId,
+                    value.eventId, value.lastMinute, value.completed);
+
+            foreach (var value in checkpoint.monsters)
+                session.Execute("INSERT INTO world_monsters VALUES(?,?,?,?,?,?,?,?)", checkpoint.worldId,
+                    value.actorId, value.characterId, value.campId, value.xRaw, value.yRaw, value.zRaw, value.hpRaw);
+        });
+    }
+
     /// <summary>Learn a skill once while preserving any existing rank.</summary>
     /// <param name="heroId">Persistent unlocked hero identity.</param>
     /// <param name="skillId">Skill in the hero learning catalog.</param>
@@ -210,6 +233,72 @@ public sealed class DataBaseService : IDisposable
         });
     }
 
+    /// <summary>Keep legacy checkpoints while adding the spawn random sequence state.</summary>
+    /// <param name="session">Active migration transaction.</param>
+    private static void UpgradeWorldRandom(ISqlSession session)
+    {
+        session.Execute("ALTER TABLE world_clock ADD COLUMN spawn_random_state INTEGER NOT NULL DEFAULT 0");
+    }
+
+    /// <summary>Create relational Home checkpoint storage without resetting player data.</summary>
+    /// <param name="session">Migration transaction.</param>
+    private static void CreateWorldSchema(ISqlSession session)
+    {
+        session.Execute("CREATE TABLE world_clock(world_id INTEGER PRIMARY KEY,elapsed_raw INTEGER NOT NULL)");
+        session.Execute("CREATE TABLE world_events(world_id INTEGER NOT NULL,event_id INTEGER NOT NULL,"
+            + "last_minute INTEGER NOT NULL,completed INTEGER NOT NULL,PRIMARY KEY(world_id,event_id))");
+        session.Execute("CREATE TABLE world_monsters(world_id INTEGER NOT NULL,actor_id INTEGER NOT NULL,"
+            + "character_id INTEGER NOT NULL,camp_id INTEGER NOT NULL,x_raw INTEGER NOT NULL,"
+            + "y_raw INTEGER NOT NULL,z_raw INTEGER NOT NULL,hp_raw INTEGER NOT NULL,PRIMARY KEY(world_id,actor_id))");
+    }
+
+    /// <summary>Read the current Home checkpoint with its event receipts and monsters.</summary>
+    /// <param name="session">Consistent login transaction.</param>
+    /// <returns>Saved Home state, or null for a new profile.</returns>
+    private static HomeWorldCheckpoint ReadWorld(ISqlSession session)
+    {
+        var rows = session.Query("SELECT * FROM world_clock ORDER BY world_id LIMIT 1");
+        if (rows.Count == 0)
+            return null;
+
+        var row = rows[0];
+
+        var result = new HomeWorldCheckpoint
+        {
+            worldId = Int(row, "world_id"),
+            elapsedRaw = row.GetInt64("elapsed_raw"),
+            spawnRandomState = checked((uint)row.GetInt64("spawn_random_state"))
+        };
+
+        foreach (var value in session.Query("SELECT * FROM world_events WHERE world_id=? ORDER BY event_id",
+            result.worldId))
+        {
+            result.events.Add(new WorldEventCheckpoint
+            {
+                eventId = Int(value, "event_id"),
+                lastMinute = value.GetInt64("last_minute"),
+                completed = value.GetInt64("completed") != 0
+            });
+        }
+
+        foreach (var value in session.Query("SELECT * FROM world_monsters WHERE world_id=? ORDER BY actor_id",
+            result.worldId))
+        {
+            result.monsters.Add(new WorldMonsterCheckpoint
+            {
+                actorId = Int(value, "actor_id"),
+                characterId = Int(value, "character_id"),
+                campId = Int(value, "camp_id"),
+                xRaw = value.GetInt64("x_raw"),
+                yRaw = value.GetInt64("y_raw"),
+                zRaw = value.GetInt64("z_raw"),
+                hpRaw = value.GetInt64("hp_raw")
+            });
+        }
+
+        return result;
+    }
+
     /// <summary>Create task storage without resetting existing player data.</summary>
     /// <param name="session">Schema migration transaction.</param>
     private static void CreateTaskSchema(ISqlSession session)
@@ -296,13 +385,15 @@ public sealed class DataBaseService : IDisposable
         database = SqlDatabase.Open(databasePath);
         try
         {
-            if (database.schemaVersion > 4)
+            if (database.schemaVersion > 6)
                 throw new InvalidOperationException("Unsupported future local server schema.");
 
             database.Migrate(1, CreateSchema);
             database.Migrate(2, CreateAccountSchema);
             database.Migrate(3, session => UpgradeMaster(session, createMaster));
             database.Migrate(4, CreateTaskSchema);
+            database.Migrate(5, CreateWorldSchema);
+            database.Migrate(6, UpgradeWorldRandom);
         }
         catch
         {
@@ -511,6 +602,7 @@ public sealed class DataBaseService : IDisposable
         var data = new MasterData
         {
             tasks = ReadTasks(session),
+            homeWorld = ReadWorld(session),
             pid = Int(row, "pid"),
             vip = Int(row, "vip"),
             mainHeroId = Int(row, "main_hero_id"),

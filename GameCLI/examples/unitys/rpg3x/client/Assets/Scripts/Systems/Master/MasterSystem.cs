@@ -40,6 +40,26 @@ public sealed class MasterSystem : RuntimeSystem
         CloseSkills();
     }
 
+    /// <summary>Retain acknowledged world state after Home has released its scene.</summary>
+    /// <param name="code">Server storage outcome.</param>
+    /// <param name="response">Committed checkpoint.</param>
+    /// <returns>Whether the saved state was accepted.</returns>
+    [RpcServerCallClient(XRpcType.Tcp)]
+    public bool SaveWorld(int code, SaveWorldResponse response)
+    {
+        if (code != (int)ServerError.None)
+        {
+            Debug.LogWarning("Home world save failed: " + code);
+
+            return false;
+        }
+
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        master.homeWorld = response.checkpoint;
+
+        return true;
+    }
+
     /// <summary>Apply a committed learning result and refresh the open skill page.</summary>
     /// <param name="code">Server outcome.</param>
     /// <param name="response">Committed skill progression.</param>

@@ -9,6 +9,11 @@ using Oathx.Rpc;
 [RpcInterface]
 public interface IRpcInterface
 {
+    /// <summary>Persist the completed local world frame.</summary>
+    /// <param name="request">Authorized complete checkpoint.</param>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void SaveWorld(ReqSaveWorld request);
+
     /// <summary>
     /// Resolve the selected login service before authenticating.
     /// </summary>
@@ -255,6 +260,10 @@ public sealed class LoginResponse
 /// </summary>
 public sealed class MasterData
 {
+    /// <summary>Last committed Home simulation checkpoint.</summary>
+    public HomeWorldCheckpoint homeWorld
+    { get; set; }
+
     /// <summary>Authoritative main task progress.</summary>
     public List<TaskData> tasks
     { get; set; } = new List<TaskData>();
@@ -715,4 +724,105 @@ public sealed class SkillResponse
     /// <summary>Player revision after the transaction.</summary>
     public long revision
     { get; set; }
+}
+
+/// <summary>Request to persist a completed local world frame.</summary>
+public sealed class ReqSaveWorld
+{
+    /// <summary>Authenticated session allowed to save local world state.</summary>
+    public string sessionToken
+    { get; set; }
+
+    /// <summary>Complete world state captured after a logical frame.</summary>
+    public HomeWorldCheckpoint checkpoint
+    { get; set; }
+
+}
+
+/// <summary>Acknowledgment identifying the committed world.</summary>
+public sealed class SaveWorldResponse
+{
+    /// <summary>Committed state returned only after the database transaction succeeds.</summary>
+    public HomeWorldCheckpoint checkpoint
+    { get; set; }
+
+    /// <summary>World configuration identity.</summary>
+    public int worldId
+    { get; set; }
+
+}
+
+/// <summary>Atomic snapshot of world time, event progress and surviving monsters.</summary>
+public sealed class HomeWorldCheckpoint
+{
+    /// <summary>Spawn random sequence state; zero denotes a checkpoint predating random spawning.</summary>
+    public uint spawnRandomState
+    { get; set; }
+
+    /// <summary>World configuration identity.</summary>
+    public int worldId
+    { get; set; }
+
+    /// <summary>Exact fixed-point elapsed simulation seconds.</summary>
+    public long elapsedRaw
+    { get; set; }
+
+    /// <summary>Consumed event occurrences retained across world reloads.</summary>
+    public List<WorldEventCheckpoint> events
+    { get; set; } = new List<WorldEventCheckpoint>();
+
+    /// <summary>Surviving spawned actors restored with the clock.</summary>
+    public List<WorldMonsterCheckpoint> monsters
+    { get; set; } = new List<WorldMonsterCheckpoint>();
+
+}
+
+/// <summary>Persisted receipt preventing duplicate timeline occurrences.</summary>
+public sealed class WorldEventCheckpoint
+{
+    /// <summary>Timeline event configuration identity.</summary>
+    public int eventId
+    { get; set; }
+
+    /// <summary>Absolute game minute of the latest consumed occurrence.</summary>
+    public long lastMinute
+    { get; set; }
+
+    /// <summary>Whether the one-time event has been consumed.</summary>
+    public bool completed
+    { get; set; }
+
+}
+
+/// <summary>Minimal persistent state for a surviving spawned actor.</summary>
+public sealed class WorldMonsterCheckpoint
+{
+    /// <summary>Stable identity of the spawned logical actor.</summary>
+    public int actorId
+    { get; set; }
+
+    /// <summary>Character configuration used to rebuild the actor.</summary>
+    public int characterId
+    { get; set; }
+
+    /// <summary>Team identity restored for friend and enemy membership.</summary>
+    public int campId
+    { get; set; }
+
+    /// <summary>Fixed-point world X coordinate.</summary>
+    public long xRaw
+    { get; set; }
+
+    /// <summary>Fixed-point world Y coordinate.</summary>
+    public long yRaw
+    { get; set; }
+
+    /// <summary>Fixed-point world Z coordinate.</summary>
+    public long zRaw
+    { get; set; }
+
+    /// <summary>Fixed-point remaining health.</summary>
+    public long hpRaw
+    { get; set; }
+
 }
