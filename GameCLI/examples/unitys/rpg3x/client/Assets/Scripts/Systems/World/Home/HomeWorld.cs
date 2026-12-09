@@ -251,7 +251,7 @@ public sealed class HomeWorld : PlayWorld
 
         ReadSkillInput();
         ReadPointer();
-        accumulated += Math.Min(deltaTime, 0.25f);
+        accumulated += deltaTime;
         var step = logic.deltaTime.Double;
         while (accumulated >= step)
         {
@@ -421,6 +421,15 @@ public sealed class HomeWorld : PlayWorld
             deltaTime = setting.deltaTime,
             actorId = setting.actorId,
             campId = setting.campId,
+            time = new WorldTimeConfigure
+            {
+                realMinutesPerDay = ToFixed(setting.realMinutesPerDay),
+                daysPerMonth = setting.daysPerMonth,
+                startHour = setting.startHour,
+                dayStartHour = setting.dayStartHour,
+                duskStartHour = setting.duskStartHour,
+                nightStartHour = setting.nightStartHour
+            },
             map = map,
             spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw),
             speed = ToFixed(hero.GetPropertyValue(UnitProperty.Speed))

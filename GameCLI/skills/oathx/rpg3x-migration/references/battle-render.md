@@ -228,3 +228,8 @@ rpg3x 本地 Core 的 ActionStateNormal（进入/退出）、ActionStateUpdate �
 ### 弹道根旋转适配
 
 原XBulletComponent.Start的LookAt会覆盖预制根旋转；新表现使用外层BattleVisual承载朝向时，实例根必须localPosition=zero/localRotation=identity，保留内部子模型旋转与原缩放。ArrowFire01/ArrowIce01预制根带88.263度历史编辑旋转，不能再叠加到飞行朝向。验收须检查实际实例forward与发射方向点积，并观察截图，不能只检查箭矢存在和位移。
+
+
+### 世界昼夜表现
+
+昼夜光照消费逻辑WorldTime快照，不能在渲染另起时钟。场景灯光在Home成为活动场景后捕获，退出卸载前恢复；天空材质必须克隆再改曝光，关闭销毁，禁止修改共享原资源。以实际日/暮/夜截图检查可玩性，不能仅凭强度数值通过验收。当前实现以Home独占活动场景为前提。

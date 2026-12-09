@@ -10,6 +10,10 @@ using Oathx.Pathfinder;
 /// </summary>
 public sealed class HomeVirtualWorld : VirtualWorld
 {
+    /// <summary>World-owned calendar advanced with fixed simulation seconds.</summary>
+    public WorldClock clock
+    { get; private set; }
+
     /// <summary>World-owned deterministic effect execution.</summary>
     public BattleEffectRuntime effects
     { get; private set; }
@@ -112,6 +116,9 @@ public sealed class HomeVirtualWorld : VirtualWorld
     protected override void OnStartup()
     {
         var setting = (HomeVirtualWorldConfigure)configure;
+        clock = new WorldClock(setting.time);
+        clock.minuteChanged += PublishTime;
+        EmitCommand(RenderCommand.CreateWorldTime(clock.time));
         map = setting.map;
         campId = setting.campId;
         spawn = setting.spawn;
@@ -183,6 +190,8 @@ public sealed class HomeVirtualWorld : VirtualWorld
     /// <param name="step">Configured fixed duration.</param>
     protected override void OnUpdate(f64 step)
     {
+        clock.Update(step);
+
         if (actor == null)
             return;
 
@@ -449,6 +458,13 @@ public sealed class HomeVirtualWorld : VirtualWorld
         effects = new BattleEffectRuntime(new HomeEffectHost(this), (int)UnitProperty.Hp,
             (int)UnitProperty.MaxHp, (int)UnitProperty.Mp, (int)UnitProperty.MaxMp, (uint)fightId);
         effects.hit += OnEffectHit;
+    }
+
+    /// <summary>Publish calendar state through the existing frame channel.</summary>
+    /// <param name="value">Immutable minute sample.</param>
+    private void PublishTime(WorldTime value)
+    {
+        EmitCommand(RenderCommand.CreateWorldTime(value));
     }
 
     /// <summary>Run immediate effects before zero-time frame events.</summary>

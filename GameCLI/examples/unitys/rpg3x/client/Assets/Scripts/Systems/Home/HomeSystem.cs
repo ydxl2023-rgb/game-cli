@@ -77,7 +77,8 @@ public sealed class HomeSystem : RuntimeSystem
     {
         Type[] widgets = new Type[]
         {
-            typeof(UIHome)
+            typeof(UIHome),
+            typeof(UIWorldTime)
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
@@ -95,12 +96,19 @@ public sealed class HomeSystem : RuntimeSystem
             {
                 var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
                 widget.Invalidate(master);
+
+                UISystem.GetSingleton().OpenWidget<UIWorldTime>(clock =>
+                {
+                    if (clock && IsActive())
+                        clock.ShowWorldTime(world.displayWorld.worldTime);
+                });
             }
             else if (widget)
             {
                 Type[] widgets = new Type[]
                 {
-                    typeof(UIHome)
+                    typeof(UIHome),
+                    typeof(UIWorldTime)
                 };
 
                 UISystem.GetSingleton().CloseWidget(widgets, immediate: true);

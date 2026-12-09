@@ -562,3 +562,19 @@ Fight FBX 的 ModelImporter.loopTime 原为 false；通过 Unity ModelImporter A
 ## 2026-12-09：箭矢朝向修正 — self-tested
 
 ArrowFire01/ArrowIce01预制根存在88.263度旋转，新表现错误叠加到朝向容器。现将实例根位置/旋转归零，由外层承载飞行方向，与旧LookAt覆盖根旋转一致，内部模型/粒子变换保留。真实Unity验证箭矢forward与发射方向点积>0.999，截图确认箭头朝前，目标伤害/爆点/法球回归PASS ALL，CodeVerify0问题。探针归档runs/20261209-projectile-direction并移除。
+
+
+## 2026-12-09：可配置世界时间 — self-tested
+
+CONST_HOME_RUNTIME新增realMinutesPerDay=8等六参数：游戏日按现实分钟配置，Battle WorldClock使用f64累计秒推导日历，支持12月、四季、昼夜和逐分钟边界。HomeVirtualWorld经帧命令驱动DisplayWorld/UIWorldTime，原技能/移动步长不随日历倍率改变。正式表导出和本地化文案、独立安全区HUD已接入。18项时钟规则测试和Unity真实登录/显示/物理速率/Pause/Run/关闭清理PASS ALL，规范0问题。当前每次新建Home重置，未接时间SQL存档、离线推进、光照或怪物入侵。说明migration/modules/world-time，证据runs/20261209-world-clock与world-time。
+
+
+## 2026-12-09：Home昼夜光照 — self-tested
+
+HomeDisplayWorld拥有HomeDaylight，消费既有WorldTime帧快照，平滑调整原Sun、环境光、天空曝光和反射。白天原光照，黄昏暖色，夜间冷色月光并保留最低可见度；初版夜晚偏暗，截图检查后将月光下限调至原强度28%，环境光调至(0.18,0.22,0.32)。原共享材质与场景资产不修改，私有天空克隆在退出释放并恢复原参数。
+
+真实Unity正午/黄昏/夜晚/次晨截图及强度、色彩、Pause、退出释放全部PASS ALL；独立只读生命周期审查无当前流程阻断。证据runs/20261209-daylight，临时探针已移除。
+
+## 2026-12-09：太阳移动与动态阴影 — self-tested
+
+HomeDaylight从WorldTime计算太阳方位和高度，清晨长影、午间短影、傍晚反向；夜间沿用原方向光模拟月光并降低阴影强度。表现插值不影响逻辑，关闭恢复原朝向/阴影强度，不增加灯光或提高阴影质量。真实Unity五时段、暂停和退出清理PASS ALL，独立边界/生命周期审查通过。更新CPU中位数约0.012–0.013ms，Editor GPU波动不足以量化性能差异；未做Player基准。证据runs/20261209-sun-motion，临时探针已归档移除。

@@ -5,6 +5,30 @@ using Oathx.Battle;
 /// </summary>
 public sealed class HomeWorldConfigure : WorldConfigure
 {
+    /// <summary>Real minutes consumed by one full game day.</summary>
+    public double realMinutesPerDay
+    { get; set; }
+
+    /// <summary>Game days in one calendar month.</summary>
+    public int daysPerMonth
+    { get; set; }
+
+    /// <summary>Initial hour when the world starts.</summary>
+    public int startHour
+    { get; set; }
+
+    /// <summary>Hour beginning daylight.</summary>
+    public int dayStartHour
+    { get; set; }
+
+    /// <summary>Hour beginning dusk.</summary>
+    public int duskStartHour
+    { get; set; }
+
+    /// <summary>Hour beginning night.</summary>
+    public int nightStartHour
+    { get; set; }
+
     /// <summary>
     /// Local actor identity.
     /// </summary>

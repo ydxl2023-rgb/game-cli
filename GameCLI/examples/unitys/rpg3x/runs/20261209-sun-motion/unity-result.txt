@@ -1,0 +1,30 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS clock widget loaded
+PASS clock frame received Morning
+Morning direction=(-0.84, -0.44, -0.33)  light=1.199742 color=RGBA(1.000, 0.950, 0.870, 1.000) ambient=RGBA(0.520, 0.570, 0.640, 1.000)
+PASS clock frame received Noon
+Noon direction=(-0.18, -0.95, 0.25)  light=1.2 color=RGBA(1.000, 0.950, 0.870, 1.000) ambient=RGBA(0.520, 0.570, 0.640, 1.000)
+PASS clock frame received Dusk
+Dusk direction=(0.61, -0.42, 0.67)  light=0.7464254 color=RGBA(0.958, 0.548, 0.365, 1.000) ambient=RGBA(0.287, 0.239, 0.267, 1.000)
+PASS clock frame received Night
+Night direction=(0.84, -0.54, -0.02)  light=0.3361169 color=RGBA(0.600, 0.700, 1.000, 1.000) ambient=RGBA(0.180, 0.220, 0.320, 1.000)
+PASS night dims and cools light
+PASS clock frame received NextMorning
+NextMorning direction=(-0.77, -0.62, -0.12)  light=1.199744 color=RGBA(1.000, 0.950, 0.870, 1.000) ambient=RGBA(0.520, 0.570, 0.640, 1.000)
+PASS next morning restores daylight
+PASS sun traverses the sky
+PASS midday elevation shortens shadows
+PASS shadow quality and light count unchanged
+PASS paused calendar does not drift lighting
+PERF static lightUpdateMedianMs=0.0101 gpuMedianMs=4.675584 cpuFrameMedianMs=5.5135
+PERF moving lightUpdateMedianMs=0.013 gpuMedianMs=0.134912 cpuFrameMedianMs=4.8154
+PERF static lightUpdateMedianMs=0.0109 gpuMedianMs=0.136448 cpuFrameMedianMs=5.0157
+PERF moving lightUpdateMedianMs=0.0123 gpuMedianMs=4.497408 cpuFrameMedianMs=5.3635
+PASS world shutdown releases actor and owned resources
+PASS world shutdown closes clock HUD
+PASS private sky material released
+PASS world shutdown leaves no battle visuals
+PASS ALL

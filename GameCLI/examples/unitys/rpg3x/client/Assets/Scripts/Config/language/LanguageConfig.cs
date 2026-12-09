@@ -197,6 +197,46 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext3520 = 680120228;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-1031-Context-36-2-0
+        /// 第{0}年 {1}月{2}日 {3:00}:{4:00} · {5} · {6}
+        /// </summary>
+        public const int LGCommonTextContext3620 = 2064801996;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1032-Context-37-2-0
+        /// 春季
+        /// </summary>
+        public const int LGCommonTextContext3720 = 1937029080;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1033-Context-38-2-0
+        /// 夏季
+        /// </summary>
+        public const int LGCommonTextContext3820 = 374971672;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1034-Context-39-2-0
+        /// 秋季
+        /// </summary>
+        public const int LGCommonTextContext3920 = 758632372;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1035-Context-40-2-0
+        /// 冬季
+        /// </summary>
+        public const int LGCommonTextContext4020 = 1338727849;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1036-Context-41-2-0
+        /// 白天
+        /// </summary>
+        public const int LGCommonTextContext4120 = 1894850517;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1037-Context-42-2-0
+        /// 黄昏
+        /// </summary>
+        public const int LGCommonTextContext4220 = 2022958837;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1038-Context-43-2-0
+        /// 夜晚
+        /// </summary>
+        public const int LGCommonTextContext4320 = 1193902361;
+        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
         /// </summary>
