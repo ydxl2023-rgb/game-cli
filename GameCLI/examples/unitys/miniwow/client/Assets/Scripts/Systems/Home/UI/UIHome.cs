@@ -24,6 +24,14 @@ public sealed class ReqHomeMap : UIRequestEvent { }
 /// <summary>Requests a return to the camp.</summary>
 public sealed class ReqHomeCamp : UIRequestEvent { }
 
+/// <summary>Requests the configured recruitment conversation from a world bubble.</summary>
+public sealed class ReqHomeRecruit : UIRequestEvent
+{
+    /// <summary>Building configured for the displayed recruitment step.</summary>
+    public int buildingId
+    { get; set; }
+}
+
 /// <summary>Requests a configured MainPage entry.</summary>
 public sealed class ReqHomeEntry : UIRequestEvent
 {

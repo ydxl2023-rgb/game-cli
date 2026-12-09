@@ -61,4 +61,4 @@ UICurrency/UIProfile 等复合 Widget 避免重复 Ref；Unref 时重置绑定�
 
 CommonText 通过稳定文本 ID 读取配置并格式化；StorageKey.For 使用直接成员表达式取得类型和成员名，不编译执行表达式。两者应复用，不重新写字符串拼接工具。
 
-UIRequestEvent 携带来源及帧信息，UI 输入通过 UISender 进入调度。Protocols 下的 DTO/接口和 Rpc.Load/Save 是网络适配，Rpc.Load 可能先用本地档案再向服务端请求；不能由接口存在推断可靠认证或云存档冲突处理已完成。
+development 的 UIRequestEvent 历史实现携带 sourceKey 及 createdFrame，UI 输入通过 UISender 进入调度。2026-12-09 本轮按已讨论并获授权的方案取消 createdFrame 强制要求，当前 Miniwow 无该字段的消费者，因此无需补建；Miniwow 保持来源登记、每次新建请求和排队后载荷不变。参考工程的历史字段保留，不据此修改其他产品。Protocols 下的 DTO/接口和 Rpc.Load/Save 是网络适配，Rpc.Load 可能先用本地档案再向服务端请求；不能由接口存在推断可靠认证或云存档冲突处理已完成。

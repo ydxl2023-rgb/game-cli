@@ -1,5 +1,5 @@
 using System.Linq;
-using Oathx.Core;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -57,6 +57,12 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
     /// <summary>Displayed building configuration, independent of any task identity.</summary>
     private Config.HomeBuildingLevel buildingLevel;
 
+    /// <summary>Owning page's callback for the displayed contextual guide.</summary>
+    private Action<int> upgradeGoRequested;
+
+    /// <summary>Owning page's callback for the displayed building and expected level.</summary>
+    private Action<int, int> upgradeRequested;
+
     /// <summary>Original consumable help button.</summary>
     [SerializeField]
     private Button information;
@@ -84,6 +90,15 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
     /// <summary>Original horizontal progress image.</summary>
     [SerializeField]
     private Image fill;
+
+    /// <summary>Replaces the owning page's two upgrade intentions without registering more button listeners.</summary>
+    /// <param name="onUpgradeGo">Displayed guide identity callback, or null when unbinding.</param>
+    /// <param name="onUpgrade">Displayed building and expected level callback, or null when unbinding.</param>
+    public void BindActions(Action<int> onUpgradeGo, Action<int, int> onUpgrade)
+    {
+        upgradeGoRequested = onUpgradeGo;
+        upgradeRequested = onUpgrade;
+    }
 
     /// <summary>Projects existing configuration without changing production or inventory.</summary>
     /// <param name="levelId">Current original building level ID.</param>
@@ -208,18 +223,15 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
         informationPanel.SetActive(false);
     }
 
-    /// <summary>Starts the original guide chain configured by the displayed building level.</summary>
+    /// <summary>Reports the original guide identity configured by the displayed building level.</summary>
     private void OnUpgradeGo()
     {
-        XPluginUtility.FireEvent(new ContextGuideRequested { guideId = buildingLevel.JumpGuideID });
+        upgradeGoRequested?.Invoke(buildingLevel.JumpGuideID);
     }
 
-    /// <summary>Requests an atomic building transaction without mutating state in the view.</summary>
+    /// <summary>Reports the displayed building and expected level without dispatching business events.</summary>
     private void OnUpgradeClick()
     {
-        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested {
-            buildingId = buildingLevel.BuildingID,
-            expectedLevel = buildingLevel.Level
-        });
+        upgradeRequested?.Invoke(buildingLevel.BuildingID, buildingLevel.Level);
     }
 }

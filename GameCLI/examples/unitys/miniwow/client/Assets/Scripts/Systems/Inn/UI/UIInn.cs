@@ -50,6 +50,26 @@ public sealed class ReqInnCancelRest : UIRequestEvent
 /// <summary>Requests the completed inn task reward.</summary>
 public sealed class ReqInnClaim : UIRequestEvent { }
 
+/// <summary>Requests an upgrade using the level displayed when the control was clicked.</summary>
+public sealed class ReqInnUpgrade : UIRequestEvent
+{
+    /// <summary>Displayed building identity.</summary>
+    public int buildingId
+    { get; set; }
+
+    /// <summary>Displayed level to recheck at the transaction boundary.</summary>
+    public int expectedLevel
+    { get; set; }
+}
+
+/// <summary>Requests the contextual guide shown by the current inn page.</summary>
+public sealed class ReqInnUpgradeGo : UIRequestEvent
+{
+    /// <summary>Guide configured by the displayed building level.</summary>
+    public int guideId
+    { get; set; }
+}
+
 /// <summary>Projects original lists and real per-hero services through native Widget Metadata.</summary>
 [Config("Assets/Data/Widgets/Inn/UIInn.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIInn : UIWidget<VMInn>
@@ -94,6 +114,17 @@ public sealed class UIInn : UIWidget<VMInn>
         presentation.ShowProgress(0);
 
         base.Deactive();
+    }
+
+    /// <summary>Releases page-owned intentions only when the currently bound model is detached.</summary>
+    /// <param name="value">Model being detached by the widget lifecycle.</param>
+    public override void Unref(VM value)
+    {
+        if (vm && ReferenceEquals(vm, value))
+        {
+            presentation.BindActions(null, null);
+            base.Unref(value);
+        }
     }
 
     /// <summary>Projects committed recipes, wallets and exact service identities.</summary>
@@ -234,9 +265,28 @@ public sealed class UIInn : UIWidget<VMInn>
         vm.Materials = new VList<VMInnItem>();
         vm.Diners = new VList<VMInnDiner>();
         vm.Heroes = new VList<VMInnHero>();
+        presentation.BindActions(OnUpgradeGo, OnUpgrade);
         flyingMaterial.gameObject.SetActive(false);
 
         return true;
+    }
+
+    /// <summary>Sends the contextual guide identity supplied by the displayed upgrade control.</summary>
+    /// <param name="guideId">Guide configured by the displayed building level.</param>
+    private void OnUpgradeGo(int guideId)
+    {
+        Send(new ReqInnUpgradeGo { guideId = guideId });
+    }
+
+    /// <summary>Sends the displayed transaction expectation through this page's request entry.</summary>
+    /// <param name="buildingId">Displayed building identity.</param>
+    /// <param name="expectedLevel">Displayed level to recheck before committing.</param>
+    private void OnUpgrade(int buildingId, int expectedLevel)
+    {
+        Send(new ReqInnUpgrade {
+            buildingId = buildingId,
+            expectedLevel = expectedLevel
+        });
     }
 
     /// <summary>Refreshes bound recipe cells; only changed configuration rebuilds membership.</summary>

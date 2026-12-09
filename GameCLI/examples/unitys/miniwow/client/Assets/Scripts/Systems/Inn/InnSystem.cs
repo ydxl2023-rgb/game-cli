@@ -37,6 +37,8 @@ public sealed class InnSystem : RuntimeSystem
         Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
         Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
         Subscribe<ReqInnClaim>(OnClaim);
+        Subscribe<ReqInnUpgrade>(OnUpgrade);
+        Subscribe<ReqInnUpgradeGo>(OnUpgradeGo);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<HomeSessionClosing>(OnSessionClosing);
@@ -53,6 +55,23 @@ public sealed class InnSystem : RuntimeSystem
         UnsubscribeAll();
 
         UninstallInn();
+    }
+
+    /// <summary>Forwards the displayed expectation to the existing village transaction owner.</summary>
+    /// <param name="message">Displayed building and expected level.</param>
+    private void OnUpgrade(ReqInnUpgrade message)
+    {
+        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested {
+            buildingId = message.buildingId,
+            expectedLevel = message.expectedLevel
+        });
+    }
+
+    /// <summary>Starts the guide configured by the displayed inn level.</summary>
+    /// <param name="message">Displayed contextual guide identity.</param>
+    private void OnUpgradeGo(ReqInnUpgradeGo message)
+    {
+        XPluginUtility.FireEvent(new ContextGuideRequested { guideId = message.guideId });
     }
 
     /// <summary>Attaches meal scheduling to the available Home aggregate.</summary>

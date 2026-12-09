@@ -27,6 +27,8 @@ public sealed class HospitalSystem : RuntimeSystem
         Subscribe<ReqHospitalClose>(OnHospitalClose);
         Subscribe<HomeMainRequested>(OnMainRequested);
         Subscribe<ReqHospitalClaim>(OnHospitalClaim);
+        Subscribe<ReqHospitalUpgrade>(OnUpgrade);
+        Subscribe<ReqHospitalUpgradeGo>(OnUpgradeGo);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
         Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
@@ -50,6 +52,23 @@ public sealed class HospitalSystem : RuntimeSystem
     {
         UnsubscribeAll();
         CloseHospital();
+    }
+
+    /// <summary>Forwards the displayed expectation to the existing village transaction owner.</summary>
+    /// <param name="message">Displayed building and expected level.</param>
+    private void OnUpgrade(ReqHospitalUpgrade message)
+    {
+        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested {
+            buildingId = message.buildingId,
+            expectedLevel = message.expectedLevel
+        });
+    }
+
+    /// <summary>Starts the guide configured by the displayed hospital level.</summary>
+    /// <param name="message">Displayed contextual guide identity.</param>
+    private void OnUpgradeGo(ReqHospitalUpgradeGo message)
+    {
+        XPluginUtility.FireEvent(new ContextGuideRequested { guideId = message.guideId });
     }
 
     /// <summary>Releases treatment and presentation when this system or its Home session closes.</summary>

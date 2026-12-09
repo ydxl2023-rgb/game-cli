@@ -57,6 +57,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<HomeVillageTreatmentProgress>(OnVillageTreatmentProgress);
         Subscribe<ReqHomeResidentVisit>(OnResidentVisit);
+        Subscribe<ReqHomeRecruit>(OnHomeRecruit);
         Subscribe<HomeFacilityPresentationChanged>(OnFacilityPresentationChanged);
         Subscribe<BattleGatheringStarted>(OnBattleGatheringStarted);
         Subscribe<BattleGatheringReady>(OnBattleGatheringReady);
@@ -332,6 +333,13 @@ public sealed partial class HomeSystem : RuntimeSystem
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         if (entity.opening.Continue())
             RefreshOpening();
+    }
+
+    /// <summary>Forwards the world bubble's configured conversation without resident entrance routing.</summary>
+    /// <param name="message">Displayed recruitment step destination.</param>
+    private void OnHomeRecruit(ReqHomeRecruit message)
+    {
+        XPluginUtility.FireEvent(new RecruitOpenRequested { buildingId = message.buildingId });
     }
 
     /// <summary>Routes resident entrances to their independently owned facility systems.</summary>

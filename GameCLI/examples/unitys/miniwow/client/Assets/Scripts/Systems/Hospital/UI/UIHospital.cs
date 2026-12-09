@@ -18,6 +18,26 @@ public sealed class ReqHospitalClose : UIRequestEvent { }
 /// <summary>Requests the tracked task reward without performing its business action.</summary>
 public sealed class ReqHospitalClaim : UIRequestEvent { }
 
+/// <summary>Requests an upgrade using the level displayed when the control was clicked.</summary>
+public sealed class ReqHospitalUpgrade : UIRequestEvent
+{
+    /// <summary>Displayed building identity.</summary>
+    public int buildingId
+    { get; set; }
+
+    /// <summary>Displayed level to recheck at the transaction boundary.</summary>
+    public int expectedLevel
+    { get; set; }
+}
+
+/// <summary>Requests the contextual guide shown by the current hospital page.</summary>
+public sealed class ReqHospitalUpgradeGo : UIRequestEvent
+{
+    /// <summary>Guide configured by the displayed building level.</summary>
+    public int guideId
+    { get; set; }
+}
+
 /// <summary>Presents the first hospital service using the original production interaction.</summary>
 [Config("Assets/Data/Widgets/Hospital/UIHospital.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIHospital : UIWidget<VMHospital>
@@ -66,6 +86,17 @@ public sealed class UIHospital : UIWidget<VMHospital>
         production = null;
 
         base.Deactive();
+    }
+
+    /// <summary>Releases page-owned intentions only when the currently bound model is detached.</summary>
+    /// <param name="value">Model being detached by the widget lifecycle.</param>
+    public override void Unref(VM value)
+    {
+        if (vm && ReferenceEquals(vm, value))
+        {
+            presentation.BindActions(null, null);
+            base.Unref(value);
+        }
     }
 
     /// <summary>Projects committed inventory, service attributes and the current task.</summary>
@@ -166,9 +197,28 @@ public sealed class UIHospital : UIWidget<VMHospital>
         vm.CraftClick = Send<ReqHospitalCraft>;
         vm.CloseClick = Send<ReqHospitalClose>;
         vm.ClaimClick = Send<ReqHospitalClaim>;
+        presentation.BindActions(OnUpgradeGo, OnUpgrade);
         flyingMaterial.gameObject.SetActive(false);
 
         return true;
+    }
+
+    /// <summary>Sends the contextual guide identity supplied by the displayed upgrade control.</summary>
+    /// <param name="guideId">Guide configured by the displayed building level.</param>
+    private void OnUpgradeGo(int guideId)
+    {
+        Send(new ReqHospitalUpgradeGo { guideId = guideId });
+    }
+
+    /// <summary>Sends the displayed transaction expectation through this page's request entry.</summary>
+    /// <param name="buildingId">Displayed building identity.</param>
+    /// <param name="expectedLevel">Displayed level to recheck before committing.</param>
+    private void OnUpgrade(int buildingId, int expectedLevel)
+    {
+        Send(new ReqHospitalUpgrade {
+            buildingId = buildingId,
+            expectedLevel = expectedLevel
+        });
     }
 
     /// <summary>Animates the material independently of the already committed recipe.</summary>

@@ -1,5 +1,4 @@
 using Oathx.Widget;
-using Oathx.Core;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
@@ -331,7 +330,7 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
     private void OnMovieFinished(VideoPlayer player)
     {
         vm.ConfirmVisible = false;
-        XPluginUtility.PostEvent(new ReqHomeOpeningContinue());
+        Post(new ReqHomeOpeningContinue());
     }
 
     /// <summary>Exposes decoder failure with retry and explicit skip controls.</summary>
@@ -362,9 +361,8 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
     {
         vm.ConfirmVisible = false;
         StopMovie();
-        XPluginUtility.PostEvent(new ReqHomeOpeningContinue());
 
-        return true;
+        return Post(new ReqHomeOpeningContinue());
     }
 
     /// <summary>Dismisses confirmation and resumes the movie.</summary>

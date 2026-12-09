@@ -1,5 +1,7 @@
 # 已确认约定与检查覆盖台账
 
+2026-12-09 本轮按已讨论并获授权的方案取消 UIRequestEvent 的 createdFrame 强制要求；当前 Miniwow 没有该字段的消费者，因此不补建。保留 development 参考工程历史字段，不改其他产品；sourceKey 按实际 Widget 类型登记、每次操作新建请求和入队后载荷不变继续适用。规范落点为 [development-rules 的 UI 意图事件](../../development-rules/SKILL.md#systemwidget-与-ui-意图事件)，参考事实见 [SYSTEMS](SYSTEMS.md)。人工核对请求定义、Widget.Send/Post → DispatchRequest → UISender 链路、原载荷和同步/排队时序；现有 verify code 没有 createdFrame 专项检查，不把静态通过当作行为证明。此方案覆盖历史审查中将 Miniwow 缺少该字段列为规范缺口的结论，历史报告保持原样。
+
 2026-12-07 Miniwow用户确认：不得简化原作流程。操作、移动、到达后等待/表现、提交时点及取消清理均须按原方法实现；账本或任务数字通过不能替代过程。仅逐项明确批准的差异可偏离；历史“离线首版”描述不构成批准。规范落点为[Miniwow项目Skill](../../../../examples/unitys/miniwow/skills/miniwow-project/SKILL.md)“原作流程完整性”；验证需保留原作调用链、实际移动/表现录像、提交前后账本及取消清理证据。此条是该产品复刻要求，不把其他产品默认限定为某一游戏机制。
 
 2026-12-02 补充：用户明确禁止将控制条件与执行语句写在同一行，包括 `if (...) throw ...;` 和 `if (...) return ...;`。执行语句必须换行缩进，单语句可省略大括号。已同步 development-rules 的“空行与逻辑分组”；该项现已由 OX033 覆盖；Battle 专项脚本为历史证据，当前规则与正反例见 CodeVerify。

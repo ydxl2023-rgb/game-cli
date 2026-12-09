@@ -1,4 +1,3 @@
-using Oathx.Core;
 using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
@@ -95,9 +94,7 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <returns>Whether the explicit click was accepted.</returns>
     private bool OnBrother(Button button)
     {
-        OpenStep(0);
-
-        return true;
+        return OpenStep(0);
     }
 
     /// <summary>Opens the paid horn interaction.</summary>
@@ -105,9 +102,7 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <returns>Whether the explicit click was accepted.</returns>
     private bool OnHorn(Button button)
     {
-        OpenStep(1);
-
-        return true;
+        return OpenStep(1);
     }
 
     /// <summary>Opens the first free hero conversation.</summary>
@@ -115,9 +110,7 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <returns>Whether the explicit click was accepted.</returns>
     private bool OnFirst(Button button)
     {
-        OpenStep(2);
-
-        return true;
+        return OpenStep(2);
     }
 
     /// <summary>Opens the second free hero conversation.</summary>
@@ -125,16 +118,16 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <returns>Whether the explicit click was accepted.</returns>
     private bool OnSecond(Button button)
     {
-        OpenStep(3);
-
-        return true;
+        return OpenStep(3);
     }
 
     /// <summary>Dispatches the configured destination without changing business state.</summary>
     /// <param name="index">Authored interaction slot.</param>
-    private void OpenStep(int index)
+    /// <returns>Whether the sender accepted the request, independently of the business result.</returns>
+    private bool OpenStep(int index)
     {
         var step = Config.Excel.recruitStepConfig[steps[index]];
-        XPluginUtility.FireEvent(new RecruitOpenRequested { buildingId = step.BuildingID });
+
+        return Send(new ReqHomeRecruit { buildingId = step.BuildingID });
     }
 }

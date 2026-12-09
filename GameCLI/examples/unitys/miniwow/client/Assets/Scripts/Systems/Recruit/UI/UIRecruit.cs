@@ -1,5 +1,4 @@
 using System.Collections;
-using Oathx.Core;
 using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
@@ -189,7 +188,7 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
     /// <param name="player">Decoder that reached its final frame.</param>
     private void OnMovieFinished(VideoPlayer player)
     {
-        XPluginUtility.PostEvent(new ReqRecruitMovieFinished());
+        Post(new ReqRecruitMovieFinished());
     }
 
     /// <summary>Starts playback only after the original clip is decoded.</summary>

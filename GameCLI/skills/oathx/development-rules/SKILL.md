@@ -240,7 +240,7 @@ UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
 - `Active()` 负责每次打开时的入场动画、默认页签等展示复位。`Invalidate(entity)` 负责随后可重复执行的数据刷新。两者都应避免重复注册按钮。
 - 需要业务处理的操作用具有业务语义的强类型 `IEvent`，优先通过 `UIWidget.Send` 同步派发，监听器在调用返回前执行。需要延后处理时显式使用 `Post` 入队，监听器在事件循环处理队列时执行。同步监听器如需卸载自身所属系统，通过排队的生命周期请求交由 Master 处理。应用通过 `new ResourceConfigure(adapter)` 向 `UISystem.Startup` 注入 `UISender`，发送端通过 `UIResourceManager.GetSingleton().GetSender()` 读取当前接口，由适配器转交业务事件总线；System 在打开窗口前 `Subscribe<T>`，在 `OnDetive` 先 `UnsubscribeAll()`，空一行再关闭窗口。纯显示交互可在 Widget 内完成。
 - **本系统所有由 UI 发起的业务请求事件类型统一定义在主 UI 源文件**，例如商城主页面、商品卡、购买弹窗的请求均声明于 `Shop/UI/UIShop.cs`。UI 业务请求统一采用 PascalCase 的 `Req<系统名><动作>`，动作使用动词或动宾短语，例如 `ReqShopClose`、`ReqShopSelectProduct`、`ReqShopConfirmPurchase`。声明、发送和订阅使用同一类型，载荷只含处理该操作所需的业务 ID 或值。列表点击在视图将行索引转换成所展示记录的 ID。不要携带 VM、Widget、sender 或回调。领域通知仍由其业务模块定义。
-- UI 请求继承共享的 `UIRequestEvent`（`Systems/Common/UI/UIRequestEvent.cs`）。每次操作新建请求。无参数按钮可直接绑定 `vm.CloseClick = Send<ReqShopClose>;`，带参数操作使用 `Send(new ReqShopSelectProduct { productId = id })`。统一入口按实际 Widget 类型填写 `sourceKey`。基类在创建时记录本地 `Time.frameCount` 到 `createdFrame`，反序列化时保留原值。入队后保持载荷不变。独立交付系统时包含此公共源码依赖，复用工程中已有定义。
+- UI 请求继承共享的 `UIRequestEvent`（`Systems/Common/UI/UIRequestEvent.cs`）。每次操作新建请求。无参数按钮可直接绑定 `vm.CloseClick = Send<ReqShopClose>;`，带参数操作使用 `Send(new ReqShopSelectProduct { productId = id })`。统一入口按实际 Widget 类型填写 `sourceKey`。`createdFrame` 不再是必需字段；没有实际消费者时不补建帧信息。入队后保持载荷不变。独立交付系统时包含此公共源码依赖，复用工程中已有定义。
 - 实体变更后，System 向已打开的 Widget 调用强类型 `Invalidate(entity)`。Widget 将实体投影为文本、列表、图标及状态；重复刷新同一状态不会二次订阅、提交业务、打开页面或重播入场动画。没有业务实体的纯展示控件保留其显示 API。
 - 验收覆盖按钮经事件触发业务、同一状态连续刷新、关闭再打开只响应一次。检查 System 和子窗口同时满足规则。
 
