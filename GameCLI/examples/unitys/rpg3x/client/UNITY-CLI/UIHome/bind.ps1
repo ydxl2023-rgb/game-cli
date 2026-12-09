@@ -25,6 +25,7 @@ foreach($node in $nodes | Where-Object type -eq 'Text') {
 foreach($node in $nodes | Where-Object {$_.id -match 'Locked$'}) {
  Bridge @('modify','--asset',$prefab,'--path',(NodePath $node),'--component','Image','--property','m_Color','--value','0.086,0.075,0.051,0.35')
 }
+Bridge @('modify','--asset',$prefab,'--path','UIHome/SafeArea/SkillFeedback','--component','Text','--property','m_RaycastTarget','--value','false')
 Bridge @('save')
 $evidence | ConvertTo-Json -Depth 35 | Set-Content (Join-Path $uiProject '../runs/20261207-home-ui/binding.json')
 Write-Output "Bound $($evidence.Count) operations"

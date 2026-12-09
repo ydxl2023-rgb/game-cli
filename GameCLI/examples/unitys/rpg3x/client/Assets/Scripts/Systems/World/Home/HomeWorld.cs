@@ -1,5 +1,8 @@
 using System;
+using System.Linq;
+using System.Collections.Generic;
 using Oathx.Core;
+using Oathx.Widget;
 using Oathx.Entity;
 using System.Globalization;
 using Oathx.Battle;
@@ -60,6 +63,21 @@ public sealed class HomeWorld : PlayWorld
     /// Borrowed main hero owned by the application master entity.
     /// </summary>
     private HeroEntity hero;
+
+    /// <summary>Detached keyboard preview options; never written to hero equipment.</summary>
+    private IReadOnlyList<HomeWeaponPreview> weaponPreviews;
+
+    /// <summary>Currently installed weapon preview.</summary>
+    private int weaponIndex;
+
+    /// <summary>Requested preview committed after its resources and old skill frame are ready.</summary>
+    private int requestedWeaponIndex;
+
+    /// <summary>Owned asynchronous appearance request.</summary>
+    private Coroutine weaponLoading;
+
+    /// <summary>Loaded appearance waiting for the next completed logic frame.</summary>
+    private ActorShape loadedWeapon;
 
     /// <summary>
     /// Actor presentation transform.
@@ -183,6 +201,12 @@ public sealed class HomeWorld : PlayWorld
     /// </summary>
     protected override void BeginClose()
     {
+        if (logic != null)
+            logic.frameProduced -= OnWeaponFrame;
+        loadedWeapon?.Dispose();
+        loadedWeapon = null;
+        weaponLoading = null;
+
         try
         {
             // Keep the renderer subscribed until the final despawn frame has been consumed.
@@ -225,6 +249,7 @@ public sealed class HomeWorld : PlayWorld
             OnApplicationFocus(focused);
         }
 
+        ReadSkillInput();
         ReadPointer();
         accumulated += Math.Min(deltaTime, 0.25f);
         var step = logic.deltaTime.Double;
@@ -276,11 +301,102 @@ public sealed class HomeWorld : PlayWorld
         logic?.StopMove();
     }
 
+    /// <summary>Load a neighboring weapon preview without changing persistent equipment.</summary>
+    /// <param name="direction">Positive for next, negative for previous.</param>
+    /// <returns>Whether an appearance load was started.</returns>
+    public bool RequestWeaponSwitch(int direction = 1)
+    {
+        if (state != PlayWorldState.Fight || weaponLoading != null)
+            return false;
+
+        requestedWeaponIndex = (weaponIndex + (direction < 0 ? -1 : 1) + weaponPreviews.Count)
+            % weaponPreviews.Count;
+        weaponLoading = presentation.LoadAppearance(weaponPreviews[requestedWeaponIndex].avatar,
+            OnWeaponLoaded, OnWeaponLoadFailed);
+
+        return true;
+    }
+
+    /// <summary>Queue an original catalog slot, preserving slots for unlearned skills.</summary>
+    /// <param name="slot">Zero-based keyboard slot; nine corresponds to key zero.</param>
+    /// <returns>Whether a configured skill request was queued.</returns>
+    public bool RequestSkillSlot(int slot)
+    {
+        if (weaponLoading != null || logic.actor.input is not AIMaster manual)
+            return false;
+
+        var character = Config.Excel.characterConfig[weaponPreviews[weaponIndex].skillCharacterId];
+        var catalog = character.SkillList;
+        if (slot < 0 || slot >= 10 || slot >= catalog.Count)
+        {
+            ShowSkillFeedback(CommonText.Get(Config.Excel.SKILL_SHORTCUT_EMPTY));
+
+            return false;
+        }
+
+        int skillId = catalog[slot];
+        int level = 0;
+        if (character.ID == hero.configurationId && hero.TryGetSkill(skillId, out var learned))
+            level = learned.level;
+        else if (character.ID != hero.configurationId && character.Skills.Contains(skillId))
+            level = 1;
+
+        if (level > 0)
+        {
+            var definition = Config.Excel.skillConfig[skillId];
+            var attributes = Config.Excel.skillAttrConfig[definition.Attr * 100 + level];
+            if (!logic.actor.TryGetSkill(skillId, out var existing))
+            {
+                existing = new ActorSkill
+                {
+                    skillId = skillId,
+                    level = level,
+                    ownerActorId = logic.actor.actorId,
+                    isEnabled = true
+                };
+                logic.actor.AddSkill(existing);
+            }
+
+            var skill = (ActorSkill)existing;
+            skill.level = level;
+            skill.isPassive = definition.Type != 1;
+            skill.cooldown = ToFixed(attributes.cd);
+            skill.minDistance = ToFixed(attributes.MinCastDistance);
+            skill.maxDistance = ToFixed(attributes.MaxCastDistance);
+            skill.animation = definition.Clip;
+            skill.timeline = logic.GetSkillTimeline(definition.Clip);
+            if (skill.timeline == null)
+            {
+                OnSkillRequested(skillId, SkillCastResult.Unavailable);
+
+                return false;
+            }
+            var effectDefinition = BattleEffectConfiguration.BuildSkill(attributes);
+            BattleEffectConfiguration.BindProjectiles(
+                effectDefinition.momentarys, presentation.battlePresentation.projectiles);
+            BattleEffectConfiguration.BindProjectiles(
+                effectDefinition.frameEffects, presentation.battlePresentation.projectiles);
+            BattleEffectConfiguration.BindProjectiles(
+                effectDefinition.effects, presentation.battlePresentation.projectiles);
+            logic.ConfigureSkillEffects(skillId, effectDefinition,
+                ToFixed(attributes.DamageRate), BattleEffectConfiguration.Formula(
+                    Newtonsoft.Json.Linq.JToken.FromObject(attributes.Value ?? "0")), definition.Type);
+        }
+        else
+            logic.actor.RemoveSkill(skillId);
+
+        manual.RequestSkill(skillId);
+
+        return true;
+    }
+
     /// <summary>
     /// Begin presentation loading from the initialized out-of-battle hero.
     /// </summary>
     private void LoadPresentation()
     {
+        weaponPreviews = HomeWeaponPreview.Create(hero);
+        weaponIndex = 0;
         presentation = new HomeDisplayWorld(hero.GetAvatar(), InstallLogic, BindControls);
         displayWorld = presentation;
 
@@ -310,9 +426,20 @@ public sealed class HomeWorld : PlayWorld
             speed = ToFixed(hero.GetPropertyValue(UnitProperty.Speed))
         };
 
+        configuration.skillTimelines = presentation.skillPresentations.ToDictionary(
+            authored => authored.animation,
+            authored => new SkillTimeline(ToFixed(authored.duration), authored.events.Select(
+                value => new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId))));
+
+        configuration.properties = Enum.GetValues(typeof(UnitProperty)).Cast<UnitProperty>()
+            .ToDictionary(value => (int)value, value => ToFixed(hero.GetPropertyValue(value)));
+        configuration.buffs = BattleEffectConfiguration.BuildBuffs();
+        configuration.skillFactory = CreateEffectSkill;
+
         logic = new HomeVirtualWorld();
         virtualWorld = logic;
         logic.frameProduced += presentation.Apply;
+        logic.skillRequested += OnSkillRequested;
         logic.Startup(configuration);
         logic.actor.SetInput(null);
         previousInput = null;
@@ -373,6 +500,109 @@ public sealed class HomeWorld : PlayWorld
         if (pressed)
             pointerPressed = false;
         StopMove();
+    }
+
+    /// <summary>Stop the old skill and transfer appearance ownership at the next frame boundary.</summary>
+    /// <param name="shape">Fully loaded replacement.</param>
+    /// <returns>Whether this world accepts ownership.</returns>
+    private bool OnWeaponLoaded(ActorShape shape)
+    {
+        if (isClosing || isClosed)
+            return false;
+
+        shape.transform.gameObject.SetActive(false);
+        loadedWeapon = shape;
+        logic.actor.InterruptSkill();
+        logic.StopMove();
+        logic.frameProduced += OnWeaponFrame;
+
+        return true;
+    }
+
+    /// <summary>Keep the previous appearance when preview loading fails.</summary>
+    /// <param name="error">Resource loading error.</param>
+    private void OnWeaponLoadFailed(Exception error)
+    {
+        weaponLoading = null;
+        Debug.LogException(error);
+    }
+
+    /// <summary>Commit model, controller, timing and camera after old skill commands are consumed.</summary>
+    /// <param name="frame">Completed frame already applied to the previous shape.</param>
+    private void OnWeaponFrame(FightFrame frame)
+    {
+        if (logic.actor.currentSkillExecution != null)
+        {
+            logic.actor.InterruptSkill();
+
+            return;
+        }
+
+        logic.frameProduced -= OnWeaponFrame;
+        presentation.ReplaceAppearance(loadedWeapon);
+        logic.SetSkillTimelines(presentation.skillPresentations.ToDictionary(
+            authored => authored.animation,
+            authored => new SkillTimeline(ToFixed(authored.duration), authored.events.Select(
+                value => new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId)))));
+        actorView = loadedWeapon.transform;
+        cameraController.Follow(actorView);
+        loadedWeapon = null;
+        weaponLoading = null;
+        weaponIndex = requestedWeaponIndex;
+    }
+
+    /// <summary>Translate weapon and number key edges once per rendered frame.</summary>
+    private void ReadSkillInput()
+    {
+        if (!Application.isFocused || logic.actor.input is not AIMaster)
+            return;
+        if (UISystem.GetSingleton().TryGetWidget<UISkill>(out _))
+            return;
+        if (EventSystem.current && EventSystem.current.currentSelectedGameObject
+            && EventSystem.current.currentSelectedGameObject.GetComponent<UnityEngine.UI.InputField>())
+            return;
+
+        if (Input.GetKeyDown(KeyCode.Q))
+            RequestWeaponSwitch(-1);
+        else if (Input.GetKeyDown(KeyCode.E))
+            RequestWeaponSwitch(1);
+
+        for (int slot = 0; slot < 10; slot++)
+        {
+            var key = slot == 9 ? KeyCode.Alpha0 : KeyCode.Alpha1 + slot;
+            var keypad = slot == 9 ? KeyCode.Keypad0 : KeyCode.Keypad1 + slot;
+            if (Input.GetKeyDown(key) || Input.GetKeyDown(keypad))
+            {
+                RequestSkillSlot(slot);
+                break;
+            }
+        }
+    }
+
+    /// <summary>Show the logical outcome without changing skill ownership.</summary>
+    /// <param name="skillId">Requested skill identity.</param>
+    /// <param name="result">Authoritative simulation outcome.</param>
+    private void OnSkillRequested(int skillId, SkillCastResult result)
+    {
+        int textId = result switch
+        {
+            SkillCastResult.Accepted => Config.Excel.SKILL_CAST_ACCEPTED,
+            SkillCastResult.NotLearned => Config.Excel.SKILL_CAST_NOT_LEARNED,
+            SkillCastResult.CoolingDown => Config.Excel.SKILL_CAST_COOLDOWN,
+            SkillCastResult.NoTarget => Config.Excel.SKILL_CAST_NO_TARGET,
+            _ => Config.Excel.SKILL_CAST_UNAVAILABLE
+        };
+        ShowSkillFeedback(CommonText.Get(textId,
+            CommonText.GetLegacy(Config.Excel.skillConfig[skillId].Name)));
+    }
+
+    /// <summary>Display the latest shortcut outcome on the Home HUD.</summary>
+    /// <param name="message">Localized feedback.</param>
+    /// <returns>Whether the HUD received the feedback.</returns>
+    private bool ShowSkillFeedback(string message)
+    {
+        return UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget)
+            && widget.ShowSkillFeedback(message);
     }
 
     /// <summary>
@@ -474,6 +704,7 @@ public sealed class HomeWorld : PlayWorld
             if (joystick)
                 joystick.Cancel();
             keyboardMoving = false;
+            logic?.actor?.input?.Reset();
             StopMove();
         }
     }
@@ -486,5 +717,34 @@ public sealed class HomeWorld : PlayWorld
     private static f64 ToFixed(double value)
     {
         return ExpressionFixed.Parse(value.ToString("R", CultureInfo.InvariantCulture));
+    }
+
+    /// <summary>Build a configured skill requested by a battle effect.</summary>
+    /// <param name="id">Skill configuration identifier.</param>
+    /// <param name="level">Requested rank.</param>
+    /// <returns>Detached runtime skill.</returns>
+    private ActorSkill CreateEffectSkill(int id, int level)
+    {
+        var definition = Config.Excel.skillConfig[id];
+        var attributes = Config.Excel.propSkillAttrById(definition.Attr * 100 + level);
+        var stages = BattleEffectConfiguration.BuildSkill(attributes);
+        BattleEffectConfiguration.BindProjectiles(stages.momentarys, presentation.battlePresentation.projectiles);
+        BattleEffectConfiguration.BindProjectiles(stages.frameEffects, presentation.battlePresentation.projectiles);
+        BattleEffectConfiguration.BindProjectiles(stages.effects, presentation.battlePresentation.projectiles);
+        logic.ConfigureSkillEffects(id, stages, ToFixed(attributes.DamageRate),
+            BattleEffectConfiguration.Formula(
+                Newtonsoft.Json.Linq.JToken.FromObject(attributes.Value ?? "0")), definition.Type);
+
+        return new ActorSkill
+        {
+            skillId = id,
+            ownerActorId = setting.actorId,
+            level = level,
+            animation = definition.Clip,
+            timeline = logic.GetSkillTimeline(definition.Clip),
+            cooldown = ToFixed(attributes.cd),
+            isEnabled = true,
+            isPassive = !string.IsNullOrEmpty(attributes.Passives) && attributes.Passives != "[]"
+        };
     }
 }

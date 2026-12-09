@@ -1,0 +1,290 @@
+[
+  {
+    "animation": "Attack1",
+    "relativeClip": "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack1.fbx",
+    "currentPath": "Assets/Data/Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack1.fbx",
+    "duration": 0.5,
+    "events": [
+      {
+        "function": "OnAnimationAttackWarnStart",
+        "normalized": 0.0,
+        "guid": "069486787384d1a4388699c15b8b66cf",
+        "parameters": "        functionName: OnAnimationAttackWarnStart\n        data: Attack1\n        objectReferenceParameter: {fileID: 11400000, guid: 069486787384d1a4388699c15b8b66cf,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 57e62688d10956c478b0eeb3d39e09ec, type: 3}\n  m_Name: Attack1\n  m_EditorClassIdentifier: \n  AssetGUID: \n  material: {fileID: 2100000, guid: 706c072ffe33ef049be59f0b89a61904, type: 2}\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationSound",
+        "normalized": 0.0,
+        "guid": "9c9c82bdb065047409b16c8e47f75104",
+        "parameters": "        functionName: OnAnimationSound\n        data: \n        objectReferenceParameter: {fileID: 3586576558222503973, guid: 9c9c82bdb065047409b16c8e47f75104,\n          type: 3}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1 &3586576558222503973\nGameObject:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  serializedVersion: 6\n  m_Component:\n  - component: {fileID: 7770506174688941171}\n  - component: {fileID: 3077120102118618182}\n  m_Layer: 0\n  m_Name: jian_qing\n  m_TagString: Untagged\n  m_Icon: {fileID: 0}\n  m_NavMeshLayer: 0\n  m_StaticEditorFlags: 0\n  m_IsActive: 1\n--- !u!4 &7770506174688941171\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 3586576558222503973}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n--- !u!114 &3077120102118618182\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 3586576558222503973}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 8c074da9350cf5c41a68745ae9d869ac, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  clip: {fileID: 8300000, guid: 119dcbe1c30b5374eaa2939dde1b6260, type: 3}\n  loop: 0\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackWarnEnd",
+        "normalized": 0.3,
+        "guid": "",
+        "parameters": "        functionName: OnAnimationAttackWarnEnd\n        data: \n        objectReferenceParameter: {instanceID: 0}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": null,
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationEffect",
+        "normalized": 0.36666667,
+        "guid": "538858f466759c24dbc684aaf956b0ba",
+        "parameters": "        functionName: OnAnimationEffect\n        data: \n        objectReferenceParameter: {fileID: 11400000, guid: 538858f466759c24dbc684aaf956b0ba,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack01\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack01\n  linkBone: 6\n  follow: 1\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackStart",
+        "normalized": 0.36666667,
+        "guid": "f8046bb56fdc8f24ab9e2847b839f0fa",
+        "parameters": "        functionName: OnAnimationAttackStart\n        data: Attack1\n        objectReferenceParameter: {fileID: 11400000, guid: f8046bb56fdc8f24ab9e2847b839f0fa,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: dcc4204cf89318743be63602be83845a, type: 3}\n  m_Name: Attack1\n  m_EditorClassIdentifier: \n  AssetGUID: \n  bone: 0\n  position: {x: 0, y: 0, z: 0}\n  rotation: {x: 0, y: 0, z: 0, w: 0}\n  range: 0\n  checkType: 0\n  bulletPrefab: {fileID: 0}\n  fireNogType: 0\n  fireOffset: {x: 0, y: 0, z: 0}\n  blur: 0\n  blurDist: 0.1\n  blurStrength: 3.5\n  blurFrame: 3\n  react:\n    hitAudioClip: {fileID: 9076992761133982965, guid: 8c8653157e88bf147a9155567f5efbc5,\n      type: 3}\n    hitEffects:\n    - {fileID: 11400000, guid: cafde15df067a944695c867bfd5a4676, type: 2}\n    hitGround: 0\n    hitAir: 0\n    hitBlock: 2\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackEnd",
+        "normalized": 0.5,
+        "guid": "",
+        "parameters": "        functionName: OnAnimationAttackEnd\n        data: \n        objectReferenceParameter: {instanceID: 0}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": null,
+        "status": "Editor-only DrawSectorEnd; no gameplay event"
+      }
+    ]
+  },
+  {
+    "animation": "Attack2",
+    "relativeClip": "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack2.fbx",
+    "currentPath": "Assets/Data/Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack2.fbx",
+    "duration": 0.5,
+    "events": [
+      {
+        "function": "OnAnimationSound",
+        "normalized": 0.0,
+        "guid": "e0ba3296b4a1de949865c8eda87b8228",
+        "parameters": "        functionName: OnAnimationSound\n        data: \n        objectReferenceParameter: {fileID: 5506060700280288616, guid: e0ba3296b4a1de949865c8eda87b8228,\n          type: 3}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1 &5506060700280288616\nGameObject:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  serializedVersion: 6\n  m_Component:\n  - component: {fileID: 7495816309752934070}\n  - component: {fileID: 1955082340617364926}\n  m_Layer: 0\n  m_Name: jian_qing2\n  m_TagString: Untagged\n  m_Icon: {fileID: 0}\n  m_NavMeshLayer: 0\n  m_StaticEditorFlags: 0\n  m_IsActive: 1\n--- !u!4 &7495816309752934070\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 5506060700280288616}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n--- !u!114 &1955082340617364926\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 5506060700280288616}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 8c074da9350cf5c41a68745ae9d869ac, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  clip: {fileID: 8300000, guid: 8c4f7e028daca4f41aa57f2ccf79a73e, type: 3}\n  loop: 0\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackStart",
+        "normalized": 0.43333334,
+        "guid": "1917b848fe1a5b74f99f60f7e89f24c1",
+        "parameters": "        functionName: OnAnimationAttackStart\n        data: Attack2\n        objectReferenceParameter: {fileID: 11400000, guid: 1917b848fe1a5b74f99f60f7e89f24c1,\n          type: 2}\n        floatParameter: 1\n        intParameter: 1\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: dcc4204cf89318743be63602be83845a, type: 3}\n  m_Name: Attack2\n  m_EditorClassIdentifier: \n  AssetGUID: \n  bone: 0\n  position: {x: 0, y: 0, z: 0}\n  rotation: {x: 0, y: 0, z: 0, w: 0}\n  range: 0\n  checkType: 0\n  bulletPrefab: {fileID: 0}\n  fireNogType: 0\n  fireOffset: {x: 0, y: 0, z: 0}\n  blur: 0\n  blurDist: 0.1\n  blurStrength: 3.5\n  blurFrame: 3\n  react:\n    hitAudioClip: {fileID: 3558766157504174777, guid: 63ae5fff82fcfa44f9c51d511e8aa4a8,\n      type: 3}\n    hitEffects:\n    - {fileID: 11400000, guid: cafde15df067a944695c867bfd5a4676, type: 2}\n    hitGround: 0\n    hitAir: 0\n    hitBlock: 2\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationEffect",
+        "normalized": 0.5,
+        "guid": "05840c8242010da4a8040deb7bc752c0",
+        "parameters": "        functionName: OnAnimationEffect\n        data: \n        objectReferenceParameter: {fileID: 11400000, guid: 05840c8242010da4a8040deb7bc752c0,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack02\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack02\n  linkBone: 6\n  follow: 1\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackEnd",
+        "normalized": 0.7,
+        "guid": "",
+        "parameters": "        functionName: OnAnimationAttackEnd\n        data: \n        objectReferenceParameter: {instanceID: 0}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": null,
+        "status": "Editor-only DrawSectorEnd; no gameplay event"
+      }
+    ]
+  },
+  {
+    "animation": "Attack3",
+    "relativeClip": "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack3.fbx",
+    "currentPath": "Assets/Data/Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack3.fbx",
+    "duration": 0.5666667,
+    "events": [
+      {
+        "function": "OnAnimationSound",
+        "normalized": 0.0,
+        "guid": "d2b2c035f86b9c941ac032de84b48df4",
+        "parameters": "        functionName: OnAnimationSound\n        data: \n        objectReferenceParameter: {fileID: 8702745495338494076, guid: d2b2c035f86b9c941ac032de84b48df4,\n          type: 3}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1 &8702745495338494076\nGameObject:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  serializedVersion: 6\n  m_Component:\n  - component: {fileID: 3884326357188538038}\n  - component: {fileID: 3243673257361346992}\n  m_Layer: 0\n  m_Name: jian_zhong\n  m_TagString: Untagged\n  m_Icon: {fileID: 0}\n  m_NavMeshLayer: 0\n  m_StaticEditorFlags: 0\n  m_IsActive: 1\n--- !u!4 &3884326357188538038\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 8702745495338494076}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n--- !u!114 &3243673257361346992\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 8702745495338494076}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 8c074da9350cf5c41a68745ae9d869ac, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  clip: {fileID: 8300000, guid: 39005d4f2bfb21444816755a3afb81af, type: 3}\n  loop: 0\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationEffect",
+        "normalized": 0.32352942,
+        "guid": "ac9e31db06647d94b8fe213ffd115c12",
+        "parameters": "        functionName: OnAnimationEffect\n        data: \n        objectReferenceParameter: {fileID: 11400000, guid: ac9e31db06647d94b8fe213ffd115c12,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack03\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack03\n  linkBone: 6\n  follow: 1\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackStart",
+        "normalized": 0.5,
+        "guid": "e02d4da8f766ca24ebc3d05c6584d25b",
+        "parameters": "        functionName: OnAnimationAttackStart\n        data: Attack3\n        objectReferenceParameter: {fileID: 11400000, guid: e02d4da8f766ca24ebc3d05c6584d25b,\n          type: 2}\n        floatParameter: 1\n        intParameter: 1\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: dcc4204cf89318743be63602be83845a, type: 3}\n  m_Name: Attack3\n  m_EditorClassIdentifier: \n  AssetGUID: \n  bone: 0\n  position: {x: 0, y: 0, z: 0}\n  rotation: {x: 0, y: 0, z: 0, w: 0}\n  range: 0\n  checkType: 0\n  bulletPrefab: {fileID: 0}\n  fireNogType: 0\n  fireOffset: {x: 0, y: 0, z: 0}\n  blur: 0\n  blurDist: 0.1\n  blurStrength: 3.5\n  blurFrame: 3\n  react:\n    hitAudioClip: {fileID: 6626291336572500672, guid: f890b3d58d6a48342a6e6f2c62ad871f,\n      type: 3}\n    hitEffects:\n    - {fileID: 11400000, guid: cafde15df067a944695c867bfd5a4676, type: 2}\n    hitGround: 3\n    hitAir: 0\n    hitBlock: 2\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackEnd",
+        "normalized": 0.67647064,
+        "guid": "",
+        "parameters": "        functionName: OnAnimationAttackEnd\n        data: \n        objectReferenceParameter: {instanceID: 0}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": null,
+        "status": "Editor-only DrawSectorEnd; no gameplay event"
+      }
+    ]
+  },
+  {
+    "animation": "Attack4",
+    "relativeClip": "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack4.fbx",
+    "currentPath": "Assets/Data/Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack4.fbx",
+    "duration": 0.8333334,
+    "events": [
+      {
+        "function": "OnAnimationSound",
+        "normalized": 0.0,
+        "guid": "502f99f8e3bb0ac4d8dfaec992d7a8cb",
+        "parameters": "        functionName: OnAnimationSound\n        data: \n        objectReferenceParameter: {fileID: 55687310904772262, guid: 502f99f8e3bb0ac4d8dfaec992d7a8cb,\n          type: 3}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": null,
+        "status": "Missing original object reference"
+      },
+      {
+        "function": "OnAnimationEffect",
+        "normalized": 0.17999999,
+        "guid": "c2c67397f1f88af4c945161a8fcd9196",
+        "parameters": "        functionName: OnAnimationEffect\n        data: \n        objectReferenceParameter: {fileID: 11400000, guid: c2c67397f1f88af4c945161a8fcd9196,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack04_xishou\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack04_xishou\n  linkBone: 6\n  follow: 1\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationEffect",
+        "normalized": 0.58,
+        "guid": "6a05d3783c6111f47a50c0a388af7c22",
+        "parameters": "        functionName: OnAnimationEffect\n        data: \n        objectReferenceParameter: {fileID: 11400000, guid: 6a05d3783c6111f47a50c0a388af7c22,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack04\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack04\n  linkBone: 6\n  follow: 1\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackStart",
+        "normalized": 0.65999997,
+        "guid": "",
+        "parameters": "        functionName: OnAnimationAttackStart\n        data: Attack4\n        objectReferenceParameter: {instanceID: 0}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": null,
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackEnd",
+        "normalized": 0.82,
+        "guid": "",
+        "parameters": "        functionName: OnAnimationAttackEnd\n        data: \n        objectReferenceParameter: {instanceID: 0}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": null,
+        "status": "Editor-only DrawSectorEnd; no gameplay event"
+      }
+    ]
+  },
+  {
+    "animation": "Attack5",
+    "relativeClip": "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack5.fbx",
+    "currentPath": "Assets/Data/Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack5.fbx",
+    "duration": 1.33333337,
+    "events": [
+      {
+        "function": "OnAnimationEffect",
+        "normalized": 0.1375,
+        "guid": "adbdcd35e2edc644393b49aefa4d010e",
+        "parameters": "        functionName: OnAnimationEffect\n        data: \n        objectReferenceParameter: {fileID: 11400000, guid: adbdcd35e2edc644393b49aefa4d010e,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack05\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack05\n  linkBone: 6\n  follow: 1\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackStart",
+        "normalized": 0.26250002,
+        "guid": "",
+        "parameters": "        functionName: OnAnimationAttackStart\n        data: Attack5\n        objectReferenceParameter: {instanceID: 0}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": null,
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackEnd",
+        "normalized": 0.4875,
+        "guid": "",
+        "parameters": "        functionName: OnAnimationAttackEnd\n        data: \n        objectReferenceParameter: {instanceID: 0}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": null,
+        "status": "Editor-only DrawSectorEnd; no gameplay event"
+      }
+    ]
+  },
+  {
+    "animation": "Attack6",
+    "relativeClip": "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack6.fbx",
+    "currentPath": "Assets/Data/Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack6.fbx",
+    "duration": 0.6666667,
+    "events": [
+      {
+        "function": "OnAnimationEffect",
+        "normalized": 0.325,
+        "guid": "e66f7b6a0c4ff3a469ea10f7bd2b9247",
+        "parameters": "        functionName: OnAnimationEffect\n        data: \n        objectReferenceParameter: {fileID: 11400000, guid: e66f7b6a0c4ff3a469ea10f7bd2b9247,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack06\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack06\n  linkBone: 6\n  follow: 1\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackStart",
+        "normalized": 0.52500004,
+        "guid": "",
+        "parameters": "        functionName: OnAnimationAttackStart\n        data: Attack6\n        objectReferenceParameter: {instanceID: 0}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": null,
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationAttackEnd",
+        "normalized": 0.675,
+        "guid": "",
+        "parameters": "        functionName: OnAnimationAttackEnd\n        data: \n        objectReferenceParameter: {instanceID: 0}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": null,
+        "status": "Editor-only DrawSectorEnd; no gameplay event"
+      }
+    ]
+  },
+  {
+    "animation": "Attack7",
+    "relativeClip": "Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack7.fbx",
+    "currentPath": "Assets/Data/Art/Heros/Boy01/Animations/SwordShield/Boy01@Attack7.fbx",
+    "duration": 1.33333337,
+    "events": [
+      {
+        "function": "OnAnimationEffect",
+        "normalized": 0.1375,
+        "guid": "bfb8e9e480c295941b968f5294a79533",
+        "parameters": "        functionName: OnAnimationEffect\n        data: \n        objectReferenceParameter: {fileID: 11400000, guid: bfb8e9e480c295941b968f5294a79533,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack07\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack07\n  linkBone: 6\n  follow: 1\n",
+        "status": "Exported"
+      }
+    ]
+  },
+  {
+    "animation": "Charge",
+    "relativeClip": "Art/Heros/Boy01/Animations/SwordShield/Boy01@Charge.fbx",
+    "currentPath": "Assets/Data/Art/Heros/Boy01/Animations/SwordShield/Boy01@Charge.fbx",
+    "duration": 0.6666667,
+    "events": [
+      {
+        "function": "OnAnimationEffect",
+        "normalized": 0.0,
+        "guid": "2f9c8221115d56f4ca4e809c5c427547",
+        "parameters": "        functionName: OnAnimationEffect\n        data: \n        objectReferenceParameter: {fileID: 11400000, guid: 2f9c8221115d56f4ca4e809c5c427547,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_charge\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_charge\n  linkBone: 6\n  follow: 1\n",
+        "status": "Exported"
+      },
+      {
+        "function": "OnAnimationSound",
+        "normalized": 0.0,
+        "guid": "e5c8cda6f6ffea74581c1b270c1c82a2",
+        "parameters": "        functionName: OnAnimationSound\n        data: \n        objectReferenceParameter: {fileID: 6694347837328687931, guid: e5c8cda6f6ffea74581c1b270c1c82a2,\n          type: 3}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n",
+        "referencedConfiguration": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1 &6694347837328687931\nGameObject:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  serializedVersion: 6\n  m_Component:\n  - component: {fileID: 5979283261205117164}\n  - component: {fileID: 3449150920714583783}\n  m_Layer: 0\n  m_Name: chagreStart\n  m_TagString: Untagged\n  m_Icon: {fileID: 0}\n  m_NavMeshLayer: 0\n  m_StaticEditorFlags: 0\n  m_IsActive: 1\n--- !u!4 &5979283261205117164\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6694347837328687931}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n--- !u!114 &3449150920714583783\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6694347837328687931}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 8c074da9350cf5c41a68745ae9d869ac, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  clip: {fileID: 8300000, guid: f16bd728c1d99044f93820b4b1586800, type: 3}\n  loop: 0\n",
+        "status": "Exported"
+      }
+    ]
+  }
+]

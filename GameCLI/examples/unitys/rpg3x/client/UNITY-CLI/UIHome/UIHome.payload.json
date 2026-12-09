@@ -5098,7 +5098,7 @@
       },
       {
         "id": "Entry402Click",
-        "name": "OpenClick",
+        "name": "SkillClick",
         "parent": "Entry402Visible",
         "type": "Button",
         "x": 0,
@@ -5135,7 +5135,7 @@
         "action": {
           "type": "none"
         },
-        "interactable": false
+        "interactable": true
       },
       {
         "id": "Entry402Icon",
@@ -5230,7 +5230,7 @@
         "width": 138,
         "height": 155,
         "color": "#16130D",
-        "active": true,
+        "active": false,
         "surface": "solid",
         "fontSize": 28,
         "text": "",
@@ -5267,7 +5267,7 @@
         "width": 26,
         "height": 32,
         "color": "#FFFFFF",
-        "active": true,
+        "active": false,
         "surface": "transparent",
         "fontSize": 28,
         "text": "",
@@ -7315,6 +7315,51 @@
           "color": "#231C13FF",
           "width": 1.3
         }
+      },
+      {
+        "id": "SkillFeedback",
+        "name": "SkillFeedback",
+        "parent": "SafeArea",
+        "type": "Text",
+        "x": 150,
+        "y": 400,
+        "width": 780,
+        "height": 90,
+        "color": "#F6E9D4",
+        "active": true,
+        "surface": "transparent",
+        "fontSize": 32,
+        "text": "",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0.5,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0.5,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": -400
+          },
+          "sizeDelta": {
+            "x": 780,
+            "y": 90
+          }
+        },
+        "textAlign": "center",
+        "fontAsset": "08401fa44c7e73eaca23fac8134d4fcfd3d58aa83e3d9800cba84583b3cc0c03",
+        "verticalAlign": "center",
+        "textOutline": {
+          "color": "#231C13FF",
+          "width": 1.3
+        },
+        "raycastTarget": false
       }
     ],
     "animations": []

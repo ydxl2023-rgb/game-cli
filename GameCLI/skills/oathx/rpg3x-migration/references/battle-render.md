@@ -210,3 +210,21 @@ rpg3x 本地 Core 的 ActionStateNormal（进入/退出）、ActionStateUpdate �
 按旧XMasterEntity，MasterEntity持有pid/vip/resources/heros/chapters；HeroEntity拥有装备、技能和天赋。HomeWorld仅借用mainHeroId对应HeroEntity，不负责玩家根数据生命周期。GetHero按持久化ID，GetHeroByConfiguration按配置ID；不可再混用这两种身份。
 
 登录下发MasterData完整图，由MasterEntity.ApplyData初始化所有英雄和章节资源后再进入Home。新玩家服务器建立配置中的锁定英雄目录，仅解锁初始英雄；不得把用户“40英雄”的举例变成默认赠送40英雄。数据库需要支持多英雄所有权，并迁移保留旧单角色及装备数据。旧Master对背包/商店/引导是转发同步，不代表将全部玩法集中进一个实体。
+
+## 技能结束的待机姿态（2026-12-09）
+
+持武器角色结束技能不能强制先Play Idle再由控制器切Fight。实际逐帧复现Attack1→Idle（1帧）→Fight，会瞬时切换武器骨骼姿态。EndSkill根据控制器fight参数选择Fight或Idle；已在退出技能的过渡中时保留原过渡，需要主动结束时沿用0.25秒混合，不能插入无关待机帧。验证需记录攻击结束前后的逐帧当前/目标状态，不能只检查最终已回Fight。Fight本身通过ModelImporter.loopTime开启循环，不能靠每帧Play重播。
+
+## 武器预览切换（2026-12-09）
+
+武器更换必须同步模型挂点、AnimatorOverrideController和由对应动画导出的逻辑技能时间线，不能只换模型或沿用上一武器时长。异步加载完成后先让旧shape消费旧技能End，再于帧边界替换；关闭时拒绝迟到资源。用户本轮选择Q/E快捷预览，禁止因此改写正式装备/SQL，正式穿戴另行接业务。未映射的动作明确不可施放，不借用其他武器攻击。
+
+
+## 2026-12-09：远程弹道与武器挂点
+
+远程命中必须由Battle定点帧推进，渲染不可通过Collider或动画回调决定伤害。保留原prefab的speed/gravity/trace/lifetime，但旧height是最低高度，不是弧顶。Bullet命中Stop命令必须携带实际接触位置与实际受击Actor，不能只发原锁定目标。43号WeaponMount按旧XActorComponent：41号右武器槽首个装备下查WeaponMount；不存在则使用角色根。不能把43直接当身体骨骼查询。武器预览切换必须选对应角色配置的SkillList和时间线；跨职业预览不写Hero/SQL。新自由弹道扫掠规则与原固定目标结算的区别记录在projectiles模块，不声称完全等价。
+
+
+### 弹道根旋转适配
+
+原XBulletComponent.Start的LookAt会覆盖预制根旋转；新表现使用外层BattleVisual承载朝向时，实例根必须localPosition=zero/localRotation=identity，保留内部子模型旋转与原缩放。ArrowFire01/ArrowIce01预制根带88.263度历史编辑旋转，不能再叠加到飞行朝向。验收须检查实际实例forward与发射方向点积，并观察截图，不能只检查箭矢存在和位移。

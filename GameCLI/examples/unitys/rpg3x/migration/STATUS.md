@@ -492,3 +492,73 @@ GridCornerRounder只在生成路径时运行。roundSoloCorners默认false，Hom
 弧线实现仅存runs/20261208-curve-cost/ArchivedRuntime作为历史研究证据，其Bench/Integration工程改为引用该隔离快照，不参与Unity编译。此前“Home圆角已启用”的记录已被本条覆盖，不得再次自动启用。
 
 恢复后Unity编译与Console错误0；原直线长路、连续换目标、墙角/半径和绕障测试通过；原多人平滑/动态重算回归通过；代码/架构检查无issue。证据runs/20261208-curve-revert。未提交推送。
+
+## 2026-12-08：战斗外技能学习（self-tested，独立复核通过）
+
+Home底部英雄入口打开UISkill，使用旧UISkill面板、技能图标、英雄头像和原字体，1080×1920竖屏，复用FancyGrid/VList。显示已解锁英雄和其SkillList；未学按钮学习等级1，已学隐藏学习按钮，不开放升级/天赋。MasterSystem接管养成，不新增HeroSystem或SkillSystem。
+
+ReqStudySkill经生成Rpc、现有本地会话、LocalServer认证进入DataBaseService事务；校验解锁英雄、可学目录、一级配置，写入hero_ranks并递增revision。重复请求保留已有等级，不重复写入或降级。MasterEntity原位更新HeroEntity，Home角色句柄不变。无新增费用：旧一级UpgradeConds全部为空。新增固定提示维护propCommonText并正式导表。旧技能/角色文本经CommonText.GetLegacy解析LegacyLanguage.CN再查生成语言表；原缺描述保留空白，缺图用原透明common_empty。
+
+真实Unity独立profile：Home入口、学习11004、4→5技能、已学状态、保持当前行与英雄、重复请求、关闭重开、返回登录清理、数据库重开重登恢复、第二英雄格真实射线点击均PASS。生成RPC+SQLite专项9项PASS。最终编译通过，Console错误0；全量手写代码检查无error，三个既有review为GamePlugin预处理分支及CommonText/LoginEntity已有判空，架构无issue。临时Editor探针已删除，证据runs/20261208-skill-learning，说明migration/modules/skill-learning/index.html。未做Player/移动设备验证，未提交推送。
+
+制作修正：当前widget-metadata子路径调用不能替cell生成Metadata，使用正式CLI显式绑定root7/hero3/skill7字段，顺序严格对应VM声明。独立PNG导入必须设置Sprite。旧非玩家角色40001的技能20001没有一级配置，此轮不补造源数据。
+
+## 2026-12-08：技能界面按旧预制修正 — accepted
+
+恢复原纸张底板、黄色学习按钮、圆形头像与技能图标框；按有效prefab覆盖还原Image类型、border、PPU、内缩与尺寸。未学仅底板沿用旧UIGradientGray shader，学会后恢复原色。29节点；Metadata为root7/hero2/skill7。实际1080×1920截图、原参数对照、真实点击学习、滚动、关闭重开、重登存档恢复、第二英雄选择全部通过。独立只读复核无新问题；代码/架构检查无error，Unity控制台0error。证据：runs/20261208-skill-fidelity；临时Editor探针已移除，尚未做移动端/Player构建。
+
+## 2026-12-08：数字键技能请求 — self-tested
+
+Home读取主键盘及小键盘1–9、0的按下边沿，按角色SkillList固定槽位，不按已学列表压缩。当前1–8分别英勇攻击/横扫/刺杀术/割喉/斩杀/轻盈一击/反击/冲锋，9与0为空。按键入AIMaster，固定帧在HomeVirtualWorld校验已学、启用、冷却、敌对关系、存活及距离。无目标时HUD明确反馈，不发技能动作且不消耗CD；用户明确选择严格目标，不允许Home空放。新学习在请求时同步到Actor。原Clip经帧命令驱动动画；伤害、资源消耗、眩晕和冲锋效果仍未实现，本切片不是完整战斗施放系统。
+
+真实Windows数字1按键产生一次请求；无目标/未学/空槽/新学习即时生效/移动保留意图/重置输入均通过。隔离逻辑世界校验超距离、死亡目标、有效目标动画命令和定点冷却；未在产品场景加入敌人。原生按键首次焦点失败后复测focus=True、requests=1。Unity控制台0错误，代码及架构检查无error；临时测试脚本已删除。证据runs/20261208-skill-shortcuts。
+
+## 2026-12-08：取消技能目标限制 — self-tested
+
+覆盖上一条严格目标要求。Home技能按当前朝向释放，不查敌人/距离；保留已学、启用、非被动与冷却条件。实际Windows数字1按键产生一次请求，真实角色Animator进入Attack1，无目标施放开始CD；未学/空槽/新学即时生效/移动意图/重复CD检查通过，控制台0错误。证据runs/20261208-skill-free-cast，临时Editor探针已删除。伤害、眩晕、冲锋位移仍未实现。
+
+## 2026-12-08：Attack1 逻辑时间线与原特效 — self-tested
+
+已按定点逻辑时间推进 Attack1 的 Hit、原挥剑声和刀光；保留原资源目录、挂点及参数，旧 AlphaBlend Shader 仅适配 URP Pass。关闭 Animator 仍触发 Hit、中断取消后续事件并清理表现、退出 Home 无遗留，Unity PASS ALL，独立只读审查无阻塞。详情 migration/modules/skill-timeline/README.md，证据 runs/20261208-skill-timeline。未接伤害、实际预警图形及其他技能事件；未做 Player 构建。
+
+## 2026-12-09：当前剑盾8技能帧与原特效补齐 — self-tested
+
+Attack1–7/Charge已按主角SkillList和实际override导出，保留原事件时间与差异。显示按executionId绑定定义，防止多个技能的相同dataId串用；正常完成退出本次仍在播放的技能动作，修复Charge循环不退出。新增44项原资源，目录与GUID不变，唯一AddAlways Shader通道适配URP；全部9个技能特效无Missing Script。Attack4缺失原声音对象明确跳过，Attack4/5/6空Hit参数保留，Attack7/Charge不补造Hit。
+
+真实登录+RPC学习+8槽逐个施放、原效果实例、事件顺序/数量、逻辑Hit数量、Animator禁用下两段效果、中断、循环Charge退出、全部尾效结束和世界释放均PASS ALL。源码及架构无error，截图无粉色Shader问题。证据runs/20261209-skill-timelines，映射migration/modules/skill-timeline。未实现伤害/预警图形/实际冲锋位移，其他英雄和武器事件另行迁移，未做Player构建。临时探针已移除。
+
+## 2026-12-09：帧同步效果器与 Home 桥接 — self-tested
+
+按原 XBattleEffect 的命令方式新增 BattleEffect 静态入口，运行状态由各世界 BattleEffectRuntime 持有；支持23类命令，技能、BUFF、天赋可复用。配置适配沿用现有表列和定点表达式，命中/定时/弹道由逻辑帧推进，渲染仅消费命令。新增334项原表现资源，保留目录与GUID，实例化时禁用旧玩法组件；骨骼挂点仅影响显示。
+
+37项核心用例、8项实际VirtualWorld召唤用例、325行配置457条定义，以及293条技能Value表达式执行通过。Unity真实登录后验证属性撤销、周期治疗BUFF、原特效/声音/皮肤/链条、弹道到达扣血及回收、原网格位移、眩晕停止已开始路径、退出清理，PASS ALL，控制台0错误。修复空Value生成floor()；本地pathfinder增加SetAgentSpeed以避免效果速度切换吸附格心。独立审查提出的眩晕/路径返回值问题已修正。临时探针归档后删除。
+
+基础攻防命中已接入；完整暴击/闪避/格挡/元素/死亡结算、普通攻击完整目标结算、各产品召唤工厂与表现装配、完整天赋业务流程仍不属于已完成范围。确定性仅验证相同固定步长/输入/种子，未进行联网或Player构建。详情migration/modules/battle-effects/README.md，证据runs/20261209-battle-effects。
+
+## 2026-12-09：Fight 循环播放修复 — self-tested
+
+Fight FBX 的 ModelImporter.loopTime 原为 false；通过 Unity ModelImporter API 为 Boy01 六种武器及通用占位 Fight 开启循环。UnityCLI animator 当前仅接受独立.anim，故导入器设置使用 Editor API；没有手改资源YAML。GUID/引用与攻击动画保持原有资源，Unity升级了旧导入器序列化版本。
+
+真实登录Home后验证运行时克隆Fight.isLooping=true，连续播放2.41周期仍处于Fight；清除fight参数后按原结束点正常返回Idle，世界清理通过。PASS ALL，临时探针已移除，证据runs/20261209-fight-loop。
+
+## 2026-12-09：攻击结束姿态闪烁修复 — self-tested
+
+实际逐帧复现Attack1→Idle（1帧）→Fight。原因是ActorShape.EndSkill无条件选择Idle恢复，与持武器fight参数引导的Fight状态冲突。现按fight参数选择正确待机，保留已开始的过渡，主动结束时使用原0.25秒混合。复测Attack1→过渡→Fight，Idle frames=0，退出释放通过、Console0错误、CodeVerify0问题。修正约定已记录battle-render参考，证据runs/20261209-attack-return，临时探针已移除。
+
+## 2026-12-09：Q/E 武器与动作同步预览 — self-tested
+
+用户选择快捷键验证，不接正式装备持久化。Q/E循环当前剑盾、弓箭、双剑、法杖、徒手、双手武器；外观来自现有表，模型/控制器/技能逻辑时间线在旧技能结束帧消费后一起替换，位置朝向及输入保持，未修改Hero装备或SQL。补齐五种持武器方案34条实际技能动画及24项依赖资源，徒手及未映射动作拒绝施放，保留原作缺失事件/资源审计。
+
+真实键盘E/Q、六方案循环、攻击中切换、准备异常回调、加载中退出全部PASS ALL；旧模型/待装模型正常释放，Hero.Capture不变，Unity控制台0错误，规范0错误。临时探针已移除。使用与边界见migration/modules/weapon-switch/README.md，证据runs/20261209-weapon-switch。未做Player构建。
+
+
+## 2026-12-09：远程技能与弹道 — self-tested
+
+修复弓武器预览误用战士SkillList、无目标Bullet拒绝发射、43号WeaponMount查找失败。按原配置导出弓/法杖等profile时间线及原弹道参数，加入定点直线/追踪/抛物线、逐帧扫掠、实际命中位置/受击者命令。渲染仅执行命令；原动画事件与旧弹道组件不结算伤害。Q/E选弓后数字1射箭，选法杖后1发火球；预览默认技能不写Hero/SQL。
+
+核心48项测试、293行SkillAttr/45个Bullet绑定、参数覆盖全部通过。Unity真实登录和全武器循环：弓直线/法球弧线、无目标回收、关闭Animator后按逻辑帧发射、真实目标扣血与命中特效位置、退出清理、Hero.Capture不变均PASS ALL。独立审查发现命中位置缺失并已修复；有意自由弹道与旧锁定结算差异已记录。证据runs/20261209-projectiles与projectile-options，说明migration/modules/projectiles。临时探针已归档移除，未做Player构建或联机验收。
+
+
+## 2026-12-09：箭矢朝向修正 — self-tested
+
+ArrowFire01/ArrowIce01预制根存在88.263度旋转，新表现错误叠加到朝向容器。现将实例根位置/旋转归零，由外层承载飞行方向，与旧LookAt覆盖根旋转一致，内部模型/粒子变换保留。真实Unity验证箭矢forward与发射方向点积>0.999，截图确认箭头朝前，目标伤害/爆点/法球回归PASS ALL，CodeVerify0问题。探针归档runs/20261209-projectile-direction并移除。

@@ -1,0 +1,11 @@
+C# .NET tests executed against actual BattleEffectConfiguration, BattleEffect and fixed maths source.
+PASS all 293 SkillAttr rows, three stages each, 45 Bullet commands bind actual original metadata.
+PASS options mask127; trajectory/track/gravity/distance/radius/speed/lifetime explicit values override prefab metadata.
+PASS legacy BindProjectileSpeeds preserves explicitly authored options.
+PASS original fireball gravity10/trace=true and radius0.5; minimumHeight separate from trajectory.
+PASS unknown option rejected.
+PASS pure System.Numerics presentation math: supplied logic progress preserves arc; no-target endpoint keeps source offset.
+PASS all original fire/hit resource files exist; 5 implementation files CodeVerify zero issues.
+Not executed: Unity presentation inspection. Pure math tests do not execute Unity Renderer/Transform APIs.
+Source radius uses max scaled root BoxCollider size/2 as a sphere approximation; box center offsets are not reinterpreted as bone offsets.
+Original source: programmer/code/Sources/Core/XEffect/XBulletComponent.cs, not current Avatar package rewrite.

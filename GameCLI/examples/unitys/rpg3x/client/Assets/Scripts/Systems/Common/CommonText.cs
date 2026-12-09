@@ -6,6 +6,17 @@ using Config;
 /// </summary>
 public static class CommonText
 {
+    /// <summary>Resolve a legacy gameplay text through the migrated language catalog.</summary>
+    /// <param name="id">Original language identifier, or zero for omitted source text.</param>
+    /// <returns>The migrated Chinese text, or empty when the source has no entry.</returns>
+    public static string GetLegacy(int id)
+    {
+        if (!Excel.legacyLanguageConfig.TryGetValue(id, out var entry))
+            return string.Empty;
+
+        return int.TryParse(entry.CN, out var languageId) ? Excel.propLanguageById(languageId) : entry.CN;
+    }
+
     /// <summary>
     /// Read a localized CommonText entry and substitute its placeholders.
     /// </summary>

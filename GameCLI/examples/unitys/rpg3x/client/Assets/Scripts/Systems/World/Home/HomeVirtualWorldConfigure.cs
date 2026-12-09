@@ -1,4 +1,5 @@
-using Oathx.Battle;
+﻿using Oathx.Battle;
+using System.Collections.Generic;
 using Oathx.Battle.Maths;
 using Oathx.Pathfinder;
 
@@ -36,4 +37,36 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
     /// </summary>
     public f64 speed
     { get; set; }
+
+    /// <summary>Exported animation timelines without Unity resources.</summary>
+    public IReadOnlyDictionary<string, SkillTimeline> skillTimelines
+    { get; set; } = new Dictionary<string, SkillTimeline>();
+
+    /// <summary>Initial detached hero properties.</summary>
+    public IReadOnlyDictionary<int, f64> properties
+    { get; set; }
+
+    /// <summary>Parsed skill effect stages supplied by the product bridge.</summary>
+    public Dictionary<int, BattleSkillEffects> skillEffects
+    { get; set; } = new Dictionary<int, BattleSkillEffects>();
+
+    /// <summary>Parsed buff definitions.</summary>
+    public IReadOnlyDictionary<int, BattleBuffDefinition> buffs
+    { get; set; }
+
+    /// <summary>Skill damage percentages.</summary>
+    public Dictionary<int, f64> damageRates
+    { get; set; } = new Dictionary<int, f64>();
+
+    /// <summary>Skill flat-value expressions.</summary>
+    public Dictionary<int, string> skillValues
+    { get; set; } = new Dictionary<int, string>();
+
+    /// <summary>Resolve a runtime skill from product configuration.</summary>
+    public System.Func<int, int, ActorSkill> skillFactory
+    { get; set; }
+
+    /// <summary>Configured damage or healing skill kind.</summary>
+    public Dictionary<int, int> skillTypes
+    { get; set; } = new Dictionary<int, int>();
 }

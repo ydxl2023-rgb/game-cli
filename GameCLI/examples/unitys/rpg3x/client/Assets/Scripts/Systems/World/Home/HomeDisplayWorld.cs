@@ -13,6 +13,10 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public sealed class HomeDisplayWorld : DisplayWorld
 {
+    /// <summary>Detached metadata for configured battle presentation.</summary>
+    public Oathx.Battle.Render.BattlePresentationCatalog battlePresentation
+    { get; private set; }
+
     /// <summary>
     /// Detached appearance supplied by the entity owner.
     /// </summary>
@@ -67,6 +71,10 @@ public sealed class HomeDisplayWorld : DisplayWorld
     /// Input composition callback.
     /// </summary>
     private Action<UIJoystick, HomeCamera, Transform> bindControls;
+
+    /// <summary>Authored timing detached from the loaded presentation resources.</summary>
+    public IReadOnlyList<SkillPresentationDefinition> skillPresentations
+    { get; private set; }
 
     /// <summary>
     /// Bind scene composition callbacks without acquiring resources.
@@ -126,6 +134,25 @@ public sealed class HomeDisplayWorld : DisplayWorld
             gridView?.Update(view.position);
     }
 
+    /// <summary>Load a replacement appearance under the existing world owner.</summary>
+    /// <param name="appearance">Detached preview appearance.</param>
+    /// <param name="complete">Transfer the loaded shape to the frame-boundary callback.</param>
+    /// <param name="failed">Report a load failure without closing the existing world.</param>
+    /// <returns>The current load operation.</returns>
+    public Coroutine LoadAppearance(UnitAvatar appearance, Func<ActorShape, bool> complete, Action<Exception> failed)
+    {
+        return ActorShapeFactory.LoadAsync(appearance, root.transform, complete, failed);
+    }
+
+    /// <summary>Install the loaded weapon and its authored animation metadata together.</summary>
+    /// <param name="shape">Loaded replacement shape.</param>
+    public void ReplaceAppearance(ActorShape shape)
+    {
+        ReplaceShape(actorId, shape);
+        skillPresentations = shape.skillPresentations;
+        battlePresentation = shape.battlePresentation;
+    }
+
     /// <summary>
     /// Install authored presentation assets and initialize logic with detached navigation data.
     /// </summary>
@@ -152,6 +179,9 @@ public sealed class HomeDisplayWorld : DisplayWorld
                 return false;
 
             AddShape(actorId, shape);
+            battlePresentation = shape.battlePresentation;
+            InstallBattlePresentation(shape.battlePresentation, shape.battleResources);
+            skillPresentations = shape.skillPresentations;
             var map = navigation.CreateMap();
             gridView = new HomeGridView(map, root.transform);
             gridView.Update(shape.transform.position);

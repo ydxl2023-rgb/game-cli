@@ -35,11 +35,25 @@ public sealed class UIHome : UIWidget<VMHome>
         return true;
     }
 
+    /// <summary>Display the result of the latest skill shortcut.</summary>
+    /// <param name="message">Localized feedback supplied by the Home flow.</param>
+    /// <returns>Whether the open HUD accepted the message.</returns>
+    public bool ShowSkillFeedback(string message)
+    {
+        if (!vm)
+            return false;
+
+        vm.SkillFeedback = message;
+
+        return true;
+    }
+
     /// <summary>Bind the task button to its UI intent.</summary>
     /// <returns>True when the action is bound.</returns>
     protected override bool Bind()
     {
         vm.TaskClick = Send<ReqHomeTask>;
+        vm.SkillClick = Send<ReqOpenSkill>;
 
         return true;
     }

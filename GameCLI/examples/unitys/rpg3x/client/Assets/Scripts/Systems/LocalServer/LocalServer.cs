@@ -149,6 +149,33 @@ public sealed class LocalServer : IDisposable
         Rpc.Post(XRpcType.Http, nameof(Login), (int)error, response);
     }
 
+    /// <summary>Commit skill learning before notifying the client.</summary>
+    /// <param name="request">Hero, skill and login session.</param>
+    [RpcOfflineCallLocal]
+    public void StudySkill(ReqStudySkill request)
+    {
+        RequireAvailable();
+        var response = new SkillResponse { heroId = request.heroId, skillId = request.skillId };
+        var error = ServerError.Unauthorized;
+        if (!string.IsNullOrEmpty(sessionToken) && request.sessionToken == sessionToken)
+        {
+            try
+            {
+                var result = database.StudySkill(request.heroId, request.skillId);
+                error = result == null ? ServerError.InvalidRequest : ServerError.None;
+                if (result != null)
+                    response = result;
+            }
+            catch (Exception exception)
+            {
+                UnityEngine.Debug.LogWarning("Skill storage failed: " + exception.Message);
+                error = ServerError.StorageFailure;
+            }
+        }
+
+        Rpc.Post(XRpcType.Tcp, nameof(StudySkill), (int)error, response);
+    }
+
     /// <summary>Complete a scripted interaction through the original task condition.</summary>
     /// <param name="request">Current task and login session.</param>
     [RpcOfflineCallLocal]

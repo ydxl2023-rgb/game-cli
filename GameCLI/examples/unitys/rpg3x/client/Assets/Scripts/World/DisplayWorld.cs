@@ -56,6 +56,9 @@ namespace Oathx.Battle.Render
         /// </summary>
         private readonly Dictionary<int, ActorShape> shapes = new Dictionary<int, ActorShape>();
 
+        /// <summary>World-owned presentation of static battle effects.</summary>
+        private BattlePresentation battlePresentation;
+
         /// <summary>
         /// Next expected simulation frame.
         /// </summary>
@@ -143,6 +146,30 @@ namespace Oathx.Battle.Render
             shape.transform.gameObject.SetActive(false);
         }
 
+        /// <summary>Replace a loaded appearance while preserving the displayed pose.</summary>
+        /// <param name="actorId">Existing logical actor identity.</param>
+        /// <param name="shape">Newly loaded presentation owned by this world.</param>
+        public void ReplaceShape(int actorId, ActorShape shape)
+        {
+            var previous = shapes[actorId];
+            shape.Sample(previous.transform.localPosition, previous.transform.localRotation * Vector3.forward);
+            shape.SetEulerAngles(previous.transform.localEulerAngles);
+            battlePresentation?.RemoveActor(actorId);
+            previous.transform.gameObject.SetActive(false);
+            shapes[actorId] = shape;
+            shape.transform.gameObject.SetActive(true);
+            previous.Dispose();
+        }
+
+        /// <summary>Bind preloaded static effect resources.</summary>
+        /// <param name="catalog">Authored resource mappings.</param>
+        /// <param name="resources">Shared loaded assets.</param>
+        public void InstallBattlePresentation(BattlePresentationCatalog catalog,
+            IReadOnlyDictionary<string, UnityEngine.Object> resources)
+        {
+            battlePresentation = new BattlePresentation(catalog, resources, id => shapes[id]);
+        }
+
         /// <summary>
         /// Consume an ordered simulation frame.
         /// </summary>
@@ -157,8 +184,15 @@ namespace Oathx.Battle.Render
 
             foreach (var cmd in frame.commands)
             {
+                if (cmd.op == RenderOp.BattleVisual)
+                {
+                    battlePresentation.Apply(cmd.battleVisual);
+                    continue;
+                }
+
                 if (cmd.op == RenderOp.Despawn)
                 {
+                    battlePresentation?.RemoveActor(cmd.actorId);
                     shapes[cmd.actorId].Dispose();
                     shapes.Remove(cmd.actorId);
                     continue;
@@ -174,7 +208,16 @@ namespace Oathx.Battle.Render
                 else if (cmd.op == RenderOp.Locomotion)
                     shape.SetLocomotion(cmd.speed.Float);
                 else if (cmd.op == RenderOp.PlayAnimation)
-                    shape.Play(cmd.animationName);
+                {
+                    if (cmd.executionId != 0)
+                        shape.PlaySkill(cmd.executionId, cmd.animationName, cmd.speed.Float);
+                    else
+                        shape.Play(cmd.animationName);
+                }
+                else if (cmd.op == RenderOp.SkillEvent)
+                    shape.ApplySkillEvent(cmd.executionId, cmd.frameEvent);
+                else if (cmd.op == RenderOp.SkillEnd)
+                    shape.EndSkill(cmd.executionId, cmd.interrupted);
                 else
                     shape.SetPosition(new Vector3(cmd.x.Float, shape.transform.localPosition.y, cmd.z.Float));
             }
@@ -193,6 +236,7 @@ namespace Oathx.Battle.Render
             {
                 foreach (var shape in shapes.Values)
                     shape.Update(deltaTime, interpolation);
+                battlePresentation?.Update(deltaTime);
             }
         }
 
@@ -219,6 +263,8 @@ namespace Oathx.Battle.Render
             {
                 SetState(DisplayWorldState.Unloading);
 
+                battlePresentation?.Dispose();
+                battlePresentation = null;
                 foreach (var shape in shapes.Values)
                     shape.Dispose();
 

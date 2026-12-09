@@ -131,6 +131,20 @@ public sealed class MasterEntity : XEntity
         return true;
     }
 
+    /// <summary>Apply committed skill progression without replacing the live hero.</summary>
+    /// <param name="response">Authoritative learning result.</param>
+    /// <returns>True when the owned hero accepted the result.</returns>
+    public bool ApplySkill(SkillResponse response)
+    {
+        if (!heros.TryGetValue(response.heroId, out var hero))
+            return false;
+
+        hero.SetSkillLevel(response.skillId, response.level);
+        revision = Math.Max(revision, response.revision);
+
+        return true;
+    }
+
     /// <summary>
     /// Read owned hero handles in persistent identity order.
     /// </summary>

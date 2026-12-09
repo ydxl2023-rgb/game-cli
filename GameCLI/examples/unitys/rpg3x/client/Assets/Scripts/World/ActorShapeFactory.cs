@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Newtonsoft.Json;
 using Oathx.Avatar;
 using Oathx.Core;
 using Oathx.Bundle.Assets;
@@ -27,7 +28,33 @@ namespace Oathx.Battle.Render
         public static Coroutine LoadAsync(UnitAvatar avatar, Transform parent,
             Func<ActorShape, bool> complete, Action<Exception> failed)
         {
-            return XCoroutine.Run(Load(avatar, parent, complete, failed));
+            return XCoroutine.Run(ReportLoadErrors(Load(avatar, parent, complete, failed), failed));
+        }
+
+        /// <summary>Report asynchronous loader errors so the caller can release its pending request.</summary>
+        /// <param name="loading">Resource acquisition and avatar assembly sequence.</param>
+        /// <param name="failed">Owner failure callback.</param>
+        /// <returns>The sequence with failures forwarded to its owner.</returns>
+        private static IEnumerator ReportLoadErrors(IEnumerator loading, Action<Exception> failed)
+        {
+            while (true)
+            {
+                object pending;
+                try
+                {
+                    if (!loading.MoveNext())
+                        yield break;
+
+                    pending = loading.Current;
+                }
+                catch (Exception error)
+                {
+                    failed(error);
+                    yield break;
+                }
+
+                yield return pending;
+            }
         }
 
         /// <summary>
@@ -46,6 +73,32 @@ namespace Oathx.Battle.Render
             paths.AddRange(avatar.attachments.Values.SelectMany(value => value));
             if (!string.IsNullOrEmpty(avatar.shadow))
                 paths.Add(avatar.shadow);
+
+            TextAsset catalogAsset = null;
+            var catalogPath = Config.Excel.propConstById(Config.Excel.CONST_SKILL_TIMELINE_CATALOG).Value;
+            yield return XRes.LoadAsync<TextAsset>(catalogPath, value => catalogAsset = (TextAsset)value);
+            if (!parent)
+                yield break;
+
+            var catalog = JsonConvert.DeserializeObject<SkillPresentationCatalog>(catalogAsset.text);
+            var presentations = catalog.skills.Where(
+                value => value.controllerPath == avatar.overrideController).ToArray();
+            foreach (var presentation in presentations)
+            {
+                paths.AddRange(presentation.effects.Select(value => value.path));
+                paths.AddRange(presentation.sounds.Select(value => value.path));
+            }
+
+            var battle = catalog.battlePresentation;
+            paths.AddRange(battle.effects.Values.SelectMany(values => values).Select(value => value.path));
+            paths.AddRange(battle.sounds.Values.Select(value => value.path));
+            paths.AddRange(battle.skins.Values.Select(value => value.materialPath));
+            paths.AddRange(battle.chains.Values.Select(value => value.path));
+            paths.AddRange(battle.chains.Values.Where(value => !string.IsNullOrEmpty(value.hitEffectPath))
+                .Select(value => value.hitEffectPath));
+            paths.AddRange(battle.bullets.Values);
+            paths.AddRange(battle.projectiles.Values.SelectMany(value => new[]
+                { value.fireEffectPath, value.hitEffectPath }).Where(value => !string.IsNullOrEmpty(value)));
 
             var names = paths.Distinct().ToArray();
             Object[] resources = null;
@@ -89,7 +142,9 @@ namespace Oathx.Battle.Render
                 shape.transform.localPosition = Vector3.zero;
                 shape.transform.localRotation = Quaternion.identity;
                 shape.transform.localScale = Vector3.one * (float)avatar.scale;
+                shape.SetBattlePresentation(battle, assets);
                 shape.SetAnimatorController((RuntimeAnimatorController)assets[avatar.overrideController]);
+                shape.SetSkillPresentations(presentations, assets);
 
                 foreach (var attachment in avatar.attachments)
                 {
@@ -107,7 +162,7 @@ namespace Oathx.Battle.Render
                 instance.SetActive(true);
                 shape.EnableAnimator(true);
                 shape.SetAnimationBool(ActorAnimationNames.fight, avatar.armed);
-                shape.Play(ActorAnimationNames.idle);
+                shape.Play(avatar.armed ? ActorAnimationNames.fightState : ActorAnimationNames.idle);
 
                 if (!complete(shape))
                     shape.Dispose();

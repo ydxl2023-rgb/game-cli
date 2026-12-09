@@ -10,7 +10,7 @@ namespace Oathx.Pathfinder
         private readonly GridMap grid;
 
         /// <summary>World units travelled per simulation second.</summary>
-        private readonly f64 movementSpeed;
+        private f64 movementSpeed;
 
         /// <summary>Accepted route.</summary>
         private GridPath route;
@@ -55,6 +55,16 @@ namespace Oathx.Pathfinder
             cellX = startX;
             cellZ = startZ;
             position = map.GetCenter(startX, startZ);
+        }
+
+        /// <summary>Change travel speed without changing the current position.</summary>
+        /// <param name="speed">Positive world units per second.</param>
+        public void SetSpeed(f64 speed)
+        {
+            if (speed <= f64.Zero)
+                throw new ArgumentOutOfRangeException(nameof(speed));
+
+            movementSpeed = speed;
         }
 
         /// <summary>Accept a complete route while stationary at a grid center.</summary>

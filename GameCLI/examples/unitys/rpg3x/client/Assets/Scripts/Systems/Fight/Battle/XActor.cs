@@ -9,6 +9,22 @@ namespace Oathx.Battle
     /// </summary>
     public class XActor : IActor
     {
+        /// <summary>Last actor-local execution identity.</summary>
+        private long executionSequence;
+
+        /// <summary>Execution begins before any zero-time events.</summary>
+        public event System.Action<SkillExecution> skillStarted;
+
+        /// <summary>Current execution, or null when idle.</summary>
+        public SkillExecution currentSkillExecution
+        { get; private set; }
+
+        /// <summary>Ordered simulation events.</summary>
+        public event Action<long, SkillFrameEvent> skillEvent;
+
+        /// <summary>Execution completion and interruption notification.</summary>
+        public event Action<long, bool> skillEnded;
+
         /// <summary>
         /// Property data in configuration order.
         /// </summary>
@@ -150,7 +166,7 @@ namespace Oathx.Battle
 
             foreach (var buff in GetBuffs())
             {
-                if (buff.isPermanent)
+                if (buff.isPermanent || buff is EffectBuff)
                     continue;
 
                 buff.remainingDuration = f64.Max(f64.Zero, buff.remainingDuration - deltaTime);
@@ -161,7 +177,53 @@ namespace Oathx.Battle
             foreach (var skill in GetSkills())
                 skill.remainingCooldown = f64.Max(f64.Zero, skill.remainingCooldown - deltaTime);
 
+            AdvanceSkill(deltaTime);
             currentInput?.Update(deltaTime);
+        }
+
+        /// <summary>Start an owned skill and dispatch its initial events.</summary>
+        /// <param name="skill">Owned enabled skill with a timeline.</param>
+        /// <param name="speed">Positive fixed speed multiplier.</param>
+        /// <param name="execution">Accepted execution.</param>
+        /// <returns>Whether execution started.</returns>
+        public bool StartSkillExecution(ActorSkill skill, f64 speed, out SkillExecution execution)
+        {
+            execution = null;
+            if (currentSkillExecution != null || speed <= f64.Zero || skill.timeline == null
+                || !skill.isEnabled || skill.isPassive || skill.remainingCooldown > f64.Zero
+                || !TryGetSkill(skill.skillId, out var owned) || !ReferenceEquals(owned, skill))
+                return false;
+
+            execution = new SkillExecution
+            {
+                executionId = ++executionSequence,
+                skillId = skill.skillId,
+                speed = speed,
+                animation = skill.animation,
+                timeline = skill.timeline
+            };
+            currentSkillExecution = execution;
+            skill.remainingCooldown = skill.cooldown;
+
+            skillStarted?.Invoke(execution);
+            if (ReferenceEquals(currentSkillExecution, execution))
+                AdvanceSkill(f64.Zero);
+
+            return true;
+        }
+
+        /// <summary>Cancel before notifying consumers so reentrant calls observe idle state.</summary>
+        /// <returns>Whether an execution was interrupted.</returns>
+        public bool InterruptSkillExecution()
+        {
+            var execution = currentSkillExecution;
+            if (execution == null)
+                return false;
+
+            currentSkillExecution = null;
+            skillEnded?.Invoke(execution.executionId, true);
+
+            return true;
         }
 
         /// <summary>
@@ -362,7 +424,11 @@ namespace Oathx.Battle
         /// <returns>Whether the skill existed.</returns>
         public bool RemoveSkill(int skillId)
         {
-            return skills.Remove(skillId);
+            var removed = skills.Remove(skillId);
+            if (currentSkillExecution != null && currentSkillExecution.skillId == skillId)
+                InterruptSkillExecution();
+
+            return removed;
         }
 
         /// <summary>
@@ -433,6 +499,31 @@ namespace Oathx.Battle
                     hostileActors.Add(actor);
             }
         }
+
+        /// <summary>Dispatch all crossed events once and finish at the authored duration.</summary>
+        /// <param name="deltaTime">Fixed simulation delta.</param>
+        private void AdvanceSkill(f64 deltaTime)
+        {
+            var execution = currentSkillExecution;
+            if (execution == null)
+                return;
+
+            execution.elapsed = f64.Min(execution.timeline.duration, execution.elapsed + deltaTime * execution.speed);
+            while (ReferenceEquals(currentSkillExecution, execution)
+                && execution.nextIndex < execution.timeline.events.Count
+                && execution.timeline.events[execution.nextIndex].time <= execution.elapsed)
+            {
+                var entry = execution.timeline.events[execution.nextIndex++];
+                skillEvent?.Invoke(execution.executionId, entry);
+            }
+
+            if (ReferenceEquals(currentSkillExecution, execution) && execution.elapsed >= execution.timeline.duration)
+            {
+                currentSkillExecution = null;
+                skillEnded?.Invoke(execution.executionId, false);
+            }
+        }
+
     }
 }
 

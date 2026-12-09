@@ -51,6 +51,9 @@ namespace Oathx.Battle
         /// </summary>
         private bool stepping;
 
+        /// <summary>Highest actor identity reserved during this world lifetime.</summary>
+        private int nextActorId;
+
         /// <summary>
         /// Whether product-specific simulation preparation is executing.
         /// </summary>
@@ -187,6 +190,8 @@ namespace Oathx.Battle
             if (step != deltaTime)
                 throw new ArgumentException("Fixed step mismatch.", nameof(step));
 
+            var updateActors = new List<IActor>(actors.Values);
+
             try
             {
                 preparing = true;
@@ -225,7 +230,7 @@ namespace Oathx.Battle
 
                 try
                 {
-                    foreach (var actor in actors.Values)
+                    foreach (var actor in updateActors)
                         actor.Update(step);
                 }
                 finally
@@ -347,35 +352,34 @@ namespace Oathx.Battle
         public virtual IActor AddActor(int actorType, int actorId, int campId)
         {
             RequireBoundary();
-            if (actorId <= 0 || actors.ContainsKey(actorId))
-                throw new InvalidOperationException("Actor ID is invalid or duplicated.");
 
-            var factory = factories[actorType];
-            var actor = factory.CreateActor(actorId, campId);
-            if (actor == null || actor.actorId != actorId || actor.campId != campId)
-            {
-                if (actor != null)
-                {
-                    try
-                    {
-                        actor.SetInput(null);
-                    }
-                    finally
-                    {
-                        factory.DestroyActor(actor);
-                    }
-                }
-                throw new InvalidOperationException("Factory returned an invalid actor.");
-            }
+            return CreateActor(actorType, actorId, campId, F64Vector3D.Zero);
+        }
 
-            actors.Add(actorId, actor);
-            actorTypes.Add(actorId, actorType);
-            positions.Add(actorId, F64Vector3D.Zero);
+        /// <summary>Check whether a world-local creation policy is registered.</summary>
+        /// <param name="actorType">Factory key.</param>
+        /// <returns>Whether the factory exists.</returns>
+        public bool HasActorFactory(int actorType)
+        {
+            return factories.ContainsKey(actorType);
+        }
 
-            commands.Add(new RenderCommand(RenderOp.Spawn, actorId, default, default));
-            RebuildRelations();
+        /// <summary>Create a summon safely during a frame; its first update is the next frame.</summary>
+        /// <param name="actorType">Previously registered factory key.</param>
+        /// <param name="campId">Summoned team.</param>
+        /// <param name="point">Initial position.</param>
+        /// <param name="actor">Created actor, or null for unavailable factory or lifecycle.</param>
+        /// <returns>Whether creation succeeded.</returns>
+        public bool TrySummonActor(int actorType, int campId, F64Vector3D point, out IActor actor)
+        {
+            actor = null;
+            if (state != VirtualWorldState.Running || !HasActorFactory(actorType))
+                return false;
 
-            return actor;
+            actor = CreateActor(actorType, checked(nextActorId + 1), campId, point);
+            commands.Add(RenderCommand.CreatePose(actor.actorId, point, F64Vector3D.Zero));
+
+            return true;
         }
 
         /// <summary>
@@ -470,6 +474,14 @@ namespace Oathx.Battle
             pending.Add(tick, ordered);
         }
 
+        /// <summary>Read the authoritative position of a registered actor.</summary>
+        /// <param name="actorId">Registered actor identity.</param>
+        /// <returns>Current fixed-point world position.</returns>
+        public F64Vector3D GetActorPosition(int actorId)
+        {
+            return positions[actorId];
+        }
+
         /// <summary>
         /// Install product factories and actors before the initial frame is published.
         /// </summary>
@@ -536,6 +548,47 @@ namespace Oathx.Battle
                 throw new InvalidOperationException("World is not running.");
         }
 
+        /// <summary>Install one validated factory actor without weakening removal boundaries.</summary>
+        /// <param name="actorType">Registered factory key.</param>
+        /// <param name="actorId">Reserved world identity.</param>
+        /// <param name="campId">Team.</param>
+        /// <param name="point">Initial position.</param>
+        /// <returns>Registered actor.</returns>
+        private IActor CreateActor(int actorType, int actorId, int campId, F64Vector3D point)
+        {
+            if (actorId <= 0 || actors.ContainsKey(actorId))
+                throw new InvalidOperationException("Actor ID is invalid or duplicated.");
+
+            nextActorId = Math.Max(nextActorId, actorId);
+            var factory = factories[actorType];
+            var actor = factory.CreateActor(actorId, campId);
+            if (actor == null || actor.actorId != actorId || actor.campId != campId)
+            {
+                if (actor != null)
+                {
+                    try
+                    {
+                        actor.InterruptSkillExecution();
+                        actor.SetInput(null);
+                    }
+                    finally
+                    {
+                        factory.DestroyActor(actor);
+                    }
+                }
+                throw new InvalidOperationException("Factory returned an invalid actor.");
+            }
+
+            actors.Add(actorId, actor);
+            actorTypes.Add(actorId, actorType);
+            positions.Add(actorId, point);
+
+            commands.Add(new RenderCommand(RenderOp.Spawn, actorId, point.X, point.Z));
+            RebuildRelations();
+
+            return actor;
+        }
+
         /// <summary>
         /// Publish and clear the accumulated immutable frame.
         /// </summary>
@@ -589,6 +642,7 @@ namespace Oathx.Battle
             {
                 try
                 {
+                    actor.InterruptSkillExecution();
                     actor.SetInput(null);
                 }
                 finally

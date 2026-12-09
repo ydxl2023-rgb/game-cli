@@ -147,6 +147,56 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext2320 = 1789045257;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-1020-Context-25-2-0
+        /// 等级 {0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext2520 = 1171824934;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1021-Context-26-2-0
+        /// 已学习
+        /// </summary>
+        public const int LGCommonTextContext2620 = 2138461986;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1022-Context-27-2-0
+        /// 学习成功
+        /// </summary>
+        public const int LGCommonTextContext2720 = 29264570;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1023-Context-28-2-0
+        /// 学习失败，请重试
+        /// </summary>
+        public const int LGCommonTextContext2820 = 81485878;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1025-Context-30-2-0
+        /// 此快捷键未配置技能
+        /// </summary>
+        public const int LGCommonTextContext3020 = 1324830641;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1026-Context-31-2-0
+        /// {0}：已释放
+        /// </summary>
+        public const int LGCommonTextContext3120 = 59384397;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1027-Context-32-2-0
+        /// {0}：尚未学习
+        /// </summary>
+        public const int LGCommonTextContext3220 = 1713730757;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1028-Context-33-2-0
+        /// {0}：冷却中
+        /// </summary>
+        public const int LGCommonTextContext3320 = 395561793;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1029-Context-34-2-0
+        /// {0}：没有范围内的敌方目标，无法释放
+        /// </summary>
+        public const int LGCommonTextContext3420 = 1653232057;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1030-Context-35-2-0
+        /// {0}：当前无法释放
+        /// </summary>
+        public const int LGCommonTextContext3520 = 680120228;
+        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
         /// </summary>

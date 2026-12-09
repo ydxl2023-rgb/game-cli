@@ -524,6 +524,14 @@ namespace Oathx.Pathfinder
                 agents[id].StopAfterSegment();
         }
 
+        /// <summary>Change agent speed without rebuilding its route or snapping its position.</summary>
+        /// <param name="id">Registered agent identity.</param>
+        /// <param name="speed">Positive world units per second.</param>
+        public void SetAgentSpeed(int id, f64 speed)
+        {
+            agents[id].SetSpeed(speed);
+        }
+
         /// <summary>Cancel navigation immediately without snapping the agent to a cell center.</summary>
         /// <param name="id">Registered agent identity.</param>
         public void StopAgentImmediately(int id)

@@ -103,6 +103,43 @@ public sealed class DataBaseService : IDisposable
         });
     }
 
+    /// <summary>Learn a skill once while preserving any existing rank.</summary>
+    /// <param name="heroId">Persistent unlocked hero identity.</param>
+    /// <param name="skillId">Skill in the hero learning catalog.</param>
+    /// <returns>Committed rank, or null when learning is not allowed.</returns>
+    public SkillResponse StudySkill(int heroId, int skillId)
+    {
+        return database.Transaction(session =>
+        {
+            var rows = session.Query("SELECT config,unlocked FROM server_hero WHERE id=?", heroId);
+            if (rows.Count == 0 || rows[0].GetInt64("unlocked") == 0)
+                return null;
+
+            var character = Config.Excel.characterConfig[Int(rows[0], "config")];
+            if (!character.SkillList.Contains(skillId)
+                || !Config.Excel.skillConfig.TryGetValue(skillId, out var skill)
+                || !Config.Excel.skillAttrConfig.ContainsKey(skill.Attr * 100 + 1))
+                return null;
+
+            var ranks = session.Query("SELECT level FROM hero_ranks WHERE hero_id=? AND kind=0 AND id=?",
+                heroId, skillId);
+            var level = ranks.Count == 0 ? 1 : Int(ranks[0], "level");
+            if (ranks.Count == 0)
+            {
+                session.Execute("INSERT INTO hero_ranks VALUES(?,0,?,1)", heroId, skillId);
+                session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
+            }
+
+            return new SkillResponse
+            {
+                heroId = heroId,
+                skillId = skillId,
+                level = level,
+                revision = (long)session.Scalar("SELECT revision FROM master_player WHERE pid=1")
+            };
+        });
+    }
+
     /// <summary>Complete the current scripted task using its configured target.</summary>
     /// <param name="taskId">Scripted task identity.</param>
     /// <returns>Committed snapshot, or null for a non-scripted task.</returns>

@@ -92,7 +92,7 @@ namespace Config
     }
 
     /// <summary>
-    ///
+    /// 
     /// </summary>
     [System.Serializable]
     public class TaskConfig : Config<Task>

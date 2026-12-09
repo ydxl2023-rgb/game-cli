@@ -35,6 +35,11 @@ public interface IRpcInterface
     [RpcClientCallServer(XRpcType.Tcp)]
     void TaskReceive(ReqTaskReceive request);
 
+    /// <summary>Learn a configured skill for an unlocked hero.</summary>
+    /// <param name="request">Hero, skill and authenticated session.</param>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void StudySkill(ReqStudySkill request);
+
 
 
 }
@@ -674,4 +679,40 @@ public sealed class TaskResponse
     /// <summary>Authoritative balances after any task rewards.</summary>
     public Dictionary<int, long> resources
     { get; set; } = new Dictionary<int, long>();
+}
+
+/// <summary>Authenticated skill learning request.</summary>
+public sealed class ReqStudySkill
+{
+    /// <summary>Persistent roster identity.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Skill configuration identity.</summary>
+    public int skillId
+    { get; set; }
+
+    /// <summary>Session issued by login.</summary>
+    public string sessionToken
+    { get; set; }
+}
+
+/// <summary>Committed skill rank without replacing the hero entity.</summary>
+public sealed class SkillResponse
+{
+    /// <summary>Persistent roster identity.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Learned skill configuration identity.</summary>
+    public int skillId
+    { get; set; }
+
+    /// <summary>Authoritative learned rank.</summary>
+    public int level
+    { get; set; }
+
+    /// <summary>Player revision after the transaction.</summary>
+    public long revision
+    { get; set; }
 }

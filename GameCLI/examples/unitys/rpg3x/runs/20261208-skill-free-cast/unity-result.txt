@@ -1,0 +1,19 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+KEYBOARD focus=True requests=1 window= (UnityEditor.GameView)
+PASS Home without enemies accepts cast
+PASS actual hero Animator plays Attack1
+PASS successful free cast starts cooldown
+PASS HUD confirms free cast
+PASS one press consumed exactly once
+PASS key zero empty slot is reported
+PASS key 4 does not shift into another learned skill
+PASS new learning is available without reentering Home
+PASS directional movement preserves queued skill
+PASS input reset discards pending cast
+PASS no target required in isolated world
+PASS immediate repeat rejected by cooldown
+PASS accepted cast emits original animation and advances fixed cooldown
+PASS ALL

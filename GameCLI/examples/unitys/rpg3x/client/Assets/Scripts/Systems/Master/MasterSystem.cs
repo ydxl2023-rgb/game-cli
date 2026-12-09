@@ -1,6 +1,9 @@
 using System;
 using System.Collections;
 using Oathx.Core;
+using Oathx.Entity;
+using Oathx.Rpc;
+using Oathx.Widget;
 using UnityEngine;
 
 /// <summary>
@@ -19,6 +22,10 @@ public sealed class MasterSystem : RuntimeSystem
         Subscribe<HomeLoadFailed>(OnCloseHome);
         Subscribe<ReturnToLogin>(OnCloseHome);
         Subscribe<HomeClosed>(OnClosed);
+        Subscribe<ReqOpenSkill>(OnOpenSkill);
+        Subscribe<ReqCloseSkill>(OnCloseSkill);
+        Subscribe<ReqSelectSkillHero>(OnSelectSkillHero);
+        Subscribe<ReqLearnSkill>(OnLearnSkill);
 
         return true;
     }
@@ -29,6 +36,98 @@ public sealed class MasterSystem : RuntimeSystem
     public override void OnDetive()
     {
         UnsubscribeAll();
+
+        CloseSkills();
+    }
+
+    /// <summary>Apply a committed learning result and refresh the open skill page.</summary>
+    /// <param name="code">Server outcome.</param>
+    /// <param name="response">Committed skill progression.</param>
+    /// <returns>True when the result was accepted.</returns>
+    [RpcServerCallClient(XRpcType.Tcp)]
+    public bool StudySkill(int code, SkillResponse response)
+    {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        if (!master)
+            return false;
+
+        bool success = code == (int)ServerError.None && master.ApplySkill(response);
+        if (UISystem.GetSingleton().TryGetWidget<UISkill>(out var widget))
+        {
+            widget.Invalidate(master);
+            widget.ShowResult(success ? Config.Excel.SKILL_LEARN_SUCCESS : Config.Excel.SKILL_LEARN_FAILED);
+        }
+
+        return success;
+    }
+
+    /// <summary>Open the skill catalog for the main hero.</summary>
+    /// <param name="request">Home learning entry.</param>
+    /// <returns>Whether loading was accepted.</returns>
+    private bool OnOpenSkill(ReqOpenSkill request)
+    {
+        return UISystem.GetSingleton().OpenWidget<UISkill>(widget =>
+        {
+            if (widget)
+            {
+                var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+                if (master)
+                    widget.Invalidate(master);
+            }
+        });
+    }
+
+    /// <summary>Show another owned hero without changing the Home actor.</summary>
+    /// <param name="request">Selected persistent hero identity.</param>
+    /// <returns>Whether the open page was refreshed.</returns>
+    private bool OnSelectSkillHero(ReqSelectSkillHero request)
+    {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        if (!master)
+            return false;
+
+        return UISystem.GetSingleton().TryGetWidget<UISkill>(out var widget)
+            && widget.Invalidate(master, request.heroId);
+    }
+
+    /// <summary>Request learning through the configured server session.</summary>
+    /// <param name="request">Hero and skill selected by the page.</param>
+    /// <returns>True when an authenticated request was sent.</returns>
+    private bool OnLearnSkill(ReqLearnSkill request)
+    {
+        var login = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
+        if (string.IsNullOrEmpty(login.sessionToken))
+            return false;
+
+        Rpc.StudySkill(new ReqStudySkill
+        {
+            heroId = request.heroId,
+            skillId = request.skillId,
+            sessionToken = login.sessionToken
+        });
+
+        return true;
+    }
+
+    /// <summary>Close the learning page.</summary>
+    /// <param name="request">Page close intent.</param>
+    /// <returns>True after requesting closure.</returns>
+    private bool OnCloseSkill(ReqCloseSkill request)
+    {
+        CloseSkills();
+
+        return true;
+    }
+
+    /// <summary>Release the learning page and cancel pending loading.</summary>
+    private void CloseSkills()
+    {
+        Type[] widgets = new Type[]
+        {
+            typeof(UISkill)
+        };
+
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
     }
 
     /// <summary>
@@ -97,6 +196,8 @@ public sealed class MasterSystem : RuntimeSystem
     /// <returns>True when unloading was scheduled.</returns>
     private bool OnCloseHome(IEvent request)
     {
+        CloseSkills();
+
         XCoroutine.Run(CloseHome());
 
         return true;

@@ -1,0 +1,13 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS runtime animation events removed
+PASS original Boy01 Attack1 duration preserved
+PASS runtime Fight clone inherits looping
+Fight normalizedTime=2.413769 loop=True
+PASS Fight plays continuously beyond two cycles
+PASS leaving combat still returns to Idle
+PASS world shutdown releases actor and owned resources
+PASS world shutdown leaves no battle visuals
+PASS ALL

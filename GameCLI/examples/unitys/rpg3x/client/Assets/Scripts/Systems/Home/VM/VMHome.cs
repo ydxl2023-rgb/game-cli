@@ -3,6 +3,10 @@ using Oathx.Widget;
 /// <summary>Bindings for the original Home HUD.</summary>
 public partial class VMHome : VM
 {
+    /// <summary>Open the owned hero skill catalog.</summary>
+    [Binding]
+    ButtonClick skillClick;
+
     /// <summary>Home taskClick binding.</summary>
     [Binding]
     ButtonClick taskClick;
@@ -42,4 +46,8 @@ public partial class VMHome : VM
     /// <summary>Home taskVisible binding.</summary>
     [Binding(typeof(SyncVisible))]
     bool taskVisible;
+
+    /// <summary>Feedback for the latest skill shortcut.</summary>
+    [Binding(typeof(SyncText))]
+    string skillFeedback;
 }

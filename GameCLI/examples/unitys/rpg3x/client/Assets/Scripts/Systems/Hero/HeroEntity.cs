@@ -145,8 +145,9 @@ public sealed class HeroEntity : UnitEntity
     /// <summary>
     /// Resolve default parts, equipped replacements and hidden parts like the original unit entity.
     /// </summary>
+    /// <param name="weaponIds">Temporary hand equipment; null retains equipment and empty removes both hands.</param>
     /// <returns>A detached appearance description without scene objects.</returns>
-    public UnitAvatar GetAvatar()
+    public UnitAvatar GetAvatar(IReadOnlyList<int> weaponIds = null)
     {
         var character = GetCharacter();
 
@@ -168,9 +169,23 @@ public sealed class HeroEntity : UnitEntity
         foreach (var item in equipment.Values)
             parts[item.partType] = Config.Excel.itemConfig[item.configurationId];
 
-        foreach (var item in equipment.Values)
+        if (weaponIds != null)
         {
-            foreach (var part in Config.Excel.itemConfig[item.configurationId].IgnoreParts)
+            parts.Remove(UnitEquipmentParts.weapon);
+            parts.Remove(UnitEquipmentParts.assistant);
+            foreach (int id in weaponIds)
+            {
+                var item = Config.Excel.itemConfig[id];
+                parts[item.PartType] = item;
+            }
+        }
+
+        var replacements = weaponIds == null
+            ? equipment.Values.Select(item => Config.Excel.itemConfig[item.configurationId]).ToArray()
+            : parts.Values.ToArray();
+        foreach (var item in replacements)
+        {
+            foreach (var part in item.IgnoreParts)
                 parts.Remove(part);
         }
 

@@ -1,0 +1,1122 @@
+{
+  "battlePresentation": {
+    "effects": {
+      "effects/configs/common/buff_addhp": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/buff_addhp.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/bullet_magic_base_fire_hit": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/bullet_magic_base_fire_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/effect_hit_elec": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit_elec.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/effect_surround01": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_surround01.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/effect_surround02": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_surround02.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/effect_surround03_thunder": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_surround03_thunder.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/effect_telport": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/effect_telport.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/fx_magicwand_lightning_fire": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/fx_magicwand_lightning_fire.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/fx_magicwand_lightning_hit": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/fx_magicwand_lightning_hit.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/fx_magicwand_rainfire_fire": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/fx_magicwand_rainfire_fire.prefab",
+          "bone": "6",
+          "follow": 0,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/lu_war01": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war01.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/lu_war02": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war02.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/lu_war03": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war03.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/lu_war05": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war05.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/lu_war07": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war07.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/lu_war08": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war08.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/lu_war11": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war11.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/lu_war13": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war13.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/skill_effect_addhp_once": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/skill_effect_addhp_once.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "effects/configs/common/skill_effect_stun": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Common/skill_effect_stun.prefab",
+          "bone": "7",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ]
+    },
+    "sounds": {
+      "audio/common/recover": {
+        "id": 0,
+        "path": "Assets/Data/Art/Audio/Common/Recover.ogg",
+        "loop": false
+      },
+      "audio/fight/magic/boom": {
+        "id": 0,
+        "path": "Assets/Data/Art/Audio/Fight/Magic/boom.ogg",
+        "loop": false
+      },
+      "audio/fight/magic/lightning2": {
+        "id": 0,
+        "path": "Assets/Data/Art/Audio/Fight/Magic/lightning2.ogg",
+        "loop": false
+      },
+      "audio/fight/magic/magic_ray": {
+        "id": 0,
+        "path": "Assets/Data/Art/Audio/Fight/Magic/magic_ray.ogg",
+        "loop": false
+      }
+    },
+    "skins": {
+      "effects/skin/status_light": {
+        "materialPath": "Assets/Data/Resources/Materials/Common/SkinLight.mat",
+        "parameters": [],
+        "curveKeys": [
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "multiply": false
+      },
+      "effects/skin/status_super": {
+        "materialPath": "Assets/Data/Resources/Materials/Common/SkinSuper.mat",
+        "parameters": [],
+        "curveKeys": [
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "multiply": false
+      }
+    },
+    "chains": {
+      "effects/prefabs/lines/skill_effect_heal_wave": {
+        "path": "Assets/Data/Resources/Effects/Prefabs/Lines/skill_effect_heal_wave.prefab",
+        "detail": 1.0,
+        "displacement": 0.0,
+        "yOffset": 0.0,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "offsetZ": 0.0,
+        "hitEffectPath": null
+      },
+      "effects/prefabs/lines/skill_effect_lighting_uvchain": {
+        "path": "Assets/Data/Resources/Effects/Prefabs/Lines/skill_effect_lighting_uvchain.prefab",
+        "detail": 1.0,
+        "displacement": 2.0,
+        "yOffset": 0.0,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "offsetZ": 0.0,
+        "hitEffectPath": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit_elec.prefab"
+      },
+      "effects/prefabs/lines/skill_effect_lighting_uvchain_pur": {
+        "path": "Assets/Data/Resources/Effects/Prefabs/Lines/skill_effect_lighting_uvchain_pur.prefab",
+        "detail": 1.0,
+        "displacement": 2.0,
+        "yOffset": 0.0,
+        "offsetX": 0.0,
+        "offsetY": -0.5,
+        "offsetZ": 0.0,
+        "hitEffectPath": "Assets/Data/Resources/Effects/Prefabs/Common/effect_hit_elec.prefab"
+      }
+    },
+    "bullets": {
+      "bullets/ArrowFire01": "Assets/Data/Resources/Prefabs/Bullets/ArrowFire01.prefab",
+      "bullets/ArrowIce01": "Assets/Data/Resources/Prefabs/Bullets/ArrowIce01.prefab",
+      "bullets/bullet_magicwand_fireball_fire": "Assets/Data/Resources/Prefabs/Bullets/bullet_magicwand_fireball_fire.prefab",
+      "bullets/bullet_magicwand_poisonball_fire": "Assets/Data/Resources/Prefabs/Bullets/bullet_magicwand_poisonball_fire.prefab"
+    },
+    "projectiles": {
+      "bullets/ArrowFire01": {
+        "speed": 16.0,
+        "lifetime": 10.0,
+        "gravity": 0.0,
+        "trace": true,
+        "radius": 0.5,
+        "minimumHeight": 0.0,
+        "euler": false,
+        "fireEffectPath": null,
+        "hitEffectPath": "Assets/Data/Resources/Effects/Prefabs/Common/bullet_bow_fire_hit.prefab"
+      },
+      "bullets/ArrowIce01": {
+        "speed": 16.0,
+        "lifetime": 10.0,
+        "gravity": 0.0,
+        "trace": true,
+        "radius": 0.5,
+        "minimumHeight": 0.0,
+        "euler": false,
+        "fireEffectPath": null,
+        "hitEffectPath": "Assets/Data/Resources/Effects/Prefabs/Common/bullet_bow_ice_hit.prefab"
+      },
+      "bullets/bullet_magicwand_fireball_fire": {
+        "speed": 10.0,
+        "lifetime": 10.0,
+        "gravity": 10.0,
+        "trace": true,
+        "radius": 0.5,
+        "minimumHeight": 1.0,
+        "euler": true,
+        "fireEffectPath": "Assets/Data/Resources/Prefabs/Bullets/bullet_magicwand_fireball_start.prefab",
+        "hitEffectPath": "Assets/Data/Resources/Effects/Prefabs/Common/bullet_magicwand_fireball_hit.prefab"
+      },
+      "bullets/bullet_magicwand_poisonball_fire": {
+        "speed": 10.0,
+        "lifetime": 10.0,
+        "gravity": 10.0,
+        "trace": true,
+        "radius": 0.5,
+        "minimumHeight": 1.0,
+        "euler": true,
+        "fireEffectPath": "Assets/Data/Resources/Prefabs/Bullets/bullet_magicwand_posionball_start.prefab",
+        "hitEffectPath": "Assets/Data/Resources/Effects/Prefabs/Common/bullet_magicwand_posionball_hit.prefab"
+      }
+    },
+    "projectileSpeeds": {
+      "bullets/ArrowFire01": 16.0,
+      "bullets/ArrowIce01": 16.0,
+      "bullets/bullet_magicwand_fireball_fire": 10.0,
+      "bullets/bullet_magicwand_poisonball_fire": 10.0
+    },
+    "projectileLifetimes": {
+      "bullets/ArrowFire01": 10.0,
+      "bullets/ArrowIce01": 10.0,
+      "bullets/bullet_magicwand_fireball_fire": 10.0,
+      "bullets/bullet_magicwand_poisonball_fire": 10.0
+    }
+  },
+  "skills": [
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/Bow.OverrideController",
+      "animation": "Attack1",
+      "duration": 1.3333333730697632,
+      "events": [
+        {
+          "time": 0.55000001639127727,
+          "kind": 0,
+          "dataId": 1
+        }
+      ],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/Bow.OverrideController",
+      "animation": "Attack2",
+      "duration": 0.5,
+      "events": [
+        {
+          "time": 0.083333335,
+          "kind": 0,
+          "dataId": 1
+        },
+        {
+          "time": 0.37521365,
+          "kind": 0,
+          "dataId": 2
+        }
+      ],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/Bow.OverrideController",
+      "animation": "Attack3",
+      "duration": 0.60000002384185791,
+      "events": [
+        {
+          "time": 0.350000053907752,
+          "kind": 0,
+          "dataId": 1
+        }
+      ],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/Bow.OverrideController",
+      "animation": "Attack4",
+      "duration": 1.3333333730697632,
+      "events": [],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/Bow.OverrideController",
+      "animation": "Attack5",
+      "duration": 0.60000002384185791,
+      "events": [],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.66666668653488159,
+      "events": [
+        {
+          "time": 0.0,
+          "kind": 2,
+          "dataId": 1
+        },
+        {
+          "time": 0.18333333879709246,
+          "kind": 1,
+          "dataId": 3
+        },
+        {
+          "time": 0.15000001113701522,
+          "kind": 0,
+          "dataId": 4
+        },
+        {
+          "time": 0.45000001341104512,
+          "kind": 0,
+          "dataId": 5
+        }
+      ],
+      "effects": [
+        {
+          "id": 3,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/DoubleSword_Attack01.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Art/Audio/Fight/Sword/jian1jineng.ogg",
+          "loop": false
+        }
+      ]
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+      "animation": "Attack2",
+      "duration": 0.60000002384185791,
+      "events": [
+        {
+          "time": 0.0,
+          "kind": 2,
+          "dataId": 1
+        },
+        {
+          "time": 0.28333333125865456,
+          "kind": 1,
+          "dataId": 3
+        },
+        {
+          "time": 0.41666671655684712,
+          "kind": 0,
+          "dataId": 4
+        }
+      ],
+      "effects": [
+        {
+          "id": 3,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/DoubleSword_Attack02.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Art/Audio/Fight/Sword/jian_zhong.ogg",
+          "loop": false
+        }
+      ]
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+      "animation": "Attack3",
+      "duration": 1.0,
+      "events": [
+        {
+          "time": 0.0,
+          "kind": 2,
+          "dataId": 1
+        },
+        {
+          "time": 0.35,
+          "kind": 1,
+          "dataId": 3
+        },
+        {
+          "time": 0.083333336,
+          "kind": 0,
+          "dataId": 4
+        },
+        {
+          "time": 0.11666667,
+          "kind": 2,
+          "dataId": 5
+        },
+        {
+          "time": 0.41666666,
+          "kind": 0,
+          "dataId": 6
+        },
+        {
+          "time": 0.41666666,
+          "kind": 2,
+          "dataId": 7
+        },
+        {
+          "time": 0.55,
+          "kind": 0,
+          "dataId": 8
+        },
+        {
+          "time": 0.55,
+          "kind": 2,
+          "dataId": 9
+        },
+        {
+          "time": 0.65,
+          "kind": 0,
+          "dataId": 10
+        },
+        {
+          "time": 0.65,
+          "kind": 2,
+          "dataId": 11
+        },
+        {
+          "time": 0.71666664,
+          "kind": 0,
+          "dataId": 12
+        },
+        {
+          "time": 0.71666664,
+          "kind": 2,
+          "dataId": 13
+        }
+      ],
+      "effects": [
+        {
+          "id": 3,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/DoubleSword_Attack03.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Art/Audio/Fight/Sword/jian_qing.ogg",
+          "loop": false
+        },
+        {
+          "id": 5,
+          "path": "Assets/Data/Art/Audio/Fight/Sword/jian_qing.ogg",
+          "loop": false
+        },
+        {
+          "id": 7,
+          "path": "Assets/Data/Art/Audio/Fight/Sword/jian_qing.ogg",
+          "loop": false
+        },
+        {
+          "id": 9,
+          "path": "Assets/Data/Art/Audio/Fight/Sword/jian_qing.ogg",
+          "loop": false
+        },
+        {
+          "id": 11,
+          "path": "Assets/Data/Art/Audio/Fight/Sword/jian_qing.ogg",
+          "loop": false
+        },
+        {
+          "id": 13,
+          "path": "Assets/Data/Art/Audio/Fight/Sword/jian_qing.ogg",
+          "loop": false
+        }
+      ]
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+      "animation": "Attack4",
+      "duration": 0.60000002384185791,
+      "events": [
+        {
+          "time": 0.350000053907752,
+          "kind": 1,
+          "dataId": 2
+        }
+      ],
+      "effects": [
+        {
+          "id": 2,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/DoubleSword_Attack04.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+      "animation": "Attack5",
+      "duration": 1.2666667699813843,
+      "events": [
+        {
+          "time": 0.28333336844320534,
+          "kind": 1,
+          "dataId": 2
+        }
+      ],
+      "effects": [
+        {
+          "id": 2,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/DoubleSword_Attack05.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+      "animation": "Attack6",
+      "duration": 1.0,
+      "events": [
+        {
+          "time": 0.55,
+          "kind": 1,
+          "dataId": 2
+        }
+      ],
+      "effects": [
+        {
+          "id": 2,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/DoubleSword_Attack06.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+      "animation": "Attack7",
+      "duration": 1.0,
+      "events": [
+        {
+          "time": 0.15,
+          "kind": 1,
+          "dataId": 2
+        }
+      ],
+      "effects": [
+        {
+          "id": 2,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/DoubleSword_Attack07.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/MagicWand.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.66666668653488159,
+      "events": [
+        {
+          "time": 0.28169014172835349,
+          "kind": 0,
+          "dataId": 1
+        }
+      ],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/MagicWand.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.6666667461395264,
+      "events": [
+        {
+          "time": 0.83707028991462,
+          "kind": 0,
+          "dataId": 1
+        }
+      ],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/MagicWand.OverrideController",
+      "animation": "Attack3",
+      "duration": 0.43333336710929871,
+      "events": [
+        {
+          "time": 0.0,
+          "kind": 0,
+          "dataId": 1
+        },
+        {
+          "time": 0.083333343162044882,
+          "kind": 0,
+          "dataId": 2
+        },
+        {
+          "time": 0.21666668355464935,
+          "kind": 0,
+          "dataId": 3
+        }
+      ],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/MagicWand.OverrideController",
+      "animation": "Attack4",
+      "duration": 0.66666668653488159,
+      "events": [
+        {
+          "time": 0.28333332844399095,
+          "kind": 0,
+          "dataId": 1
+        }
+      ],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/MagicWand.OverrideController",
+      "animation": "Attack5",
+      "duration": 0.66666668653488159,
+      "events": [
+        {
+          "time": 0.28333332844399095,
+          "kind": 0,
+          "dataId": 1
+        }
+      ],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/MagicWand.OverrideController",
+      "animation": "Magic1",
+      "duration": 0.43333336710929871,
+      "events": [],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/MagicWand.OverrideController",
+      "animation": "Attack6",
+      "duration": 0.43333336710929871,
+      "events": [],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.5,
+      "events": [
+        {
+          "time": 0.0,
+          "kind": 3,
+          "dataId": 1
+        },
+        {
+          "time": 0.0,
+          "kind": 2,
+          "dataId": 2
+        },
+        {
+          "time": 0.15,
+          "kind": 4,
+          "dataId": 3
+        },
+        {
+          "time": 0.183333335,
+          "kind": 1,
+          "dataId": 5
+        },
+        {
+          "time": 0.183333335,
+          "kind": 0,
+          "dataId": 6
+        }
+      ],
+      "effects": [
+        {
+          "id": 5,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack01.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": [
+        {
+          "id": 2,
+          "path": "Assets/Data/Art/Audio/Fight/Sword/jian_qing.ogg",
+          "loop": false
+        }
+      ]
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController",
+      "animation": "Attack2",
+      "duration": 0.5,
+      "events": [
+        {
+          "time": 0.0,
+          "kind": 2,
+          "dataId": 1
+        },
+        {
+          "time": 0.21666667,
+          "kind": 0,
+          "dataId": 2
+        },
+        {
+          "time": 0.25,
+          "kind": 1,
+          "dataId": 4
+        }
+      ],
+      "effects": [
+        {
+          "id": 4,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack02.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Art/Audio/Fight/Sword/jian_qing2.ogg",
+          "loop": false
+        }
+      ]
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController",
+      "animation": "Attack3",
+      "duration": 0.56666672229766846,
+      "events": [
+        {
+          "time": 0.0,
+          "kind": 2,
+          "dataId": 1
+        },
+        {
+          "time": 0.18333335599826575,
+          "kind": 1,
+          "dataId": 3
+        },
+        {
+          "time": 0.28333336114883423,
+          "kind": 0,
+          "dataId": 4
+        }
+      ],
+      "effects": [
+        {
+          "id": 3,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack03.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": [
+        {
+          "id": 1,
+          "path": "Assets/Data/Art/Audio/Fight/Sword/jian_zhong.ogg",
+          "loop": false
+        }
+      ]
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController",
+      "animation": "Attack4",
+      "duration": 0.83333337306976318,
+      "events": [
+        {
+          "time": 0.14999999881922363,
+          "kind": 1,
+          "dataId": 2
+        },
+        {
+          "time": 0.4833333563804626,
+          "kind": 1,
+          "dataId": 4
+        },
+        {
+          "time": 0.55000000122604253,
+          "kind": 0,
+          "dataId": 5
+        }
+      ],
+      "effects": [
+        {
+          "id": 2,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack04_xishou.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        },
+        {
+          "id": 4,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack04.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController",
+      "animation": "Attack5",
+      "duration": 1.3333333730697632,
+      "events": [
+        {
+          "time": 0.18333333879709246,
+          "kind": 1,
+          "dataId": 2
+        },
+        {
+          "time": 0.35000003709748029,
+          "kind": 0,
+          "dataId": 3
+        }
+      ],
+      "effects": [
+        {
+          "id": 2,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack05.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController",
+      "animation": "Attack6",
+      "duration": 0.66666668653488159,
+      "events": [
+        {
+          "time": 0.21666667312383653,
+          "kind": 1,
+          "dataId": 2
+        },
+        {
+          "time": 0.35000003709748029,
+          "kind": 0,
+          "dataId": 3
+        }
+      ],
+      "effects": [
+        {
+          "id": 2,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack06.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController",
+      "animation": "Attack7",
+      "duration": 1.3333333730697632,
+      "events": [
+        {
+          "time": 0.18333333879709246,
+          "kind": 1,
+          "dataId": 2
+        }
+      ],
+      "effects": [
+        {
+          "id": 2,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack07.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController",
+      "animation": "Charge",
+      "duration": 0.66666668653488159,
+      "events": [
+        {
+          "time": 0.0,
+          "kind": 1,
+          "dataId": 2
+        },
+        {
+          "time": 0.0,
+          "kind": 2,
+          "dataId": 3
+        }
+      ],
+      "effects": [
+        {
+          "id": 2,
+          "path": "Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Charge.prefab",
+          "bone": "6",
+          "follow": 1,
+          "duration": 0.0
+        }
+      ],
+      "sounds": [
+        {
+          "id": 3,
+          "path": "Assets/Data/Art/Audio/Fight/Sword/chagreStart.ogg",
+          "loop": false
+        }
+      ]
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/TwoHandSword.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.5,
+      "events": [
+        {
+          "time": 0.0,
+          "kind": 0,
+          "dataId": 1
+        }
+      ],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/TwoHandSword.OverrideController",
+      "animation": "Attack2",
+      "duration": 0.5,
+      "events": [
+        {
+          "time": 0.0,
+          "kind": 0,
+          "dataId": 1
+        }
+      ],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/TwoHandSword.OverrideController",
+      "animation": "Attack3",
+      "duration": 0.66666668653488159,
+      "events": [],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/TwoHandSword.OverrideController",
+      "animation": "Attack4",
+      "duration": 0.73333334922790527,
+      "events": [],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/TwoHandSword.OverrideController",
+      "animation": "Attack5",
+      "duration": 1.1666667461395264,
+      "events": [],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/TwoHandSword.OverrideController",
+      "animation": "Attack6",
+      "duration": 0.83333337306976318,
+      "events": [],
+      "effects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Heros/Boy01/animatoroverridecontroller/TwoHandSword.OverrideController",
+      "animation": "Attack7",
+      "duration": 1.3333333730697632,
+      "events": [],
+      "effects": [],
+      "sounds": []
+    }
+  ]
+}

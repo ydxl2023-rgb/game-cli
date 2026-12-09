@@ -1,0 +1,46 @@
+{
+  "bullets/ArrowFire01": {
+    "speed": 16.0,
+    "lifetime": 10.0,
+    "gravity": 0.0,
+    "trace": true,
+    "minimumHeight": 0.0,
+    "euler": false,
+    "fireEffectPath": null,
+    "hitEffectPath": "Assets/Data/Resources/Effects/Prefabs/Common/bullet_bow_fire_hit.prefab",
+    "radius": 0.5
+  },
+  "bullets/ArrowIce01": {
+    "speed": 16.0,
+    "lifetime": 10.0,
+    "gravity": 0.0,
+    "trace": true,
+    "minimumHeight": 0.0,
+    "euler": false,
+    "fireEffectPath": null,
+    "hitEffectPath": "Assets/Data/Resources/Effects/Prefabs/Common/bullet_bow_ice_hit.prefab",
+    "radius": 0.5
+  },
+  "bullets/bullet_magicwand_fireball_fire": {
+    "speed": 10.0,
+    "lifetime": 10.0,
+    "gravity": 10.0,
+    "trace": true,
+    "minimumHeight": 1.0,
+    "euler": true,
+    "fireEffectPath": "Assets/Data/Resources/Prefabs/Bullets/bullet_magicwand_fireball_start.prefab",
+    "hitEffectPath": "Assets/Data/Resources/Effects/Prefabs/Common/bullet_magicwand_fireball_hit.prefab",
+    "radius": 0.5
+  },
+  "bullets/bullet_magicwand_poisonball_fire": {
+    "speed": 10.0,
+    "lifetime": 10.0,
+    "gravity": 10.0,
+    "trace": true,
+    "minimumHeight": 1.0,
+    "euler": true,
+    "fireEffectPath": "Assets/Data/Resources/Prefabs/Bullets/bullet_magicwand_posionball_start.prefab",
+    "hitEffectPath": "Assets/Data/Resources/Effects/Prefabs/Common/bullet_magicwand_posionball_hit.prefab",
+    "radius": 0.5
+  }
+}

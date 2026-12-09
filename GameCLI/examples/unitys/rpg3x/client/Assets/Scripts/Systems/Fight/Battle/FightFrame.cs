@@ -73,7 +73,16 @@ namespace Oathx.Battle
         /// <summary>
         /// Play an explicit animation state.
         /// </summary>
-        PlayAnimation
+        PlayAnimation,
+
+        /// <summary>Consume a simulation timeline event.</summary>
+        SkillEvent,
+
+        /// <summary>Release presentation belonging to a finished execution.</summary>
+        SkillEnd,
+
+        /// <summary>Static battle effect presentation.</summary>
+        BattleVisual
     }
 
     /// <summary>
@@ -129,6 +138,22 @@ namespace Oathx.Battle
         public string animationName
         { get; }
 
+        /// <summary>Actor-local execution identity.</summary>
+        public long executionId
+        { get; }
+
+        /// <summary>Simulation event payload.</summary>
+        public SkillFrameEvent frameEvent
+        { get; }
+
+        /// <summary>Detached static battle visual payload.</summary>
+        public BattleVisualCommand battleVisual
+        { get; }
+
+        /// <summary>Whether execution ended by cancellation.</summary>
+        public bool interrupted
+        { get; }
+
         /// <summary>
         /// Record an actor update.
         /// </summary>
@@ -146,6 +171,10 @@ namespace Oathx.Battle
             direction = default;
             speed = default;
             animationName = null;
+            executionId = 0;
+            frameEvent = default;
+            interrupted = false;
+            battleVisual = null;
         }
 
         /// <summary>
@@ -157,8 +186,13 @@ namespace Oathx.Battle
         /// <param name="heading">Facing direction.</param>
         /// <param name="value">Speed parameter.</param>
         /// <param name="state">Animation state.</param>
+        /// <param name="execution">Actor-local execution identity.</param>
+        /// <param name="entry">Timeline event payload.</param>
+        /// <param name="cancelled">Whether execution was interrupted.</param>
+        /// <param name="visual">Static effect presentation payload.</param>
         private RenderCommand(RenderOp operation, int id, F64Vector3D point, F64Vector3D heading,
-            f64 value, string state)
+            f64 value, string state, long execution = 0, SkillFrameEvent entry = default,
+            bool cancelled = false, BattleVisualCommand visual = null)
         {
             op = operation;
             actorId = id;
@@ -166,8 +200,53 @@ namespace Oathx.Battle
             direction = heading;
             speed = value;
             animationName = state;
+            executionId = execution;
+            frameEvent = entry;
+            interrupted = cancelled;
+            battleVisual = visual;
             x = point.X;
             z = point.Z;
+        }
+
+        /// <summary>Capture a logical static effect presentation command.</summary>
+        /// <param name="visual">Resolved presentation payload.</param>
+        /// <returns>A frame command with no gameplay callback.</returns>
+        public static RenderCommand CreateBattleVisual(BattleVisualCommand visual)
+        {
+            return new RenderCommand(RenderOp.BattleVisual, visual.targetActorId, default, default,
+                default, null, visual: visual);
+        }
+
+        /// <summary>Create execution animation playback.</summary>
+        /// <param name="actorId">Actor identity.</param>
+        /// <param name="executionId">Execution identity.</param>
+        /// <param name="animation">Animation state.</param>
+        /// <param name="speed">Playback multiplier.</param>
+        /// <returns>Animation command.</returns>
+        public static RenderCommand CreateSkillAnimation(int actorId, long executionId, string animation, f64 speed)
+        {
+            return new RenderCommand(RenderOp.PlayAnimation, actorId, default, default, speed, animation, executionId);
+        }
+
+        /// <summary>Create a timeline event presentation command.</summary>
+        /// <param name="actorId">Actor identity.</param>
+        /// <param name="executionId">Execution identity.</param>
+        /// <param name="evt">Simulation event.</param>
+        /// <returns>Event command.</returns>
+        public static RenderCommand CreateSkillEvent(int actorId, long executionId, SkillFrameEvent evt)
+        {
+            return new RenderCommand(RenderOp.SkillEvent, actorId, default, default, default, null, executionId, evt);
+        }
+
+        /// <summary>Release execution presentation.</summary>
+        /// <param name="actorId">Actor identity.</param>
+        /// <param name="executionId">Execution identity.</param>
+        /// <param name="interrupted">Whether execution was cancelled.</param>
+        /// <returns>Completion command.</returns>
+        public static RenderCommand CreateSkillEnd(int actorId, long executionId, bool interrupted)
+        {
+            return new RenderCommand(RenderOp.SkillEnd, actorId, default, default, default, null,
+                executionId, default, interrupted);
         }
 
         /// <summary>

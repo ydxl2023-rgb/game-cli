@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>战斗外技能学习迁移</title>
+<style>body{max-width:960px;margin:40px auto;padding:0 24px;font:16px/1.7 system-ui;color:#29251e}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:10px;text-align:left}code{background:#eee;padding:2px 5px}img{max-width:400px;width:100%}</style>
+<h1>战斗外技能学习迁移</h1><p>2026-12-08 · 本地版本 · 未包含升级、天赋加点或战斗施放。</p>
+<h2>入口与行为</h2><p>登录进入 Home，点击底部“英雄”。UISkill 使用旧工程独立面板、按钮、技能图标与英雄头像，按 1080×1920 竖屏排列英雄和技能列表。只展示已解锁的玩家英雄；选择不改变 Home 主控英雄。</p>
+<p>SkillList 是可学习目录，Skills 是初始技能。未学项发送学习请求，成功保存后变为“已学习”等级 1。已经学习的技能没有升级按钮。原配置缺少描述时保持空白，缺少图标时使用原作透明 common_empty 图，不编造内容。</p>
+<h2>来源与沿用</h2><table><tr><th>旧来源</th><th>当前实现</th></tr>
+<tr><td>UISkill.lua / UISkillPage.lua / Widgets/UISkill.prefab</td><td>UISkill、VMSkill、UISkillHero、UISkillEntry；使用现有 FancyGrid、VList 和 Metadata。</td></tr>
+<tr><td>XUnitEntity.StudySkill / XSkillEntity</td><td>保留可学目录与等级1语义；客户端不先修改等级，不复制战斗事件和冷却。</td></tr>
+<tr><td>routePlayer.reqStudySkill / hero.studySkill</td><td>ReqStudySkill → 生成 Rpc.StudySkill → LocalServer → DataBaseService 事务。</td></tr>
+<tr><td>propSkill / propSkillAttr / propLanguage</td><td>复用既有 Skill/SkillAttr/LegacyLanguage 配置；旧文本ID先查 LegacyLanguage.CN，再解析生成语言表。</td></tr></table>
+<h2>数据与职责</h2><p>MasterSystem 编排打开、选择与请求。请求使用 heroId、skillId 和现有 sessionToken；LocalServer 校验会话，SQL 校验角色解锁、SkillList 与一级配置。首次学习新增 hero_ranks(kind=0) 并递增玩家 revision；重复请求返回已有等级，不降级、不重复递增。没有新增费用：当前一级 UpgradeConds 全为空。</p>
+<p>回复 SkillResponse 包含 heroId、skillId、level、revision。MasterEntity.ApplySkill 原位更新 HeroEntity，不替换 Home 借用的英雄句柄。登录全量数据沿用现有技能存档读取。没有增加 SkillSystem、Repository、协议队列或数据库迁移。</p>
+<h2>资源制作与重现</h2><p>输入和绑定脚本位于 client/UNITY-CLI/UISkill；预制位于 Assets/Data/Widgets/Skill/UISkill.prefab。通过正式 ugui dry-run/生成及 CLI 组件绑定制作。当前 widget-metadata 的子路径调用不能生成子cell绑定，因此绑定脚本显式配置 root 7、hero 2、skill 7 项 Metadata，顺序与 VM 字段一致。图标必须按 Sprite/Single/alpha 导入，不能仅复制 PNG。</p>
+<h2>旧预制视觉修正</h2><p>按源预制的最终实例覆盖还原29个节点：原纸张卡片788×166与Simple类型、黄色学习按钮Sliced及40/25/40/25边距、头像Mask与边框、头像内缩10、技能图标内缩8、列表间距20。技能名称按原格式合并等级。未学习底板使用原UIGradientGray shader，学习后恢复；图标与按钮不灰显。保留当前仅学习、不升级的业务范围。</p><p>来源审计：<a href="../../../runs/20261208-skill-fidelity/source-audit.json">原预制与有效覆盖</a>；最新验证：<a href="../../../runs/20261208-skill-fidelity/unity-result.txt">实际UI及状态回归</a>。该修正替代初次迁移的底板和布局。</p><h2>验收证据</h2><p><a href="../../../runs/20261208-skill-learning/unity-result.txt">Unity 实际交互</a>、<a href="../../../runs/20261208-skill-learning/acceptance/results.txt">生成 RPC 与 SQLite</a>、<a href="../../../runs/20261208-skill-learning/code.json">代码检查</a>、<a href="../../../runs/20261208-skill-learning/architecture.json">架构检查</a>。</p>
+<p>覆盖初始4技能→学习11004后5技能、学习行保持可见、已学隐藏按钮、重复请求、非法技能/锁定英雄、英雄句柄保持、关闭重开、返回登录清理、数据库重开及重登恢复。测试使用 runs 下独立 profile，不修改玩家存档。临时 Editor 探针仅归档，不留在 Assets。</p>
+<p><img src="../../../runs/20261208-skill-fidelity/fidelity.png" alt="实际学习成功画面"></p>
+<h2>边界</h2><p>尚未验证 Player 构建及移动设备。当前旧配置非玩家角色40001的20001技能没有一级配置，服务端拒绝该项；本轮不补造旧数据。原作缺失的费用、升级、天赋点与重置规则不在本次实现内。</p></html>

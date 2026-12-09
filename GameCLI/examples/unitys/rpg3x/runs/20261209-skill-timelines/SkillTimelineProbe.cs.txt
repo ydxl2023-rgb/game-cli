@@ -1,0 +1,213 @@
+﻿using Newtonsoft.Json;
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Oathx.Battle;
+using Oathx.Battle.Maths;
+using Oathx.Core;
+using Oathx.Entity;
+using Oathx.Rpc;
+using Oathx.Widget;
+using Oathx.Sql;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class SkillTimelineProbe
+{
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern bool SetForegroundWindow(IntPtr hWnd);
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
+    const string Output = "../runs/20261209-skill-timelines/unity-result.txt";
+    static LocalServer server;
+    static SkillTimelineProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/SkillTimelineProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        string action = File.ReadAllText(marker).Trim(); File.Delete(marker);
+        if (action == "audit")
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack01.prefab");
+            File.WriteAllText("../runs/20261209-skill-timelines/missing-scripts.txt", "Attack1 missing scripts=" + prefab.GetComponentsInChildren<Transform>(true).Sum(v => GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(v.gameObject)));
+            File.WriteAllLines("../runs/20261209-skill-timelines/material-audit.txt", prefab.GetComponentsInChildren<Renderer>(true)
+                .SelectMany(v => v.sharedMaterials).Distinct().Select(m => !m ? "NULL MATERIAL" : AssetDatabase.GetAssetPath(m) + " shader=" + m.shader.name + " supported=" + m.shader.isSupported + " errors=" + string.Join(";", ShaderUtil.GetShaderMessages(m.shader).Select(e => e.message))));
+            File.WriteAllLines("../runs/20261209-skill-timelines/null-slots.txt", prefab.GetComponentsInChildren<ParticleSystemRenderer>(true)
+                .Where(v => v.sharedMaterials.Any(m => !m)).Select(v => v.name + " enabled=" + v.enabled + " mode=" + v.renderMode + " trails=" + v.GetComponent<ParticleSystem>().trails.enabled));
+            return;
+        }
+        if (action == "export") { SkillTimelineExporter.Export(); return; }
+        if (action == "prepare")
+        {
+            const string materialPath = "Assets/Data/Widgets/Skill/SkillUnlearned.mat";
+            if (!AssetDatabase.LoadAssetAtPath<Material>(materialPath))
+                AssetDatabase.CreateAsset(new Material(Shader.Find("UI/UIGradientGray")), materialPath);
+            AssetDatabase.SaveAssets();
+            foreach (var icon in Directory.GetFiles("Assets/Data/Widgets/Skill/Icons", "*.png"))
+            {
+                var importer = (TextureImporter)AssetImporter.GetAtPath(icon.Replace('\\', '/'));
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.alphaIsTransparency = true;
+                importer.SaveAndReimport();
+            }
+
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(AssetDatabase.GUIDToAssetPath("9cc22a46d753150469d6fd31221de411"));
+            return;
+        }
+        if (!EditorApplication.isPlaying) return;
+        File.WriteAllText(Output, "RUNNING\n");
+        XCoroutine.Run(Guard(Verify()));
+    }
+    static IEnumerator Guard(IEnumerator routine)
+    {
+        while (true)
+        {
+            bool more;
+            try { more = routine.MoveNext(); }
+            catch (Exception e) { File.AppendAllText(Output, "FAIL " + e); Debug.LogException(e); yield break; }
+            if (!more) yield break;
+            yield return routine.Current;
+        }
+    }
+    static IEnumerator Verify()
+    {
+        Application.runInBackground = true;
+        Rpg3xIntegration.SetGameView();
+        float deadline = Time.realtimeSinceStartup + 30;
+        while (!UnityEngine.Object.FindObjectOfType<UILogin>() && Time.realtimeSinceStartup < deadline) yield return null;
+        yield return new WaitForSecondsRealtime(1);
+        string root = Path.GetFullPath("../runs/20261209-skill-timelines/profile-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        server = new LocalServer(root, Application.version);
+        XNetRpc.BindSession(XRpcType.Http, new XLocalSession(server));
+        XNetRpc.BindSession(XRpcType.Tcp, new XLocalSession(server));
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 90;
+        while ((!UnityEngine.Object.FindObjectOfType<UIHome>() || UnityEngine.Object.FindObjectOfType<UILogin>()) && Time.realtimeSinceStartup < deadline) yield return null;
+        yield return null; yield return null;
+        yield return null;
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        var hero = master.GetHero(master.mainHeroId);
+        var system = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<HomeSystem>();
+        var world = (HomeWorld)typeof(HomeSystem).GetField("world", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(system);
+        var logic = (HomeVirtualWorld)world.virtualWorld;
+        var view = (Transform)typeof(HomeWorld).GetField("actorView", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(world);
+        var animator = view.GetComponentInChildren<Animator>();
+        Require(animator.runtimeAnimatorController.animationClips.All(v => v.events.Length == 0), "runtime animation events removed");
+        var runtime = (AnimatorOverrideController)animator.runtimeAnimatorController;
+        Require(runtime["Attack1"].length == .5f, "original Boy01 Attack1 duration preserved");
+        var catalog = JsonConvert.DeserializeObject<Oathx.Battle.Render.SkillPresentationCatalog>(File.ReadAllText("Assets/Data/SkillTimelines/catalog.json"));
+        Require(catalog.skills.Count == 8, "all eight sword-shield timelines exported");
+        var login = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
+        foreach(var id in Enumerable.Range(11001,8))
+        {
+            if(!hero.TryGetSkill(id,out _))
+            {
+                Rpc.StudySkill(new ReqStudySkill { heroId=hero.heroId, skillId=id,sessionToken=login.sessionToken });
+                deadline=Time.realtimeSinceStartup+5;
+                while(!hero.TryGetSkill(id,out _) && Time.realtimeSinceStartup<deadline) yield return null;
+                Require(hero.TryGetSkill(id,out _), "learn through RPC "+id);
+            }
+        }
+        foreach(var entry in catalog.skills)
+        {
+            foreach(var data in entry.effects)
+            {
+                var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(data.path);
+                Require(prefab && prefab.GetComponentsInChildren<Transform>(true).Sum(v=>GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(v.gameObject))==0,"original effect has no missing scripts "+data.path);
+            }
+        }
+        var captured = new System.Collections.Generic.List<SkillFrameEvent>();
+        logic.actor.skillEvent += (executionId,entry) => captured.Add(entry);
+        int hits=0;
+        logic.skillHit += (actorId,executionId,dataId)=>hits++;
+        for(int slot=0;slot<8;slot++)
+        {
+            int id=11001+slot;
+            string animation=Config.Excel.skillConfig[id].Clip;
+            var definition=catalog.skills.Single(v=>v.animation==animation);
+            captured.Clear();
+            int beforeHits=hits;
+            Require(world.RequestSkillSlot(slot),"request slot "+slot);
+            yield return new WaitForSecondsRealtime(.06f);
+            var execution=logic.actor.currentSkillExecution;
+            Require(execution!=null && execution.animation==animation,"logical execution "+animation);
+            float shotTime=animation=="Charge" ? .3f : (float)definition.events.Where(v=>v.kind==SkillEventKind.Effect).Last().time+.08f;
+            yield return new WaitForSecondsRealtime(Mathf.Max(0,shotTime-.06f));
+            foreach(var data in definition.effects)
+            {
+                string name=Path.GetFileNameWithoutExtension(data.path)+"(Clone)";
+                Require(view.GetComponentsInChildren<Transform>(true).Any(v=>v.name==name),"correct original effect "+animation+" "+name);
+            }
+            ScreenCapture.CaptureScreenshot(Path.GetFullPath("../runs/20261209-skill-timelines/"+animation+".png"));
+            yield return new WaitForEndOfFrame();
+            yield return new WaitForSecondsRealtime((float)definition.duration+.2f);
+            Require(logic.actor.currentSkillExecution==null,"execution ends "+animation);
+            if(animation=="Charge") Require(!animator.GetCurrentAnimatorStateInfo(0).IsName("Charge"),"Charge returns from looping animation after logical completion");
+            var expected=definition.events.OrderBy(v=>v.time).Select(v=>v.kind+":"+v.dataId).ToArray();
+            Require(captured.Select(v=>v.kind+":"+v.dataId).SequenceEqual(expected),"exact authored event order/count "+animation);
+            Require(hits-beforeHits==definition.events.Count(v=>v.kind==SkillEventKind.Hit),"authored hit count "+animation);
+            yield return new WaitForSecondsRealtime(1);
+        }
+        yield return new WaitForSecondsRealtime(6);
+        Require(!view.GetComponentsInChildren<Transform>(true).Any(v=>v.name.StartsWith("Sword01_") && v.name.EndsWith("(Clone)")),"all finite particle tails complete");
+        logic.actor.ResetSkillCooldown(11004);
+        captured.Clear();
+        animator.enabled=false;
+        world.RequestSkillSlot(3);
+        yield return new WaitForSecondsRealtime(1.5f);
+        Require(captured.Count(v=>v.kind==SkillEventKind.Effect)==2 && captured.Count(v=>v.kind==SkillEventKind.Hit)==1,"Attack4 logical two-stage effect and hit independent of Animator");
+        animator.enabled=true;
+        logic.actor.ResetSkillCooldown(11003);
+        captured.Clear();
+        world.RequestSkillSlot(2);
+        yield return new WaitForSecondsRealtime(.06f);
+        logic.actor.InterruptSkill();
+        yield return new WaitForSecondsRealtime(1);
+        Require(captured.All(v=>v.kind==SkillEventKind.Sound),"interrupt before Attack3 hit cancels remaining timeline");
+        XPluginUtility.FireEvent(new ReturnToLogin());
+        deadline = Time.realtimeSinceStartup + 30;
+        while (!UnityEngine.Object.FindObjectOfType<UILogin>() && Time.realtimeSinceStartup < deadline) yield return null;
+        yield return null; yield return null;
+        Require(!view, "world shutdown releases actor and owned resources");
+        Require(!UnityEngine.Object.FindObjectsOfType<ParticleSystem>().Any(v => v.transform.root.name == "Sword01_Attack01(Clone)"), "world shutdown leaves no detached effect");
+        File.AppendAllText(Output, "PASS ALL\n");
+        server.Dispose();
+    }
+    static Transform FindRow(UISkill page, int skillId)
+    {
+        var name = CommonText.GetLegacy(Config.Excel.skillConfig[skillId].Name);
+        return page.GetComponentsInChildren<Text>().Single(v => v.name == "SkillName" && v.text.EndsWith(" " + name)).transform.parent;
+    }
+    static void Click(Button button)
+    {
+        Require(button && button.interactable, "button available: " + button.name);
+        Canvas.ForceUpdateCanvases();
+        var rect = (RectTransform)button.transform;
+        var data = new PointerEventData(EventSystem.current) { position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center)) };
+        var hits = new System.Collections.Generic.List<RaycastResult>();
+        EventSystem.current.RaycastAll(data, hits);
+        Require(hits.Count > 0 && hits[0].gameObject.GetComponentInParent<Button>() == button, "actual raycast reaches " + button.name);
+        ExecuteEvents.Execute(button.gameObject, data, ExecuteEvents.pointerClickHandler);
+    }
+    static void ClickLogin()
+    {
+        var login = UnityEngine.Object.FindObjectOfType<UILogin>();
+        Require(login, "Login widget available");
+        Click(login.GetComponentsInChildren<Button>().Single(v => v.name == "Enter"));
+    }
+    static void Require(bool condition, string message)
+    {
+        if (!condition) throw new Exception(message);
+        File.AppendAllText(Output, "PASS " + message + "\n");
+    }
+}
+
+
