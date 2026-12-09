@@ -890,10 +890,12 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <param name="forge">Forge rule owner.</param>
     /// <param name="action">Requested business operation.</param>
     /// <param name="tasks">Current task prerequisites.</param>
+    /// <param name="battleOccupied">Whether a battle runtime currently occupies the village.</param>
     /// <returns>Zero on success or a localized rejection.</returns>
-    public int ExecuteBlacksmith(BlacksmithEntity forge, BlacksmithAction action, TaskCollectionEntity tasks)
+    public int ExecuteBlacksmith(BlacksmithEntity forge, BlacksmithAction action, TaskCollectionEntity tasks,
+        bool battleOccupied)
     {
-        if (action == BlacksmithAction.Sell && RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
+        if (action == BlacksmithAction.Sell && battleOccupied)
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
         var next = Snapshot();
@@ -911,10 +913,11 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <summary>Commits the exact counter action using the existing single village transaction.</summary>
     /// <param name="forge">Owner of the current transient reservation.</param>
     /// <param name="purchaseId">Exact purchase whose actor arrived at the counter.</param>
+    /// <param name="battleOccupied">Whether a battle runtime currently occupies the village.</param>
     /// <returns>Zero only when the exchange committed.</returns>
-    public int CompleteEquipmentPurchase(BlacksmithEntity forge, string purchaseId)
+    public int CompleteEquipmentPurchase(BlacksmithEntity forge, string purchaseId, bool battleOccupied)
     {
-        if (RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
+        if (battleOccupied)
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
         var order = forge.CapturePurchases().FirstOrDefault(item => item.purchaseId == purchaseId);

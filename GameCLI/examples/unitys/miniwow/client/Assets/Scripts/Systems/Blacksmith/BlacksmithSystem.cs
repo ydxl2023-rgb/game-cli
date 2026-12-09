@@ -322,7 +322,8 @@ public sealed class BlacksmithSystem : RuntimeSystem
         var entity = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        int result = home.village.ExecuteBlacksmith(entity, message.action, tasks);
+        bool battleOccupied = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
+        int result = home.village.ExecuteBlacksmith(entity, message.action, tasks, battleOccupied);
         var ui = UISystem.GetSingleton();
         if (result == 0)
         {

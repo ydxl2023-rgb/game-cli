@@ -162,7 +162,8 @@ public sealed class HomeEquipmentPurchaseRuntime
             if (!order.committed && route.arrivedSeconds >= setting.PurchaseCommitSeconds)
             {
                 var before = forge.CaptureAttributes(home.village, order.heroId);
-                int result = home.village.CompleteEquipmentPurchase(forge, order.purchaseId);
+                bool battleOccupied = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
+                int result = home.village.CompleteEquipmentPurchase(forge, order.purchaseId, battleOccupied);
                 if (result != 0)
                 {
                     Fail(forge, order, result);
