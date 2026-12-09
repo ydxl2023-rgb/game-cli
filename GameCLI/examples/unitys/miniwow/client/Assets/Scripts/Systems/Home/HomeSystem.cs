@@ -279,38 +279,50 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="widget">The Home page supplied by the UI framework.</param>
     private void OnHomeOpened(UIHome widget)
     {
-        if (!widget)
-            throw new System.InvalidOperationException("Home page could not be loaded.");
+        if (widget)
+        {
+            var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            widget.Invalidate(entity.Snapshot());
+            widget.ShowMap(false);
 
-        var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        widget.Invalidate(entity.Snapshot());
-        widget.ShowMap(false);
-
-        var runtime = GetRuntime();
-        runtime.BindHome(widget);
-        runtime.SetInputEnabled(false);
-        UISystem.GetSingleton().OpenWidget<UIHomeOpening>(OnOpeningOpened);
-
+            var runtime = GetRuntime();
+            runtime.BindHome(widget);
+            runtime.SetInputEnabled(false);
+            UISystem.GetSingleton().OpenWidget<UIHomeOpening>(OnOpeningOpened);
+        }
+        else
+        {
+            Debug.LogError("Home page could not be loaded. Returning to Login.");
+            XPluginUtility.PostEvent(new ReturnToLogin { failed = true });
+        }
     }
 
     /// <summary>Opens the original intro after Home owns its scene and page.</summary>
     /// <param name="widget">The initialized opening overlay.</param>
     private void OnOpeningOpened(UIHomeOpening widget)
     {
-        var runtime = GetRuntime();
-        runtime.BindOpening(widget);
-        var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        entity.opening.Reconcile(tasks);
-        XPluginUtility.FireEvent(new TaskRewardsRegistered { receiver = entity.village });
-        VillageTaskObservations.ReportProgress(entity.village);
-        if (entity.opening.taskCompleted)
-            HomeOpeningRuntime.ReportCompletion(entity.opening);
+        if (widget)
+        {
+            var runtime = GetRuntime();
+            runtime.BindOpening(widget);
+            var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+            entity.opening.Reconcile(tasks);
+            XPluginUtility.FireEvent(new TaskRewardsRegistered { receiver = entity.village });
+            VillageTaskObservations.ReportProgress(entity.village);
+            if (entity.opening.taskCompleted)
+                HomeOpeningRuntime.ReportCompletion(entity.opening);
 
-        UISystem.GetSingleton().OpenWidget<UIHomeBuildingEntries>(OnHospitalEntryOpened);
-        UISystem.GetSingleton().OpenWidget<UIHomeRecruitEntry>(OnRecruitEntryOpened);
-        RefreshOpening();
-        XPluginUtility.FireEvent(new HomeReady());
+            UISystem.GetSingleton().OpenWidget<UIHomeBuildingEntries>(OnHospitalEntryOpened);
+            UISystem.GetSingleton().OpenWidget<UIHomeRecruitEntry>(OnRecruitEntryOpened);
+            RefreshOpening();
+            XPluginUtility.FireEvent(new HomeReady());
+        }
+        else
+        {
+            Debug.LogError("Home opening page could not be loaded. Returning to Login.");
+            XPluginUtility.PostEvent(new ReturnToLogin { failed = true });
+        }
     }
 
     /// <summary>Advances the current movie or dialogue boundary.</summary>
