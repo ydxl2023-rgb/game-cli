@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Oathx.Battle;
 using Oathx.Battle.Render;
 using Oathx.Core;
+using Oathx.Widget;
 using Oathx.Pathfinder;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -46,6 +47,9 @@ public sealed class HomeDisplayWorld : DisplayWorld
     /// Runtime walkable grid presentation.
     /// </summary>
     private HomeGridView gridView;
+
+    /// <summary>Scene lighting driven only by received world time.</summary>
+    private HomeDaylight daylight;
 
     /// <summary>
     /// Owned controls root.
@@ -111,6 +115,8 @@ public sealed class HomeDisplayWorld : DisplayWorld
         bindControls = null;
         gridView?.Dispose();
         gridView = null;
+        daylight?.Dispose();
+        daylight = null;
 
         if (root)
             UnityEngine.Object.Destroy(root);
@@ -129,6 +135,9 @@ public sealed class HomeDisplayWorld : DisplayWorld
     public override void Update(float deltaTime, float interpolation)
     {
         base.Update(deltaTime, interpolation);
+
+        if (state == DisplayWorldState.Running)
+            daylight?.Update(deltaTime);
 
         if (state == DisplayWorldState.Running && TryGetView(actorId, out var view))
             gridView?.Update(view.position);
@@ -193,6 +202,15 @@ public sealed class HomeDisplayWorld : DisplayWorld
 
             return true;
         }, Fail);
+    }
+
+    /// <summary>Display time delivered by the logical frame stream.</summary>
+    /// <param name="value">Authoritative calendar sample.</param>
+    protected override void OnWorldTimeChanged(WorldTime value)
+    {
+        daylight?.SetTime(value);
+        if (UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var widget))
+            widget.ShowWorldTime(value);
     }
 
     /// <summary>
@@ -262,6 +280,21 @@ public sealed class HomeDisplayWorld : DisplayWorld
             }
 
             SceneManager.SetActiveScene(scene);
+            Light sun = null;
+            foreach (var item in scene.GetRootGameObjects())
+            {
+                foreach (var light in item.GetComponentsInChildren<Light>())
+                {
+                    if (light.type == LightType.Directional && light.enabled
+                        && (!sun || light.intensity > sun.intensity))
+                        sun = light;
+                }
+            }
+
+            if (!sun)
+                throw new InvalidOperationException("Home directional light is missing.");
+
+            daylight = new HomeDaylight(sun, (HomeWorldConfigure)configure);
             controller.ResetView();
             var homeListener = controller.GetComponent<AudioListener>();
             if (homeListener)

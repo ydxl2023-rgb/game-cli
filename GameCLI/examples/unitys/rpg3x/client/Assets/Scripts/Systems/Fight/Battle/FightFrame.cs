@@ -82,7 +82,10 @@ namespace Oathx.Battle
         SkillEnd,
 
         /// <summary>Static battle effect presentation.</summary>
-        BattleVisual
+        BattleVisual,
+
+        /// <summary>Publish authoritative calendar state.</summary>
+        WorldTime
     }
 
     /// <summary>
@@ -150,6 +153,10 @@ namespace Oathx.Battle
         public BattleVisualCommand battleVisual
         { get; }
 
+        /// <summary>Authoritative calendar sample.</summary>
+        public WorldTime worldTime
+        { get; }
+
         /// <summary>Whether execution ended by cancellation.</summary>
         public bool interrupted
         { get; }
@@ -175,6 +182,7 @@ namespace Oathx.Battle
             frameEvent = default;
             interrupted = false;
             battleVisual = null;
+            worldTime = default;
         }
 
         /// <summary>
@@ -190,9 +198,10 @@ namespace Oathx.Battle
         /// <param name="entry">Timeline event payload.</param>
         /// <param name="cancelled">Whether execution was interrupted.</param>
         /// <param name="visual">Static effect presentation payload.</param>
+        /// <param name="calendar">Immutable calendar sample.</param>
         private RenderCommand(RenderOp operation, int id, F64Vector3D point, F64Vector3D heading,
             f64 value, string state, long execution = 0, SkillFrameEvent entry = default,
-            bool cancelled = false, BattleVisualCommand visual = null)
+            bool cancelled = false, BattleVisualCommand visual = null, WorldTime calendar = default)
         {
             op = operation;
             actorId = id;
@@ -204,8 +213,17 @@ namespace Oathx.Battle
             frameEvent = entry;
             interrupted = cancelled;
             battleVisual = visual;
+            worldTime = calendar;
             x = point.X;
             z = point.Z;
+        }
+
+        /// <summary>Capture a calendar update without an actor target.</summary>
+        /// <param name="value">Authoritative calendar sample.</param>
+        /// <returns>Calendar frame command.</returns>
+        public static RenderCommand CreateWorldTime(WorldTime value)
+        {
+            return new RenderCommand(RenderOp.WorldTime, 0, default, default, default, null, calendar: value);
         }
 
         /// <summary>Capture a logical static effect presentation command.</summary>

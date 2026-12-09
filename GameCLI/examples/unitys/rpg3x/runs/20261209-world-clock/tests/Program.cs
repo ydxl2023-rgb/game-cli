@@ -1,0 +1,36 @@
+using Oathx.Battle;
+using Oathx.Battle.Maths;
+void Check(bool ok,string label) { if(!ok) throw new Exception(label); Console.WriteLine("PASS "+label); }
+var config=new WorldTimeConfigure();
+var clock=new WorldClock(config);
+Check(clock.time.year==1 && clock.time.month==1 && clock.time.day==1 && clock.time.hour==6,"starts spring year1 day1 06:00");
+clock.Update(f64.One);
+Check(clock.time.minute==3,"8 real minutes/day gives 3 game minutes/second");
+clock.Update(f64.FromInt(479));
+Check(clock.time.day==2 && clock.time.hour==6 && clock.time.minute==0,"480 seconds advances exactly one day");
+var slow=new WorldClock(new WorldTimeConfigure{realMinutesPerDay=f64.FromInt(16)});
+slow.Update(f64.FromInt(480));
+Check(slow.time.day==1 && slow.time.hour==18,"16-minute configuration halves calendar speed");
+var order=new List<long>();
+clock=new WorldClock(config); clock.minuteChanged+=t=>order.Add(t.totalMinutes);
+clock.Update(f64.FromInt(10));
+Check(order.Count==30 && order.SequenceEqual(Enumerable.Range(361,30).Select(v=>(long)v)),"multi-minute update emits every crossed boundary once");
+clock=new WorldClock(config); clock.Update(f64.FromInt(240));
+Check(clock.time.phase==WorldDayPhase.Dusk && clock.time.hour==18,"dusk boundary");
+clock.Update(f64.FromInt(40)); Check(clock.time.phase==WorldDayPhase.Night,"night boundary");
+clock.Update(f64.FromInt(80)); Check(clock.time.day==2 && clock.time.hour==0 && clock.time.phase==WorldDayPhase.Night,"midnight date boundary");
+clock.Update(f64.FromInt(120)); Check(clock.time.phase==WorldDayPhase.Day,"sunrise boundary");
+clock=new WorldClock(config); clock.Update(f64.FromInt(9*480));
+Check(clock.time.month==4 && clock.time.season==WorldSeason.Summer,"summer transition");
+clock.Update(f64.FromInt(9*480)); Check(clock.time.season==WorldSeason.Autumn,"autumn transition");
+clock.Update(f64.FromInt(9*480)); Check(clock.time.season==WorldSeason.Winter,"winter transition");
+clock.Update(f64.FromInt(9*480)); Check(clock.time.year==2 && clock.time.month==1 && clock.time.day==1,"year rollover");
+clock=new WorldClock(config); var step=f64.Ratio(1,30); for(int i=0;i<14401;i++) clock.Update(step);
+Check(clock.time.day==2 && clock.time.hour==6 && clock.time.minute==0,"30Hz fixed-point day boundary within one tick");
+var restored=new WorldClock(config,clock.elapsedSeconds); clock.Update(step); restored.Update(step);
+Check(clock.time.totalMinutes==restored.time.totalMinutes && clock.elapsedSeconds==restored.elapsedSeconds,"checkpoint retains fixed-point remainder");
+var previous=clock.time.totalMinutes; Check(!clock.Update(f64.Zero) && clock.time.totalMinutes==previous,"zero delta does not advance");
+config.realMinutesPerDay=f64.FromInt(100); restored.Update(f64.One); clock.Update(f64.One);
+Check(clock.time.totalMinutes==restored.time.totalMinutes,"configuration copied at construction");
+try { new WorldClock(new WorldTimeConfigure{realMinutesPerDay=f64.Zero}); throw new Exception("invalid rate accepted"); } catch(ArgumentOutOfRangeException) { Console.WriteLine("PASS invalid day duration rejected"); }
+Console.WriteLine("PASS ALL");

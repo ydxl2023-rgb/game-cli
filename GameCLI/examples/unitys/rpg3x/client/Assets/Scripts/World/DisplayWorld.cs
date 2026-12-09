@@ -51,6 +51,10 @@ namespace Oathx.Battle.Render
     /// </summary>
     public abstract class DisplayWorld : XActionStateMachine
     {
+        /// <summary>Latest calendar received from the logical frame stream.</summary>
+        public WorldTime worldTime
+        { get; private set; }
+
         /// <summary>
         /// Owned actor shapes indexed by logical identity.
         /// </summary>
@@ -184,6 +188,13 @@ namespace Oathx.Battle.Render
 
             foreach (var cmd in frame.commands)
             {
+                if (cmd.op == RenderOp.WorldTime)
+                {
+                    worldTime = cmd.worldTime;
+                    OnWorldTimeChanged(worldTime);
+                    continue;
+                }
+
                 if (cmd.op == RenderOp.BattleVisual)
                 {
                     battlePresentation.Apply(cmd.battleVisual);
@@ -271,6 +282,12 @@ namespace Oathx.Battle.Render
                 shapes.Clear();
                 OnShutdown();
             }
+        }
+
+        /// <summary>Present a received calendar update.</summary>
+        /// <param name="value">Logical calendar sample.</param>
+        protected virtual void OnWorldTimeChanged(WorldTime value)
+        {
         }
 
         /// <summary>

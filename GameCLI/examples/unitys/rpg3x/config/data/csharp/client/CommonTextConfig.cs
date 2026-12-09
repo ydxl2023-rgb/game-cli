@@ -79,6 +79,14 @@ namespace Config
         public const int SKILL_CAST_COOLDOWN = 1028;
         public const int SKILL_CAST_NO_TARGET = 1029;
         public const int SKILL_CAST_UNAVAILABLE = 1030;
+        public const int HOME_WORLD_TIME = 1031;
+        public const int HOME_SEASON_SPRING = 1032;
+        public const int HOME_SEASON_SUMMER = 1033;
+        public const int HOME_SEASON_AUTUMN = 1034;
+        public const int HOME_SEASON_WINTER = 1035;
+        public const int HOME_PHASE_DAY = 1036;
+        public const int HOME_PHASE_DUSK = 1037;
+        public const int HOME_PHASE_NIGHT = 1038;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

@@ -1,0 +1,19 @@
+PASS starts spring year1 day1 06:00
+PASS 8 real minutes/day gives 3 game minutes/second
+PASS 480 seconds advances exactly one day
+PASS 16-minute configuration halves calendar speed
+PASS multi-minute update emits every crossed boundary once
+PASS dusk boundary
+PASS night boundary
+PASS midnight date boundary
+PASS sunrise boundary
+PASS summer transition
+PASS autumn transition
+PASS winter transition
+PASS year rollover
+PASS 30Hz fixed-point day boundary within one tick
+PASS checkpoint retains fixed-point remainder
+PASS zero delta does not advance
+PASS configuration copied at construction
+PASS invalid day duration rejected
+PASS ALL

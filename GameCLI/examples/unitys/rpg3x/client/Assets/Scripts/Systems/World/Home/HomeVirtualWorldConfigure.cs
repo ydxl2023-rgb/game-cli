@@ -8,6 +8,10 @@ using Oathx.Pathfinder;
 /// </summary>
 public sealed class HomeVirtualWorldConfigure : WorldConfigure
 {
+    /// <summary>Calendar settings resolved by the product bridge.</summary>
+    public WorldTimeConfigure time
+    { get; set; } = new WorldTimeConfigure();
+
     /// <summary>
     /// Baked navigation data.
     /// </summary>
