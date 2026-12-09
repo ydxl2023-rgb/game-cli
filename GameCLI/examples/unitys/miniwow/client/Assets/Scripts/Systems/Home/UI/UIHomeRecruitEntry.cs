@@ -57,11 +57,10 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
-        var saved = home.village.Snapshot();
         var canvas = GetComponentInParent<Canvas>();
         for (int index = 0; index < steps.Length; index++)
         {
-            bool visible = recruit.CanShowWorldEntry(steps[index], index < 2, saved, tasks, home);
+            bool visible = home.village.CanShowRecruitWorldEntry(recruit, steps[index], index < 2, tasks, home);
 
             Vector3 point = scene.GetScreenPoint(index);
             bubbles[index].gameObject.SetActive(visible && point.z > 0);

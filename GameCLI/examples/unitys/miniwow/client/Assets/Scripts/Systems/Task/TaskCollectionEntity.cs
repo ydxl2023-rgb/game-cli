@@ -131,6 +131,14 @@ public sealed class TaskCollectionEntity : XEntity
         return tasks.TryGetValue(id, out var task) && task.status == TaskStatus.Claimed;
     }
 
+    /// <summary>Checks an issued active task without copying the task collection.</summary>
+    /// <param name="id">Original task identity.</param>
+    /// <returns>Whether this task currently accepts progress.</returns>
+    public bool IsActive(int id)
+    {
+        return tasks.TryGetValue(id, out var task) && task.status == TaskStatus.Active;
+    }
+
     /// <summary>Tracks chapter rewards, configured capability order, then remaining issued tasks.</summary>
     /// <returns>The selected task, or null when no supported task remains.</returns>
     public TaskEntity GetTrackedTask()

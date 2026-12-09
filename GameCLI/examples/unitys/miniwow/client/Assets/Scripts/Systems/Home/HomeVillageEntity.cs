@@ -299,6 +299,19 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         return JsonConvert.DeserializeObject<HomeVillageSave>(JsonConvert.SerializeObject(state));
     }
 
+    /// <summary>Checks the live recruitment rule without copying village inventory or fight reports.</summary>
+    /// <param name="recruit">Existing recruitment rule owner.</param>
+    /// <param name="stepId">Authored bubble interaction.</param>
+    /// <param name="resident">Whether the resident selects its current eligible conversation.</param>
+    /// <param name="tasks">Current task prerequisites.</param>
+    /// <param name="home">Current actor identities and arrival states.</param>
+    /// <returns>Whether this world entry is currently available.</returns>
+    public bool CanShowRecruitWorldEntry(RecruitEntity recruit, int stepId, bool resident,
+        TaskCollectionEntity tasks, HomeEntity home)
+    {
+        return recruit.CanShowWorldEntry(stepId, resident, state, tasks, home);
+    }
+
     /// <summary>Commits one valid immediate deploy or undeploy operation.</summary>
     /// <param name="entry">Owner of deployment validation and local rules.</param>
     /// <param name="heroId">Actually owned hero selected by the player.</param>

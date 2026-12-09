@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using Newtonsoft.Json;
 
-/// <summary>Inn operations reuse the existing atomic village transaction boundary.</summary>
+/// <summary>Inn operations persist through the existing village save owner.</summary>
 public sealed partial class HomeVillageEntity
 {
     /// <summary>Reads actual service ownership without cloning inventory or reports.</summary>
@@ -20,19 +20,43 @@ public sealed partial class HomeVillageEntity
         return JsonConvert.DeserializeObject<InnVisitSave[]>(JsonConvert.SerializeObject(state.inn.visits.Values));
     }
 
+    /// <summary>Reads a visit's clock without exposing the mutable service record.</summary>
+    /// <param name="heroId">Actual visitor identity.</param>
+    /// <param name="phase">Current visit stage.</param>
+    /// <param name="startTicks">Frozen paid start time.</param>
+    /// <param name="endTicks">Frozen paid deadline.</param>
+    /// <returns>Whether the hero has a visit record.</returns>
+    public bool TryGetInnVisitTiming(int heroId, out InnVisitPhase phase, out long startTicks, out long endTicks)
+    {
+        phase = InnVisitPhase.Complete;
+        startTicks = 0;
+        endTicks = 0;
+        if (!state.inn.visits.TryGetValue(heroId, out var visit))
+            return false;
+
+        phase = visit.phase;
+        startTicks = visit.startTicks;
+        endTicks = visit.endTicks;
+
+        return true;
+    }
+
     /// <summary>Commits actual paid deadlines and online work without involving an open page.</summary>
     /// <param name="inn">Inn business rule owner.</param>
     /// <param name="tasks">Feature prerequisites.</param>
     /// <param name="busyHeroes">Actual higher-priority action owners.</param>
     /// <param name="paused">Whether the world is owned by gathering or combat.</param>
+    /// <param name="producedProductId">Successfully saved batch output, or zero when none was produced.</param>
     /// <returns>Whether a real state transition committed.</returns>
-    public bool AdvanceInn(InnEntity inn, TaskCollectionEntity tasks, int[] busyHeroes, bool paused)
+    public bool AdvanceInn(InnEntity inn, TaskCollectionEntity tasks, int[] busyHeroes, bool paused,
+        out int producedProductId)
     {
-        var next = Snapshot();
-        if (!inn.Advance(next, this, tasks, DateTime.UtcNow.Ticks, busyHeroes, paused))
+        producedProductId = 0;
+        if (!inn.Advance(state, this, tasks, DateTime.UtcNow.Ticks, busyHeroes, paused, out int productId))
             return false;
 
-        Commit(next);
+        Commit(state);
+        producedProductId = productId;
 
         return true;
     }

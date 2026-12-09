@@ -104,7 +104,7 @@ public static class MiniwowInnProbe
             Assert(paid.phase == InnVisitPhase.Dining && paid.endTicks > paid.startTicks, "paid finite deadline");
             Assert(village.Count(77111) == 0 && village.hero.gold == 983, "actual arrival charges once");
             Assert(!village.CancelInn(inn, setting.HeroID), "paid service cannot be cancelled");
-            Assert(!village.AdvanceInn(inn, tasks, Array.Empty<int>(), true), "future paid deadline stays active");
+            Assert(!village.AdvanceInn(inn, tasks, Array.Empty<int>(), true, out _), "future paid deadline stays active");
             village = FinishRulesVisit(key, village, inn, tasks, setting.HeroID, fixtures);
             Assert(village.Snapshot().energyPercent == 100 && village.Snapshot().innMeals == 1,
                 "deadline recovery and observation persist");
@@ -116,7 +116,7 @@ public static class MiniwowInnProbe
             settled.phase = InnVisitPhase.Dining;
             settled.endTicks = DateTime.UtcNow.AddSeconds(-1).Ticks;
             village = RestoreRulesFixture(key, data, fixtures);
-            Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), true), "replayed receipt releases service");
+            Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), true, out _), "replayed receipt releases service");
             Assert(village.Snapshot().innMeals == 1 && village.hero.gold == 983,
                 "replayed completion cannot count or charge twice");
 
@@ -285,7 +285,7 @@ public static class MiniwowInnProbe
 
         Assert(village.ArriveInn(inn, tasks, waiting), "production wait-point arrival accepted");
         Assert(!village.ArriveInn(inn, tasks, waiting), "duplicate wait arrival rejected");
-        Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), false), "eligible waiter reserves a seat");
+        Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), false, out _), "eligible waiter reserves a seat");
         visit = village.CaptureInnVisits().Single(item => item.heroId == heroId);
         Assert(visit.phase == InnVisitPhase.GoingToRest, "reserved service still requires rest-point arrival");
 
@@ -316,10 +316,10 @@ public static class MiniwowInnProbe
         var data = village.Snapshot();
         data.inn.visits[heroId].endTicks = DateTime.UtcNow.AddSeconds(-1).Ticks;
         var restored = RestoreRulesFixture(key, data, fixtures);
-        Assert(restored.AdvanceInn(inn, tasks, Array.Empty<int>(), true), "due service completes through production");
+        Assert(restored.AdvanceInn(inn, tasks, Array.Empty<int>(), true, out _), "due service completes through production");
         var visit = restored.CaptureInnVisits().Single(item => item.heroId == heroId);
         Assert(visit.phase == InnVisitPhase.Leaving, "completion retains departure ownership");
-        Assert(!restored.AdvanceInn(inn, tasks, Array.Empty<int>(), true), "deadline cannot complete twice");
+        Assert(!restored.AdvanceInn(inn, tasks, Array.Empty<int>(), true, out _), "deadline cannot complete twice");
 
         var departure = new InnHeroArrived
         {
@@ -351,7 +351,7 @@ public static class MiniwowInnProbe
             var village = RestoreRulesFixture(key, data, fixtures);
             var before = village.Snapshot();
             Assert(village.ExecuteInn(inn, InnAction.Rest, tasks), "unpaid intention may wait for service");
-            Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), false), "actual wait reason is reported");
+            Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), false, out _), "actual wait reason is reported");
             var visit = village.CaptureInnVisits().Single();
             Assert(visit.waitReason == reason && visit.phase == InnVisitPhase.GoingToWait,
                 "shortage or hospital ownership prevents payment");
@@ -391,17 +391,17 @@ public static class MiniwowInnProbe
         data.items[77012] = 2;
         village = RestoreRulesFixture(key, data, fixtures);
         Assert(village.SetInnAutomatic(inn, true, tasks), "automatic switch persisted");
-        Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), true),
+        Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), true, out _),
             "automatic batch reserves original first food");
         var scheduled = village.Snapshot();
         Assert(scheduled.inn.workProductId == 77111 && scheduled.inn.workEndTicks > DateTime.UtcNow.Ticks,
             "automatic work begins with a future three-second deadline");
-        Assert(!village.AdvanceInn(inn, tasks, Array.Empty<int>(), true), "automatic batch cannot settle early");
+        Assert(!village.AdvanceInn(inn, tasks, Array.Empty<int>(), true, out _), "automatic batch cannot settle early");
         Assert(village.ExecuteInn(inn, InnAction.Craft, tasks, 77111), "manual craft may fill automatic target");
         data = village.Snapshot();
         data.inn.workEndTicks = DateTime.UtcNow.AddSeconds(-1).Ticks;
         village = RestoreRulesFixture(key, data, fixtures);
-        Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), true), "due work revalidates target and advances");
+        Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), true, out _), "due work revalidates target and advances");
         Assert(village.Count(77111) == 10 && village.Snapshot().inn.crafts[77111] == 1,
             "manual and automatic overlap cannot exceed target or double debit");
         Assert(village.Snapshot().inn.workProductId == 77112, "next unlocked recipe follows original order");
@@ -414,15 +414,15 @@ public static class MiniwowInnProbe
         data.items[77111] = 10;
         village = RestoreRulesFixture(key, data, fixtures);
         Assert(village.SetInnAutomatic(inn, true, tasks), "shortage fixture enables production");
-        Assert(!village.AdvanceInn(inn, tasks, Array.Empty<int>(), true), "missing material pauses production");
+        Assert(!village.AdvanceInn(inn, tasks, Array.Empty<int>(), true, out _), "missing material pauses production");
         data = village.Snapshot();
         data.items[77012] = 2;
         village = RestoreRulesFixture(key, data, fixtures);
-        Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), true), "declared material refill resumes production");
+        Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), true, out _), "declared material refill resumes production");
         data = village.Snapshot();
         data.inn.workEndTicks = DateTime.UtcNow.AddSeconds(-1).Ticks;
         village = RestoreRulesFixture(key, data, fixtures);
-        Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), true), "one due automatic batch commits");
+        Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), true, out _), "one due automatic batch commits");
         Assert(village.Count(77112) == 1 && village.Count(77012) == 1
             && village.Snapshot().inn.crafts[77112] == 1, "one automatic batch debits and produces exactly once");
         data = village.Snapshot();
@@ -431,7 +431,7 @@ public static class MiniwowInnProbe
         Assert(village.ResetInnOnlineWork(), "new attachment discards old uncommitted online work");
         Assert(village.Snapshot().inn.automatic && village.Count(77112) == 1,
             "switch persists without offline catch-up");
-        Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), true), "new attachment starts a fresh deadline");
+        Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), true, out _), "new attachment starts a fresh deadline");
         Assert(village.Count(77112) == 1 && village.Snapshot().inn.workEndTicks > DateTime.UtcNow.Ticks,
             "expired offline work does not instantly produce");
     }
@@ -466,7 +466,7 @@ public static class MiniwowInnProbe
         village = RestoreRulesFixture(key, migrated, fixtures);
         Assert(village.Snapshot().inn.visits[data.heroId].endTicks == deadline,
             "reloading migrated data does not rebuild the paid deadline");
-        Assert(!village.AdvanceInn(inn, tasks, Array.Empty<int>(), true), "future legacy meal stays paid and active");
+        Assert(!village.AdvanceInn(inn, tasks, Array.Empty<int>(), true, out _), "future legacy meal stays paid and active");
         Assert(!village.CancelInn(inn, data.heroId), "legacy paid service cannot be cancelled or refunded");
         village = FinishRulesVisit(key, village, inn, tasks, data.heroId, fixtures);
         var completed = village.Snapshot();
@@ -505,7 +505,7 @@ public static class MiniwowInnProbe
             int expectedMeals = Mathf.CeilToInt(100f / nativeCapacity / percent);
             for (int count = 1; count <= expectedMeals; count++)
             {
-                Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), false),
+                Assert(village.AdvanceInn(inn, tasks, Array.Empty<int>(), false, out _),
                     "primary with zero native power automatically requests another real service");
                 PayRulesVisit(village, inn, tasks, data.heroId);
                 village = FinishRulesVisit(key, village, inn, tasks, data.heroId, fixtures);
@@ -516,7 +516,7 @@ public static class MiniwowInnProbe
             Assert(village.Snapshot().energyPercent < 100
                 && Mathf.FloorToInt(village.Snapshot().energyPercent * nativeCapacity / 100f) > 0,
                 "repeated low-tier meals unblock actual exploration units without filling the hero");
-            Assert(!village.AdvanceInn(inn, tasks, Array.Empty<int>(), false),
+            Assert(!village.AdvanceInn(inn, tasks, Array.Empty<int>(), false, out _),
                 "primary with available native power is not forced into another meal");
 
             data = CreateRulesFixture(level);

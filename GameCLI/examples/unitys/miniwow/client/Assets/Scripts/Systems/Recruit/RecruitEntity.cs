@@ -116,16 +116,19 @@ public sealed partial class RecruitEntity : XEntity
     /// <returns>The available step, or null when this resident has no interaction.</returns>
     public RecruitStep FindStep(int buildingId, HomeVillageSave saved, TaskCollectionEntity tasks)
     {
-        var introduction = Excel.recruitStepConfig.Values.FirstOrDefault(step => step.BuildingID == buildingId
-            && tasks.IsClaimed(step.RequiredTaskID) && !saved.recruit.completed.Contains(step.ID)
-            && HasRequiredBuilding(saved, step)
-            && tasks.GetTasks().Any(task => task.configuration.ID == step.ID && task.status == TaskStatus.Active));
-        if (introduction != null)
-            return introduction;
+        foreach (var step in Excel.recruitStepConfig.Values)
+            if (step.BuildingID == buildingId && tasks.IsClaimed(step.RequiredTaskID)
+                && !saved.recruit.completed.Contains(step.ID) && HasRequiredBuilding(saved, step)
+                && tasks.IsActive(step.ID))
+                return step;
 
-        return Excel.recruitStepConfig.Values.FirstOrDefault(step => step.BuildingID == buildingId
-            && (RecruitStepKind)step.Kind == RecruitStepKind.Call && tasks.IsClaimed(step.RequiredTaskID)
-            && saved.recruit.completed.Contains(step.ID) && saved.recruit.regularCount > 0);
+        foreach (var step in Excel.recruitStepConfig.Values)
+            if (step.BuildingID == buildingId && (RecruitStepKind)step.Kind == RecruitStepKind.Call
+                && tasks.IsClaimed(step.RequiredTaskID) && saved.recruit.completed.Contains(step.ID)
+                && saved.recruit.regularCount > 0)
+                return step;
+
+        return null;
     }
 
     /// <summary>Selects one available conversation for presentation.</summary>

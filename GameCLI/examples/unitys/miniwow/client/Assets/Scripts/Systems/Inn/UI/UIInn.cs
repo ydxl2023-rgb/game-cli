@@ -140,6 +140,44 @@ public sealed class UIInn : UIWidget<VMInn>
         RefreshRecipes(services, village);
         RefreshHeroes(home, state);
         RefreshDetail(selected, village);
+        RefreshTimers(village);
+    }
+
+    /// <summary>Updates only paid clocks and page-owned input cooldowns between business changes.</summary>
+    /// <param name="village">Current service clock owner.</param>
+    public void RefreshTimers(HomeVillageEntity village)
+    {
+        if (!vm)
+            return;
+
+        long now = DateTime.UtcNow.Ticks;
+        for (int index = 0; index < vm.Heroes.Count; index++)
+        {
+            var hero = vm.Heroes[index];
+            if (village.TryGetInnVisitTiming(hero.heroId, out var phase, out _, out long endTicks)
+                && phase == InnVisitPhase.Dining)
+                RefreshHeroTimer(hero, phase, endTicks, now);
+        }
+        for (int index = 0; index < vm.Diners.Count; index++)
+        {
+            var diner = vm.Diners[index];
+            if (!village.TryGetInnVisitTiming(diner.heroId, out _, out long startTicks, out long endTicks))
+                continue;
+
+            double seconds = Math.Max(0, (endTicks - now) / (double)TimeSpan.TicksPerSecond);
+            diner.Countdown = Mathf.CeilToInt((float)seconds) + "s";
+            diner.Progress = endTicks <= startTicks ? 1
+                : Mathf.Clamp01((float)((now - startTicks) / (double)(endTicks - startTicks)));
+        }
+        for (int index = 0; index < vm.Materials.Count; index++)
+        {
+            var material = vm.Materials[index];
+            if (!manualCooldowns.TryGetValue(material.productId, out float deadline) || deadline > Time.unscaledTime)
+                continue;
+
+            manualCooldowns.Remove(material.productId);
+            material.SelectInteractable = true;
+        }
     }
 
     /// <summary>Displays a localized transaction result.</summary>
@@ -204,10 +242,6 @@ public sealed class UIInn : UIWidget<VMInn>
     /// <param name="village">Committed inventory.</param>
     private void RefreshRecipes(BuildingService[] services, HomeVillageEntity village)
     {
-        foreach (int productId in manualCooldowns.Keys.ToArray())
-            if (manualCooldowns[productId] <= Time.unscaledTime)
-                manualCooldowns.Remove(productId);
-
         bool changed = vm.Products.Count != services.Length;
         for (int index = 0; !changed && index < services.Length; index++)
             changed = vm.Products[index].productId != services[index].productId;
@@ -275,15 +309,7 @@ public sealed class UIInn : UIWidget<VMInn>
         foreach (VMInnHero hero in vm.Heroes)
             RefreshHero(hero, state);
         foreach (VMInnDiner hero in vm.Diners)
-        {
-            var visit = state.inn.visits[hero.heroId];
             hero.Body = Config.Excel.blacksmithHeroConfig[hero.heroId].BodyIconPath;
-            double seconds = Math.Max(0, (visit.endTicks - DateTime.UtcNow.Ticks) / (double)TimeSpan.TicksPerSecond);
-            hero.Countdown = Mathf.CeilToInt((float)seconds) + "s";
-            hero.Progress = visit.endTicks <= visit.startTicks ? 1
-                : Mathf.Clamp01((float)((DateTime.UtcNow.Ticks - visit.startTicks)
-                    / (double)(visit.endTicks - visit.startTicks)));
-        }
     }
 
     /// <summary>Updates one hero's own wallet, power units and paid deadline.</summary>
@@ -303,14 +329,31 @@ public sealed class UIInn : UIWidget<VMInn>
         hero.HeroCancelVisible = active
             && (visit.phase == InnVisitPhase.GoingToWait || visit.phase == InnVisitPhase.Waiting
                 || visit.phase == InnVisitPhase.GoingToRest);
-        hero.HeroStatus = string.Empty;
         if (!active)
-            return;
+            hero.HeroStatus = string.Empty;
+        else if (visit.phase != InnVisitPhase.Dining)
+            RefreshHeroTimer(hero, visit.phase, visit.endTicks, DateTime.UtcNow.Ticks);
+    }
 
-        double seconds = Math.Max(0, (visit.endTicks - DateTime.UtcNow.Ticks) / (double)TimeSpan.TicksPerSecond);
-        int textId = visit.phase == InnVisitPhase.GoingToRest ? Config.Excel.TEXT_INN_SERVICE_TO_REST
-            : visit.phase == InnVisitPhase.Dining ? Config.Excel.TEXT_INN_SERVICE_DINING
-            : visit.phase == InnVisitPhase.Leaving ? Config.Excel.TEXT_INN_SERVICE_LEAVING
+    /// <summary>Formats only one existing hero row's current service clock.</summary>
+    /// <param name="hero">Existing bound hero row.</param>
+    /// <param name="phase">Current service stage.</param>
+    /// <param name="endTicks">Frozen paid deadline.</param>
+    /// <param name="now">One page refresh's UTC time.</param>
+    private static void RefreshHeroTimer(VMInnHero hero, InnVisitPhase phase, long endTicks, long now)
+    {
+        if (phase == InnVisitPhase.Complete)
+        {
+            hero.HeroStatus = string.Empty;
+
+            return;
+        }
+
+        string name = CommonText.Get(Config.Excel.blacksmithHeroConfig[hero.heroId].NameTextID);
+        double seconds = Math.Max(0, (endTicks - now) / (double)TimeSpan.TicksPerSecond);
+        int textId = phase == InnVisitPhase.GoingToRest ? Config.Excel.TEXT_INN_SERVICE_TO_REST
+            : phase == InnVisitPhase.Dining ? Config.Excel.TEXT_INN_SERVICE_DINING
+            : phase == InnVisitPhase.Leaving ? Config.Excel.TEXT_INN_SERVICE_LEAVING
             : Config.Excel.TEXT_INN_SERVICE_WAIT;
         hero.HeroStatus = string.Format(CommonText.Get(textId), name, seconds);
     }

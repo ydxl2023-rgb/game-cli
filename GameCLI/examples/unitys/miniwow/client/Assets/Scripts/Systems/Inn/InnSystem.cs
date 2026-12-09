@@ -452,25 +452,19 @@ public sealed class InnSystem : RuntimeSystem
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         while (true)
         {
-            var before = home.village.Snapshot();
             var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
             int[] busyHeroes = forge.CapturePurchases().Select(order => order.heroId)
                 .Concat(home.village.CapturePendingTaxes().Select(entry => entry.heroId)).Distinct().ToArray();
             bool paused = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>() != null;
-            if (home.village.AdvanceInn(inn, tasks, busyHeroes, paused))
+            if (home.village.AdvanceInn(inn, tasks, busyHeroes, paused, out int producedProductId))
             {
                 XPluginUtility.FireEvent(new HomeVillageChanged());
-                var after = home.village.Snapshot();
-                if (UISystem.GetSingleton().TryGetWidget<UIInn>(out var widget))
-                    foreach (var product in after.inn.crafts)
-                    {
-                        before.inn.crafts.TryGetValue(product.Key, out long previous);
-                        if (product.Value > previous)
-                            widget.PlayProduction(product.Key);
-                    }
+                if (producedProductId != 0 && UISystem.GetSingleton().TryGetWidget<UIInn>(out var widget))
+                    widget.PlayProduction(producedProductId);
             }
 
-            RefreshInn();
+            if (UISystem.GetSingleton().TryGetWidget<UIInn>(out var page))
+                page.RefreshTimers(home.village);
 
             yield return new WaitForSeconds(0.1f);
         }

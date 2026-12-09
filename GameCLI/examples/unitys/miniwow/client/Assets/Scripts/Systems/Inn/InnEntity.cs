@@ -129,7 +129,7 @@ public enum InnAction
     Rest
 }
 
-/// <summary>Owns inn rules on detached village candidates, without a separate wallet or clock.</summary>
+/// <summary>Owns inn rules within the village save, without a separate wallet or clock.</summary>
 [Initialize(InstallType.Startup, true)]
 public sealed class InnEntity : XEntity
 {
@@ -344,46 +344,50 @@ public sealed class InnEntity : XEntity
     }
 
     /// <summary>Advances paid deadlines, actual waiters and approved online-only production.</summary>
-    /// <param name="next">Detached village.</param>
+    /// <param name="next">Village state owned by the caller.</param>
     /// <param name="village">Current projections.</param>
     /// <param name="tasks">Feature prerequisites.</param>
     /// <param name="now">UTC clock.</param>
     /// <param name="busyHeroes">Higher-priority world action owners.</param>
     /// <param name="paused">Whether gathering or combat owns the world.</param>
+    /// <param name="producedProductId">Actual successful batch output, or zero when none was produced.</param>
     /// <returns>Whether any actual business state changed.</returns>
     internal bool Advance(HomeVillageSave next, HomeVillageEntity village, TaskCollectionEntity tasks,
-        long now, int[] busyHeroes, bool paused)
+        long now, int[] busyHeroes, bool paused, out int producedProductId)
     {
-        bool changed = AdvanceProduction(next, village, tasks, now);
+        bool changed = AdvanceProduction(next, village, tasks, now, out producedProductId);
         foreach (var visit in next.inn.visits.Values)
         {
             if (visit.phase != InnVisitPhase.Dining || visit.endTicks > now)
                 continue;
 
-            if (next.inn.mealReceipts.Add(visit.visitId))
+            if (!next.inn.mealReceipts.Contains(visit.visitId))
             {
                 int before = ReadPower(next, visit.heroId, out int capacity);
                 int gain = visit.heroId == next.heroId ? visit.recoveryPercent
-                    : Mathf.CeilToInt(capacity * visit.recoveryPercent / 100f);
-                int after = Math.Min(capacity, before + gain);
+                    : Mathf.CeilToInt(checked(capacity * visit.recoveryPercent) / 100f);
+                int after = Math.Min(capacity, checked(before + gain));
+                long meals = checked(next.innMeals + 1);
+                var dispatch = visit.heroId == next.heroId ? null : next.explore.dispatches[visit.heroId];
+
+                next.inn.mealReceipts.Add(visit.visitId);
                 if (visit.heroId == next.heroId)
                     next.energyPercent = after;
                 else
-                    next.explore.dispatches[visit.heroId].stamina = after;
+                    dispatch.stamina = after;
 
                 visit.recoveredPower = after - before;
                 visit.powerCapacity = capacity;
-                next.innMeals = checked(next.innMeals + 1);
+                next.innMeals = meals;
             }
 
             visit.phase = InnVisitPhase.Leaving;
             changed = true;
         }
 
-        if (!paused)
+        if (!paused && next.explore.dispatches != null)
         {
-            foreach (int heroId in next.explore.dispatches == null ? Array.Empty<int>()
-                : next.explore.dispatches.Keys.ToArray())
+            foreach (int heroId in next.explore.dispatches.Keys)
             {
                 int available = ReadPower(next, heroId, out _);
                 if (heroId == next.heroId)
@@ -497,7 +501,7 @@ public sealed class InnEntity : XEntity
     }
 
     /// <summary>Commits one actual batch and its product-specific observation together.</summary>
-    /// <param name="next">Detached village.</param>
+    /// <param name="next">Village state owned by the caller.</param>
     /// <param name="food">Unlocked recipe.</param>
     /// <returns>Whether material and output were exchanged.</returns>
     private bool Craft(HomeVillageSave next, BuildingService food)
@@ -506,28 +510,38 @@ public sealed class InnEntity : XEntity
         if (!next.items.TryGetValue(food.materialId, out long material) || material < setting.MaterialCount)
             return false;
 
-        next.items[food.materialId] -= setting.MaterialCount;
         next.items.TryGetValue(food.productId, out long stock);
-        next.items[food.productId] = checked(stock + setting.OutputCount);
         next.inn.crafts.TryGetValue(food.productId, out long batches);
-        next.inn.crafts[food.productId] = checked(batches + 1);
-        next.innCrafts = checked(next.innCrafts + 1);
+        long remaining = checked(material - setting.MaterialCount);
+        long output = checked(stock + setting.OutputCount);
+        long productCrafts = checked(batches + 1);
+        long crafts = checked(next.innCrafts + 1);
+
+        next.items[food.materialId] = remaining;
+        next.items[food.productId] = output;
+        next.inn.crafts[food.productId] = productCrafts;
+        next.innCrafts = crafts;
 
         return true;
     }
 
     /// <summary>Runs a single online batch without replaying time spent outside this attachment.</summary>
-    /// <param name="next">Detached village.</param>
+    /// <param name="next">Village state owned by the caller.</param>
     /// <param name="village">Current building projection.</param>
     /// <param name="tasks">Current availability.</param>
     /// <param name="now">Actual online time.</param>
+    /// <param name="producedProductId">Output identity of this call's successful batch, or zero.</param>
     /// <returns>Whether work ownership or a batch changed.</returns>
     private bool AdvanceProduction(HomeVillageSave next, HomeVillageEntity village, TaskCollectionEntity tasks,
-        long now)
+        long now, out int producedProductId)
     {
+        producedProductId = 0;
         var saved = next.inn;
         if (!saved.automatic || village.buildings.Level(buildingId) == 0
             || !village.buildings.IsAvailable(buildingId, tasks))
+            return false;
+
+        if (saved.workId != null && saved.workEndTicks > now)
             return false;
 
         var setting = Config.Excel.homeInnSettingConfig[buildingId];
@@ -535,13 +549,17 @@ public sealed class InnEntity : XEntity
         bool changed = false;
         if (saved.workId != null)
         {
-            if (saved.workEndTicks > now)
-                return false;
+            BuildingService pending = null;
+            foreach (var item in foods)
+                if (item.productId == saved.workProductId)
+                {
+                    pending = item;
 
-            var pending = foods.FirstOrDefault(item => item.productId == saved.workProductId);
+                    break;
+                }
             if (pending != null && (!next.items.TryGetValue(pending.productId, out long stock)
-                || stock < setting.AutoTargetCount))
-                Craft(next, pending);
+                || stock < setting.AutoTargetCount) && Craft(next, pending))
+                producedProductId = pending.productId;
 
             saved.workId = null;
             saved.workProductId = 0;
@@ -549,15 +567,23 @@ public sealed class InnEntity : XEntity
             changed = true;
         }
 
-        var food = foods.FirstOrDefault(item => !next.items.TryGetValue(item.productId, out long stock)
-            || stock < setting.AutoTargetCount);
+        BuildingService food = null;
+        foreach (var item in foods)
+            if (!next.items.TryGetValue(item.productId, out long stock) || stock < setting.AutoTargetCount)
+            {
+                food = item;
+
+                break;
+            }
         if (food == null || !next.items.TryGetValue(food.materialId, out long material)
             || material < setting.MaterialCount)
             return changed;
 
+        long endTicks = checked(now + (long)(setting.AutoBatchSeconds * TimeSpan.TicksPerSecond));
+
         saved.workId = Guid.NewGuid().ToString("N");
         saved.workProductId = food.productId;
-        saved.workEndTicks = now + (long)(setting.AutoBatchSeconds * TimeSpan.TicksPerSecond);
+        saved.workEndTicks = endTicks;
 
         return true;
     }
