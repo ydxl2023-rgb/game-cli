@@ -21,11 +21,11 @@ public static class AcceptanceWorldMarkers
 
     public static string Snapshot()
     {
-        var entry = UnityEngine.Object.FindObjectOfType<UIHomeHospitalEntry>();
+        var entry = UnityEngine.Object.FindObjectOfType<UIHomeBuildingEntries>();
         var scene = UnityEngine.Object.FindObjectOfType<HomeScene>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         return new JObject { ["frame"] = Time.frameCount, ["uiTime"] = Time.unscaledTimeAsDouble,
-            ["acceptsInput"] = scene && scene.AcceptsInput(), ["entryPresent"] = entry != null,
+            ["acceptsInput"] = scene && scene.GetComponent<HomeSceneInput>().AcceptsInput(), ["entryPresent"] = entry != null,
             ["available"] = entry && Read<bool>(entry, "available"), ["built"] = entry && Read<bool>(entry, "built"),
             ["buildingTitle"] = entry ? Title(Read<RectTransform>(entry, "buildingTitle")) : null,
             ["residentTitles"] = entry ? new JArray(Read<RectTransform[]>(entry, "residentTitles").Select(Title)) : new JArray(),

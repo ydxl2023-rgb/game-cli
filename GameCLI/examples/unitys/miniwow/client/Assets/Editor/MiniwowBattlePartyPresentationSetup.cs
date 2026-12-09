@@ -30,7 +30,7 @@ public static class MiniwowBattlePartyPresentationSetup
         if (EditorApplication.isPlayingOrWillChangePlaymode)
             throw new InvalidOperationException("Battle source installation requires exclusive edit mode.");
 
-        var inputs = JObject.Parse(File.ReadAllText(source));
+        var inputs = (JObject)MiniwowBattleAuthoring.ReadSource(source);
         var validation = ValidateInputs(inputs);
         var report = new JObject { ["ok"] = true, ["dryRun"] = dryRun,
             ["inputs"] = inputs.DeepClone(), ["validation"] = validation };
@@ -78,7 +78,7 @@ public static class MiniwowBattlePartyPresentationSetup
         if (EditorApplication.isPlayingOrWillChangePlaymode)
             throw new InvalidOperationException("Reward binding repair requires exclusive edit mode.");
 
-        var inputs = JObject.Parse(File.ReadAllText(source));
+        var inputs = (JObject)MiniwowBattleAuthoring.ReadSource(source);
         VerifyHash("../" + (string)inputs["rewardListSource"], (string)inputs["rewardListSha256"], false);
         foreach (var reward in inputs["rewards"])
             Required<Sprite>((string)reward["icon"]);
@@ -105,7 +105,7 @@ public static class MiniwowBattlePartyPresentationSetup
             passage = RequiredPassage(root);
             nodes = passage.GetComponentsInChildren<Transform>(true).GroupBy(node => node.name)
                 .ToDictionary(group => group.Key, group => group.First());
-            var data = new SerializedObject(passage);
+            var data = new MiniwowBattleAuthoring(passage);
             ApplyRewards(data, nodes, inputs);
             data.ApplyModifiedPropertiesWithoutUndo();
             PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -199,7 +199,7 @@ public static class MiniwowBattlePartyPresentationSetup
         if (!lane)
             throw new InvalidOperationException("Native battle room has no lane component.");
 
-        var roomData = new SerializedObject(lane);
+        var roomData = new MiniwowBattleAuthoring(lane);
         foreach (var model in inputs["models"].Where(row => (int?)row["aliasFromModelId"] > 0))
             if (Find(roomData.FindProperty("nativeModelIds"), (int)model["aliasFromModelId"]) < 0)
                 throw new InvalidOperationException("Missing reviewed original model alias: " + model["id"]);
@@ -237,7 +237,7 @@ public static class MiniwowBattlePartyPresentationSetup
         if (!passage || !passage.transform.IsChildOf(root.transform))
             throw new InvalidOperationException("UIFight has no bound native passage instance.");
 
-        var passageData = new SerializedObject(passage);
+        var passageData = new MiniwowBattleAuthoring(passage);
         foreach (string field in new[] { "gather", "outcome" })
         {
             var page = passageData.FindProperty(field).objectReferenceValue as GameObject;
@@ -304,7 +304,7 @@ public static class MiniwowBattlePartyPresentationSetup
     /// <param name="inputs">Reviewed original model transforms and hit-point mounts.</param>
     private static void ApplyRoom(GameObject root, JObject inputs)
     {
-        var data = new SerializedObject(root.GetComponent<BattleLaneView>());
+        var data = new MiniwowBattleAuthoring(root.GetComponent<BattleLaneView>());
         foreach (var row in inputs["models"])
         {
             int id = (int)row["id"];
@@ -356,7 +356,7 @@ public static class MiniwowBattlePartyPresentationSetup
     /// <param name="inputs">Source-identified portrait and original component geometry inputs.</param>
     private static void ApplyPassage(BattlePassageView view, JObject inputs)
     {
-        var data = new SerializedObject(view);
+        var data = new MiniwowBattleAuthoring(view);
         var nodes = view.GetComponentsInChildren<Transform>(true).GroupBy(node => node.name)
             .ToDictionary(group => group.Key, group => group.First());
         var original = JObject.Parse(File.ReadAllText("../" + (string)inputs["uiSource"]));
@@ -427,7 +427,7 @@ public static class MiniwowBattlePartyPresentationSetup
     /// <param name="data">Owned passage serialized bindings.</param>
     /// <param name="nodes">Original bound native descendants.</param>
     /// <param name="inputs">Source-identified supported reward artwork.</param>
-    private static void ApplyRewards(SerializedObject data, System.Collections.Generic.Dictionary<string, Transform> nodes,
+    private static void ApplyRewards(MiniwowBattleAuthoring data, System.Collections.Generic.Dictionary<string, Transform> nodes,
         JObject inputs)
     {
         var sourceData = JObject.Parse(File.ReadAllText("../" + (string)inputs["rewardListSource"]));
@@ -660,5 +660,38 @@ public static class MiniwowBattlePartyPresentationSetup
             throw new InvalidOperationException("Missing original battle asset " + path);
 
         return asset;
+    }
+
+    /// <summary>Uses the same production operation on concrete battle component bindings.</summary>
+    private static int Key(MiniwowBattleAuthoring data, string field, string[] parallel, int id)
+    {
+        var keys = data.FindProperty(field);
+        int index = Find(keys, id);
+        if (index >= 0)
+        {
+            foreach (string payload in parallel)
+                data.FindProperty(payload).arraySize = keys.arraySize;
+
+            return index;
+        }
+
+        index = keys.arraySize++;
+        keys.GetArrayElementAtIndex(index).intValue = id;
+        foreach (string payload in parallel)
+            data.FindProperty(payload).arraySize = keys.arraySize;
+
+        return index;
+    }
+
+    /// <summary>Uses the same production operation on concrete battle component bindings.</summary>
+    private static void SetObject(MiniwowBattleAuthoring data, string field, int index, Object value)
+    {
+        data.FindProperty(field).GetArrayElementAtIndex(index).objectReferenceValue = value;
+    }
+
+    /// <summary>Uses the same production operation on concrete battle component bindings.</summary>
+    private static void SetVector(MiniwowBattleAuthoring data, string field, int index, Vector3 value)
+    {
+        data.FindProperty(field).GetArrayElementAtIndex(index).vector3Value = value;
     }
 }

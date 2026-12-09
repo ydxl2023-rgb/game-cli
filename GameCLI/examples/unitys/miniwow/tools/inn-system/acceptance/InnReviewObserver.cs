@@ -256,7 +256,7 @@ public static class InnReviewObserver
             width = Screen.width,
             height = Screen.height,
             safeArea = new[] { Screen.safeArea.x, Screen.safeArea.y, Screen.safeArea.width, Screen.safeArea.height },
-            acceptsInput = scene && scene.AcceptsInput(),
+            acceptsInput = scene && scene.GetComponent<HomeSceneInput>().AcceptsInput(),
             saved.heroId,
             saved.heroGold,
             saved.heroGoldById,

@@ -36,6 +36,8 @@ public static class AcceptanceMarkerLifecycle
     /// <summary>Returns a specific serialized or current private field.</summary>
     private static T Read<T>(object owner, string name)
     {
+        owner = MiniwowBattleAuthoring.ResolveProbeOwner(owner, name);
+
         return (T)owner.GetType().GetField(name, flags).GetValue(owner);
     }
 
@@ -73,7 +75,7 @@ public static class AcceptanceMarkerLifecycle
                 AcceptanceFeatureConditions.Signal("Battle");
             }
 
-            var entry = UnityEngine.Object.FindObjectOfType<UIHomeHospitalEntry>();
+            var entry = UnityEngine.Object.FindObjectOfType<UIHomeBuildingEntries>();
             var map = UnityEngine.Object.FindObjectOfType<UIBattleEntry>();
             bool mapVisible = map && map.gameObject.activeInHierarchy;
             bool bound = entry && Read<bool>(entry, "available");
@@ -128,7 +130,7 @@ public static class AcceptanceMarkerLifecycle
 
             try
             {
-                var entry = UnityEngine.Object.FindObjectOfType<UIHomeHospitalEntry>();
+                var entry = UnityEngine.Object.FindObjectOfType<UIHomeBuildingEntries>();
                 var map = UnityEngine.Object.FindObjectOfType<UIBattleEntry>();
                 var markers = new JArray();
                 if (entry)

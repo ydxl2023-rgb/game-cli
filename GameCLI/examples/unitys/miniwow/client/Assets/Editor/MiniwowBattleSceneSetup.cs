@@ -207,7 +207,7 @@ public static class MiniwowBattleSceneSetup
         try
         {
             var lane = root.AddComponent<BattleLaneView>();
-            var data = new SerializedObject(lane);
+            var data = new MiniwowBattleAuthoring(lane);
             var room = new GameObject("rooms").transform;
             room.SetParent(root.transform,false);
             data.FindProperty("rooms").objectReferenceValue = room;

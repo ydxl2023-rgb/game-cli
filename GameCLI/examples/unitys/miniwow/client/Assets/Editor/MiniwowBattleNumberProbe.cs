@@ -180,6 +180,7 @@ public static class MiniwowBattleNumberProbe
     /// <summary>Reads one current concrete component field.</summary>
     private static T Field<T>(object host, string name)
     {
+        host = MiniwowBattleAuthoring.ResolveProbeOwner(host, name);
         return (T)host.GetType().GetField(name, flags).GetValue(host);
     }
 

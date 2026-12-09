@@ -24,6 +24,8 @@ public static class AcceptanceHitAudit
     /// <summary>Reads one named field without modifying the delivery.</summary>
     private static T Read<T>(object owner, string field)
     {
+        owner = MiniwowBattleAuthoring.ResolveProbeOwner(owner, field);
+
         return (T)owner.GetType().GetField(field, flags).GetValue(owner);
     }
 

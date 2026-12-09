@@ -40,7 +40,7 @@ public static class MiniwowFixedBattleSetup
             throw new InvalidOperationException("Reward import requires exclusive edit mode.");
 
         MiniwowAndroidBuildSetup.RequireIdentity();
-        var input = JObject.Parse(File.ReadAllText(source));
+        var input = (JObject)MiniwowBattleAuthoring.ReadSource(source);
         var rows = new JArray();
         foreach (var reward in input["rewards"])
         {
@@ -83,14 +83,17 @@ public static class MiniwowFixedBattleSetup
 
     /// <summary>Validates or appends aliases without rebuilding models, rooms or reward cards.</summary>
     /// <param name="dryRun">Whether to validate without changing assets.</param>
+    /// <param name="roomPath">Explicit native room output; defaults to the existing production room.</param>
+    /// <param name="pagePath">Explicit native fight-page output; defaults to the existing production page.</param>
     /// <returns>Exact source and resulting asset identities.</returns>
-    public static string Install(bool dryRun)
+    public static string Install(bool dryRun,
+        string roomPath = MiniwowFixedBattleSetup.roomPath, string pagePath = MiniwowFixedBattleSetup.pagePath)
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)
             throw new InvalidOperationException("Fixed battle installation requires exclusive edit mode.");
 
         MiniwowAndroidBuildSetup.RequireIdentity();
-        var input = JObject.Parse(File.ReadAllText(source));
+        var input = (JObject)MiniwowBattleAuthoring.ReadSource(source);
         var roomAsset = AssetDatabase.LoadAssetAtPath<GameObject>(roomPath);
         var pageAsset = AssetDatabase.LoadAssetAtPath<GameObject>(pagePath);
         if (!roomAsset || !pageAsset)
@@ -102,7 +105,7 @@ public static class MiniwowFixedBattleSetup
             ["pageGuid"] = AssetDatabase.AssetPathToGUID(pagePath)
         };
 
-        ValidateAliases(new SerializedObject(roomAsset.GetComponent<BattleLaneView>()), input);
+        ValidateAliases(new MiniwowBattleAuthoring(roomAsset.GetComponent<BattleLaneView>()), input);
         foreach (var reward in input["rewards"])
         {
             if (!AssetDatabase.LoadAssetAtPath<Sprite>((string)reward["destination"]))
@@ -119,7 +122,7 @@ public static class MiniwowFixedBattleSetup
         var room = PrefabUtility.LoadPrefabContents(roomPath);
         try
         {
-            var data = new SerializedObject(room.GetComponent<BattleLaneView>());
+            var data = new MiniwowBattleAuthoring(room.GetComponent<BattleLaneView>());
             foreach (var alias in input["aliases"])
             {
                 int id = (int)alias["id"];
@@ -140,7 +143,7 @@ public static class MiniwowFixedBattleSetup
         var page = PrefabUtility.LoadPrefabContents(pagePath);
         try
         {
-            var data = new SerializedObject(page.GetComponentInChildren<BattlePassageView>(true));
+            var data = new MiniwowBattleAuthoring(page.GetComponentInChildren<BattlePassageView>(true));
             var keys = data.FindProperty("rewardIconKeys");
             var sprites = data.FindProperty("rewardIconSprites");
             foreach (var reward in input["rewards"])
@@ -177,8 +180,10 @@ public static class MiniwowFixedBattleSetup
 
     /// <summary>Prepares the remaining original pool model without changing the selected wave arrays.</summary>
     /// <param name="dryRun">Whether to validate sources without importing or updating the room.</param>
+    /// <param name="roomPath">Explicit native room output; defaults to the existing production room.</param>
     /// <returns>Original payload, geometry and installed skeleton identities.</returns>
-    public static string InstallPool(bool dryRun)
+    public static string InstallPool(bool dryRun,
+        string roomPath = MiniwowFixedBattleSetup.roomPath)
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)
             throw new InvalidOperationException("Pool model installation requires exclusive edit mode.");
@@ -215,7 +220,7 @@ public static class MiniwowFixedBattleSetup
         var root = PrefabUtility.LoadPrefabContents(roomPath);
         try
         {
-            var data = new SerializedObject(root.GetComponent<BattleLaneView>());
+            var data = new MiniwowBattleAuthoring(root.GetComponent<BattleLaneView>());
             var mesh = input["originalPartMesh"];
             foreach (int id in input["modelIds"].Values<int>())
             {
@@ -386,5 +391,57 @@ public static class MiniwowFixedBattleSetup
     {
         using (var sha = SHA256.Create())
             return BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(path))).Replace("-", "").ToLowerInvariant();
+    }
+
+    /// <summary>Uses the same production operation on concrete battle component bindings.</summary>
+    private static void ValidateAliases(MiniwowBattleAuthoring data, JObject input)
+    {
+        var definitions = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/FightModelConfig.bytes"))["data"];
+        foreach (var alias in input["aliases"])
+        {
+            int id = (int)alias["id"];
+            int original = (int)alias["aliasFromModelId"];
+            var model = definitions[id.ToString()];
+            if (model == null || (int)model["AttackPlayID"] != (int)alias["sourceAttackPlayId"]
+                || (int)model["SkillID"] != alias["sourceSkills"].Values<int>().FirstOrDefault())
+                throw new InvalidOperationException("Export reviewed source model configuration first: " + id);
+
+            foreach (string field in new[] { "nativeModelIds", "monsterIds", "textModelIds" })
+                if (Find(data.FindProperty(field), original) < 0)
+                    throw new InvalidOperationException("Original installed alias is missing: " + original);
+        }
+    }
+
+    /// <summary>Uses the same production operation on concrete battle component bindings.</summary>
+    private static void Alias(MiniwowBattleAuthoring data, string keyName, string[] fields, int id, int original)
+    {
+        var keys = data.FindProperty(keyName);
+        int from = Find(keys, original);
+        int index = Find(keys, id);
+        if (index < 0)
+        {
+            index = keys.arraySize;
+            keys.arraySize++;
+        }
+        keys.GetArrayElementAtIndex(index).intValue = id;
+        foreach (string field in fields)
+        {
+            var array = data.FindProperty(field);
+            if (array.arraySize < keys.arraySize)
+                array.arraySize = keys.arraySize;
+            var sourceValue = array.GetArrayElementAtIndex(from);
+            var value = array.GetArrayElementAtIndex(index);
+            switch (value.propertyType)
+            {
+                case SerializedPropertyType.Integer: value.intValue = sourceValue.intValue; break;
+                case SerializedPropertyType.Boolean: value.boolValue = sourceValue.boolValue; break;
+                case SerializedPropertyType.Vector3: value.vector3Value = sourceValue.vector3Value; break;
+                case SerializedPropertyType.Quaternion: value.quaternionValue = sourceValue.quaternionValue; break;
+                case SerializedPropertyType.ObjectReference:
+                    value.objectReferenceValue = sourceValue.objectReferenceValue;
+                    break;
+                default: throw new InvalidOperationException("Unsupported authored alias type: " + field);
+            }
+        }
     }
 }

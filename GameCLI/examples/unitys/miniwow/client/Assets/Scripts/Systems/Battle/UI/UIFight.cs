@@ -145,7 +145,9 @@ public sealed class UIFight : UIWidget<VMFight>
     {
         foreach (var item in fightContents)
             item.SetActive(false);
-        passage.Assemble(this, report, cancel, ready, scene);
+        var models = report.formation.OrderBy(lane => lane.displayOrder)
+            .SelectMany(lane => lane.GetMembers()).Select(member => FindModel(member.modelId)).ToArray();
+        passage.Assemble(models, report, cancel, ready, scene, OnSwapRequested);
     }
 
     /// <summary>Authored lane template.</summary>
@@ -357,5 +359,19 @@ public sealed class UIFight : UIWidget<VMFight>
             FitResultViewport();
         else if (surfaces[0].gameObject.activeSelf)
             FitBattleViewport();
+    }
+
+    /// <summary>Routes the selected owned hero through the existing widget business-intent sender.</summary>
+    /// <param name="heroId">Owned hero identity selected by the camp operation control.</param>
+    private void OnSwapRequested(int heroId)
+    {
+        Send(new ReqFightSwap { modelId = heroId });
+    }
+
+    /// <summary>Retires all stage presentation ownership when this page is destroyed.</summary>
+    private void OnDestroy()
+    {
+        if (passage)
+            passage.Close();
     }
 }

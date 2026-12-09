@@ -74,6 +74,7 @@ public static class MiniwowBattleReliabilityProbe
             village = new HomeVillageEntity(19000);
             var invalid = report.Capture();
             invalid.firstClearReward = null;
+            invalid.firstClearRewards.Clear();
             string before = PlayerPrefs.GetString(villageKey);
             bool rejected = false;
             try { village.SettleFight(invalid); }
@@ -278,6 +279,7 @@ public static class MiniwowBattleReliabilityProbe
     /// <returns>The current field value.</returns>
     private static T Field<T>(object target, string name)
     {
+        target = MiniwowBattleAuthoring.ResolveProbeOwner(target, name);
         return (T)target.GetType().GetField(name, flags).GetValue(target);
     }
 

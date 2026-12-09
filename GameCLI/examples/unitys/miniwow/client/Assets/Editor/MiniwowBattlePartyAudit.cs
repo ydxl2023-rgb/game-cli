@@ -102,7 +102,7 @@ public static class MiniwowBattlePartyAudit
         if (!passage)
             throw new InvalidOperationException("Missing real reward passage.");
 
-        var data = new SerializedObject(passage);
+        var data = new MiniwowBattleAuthoring(passage, false);
         var outcome = data.FindProperty("outcome").objectReferenceValue as GameObject;
         Check(!runtime || outcome && outcome.activeInHierarchy, "Live settlement page is not visible", errors);
         var inputs = JObject.Parse(File.ReadAllText(evidence + "battle-input-v9/bindings.json"));
@@ -114,8 +114,15 @@ public static class MiniwowBattlePartyAudit
         int expectedCount = inputs["rewards"].Count();
         Check(cards.arraySize == expectedCount && icons.arraySize == expectedCount
             && quantities.arraySize == expectedCount, "Reward card binding count mismatch", errors);
-        Check(keys.arraySize == expectedCount && sprites.arraySize == expectedCount,
-            "Reward artwork binding count mismatch", errors);
+        Check(keys.arraySize == sprites.arraySize && keys.arraySize >= expectedCount,
+            "Reward artwork mapping count mismatch", errors);
+        var mappedKeys = Enumerable.Range(0, keys.arraySize)
+            .Select(index => keys.GetArrayElementAtIndex(index).intValue).ToArray();
+        Check(mappedKeys.Distinct().Count() == mappedKeys.Length,
+            "Reward artwork contains duplicate item keys", errors);
+        Check(Enumerable.Range(0, sprites.arraySize).All(index =>
+            sprites.GetArrayElementAtIndex(index).objectReferenceValue),
+            "Reward artwork contains an unbound supported item", errors);
         var granted = settled?.grantedRewards;
         Check(!runtime || granted != null && granted.Count <= expectedCount,
             "Committed reward list is missing or exceeds bound cards", errors);
@@ -173,10 +180,10 @@ public static class MiniwowBattlePartyAudit
             ["questRibbon"] = new JObject { ["identity"] = Identity(ribbon),
                 ["active"] = ribbon && ribbon.gameObject.activeInHierarchy,
                 ["alpha"] = ribbonImage ? new JValue(ribbonImage.color.a) : JValue.CreateNull(),
-                ["questCompleted"] = JToken.FromObject(typeof(BattlePassageView)
-                    .GetField("questCompleted", flags).GetValue(passage)),
-                ["outcomeTime"] = JToken.FromObject(typeof(BattlePassageView)
-                    .GetField("outcomeTime", flags).GetValue(passage)) } };
+                ["questCompleted"] = JToken.FromObject(typeof(BattleOutcomeView)
+                    .GetField("questCompleted", flags).GetValue(passage.GetComponent<BattleOutcomeView>())),
+                ["outcomeTime"] = JToken.FromObject(typeof(BattleOutcomeView)
+                    .GetField("outcomeTime", flags).GetValue(passage.GetComponent<BattleOutcomeView>())) } };
     }
 
     /// <summary>Records frozen evidence hashes and verifies original decoded program bytes.</summary>
@@ -499,7 +506,7 @@ public static class MiniwowBattlePartyAudit
     {
         var inputs = JObject.Parse(File.ReadAllText(evidence + "battle-input-v9/bindings.json"));
         var root = Load<GameObject>(scene + "map_0.prefab");
-        var data = new SerializedObject(root.GetComponent<BattleLaneView>());
+        var data = new MiniwowBattleAuthoring(root.GetComponent<BattleLaneView>(), false);
         var keys = data.FindProperty("sourceEffectKeys");
         Check(keys.arraySize == 19, "Room must have 19 reviewed source effect keys", errors);
         var effects = new JArray();
@@ -562,7 +569,7 @@ public static class MiniwowBattlePartyAudit
             throw new InvalidOperationException("UIFight.passage is missing.");
 
         Check(passage.transform.IsChildOf(root.transform), "UIFight.passage points outside the HUD", errors);
-        var view = new SerializedObject(passage);
+        var view = new MiniwowBattleAuthoring(passage, false);
         var stages = new JObject();
         foreach (string field in new[] { "gather", "outcome" })
         {

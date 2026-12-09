@@ -225,7 +225,7 @@ public static class MiniwowFacilityProbe
             .Select(widget => widget.GetType().Name).OrderBy(name => name).ToArray();
 
         return JsonConvert.SerializeObject(new {
-            acceptsInput = scene.AcceptsInput(),
+            acceptsInput = scene.GetComponent<HomeSceneInput>().AcceptsInput(),
             player = home.FindActor(4).position.ToString(),
             merchantVisible = scene.IsNpcEntryVisible(60019),
             hotelVisible = scene.IsNpcEntryVisible(60017),

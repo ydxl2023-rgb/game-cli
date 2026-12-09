@@ -25,6 +25,8 @@ public static class AcceptanceRoomFlow
 
     private static T Read<T>(object owner, string name)
     {
+        owner = MiniwowBattleAuthoring.ResolveProbeOwner(owner, name);
+
         return (T)owner.GetType().GetField(name, flags).GetValue(owner);
     }
 

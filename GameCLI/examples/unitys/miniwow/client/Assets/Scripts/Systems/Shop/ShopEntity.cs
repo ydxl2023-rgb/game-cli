@@ -115,10 +115,67 @@ public sealed class ShopEntity : XEntity
         if (quantity <= 0 || quantity > Config.Excel.shopSettingConfig[60019].MaxQuantity)
             return ShopPurchaseResult.InvalidQuantity;
 
-        var result = inventory.Purchase(Config.Excel.shopGoodsConfig[selectedId], quantity);
+        var result = inventory.Purchase(this, Config.Excel.shopGoodsConfig[selectedId], quantity);
         if (result == ShopPurchaseResult.Success)
             Cancel();
 
         return result;
     }
+
+    /// <summary>Checks cheap purchase failures before the aggregate clones its save.</summary>
+    /// <param name="current">Committed village state, borrowed only during this call.</param>
+    /// <param name="offer">Configured offer.</param>
+    /// <param name="quantity">Requested pack count.</param>
+    /// <returns>The purchase qualification result.</returns>
+    public ShopPurchaseResult CheckPurchase(HomeVillageSave current, Config.ShopGoods offer, int quantity)
+    {
+        if (quantity <= 0)
+            return ShopPurchaseResult.InvalidQuantity;
+
+        long purchased = Purchased(current, offer);
+        if (quantity > offer.Limit - purchased)
+            return ShopPurchaseResult.SoldOut;
+
+        long cost = checked((long)offer.Price * quantity);
+        current.items.TryGetValue(offer.CurrencyID, out long balance);
+        if (balance < cost)
+            return ShopPurchaseResult.NoGold;
+
+        return ShopPurchaseResult.Success;
+    }
+
+    /// <summary>Applies an approved purchase to the caller's isolated aggregate candidate.</summary>
+    /// <param name="next">Candidate committed once by the village after this synchronous call.</param>
+    /// <param name="offer">Offer checked against the same committed state.</param>
+    /// <param name="quantity">Approved pack count.</param>
+    public void ApplyPurchase(HomeVillageSave next, Config.ShopGoods offer, int quantity)
+    {
+        long purchased = Purchased(next, offer);
+        long cost = checked((long)offer.Price * quantity);
+        next.items[offer.CurrencyID] -= cost;
+        long amount = checked((long)offer.Amount * quantity);
+        if (amount < 0)
+            throw new InvalidOperationException("Village rewards cannot remove items.");
+
+        next.items.TryGetValue(offer.ItemID, out long current);
+        next.items[offer.ItemID] = checked(current + amount);
+        next.shopPurchases[offer.ID] = checked(purchased + quantity);
+        if (offer.ItemID == Config.Excel.villageSettingConfig[1].MaterialID)
+            next.purchases = checked(next.purchases + quantity);
+    }
+
+    /// <summary>Reads offer usage, including the legacy onboarding material counter.</summary>
+    /// <param name="saved">Current village or isolated transaction candidate.</param>
+    /// <param name="offer">Configured offer.</param>
+    /// <returns>Total previously purchased packs.</returns>
+    internal static long Purchased(HomeVillageSave saved, Config.ShopGoods offer)
+    {
+        if (saved.shopPurchases.TryGetValue(offer.ID, out long count))
+            return count;
+
+        var setting = Config.Excel.villageSettingConfig[1];
+
+        return offer.ItemID == setting.MaterialID ? saved.purchases : 0;
+    }
+
 }

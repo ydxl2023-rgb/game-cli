@@ -304,11 +304,11 @@ public static class MiniwowBattleGatheringGeometry
             var screen = hud.GetComponent<UIFight>();
             passage = (BattlePassageView)typeof(UIFight).GetField("passage", flags).GetValue(screen);
             bool ready = false;
-            typeof(BattlePassageView).GetMethod("Assemble", flags).Invoke(passage,
-                new object[] { screen, report, (Action)(() => { }), (Action)(() => ready = true), context });
-            var models = (SkeletonAnimation[])typeof(BattlePassageView).GetField("marchers", flags).GetValue(passage);
-            var mage = (SkeletonAnimation)typeof(BattlePassageView).GetField("mage", flags).GetValue(passage);
-            var heads = (RectTransform[])typeof(BattlePassageView).GetField("gatheringHeads", flags).GetValue(passage);
+            typeof(UIFight).GetMethod("Assemble", flags).Invoke(screen,
+                new object[] { report, (Action)(() => { }), (Action)(() => ready = true), context });
+            var models = (SkeletonAnimation[])typeof(BattleGatheringView).GetField("marchers", flags).GetValue(passage.GetComponent<BattleGatheringView>());
+            var mage = (SkeletonAnimation)typeof(BattleGatheringView).GetField("mage", flags).GetValue(passage.GetComponent<BattleGatheringView>());
+            var heads = (RectTransform[])typeof(BattleGatheringView).GetField("gatheringHeads", flags).GetValue(passage.GetComponent<BattleGatheringView>());
             var tick = typeof(BattlePassageView).GetMethod("TickGather", flags);
             float elapsed = 0;
             bool departed = false;
@@ -352,11 +352,11 @@ public static class MiniwowBattleGatheringGeometry
                             ready,
                             departed,
                             complete,
-                            portalVisible = (UnityEngine.Object)typeof(BattlePassageView).GetField("portalEffect", flags).GetValue(passage) != null,
+                            portalVisible = (UnityEngine.Object)typeof(BattleGatheringView).GetField("portalEffect", flags).GetValue(passage.GetComponent<BattleGatheringView>()) != null,
                             casterAnimation = mage.AnimationState.GetCurrent(0).Animation.Name,
                             casterTrackTime = mage.AnimationState.GetCurrent(0).TrackTime,
                             casterClipDuration = mage.AnimationState.GetCurrent(0).Animation.Duration,
-                            portalLeadIn = (float)typeof(BattlePassageView).GetField("portalLeadIn", flags).GetValue(passage),
+                            portalLeadIn = (float)typeof(BattleGatheringView).GetField("portalLeadIn", flags).GetValue(passage.GetComponent<BattleGatheringView>()),
                             headScales = heads.Select(head => head.localScale.x).ToArray(),
                             actors = models.Select(model => new {
                                 source = model.skeletonDataAsset.skeletonJSON.name,

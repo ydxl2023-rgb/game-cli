@@ -41,7 +41,7 @@ public static class MiniwowBattleMemberHudSetup
     {
         var asset = Required<GameObject>(pagePath);
         var passage = Passage(asset);
-        var data = new SerializedObject(passage);
+        var data = new MiniwowBattleAuthoring(passage);
         var drawers = data.FindProperty("routeDetails");
         var nodes = new JArray();
         for (int lane = 0; lane < drawers.arraySize; lane++)
@@ -75,48 +75,7 @@ public static class MiniwowBattleMemberHudSetup
         var root = PrefabUtility.LoadPrefabContents(pagePath);
         try
         {
-            var passage = Passage(root);
-            var data = new SerializedObject(passage);
-            var members = data.FindProperty("routeMembers");
-            var headings = data.FindProperty("routeHeadings");
-            members.arraySize = 15;
-            headings.arraySize = 9;
-            var components = inputs["components"].ToDictionary(row => (string)row["name"], row => row);
-            var images = inputs["images"].ToDictionary(row => (string)row["key"], row => row);
-            var font = Required<Font>((string)inputs["font"]);
-            for (int lane = 0; lane < 3; lane++)
-            {
-                var drawer = (GameObject)data.FindProperty("routeDetails")
-                    .GetArrayElementAtIndex(lane).objectReferenceValue;
-                foreach (Transform child in drawer.transform.Cast<Transform>().ToArray())
-                    Object.DestroyImmediate(child.gameObject);
-                var rectangle = (RectTransform)drawer.transform;
-                rectangle.pivot = new Vector2(0, 1);
-                rectangle.sizeDelta = new Vector2(283.5f, 487.5f);
-                for (int slot = 0; slot < 5; slot++)
-                {
-                    var nodes = new Dictionary<string, GameObject>();
-                    var member = Build("Member" + slot, components["heroInfoCom"], rectangle,
-                        components, images, font, nodes, string.Empty);
-                    member.anchoredPosition = new Vector2(0, -slot * 93);
-                    member.sizeDelta = new Vector2(283.5f, 102);
-                    Bind(member.gameObject.AddComponent<BattleMemberHud>(), nodes, inputs, images);
-                    members.GetArrayElementAtIndex(lane * 5 + slot).objectReferenceValue =
-                        member.GetComponent<BattleMemberHud>();
-                    member.gameObject.SetActive(false);
-                }
-                int heading = 0;
-                foreach (string prefix in new[] { "TeamPlate", "Team", "CombatPower" })
-                {
-                    var node = root.GetComponentsInChildren<Transform>(true)
-                        .Single(item => item.name == prefix + (lane + 1));
-                    headings.GetArrayElementAtIndex(lane * 3 + heading).objectReferenceValue = node.gameObject;
-                    heading++;
-                }
-            }
-            foreach (string retired in new[] { "routePortraits", "routeNames", "routeHealth" })
-                data.FindProperty(retired).arraySize = 0;
-            data.ApplyModifiedPropertiesWithoutUndo();
+            ApplyPage(root);
             PrefabUtility.SaveAsPrefabAsset(root, pagePath);
         }
         finally
@@ -132,7 +91,7 @@ public static class MiniwowBattleMemberHudSetup
     /// <returns>The exact reviewed original inputs.</returns>
     private static JObject Inputs()
     {
-        var inputs = JObject.Parse(File.ReadAllText(inputsPath));
+        var inputs = (JObject)MiniwowBattleAuthoring.ReadSource(inputsPath);
         if (Hash("../" + (string)inputs["source"]) != (string)inputs["sourceSha256"])
             throw new InvalidOperationException("Original member HUD source changed.");
         foreach (var image in inputs["images"])
@@ -405,5 +364,52 @@ public static class MiniwowBattleMemberHudSetup
         {
             return BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(path))).Replace("-", "").ToLowerInvariant();
         }
+    }
+
+    /// <summary>Rebuilds the source member HUD on an explicit native page without changing another asset.</summary>
+    /// <param name="root">Native page hierarchy owned by the caller.</param>
+    public static void ApplyPage(GameObject root)
+    {
+        var inputs = Inputs();
+        var passage = Passage(root);
+        var data = new MiniwowBattleAuthoring(passage);
+        var members = data.FindProperty("routeMembers");
+        var headings = data.FindProperty("routeHeadings");
+        members.arraySize = 15;
+        headings.arraySize = 9;
+        var components = inputs["components"].ToDictionary(row => (string)row["name"], row => row);
+        var images = inputs["images"].ToDictionary(row => (string)row["key"], row => row);
+        var font = Required<Font>((string)inputs["font"]);
+        for (int lane = 0; lane < 3; lane++)
+        {
+            var drawer = (GameObject)data.FindProperty("routeDetails")
+                .GetArrayElementAtIndex(lane).objectReferenceValue;
+            foreach (Transform child in drawer.transform.Cast<Transform>().ToArray())
+                Object.DestroyImmediate(child.gameObject);
+            var rectangle = (RectTransform)drawer.transform;
+            rectangle.pivot = new Vector2(0, 1);
+            rectangle.sizeDelta = new Vector2(283.5f, 487.5f);
+            for (int slot = 0; slot < 5; slot++)
+            {
+                var nodes = new Dictionary<string, GameObject>();
+                var member = Build("Member" + slot, components["heroInfoCom"], rectangle,
+                    components, images, font, nodes, string.Empty);
+                member.anchoredPosition = new Vector2(0, -slot * 93);
+                member.sizeDelta = new Vector2(283.5f, 102);
+                Bind(member.gameObject.AddComponent<BattleMemberHud>(), nodes, inputs, images);
+                members.GetArrayElementAtIndex(lane * 5 + slot).objectReferenceValue =
+                    member.GetComponent<BattleMemberHud>();
+                member.gameObject.SetActive(false);
+            }
+            int heading = 0;
+            foreach (string prefix in new[] { "TeamPlate", "Team", "CombatPower" })
+            {
+                var node = root.GetComponentsInChildren<Transform>(true)
+                    .Single(item => item.name == prefix + (lane + 1));
+                headings.GetArrayElementAtIndex(lane * 3 + heading).objectReferenceValue = node.gameObject;
+                heading++;
+            }
+        }
+        data.ApplyModifiedPropertiesWithoutUndo();
     }
 }

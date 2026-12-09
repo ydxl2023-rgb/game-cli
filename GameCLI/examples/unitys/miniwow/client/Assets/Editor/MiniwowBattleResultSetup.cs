@@ -141,8 +141,7 @@ public static class MiniwowBattleResultSetup
         var passage = root.GetComponentInChildren<BattlePassageView>(true);
         if (passage)
         {
-            var data = new SerializedObject(passage);
-            data.FindProperty("rewardQuantity").objectReferenceValue = count;
+            var data = new MiniwowBattleAuthoring(passage);
             data.ApplyModifiedPropertiesWithoutUndo();
         }
     }

@@ -59,7 +59,7 @@ public static class AcceptanceViewport
         var area = inset ? new Rect(0, 64f / Screen.height, 1, 1 - 160f / Screen.height) : new Rect(0, 0, 1, 1);
         foreach (var safe in UnityEngine.Object.FindObjectsOfType<SafeAreaLayout>())
             safe.Apply(area);
-        foreach (var safe in UnityEngine.Object.FindObjectsOfType<HomeSafeArea>())
+        foreach (var safe in UnityEngine.Object.FindObjectsOfType<ViewportSafeArea>())
         {
             var rectangle = (RectTransform)safe.transform;
             rectangle.anchorMin = area.min;

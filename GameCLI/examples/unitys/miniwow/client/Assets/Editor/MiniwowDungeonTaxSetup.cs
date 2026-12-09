@@ -67,8 +67,14 @@ public static class MiniwowDungeonTaxSetup
 
     /// <summary>Validates or authors the selected original map using native meshes and preserved shared references.</summary>
     /// <param name="dryRun">Whether to validate only.</param>
+    /// <param name="target">Explicit native random-map output.</param>
+    /// <param name="pagePath">Explicit native fight-page output; defaults to the existing production page.</param>
+    /// <param name="baseRoomPath">Verified native base room copied before applying original random-map geometry.</param>
     /// <returns>The original node and mesh count and resulting prefab GUID.</returns>
-    public static string InstallMap(bool dryRun)
+    public static string InstallMap(bool dryRun,
+        string target = "Assets/Data/Scenes/FirstBattle/map_11.prefab",
+        string pagePath = "Assets/Data/Widgets/Battle/UIFight.prefab",
+        string baseRoomPath = "Assets/Data/Scenes/FirstBattle/map_0.prefab")
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)
             throw new InvalidOperationException("Dungeon authoring requires exclusive edit mode.");
@@ -132,14 +138,13 @@ public static class MiniwowDungeonTaxSetup
             }
             meshes.Add((string)row["id"], mesh);
         }
-        string target = folder + "map_11.prefab";
-        if (!File.Exists(target) && !AssetDatabase.CopyAsset(folder + "map_0.prefab", target))
+        if (!File.Exists(target) && !AssetDatabase.CopyAsset(baseRoomPath, target))
             throw new IOException("Could not preserve the existing lane framework while creating map_11.");
         var root = PrefabUtility.LoadPrefabContents(target);
         try
         {
             root.name = "map_11";
-            var fields = new SerializedObject(root.GetComponent<BattleLaneView>());
+            var fields = new MiniwowBattleAuthoring(root.GetComponent<BattleLaneView>());
             var previous = (Transform)fields.FindProperty("rooms").objectReferenceValue;
             UnityEngine.Object.DestroyImmediate(previous.gameObject);
             var nodes = new Dictionary<string, Transform> { ["/map_11"] = root.transform };
@@ -186,7 +191,6 @@ public static class MiniwowDungeonTaxSetup
         {
             PrefabUtility.UnloadPrefabContents(root);
         }
-        string pagePath = "Assets/Data/Widgets/Battle/UIFight.prefab";
         var page = PrefabUtility.LoadPrefabContents(pagePath);
         try
         {
@@ -371,5 +375,41 @@ public static class MiniwowDungeonTaxSetup
     private static string ScenePath()
     {
         return (string)JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"))["data"]["10002"]["Path"];
+    }
+
+    /// <summary>Uses the same production operation on concrete battle component bindings.</summary>
+    internal static void Alias(MiniwowBattleAuthoring data, string keyName, string[] names, int id, int original)
+    {
+        var keys = data.FindProperty(keyName);
+        int from = -1;
+        int target = -1;
+        for (int index = 0; index < keys.arraySize; index++)
+        {
+            if (keys.GetArrayElementAtIndex(index).intValue == original)
+                from = index;
+            if (keys.GetArrayElementAtIndex(index).intValue == id)
+                target = index;
+        }
+        if (from < 0)
+            throw new InvalidDataException("Original shared model identity is unavailable.");
+        if (target < 0)
+            target = keys.arraySize++;
+        keys.GetArrayElementAtIndex(target).intValue = id;
+        foreach (string name in names)
+        {
+            var array = data.FindProperty(name);
+            array.arraySize = keys.arraySize;
+            var source = array.GetArrayElementAtIndex(from);
+            var value = array.GetArrayElementAtIndex(target);
+            switch (value.propertyType)
+            {
+                case SerializedPropertyType.Integer: value.intValue = source.intValue; break;
+                case SerializedPropertyType.Boolean: value.boolValue = source.boolValue; break;
+                case SerializedPropertyType.Vector3: value.vector3Value = source.vector3Value; break;
+                case SerializedPropertyType.Quaternion: value.quaternionValue = source.quaternionValue; break;
+                case SerializedPropertyType.ObjectReference: value.objectReferenceValue = source.objectReferenceValue; break;
+                default: throw new InvalidDataException("Unsupported original model mapping.");
+            }
+        }
     }
 }

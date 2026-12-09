@@ -180,9 +180,9 @@ public static class MiniwowPlayerSetup
         scaler.matchWidthOrHeight = 0f;
         var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath), canvasObject.transform);
 
+        BindInput(town, camera, instance.GetComponent<ActorJoystick>());
         var sceneData = new SerializedObject(town);
         sceneData.FindProperty("playerId").intValue = 4;
-        sceneData.FindProperty("joystick").objectReferenceValue = instance.GetComponent<ActorJoystick>();
         sceneData.FindProperty("navigationData").objectReferenceValue = data;
         sceneData.FindProperty("playerNavigation").objectReferenceValue = agent;
         SerializedProperty actors = sceneData.FindProperty("actors");
@@ -201,7 +201,7 @@ public static class MiniwowPlayerSetup
         Vector3 focus = spawnHit.position + Vector3.up * 3f;
         Vector3 forward = camera.transform.forward;
         camera.transform.parent.position = focus - forward * (focus.y / forward.y);
-        camera.GetComponent<HomeSceneCamera>().enabled = false;
+        camera.GetComponent<HomeSceneCamera>().enabled = true;
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
         File.WriteAllText("../tools/player/install-result.json", JsonConvert.SerializeObject(new {
@@ -219,5 +219,21 @@ public static class MiniwowPlayerSetup
             EditorSceneManager.CloseScene(scene, true);
 
         EditorSceneManager.SetActiveScene(prior);
+    }
+
+    /// <summary>Binds the fixed joystick without changing the scene's actor or navigation ownership.</summary>
+    /// <param name="home">Explicit native Home hierarchy.</param>
+    /// <param name="camera">Original projection camera.</param>
+    /// <param name="joystick">Authored fixed joystick instance.</param>
+    public static void BindInput(HomeScene home, Camera camera, ActorJoystick joystick)
+    {
+        var input = home.GetComponent<HomeSceneInput>() ?? home.gameObject.AddComponent<HomeSceneInput>();
+        var data = new SerializedObject(input);
+        data.FindProperty("sceneCamera").objectReferenceValue = camera;
+        data.FindProperty("joystick").objectReferenceValue = joystick;
+        data.ApplyModifiedPropertiesWithoutUndo();
+        var sceneData = new SerializedObject(home);
+        sceneData.FindProperty("sceneInput").objectReferenceValue = input;
+        sceneData.ApplyModifiedPropertiesWithoutUndo();
     }
 }

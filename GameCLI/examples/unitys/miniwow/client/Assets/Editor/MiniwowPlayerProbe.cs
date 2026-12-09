@@ -54,8 +54,8 @@ public static class MiniwowPlayerProbe
         measurementStart = Time.time;
         cameraBefore = UnityEngine.Object.FindObjectsOfType<Camera>().Single(item => item.GetComponent<HomeSceneCamera>()).transform.position;
         var point = new Vector2(Screen.width * 0.32f, Screen.height * 0.36f);
-        Require(scene.BeginPointer(point, -1), "Gesture accepted outside UI");
-        scene.MovePointer(point + new Vector2(0f, -80f * Screen.width / 1080f));
+        Require(scene.GetComponent<HomeSceneInput>().BeginPointer(point, -1), "Gesture accepted outside UI");
+        scene.GetComponent<HomeSceneInput>().MovePointer(point + new Vector2(0f, -80f * Screen.width / 1080f));
         if (hideShape)
             Shape().gameObject.SetActive(false);
 
@@ -98,7 +98,7 @@ public static class MiniwowPlayerProbe
         Require(Vector3.Distance(before, actor.position) > 0.1f, "Entity moved");
         Require(Vector3.Distance(cameraBefore, camera.transform.position) > 0.1f, "Camera followed logical player");
         string result = Snapshot();
-        UnityEngine.Object.FindObjectOfType<HomeScene>().CancelPointer();
+        UnityEngine.Object.FindObjectOfType<HomeSceneInput>().CancelPointer();
         Shape().gameObject.SetActive(true);
         Require(Shape().Bind(actor), "Shape restored without resetting player");
         stopped = actor.position;
@@ -185,13 +185,13 @@ public static class MiniwowPlayerProbe
         var graphic = UnityEngine.Object.FindObjectOfType<UIHome>().GetComponentsInChildren<UnityEngine.UI.Graphic>()
             .First(item => item.raycastTarget && item.isActiveAndEnabled && item.rectTransform.rect.width > 0f);
         Vector2 blocked = RectTransformUtility.WorldToScreenPoint(null, graphic.rectTransform.TransformPoint(graphic.rectTransform.rect.center));
-        Require(!scene.BeginPointer(blocked, -1), "UI cannot begin a scene gesture");
+        Require(!scene.GetComponent<HomeSceneInput>().BeginPointer(blocked, -1), "UI cannot begin a scene gesture");
         Require(stick.gameObject.activeInHierarchy, "Fixed joystick visible at rest");
-        Require(scene.BeginPointer(origin, -1), "Scene captures mouse");
-        scene.MovePointer(blocked);
-        Require(!scene.BeginPointer(origin, 21), "Crossing UI retains original pointer ownership");
+        Require(scene.GetComponent<HomeSceneInput>().BeginPointer(origin, -1), "Scene captures mouse");
+        scene.GetComponent<HomeSceneInput>().MovePointer(blocked);
+        Require(!scene.GetComponent<HomeSceneInput>().BeginPointer(origin, 21), "Crossing UI retains original pointer ownership");
         Require(knob.anchoredPosition.sqrMagnitude > 0f && stick.position == fixedPosition, "Knob moves but base remains fixed over UI");
-        scene.EndPointer(blocked, -1);
+        scene.GetComponent<HomeSceneInput>().EndPointer(blocked, -1);
         Require(Player().phase == ActorPhase.Idle && knob.anchoredPosition == Vector2.zero, "Release over UI clears input");
         Require(stick.gameObject.activeInHierarchy && stick.position == fixedPosition, "Release preserves fixed resting control");
 
@@ -204,17 +204,17 @@ public static class MiniwowPlayerProbe
     {
         HomeScene scene = UnityEngine.Object.FindObjectOfType<HomeScene>();
         var point = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
-        Require(scene.BeginPointer(point, 12), "Touch gesture acquired");
-        Require(!scene.BeginPointer(point, 13), "Second pointer cannot replace owner");
-        scene.MovePointer(point + Vector2.down * 40f);
-        Require(!scene.EndPointer(point, 13), "Wrong pointer cannot release owner");
-        scene.SendMessage("OnApplicationFocus", false);
+        Require(scene.GetComponent<HomeSceneInput>().BeginPointer(point, 12), "Touch gesture acquired");
+        Require(!scene.GetComponent<HomeSceneInput>().BeginPointer(point, 13), "Second pointer cannot replace owner");
+        scene.GetComponent<HomeSceneInput>().MovePointer(point + Vector2.down * 40f);
+        Require(!scene.GetComponent<HomeSceneInput>().EndPointer(point, 13), "Wrong pointer cannot release owner");
+        scene.GetComponent<HomeSceneInput>().SendMessage("OnApplicationFocus", false);
         Vector3 origin = Player().position;
         Player().Update(0.1f);
         Require(Player().position == origin && Player().phase == ActorPhase.Idle, "Focus loss clears input");
-        Require(scene.BeginPointer(point, 14), "Pointer can reacquire after cancellation");
-        scene.MovePointer(point + Vector2.down * 40f);
-        scene.SendMessage("OnApplicationPause", true);
+        Require(scene.GetComponent<HomeSceneInput>().BeginPointer(point, 14), "Pointer can reacquire after cancellation");
+        scene.GetComponent<HomeSceneInput>().MovePointer(point + Vector2.down * 40f);
+        scene.GetComponent<HomeSceneInput>().SendMessage("OnApplicationPause", true);
         origin = Player().position;
         Player().Update(0.1f);
         Require(Player().position == origin && Player().phase == ActorPhase.Idle, "Pause clears input");

@@ -161,7 +161,7 @@ public sealed class FightRuntime : GameRuntime
                 if (lane)
                     lane.Close();
         if (screen)
-            screen.Passage().StopBossHealth();
+            screen.Passage().Close();
         UISystem.GetSingleton().CloseWidget(typeof(UIFight), immediate: true);
         screen = null;
         report = null;

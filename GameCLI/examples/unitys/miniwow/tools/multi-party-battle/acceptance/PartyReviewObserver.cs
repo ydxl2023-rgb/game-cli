@@ -203,7 +203,7 @@ public static class PartyReviewObserver
             right = Vector(Vector3.ProjectOnPlane(camera.transform.right, Vector3.up).normalized),
             forward = Vector(Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up).normalized),
             horizontalScale = config.HorizontalScale, moveSpeed = config.MoveSpeed,
-            freePointers = free, input = scene.AcceptsInput()
+            freePointers = free, input = scene.GetComponent<HomeSceneInput>().AcceptsInput()
         });
     }
 
@@ -589,7 +589,7 @@ public static class PartyReviewObserver
 
         var scene = UnityEngine.Object.FindObjectOfType<HomeScene>();
         var start = new Vector2(x, y);
-        if (!scene || !scene.BeginPointer(start, -1))
+        if (!scene || !scene.GetComponent<HomeSceneInput>().BeginPointer(start, -1))
             return false;
 
         gestureResult = "null";
@@ -621,14 +621,14 @@ public static class PartyReviewObserver
         {
             while (scene && Time.realtimeSinceStartupAsDouble - began < seconds)
             {
-                scene.MovePointer(end);
+                scene.GetComponent<HomeSceneInput>().MovePointer(end);
                 yield return null;
             }
         }
         finally
         {
             if (scene)
-                scene.EndPointer(end, -1);
+                scene.GetComponent<HomeSceneInput>().EndPointer(end, -1);
 
             gestureResult = JsonConvert.SerializeObject(new {
                 kind = "real HomeScene pointer input; no teleport, navigation completion or save edit",

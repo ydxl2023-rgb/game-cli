@@ -176,6 +176,7 @@ public static class MiniwowTownSetup
 
         var building = Newtonsoft.Json.Linq.JArray.Parse(File.ReadAllText("../tools/main-scene/building-config.json"))
             .Single(item => ((string)item["npcModel"]).StartsWith("NPC_hotel/", StringComparison.OrdinalIgnoreCase));
+        BindInput(town, camera, buildingHit, visitorHit, (int)building["id"], 1);
         var sceneData = new SerializedObject(town);
         sceneData.FindProperty("sceneCamera").objectReferenceValue = camera;
         sceneData.FindProperty("cameraControls").objectReferenceValue = camera.GetComponent<HomeSceneCamera>();
@@ -185,9 +186,6 @@ public static class MiniwowTownSetup
         ConfigureActor(actors.GetArrayElementAtIndex(0), 1, 20025, (int)building["id"], visitor, route);
         ConfigureActor(actors.GetArrayElementAtIndex(1), 2, (int)building["id"], 0, hotelShape, new[] { hotel });
         ConfigureActor(actors.GetArrayElementAtIndex(2), 3, 60002, 0, forgeShape, new[] { forge });
-        sceneData.FindProperty("buildingId").intValue = (int)building["id"];
-        sceneData.FindProperty("buildingCollider").objectReferenceValue = buildingHit;
-        sceneData.FindProperty("visitorCollider").objectReferenceValue = visitorHit;
 
         sceneData.ApplyModifiedPropertiesWithoutUndo();
         EditorSceneManager.SaveScene(scene);
@@ -308,5 +306,28 @@ public static class MiniwowTownSetup
         }
 
         return skeleton;
+    }
+
+    /// <summary>Binds the original town interaction targets to the concrete scene input owner.</summary>
+    /// <param name="home">Explicit native Home hierarchy.</param>
+    /// <param name="camera">Original scene projection camera.</param>
+    /// <param name="buildingHit">Original inn entrance collider.</param>
+    /// <param name="visitorHit">Original visitor collider.</param>
+    /// <param name="buildingId">Original configured inn identity.</param>
+    /// <param name="visitorId">Original visitor actor identity.</param>
+    public static void BindInput(HomeScene home, Camera camera, Collider buildingHit, Collider visitorHit,
+        int buildingId, int visitorId)
+    {
+        var input = home.GetComponent<HomeSceneInput>() ?? home.gameObject.AddComponent<HomeSceneInput>();
+        var inputData = new SerializedObject(input);
+        inputData.FindProperty("sceneCamera").objectReferenceValue = camera;
+        inputData.FindProperty("visitorId").intValue = visitorId;
+        inputData.FindProperty("buildingId").intValue = buildingId;
+        inputData.FindProperty("buildingCollider").objectReferenceValue = buildingHit;
+        inputData.FindProperty("visitorCollider").objectReferenceValue = visitorHit;
+        inputData.ApplyModifiedPropertiesWithoutUndo();
+        var data = new SerializedObject(home);
+        data.FindProperty("sceneInput").objectReferenceValue = input;
+        data.ApplyModifiedPropertiesWithoutUndo();
     }
 }

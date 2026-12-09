@@ -87,7 +87,7 @@ public static class MiniwowBattleNumberSetup
         var laneRoot = PrefabUtility.LoadPrefabContents(room);
         try
         {
-            var data = new SerializedObject(laneRoot.GetComponent<BattleLaneView>());
+            var data = new MiniwowBattleAuthoring(laneRoot.GetComponent<BattleLaneView>());
             var keys = data.FindProperty("textModelIds");
             var points = data.FindProperty("textPoints");
             var buffPoints = data.FindProperty("buffPoints");

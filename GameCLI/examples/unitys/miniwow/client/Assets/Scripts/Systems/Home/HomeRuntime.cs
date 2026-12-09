@@ -363,7 +363,7 @@ public sealed class HomeRuntime : GameRuntime
                     context = candidate;
                 }
 
-                if (!context || !entity.InitializeActors(context.CreateActorDefinitions()))
+                if (!context || !entity.InitializeActors(context.CreateActorDefinitions(entity)))
                 {
                     Debug.LogError("MINIWOW_TOWN_BINDINGS_INVALID");
 

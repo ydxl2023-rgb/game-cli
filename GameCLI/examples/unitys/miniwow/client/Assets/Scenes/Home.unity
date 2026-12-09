@@ -17642,7 +17642,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 450782331}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7ac744f61ec618046ba4318b2e019069, type: 3}
   m_Name: 
@@ -17650,6 +17650,8 @@ MonoBehaviour:
   sceneCamera: {fileID: 450782334}
   cameraHandle: {fileID: 2110337592}
   movementRadius: 45
+  gatheringFocus: {x: 30.45072, y: 91.77188, z: 65.66465, w: 145}
+  gatheringWideZoom: 160
 --- !u!20 &450782334
 Camera:
   m_ObjectHideFlags: 0
@@ -90932,6 +90934,7 @@ GameObject:
   - component: {fileID: 1998943123}
   - component: {fileID: 1998943125}
   - component: {fileID: 1998943126}
+  - component: {fileID: 1998943127}
   m_Layer: 0
   m_Name: TownRuntime
   m_TagString: Untagged
@@ -90951,6 +90954,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46f0949bccb2f7242bb85bb29acd44f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneInput: {fileID: 1998943127}
   recruitment: {fileID: 1998943126}
   openingScene: {fileID: 1998943125}
   hospitalAnchor: {fileID: 658876160}
@@ -91018,10 +91022,8 @@ MonoBehaviour:
     size: {x: 3.91, y: 2.29, z: 6.68}
     effect: {fileID: 1296884782}
   playerId: 4
-  joystick: {fileID: 2046935896}
   navigationData: {fileID: 23800000, guid: 1ff18cdc4a26c6349af24803a2121c81, type: 2}
   playerNavigation: {fileID: 1466459760}
-  gatheringFocus: {x: 30.45072, y: 91.77188, z: 65.66465, w: 145}
   gatheringPoints:
   - {fileID: 1721509195}
   - {fileID: 1017568385}
@@ -91030,7 +91032,6 @@ MonoBehaviour:
   gatheringTransfer: {fileID: 1853587797}
   gatheringMage: {fileID: 2133824624}
   gatheringScreenFocus: {fileID: 508608808}
-  gatheringWideZoom: 160
   sceneCamera: {fileID: 450782334}
   cameraControls: {fileID: 450782333}
   visitorId: 1
@@ -91121,10 +91122,6 @@ MonoBehaviour:
     route:
     - {fileID: 701081076}
     shape: {fileID: 701081075}
-  buildingId: 60017
-  buildingCollider: {fileID: 580536986}
-  visitorCollider: {fileID: 1858893085}
-  clickThreshold: 12
 --- !u!4 &1998943124
 Transform:
   m_ObjectHideFlags: 0
@@ -91256,6 +91253,26 @@ MonoBehaviour:
   - {fileID: 767807964}
   - {fileID: 237533782}
   - {fileID: 701081075}
+--- !u!114 &1998943127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998943122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a53c2529d9752747bbf5f2176d0e67c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  joystick: {fileID: 2046935896}
+  sceneCamera: {fileID: 450782334}
+  visitorId: 1
+  buildingId: 60017
+  hospitalCollider: {fileID: 1339296985}
+  buildingCollider: {fileID: 580536986}
+  visitorCollider: {fileID: 1858893085}
+  clickThreshold: 12
 --- !u!1 &1999637987
 GameObject:
   m_ObjectHideFlags: 0

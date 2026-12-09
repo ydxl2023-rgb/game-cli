@@ -14,7 +14,7 @@ public static class TaskRewardFlowReviewObserver
     /// <returns>Actual current reward presentation state.</returns>
     public static string Snapshot()
     {
-        var page = UnityEngine.Object.FindObjectOfType<UIHomeOpening>();
+        var page = UnityEngine.Object.FindObjectOfType<UIHome>();
         if (!page)
             return JsonConvert.SerializeObject(new { exists = false });
 
@@ -48,7 +48,7 @@ public static class TaskRewardFlowReviewObserver
     /// <returns>Whether one existing page received the view-only replay.</returns>
     public static bool Replay(int taskId)
     {
-        var page = UnityEngine.Object.FindObjectOfType<UIHomeOpening>();
+        var page = UnityEngine.Object.FindObjectOfType<UIHome>();
         if (!page)
             return false;
 
@@ -73,6 +73,8 @@ public static class TaskRewardFlowReviewObserver
     /// <returns>Actual field value.</returns>
     private static T Read<T>(object owner, string name)
     {
+        owner = MiniwowBattleAuthoring.ResolveProbeOwner(owner, name);
+
         return (T)owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(owner);
     }
 }

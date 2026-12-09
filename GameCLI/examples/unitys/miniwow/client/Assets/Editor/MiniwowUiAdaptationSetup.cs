@@ -662,7 +662,7 @@ public static class MiniwowUiAdaptationSetup
             var passage = root.GetComponentInChildren<BattlePassageView>(true);
             if (passage)
             {
-                var passageData = new SerializedObject(passage);
+                var passageData = new MiniwowBattleAuthoring(passage);
                 ((Image)passageData.FindProperty("entryLoadingFade").objectReferenceValue).gameObject.SetActive(false);
                 foreach (string field in new[] { "warnings", "bossBars", "laneEnds" })
                 {

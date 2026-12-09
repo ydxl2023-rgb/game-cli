@@ -38,7 +38,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     private Coroutine initialization;
 
     /// <summary>Current task-owned resident navigation awaiting movement and page readiness.</summary>
-    private TaskPresentationAction residentGuide;
+    private readonly HomeResidentGuide residentGuide = new HomeResidentGuide();
 
     /// <summary>Starts the scene transition and registers the implemented intents.</summary>
     /// <returns>True when the transition has been requested.</returns>
@@ -73,10 +73,10 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<ReqHomeShortcut>(OnHomeShortcut);
         Subscribe<TaskPresentationRequested>(OnTaskPresentation);
         Subscribe<TaskPresentationCancelled>(OnTaskPresentationCancelled);
-        Subscribe<HomeResidentNavigationFinished>(OnResidentNavigationFinished);
-        Subscribe<HomeFacilityOpened>(OnFacilityOpened);
-        Subscribe<HomeResidentSystemReady>(OnResidentSystemReady);
-        Subscribe<HomeManualMovementStarted>(OnManualMovementStarted);
+        Subscribe<HomeResidentNavigationFinished>(residentGuide.OnResidentNavigationFinished);
+        Subscribe<HomeFacilityOpened>(residentGuide.OnFacilityOpened);
+        Subscribe<HomeResidentSystemReady>(residentGuide.OnResidentSystemReady);
+        Subscribe<HomeManualMovementStarted>(residentGuide.OnManualMovementStarted);
         Subscribe<HomeResidentNavigationRequested>(OnResidentNavigationRequested);
         Subscribe<HomeResidentNavigationCancelled>(OnResidentNavigationCancelled);
         Subscribe<ReqHomeSettlement>(OnSettlement);
@@ -223,10 +223,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <summary>Cancels initialization and releases the Home page and scene runtime.</summary>
     private void UninstallHome()
     {
-        if (residentGuide != null)
-            residentGuide.Complete(false);
-
-        residentGuide = null;
+        residentGuide.Clear(GetRuntime());
         XPluginUtility.FireEvent(new TaskGuideCancelled());
         XPluginUtility.FireEvent(new HomeSessionClosing());
         facilityPages.Clear();
@@ -506,10 +503,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        var snapshot = entity.Snapshot();
-        entity.UpdateResources(entity.village.Count(entity.village.configuration.GoldID),
-            entity.village.Count(entity.village.configuration.GemID),
-            snapshot.profile.energy, snapshot.profile.energyLimit);
+        entity.RefreshVillageResources();
         Refresh();
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
             home.InvalidateOpening(entity.opening, tasks.GetTrackedTask(), entity.village.initialRecruitmentComplete);
@@ -665,21 +659,7 @@ public sealed partial class HomeSystem : RuntimeSystem
             return;
         }
 
-        if (message.action.operation != TaskPresentation.Navigate)
-            return;
-
-        int buildingId = checked((int)message.action.argument.AsNumber());
-        if (buildingId != 60017 && buildingId != 60019 && buildingId != 60002 && buildingId != 60020)
-            return;
-
-        if (HasResidentConversation(buildingId))
-            return;
-
-        var runtime = GetRuntime();
-        runtime.CancelResidentNavigation();
-        message.accepted = true;
-        residentGuide = message.action;
-        runtime.NavigateResident(buildingId, residentGuide);
+        residentGuide.TryNavigate(message, GetRuntime());
     }
 
     /// <summary>Forwards a world entrance to the independent tax owner.</summary>
@@ -703,7 +683,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         var tasks = manager.QueryEntity<TaskCollectionEntity>();
         var recruit = manager.QueryEntity<RecruitEntity>();
 
-        return recruit.FindStep(buildingId, home.village.Snapshot(), tasks) != null;
+        return home.village.HasResidentConversation(recruit, buildingId, tasks);
     }
 
     /// <summary>Executes navigation without taking ownership of another module's interaction.</summary>
@@ -722,92 +702,16 @@ public sealed partial class HomeSystem : RuntimeSystem
         runtime.CancelResidentNavigation(message.action);
     }
 
-    /// <summary>Releases only the movement owned by the canceled guide.</summary>
-    /// <param name="message">Guide canceled by replacement or TaskSystem shutdown.</param>
+    /// <summary>Cancels only the current task-owned route.</summary>
+    /// <param name="message">Original guide cancellation.</param>
     private void OnTaskPresentationCancelled(TaskPresentationCancelled message)
     {
-        if (!ReferenceEquals(residentGuide, message.action))
-            return;
-
-        residentGuide = null;
-        var runtime = GetRuntime();
-        runtime.CancelResidentNavigation();
+        residentGuide.Cancel(message.action, GetRuntime());
     }
 
-    /// <summary>Opens the destination only after actual player arrival.</summary>
-    /// <param name="message">Scene movement completion or interruption.</param>
-    private void OnResidentNavigationFinished(HomeResidentNavigationFinished message)
-    {
-        if (residentGuide == null || !ReferenceEquals(residentGuide, message.action))
-            return;
 
-        if (!message.arrived)
-        {
-            residentGuide.Complete(false);
-            residentGuide = null;
 
-            return;
-        }
 
-        if (message.buildingId == 60020)
-        {
-            if (!OpenTax(residentGuide))
-            {
-                residentGuide.Complete(false);
-                residentGuide = null;
-            }
-
-            return;
-        }
-
-        var complete = new HomeResidentSystemReady {
-            action = residentGuide,
-            buildingId = message.buildingId
-        };
-
-        XPluginUtility.FireEvent(new SystemActive {
-            id = message.buildingId == 60002 ? 10008 : message.buildingId == 60017 ? 10007 : 10005,
-            complete = complete
-        });
-    }
-
-    /// <summary>Checks guide ownership after deferred activation before opening a destination page.</summary>
-    /// <param name="message">The activation completion carrying its original presentation identity.</param>
-    private void OnResidentSystemReady(HomeResidentSystemReady message)
-    {
-        if (!ReferenceEquals(residentGuide, message.action)
-            || message.action.status != TaskActionStatus.Running)
-            return;
-
-        if (message.buildingId == 60002)
-            XPluginUtility.FireEvent(new BlacksmithOpenRequested { guide = message.action });
-        else if (message.buildingId == 60017)
-            XPluginUtility.FireEvent(new InnOpenRequested { guide = message.action });
-        else
-            XPluginUtility.FireEvent(new ShopOpenRequested { guide = message.action });
-    }
-
-    /// <summary>Stops the task-owned route when the player explicitly takes movement control.</summary>
-    /// <param name="message">Manual movement intention.</param>
-    private void OnManualMovementStarted(HomeManualMovementStarted message)
-    {
-        if (residentGuide == null)
-            return;
-
-        residentGuide.Cancel();
-        residentGuide = null;
-    }
-
-    /// <summary>Completes navigation only after the destination's UI targets are available.</summary>
-    /// <param name="message">Successful page initialization or an explicit opening failure.</param>
-    private void OnFacilityOpened(HomeFacilityOpened message)
-    {
-        if (residentGuide == null || !ReferenceEquals(residentGuide, message.action))
-            return;
-
-        residentGuide.Complete(message.succeeded);
-        residentGuide = null;
-    }
 
     /// <summary>Answers late facility installation using actual scene and UI readiness.</summary>
     /// <param name="message">The facility session query.</param>

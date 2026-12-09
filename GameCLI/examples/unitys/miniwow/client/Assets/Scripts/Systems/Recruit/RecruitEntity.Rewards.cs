@@ -33,6 +33,40 @@ public sealed partial class RecruitEntity
         });
     }
 
+    /// <summary>Acknowledges the matching paid-call result inside the village candidate.</summary>
+    /// <param name="next">Candidate committed by the village.</param>
+    /// <param name="receiptId">Displayed receipt identity, including legacy empty receipts.</param>
+    /// <returns>Whether the pending call matched.</returns>
+    public static bool AcknowledgeCall(HomeVillageSave next, string receiptId)
+    {
+        if (next.recruit.pendingCall == 0 || receiptId != next.recruit.pendingCallReceipt)
+            return false;
+
+        next.recruit.pendingCall = 0;
+        next.recruit.pendingCallReceipt = string.Empty;
+        next.recruit.pendingCallNewHero = false;
+        next.recruit.pendingCallFragments = 0;
+        next.recruit.pendingCallRuleVersion = 0;
+
+        return true;
+    }
+
+    /// <summary>Acknowledges only the first matching durable reward without granting it again.</summary>
+    /// <param name="next">Candidate committed by the village.</param>
+    /// <param name="taskId">Displayed task receipt.</param>
+    /// <param name="itemId">Displayed activation item.</param>
+    /// <returns>Whether the first queued reward matched and was removed.</returns>
+    public static bool AcknowledgeReward(HomeVillageSave next, int taskId, int itemId)
+    {
+        var pending = next.recruit.pendingRewards.FirstOrDefault();
+        if (pending == null || pending.taskId != taskId || pending.itemId != itemId)
+            return false;
+
+        next.recruit.pendingRewards.RemoveAt(0);
+
+        return true;
+    }
+
     /// <summary>Receives the configured hero only once.</summary>
     /// <param name="next">Detached transaction candidate.</param>
     /// <param name="configuration">Configured local starting attributes.</param>
@@ -48,4 +82,5 @@ public sealed partial class RecruitEntity
 
         return true;
     }
+
 }

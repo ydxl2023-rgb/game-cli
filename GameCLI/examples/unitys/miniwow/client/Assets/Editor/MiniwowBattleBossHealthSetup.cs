@@ -76,7 +76,7 @@ public static class MiniwowBattleBossHealthSetup
             .ToDictionary(group => group.Key, group => group.First());
         var passage = root.GetComponentInChildren<BattlePassageView>(true);
         // The standalone overlay template has geometry but receives its passage owner during HUD installation.
-        var data = passage ? new SerializedObject(passage) : null;
+        var data = passage ? new MiniwowBattleAuthoring(passage) : null;
         if (data != null)
         {
             data.FindProperty("bossMeters").arraySize = 3;

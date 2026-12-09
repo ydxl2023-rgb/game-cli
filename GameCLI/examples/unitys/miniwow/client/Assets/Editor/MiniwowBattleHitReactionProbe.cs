@@ -150,10 +150,10 @@ public static class MiniwowBattleHitReactionProbe
                     .Select(image => image.color.a)),
                 ["bossHudAlpha"] = JArray.FromObject(((GameObject[])Field(passage, "bossBars"))
                     .Select(item => item.GetComponent<CanvasGroup>().alpha)),
-                ["bossTimes"] = JArray.FromObject((float[])typeof(BattlePassageView).GetField("bossTime",
-                    BindingFlags.Instance | BindingFlags.NonPublic).GetValue(passage)),
-                ["warning"] = JArray.FromObject(((GameObject[])typeof(BattlePassageView).GetField("warnings",
-                    BindingFlags.Instance | BindingFlags.NonPublic).GetValue(passage)).Select(item => item.activeSelf)),
+                ["bossTimes"] = JArray.FromObject((float[])typeof(BattleFightHud).GetField("bossTime",
+                    BindingFlags.Instance | BindingFlags.NonPublic).GetValue(passage.GetComponent<BattleFightHud>())),
+                ["warning"] = JArray.FromObject(((GameObject[])typeof(BattleFightHud).GetField("warnings",
+                    BindingFlags.Instance | BindingFlags.NonPublic).GetValue(passage.GetComponent<BattleFightHud>())).Select(item => item.activeSelf)),
                 ["warningGraphics"] = new JArray(((GameObject[])Field(passage, "warnings"))
                     .SelectMany((graph, index) => graph.GetComponentsInChildren<SkeletonGraphic>(true)
                         .Where(graphic => graphic.skeletonDataAsset == (SkeletonDataAsset)Field(passage, "bossAnnouncement"))
@@ -181,8 +181,8 @@ public static class MiniwowBattleHitReactionProbe
                                 ["rgba"] = new JArray(slot.R, slot.G, slot.B, slot.A)
                             }))
                         }))),
-                ["bossHud"] = JArray.FromObject(((GameObject[])typeof(BattlePassageView).GetField("bossBars",
-                    BindingFlags.Instance | BindingFlags.NonPublic).GetValue(passage)).Select(item => item.activeSelf))
+                ["bossHud"] = JArray.FromObject(((GameObject[])typeof(BattleFightHud).GetField("bossBars",
+                    BindingFlags.Instance | BindingFlags.NonPublic).GetValue(passage.GetComponent<BattleFightHud>())).Select(item => item.activeSelf))
             }));
         var runtime = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
         frames.Add(new JObject { ["frame"] = Time.frameCount, ["uiTime"] = Time.unscaledTimeAsDouble,
@@ -321,6 +321,7 @@ public static class MiniwowBattleHitReactionProbe
     /// <returns>Its actual observed value.</returns>
     private static object Field(object owner, string name)
     {
+        owner = MiniwowBattleAuthoring.ResolveProbeOwner(owner, name);
         return owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(owner);
     }
 }

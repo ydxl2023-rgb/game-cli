@@ -26,6 +26,13 @@ public static class BattleLaneAnimationNames
 /// <summary>Runs one orthographic room, its actors and its independent report cursor.</summary>
 public sealed class BattleLaneView : MonoBehaviour
 {
+    /// <summary>Effects owned by this lane without report or actor ownership.</summary>
+    [SerializeField]
+    private BattleLaneEffects effects;
+
+    /// <summary>Whether this frozen action selected an original source effect entry.</summary>
+    private bool useSourceEffects;
+
     /// <summary>Original CharacterTeam row state used while traversing columns.</summary>
     private enum FormationRow
     {
@@ -71,36 +78,16 @@ public sealed class BattleLaneView : MonoBehaviour
     [SerializeField]
     private Vector3[] buffPoints;
 
-    /// <summary>Source skill-play identities that require their exact recovered particles.</summary>
-    [SerializeField]
-    private int[] sourceEffectKeys;
 
-    /// <summary>Exact source cast particles, including explicit empty source entries.</summary>
-    [SerializeField]
-    private GameObject[] sourceCastEffects;
 
-    /// <summary>Exact source impact particles in skill-play key order.</summary>
-    [SerializeField]
-    private GameObject[] sourceHitEffects;
 
-    /// <summary>Exact source projectile particles in skill-play key order.</summary>
-    [SerializeField]
-    private GameObject[] sourceProjectileEffects;
 
-    /// <summary>Source particle mapping selected by the current frozen choreography.</summary>
-    private int sourceEffectIndex = -1;
 
     /// <summary>Whether this action's source FireTime has already fired its real projectiles.</summary>
     private bool sourceProjectilePlayed;
 
-    /// <summary>Native projectiles owned by the current source action.</summary>
-    private readonly List<Transform> sourceProjectiles = new List<Transform>();
 
-    /// <summary>Original bullet starts corresponding to the current native projectiles.</summary>
-    private readonly List<Vector3> sourceProjectileStarts = new List<Vector3>();
 
-    /// <summary>Original bullet destinations corresponding to the current native projectiles.</summary>
-    private readonly List<Vector3> sourceProjectileEnds = new List<Vector3>();
 
     /// <summary>Original hit_1 foot points sharing the explicit text model-key ordering.</summary>
     [SerializeField]
@@ -277,51 +264,18 @@ public sealed class BattleLaneView : MonoBehaviour
     /// <summary>Model identity by combat instance.</summary>
     private readonly Dictionary<int, int> modelKeys = new Dictionary<int, int>();
 
-    /// <summary>Original playback keys paired with authored effect hierarchies.</summary>
-    [SerializeField]
-    private int[] effectKeys;
 
-    /// <summary>Cast effects in playback-key order.</summary>
-    [SerializeField]
-    private GameObject[] castEffects;
 
-    /// <summary>Hit effects in playback-key order.</summary>
-    [SerializeField]
-    private GameObject[] hitEffects;
 
-    /// <summary>Bullet visual independent of the muzzle flash.</summary>
-    [SerializeField]
-    private GameObject projectilePrefab;
 
-    /// <summary>Final ground slash of the boss skill.</summary>
-    [SerializeField]
-    private GameObject bossFinish;
 
-    /// <summary>Post-defeat debris.</summary>
-    [SerializeField]
-    private GameObject defeatDebris;
 
-    /// <summary>Active combo status icon.</summary>
-    [SerializeField]
-    private Sprite comboIcon;
 
-    /// <summary>Effects owned by this lane and advanced on its playback clock.</summary>
-    private readonly List<BattleEffectView> liveEffects = new List<BattleEffectView>();
 
-    /// <summary>Projectile currently travelling toward its recorded victim.</summary>
-    private Transform projectile;
 
-    /// <summary>Projectile origin frozen at cast time.</summary>
-    private Vector3 projectileStart;
 
-    /// <summary>Projectile destination frozen at cast time.</summary>
-    private Vector3 projectileEnd;
 
-    /// <summary>Original playback key used for the current effect lookup.</summary>
-    private int effectIndex;
 
-    /// <summary>Visible combo buff retained until the current encounter ends.</summary>
-    private SpriteRenderer comboStatus;
 
     /// <summary>Current boss health for the room overlay.</summary>
     public float bossHealth { get; private set; }
@@ -519,26 +473,18 @@ public sealed class BattleLaneView : MonoBehaviour
             if (enteringBoss)
                 bossBirthDelay = Mathf.Max(0, 1f - progress);
         }
-        foreach (var retired in modelRoots.Keys.Where(actor => !actor).ToArray())
-            modelRoots.Remove(retired);
         if (dyingBoss)
         {
             bossDeathTime -= dt;
             if (bossDeathTime <= 0)
             {
                 dyingBoss.GetComponent<MeshRenderer>().enabled = false;
-                SpawnEffect(defeatDebris, Root(dyingBoss).localPosition
-                    - Vector3.right * Mathf.Sign(Root(dyingBoss).right.x), 1);
+                effects.PlayDebris(Root(dyingBoss).localPosition
+                    - Vector3.right * Mathf.Sign(Root(dyingBoss).right.x));
                 dyingBoss = null;
             }
         }
-        for (int i = liveEffects.Count - 1; i >= 0; i--)
-        {
-            if (liveEffects[i])
-                liveEffects[i].Tick(elapsed);
-            else
-                liveEffects.RemoveAt(i);
-        }
+        effects.Tick(elapsed);
         if (finished)
             return;
 
@@ -571,10 +517,7 @@ public sealed class BattleLaneView : MonoBehaviour
         if (choreography == null)
             throw new System.InvalidOperationException("Battle action requires frozen playback data.");
 
-        int id = choreography.ID;
-        effectIndex = System.Array.IndexOf(effectKeys, id);
-        sourceEffectIndex = formation.members != null && formation.members.Count > 0
-            ? System.Array.IndexOf(sourceEffectKeys, id) : -1;
+        useSourceEffects = effects.Select(choreography, formation.members != null && formation.members.Count > 0);
         if (choreography.NameTextID != 0)
             ShowNumber(action.casterId, BattleNumberKind.SkillName,
                 string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_SKILL_NAME_FORMAT),
@@ -609,9 +552,7 @@ public sealed class BattleLaneView : MonoBehaviour
             entranceSequence.timeScale = speed;
         if (roomSequence != null)
             roomSequence.timeScale = speed;
-        foreach (var effect in liveEffects)
-            if (effect)
-                effect.SetPlaybackSpeed(speed);
+        effects.SetPlaybackSpeed(speed);
 
         return true;
     }
@@ -640,6 +581,7 @@ public sealed class BattleLaneView : MonoBehaviour
         if (activeAttack != null)
             activeAttack.Complete -= OnAttackComplete;
         activeAttack = null;
+        effects.Close();
     }
 
     /// <summary>Reads one actual attacker's health already consumed by this lane.</summary>
@@ -655,8 +597,7 @@ public sealed class BattleLaneView : MonoBehaviour
     private void AdvanceAction(float delta)
     {
         actionTime += delta;
-        bool cleave = choreography.ID == 8000001;
-        float castDelay = sourceEffectIndex >= 0 ? choreography.SourceCastDelay : choreography.CastDelay;
+        float castDelay = useSourceEffects ? choreography.SourceCastDelay : choreography.CastDelay;
         if (!castPlayed && actionTime >= castDelay)
         {
             castPlayed = true;
@@ -668,40 +609,13 @@ public sealed class BattleLaneView : MonoBehaviour
             {
                 ShowNumber(playing.casterId, BattleNumberKind.BeneficialBuff,
                     CommonText.Get(Config.Excel.TEXT_FIGHT_COMBO_BUFF));
-                if (comboStatus)
-                    Destroy(comboStatus.gameObject);
-                var icon = new GameObject("ComboRateUp").AddComponent<SpriteRenderer>();
-                comboStatus = icon;
-                icon.transform.SetParent(striker.transform, false);
-                icon.transform.localPosition = new Vector3(0, 1.35f / striker.transform.localScale.y, 0);
-                icon.transform.localScale = Vector3.one * (.19f / striker.transform.localScale.y);
-                icon.sprite = comboIcon;
-                icon.sortingOrder = 85;
+                effects.ShowCombo(striker.transform);
             }
-            if (sourceEffectIndex >= 0)
-            {
-                if (sourceCastEffects[sourceEffectIndex])
-                    SpawnSourceEffect(sourceCastEffects[sourceEffectIndex], from + new Vector3(
-                        choreography.SourceCastX * (playing.casterId > 0 ? 1 : -1),
-                        choreography.SourceCastY, choreography.SourceCastZ), playing.casterId > 0 ? 1 : -1);
-            }
-            else if (effectIndex >= 0 && castEffects[effectIndex])
-            {
-                var effect = SpawnEffect(castEffects[effectIndex], cleave ? to + Vector3.right * .5f : from, 1);
-            }
-            if (sourceEffectIndex < 0 && choreography.Projectile != 0)
-            {
-                projectile = SpawnEffect(projectilePrefab, from + Vector3.up * .55f, 1).transform;
-                projectileStart = from + Vector3.up * .55f;
-                projectileEnd = to + Vector3.up * .45f;
-            }
+            effects.PlayCast(choreography, useSourceEffects, from, to, playing.casterId > 0 ? 1 : -1);
         }
-        if (sourceEffectIndex >= 0)
+        if (useSourceEffects)
             AdvanceSourceProjectiles();
-        if (projectile)
-            projectile.localPosition = Vector3.Lerp(projectileStart, projectileEnd,
-                Mathf.Clamp01((actionTime - choreography.CastDelay)
-                    / Mathf.Max(.01f, choreography.HitTimes[0] - choreography.CastDelay)));
+        effects.AdvanceProjectiles(actionTime, choreography);
 
         while (nextImpact < playing.effects.Count && actionTime >= ImpactTime(nextImpact))
         {
@@ -709,17 +623,10 @@ public sealed class BattleLaneView : MonoBehaviour
             {
                 if (change.evaded || change.instanceId == playing.casterId && change.delta == 0)
                     continue;
-                var point = Root(actors[change.instanceId]).localPosition;
-                if (sourceEffectIndex >= 0)
-                {
-                    if (sourceHitEffects[sourceEffectIndex])
-                        SpawnSourceEffect(sourceHitEffects[sourceEffectIndex], SourceHitPoint(change.instanceId)
-                            + new Vector3(choreography.HitX * (change.instanceId > 0 ? 1 : -1),
-                                choreography.HitY, choreography.HitZ), change.instanceId > 0 ? 1 : -1);
-                }
-                else if (effectIndex >= 0 && hitEffects[effectIndex])
-                    SpawnEffect(cleave && nextImpact == 2 ? bossFinish : hitEffects[effectIndex],
-                        point + (cleave ? Vector3.right * .55f : Vector3.up * .4f), 1);
+                var point = useSourceEffects ? SourceHitPoint(change.instanceId)
+                    : Root(actors[change.instanceId]).localPosition;
+                effects.PlayHit(choreography, useSourceEffects, point,
+                    change.instanceId > 0 ? 1 : -1, nextImpact);
 
             }
             nextImpact++;
@@ -737,15 +644,7 @@ public sealed class BattleLaneView : MonoBehaviour
         roomPause = bossPresent ? formation.bossActionGap : formation.actionGap;
         if (targetDied)
             roomPause += .5f;
-        if (projectile)
-            Destroy(projectile.gameObject);
-        projectile = null;
-        foreach (var source in sourceProjectiles)
-            if (source)
-                Destroy(source.gameObject);
-        sourceProjectiles.Clear();
-        sourceProjectileStarts.Clear();
-        sourceProjectileEnds.Clear();
+        effects.EndAction();
         playing = null;
         cursor++;
         if (cursor == actions.Length || actions[cursor].waveId != wave)
@@ -847,26 +746,6 @@ public sealed class BattleLaneView : MonoBehaviour
         return times[Mathf.Min(originalHit, times.Count - 1)];
     }
 
-    /// <summary>Creates a scoped particle effect using authored modules and the lane clock.</summary>
-    /// <param name="prefab">Authored particle hierarchy.</param>
-    /// <param name="position">Lane-local effect origin.</param>
-    /// <param name="scale">Uniform visual scale.</param>
-    /// <returns>The playback owner of the created effect.</returns>
-    private BattleEffectView SpawnEffect(GameObject prefab, Vector3 position, float scale)
-    {
-        var instance = Instantiate(prefab, transform);
-        instance.transform.localPosition = position;
-        instance.transform.localScale *= scale;
-        foreach (var renderer in instance.GetComponentsInChildren<Renderer>())
-            renderer.sortingOrder = 75;
-
-        var playback = instance.AddComponent<BattleEffectView>();
-        playback.Initialize(2.8f);
-        playback.SetPlaybackSpeed(hero.timeScale);
-        liveEffects.Add(playback);
-
-        return playback;
-    }
 
     /// <summary>Reuses BattleCharacterEntity.FireBullets and NormalBullet's per-target starts and source ease.</summary>
     private void AdvanceSourceProjectiles()
@@ -877,11 +756,6 @@ public sealed class BattleLaneView : MonoBehaviour
         if (!sourceProjectilePlayed && actionTime >= choreography.BulletDelay)
         {
             sourceProjectilePlayed = true;
-            var prefab = sourceProjectileEffects[sourceEffectIndex];
-            if (!prefab)
-                throw new System.InvalidOperationException(
-                    "A source projectile is missing its verified particle asset.");
-
             int direction = playing.casterId > 0 ? 1 : -1;
             var start = Root(striker).localPosition + new Vector3(choreography.BulletStartX * direction,
                 choreography.BulletStartY, choreography.BulletStartZ);
@@ -890,21 +764,9 @@ public sealed class BattleLaneView : MonoBehaviour
                 var end = SourceHitPoint(target.instanceId) + new Vector3(
                     choreography.BulletEndX * (target.instanceId > 0 ? 1 : -1),
                     choreography.BulletEndY, choreography.BulletEndZ);
-                var bullet = SpawnSourceEffect(prefab, start, direction).transform;
-                var facing = (end - start) * direction;
-                bullet.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(facing.y, facing.x) * Mathf.Rad2Deg);
-                sourceProjectiles.Add(bullet);
-                sourceProjectileStarts.Add(start);
-                sourceProjectileEnds.Add(end);
+                effects.FireSourceProjectile(start, end, direction);
             }
         }
-        float progress = choreography.BulletMoveTime <= 0 ? 1
-            : Mathf.Clamp01((actionTime - choreography.BulletDelay) / choreography.BulletMoveTime);
-        float eased = 1 - Mathf.Cos(progress * Mathf.PI * .5f);
-        for (int index = 0; index < sourceProjectiles.Count; index++)
-            if (sourceProjectiles[index])
-                sourceProjectiles[index].localPosition = Vector3.Lerp(
-                    sourceProjectileStarts[index], sourceProjectileEnds[index], eased);
     }
 
     /// <summary>Reads the exact original hit_1 or hit_2 mount used by the frozen skill play.</summary>
@@ -921,28 +783,6 @@ public sealed class BattleLaneView : MonoBehaviour
         return transform.InverseTransformPoint(Root(actors[instanceId]).TransformPoint(point));
     }
 
-    /// <summary>Plays a recovered particle with its original hierarchy, direction and lifetime boundary.</summary>
-    /// <param name="prefab">Verified original particle prefab.</param>
-    /// <param name="position">Room-local original mount.</param>
-    /// <param name="direction">Original allied or enemy horizontal direction.</param>
-    /// <returns>The particle owner whose clock follows the battle speed.</returns>
-    private BattleEffectView SpawnSourceEffect(GameObject prefab, Vector3 position, int direction)
-    {
-        var instance = Instantiate(prefab, transform);
-        instance.transform.localPosition = position;
-        instance.transform.localScale = new Vector3(direction, 1, 1);
-        instance.transform.rotation = Quaternion.identity;
-        var particles = instance.GetComponentsInChildren<ParticleSystem>(true);
-        bool looping = particles.Any(particle => particle.main.loop);
-        float lifetime = looping ? 5f : particles.Select(particle => particle.main.duration
-            + particle.main.startDelay.constantMax + particle.main.startLifetime.constantMax).DefaultIfEmpty(0).Max();
-        var playback = instance.AddComponent<BattleEffectView>();
-        playback.Initialize(lifetime, true);
-        playback.SetPlaybackSpeed(hero.timeScale);
-        liveEffects.Add(playback);
-
-        return playback;
-    }
 
     /// <summary>Releases the cursor once the Spine track finishes at the selected speed.</summary>
     /// <param name="entry">Completed Spine track.</param>
@@ -996,7 +836,7 @@ public sealed class BattleLaneView : MonoBehaviour
             }
             else
             {
-                SpawnEffect(defeatDebris, Root(victim).localPosition, 1);
+                effects.PlayDebris(Root(victim).localPosition);
                 victim.GetComponent<MeshRenderer>().enabled = false;
             }
         }
@@ -1193,10 +1033,13 @@ public sealed class BattleLaneView : MonoBehaviour
     {
         enteringBoss = null;
         dyingBoss = null;
-        if (comboStatus)
-            Destroy(comboStatus.gameObject);
+        effects.ClearEncounter();
         foreach (var actor in enemies)
-            Destroy(Root(actor).gameObject);
+        {
+            var root = Root(actor);
+            modelRoots.Remove(actor);
+            Destroy(root.gameObject);
+        }
         foreach (var bar in enemyBars)
             if (bar)
                 indicators.ReleaseHealth(bar);

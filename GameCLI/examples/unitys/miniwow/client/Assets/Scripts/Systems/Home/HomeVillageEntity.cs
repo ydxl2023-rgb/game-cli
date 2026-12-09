@@ -292,6 +292,15 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         }
     }
 
+    /// <summary>Releases the owned entity projections.</summary>
+    public override void Destroy()
+    {
+        buildings.Destroy();
+        heroes.Destroy();
+
+        base.Destroy();
+    }
+
     /// <summary>Returns a detached diagnostic or persistence snapshot.</summary>
     /// <returns>A copy that cannot mutate live state.</returns>
     public HomeVillageSave Snapshot()
@@ -564,36 +573,22 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Total purchased packs.</returns>
     public long Purchased(Config.ShopGoods offer)
     {
-        if (state.shopPurchases.TryGetValue(offer.ID, out long count))
-            return count;
-
-        return offer.ItemID == configuration.MaterialID ? state.purchases : 0;
+        return ShopEntity.Purchased(state, offer);
     }
 
-    /// <summary>Commits price, delivered items and offer usage in the same existing save.</summary>
-    /// <param name="offer">Validated configured offer.</param>
+    /// <summary>Commits the approved shop candidate through the unique village save.</summary>
+    /// <param name="shop">Trading rule owner.</param>
+    /// <param name="offer">Configured offer.</param>
     /// <param name="quantity">Requested pack count.</param>
-    /// <returns>The atomic transaction result.</returns>
-    public ShopPurchaseResult Purchase(Config.ShopGoods offer, int quantity)
+    /// <returns>The unchanged purchase result.</returns>
+    public ShopPurchaseResult Purchase(ShopEntity shop, Config.ShopGoods offer, int quantity)
     {
-        if (quantity <= 0)
-            return ShopPurchaseResult.InvalidQuantity;
-
-        long purchased = Purchased(offer);
-        if (quantity > offer.Limit - purchased)
-            return ShopPurchaseResult.SoldOut;
-
-        long cost = checked((long)offer.Price * quantity);
-        if (Count(offer.CurrencyID) < cost)
-            return ShopPurchaseResult.NoGold;
+        var result = shop.CheckPurchase(state, offer, quantity);
+        if (result != ShopPurchaseResult.Success)
+            return result;
 
         var next = Snapshot();
-        next.items[offer.CurrencyID] -= cost;
-        Add(next, offer.ItemID, checked((long)offer.Amount * quantity));
-        next.shopPurchases[offer.ID] = checked(purchased + quantity);
-        if (offer.ItemID == configuration.MaterialID)
-            next.purchases = checked(next.purchases + quantity);
-
+        shop.ApplyPurchase(next, offer, quantity);
         Commit(next);
 
         return ShopPurchaseResult.Success;
@@ -811,11 +806,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             return false;
 
         var next = Snapshot();
-        next.recruit.pendingCall = 0;
-        next.recruit.pendingCallReceipt = string.Empty;
-        next.recruit.pendingCallNewHero = false;
-        next.recruit.pendingCallFragments = 0;
-        next.recruit.pendingCallRuleVersion = 0;
+        RecruitEntity.AcknowledgeCall(next, transactionId);
 
         Commit(next);
 
@@ -1039,19 +1030,88 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             return false;
 
         var next = Snapshot();
-        next.recruit.pendingRewards.RemoveAt(0);
+        RecruitEntity.AcknowledgeReward(next, taskId, itemId);
         Commit(next);
 
         return true;
     }
 
-    /// <summary>Releases the owned entity projections.</summary>
-    public override void Destroy()
+    /// <summary>Reads the primary hero's recovery or exploration spawn without scene dependencies.</summary>
+    /// <param name="actorId">Authored actor identity.</param>
+    /// <param name="position">Configured recovery destination.</param>
+    /// <returns>Whether this actor requires primary recovery restoration.</returns>
+    public bool TryGetRecoveryPosition(int actorId, out Vector3 position)
     {
-        buildings.Destroy();
-        heroes.Destroy();
+        position = Vector3.zero;
+        if (actorId != configuration.ActorID || recovery < HeroRecoveryPhase.Healing)
+            return false;
 
-        base.Destroy();
+        position = new Vector3(configuration.HospitalX, configuration.HospitalY, configuration.HospitalZ);
+        if (exploration == ExplorePhase.Traveling || exploration == ExplorePhase.Executing
+            || exploration == ExplorePhase.Returning)
+        {
+            var journey = Config.Excel.exploreJourneyConfig[journeyId];
+            position = new Vector3(journey.ExitX, journey.ExitY, journey.ExitZ);
+        }
+
+        return true;
+    }
+
+    /// <summary>Reads an owned recruit's original arrival position.</summary>
+    /// <param name="actorId">Authored actor identity.</param>
+    /// <param name="heroId">Recruit configuration identity in the original iteration order.</param>
+    /// <param name="position">Configured arrival position.</param>
+    /// <returns>Whether this owned recruit matches the actor.</returns>
+    public bool TryGetRecruitPosition(int actorId, int heroId, out Vector3 position)
+    {
+        var recruit = Config.Excel.recruitHeroConfig[heroId];
+        position = new Vector3(recruit.EndX, recruit.EndY, recruit.EndZ);
+
+        return actorId == recruit.ActorID && heroes.Contains(recruit.ID);
+    }
+
+    /// <summary>Reads the exit for a dispatch whose world route must resume.</summary>
+    /// <param name="actorId">Authored actor identity.</param>
+    /// <param name="dispatch">Detached dispatch record in saved order.</param>
+    /// <param name="position">Original configured exit.</param>
+    /// <returns>Whether this dispatch restores this actor at the exit.</returns>
+    public bool TryGetDispatchPosition(int actorId, ExploreDispatchSave dispatch, out Vector3 position)
+    {
+        var definition = Config.Excel.exploreDispatchHeroConfig[dispatch.heroId];
+        position = Vector3.zero;
+        if (actorId != definition.ActorID || dispatch.phase == ExploreDispatchPhase.Home
+            || dispatch.phase == ExploreDispatchPhase.Departing)
+            return false;
+
+        var setting = Config.Excel.exploreDispatchSettingConfig[1];
+        position = new Vector3(setting.ExitX, setting.ExitY, setting.ExitZ);
+
+        return true;
+    }
+
+    /// <summary>Checks paid inn restoration without retaining the scene's RestPoint.</summary>
+    /// <param name="actorId">Authored actor identity.</param>
+    /// <param name="visit">Detached paid visit.</param>
+    /// <returns>Whether the scene must restore this actor at its inn mount.</returns>
+    public bool ShouldRestoreAtInn(int actorId, InnVisitSave visit)
+    {
+        if (visit.phase != InnVisitPhase.Dining && visit.phase != InnVisitPhase.Leaving)
+            return false;
+
+        int innActorId = visit.heroId == configuration.HeroID
+            ? configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID;
+
+        return actorId == innActorId;
+    }
+
+    /// <summary>Checks committed conversation eligibility without cloning the village.</summary>
+    /// <param name="recruit">Conversation rule owner.</param>
+    /// <param name="buildingId">Original resident identity.</param>
+    /// <param name="tasks">Current task receipts.</param>
+    /// <returns>Whether a configured conversation is available.</returns>
+    public bool HasResidentConversation(RecruitEntity recruit, int buildingId, TaskCollectionEntity tasks)
+    {
+        return recruit.FindStep(buildingId, state, tasks) != null;
     }
 
     /// <summary>Reads a personal balance from an isolated village transaction.</summary>
@@ -1121,4 +1181,5 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         buildings.Restore(state.buildings);
         heroes.Restore(state);
     }
+
 }

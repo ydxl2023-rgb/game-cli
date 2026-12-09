@@ -66,6 +66,7 @@ public static class MiniwowBattleSpeedProbe
     /// <returns>The actual current field value.</returns>
     private static object Field(object owner, string name)
     {
+        owner = MiniwowBattleAuthoring.ResolveProbeOwner(owner, name);
         return owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(owner);
     }
 }

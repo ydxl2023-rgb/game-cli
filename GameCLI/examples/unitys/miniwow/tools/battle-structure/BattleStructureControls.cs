@@ -23,8 +23,8 @@ public static class BattleStructureControls
     {
         var passage = UnityEngine.Object.FindObjectOfType<BattlePassageView>();
         var flags = BindingFlags.Instance | BindingFlags.NonPublic;
-        var report = (FightReport)typeof(BattlePassageView).GetField("deployedReport", flags).GetValue(passage);
-        var controls = (Button[])typeof(BattlePassageView).GetField("partyControls", flags).GetValue(passage);
+        var report = (FightReport)typeof(BattleGatheringView).GetField("deployedReport", flags).GetValue(passage.GetComponent<BattleGatheringView>());
+        var controls = (Button[])typeof(BattleGatheringView).GetField("partyControls", flags).GetValue(passage.GetComponent<BattleGatheringView>());
         var ordered = report.formation.OrderBy(value => value.displayOrder).ToArray();
         int lane = Array.FindIndex(ordered, value => value.GetMembers().Any(member => member.ownedHeroId == heroId));
         int slot = Array.FindIndex(ordered[lane].GetMembers(), value => value.ownedHeroId == heroId);

@@ -233,12 +233,12 @@ public static class FixedBattleReviewObserver
         var report = home.village.Snapshot().lastFight;
         var passage = UnityEngine.Object.FindObjectOfType<BattlePassageView>();
         var flags = BindingFlags.Instance | BindingFlags.NonPublic;
-        var cards = (GameObject[])typeof(BattlePassageView).GetField("rewardCards", flags).GetValue(passage);
-        var icons = (Image[])typeof(BattlePassageView).GetField("rewardIcons", flags).GetValue(passage);
-        var quantities = (Text[])typeof(BattlePassageView).GetField("rewardQuantities", flags).GetValue(passage);
-        var keys = (int[])typeof(BattlePassageView).GetField("rewardIconKeys", flags).GetValue(passage);
-        var sprites = (Sprite[])typeof(BattlePassageView).GetField("rewardIconSprites", flags).GetValue(passage);
-        var outcome = (GameObject)typeof(BattlePassageView).GetField("outcome", flags).GetValue(passage);
+        var cards = (GameObject[])typeof(BattleOutcomeView).GetField("rewardCards", flags).GetValue(passage.GetComponent<BattleOutcomeView>());
+        var icons = (Image[])typeof(BattleOutcomeView).GetField("rewardIcons", flags).GetValue(passage.GetComponent<BattleOutcomeView>());
+        var quantities = (Text[])typeof(BattleOutcomeView).GetField("rewardQuantities", flags).GetValue(passage.GetComponent<BattleOutcomeView>());
+        var keys = (int[])typeof(BattleOutcomeView).GetField("rewardIconKeys", flags).GetValue(passage.GetComponent<BattleOutcomeView>());
+        var sprites = (Sprite[])typeof(BattleOutcomeView).GetField("rewardIconSprites", flags).GetValue(passage.GetComponent<BattleOutcomeView>());
+        var outcome = (GameObject)typeof(BattleOutcomeView).GetField("outcome", flags).GetValue(passage.GetComponent<BattleOutcomeView>());
         var old = JObject.Parse(File.ReadAllText("../tools/multi-party-battle/b/battle-input-v9/bindings.json"));
         var added = JObject.Parse(File.ReadAllText("../tools/next-capability-batch/a/source-evidence-fixed-stages.json"));
         var source = old["rewards"].Select(row => new { id = (int)row["id"], path = (string)row["icon"] })

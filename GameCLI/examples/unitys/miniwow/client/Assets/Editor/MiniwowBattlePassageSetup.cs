@@ -12,7 +12,11 @@ public static class MiniwowBattlePassageSetup
     private const string widgets = "Assets/Data/Widgets/Battle/";
     private const string scene = "Assets/Data/Scenes/FirstBattle/";
 
-    public static void Install(GameObject hud, SerializedObject hudData)
+    /// <summary>Rebuilds the source passage composition and optionally its original production room effects.</summary>
+    /// <param name="hud">Explicit native fight page owned by the caller.</param>
+    /// <param name="hudData">Native serialized fight-page bindings committed by the caller.</param>
+    /// <param name="includeRoomEffects">Whether the original production room receives its source effects.</param>
+    public static void Install(GameObject hud, SerializedObject hudData, bool includeRoomEffects = true)
     {
         var existing = hud.transform.Find("UIBattlePassage");
         var contents = hud.transform.Cast<Transform>().Where(child => child != existing)
@@ -28,7 +32,7 @@ public static class MiniwowBattlePassageSetup
         rt.offsetMin = rt.offsetMax = Vector2.zero;
         var view = overlay.GetComponent<BattlePassageView>() ?? overlay.AddComponent<BattlePassageView>();
         hudData.FindProperty("passage").objectReferenceValue = view;
-        var data = new SerializedObject(view);
+        var data = new MiniwowBattleAuthoring(view);
         var nodes = overlay.GetComponentsInChildren<Transform>(true).GroupBy(t=>t.name)
             .ToDictionary(g=>g.Key,g=>g.First());
         void Link(string field, Object val) { data.FindProperty(field).objectReferenceValue = val; }
@@ -65,7 +69,7 @@ public static class MiniwowBattlePassageSetup
             nodes["Slot" + (index / 4) + "_" + (index % 4 + 1)].GetComponent<RectTransform>()).ToArray());
         Many<RectTransform>("gatheringLevelShields", "GatherLevelShield");
         Many<Text>("gatheringLevels", "GatherLevel");
-        Many<Text>("settlementLevels", "ResultLevel");
+
         SetArray(data,"gatheringCircles",Enumerable.Range(1,3).Select(i => nodes["Circle"+i].gameObject).ToArray());
         Link("gatheringHealthTemplate", BuildGatheringHealth());
         data.FindProperty("gatheringModelScale").floatValue = 1.65f;
@@ -89,8 +93,7 @@ public static class MiniwowBattlePassageSetup
         Link("outcomeBackdrop", hudNodes["SummaryBacking"].GetComponent<Image>());
         hudData.FindProperty("resultUnderlay").objectReferenceValue = hudNodes["Backdrop"].gameObject;
         Group("loading","ReturnLoading");
-        Group("rewardItem","RewardItem");
-        One<Text>("rewardQuantity", "RewardQuantity");
+
         One<RectTransform>("portal","Portal");
         One<Button>("depart","DepartClick");
         One<Button>("back","GatherBack");
@@ -136,7 +139,7 @@ public static class MiniwowBattlePassageSetup
         Groups("laneEnds","LaneEnd");
         Many<Text>("warningText","WarningText");
         Many<Text>("bossNames","BossName");
-        Many<Image>("bossFills","BossFill");
+
         Many<Image>("seals","ResultSeal");
         Many<Image>("members","Member");
         var memberButtons = Enumerable.Range(0, 3).Select(index => {
@@ -145,7 +148,7 @@ public static class MiniwowBattlePassageSetup
             button.targetGraphic = node.GetComponent<Image>();
             return button;
         }).ToArray();
-        SetArray(data, "memberControls", memberButtons);
+
         Group("heroOperation", "HeroOperation");
         One<Button>("heroOperationClose", "HeroOperationClose");
         One<Button>("heroSwap", "HeroSwap");
@@ -161,8 +164,7 @@ public static class MiniwowBattlePassageSetup
         Link("activeProfession", Art("expl_bg_65"));
         SetArray(data,"gatheringProfessionCells",Enumerable.Range(0,9)
             .Select(i => nodes["GatherProfessionCell"+(i/3)+"_"+(i%3)].GetComponent<Image>()).ToArray());
-        SetArray(data,"resultProfessionCells",Enumerable.Range(0,9)
-            .Select(i => nodes["ResultProfessionCell"+(i/3)+"_"+(i%3)].GetComponent<Image>()).ToArray());
+
         SetArray(data,"gatheringProfessionButtons",Enumerable.Range(0,9)
             .Select(i => nodes["GatherProfessionCell"+(i/3)+"_"+(i%3)].GetComponent<Button>()).ToArray());
         SetArray(data,"gatheringProfessionTexts",Enumerable.Range(0,9)
@@ -171,10 +173,7 @@ public static class MiniwowBattlePassageSetup
             .Select(i => nodes["ResultProfessionText"+(i/3)+"_"+(i%3)].GetComponent<Text>()).ToArray());
         One<Button>("detailToggle", "DetailToggle");
         Groups("routeDetails", "RouteDetail");
-        Many<Image>("routePortraits", "RoutePortrait");
-        Many<Image>("routeHealth", "RouteHealth");
-        Many<Text>("routeNames", "RouteName");
-        Many<Image>("resultMembers","ResultMember");
+
         Many<Image>("cardSeals","CardSeal");
         SetArray(data,"overviewPortraits",Enumerable.Range(1,3).Select(i =>
             hud.GetComponentsInChildren<Image>(true).Single(image => image.name == "Portrait"+i)).ToArray());
@@ -182,8 +181,7 @@ public static class MiniwowBattlePassageSetup
         Many<Text>("stats","GatherPower");
         Many<RectTransform>("gatheringPowerIcons", "GatherPowerIcon");
         Many<RectTransform>("settlementPowerIcons", "ResultPowerIcon");
-        Many<Text>("gatherRoles","GatherRoles");
-        Many<Text>("resultRoles","ResultRoles");
+
         Many<Text>("resultTeams","ResultTeam");
         Many<Text>("resultStats","Power");
         var keys = new[] {125,129,133};
@@ -266,10 +264,13 @@ public static class MiniwowBattlePassageSetup
             card.type = Image.Type.Sliced;
             card.preserveAspect = false;
             card.pixelsPerUnitMultiplier = 2f / 3f;
-            var health = nodes["RouteHealth"+(i-1)].GetComponent<Image>();
-            health.type = Image.Type.Filled;
-            health.fillMethod = Image.FillMethod.Horizontal;
-            health.color = new Color(.3f, .75f, .2f);
+            if (nodes.TryGetValue("RouteHealth" + (i - 1), out var legacyHealth))
+            {
+                var health = legacyHealth.GetComponent<Image>();
+                health.type = Image.Type.Filled;
+                health.fillMethod = Image.FillMethod.Horizontal;
+                health.color = new Color(.3f, .75f, .2f);
+            }
         }
         nodes["RewardBacking"].GetComponent<Image>().color=new Color(.16f,.12f,.10f,.95f);
         nodes["Scroll"].GetComponent<RectTransform>().pivot = new Vector2(.5f,.5f);
@@ -291,7 +292,8 @@ public static class MiniwowBattlePassageSetup
         MiniwowBattleResultSetup.Apply(hud);
         MiniwowBattleTransitionSetup.Apply(hud);
         hudData.FindProperty("returnSprite").objectReferenceValue=Art("common_button_2");
-        BindEffects();
+        if (includeRoomEffects)
+            BindEffects();
     }
 
     /// <summary>Reads a detached source curve point for native authoring.</summary>
@@ -384,46 +386,61 @@ public static class MiniwowBattlePassageSetup
         var room=PrefabUtility.LoadPrefabContents(scene+"map_0.prefab");
         try
         {
-            var data=new SerializedObject(room.GetComponent<BattleLaneView>());
-            int[] keys = { 20001, 30012, 30018, 30001, 30030, 30044, 30003, 8000001, 2002901,
-                2002501, 2003301, 30026 };
-            string[] casts = { "ef_yx_1_attack", "DaggerCast", "GunCast", null, "DaggerCast", null,
-                "DaggerCast", "BossWarning", "ShadowCast", "ef_yx_1_attack", "GunCast", "DaggerCast" };
-            string[] hits = { "ef_yx_1_attack_hit", "DaggerHit", "HitSpark", "HitSpark", "HitSpark",
-                "HitSpark", "HitSpark", "BossImpact", null, "ef_yx_1_attack_hit", "HitSpark", "HitSpark" };
-            var effectKeys = data.FindProperty("effectKeys");
-            effectKeys.arraySize = keys.Length;
-            for (int i = 0; i < keys.Length; i++)
-                effectKeys.GetArrayElementAtIndex(i).intValue = keys[i];
-
-            SetArray(data, "castEffects", casts.Select(key => key == null ? null :
-                AssetDatabase.LoadAssetAtPath<GameObject>(scene + "Effects/" + key + ".prefab")).ToArray());
-            SetArray(data, "hitEffects", hits.Select(key => key == null ? null :
-                AssetDatabase.LoadAssetAtPath<GameObject>(scene + "Effects/" + key + ".prefab")).ToArray());
-            data.FindProperty("projectilePrefab").objectReferenceValue =
-                AssetDatabase.LoadAssetAtPath<GameObject>(scene + "Effects/Bullet.prefab");
-            data.FindProperty("bossFinish").objectReferenceValue =
-                AssetDatabase.LoadAssetAtPath<GameObject>(scene + "Effects/BossFinish.prefab");
-            data.FindProperty("defeatDebris").objectReferenceValue =
-                AssetDatabase.LoadAssetAtPath<GameObject>(scene + "Effects/ef_guai_dead.prefab");
-            var iconImporter = (TextureImporter)AssetImporter.GetAtPath(scene + "Effects/buff_23.png");
-            iconImporter.textureType = TextureImporterType.Sprite;
-            iconImporter.spritePixelsPerUnit = 100;
-            iconImporter.SaveAndReimport();
-            var monsterKeys = data.FindProperty("monsterIds");
-            var monsterModels = data.FindProperty("monsterModels");
-            if (monsterKeys.arraySize == 4)
-            {
-                monsterKeys.arraySize = monsterModels.arraySize = 5;
-                monsterKeys.GetArrayElementAtIndex(4).intValue = 30003;
-                monsterModels.GetArrayElementAtIndex(4).objectReferenceValue =
-                    MiniwowBattleSceneSetup.ImportModel("moster_37_zhizhu");
-            }
-            data.FindProperty("comboIcon").objectReferenceValue =
-                AssetDatabase.LoadAssetAtPath<Sprite>(scene + "Effects/buff_23.png");
-            data.ApplyModifiedPropertiesWithoutUndo();
+            BindEffects(room);
             PrefabUtility.SaveAsPrefabAsset(room,scene+"map_0.prefab");
         }
         finally {PrefabUtility.UnloadPrefabContents(room);}
+    }
+
+    /// <summary>Uses the same production operation on concrete battle component bindings.</summary>
+    private static void SetArray(MiniwowBattleAuthoring data,string field,Object[] values)
+    {
+        var prop=data.FindProperty(field);
+        prop.arraySize=values.Length;
+        for(int i=0;i<values.Length;i++) prop.GetArrayElementAtIndex(i).objectReferenceValue=values[i];
+    }
+
+    /// <summary>Rebuilds the original legacy effects on an explicit isolated or production room.</summary>
+    /// <param name="room">Native room hierarchy owned by the caller.</param>
+    internal static void BindEffects(GameObject room)
+    {
+        var data=new MiniwowBattleAuthoring(room.GetComponent<BattleLaneView>());
+        int[] keys = { 20001, 30012, 30018, 30001, 30030, 30044, 30003, 8000001, 2002901,
+            2002501, 2003301, 30026 };
+        string[] casts = { "ef_yx_1_attack", "DaggerCast", "GunCast", null, "DaggerCast", null,
+            "DaggerCast", "BossWarning", "ShadowCast", "ef_yx_1_attack", "GunCast", "DaggerCast" };
+        string[] hits = { "ef_yx_1_attack_hit", "DaggerHit", "HitSpark", "HitSpark", "HitSpark",
+            "HitSpark", "HitSpark", "BossImpact", null, "ef_yx_1_attack_hit", "HitSpark", "HitSpark" };
+        var effectKeys = data.FindProperty("effectKeys");
+        effectKeys.arraySize = keys.Length;
+        for (int i = 0; i < keys.Length; i++)
+            effectKeys.GetArrayElementAtIndex(i).intValue = keys[i];
+
+        SetArray(data, "castEffects", casts.Select(key => key == null ? null :
+            AssetDatabase.LoadAssetAtPath<GameObject>(scene + "Effects/" + key + ".prefab")).ToArray());
+        SetArray(data, "hitEffects", hits.Select(key => key == null ? null :
+            AssetDatabase.LoadAssetAtPath<GameObject>(scene + "Effects/" + key + ".prefab")).ToArray());
+        data.FindProperty("projectilePrefab").objectReferenceValue =
+            AssetDatabase.LoadAssetAtPath<GameObject>(scene + "Effects/Bullet.prefab");
+        data.FindProperty("bossFinish").objectReferenceValue =
+            AssetDatabase.LoadAssetAtPath<GameObject>(scene + "Effects/BossFinish.prefab");
+        data.FindProperty("defeatDebris").objectReferenceValue =
+            AssetDatabase.LoadAssetAtPath<GameObject>(scene + "Effects/ef_guai_dead.prefab");
+        var iconImporter = (TextureImporter)AssetImporter.GetAtPath(scene + "Effects/buff_23.png");
+        iconImporter.textureType = TextureImporterType.Sprite;
+        iconImporter.spritePixelsPerUnit = 100;
+        iconImporter.SaveAndReimport();
+        var monsterKeys = data.FindProperty("monsterIds");
+        var monsterModels = data.FindProperty("monsterModels");
+        if (monsterKeys.arraySize == 4)
+        {
+            monsterKeys.arraySize = monsterModels.arraySize = 5;
+            monsterKeys.GetArrayElementAtIndex(4).intValue = 30003;
+            monsterModels.GetArrayElementAtIndex(4).objectReferenceValue =
+                MiniwowBattleSceneSetup.ImportModel("moster_37_zhizhu");
+        }
+        data.FindProperty("comboIcon").objectReferenceValue =
+            AssetDatabase.LoadAssetAtPath<Sprite>(scene + "Effects/buff_23.png");
+        data.ApplyModifiedPropertiesWithoutUndo();
     }
 }

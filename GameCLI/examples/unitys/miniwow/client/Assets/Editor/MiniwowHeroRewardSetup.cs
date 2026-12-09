@@ -295,16 +295,19 @@ public static class MiniwowHeroRewardSetup
 
     /// <summary>Appends the source-identified hero to existing deployment, gathering and battle bindings.</summary>
     /// <param name="dryRun">Whether only the exact resource inputs are inspected.</param>
+    /// <param name="roomPath">Explicit native room output; defaults to the existing production room.</param>
+    /// <param name="fightPath">Explicit native fight-page output for isolated or production authoring.</param>
+    /// <param name="deploymentPath">Explicit native deployment-page output for isolated or production authoring.</param>
     /// <returns>The source identity and affected existing native assets.</returns>
-    public static object InstallModelBindings(bool dryRun)
+    public static object InstallModelBindings(bool dryRun,
+        string roomPath = "Assets/Data/Scenes/FirstBattle/map_0.prefab",
+        string fightPath = "Assets/Data/Widgets/Battle/UIFight.prefab",
+        string deploymentPath = "Assets/Data/Widgets/Battle/UIBattleDeployment.prefab")
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
-        var input = JObject.Parse(File.ReadAllText("../tools/next-capability-batch/b/hero138-presentation-input.json"));
+        var input = (JObject)MiniwowBattleAuthoring.ReadSource("../tools/next-capability-batch/b/hero138-presentation-input.json");
         int identity = (int)input["id"];
         string model = (string)input["model"];
-        string roomPath = "Assets/Data/Scenes/FirstBattle/map_0.prefab";
-        string fightPath = "Assets/Data/Widgets/Battle/UIFight.prefab";
-        string deploymentPath = "Assets/Data/Widgets/Battle/UIBattleDeployment.prefab";
         foreach (string path in new[] { roomPath, fightPath, deploymentPath })
             if (!AssetDatabase.LoadAssetAtPath<GameObject>(path))
                 throw new InvalidOperationException("Missing existing native battle authoring target: " + path);
@@ -330,7 +333,7 @@ public static class MiniwowHeroRewardSetup
         var room = PrefabUtility.LoadPrefabContents(roomPath);
         try
         {
-            var data = new SerializedObject(room.GetComponent<BattleLaneView>());
+            var data = new MiniwowBattleAuthoring(room.GetComponent<BattleLaneView>());
             int index = Key(data, "nativeModelIds", new[] { "nativeMeshPositions", "nativeMeshScales",
                 "nativeMeshRotations", "nativeMeshOrders", "legacyColumns", "legacyElites", "legacyBosses" }, identity);
             data.FindProperty("nativeMeshPositions").GetArrayElementAtIndex(index).vector3Value =
@@ -359,12 +362,12 @@ public static class MiniwowHeroRewardSetup
         var root = PrefabUtility.LoadPrefabContents(fightPath);
         try
         {
-            var data = new SerializedObject(root.GetComponent<UIFight>());
+            var data = new MiniwowBattleAuthoring(root.GetComponent<UIFight>());
             int index = Key(data, "heroIds", new[] { "heroes" }, identity);
             data.FindProperty("heroes").GetArrayElementAtIndex(index).objectReferenceValue = skeleton;
             var passage = (BattlePassageView)data.FindProperty("passage").objectReferenceValue;
             data.ApplyModifiedPropertiesWithoutUndo();
-            data = new SerializedObject(passage);
+            data = new MiniwowBattleAuthoring(passage);
             index = Key(data, "portraitKeys", new[] { "portraits", "portraitFrames", "bodyPortraits",
                 "bodySizes", "gatheringPartScales" }, identity);
             data.FindProperty("portraits").GetArrayElementAtIndex(index).objectReferenceValue =
@@ -417,12 +420,14 @@ public static class MiniwowHeroRewardSetup
 
     /// <summary>Reuses the existing source particle importer and binds exact original basic/active plays.</summary>
     /// <param name="dryRun">Whether only exact effect and sampler inputs are returned.</param>
+    /// <param name="path">Explicit native room receiving the verified source effect bindings.</param>
     /// <returns>The existing shader identity and source effect count.</returns>
-    public static object InstallEffects(bool dryRun)
+    public static object InstallEffects(bool dryRun,
+        string path = "Assets/Data/Scenes/FirstBattle/map_0.prefab")
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
-        var effects = JArray.Parse(File.ReadAllText("../tools/next-capability-batch/b/hero138-effects-source.json"));
-        var proof = JObject.Parse(File.ReadAllText("../tools/next-capability-batch/b/hero138-effect-proof.json"));
+        var effects = (JArray)MiniwowBattleAuthoring.ReadSource("../tools/next-capability-batch/b/hero138-effects-source.json");
+        var proof = (JObject)MiniwowBattleAuthoring.ReadSource("../tools/next-capability-batch/b/hero138-effect-proof.json");
         VerifyHash((string)proof["shader"], (string)proof["shaderSha256"]);
         foreach (var row in proof["imports"])
         {
@@ -461,12 +466,11 @@ public static class MiniwowHeroRewardSetup
             }
         }
 
-        string path = "Assets/Data/Scenes/FirstBattle/map_0.prefab";
         var room = PrefabUtility.LoadPrefabContents(path);
         try
         {
-            var data = new SerializedObject(room.GetComponent<BattleLaneView>());
-            var source = JObject.Parse(File.ReadAllText("../tools/next-capability-batch/b/source-evidence.json"));
+            var data = new MiniwowBattleAuthoring(room.GetComponent<BattleLaneView>());
+            var source = (JObject)MiniwowBattleAuthoring.ReadSource("../tools/next-capability-batch/b/source-evidence.json");
             foreach (var play in source["plays"])
             {
                 int index = Key(data, "sourceEffectKeys", new[] { "sourceCastEffects", "sourceHitEffects",
@@ -498,10 +502,10 @@ public static class MiniwowHeroRewardSetup
     public static object InstallAssets(bool dryRun)
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
-        var images = JArray.Parse(File.ReadAllText("../tools/next-capability-batch/b/reward-asset-imports.json"));
+        var images = (JArray)MiniwowBattleAuthoring.ReadSource("../tools/next-capability-batch/b/reward-asset-imports.json");
         var models = JObject.Parse(File.ReadAllText(
             "../tools/next-capability-batch/b/hero138-resource-request.json"));
-        var effects = JObject.Parse(File.ReadAllText("../tools/next-capability-batch/b/hero138-effect-proof.json"));
+        var effects = (JObject)MiniwowBattleAuthoring.ReadSource("../tools/next-capability-batch/b/hero138-effect-proof.json");
         var imports = new JArray();
         foreach (var row in images)
             imports.Add(new JObject {
@@ -598,7 +602,7 @@ public static class MiniwowHeroRewardSetup
     /// <summary>Validates selected source image bytes and their actual native Sprite imports before writing.</summary>
     private static void ValidateImages()
     {
-        var imports = JArray.Parse(File.ReadAllText("../tools/next-capability-batch/b/reward-asset-imports.json"));
+        var imports = (JArray)MiniwowBattleAuthoring.ReadSource("../tools/next-capability-batch/b/reward-asset-imports.json");
         foreach (var row in imports)
         {
             VerifyHash("../" + (string)row["output"], (string)row["sha256"]);
@@ -696,5 +700,23 @@ public static class MiniwowHeroRewardSetup
                 .ToString());
             Debug.LogException(error);
         }
+    }
+
+    /// <summary>Uses the same production operation on concrete battle component bindings.</summary>
+    private static int Key(MiniwowBattleAuthoring data, string key, string[] fields, int identity)
+    {
+        var keys = data.FindProperty(key);
+        for (int index = 0; index < keys.arraySize; index++)
+        {
+            if (keys.GetArrayElementAtIndex(index).intValue == identity)
+                return index;
+        }
+
+        int result = keys.arraySize++;
+        keys.GetArrayElementAtIndex(result).intValue = identity;
+        foreach (string field in fields)
+            data.FindProperty(field).arraySize = keys.arraySize;
+
+        return result;
     }
 }

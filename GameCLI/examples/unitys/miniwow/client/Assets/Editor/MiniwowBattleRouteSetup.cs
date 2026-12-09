@@ -66,43 +66,12 @@ public static class MiniwowBattleRouteSetup
             var root = PrefabUtility.LoadPrefabContents(path);
             try
             {
-                var passage = root.GetComponentInChildren<BattlePassageView>(true);
-                var data = passage ? new SerializedObject(passage) : null;
-                var nodes = root.GetComponentsInChildren<Transform>(true)
-                    .GroupBy(node => node.name).ToDictionary(group => group.Key, group => group.First());
-                var references = data?.FindProperty("laneOutcomeClips");
-                if (references != null) references.arraySize = clips.Length;
-                for (int index = 0; index < clips.Length; index++)
-                {
-                    if (references != null)
-                        references.GetArrayElementAtIndex(index).objectReferenceValue = clips[index];
-                    var shade = nodes["Shade" + index].GetComponent<Image>();
-                    shade.color = new Color(0, 0, 0, 0);
-                    shade.raycastTarget = false;
-                    var seal = nodes["ResultSeal" + index].GetComponent<Image>();
-                    seal.rectTransform.anchorMin = seal.rectTransform.anchorMax = new Vector2(.5f, .5f);
-                    seal.rectTransform.pivot = new Vector2(.5f, .5f);
-                    seal.color = new Color(1, 1, 1, 0);
-                    seal.raycastTarget = false;
-                    var hud = nodes["BossHud" + index].gameObject;
-                    var opacity = hud.GetComponent<CanvasGroup>();
-                    if (!opacity) opacity = hud.AddComponent<CanvasGroup>();
-                    opacity.alpha = 0;
-                }
-                if (data != null)
-                {
-                    data.FindProperty("bossRevealClip").objectReferenceValue = bossClip;
-                    SetSeal(data, original, "n184", "win");
-                    SetSeal(data, original, "n185", "loss");
-                    data.ApplyModifiedPropertiesWithoutUndo();
-                }
-                if (name == "UIFight") RestoreProgress(root, nodes, original);
-                MiniwowBattlePresentationSetup.ApplyPage(root);
+                bool runtimeBindings = ApplyPage(root, clips, bossClip, original);
                 PrefabUtility.SaveAsPrefabAsset(root, path);
                 pages.Add(new JObject
                 {
                     ["path"] = path,
-                    ["runtimeBindings"] = data != null,
+                    ["runtimeBindings"] = runtimeBindings,
                     ["clips"] = clips.Length
                 });
             }
@@ -126,7 +95,7 @@ public static class MiniwowBattleRouteSetup
     public static void ApplyRoom(GameObject root)
     {
         var original = JObject.Parse(File.ReadAllText(source));
-        var data = new SerializedObject(root.GetComponent<BattleLaneView>());
+        var data = new MiniwowBattleAuthoring(root.GetComponent<BattleLaneView>());
         var rooms = (Transform)data.FindProperty("rooms").objectReferenceValue;
         var groups = data.FindProperty("parallax");
         var nodes = root.GetComponentsInChildren<Transform>(true).ToDictionary(node => node.name);
@@ -292,4 +261,62 @@ public static class MiniwowBattleRouteSetup
 
         return existing;
     }
+
+    /// <summary>Uses the same production operation on concrete battle component bindings.</summary>
+    private static void SetSeal(MiniwowBattleAuthoring data, JObject original, string name, string prefix)
+    {
+        var child = original["routeGraphics"].Single(item => (string)item["name"] == name);
+        var size = new Vector2((float)child["sourceSize"][0], (float)child["sourceSize"][1]);
+        var center = new Vector2((float)child["x"] + size.x / 2, (float)child["y"] + size.y / 2);
+        var parent = new Vector2((float)original["groupComponentSize"][0],
+            (float)original["groupComponentSize"][1]);
+        data.FindProperty(prefix + "SealSize").vector2Value = size * units;
+        data.FindProperty(prefix + "SealOffset").vector2Value =
+            Vector2.Scale(center - parent / 2, new Vector2(units, -units));
+    }
+
+    /// <summary>Binds original route clips and seal geometry to an explicit native page.</summary>
+    /// <param name="root">Native page hierarchy owned by the caller.</param>
+    /// <param name="clips">Verified original route alpha clips in display order.</param>
+    /// <param name="bossClip">Verified original Boss reveal clip.</param>
+    /// <param name="original">Original source geometry and animation evidence.</param>
+    /// <returns>Whether this page contains the runtime passage composition.</returns>
+    public static bool ApplyPage(GameObject root, AnimationClip[] clips, AnimationClip bossClip, JObject original)
+    {
+        var passage = root.GetComponentInChildren<BattlePassageView>(true);
+        var data = passage ? new MiniwowBattleAuthoring(passage) : null;
+        var nodes = root.GetComponentsInChildren<Transform>(true)
+            .GroupBy(node => node.name).ToDictionary(group => group.Key, group => group.First());
+        var references = data?.FindProperty("laneOutcomeClips");
+        if (references != null) references.arraySize = clips.Length;
+        for (int index = 0; index < clips.Length; index++)
+        {
+            if (references != null)
+                references.GetArrayElementAtIndex(index).objectReferenceValue = clips[index];
+            var shade = nodes["Shade" + index].GetComponent<Image>();
+            shade.color = new Color(0, 0, 0, 0);
+            shade.raycastTarget = false;
+            var seal = nodes["ResultSeal" + index].GetComponent<Image>();
+            seal.rectTransform.anchorMin = seal.rectTransform.anchorMax = new Vector2(.5f, .5f);
+            seal.rectTransform.pivot = new Vector2(.5f, .5f);
+            seal.color = new Color(1, 1, 1, 0);
+            seal.raycastTarget = false;
+            var hud = nodes["BossHud" + index].gameObject;
+            var opacity = hud.GetComponent<CanvasGroup>();
+            if (!opacity) opacity = hud.AddComponent<CanvasGroup>();
+            opacity.alpha = 0;
+        }
+        if (data != null)
+        {
+            data.FindProperty("bossRevealClip").objectReferenceValue = bossClip;
+            SetSeal(data, original, "n184", "win");
+            SetSeal(data, original, "n185", "loss");
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+        if (root.GetComponent<UIFight>()) RestoreProgress(root, nodes, original);
+        MiniwowBattlePresentationSetup.ApplyPage(root);
+
+        return data != null;
+    }
+
 }

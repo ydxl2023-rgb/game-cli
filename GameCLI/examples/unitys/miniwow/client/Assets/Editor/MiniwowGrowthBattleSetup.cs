@@ -210,7 +210,7 @@ public static class MiniwowGrowthBattleSetup
         var root = PrefabUtility.LoadPrefabContents(path);
         try
         {
-            var fields = new SerializedObject(root.GetComponent<BattleLaneView>());
+            var fields = new MiniwowBattleAuthoring(root.GetComponent<BattleLaneView>());
             var aliases = JArray.Parse(File.ReadAllText("../tools/growth-capability-batch/m/green-model-aliases.json"));
             foreach (var alias in aliases.Where(alias => (int)alias["id"] != 91096))
             {

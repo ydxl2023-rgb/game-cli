@@ -492,21 +492,7 @@ public static class MiniwowBattleFidelitySetup
         var scenes = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"));
         string path = (string)scenes["data"]["10002"]["Path"];
         var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path);
-        var home = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<HomeScene>(true)).Single();
-        var data = new SerializedObject(home);
-        data.FindProperty("gatheringFocus").vector4Value = new Vector4(30.45072f, 91.77188f, 65.66465f, 145);
-        var nodes = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true))
-            .ToArray();
-        var points = data.FindProperty("gatheringPoints");
-        points.arraySize = 3;
-        for (int index = 0; index < 3; index++)
-            points.GetArrayElementAtIndex(index).objectReferenceValue =
-                nodes.Single(node => node.name == "GatherPoint" + (index + 1));
-        data.FindProperty("gatheringEntrance").objectReferenceValue = nodes.Single(node => node.name == "BattlePoint");
-        data.FindProperty("gatheringTransfer").objectReferenceValue = nodes.Single(node => node.name == "TransferPoint");
-        data.FindProperty("gatheringMage").objectReferenceValue = nodes.Single(node => node.name == "NPC_mage");
-        data.FindProperty("gatheringScreenFocus").objectReferenceValue = nodes.Single(node => node.name == "ScreenFocus");
-        data.ApplyModifiedPropertiesWithoutUndo();
+        BindGatheringCamera(scene);
         UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
         UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/App.unity");
     }
@@ -530,7 +516,7 @@ public static class MiniwowBattleFidelitySetup
     /// <summary>Applies the actual FGUI nine-slice borders to selected UI textures.</summary>
     public static void ApplyBorders()
     {
-        var rows = JArray.Parse(File.ReadAllText("../tools/first-battle/fidelity/strict/slice-borders.json"));
+        var rows = (JArray)MiniwowBattleAuthoring.ReadSource("../tools/first-battle/fidelity/strict/slice-borders.json");
         foreach (var row in rows)
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath((string)row["path"]);
@@ -700,4 +686,28 @@ public static class MiniwowBattleFidelitySetup
         }
     }
 
+
+    /// <summary>Reuses original camp points and camera framing on an explicitly loaded native scene.</summary>
+    /// <param name="scene">Native scene owned by the caller, including an isolated rebuilt copy.</param>
+    public static void BindGatheringCamera(UnityEngine.SceneManagement.Scene scene)
+    {
+        var home = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<HomeScene>(true)).Single();
+        var camera = new SerializedObject(home).FindProperty("cameraControls").objectReferenceValue;
+        var cameraData = new SerializedObject(camera);
+        cameraData.FindProperty("gatheringFocus").vector4Value = new Vector4(30.45072f, 91.77188f, 65.66465f, 145);
+        cameraData.ApplyModifiedPropertiesWithoutUndo();
+        var data = new SerializedObject(home);
+        var nodes = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true))
+            .ToArray();
+        var points = data.FindProperty("gatheringPoints");
+        points.arraySize = 3;
+        for (int index = 0; index < 3; index++)
+            points.GetArrayElementAtIndex(index).objectReferenceValue =
+                nodes.Single(node => node.name == "GatherPoint" + (index + 1));
+        data.FindProperty("gatheringEntrance").objectReferenceValue = nodes.Single(node => node.name == "BattlePoint");
+        data.FindProperty("gatheringTransfer").objectReferenceValue = nodes.Single(node => node.name == "TransferPoint");
+        data.FindProperty("gatheringMage").objectReferenceValue = nodes.Single(node => node.name == "NPC_mage");
+        data.FindProperty("gatheringScreenFocus").objectReferenceValue = nodes.Single(node => node.name == "ScreenFocus");
+        data.ApplyModifiedPropertiesWithoutUndo();
+    }
 }

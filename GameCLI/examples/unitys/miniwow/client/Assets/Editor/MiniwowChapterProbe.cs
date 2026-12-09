@@ -98,7 +98,7 @@ public static class MiniwowChapterProbe
             }),
             hospitalAvailable = home.village.buildings.IsAvailable(60018, tasks),
             innAvailable = home.village.buildings.IsAvailable(60017, tasks),
-            input = scene.AcceptsInput(),
+            input = scene.GetComponent<HomeSceneInput>().AcceptsInput(),
             markers = entry ? Markers(entry) : null,
             buttons = buttons.Select(button => new { button.name, button.interactable, parent = button.transform.parent.name }),
             texts = texts.Where(text => text.name == "Dialogue" || text.name == "Content" || text.name == "TaskProgress"

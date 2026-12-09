@@ -227,6 +227,13 @@ public sealed class HomeEntity : XEntity
         return true;
     }
 
+    /// <summary>Refreshes village currency while preserving the current energy projection.</summary>
+    public void RefreshVillageResources()
+    {
+        state.profile.gold = village.Count(village.configuration.GoldID);
+        state.profile.gem = village.Count(village.configuration.GemID);
+    }
+
     /// <summary>Returns an independent snapshot so presentation cannot mutate owned state.</summary>
     /// <returns>A detached copy of the initialized state.</returns>
     public HomeSnapshot Snapshot()
@@ -422,4 +429,6 @@ public sealed class HomeProfileData
     /// <summary>Local village message.</summary>
     public string chat
     { get; set; }
+
+
 }

@@ -198,7 +198,7 @@ public static class MiniwowSessionProbe
             loginInstance = entry ? entry.GetInstanceID() : 0,
             homeOpen,
             townReady = town != null && town.IsReady(),
-            input = UnityEngine.Object.FindObjectOfType<HomeScene>()?.AcceptsInput() ?? false,
+            input = UnityEngine.Object.FindObjectOfType<HomeSceneInput>()?.AcceptsInput() ?? false,
             launchVisible = UnityEngine.Object.FindObjectsOfType<XLauncher>().Any(),
             startVisible = entry && entry.vm && entry.vm.EnterVisible,
             failureVisible = entry && entry.vm && entry.vm.FailedVisible

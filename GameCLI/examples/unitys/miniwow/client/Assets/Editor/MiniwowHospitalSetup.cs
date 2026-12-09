@@ -326,6 +326,7 @@ public static class MiniwowHospitalSetup
             binding.FindProperty("hospitalTitleAnchor").objectReferenceValue = hospital.Find("Bubble");
             binding.FindProperty("hospitalPeopleAnchor").objectReferenceValue = hospital.Find("PeopleBubble");
             binding.FindProperty("hospitalCollider").objectReferenceValue = collider;
+            BindInput(home, collider);
             binding.FindProperty("hospitalSelection").objectReferenceValue = InstallSelection(hospital);
             var residents = JArray.Parse(File.ReadAllText(toolsPath + "npc-entrances.json"));
             var selections = binding.FindProperty("npcSelections");
@@ -491,5 +492,15 @@ public static class MiniwowHospitalSetup
     private static Vector3 Vector(JToken token)
     {
         return new Vector3((float)token["x"], (float)token["y"], (float)token["z"]);
+    }
+
+    /// <summary>Binds the original hospital hit target to the scene's dedicated input component.</summary>
+    /// <param name="home">Explicit native Home hierarchy.</param>
+    /// <param name="collider">Verified original hospital entrance collider.</param>
+    public static void BindInput(HomeScene home, Collider collider)
+    {
+        var data = new SerializedObject(home.GetComponent<HomeSceneInput>());
+        data.FindProperty("hospitalCollider").objectReferenceValue = collider;
+        data.ApplyModifiedPropertiesWithoutUndo();
     }
 }

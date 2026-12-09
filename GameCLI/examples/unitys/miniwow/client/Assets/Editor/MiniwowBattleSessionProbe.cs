@@ -28,6 +28,7 @@ public static class MiniwowBattleSessionProbe
     /// <summary>Reads a private field from the concrete runtime or view.</summary>
     private static T Field<T>(object host, string name)
     {
+        host = MiniwowBattleAuthoring.ResolveProbeOwner(host, name);
         return (T)host.GetType().GetField(name, flags).GetValue(host);
     }
 

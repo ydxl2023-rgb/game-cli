@@ -74,7 +74,7 @@ public static class MiniwowBattlePresentationSetup
     {
         var original = JObject.Parse(File.ReadAllText(source));
         var models = original["models"].ToArray();
-        var data = new SerializedObject(root.GetComponent<BattleLaneView>());
+        var data = new MiniwowBattleAuthoring(root.GetComponent<BattleLaneView>());
         foreach (string field in new[] { "nativeModelIds", "nativeMeshPositions", "nativeMeshScales",
             "nativeMeshRotations", "nativeMeshOrders", "legacyColumns", "legacyElites", "legacyBosses" })
             data.FindProperty(field).arraySize = models.Length;
@@ -135,7 +135,7 @@ public static class MiniwowBattlePresentationSetup
         if (passage)
         {
             var warning = JObject.Parse(File.ReadAllText("../tools/first-battle/fidelity/presentation-source/warning-conversion.json"));
-            var passageData = new SerializedObject(passage);
+            var passageData = new MiniwowBattleAuthoring(passage);
             passageData.FindProperty("bossAnnouncementCanvasScale").floatValue =
                 (float)warning["sourceReferenceHeight"] / (2 * (float)warning["sourceStageOrthographicSize"]) * units;
             passageData.ApplyModifiedPropertiesWithoutUndo();

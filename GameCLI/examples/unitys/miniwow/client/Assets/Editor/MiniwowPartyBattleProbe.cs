@@ -109,6 +109,7 @@ public static class MiniwowPartyBattleProbe
     /// <returns>The component's current value.</returns>
     private static T Read<T>(object owner, string name)
     {
+        owner = MiniwowBattleAuthoring.ResolveProbeOwner(owner, name);
         return (T)owner.GetType().GetField(name, fields).GetValue(owner);
     }
 }

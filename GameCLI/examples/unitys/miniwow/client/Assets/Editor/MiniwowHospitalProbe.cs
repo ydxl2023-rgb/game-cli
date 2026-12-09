@@ -172,7 +172,7 @@ public static class MiniwowHospitalProbe
         var camera = (Camera)binding.FindProperty("sceneCamera").objectReferenceValue;
         Vector2 point = camera.WorldToScreenPoint(collider.bounds.center);
 
-        return scene.BeginPointer(point, -1) && scene.EndPointer(point, -1);
+        return scene.GetComponent<HomeSceneInput>().BeginPointer(point, -1) && scene.GetComponent<HomeSceneInput>().EndPointer(point, -1);
     }
 
     /// <summary>Observes entrance visibility and original world selection without changing state.</summary>
