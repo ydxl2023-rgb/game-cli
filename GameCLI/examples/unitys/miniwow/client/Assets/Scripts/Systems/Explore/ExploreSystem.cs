@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using Oathx.Core;
 using Oathx.Entity;
 using UnityEngine;
@@ -8,6 +9,25 @@ public sealed class ExploreWorldArrived : IEvent
 {
     /// <summary>Excursion whose actor reached its assigned route endpoint.</summary>
     public int journeyId
+    { get; set; }
+}
+
+/// <summary>Reports that actual exploration presentation can advance on its owned session clock.</summary>
+public sealed class ExploreMapPresentationChanged : IEvent { }
+
+/// <summary>Reports an actual current per-hero route arrival from the Home scene owner.</summary>
+public sealed class ExploreDispatchArrived : IEvent
+{
+    /// <summary>Actually arrived hero identity.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Departure identity frozen when that route began.</summary>
+    public string dispatchId
+    { get; set; }
+
+    /// <summary>Route-owning phase frozen when that route began.</summary>
+    public ExploreDispatchPhase phase
     { get; set; }
 }
 
@@ -25,6 +45,7 @@ public sealed class ExploreSystem : RuntimeSystem
         Subscribe<HomeSessionAvailable>(OnSessionAvailable);
         Subscribe<HomeSessionClosing>(OnSessionClosing);
         Subscribe<ExploreWorldArrived>(OnWorldArrived);
+        Subscribe<ExploreDispatchArrived>(OnDispatchArrived);
         Subscribe<TaskClaimed>(OnTaskClaimed);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
 
@@ -106,6 +127,10 @@ public sealed class ExploreSystem : RuntimeSystem
     private void BeginExplore()
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var saved = home.village.Snapshot();
+        if (saved.receipts.Contains(Config.Excel.exploreDispatchSettingConfig[1].RequiredTaskID))
+            return;
+
         if (home.village.exploration != ExplorePhase.None && home.village.exploration != ExplorePhase.Completed)
             return;
 
@@ -132,6 +157,19 @@ public sealed class ExploreSystem : RuntimeSystem
             XPluginUtility.FireEvent(new HomeVillageChanged());
     }
 
+    /// <summary>Accepts only the current dispatch and expected actual world-route phase.</summary>
+    /// <param name="message">Actual navigation completion carrying its frozen departure identity.</param>
+    private void OnDispatchArrived(ExploreDispatchArrived message)
+    {
+        if (RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        if (home.village.ArriveDispatch(explore, message.heroId, message.dispatchId, message.phase))
+            XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
     /// <summary>Advances configuration-driven excursions without depending on the visible page.</summary>
     /// <returns>The owned session clock.</returns>
     private IEnumerator UpdateExplore()
@@ -142,6 +180,10 @@ public sealed class ExploreSystem : RuntimeSystem
         while (true)
         {
             bool changed = false;
+            bool paused = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>() != null;
+            var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+            int[] busyHeroes = forge.CapturePurchases().Select(order => order.heroId).ToArray();
+            changed |= home.village.AdvanceDispatches(explore, paused, busyHeroes);
             if (home.village.exploration == ExplorePhase.Traveling
                 || home.village.exploration == ExplorePhase.Executing)
             {
@@ -155,6 +197,7 @@ public sealed class ExploreSystem : RuntimeSystem
                 XPluginUtility.FireEvent(new HomeVillageChanged());
             }
 
+            XPluginUtility.FireEvent(new ExploreMapPresentationChanged());
             yield return interval;
         }
     }

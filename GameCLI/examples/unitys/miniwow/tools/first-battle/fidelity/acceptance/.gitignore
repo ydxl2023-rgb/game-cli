@@ -1,0 +1,21 @@
+# Keep authored reviewers, observer sources and compact reports.
+# Frame dumps, runtime snapshots, captured media and downloaded tools remain local.
+*
+!*/
+!.gitignore
+!*.md
+!*.py
+!*.ps1
+!*.mjs
+!*.cs
+!*.csproj
+!summary.json
+!sha256.json
+!review-video.json
+!reference-*.json
+# Empty output from an interrupted reference scan, not a source manifest.
+reference-final7-scan.json
+ilspy-tool/
+__pycache__/
+bin/
+obj/

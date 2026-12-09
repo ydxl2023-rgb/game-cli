@@ -1,0 +1,15 @@
+# 后派发任务的真实历史观察重放
+
+2026-12-06，基于正式候选03（已含A04）的隔离最小补丁`../progress-replay.patch`。没有改正式工程、存档或Unity。R仍独占候选03；此处确认静态缺口并提供开发验证，不自行签收动态结果。
+
+调用链核查：TaskSystem.OnDispatch成功后、OnChapter合法开章后、OnClaim成功并AdvanceCompletedChapter后均只Post TaskChanged；后者的taskId还是旧章最后领奖任务，不是新章任务ID。OnProgress只遍历TaskCollection.GetTasks实际已派发实例，未缓存未来任务观察。全产品Scripts中只有BattleEntrySystem.OnHomeReady重放saved passedStages/assemblies；OnTaskChanged此前只ReportDeployment。因此提前真实集结/通关后，同Play新派发的关卡任务确会遗漏历史投影，除非再集结/通关或重启触发HomeReady。
+
+原tbtask60543为AssembleTargetFixBossTimes，Param1=101003、FinishValue1；60756为PassedBattleId，Param1=101004、FinishValue1。正式TaskConfig分别保留SourceConditionType92/89，任务归章5/6。不能混用集结与胜利、不同stageId或当前部署状态。
+
+补丁将已有ReportDeployment扩为同一ReportProgress，HomeReady、TaskChanged及原VillageChanged沿该入口读取同一HomeVillage快照。沿原TryGetEntity/IsInitialized守卫；只有当前部署Validate成功才发部署人数，**不让无效当前部署阻止合法历史通关/集结观察**。passedStages逐项发既有ReportPassed，assemblies以既有收据集合Count发ReportAssembly；不改存档、收据、发奖或任务派发，不增加状态/缓存/重入标记。TaskEntity.Apply原有Active、条件参数匹配、absolute next>progress门槛保证重复观察无变化；TaskSystem只有changed时才Save/Post TaskChanged，所以有限已派发任务在原机制下收敛。
+
+`check/`使用实际摘取的候选ReportProgress/ReportPassed/ReportAssembly、两个事件入口，以及实际TaskSystem.OnDispatch/OnChapter/OnProgress方法；实际TaskEntity、TaskCollectionEntity、TaskEvents和正式任务JSON一起编译执行。11/11结果与原日志在`check/results.json`、`check/run.log`。覆盖60543和60756同Play后派发、尚未派发时不产生未来任务、TaskChanged有限收敛、十次重复无变化、部署无效但历史仍有效、无部署事件、条件/关卡隔离、原村庄状态不变和未初始化/缺失Home。
+
+验证边界：基础设施、PlayerPrefs、Home快照及既有部署校验由明确夹具适配；内存观察记录使用fixture-attempt标识。没有读取或写入用户档，没有实际服务器、Unity UI或自然章节结果，不把这些夹具冒称R的真实自然历史。R将用真实关卡记录派生仅任务章界的合法fixture，经实际手领奖励/AdvanceCompletedChapter验证同Play60543/60756，最终须在M下一冻结候选独立复验。
+
+当前9候选Roslyn0 issues、311源离线编译0错误/2既有warning，`build.log`保留。`source-manifest.json`与`extracted-method-hashes.json`保存原方法、候选与诊断源哈希；`check/Fixtures.cs`和`check/Program.cs`是开发检查工具，不导入正式Assets。

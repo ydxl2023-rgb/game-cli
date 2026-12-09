@@ -1,0 +1,100 @@
+{
+  "workOrder": "MW-031",
+  "implementationIndependent": true,
+  "passed": true,
+  "requiredCount": 3,
+  "requiredPassed": 3,
+  "requiredFailed": 0,
+  "requiredIncomplete": 0,
+  "candidateSha256": "5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176",
+  "definitionSha256": "66418492d7d5bad7ace82dfae2c927f6bc7e028bbfaf97d8af14ad02dd6dbf64",
+  "finalCandidateSigned": true,
+  "interim": false,
+  "requirements": [
+    {
+      "index": 1,
+      "requirement": "新存档可连续完成前六章",
+      "status": "passed",
+      "evidence": "Final05 unique genuine new archive; NATURAL-FINAL05-LEDGER.json and actual sole-fresh marker/lineage, all41 original tasks hand-claimed"
+    },
+    {
+      "index": 2,
+      "requirement": "关键交互和领奖前后退出无重复结算",
+      "status": "passed",
+      "evidence": "Same natural archive actual before/after rewards Return/reentry and138 full restart; declared paid cancellation restart; final05 actual continuous1–6 and exact reuse-final-candidate05.json"
+    },
+    {
+      "index": 3,
+      "requirement": "保留缺陷清单及可复现步骤，未通过不得标完成",
+      "status": "passed",
+      "evidence": "DEFECTS.md preserves product/tool failures, steps and final-candidate gate; no DB done; final05 actual continuous1–6 and exact reuse-final-candidate05.json"
+    }
+  ],
+  "dbStatusModifiedByReviewer": false,
+  "runIndex": "RUN-INDEX.json",
+  "report": "REPORT.md",
+  "rawProof": [
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\natural-result.json",
+      "sha256": "b084c1d90ad83d80f38d9e5ae002b6c0b17a96fcd9aa7ec7e0b1033e789d9033"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\restoration-summary.json",
+      "sha256": "90e73308ac2768257c08a6177144e5a120afb05863076801e6a284c3c4764ff1"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\final-editor-status.json",
+      "sha256": "17af87cb7187b30a8b6f02ebeef83370ed5b6feacd5ec54785aca39307d24bd7"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\execution-contract.json",
+      "sha256": "b8b209d889af078baeadea087cbfd464f271c177ee513cce0f3b4c63e7f11fad"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\candidate-after.json",
+      "sha256": "2ca4832abf7a766962cbf3e14b979ba47f8c6cbec3f5ec97087fdf6065ae6844"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\339-final-same-play-console.json",
+      "sha256": "dcb3fa585713b5b4df23434fed890ea6f9874be0d30f181f287dfdb8d8bdd186"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\NATURAL-FINAL05-LEDGER.json",
+      "sha256": "f2ac0880c31215feff53a5729e5b54757cae4f936b26ea159f78bd0e913fe37f"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\FINAL05-PREVIEW-RESULT.json",
+      "sha256": "9872ad24bbf0a7f25db086287e51f44e06b8f30feb322b978a1f585065edd93d"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\reuse-final-candidate05.json",
+      "sha256": "f30ce0210e2d83b9023a743af19942078b9b02c950735d7c971b4d454f183c18"
+    }
+  ],
+  "limitations": [
+    "Inspector desktop visual remains unavailable under trusted RPC directory boundary; native API/metadata is not Inspector visual proof.",
+    "Static runtime scan168 sources and architecture217 sources are distinct from actual Unity compilation/manual Editor-author review."
+  ],
+  "genuineFreshArchive": true,
+  "continuousChapters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "naturalFlowCompleted": true,
+  "sameFrozenCandidate": "5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176",
+  "sameFinalCandidate": "5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176",
+  "MW031NewArchiveConditionSatisfied": true,
+  "candidateHasOpenDefect": false,
+  "proofChain": [
+    "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural"
+  ],
+  "soleFreshMarker": {
+    "path": "client\\Library\\GameCLI\\DungeonTaxBatch\\fresh-start-5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176.json",
+    "sha256": "ca2f0f163541aeb206f42deab52e52b5efda46fb184f5dbc68971d2e5e6e5442"
+  },
+  "syntheticGameplayFields": []
+}

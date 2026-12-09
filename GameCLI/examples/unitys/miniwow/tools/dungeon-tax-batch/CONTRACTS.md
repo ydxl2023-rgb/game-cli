@@ -1,0 +1,15 @@
+# 材料副本与税金集成契约
+
+本批沿用户2026-12-06修订批准方案实施；不是原服务器算法声明。M单写公共事件/聚合、Excel/生成物、正式资产；A/B仅隔离补丁；R独立验收，Unity操作串行。原候选05的6225文件开工前逐项无漂移。
+
+ExploreSave.randomEvents按真实eventId存实例，defId读原事件表1→201001；状态Available/Assembled/Reward/Claimed。60432实际领奖之后的真实探索完成边界才发现；未处理不重复，没有54000秒自动到期。已Claimed允许下一真实探索发现新实例。
+
+BattleEntry选择携eventId；模式FightMode.Fixed/Random从Excel Mode边界转换。每次Gather一次抽出每路五波，按原Min/Max、权重，混合一精英；Snapshot深复制，换位不抽。成功BattleAssemblyReady才通过HomeVillage.RecordAssembly同事务扣号角与保存完整report；同attempt换位更新冻结槽位，不重扣。提交前加载失败无扣费；提交后取消/失败无退款。取消和重启只释放当前Assembled→Available，不发中断战斗收益。迟到回调沿Runtime引用与当前event/attempt所有权过滤。
+
+终局复用FightRuntime.CaptureFinishedReport与HomeVillage单次Commit；随机只接受当前付费attempt，用最后已接受assembly的冻结数据结算。每获胜路按行动效果中的真实被杀敌实例唯一计Gold；均分本路所有参战英雄（含倒地英雄），余数依冻结slot。冻结Tax按20/21/22百分取整，gross=net+tax；净收益进本人钱包、税进逐人pending收据，同事务并提交fightReceipt与事件状态。有效全局失败保留已胜路收入；只有总胜增加random victories及事件待领奖。不写固定passedStages/首通；随机胜利、固定集结、税领取分别观察。
+
+HomeTaxSave.entries按attempt:hero记录gross/net/tax/slot/lane和submitted，tax.balance仅为真实到税点后已交余额；原Actor.FollowRoute和HomeScene.CalculateActorRoute沿原导航，到达等待0.5秒发HomeHeroTaxArrived。未真实回村的dispatch不抢路，pending英雄不再次自动出探索；没有动画回调再给净收入。ReceiveTax按冻结amount和receipt扣余额、加玩家金币、加collections，同一收据不可重放，收据保留领取金额。事件20钻500金币另手领，独立于Gold/税/装备交易。
+
+旧v2/v3和format3/4/5不改JSON键；新增字段默认空/0；原战报CapturePlayback迁移保留。未新增未知Drop、经验、持久掉血、挂机、号角恢复/商品、其他养成。138初始钱包仍0，真实出战净额才可购买装备；玩家钱不代付。
+
+本批开工用户保护在client/Library/GameCLI/DungeonTaxBatch/20261206-current-user-protected；此前initial包含当时Town typed/business和首次Return后台卡帧失败记录。通过已有外部观察器恢复后台走帧后Login正常，再捕获并Stop。两目录均保留，不将历史1321/0857作为恢复源。开工未装测试输入前原native7值SHA1683d865e1996f1bedd9607a2ec001925f496355243ae758af5592de32074a1c。后续每次测试重新捕获，用户继续游玩产生的新值优先；最终恢复源、完整hash和逐值结果以最后一次独立验收run的protection/restoration-summary及REPORT索引为准，不能沿用此开工hash覆盖用户新进度。

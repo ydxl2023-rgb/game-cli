@@ -1,0 +1,67 @@
+{
+  "reviewer": "R independent source review",
+  "policy": "oathx-code/12",
+  "policySha256": "b10a561f263ea04626872d863e123a62b394218ac9812cbd0c1803405dff6902",
+  "automatedErrors": 0,
+  "automatedReviews": 7,
+  "items": [
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "rule": "OX020",
+      "line": 359,
+      "decision": "accepted",
+      "reason": "ReadConfigFiles returns false for a failed/empty config resource result; this is an explicit startup rejection and prevents system installation, not an ignored required dependency.",
+      "sourceSha256": "7ce195885ca99ffc2fe1ee7d492f0843b22af1b5e00407d13957740f84552312"
+    },
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "rule": "OX017",
+      "line": 1,
+      "decision": "bounded",
+      "reason": "UNITY_EDITOR Local AssetDatabase branch is the actual tested target. Player bundle branch was read and delegates to the same config validation; no Player build acceptance is claimed.",
+      "sourceSha256": "7ce195885ca99ffc2fe1ee7d492f0843b22af1b5e00407d13957740f84552312"
+    },
+    {
+      "file": "Assets/Scripts/Systems/Actor/ActorEntity.cs",
+      "rule": "OX020",
+      "line": 220,
+      "decision": "accepted",
+      "reason": "Initialize validates detached ActorSpawn, including null/empty/nonfinite route, before installing private state; bool false is its documented invalid-input contract.",
+      "sourceSha256": "16c7f073acf6e2d1ee427a14ba434c0a5ab9982b8e5649f50900b6b137a45830"
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/HomeEntity.cs",
+      "rule": "OX020",
+      "line": 262,
+      "decision": "accepted",
+      "reason": "InitializeActors atomically rejects absent/empty input or invalid candidates and destroys created candidates before returning false; no partial collection is installed.",
+      "sourceSha256": "1105174d0b33196d068456b16df894918945a2a3a7caa2cb1e4a6684a67d1989"
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+      "rule": "OX020",
+      "line": 251,
+      "decision": "accepted",
+      "reason": "Initialize rejects an absent lifecycle owner/entity or missing authored scene bindings; failed readiness does not become a usable town.",
+      "sourceSha256": "4da4c2507817add5d4c00fd4b3d786899731fe42f59df057e8fa72527bf74262"
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+      "rule": "OX016",
+      "line": 300,
+      "decision": "accepted-unchanged-dynamic-format",
+      "reason": "Existing original compact numeric notation uses the ten-thousand unit in FormatAmount. This batch adds no fixed sentence there and does not claim full runtime language switching.",
+      "sourceSha256": "85ca7cea07cc1590ac39bb29479a0dec9dcb56dba989b19079317cb7007e6212"
+    },
+    {
+      "file": "Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "rule": "OX020",
+      "line": 127,
+      "decision": "accepted",
+      "reason": "A rewarded task without the registered receiver returns MissingRewardReceiver while remaining Completed; it neither pays nor marks Claimed. This is an explicit domain refusal.",
+      "sourceSha256": "56ff1f03647e30ee951810503e87246b17b8de8057abebb9e5c0209bb9a18eea"
+    }
+  ],
+  "architectureLimitations": "Static symbol ownership cannot cover arbitrary reflection/interface dispatch; actual Unity compile, event paths, lifecycle, ledgers and Console checked separately.",
+  "sourceReviewLimitations": "Member-token parity does not prove reflection or constructor JSON names. D01 invalidated that assumption; S01 added and independently tested on compiled candidate02."
+}

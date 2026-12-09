@@ -1,0 +1,42 @@
+# Raw evidence and protected user data stay in client/Library; local developer intermediates remain reproducible.
+**/raw/
+**/__pycache__/
+**/*.pyc
+**/*.png
+**/*.mp4
+**/*.jsonl
+**/*.txt
+# Reproducible video-tool responses; retain authored video reviews and acceptance summaries.
+**/*-scan.json
+**/*-frame.json
+setup.request
+setup.request.tmp
+setup-result.json
+
+# Integration deltas and frozen source copies are local review intermediates.
+**/*.patch
+**/freeze-*/
+**/isolated-prior/
+**/before-sources.json
+**/before-main-sources.json
+
+# Generated standalone compilation and source-reader workspaces.
+**/compile-check*/
+**/compile-resize/
+**/compile/
+**/fgui-source-reader/
+**/source-reader/
+**/domain-selfcheck/
+**/passive-source-save-check/
+**/resolver-check/
+**/task-contract-check/
+**/selfcheck/
+/b/NativeGeometry.cs
+/b/NativeGeometry.csproj
+/b/shared-HomeVillageEntity-suggestion.cs
+
+# Recoverable bundle/object/shader dumps; retain mapping manifests and summaries.
+/extra-effects*-source.json
+/b/source-skill-shader-v10/index.json
+/b/source-skill-shader-v10/active-details.json
+/b/source-skill-shader-v10/program-*.glsl

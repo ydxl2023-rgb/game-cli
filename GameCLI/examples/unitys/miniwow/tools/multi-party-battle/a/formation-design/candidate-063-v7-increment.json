@@ -1,0 +1,12 @@
+{
+  "candidate": "063-v7-native-scroller-order",
+  "files": [
+    {
+      "source": "D:\\sv_client\\miniwow-mw-a\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Editor\\MiniwowBattleDeploymentSetup.cs",
+      "target": "client/Assets/Editor/MiniwowBattleDeploymentSetup.cs",
+      "sha256": "23d0f808f58c8309fd9691e0656d0dedcc8ecf9d6407a0c292b6497a8bdb7d11",
+      "baselineSha256": "15051874451c499cc8366517f11155d5c6972e93ca2acfd076f5610caa90e444"
+    }
+  ],
+  "scope": "Editor native sequence only: get/add Scroller -> serialize viewport and Apply -> SnapEnabled=false -> get/add FancyGrid -> grid configuration Apply. No framework edits, runtime/business/resource/schema changes."
+}

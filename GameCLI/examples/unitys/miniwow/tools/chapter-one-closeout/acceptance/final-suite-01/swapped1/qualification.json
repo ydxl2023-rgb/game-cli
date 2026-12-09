@@ -1,0 +1,20 @@
+{
+  "status": "incomplete-harness-failure",
+  "productDefectEstablished": false,
+  "firstFailure": "The comparator demanded unchanged rewardCount after final settlement.",
+  "actualDifference": {
+    "path": "/rewardCount",
+    "initial": 0,
+    "settled": 3
+  },
+  "reference": [
+    "HomeVillageEntity.SettleFight intentionally commits first-clear reward and sets report.rewardCount.",
+    "FightRuntime.PresentSettlement intentionally projects settled.rewardCount back onto its runtime report."
+  ],
+  "secondaryFailure": "AcceptanceBossHud.End wrote a valid187950484-byte passive observation file but the official CLI default5-second request expired before its response. Later observer End calls were not reached, so this is not a complete independent frame matrix.",
+  "correction": "Current harness compares the entire actual persisted report with the normalized input plus the exact awarded reward delta. Use existing CLIClient UNITYCLI_REQUEST_TIMEOUT_SECONDS=60 in the current process only; no C# or delivery change.",
+  "consoleErrors": 0,
+  "restoration": "Original typed preferences restored, native archive equality verified, both Play flags false, all5290 frozen files unchanged.",
+  "rawEvidencePreserved": true,
+  "rerun": "final-suite-02/swapped1"
+}

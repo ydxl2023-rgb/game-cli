@@ -1,0 +1,491 @@
+{
+  "scope": "Derived from static original FGUI plus pinned public reader contracts; actual source viewport relations still apply and original native engine bodies are not recovered",
+  "sources": [
+    {
+      "source": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIHeroCallingView.cs",
+      "snapshot": "research\\chapter-two-original\\calling\\source-evidence\\UIHeroCallingView.cs",
+      "sha256": "87a50508226f407885834ebfe4d798dfda6a604464c52ea6621d9cfe236ac09a"
+    },
+    {
+      "source": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIUtils.cs",
+      "snapshot": "research\\chapter-two-original\\calling\\source-evidence\\UIUtils.cs",
+      "sha256": "58cfd98ebcbaa0de8716d2422710567e5eba80ef4a0a2e6fd7fb2db467fad03a"
+    },
+    {
+      "source": "research/code-study/managed/decompiled/HotUpdate/Zombie/EffectBehaviour.cs",
+      "snapshot": "research\\chapter-two-original\\calling\\source-evidence\\EffectBehaviour.cs",
+      "sha256": "c4f0f4a0f04cdf6485a3bd45af8adf6a61bcbe082e1e0e8ffd4c370cc96a9fb2"
+    },
+    {
+      "source": "research/code-study/managed/decompiled/HotUpdate/Zombie/HeroProxy.cs",
+      "snapshot": "research\\chapter-two-original\\calling\\source-evidence\\HeroProxy.cs",
+      "sha256": "4c6e02cffe120fbeeef5b703363c6b7e1cada158acee4a5e6fafd617ae9355be"
+    },
+    {
+      "source": "tools/first-battle/fidelity/acceptance/independent-final19-native-presentation/original-stage-camera-objects-reproduced.json",
+      "snapshot": "research\\chapter-two-original\\calling\\source-evidence\\original-stage-camera-objects-reproduced.json",
+      "sha256": "7f5e3abcfbeb8073b983db889a2853bbdd7000845a4317090415e31eef561f01"
+    },
+    {
+      "source": "tools/first-battle/fidelity/acceptance/independent-final19-native-presentation/StageCamera.798fc47e.cs.txt",
+      "snapshot": "research\\chapter-two-original\\calling\\source-evidence\\StageCamera.798fc47e.cs.txt",
+      "sha256": "1ceba133d25eb95df1ace290889f1f92841b130cb74972c0db2e32f9ebf9ed31"
+    },
+    {
+      "source": "tools/first-battle/fidelity/exact/GLoader.reference.cs.txt",
+      "snapshot": "research\\chapter-two-original\\calling\\source-evidence\\GLoader.reference.cs.txt",
+      "sha256": "cb89e5334db93f43252d7069f1ea3d16db183c2526d0b7e1b7cf1f8252985161"
+    },
+    {
+      "source": "tools/first-battle/fidelity/acceptance/independent-final19-native-presentation/GObject.798fc47e.cs.txt",
+      "snapshot": "research\\chapter-two-original\\calling\\source-evidence\\GObject.798fc47e.cs.txt",
+      "sha256": "af4772c8c38a5a8b4b9c9f0f77b393573b1fa8c3c7e39338cd14611f42784c63"
+    }
+  ],
+  "sourceRoot720x1560": true,
+  "stageCamera": {
+    "serializedOrtho": 5,
+    "sourcePixelsPerWorldUnit": 156,
+    "1080WidthDesignPixelsPerWorldUnit": 234,
+    "constantSizeSerializedTail": "01000000",
+    "runtimeNativeBodyProven": false
+  },
+  "timing": {
+    "resultIndex": 2,
+    "candidateOrder": [
+      143,
+      127,
+      139
+    ],
+    "fastCycles": 6,
+    "slowDownCycles": 1,
+    "steps": [
+      {
+        "event": "e_zhaomu_dengguang_1",
+        "time": 0.0
+      },
+      {
+        "event": "replace-with-e_zhaomu_choukaguang_1",
+        "time": 2.0
+      },
+      {
+        "event": "fast-highlight",
+        "index": 0,
+        "time": 2.0,
+        "interval": 0,
+        "iteration": 0
+      },
+      {
+        "event": "fast-highlight",
+        "index": 1,
+        "time": 2.4687491490118374,
+        "interval": 0.4687491490118375,
+        "iteration": 1
+      },
+      {
+        "event": "fast-highlight",
+        "index": 2,
+        "time": 2.833751638469745,
+        "interval": 0.3650024894579077,
+        "iteration": 2
+      },
+      {
+        "event": "fast-highlight",
+        "index": 0,
+        "time": 3.1179429964944365,
+        "interval": 0.2841913580246914,
+        "iteration": 3
+      },
+      {
+        "event": "fast-highlight",
+        "index": 1,
+        "time": 3.3402265914748765,
+        "interval": 0.22228359498044004,
+        "iteration": 4
+      },
+      {
+        "event": "fast-highlight",
+        "index": 2,
+        "time": 3.5159766041761924,
+        "interval": 0.17575001270131588,
+        "iteration": 5
+      },
+      {
+        "event": "fast-highlight",
+        "index": 0,
+        "time": 3.657507468373723,
+        "interval": 0.14153086419753086,
+        "iteration": 6
+      },
+      {
+        "event": "fast-highlight",
+        "index": 1,
+        "time": 3.7745097800132092,
+        "interval": 0.11700231163948586,
+        "iteration": 7
+      },
+      {
+        "event": "fast-highlight",
+        "index": 2,
+        "time": 3.8744526748971193,
+        "interval": 0.09994289488390996,
+        "iteration": 8
+      },
+      {
+        "event": "fast-highlight",
+        "index": 0,
+        "time": 3.962952674897119,
+        "interval": 0.08849999999999998,
+        "iteration": 9
+      },
+      {
+        "event": "fast-highlight",
+        "index": 1,
+        "time": 4.044109002692679,
+        "interval": 0.08115632779555959,
+        "iteration": 10
+      },
+      {
+        "event": "fast-highlight",
+        "index": 2,
+        "time": 4.120805365035817,
+        "interval": 0.07669636234313874,
+        "iteration": 11
+      },
+      {
+        "event": "fast-highlight",
+        "index": 0,
+        "time": 4.19497820454199,
+        "interval": 0.07417283950617282,
+        "iteration": 12
+      },
+      {
+        "event": "fast-highlight",
+        "index": 1,
+        "time": 4.267851420007112,
+        "interval": 0.07287321546512213,
+        "iteration": 13
+      },
+      {
+        "event": "fast-highlight",
+        "index": 2,
+        "time": 4.340137555250723,
+        "interval": 0.07228613524361124,
+        "iteration": 14
+      },
+      {
+        "event": "fast-highlight",
+        "index": 0,
+        "time": 4.412205456485291,
+        "interval": 0.07206790123456787,
+        "iteration": 15
+      },
+      {
+        "event": "fast-highlight",
+        "index": 1,
+        "time": 4.484214398211654,
+        "interval": 0.07200894172636287,
+        "iteration": 16
+      },
+      {
+        "event": "fast-highlight",
+        "index": 2,
+        "time": 4.556214677640602,
+        "interval": 0.07200027942894878,
+        "iteration": 17
+      },
+      {
+        "event": "slow-highlight",
+        "index": 0,
+        "time": 4.628214677640602,
+        "interval": 0.072,
+        "iteration": 0
+      },
+      {
+        "event": "slow-highlight",
+        "index": 1,
+        "time": 4.7405346776406025,
+        "interval": 0.11232,
+        "iteration": 1
+      },
+      {
+        "event": "slow-highlight",
+        "index": 2,
+        "time": 4.973814677640602,
+        "interval": 0.23328000000000004,
+        "iteration": 2
+      },
+      {
+        "event": "slow-highlight",
+        "index": 0,
+        "time": 5.408694677640602,
+        "interval": 0.43488,
+        "iteration": 3
+      },
+      {
+        "event": "slow-highlight",
+        "index": 1,
+        "time": 6.125814677640602,
+        "interval": 0.7171200000000001,
+        "iteration": 4
+      },
+      {
+        "event": "slow-highlight",
+        "index": 2,
+        "time": 7.2058146776406025,
+        "interval": 1.08,
+        "iteration": 5
+      },
+      {
+        "event": "replace-with-e_zhaomu_baokai_1",
+        "time": 8.205814677640603
+      },
+      {
+        "event": "replace-qualityGraph-with-e_zhaomu_chouzhongguang_2-and-bgGraph-e_zhaomu_dibuguanghuan_1",
+        "time": 9.205814677640603
+      },
+      {
+        "event": "close-Calling-open-result-through-OnHide",
+        "time": 12.205814677640603
+      }
+    ],
+    "totalSecondsAfterFirstLightLoaded": 12.205814677640603,
+    "loadingTimeExcluded": true
+  },
+  "cardGeometry": [
+    {
+      "heroId": 143,
+      "cardAnchorXY": [
+        131,
+        899
+      ],
+      "cardSize": [
+        221,
+        409
+      ],
+      "cardPivot": [
+        0.5,
+        0.78,
+        true
+      ],
+      "cardTopLeft": [
+        20.5,
+        579.98
+      ],
+      "loaderXY": [
+        4,
+        154
+      ],
+      "loaderSize": [
+        212,
+        238
+      ],
+      "loaderScale": [
+        0.7,
+        0.7
+      ],
+      "loaderPivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "fill": "None",
+      "align": "Center",
+      "verticalAlign": "Bottom",
+      "originalBodyIconSize": [
+        248,
+        284
+      ],
+      "contentOffsetBeforeScale": [
+        -18.0,
+        -46
+      ],
+      "bodyIconRectIn720Design": [
+        43.7,
+        737.48,
+        173.6,
+        198.79999999999998
+      ],
+      "bodyIconRectAtWidth1080WithoutOtherRelations": [
+        65.55000000000001,
+        1106.22,
+        260.4,
+        298.2
+      ],
+      "paddedBodyRectRelativeToCard": [
+        23.200000000000003,
+        157.5,
+        173.6,
+        198.79999999999998
+      ],
+      "visiblePackedCropRectRelativeToCard": [
+        44.2,
+        163.8,
+        152.6,
+        166.6
+      ],
+      "visiblePackedCropRectRelativeToCard1080": [
+        66.30000000000001,
+        245.70000000000002,
+        228.89999999999998,
+        249.89999999999998
+      ]
+    },
+    {
+      "heroId": 127,
+      "cardAnchorXY": [
+        360,
+        899
+      ],
+      "cardSize": [
+        221,
+        409
+      ],
+      "cardPivot": [
+        0.5,
+        0.78,
+        true
+      ],
+      "cardTopLeft": [
+        249.5,
+        579.98
+      ],
+      "loaderXY": [
+        4,
+        154
+      ],
+      "loaderSize": [
+        212,
+        238
+      ],
+      "loaderScale": [
+        0.7,
+        0.7
+      ],
+      "loaderPivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "fill": "None",
+      "align": "Center",
+      "verticalAlign": "Bottom",
+      "originalBodyIconSize": [
+        330,
+        292
+      ],
+      "contentOffsetBeforeScale": [
+        -59.0,
+        -54
+      ],
+      "bodyIconRectIn720Design": [
+        244.0,
+        731.8800000000001,
+        230.99999999999997,
+        204.39999999999998
+      ],
+      "bodyIconRectAtWidth1080WithoutOtherRelations": [
+        366.0,
+        1097.8200000000002,
+        346.49999999999994,
+        306.59999999999997
+      ],
+      "paddedBodyRectRelativeToCard": [
+        -5.5,
+        151.9000000000001,
+        230.99999999999997,
+        204.39999999999998
+      ],
+      "visiblePackedCropRectRelativeToCard": [
+        30.199999999999996,
+        151.9000000000001,
+        172.2,
+        182.0
+      ],
+      "visiblePackedCropRectRelativeToCard1080": [
+        45.3,
+        227.85000000000014,
+        258.29999999999995,
+        273.0
+      ]
+    },
+    {
+      "heroId": 139,
+      "cardAnchorXY": [
+        587,
+        899
+      ],
+      "cardSize": [
+        221,
+        409
+      ],
+      "cardPivot": [
+        0.5,
+        0.78,
+        true
+      ],
+      "cardTopLeft": [
+        476.5,
+        579.98
+      ],
+      "loaderXY": [
+        4,
+        154
+      ],
+      "loaderSize": [
+        212,
+        238
+      ],
+      "loaderScale": [
+        0.7,
+        0.7
+      ],
+      "loaderPivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "fill": "None",
+      "align": "Center",
+      "verticalAlign": "Bottom",
+      "originalBodyIconSize": [
+        330,
+        292
+      ],
+      "contentOffsetBeforeScale": [
+        -59.0,
+        -54
+      ],
+      "bodyIconRectIn720Design": [
+        470.99999999999994,
+        731.8800000000001,
+        230.99999999999997,
+        204.39999999999998
+      ],
+      "bodyIconRectAtWidth1080WithoutOtherRelations": [
+        706.4999999999999,
+        1097.8200000000002,
+        346.49999999999994,
+        306.59999999999997
+      ],
+      "paddedBodyRectRelativeToCard": [
+        -5.500000000000057,
+        151.9000000000001,
+        230.99999999999997,
+        204.39999999999998
+      ],
+      "visiblePackedCropRectRelativeToCard": [
+        49.09999999999994,
+        162.4000000000001,
+        129.5,
+        169.39999999999998
+      ],
+      "visiblePackedCropRectRelativeToCard1080": [
+        73.6499999999999,
+        243.60000000000014,
+        194.25,
+        254.09999999999997
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2372 @@
+{
+  "packages": [
+    {
+      "name": "Common",
+      "path": "extracted-resources/assets/data/ui/atlas/common/common_fui.bytes",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    {
+      "name": "GroupBattle",
+      "path": "extracted-resources/assets/data/ui/atlas/groupbattle/groupbattle_fui.bytes",
+      "sha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a"
+    },
+    {
+      "name": "Loading",
+      "path": "extracted-resources/assets/data/ui/atlas/loading/loading_fui.bytes",
+      "sha256": "81bfc1c8e280c3f2801e05a77687c19c4b987a34a7d111d70f95eb75fa203cd6"
+    }
+  ],
+  "components": [
+    {
+      "package": "g1d8o2bx",
+      "id": "lhvtbk33wt",
+      "name": "CommonItem",
+      "width": 154,
+      "height": 157,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n0_j83y",
+          "name": "border",
+          "x": 0,
+          "y": 0,
+          "size": [
+            154,
+            157
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": "ui://g1d8o2bxppaebk343k",
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "0": "ui://g1d8o2bxppaebk343k",
+                "1": "ui://g1d8o2bxppaebk343l",
+                "2": "ui://g1d8o2bxppaebk343m",
+                "3": "ui://g1d8o2bxppaebk343n",
+                "4": "ui://g1d8o2bxppaebk343j",
+                "8": "ui://g1d8o2bxbby8bk34cc",
+                "13": "ui://g1d8o2bxpwm21geiuxk",
+                "14": "ui://g1d8o2bxpwm21geiuxj"
+              },
+              "default": null
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n1_j83y",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            154,
+            157
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 1,
+            "vertical": 1,
+            "fill": 1,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "bwitbk3439",
+          "package": "g1d8o2bx",
+          "id": "n24_lncz",
+          "name": "n24",
+          "x": 79,
+          "y": 107,
+          "sourceName": "common_bg_20",
+          "sourceSize": [
+            62,
+            35
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n27_zp4o",
+          "name": "starList",
+          "x": -3,
+          "y": 111,
+          "size": [
+            160,
+            36
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 1,
+            "vertical": 1,
+            "lineGap": 0,
+            "columnGap": -18,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": false
+          },
+          "template": "ui://g1d8o2bxu8iy2f",
+          "listItems": [],
+          "gears": [],
+          "listInsets": {
+            "margin": {
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "renderOrder": 0,
+            "apexIndex": 0,
+            "overflow": 2
+          }
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n2_j83y",
+          "name": "title",
+          "x": 140,
+          "y": 124,
+          "size": [
+            126,
+            46
+          ],
+          "pivot": [
+            1.0,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 30,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 2,
+            "vertical": 1,
+            "lineSpacing": 0,
+            "letterSpacing": 0,
+            "ubb": true,
+            "auto": 3,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": true,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n20_ppae",
+          "name": "tag",
+          "x": 5,
+          "y": 5,
+          "size": [
+            48,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 2,
+              "values": {
+                "1": "ui://p5rgfp2dppaebk343i"
+              },
+              "default": null
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "jg5i1geiv1c",
+          "package": "g1d8o2bx",
+          "id": "n29_jg5i",
+          "name": "eggStar",
+          "x": -8,
+          "y": 0,
+          "sourceName": "EggStar",
+          "sourceSize": [
+            69,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "oyj41geiuwn",
+          "package": "g1d8o2bx",
+          "id": "n25_zp4o",
+          "name": "tierLabel",
+          "x": -8,
+          "y": 0,
+          "sourceName": "ItemTier",
+          "sourceSize": [
+            69,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "h87wbk34qc",
+          "package": "g1d8o2bx",
+          "id": "n21_avt3",
+          "name": "n21",
+          "x": -8,
+          "y": 108,
+          "sourceName": "relic_bg_17",
+          "sourceSize": [
+            64,
+            29
+          ],
+          "scale": [
+            1.25,
+            1.25
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 3,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n22_i4w2",
+          "name": "effect",
+          "x": 77,
+          "y": 81,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n28_siqp",
+          "name": "tagLoader",
+          "x": 67,
+          "y": 20,
+          "size": [
+            69,
+            37
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 1,
+            "vertical": 1,
+            "fill": 1,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "quality",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "3",
+              ""
+            ],
+            [
+              "4",
+              ""
+            ],
+            [
+              "8",
+              ""
+            ],
+            [
+              "13",
+              ""
+            ],
+            [
+              "14",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "num",
+          "autoRadio": false,
+          "pages": [
+            [
+              "1",
+              "不显示"
+            ],
+            [
+              "0",
+              "显示"
+            ]
+          ]
+        },
+        {
+          "name": "tag",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "Turn",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "未转化"
+            ],
+            [
+              "1",
+              "已转化"
+            ]
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "name": "anim",
+          "options": 4,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 0,
+              "name": "border",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.5600000023841858,
+                1.0
+              ],
+              "to": [
+                1.350000023841858,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 1,
+              "name": "icon",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.5600000023841858,
+                1.0
+              ],
+              "to": [
+                1.350000023841858,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 5,
+              "name": "tag",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 8,
+              "name": "n21",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.25,
+                1.25
+              ],
+              "to": [
+                1.25,
+                1.25
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 4,
+              "name": "title",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 5,
+              "name": "tag",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": 30.0,
+                "y": 8.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": -18.0,
+                "y": 8.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 8,
+              "name": "n21",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 24.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -33.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 4,
+              "name": "title",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 112.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 163.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.13333334028720856,
+              "target": 0,
+              "name": "border",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.350000023841858,
+                1.0
+              ],
+              "to": [
+                0.8999999761581421,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.13333334028720856,
+              "target": 1,
+              "name": "icon",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.350000023841858,
+                1.0
+              ],
+              "to": [
+                0.8999999761581421,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.13333334028720856,
+              "target": 5,
+              "name": "tag",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.13333334028720856,
+              "target": 8,
+              "name": "n21",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.25,
+                1.25
+              ],
+              "to": [
+                1.25,
+                1.25
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.13333334028720856,
+              "target": 4,
+              "name": "title",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.13333334028720856,
+              "target": 5,
+              "name": "tag",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": -18.0,
+                "y": 8.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": 9.0,
+                "y": 8.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.13333334028720856,
+              "target": 8,
+              "name": "n21",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -33.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -1.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.13333334028720856,
+              "target": 4,
+              "name": "title",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 163.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 134.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2666666805744171,
+              "target": 0,
+              "name": "border",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.8999999761581421,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2666666805744171,
+              "target": 1,
+              "name": "icon",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.8999999761581421,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2666666805744171,
+              "target": 5,
+              "name": "tag",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2666666805744171,
+              "target": 8,
+              "name": "n21",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.25,
+                1.25
+              ],
+              "to": [
+                1.25,
+                1.25
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2666666805744171,
+              "target": 4,
+              "name": "title",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.2666666805744171,
+              "target": 5,
+              "name": "tag",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": 9.0,
+                "y": 8.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": 4.0,
+                "y": 8.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.2666666805744171,
+              "target": 8,
+              "name": "n21",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -1.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -8.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.2666666805744171,
+              "target": 4,
+              "name": "title",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 134.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 140.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            }
+          ]
+        }
+      ],
+      "relations": []
+    },
+    {
+      "package": "e7vj4cmj",
+      "id": "gbudtg5j",
+      "name": "GroupBattleOverviewPage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 3,
+          "source": null,
+          "package": "e7vj4cmj",
+          "id": "n0_tapb",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 0.8999999761581421,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "dlfobk3444",
+          "package": "g1d8o2bx",
+          "id": "n110_czhj",
+          "name": "n110",
+          "x": 0,
+          "y": 330,
+          "sourceName": "common_bg_26",
+          "sourceSize": [
+            240,
+            41
+          ],
+          "size": [
+            720,
+            913
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "tapbbk34ag",
+          "package": "g1d8o2bx",
+          "id": "n107_gbud",
+          "name": "n107",
+          "x": 0,
+          "y": 326,
+          "sourceName": "common_bg_26_0",
+          "sourceSize": [
+            10,
+            283
+          ],
+          "size": [
+            720,
+            283
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "nve5bk3494",
+          "package": "g1d8o2bx",
+          "id": "n69_gbud",
+          "name": "n69",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_title_15",
+          "sourceSize": [
+            717,
+            298
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "hdeibk34kn",
+          "package": "g1d8o2bx",
+          "id": "n70_gbud",
+          "name": "n70",
+          "x": 0,
+          "y": 1,
+          "sourceName": "common_title_15_0",
+          "sourceSize": [
+            717,
+            298
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "e7vj4cmj",
+          "id": "n71_gbud",
+          "name": "n71",
+          "x": 0,
+          "y": 256,
+          "size": [
+            720,
+            125
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://g1d8o2bxof33bk348k",
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "0": "ui://g1d8o2bxof33bk348k"
+              },
+              "default": "ui://g1d8o2bxnve5bk3493"
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "e7vj4cmj",
+          "id": "n111_qiil",
+          "name": "n111",
+          "x": 275,
+          "y": 280,
+          "size": [
+            169,
+            43
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://g1d8o2bxqiil1geiv13",
+            "align": 1,
+            "vertical": 1,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "1": "ui://g1d8o2bxqiil1geiv12"
+              },
+              "default": "ui://g1d8o2bxqiil1geiv13"
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e7vj4cmj",
+          "id": "n73_gbud",
+          "name": "MapName",
+          "x": 273,
+          "y": 353,
+          "size": [
+            176,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 24,
+            "color": [
+              245,
+              166,
+              29,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                37,
+                26,
+                22,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "gbudtg5v",
+          "package": "e7vj4cmj",
+          "id": "n93_gbud",
+          "name": "n93",
+          "x": 0,
+          "y": 562,
+          "sourceName": "tansuo_bg_1",
+          "sourceSize": [
+            38,
+            47
+          ],
+          "size": [
+            720,
+            47
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "gbudtg5x",
+          "package": "e7vj4cmj",
+          "id": "n83_gbud",
+          "name": "Team0",
+          "x": 15,
+          "y": 551,
+          "sourceName": "OverviewTeamCom",
+          "sourceSize": [
+            228,
+            481
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "gbudtg5x",
+          "package": "e7vj4cmj",
+          "id": "n95_gbud",
+          "name": "Team1",
+          "x": 246,
+          "y": 551,
+          "sourceName": "OverviewTeamCom",
+          "sourceSize": [
+            228,
+            481
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "gbudtg5x",
+          "package": "e7vj4cmj",
+          "id": "n96_gbud",
+          "name": "Team2",
+          "x": 477,
+          "y": 551,
+          "sourceName": "OverviewTeamCom",
+          "sourceSize": [
+            228,
+            481
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk3401",
+          "package": "g1d8o2bx",
+          "id": "n98_gbud",
+          "name": "n98",
+          "x": 33,
+          "y": 1059,
+          "sourceName": "common_bg_6",
+          "sourceSize": [
+            68,
+            68
+          ],
+          "size": [
+            651,
+            139
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "imageColor": [
+            27,
+            20,
+            18,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "mn96tg3i",
+          "package": "e7vj4cmj",
+          "id": "n97_gbud",
+          "name": "n97",
+          "x": 118,
+          "y": 1065,
+          "sourceName": "fight_line_1",
+          "sourceSize": [
+            11,
+            128
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e7vj4cmj",
+          "id": "n99_gbud",
+          "name": "n99",
+          "x": 55,
+          "y": 1100,
+          "size": [
+            53,
+            64
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              234,
+              216,
+              186,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 0,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                50,
+                25,
+                4,
+                255
+              ],
+              1.0
+            ]
+          },
+          "text": "提升建议",
+          "gears": [
+            {
+              "kind": 6,
+              "controller": 0
+            }
+          ]
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "e7vj4cmj",
+          "id": "n100_gbud",
+          "name": "Rewards",
+          "x": 156,
+          "y": 1080,
+          "size": [
+            813,
+            158
+          ],
+          "scale": [
+            0.6000000238418579,
+            0.6000000238418579
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": 24,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": false
+          },
+          "template": "ui://g1d8o2bxlhvtbk33wt",
+          "listItems": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ],
+          "listInsets": {
+            "margin": {
+              "top": 0,
+              "bottom": 0,
+              "left": 10,
+              "right": 0
+            },
+            "renderOrder": 0,
+            "apexIndex": 0,
+            "overflow": 2
+          }
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "e7vj4cmj",
+          "id": "n103_gbud",
+          "name": "FailedTips",
+          "x": 157,
+          "y": 1057,
+          "size": [
+            528,
+            160
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": 21,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": true
+          },
+          "template": "ui://e7vj4cmjgbudtg60",
+          "listItems": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ],
+          "listInsets": {
+            "margin": {
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "renderOrder": 0,
+            "apexIndex": 0,
+            "overflow": 2
+          }
+        },
+        {
+          "kind": 9,
+          "source": "lhvtbk33ws",
+          "package": "g1d8o2bx",
+          "id": "n104_gbud",
+          "name": "ReturnBtn",
+          "x": 61,
+          "y": 1276,
+          "sourceName": "CommonButtonBig",
+          "sourceSize": [
+            280,
+            111
+          ],
+          "scale": [
+            0.8500000238418579,
+            0.8500000238418579
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "lhvtbk33ws",
+          "package": "g1d8o2bx",
+          "id": "n109_10fy4",
+          "name": "ReturnBtn2",
+          "x": 220,
+          "y": 1276,
+          "sourceName": "CommonButtonBig",
+          "sourceSize": [
+            280,
+            111
+          ],
+          "scale": [
+            0.8500000238418579,
+            0.8500000238418579
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "lhvtbk33ws",
+          "package": "g1d8o2bx",
+          "id": "n105_gbud",
+          "name": "TryBtn",
+          "x": 381,
+          "y": 1276,
+          "sourceName": "CommonButtonBig",
+          "sourceSize": [
+            280,
+            111
+          ],
+          "scale": [
+            0.8500000238418579,
+            0.8500000238418579
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            },
+            {
+              "kind": 8,
+              "controller": 1
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "lhvtbk33ws",
+          "package": "g1d8o2bx",
+          "id": "n108_oaew",
+          "name": "NextBtn",
+          "x": 380,
+          "y": 1276,
+          "sourceName": "CommonButtonBig",
+          "sourceSize": [
+            280,
+            111
+          ],
+          "scale": [
+            0.8500000238418579,
+            0.8500000238418579
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            },
+            {
+              "kind": 8,
+              "controller": 1
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "IsWin",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "IsFinal",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "name": "in",
+          "options": 0,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 0,
+              "name": "bg",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 0.8999999761581421,
+              "path": []
+            }
+          ]
+        }
+      ],
+      "relations": []
+    },
+    {
+      "package": "5i8zywjx",
+      "id": "s5bm0",
+      "name": "LoadingPage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 3,
+          "source": null,
+          "package": "5i8zywjx",
+          "id": "n2_s5bm",
+          "name": "BackColor",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "5i8zywjx",
+          "id": "n1_s5bm",
+          "name": "BgLoader",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "5i8zywjx",
+          "id": "n0_s5bm",
+          "name": "n0",
+          "x": 170,
+          "y": 1234,
+          "size": [
+            379,
+            163
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 40,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": true,
+            "single": false
+          },
+          "text": "载入中...",
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    }
+  ],
+  "assets": [
+    {
+      "name": "common_bg_24",
+      "source": "extracted-resources/fairygui/Common/images/common_bg_24.png",
+      "sourceSha256": "83a062629933bd569b256f44aa1c1b123b58ac50ae04bd0694a28f87edf46dbb",
+      "uiUrl": "ui://g1d8o2bxppaebk343n",
+      "size": [
+        154,
+        157
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "output": "common_bg_24.png",
+      "outputSha256": "a05d379df519a4ba926c6f6729223e964a485b380f9d8f03cd773b52571d7fe4"
+    },
+    {
+      "name": "big_whistle",
+      "source": "extracted-resources/fairygui/CommonIcon/big_whistle.png",
+      "sourceSha256": "5c6f79b90cbfa5688de8b41383f786c771285ad17e86148b8031548f61e54d20",
+      "uiUrl": "ui://p5rgfp2doaew1geiuwe",
+      "size": [
+        154,
+        157
+      ],
+      "offset": [
+        23,
+        23
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "output": "big_whistle.png",
+      "outputSha256": "40d40b28f2be582ef9b6ecd7efc1c18f11228ee87f3039d662c5fe87b12006fb"
+    },
+    {
+      "name": "common_bg_6",
+      "source": "extracted-resources/fairygui/Common/images/common_bg_6.png",
+      "sourceSha256": "420ea8848e3841c63e83bc46f1ca6ea1e07633df9281ba9bffd5b374f887aa42",
+      "uiUrl": "ui://g1d8o2bxq2mybk3401",
+      "size": [
+        68,
+        68
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        27,
+        29,
+        6,
+        7
+      ],
+      "output": "common_bg_6.png",
+      "outputSha256": "b963f294d73fb916cd22cf8e618a421ad1bc8d5148d25760ec8613248b34b99d"
+    },
+    {
+      "name": "fight_line_1",
+      "source": "extracted-resources/fairygui/GroupBattle/Imgs/fight_line_1.png",
+      "sourceSha256": "1313159ace3270dd06ddaaf2a246fc2ca981fedd6466d3fd958c6d58237e8603",
+      "uiUrl": "ui://e7vj4cmjmn96tg3i",
+      "size": [
+        11,
+        128
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "output": "fight_line_1.png",
+      "outputSha256": "f9313e41b1a14f096c95d318f70d0faeeee93ff2dc9eb89d869150b3cecb38e0"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "passed": false,
+  "reviewer": "/root/r_acceptance",
+  "implementationIndependent": true,
+  "method": "analyze-video quick/ui-motion:4 closed nativeGPU clips encoded once with actual frame timestamps, each scanned then atlas+txt read;0fullframes",
+  "clips": [
+    {
+      "rawManifest": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112149-village-level-live\\village-current2-manual-reward-raw-manifest.json",
+        "sha256": "a9be9dffc1b41f64993b85b9eb56b90d6816c58662e3fd8d722c36dd1a5d9d57"
+      },
+      "video": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112149-village-level-live\\village-current2-manual-reward-video\\review.mp4",
+        "sha256": "7e95408bf799610e7271a628e7433a01c074659ceed961cf1ce07f30ec4dfdd9"
+      },
+      "scan": {
+        "path": "tools\\multi-party-battle\\acceptance\\village-level\\current2-scan.json",
+        "sha256": "ffcd8853516b134b22127a2bd7b35f3d081a0338dfc1bbdeaab0de05b1b40a7d"
+      },
+      "metadata": {
+        "duration_seconds": 2.56,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 17.803,
+        "codec": "h264"
+      },
+      "atlas": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\village-level-current2\\quick\\timeline-atlas-01.jpg",
+        "sha256": "742db92adc1eccc48a18763e4b1d3d48c97d7895026082deadb2b7005e07a7ac"
+      },
+      "index": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\village-level-current2\\quick\\timeline-atlas-01.txt",
+        "sha256": "f7ab7a9ebefcda9273ad18a4663c006286248c0c1ad716d8110e660bba5d43f3"
+      }
+    },
+    {
+      "rawManifest": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\village-real-one-to-two-upgrade-raw-manifest.json",
+        "sha256": "ebbb82e2e7bd6e79af296e5bbe5bc015f82591d80f337ceb1c1246ad2a2ca8e7"
+      },
+      "video": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\village-real-one-to-two-upgrade-video\\review.mp4",
+        "sha256": "924b6d07683dc82419ab3c91bbcabacf83e53377df4b9054548f77a4c320b99b"
+      },
+      "scan": {
+        "path": "tools\\multi-party-battle\\acceptance\\village-level\\upgrade-scan.json",
+        "sha256": "a309b9142da8d6adcd8f32f4520ddff4ed4192b7c42a8f8e6a90f189252b6e9a"
+      },
+      "metadata": {
+        "duration_seconds": 2.68,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 18.382,
+        "codec": "h264"
+      },
+      "atlas": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\village-level-upgrade\\quick\\timeline-atlas-01.jpg",
+        "sha256": "3f1f6adf4dd95326c5bb3bcd51c084640823357155ca71f050bc2ac229ebd4a1"
+      },
+      "index": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\village-level-upgrade\\quick\\timeline-atlas-01.txt",
+        "sha256": "e51210713cf44179bf1a96304c08b3cf095344a29de0eb7dad9c2a9ea7a81c3b"
+      }
+    },
+    {
+      "rawManifest": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\village-reject-gold1099-raw-manifest.json",
+        "sha256": "e1387b8420987f06d8b7e83ac854cfcb0828bb6b39e4b1756ace3e3692031fa0"
+      },
+      "video": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\village-reject-gold1099-video\\review.mp4",
+        "sha256": "2101f2aa66f1ab3541b7bd2fd0a04a634d99970a6b96f215c9b000104aaba5dd"
+      },
+      "scan": {
+        "path": "tools\\multi-party-battle\\acceptance\\village-level\\gold1099-scan.json",
+        "sha256": "35d4864ec437918d3e5c66e3a269a04014ca5d051196ccca52dc62defec8d5b2"
+      },
+      "metadata": {
+        "duration_seconds": 2.24,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 18.86,
+        "codec": "h264"
+      },
+      "atlas": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\village-level-gold1099\\quick\\timeline-atlas-01.jpg",
+        "sha256": "3c51a1694e303362da14212b0cc7e3698a9516ad04d1b40abc27d406b1b4896a"
+      },
+      "index": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\village-level-gold1099\\quick\\timeline-atlas-01.txt",
+        "sha256": "686a32ded11273560e3ce491af12eff5987ba25a0672fc52631d68375add2390"
+      }
+    },
+    {
+      "rawManifest": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\village-reject-prerequisite-unclaimed-raw-manifest.json",
+        "sha256": "3a08c2c274d2e79e5d718c36432a3c69db08e4bba784b1387f33138323e66b74"
+      },
+      "video": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\village-reject-prerequisite-unclaimed-video\\review.mp4",
+        "sha256": "5f4ddd980eac4a4889f8623beadcdcd27f0bad16b8cb2dfd41f1872a88ac9581"
+      },
+      "scan": {
+        "path": "tools\\multi-party-battle\\acceptance\\village-level\\prerequisite-scan.json",
+        "sha256": "058c2c1c256baca61f8d2088ee6dbd79b6edba006974220c24f5a0758056ad1b"
+      },
+      "metadata": {
+        "duration_seconds": 2.28,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 18.534,
+        "codec": "h264"
+      },
+      "atlas": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\village-level-prerequisite\\quick\\timeline-atlas-01.jpg",
+        "sha256": "a3a84bbddaded9b14d14744f2666de5bcca052b4336c7956fc6bdb05e3a69629"
+      },
+      "index": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\village-level-prerequisite\\quick\\timeline-atlas-01.txt",
+        "sha256": "89a19e64a2801b79e45a8378777602b53a319f11e3f4c28bf62d009484d50a38"
+      }
+    }
+  ],
+  "findings": [
+    "Original current2Home completion banner and real manualclaim return toHUD visible; noextra upgrade action in this clip.",
+    "Actual LeaderPlate opens original villageI→II preview; realUpgrade changes currentII/nextIII and taskcompletion banner appears, repeatedlevel3request does not upgrade; realClose returnsHome.",
+    "Gold1099 and prerequisite-notClaimed clips each show the unchangedI→II preview, refusal feedback and successful realClose.",
+    "Initial sparse sprite placeholders resolve as original async widgets finish loading; noasset/runtimeUI implementation changed in this repair.",
+    "Exact currency, reward and task-state claims come from preserved ledger snapshots and business assertions, not tiny atlas digits."
+  ],
+  "confirmedNewDefects": [
+    "RWD-70008-01 missing70008mapping/caption producesIndexOutOfRange afteractual60325claim"
+  ],
+  "scope": "Focused affectedprogress/settlement transactionUI at1080×1920; original UI source/resources unchanged. Not new wholeproduct/UI6gate/33case acceptance.",
+  "correction": "The existing4 clips do not demonstrate60325 rewardicons/captions complete flight or idlecleanup. Original review incorrectly treated HUD-only result as sufficient; affectedclip current2manualreward UI verdict withdrawn. Other settlementUI observations remainvalid."
+}

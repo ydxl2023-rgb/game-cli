@@ -1,0 +1,33 @@
+{
+  "candidate": "063-v7-native-scroller-order",
+  "sourceFiles": {
+    "client/LocalPackages/com.oathx.widget.extension/Runtime/Dependencies/Runtime/FancyScrollView/Scroller/Scroller.cs": {
+      "sha256": "ff3d8a19b5439c0c2f4b0191b922b2a5fa99709781340def73fafe1c73f34fa9",
+      "bytes": 21325
+    },
+    "client/LocalPackages/com.oathx.widget.extension/Runtime/Dependencies/Runtime/FancyScrollView/ScrollRect/FancyScrollRect.cs": {
+      "sha256": "6295db4c5c56fa494e5798da6f221cbd360ffa7bc10a12ebc2baa9dc980e3d24",
+      "bytes": 13837
+    },
+    "client/LocalPackages/com.oathx.widget.extension/Runtime/Scripts/Components/FancyGridScrollView.cs": {
+      "sha256": "343868e5bd297fdc8d08aa8fd7ceacfb58c6ba0ebfb73ddff6b26e8a80eaae9d",
+      "bytes": 5551
+    }
+  },
+  "methods": [
+    {
+      "method": "Scroller.ViewportSize",
+      "mechanism": "Directly accesses serialized viewport.rect; viewport must be bound before any consumer validation."
+    },
+    {
+      "method": "FancyScrollRect.OnValidate -> AdjustCellIntervalAndScrollOffset",
+      "mechanism": "OnValidate consumes Scroller.ViewportSize immediately, including AddComponent and grid serialized Apply."
+    },
+    {
+      "method": "FancyScrollRect.OnValidate -> Scroller.SnapEnabled",
+      "mechanism": "Unsupported true snap logs an error and disables itself; installer disables snap before adding FancyGrid, rather than relying on validation to repair it."
+    }
+  ],
+  "reuse": "Existing Scroller serialized viewport and FancyGrid native infrastructure; initialization order repaired in editor tool only.",
+  "limits": "M preserves the real v6 Console exceptions and reruns native binding; offline compile cannot prove OnValidate lifecycle or UI acceptance."
+}

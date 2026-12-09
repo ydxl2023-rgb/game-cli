@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIBattleDeploymentHero",
+  "referenceResolution": {
+    "width": 231,
+    "height": 397.5
+  },
+  "nodes": [
+    {
+      "id": "UIBattleDeploymentHero",
+      "name": "UIBattleDeploymentHero",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 231,
+        "height": 397.5
+      },
+      "children": [
+        {
+          "id": "CardFrame",
+          "name": "CardFrame",
+          "element": "Image",
+          "rect": {
+            "x": 4.5,
+            "y": 15,
+            "width": 222,
+            "height": 328.5
+          },
+          "children": []
+        },
+        {
+          "id": "Half",
+          "name": "Half",
+          "element": "Image",
+          "rect": {
+            "x": 4.5,
+            "y": 16.5,
+            "width": 222,
+            "height": 328.5
+          },
+          "children": []
+        },
+        {
+          "id": "NameBacking",
+          "name": "NameBacking",
+          "element": "Image",
+          "rect": {
+            "x": 15,
+            "y": 240,
+            "width": 201,
+            "height": 91.5
+          },
+          "children": []
+        },
+        {
+          "id": "TradeIcon",
+          "name": "TradeIcon",
+          "element": "Image",
+          "rect": {
+            "x": 87,
+            "y": 4.5,
+            "width": 60,
+            "height": 58.5
+          },
+          "children": []
+        },
+        {
+          "id": "HeroLevel_0",
+          "name": "HeroLevel_0",
+          "element": "Image",
+          "rect": {
+            "x": 4.5,
+            "y": 34.5,
+            "width": 84.0,
+            "height": 84.0
+          },
+          "children": [],
+          "style": {
+            "sprite": "Assets/Data/Widgets/Blacksmith/Images/yxpz_icon_1.png"
+          }
+        },
+        {
+          "id": "Level",
+          "name": "Level",
+          "element": "Text",
+          "rect": {
+            "x": 10.5,
+            "y": 53.7,
+            "width": 72.0,
+            "height": 43.2
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 31,
+            "alignment": "center",
+            "color": "#FFFFFF"
+          },
+          "sourceTextFormat": {
+            "font": "FangZhengLanTing",
+            "size": 26,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 0,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 2,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "FirstStar",
+          "name": "FirstStar",
+          "element": "Container",
+          "rect": {
+            "x": 85.5,
+            "y": 273,
+            "width": 60,
+            "height": 60
+          },
+          "children": [
+            {
+              "id": "FirstStarIcon",
+              "name": "FirstStarIcon",
+              "element": "Image",
+              "rect": {
+                "x": 85.5,
+                "y": 273,
+                "width": 60,
+                "height": 60
+              },
+              "children": [],
+              "style": {
+                "sprite": "Assets/Data/Widgets/Blacksmith/Images/common_icon_10.png"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SecondStar",
+          "name": "SecondStar",
+          "element": "Container",
+          "rect": {
+            "x": 118.5,
+            "y": 273,
+            "width": 60,
+            "height": 60
+          },
+          "children": [
+            {
+              "id": "SecondStarIcon",
+              "name": "SecondStarIcon",
+              "element": "Image",
+              "rect": {
+                "x": 118.5,
+                "y": 273,
+                "width": 60,
+                "height": 60
+              },
+              "children": [],
+              "style": {
+                "sprite": "Assets/Data/Widgets/Blacksmith/Images/common_icon_10.png"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ThirdStar",
+          "name": "ThirdStar",
+          "element": "Container",
+          "rect": {
+            "x": 151.5,
+            "y": 273,
+            "width": 60,
+            "height": 60
+          },
+          "children": [
+            {
+              "id": "ThirdStarIcon",
+              "name": "ThirdStarIcon",
+              "element": "Image",
+              "rect": {
+                "x": 151.5,
+                "y": 273,
+                "width": 60,
+                "height": 60
+              },
+              "children": [],
+              "style": {
+                "sprite": "Assets/Data/Widgets/Blacksmith/Images/common_icon_10.png"
+              }
+            }
+          ]
+        },
+        {
+          "id": "NameText",
+          "name": "NameText",
+          "element": "Text",
+          "rect": {
+            "x": 75,
+            "y": 246,
+            "width": 87,
+            "height": 39
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 27,
+            "alignment": "left",
+            "color": "#FFFFFF"
+          },
+          "sourceTextFormat": {
+            "font": null,
+            "size": 18,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "PowerLabel_0",
+          "name": "PowerLabel_0",
+          "element": "Image",
+          "rect": {
+            "x": 8.4,
+            "y": 356.55,
+            "width": 211.2,
+            "height": 44.4
+          },
+          "children": [],
+          "sourceColor": [
+            80,
+            65,
+            47,
+            255
+          ],
+          "sourceFlip": 2
+        },
+        {
+          "id": "PowerLabel_1",
+          "name": "PowerLabel_1",
+          "element": "Image",
+          "rect": {
+            "x": 28.5,
+            "y": 358.5,
+            "width": 43.5,
+            "height": 42.0
+          },
+          "children": []
+        },
+        {
+          "id": "Power",
+          "name": "Power",
+          "element": "Text",
+          "rect": {
+            "x": 70.5,
+            "y": 357.0,
+            "width": 142.5,
+            "height": 43.5
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "center",
+            "color": "#FFF9E8"
+          },
+          "sourceTextFormat": {
+            "font": "FangZhengLanTing",
+            "size": 20,
+            "color": [
+              255,
+              249,
+              232,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 0,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          }
+        },
+        {
+          "id": "Selected",
+          "name": "Selected",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 231,
+            "height": 397.5
+          },
+          "children": [
+            {
+              "id": "SelectedShade",
+              "name": "SelectedShade",
+              "element": "Image",
+              "rect": {
+                "x": 1.5,
+                "y": 6,
+                "width": 222,
+                "height": 339
+              },
+              "children": [],
+              "sourceAlpha": 0.5
+            },
+            {
+              "id": "SelectedCheck",
+              "name": "SelectedCheck",
+              "element": "Image",
+              "rect": {
+                "x": 85.5,
+                "y": 150,
+                "width": 70.5,
+                "height": 58.5
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -7,13 +7,14 @@ public partial class VMBattleEntry : VM
     [Binding]
     ButtonClick stageClick;
 
-    /// <summary>First available stage selection.</summary>
-    [Binding]
-    ButtonClick selectClick;
 
     /// <summary>Gather intention.</summary>
     [Binding]
     ButtonClick gatherClick;
+
+    /// <summary>Returns from the level list to the area map.</summary>
+    [Binding]
+    ButtonClick stageBackClick;
 
     /// <summary>Page closure.</summary>
     [Binding]
@@ -31,6 +32,7 @@ public partial class VMBattleEntry : VM
     [Binding(typeof(SyncText))]
     string stageName;
 
+
     /// <summary>Original area description.</summary>
     [Binding(typeof(SyncText))]
     string description;
@@ -39,15 +41,65 @@ public partial class VMBattleEntry : VM
     [Binding(typeof(SyncText))]
     string power;
 
+    /// <summary>Numerical recommended power beside its original icon.</summary>
+    [Binding(typeof(SyncText))]
+    string powerNumber;
+
+    /// <summary>Original order signature below the area description.</summary>
+    [Binding(typeof(SyncText))]
+    string descriptionSource;
+
     /// <summary>Actual entry outcome.</summary>
     [Binding(typeof(SyncText))]
     string feedback;
+
+    /// <summary>First area drop preview.</summary>
+    [Binding(typeof(SyncSprite))]
+    string firstDrop;
+
+    /// <summary>Second area drop preview.</summary>
+    [Binding(typeof(SyncSprite))]
+    string secondDrop;
+
+    /// <summary>Third area drop preview.</summary>
+    [Binding(typeof(SyncSprite))]
+    string thirdDrop;
+
+    /// <summary>Current first-stage quest progress.</summary>
+    [Binding(typeof(SyncText))]
+    string mapTaskText;
+
+    /// <summary>Actual dungeon horn count and configured capacity.</summary>
+    [Binding(typeof(SyncText))]
+    string mapResource;
+
+
+    /// <summary>Closes the item description.</summary>
+    [Binding]
+    ButtonClick dropTipClose;
+
+    /// <summary>Original drop-preview description visibility.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool dropTipVisible;
 
     /// <summary>Original map layer.</summary>
     [Binding(typeof(SyncVisible))]
     bool mapVisible;
 
+    /// <summary>Map footer hidden while stage details own the view.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool mapControlsVisible;
+
     /// <summary>Original stage detail layer.</summary>
     [Binding(typeof(SyncVisible))]
     bool stageVisible;
+
+
+    /// <summary>Original reusable boss list in configured area order.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMBattleStage> stages;
+
+    /// <summary>Original parameterized special-item explanation.</summary>
+    [Binding(typeof(SyncText))]
+    string dropTipText;
 }

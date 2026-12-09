@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,7 +28,7 @@ public sealed partial class UIHomeOpening
     private Sprite[] rewardSprites;
 
     /// <summary>Successful claims waiting for the Home scene to be visible.</summary>
-    private readonly Queue<Config.Task> pendingRewards = new Queue<Config.Task>();
+    private readonly Queue<HomeReward[]> pendingRewards = new Queue<HomeReward[]>();
 
     /// <summary>Transient authored instances owned by the current animation.</summary>
     private readonly List<GameObject> rewardInstances = new List<GameObject>();
@@ -42,7 +43,20 @@ public sealed partial class UIHomeOpening
     /// <param name="configuration">The successfully claimed task.</param>
     public void PlayTaskRewards(Config.Task configuration)
     {
-        pendingRewards.Enqueue(configuration);
+        PlayRewards(configuration.Rewards.Where(reward => !Config.Excel.recruitResultConfig.Values
+            .Any(result => result.AutoUseItemID > 0 && result.AutoUseItemID == reward.Id))
+            .Select(reward => new HomeReward { itemId = reward.Id, amount = reward.Num }).ToArray());
+    }
+
+    /// <summary>Queues committed event or tax rewards on the existing scatter and collection playback.</summary>
+    /// <param name="rewards">Actual inventory rewards already committed by their rule owner.</param>
+    public void PlayRewards(HomeReward[] rewards)
+    {
+        pendingRewards.Enqueue(rewards.Select(reward => new HomeReward
+        {
+            itemId = reward.itemId,
+            amount = reward.amount
+        }).ToArray());
         if (rewardPlayback == null)
             rewardPlayback = StartCoroutine(PlayRewardQueue());
     }
@@ -64,16 +78,19 @@ public sealed partial class UIHomeOpening
             while (rewardsCovered)
                 yield return null;
 
-            var configuration = pendingRewards.Dequeue();
+            var rewards = pendingRewards.Dequeue();
+            if (rewards.Length == 0)
+                continue;
+
             var icons = new List<Image>();
             var ends = new List<Vector3>();
             var positions = new List<Vector3>();
             Vector3 origin = openingScene.GetOpeningPlayerPosition();
             var captions = new List<Text>();
-            foreach (var reward in configuration.Rewards)
+            foreach (var reward in rewards)
             {
-                int slot = System.Array.IndexOf(rewardItemIds, reward.Id);
-                for (int index = 0; index < System.Math.Min(6, reward.Num); index++)
+                int slot = System.Array.IndexOf(rewardItemIds, reward.itemId);
+                for (int index = 0; index < System.Math.Min(6, reward.amount); index++)
                 {
                     var icon = Instantiate(rewardIcon, rewardRoot);
                     icon.sprite = rewardSprites[slot];
@@ -86,8 +103,8 @@ public sealed partial class UIHomeOpening
                 }
 
                 var caption = Instantiate(rewardCaption, rewardRoot);
-                var item = Config.Excel.homeBuildingItemConfig[reward.Id];
-                caption.text = CommonText.Get(item.NameTextID) + "+" + reward.Num;
+                var item = Config.Excel.homeBuildingItemConfig[reward.itemId];
+                caption.text = CommonText.Get(item.NameTextID) + "+" + reward.amount;
                 rewardInstances.Add(caption.gameObject);
                 captions.Add(caption);
             }

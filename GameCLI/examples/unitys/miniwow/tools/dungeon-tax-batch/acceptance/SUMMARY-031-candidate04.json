@@ -1,0 +1,60 @@
+{
+  "workOrder": "MW-031",
+  "implementationIndependent": true,
+  "passed": false,
+  "requiredCount": 3,
+  "requiredPassed": 2,
+  "requiredFailed": 0,
+  "requiredIncomplete": 1,
+  "candidateSha256": "c3ca415164ada893abeb9a4538016ad5fc9151eebb058d01be4ecc5d9d86aaad",
+  "definitionSha256": "66418492d7d5bad7ace82dfae2c927f6bc7e028bbfaf97d8af14ad02dd6dbf64",
+  "finalCandidateSigned": false,
+  "interim": true,
+  "requirements": [
+    {
+      "index": 1,
+      "requirement": "新存档可连续完成前六章",
+      "status": "incomplete",
+      "evidence": "Candidate04 sole genuine fresh completed all41 tasks but has open product defect; final05 must have its own sole genuine new archive"
+    },
+    {
+      "index": 2,
+      "requirement": "关键交互和领奖前后退出无重复结算",
+      "status": "passed",
+      "evidence": "Same natural archive actual before/after rewards Return/reentry and138 full restart; declared paid cancellation restart"
+    },
+    {
+      "index": 3,
+      "requirement": "保留缺陷清单及可复现步骤，未通过不得标完成",
+      "status": "passed",
+      "evidence": "DEFECTS.md preserves product/tool failures, steps and final-candidate gate; no DB done"
+    }
+  ],
+  "dbStatusModifiedByReviewer": false,
+  "runIndex": "RUN-INDEX.json",
+  "report": "REPORT.md",
+  "genuineFreshArchive": true,
+  "continuousChapters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "naturalFlowCompleted": true,
+  "sameFrozenCandidate": "c3ca415164ada893abeb9a4538016ad5fc9151eebb058d01be4ecc5d9d86aaad",
+  "sameFinalCandidate": null,
+  "MW031NewArchiveConditionSatisfied": false,
+  "proofChain": [
+    "155423",
+    "160243",
+    "161407",
+    "162109",
+    "162929",
+    "164305",
+    "165142"
+  ],
+  "syntheticGameplayFields": [],
+  "candidateHasOpenDefect": true
+}

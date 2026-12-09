@@ -1,0 +1,1123 @@
+{
+  "source": "config/propFight.xlsx",
+  "sheets": [
+    {
+      "name": "FightRule",
+      "addColumns": [
+        [
+          "ExtraRewardItemID",
+          "int"
+        ],
+        [
+          "ExtraRewardAmount",
+          "int"
+        ],
+        [
+          "HealthInput",
+          "int"
+        ],
+        [
+          "HealthOutput",
+          "int"
+        ],
+        [
+          "AttackInput",
+          "int"
+        ],
+        [
+          "AttackOutput",
+          "int"
+        ],
+        [
+          "ArmorInput",
+          "int"
+        ],
+        [
+          "ArmorOutput",
+          "int"
+        ],
+        [
+          "ArmorDenominator",
+          "int"
+        ],
+        [
+          "BasisPoints",
+          "int"
+        ],
+        [
+          "MaxRounds",
+          "int"
+        ],
+        [
+          "BlockDamageBps",
+          "int"
+        ],
+        [
+          "RegularRewardPolicy",
+          "int"
+        ]
+      ],
+      "mergeRows": [
+        {
+          "ID": 101002,
+          "Version": 3,
+          "WinsNeeded": 2,
+          "RewardItemID": 81001,
+          "RewardAmount": 3,
+          "ExtraRewardItemID": 70008,
+          "ExtraRewardAmount": 100,
+          "HealthInput": 576,
+          "HealthOutput": 100,
+          "AttackInput": 60,
+          "AttackOutput": 20,
+          "ArmorInput": 576,
+          "ArmorOutput": 100,
+          "ArmorDenominator": 100,
+          "BasisPoints": 10000,
+          "MaxRounds": 100,
+          "BlockDamageBps": 5000,
+          "RegularRewardPolicy": 0
+        },
+        {
+          "ID": 101001,
+          "MaxRounds": 100
+        }
+      ]
+    },
+    {
+      "name": "FightModel",
+      "addColumns": [
+        [
+          "SkillID",
+          "int"
+        ],
+        [
+          "SkillTargetCount",
+          "int"
+        ],
+        [
+          "SkillDamageBps",
+          "int"
+        ],
+        [
+          "SkillHits",
+          "int"
+        ],
+        [
+          "SkillHeals",
+          "bool"
+        ],
+        [
+          "SkillAddAttack",
+          "bool"
+        ],
+        [
+          "ComboRateBps",
+          "int"
+        ],
+        [
+          "BlockRateBps",
+          "int"
+        ],
+        [
+          "CounterRateBps",
+          "int"
+        ],
+        [
+          "SkillBuffRounds",
+          "int"
+        ],
+        [
+          "LifeStealBps",
+          "int"
+        ],
+        [
+          "LifeStealRounds",
+          "int"
+        ],
+        [
+          "EnemyAttack",
+          "int"
+        ],
+        [
+          "EnemyHealth",
+          "int"
+        ],
+        [
+          "EnemyArmor",
+          "int"
+        ]
+      ],
+      "mergeRows": [
+        {
+          "ID": 125,
+          "AttackPlayID": 20001,
+          "SkillPlayID": 2002501,
+          "SkillID": 1250101,
+          "SkillTargetCount": 1,
+          "SkillRounds": 3,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 10000,
+          "SkillHits": 1,
+          "SkillHeals": false,
+          "SkillAddAttack": false,
+          "ComboRateBps": 0,
+          "BlockRateBps": 0,
+          "CounterRateBps": 0,
+          "SkillBuffRounds": 0,
+          "LifeStealBps": 0,
+          "LifeStealRounds": 0,
+          "EnemyAttack": 0,
+          "EnemyHealth": 0,
+          "EnemyArmor": 0,
+          "DisplayHeight": 1.3
+        },
+        {
+          "ID": 127,
+          "AttackPlayID": 20001,
+          "SkillPlayID": 2002701,
+          "SkillID": 1270101,
+          "SkillTargetCount": 0,
+          "SkillRounds": 3,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 10000,
+          "SkillHits": 1,
+          "SkillHeals": false,
+          "SkillAddAttack": true,
+          "ComboRateBps": 0,
+          "BlockRateBps": 3300,
+          "CounterRateBps": 2200,
+          "SkillBuffRounds": 1,
+          "LifeStealBps": 0,
+          "LifeStealRounds": 0,
+          "EnemyAttack": 0,
+          "EnemyHealth": 0,
+          "EnemyArmor": 0,
+          "Power": 0,
+          "TradeType": 0,
+          "SkillSelf": 1,
+          "Level": 1,
+          "IsBoss": false,
+          "Column": 0,
+          "IsElite": false,
+          "DisplayHeight": 1.2900971
+        },
+        {
+          "ID": 129,
+          "AttackPlayID": 30012,
+          "SkillPlayID": 2002901,
+          "SkillID": 1290101,
+          "SkillTargetCount": 0,
+          "SkillRounds": 3,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 10000,
+          "SkillHits": 1,
+          "SkillHeals": false,
+          "SkillAddAttack": true,
+          "ComboRateBps": 2500,
+          "BlockRateBps": 0,
+          "CounterRateBps": 0,
+          "SkillBuffRounds": 0,
+          "LifeStealBps": 0,
+          "LifeStealRounds": 0,
+          "EnemyAttack": 0,
+          "EnemyHealth": 0,
+          "EnemyArmor": 0,
+          "DisplayHeight": 1.3
+        },
+        {
+          "ID": 133,
+          "AttackPlayID": 30018,
+          "SkillPlayID": 2003301,
+          "SkillID": 1330101,
+          "SkillTargetCount": 1,
+          "SkillRounds": 3,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 16000,
+          "SkillHits": 1,
+          "SkillHeals": false,
+          "SkillAddAttack": false,
+          "ComboRateBps": 0,
+          "BlockRateBps": 0,
+          "CounterRateBps": 0,
+          "SkillBuffRounds": 0,
+          "LifeStealBps": 0,
+          "LifeStealRounds": 0,
+          "EnemyAttack": 0,
+          "EnemyHealth": 0,
+          "EnemyArmor": 0,
+          "DisplayHeight": 1.3
+        },
+        {
+          "ID": 139,
+          "AttackPlayID": 30015,
+          "SkillPlayID": 2003901,
+          "SkillID": 1390101,
+          "SkillTargetCount": 3,
+          "SkillRounds": 3,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 9000,
+          "SkillHits": 1,
+          "SkillHeals": false,
+          "SkillAddAttack": false,
+          "ComboRateBps": 0,
+          "BlockRateBps": 0,
+          "CounterRateBps": 0,
+          "SkillBuffRounds": 0,
+          "LifeStealBps": 0,
+          "LifeStealRounds": 0,
+          "EnemyAttack": 0,
+          "EnemyHealth": 0,
+          "EnemyArmor": 0,
+          "Power": 0,
+          "TradeType": 3,
+          "SkillSelf": 0,
+          "Level": 1,
+          "IsBoss": false,
+          "Column": 2,
+          "IsElite": false,
+          "DisplayHeight": 1.1567117
+        },
+        {
+          "ID": 143,
+          "AttackPlayID": 30017,
+          "SkillPlayID": 2004301,
+          "SkillID": 1430101,
+          "SkillTargetCount": 2,
+          "SkillRounds": 3,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 7500,
+          "SkillHits": 1,
+          "SkillHeals": true,
+          "SkillAddAttack": false,
+          "ComboRateBps": 0,
+          "BlockRateBps": 0,
+          "CounterRateBps": 0,
+          "SkillBuffRounds": 0,
+          "LifeStealBps": 0,
+          "LifeStealRounds": 0,
+          "EnemyAttack": 0,
+          "EnemyHealth": 0,
+          "EnemyArmor": 0,
+          "Power": 0,
+          "TradeType": 4,
+          "SkillSelf": 0,
+          "Level": 1,
+          "IsBoss": false,
+          "Column": 2,
+          "IsElite": false,
+          "DisplayHeight": 1.1670485
+        },
+        {
+          "ID": 30008,
+          "AttackPlayID": 30001,
+          "SkillPlayID": 0,
+          "SkillID": 0,
+          "SkillTargetCount": 1,
+          "SkillRounds": 0,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 10000,
+          "SkillHits": 1,
+          "SkillHeals": false,
+          "SkillAddAttack": false,
+          "ComboRateBps": 0,
+          "BlockRateBps": 0,
+          "CounterRateBps": 0,
+          "SkillBuffRounds": 0,
+          "LifeStealBps": 0,
+          "LifeStealRounds": 0,
+          "EnemyAttack": 39,
+          "EnemyHealth": 80,
+          "EnemyArmor": 33,
+          "Power": 0,
+          "TradeType": 0,
+          "SkillSelf": 0,
+          "Level": 1,
+          "IsBoss": false,
+          "Column": 0,
+          "IsElite": false,
+          "DisplayHeight": 0.9197272
+        },
+        {
+          "ID": 30009,
+          "AttackPlayID": 30002,
+          "SkillPlayID": 0,
+          "SkillID": 0,
+          "SkillTargetCount": 1,
+          "SkillRounds": 0,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 10000,
+          "SkillHits": 1,
+          "SkillHeals": false,
+          "SkillAddAttack": false,
+          "ComboRateBps": 0,
+          "BlockRateBps": 0,
+          "CounterRateBps": 0,
+          "SkillBuffRounds": 0,
+          "LifeStealBps": 0,
+          "LifeStealRounds": 0,
+          "EnemyAttack": 42,
+          "EnemyHealth": 80,
+          "EnemyArmor": 33,
+          "Power": 0,
+          "TradeType": 0,
+          "SkillSelf": 0,
+          "Level": 1,
+          "IsBoss": false,
+          "Column": 2,
+          "IsElite": false,
+          "DisplayHeight": 1.0650398
+        },
+        {
+          "ID": 30010,
+          "AttackPlayID": 30026,
+          "SkillPlayID": 0,
+          "SkillID": 0,
+          "SkillTargetCount": 1,
+          "SkillRounds": 0,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 10000,
+          "SkillHits": 1,
+          "SkillHeals": false,
+          "SkillAddAttack": false,
+          "ComboRateBps": 0,
+          "BlockRateBps": 0,
+          "CounterRateBps": 0,
+          "SkillBuffRounds": 0,
+          "LifeStealBps": 0,
+          "LifeStealRounds": 0,
+          "EnemyAttack": 40,
+          "EnemyHealth": 80,
+          "EnemyArmor": 33,
+          "Power": 0,
+          "TradeType": 0,
+          "SkillSelf": 0,
+          "Level": 1,
+          "IsBoss": false,
+          "Column": 1,
+          "IsElite": false,
+          "DisplayHeight": 0.9189106307747484
+        },
+        {
+          "ID": 30013,
+          "AttackPlayID": 30044,
+          "SkillPlayID": 0,
+          "SkillID": 0,
+          "SkillTargetCount": 1,
+          "SkillRounds": 0,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 10000,
+          "SkillHits": 1,
+          "SkillHeals": false,
+          "SkillAddAttack": false,
+          "ComboRateBps": 0,
+          "BlockRateBps": 0,
+          "CounterRateBps": 0,
+          "SkillBuffRounds": 0,
+          "LifeStealBps": 0,
+          "LifeStealRounds": 0,
+          "EnemyAttack": 61,
+          "EnemyHealth": 119,
+          "EnemyArmor": 33,
+          "Power": 0,
+          "TradeType": 0,
+          "SkillSelf": 0,
+          "Level": 1,
+          "IsBoss": false,
+          "Column": 2,
+          "IsElite": true,
+          "DisplayHeight": 1.21166
+        },
+        {
+          "ID": 30014,
+          "AttackPlayID": 30045,
+          "SkillPlayID": 0,
+          "SkillID": 0,
+          "SkillTargetCount": 1,
+          "SkillRounds": 0,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 10000,
+          "SkillHits": 1,
+          "SkillHeals": false,
+          "SkillAddAttack": false,
+          "ComboRateBps": 0,
+          "BlockRateBps": 0,
+          "CounterRateBps": 0,
+          "SkillBuffRounds": 0,
+          "LifeStealBps": 0,
+          "LifeStealRounds": 0,
+          "EnemyAttack": 61,
+          "EnemyHealth": 119,
+          "EnemyArmor": 33,
+          "Power": 0,
+          "TradeType": 0,
+          "SkillSelf": 0,
+          "Level": 1,
+          "IsBoss": false,
+          "Column": 2,
+          "IsElite": true,
+          "DisplayHeight": 1.199
+        },
+        {
+          "ID": 50002,
+          "AttackPlayID": 30003,
+          "SkillPlayID": 8000001,
+          "SkillID": 8000001,
+          "SkillTargetCount": 0,
+          "SkillRounds": 2,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 6300,
+          "SkillHits": 3,
+          "SkillHeals": false,
+          "SkillAddAttack": false,
+          "ComboRateBps": 0,
+          "BlockRateBps": 0,
+          "CounterRateBps": 0,
+          "SkillBuffRounds": 0,
+          "LifeStealBps": 10000,
+          "LifeStealRounds": 2,
+          "EnemyAttack": 104,
+          "EnemyHealth": 583,
+          "EnemyArmor": 46,
+          "Power": 0,
+          "TradeType": 0,
+          "SkillSelf": 0,
+          "Level": 1,
+          "IsBoss": true,
+          "Column": 1,
+          "IsElite": false,
+          "DisplayHeight": 1.6572259360985042
+        }
+      ]
+    },
+    {
+      "name": "FightLane",
+      "mergeRows": [
+        {
+          "ID": 10100201,
+          "StageID": 101002,
+          "Lane": 1,
+          "HeroID": 125,
+          "MonsterID": 50002,
+          "HeroDamage": 20,
+          "EnemyHP": 102,
+          "EnemyDamage": 34,
+          "NameTextID": 319011,
+          "DisplayOrder": 3,
+          "ActionGap": 0.337,
+          "BossActionGap": 1.15
+        },
+        {
+          "ID": 10100202,
+          "StageID": 101002,
+          "Lane": 2,
+          "HeroID": 129,
+          "MonsterID": 50002,
+          "HeroDamage": 20,
+          "EnemyHP": 102,
+          "EnemyDamage": 34,
+          "NameTextID": 319012,
+          "DisplayOrder": 1,
+          "ActionGap": 0.337,
+          "BossActionGap": 1.15
+        },
+        {
+          "ID": 10100203,
+          "StageID": 101002,
+          "Lane": 3,
+          "HeroID": 133,
+          "MonsterID": 50002,
+          "HeroDamage": 20,
+          "EnemyHP": 102,
+          "EnemyDamage": 34,
+          "NameTextID": 319013,
+          "DisplayOrder": 2,
+          "ActionGap": 0.337,
+          "BossActionGap": 1.15
+        }
+      ]
+    },
+    {
+      "name": "FightWave",
+      "mergeRows": [
+        {
+          "ID": 10100201,
+          "StageID": 101002,
+          "Wave": 1,
+          "Monsters": [
+            30008,
+            30009,
+            30010
+          ],
+          "MiddleMonsters": [
+            30008,
+            30009,
+            30010
+          ],
+          "LowerMonsters": [
+            30008,
+            30009,
+            30010
+          ],
+          "Health": [
+            14,
+            14,
+            14
+          ],
+          "DamageDivisor": 3
+        },
+        {
+          "ID": 10100202,
+          "StageID": 101002,
+          "Wave": 2,
+          "Monsters": [
+            30008,
+            30013,
+            30014
+          ],
+          "MiddleMonsters": [
+            30008,
+            30013,
+            30014
+          ],
+          "LowerMonsters": [
+            30008,
+            30013,
+            30014
+          ],
+          "Health": [
+            14,
+            21,
+            21
+          ],
+          "DamageDivisor": 3
+        },
+        {
+          "ID": 10100203,
+          "StageID": 101002,
+          "Wave": 3,
+          "Monsters": [
+            50002
+          ],
+          "MiddleMonsters": [
+            50002
+          ],
+          "LowerMonsters": [
+            50002
+          ],
+          "Health": [
+            102
+          ],
+          "DamageDivisor": 3
+        }
+      ]
+    },
+    {
+      "name": "FightPlay",
+      "mergeRows": [
+        {
+          "ID": 2002701,
+          "Clip": "skill",
+          "Duration": 0.63,
+          "HitTimes": [
+            0
+          ],
+          "DamageDelay": 0,
+          "AdditionalTime": 0.2,
+          "CastDelay": 0,
+          "Projectile": 0,
+          "NameTextID": 16066007,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0,
+          "BulletStartX": 0,
+          "BulletStartY": 0,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "HitY": 0,
+          "HitZ": 0,
+          "HitAtFeet": false,
+          "SourceCastX": 0,
+          "SourceCastY": 0,
+          "SourceCastZ": 0,
+          "SourceCastDelay": 0
+        },
+        {
+          "ID": 30015,
+          "Clip": "attack",
+          "Duration": 0.267,
+          "HitTimes": [
+            0.433
+          ],
+          "DamageDelay": 0,
+          "AdditionalTime": 0.3,
+          "CastDelay": 0,
+          "Projectile": 1,
+          "NameTextID": 0,
+          "BulletDelay": 0.1,
+          "BulletMoveTime": 0.333,
+          "BulletStartX": 0.284,
+          "BulletStartY": 0.752,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "HitY": 0,
+          "HitZ": 0,
+          "HitAtFeet": false,
+          "SourceCastX": 0,
+          "SourceCastY": 0,
+          "SourceCastZ": 0,
+          "SourceCastDelay": 0
+        },
+        {
+          "ID": 2003901,
+          "Clip": "skill",
+          "Duration": 0.567,
+          "HitTimes": [
+            0.533
+          ],
+          "DamageDelay": 0,
+          "AdditionalTime": 0.3,
+          "CastDelay": 0,
+          "Projectile": 1,
+          "NameTextID": 16066008,
+          "BulletDelay": 0.2,
+          "BulletMoveTime": 0.333,
+          "BulletStartX": 0.23,
+          "BulletStartY": 1.09,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "HitY": 0,
+          "HitZ": 0,
+          "HitAtFeet": false,
+          "SourceCastX": 0,
+          "SourceCastY": 0,
+          "SourceCastZ": 0,
+          "SourceCastDelay": 0
+        },
+        {
+          "ID": 30017,
+          "Clip": "attack",
+          "Duration": 0.267,
+          "HitTimes": [
+            0.333
+          ],
+          "DamageDelay": 0,
+          "AdditionalTime": 0.5,
+          "CastDelay": 0,
+          "Projectile": 1,
+          "NameTextID": 0,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0.333,
+          "BulletStartX": 0.284,
+          "BulletStartY": 0.752,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "HitY": 0,
+          "HitZ": 0.251,
+          "HitAtFeet": false,
+          "SourceCastX": 0,
+          "SourceCastY": 0,
+          "SourceCastZ": 0,
+          "SourceCastDelay": 0
+        },
+        {
+          "ID": 2004301,
+          "Clip": "skill",
+          "Duration": 0.6,
+          "HitTimes": [
+            0.3
+          ],
+          "DamageDelay": 0,
+          "AdditionalTime": 0.3,
+          "CastDelay": 0.1,
+          "Projectile": 0,
+          "NameTextID": 16066009,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0,
+          "BulletStartX": 0,
+          "BulletStartY": 0,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "HitY": 0,
+          "HitZ": 0,
+          "HitAtFeet": true,
+          "SourceCastX": 0,
+          "SourceCastY": 0,
+          "SourceCastZ": 0,
+          "SourceCastDelay": 0.1
+        },
+        {
+          "ID": 30002,
+          "Clip": "attack",
+          "Duration": 0.4,
+          "HitTimes": [
+            0.25
+          ],
+          "DamageDelay": 0,
+          "AdditionalTime": 0.3,
+          "CastDelay": 0,
+          "Projectile": 1,
+          "NameTextID": 0,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0.333,
+          "BulletStartX": 0,
+          "BulletStartY": 0.3,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "HitY": 0,
+          "HitZ": 0,
+          "HitAtFeet": false,
+          "SourceCastX": 0,
+          "SourceCastY": 0,
+          "SourceCastZ": 0,
+          "SourceCastDelay": 0
+        },
+        {
+          "ID": 30045,
+          "Clip": "attack",
+          "Duration": 0.467,
+          "HitTimes": [
+            0.333
+          ],
+          "DamageDelay": 0,
+          "AdditionalTime": 0.3,
+          "CastDelay": 0,
+          "Projectile": 1,
+          "NameTextID": 0,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0.333,
+          "BulletStartX": -0.5,
+          "BulletStartY": 0.7,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "HitY": 0,
+          "HitZ": 0,
+          "HitAtFeet": false,
+          "SourceCastX": 0,
+          "SourceCastY": 0,
+          "SourceCastZ": 0,
+          "SourceCastDelay": 0
+        },
+        {
+          "ID": 20001,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0,
+          "BulletStartX": 0,
+          "BulletStartY": 0,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "SourceCastX": 0,
+          "HitY": 0,
+          "SourceCastY": 0,
+          "HitZ": 0,
+          "SourceCastZ": 0,
+          "HitAtFeet": false,
+          "SourceCastDelay": 0.15
+        },
+        {
+          "ID": 30018,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0.333,
+          "BulletStartX": 0.284,
+          "BulletStartY": 0.552,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": -0.025,
+          "SourceCastX": 0,
+          "HitY": -1,
+          "SourceCastY": -0.2,
+          "HitZ": 0.251,
+          "SourceCastZ": 0,
+          "HitAtFeet": false,
+          "SourceCastDelay": 0.05
+        },
+        {
+          "ID": 8000001,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0,
+          "BulletStartX": 0,
+          "BulletStartY": 0,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "SourceCastX": 0,
+          "HitY": 0,
+          "SourceCastY": 0,
+          "HitZ": 0,
+          "SourceCastZ": 0,
+          "HitAtFeet": true,
+          "SourceCastDelay": 0
+        },
+        {
+          "ID": 2002501,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0,
+          "BulletStartX": 0,
+          "BulletStartY": 0,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "SourceCastX": 0,
+          "HitY": 0,
+          "SourceCastY": 0,
+          "HitZ": 0,
+          "SourceCastZ": 0,
+          "HitAtFeet": false,
+          "SourceCastDelay": 0.15
+        },
+        {
+          "ID": 2003301,
+          "BulletDelay": 0.6,
+          "BulletMoveTime": 0.333,
+          "BulletStartX": 0.284,
+          "BulletStartY": 0.552,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": -0.025,
+          "SourceCastX": 0,
+          "HitY": -1,
+          "SourceCastY": -0.2,
+          "HitZ": 0.251,
+          "SourceCastZ": 0,
+          "HitAtFeet": false,
+          "SourceCastDelay": 0.6
+        },
+        {
+          "ID": 30026,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0,
+          "BulletStartX": 0,
+          "BulletStartY": 0,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "SourceCastX": -0.432,
+          "HitY": 0,
+          "SourceCastY": -0.13,
+          "HitZ": 0,
+          "SourceCastZ": 0,
+          "HitAtFeet": false,
+          "SourceCastDelay": 0.1
+        },
+        {
+          "ID": 30001,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0,
+          "BulletStartX": 0,
+          "BulletStartY": 0,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "SourceCastX": 0,
+          "HitY": 0,
+          "SourceCastY": 0,
+          "HitZ": 0,
+          "SourceCastZ": 0,
+          "HitAtFeet": false,
+          "SourceCastDelay": 0
+        },
+        {
+          "ID": 30003,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0,
+          "BulletStartX": 0,
+          "BulletStartY": 0,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "SourceCastX": 0,
+          "HitY": 0,
+          "SourceCastY": 0,
+          "HitZ": 0,
+          "SourceCastZ": 0,
+          "HitAtFeet": false,
+          "SourceCastDelay": 0
+        },
+        {
+          "ID": 2002901,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0,
+          "BulletStartX": 0,
+          "BulletStartY": 0,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "SourceCastX": 0,
+          "HitY": 0,
+          "SourceCastY": 0,
+          "HitZ": 0,
+          "SourceCastZ": 0,
+          "HitAtFeet": true,
+          "SourceCastDelay": 0
+        },
+        {
+          "ID": 30044,
+          "BulletDelay": 0.3,
+          "BulletMoveTime": 0.4,
+          "BulletStartX": 0,
+          "BulletStartY": 0,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "SourceCastX": 0,
+          "HitY": 0,
+          "SourceCastY": 0,
+          "HitZ": 0,
+          "SourceCastZ": 0,
+          "HitAtFeet": false,
+          "SourceCastDelay": 0
+        },
+        {
+          "ID": 30012,
+          "BulletDelay": 0,
+          "BulletMoveTime": 0,
+          "BulletStartX": 0,
+          "BulletStartY": 0,
+          "BulletStartZ": 0,
+          "BulletEndX": 0,
+          "BulletEndY": 0,
+          "BulletEndZ": 0,
+          "HitX": 0,
+          "SourceCastX": 0,
+          "HitY": 0,
+          "SourceCastY": 0,
+          "HitZ": 0,
+          "SourceCastZ": 0,
+          "HitAtFeet": true,
+          "SourceCastDelay": 0
+        }
+      ],
+      "addColumns": [
+        [
+          "BulletDelay",
+          "float"
+        ],
+        [
+          "BulletMoveTime",
+          "float"
+        ],
+        [
+          "BulletStartX",
+          "float"
+        ],
+        [
+          "BulletStartY",
+          "float"
+        ],
+        [
+          "BulletStartZ",
+          "float"
+        ],
+        [
+          "BulletEndX",
+          "float"
+        ],
+        [
+          "BulletEndY",
+          "float"
+        ],
+        [
+          "BulletEndZ",
+          "float"
+        ],
+        [
+          "HitX",
+          "float"
+        ],
+        [
+          "HitY",
+          "float"
+        ],
+        [
+          "HitZ",
+          "float"
+        ],
+        [
+          "HitAtFeet",
+          "bool"
+        ],
+        [
+          "SourceCastDelay",
+          "float"
+        ],
+        [
+          "SourceCastX",
+          "float"
+        ],
+        [
+          "SourceCastY",
+          "float"
+        ],
+        [
+          "SourceCastZ",
+          "float"
+        ]
+      ]
+    }
+  ],
+  "presentationNote": "DisplayHeight copied for existing models; new native mesh transform/mount input must be recovered and installed, DisplayHeight alone is not identity/geometry proof.",
+  "lang": [
+    {
+      "NumID": 16066007,
+      "ID": "TEXT_FIGHT_SKILL_127",
+      "Context": "狂怒反击"
+    },
+    {
+      "NumID": 16066008,
+      "ID": "TEXT_FIGHT_SKILL_139",
+      "Context": "奥能静默"
+    },
+    {
+      "NumID": 16066009,
+      "ID": "TEXT_FIGHT_SKILL_143",
+      "Context": "圣光惠泽"
+    }
+  ],
+  "integrationSourceSha256": "97f9cd8bad9915b266d770ac3ceb3b559a6bf3854357d1500a2cbe28ee4308d4",
+  "integrationLanguageRemap": {
+    "319127": 16066007,
+    "319139": 16066008,
+    "319143": 16066009
+  }
+}

@@ -38,6 +38,10 @@
         [
           "AutoClaim",
           "int"
+        ],
+        [
+          "RequiredBuildingLevel",
+          "int"
         ]
       ],
       "rows": [
@@ -47,6 +51,7 @@
           60021,
           60105,
           3028,
+          0,
           0,
           0,
           0,
@@ -61,7 +66,8 @@
           0,
           83010,
           1,
-          1
+          1,
+          0
         ],
         [
           60113,
@@ -72,7 +78,8 @@
           129,
           0,
           0,
-          1
+          1,
+          0
         ],
         [
           60114,
@@ -83,7 +90,80 @@
           133,
           0,
           0,
+          1,
+          0
+        ],
+        [
+          60217,
+          1,
+          60021,
+          60212,
+          3032,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          60321,
+          1,
+          60021,
+          60220,
+          3037,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          60218,
+          4,
+          60004,
+          60217,
+          3029,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          60219,
+          5,
+          60004,
+          60218,
+          3033,
+          139,
+          81001,
+          1,
+          0,
+          0
+        ],
+        [
+          60432,
+          1,
+          60002,
+          60329,
+          3036,
+          0,
+          0,
+          0,
+          0,
           1
+        ],
+        [
+          60644,
+          1,
+          60004,
+          60651,
+          3041,
+          0,
+          0,
+          0,
+          0,
+          0
         ]
       ]
     },
@@ -154,6 +234,62 @@
           16062002,
           16062003,
           "Assets/Data/Widgets/Recruit/Portraits/Conversation_hero_20029.png",
+          0
+        ],
+        [
+          3032001,
+          3032,
+          16064002,
+          16064003,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_brother_1.png",
+          0
+        ],
+        [
+          3033001,
+          3033,
+          16066002,
+          16066003,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_doghouse_1.png",
+          0
+        ],
+        [
+          3037001,
+          3037,
+          16074002,
+          16074003,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_brother_1.png",
+          0
+        ],
+        [
+          3036001,
+          3036,
+          309500,
+          309501,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_forgingtable.png",
+          0
+        ],
+        [
+          3036002,
+          3036,
+          309502,
+          309503,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_forgingtable.png",
+          0
+        ],
+        [
+          3041001,
+          3041,
+          309504,
+          309505,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_doghouse_1.png",
+          0
+        ],
+        [
+          3041002,
+          3041,
+          309506,
+          309507,
+          "Assets/Data/Widgets/Recruit/Portraits/Conversation_doghouse_1.png",
           0
         ]
       ]
@@ -250,6 +386,70 @@
           40.38,
           100,
           500000
+        ],
+        [
+          143,
+          11,
+          60219,
+          307143,
+          "hero_20043",
+          "Assets/Data/Scenes/Town/Spine/hero_20043/Skeleton.asset",
+          -27.9899979,
+          35.3,
+          9.320002,
+          -27.9899979,
+          35.3,
+          9.320002,
+          100,
+          500000
+        ],
+        [
+          127,
+          9,
+          60219,
+          307127,
+          "hero_20027",
+          "Assets/Data/Scenes/Town/Spine/hero_20027/Skeleton.asset",
+          -29.46,
+          35.3,
+          4.01,
+          -29.46,
+          35.3,
+          4.01,
+          100,
+          500000
+        ],
+        [
+          139,
+          10,
+          60219,
+          307139,
+          "hero_20039",
+          "Assets/Data/Scenes/Town/Spine/hero_20039/Skeleton.asset",
+          -23.71,
+          35.3,
+          4.940002,
+          -23.71,
+          35.3,
+          4.940002,
+          100,
+          500000
+        ],
+        [
+          138,
+          12,
+          0,
+          307138,
+          "hero_20038",
+          "Assets/Data/Scenes/FirstBattle/hero_20038/Skeleton.asset",
+          -19.59,
+          35.3,
+          -5.33,
+          -19.59,
+          35.3,
+          -5.33,
+          100,
+          0
         ]
       ]
     },
@@ -287,6 +487,38 @@
         [
           "DescriptionTextID",
           "int"
+        ],
+        [
+          "AreaTitleTextID",
+          "int"
+        ],
+        [
+          "PreviewItemIDs",
+          "List<int>"
+        ],
+        [
+          "DescriptionSourceTextID",
+          "int"
+        ],
+        [
+          "MapResourceItemID",
+          "int"
+        ],
+        [
+          "MapResourceLimit",
+          "int"
+        ],
+        [
+          "PartyActionCharges",
+          "int"
+        ],
+        [
+          "DropTipItemID",
+          "int"
+        ],
+        [
+          "Mode",
+          "int"
         ]
       ],
       "rows": [
@@ -298,7 +530,103 @@
           370,
           308001,
           308002,
-          308003
+          308003,
+          319125,
+          [
+            77001,
+            77011,
+            76001
+          ],
+          319128,
+          83008,
+          20,
+          3,
+          0,
+          0
+        ],
+        [
+          101002,
+          1,
+          60101,
+          60220,
+          752,
+          308001,
+          308020,
+          308003,
+          319125,
+          [
+            77001,
+            77011,
+            76001
+          ],
+          319128,
+          83008,
+          20,
+          3,
+          0,
+          0
+        ],
+        [
+          101003,
+          1,
+          60101,
+          60543,
+          954,
+          308001,
+          16074004,
+          308003,
+          319125,
+          [
+            77001,
+            77011,
+            76001
+          ],
+          319128,
+          83008,
+          20,
+          3,
+          0,
+          0
+        ],
+        [
+          101004,
+          1,
+          60101,
+          60756,
+          970,
+          308001,
+          16074005,
+          308003,
+          319125,
+          [
+            77001,
+            77011,
+            76001
+          ],
+          319128,
+          83008,
+          20,
+          3,
+          83003,
+          0
+        ],
+        [
+          201001,
+          1,
+          60432,
+          60330,
+          809,
+          308001,
+          92130104,
+          92130107,
+          319125,
+          [],
+          92130106,
+          83008,
+          20,
+          3,
+          0,
+          1
         ]
       ]
     }
@@ -355,6 +683,36 @@
       "这哨声真刺耳……不过，我听见了。说吧，谁需要从黑暗里消失？"
     ],
     [
+      16064002,
+      "TEXT_RECRUIT_SPEAKER_3032001",
+      "兄弟雷恩"
+    ],
+    [
+      16064003,
+      "TEXT_RECRUIT_DIALOGUE_3032001",
+      "霍尔山越往深处越危险。只靠现在的人手，恐怕撑不到山顶。狮鹫哨还能再响一次。把最后一次急召用在刀刃上。"
+    ],
+    [
+      16066002,
+      "TEXT_RECRUIT_SPEAKER_3033001",
+      "狮鹫管理员"
+    ],
+    [
+      16066003,
+      "TEXT_RECRUIT_DIALOGUE_3033001",
+      "嚯，这次回信的都是硬茬。他们愿意来，但老手从不白跑一趟。"
+    ],
+    [
+      16074002,
+      "TEXT_RECRUIT_SPEAKER_3037001",
+      "兄弟雷恩"
+    ],
+    [
+      16074003,
+      "TEXT_RECRUIT_DIALOGUE_3037001",
+      "别灰心。营火还小，留不住太多人。等斯坦恩村重新站稳脚跟，会有更多人愿意为它拔剑。"
+    ],
+    [
       307129,
       "TEXT_RECRUIT_HERO_129",
       "影刃凯"
@@ -363,6 +721,21 @@
       307133,
       "TEXT_RECRUIT_HERO_133",
       "快枪托比"
+    ],
+    [
+      307143,
+      "TEXT_RECRUIT_HERO_143",
+      "护阵科恩"
+    ],
+    [
+      307127,
+      "TEXT_RECRUIT_HERO_127",
+      "铁壁格伦"
+    ],
+    [
+      307139,
+      "TEXT_RECRUIT_HERO_139",
+      "寒冰雷姆"
     ],
     [
       308001,
@@ -448,6 +821,196 @@
       308017,
       "TEXT_RECRUIT_HORN_NPC",
       "狮鹫管理员"
+    ],
+    [
+      308020,
+      "TEXT_BATTLE_OLD_ROAD_NAME",
+      "2.旧山道"
+    ],
+    [
+      308021,
+      "TEXT_RECRUIT_CALL_COST",
+      "招募  {0}"
+    ],
+    [
+      308022,
+      "TEXT_RECRUIT_CALL_MISSING",
+      "狮鹫哨不足"
+    ],
+    [
+      308023,
+      "TEXT_RECRUIT_CALL_FIRST_COMPLETE",
+      "本章首次招募已完成"
+    ],
+    [
+      308024,
+      "TEXT_RECRUIT_CALL_UNAVAILABLE",
+      "该招募方式尚未开放"
+    ],
+    [
+      308025,
+      "TEXT_RECRUIT_CALL_RESULT",
+      "获得英雄：{0}"
+    ],
+    [
+      308026,
+      "TEXT_RECRUIT_PIECES",
+      "{0}/{1}"
+    ],
+    [
+      16074004,
+      "TEXT_BATTLE_STAGE_101003",
+      "3.碎石坡"
+    ],
+    [
+      16074005,
+      "TEXT_BATTLE_STAGE_101004",
+      "4.林间岔路"
+    ],
+    [
+      309500,
+      "TEXT_CONVERSATION_3036001_SPEAKERTEXTID",
+      "铁匠"
+    ],
+    [
+      309501,
+      "TEXT_CONVERSATION_3036001_CONTENTTEXTID",
+      "炉子是修好了，可光有炉火打不出装备。铜锭、部件、金币，哪一样都少不了。"
+    ],
+    [
+      309502,
+      "TEXT_CONVERSATION_3036002_SPEAKERTEXTID",
+      "铁匠"
+    ],
+    [
+      309503,
+      "TEXT_CONVERSATION_3036002_CONTENTTEXTID",
+      "村外那些怪物抢走了不少物资，顺路还能挣些金币回来。带人出去打一趟吧。带点材料回来，我就给你开第一炉。"
+    ],
+    [
+      309504,
+      "TEXT_CONVERSATION_3041001_SPEAKERTEXTID",
+      "狮鹫管理员"
+    ],
+    [
+      309505,
+      "TEXT_CONVERSATION_3041001_CONTENTTEXTID",
+      "狮鹫哨还能响，说明你们运气不坏。每次吹响它，我都能放出急召信使。"
+    ],
+    [
+      309506,
+      "TEXT_CONVERSATION_3041002_SPEAKERTEXTID",
+      "狮鹫管理员"
+    ],
+    [
+      309507,
+      "TEXT_CONVERSATION_3041002_CONTENTTEXTID",
+      "信使会带回三名愿意支援斯坦恩村的人。但谁先踏进村门，就得看命运和狮鹫的眼光了。"
+    ],
+    [
+      16074006,
+      "TEXT_BATTLE_STAGE_DROP_TIP",
+      "从本层开始，{0}掉落概率提升。"
+    ],
+    [
+      16074007,
+      "TEXT_ITEM_83003_NAME",
+      "新生之证"
+    ],
+    [
+      16074008,
+      "TEXT_ITEM_83003_DESC",
+      "开拓新生平原的证明，通关霍尔山集结获取。用于提升新生平原地图的探索等级，提升地图出现稀有副本的概率"
+    ],
+    [
+      307138,
+      "TEXT_RECRUIT_HERO_138",
+      "奥术科恩"
+    ],
+    [
+      9071300,
+      "TEXT_HERO_REWARD_SKILL_LEVEL",
+      "1级"
+    ],
+    [
+      9071301,
+      "TEXT_HERO_REWARD_SKILL_LOCKED",
+      "{0}星解锁"
+    ],
+    [
+      91970101,
+      "TEXT_HERO_REWARD_SKILL_1270101",
+      "狂怒反击"
+    ],
+    [
+      91970102,
+      "TEXT_HERO_REWARD_SKILL_1270102",
+      "愈战愈勇"
+    ],
+    [
+      91970103,
+      "TEXT_HERO_REWARD_SKILL_1270103",
+      "身强体壮"
+    ],
+    [
+      9071320,
+      "TEXT_HERO_REWARD_TRADE_0",
+      "盾战"
+    ],
+    [
+      92090101,
+      "TEXT_HERO_REWARD_SKILL_1390101",
+      "奥能静默"
+    ],
+    [
+      92090102,
+      "TEXT_HERO_REWARD_SKILL_1390102",
+      "奥能蓄守"
+    ],
+    [
+      92090103,
+      "TEXT_HERO_REWARD_SKILL_1390103",
+      "法力澎湃"
+    ],
+    [
+      9071323,
+      "TEXT_HERO_REWARD_TRADE_3",
+      "法师"
+    ],
+    [
+      92130101,
+      "TEXT_HERO_REWARD_SKILL_1430101",
+      "圣光惠泽"
+    ],
+    [
+      92130102,
+      "TEXT_HERO_REWARD_SKILL_1430102",
+      "救赎之誓"
+    ],
+    [
+      92130103,
+      "TEXT_HERO_REWARD_SKILL_1430103",
+      "生命赐福"
+    ],
+    [
+      9071324,
+      "TEXT_HERO_REWARD_TRADE_4",
+      "牧师"
+    ],
+    [
+      92080101,
+      "TEXT_HERO_REWARD_SKILL_1380101",
+      "法术散射"
+    ],
+    [
+      92080102,
+      "TEXT_HERO_REWARD_SKILL_1380102",
+      "术式聚能"
+    ],
+    [
+      92080103,
+      "TEXT_HERO_REWARD_SKILL_1380103",
+      "法力澎湃"
     ]
   ],
   "sources": [
@@ -464,6 +1027,14 @@
       "sha256": "37e0dec20ec43b788fc117e5e6d994685743940a63582b6e42b9c9778d5388db"
     },
     {
+      "path": "research/config-study/tables/tbherostar.json",
+      "sha256": "0c0dd42c40a008059091d9797467d8b97de1a0330e3c1c26757d374624ec1d0f"
+    },
+    {
+      "path": "research/config-study/tables/tbitem.json",
+      "sha256": "23f16c6cf10d4aab341180a641de1807ace6a64a4045ede20e2cc6ef41d7ebbd"
+    },
+    {
       "path": "research/config-study/tables/tbbattle.json",
       "sha256": "a081ce415888441b6b1d59815b005524e00bf97b0b7d4f079c08bd00971757b2"
     },
@@ -474,10 +1045,15 @@
     {
       "path": "research/config-study/tables/tbfeatureunlock.json",
       "sha256": "2e3f27639a352290a2007d12c49b5aa8a05acff1f833a41225a2a7088c57f06e"
+    },
+    {
+      "path": "research/config-study/tables/tbglobal.json",
+      "sha256": "2f5c4cecdce81447ee7fc25b226f02be0e5c4054e3fa76f156337d9aae570368"
     }
   ],
   "adaptations": [
     "New recruits use the existing local normalized health and starting hero currency model.",
     "Battle entry exposes original first-stage availability; no combat outcome or victory reward is fabricated."
-  ]
+  ],
+  "dungeonTaxActorDifference": "Native scene actor8 already owns recruitment NPC; owned 127/139/143/138 map to9/10/11/12. No added auto-exploration or ownership. Event201001 is separate Mode1 and requires claimed60432."
 }

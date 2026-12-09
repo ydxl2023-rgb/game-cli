@@ -1,0 +1,421 @@
+{
+  "generatedUtc": "2026-12-04T12:41:41.625276+00:00",
+  "reviewer": "/root/r_static",
+  "candidateSha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3",
+  "case": "B05",
+  "scope": "Independent read-only exact ordered action frequency/defense/counter addendum for real202456 report; no Unity or product execution",
+  "status": "passed",
+  "results": [
+    {
+      "modelId": 129,
+      "instanceId": 3,
+      "ownTurns": 9,
+      "skillActions": 3,
+      "basicActions": 11,
+      "reactionActions": 0,
+      "rounds": [
+        {
+          "round": 1,
+          "ownTurn": 1,
+          "skillDue": true,
+          "actionIndices": [
+            0,
+            1
+          ],
+          "plays": [
+            2002901,
+            30012
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 2500
+        },
+        {
+          "round": 2,
+          "ownTurn": 2,
+          "skillDue": false,
+          "actionIndices": [
+            0
+          ],
+          "plays": [
+            30012
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 5000
+        },
+        {
+          "round": 3,
+          "ownTurn": 3,
+          "skillDue": false,
+          "actionIndices": [
+            0
+          ],
+          "plays": [
+            30012
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 7500
+        },
+        {
+          "round": 4,
+          "ownTurn": 4,
+          "skillDue": true,
+          "actionIndices": [
+            0,
+            1,
+            2
+          ],
+          "plays": [
+            2002901,
+            30012,
+            30012
+          ],
+          "comboTriggered": true,
+          "comboRemainder": 0
+        },
+        {
+          "round": 5,
+          "ownTurn": 5,
+          "skillDue": false,
+          "actionIndices": [
+            0
+          ],
+          "plays": [
+            30012
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 2500
+        },
+        {
+          "round": 6,
+          "ownTurn": 6,
+          "skillDue": false,
+          "actionIndices": [
+            0
+          ],
+          "plays": [
+            30012
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 5000
+        },
+        {
+          "round": 7,
+          "ownTurn": 7,
+          "skillDue": true,
+          "actionIndices": [
+            0,
+            1
+          ],
+          "plays": [
+            2002901,
+            30012
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 7500
+        },
+        {
+          "round": 8,
+          "ownTurn": 8,
+          "skillDue": false,
+          "actionIndices": [
+            0,
+            1
+          ],
+          "plays": [
+            30012,
+            30012
+          ],
+          "comboTriggered": true,
+          "comboRemainder": 0
+        },
+        {
+          "round": 9,
+          "ownTurn": 9,
+          "skillDue": false,
+          "actionIndices": [
+            0
+          ],
+          "plays": [
+            30012
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 2500
+        }
+      ],
+      "defensiveHits": []
+    },
+    {
+      "modelId": 127,
+      "instanceId": 2,
+      "ownTurns": 10,
+      "skillActions": 4,
+      "basicActions": 11,
+      "reactionActions": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "ownTurn": 1,
+          "skillDue": true,
+          "actionIndices": [
+            0,
+            1
+          ],
+          "plays": [
+            2002701,
+            20001
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 0
+        },
+        {
+          "round": 2,
+          "ownTurn": 2,
+          "skillDue": false,
+          "actionIndices": [
+            0
+          ],
+          "plays": [
+            20001
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 0
+        },
+        {
+          "round": 3,
+          "ownTurn": 3,
+          "skillDue": false,
+          "actionIndices": [
+            0
+          ],
+          "plays": [
+            20001
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 0
+        },
+        {
+          "round": 4,
+          "ownTurn": 4,
+          "skillDue": true,
+          "actionIndices": [
+            0,
+            1
+          ],
+          "plays": [
+            2002701,
+            20001
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 0
+        },
+        {
+          "round": 5,
+          "ownTurn": 5,
+          "skillDue": false,
+          "actionIndices": [
+            0
+          ],
+          "plays": [
+            20001
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 0
+        },
+        {
+          "round": 6,
+          "ownTurn": 6,
+          "skillDue": false,
+          "actionIndices": [
+            0
+          ],
+          "plays": [
+            20001
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 0
+        },
+        {
+          "round": 7,
+          "ownTurn": 7,
+          "skillDue": true,
+          "actionIndices": [
+            0,
+            1,
+            3
+          ],
+          "plays": [
+            2002701,
+            20001,
+            20001
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 0
+        },
+        {
+          "round": 8,
+          "ownTurn": 8,
+          "skillDue": false,
+          "actionIndices": [
+            0
+          ],
+          "plays": [
+            20001
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 0
+        },
+        {
+          "round": 9,
+          "ownTurn": 9,
+          "skillDue": false,
+          "actionIndices": [
+            0
+          ],
+          "plays": [
+            20001
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 0
+        },
+        {
+          "round": 10,
+          "ownTurn": 10,
+          "skillDue": true,
+          "actionIndices": [
+            0,
+            1
+          ],
+          "plays": [
+            2002701,
+            20001
+          ],
+          "comboTriggered": false,
+          "comboRemainder": 0
+        }
+      ],
+      "defensiveHits": [
+        {
+          "round": 1,
+          "action": 2,
+          "effect": 0,
+          "defensiveHitOrdinal": 1,
+          "blocked": false,
+          "counterEligible": false,
+          "blockRemainder": 3300,
+          "counterRemainder": 2200
+        },
+        {
+          "round": 1,
+          "action": 3,
+          "effect": 0,
+          "defensiveHitOrdinal": 2,
+          "blocked": false,
+          "counterEligible": false,
+          "blockRemainder": 6600,
+          "counterRemainder": 4400
+        },
+        {
+          "round": 4,
+          "action": 2,
+          "effect": 0,
+          "defensiveHitOrdinal": 3,
+          "blocked": false,
+          "counterEligible": false,
+          "blockRemainder": 9900,
+          "counterRemainder": 6600
+        },
+        {
+          "round": 4,
+          "action": 3,
+          "effect": 0,
+          "defensiveHitOrdinal": 4,
+          "blocked": true,
+          "counterEligible": false,
+          "blockRemainder": 3200,
+          "counterRemainder": 8800
+        },
+        {
+          "round": 7,
+          "action": 2,
+          "effect": 0,
+          "defensiveHitOrdinal": 5,
+          "blocked": false,
+          "counterEligible": true,
+          "blockRemainder": 6500,
+          "counterRemainder": 1000
+        },
+        {
+          "round": 7,
+          "action": 2,
+          "effect": 1,
+          "defensiveHitOrdinal": 6,
+          "blocked": false,
+          "counterEligible": false,
+          "blockRemainder": 9800,
+          "counterRemainder": 3200
+        },
+        {
+          "round": 7,
+          "action": 2,
+          "effect": 2,
+          "defensiveHitOrdinal": 7,
+          "blocked": true,
+          "counterEligible": false,
+          "blockRemainder": 3100,
+          "counterRemainder": 5400
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202456-party-skill-cases/actual-created-report.json",
+      "sha256": "6ccc5fbc723344487645875ee74a7440e52f9e8078f54d45df6493cb1d495b7b"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202456-party-skill-cases/actual-frozen-inputs.json",
+      "sha256": "e48f6d0e3e1fe30055ca04ece221a78e1f02057b119e77fde2cad6f699d8c562"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202456-party-skill-cases/independent-created-report-v3-effects.json",
+      "sha256": "096042da3e36c2bb60deaacdc9350262d644e4d814e6501d53d4dc731a4ec7b5"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202456-party-skill-cases/actual-skill-battle-result.json",
+      "sha256": "edee9138fdc401379e5f5915d53b3e5cc4126b0fd88f71c73df19491be720a21"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightResolver.cs",
+      "sha256": "cdade85cb48d25e0da1859c04a8815d483f7f3b6cb09229cdffb8cfc6ae287c1"
+    },
+    {
+      "path": "tools/multi-party-battle/CONTRACTS.md",
+      "sha256": "ef7811427a7a0a6e80e4d6aecaae573efd4df48b554ed5915bc4d55b46456587"
+    },
+    {
+      "path": "tools/multi-party-battle/b/MW-060-MECHANISMS.md",
+      "sha256": "e38a70fe61000453c07cf986fc3dc0df6a54f69272aec3d78b179edb5fe5e9c2"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Battle/BattleCharacterEntity.cs",
+      "sha256": "50f276ac540a2a8f255cba1d4bbb5cc6e5879b38e530b2f34b6daea9a3c13b31"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Battle/BattleBuff.cs",
+      "sha256": "50321ca8517811e9bae1d21e65502cc3ad201541c99e0992cb282200525f16e6"
+    }
+  ],
+  "originalMechanism": "BattleCharacterEntity.GetSkillPlayCfg uses normal play for Normal/Combo/Counter and skill play for Skill; Attack consumes actionData attackType, BeHit consumes recorded blocked status; BattleBuff.Init reads original buff/play and OnDestroy disposes loop particle. Client does not establish server probability/formula. Target uses approved deterministic2500 combo and3300/2200 defensive accumulators, independent of playback frames.",
+  "conclusions": [
+    "129 9 own turns, skills1/4/7 and one immediate basic each;9 eligible basics trigger combo4th(round4)/8th(round8), exactly11basic; extras do not recursively count.",
+    "12710 own turns skills1/4/7/10 and one immediate basic each;7 defensive hits in skill windows round1(2),4(2),7(3). Block only4th and7th; counter only5th, deferred after complete Boss3-hit action round7; exactly10own+1counter basic, no recursive reaction."
+  ],
+  "limitations": [
+    "Complements R-live143 exact-ratio2heal,139 multi-enemy andBoss lifesteal/real playback; does not independently claim those completed sections again.",
+    "Original probabilities/server formulas remain unavailable; this verifies approved local rules, not original server RNG."
+  ],
+  "noNewDynamicGap": true,
+  "noProductEdits": true
+}

@@ -1,0 +1,51 @@
+{
+  "fromManifestSha256": "c55ff357a5b3bbc4c7e1e1b9fb71e30a90c27ceb2ffe1e732360ecef0fa87996",
+  "toManifestSha256": "d8e7afe9f69d3df1101142813893a5a8e6df9d166a2b70cc0c74c0f338b9b36a",
+  "changed": [
+    {
+      "path": "client/Assets/Data/Widgets/Recruit/UIHeroReward.prefab",
+      "before": "5f69445245f0ccef4ae5e81a696714d658aaf498b54c3105447c38acf26afe98",
+      "after": "2922ff5f98f9bda5e6a1bcecd10ca304bb3615b5ebfb42bab9f1b9c1116c4e1c"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowHeroRewardSetup.cs",
+      "before": "4124e252277512904273a5e3ae3053e66e60bec3482cffb677b26e8d52ac7f08",
+      "after": "75525fc78595706b2baf32d2a5ed545b7e052483b2754fade3d19aa6dacf006d"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs",
+      "before": "318f5b514cad43234300331e004d9f105f85b896bf800514def30e508ce742de",
+      "after": "a49d801dc0dfaf9ae9c2f862f2659117aa94c7824ea131f988c211f6a6a80f00"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/RecruitSystem.cs",
+      "before": "b659bfa551df61639bdb758075e9cbc916f9aa03037e9c3a5e50a67ba88e1b57",
+      "after": "9b152293408a7d05e7194b52c7c44db1aa6ec5f17a4324d3ec0ac342ac9e01fe"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/UI/UIHeroReward.cs",
+      "before": "6366817cad1d850e98a212047019a3e2ef2f30531cfe80e98e1778fc03fa3a21",
+      "after": "2becab96cad6cfc3d3e364f725054100672fd43d31163a18fc65639e22924ece"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/UI/UIRecruit.cs",
+      "before": "698243bc8633618ec91a78cd374c333f08d939489af615a021f8506e795903f5",
+      "after": "fe03148d2fc853389d6eae596388e3402c6a7be1abf30907697d983a267ecec7"
+    }
+  ],
+  "added": [],
+  "removed": [],
+  "nativeRepair": {
+    "asset": "client/Assets/Data/Widgets/Recruit/UIHeroReward.prefab",
+    "previousBytesReconstructedInMemoryOnly": true,
+    "matchesCandidate02ExactSha256": true,
+    "diff": "--- candidate02\n+++ candidate03\n@@ -947,8 +947,8 @@\n   m_Children: []\n   m_Father: {fileID: 6746530786709948739}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n-  m_AnchorMin: {x: 0, y: 0}\n-  m_AnchorMax: {x: 0, y: 0}\n+  m_AnchorMin: {x: 1, y: 0}\n+  m_AnchorMax: {x: 1, y: 0}\n   m_AnchoredPosition: {x: -308.61536, y: 563.4461}\n   m_SizeDelta: {x: 151.63077, y: 154.58461}\n   m_Pivot: {x: 0.5, y: 0.5}\n@@ -2908,9 +2908,9 @@\n   m_Children: []\n   m_Father: {fileID: 6746530786709948739}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n-  m_AnchorMin: {x: 0, y: 0}\n-  m_AnchorMax: {x: 0, y: 0}\n-  m_AnchoredPosition: {x: -2.4615479, y: 563.4461}\n+  m_AnchorMin: {x: 0.5, y: 0}\n+  m_AnchorMax: {x: 0.5, y: 0}\n+  m_AnchoredPosition: {x: -2.4615326, y: 563.4461}\n   m_SizeDelta: {x: 151.63077, y: 154.58461}\n   m_Pivot: {x: 0.5, y: 0.5}\n --- !u!222 &7863302400367511921\n",
+    "unchanged": [
+      "all other serialized objects and fields",
+      "file IDs",
+      "hierarchy",
+      "Metadata",
+      ".meta GUID"
+    ]
+  }
+}

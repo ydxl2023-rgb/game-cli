@@ -1,0 +1,32 @@
+--- a/client/Assets/Scripts/Systems/Home/HomeSystem.Tax.cs
++++ b/client/Assets/Scripts/Systems/Home/HomeSystem.Tax.cs
+@@ -2,19 +2,9 @@
+ using Oathx.Entity;
+ using Oathx.Widget;
+ 
+-/// <summary>Requests the original village income page from an available Home entrance.</summary>
+-public sealed class HomeTaxOpenRequested : IEvent { }
+-
+ /// <summary>Coordinates original tax pages and actual arrival receipts within the existing Home owner.</summary>
+ public sealed partial class HomeSystem
+ {
+-    /// <summary>Opens tax income through a normal configured entrance.</summary>
+-    /// <param name="message">Village income entrance intention.</param>
+-    private void OnTaxOpen(HomeTaxOpenRequested message)
+-    {
+-        OpenTax();
+-    }
+-
+     /// <summary>Opens the original income page after checking its actual feature prerequisite.</summary>
+     /// <param name="guide">Optional exact navigation presentation that reached the tax building.</param>
+     /// <returns>Whether the page load was requested.</returns>
+--- a/client/Assets/Scripts/Systems/Home/HomeSystem.cs
++++ b/client/Assets/Scripts/Systems/Home/HomeSystem.cs
+@@ -81,7 +81,6 @@
+         Subscribe<ReqHomeSettlementUpgrade>(OnSettlementUpgrade);
+         Subscribe<ReqHomeSettlementResultClose>(OnSettlementResultClose);
+         Subscribe<HomeBuildingUpgradeRequested>(OnBuildingUpgrade);
+-        Subscribe<HomeTaxOpenRequested>(OnTaxOpen);
+         Subscribe<HomeHeroTaxArrived>(OnHeroTaxArrived);
+         Subscribe<ReqHomeTaxReceive>(OnTaxReceive);
+         Subscribe<ReqHomeTaxClose>(OnTaxClose);

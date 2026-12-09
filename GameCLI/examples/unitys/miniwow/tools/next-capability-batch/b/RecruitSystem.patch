@@ -1,0 +1,145 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/RecruitSystem.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/RecruitSystem.cs
+@@ -2,6 +2,7 @@
+ using Oathx.Entity;
+ using Oathx.Widget;
+ using System.Linq;
++using System;
+ 
+ /// <summary>Requests the available conversation at an original recruitment destination.</summary>
+ public sealed class RecruitOpenRequested : IEvent
+@@ -51,6 +52,8 @@
+         Subscribe<HomeResidentNavigationFinished>(OnNavigationFinished);
+         Subscribe<HomeManualMovementStarted>(OnManualMovement);
+         Subscribe<TaskChanged>(OnTaskChanged);
++        Subscribe<TaskClaimed>(OnTaskClaimed);
++        Subscribe<ReqHeroRewardClose>(OnHeroRewardClose);
+ 
+         return InstallRecruit();
+     }
+@@ -76,6 +79,12 @@
+     private void UninstallRecruit()
+     {
+         CloseRecruit();
++
++        Type[] widgets = {
++            typeof(UIHeroReward)
++        };
++
++        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+         if (navigation != null)
+         {
+             var action = navigation;
+@@ -128,6 +137,8 @@
+         else if (saved.recruit.pendingCall != 0)
+             OpenCall(Config.Excel.recruitStepConfig.Values
+                 .Single(row => (RecruitStepKind)row.Kind == RecruitStepKind.Call));
++
++        ShowHeroReward();
+     }
+ 
+     /// <summary>Accepts only configured recruitment navigation.</summary>
+@@ -208,7 +219,8 @@
+     private void OnOpen(RecruitOpenRequested message)
+     {
+         if (openingStep != null || UISystem.GetSingleton().TryGetWidget<UIRecruit>(out _)
+-            || UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out _))
++            || UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out _)
++            || UISystem.GetSingleton().TryGetWidget<UIHeroReward>(out _))
+             return;
+ 
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+@@ -370,6 +382,7 @@
+     private void OnClose(ReqRecruitClose message)
+     {
+         CloseRecruit();
++        ShowHeroReward();
+     }
+ 
+     /// <summary>Releases modal ownership and transient dialogue selection.</summary>
+@@ -487,6 +500,7 @@
+             return;
+ 
+         CloseRecruit();
++        ShowHeroReward();
+     }
+ 
+     /// <summary>Acknowledges the displayed result and refreshes the original main recruitment page.</summary>
+@@ -503,6 +517,77 @@
+         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+         widget.Invalidate(home.village, Config.Excel.recruitStepConfig[recruit.selectedStep],
+             home.Snapshot().profile.gem);
++    }
++
++    /// <summary>Opens activation presentation only after a successful aggregate reward commit.</summary>
++    /// <param name="message">Actual task claim result.</param>
++    private void OnTaskClaimed(TaskClaimed message)
++    {
++        if (message.result != TaskClaimResult.Claimed)
++            return;
++
++        ShowHeroReward();
++    }
++
++    /// <summary>Replays the durable reward queue through the framework's existing page ownership.</summary>
++    private void ShowHeroReward()
++    {
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        var saved = home.village.Snapshot();
++        var ui = UISystem.GetSingleton();
++        if (!IsActive() || saved.recruit.pendingRewards.Count == 0 || saved.recruit.pendingCall != 0
++            || saved.recruit.pendingHorn != 0 || openingStep != null
++            || ui.TryGetWidget<UIRecruitCall>(out _) || ui.TryGetWidget<UIRecruit>(out _)
++            || ui.TryGetWidget<UIRecruitWhistle>(out _))
++            return;
++
++        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged {
++            systemId = 10010,
++            visible = true,
++            hideMainUI = true
++        });
++        ui.OpenWidget<UIHeroReward>(OnHeroRewardOpened);
++    }
++
++    /// <summary>Projects the latest pending receipt after actual widget resource readiness.</summary>
++    /// <param name="widget">Framework-owned obtained-hero page.</param>
++    private void OnHeroRewardOpened(UIHeroReward widget)
++    {
++        if (widget)
++        {
++            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++            var receipt = home.village.Snapshot().recruit.pendingRewards.FirstOrDefault();
++            if (receipt != null)
++                widget.Invalidate(receipt);
++        }
++        else
++            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = false });
++    }
++
++    /// <summary>Consumes only the matching presentation receipt, never hero ownership or reward money.</summary>
++    /// <param name="message">Actual page acknowledgement.</param>
++    private void OnHeroRewardClose(ReqHeroRewardClose message)
++    {
++        var ui = UISystem.GetSingleton();
++        if (!ui.TryGetWidget<UIHeroReward>(out var widget))
++            return;
++
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        if (!home.village.AcknowledgeHeroReward(message.taskId, message.itemId))
++            return;
++
++        var next = home.village.Snapshot().recruit.pendingRewards.FirstOrDefault();
++        if (next != null)
++            widget.Invalidate(next);
++        else
++        {
++            Type[] widgets = {
++                typeof(UIHeroReward)
++            };
++
++            ui.CloseWidget(widgets, immediate: true);
++            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = false });
++        }
+     }
+ 
+     /// <summary>Publishes the saved absolute count when the Home transaction owner is available.</summary>

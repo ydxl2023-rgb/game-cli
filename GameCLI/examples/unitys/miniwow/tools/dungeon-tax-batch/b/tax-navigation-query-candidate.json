@@ -1,0 +1,6 @@
+{
+  "sourceSha256": "80d291a34594f66237547cef23aac117dbcc3af2a361d12d70d6dd3ac4eebb99",
+  "intendedChange": "Reuse existing CalculateActorRoute with authoritative player origin and existing NavMeshQueryFilter; preserve original resident target.",
+  "requiresEvidence": "currentActorRoute nonempty in TaxNavigationDiagnostics.Observe; do not apply as a proven fix when both routes are empty.",
+  "unityOperated": false
+}

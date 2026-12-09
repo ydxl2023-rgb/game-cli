@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-04",
+  "kind": "read-only mechanism study; no058 or parent chapter implementation",
+  "tasks": [
+    {
+      "task": {
+        "ID": 60321,
+        "NumID": 60321,
+        "Name": "3-1",
+        "Description": "119605387",
+        "Icon": "ui://Common/shichao_icon_03",
+        "TaskConditionType": 32,
+        "SourceConditionType": 100,
+        "TaskConditionShape": 1,
+        "Param1": 0,
+        "Param2": 0,
+        "Param3": 0,
+        "ConditionItems": [],
+        "FinishValue": 1,
+        "ShowTips": true,
+        "GuideID": 1000040,
+        "Rewards": [
+          {
+            "Id": 70001,
+            "Num": 10
+          }
+        ],
+        "QuestValue": 0,
+        "TaskBuildingType": 5,
+        "SourceBuildingType": 21,
+        "NPCTalkID": 3037,
+        "Priority": 0,
+        "TipsDelayTime": 0,
+        "GuideConversationDelayTime": 0,
+        "GuideConversationID": 0
+      },
+      "guideChain": [
+        {
+          "ID": 1000040,
+          "ActionExpression": "Navigate(60021)",
+          "NextID": -1
+        }
+      ]
+    },
+    {
+      "task": {
+        "ID": 60325,
+        "NumID": 60325,
+        "Name": "3-2",
+        "Description": "1780851261",
+        "Icon": "ui://Common/shichao_icon_01",
+        "TaskConditionType": 34,
+        "SourceConditionType": 58,
+        "TaskConditionShape": 1,
+        "Param1": 0,
+        "Param2": 0,
+        "Param3": 0,
+        "ConditionItems": [],
+        "FinishValue": 2,
+        "ShowTips": true,
+        "GuideID": 1006001,
+        "Rewards": [
+          {
+            "Id": 70008,
+            "Num": 300
+          },
+          {
+            "Id": 81001,
+            "Num": 1
+          }
+        ],
+        "QuestValue": 0,
+        "TaskBuildingType": 0,
+        "SourceBuildingType": 0,
+        "NPCTalkID": 0,
+        "Priority": 0,
+        "TipsDelayTime": 0,
+        "GuideConversationDelayTime": 0,
+        "GuideConversationID": 8026001
+      },
+      "guideChain": [
+        {
+          "ID": 1006001,
+          "ActionExpression": "ShowMain()",
+          "NextID": 1006002
+        },
+        {
+          "ID": 1006002,
+          "ActionExpression": "GuideFinger(\"Main/MainPage/LeaderCom\")",
+          "NextID": 1006003
+        },
+        {
+          "ID": 1006003,
+          "ActionExpression": "GuideFinger(\"Main/GuildMainPage/UpgradeBtn\")",
+          "NextID": -1
+        }
+      ]
+    },
+    {
+      "task": {
+        "ID": 60327,
+        "NumID": 60327,
+        "Name": "3-3",
+        "Description": "822323576",
+        "Icon": "ui://Common/shichao_icon_02",
+        "TaskConditionType": 73,
+        "SourceConditionType": 70,
+        "TaskConditionShape": 1,
+        "Param1": 0,
+        "Param2": 0,
+        "Param3": 0,
+        "ConditionItems": [],
+        "FinishValue": 3,
+        "ShowTips": true,
+        "GuideID": 1042003,
+        "Rewards": [
+          {
+            "Id": 70001,
+            "Num": 100
+          }
+        ],
+        "QuestValue": 0,
+        "TaskBuildingType": 7,
+        "SourceBuildingType": 1,
+        "NPCTalkID": 0,
+        "Priority": 0,
+        "TipsDelayTime": 0,
+        "GuideConversationDelayTime": 0,
+        "GuideConversationID": 8027001
+      },
+      "guideChain": [
+        {
+          "ID": 1042003,
+          "ActionExpression": "Navigate(60004)",
+          "NextID": 1042004
+        },
+        {
+          "ID": 1042004,
+          "ActionExpression": "GuideFinger(\"Hero/HeroCallMainPage/againCallBtn\")",
+          "NextID": -1
+        }
+      ]
+    },
+    {
+      "task": {
+        "ID": 60329,
+        "NumID": 60329,
+        "Name": "3-4",
+        "Description": "1426257547",
+        "Icon": "ui://Common/shichao_icon_01",
+        "TaskConditionType": 58,
+        "SourceConditionType": 89,
+        "TaskConditionShape": 3,
+        "Param1": 101002,
+        "Param2": 0,
+        "Param3": 0,
+        "ConditionItems": [],
+        "FinishValue": 1,
+        "ShowTips": true,
+        "GuideID": 1004005,
+        "Rewards": [
+          {
+            "Id": 70001,
+            "Num": 800
+          },
+          {
+            "Id": 83008,
+            "Num": 3
+          }
+        ],
+        "QuestValue": 0,
+        "TaskBuildingType": 6,
+        "SourceBuildingType": 15,
+        "NPCTalkID": 0,
+        "Priority": 0,
+        "TipsDelayTime": 0,
+        "GuideConversationDelayTime": 0,
+        "GuideConversationID": 0
+      },
+      "guideChain": [
+        {
+          "ID": 1004005,
+          "ActionExpression": "GuideFinger(\"Main/MainPage/ExploreBtn\")",
+          "NextID": 1004006
+        },
+        {
+          "ID": 1004006,
+          "ActionExpression": "Wait(0.8)",
+          "NextID": 1004007
+        },
+        {
+          "ID": 1004007,
+          "ActionExpression": "GuideFinger(\"Level/ExploreMapPage/BossLayer/101001/Button\")",
+          "NextID": 1004008
+        },
+        {
+          "ID": 1004008,
+          "ActionExpression": "GuideFinger(\"Level/BossListPage/List/1\")",
+          "NextID": -1
+        }
+      ]
+    }
+  ],
+  "sourceHash": {
+    "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs": "50f1b25c5d8ccc045876798af01be5bb952bcf2fbd105ca8f350ab2265f157bc",
+    "client/Assets/Scripts/Systems/Home/HomeSystem.Settlement.cs": "a91cec5573452b3df97d9e786594486d717d4683d12a6c01ef13209a8ca1fb51",
+    "client/Assets/Scripts/Systems/Home/HomeSystem.cs": "b2fd89148d0e660bd84f1ca456f2c76c1cbfca15557b6db7db7cc45addbb9dff",
+    "client/Assets/Scripts/Systems/Home/UI/UIHomeSettlement.cs": "a5118b65f2b81653e2deeef3a8dc660b52062c4ad97ba46c19c911581ad6435d",
+    "client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs": "7f33b5bb8050655984549fd53c8d68a00ea17bce20b822071433530a233ad002",
+    "client/Assets/Scripts/Systems/Task/TaskCollectionEntity.cs": "d7d5e06ae7d5fa38d46b5d08fcc659663e6fbf3957fab2f16de915ecc0a44ca8",
+    "client/Assets/Scripts/Systems/Task/TaskEntity.cs": "56ff1f03647e30ee951810503e87246b17b8de8057abebb9e5c0209bb9a18eea",
+    "client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs": "f03c04c511a7c6e26c7d62133d8ec4a16ee21c6d889c77d41a28d975e10be742",
+    "client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs": "a012cf69fc54cc719dc5b86bdcc9a8e67085fb12c17f798fe3c59a2ce43a7734",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/BuildingInteractiveModule.cs": "165a22d52fc1b5417eb4ee1cb4a4a060136efe965ab55e3f000dbec6d4265226",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/TaskProxy.cs": "f3ef4ff6f5a0a011f13215588b9e9e97bddddce147fc52a9a186383b682cc2b9",
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/PlayerProxy.cs": "e6c8691c968e57d31c813cd53d75aa24cd1b1498a5917cf504de0de7e77d1c6e"
+  },
+  "existingTransactions": {
+    "settlementLevel2": {
+      "ID": 2,
+      "RequiredTaskID": 60220,
+      "RequiredBossID": 0,
+      "CostItemID": 70001,
+      "Cost": 1100
+    },
+    "settlementCall": "HomeVillageEntity.CanUpgradeSettlement/UpgradeSettlement -> detached candidate -> Commit; HomeSystem.OnSettlementUpgrade UI consumer already exists",
+    "blacksmith": {
+      "60002": {
+        "ID": 60002,
+        "RequiredTaskID": 60329,
+        "RepairCurrencyID": 70001,
+        "RepairCost": 1100,
+        "MaxQuantity": 10,
+        "ForgeSeconds": 1.0,
+        "AttributeVersion": 1
+      }
+    },
+    "passedStage": "BattleEntrySystem.ReportPassed uses taskId0, PassedBattleId + stageId; TaskSystem applies to all issued tasks",
+    "claim": "GetTrackedTask prioritizes any completed task before active; HomeSystem.OnVillageAction claims tracked completed ID using actual TaskClick"
+  },
+  "gapsInSequentialChapterRoute": [
+    {
+      "taskId": 60321,
+      "missing": "RecruitStep and VillageTask have no60321; HomeSystem.OnTaskPresentation Navigate whitelist only60017/60019/60002, Recruit.FindStep only configured recruit interactions, no60021/3037 consumption. Original BuildingInteractiveModule.TriggerSetEntranceBubble reads actual current task.NPCTalkID, starts3037, RequestTaskFinishTalk only on conversation completion.",
+      "minimumConditionalExtension": [
+        "Source-backed generic NPC talk route for60021/NPCTalk3037, receipt at final acknowledgement, cancellation and cleanup.",
+        "Reuse existing resident navigation/dialogue page; add source rows rather than new gameplay architecture."
+      ]
+    },
+    {
+      "taskId": 60325,
+      "missing": "UpgradeSettlement transaction exists but HomeVillageRuntime.ReportProgress only loops existingVillageTask rows; no GuildLevelTo producer found in currentSystems. Existing level2 upgrade cost1100 and60220 prerequisite already source-backed.",
+      "minimumConditionalExtension": [
+        "Publish absolute actual settlementLevel to GuildLevelTo on committed upgrade andrestore; do not change upgrade cost/prerequisite.",
+        "Keep058 and parentchapter statuses unchanged unless their full definitions are independently satisfied."
+      ]
+    },
+    {
+      "taskId": 60327,
+      "missing": "Source guide1042003 targets againCallBtn, while approved local repeat mode is normal81001 draw and no diamond mode; actual manual normal draws can produce existing absolute regularCount without pretending source diamond mode implemented.",
+      "minimumConditionalExtension": [
+        "No task outcome fixture; use actual normal recruit input. Any guide target adaptation must be explicit product difference."
+      ]
+    }
+  ],
+  "naturalBlacksmithCandidatePath": {
+    "status": "statically supported by current actual methods; runtime proof still required after060",
+    "steps": [
+      "Natural source-backed first recruit139 yields actual125/129/133/139.",
+      "BattleEntry actual selection permits101002 after60101 receipt and101001pass; does not require prior60321/60325 claims.",
+      "Perform full valid101002 victory on current candidate, finalSettleFight commits pass.",
+      "ReportPassed marks issued60329 complete. GetTrackedTask selects60329 ahead of stillActive60321, actualHUDTaskClick claims60329 reward.",
+      "Blacksmith.IsAvailable observes real60329Claimed; repair costs70001x1100, then actual forge/sale provides legal equipment.",
+      "Final acceptance chain can then perform real repeat recruitment/legal equipment -> saved multiplayer formation -> another complete101002victory -> return/restart."
+    ]
+  },
+  "conclusion": "Do not declare thirdchapter natural integration passed. Sequential60321/60325 gaps do not yet prove equipment player entrance blocked, because current completed-priority HUD can legally claim60329 after real101002 victory. No expansion should be implemented unless runtime evidence disproves that path and M obtains user scope decision."
+}

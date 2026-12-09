@@ -55,6 +55,54 @@ namespace Config
         public int DescriptionTextID { get; private set; }
 
         /// <summary>
+        /// AreaTitleTextID
+        /// </summary>
+        [JsonProperty]
+        public int AreaTitleTextID { get; private set; }
+
+        /// <summary>
+        /// PreviewItemIDs
+        /// </summary>
+        [JsonProperty]
+        public List<int> PreviewItemIDs { get; private set; }
+
+        /// <summary>
+        /// DescriptionSourceTextID
+        /// </summary>
+        [JsonProperty]
+        public int DescriptionSourceTextID { get; private set; }
+
+        /// <summary>
+        /// MapResourceItemID
+        /// </summary>
+        [JsonProperty]
+        public int MapResourceItemID { get; private set; }
+
+        /// <summary>
+        /// MapResourceLimit
+        /// </summary>
+        [JsonProperty]
+        public int MapResourceLimit { get; private set; }
+
+        /// <summary>
+        /// PartyActionCharges
+        /// </summary>
+        [JsonProperty]
+        public int PartyActionCharges { get; private set; }
+
+        /// <summary>
+        /// Original special item shown on this stage row
+        /// </summary>
+        [JsonProperty]
+        public int DropTipItemID { get; private set; }
+
+        /// <summary>
+        /// Mode
+        /// </summary>
+        [JsonProperty]
+        public int Mode { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BattleEntry exists)

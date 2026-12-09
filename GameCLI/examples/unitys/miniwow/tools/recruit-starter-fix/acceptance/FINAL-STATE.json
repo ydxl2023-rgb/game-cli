@@ -1,0 +1,46 @@
+{
+  "capturedUtc": "2026-12-07T06:35:06.278074+00:00",
+  "independentReadOnlyFinalCheck": true,
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\RecruitStarterFix\\candidate01\\manifest.json",
+    "sha256": "2ee0bdac9b8227e07c1e21219cf4eca28e311955f645ba1e7de29202d6c28e4f",
+    "fileCount": 6373,
+    "changed": []
+  },
+  "unityCLICommand": [
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+    "--project",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+    "--format",
+    "json",
+    "run",
+    "status"
+  ],
+  "unityCLIRawStdout": "{\"ok\":true,\"status\":\"completed\",\"message\":\"editor run state changed\",\"data\":{\"action\":\"status\",\"isPlaying\":false,\"isPaused\":false,\"isPlayingOrWillChangePlaymode\":false,\"respondedAtUtc\":\"2026-12-07T06:35:05.7161278Z\"},\"error\":{\"code\":\"\",\"message\":\"\"}}\n",
+  "unityCLIStderr": "",
+  "stopped": true,
+  "exactNativeNamespaceEqual": true,
+  "nativeValues": 7,
+  "activeBackup": false,
+  "userOriginalStillFiveHeroesFiveWhistles": true,
+  "protectedSourceNamespace": {
+    "path": "client/Library/GameCLI/RecruitStarterFix/20261207-135844-recruit-current-user-protected/full-native-namespace-stopped.json",
+    "bytes": 286991,
+    "sha256": "65d232fc2fc434950abc93dbda811719bb35d9015cacdfdf7ec6d5ac354dcfc1"
+  },
+  "latestNativeRead": {
+    "path": "client/Library/GameCLI/RecruitStarterFix/acceptance/final-native-namespace.json",
+    "bytes": 287019,
+    "sha256": "64557014f989c01dfbdd92819167bd84fe1b3b4212e397d5c46227be2bfcec33"
+  },
+  "dualArchives": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\20261207-135844\\native-original.json",
+      "sha256": "3c8c594383dae0e35b1df107cb6efc9c5427cb32ad9dc66060c94c4536578169"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\local-backups\\20261207-135844\\native-original.json",
+      "sha256": "3c8c594383dae0e35b1df107cb6efc9c5427cb32ad9dc66060c94c4536578169"
+    }
+  ]
+}

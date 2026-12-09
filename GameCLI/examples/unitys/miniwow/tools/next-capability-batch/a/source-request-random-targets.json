@@ -1,0 +1,27 @@
+{
+  "addColumns": [
+    {
+      "file": "config/propFight.xlsx",
+      "sheet": "FightModel",
+      "fields": [
+        {
+          "name": "SkillRandomTargets",
+          "type": "bool",
+          "comment": "Select distinct living random enemies once per configured cast"
+        }
+      ]
+    }
+  ],
+  "mergeRows": [
+    {
+      "file": "config/propFight.xlsx",
+      "sheet": "FightModel",
+      "rows": [
+        {
+          "ID": 138,
+          "SkillRandomTargets": true
+        }
+      ]
+    }
+  ]
+}

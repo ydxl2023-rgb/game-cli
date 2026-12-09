@@ -19,6 +19,16 @@ public sealed class ReqRecruitClose : UIRequestEvent { }
 /// <summary>Reports actual completion of the original recruitment video.</summary>
 public sealed class ReqRecruitMovieFinished : UIRequestEvent { }
 
+/// <summary>Acknowledges only the displayed committed activation reward.</summary>
+public sealed class ReqRecruitCloseHeroReward : UIRequestEvent
+{
+    /// <summary>Task owning the displayed receipt.</summary>
+    public int taskId { get; set; }
+
+    /// <summary>Original activation item in the displayed receipt.</summary>
+    public int itemId { get; set; }
+}
+
 /// <summary>Projects dialogue and plays the recovered recruitment video.</summary>
 [Config("Assets/Data/Widgets/Recruit/UIRecruit.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIRecruit : UIWidget<VMRecruit>

@@ -43,17 +43,39 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <summary>Projects available bubbles after camera movement.</summary>
     private void LateUpdate()
     {
-        if (!scene)
+        if (!vm || !scene)
             return;
+
+        if (!scene.CanInteract())
+        {
+            foreach (var bubble in bubbles)
+                bubble.gameObject.SetActive(false);
+
+            return;
+        }
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+        var saved = home.village.Snapshot();
         var canvas = GetComponentInParent<Canvas>();
         for (int index = 0; index < steps.Length; index++)
         {
             var step = Config.Excel.recruitStepConfig[steps[index]];
+            if (index < 2)
+                step = recruit.FindStep(step.BuildingID, saved, tasks);
+
+            if (step == null)
+            {
+                bubbles[index].gameObject.SetActive(false);
+
+                continue;
+            }
+
+            bool regular = (RecruitStepKind)step.Kind == RecruitStepKind.Call
+                && saved.recruit.regularCount > 0;
             bool visible = scene.CanInteract() && tasks.IsClaimed(step.RequiredTaskID)
-                && !home.village.HasRecruitmentReceipt(step.ID);
+                && (regular || !home.village.HasRecruitmentReceipt(step.ID));
             if ((RecruitStepKind)step.Kind == RecruitStepKind.Receive)
             {
                 var definition = Config.Excel.recruitHeroConfig[step.HeroID];

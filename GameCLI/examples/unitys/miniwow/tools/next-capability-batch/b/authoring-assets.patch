@@ -1,0 +1,110 @@
+--- a/examples/unitys/miniwow/client/Assets/Editor/MiniwowHeroRewardSetup.cs
++++ b/examples/unitys/miniwow/client/Assets/Editor/MiniwowHeroRewardSetup.cs
+@@ -421,6 +421,96 @@
+         return new { count = effects.Count, shader = proof["shader"], dryRun };
+     }
+ 
++    /// <summary>Imports only the three reviewed source manifests while preserving existing asset identities.</summary>
++    /// <param name="dryRun">Whether only source bytes and compatible existing targets are checked.</param>
++    /// <returns>The exact import plan, reused GUIDs and completed native imports.</returns>
++    public static object InstallAssets(bool dryRun)
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        var images = JArray.Parse(File.ReadAllText("../tools/next-capability-batch/b/reward-asset-imports.json"));
++        var models = JObject.Parse(File.ReadAllText(
++            "../tools/next-capability-batch/b/hero138-resource-request.json"));
++        var effects = JObject.Parse(File.ReadAllText("../tools/next-capability-batch/b/hero138-effect-proof.json"));
++        var imports = new JArray();
++        foreach (var row in images)
++            imports.Add(new JObject {
++                ["source"] = "../" + (string)row["output"],
++                ["destination"] = row["destination"],
++                ["sha256"] = row["sha256"],
++                ["sprite"] = true
++            });
++
++        foreach (var row in models["imports"].Concat(effects["imports"]))
++            imports.Add(new JObject {
++                ["source"] = "../" + (string)row["source"],
++                ["destination"] = row["destination"],
++                ["sha256"] = row["sha256"],
++                ["sprite"] = false
++            });
++
++        string assetRoot = Path.GetFullPath("Assets") + Path.DirectorySeparatorChar;
++        foreach (var row in imports)
++        {
++            string path = (string)row["destination"];
++            if (!Path.GetFullPath(path).StartsWith(assetRoot, StringComparison.OrdinalIgnoreCase))
++                throw new InvalidOperationException("Hero reward import target is outside Assets: " + path);
++
++            VerifyHash((string)row["source"], (string)row["sha256"]);
++            bool exists = File.Exists(path);
++            if (exists)
++                VerifyHash(path, (string)row["sha256"]);
++
++            row["reuseExisting"] = exists;
++            row["guid"] = exists ? AssetDatabase.AssetPathToGUID(path) : string.Empty;
++        }
++
++        if (dryRun)
++            return new { dryRun, imports };
++
++        foreach (var row in imports)
++        {
++            string path = (string)row["destination"];
++            EnsureAssetFolder(Path.GetDirectoryName(path).Replace('\\', '/'));
++            if (!(bool)row["reuseExisting"])
++                File.Copy((string)row["source"], path, false);
++
++            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
++            if ((bool)row["sprite"])
++            {
++                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
++                importer.textureType = TextureImporterType.Sprite;
++                importer.spriteImportMode = SpriteImportMode.Single;
++                importer.mipmapEnabled = false;
++                importer.alphaIsTransparency = true;
++                importer.SaveAndReimport();
++                if (!AssetDatabase.LoadAssetAtPath<Sprite>(path))
++                    throw new InvalidOperationException("Original reward sprite failed native import: " + path);
++            }
++
++            string guid = AssetDatabase.AssetPathToGUID(path);
++            if (!string.IsNullOrEmpty((string)row["guid"]) && guid != (string)row["guid"])
++                throw new InvalidOperationException("Native import changed an existing asset GUID: " + path);
++
++            row["guid"] = guid;
++        }
++
++        AssetDatabase.SaveAssets();
++
++        return new { dryRun, imports };
++    }
++
++    /// <summary>Creates missing product asset folders through the native AssetDatabase.</summary>
++    /// <param name="path">Reviewed project-relative folder beneath Assets.</param>
++    private static void EnsureAssetFolder(string path)
++    {
++        if (AssetDatabase.IsValidFolder(path))
++            return;
++
++        string parent = Path.GetDirectoryName(path).Replace('\\', '/');
++        EnsureAssetFolder(parent);
++        AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
++    }
++
+     /// <summary>Resolves only the exact original effect named by its source play row.</summary>
+     /// <param name="source">Original relative effect name.</param>
+     /// <returns>The natively generated source particle prefab.</returns>
+@@ -516,6 +606,10 @@
+                 result = InstallEffects(true);
+             else if (operation == "effects-install")
+                 result = InstallEffects(false);
++            else if (operation == "assets-dry-run")
++                result = InstallAssets(true);
++            else if (operation == "assets-install")
++                result = InstallAssets(false);
+             else
+                 throw new InvalidOperationException("Unknown hero-reward authoring request.");
+ 

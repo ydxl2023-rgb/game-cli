@@ -1,0 +1,480 @@
+[
+  {
+    "operation": "battle-numbers-plan",
+    "result": {
+      "dryRun": true,
+      "mechanism": "BattleUtility.ShowTextComponent + native bitmap metrics + style FIFO + independent UI clock",
+      "fontAtlasSha256": "5be0a2afa49d92e21b3dec175905a6eac932e00dda64d64e315a107ba1079d89",
+      "modelMounts": [
+        {
+          "modelId": 125,
+          "model": "hero_20025",
+          "point": [
+            0.0,
+            1.399999976158142,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/hero_20025/hero_20025.prefab.json",
+          "sourceSha256": "4873fb5678bbe940586aaa61298a7f82f228650ffdeb230e6a6a2e47135eb479"
+        },
+        {
+          "modelId": 129,
+          "model": "hero_20029",
+          "point": [
+            0.0,
+            1.399999976158142,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/hero_20029/hero_20029.prefab.json",
+          "sourceSha256": "678670b9aef072e6714aa4a45e5b713934eedc5d9844a95e04a1e3dd6fbd8889"
+        },
+        {
+          "modelId": 133,
+          "model": "hero_20033",
+          "point": [
+            0.0,
+            1.399999976158142,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/hero_20033/hero_20033.prefab.json",
+          "sourceSha256": "901f9633d0d50ea314c25aa2d946631448e19d02aa0e7987f8208db3168766e5"
+        },
+        {
+          "modelId": 30001,
+          "model": "moster_1_yezhu",
+          "point": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.prefab.json",
+          "sourceSha256": "bb010c5cfd03a9e25aaa73490f8820e9052e5fb6765c05c0b306409654213d67"
+        },
+        {
+          "modelId": 30005,
+          "model": "moster_33_heilang",
+          "point": [
+            0.03799999877810478,
+            1.0,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_33_heilang/moster_33_heilang.prefab.json",
+          "sourceSha256": "a38396fb8e3e0f1e1c07f6449781f491baacad29cdd29e07add8afc007c6322b"
+        },
+        {
+          "modelId": 30006,
+          "model": "moster_5_chailangren",
+          "point": [
+            0.09200000017881393,
+            1.2999999523162842,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_5_chailangren/moster_5_chailangren.prefab.json",
+          "sourceSha256": "2f9f83e03074ac59f527c5775be1bd9052b12d3c837742950be0b3d9be626696"
+        },
+        {
+          "modelId": 50001,
+          "model": "moster_3_chailangren",
+          "point": [
+            0.0,
+            1.399999976158142,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_3_chailangren/moster_3_chailangren.prefab.json",
+          "sourceSha256": "fe91ccb1ac7519cd94ec25fe765ca56820cf220238d8bc20e8a97988deb8603b"
+        },
+        {
+          "modelId": 30003,
+          "model": "moster_37_zhizhu",
+          "point": [
+            0.03799999877810478,
+            1.2899999618530273,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_37_zhizhu/moster_37_zhizhu.prefab.json",
+          "sourceSha256": "4a7d1990cf67b694d65cb6fbf42c98eb61d19a0656cea1e69ada6d8290eacfde"
+        }
+      ],
+      "components": [
+        {
+          "name": "BattleText_Damage",
+          "duration": 1.45833337,
+          "tracks": 14
+        },
+        {
+          "name": "BattleText_Heal",
+          "duration": 1.29166675,
+          "tracks": 7
+        },
+        {
+          "name": "BattleText_Common",
+          "duration": 1.45833349,
+          "tracks": 22
+        },
+        {
+          "name": "SkillName",
+          "duration": 0.75,
+          "tracks": 3
+        },
+        {
+          "name": "BattleText_Buff",
+          "duration": 1.25,
+          "tracks": 8
+        }
+      ]
+    },
+    "files": {
+      "client/Assets/Data/Widgets/BattleEntry/UIFight.prefab": "c52c236d1825f0ee7f5c2e03949b91450a185629446782f5cd19516e47b40902",
+      "client/Assets/Data/Scenes/FirstBattle/map_0.prefab": "c9604624734eb0b54c5f212259f2aed89445d0d07c94b7f75b78e15136ea3d25",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.anim": "8752ffcb9885ce0c8d64edfc75fc947ba8022c226d5009aad9537bb46eace417",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.anim.meta": "9479272eb9fb61a912e365f88f441b7d606d2a55cf8233b2a05d0a16424eaedd",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.prefab": "4b8da22d5274ff9f7b0b04097f81ee5b720be224821dff5bc93b66a0064bb7ee",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.prefab.meta": "61b87b5168a3586b32e584ca3eba29e6638b81a772a35cc5d1625ccae77f3dc9",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.anim": "6da77af2b96a3ca28990d4a1cfd7a4da8fce9d3885c17e83245380733755717c",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.anim.meta": "cb140aeb242676fd961df81f90998f69af147313c15c1562e5889049073b62f2",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.prefab": "5c0ba93e7330864c41cae7195ba686ff212a7eb527ca254a2773d36d640e4810",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.prefab.meta": "69fed40363f15fb6e9229eafcd6c39c7673ccc80cbef63c3c0e34505ebd768a3",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.anim": "bb1ddfe7ef05bc82e40efc555cdce8163b27bfbaa3290de40ef02b41f3a77426",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.anim.meta": "78be646ecf5173b06ab1aef41faa1f4401919c7c4bdb759914a343037486c1dd",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.prefab": "2e43e480f1995874e19792a7f881ddb3c1a2af61c81df6a2ea83962caf2626ea",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.prefab.meta": "a31616d066c1aa2bf8c7924fec84bd502ea2077b6b793bbfc097cb8022f63a80",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/CommonBattle.atlas.png": "e33df7e64a3ce62797afe64df9a7a1214513ae5d8983d9514a7e75b2c77ddd22",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/CommonBattle.atlas.png.meta": "4d9dcf8b2eb35eb6433ef56cc2ece12bf3ccb11a0ca3ff4f8c6b06a138d7bdc3"
+    }
+  },
+  {
+    "operation": "battle-numbers",
+    "result": {
+      "dryRun": false,
+      "mechanism": "BattleUtility.ShowTextComponent + native bitmap metrics + style FIFO + independent UI clock",
+      "fontAtlasSha256": "5be0a2afa49d92e21b3dec175905a6eac932e00dda64d64e315a107ba1079d89",
+      "modelMounts": [
+        {
+          "modelId": 125,
+          "model": "hero_20025",
+          "point": [
+            0.0,
+            1.399999976158142,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/hero_20025/hero_20025.prefab.json",
+          "sourceSha256": "4873fb5678bbe940586aaa61298a7f82f228650ffdeb230e6a6a2e47135eb479"
+        },
+        {
+          "modelId": 129,
+          "model": "hero_20029",
+          "point": [
+            0.0,
+            1.399999976158142,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/hero_20029/hero_20029.prefab.json",
+          "sourceSha256": "678670b9aef072e6714aa4a45e5b713934eedc5d9844a95e04a1e3dd6fbd8889"
+        },
+        {
+          "modelId": 133,
+          "model": "hero_20033",
+          "point": [
+            0.0,
+            1.399999976158142,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/hero_20033/hero_20033.prefab.json",
+          "sourceSha256": "901f9633d0d50ea314c25aa2d946631448e19d02aa0e7987f8208db3168766e5"
+        },
+        {
+          "modelId": 30001,
+          "model": "moster_1_yezhu",
+          "point": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.prefab.json",
+          "sourceSha256": "bb010c5cfd03a9e25aaa73490f8820e9052e5fb6765c05c0b306409654213d67"
+        },
+        {
+          "modelId": 30005,
+          "model": "moster_33_heilang",
+          "point": [
+            0.03799999877810478,
+            1.0,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_33_heilang/moster_33_heilang.prefab.json",
+          "sourceSha256": "a38396fb8e3e0f1e1c07f6449781f491baacad29cdd29e07add8afc007c6322b"
+        },
+        {
+          "modelId": 30006,
+          "model": "moster_5_chailangren",
+          "point": [
+            0.09200000017881393,
+            1.2999999523162842,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_5_chailangren/moster_5_chailangren.prefab.json",
+          "sourceSha256": "2f9f83e03074ac59f527c5775be1bd9052b12d3c837742950be0b3d9be626696"
+        },
+        {
+          "modelId": 50001,
+          "model": "moster_3_chailangren",
+          "point": [
+            0.0,
+            1.399999976158142,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_3_chailangren/moster_3_chailangren.prefab.json",
+          "sourceSha256": "fe91ccb1ac7519cd94ec25fe765ca56820cf220238d8bc20e8a97988deb8603b"
+        },
+        {
+          "modelId": 30003,
+          "model": "moster_37_zhizhu",
+          "point": [
+            0.03799999877810478,
+            1.2899999618530273,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_37_zhizhu/moster_37_zhizhu.prefab.json",
+          "sourceSha256": "4a7d1990cf67b694d65cb6fbf42c98eb61d19a0656cea1e69ada6d8290eacfde"
+        }
+      ],
+      "components": [
+        {
+          "name": "BattleText_Damage",
+          "duration": 1.45833337,
+          "tracks": 14
+        },
+        {
+          "name": "BattleText_Heal",
+          "duration": 1.29166675,
+          "tracks": 7
+        },
+        {
+          "name": "BattleText_Common",
+          "duration": 1.45833349,
+          "tracks": 22
+        },
+        {
+          "name": "SkillName",
+          "duration": 0.75,
+          "tracks": 3
+        },
+        {
+          "name": "BattleText_Buff",
+          "duration": 1.25,
+          "tracks": 8
+        }
+      ]
+    },
+    "files": {
+      "client/Assets/Data/Widgets/BattleEntry/UIFight.prefab": "c01245905628850a4b338f7f9ec05a06e637574c5649961c2465d3f05d3f5049",
+      "client/Assets/Data/Scenes/FirstBattle/map_0.prefab": "05210a23daa1e5a6860664d8c87f890cb5421e1798ec01cbbff35bdbfc6a5baa",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Buff.anim": "434963f4a6548216675849c2a4ba534ecebe9670d0e0ffb4b5e3442c201d1d2c",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Buff.anim.meta": "c60d4ec607195c781d99bfec55cf682242e2dfb719f46dbd9ed9c7bc6e8cdf73",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Buff.prefab": "12f0a68402fcf3b6ed9c4d7dd19673b90cabc17f4f83cb4f23eae4ff0178c224",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Buff.prefab.meta": "87af9549060c4fdb90ead46a031deeadb72d0e981b7768c784eea1fd33dda759",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.anim": "8752ffcb9885ce0c8d64edfc75fc947ba8022c226d5009aad9537bb46eace417",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.anim.meta": "9479272eb9fb61a912e365f88f441b7d606d2a55cf8233b2a05d0a16424eaedd",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.prefab": "d8e0cc3c2040bcb1274b1646ea0ab4511a76b840de7837c148dc972a964b290e",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.prefab.meta": "61b87b5168a3586b32e584ca3eba29e6638b81a772a35cc5d1625ccae77f3dc9",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.anim": "6da77af2b96a3ca28990d4a1cfd7a4da8fce9d3885c17e83245380733755717c",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.anim.meta": "cb140aeb242676fd961df81f90998f69af147313c15c1562e5889049073b62f2",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.prefab": "84b905d387b942165ffd44feceba6ea63bee6b8b33295b76d8eacde2dd589546",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.prefab.meta": "69fed40363f15fb6e9229eafcd6c39c7673ccc80cbef63c3c0e34505ebd768a3",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.anim": "bb1ddfe7ef05bc82e40efc555cdce8163b27bfbaa3290de40ef02b41f3a77426",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.anim.meta": "78be646ecf5173b06ab1aef41faa1f4401919c7c4bdb759914a343037486c1dd",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.prefab": "ca887a65502720aeab49c7dd4686d2d18cc396267b1d98c97018dd390244e496",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.prefab.meta": "a31616d066c1aa2bf8c7924fec84bd502ea2077b6b793bbfc097cb8022f63a80",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/CommonBattle.atlas.png": "e33df7e64a3ce62797afe64df9a7a1214513ae5d8983d9514a7e75b2c77ddd22",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/CommonBattle.atlas.png.meta": "4d9dcf8b2eb35eb6433ef56cc2ece12bf3ccb11a0ca3ff4f8c6b06a138d7bdc3",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/SkillName.anim": "f7229a815c4032d97855b3e90e97a58f83ed176fedac2b71cc9f9180038aa3ce",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/SkillName.anim.meta": "85b1269450629238362bc0444f0eb23c63d4d9acc9432cbc2831964917afee1b",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/SkillName.prefab": "1fe078ae550668c637c6364c13c8e4b089ee73494e759a9df38780634fd9ec3d",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/SkillName.prefab.meta": "6193daaedb0b2c04f9b9736f60c8dbb32e8c05064b733eb8a2972f537b435bcd"
+    }
+  },
+  {
+    "operation": "battle-numbers",
+    "result": {
+      "dryRun": false,
+      "mechanism": "BattleUtility.ShowTextComponent + native bitmap metrics + style FIFO + independent UI clock",
+      "fontAtlasSha256": "5be0a2afa49d92e21b3dec175905a6eac932e00dda64d64e315a107ba1079d89",
+      "modelMounts": [
+        {
+          "modelId": 125,
+          "model": "hero_20025",
+          "point": [
+            0.0,
+            1.399999976158142,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/hero_20025/hero_20025.prefab.json",
+          "sourceSha256": "4873fb5678bbe940586aaa61298a7f82f228650ffdeb230e6a6a2e47135eb479"
+        },
+        {
+          "modelId": 129,
+          "model": "hero_20029",
+          "point": [
+            0.0,
+            1.399999976158142,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/hero_20029/hero_20029.prefab.json",
+          "sourceSha256": "678670b9aef072e6714aa4a45e5b713934eedc5d9844a95e04a1e3dd6fbd8889"
+        },
+        {
+          "modelId": 133,
+          "model": "hero_20033",
+          "point": [
+            0.0,
+            1.399999976158142,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/hero_20033/hero_20033.prefab.json",
+          "sourceSha256": "901f9633d0d50ea314c25aa2d946631448e19d02aa0e7987f8208db3168766e5"
+        },
+        {
+          "modelId": 30001,
+          "model": "moster_1_yezhu",
+          "point": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.prefab.json",
+          "sourceSha256": "bb010c5cfd03a9e25aaa73490f8820e9052e5fb6765c05c0b306409654213d67"
+        },
+        {
+          "modelId": 30005,
+          "model": "moster_33_heilang",
+          "point": [
+            0.03799999877810478,
+            1.0,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_33_heilang/moster_33_heilang.prefab.json",
+          "sourceSha256": "a38396fb8e3e0f1e1c07f6449781f491baacad29cdd29e07add8afc007c6322b"
+        },
+        {
+          "modelId": 30006,
+          "model": "moster_5_chailangren",
+          "point": [
+            0.09200000017881393,
+            1.2999999523162842,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_5_chailangren/moster_5_chailangren.prefab.json",
+          "sourceSha256": "2f9f83e03074ac59f527c5775be1bd9052b12d3c837742950be0b3d9be626696"
+        },
+        {
+          "modelId": 50001,
+          "model": "moster_3_chailangren",
+          "point": [
+            0.0,
+            1.399999976158142,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_3_chailangren/moster_3_chailangren.prefab.json",
+          "sourceSha256": "fe91ccb1ac7519cd94ec25fe765ca56820cf220238d8bc20e8a97988deb8603b"
+        },
+        {
+          "modelId": 30003,
+          "model": "moster_37_zhizhu",
+          "point": [
+            0.03799999877810478,
+            1.2899999618530273,
+            0.0
+          ],
+          "source": "extracted-resources/assets/data/spines/moster_37_zhizhu/moster_37_zhizhu.prefab.json",
+          "sourceSha256": "4a7d1990cf67b694d65cb6fbf42c98eb61d19a0656cea1e69ada6d8290eacfde"
+        }
+      ],
+      "components": [
+        {
+          "name": "BattleText_Damage",
+          "duration": 1.45833337,
+          "tracks": 14
+        },
+        {
+          "name": "BattleText_Heal",
+          "duration": 1.29166675,
+          "tracks": 7
+        },
+        {
+          "name": "BattleText_Common",
+          "duration": 1.45833349,
+          "tracks": 22
+        },
+        {
+          "name": "SkillName",
+          "duration": 0.75,
+          "tracks": 3
+        },
+        {
+          "name": "BattleText_Buff",
+          "duration": 1.25,
+          "tracks": 8
+        }
+      ]
+    },
+    "files": {
+      "client/Assets/Data/Widgets/BattleEntry/UIFight.prefab": "c01245905628850a4b338f7f9ec05a06e637574c5649961c2465d3f05d3f5049",
+      "client/Assets/Data/Scenes/FirstBattle/map_0.prefab": "05210a23daa1e5a6860664d8c87f890cb5421e1798ec01cbbff35bdbfc6a5baa",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Buff.anim": "434963f4a6548216675849c2a4ba534ecebe9670d0e0ffb4b5e3442c201d1d2c",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Buff.anim.meta": "c60d4ec607195c781d99bfec55cf682242e2dfb719f46dbd9ed9c7bc6e8cdf73",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Buff.prefab": "12f0a68402fcf3b6ed9c4d7dd19673b90cabc17f4f83cb4f23eae4ff0178c224",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Buff.prefab.meta": "87af9549060c4fdb90ead46a031deeadb72d0e981b7768c784eea1fd33dda759",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.anim": "8752ffcb9885ce0c8d64edfc75fc947ba8022c226d5009aad9537bb46eace417",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.anim.meta": "9479272eb9fb61a912e365f88f441b7d606d2a55cf8233b2a05d0a16424eaedd",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.prefab": "d8e0cc3c2040bcb1274b1646ea0ab4511a76b840de7837c148dc972a964b290e",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.prefab.meta": "61b87b5168a3586b32e584ca3eba29e6638b81a772a35cc5d1625ccae77f3dc9",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.anim": "6da77af2b96a3ca28990d4a1cfd7a4da8fce9d3885c17e83245380733755717c",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.anim.meta": "cb140aeb242676fd961df81f90998f69af147313c15c1562e5889049073b62f2",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.prefab": "84b905d387b942165ffd44feceba6ea63bee6b8b33295b76d8eacde2dd589546",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.prefab.meta": "69fed40363f15fb6e9229eafcd6c39c7673ccc80cbef63c3c0e34505ebd768a3",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.anim": "bb1ddfe7ef05bc82e40efc555cdce8163b27bfbaa3290de40ef02b41f3a77426",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.anim.meta": "78be646ecf5173b06ab1aef41faa1f4401919c7c4bdb759914a343037486c1dd",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.prefab": "ca887a65502720aeab49c7dd4686d2d18cc396267b1d98c97018dd390244e496",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.prefab.meta": "a31616d066c1aa2bf8c7924fec84bd502ea2077b6b793bbfc097cb8022f63a80",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/CommonBattle.atlas.png": "e33df7e64a3ce62797afe64df9a7a1214513ae5d8983d9514a7e75b2c77ddd22",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/CommonBattle.atlas.png.meta": "4d9dcf8b2eb35eb6433ef56cc2ece12bf3ccb11a0ca3ff4f8c6b06a138d7bdc3",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/SkillName.anim": "f7229a815c4032d97855b3e90e97a58f83ed176fedac2b71cc9f9180038aa3ce",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/SkillName.anim.meta": "85b1269450629238362bc0444f0eb23c63d4d9acc9432cbc2831964917afee1b",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/SkillName.prefab": "1fe078ae550668c637c6364c13c8e4b089ee73494e759a9df38780634fd9ec3d",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/SkillName.prefab.meta": "6193daaedb0b2c04f9b9736f60c8dbb32e8c05064b733eb8a2972f537b435bcd"
+    }
+  },
+  {
+    "operation": "battle-numbers-audit",
+    "result": {
+      "path": "../tools/first-battle/fidelity/battle-text-source/native-audit.json",
+      "components": 5
+    },
+    "files": {
+      "client/Assets/Data/Widgets/BattleEntry/UIFight.prefab": "c01245905628850a4b338f7f9ec05a06e637574c5649961c2465d3f05d3f5049",
+      "client/Assets/Data/Scenes/FirstBattle/map_0.prefab": "05210a23daa1e5a6860664d8c87f890cb5421e1798ec01cbbff35bdbfc6a5baa",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Buff.anim": "434963f4a6548216675849c2a4ba534ecebe9670d0e0ffb4b5e3442c201d1d2c",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Buff.anim.meta": "c60d4ec607195c781d99bfec55cf682242e2dfb719f46dbd9ed9c7bc6e8cdf73",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Buff.prefab": "12f0a68402fcf3b6ed9c4d7dd19673b90cabc17f4f83cb4f23eae4ff0178c224",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Buff.prefab.meta": "87af9549060c4fdb90ead46a031deeadb72d0e981b7768c784eea1fd33dda759",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.anim": "8752ffcb9885ce0c8d64edfc75fc947ba8022c226d5009aad9537bb46eace417",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.anim.meta": "9479272eb9fb61a912e365f88f441b7d606d2a55cf8233b2a05d0a16424eaedd",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.prefab": "d8e0cc3c2040bcb1274b1646ea0ab4511a76b840de7837c148dc972a964b290e",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Common.prefab.meta": "61b87b5168a3586b32e584ca3eba29e6638b81a772a35cc5d1625ccae77f3dc9",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.anim": "6da77af2b96a3ca28990d4a1cfd7a4da8fce9d3885c17e83245380733755717c",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.anim.meta": "cb140aeb242676fd961df81f90998f69af147313c15c1562e5889049073b62f2",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.prefab": "84b905d387b942165ffd44feceba6ea63bee6b8b33295b76d8eacde2dd589546",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Damage.prefab.meta": "69fed40363f15fb6e9229eafcd6c39c7673ccc80cbef63c3c0e34505ebd768a3",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.anim": "bb1ddfe7ef05bc82e40efc555cdce8163b27bfbaa3290de40ef02b41f3a77426",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.anim.meta": "78be646ecf5173b06ab1aef41faa1f4401919c7c4bdb759914a343037486c1dd",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.prefab": "ca887a65502720aeab49c7dd4686d2d18cc396267b1d98c97018dd390244e496",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/BattleText_Heal.prefab.meta": "a31616d066c1aa2bf8c7924fec84bd502ea2077b6b793bbfc097cb8022f63a80",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/CommonBattle.atlas.png": "e33df7e64a3ce62797afe64df9a7a1214513ae5d8983d9514a7e75b2c77ddd22",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/CommonBattle.atlas.png.meta": "4d9dcf8b2eb35eb6433ef56cc2ece12bf3ccb11a0ca3ff4f8c6b06a138d7bdc3",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/SkillName.anim": "f7229a815c4032d97855b3e90e97a58f83ed176fedac2b71cc9f9180038aa3ce",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/SkillName.anim.meta": "85b1269450629238362bc0444f0eb23c63d4d9acc9432cbc2831964917afee1b",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/SkillName.prefab": "1fe078ae550668c637c6364c13c8e4b089ee73494e759a9df38780634fd9ec3d",
+      "client/Assets/Data/Widgets/BattleEntry/Numbers/SkillName.prefab.meta": "6193daaedb0b2c04f9b9736f60c8dbb32e8c05064b733eb8a2972f537b435bcd"
+    }
+  }
+]

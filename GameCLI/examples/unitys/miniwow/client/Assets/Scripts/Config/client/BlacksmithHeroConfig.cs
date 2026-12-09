@@ -25,6 +25,60 @@ namespace Config
         public int NameTextID { get; private set; }
 
         /// <summary>
+        /// InitialStar
+        /// </summary>
+        [JsonProperty]
+        public int InitialStar { get; private set; }
+
+        /// <summary>
+        /// BaseAttack
+        /// </summary>
+        [JsonProperty]
+        public int BaseAttack { get; private set; }
+
+        /// <summary>
+        /// BaseHealth
+        /// </summary>
+        [JsonProperty]
+        public int BaseHealth { get; private set; }
+
+        /// <summary>
+        /// BaseArmor
+        /// </summary>
+        [JsonProperty]
+        public int BaseArmor { get; private set; }
+
+        /// <summary>
+        /// HeadIconPath
+        /// </summary>
+        [JsonProperty]
+        public string HeadIconPath { get; private set; }
+
+        /// <summary>
+        /// HeadFramePath
+        /// </summary>
+        [JsonProperty]
+        public string HeadFramePath { get; private set; }
+
+        /// <summary>
+        /// TradeIconPath
+        /// </summary>
+        [JsonProperty]
+        public string TradeIconPath { get; private set; }
+
+        /// <summary>
+        /// EmptyWeaponPath
+        /// </summary>
+        [JsonProperty]
+        public string EmptyWeaponPath { get; private set; }
+
+        /// <summary>
+        /// BaseLevel
+        /// </summary>
+        [JsonProperty]
+        public int BaseLevel { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BlacksmithHero exists)

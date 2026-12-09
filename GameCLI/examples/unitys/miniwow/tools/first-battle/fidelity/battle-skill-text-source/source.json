@@ -1,0 +1,722 @@
+{
+  "status": "decoded-original-inputs-only; Unity remains exclusively owned by independent reviewer",
+  "packages": [
+    {
+      "name": "Common",
+      "id": "g1d8o2bx",
+      "path": "extracted-resources/assets/data/ui/atlas/common/common_fui.bytes",
+      "version": 7,
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    {
+      "name": "CommonBattle",
+      "id": "f4fyhjf4",
+      "path": "extracted-resources/assets/data/ui/atlas/commonbattle/commonbattle_fui.bytes",
+      "version": 7,
+      "sha256": "de96d5cf8f60495de5767e2f79447224108d1c3698ea82cd2755d5ce72dea91c"
+    },
+    {
+      "name": "GroupBattle",
+      "id": "e7vj4cmj",
+      "path": "extracted-resources/assets/data/ui/atlas/groupbattle/groupbattle_fui.bytes",
+      "version": 7,
+      "sha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a"
+    }
+  ],
+  "components": [
+    {
+      "package": "f4fyhjf4",
+      "id": "i0gmbk34pv",
+      "name": "BattleText_Buff",
+      "width": 30,
+      "height": 30,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 6,
+          "source": null,
+          "package": "f4fyhjf4",
+          "id": "n0_bznk",
+          "name": "title",
+          "x": 15,
+          "y": 15,
+          "size": [
+            100,
+            34
+          ],
+          "scale": [
+            0.75,
+            0.75
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 24,
+            "color": [
+              255,
+              43,
+              43,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": true,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 4,
+              "controller": 0
+            }
+          ],
+          "colorGear": {
+            "controller": 0,
+            "values": {
+              "1": {
+                "color": [
+                  255,
+                  43,
+                  43,
+                  255
+                ],
+                "stroke": [
+                  0,
+                  0,
+                  0,
+                  255
+                ]
+              },
+              "2": {
+                "color": [
+                  79,
+                  236,
+                  24,
+                  255
+                ],
+                "stroke": [
+                  0,
+                  0,
+                  0,
+                  255
+                ]
+              }
+            },
+            "default": null
+          }
+        }
+      ],
+      "controllers": [
+        {
+          "name": "type",
+          "autoRadio": false,
+          "pages": [
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "name": "in",
+          "options": 2,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.375,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "value": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.1666666716337204,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.0,
+                0.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.375,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": -1.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": -50.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.1666666716337204,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.1666666716337204,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                0.699999988079071,
+                0.699999988079071
+              ],
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.875,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.375,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.875,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.375,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": -50.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": -88.0,
+                "percent": false
+              },
+              "path": []
+            }
+          ]
+        },
+        {
+          "name": "t1",
+          "options": 0,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 0.5,
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "value": [
+                0.30000001192092896,
+                0.30000001192092896
+              ]
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "value": [
+                0.30000001192092896,
+                0.30000001192092896
+              ]
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.1666666716337204,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.30000001192092896,
+                0.30000001192092896
+              ],
+              "to": [
+                0.10000000149011612,
+                0.10000000149011612
+              ],
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.4166666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": -1.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": -13.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.1666666716337204,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.125,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.10000000149011612,
+                0.10000000149011612
+              ],
+              "to": [
+                0.5,
+                0.5
+              ],
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.2083333432674408,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.5,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2916666865348816,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.125,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.5,
+                0.5
+              ],
+              "to": [
+                1.2000000476837158,
+                1.2000000476837158
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.4166666865348816,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.125,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.2000000476837158,
+                1.2000000476837158
+              ],
+              "to": [
+                0.550000011920929,
+                0.550000011920929
+              ],
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.5,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.5833333730697632,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.5416666865348816,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.1666666716337204,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.550000011920929,
+                0.550000011920929
+              ],
+              "to": [
+                0.75,
+                0.75
+              ],
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 1.0833333730697632,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.375,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 1.0833333730697632,
+              "target": 0,
+              "name": "title",
+              "label": null,
+              "duration": 0.375,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": -13.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": -54.0,
+                "percent": false
+              },
+              "path": []
+            }
+          ]
+        }
+      ],
+      "relations": []
+    },
+    {
+      "package": "f4fyhjf4",
+      "id": "uapzbk34d1",
+      "name": "SkillName",
+      "width": 30,
+      "height": 30,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 0,
+          "source": "jmcibk34d2",
+          "package": "f4fyhjf4",
+          "id": "n1_jmci",
+          "name": "n1",
+          "x": -69,
+          "y": -1,
+          "sourceName": "expl_bg_34",
+          "sourceSize": [
+            169,
+            32
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "f4fyhjf4",
+          "id": "n0_uapz",
+          "name": "title",
+          "x": -34,
+          "y": 0,
+          "size": [
+            98,
+            26
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 18,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [
+        {
+          "name": "in",
+          "options": 2,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 1,
+              "name": "title",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.2083333432674408,
+              "target": 1,
+              "name": "title",
+              "label": null,
+              "duration": 0.3333333432674408,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.5416666865348816,
+              "target": 1,
+              "name": "title",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            }
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "methods": [
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Battle/BattleUtility.cs",
+      "sha256": "702c4592570c27d0fb2c189d5f9196feb79d1c9781deb6e91a2a054967eae42f"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Battle/BattleCharacterEntity.cs",
+      "sha256": "50f276ac540a2a8f255cba1d4bbb5cc6e5879b38e530b2f34b6daea9a3c13b31"
+    }
+  ]
+}

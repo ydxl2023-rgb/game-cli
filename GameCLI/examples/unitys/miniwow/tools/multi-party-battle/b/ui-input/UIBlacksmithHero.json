@@ -1,0 +1,445 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIBlacksmithHero",
+  "referenceResolution": {
+    "width": 980,
+    "height": 242
+  },
+  "nodes": [
+    {
+      "id": "UIBlacksmithHero",
+      "name": "UIBlacksmithHero",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 979.5,
+        "height": 241.5
+      },
+      "children": [
+        {
+          "id": "Card",
+          "name": "Card",
+          "element": "Image",
+          "rect": {
+            "x": 0,
+            "y": 7.5,
+            "width": 979.5,
+            "height": 229.5
+          },
+          "children": []
+        },
+        {
+          "id": "HeadFrame",
+          "name": "HeadFrame",
+          "element": "Image",
+          "rect": {
+            "x": 4.5,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "children": []
+        },
+        {
+          "id": "HeadMask",
+          "name": "HeadMask",
+          "element": "Image",
+          "rect": {
+            "x": -35.1,
+            "y": -40.8,
+            "width": 271.2,
+            "height": 271.2
+          },
+          "children": [
+            {
+              "id": "Head",
+              "name": "Head",
+              "element": "Image",
+              "rect": {
+                "x": -35.1,
+                "y": -40.8,
+                "width": 271.2,
+                "height": 271.2
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "TradeIcon",
+          "name": "TradeIcon",
+          "element": "Image",
+          "rect": {
+            "x": 15.3,
+            "y": 3.6,
+            "width": 60,
+            "height": 58.8
+          },
+          "children": []
+        },
+        {
+          "id": "LevelShield",
+          "name": "LevelShield",
+          "element": "Image",
+          "rect": {
+            "x": 118.5,
+            "y": 104.4,
+            "width": 84,
+            "height": 84
+          },
+          "children": [
+            {
+              "id": "Level",
+              "name": "Level",
+              "element": "Text",
+              "rect": {
+                "x": 124.5,
+                "y": 123.6,
+                "width": 72,
+                "height": 43.2
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 31,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            }
+          ]
+        },
+        {
+          "id": "FirstStarVisible",
+          "name": "FirstStarVisible",
+          "element": "Container",
+          "rect": {
+            "x": 15.3,
+            "y": 142.8,
+            "width": 48,
+            "height": 48
+          },
+          "children": [
+            {
+              "id": "FirstStar",
+              "name": "FirstStar",
+              "element": "Image",
+              "rect": {
+                "x": 15.3,
+                "y": 142.8,
+                "width": 48,
+                "height": 48
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "SecondStarVisible",
+          "name": "SecondStarVisible",
+          "element": "Container",
+          "rect": {
+            "x": 63.3,
+            "y": 142.8,
+            "width": 48,
+            "height": 48
+          },
+          "children": [
+            {
+              "id": "SecondStar",
+              "name": "SecondStar",
+              "element": "Image",
+              "rect": {
+                "x": 63.3,
+                "y": 142.8,
+                "width": 48,
+                "height": 48
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ThirdStarVisible",
+          "name": "ThirdStarVisible",
+          "element": "Container",
+          "rect": {
+            "x": 111.3,
+            "y": 142.8,
+            "width": 48,
+            "height": 48
+          },
+          "children": [
+            {
+              "id": "ThirdStar",
+              "name": "ThirdStar",
+              "element": "Image",
+              "rect": {
+                "x": 111.3,
+                "y": 142.8,
+                "width": 48,
+                "height": 48
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "NameText",
+          "name": "NameText",
+          "element": "Text",
+          "rect": {
+            "x": 195,
+            "y": 22.5,
+            "width": 241.5,
+            "height": 54
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "left",
+            "color": "#3E2C1E"
+          }
+        },
+        {
+          "id": "PowerIcon",
+          "name": "PowerIcon",
+          "element": "Image",
+          "rect": {
+            "x": 438,
+            "y": 30,
+            "width": 43.5,
+            "height": 43.5
+          },
+          "children": []
+        },
+        {
+          "id": "Power",
+          "name": "Power",
+          "element": "Text",
+          "rect": {
+            "x": 484.5,
+            "y": 22.5,
+            "width": 231,
+            "height": 54
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "left",
+            "color": "#3E2C1E"
+          }
+        },
+        {
+          "id": "GoldIcon",
+          "name": "GoldIcon",
+          "element": "Image",
+          "rect": {
+            "x": 721.5,
+            "y": 28.5,
+            "width": 43.5,
+            "height": 43.5
+          },
+          "children": []
+        },
+        {
+          "id": "HeroGold",
+          "name": "HeroGold",
+          "element": "Text",
+          "rect": {
+            "x": 768,
+            "y": 22.5,
+            "width": 211.5,
+            "height": 54
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "left",
+            "color": "#3E2C1E"
+          }
+        },
+        {
+          "id": "EquipmentPanel",
+          "name": "EquipmentPanel",
+          "element": "Image",
+          "rect": {
+            "x": 238.5,
+            "y": 81,
+            "width": 516,
+            "height": 129
+          },
+          "children": []
+        },
+        {
+          "id": "EquipmentVisible",
+          "name": "EquipmentVisible",
+          "element": "Container",
+          "rect": {
+            "x": 439.5,
+            "y": 88.5,
+            "width": 120,
+            "height": 120
+          },
+          "children": [
+            {
+              "id": "EquipmentFrame",
+              "name": "EquipmentFrame",
+              "element": "Image",
+              "rect": {
+                "x": 441.75,
+                "y": 90,
+                "width": 115.5,
+                "height": 117.75
+              },
+              "children": []
+            },
+            {
+              "id": "Equipment",
+              "name": "Equipment",
+              "element": "Image",
+              "rect": {
+                "x": 441.75,
+                "y": 88.5,
+                "width": 115.5,
+                "height": 121.5
+              },
+              "children": []
+            },
+            {
+              "id": "EquipmentTier",
+              "name": "EquipmentTier",
+              "element": "Text",
+              "rect": {
+                "x": 438,
+                "y": 87.75,
+                "width": 51.75,
+                "height": 31.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 18,
+                "alignment": "left",
+                "color": "#3E2C1E"
+              }
+            },
+            {
+              "id": "EquipmentSmile",
+              "name": "EquipmentSmile",
+              "element": "Image",
+              "rect": {
+                "x": 510,
+                "y": 147,
+                "width": 63,
+                "height": 63
+              },
+              "children": []
+            },
+            {
+              "id": "EquipmentStar",
+              "name": "EquipmentStar",
+              "element": "Image",
+              "rect": {
+                "x": 484.5,
+                "y": 169.5,
+                "width": 30,
+                "height": 30
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "EmptyWeaponVisible",
+          "name": "EmptyWeaponVisible",
+          "element": "Container",
+          "rect": {
+            "x": 439.5,
+            "y": 88.5,
+            "width": 120,
+            "height": 120
+          },
+          "children": [
+            {
+              "id": "EmptyWeapon",
+              "name": "EmptyWeapon",
+              "element": "Image",
+              "rect": {
+                "x": 439.5,
+                "y": 89.25,
+                "width": 119.25,
+                "height": 118.5
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "DealClick",
+          "name": "DealClick",
+          "element": "Button",
+          "rect": {
+            "x": 774,
+            "y": 112.5,
+            "width": 174,
+            "height": 91.5
+          },
+          "children": [
+            {
+              "id": "DealLabel",
+              "name": "DealLabel",
+              "element": "Text",
+              "rect": {
+                "x": 820.5,
+                "y": 124.5,
+                "width": 81,
+                "height": 52.5
+              },
+              "children": [],
+              "text": {
+                "content": "交易",
+                "fontSize": 37,
+                "alignment": "left",
+                "color": "#3E2C1E"
+              }
+            }
+          ]
+        },
+        {
+          "id": "EquipmentTitle",
+          "name": "EquipmentTitle",
+          "element": "Image",
+          "rect": {
+            "x": 238.5,
+            "y": 81,
+            "width": 133.5,
+            "height": 42
+          },
+          "children": []
+        },
+        {
+          "id": "EquipmentLabel",
+          "name": "EquipmentLabel",
+          "element": "Text",
+          "rect": {
+            "x": 246,
+            "y": 81,
+            "width": 114,
+            "height": 39
+          },
+          "children": [],
+          "text": {
+            "content": "当前装备",
+            "fontSize": 27,
+            "alignment": "center",
+            "color": "#F0DDB8"
+          }
+        }
+      ]
+    }
+  ]
+}

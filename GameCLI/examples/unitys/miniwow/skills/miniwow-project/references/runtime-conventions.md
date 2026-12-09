@@ -1,5 +1,9 @@
 # Miniwow 当前运行时约定
 
+2026-12-05序列化兼容补充：FightReport.Capture及村庄存档通过Newtonsoft JSON复制/恢复，FightAction只读字段的构造参数名属于现有JSON契约。为遵循命名规范改参数时，须用目标版本支持的JsonProperty明确保持原键，并对真实旧战报、整档和Capture执行往返回归；仅token或直接构造等价不能证明该契约保持。具体故障及修复见[第三章实施依据](../../../tools/chapter-three/MECHANISMS.md)。
+
+涉及新页面、Fancy列表或Widget集成时，先参考[UI生成与集成经验](ui-integration-lessons.md)：尽早验证真实入口、单项交互和关闭重开，集中检查schema、创建顺序及绑定注册，再扩充并按差异复验。已完成页面继续增量推进，不因本经验重做整页。
+
 2026-11-25 整理。这里记录当前产品决定，旧 IMPLEMENTATION/研究记录仍可追溯，但不能作为恢复旧架构的依据。
 
 ## 入口链路
@@ -25,7 +29,7 @@ OnDetive 取消订阅后调用 UninstallHome，取消初始化协程、关闭所
 |RuntimeManager : XSimpleSingleton|按类型创建、查询、释放 Runtime|替代业务 System、永久保留退出场景|
 |HomeScene/HomeNavigation|序列化场景引用、输入/导航适配|复制实体规则或跨系统访问|
 
-CreateRuntime 复用活动实例；DestroyRuntime 先移出活动注册，再 Shutdown，待 IsStopped 后销毁组件。DontDestroyOnLoad 保障异步清理，不表示返回登录后继续运行。GamePlugin 关闭清理剩余 Runtime。未来 FightRuntime 继承 GameRuntime；目前不预建战斗实现。
+CreateRuntime 复用活动实例；DestroyRuntime 先移出活动注册，再 Shutdown，待 IsStopped 后销毁组件。DontDestroyOnLoad 保障异步清理，不表示返回登录后继续运行。GamePlugin 关闭清理剩余 Runtime。FightRuntime 已继承 GameRuntime，负责战场与播放生命周期，结算和回城按[集结战斗约定](group-battle.md)核对。
 
 扩展 Runtime 时，重写 InitStateMachine 必须先调用基类注册公共状态，再注册业务状态。启动失败、加载中取消及正常退出最终都必须到达 Stopped，否则管理器会永久等待销毁。加载和清理所需场景路径在启动时从配置取得并由 Runtime 持有，不依赖退出时配置表仍可用；验收必须包含失败启动和加载中退出。
 

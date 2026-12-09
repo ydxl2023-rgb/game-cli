@@ -1,0 +1,37 @@
+{
+  "implementationIndependent": true,
+  "candidateSha256": "c3ca415164ada893abeb9a4538016ad5fc9151eebb058d01be4ecc5d9d86aaad",
+  "passed": true,
+  "scope": "Actual paid cancellation/restart/stale A→new B and one paid member-render fault/normal next attempt recovery only. Swap terminal independent re-audit and tax continuation have separate records; whole172825 still retains tool failure.",
+  "naturalSourceEvidence": false,
+  "raw": [
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-172825-party-dungeon-runtime-declared-boundaries\\020-actual-retired-A-against-current-random-B.json",
+      "sha256": "c7b56863fb92a9b0ceaa0f7dab9dcb3e6ffecbebe95f5ed20eac1600bf2f768b"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-172825-party-dungeon-runtime-declared-boundaries\\024-paid-cancel-scoped-result.json",
+      "sha256": "da439197f770be6b539d02e96d6ee95663760fb941102b4760e44c76cc6aac61"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-172825-party-dungeon-runtime-declared-boundaries\\035-declared-paid-render-model-fault.json",
+      "sha256": "5b804823b88c6ea7b728ec73e453a49e1014f24bf86e0c457493ada5809f9940"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-172825-party-dungeon-runtime-declared-boundaries\\040-actual-fight-owner-after-natural-unload.json",
+      "sha256": "54e0ff77e79df36c8e3cf01c5908a6a2a648c30f131283a0a1164520466f2afd"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-172825-party-dungeon-runtime-declared-boundaries\\041-declared-model-fault-original-console.json",
+      "sha256": "bdf8f762d058b193572ae0e5663de4279aea71a8940c2a120603767cc53eb32d"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-172825-party-dungeon-runtime-declared-boundaries\\052-model-failure-recovery-original-play-console.json",
+      "sha256": "fe2d98c118b96ebbeeb47503bc7c9436d0313454e94ee50437eddf956e8743fd"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-172825-party-dungeon-runtime-declared-boundaries\\restoration-summary.json",
+      "sha256": "b0ea1c7aaaa6cc8d7b2e1cb4c4c89ae54010c8249d8f9edc6a0d1d2a52fe5e35"
+    }
+  ]
+}

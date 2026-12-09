@@ -1,0 +1,159 @@
+{
+  "controllers": [
+    {
+      "name": "button",
+      "autoRadio": false,
+      "pages": [
+        [
+          "0",
+          "up"
+        ],
+        [
+          "1",
+          "down"
+        ]
+      ]
+    },
+    {
+      "name": "color",
+      "autoRadio": false,
+      "pages": [
+        [
+          "0",
+          "蓝"
+        ],
+        [
+          "1",
+          "黄"
+        ],
+        [
+          "2",
+          "红"
+        ],
+        [
+          "7",
+          "绿"
+        ],
+        [
+          "3",
+          "灰"
+        ]
+      ]
+    },
+    {
+      "name": "line",
+      "autoRadio": false,
+      "pages": [
+        [
+          "0",
+          "单行"
+        ],
+        [
+          "1",
+          "两行"
+        ]
+      ]
+    },
+    {
+      "name": "enough",
+      "autoRadio": false,
+      "pages": [
+        [
+          "0",
+          "不够"
+        ],
+        [
+          "1",
+          "够"
+        ]
+      ]
+    }
+  ],
+  "title": {
+    "kind": 6,
+    "source": null,
+    "package": "g1d8o2bx",
+    "id": "n4_i0tz",
+    "name": "title",
+    "x": 139,
+    "y": 50,
+    "size": [
+      210,
+      62
+    ],
+    "pivot": [
+      0.5,
+      0.5,
+      true
+    ],
+    "alpha": 1.0,
+    "rotation": 0.0,
+    "visible": true,
+    "touchable": true,
+    "gray": false,
+    "relations": [
+      {
+        "target": -1,
+        "kinds": [
+          [
+            3,
+            false
+          ],
+          [
+            10,
+            false
+          ]
+        ]
+      }
+    ],
+    "textFormat": {
+      "font": "HanYiJingKai",
+      "size": 46,
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "align": 1,
+      "vertical": 1,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 3,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false,
+      "outline": [
+        [
+          10,
+          74,
+          124,
+          255
+        ],
+        2.0
+      ]
+    },
+    "text": "确定",
+    "gears": [
+      {
+        "kind": 1,
+        "controller": 2
+      },
+      {
+        "kind": 4,
+        "controller": 1
+      },
+      {
+        "kind": 9,
+        "controller": 2,
+        "values": {
+          "0": 46,
+          "1": 36
+        },
+        "default": null
+      }
+    ]
+  }
+}

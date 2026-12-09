@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 106, in protected_case
+    self.wait_read(lambda: self.reliability("LoginReady").lower() == "true", "normal Login")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 197, in wait_read
+    return self.wait(read, description, timeout)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 188, in wait
+    raise RuntimeError("Timed out: " + description)
+RuntimeError: Timed out: normal Login

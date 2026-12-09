@@ -1,0 +1,57 @@
+{
+  "status": "passed-native-channel-audit-only",
+  "actualSha256": "df46272aa9a40b5cb7c5dec450d0f903eecbe7e3ce37545a0a1fdd75e01ab456",
+  "components": [
+    {
+      "name": "BattleText_Damage",
+      "samples": 1001,
+      "maximumAbsoluteError": {
+        "x": 0,
+        "y": 1.608672563691016e-05,
+        "scale": 1.5080932824762527e-07,
+        "alpha": 2.7073242114816765e-07
+      }
+    },
+    {
+      "name": "BattleText_Heal",
+      "samples": 1001,
+      "maximumAbsoluteError": {
+        "x": 2.289999999760539e-05,
+        "y": 1.578669433399682e-05,
+        "scale": 1.590384615113294e-07,
+        "alpha": 2.6074675885112697e-07
+      }
+    },
+    {
+      "name": "BattleText_Common",
+      "samples": 1001,
+      "maximumAbsoluteError": {
+        "x": 1.6381893743755427e-06,
+        "y": 0.00012183985532665531,
+        "scale": 1.236328155407307e-07,
+        "alpha": 1.30791258046159e-07
+      }
+    },
+    {
+      "name": "SkillName",
+      "samples": 1001,
+      "maximumAbsoluteError": {
+        "x": 0,
+        "y": 0,
+        "scale": 0,
+        "alpha": 2.731089620011673e-07
+      }
+    },
+    {
+      "name": "BattleText_Buff",
+      "samples": 1001,
+      "maximumAbsoluteError": {
+        "x": 0,
+        "y": 1.5666666655533845e-05,
+        "scale": 4.629142296153077e-07,
+        "alpha": 2.1111111142557704e-07
+      }
+    }
+  ],
+  "limits": "Not a dynamic-font glyph/mesh or source-video pixel acceptance."
+}

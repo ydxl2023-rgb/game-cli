@@ -52,6 +52,30 @@ public sealed class HomeRuntime : GameRuntime
         return base.Startup();
     }
 
+    /// <summary>Starts scene initialization through the serialized scene worker.</summary>
+    protected override void OnLoadEnter()
+    {
+        RequestTransition();
+    }
+
+    /// <summary>Reports that the authored scene and actors are available.</summary>
+    protected override void OnReadyEnter()
+    {
+        opening = new HomeOpeningRuntime(context);
+        village = new HomeVillageRuntime(context);
+        recruitment = new HomeRecruitRuntime(context.GetRecruitment());
+        Debug.Log("MINIWOW_TOWN_READY");
+    }
+
+    /// <summary>Advances opening execution while the scene is ready.</summary>
+    /// <param name="deltaTime">Elapsed simulation seconds.</param>
+    protected override void OnReadyUpdate(float deltaTime)
+    {
+        opening.Tick(deltaTime);
+        village.Tick(deltaTime);
+        recruitment.Tick();
+    }
+
     /// <summary>Accepts a building interaction without changing building ownership or level.</summary>
     /// <param name="buildingId">Stable building instance identifier.</param>
     /// <returns>Whether the authored NPC route was started.</returns>
@@ -112,9 +136,10 @@ public sealed class HomeRuntime : GameRuntime
     }
 
     /// <summary>Starts hospital navigation using the existing player movement adapter.</summary>
-    public void NavigateHospital()
+    /// <param name="action">Optional guide owning the hospital's existing destination.</param>
+    public void NavigateHospital(TaskPresentationAction action = null)
     {
-        village.NavigateHospital();
+        village.NavigateHospital(action);
     }
 
     /// <summary>Starts the configured resident route for a task presentation.</summary>
@@ -191,33 +216,30 @@ public sealed class HomeRuntime : GameRuntime
         context.FocusFacility(buildingId);
     }
 
-    /// <summary>Starts scene initialization through the serialized scene worker.</summary>
-    protected override void OnLoadEnter()
+    /// <summary>Transfers gathering camera ownership to the existing Home scene.</summary>
+    /// <param name="visible">Whether the battle entrance owns the camera.</param>
+    public void FocusGathering(bool visible)
     {
-        RequestTransition();
+        context.FocusGathering(visible);
     }
 
-    /// <summary>Reports that the authored scene and actors are available.</summary>
-    protected override void OnReadyEnter()
+    /// <summary>Reads the existing scene's deployment presentation without duplicating its state.</summary>
+    /// <returns>Whether the camp is currently used for deployment.</returns>
+    public bool IsGatheringPresented()
     {
-        opening = new HomeOpeningRuntime(context);
-        village = new HomeVillageRuntime(context);
-        recruitment = new HomeRecruitRuntime(context.GetRecruitment());
-        Debug.Log("MINIWOW_TOWN_READY");
+        return context.IsGatheringPresented();
     }
 
-    /// <summary>Advances opening execution while the scene is ready.</summary>
-    /// <param name="deltaTime">Elapsed simulation seconds.</param>
-    protected override void OnReadyUpdate(float deltaTime)
+    /// <summary>Completes the original camp camera transition without changing party data.</summary>
+    public void FinishGathering()
     {
-        opening.Tick(deltaTime);
-        village.Tick(deltaTime);
-        recruitment.Tick();
+        context.FinishGathering();
     }
 
     /// <summary>Stops gestures immediately before asynchronous scene release.</summary>
     protected override void OnUnloadEnter()
     {
+        village?.Release();
         if (context)
             context.Release();
 

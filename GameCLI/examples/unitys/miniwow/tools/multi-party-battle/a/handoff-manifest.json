@@ -1,0 +1,38 @@
+{
+  "worktree": "D:/sv_client/miniwow-mw-a/GameCLI/examples/unitys/miniwow",
+  "status": "offline-ready-for-M-integration-not-independent-accepted",
+  "files": [
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/RecruitEntity.cs",
+      "sha256": "3c21dc285a549c79d9559a477c0c8357b84aed013af80319e4b21b6f78395f82"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/RecruitSystem.cs",
+      "sha256": "3faef999bdc00b760084ac9c103430a9558053b83d5086a3a137f7be955487f8"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/UI/UIRecruitCall.cs",
+      "sha256": "bc9acc3eb84e0dc35c1bce60ad4e2241ec86a80df7e2c8f39d7c6147580a0592"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/VM/VMRecruitCall.cs",
+      "sha256": "08661e888473c2603c52610b33b2b17b5e4f9d82d918ee34972f46df2094cc7c"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowRecruitTransactionProbe.cs",
+      "sha256": "41f7c997144e9d6d9739fcd0656fa6bfab97bbc095f6fbb1f1e195adc69b2d67"
+    }
+  ],
+  "newFile": "client/Assets/Editor/MiniwowRecruitTransactionProbe.cs",
+  "sharedPatches": [
+    "HomeVillageEntity-recruit.patch",
+    "UIHomeRecruitEntry-repeat.patch"
+  ],
+  "selfcheck": {
+    "passed": true,
+    "checks": 23,
+    "limits": "framework and task prerequisites stubbed; no Unity, UI, persistent aggregate commit or independent acceptance"
+  },
+  "followupPatch": "recruit-result-followup.patch",
+  "followupReason": "Correct target CommonText.Get overload; dynamic actual result profession icon; appended metadata fields."
+}

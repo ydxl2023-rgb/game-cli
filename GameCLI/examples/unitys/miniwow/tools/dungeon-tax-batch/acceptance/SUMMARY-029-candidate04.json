@@ -1,0 +1,66 @@
+{
+  "workOrder": "MW-029",
+  "implementationIndependent": true,
+  "passed": false,
+  "requiredCount": 8,
+  "requiredPassed": 7,
+  "requiredFailed": 1,
+  "requiredIncomplete": 0,
+  "candidateSha256": "c3ca415164ada893abeb9a4538016ad5fc9151eebb058d01be4ecc5d9d86aaad",
+  "definitionSha256": "44bd0e0135d4e67740af9126a274b01b0315bd72ffb41b323505b4220fa9fb9c",
+  "finalCandidateSigned": false,
+  "interim": true,
+  "requirements": [
+    {
+      "index": 1,
+      "requirement": "九项按两个章节各自数组顺序执行",
+      "status": "passed",
+      "evidence": "Natural60437,60540,60543,60651,60644,60753,60754,60755,60756 original array order"
+    },
+    {
+      "index": 2,
+      "requirement": "60754目标7与文案新上阵1的口径核对",
+      "status": "passed",
+      "evidence": "60754 actual7 deployment; acquired138 did not auto deploy"
+    },
+    {
+      "index": 3,
+      "requirement": "英雄数量、装备人数和关卡完成互不混用",
+      "status": "passed",
+      "evidence": "Owned6/7, equipped6/7, actual fixed passedStages separately observed"
+    },
+    {
+      "index": 4,
+      "requirement": "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "status": "passed",
+      "evidence": "MECHANISMS.md plus precise previous101003/4 and138 mechanism reuse"
+    },
+    {
+      "index": 5,
+      "requirement": "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "status": "passed",
+      "evidence": "Natural legal127/138, own-wallet gear, paid upgrade, exits and full restart"
+    },
+    {
+      "index": 6,
+      "requirement": "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "status": "passed",
+      "evidence": "Actual6/7 equipment/deployment,101003/4 and5/7 random participants"
+    },
+    {
+      "index": 7,
+      "requirement": "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "status": "failed",
+      "evidence": "Candidate04 open entrance layout defect; final UI/signature withheld"
+    },
+    {
+      "index": 8,
+      "requirement": "同类关卡101003/101004由配置切换；装备人数统计读取真实英雄装备，属性实际影响战斗。",
+      "status": "passed",
+      "evidence": "Config-driven101003/4 actual clear/original first rewards and actual equipment/power"
+    }
+  ],
+  "dbStatusModifiedByReviewer": false,
+  "runIndex": "RUN-INDEX.json",
+  "report": "REPORT.md"
+}

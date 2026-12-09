@@ -25,6 +25,12 @@ namespace Config
         public List<int> TaskIDs { get; private set; }
 
         /// <summary>
+        /// Local next chapter (0 stops)
+        /// </summary>
+        [JsonProperty]
+        public int NextChapterID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (TaskChapter exists)

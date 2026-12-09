@@ -43,6 +43,48 @@ namespace Config
         public string IconPath { get; private set; }
 
         /// <summary>
+        /// Slot
+        /// </summary>
+        [JsonProperty]
+        public int Slot { get; private set; }
+
+        /// <summary>
+        /// Attack
+        /// </summary>
+        [JsonProperty]
+        public int Attack { get; private set; }
+
+        /// <summary>
+        /// Health
+        /// </summary>
+        [JsonProperty]
+        public int Health { get; private set; }
+
+        /// <summary>
+        /// Armor
+        /// </summary>
+        [JsonProperty]
+        public int Armor { get; private set; }
+
+        /// <summary>
+        /// Quality
+        /// </summary>
+        [JsonProperty]
+        public int Quality { get; private set; }
+
+        /// <summary>
+        /// Tier
+        /// </summary>
+        [JsonProperty]
+        public int Tier { get; private set; }
+
+        /// <summary>
+        /// Stars
+        /// </summary>
+        [JsonProperty]
+        public int Stars { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BlacksmithRecipe exists)

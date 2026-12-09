@@ -108,6 +108,10 @@ public sealed class ActorEntity : XEntity
     public float moveSpeed
     { get; private set; }
 
+    /// <summary>Original multiplier of the currently accepted route, independent of rendering.</summary>
+    public float routeSpeedMultiplier
+    { get; private set; } = 1f;
+
     /// <summary>Current logical movement phase.</summary>
     public ActorPhase phase
     { get; private set; } = ActorPhase.Stopped;
@@ -178,16 +182,22 @@ public sealed class ActorEntity : XEntity
         }
 
         phase = outbound ? ActorPhase.Waiting : ActorPhase.Idle;
+        routeSpeedMultiplier = 1f;
+        moveSpeed = baseMoveSpeed;
         if (outbound)
             arrivals++;
     }
 
     /// <summary>Follows a complete native navigation path without modifying the presentation directly.</summary>
     /// <param name="corners">Reachable world-space corners beginning at the current logical position.</param>
+    /// <param name="speedMultiplier">Original action-specific multiplier, reset when the route finishes.</param>
+    /// <param name="sourceBaseSpeed">Optional original world-hero speed; zero retains the configured actor speed.</param>
     /// <returns>Whether this live NPC accepted a nonempty finite path.</returns>
-    public bool FollowRoute(Vector3[] corners)
+    public bool FollowRoute(Vector3[] corners, float speedMultiplier = 1f, float sourceBaseSpeed = 0f)
     {
-        if (!initialized || phase == ActorPhase.Stopped || movement != null || corners.Length == 0)
+        if (!initialized || phase == ActorPhase.Stopped || movement != null || corners.Length == 0
+            || !Finite(speedMultiplier) || speedMultiplier <= 0
+            || !Finite(sourceBaseSpeed) || sourceBaseSpeed < 0)
             return false;
 
         foreach (Vector3 point in corners)
@@ -195,8 +205,29 @@ public sealed class ActorEntity : XEntity
                 return false;
 
         route = (Vector3[])corners.Clone();
+        moveSpeed = (sourceBaseSpeed > 0 ? sourceBaseSpeed : baseMoveSpeed) * speedMultiplier;
+        routeSpeedMultiplier = speedMultiplier;
         waypoint = 0;
         phase = ActorPhase.Moving;
+
+        return true;
+    }
+
+    /// <summary>Restores a world NPC at the original exploration exit after its map instance is removed.</summary>
+    /// <param name="point">Source-authored world exit with its original resident offset.</param>
+    /// <returns>Whether this live world NPC accepted the restored position.</returns>
+    public bool WarpTo(Vector3 point)
+    {
+        if (!initialized || phase == ActorPhase.Stopped || movement != null
+            || !Finite(point.x) || !Finite(point.y) || !Finite(point.z))
+            return false;
+
+        position = point;
+        route = new[] { point };
+        waypoint = 0;
+        moveSpeed = baseMoveSpeed;
+        routeSpeedMultiplier = 1f;
+        phase = ActorPhase.Waiting;
 
         return true;
     }
@@ -205,6 +236,8 @@ public sealed class ActorEntity : XEntity
     public override void Destroy()
     {
         phase = ActorPhase.Stopped;
+        routeSpeedMultiplier = 1f;
+        moveSpeed = baseMoveSpeed;
         route = null;
         movement = null;
         input = Vector3.zero;

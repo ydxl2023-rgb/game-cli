@@ -1,0 +1,26 @@
+# 本批实际方法与必要差异
+
+development index_sources.py本次返回stale：559文件/196变化；未刷新全局基线，未声称全库逐行复核。参考入口CONFIGURATION/SYSTEMS/FRAMEWORK/AUTHOR-STYLE及适用skills已读。
+
+|原方法/输入/状态/提交|目标现有机制及本批沿用|必要产品差异|
+|---|---|---|
+|LevelProxy事件create/remove按id、defId；UIExploreMapView.CreateRandomBossCom按状态显示入口/奖励|ExploreDispatchRules.Executing完成与原ExploreEntity.Advance完成分支，在同HomeVillage候选上调用DiscoverRandomEvent|用户批准60432后下一真实完成发现1个，无自动过期；不推测服务器搜索算法|
+|HeroProxy.GroupMatchRequest→DungeonProxy.EnterGroupBattle/FinishGroupBattles；逐路服务端战报，fixBoss且win才写passedFixBoss|BattleEntry.Gather→FightRuleSnapshot/Resolver→FightRuntime.CaptureFinishedReport→HomeVillage.Commit；原ReferenceEquals及UISystem取消所有权保留|原服务器未知分配改为已批准原权重/范围本地冻结；随机不污染固定首通，号角在成功集结提交不退|
+|DungeonProxy.FinishGroupBattles消费heroGold与heroReward.tax/items并区别fixBoss/随机结果|HomeVillage既有Snapshot/Commit/ReadHeroGold/SpendHeroGold作为唯一聚合；没有新钱包服务或平行存档|已批准获胜路被杀Gold均分/余数槽位、税率20/21/22%取整；无Drop/经验/掉血|
+|BuildingHeroStateGotoTax.Check→MoveTo TaxPoint→TaxProcess 0.5秒RequestSubmitItem；OnBreak/OnExit停移动/timer|HomeTaxRuntime投影既有ActorEntity.FollowRoute、HomeScene.CalculateActorRoute；实际Waiting且endpoint匹配再发英雄收据|固定序列化原两个税点；本地提交才清pending，不照抄网络表现先清零|
+|TaxProxy.RequestReceiveTax/OnTaxUpdateNotice、UITaxMainView税源/报告|HomeVillage tax ledger + HomeSystem Widget/VM，复用UISystem.OpenWidget<T>(Action<T>,Transform)、CloseWidget(Type[],Action,bool)|仅显示真实税源，不伪造原页挂机收益或每日刷新；领取金额/收据同原子事务|
+|development RuntimeSystem.LoadSystem→dispatcher.Load/帧末；ShopEntity确认付款；目标XEntityManager与UISystem.loadingMap、LoadAsyncWidget/CloseWidget实际重载|配置仍Excel→产品e2cs→IConfigData/Excel；生命周期由原Runtime/UISystem持有|不另加加载器、生命周期镜像或取消代次；参考样例余额不引入产品|
+
+场景制作沿MiniwowBattleSceneSetup/FixedBattleSetup的SerializedObject、AssetDatabase、PrefabUtility；map_11的13节点/4网格按已校验原包精确解码，复用SourceMapUnlit/program30和原battle-9 uniforms/rm5，不套battle-12。新英雄只补原有Home角色投影，Actor8原招募NPC保留；9..12为127/139/143/138，仅实际owned才显示，不增加自动探索或赠资源。
+
+首次源表导出失败保留：本机只安装.NET10，原e2cs net8宿主需DOTNET_ROLL_FORWARD=Major；其次Recruit源证据仍旧ActorID/固定四关数量，在核原NPC8及新增随机模式后更新对应产品证据，再正式全导表。不是运行时硬编码或手写生成类。
+
+首个真实开发链在成功集结后、开战前被独立oracle拒绝：Excel怪Gold5/15，而正式FightModelConfig.Gold全0。已核产品tools/e2cs/Utility.cs.TryFullFillClass约1043–1081：有int/float/bool/double/string/struct/enum，无long标量赋值分支，尽管生成类型允许long。当前原Gold范围小，源列改int并走同一正式e2cs；FightParticipant.gold、个人钱包、逐人gross/net/tax仍long，不扩改导表器框架。新增verify.py在复制生成文件前对原Gold/属性、五波数量/池/权重、奖励/费用/税率和138零钱包逐项核来源。D-GOLD-EXPORT原失败、扣费前后与完整恢复原样保留；不以此首跑签通过。
+
+正式UGUI工具对纯文本行拒绝空图集manifest，税记录行改由现有原生AssetDatabase/PrefabUtility制作，无虚构图片填占位。UGUI导入还会重置复用图的spriteBorder；原共用bg8/bg9/line2边框已从开工基线读取并用AssetImporter恢复，保留GUID和既有页面表现。新small_gold原为Texture，新增Sprite子资源供税页实际引用，此必要进口差异纳入候选。
+
+随机任务计数沿用户要求保留“同Play新任务历史进度投影”和现TaskEntity绝对观察。原TaskProxy仅消费服务器TaskMeta，没有客户端type91累计/激活基线算法；因此60437可被真实历史首胜满足，不另强制新场耗号角，不把此本地沿用机制说成原服务器复现。具体方法及原始文本见a/TASK-SEMANTICS.md。
+
+60431真实续档诊断两种现有查询到旧center目标均返回空；原GuideManager.Navigation 272–312行对tbguidetask1025001的Tax_60020/Collider发送transform.position，而非BoxCollider.center。HomeNpcSelection.GetNavigationPosition统一纠正为原entrance.position；center仍仅用于IsNearby原体积。其余60002/60017/60019导航目标受影响，最终连续新档复验，不加Tax特判、伪到达或第二寻路器。入口SkeletonGraphic已在UpdateMeshSingleCanvasRenderer按referencePixelsPerUnit缩放，制作器重复乘100造成巨块；修正本地scale195→1.95，保留原90001仅预览身份。
+
+候选04独立稳定预览又发现标题/野猪位置和层级偏差。M/A已核原HotUpdate/Zombie/UIBossEntranceView.InitBoss 177–194：Transform[0]=58.95直接传ShowSpine localPosition.y；UIUtils.ShowSpine 526–529只对scale乘1/unitsPerPixel，不对位置再乘。故目标沿已有1.5坐标映射补回上移88.425，预览位置为(540,-967.575)。原BossEntrancePage子序Boss在n20横幅之前；Name原HanYiJingKai36/#231a10/左上/autoBoth、pivot(.5,0,false)，不是通用白字居中Wrap。目标原生Text+ContentSizeFitter.PreferredSize两轴复用目标com.unity.ugui@1.0.0实际HandleSelfFittingAlongAxis→SetSizeWithCurrentAnchors，只改尺寸并保留中心540；原字体已安装且与提取原件SHA74bec28b143e1e405ee07eff4ddc17a53e01eda9836ab31cbe3c0979a559e46b一致。收益说明借原n10字体/深棕保持本地批准文案，成本/余额合并文案保持既定尺寸。来源、目标和公共FGUI支持证据的版本边界见a/preview-layout/REVIEW.md；此处记录待集中合入的机制，不先宣称已原生制作或独立视觉通过。

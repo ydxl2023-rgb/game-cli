@@ -65,11 +65,11 @@ public sealed class HomeNpcSelection
         return entryAnchor.position;
     }
 
-    /// <summary>Returns the authored interaction trigger center for navigation.</summary>
-    /// <returns>The world position of the resident interaction area.</returns>
+    /// <summary>Returns the original guide's entrance transform without applying the trigger center.</summary>
+    /// <returns>The authored guide navigation position.</returns>
     public Vector3 GetNavigationPosition()
     {
-        return entrance.TransformPoint(center);
+        return entrance.position;
     }
 
     /// <summary>Applies proximity and resident visibility to the shared selection presentation.</summary>

@@ -47,4 +47,15 @@ public partial class VMHomeHospitalEntry : VM
     [Binding]
     ButtonClick hotelClick;
 
+    /// <summary>Localized number of actual patients receiving treatment.</summary>
+    [Binding(typeof(SyncText))]
+    string hospitalPeopleCount;
+
+    /// <summary>Uncollected service income from the existing village ledger.</summary>
+    [Binding(typeof(SyncText))]
+    string hospitalRevenueCount;
+
+    /// <summary>Requests entry to the original tax collection building.</summary>
+    [Binding]
+    ButtonClick taxClick;
 }

@@ -1,0 +1,188 @@
+{
+  "reviewer": "/root/r_acceptance",
+  "previousCandidatePrefabSha256": "0300a628cf379e5e38a517bf8ab311d10a6fae4b1a75f8e9c64e2c0f1fd44f4a",
+  "formerIds": [
+    70001,
+    77001,
+    77002,
+    77003,
+    77004,
+    77005,
+    77006,
+    77101,
+    77102,
+    77103,
+    77104,
+    77105,
+    77106,
+    77011,
+    77012,
+    77013,
+    77014,
+    77015,
+    77016,
+    77111,
+    77112,
+    77113,
+    77114,
+    77115,
+    77116,
+    83010,
+    81001,
+    76002,
+    81005,
+    83008
+  ],
+  "formerSpriteArrayCount": 30,
+  "formerNullSpriteIds": [
+    77002,
+    77003,
+    77004,
+    77005,
+    77006,
+    77102,
+    77103,
+    77104,
+    77105,
+    77106,
+    77012,
+    77013,
+    77014,
+    77015,
+    77016,
+    77112,
+    77113,
+    77114,
+    77115,
+    77116
+  ],
+  "deliveredCoverage": {
+    "chapter1": {
+      "taskIds": [
+        60001,
+        60002,
+        60003,
+        60004,
+        60101,
+        60102,
+        60103,
+        60104,
+        60105,
+        60106,
+        60112,
+        60113,
+        60114,
+        60107,
+        60108,
+        60109,
+        60110,
+        60111
+      ],
+      "rewardIds": [
+        70001,
+        77001,
+        77011,
+        83010
+      ],
+      "missingFormerMapping": []
+    },
+    "chapter2": {
+      "taskIds": [
+        60212,
+        60217,
+        60218,
+        60219,
+        60220
+      ],
+      "rewardIds": [
+        70001,
+        81001
+      ],
+      "missingFormerMapping": []
+    },
+    "chapter3": {
+      "taskIds": [
+        60321,
+        60325,
+        60327,
+        60329
+      ],
+      "rewardIds": [
+        70001,
+        70008,
+        81001,
+        83008
+      ],
+      "missingFormerMapping": [
+        70008
+      ]
+    },
+    "delivered10010": {
+      "rewardIds": [
+        76002,
+        81005
+      ],
+      "missingFormerMapping": []
+    }
+  },
+  "former70008Slot": -1,
+  "former70008CaptionAbsent": true,
+  "source70008": {
+    "$type": "Zombie.Table.CfgItem",
+    "Id": 70008,
+    "Name": "永恒晶钻",
+    "Icon": "ui://CommonIcon/big_zuanshi",
+    "SmallIcon": "ui://CommonIcon/small_zuanshi",
+    "Quality": {
+      "value": 3,
+      "name": "Rare"
+    },
+    "Display": false,
+    "Tag": "",
+    "Tier": 0,
+    "Star": 0,
+    "Tips": "",
+    "ItemType": {
+      "value": 99,
+      "name": "Base"
+    },
+    "ShowType": {
+      "value": 99,
+      "name": "Base"
+    },
+    "LimitLevel": 0,
+    "ShowAble": false,
+    "UseAble": false,
+    "MultiUseAble": false,
+    "UseEffect": {
+      "$type": "Zombie.Table.item.NoEffect"
+    },
+    "Desc": "萃取永恒之井最纯净的奥术能量凝结而成，稀有资源",
+    "Loglevel": 0,
+    "RemainingDate": null,
+    "RemainingTime": 0,
+    "GainType": "",
+    "Notice": false,
+    "Sort": 0,
+    "Price": 0,
+    "Goldprice": null,
+    "SellAble": false,
+    "AutoUse": false,
+    "Jump": [],
+    "BuyoutPrice": 100,
+    "Decompose": [],
+    "CraftTarget": 0
+  },
+  "exactExistingSpriteGuid": "f9e8f346455c5ae42871954107cec12a",
+  "currentConfirmedUserTask": "M independently observed60325Claimed;70008=400/81001=7",
+  "newProtection": "client/Library/GameCLI/ChapterOneCloseout/20261205-122746-reward-error-native-protection/protection.json",
+  "newArchiveSha256": "73da56584502b54a9683326d46ded738962c573dc887bccbb8002275de9dacef",
+  "priorClaimClock": {
+    "clickUtc": "2026-12-05T03:22:19.080934+00:00",
+    "stopUtc": "2026-12-05T03:22:20.267804+00:00",
+    "secondsClickToStop": 1.18687,
+    "twoItemNormalPlaybackMinimumSeconds": 2.63,
+    "consoleBeforeStop": false
+  },
+  "notAllFutureChaptersClaimedSupported": true
+}

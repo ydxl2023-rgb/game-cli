@@ -1,0 +1,4191 @@
+{
+  "sourcePackages": {
+    "g8lmuvcn": {
+      "name": "Activity",
+      "sha256": "d963b8f9b829adea96da0b20e0eadbee7e8f9752d24f323b3cea6308a52ee4c5"
+    },
+    "e4pbn9i9": {
+      "name": "BuffIcon",
+      "sha256": "fa6f6a3580800718c69c87c9f7743d523300d1d7b694b752ef0122b624ce6a22"
+    },
+    "vl61mvdh": {
+      "name": "Building",
+      "sha256": "ffe81041b7ef035f21c693b59ddc56fbf1eb46555b866089c29a5b7b62ae3561"
+    },
+    "y9cg3f1j": {
+      "name": "CharacterIcon",
+      "sha256": "312ae29d62c1a33220055ba61cdccec3ed6c7570d2ac64704a96dce89b1a68a8"
+    },
+    "g1d8o2bx": {
+      "name": "Common",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    "f4fyhjf4": {
+      "name": "CommonBattle",
+      "sha256": "de96d5cf8f60495de5767e2f79447224108d1c3698ea82cd2755d5ce72dea91c"
+    },
+    "p5rgfp2d": {
+      "name": "CommonIcon",
+      "sha256": "dc7e3a8f552482bea6985151c909cc7ace122b236fa511c0fd5e4273190cb83e"
+    },
+    "11ubzqaa": {
+      "name": "Consumable",
+      "sha256": "4ce52d6174ebe09a754fd14cd8fdd4763c3df2b0a0934d61d75a73be61621106"
+    },
+    "g8gbqjvf": {
+      "name": "EquipmentIcon",
+      "sha256": "a5bedc4554e8dd3051a721ec180591b6928d93b7d0f1073eff263cb686294d68"
+    },
+    "yn8tfz1x": {
+      "name": "Forge",
+      "sha256": "782bcef87bcc585a262f8f6d36dd03bdc90f2b1b6787c7a659e092788471be1b"
+    },
+    "14pwp6qn": {
+      "name": "FunctionIcon",
+      "sha256": "d0d412eebf7c7a9656a798667361de784d2b0039579974713dbc3bff60244bc6"
+    },
+    "sozyngbc": {
+      "name": "Fund",
+      "sha256": "242109b56d5864dc3ed6031c0d8dabced9ac7e32cc0c19e15c89205f18ddbb64"
+    },
+    "e7vj4cmj": {
+      "name": "GroupBattle",
+      "sha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a"
+    },
+    "aqqh0ijt": {
+      "name": "Guide",
+      "sha256": "f562fd772ecbe3b9e859f6d707666de172defedcbc2f6cb271c80211cb0404cb"
+    },
+    "e31fc1kb": {
+      "name": "Hero",
+      "sha256": "59b8019f98083562b67d299f2fbca6a8e47a0d27351223631031cf4eb456b182"
+    },
+    "p760cg09": {
+      "name": "Level",
+      "sha256": "5b2bc1aee0248fcc90a3576d53896b22a63029246c4fe02193b79e1674456e03"
+    },
+    "5i8zywjx": {
+      "name": "Loading",
+      "sha256": "81bfc1c8e280c3f2801e05a77687c19c4b987a34a7d111d70f95eb75fa203cd6"
+    },
+    "4ac8pdmo": {
+      "name": "Login",
+      "sha256": "16d239c2f64f30a3c06f37036e5e5d6f018c8a87f8fa6a25a8adf19c9330cdcf"
+    },
+    "1pyb9685": {
+      "name": "Main",
+      "sha256": "af11117d9e7d9e92566ae7724989bba9e5c92fed569cbd751dd3026526c6cf5d"
+    },
+    "mb69wm9t": {
+      "name": "Mall",
+      "sha256": "5146d0500003602a187d6b4b93bea1ac6b8889d68bb89dfd738b57ae28a05229"
+    },
+    "h6fz1g1k": {
+      "name": "PetIcon",
+      "sha256": "38a524578f4b5852611130efcbc29464cb0a972059bcd1f0543e57165dd887f9"
+    },
+    "nshnf8kw": {
+      "name": "Shop",
+      "sha256": "a271ee490785e38dba16d47ec94b4e835bf4a8cabaec7c3d1d33d2f1c636d57f"
+    },
+    "wesikcaa": {
+      "name": "SkillIcon",
+      "sha256": "0a49dd84cf0acc8b1cdc82e8b7e7a232f5303a09986a3ad20bd8c3b5801e17db"
+    },
+    "c07mqqbv": {
+      "name": "Tax",
+      "sha256": "81d4a638f3ef99552cd49676862f10e40819fcc6ba9ba087815b2f62192f81c5"
+    }
+  },
+  "components": [
+    {
+      "package": "e31fc1kb",
+      "id": "p8ksbk34fe",
+      "name": "HeroCallMainPage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 10,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n47_mya6",
+          "name": "resList",
+          "x": 25,
+          "y": 111,
+          "size": [
+            342,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": 16,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": true
+          },
+          "template": "ui://g1d8o2bxq4ovbk34az",
+          "listItems": [],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "p8ksbk34g2",
+          "package": "e31fc1kb",
+          "id": "n35_p8ks",
+          "name": "n35",
+          "x": 515,
+          "y": 339,
+          "sourceName": "zhaomu_bg_10",
+          "sourceSize": [
+            228,
+            248
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  2,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "p8ksbk34g3",
+          "package": "e31fc1kb",
+          "id": "n37_p8ks",
+          "name": "n37",
+          "x": 96,
+          "y": 293,
+          "sourceName": "zhaomu_bg_11",
+          "sourceSize": [
+            426,
+            158
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  2,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n38_p8ks",
+          "name": "n38",
+          "x": 155,
+          "y": 350,
+          "size": [
+            334,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  2,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "少量钻石即可将强力英雄带回家！",
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "f9yhbk3431",
+          "package": "g1d8o2bx",
+          "id": "n51_o6sd",
+          "name": "n51",
+          "x": 0,
+          "y": 579,
+          "sourceName": "common_bg_18",
+          "sourceSize": [
+            385,
+            180
+          ],
+          "size": [
+            720,
+            843
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "flsg1geiuwc",
+          "package": "g1d8o2bx",
+          "id": "n52_o6sd",
+          "name": "n52",
+          "x": 0,
+          "y": 1421,
+          "sourceName": "hub_bg_7",
+          "sourceSize": [
+            365,
+            139
+          ],
+          "size": [
+            720,
+            139
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "kjuqbk33x2",
+          "package": "g1d8o2bx",
+          "id": "n53_o6sd",
+          "name": "backBtn",
+          "x": 2,
+          "y": 1441,
+          "sourceName": "BackButton",
+          "sourceSize": [
+            116,
+            96
+          ],
+          "scale": [
+            0.699999988079071,
+            0.699999988079071
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "p8ksbk34fk",
+          "package": "e31fc1kb",
+          "id": "n2_p8ks",
+          "name": "n2",
+          "x": -85,
+          "y": 539,
+          "sourceName": "zhaomu_title_1",
+          "sourceSize": [
+            648,
+            67
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "p8ksbk34fo",
+          "package": "e31fc1kb",
+          "id": "n5_p8ks",
+          "name": "expBar",
+          "x": 79,
+          "y": 556,
+          "sourceName": "CallExpBar",
+          "sourceSize": [
+            363,
+            24
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "p8ksbk34g1",
+          "package": "e31fc1kb",
+          "id": "n3_p8ks",
+          "name": "lvLabel",
+          "x": 58,
+          "y": 565,
+          "sourceName": "CallLvLabel",
+          "sourceSize": [
+            90,
+            64
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "stj74y",
+          "package": "g1d8o2bx",
+          "id": "n8_p8ks",
+          "name": "lvBtn",
+          "x": 454,
+          "y": 545,
+          "sourceName": "CommonButton",
+          "sourceSize": [
+            200,
+            100
+          ],
+          "size": [
+            44,
+            47
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n34_p8ks",
+          "name": "n34",
+          "x": -85,
+          "y": 533,
+          "size": [
+            648,
+            73
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "p8ksbk34fp",
+          "package": "e31fc1kb",
+          "id": "n6_p8ks",
+          "name": "n6",
+          "x": 18,
+          "y": 617,
+          "sourceName": "zhaomu_bg_4",
+          "sourceSize": [
+            683,
+            716
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "stj74y",
+          "package": "g1d8o2bx",
+          "id": "n9_p8ks",
+          "name": "infoBtn",
+          "x": 35,
+          "y": 640,
+          "sourceName": "CommonButton",
+          "sourceSize": [
+            200,
+            100
+          ],
+          "size": [
+            44,
+            47
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "enm3bk34hg",
+          "package": "e31fc1kb",
+          "id": "n10_p8ks",
+          "name": "invalidLabel",
+          "x": 151,
+          "y": 638,
+          "sourceName": "InvalidLabel",
+          "sourceSize": [
+            417,
+            46
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "p8ksbk34fw",
+          "package": "e31fc1kb",
+          "id": "n12_p8ks",
+          "name": "heroSpine_0",
+          "x": 22,
+          "y": 700,
+          "sourceName": "CallHeroSpine",
+          "sourceSize": [
+            223,
+            360
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  true
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "p8ksbk34fw",
+          "package": "e31fc1kb",
+          "id": "n21_p8ks",
+          "name": "heroSpine_1",
+          "x": 249,
+          "y": 700,
+          "sourceName": "CallHeroSpine",
+          "sourceSize": [
+            223,
+            360
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  true
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "p8ksbk34fw",
+          "package": "e31fc1kb",
+          "id": "n22_p8ks",
+          "name": "heroSpine_2",
+          "x": 475,
+          "y": 700,
+          "sourceName": "CallHeroSpine",
+          "sourceSize": [
+            223,
+            360
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  true
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "p8ksbk34fx",
+          "package": "e31fc1kb",
+          "id": "n23_p8ks",
+          "name": "multiplyBtn",
+          "x": 33,
+          "y": 1218,
+          "sourceName": "MultiplyBtn",
+          "sourceSize": [
+            152,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  true
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            },
+            {
+              "kind": 8,
+              "controller": 1
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "p8ksbk34fz",
+          "package": "e31fc1kb",
+          "id": "n26_p8ks",
+          "name": "firstCallBtn",
+          "x": 214,
+          "y": 1146,
+          "sourceName": "CallBtn_1",
+          "sourceSize": [
+            296,
+            153
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "p8ksbk34g0",
+          "package": "e31fc1kb",
+          "id": "n30_p8ks",
+          "name": "refreshBtn",
+          "x": 542,
+          "y": 1212,
+          "sourceName": "CallRefreshBtn",
+          "sourceSize": [
+            142,
+            60
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  true
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            },
+            {
+              "kind": 8,
+              "controller": 1
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "p8ksbk34g5",
+          "package": "e31fc1kb",
+          "id": "n39_p8ks",
+          "name": "againCallBtn",
+          "x": 195,
+          "y": 1221,
+          "sourceName": "CallBtn_2",
+          "sourceSize": [
+            296,
+            155
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  true
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            },
+            {
+              "kind": 1,
+              "controller": 1
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "p8ksbk34g6",
+          "package": "e31fc1kb",
+          "id": "n45_p8ks",
+          "name": "changeBtn",
+          "x": 525,
+          "y": 1244,
+          "sourceName": "CallChangeBtn",
+          "sourceSize": [
+            296,
+            110
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  true
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            },
+            {
+              "kind": 8,
+              "controller": 1
+            }
+          ]
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n48_y07x",
+          "name": "doorGraph",
+          "x": 310,
+          "y": 933,
+          "size": [
+            100,
+            100
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n49_y07x",
+          "name": "doorMask",
+          "x": 0,
+          "y": 601,
+          "size": [
+            720,
+            745
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ichk1geiuw4",
+          "package": "g1d8o2bx",
+          "id": "n50_qlph",
+          "name": "taskCom",
+          "x": 0,
+          "y": 460,
+          "sourceName": "TaskCom",
+          "sourceSize": [
+            367,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "state",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "special",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "name": "anim",
+          "options": 4,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 14,
+              "name": "invalidLabel",
+              "label": null,
+              "duration": 0.125,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 13,
+              "name": "infoBtn",
+              "label": null,
+              "duration": 0.125,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 1.125,
+              "target": 14,
+              "name": "invalidLabel",
+              "label": null,
+              "duration": 0.125,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 1.125,
+              "target": 13,
+              "name": "infoBtn",
+              "label": null,
+              "duration": 0.125,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            }
+          ]
+        }
+      ],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "kjuqbk33x2",
+      "name": "BackButton",
+      "width": 116,
+      "height": 96,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 0,
+          "source": "zfoibk342t",
+          "package": "g1d8o2bx",
+          "id": "n1_nve5",
+          "name": "n1",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_button_7",
+          "sourceSize": [
+            116,
+            96
+          ],
+          "size": [
+            116,
+            96
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "up"
+            ],
+            [
+              "1",
+              "down"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "e31fc1kb",
+      "id": "p8ksbk34fo",
+      "name": "CallExpBar",
+      "width": 363,
+      "height": 24,
+      "extension": 14,
+      "children": [
+        {
+          "kind": 0,
+          "source": "p8ksbk34fm",
+          "package": "e31fc1kb",
+          "id": "n0_p8ks",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "sourceName": "zhaomu_bg_8",
+          "sourceSize": [
+            363,
+            24
+          ],
+          "size": [
+            363,
+            24
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "p8ksbk34fn",
+          "package": "e31fc1kb",
+          "id": "n1_p8ks",
+          "name": "bar",
+          "x": 0,
+          "y": 0,
+          "sourceName": "zhaomu_bg_9",
+          "sourceSize": [
+            363,
+            24
+          ],
+          "size": [
+            363,
+            24
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n2_p8ks",
+          "name": "title",
+          "x": 0,
+          "y": -3,
+          "size": [
+            363,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                37,
+                26,
+                10,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "e31fc1kb",
+      "id": "p8ksbk34g1",
+      "name": "CallLvLabel",
+      "width": 90,
+      "height": 64,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 0,
+          "source": "p8ksbk34fl",
+          "package": "e31fc1kb",
+          "id": "n3_p8ks",
+          "name": "n3",
+          "x": 0,
+          "y": 0,
+          "sourceName": "zhaomu_icon_1",
+          "sourceSize": [
+            90,
+            64
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n4_p8ks",
+          "name": "title",
+          "x": 6,
+          "y": 11,
+          "size": [
+            79,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                37,
+                26,
+                10,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "stj74y",
+      "name": "CommonButton",
+      "width": 200,
+      "height": 100,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n3_i0tz",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            200,
+            100
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "e31fc1kb",
+      "id": "enm3bk34hg",
+      "name": "InvalidLabel",
+      "width": 417,
+      "height": 46,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 0,
+          "source": "ih3sbk34gc",
+          "package": "g1d8o2bx",
+          "id": "n10_p8ks",
+          "name": "n10",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_bg_6_8",
+          "sourceSize": [
+            73,
+            46
+          ],
+          "size": [
+            417,
+            46
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 0.5,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "imageColor": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n11_p8ks",
+          "name": "title",
+          "x": 0,
+          "y": 3,
+          "size": [
+            416,
+            40
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": true,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                37,
+                26,
+                10,
+                255
+              ],
+              1.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "e31fc1kb",
+      "id": "p8ksbk34fw",
+      "name": "CallHeroSpine",
+      "width": 223,
+      "height": 360,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "p8ksbk34fq",
+          "package": "e31fc1kb",
+          "id": "n12_p8ks",
+          "name": "n0",
+          "x": 6,
+          "y": 235,
+          "sourceName": "zhaomu_bg_5",
+          "sourceSize": [
+            211,
+            124
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n22_dp35",
+          "name": "qualityGraph",
+          "x": 109,
+          "y": 273,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n13_p8ks",
+          "name": "heroGraph",
+          "x": 109,
+          "y": 273,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "kzmrbk34jg",
+          "package": "g1d8o2bx",
+          "id": "n14_p8ks",
+          "name": "trade",
+          "x": 18,
+          "y": 222,
+          "sourceName": "HeroTrade",
+          "sourceSize": [
+            50,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "ih3sbk34gc",
+          "package": "g1d8o2bx",
+          "id": "n15_p8ks",
+          "name": "n2",
+          "x": 15,
+          "y": 289,
+          "sourceName": "common_bg_6_8",
+          "sourceSize": [
+            73,
+            46
+          ],
+          "size": [
+            193,
+            37
+          ],
+          "alpha": 0.5,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n16_p8ks",
+          "name": "nameTxt",
+          "x": 47,
+          "y": 287,
+          "size": [
+            124,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 24,
+            "color": [
+              79,
+              236,
+              24,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 4,
+              "controller": 0,
+              "values": {
+                "1": [
+                  [
+                    79,
+                    236,
+                    24,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ],
+                "2": [
+                  [
+                    1,
+                    208,
+                    255,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ],
+                "3": [
+                  [
+                    254,
+                    78,
+                    241,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ],
+                "4": [
+                  [
+                    255,
+                    166,
+                    39,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ]
+              },
+              "default": [
+                [
+                  255,
+                  245,
+                  228,
+                  255
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  255
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n17_p8ks",
+          "name": "probTxt",
+          "x": 75,
+          "y": 325,
+          "size": [
+            72,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 24,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                68,
+                41,
+                33,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "66.6%",
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "p8ksbk34fr",
+          "package": "e31fc1kb",
+          "id": "n18_p8ks",
+          "name": "n3",
+          "x": 151,
+          "y": 212,
+          "sourceName": "zhaomu_bg_7",
+          "sourceSize": [
+            74,
+            71
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 2,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "iefhbk33vr",
+          "package": "g1d8o2bx",
+          "id": "n20_p8ks",
+          "name": "n20",
+          "x": 72,
+          "y": -6,
+          "sourceName": "common_bg_4",
+          "sourceSize": [
+            160,
+            160
+          ],
+          "size": [
+            80,
+            80
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "tapbbk34ae",
+          "package": "g1d8o2bx",
+          "id": "n21_p8ks",
+          "name": "n21",
+          "x": 91,
+          "y": 11,
+          "sourceName": "common_icon_4_0",
+          "sourceSize": [
+            47,
+            39
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "quality",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "3",
+              ""
+            ],
+            [
+              "4",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "call",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "multi",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "kzmrbk34jg",
+      "name": "HeroTrade",
+      "width": 50,
+      "height": 49,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n33_kzmr",
+          "name": "tradeIcon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            50,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://p5rgfp2do6gobk349z",
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "1": "ui://p5rgfp2do6gobk349u",
+                "2": "ui://p5rgfp2do6gobk349x",
+                "4": "ui://p5rgfp2do6gobk349y",
+                "5": "ui://p5rgfp2do6gobk349z"
+              },
+              "default": "ui://p5rgfp2do6gobk349v"
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "trade",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "4",
+              ""
+            ],
+            [
+              "5",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "e31fc1kb",
+      "id": "p8ksbk34fx",
+      "name": "MultiplyBtn",
+      "width": 152,
+      "height": 42,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 0,
+          "source": "qbe3bk345t",
+          "package": "g1d8o2bx",
+          "id": "n23_p8ks",
+          "name": "n23",
+          "x": 0,
+          "y": 6,
+          "sourceName": "common_bg_14",
+          "sourceSize": [
+            36,
+            36
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340e",
+          "package": "g1d8o2bx",
+          "id": "n24_p8ks",
+          "name": "n24",
+          "x": 0,
+          "y": 2,
+          "sourceName": "common_icon_4",
+          "sourceSize": [
+            37,
+            31
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n25_p8ks",
+          "name": "n25",
+          "x": 41,
+          "y": 0,
+          "size": [
+            111,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 30,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "3倍招募",
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "autoRadio": false,
+          "pages": [
+            [
+              "2",
+              "up"
+            ],
+            [
+              "3",
+              "down"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "e31fc1kb",
+      "id": "p8ksbk34fz",
+      "name": "CallBtn_1",
+      "width": 296,
+      "height": 153,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n30_czhj",
+          "name": "icon",
+          "x": 112,
+          "y": 0,
+          "size": [
+            38,
+            38
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n27_p8ks",
+          "name": "title",
+          "x": 160,
+          "y": 1,
+          "size": [
+            19,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 24,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "k25zbk34f7",
+          "package": "e31fc1kb",
+          "id": "n28_p8ks",
+          "name": "n28",
+          "x": 0,
+          "y": 43,
+          "sourceName": "zhaomu_button_3",
+          "sourceSize": [
+            296,
+            110
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n29_p8ks",
+          "name": "n29",
+          "x": 104,
+          "y": 64,
+          "size": [
+            84,
+            54
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 40,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                153,
+                78,
+                5,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "招募",
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "autoRadio": false,
+          "pages": [
+            [
+              "2",
+              "up"
+            ],
+            [
+              "3",
+              "down"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "e31fc1kb",
+      "id": "p8ksbk34g0",
+      "name": "CallRefreshBtn",
+      "width": 142,
+      "height": 60,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 0,
+          "source": "ppaebk343q",
+          "package": "g1d8o2bx",
+          "id": "n30_p8ks",
+          "name": "n30",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_button_11",
+          "sourceSize": [
+            66,
+            60
+          ],
+          "size": [
+            142,
+            60
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n31_p8ks",
+          "name": "n31",
+          "x": 18,
+          "y": 7,
+          "size": [
+            108,
+            36
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 26,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                89,
+                56,
+                29,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "刷新英雄",
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "ichk1geiuw4",
+      "name": "TaskCom",
+      "width": 367,
+      "height": 70,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "m407bk34q2",
+          "package": "g1d8o2bx",
+          "id": "n40_ichk",
+          "name": "n40",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_bg_13_2",
+          "sourceSize": [
+            70,
+            70
+          ],
+          "size": [
+            367,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "ichk1geiuw5",
+          "package": "g1d8o2bx",
+          "id": "n43_ichk",
+          "name": "n43",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_bg_13_4",
+          "sourceSize": [
+            70,
+            70
+          ],
+          "size": [
+            367,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "ichk1geiuw3",
+          "package": "g1d8o2bx",
+          "id": "n41_ichk",
+          "name": "n41",
+          "x": 17,
+          "y": 13,
+          "sourceName": "hub_button_14_0",
+          "sourceSize": [
+            36,
+            39
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            165,
+            146,
+            111,
+            255
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 4,
+              "controller": 0,
+              "values": {
+                "1": [
+                  [
+                    162,
+                    124,
+                    58,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ]
+              },
+              "default": [
+                [
+                  165,
+                  146,
+                  111,
+                  255
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  255
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n42_ichk",
+          "name": "title",
+          "x": 63,
+          "y": 18,
+          "size": [
+            284,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              39,
+              19,
+              12,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340e",
+          "package": "g1d8o2bx",
+          "id": "n44_ichk",
+          "name": "n44",
+          "x": 26,
+          "y": 26,
+          "sourceName": "common_icon_4",
+          "sourceSize": [
+            37,
+            31
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "state",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": [
+        {
+          "target": 3,
+          "kinds": [
+            [
+              19,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "package": "e31fc1kb",
+      "id": "y07xbk34h0",
+      "name": "HeroCallResultPage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 3,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n9_y07x",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 0.800000011920929,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "7v5lbk34g9",
+          "package": "g1d8o2bx",
+          "id": "n0_y07x",
+          "name": "n0",
+          "x": 0,
+          "y": 501,
+          "sourceName": "RewardPanel",
+          "sourceSize": [
+            720,
+            478
+          ],
+          "size": [
+            720,
+            487
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n1_y07x",
+          "name": "heroIcon",
+          "x": 12,
+          "y": 613,
+          "size": [
+            360,
+            360
+          ],
+          "scale": [
+            0.8999999761581421,
+            0.8999999761581421
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 1,
+            "vertical": 2,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "kzmrbk34jg",
+          "package": "g1d8o2bx",
+          "id": "n2_y07x",
+          "name": "trade",
+          "x": 317,
+          "y": 673,
+          "sourceName": "HeroTrade",
+          "sourceSize": [
+            50,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n3_y07x",
+          "name": "nameTxt",
+          "x": 382,
+          "y": 667,
+          "size": [
+            220,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 36,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "火刃氏族剑圣",
+          "gears": [
+            {
+              "kind": 4,
+              "controller": 0,
+              "values": {
+                "0": [
+                  [
+                    255,
+                    245,
+                    228,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ],
+                "1": [
+                  [
+                    79,
+                    236,
+                    24,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ],
+                "2": [
+                  [
+                    1,
+                    208,
+                    255,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ],
+                "3": [
+                  [
+                    254,
+                    78,
+                    241,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ]
+              },
+              "default": [
+                [
+                  255,
+                  166,
+                  39,
+                  255
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  255
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n4_y07x",
+          "name": "starList",
+          "x": 323,
+          "y": 745,
+          "size": [
+            180,
+            40
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": 11,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": true
+          },
+          "template": "ui://g1d8o2bxu8iy2f",
+          "listItems": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "y07xbk34h4",
+          "package": "e31fc1kb",
+          "id": "n6_y07x",
+          "name": "pieceBar",
+          "x": 342,
+          "y": 832,
+          "sourceName": "HeroPieceBar",
+          "sourceSize": [
+            257,
+            25
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n5_y07x",
+          "name": "pieceIcon",
+          "x": 303,
+          "y": 806,
+          "size": [
+            77,
+            78
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 1,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n7_y07x",
+          "name": "pieceTxt",
+          "x": 606,
+          "y": 826,
+          "size": [
+            51,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 24,
+            "color": [
+              79,
+              236,
+              24,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                15,
+                46,
+                4,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n10_lr60",
+          "name": "n10",
+          "x": 250,
+          "y": 1331,
+          "size": [
+            220,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 24,
+            "color": [
+              156,
+              155,
+              142,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "点击任意处关闭界面",
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "quality",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "3",
+              ""
+            ],
+            [
+              "4",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "name": "in",
+          "options": 4,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 10,
+              "time": 0.0,
+              "target": 1,
+              "name": "n0",
+              "label": null,
+              "value": {
+                "transition": "in",
+                "times": 1
+              }
+            }
+          ]
+        }
+      ],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "7v5lbk34g9",
+      "name": "RewardPanel",
+      "width": 720,
+      "height": 478,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "dlfobk3444",
+          "package": "g1d8o2bx",
+          "id": "n15_7v5l",
+          "name": "n15",
+          "x": 0,
+          "y": 55,
+          "sourceName": "common_bg_26",
+          "sourceSize": [
+            240,
+            41
+          ],
+          "size": [
+            720,
+            410
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "tapbbk34ag",
+          "package": "g1d8o2bx",
+          "id": "n16_7v5l",
+          "name": "n16",
+          "x": 0,
+          "y": 57,
+          "sourceName": "common_bg_26_0",
+          "sourceSize": [
+            10,
+            283
+          ],
+          "size": [
+            720,
+            283
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "lt2t1geiuy1",
+          "package": "g1d8o2bx",
+          "id": "n14_7v5l",
+          "name": "n14",
+          "x": 1,
+          "y": 15,
+          "sourceName": "common_title_14_11",
+          "sourceSize": [
+            720,
+            87
+          ],
+          "size": [
+            718,
+            87
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            },
+            {
+              "target": 3,
+              "kinds": [
+                [
+                  14,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n10_qbe3",
+          "name": "title",
+          "x": 277,
+          "y": 34,
+          "size": [
+            166,
+            41
+          ],
+          "pivot": [
+            0.5,
+            0.8880000114440918,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://g1d8o2bxrme2bk34a4",
+            "align": 1,
+            "vertical": 2,
+            "fill": 0,
+            "shrink": false,
+            "auto": true
+          },
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [
+        {
+          "name": "in",
+          "options": 0,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 3,
+              "name": "title",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 2,
+              "name": "n14",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 0,
+              "name": "n15",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 1,
+              "name": "n16",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 3,
+              "name": "title",
+              "label": null,
+              "value": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 2,
+              "name": "n14",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.10000000149011612,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.0833333358168602,
+              "target": 0,
+              "name": "n15",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.0833333358168602,
+              "target": 1,
+              "name": "n16",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.2083333432674408,
+              "target": 3,
+              "name": "title",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 29,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2083333432674408,
+              "target": 3,
+              "name": "title",
+              "label": null,
+              "duration": 0.3333333432674408,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.0,
+                0.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            }
+          ]
+        }
+      ],
+      "relations": []
+    },
+    {
+      "package": "e31fc1kb",
+      "id": "y07xbk34h4",
+      "name": "HeroPieceBar",
+      "width": 257,
+      "height": 25,
+      "extension": 14,
+      "children": [
+        {
+          "kind": 0,
+          "source": "y07xbk34h2",
+          "package": "e31fc1kb",
+          "id": "n0_y07x",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "sourceName": "zhaomu_bg_22",
+          "sourceSize": [
+            257,
+            25
+          ],
+          "size": [
+            257,
+            25
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "y07xbk34h3",
+          "package": "e31fc1kb",
+          "id": "n1_y07x",
+          "name": "bar",
+          "x": 0,
+          "y": 0,
+          "sourceName": "zhaomu_bg_22_0",
+          "sourceSize": [
+            257,
+            25
+          ],
+          "size": [
+            257,
+            25
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "e31fc1kb",
+          "id": "n2_y07x",
+          "name": "title",
+          "x": 0,
+          "y": -2,
+          "size": [
+            257,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                79,
+                46,
+                8,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "u8iy2f",
+      "name": "HeroStar",
+      "width": 40,
+      "height": 40,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n17_u8iy",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            40,
+            40
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://g1d8o2bxd23kbk34g2",
+            "align": 1,
+            "vertical": 0,
+            "fill": 2,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "0": "ui://g1d8o2bxd23kbk34g2",
+                "10": "ui://g1d8o2bxlg48bk34pu",
+                "2": "ui://g1d8o2bx9l26bk344l",
+                "8": "ui://g1d8o2bxu8iybk34ca",
+                "9": "ui://g1d8o2bxu8iybk34c9",
+                "11": "ui://g1d8o2bxlg48bk34pv",
+                "12": "ui://g1d8o2bxlg48bk34pw",
+                "13": "ui://g1d8o2bxlg48bk34px"
+              },
+              "default": "ui://g1d8o2bxppaebk343x"
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "tier",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "10",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "8",
+              ""
+            ],
+            [
+              "9",
+              ""
+            ],
+            [
+              "11",
+              ""
+            ],
+            [
+              "12",
+              ""
+            ],
+            [
+              "13",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "name": "anim",
+          "options": 4,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 0,
+              "name": "icon",
+              "label": null,
+              "duration": 0.5,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": true,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.5,
+                1.5
+              ],
+              "path": []
+            }
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "firstCall": {
+    "$type": "Zombie.Table.drop.HeroCallFirst",
+    "Pool": [
+      143,
+      127,
+      139
+    ],
+    "DrawHero": 139
+  },
+  "firstCallControllerState": {
+    "state": 0,
+    "special": 0,
+    "call": 0,
+    "multi": 0
+  },
+  "scope": "Original display/icon/color gears selected from the current first-call hero data; no server rates invented"
+}

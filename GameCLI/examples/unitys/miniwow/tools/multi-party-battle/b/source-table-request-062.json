@@ -1,0 +1,744 @@
+{
+  "source": "config/propBlacksmith.xlsx",
+  "sheets": [
+    {
+      "name": "BlacksmithHero",
+      "addColumns": [
+        [
+          "BaseAttack",
+          "int"
+        ],
+        [
+          "BaseHealth",
+          "int"
+        ],
+        [
+          "BaseArmor",
+          "int"
+        ],
+        [
+          "HeadIconPath",
+          "string"
+        ],
+        [
+          "HeadFramePath",
+          "string"
+        ],
+        [
+          "TradeIconPath",
+          "string"
+        ],
+        [
+          "EmptyWeaponPath",
+          "string"
+        ],
+        [
+          "BaseLevel",
+          "int"
+        ]
+      ],
+      "mergeRows": [
+        {
+          "ID": 125,
+          "BaseAttack": 60,
+          "BaseHealth": 576,
+          "BaseArmor": 48,
+          "HeadIconPath": "Assets/Data/Widgets/Common/Icons/RawHead125.png",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_0.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_01.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_4.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 126,
+          "BaseAttack": 75,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_01.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_4.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 127,
+          "BaseAttack": 75,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "Assets/Data/Widgets/Common/Icons/RawHead127.png",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_01.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_4.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 128,
+          "BaseAttack": 90,
+          "BaseHealth": 864,
+          "BaseArmor": 72,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_01.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_4.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 129,
+          "BaseAttack": 80,
+          "BaseHealth": 480,
+          "BaseArmor": 40,
+          "HeadIconPath": "Assets/Data/Widgets/Common/Icons/RawHead129.png",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_0.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_06.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_6.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 130,
+          "BaseAttack": 100,
+          "BaseHealth": 600,
+          "BaseArmor": 50,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_06.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_6.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 131,
+          "BaseAttack": 100,
+          "BaseHealth": 600,
+          "BaseArmor": 50,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_06.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_6.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 132,
+          "BaseAttack": 120,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_06.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_6.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 133,
+          "BaseAttack": 96,
+          "BaseHealth": 480,
+          "BaseArmor": 40,
+          "HeadIconPath": "Assets/Data/Widgets/Common/Icons/RawHead133.png",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_0.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_7.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 134,
+          "BaseAttack": 120,
+          "BaseHealth": 600,
+          "BaseArmor": 50,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_7.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 135,
+          "BaseAttack": 120,
+          "BaseHealth": 600,
+          "BaseArmor": 50,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_7.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 136,
+          "BaseAttack": 144,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_7.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 137,
+          "BaseAttack": 80,
+          "BaseHealth": 480,
+          "BaseArmor": 40,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_0.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_04.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_8.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 138,
+          "BaseAttack": 100,
+          "BaseHealth": 600,
+          "BaseArmor": 50,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_04.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_8.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 139,
+          "BaseAttack": 100,
+          "BaseHealth": 600,
+          "BaseArmor": 50,
+          "HeadIconPath": "Assets/Data/Widgets/Common/Icons/RawHead139.png",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_04.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_8.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 140,
+          "BaseAttack": 120,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_04.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_8.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 141,
+          "BaseAttack": 80,
+          "BaseHealth": 480,
+          "BaseArmor": 40,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_0.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_9.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 142,
+          "BaseAttack": 100,
+          "BaseHealth": 600,
+          "BaseArmor": 50,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_9.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 143,
+          "BaseAttack": 100,
+          "BaseHealth": 600,
+          "BaseArmor": 50,
+          "HeadIconPath": "Assets/Data/Widgets/Common/Icons/RawHead143.png",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_9.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 144,
+          "BaseAttack": 120,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_9.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 145,
+          "BaseAttack": 113,
+          "BaseHealth": 1080,
+          "BaseArmor": 90,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_01.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_4.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 146,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_04.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_8.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 147,
+          "BaseAttack": 180,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_7.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 148,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_9.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 149,
+          "BaseAttack": 180,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_7.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 150,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_9.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 151,
+          "BaseAttack": 113,
+          "BaseHealth": 1080,
+          "BaseArmor": 90,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_01.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_4.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 152,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_06.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_6.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 153,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_04.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_8.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 154,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_04.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_8.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 155,
+          "BaseAttack": 144,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_7.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 156,
+          "BaseAttack": 120,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_9.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 157,
+          "BaseAttack": 113,
+          "BaseHealth": 1080,
+          "BaseArmor": 90,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_01.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_4.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 158,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_06.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_6.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 159,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_06.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_6.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 160,
+          "BaseAttack": 180,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_7.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 161,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_9.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 162,
+          "BaseAttack": 113,
+          "BaseHealth": 1080,
+          "BaseArmor": 90,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_01.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_4.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 163,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_04.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_8.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 164,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_9.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 165,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_06.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_6.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 166,
+          "BaseAttack": 180,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_7.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 167,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_9.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 168,
+          "BaseAttack": 113,
+          "BaseHealth": 1080,
+          "BaseArmor": 90,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_01.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_4.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 169,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_04.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_8.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 170,
+          "BaseAttack": 180,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_7.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 171,
+          "BaseAttack": 150,
+          "BaseHealth": 900,
+          "BaseArmor": 75,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_06.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_6.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 172,
+          "BaseAttack": 90,
+          "BaseHealth": 864,
+          "BaseArmor": 72,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_01.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_4.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 173,
+          "BaseAttack": 90,
+          "BaseHealth": 864,
+          "BaseArmor": 72,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_01.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_4.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 174,
+          "BaseAttack": 120,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_04.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_8.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 175,
+          "BaseAttack": 120,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_04.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_8.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 176,
+          "BaseAttack": 120,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_9.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 177,
+          "BaseAttack": 120,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_9.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 178,
+          "BaseAttack": 144,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_7.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 179,
+          "BaseAttack": 144,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_7.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 180,
+          "BaseAttack": 120,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_06.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_6.png",
+          "BaseLevel": 1
+        },
+        {
+          "ID": 181,
+          "BaseAttack": 120,
+          "BaseHealth": 720,
+          "BaseArmor": 60,
+          "HeadIconPath": "",
+          "HeadFramePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_2.png",
+          "TradeIconPath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_06.png",
+          "EmptyWeaponPath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_25_6.png",
+          "BaseLevel": 1
+        }
+      ]
+    },
+    {
+      "name": "BlacksmithRecipe",
+      "addColumns": [
+        [
+          "Slot",
+          "int"
+        ],
+        [
+          "Attack",
+          "int"
+        ],
+        [
+          "Health",
+          "int"
+        ],
+        [
+          "Armor",
+          "int"
+        ]
+      ],
+      "mergeRows": [
+        {
+          "ID": 110001,
+          "Slot": 1,
+          "Attack": 0,
+          "Health": 724,
+          "Armor": 60
+        },
+        {
+          "ID": 110002,
+          "Slot": 1,
+          "Attack": 50,
+          "Health": 322,
+          "Armor": 0
+        },
+        {
+          "ID": 110003,
+          "Slot": 1,
+          "Attack": 91,
+          "Health": 322,
+          "Armor": 0
+        },
+        {
+          "ID": 110004,
+          "Slot": 1,
+          "Attack": 50,
+          "Health": 322,
+          "Armor": 0
+        },
+        {
+          "ID": 110005,
+          "Slot": 1,
+          "Attack": 30,
+          "Health": 322,
+          "Armor": 0
+        }
+      ]
+    },
+    {
+      "name": "BlacksmithSetting",
+      "addColumns": [
+        [
+          "AttributeVersion",
+          "int"
+        ]
+      ],
+      "mergeRows": [
+        {
+          "ID": 60002,
+          "AttributeVersion": 1
+        }
+      ]
+    }
+  ]
+}

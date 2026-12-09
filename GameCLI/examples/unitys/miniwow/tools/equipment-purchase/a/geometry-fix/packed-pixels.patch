@@ -1,0 +1,173 @@
+--- a/client/Assets/Editor/MiniwowEquipmentPurchaseSetup.cs
++++ b/client/Assets/Editor/MiniwowEquipmentPurchaseSetup.cs
+@@ -78,6 +78,7 @@
+         var source = JObject.Parse(File.ReadAllText(inputPath + "source-ui.json"));
+         ValidateTransitions(source);
+         ValidateResultSprites();
++        ValidatePixelGeometry();
+         var inputs = JArray.Parse(File.ReadAllText(inputPath + "imports.json"));
+         foreach (var input in inputs)
+             if (!File.Exists((string)input["input"]))
+@@ -305,6 +306,28 @@
+                 throw new InvalidDataException("A shared original purchase Sprite is missing: " + path);
+     }
+ 
++    /// <summary>Requires exact packed-image inputs and every current recipe's source rectangle before dry-run succeeds.</summary>
++    private static void ValidatePixelGeometry()
++    {
++        var layout = JArray.Parse(File.ReadAllText(inputPath + "sprite-layout.json"));
++        foreach (var source in layout)
++        {
++            string path = (string)source["path"];
++            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
++            if (!sprite || sprite.rect.width != (float)source["packedSize"][0]
++                || sprite.rect.height != (float)source["packedSize"][1])
++                throw new InvalidDataException("The native packed Sprite differs from its reviewed original rectangle: " + path);
++        }
++        var recipes = JObject.Parse(File.ReadAllText(
++            "Assets/Data/Jsons/Excels/BlacksmithRecipeConfig.bytes"))["data"].Children<JProperty>();
++        foreach (var recipe in recipes)
++            layout.Single(item => (string)item["path"] == (string)recipe.Value["IconPath"]);
++
++        foreach (string name in new[] { "fangzhenglanting", "hanyijingkai" })
++            if (!AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/" + name + ".ttf"))
++                throw new InvalidDataException("An original purchase font is missing: " + name);
++    }
++
+     /// <summary>Reads one original decoded component without inventing alternate geometry.</summary>
+     /// <param name="source">Reviewed package component input.</param>
+     /// <param name="name">Exact original component identity.</param>
+@@ -382,7 +405,12 @@
+     {
+         var rect = Rect((string)source["name"], parent);
+         Place(rect, source);
+-        var image = rect.gameObject.AddComponent<Image>();
++        var pixels = Rect("OriginalPixels", rect);
++        pixels.anchorMin = Vector2.zero;
++        pixels.anchorMax = Vector2.one;
++        pixels.offsetMin = Vector2.zero;
++        pixels.offsetMax = Vector2.zero;
++        var image = pixels.gameObject.AddComponent<Image>();
+         image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+         if (!image.sprite)
+             throw new InvalidDataException("A verified purchase Sprite is unavailable: " + path);
+@@ -390,6 +418,18 @@
+         image.raycastTarget = false;
+         image.preserveAspect = false;
+         image.type = image.sprite.border == Vector4.zero ? Image.Type.Simple : Image.Type.Sliced;
++        image.pixelsPerUnitMultiplier = 1 / units;
++        var original = JArray.Parse(File.ReadAllText(inputPath + "sprite-layout.json"))
++            .SingleOrDefault(item => (string)item["path"] == path);
++        if (original != null)
++        {
++            float width = (float)original["originalSize"][0];
++            float height = (float)original["originalSize"][1];
++            float x = (float)original["offset"][0];
++            float y = (float)original["offset"][1];
++            pixels.anchorMin = new Vector2(x / width, 1 - (y + image.sprite.rect.height) / height);
++            pixels.anchorMax = new Vector2((x + image.sprite.rect.width) / width, 1 - y / height);
++        }
+ 
+         return rect;
+     }
+@@ -470,16 +510,43 @@
+         fields.FindProperty("content").objectReferenceValue = content;
+         fields.FindProperty("backdrop").objectReferenceValue = backdrop;
+         fields.FindProperty("equipment").objectReferenceValue = equipment;
+-        fields.FindProperty("icon").objectReferenceValue = iconRect.GetComponent<Image>();
++        fields.FindProperty("icon").objectReferenceValue = iconRect.GetComponentInChildren<Image>();
++        BindEquipmentPixelGeometry(fields);
+         fields.FindProperty("tier").objectReferenceValue = tierText;
+         var stars = fields.FindProperty("stars");
+         stars.arraySize = 1;
+-        stars.GetArrayElementAtIndex(0).objectReferenceValue = star.GetComponent<Image>();
++        stars.GetArrayElementAtIndex(0).objectReferenceValue = star.GetComponentInChildren<Image>();
+         fields.FindProperty("equipmentGap").floatValue = -117 * units;
+         fields.FindProperty("backgroundPadding").floatValue = 95 * units;
+         fields.ApplyModifiedPropertiesWithoutUndo();
+ 
+         return view;
++    }
++
++    /// <summary>Copies original packed-icon geometry for each actual product recipe into native result bindings.</summary>
++    /// <param name="fields">Native successful-bubble authoring fields.</param>
++    private static void BindEquipmentPixelGeometry(SerializedObject fields)
++    {
++        var recipes = JObject.Parse(File.ReadAllText(
++            "Assets/Data/Jsons/Excels/BlacksmithRecipeConfig.bytes"))["data"].Children<JProperty>().ToArray();
++        var layout = JArray.Parse(File.ReadAllText(inputPath + "sprite-layout.json"));
++        var geometry = fields.FindProperty("iconGeometry");
++        geometry.arraySize = recipes.Length;
++        for (int index = 0; index < recipes.Length; index++)
++        {
++            string path = (string)recipes[index].Value["IconPath"];
++            var source = layout.Single(item => (string)item["path"] == path);
++            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
++            if (!sprite)
++                throw new InvalidDataException("An actual recipe's packed Sprite is missing: " + path);
++
++            var entry = geometry.GetArrayElementAtIndex(index);
++            entry.FindPropertyRelative("sprite").objectReferenceValue = sprite;
++            entry.FindPropertyRelative("originalSize").vector2Value =
++                new Vector2((float)source["originalSize"][0], (float)source["originalSize"][1]);
++            entry.FindPropertyRelative("offset").vector2Value =
++                new Vector2((float)source["offset"][0], (float)source["offset"][1]);
++        }
+     }
+ 
+     /// <summary>Binds existing hero shape transforms through the already configured hero-to-actor mapping.</summary>
+--- a/client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs
++++ b/client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs
+@@ -1,5 +1,6 @@
+ using UnityEngine;
+ using UnityEngine.UI;
++using System;
+ 
+ /// <summary>Holds the native original equipment bubble controls without loading or business ownership.</summary>
+ public sealed class HomeEquipmentPurchaseResult : MonoBehaviour
+@@ -36,6 +37,24 @@
+     [SerializeField]
+     private float backgroundPadding;
+ 
++    /// <summary>Original canvas size and trim offset for each currently supported native item Sprite.</summary>
++    [SerializeField]
++    private IconGeometry[] iconGeometry;
++
++    /// <summary>Native original geometry for one packed item image, independent from its quality frame.</summary>
++    [Serializable]
++    private sealed class IconGeometry
++    {
++        /// <summary>Existing shared item Sprite whose GUID remains unchanged.</summary>
++        public Sprite sprite;
++
++        /// <summary>Original untrimmed source canvas dimensions.</summary>
++        public Vector2 originalSize;
++
++        /// <summary>Original top-left trim offset within that canvas.</summary>
++        public Vector2 offset;
++    }
++
+     /// <summary>Shows only the actual equipped item and its original static configuration inputs.</summary>
+     /// <param name="sprite">Original equipped item icon.</param>
+     /// <param name="sourceTier">Original equipment tier.</param>
+@@ -44,6 +63,20 @@
+     public void Show(Sprite sprite, int sourceTier, int sourceStars, string praise)
+     {
+         icon.sprite = sprite;
++        var geometry = Array.Find(iconGeometry, item => item.sprite == sprite);
++        if (geometry == null)
++        {
++            Debug.LogWarning("An equipped item has no authored original pixel geometry: " + sprite.name);
++
++            return;
++        }
++
++        icon.rectTransform.anchorMin = new Vector2(geometry.offset.x / geometry.originalSize.x,
++            1 - (geometry.offset.y + sprite.rect.height) / geometry.originalSize.y);
++        icon.rectTransform.anchorMax = new Vector2((geometry.offset.x + sprite.rect.width) / geometry.originalSize.x,
++            1 - geometry.offset.y / geometry.originalSize.y);
++        icon.rectTransform.offsetMin = Vector2.zero;
++        icon.rectTransform.offsetMax = Vector2.zero;
+         tier.text = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_EQUIPMENT_LEVEL), sourceTier * 10);
+         content.text = praise;
+         float width = content.preferredWidth;

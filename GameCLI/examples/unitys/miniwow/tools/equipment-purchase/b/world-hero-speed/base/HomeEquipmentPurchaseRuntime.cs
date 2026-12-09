@@ -1,0 +1,228 @@
+using System.Collections.Generic;
+using System.Linq;
+using Oathx.Core;
+using Oathx.Entity;
+using UnityEngine;
+
+/// <summary>Reports the terminal result of an exact counter purchase after its transaction.</summary>
+public sealed class BlacksmithPurchaseFinished : IEvent
+{
+    /// <summary>Accepted action whose counter work finished.</summary>
+    public string purchaseId
+    { get; set; }
+
+    /// <summary>Actual personal buyer.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Zero for a committed exchange, otherwise the original localized rejection.</summary>
+    public int result
+    { get; set; }
+}
+
+/// <summary>Projects existing forge reservations onto original Home actors, navigation and counter effects.</summary>
+public sealed class HomeEquipmentPurchaseRuntime
+{
+    /// <summary>Actual route and arrival clock installed for one accepted reservation.</summary>
+    private sealed class CounterRoute
+    {
+        /// <summary>Exact reservation that installed this route.</summary>
+        public string purchaseId;
+
+        /// <summary>Existing logical buyer actor.</summary>
+        public int actorId;
+
+        /// <summary>Reachable endpoint returned by original navigation.</summary>
+        public Vector3 destination;
+
+        /// <summary>Whether this actor has actually reached that endpoint.</summary>
+        public bool arrived;
+
+        /// <summary>Elapsed original presentation time after actual arrival.</summary>
+        public float arrivedSeconds;
+    }
+
+    /// <summary>Ready native Home scene with original counter bindings.</summary>
+    private readonly HomeScene scene;
+
+    /// <summary>Existing tax route owner, retired before a counter route is installed.</summary>
+    private readonly HomeTaxRuntime tax;
+
+    /// <summary>Only routes installed by this scene attachment.</summary>
+    private readonly Dictionary<int, CounterRoute> routes = new Dictionary<int, CounterRoute>();
+
+    /// <summary>Attaches original counter movement to the existing Home lifecycle.</summary>
+    /// <param name="context">Existing native Home scene.</param>
+    /// <param name="taxRoutes">Existing tax route owner.</param>
+    public HomeEquipmentPurchaseRuntime(HomeScene context, HomeTaxRuntime taxRoutes)
+    {
+        scene = context;
+        tax = taxRoutes;
+    }
+
+    /// <summary>Interrupts unfinished map actions before the existing dispatch owner processes world routes.</summary>
+    /// <param name="home">Current authoritative village and actors.</param>
+    public void Recall(HomeEntity home)
+    {
+        var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+        var orders = forge.CapturePurchases();
+        foreach (int heroId in routes.Keys.ToArray())
+            if (!orders.Any(order => order.heroId == heroId && order.purchaseId == routes[heroId].purchaseId))
+                Remove(home, heroId);
+
+        if (orders.Length == 0)
+            return;
+
+        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        var pendingTaxes = home.village.CapturePendingTaxes();
+        foreach (var order in orders)
+        {
+            if (!order.committed && routes.ContainsKey(order.heroId)
+                && (pendingTaxes.Any(entry => entry.heroId == order.heroId)
+                    || order.heroId == home.village.configuration.HeroID
+                    && (home.village.dining || home.village.recovery != HeroRecoveryPhase.Complete)))
+                Remove(home, order.heroId);
+
+            if (!order.committed)
+                home.village.RecallEquipmentBuyer(explore, order.heroId);
+        }
+    }
+
+    /// <summary>Moves a free buyer to the original counter and commits only after real arrival.</summary>
+    /// <param name="home">Current single village and actor owner.</param>
+    /// <param name="elapsed">Actual Home simulation interval.</param>
+    public void Tick(HomeEntity home, float elapsed)
+    {
+        var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+        var orders = forge.CapturePurchases();
+        foreach (int heroId in routes.Keys.ToArray())
+            if (!orders.Any(order => order.heroId == heroId && order.purchaseId == routes[heroId].purchaseId))
+                Remove(home, heroId);
+
+        if (orders.Length == 0)
+            return;
+
+        if (scene.IsGatheringPresented() || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
+            return;
+
+        var setting = Config.Excel.blacksmithSettingConfig[60002];
+        var dispatches = home.village.CaptureDispatches();
+        var pendingTaxes = home.village.CapturePendingTaxes();
+        foreach (var order in orders)
+        {
+            if (!routes.TryGetValue(order.heroId, out var route))
+            {
+                if (dispatches.Any(hero => hero.heroId == order.heroId && hero.phase != ExploreDispatchPhase.Home)
+                    || pendingTaxes.Any(entry => entry.heroId == order.heroId) || tax.HasRoute(order.heroId))
+                    continue;
+
+                if (order.heroId == home.village.configuration.HeroID
+                    && (home.village.recovery != HeroRecoveryPhase.Complete || home.village.dining))
+                    continue;
+
+                int actorId = order.heroId == home.village.configuration.HeroID
+                    ? home.village.configuration.ActorID : Config.Excel.recruitHeroConfig[order.heroId].ActorID;
+                var actor = home.FindActor(actorId);
+                var view = scene.GetPurchaseView();
+                var corners = actor ? scene.CalculateEquipmentCounterRoute(actor.position) : new Vector3[0];
+                if (!actor || !view || corners.Length == 0 || !actor.FollowRoute(corners, setting.PurchaseMoveSpeed))
+                {
+                    Fail(forge, order, Config.Excel.TEXT_BLACKSMITH_COUNTER_UNAVAILABLE);
+                    continue;
+                }
+
+                route = new CounterRoute
+                {
+                    purchaseId = order.purchaseId,
+                    actorId = actorId,
+                    destination = corners[corners.Length - 1]
+                };
+
+                routes.Add(order.heroId, route);
+            }
+
+            var buyer = home.FindActor(route.actorId);
+            if (!route.arrived && buyer.phase == ActorPhase.Waiting
+                && (buyer.position - route.destination).sqrMagnitude < .04f)
+            {
+                route.arrived = true;
+                scene.FaceEquipmentCounter(buyer);
+            }
+            else if (route.arrived)
+                route.arrivedSeconds += elapsed;
+
+            scene.GetPurchaseView().Present(order.heroId, buyer.position, !route.arrived,
+                route.arrivedSeconds, order.price);
+            if (!route.arrived)
+                continue;
+
+            if (!order.committed && route.arrivedSeconds >= setting.PurchaseCommitSeconds)
+            {
+                var before = forge.CaptureAttributes(home.village, order.heroId);
+                int result = home.village.CompleteEquipmentPurchase(forge, order.purchaseId);
+                if (result != 0)
+                {
+                    Fail(forge, order, result);
+                    Remove(home, order.heroId);
+                    continue;
+                }
+
+                var after = forge.CaptureAttributes(home.village, order.heroId);
+                scene.GetPurchaseView().Complete(order.heroId, order.recipeId, before, after);
+                XPluginUtility.FireEvent(new BlacksmithPurchaseFinished
+                {
+                    purchaseId = order.purchaseId,
+                    heroId = order.heroId,
+                    result = 0
+                });
+            }
+
+            if (route.arrivedSeconds >= setting.PurchaseCommitSeconds + setting.PurchaseWaitSeconds)
+            {
+                forge.CancelPurchase(order.purchaseId);
+                Remove(home, order.heroId);
+            }
+        }
+    }
+
+    /// <summary>Releases this scene's routes and effects before its actors are destroyed.</summary>
+    /// <param name="home">Current actor owner.</param>
+    public void Clear(HomeEntity home)
+    {
+        foreach (int heroId in routes.Keys.ToArray())
+            Remove(home, heroId);
+
+        if (scene.GetPurchaseView())
+            scene.GetPurchaseView().Clear();
+    }
+
+    /// <summary>Stops only a route still held by this counter action.</summary>
+    /// <param name="home">Current actor owner.</param>
+    /// <param name="heroId">Hero whose action has been retired.</param>
+    private void Remove(HomeEntity home, int heroId)
+    {
+        var route = routes[heroId];
+        var actor = home.FindActor(route.actorId);
+        if (actor)
+            actor.FollowRoute(new[] { actor.position });
+
+        routes.Remove(heroId);
+        if (scene.GetPurchaseView())
+            scene.GetPurchaseView().Remove(heroId);
+    }
+
+    /// <summary>Releases an uncommitted order and reports its original rejection.</summary>
+    /// <param name="forge">Existing reservation owner.</param>
+    /// <param name="order">Exact accepted reservation.</param>
+    /// <param name="result">Localized business rejection.</param>
+    private static void Fail(BlacksmithEntity forge, BlacksmithPurchase order, int result)
+    {
+        forge.CancelPurchase(order.purchaseId);
+        XPluginUtility.FireEvent(new BlacksmithPurchaseFinished
+        {
+            purchaseId = order.purchaseId,
+            heroId = order.heroId,
+            result = result
+        });
+    }
+}

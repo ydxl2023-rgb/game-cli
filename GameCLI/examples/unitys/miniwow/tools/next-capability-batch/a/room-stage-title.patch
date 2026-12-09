@@ -1,0 +1,34 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs
+@@ -175,16 +175,17 @@
+     }
+ 
+     /// <summary>Connects a room camera and labels its lane.</summary>
++    /// <param name="stageId">Stage identity frozen in the current report.</param>
+     /// <param name="index">Display index.</param>
+     /// <param name="laneNumber">Configured team number.</param>
++    /// <param name="power">Frozen team combat power.</param>
+     /// <param name="texture">Live camera output.</param>
+-    /// <param name="power">Frozen team combat power.</param>
+-    internal void ShowLane(int index, int laneNumber, int power, RenderTexture texture)
++    internal void ShowLane(int stageId, int index, int laneNumber, int power, RenderTexture texture)
+     {
+         surfaces[index].texture = texture;
+         teams[index].text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_TEAM), laneNumber);
+         combatPowers[index].text = power.ToString();
+-        stages[index].text = CommonText.Get(Config.Excel.TEXT_FIGHT_STAGE);
++        stages[index].text = CommonText.Get(Config.Excel.battleEntryConfig[stageId].NameTextID);
+         cleared[index].SetActive(false);
+         fallen[index].SetActive(false);
+     }
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs
+@@ -312,7 +312,7 @@
+             var lane = Instantiate(room, new Vector3(1000 + i * 120, 1000, 0), Quaternion.identity);
+             SceneManager.MoveGameObjectToScene(lane.gameObject, battlefield);
+             lanes[i] = lane;
+-            screen.ShowLane(i, i + 1, members.Sum(member => member.power), lane.Open(models, path, i));
++            screen.ShowLane(report.stageId, i, i + 1, members.Sum(member => member.power), lane.Open(models, path, i));
+             screen.AttachIndicators(i, lane);
+         }
+         screen.Begin();

@@ -1,0 +1,12 @@
+{
+  "candidate": "063-v8-passive-eligibility",
+  "files": [
+    {
+      "source": "D:\\sv_client\\miniwow-mw-a\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\BattleEntry\\BattleDeploymentEntity.cs",
+      "target": "client/Assets/Scripts/Systems/BattleEntry/BattleDeploymentEntity.cs",
+      "sha256": "97d4ff79ca1cae17f9085fad23ead52a8edf0cb812ede6f1856d34b383018bf3",
+      "baselineSha256": "16ae8edf166058d16b84548aa31ee10b4be9d7c3fde79ef1948482c51dce991c"
+    }
+  ],
+  "scope": "Eligibility recognizes existing passive dispatch takeover; active explicit journey still excludes only its owning hero. Existing FightRuntime pause/cancel/resume rules reused; no new recall, save edit, migration, event, scene or framework change."
+}

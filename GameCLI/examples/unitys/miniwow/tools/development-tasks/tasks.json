@@ -950,7 +950,7 @@
     {
       "id": "MW-026",
       "milestone": "M3",
-      "priority": "P2",
+      "priority": "P1",
       "sortOrder": 260,
       "title": "实现第二章收入和常规招募",
       "dependsOn": [
@@ -991,11 +991,14 @@
     {
       "id": "MW-027",
       "milestone": "M3",
-      "priority": "P2",
+      "priority": "P1",
       "sortOrder": 270,
-      "title": "实现第三章村庄升级与旧山道通关",
+      "title": "补齐村庄升级、重复招募与多关卡能力并验证第三章",
       "dependsOn": [
-        "MW-026"
+        "MW-026",
+        "MW-058",
+        "MW-059",
+        "MW-060"
       ],
       "originalTaskIds": [
         60321,
@@ -1003,11 +1006,16 @@
         60327,
         60329
       ],
-      "scope": "村庄等级2、累计招募3、关卡101002、通关奖励及铁匠开放。",
+      "scope": "集成对应能力子工单并完成自然章节验证；子能力在各自隔离工作区开发，本文原有范围与验收继续适用。沿用第二章已签收基础，实现村庄等级2、可重复常规招募及累计目标3、多关卡101002真实通关；用第三章四项完成真实验证，并确认通关领奖后的铁匠入口。只补本阶段规则，不提前开发所有等级、卡池或战斗效果。",
       "acceptance": [
         "升级成本与等级只在业务实体变更",
         "累计招募目标3不是要求额外招募3次",
-        "通关领奖与装备系统入口条件一致"
+        "通关领奖与装备系统入口条件一致",
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "同类机制验证村庄2/3级配置读取与边界、首关/第二关输入隔离；第3级自然流程可留给第五章，不提前伪造章进度。"
       ],
       "openQuestions": [
         "等级条件与累计统计由配置和消费证据确认"
@@ -1020,22 +1028,46 @@
         {
           "path": "research/config-study/CHAPTER-EXPERIENCE.md",
           "kind": "章节顺序与任务参数"
+        },
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
         }
       ],
       "deliverables": [
         "实现或研究记录、配置/资源引用清单",
-        "逐项验收结果及证据路径"
+        "逐项验收结果及证据路径",
+        "能力已支持参数/效果与剩余缺口清单",
+        "与首次出现任务对应的实际运行证据"
       ],
-      "initialStatus": "planned"
+      "initialStatus": "planned",
+      "planningRevision": "2026-12-03-parallel",
+      "workKind": "chapter-integration",
+      "firstRequiredTaskId": 60325,
+      "developmentTasks": [
+        "MW-058",
+        "MW-059",
+        "MW-060"
+      ]
     },
     {
       "id": "MW-028",
       "milestone": "M3",
-      "priority": "P2",
+      "priority": "P1",
       "sortOrder": 280,
-      "title": "实现第四章副本、税金与装备交易",
+      "title": "补齐随机副本、税金与装备交易能力并验证第四章",
       "dependsOn": [
-        "MW-027"
+        "MW-027",
+        "MW-061",
+        "MW-062"
       ],
       "originalTaskIds": [
         60432,
@@ -1044,11 +1076,15 @@
         60434,
         60435
       ],
-      "scope": "任意副本、税金、材料、法杖与火枪制造交易，建立英雄装备关联。",
+      "scope": "集成对应能力子工单并完成自然章节验证；子能力在各自隔离工作区开发，本文原有范围与验收继续适用。复用现有首级铁匠与基础交易，依第四章实际任务顺序完成铁匠入口、随机副本业务、税金领取、110004法杖与110003火枪制造交易；补必要属性/计数/恢复，不重做已实现五配方或提前包揽高级搜索/词缀。",
       "acceptance": [
         "集结/副本结算/税金领取分别计数",
         "110004和110003装备目标按任务参数验证",
-        "交易时货币、库存与英雄装备同步且可恢复"
+        "交易时货币、库存与英雄装备同步且可恢复",
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。"
       ],
       "openQuestions": [
         "需进一步研究装备、税率、随机副本，任务不代表公式已知"
@@ -1061,22 +1097,44 @@
         {
           "path": "research/config-study/CHAPTER-EXPERIENCE.md",
           "kind": "章节顺序与任务参数"
+        },
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
         }
       ],
       "deliverables": [
         "实现或研究记录、配置/资源引用清单",
-        "逐项验收结果及证据路径"
+        "逐项验收结果及证据路径",
+        "能力已支持参数/效果与剩余缺口清单",
+        "与首次出现任务对应的实际运行证据"
       ],
-      "initialStatus": "planned"
+      "initialStatus": "planned",
+      "planningRevision": "2026-12-03-parallel",
+      "workKind": "chapter-integration",
+      "firstRequiredTaskId": 60432,
+      "developmentTasks": [
+        "MW-061",
+        "MW-062"
+      ]
     },
     {
       "id": "MW-029",
       "milestone": "M3",
-      "priority": "P2",
+      "priority": "P1",
       "sortOrder": 290,
-      "title": "实现第五至六章阵容扩展",
+      "title": "补齐装备人数、阵容扩容与关卡配置能力并验证第五至六章",
       "dependsOn": [
-        "MW-028"
+        "MW-028",
+        "MW-063"
       ],
       "originalTaskIds": [
         60437,
@@ -1089,11 +1147,16 @@
         60755,
         60756
       ],
-      "scope": "扩展6/7名英雄装备覆盖、村庄3级、招募累计及101003/101004推进。",
+      "scope": "集成对应能力子工单并完成自然章节验证；子能力在各自隔离工作区开发，本文原有范围与验收继续适用。依第五、六章顺序验证6/7名英雄装备、村庄等级3、重复招募累计、阵容入驻与101003/101004。已有副本/交易/招募用配置复用；新增能力以本阶段首次需求为边界。",
       "acceptance": [
         "九项按两个章节各自数组顺序执行",
         "60754目标7与文案新上阵1的口径核对",
-        "英雄数量、装备人数和关卡完成互不混用"
+        "英雄数量、装备人数和关卡完成互不混用",
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "同类关卡101003/101004由配置切换；装备人数统计读取真实英雄装备，属性实际影响战斗。"
       ],
       "openQuestions": [
         "累计计数服务端语义未实机确认"
@@ -1106,25 +1169,45 @@
         {
           "path": "research/config-study/CHAPTER-EXPERIENCE.md",
           "kind": "章节顺序与任务参数"
+        },
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
         }
       ],
       "deliverables": [
         "实现或研究记录、配置/资源引用清单",
-        "逐项验收结果及证据路径"
+        "逐项验收结果及证据路径",
+        "能力已支持参数/效果与剩余缺口清单",
+        "与首次出现任务对应的实际运行证据"
       ],
-      "initialStatus": "planned"
+      "initialStatus": "planned",
+      "planningRevision": "2026-12-03-parallel",
+      "workKind": "chapter-integration",
+      "firstRequiredTaskId": 60540,
+      "developmentTasks": [
+        "MW-063"
+      ]
     },
     {
       "id": "MW-030",
       "milestone": "M4",
-      "priority": "P2",
-      "sortOrder": 300,
-      "title": "拆解第七至114章后续内容",
+      "priority": "P1",
+      "sortOrder": 255,
+      "title": "维护按任务首次出现排序的能力清单与内容批次",
       "dependsOn": [
-        "MW-029"
+        "MW-025"
       ],
       "originalTaskIds": [],
-      "scope": "以完整754位置索引按系统首次引入和既有机制复用拆分内容批次，补充细任务而非自动生成754个开发工单。",
+      "scope": "现在即可进行规划，不再等待第五六章开发完。维护15组能力的已有/缺失证据、43类条件和754项任务覆盖；按首次章节及章内数组顺序拆实施工单与内容批次，明确同一系统分阶段补齐。",
       "acceptance": [
         "每章任务位置均归属内容批次",
         "新增机制与纯配置内容分别列出",
@@ -1141,18 +1224,36 @@
         {
           "path": "research/config-study/CHAPTER-EXPERIENCE.md",
           "kind": "章节顺序与任务参数"
+        },
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
         }
       ],
       "deliverables": [
         "实现或研究记录、配置/资源引用清单",
-        "逐项验收结果及证据路径"
+        "逐项验收结果及证据路径",
+        "能力已支持参数/效果与剩余缺口清单",
+        "与首次出现任务对应的实际运行证据",
+        "capability-priority-queue.json及当前能力状态盘点",
+        "新增工单依赖、首个触发任务与配置批次映射"
       ],
-      "initialStatus": "planned"
+      "initialStatus": "planned",
+      "planningRevision": "2026-12-03-capability-order",
+      "workKind": "planning"
     },
     {
       "id": "MW-031",
       "milestone": "M3",
-      "priority": "P2",
+      "priority": "P1",
       "sortOrder": 310,
       "title": "验收前六章与跨模式恢复",
       "dependsOn": [
@@ -1176,13 +1277,2400 @@
         {
           "path": "research/config-study/CHAPTER-EXPERIENCE.md",
           "kind": "章节顺序与任务参数"
+        },
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
         }
       ],
       "deliverables": [
         "实现或研究记录、配置/资源引用清单",
-        "逐项验收结果及证据路径"
+        "逐项验收结果及证据路径",
+        "能力已支持参数/效果与剩余缺口清单",
+        "与首次出现任务对应的实际运行证据"
       ],
-      "initialStatus": "planned"
+      "initialStatus": "planned",
+      "planningRevision": "2026-12-03-capability-order",
+      "workKind": "chapter-acceptance"
+    },
+    {
+      "id": "MW-032",
+      "milestone": "M4",
+      "priority": "P1",
+      "sortOrder": 7002,
+      "title": "补齐区域探索经验与等级能力",
+      "dependsOn": [
+        "MW-025"
+      ],
+      "originalTaskIds": [
+        60757
+      ],
+      "scope": "探索经验、区域等级及本阶段所需持续事件/体力/产出循环；复用首次采药执行器，先满足区域1探索2级。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "两级探索阈值按原口径解释；实际探索产出经验，重进不重复掉落或经验。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 60757,
+      "firstRequired": {
+        "chapter": 7,
+        "position": 2
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-033",
+      "milestone": "M4",
+      "priority": "P1",
+      "sortOrder": 7003,
+      "title": "补齐建筑通用升级与绿品制造交易",
+      "dependsOn": [
+        "MW-058",
+        "MW-062"
+      ],
+      "originalTaskIds": [
+        60860,
+        60861,
+        60862,
+        60758
+      ],
+      "scope": "铁匠2级、10级绿品武器制造/出售及本阶段绿色副本；先研究现有首级铁匠缺口，未用到的强化/高级词缀不列为前置。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "至少两座/两级建筑使用同一升级规则；品质/部位/等级参数匹配真实装备，首级配方继续可用。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 60860,
+      "firstRequired": {
+        "chapter": 7,
+        "position": 3
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-034",
+      "milestone": "M4",
+      "priority": "P1",
+      "sortOrder": 8002,
+      "title": "接入裁缝与首饰及装备部位扩展",
+      "dependsOn": [
+        "MW-033"
+      ],
+      "originalTaskIds": [
+        61082,
+        60859,
+        61088,
+        60869
+      ],
+      "scope": "沿用装备实例、库存和交易机制，接入防具/饰品入口、原作页面与对应配方；可配置验证绿武器人数和白品防具/饰品。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "武器/防具/饰品槽位不互相覆盖，职业与品质筛选、装备属性和任务人数一致。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 61082,
+      "firstRequired": {
+        "chapter": 8,
+        "position": 2
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-035",
+      "milestone": "M4",
+      "priority": "P1",
+      "sortOrder": 9002,
+      "title": "补齐英雄升星与技能属性变化",
+      "dependsOn": [
+        "MW-059"
+      ],
+      "originalTaskIds": [
+        60646
+      ],
+      "scope": "真实碎片消耗、星级变化、技能版本/属性变化及持久化；阵容扩容和重复招募使用既有能力。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "两组星级配置的费用与技能映射可读取；重复提交不重复扣碎片，满星边界正确。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 60646,
+      "firstRequired": {
+        "chapter": 9,
+        "position": 2
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-036",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 11005,
+      "title": "接入礼包查看入口与真实页面",
+      "dependsOn": [
+        "MW-025"
+      ],
+      "originalTaskIds": [
+        61201
+      ],
+      "scope": "实现第11章需要的首充礼包查看及开放/导航；真实支付交易另列产品范围。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "实际打开正确页面后计数，入口点击或空白占位页不算查看完成。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 61201,
+      "firstRequired": {
+        "chapter": 11,
+        "position": 5
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-037",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 14001,
+      "title": "接入每日任务页面与入口",
+      "dependsOn": [
+        "MW-025"
+      ],
+      "originalTaskIds": [
+        61431
+      ],
+      "scope": "接入每日任务实际内容、资格和入口；按本版本日常规则确认刷新基线，不把一次性主线任务直接循环使用。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "61431实际查看正确页面；日常内容若支持领取，周期、领奖收据与重进一致。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 61431,
+      "firstRequired": {
+        "chapter": 14,
+        "position": 1
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-038",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 14002,
+      "title": "补齐集市免费商品与限购刷新",
+      "dependsOn": [
+        "MW-025"
+      ],
+      "originalTaskIds": [
+        61418
+      ],
+      "scope": "复用商店库存与发货事务，支持集市免费道具、领取次数和本阶段刷新。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "免费83008真实到账，重复点击/重启不绕过限购；缺货及周期边界明确。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 61418,
+      "firstRequired": {
+        "chapter": 14,
+        "position": 2
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-039",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 14006,
+      "title": "接入七日签到与周期奖励",
+      "dependsOn": [
+        "MW-025"
+      ],
+      "originalTaskIds": [
+        61421
+      ],
+      "scope": "签到日期/周期、资格、实际奖励到账和幂等恢复；天数及奖励配表。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "跨日期/重复领取与重启验证；任务仅由实际领取成功驱动。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 61421,
+      "firstRequired": {
+        "chapter": 14,
+        "position": 6
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-040",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 14009,
+      "title": "接入成长试炼与进度奖励",
+      "dependsOn": [
+        "MW-025"
+      ],
+      "originalTaskIds": [
+        61423
+      ],
+      "scope": "成长目标、真实进度、开放、领奖与收据；复用任务条件查询与奖励事务。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "两组目标/奖励由配置切换；未达标拒绝，到账与任务观察一致。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 61423,
+      "firstRequired": {
+        "chapter": 14,
+        "position": 9
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-041",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 14012,
+      "title": "补齐探索区域切换与开放关系",
+      "dependsOn": [
+        "MW-032"
+      ],
+      "originalTaskIds": [
+        61428
+      ],
+      "scope": "真实区域选择、解锁、区域独立进度、地图资源和探索队伍迁移；旅店/医院11级复用通用升级。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "区域1/2独立存档与资源引用正确；锁定区域拒绝进入，真实切换才累计。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 61428,
+      "firstRequired": {
+        "chapter": 14,
+        "position": 12
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-042",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 15002,
+      "title": "接入竞技场挑战与累计次数",
+      "dependsOn": [
+        "MW-060",
+        "MW-063"
+      ],
+      "originalTaskIds": [
+        61502
+      ],
+      "scope": "竞技场对手、资格、挑战、队伍/结算和次数；复用战斗底座。在线匹配与本地机器人范围在设计前明确。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "真实参与与累计次数分离，失败/取消边界按证据定义，重复结算不增加次数。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 61502,
+      "firstRequired": {
+        "chapter": 15,
+        "position": 2
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-043",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 15004,
+      "title": "接入圣印塔逐层挑战",
+      "dependsOn": [
+        "MW-060"
+      ],
+      "originalTaskIds": [
+        61507
+      ],
+      "scope": "塔层、解锁、真实战斗、首通和重复奖励；层数/阵容/奖励配置化，复用战斗引擎。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "至少两个塔层切换无需塔层专用代码；奖励/通关收据和退出恢复正确。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 61507,
+      "firstRequired": {
+        "chapter": 15,
+        "position": 4
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-044",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 15005,
+      "title": "接入圣印装配与属性生效",
+      "dependsOn": [
+        "MW-043",
+        "MW-063"
+      ],
+      "originalTaskIds": [
+        61505
+      ],
+      "scope": "圣印获得、品质/槽位、装卸和属性；保持塔奖励与背包/英雄一致。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "真实绿色圣印装配才计数，至少两组圣印定义可配置，卸下和重进属性不叠加。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 61505,
+      "firstRequired": {
+        "chapter": 15,
+        "position": 5
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-045",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 18002,
+      "title": "补齐圣印强化与消耗规则",
+      "dependsOn": [
+        "MW-044"
+      ],
+      "originalTaskIds": [
+        61802
+      ],
+      "scope": "强化成本、等级属性、上限及持久事务。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "至少两个强化等级由配置驱动，资源不足拒绝、重复请求无重复消耗。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 61802,
+      "firstRequired": {
+        "chapter": 18,
+        "position": 2
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-046",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 21002,
+      "title": "扩展区域品质副本并接入搜索",
+      "dependsOn": [
+        "MW-061"
+      ],
+      "originalTaskIds": [
+        62102,
+        62107
+      ],
+      "scope": "随机副本增加地区/等级/品质过滤以及稍后62107搜索刷新；按任务顺序分别验证，复用第四章副本能力。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "不能将普通副本计入指定地区品质；实际搜索提交才累计，重复/取消不扣多次。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 62102,
+      "firstRequired": {
+        "chapter": 21,
+        "position": 2
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-047",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 26002,
+      "title": "接入圣印塔扫荡资格与结算",
+      "dependsOn": [
+        "MW-043"
+      ],
+      "originalTaskIds": [
+        62602
+      ],
+      "scope": "复用塔层通关、门槛和奖励，补扫荡资格/费用/次数/恢复。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "未通关或资源不足拒绝扫荡；真实扫荡事务提交后任务计数，重复请求不重发。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 62602,
+      "firstRequired": {
+        "chapter": 26,
+        "position": 2
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-048",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 27002,
+      "title": "接入领地资源点与首次采集",
+      "dependsOn": [
+        "MW-025"
+      ],
+      "originalTaskIds": [
+        62702
+      ],
+      "scope": "领地入口、资源点、采集/时间/产出与恢复；地图和真实业务接入。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "有真实资源点与到账收据；计时/退出/重复请求不重复结算。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 62702,
+      "firstRequired": {
+        "chapter": 27,
+        "position": 2
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-049",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 28009,
+      "title": "扩展领地采集并接入秘境与战役",
+      "dependsOn": [
+        "MW-048",
+        "MW-060"
+      ],
+      "originalTaskIds": [
+        62809,
+        62810,
+        62811
+      ],
+      "scope": "核对ManorGatherResourceTimes与首次采集条件的区别；依次接入秘境62810与战役62811，复用对应战斗/关卡机制。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "不同采集统计口径有证据；秘境与战役真实胜败、层数/关卡及各自奖励持久化。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 62809,
+      "firstRequired": {
+        "chapter": 28,
+        "position": 9
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-050",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 33002,
+      "title": "接入领地祝福与抢夺",
+      "dependsOn": [
+        "MW-048",
+        "MW-060"
+      ],
+      "originalTaskIds": [
+        63302,
+        62908
+      ],
+      "scope": "先祝福升级，再按62908首次任务接入抢夺；本地/在线交互范围在设计前确定。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "升级真实消耗并生效；抢夺结果、资源归属与重复结算符合明确规则。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 63302,
+      "firstRequired": {
+        "chapter": 33,
+        "position": 2
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-051",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 41004,
+      "title": "核对并接入中后期打造机制",
+      "dependsOn": [
+        "MW-062",
+        "MW-033"
+      ],
+      "originalTaskIds": [
+        63828
+      ],
+      "scope": "追ForgeAnyEquipment实际消费链，确认与已有铁匠制造的关系后复用或补齐；不因中文近似直接共用任务计数。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "有参考机制与产品差异记录；真实打造3次与普通制造/交易的计数关系清楚，至少两配方参数可复用。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 63828,
+      "firstRequired": {
+        "chapter": 41,
+        "position": 4
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-052",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 113900,
+      "title": "分批配置并验收第四十一至113章内容",
+      "dependsOn": [
+        "MW-056",
+        "MW-051"
+      ],
+      "originalTaskIds": [
+        63826,
+        64263,
+        63827,
+        63828,
+        63829,
+        63830,
+        63831,
+        64264,
+        63832,
+        63833,
+        63834,
+        63835,
+        63836,
+        63837,
+        63838,
+        64265,
+        63839,
+        63840,
+        63841,
+        63842,
+        63843,
+        63844,
+        63845,
+        63846,
+        63847,
+        63848,
+        63849,
+        63850,
+        63851,
+        63852,
+        63853,
+        64266,
+        63854,
+        63855,
+        63856,
+        63857,
+        63858,
+        63859,
+        63860,
+        63861,
+        63862,
+        63863,
+        63864,
+        64267,
+        63865,
+        63866,
+        63867,
+        63868,
+        63869,
+        63870,
+        63871,
+        63872,
+        63873,
+        63874,
+        63875,
+        63876,
+        63877,
+        63878,
+        63879,
+        63880,
+        64268,
+        63881,
+        63882,
+        63883,
+        63884,
+        63885,
+        63886,
+        63887,
+        63888,
+        63889,
+        63890,
+        63891,
+        64269,
+        63892,
+        63893,
+        63894,
+        63895,
+        63896,
+        63897,
+        63898,
+        63899,
+        63900,
+        63901,
+        63902,
+        63903,
+        63904,
+        63905,
+        63906,
+        63907,
+        64270,
+        63908,
+        63909,
+        63910,
+        63911,
+        63912,
+        63913,
+        63914,
+        63915,
+        63916,
+        63917,
+        63918,
+        64271,
+        63919,
+        63920,
+        63921,
+        63922,
+        63923,
+        63924,
+        63925,
+        63926,
+        63927,
+        63928,
+        63929,
+        63930,
+        63931,
+        63932,
+        63933,
+        63934,
+        64272,
+        63935,
+        63936,
+        63937,
+        63938,
+        63939,
+        63940,
+        63941,
+        63942,
+        63943,
+        63944,
+        63945,
+        64273,
+        63946,
+        63947,
+        63948,
+        63949,
+        63950,
+        63951,
+        63952,
+        63953,
+        63954,
+        63955,
+        63956,
+        63957,
+        63958,
+        63959,
+        64274,
+        63960,
+        63961,
+        63962,
+        63963,
+        63964,
+        63965,
+        63966,
+        63967,
+        64275,
+        63968,
+        63969,
+        63970,
+        63971,
+        63972,
+        63973,
+        63974,
+        63975,
+        63976,
+        63977,
+        63978,
+        63979,
+        63980,
+        63981,
+        63982,
+        63983,
+        63984,
+        63985,
+        63986,
+        64276,
+        63987,
+        63988,
+        63989,
+        63990,
+        63991,
+        63992,
+        63993,
+        63994,
+        64277,
+        63995,
+        63996,
+        63997,
+        63998,
+        63999,
+        64000,
+        64001,
+        64002,
+        64003,
+        64004,
+        64005,
+        64006,
+        64007,
+        64008,
+        64009,
+        64010,
+        64011,
+        64012,
+        64013,
+        64278,
+        64014,
+        64015,
+        64016,
+        64017,
+        64018,
+        64019,
+        64020,
+        64021,
+        64022,
+        64023,
+        64024,
+        64025,
+        64026,
+        64279,
+        64027,
+        64028,
+        64029,
+        64030,
+        64031,
+        64032,
+        64033,
+        64034,
+        64035,
+        64036,
+        64037,
+        64038,
+        64039,
+        64040,
+        64041,
+        64042,
+        64043,
+        64044,
+        64045,
+        64046,
+        64047,
+        64048,
+        64049,
+        64050,
+        64051,
+        64052,
+        64053,
+        64280,
+        64054,
+        64055,
+        64056,
+        64057,
+        64058,
+        64059,
+        64060,
+        64061,
+        64062,
+        64063,
+        64064,
+        64065,
+        64066,
+        64067,
+        64068,
+        64069,
+        64070,
+        64071,
+        64072,
+        64073,
+        64074,
+        64075,
+        64076,
+        64077,
+        64078,
+        64079,
+        64080,
+        64281,
+        64081,
+        64082,
+        64083,
+        64084,
+        64085,
+        64086,
+        64087,
+        64088,
+        64089,
+        64090,
+        64091,
+        64092,
+        64093,
+        64094,
+        64095,
+        64096,
+        64097,
+        64098,
+        64099,
+        64100,
+        64101,
+        64102,
+        64103,
+        64104,
+        64105,
+        64106,
+        64107,
+        64282,
+        64108,
+        64109,
+        64110,
+        64111,
+        64112,
+        64113,
+        64114,
+        64115,
+        64116,
+        64117,
+        64118,
+        64119,
+        64120,
+        64121,
+        64122,
+        64123,
+        64124,
+        64125,
+        64126,
+        64127,
+        64128,
+        64129,
+        64130,
+        64131,
+        64132,
+        64133,
+        64134,
+        64283,
+        64135,
+        64136,
+        64137,
+        64138,
+        64139,
+        64140,
+        64141,
+        64142,
+        64143,
+        64144,
+        64145,
+        64146,
+        64147,
+        64148,
+        64149,
+        64150,
+        64151,
+        64152,
+        64153,
+        64154,
+        64155,
+        64156,
+        64157,
+        64158,
+        64159,
+        64160,
+        64161,
+        64284,
+        64162,
+        64163,
+        64164,
+        64165,
+        64166,
+        64167,
+        64168,
+        64169,
+        64170,
+        64171,
+        64172,
+        64173,
+        64174,
+        64175,
+        64176,
+        64177,
+        64178,
+        64179,
+        64180,
+        64181,
+        64182,
+        64183,
+        64184,
+        64185,
+        64186,
+        64187,
+        64188,
+        64285,
+        64189,
+        64190,
+        64191,
+        64192,
+        64193,
+        64194,
+        64195,
+        64196,
+        64197,
+        64198,
+        64199,
+        64200,
+        64201,
+        64202,
+        64203,
+        64204,
+        64205,
+        64206,
+        64207,
+        64208,
+        64209,
+        64210,
+        64211,
+        64212,
+        64213,
+        64214,
+        64215,
+        64216,
+        64217,
+        64261,
+        64262,
+        64220
+      ],
+      "scope": "第41～113章418项；按区域/等级段拆子批次，复用8类条件；仅新效果/新资源规则另开能力增量。",
+      "acceptance": [
+        "全部任务条件/奖励/导航/开放/资源引用通过静态检查。",
+        "代表性首尾、章界和特殊机制真实运行，正常/不足/重启/重复奖励边界有证据。",
+        "同类任务只配参数；新增规则和缺失资源单列，不在任务分支硬编码。",
+        "使用已验证能力与当前产品规则完成自然经济衔接，不靠改档伪造可玩。"
+      ],
+      "openQuestions": [
+        "配置重复不代表实际资源已接入；各批次仍需核对技能效果与地区资源依赖。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "逐项覆盖清单、引用检查、子批次清单及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "content-batch",
+      "chapterRange": [
+        41,
+        113
+      ],
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-053",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 114004,
+      "title": "接入末章助威及独立次数口径",
+      "dependsOn": [
+        "MW-050",
+        "MW-059",
+        "MW-042"
+      ],
+      "originalTaskIds": [
+        64224,
+        64225,
+        64226
+      ],
+      "scope": "依第114章顺序接入助威胜利，再核对HeroRecruitmentCount/PVPTimes与累计条件的区别；末章是否循环须另核证据。",
+      "acceptance": [
+        "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+        "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+        "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+        "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+        "真实助威结果驱动计数；招募/竞技场的任务基线明确，不能用历史累计直接完成，退出重复无漂移。"
+      ],
+      "openQuestions": [
+        "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力范围与参考机制、产品差异记录",
+        "配置源表、原资源引用及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 64224,
+      "firstRequired": {
+        "chapter": 114,
+        "position": 4
+      },
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-054",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 14900,
+      "title": "配置并验收第七至十四章内容",
+      "dependsOn": [
+        "MW-031",
+        "MW-032",
+        "MW-033",
+        "MW-034",
+        "MW-035",
+        "MW-036",
+        "MW-037",
+        "MW-038",
+        "MW-039",
+        "MW-040",
+        "MW-041"
+      ],
+      "originalTaskIds": [
+        60972,
+        60757,
+        60860,
+        60861,
+        60862,
+        60758,
+        60980,
+        61082,
+        60859,
+        61088,
+        60869,
+        60974,
+        60646,
+        60975,
+        60979,
+        60978,
+        60981,
+        61084,
+        61087,
+        61090,
+        61093,
+        61194,
+        61195,
+        61197,
+        61198,
+        61100,
+        61201,
+        61203,
+        61204,
+        61205,
+        61206,
+        61307,
+        61308,
+        61309,
+        61310,
+        61311,
+        61312,
+        61313,
+        61314,
+        61316,
+        61417,
+        61431,
+        61418,
+        61419,
+        61424,
+        61420,
+        61421,
+        61425,
+        61422,
+        61423,
+        61426,
+        61427,
+        61428,
+        61429,
+        61430
+      ],
+      "scope": "第7～14章的55项；使用已补齐能力，完成缺少的等级/关卡/配方/资源数据与章界。",
+      "acceptance": [
+        "全部任务条件/奖励/导航/开放/资源引用通过静态检查。",
+        "代表性首尾、章界和特殊机制真实运行，正常/不足/重启/重复奖励边界有证据。",
+        "同类任务只配参数；新增规则和缺失资源单列，不在任务分支硬编码。",
+        "使用已验证能力与当前产品规则完成自然经济衔接，不靠改档伪造可玩。"
+      ],
+      "openQuestions": [
+        "配置重复不代表实际资源已接入；各批次仍需核对技能效果与地区资源依赖。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "逐项覆盖清单、引用检查、子批次清单及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "content-batch",
+      "chapterRange": [
+        7,
+        14
+      ],
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-055",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 26900,
+      "title": "配置并验收第十五至二十六章内容",
+      "dependsOn": [
+        "MW-054",
+        "MW-042",
+        "MW-043",
+        "MW-044",
+        "MW-045",
+        "MW-046",
+        "MW-047"
+      ],
+      "originalTaskIds": [
+        61501,
+        61502,
+        61506,
+        61507,
+        61505,
+        61601,
+        61604,
+        61607,
+        61610,
+        61701,
+        61702,
+        61703,
+        61706,
+        61707,
+        61708,
+        61709,
+        61710,
+        61711,
+        61712,
+        61801,
+        61802,
+        61804,
+        61805,
+        61806,
+        61807,
+        61901,
+        61902,
+        61903,
+        61906,
+        61909,
+        61912,
+        62001,
+        62002,
+        62003,
+        62004,
+        62005,
+        62006,
+        62101,
+        62102,
+        62104,
+        62105,
+        62106,
+        62107,
+        62108,
+        62111,
+        62112,
+        62113,
+        62114,
+        62115,
+        62116,
+        62117,
+        62201,
+        62202,
+        62204,
+        62205,
+        62206,
+        62207,
+        62301,
+        62302,
+        62303,
+        62306,
+        62309,
+        62312,
+        62401,
+        62402,
+        62404,
+        62405,
+        62406,
+        62407,
+        62408,
+        62501,
+        62502,
+        62505,
+        62507,
+        62508,
+        62509,
+        62510,
+        62511,
+        62601,
+        62602,
+        62603,
+        62604,
+        62605,
+        62606,
+        62607,
+        62608,
+        62609,
+        62610
+      ],
+      "scope": "第15～26章88项；复用通用玩法，检查数值、资源、系统开放和真实奖励衔接。",
+      "acceptance": [
+        "全部任务条件/奖励/导航/开放/资源引用通过静态检查。",
+        "代表性首尾、章界和特殊机制真实运行，正常/不足/重启/重复奖励边界有证据。",
+        "同类任务只配参数；新增规则和缺失资源单列，不在任务分支硬编码。",
+        "使用已验证能力与当前产品规则完成自然经济衔接，不靠改档伪造可玩。"
+      ],
+      "openQuestions": [
+        "配置重复不代表实际资源已接入；各批次仍需核对技能效果与地区资源依赖。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "逐项覆盖清单、引用检查、子批次清单及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "content-batch",
+      "chapterRange": [
+        15,
+        26
+      ],
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-056",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 40900,
+      "title": "配置并验收第二十七至四十章内容",
+      "dependsOn": [
+        "MW-055",
+        "MW-048",
+        "MW-049",
+        "MW-050"
+      ],
+      "originalTaskIds": [
+        62701,
+        62702,
+        62703,
+        62704,
+        62705,
+        62706,
+        62707,
+        62708,
+        62801,
+        62802,
+        62803,
+        62804,
+        62805,
+        62806,
+        62807,
+        62808,
+        62809,
+        62810,
+        62811,
+        62812,
+        62813,
+        62814,
+        62815,
+        62901,
+        62902,
+        62903,
+        62904,
+        62905,
+        62906,
+        62909,
+        62910,
+        62911,
+        62912,
+        63001,
+        63002,
+        63003,
+        63004,
+        63005,
+        63006,
+        63007,
+        63008,
+        63009,
+        63010,
+        63014,
+        63015,
+        63016,
+        63017,
+        63101,
+        63102,
+        63103,
+        63104,
+        63105,
+        63106,
+        63107,
+        63108,
+        63109,
+        63110,
+        63111,
+        63201,
+        63202,
+        63203,
+        63204,
+        63205,
+        63206,
+        63207,
+        63208,
+        63209,
+        63210,
+        63211,
+        63212,
+        63213,
+        63214,
+        63215,
+        63301,
+        63302,
+        63011,
+        63012,
+        62908,
+        63303,
+        63304,
+        63305,
+        63306,
+        63307,
+        63308,
+        62907,
+        63309,
+        63401,
+        63402,
+        63403,
+        63404,
+        63499,
+        63405,
+        63406,
+        63407,
+        63408,
+        63501,
+        63502,
+        63503,
+        63504,
+        63505,
+        63506,
+        63507,
+        63508,
+        63509,
+        63510,
+        63511,
+        63601,
+        63602,
+        63603,
+        63604,
+        63605,
+        63606,
+        63607,
+        63608,
+        63701,
+        63702,
+        63703,
+        63704,
+        63705,
+        63706,
+        63707,
+        63708,
+        63801,
+        63802,
+        63803,
+        63804,
+        63805,
+        63806,
+        63807,
+        63808,
+        63811,
+        63812,
+        63813,
+        63814,
+        63815,
+        63816,
+        63817,
+        63818,
+        63819,
+        63820,
+        63821,
+        63822,
+        63823,
+        63824,
+        63825
+      ],
+      "scope": "第27～40章145项；扩展区域、领地、关卡和养成数据，检查经济/资源闭环。",
+      "acceptance": [
+        "全部任务条件/奖励/导航/开放/资源引用通过静态检查。",
+        "代表性首尾、章界和特殊机制真实运行，正常/不足/重启/重复奖励边界有证据。",
+        "同类任务只配参数；新增规则和缺失资源单列，不在任务分支硬编码。",
+        "使用已验证能力与当前产品规则完成自然经济衔接，不靠改档伪造可玩。"
+      ],
+      "openQuestions": [
+        "配置重复不代表实际资源已接入；各批次仍需核对技能效果与地区资源依赖。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "逐项覆盖清单、引用检查、子批次清单及代表性运行证据"
+      ],
+      "initialStatus": "planned",
+      "workKind": "content-batch",
+      "chapterRange": [
+        27,
+        40
+      ],
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-057",
+      "milestone": "M4",
+      "priority": "P2",
+      "sortOrder": 115000,
+      "title": "验收全主线能力覆盖与最终章界",
+      "dependsOn": [
+        "MW-052",
+        "MW-053"
+      ],
+      "originalTaskIds": [
+        64221,
+        64222,
+        64223,
+        64224,
+        64225,
+        64226,
+        64227
+      ],
+      "scope": "汇总114章754项配置覆盖、能力签收、跨模式/经济/恢复证据；验证最终七项和末章策略。主线覆盖与外围产品范围分别声明。",
+      "acceptance": [
+        "754任务均关联已签收能力与内容批次，缺失/不支持项为零或明确不在交付范围。",
+        "末章7项真实完成、资源/计数/奖励一致；不凭配置推定循环刷新。",
+        "独立验收按系统专属要求及风险差异进行，保留原始证据；不把静态覆盖称作全流程运行。"
+      ],
+      "openQuestions": [
+        "原作在线服务、商业化和不在主线内的外围系统按实际约定另列范围。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节原始顺序、目标与导航"
+        },
+        {
+          "path": "tools/development-tasks/chapter-task-capabilities.csv",
+          "kind": "754项任务与43类条件全量归类"
+        }
+      ],
+      "deliverables": [
+        "能力覆盖最终状态、配置全量检查、关键运行与独立验收报告"
+      ],
+      "initialStatus": "planned",
+      "workKind": "final-acceptance",
+      "planningRevision": "2026-12-03-parallel",
+      "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。"
+    },
+    {
+      "id": "MW-058",
+      "milestone": "M3",
+      "priority": "P1",
+      "sortOrder": 3002,
+      "title": "补齐村庄等级与共用升级事务",
+      "dependsOn": [
+        "MW-025"
+      ],
+      "originalTaskIds": [
+        60325,
+        60651
+      ],
+      "scope": "复用建筑集合和经济事务，补村庄等级、升级条件/消耗、等级效果及持久化接口；以第三章等级2验证，后续等级参数逐步配置。",
+      "acceptance": [
+        "读原作/目标框架实际机制并记录产品差异；复用已有实现，只补本阶段缺口。",
+        "用两组代表参数和所需业务真实结果验证，覆盖不足、重复提交、取消与重启恢复。",
+        "提交清晰的输入/输出/存档/配置契约，集成由指定执行者完成；自然章节验收由父工单负责。"
+      ],
+      "openQuestions": [
+        "并行拆分基于当前职责和交付记录；实施前复核实际代码依赖、共享写入与接口，发现隐藏耦合先收敛契约。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/PARALLEL-PLAN.md",
+          "kind": "并行工作边界、输入依赖与集成门槛，属于计划待实现时复核"
+        },
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖与首次任务需求"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节顺序和参数"
+        }
+      ],
+      "deliverables": [
+        "实现/配置/资源清单、契约及代表性验证",
+        "隔离工作区与共享文件变更清单"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 60325,
+      "firstRequired": {
+        "chapter": 3,
+        "position": 2
+      },
+      "parallelLane": "A-经营成长",
+      "effortIncludedIn": "MW-027",
+      "planningRevision": "2026-12-03-parallel"
+    },
+    {
+      "id": "MW-059",
+      "milestone": "M3",
+      "priority": "P1",
+      "sortOrder": 3003,
+      "title": "补齐常规重复招募与累计统计",
+      "dependsOn": [
+        "MW-026"
+      ],
+      "originalTaskIds": [
+        60327,
+        60753
+      ],
+      "scope": "在第二章已签收招募事务上补重复常规招募、累计次数与阶段所需候选规则；后续卡池功能按首次需求扩展。",
+      "acceptance": [
+        "读原作/目标框架实际机制并记录产品差异；复用已有实现，只补本阶段缺口。",
+        "用两组代表参数和所需业务真实结果验证，覆盖不足、重复提交、取消与重启恢复。",
+        "提交清晰的输入/输出/存档/配置契约，集成由指定执行者完成；自然章节验收由父工单负责。"
+      ],
+      "openQuestions": [
+        "并行拆分基于当前职责和交付记录；实施前复核实际代码依赖、共享写入与接口，发现隐藏耦合先收敛契约。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/PARALLEL-PLAN.md",
+          "kind": "并行工作边界、输入依赖与集成门槛，属于计划待实现时复核"
+        },
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖与首次任务需求"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节顺序和参数"
+        }
+      ],
+      "deliverables": [
+        "实现/配置/资源清单、契约及代表性验证",
+        "隔离工作区与共享文件变更清单"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 60327,
+      "firstRequired": {
+        "chapter": 3,
+        "position": 3
+      },
+      "parallelLane": "A-英雄",
+      "effortIncludedIn": "MW-027",
+      "planningRevision": "2026-12-03-parallel"
+    },
+    {
+      "id": "MW-060",
+      "milestone": "M3",
+      "priority": "P1",
+      "sortOrder": 3004,
+      "title": "补齐多关卡输入与第二关战斗",
+      "dependsOn": [
+        "MW-025"
+      ],
+      "originalTaskIds": [
+        60329
+      ],
+      "scope": "复用已签收首战底座，接入配置驱动的101002、阶段所需属性/技能效果及通关收据；与第一关切换隔离。开发代表场景可用受保护夹具，第三章自然流程由MW-027验证。",
+      "acceptance": [
+        "读原作/目标框架实际机制并记录产品差异；复用已有实现，只补本阶段缺口。",
+        "用两组代表参数和所需业务真实结果验证，覆盖不足、重复提交、取消与重启恢复。",
+        "提交清晰的输入/输出/存档/配置契约，集成由指定执行者完成；自然章节验收由父工单负责。"
+      ],
+      "openQuestions": [
+        "并行拆分基于当前职责和交付记录；实施前复核实际代码依赖、共享写入与接口，发现隐藏耦合先收敛契约。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/PARALLEL-PLAN.md",
+          "kind": "并行工作边界、输入依赖与集成门槛，属于计划待实现时复核"
+        },
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖与首次任务需求"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节顺序和参数"
+        }
+      ],
+      "deliverables": [
+        "实现/配置/资源清单、契约及代表性验证",
+        "隔离工作区与共享文件变更清单"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 60329,
+      "firstRequired": {
+        "chapter": 3,
+        "position": 4
+      },
+      "parallelLane": "B-战斗",
+      "effortIncludedIn": "MW-027",
+      "planningRevision": "2026-12-03-parallel"
+    },
+    {
+      "id": "MW-061",
+      "milestone": "M3",
+      "priority": "P1",
+      "sortOrder": 4002,
+      "title": "补齐随机副本与税金事务",
+      "dependsOn": [
+        "MW-060"
+      ],
+      "originalTaskIds": [
+        60330,
+        60431
+      ],
+      "scope": "复用多关卡战斗，补本阶段随机副本、门票/结果与税金领取/持久化；高级搜索与地区品质后续由MW-046扩展。",
+      "acceptance": [
+        "读原作/目标框架实际机制并记录产品差异；复用已有实现，只补本阶段缺口。",
+        "用两组代表参数和所需业务真实结果验证，覆盖不足、重复提交、取消与重启恢复。",
+        "提交清晰的输入/输出/存档/配置契约，集成由指定执行者完成；自然章节验收由父工单负责。"
+      ],
+      "openQuestions": [
+        "并行拆分基于当前职责和交付记录；实施前复核实际代码依赖、共享写入与接口，发现隐藏耦合先收敛契约。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/PARALLEL-PLAN.md",
+          "kind": "并行工作边界、输入依赖与集成门槛，属于计划待实现时复核"
+        },
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖与首次任务需求"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节顺序和参数"
+        }
+      ],
+      "deliverables": [
+        "实现/配置/资源清单、契约及代表性验证",
+        "隔离工作区与共享文件变更清单"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 60330,
+      "firstRequired": {
+        "chapter": 4,
+        "position": 2
+      },
+      "parallelLane": "B-副本",
+      "effortIncludedIn": "MW-028",
+      "planningRevision": "2026-12-03-parallel"
+    },
+    {
+      "id": "MW-062",
+      "milestone": "M3",
+      "priority": "P1",
+      "sortOrder": 4004,
+      "title": "补齐装备交易与战斗属性接口",
+      "dependsOn": [
+        "MW-025"
+      ],
+      "originalTaskIds": [
+        60434,
+        60435
+      ],
+      "scope": "复用已实现首级五配方、装备实例与基础交易，补本阶段缺失的材料/职业/归属/计数及属性输出契约；避免覆盖战斗分支，按契约集成。",
+      "acceptance": [
+        "读原作/目标框架实际机制并记录产品差异；复用已有实现，只补本阶段缺口。",
+        "用两组代表参数和所需业务真实结果验证，覆盖不足、重复提交、取消与重启恢复。",
+        "提交清晰的输入/输出/存档/配置契约，集成由指定执行者完成；自然章节验收由父工单负责。"
+      ],
+      "openQuestions": [
+        "并行拆分基于当前职责和交付记录；实施前复核实际代码依赖、共享写入与接口，发现隐藏耦合先收敛契约。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/PARALLEL-PLAN.md",
+          "kind": "并行工作边界、输入依赖与集成门槛，属于计划待实现时复核"
+        },
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖与首次任务需求"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节顺序和参数"
+        }
+      ],
+      "deliverables": [
+        "实现/配置/资源清单、契约及代表性验证",
+        "隔离工作区与共享文件变更清单"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 60434,
+      "firstRequired": {
+        "chapter": 4,
+        "position": 4
+      },
+      "parallelLane": "A-装备",
+      "effortIncludedIn": "MW-028",
+      "planningRevision": "2026-12-03-parallel"
+    },
+    {
+      "id": "MW-063",
+      "milestone": "M3",
+      "priority": "P1",
+      "sortOrder": 5002,
+      "title": "补齐装备人数与阵容扩容",
+      "dependsOn": [
+        "MW-059",
+        "MW-062"
+      ],
+      "originalTaskIds": [
+        60540,
+        60754,
+        60755
+      ],
+      "scope": "依真实英雄归属和装备实例补人数/部位统计、入驻槽位与阵容输入；6/7英雄和关卡自然衔接在MW-029验收。",
+      "acceptance": [
+        "读原作/目标框架实际机制并记录产品差异；复用已有实现，只补本阶段缺口。",
+        "用两组代表参数和所需业务真实结果验证，覆盖不足、重复提交、取消与重启恢复。",
+        "提交清晰的输入/输出/存档/配置契约，集成由指定执行者完成；自然章节验收由父工单负责。"
+      ],
+      "openQuestions": [
+        "并行拆分基于当前职责和交付记录；实施前复核实际代码依赖、共享写入与接口，发现隐藏耦合先收敛契约。"
+      ],
+      "evidence": [
+        {
+          "path": "tools/development-tasks/PARALLEL-PLAN.md",
+          "kind": "并行工作边界、输入依赖与集成门槛，属于计划待实现时复核"
+        },
+        {
+          "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md",
+          "kind": "能力覆盖与首次任务需求"
+        },
+        {
+          "path": "research/config-study/CHAPTER-EXPERIENCE.md",
+          "kind": "章节顺序和参数"
+        }
+      ],
+      "deliverables": [
+        "实现/配置/资源清单、契约及代表性验证",
+        "隔离工作区与共享文件变更清单"
+      ],
+      "initialStatus": "planned",
+      "workKind": "capability-increment",
+      "firstRequiredTaskId": 60540,
+      "firstRequired": {
+        "chapter": 5,
+        "position": 2
+      },
+      "parallelLane": "A-英雄",
+      "effortIncludedIn": "MW-029",
+      "planningRevision": "2026-12-03-parallel"
     }
-  ]
+  ],
+  "planningRevision": {
+    "date": "2026-12-03",
+    "principle": "优先级按首次需要顺序；技术依赖控制可开工，章节集成与自然验收保留顺序。",
+    "coverageFile": "tools/development-tasks/chapter-capability-analysis.json",
+    "priorityFile": "tools/development-tasks/capability-priority-queue.json",
+    "statusGranularity": "15组工作包；9组partial、6组unverified、0组按全主线范围签收，不以此否定首章已有子能力。",
+    "parallelRevision": "2026-12-03",
+    "parallelPlan": "tools/development-tasks/PARALLEL-PLAN.md"
+  }
 }

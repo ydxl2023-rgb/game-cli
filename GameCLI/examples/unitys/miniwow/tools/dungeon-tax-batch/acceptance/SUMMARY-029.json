@@ -1,0 +1,108 @@
+{
+  "workOrder": "MW-029",
+  "implementationIndependent": true,
+  "passed": true,
+  "requiredCount": 8,
+  "requiredPassed": 8,
+  "requiredFailed": 0,
+  "requiredIncomplete": 0,
+  "candidateSha256": "5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176",
+  "definitionSha256": "44bd0e0135d4e67740af9126a274b01b0315bd72ffb41b323505b4220fa9fb9c",
+  "finalCandidateSigned": true,
+  "interim": false,
+  "requirements": [
+    {
+      "index": 1,
+      "requirement": "九项按两个章节各自数组顺序执行",
+      "status": "passed",
+      "evidence": "Natural60437,60540,60543,60651,60644,60753,60754,60755,60756 original array order; final05 actual continuous1–6 and exact reuse-final-candidate05.json"
+    },
+    {
+      "index": 2,
+      "requirement": "60754目标7与文案新上阵1的口径核对",
+      "status": "passed",
+      "evidence": "60754 actual7 deployment; acquired138 did not auto deploy; final05 actual continuous1–6 and exact reuse-final-candidate05.json"
+    },
+    {
+      "index": 3,
+      "requirement": "英雄数量、装备人数和关卡完成互不混用",
+      "status": "passed",
+      "evidence": "Owned6/7, equipped6/7, actual fixed passedStages separately observed; final05 actual continuous1–6 and exact reuse-final-candidate05.json"
+    },
+    {
+      "index": 4,
+      "requirement": "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "status": "passed",
+      "evidence": "MECHANISMS.md plus precise previous101003/4 and138 mechanism reuse; final05 actual continuous1–6 and exact reuse-final-candidate05.json"
+    },
+    {
+      "index": 5,
+      "requirement": "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "status": "passed",
+      "evidence": "Natural legal127/138, own-wallet gear, paid upgrade, exits and full restart; final05 actual continuous1–6 and exact reuse-final-candidate05.json"
+    },
+    {
+      "index": 6,
+      "requirement": "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "status": "passed",
+      "evidence": "Actual6/7 equipment/deployment,101003/4 and5/7 random participants; final05 actual continuous1–6 and exact reuse-final-candidate05.json"
+    },
+    {
+      "index": 7,
+      "requirement": "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "status": "passed",
+      "evidence": "FINAL05-PREVIEW-RESULT.json/184050 source layout and six viewports; exact unchanged tax/equipment UI scopes reuse182031"
+    },
+    {
+      "index": 8,
+      "requirement": "同类关卡101003/101004由配置切换；装备人数统计读取真实英雄装备，属性实际影响战斗。",
+      "status": "passed",
+      "evidence": "Config-driven101003/4 actual clear/original first rewards and actual equipment/power; final05 actual continuous1–6 and exact reuse-final-candidate05.json"
+    }
+  ],
+  "dbStatusModifiedByReviewer": false,
+  "runIndex": "RUN-INDEX.json",
+  "report": "REPORT.md",
+  "rawProof": [
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\natural-result.json",
+      "sha256": "b084c1d90ad83d80f38d9e5ae002b6c0b17a96fcd9aa7ec7e0b1033e789d9033"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\restoration-summary.json",
+      "sha256": "90e73308ac2768257c08a6177144e5a120afb05863076801e6a284c3c4764ff1"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\final-editor-status.json",
+      "sha256": "17af87cb7187b30a8b6f02ebeef83370ed5b6feacd5ec54785aca39307d24bd7"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\execution-contract.json",
+      "sha256": "b8b209d889af078baeadea087cbfd464f271c177ee513cce0f3b4c63e7f11fad"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\candidate-after.json",
+      "sha256": "2ca4832abf7a766962cbf3e14b979ba47f8c6cbec3f5ec97087fdf6065ae6844"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\339-final-same-play-console.json",
+      "sha256": "dcb3fa585713b5b4df23434fed890ea6f9874be0d30f181f287dfdb8d8bdd186"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\NATURAL-FINAL05-LEDGER.json",
+      "sha256": "f2ac0880c31215feff53a5729e5b54757cae4f936b26ea159f78bd0e913fe37f"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\FINAL05-PREVIEW-RESULT.json",
+      "sha256": "9872ad24bbf0a7f25db086287e51f44e06b8f30feb322b978a1f585065edd93d"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\reuse-final-candidate05.json",
+      "sha256": "f30ce0210e2d83b9023a743af19942078b9b02c950735d7c971b4d454f183c18"
+    }
+  ],
+  "limitations": [
+    "Inspector desktop visual remains unavailable under trusted RPC directory boundary; native API/metadata is not Inspector visual proof.",
+    "Static runtime scan168 sources and architecture217 sources are distinct from actual Unity compilation/manual Editor-author review."
+  ]
+}

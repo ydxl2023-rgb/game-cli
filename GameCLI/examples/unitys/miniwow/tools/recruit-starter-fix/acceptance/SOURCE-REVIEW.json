@@ -1,0 +1,161 @@
+{
+  "phase": "read-only preparation while implementation is unfrozen",
+  "candidateFrozen": false,
+  "overallAccepted": false,
+  "sourceHashes": [
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/HeroProxy.cs",
+      "bytes": 30829,
+      "sha256": "4c6e02cffe120fbeeef5b703363c6b7e1cada158acee4a5e6fafd617ae9355be"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIHeroCallMainView.cs",
+      "bytes": 18460,
+      "sha256": "10a477ef87a236df4b780cb9131d5917abaae8bb48fe4b45e4a4464df3745e30"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UICallHeroSpine.cs",
+      "bytes": 4124,
+      "sha256": "f3f148607abd3a7c81dfa53b5a7c8b4fcafbb6ac968cd646c7a55aea3318f7bd"
+    },
+    {
+      "path": "research/config-study/tables/tbglobal.json",
+      "bytes": 39424,
+      "sha256": "2f5c4cecdce81447ee7fc25b226f02be0e5c4054e3fa76f156337d9aae570368"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/RecruitEntity.cs",
+      "bytes": 16545,
+      "sha256": "bb184d346a765173be6fb9dc16a75f63a20d4616fc66da5b265ea8d91a81faff"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/RecruitSystem.cs",
+      "bytes": 24982,
+      "sha256": "9b152293408a7d05e7194b52c7c44db1aa6ec5f17a4324d3ec0ac342ac9e01fe"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/UI/UIRecruitCall.cs",
+      "bytes": 7915,
+      "sha256": "bc9acc3eb84e0dc35c1bce60ad4e2241ec86a80df7e2c8f39d7c6147580a0592"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/RecruitCallingView.cs",
+      "bytes": 10355,
+      "sha256": "cf71a43f41f345da02d79d8963eadccd7daaf2994f601875505b2a92d474a5c9"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "bytes": 46295,
+      "sha256": "77792a65cd52931a49cdde76142677053219abbab7b00a3f7dfc369f3250fd13"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskCollectionEntity.cs",
+      "bytes": 7438,
+      "sha256": "a91227f584d4bacc25c3f790a9a7c319081340a2fecfd5102f70c72718f077bf"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "bytes": 8381,
+      "sha256": "56ff1f03647e30ee951810503e87246b17b8de8057abebb9e5c0209bb9a18eea"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.entity/Runtime/XEntityManager.cs",
+      "bytes": 9921,
+      "sha256": "bdb6dc4b786b0be664e4a1904498f14524342abb413d4d3bc45f0bf2a715922e"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Runtime/UIWidget.cs",
+      "bytes": 16441,
+      "sha256": "9e68c8cad4021eaf93f79f3fe105a15028a9d48d744cc467d2960ef43acaa6b7"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/RecruitHeroConfig.bytes",
+      "bytes": 2640,
+      "sha256": "669ca6d8de1bd983301fa9177ae2ef61511225550a0ec6b329dfcf74ec0a99e0"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/RecruitResultConfig.bytes",
+      "bytes": 3670,
+      "sha256": "2defa8f8df4c86629909eb91699892acc7e7633679eb75bd046f47c739b4f41b"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/RecruitStepConfig.bytes",
+      "bytes": 2847,
+      "sha256": "0efeb10d169cd9e856da1e48dbd67b99c6b958a6bd2e40866fb848c4384e5f42"
+    }
+  ],
+  "sourceStudy": [
+    {
+      "original": "HeroProxy.UpdateCallPool/RequestCallHeroInitData/RequestCallHero",
+      "observed": "server ack defines selected result and next pool; normalize positive weights to rounded basis points; zero retained",
+      "target": "RecruitEntity.GetCallProbability and Call share GetAvailableCallRules",
+      "approvedDifference": "local first139 then missing-starter-only weights until all3 owned; later original repeat pool. No original server ordering claim"
+    },
+    {
+      "original": "UIHeroCallMainView.Refresh + UICallHeroSpine.probability",
+      "observed": "per-ID basis point text F2%; zero switches call controller",
+      "target": "actual existing3probTxt nodes, VM/metadata pending M integration",
+      "approvedDifference": "local effective pool must display current actual probabilities; no independent UI selection algorithm"
+    },
+    {
+      "target": "HomeVillageEntity.ExecuteRecruitCall/AcknowledgeRecruitCall",
+      "observed": "one Snapshot/Commit; first normal-call-only deployment unchanged13lines; ack compares exact receipt and clears transient presentation fields",
+      "test": "no repeated economic intent, retained rule1 pending not rerolled, new result version2"
+    },
+    {
+      "framework": "XEntityManager.QueryEntity<T>()",
+      "observed": "returns existing entity or throws; query is not create; detached task fixtures are never registered"
+    },
+    {
+      "framework": "TaskCollectionEntity.Dispatch(int)/GetTask(int)/IsClaimed(int)/Destroy; TaskEntity.Restore(long,TaskStatus)",
+      "observed": "prepare only detached explicit prerequisite/task fixtures; Destroy releases child tasks; never call Save"
+    },
+    {
+      "framework": "UIWidget<T>.vm/GetVM + actual native Text components",
+      "observed": "observer can inspect actual controls without writing VM or creating UI; real pointer stays in existing probe"
+    },
+    {
+      "framework": "Newtonsoft JsonConvert SerializeObject(Object)/DeserializeObject<T>(String), JToken.FromObject/DeepEquals",
+      "observed": "copy whole actual candidate and compare full economic transaction; no second persistent store"
+    }
+  ],
+  "developmentDrift": {
+    "path": "tools/recruit-starter-fix/acceptance/development-drift.json",
+    "bytes": 13925,
+    "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c"
+  },
+  "sourceBaselineRefreshed": false,
+  "latestProtection": {
+    "source": {
+      "path": "client/Library/GameCLI/RecruitStarterFix/20261207-135844-recruit-current-user-protected/full-native-namespace-stopped.json",
+      "bytes": 286991,
+      "sha256": "65d232fc2fc434950abc93dbda811719bb35d9015cacdfdf7ec6d5ac354dcfc1"
+    },
+    "derivedTyped": {
+      "path": "client/Library/GameCLI/RecruitStarterFix/acceptance/current-native-derived-input-135844.json",
+      "bytes": 243502,
+      "sha256": "10f409aefde2df54f94918a77538315bac224f043cc507e42caf4007076746fe"
+    },
+    "nativeReadFromFileOnly": true,
+    "unityOperated": false,
+    "registryOperated": false,
+    "originalNativeIsRestorationAuthority": true,
+    "notOlderLiveObservation": true,
+    "current": {
+      "chapterId": 5,
+      "heroId": 125,
+      "heroes": [
+        129,
+        133,
+        139,
+        143
+      ],
+      "regularCount": 3,
+      "pendingCall": 0,
+      "whistles": 5,
+      "fragments139": 10,
+      "nativeEntries": 7
+    },
+    "rawUserInputKeptOutsideFormalTools": true
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "generatedUtc": "2026-12-05T04:47:55.441743+00:00",
+  "reviewer": "/root/r_acceptance",
+  "implementationIndependent": true,
+  "passed": true,
+  "accepted": true,
+  "requiredCount": 4,
+  "requiredPassed": 4,
+  "requiredFailed": 0,
+  "requiredIncomplete": 0,
+  "videoPassed": true,
+  "candidate": {
+    "path": "client\\Library\\GameCLI\\MultiPartyBattle\\task-reward-display-candidate-01\\manifest.json",
+    "sha256": "990d7cf579de4c3302034457d8661270f4785a3bc9309a6b1bd2a6a4887207ee",
+    "fileCount": 6095,
+    "changed": []
+  },
+  "cases": [
+    {
+      "id": "V01",
+      "status": "passed",
+      "scope": "Current native2 legacy replay:60325Active0→Completed2,level2/gold20910/allprotected businessledgers unchanged,noauto reward",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112149-village-level-live\\current-level2-recovered.json",
+          "sha256": "adef2708de9a97454c358823f3f4ee1ca16be64ae7fd1bdfbcc0c347fc69fab8"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112149-village-level-live\\current-repeated-level-observation.json",
+          "sha256": "a5a52e363e1789d56d5bc9c9b6fd333429205a4451cec4c60b345f7bd99dfd8b"
+        },
+        {
+          "path": "tools\\multi-party-battle\\acceptance\\village-level\\independent-candidate-difference.json",
+          "sha256": "b19d2987bd5b90d4d980d385a358308ff5fc14481ae7faf0b083dc495d4d71c8"
+        },
+        {
+          "path": "tools\\multi-party-battle\\acceptance\\village-level\\independent-ledger-review.json",
+          "sha256": "14e79600ff7b9fe95994ff96191e782ff9c5a4f5d849a74a15fec481933ce21c"
+        }
+      ]
+    },
+    {
+      "id": "V02",
+      "status": "passed",
+      "scope": "Exact legal Task31 claimed60321level1 checkpoint:Active1/2→trueLeaderPlate/UpgradeClick1100→level2Completed2;repeat blocked;Completedfullrestart",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\legal-level1-input-origin.json",
+          "sha256": "cf36fa4b8a83d1d00551a887900b9fe38c4490d88ae5e292bc02563348fdd9ba"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\legal-level1-opening.json",
+          "sha256": "42038c938104911593ef51a8d10269c5fc4a1ca285e4fb942a1efa2620cec870"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\before-real1100-upgrade.json",
+          "sha256": "a0117a6537613dc120ab8d0ca52b797f755a6492484b9458399d19db2557f96b"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\after-real1100-upgrade.json",
+          "sha256": "87be7ceab2b3d87a4dfdcf9c42ec1baf66f303217ff4c585abfcf790a85a5119"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\repeated-real-upgrade-rejected-at-level2.json",
+          "sha256": "87be7ceab2b3d87a4dfdcf9c42ec1baf66f303217ff4c585abfcf790a85a5119"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\real-upgraded-completed-after-full-restart.json",
+          "sha256": "c64ec6231c4a1d6841d7cfaa242bb751bf0f33eb0bf00df9fcce084fb8727f7b"
+        }
+      ]
+    },
+    {
+      "id": "V03",
+      "status": "passed",
+      "scope": "Explicitgold1099 and60220notClaimed boundaryfixtures:realUpgrade refuses,level1/economy unchanged,taskActive1/2",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\gold1099-changes.json",
+          "sha256": "b16285ad65dbf0a27e6d161f29c4b0a4c6748ab9b1a17a8287b22081bdefa9b2"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\gold1099-input-origin.json",
+          "sha256": "c1a2eb42521c107f33d401a530fd451439c79084ec396d7ecdd200bf3172d90a"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\gold1099-before.json",
+          "sha256": "00848b8441c0b55ff93c5737f65591514544b1a215eda080555ee9657413c0a4"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\gold1099-after.json",
+          "sha256": "00848b8441c0b55ff93c5737f65591514544b1a215eda080555ee9657413c0a4"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\prerequisite-unclaimed-changes.json",
+          "sha256": "3afe3d7f5c4e285edcbf2321129d95332a352028607edc540674dfaa2cacdb19"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\prerequisite-unclaimed-input-origin.json",
+          "sha256": "54bfe44871b3f6ed86f87198e0e968911a54e9c13ec8aefdbcdf7d19db22b0de"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\prerequisite-unclaimed-before.json",
+          "sha256": "1dd5b1b03092257cc6fbc56298eaaa4bf9bec2d8202ff5f190eac771fc8eb419"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\prerequisite-unclaimed-after.json",
+          "sha256": "1dd5b1b03092257cc6fbc56298eaaa4bf9bec2d8202ff5f190eac771fc8eb419"
+        }
+      ]
+    },
+    {
+      "id": "V04",
+      "status": "passed",
+      "scope": "RealHUDmanual70008+300/81001+1,one60325rewardreceipt,duplicate/noincrement,currentClaimedfullrestart;latestlevel2originalrestore/Stop/Console0/6095unchanged",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112149-village-level-live\\before-real60325-manual-claim.json",
+          "sha256": "adef2708de9a97454c358823f3f4ee1ca16be64ae7fd1bdfbcc0c347fc69fab8"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112149-village-level-live\\after-real60325-manual-claim.json",
+          "sha256": "7ff6950e1dda4dad43a54e0a5d3d7ef5c0a88236dd09834b5e73e5fe0b277187"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112149-village-level-live\\duplicate-claim-and-level-observation.json",
+          "sha256": "a5a52e363e1789d56d5bc9c9b6fd333429205a4451cec4c60b345f7bd99dfd8b"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112149-village-level-live\\after-duplicate-claim.json",
+          "sha256": "7ff6950e1dda4dad43a54e0a5d3d7ef5c0a88236dd09834b5e73e5fe0b277187"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112149-village-level-live\\current-claimed-after-full-restart.json",
+          "sha256": "7ff6950e1dda4dad43a54e0a5d3d7ef5c0a88236dd09834b5e73e5fe0b277187"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112149-village-level-live\\latest-level2-user-restored.json",
+          "sha256": "d19b7cc5766fc57d35445bcb948a41951ba5930105915fd2e35a482c8a157a7d"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\latest-level2-user-restored.json",
+          "sha256": "5e1b1f304b032b2abd97cd275d9112e61a6d077e606f430e9df880b80323dbcf"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\typed-restored.json",
+          "sha256": "0e077d64ea2c2f74c9a5568669d6ead003f5bbade4b924a2040b56cdd509df7d"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\console-after-stop.json",
+          "sha256": "8eb2e212350d8e9e9bc7644a0bc0e28e57f1a90fbd735f7e094a82b56ada9809"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\candidate-after.json",
+          "sha256": "72253fcec27932bbff0125302c5622ab4ffff328b9b275acacf816e49385782f"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\handoff.json",
+          "sha256": "25a480025f659d7a02b7edaf6a3141fe175b5247b46ea0775d64e776e32627b7"
+        }
+      ],
+      "transactionSubresult": "passed-oldandnewactualledger",
+      "presentationSubresult": "passed-newcandidatecompleteflightandlifecycle",
+      "consoleSubresult": "passed-samePlay-beforeeachtransition",
+      "newEvidence": [
+        {
+          "path": "tools\\multi-party-battle\\acceptance\\task-reward-error\\SUMMARY.json",
+          "sha256": "3f1b95fbd48a59a7e6f489169185b5e8912486dc09c1eafe0330c193932bae1b"
+        },
+        {
+          "path": "tools\\multi-party-battle\\acceptance\\task-reward-error\\video-review.json",
+          "sha256": "4e8ea07902ba8e7b577e718e369b8f860e79586b2c38f98d85a5c006e5ea9e2f"
+        }
+      ]
+    }
+  ],
+  "video": {
+    "path": "tools\\multi-party-battle\\acceptance\\village-level\\video-review.json",
+    "sha256": "e48bce0a2022f795283ce1cd26de658103fc9527c2d9d02447c228fd60560541"
+  },
+  "handoff": {
+    "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\handoff.json",
+    "sha256": "934fe90bf814e08ac197ff304290ee8b32f23d4ef83f53890fa49a642902f0c9"
+  },
+  "userArchiveRestoredSha256": "96aef6039fe7d3502fdf9fabd8291b4c3382d1ee13743c9691dc04f81134263f",
+  "restoredUserState": "original latestlevel2/gold20910/60325Active0 native archive; subsequent naturalMlogin may correctly reconcileCompleted2 without auto-claim",
+  "originalUIResourcesUnchanged": true,
+  "scope": "Generalcurrent settlement level observation at existingReportProgress boundary only; no60325hardcode/rewardgrant/re-upgrade/level3/MW058 implementation",
+  "noMW058DoneOrParentChapterAcceptance": true,
+  "sourceReview": [
+    {
+      "path": "tools\\multi-party-battle\\acceptance\\village-level\\original-target-task60325.json",
+      "sha256": "a1bb436793ff107b19dcdc6b14ded27d5bd5b218dca984cc39db9aabd7241910"
+    },
+    {
+      "path": "tools\\multi-party-battle\\acceptance\\village-level\\source-review-hashes.json",
+      "sha256": "f48756be86716cf58fc6bebd683492055674d528ed0d8c717748a00c8fbae04a"
+    },
+    {
+      "path": "tools\\multi-party-battle\\acceptance\\village-level\\source-drift-raw.txt",
+      "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c"
+    },
+    {
+      "path": "tools\\multi-party-battle\\acceptance\\village-level\\independent-candidate-difference.json",
+      "sha256": "b19d2987bd5b90d4d980d385a358308ff5fc14481ae7faf0b083dc495d4d71c8"
+    }
+  ],
+  "rawCli": [
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112149-village-level-live\\unity.jsonl",
+      "sha256": "f0ae2b677ef00d8402e5053c76dfe1956fabe4d9741184e9a2017e193a2ca16c"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-112523-village-level-live\\unity.jsonl",
+      "sha256": "aecb323e8487c33b36fdf2b07d9382754fe136a045d212ed674dde4aa327553c"
+    }
+  ],
+  "environmentInterruption": "Firstcurrentuserreplay/manualclaim/fullrestartpassed. NextfixtureidempotentSetResolution canceled duringEditor domainreload; even finallyreadstatuscanceled. Rawfailure retained and currentlatestarchive safely restored; narrow knowncancel-text retry and stable-read handling added only to externalRrunner, remainingcases resumed without replaying passedmanualreward. No product error cleared/economic operation retried.",
+  "fixtureLimits": "Gold1099 only editsplayergold; prerequisite60220fixture changes taskstatus toCompleted retaining priorrewardreceipt as declared conditionboundary. Neither claims natural progression. Real1→2 uses unmodified actualTask31legalcheckpoint.",
+  "noFurtherUnityCalls": true,
+  "unityReturnedToM": true,
+  "noGitOperation": true,
+  "currentStatus": "accepted-on-newrewarddisplaycandidate-after-focusedrecheck",
+  "correctionUtc": "2026-12-05T04:32:46.596809+00:00",
+  "correction": "V04 economic grants/receipt/restart evidence remains valid. Reward complete animation/cleanup and samePlayConsole were not checked before restart. Former prefab lacks70008 mapping and caption; current user60325 claim raisesIndexOutOfRange. Prior4/4 and fullUI/Console assertion withdrawn pending focusedfix reacceptance.",
+  "newRewardAcceptance": {
+    "path": "tools\\multi-party-battle\\acceptance\\task-reward-error\\SUMMARY.json",
+    "sha256": "3f1b95fbd48a59a7e6f489169185b5e8912486dc09c1eafe0330c193932bae1b"
+  },
+  "latestUserArchiveRestoredSha256": "73da56584502b54a9683326d46ded738962c573dc887bccbb8002275de9dacef",
+  "reuse": "V01/V02/V03levelprogress/cost/rejectionexactexistingevidencepreserved;newmanifestdiffhasnoruntime/economychange. V04transactionoldproofretainedandactualfullrewardUI/lifecycle/Consoleclosedonnewcandidate."
+}

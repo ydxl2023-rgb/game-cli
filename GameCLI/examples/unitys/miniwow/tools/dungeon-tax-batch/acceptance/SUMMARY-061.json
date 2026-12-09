@@ -1,0 +1,78 @@
+{
+  "workOrder": "MW-061",
+  "implementationIndependent": true,
+  "passed": true,
+  "requiredCount": 3,
+  "requiredPassed": 3,
+  "requiredFailed": 0,
+  "requiredIncomplete": 0,
+  "candidateSha256": "5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176",
+  "definitionSha256": "57cf60d12ce1a027f44302322f94f4220947564221805933b8409c7182b982e6",
+  "finalCandidateSigned": true,
+  "interim": false,
+  "requirements": [
+    {
+      "index": 1,
+      "requirement": "读原作/目标框架实际机制并记录产品差异；复用已有实现，只补本阶段缺口。",
+      "status": "passed",
+      "evidence": "MECHANISMS.md; STATIC-REVIEW.md; ../CONTRACTS.md; final05 actual continuous1–6 and exact reuse-final-candidate05.json"
+    },
+    {
+      "index": 2,
+      "requirement": "用两组代表参数和所需业务真实结果验证，覆盖不足、重复提交、取消与重启恢复。",
+      "status": "passed",
+      "evidence": "Natural5/7 and declared6 parameters; actual insufficient/cancel/restart/loss,182031 detached5 cases and actual tax/report/map null/late-A cleanup passed; final05 actual continuous1–6 and exact reuse-final-candidate05.json"
+    },
+    {
+      "index": 3,
+      "requirement": "提交清晰的输入/输出/存档/配置契约，集成由指定执行者完成；自然章节验收由父工单负责。",
+      "status": "passed",
+      "evidence": "../CONTRACTS.md and frozen candidate04; M sole integration; final05 actual continuous1–6 and exact reuse-final-candidate05.json"
+    }
+  ],
+  "dbStatusModifiedByReviewer": false,
+  "runIndex": "RUN-INDEX.json",
+  "report": "REPORT.md",
+  "rawProof": [
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\natural-result.json",
+      "sha256": "b084c1d90ad83d80f38d9e5ae002b6c0b17a96fcd9aa7ec7e0b1033e789d9033"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\restoration-summary.json",
+      "sha256": "90e73308ac2768257c08a6177144e5a120afb05863076801e6a284c3c4764ff1"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\final-editor-status.json",
+      "sha256": "17af87cb7187b30a8b6f02ebeef83370ed5b6feacd5ec54785aca39307d24bd7"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\execution-contract.json",
+      "sha256": "b8b209d889af078baeadea087cbfd464f271c177ee513cce0f3b4c63e7f11fad"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\candidate-after.json",
+      "sha256": "2ca4832abf7a766962cbf3e14b979ba47f8c6cbec3f5ec97087fdf6065ae6844"
+    },
+    {
+      "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\339-final-same-play-console.json",
+      "sha256": "dcb3fa585713b5b4df23434fed890ea6f9874be0d30f181f287dfdb8d8bdd186"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\NATURAL-FINAL05-LEDGER.json",
+      "sha256": "f2ac0880c31215feff53a5729e5b54757cae4f936b26ea159f78bd0e913fe37f"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\FINAL05-PREVIEW-RESULT.json",
+      "sha256": "9872ad24bbf0a7f25db086287e51f44e06b8f30feb322b978a1f585065edd93d"
+    },
+    {
+      "path": "tools\\dungeon-tax-batch\\acceptance\\reuse-final-candidate05.json",
+      "sha256": "f30ce0210e2d83b9023a743af19942078b9b02c950735d7c971b4d454f183c18"
+    }
+  ],
+  "limitations": [
+    "Inspector desktop visual remains unavailable under trusted RPC directory boundary; native API/metadata is not Inspector visual proof.",
+    "Static runtime scan168 sources and architecture217 sources are distinct from actual Unity compilation/manual Editor-author review."
+  ]
+}

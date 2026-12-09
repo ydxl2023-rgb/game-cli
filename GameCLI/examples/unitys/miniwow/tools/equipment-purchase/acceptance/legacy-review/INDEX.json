@@ -1,0 +1,1120 @@
+{
+  "schemaVersion": 1,
+  "auditedUtc": "2026-12-07T04:38:20.817553+00:00",
+  "scope": "rule2/3 format3/4/5 retained evidence reuse under equipment-purchase candidate04",
+  "noUnityOrNativeNamespaceOperations": true,
+  "historicalRoundTrips": [
+    {
+      "output": {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261206-174440-party-dungeon-runtime-declared-boundaries/actual-archive-roundtrip-0.json",
+        "bytes": 219533,
+        "sha256": "8edb13a70a513734ca2d60247e5bc89b63d7e545b5b2988d6c54ede076681cf4"
+      },
+      "source": {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/candidate02-boundary-inputs/actual-legacy3-report.json",
+        "bytes": 60006,
+        "sha256": "3f0548325c64c4222379d302914ade21979aacae0e30a006887559bcaff1e1e6"
+      },
+      "historicalResult": {
+        "stageId": 101001,
+        "ruleVersion": 2,
+        "formatVersion": 3,
+        "oldFieldsPreserved": true,
+        "canonicalCaptureEqual": true,
+        "playbackActions": 56,
+        "playbackDefinitionsPresent": true,
+        "liveAggregateUnchanged": true,
+        "sourceSha256": "3f0548325c64c4222379d302914ade21979aacae0e30a006887559bcaff1e1e6"
+      },
+      "sourceHashMatches": true,
+      "embeddedSourceMatchesInput": true,
+      "originalFieldsPreservedRechecked": true,
+      "canonicalCaptureRechecked": true,
+      "evidenceKind": "retained prior independent Unity run; this audit does not execute Unity"
+    },
+    {
+      "output": {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261206-174440-party-dungeon-runtime-declared-boundaries/actual-archive-roundtrip-1.json",
+        "bytes": 375809,
+        "sha256": "4bdcb05823fdbab79e1a426b93b46f5d8b48c9ef1736ed992cc9af03b662de15"
+      },
+      "source": {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/candidate02-boundary-inputs/actual-legacy4-report.json",
+        "bytes": 89276,
+        "sha256": "fd5c7dfe16d6028d7079a3b91373ca58c1aa71a5242bb0506c283bb02e2c627f"
+      },
+      "historicalResult": {
+        "stageId": 101001,
+        "ruleVersion": 2,
+        "formatVersion": 4,
+        "oldFieldsPreserved": true,
+        "canonicalCaptureEqual": true,
+        "playbackActions": 56,
+        "playbackDefinitionsPresent": true,
+        "liveAggregateUnchanged": true,
+        "sourceSha256": "fd5c7dfe16d6028d7079a3b91373ca58c1aa71a5242bb0506c283bb02e2c627f"
+      },
+      "sourceHashMatches": true,
+      "embeddedSourceMatchesInput": true,
+      "originalFieldsPreservedRechecked": true,
+      "canonicalCaptureRechecked": true,
+      "evidenceKind": "retained prior independent Unity run; this audit does not execute Unity"
+    },
+    {
+      "output": {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261206-174440-party-dungeon-runtime-declared-boundaries/actual-archive-roundtrip-2.json",
+        "bytes": 491880,
+        "sha256": "e31bfa99fe08a1477875ea1027357083d81505139b3b6ca846472ad4a35f7d00"
+      },
+      "source": {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261206-110334-party-natural-fixed-battle/actual-committed-report.json",
+        "bytes": 154084,
+        "sha256": "66a3614ac11f5721ba4f4c11ae2159f5fc364f4ab8c3922808582b96bf1dae46"
+      },
+      "historicalResult": {
+        "stageId": 101003,
+        "ruleVersion": 3,
+        "formatVersion": 5,
+        "oldFieldsPreserved": true,
+        "canonicalCaptureEqual": true,
+        "playbackActions": 62,
+        "playbackDefinitionsPresent": true,
+        "liveAggregateUnchanged": true,
+        "sourceSha256": "66a3614ac11f5721ba4f4c11ae2159f5fc364f4ab8c3922808582b96bf1dae46"
+      },
+      "sourceHashMatches": true,
+      "embeddedSourceMatchesInput": true,
+      "originalFieldsPreservedRechecked": true,
+      "canonicalCaptureRechecked": true,
+      "evidenceKind": "retained prior independent Unity run; this audit does not execute Unity"
+    },
+    {
+      "output": {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261206-174440-party-dungeon-runtime-declared-boundaries/actual-archive-roundtrip-3.json",
+        "bytes": 491880,
+        "sha256": "51238dc8568ff0a982b7085b14526dd6ad2db8dda5799f27e86196e2267235e6"
+      },
+      "source": {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261206-111052-party-natural-fixed-battle/actual-committed-report.json",
+        "bytes": 154084,
+        "sha256": "746ef82516610c56685236aafa4541e1a9f828e0eeff5361e65b5fa441d6441e"
+      },
+      "historicalResult": {
+        "stageId": 101004,
+        "ruleVersion": 3,
+        "formatVersion": 5,
+        "oldFieldsPreserved": true,
+        "canonicalCaptureEqual": true,
+        "playbackActions": 62,
+        "playbackDefinitionsPresent": true,
+        "liveAggregateUnchanged": true,
+        "sourceSha256": "746ef82516610c56685236aafa4541e1a9f828e0eeff5361e65b5fa441d6441e"
+      },
+      "sourceHashMatches": true,
+      "embeddedSourceMatchesInput": true,
+      "originalFieldsPreservedRechecked": true,
+      "canonicalCaptureRechecked": true,
+      "evidenceKind": "retained prior independent Unity run; this audit does not execute Unity"
+    }
+  ],
+  "manifests": {
+    "dungeon05": {
+      "path": "client/Library/GameCLI/DungeonTaxBatch/candidate05/manifest.json",
+      "bytes": 1293650,
+      "sha256": "5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176",
+      "files": 6343
+    },
+    "equipment01": {
+      "path": "client/Library/GameCLI/EquipmentPurchase/candidate01/manifest.json",
+      "bytes": 1299705,
+      "sha256": "6bbb6460902b4a175d4655da4ce641558edaa11fe43e02d1251972639fd2d7b8",
+      "files": 6373
+    },
+    "equipment02": {
+      "path": "client/Library/GameCLI/EquipmentPurchase/candidate02/manifest.json",
+      "bytes": 1299705,
+      "sha256": "c757095757c275f6f22cdd16c77edb1b519a704371da1a741a48a962e750c8dd",
+      "files": 6373
+    },
+    "equipment03": {
+      "path": "client/Library/GameCLI/EquipmentPurchase/candidate03/manifest.json",
+      "bytes": 1299705,
+      "sha256": "5a631dc36eda708466980263a288d8097ffb02cd6dc92a40b4f66a7c2866428a",
+      "files": 6373
+    },
+    "equipment04": {
+      "path": "client/Library/GameCLI/EquipmentPurchase/candidate04/manifest.json",
+      "bytes": 1299705,
+      "sha256": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+      "files": 6373
+    }
+  },
+  "exactDiffs": [
+    {
+      "before": "dungeon05",
+      "after": "equipment04",
+      "unchanged": 6308,
+      "changed": [
+        {
+          "path": "client/Assets/Data/Jsons/Excels/BlacksmithRecipeConfig.bytes",
+          "before": "77d973f2cb534774826fd407b7a687af27c1f3c15672ffe6ef0c0627f25af50b",
+          "after": "4609e6e9c8911223ae3e65f16d42fccb0db929b3429774847905c9f69b04e70a"
+        },
+        {
+          "path": "client/Assets/Data/Jsons/Excels/BlacksmithSettingConfig.bytes",
+          "before": "2145d65ced7712932b2f5a243bbbbe7e50a1e88aeed2e6bca1554fc28d94a024",
+          "after": "72151dab01994c063c18f0c2a745a11b86324eca1848d649d40899702545cad3"
+        },
+        {
+          "path": "client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes",
+          "before": "d96615191acdf2a51d2f114fc506a1d3a73c82205225b1d30ffae97c68bb89ab",
+          "after": "5ac4f65263cfb0d6b4d57aac7989ef10ef0e466bd546ee19ef6b2f2399bcc9b7"
+        },
+        {
+          "path": "client/Assets/Data/Jsons/Excels/ExploreDispatchSettingConfig.bytes",
+          "before": "4fd100413c4016f88ccf6b830812bdd2128f732d4317d582ffdaf80632f1d3e5",
+          "after": "ba8a7aa59566697c606e6ff9e98859fc513d5cb15501940224916d73a25e13cd"
+        },
+        {
+          "path": "client/Assets/Data/Jsons/Excels/LanguageConfig.bytes",
+          "before": "c337a63fee945af5c017d0e49a9ec07cb301f9050073c4542d3cc91734263e49",
+          "after": "7bbd69adc25052578b10c87f6307d36afe8a66d7e9b6aec9a0bf8a340ddad547"
+        },
+        {
+          "path": "client/Assets/Editor/MiniwowBattleMapSetup.cs",
+          "before": "6583cd51203578a294d9f1498069325247aa1488c9d056d85ebf352c2c511ae9",
+          "after": "3c29bd4c57c487848aa7e08205c0252bd7551416c435c65e129cfb2e51f7c616"
+        },
+        {
+          "path": "client/Assets/Scenes/Home.unity",
+          "before": "c05189c0a9c25d6dabccd5a7de9deda52d2d8cdb10a861b3e4a9b0b2e39ba056",
+          "after": "b8d42dc8e1f32791c034bf1992295a37054f74670d47670698210a923b9c4666"
+        },
+        {
+          "path": "client/Assets/Scripts/Config/client/BlacksmithRecipeConfig.cs",
+          "before": "9d5974831850b5241d22ffe71e4f4c6f52df32f983a2ac3f51160f4793a53433",
+          "after": "da27488017d31084de555491adca35178fe2d7747dec5a6cb03298e3b241f40d"
+        },
+        {
+          "path": "client/Assets/Scripts/Config/client/BlacksmithSettingConfig.cs",
+          "before": "527dc13a3de658e836a953affd273238087c73242b1a65ac4a87c05091c3cb43",
+          "after": "7479112a1ede32272ecb32cce2a2bcc23f8758cd6b8d89ff49f81caf50c4e550"
+        },
+        {
+          "path": "client/Assets/Scripts/Config/client/CommonTextConfig.cs",
+          "before": "6a205b2ce3acfaea0ef6a547ae125e934bb5be2ef43c4f460ba9b060f4a207e8",
+          "after": "26accf2a5a108f44d00c78d50d9b9cd9355c763b5fa0359877e03159d9c3384c"
+        },
+        {
+          "path": "client/Assets/Scripts/Config/client/ExploreDispatchSettingConfig.cs",
+          "before": "b8f8a1a0b325b08178de48de9cb0d8c65eb730ef14f1c91731aabdd462c861d7",
+          "after": "564e7da3252990418c62f56f46e09b76266065efc14bde544f3f28799aca4dfb"
+        },
+        {
+          "path": "client/Assets/Scripts/Config/language/LanguageConfig.cs",
+          "before": "225d7b63063627df8120e57ff62b14fdbe395e8f08f210541959631b7bf0fc67",
+          "after": "76606e1e417b22efc617095a4670f2b145d57168e471ba329ea909553b7991c8"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Actor/ActorEntity.cs",
+          "before": "16c7f073acf6e2d1ee427a14ba434c0a5ab9982b8e5649f50900b6b137a45830",
+          "after": "45fd5fbf161eef91b6a25bd7a011e4d8bc212f6c276f70e87f122840edabe30b"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Actor/ActorShape.cs",
+          "before": "b835311a152bdffc3b5a0f810bd5b6f7193e65de65755049255f04398e4d4d6e",
+          "after": "ebd60128ad578806d1da454265a0c94314053da784273b29de3ffeb5ee9c85f5"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs",
+          "before": "66e676b63a9d6ab78d86260b649d200adc641294444281e91b308bf3830c2069",
+          "after": "371c2ea5499f4ec9a4f78d7f2961c242fb0164aff935c7177731323ea44a36e0"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs",
+          "before": "275c571481978bfe32bb9b9f92cad8fe00c264f0316d881a831bad8d54c3a4b5",
+          "after": "d82f15c61c692a890e46e541c2dcf22b6114c1616515974908092897fc0eaf9e"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+          "before": "535df6c1db5de9b2b57604545447a6f5bc7f5595a29868e8430f3ed9ffd55aca",
+          "after": "39edb262dc99fe747b4e3ceb13ad94d774d85ae854f77e0f01ca8ca01b5b37ac"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs",
+          "before": "43a9ed67567503f37be898df575f1f0bd3193fddba584d137b51583d79e46f52",
+          "after": "8af3d2dbec25e1c0394b1480604275931a34204122f570500f5d1e16a3a342f3"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Explore/ExploreDispatchRules.cs",
+          "before": "fa8df0c35595f5b41b23877d21f3f43997ccbdd54bd051ca493387db58d3daa9",
+          "after": "d7a522711fd3e4d84c60948c7ba1c1735503743a13af47dfb57985ebe71e7b0a"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Explore/ExploreDispatchSave.cs",
+          "before": "3abb86320543d5cddce35457d9bf4d9c68bffee0d37c2870d4238635ddc45152",
+          "after": "6fe0e0219ecf41418ff84f51e15e913561c8954d55365afbebef078180bf3922"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Explore/ExploreSystem.cs",
+          "before": "3636f23176433e74852e97c99dd93960cfb39a25997ec018daeb99454170ea45",
+          "after": "d2f5a3a29b05b51d68df7086f2228f87e1538885b1dd22f679569bd0875fb3e9"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs",
+          "before": "6def580e82ff69b4d7010ea72f696f53a0985d9c57f8168357b2937a2eba3cb6",
+          "after": "256e5db8f6e4bcbb64657014dcdf857aad18cc8598cc65f7417d4c26dfcd5cab"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeRuntime.cs",
+          "before": "67472833932b00d7ce232f99594e153157cb2d1477ca923ab9b28a102d8d017b",
+          "after": "333f2d83c5c70f662634a65b694f0a3adeb667c7619f056c140eb9cc2404d9a4"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs",
+          "before": "d02fc09c2b860443d9f63131f22b223996797aac81aa51c7ee81fbb54f9a554f",
+          "after": "42c935a5886fb89b863370855a2e6425dc197a45f68751f47897750cb0359b61"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+          "before": "c681cec127be4f20765f16b77e43c76d4522a5b51ef343d81f4af12a31265bbb",
+          "after": "77792a65cd52931a49cdde76142677053219abbab7b00a3f7dfc369f3250fd13"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs",
+          "before": "0f895293abc6c52c5ff128802c92fc9179af380c63dd25f3b3b76e6a761fe26f",
+          "after": "9e8293aef287c0006aa1d7fcc62661f13402451c0dea06e3a9fe27b1a74650fd"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+          "before": "80d291a34594f66237547cef23aac117dbcc3af2a361d12d70d6dd3ac4eebb99",
+          "after": "41501c4c7b7f52269599f4cb1406330d030f79d2f551725c766a266e075b2628"
+        },
+        {
+          "path": "config/propBlacksmith.xlsx",
+          "before": "41f0e322883bcedba49988b9754a886cb44934ee70c4888bef78c2e357304835",
+          "after": "ac72351fea7ab00e9872e527aedb1efa76e248689fd1deb762fe7d3d6d8e9825"
+        },
+        {
+          "path": "config/propCommonText.xlsx",
+          "before": "da518d096e2310a06c08a8c841a0e4b1ae38482c93790d93f3ec36603a38b077",
+          "after": "61cba28dfbaa14ae18ad36124106b022177673ccfc5afbf67ba6a2561ec57ab0"
+        },
+        {
+          "path": "config/propExploreDispatch.xlsx",
+          "before": "e966bf6c4e7abad21c041ff6c34db3e00f2d0c0c0cc85a8785e5a097bceddd94",
+          "after": "7b755f6e1036aca7ea31c6b1d6f52f096cc6ed7042ab28997448c831cf8a307c"
+        },
+        {
+          "path": "config/propLanguage.xlsx",
+          "before": "665ee227cd5301cdab26ef90df6eaa40652b1537e78b86bb714ba88f21adba78",
+          "after": "780dc0b7ba202bb299a3a6a5debdb09149ff2549062b26f49634f0c50aa5e434"
+        }
+      ],
+      "added": [
+        "client/Assets/Data/Widgets/Blacksmith/Purchase.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/EquipmentPurchaseMoneyIn.anim",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/EquipmentPurchaseMoneyIn.anim.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/Images.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/Images/common_bg_13_1_flipped.png",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/Images/common_bg_13_1_flipped.png.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/Images/common_title_22_0.png",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/Images/common_title_22_0.png.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/Images/common_title_23.png",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/Images/common_title_23.png.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/Images/shop_bg_8.png",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/Images/shop_bg_8.png.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/Images/shop_icon_10.png",
+        "client/Assets/Data/Widgets/Blacksmith/Purchase/Images/shop_icon_10.png.meta",
+        "client/Assets/Editor/MiniwowEquipmentPurchaseSetup.cs",
+        "client/Assets/Editor/MiniwowEquipmentPurchaseSetup.cs.meta",
+        "client/Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs",
+        "client/Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs.meta",
+        "client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseCaption.cs",
+        "client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseCaption.cs.meta",
+        "client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs",
+        "client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs.meta",
+        "client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs",
+        "client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs.meta",
+        "tools/equipment-purchase/a/equipment-source.json",
+        "tools/equipment-purchase/a/imports.json",
+        "tools/equipment-purchase/a/source-ui.json",
+        "tools/equipment-purchase/a/sprite-layout.json",
+        "tools/equipment-purchase/a/ui-assets/common_bg_13_1_flipped.png",
+        "tools/equipment-purchase/a/ui-assets/common_title_22_0.png",
+        "tools/equipment-purchase/a/ui-assets/common_title_23.png",
+        "tools/equipment-purchase/a/ui-assets/shop_bg_8.png",
+        "tools/equipment-purchase/a/ui-assets/shop_icon_10.png",
+        "tools/equipment-purchase/configuration-source.json"
+      ],
+      "removed": [
+        "tools/dungeon-tax-batch/a/random-ui-source.json",
+        "tools/dungeon-tax-batch/configuration-source.json",
+        "tools/dungeon-tax-batch/hero-projection-source.json",
+        "tools/dungeon-tax-batch/map-source.json"
+      ]
+    },
+    {
+      "before": "equipment01",
+      "after": "equipment02",
+      "unchanged": 6356,
+      "changed": [
+        {
+          "path": "client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes",
+          "before": "1034cc4dcbcfdfef7f5f14e78a02d81b9ccd3e70ddb8b5869cf64f8f465f2713",
+          "after": "5ac4f65263cfb0d6b4d57aac7989ef10ef0e466bd546ee19ef6b2f2399bcc9b7"
+        },
+        {
+          "path": "client/Assets/Data/Jsons/Excels/ExploreDispatchSettingConfig.bytes",
+          "before": "4fd100413c4016f88ccf6b830812bdd2128f732d4317d582ffdaf80632f1d3e5",
+          "after": "88a769e9723b56272761adecd9162d03cefc8097a23b3f479a1dc1a3eaeb4c1b"
+        },
+        {
+          "path": "client/Assets/Data/Jsons/Excels/LanguageConfig.bytes",
+          "before": "b67b0b25e46a5fe0a2e017ca5eb97baa8a0c2d593a6dd0bdb883d30c8fdf0ddd",
+          "after": "7bbd69adc25052578b10c87f6307d36afe8a66d7e9b6aec9a0bf8a340ddad547"
+        },
+        {
+          "path": "client/Assets/Editor/MiniwowEquipmentPurchaseSetup.cs",
+          "before": "8be46c73565f9ff66c72fe6923cae9e49fb07d180787ff051bdfc6b49e7a0d4d",
+          "after": "ff4ad97e5990d029a0c3868d0af1dbde69d1ce950f70b91bdb1958b0f55daa1c"
+        },
+        {
+          "path": "client/Assets/Scenes/Home.unity",
+          "before": "5027bce814b06020044e4f95540340ce478051cf39b4511e6a664a40c88d4fa4",
+          "after": "b8d42dc8e1f32791c034bf1992295a37054f74670d47670698210a923b9c4666"
+        },
+        {
+          "path": "client/Assets/Scripts/Config/client/CommonTextConfig.cs",
+          "before": "1fdc4f0c1805a7bb547f932b2f1fed1b8bd828e77d6a49c4b781630a17b17c3e",
+          "after": "26accf2a5a108f44d00c78d50d9b9cd9355c763b5fa0359877e03159d9c3384c"
+        },
+        {
+          "path": "client/Assets/Scripts/Config/client/ExploreDispatchSettingConfig.cs",
+          "before": "b8f8a1a0b325b08178de48de9cb0d8c65eb730ef14f1c91731aabdd462c861d7",
+          "after": "06164937970ae6c64ac1ed9d0b52c0d8d0649efd7f2a039cb6208d433ef4be0a"
+        },
+        {
+          "path": "client/Assets/Scripts/Config/language/LanguageConfig.cs",
+          "before": "e0f4aa582592299a3fc1693461e015ec3f1afba06a2bb88c6ab8f952afe81463",
+          "after": "76606e1e417b22efc617095a4670f2b145d57168e471ba329ea909553b7991c8"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+          "before": "9f60c64f23670b48b1ef19da0d6c811e9d008fee1de2f6522bfe0900ed68ec02",
+          "after": "39edb262dc99fe747b4e3ceb13ad94d774d85ae854f77e0f01ca8ca01b5b37ac"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs",
+          "before": "792652837b845b53af0c013696b451b465478b97ddc51c08ade51c8dde462e3f",
+          "after": "f11138594eb999445a6116fd34309110dd2fc8e9223ddbd54b0c68d0fa1e066b"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs",
+          "before": "a582b9e6804818fad01a39fed01cbba8e9dc91f6673b3d9ed7670504c1af7760",
+          "after": "378570ae506c145cf76a6e703be1d7e5e7e9c22fb75eadada0f557aede22bfbf"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs",
+          "before": "c0e3d96754e87d0e38302b7daef7e819517de76d250f982693faae070d0bf4bd",
+          "after": "10c84b85300d27c109901beccc8dbb55840c7587d4a7c0fec47cebd549f57e88"
+        },
+        {
+          "path": "config/propBlacksmith.xlsx",
+          "before": "ec0413d712f6680a0aca8dec833a1a0a40336506ef402b9a5b46707539bd3bab",
+          "after": "f4154431debb5be9f263229a138d91f9a6cabdb8c999cdca56de45decde19141"
+        },
+        {
+          "path": "config/propCommonText.xlsx",
+          "before": "0955d12a6c77d213ba9047bb8e6be4c6094d6708839968311d97b2522949d069",
+          "after": "8d4be82d1be0ff22898ff6cd307bde06dd375e2d3642fe23da896653d6dec728"
+        },
+        {
+          "path": "config/propExploreDispatch.xlsx",
+          "before": "e966bf6c4e7abad21c041ff6c34db3e00f2d0c0c0cc85a8785e5a097bceddd94",
+          "after": "2c002fe7dda5c7e27de1502c40e0379e7808a1709f013b554aa26bd348424bba"
+        },
+        {
+          "path": "config/propLanguage.xlsx",
+          "before": "7bbf0a18059a1656859deeaa97846c2260fe3a452aeb5069a6fcaab8b2e14158",
+          "after": "f917b651c94936fafea3699317db06100d9ed52d0e25f12d2861dba3109c9ca6"
+        },
+        {
+          "path": "tools/equipment-purchase/configuration-source.json",
+          "before": "0bff24a14b14980209550353c939fe4353732cb0cd7d22cc1be6a243140989b0",
+          "after": "7205b6cbaa4d9a41ec903cecf5b1a6919e1017cc51941a61a7fbbe3449e40f50"
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "before": "equipment02",
+      "after": "equipment03",
+      "unchanged": 6361,
+      "changed": [
+        {
+          "path": "client/Assets/Data/Jsons/Excels/ExploreDispatchSettingConfig.bytes",
+          "before": "88a769e9723b56272761adecd9162d03cefc8097a23b3f479a1dc1a3eaeb4c1b",
+          "after": "ba8a7aa59566697c606e6ff9e98859fc513d5cb15501940224916d73a25e13cd"
+        },
+        {
+          "path": "client/Assets/Scripts/Config/client/ExploreDispatchSettingConfig.cs",
+          "before": "06164937970ae6c64ac1ed9d0b52c0d8d0649efd7f2a039cb6208d433ef4be0a",
+          "after": "564e7da3252990418c62f56f46e09b76266065efc14bde544f3f28799aca4dfb"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Actor/ActorEntity.cs",
+          "before": "439fe42fabb793a718cfc85322809e8a3cf783b7f050a0af2462dcf616eb749e",
+          "after": "45fd5fbf161eef91b6a25bd7a011e4d8bc212f6c276f70e87f122840edabe30b"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Actor/ActorShape.cs",
+          "before": "b835311a152bdffc3b5a0f810bd5b6f7193e65de65755049255f04398e4d4d6e",
+          "after": "ebd60128ad578806d1da454265a0c94314053da784273b29de3ffeb5ee9c85f5"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs",
+          "before": "f11138594eb999445a6116fd34309110dd2fc8e9223ddbd54b0c68d0fa1e066b",
+          "after": "c03f7b2a08fef1fe5e8b3570913e433a2811495cfe59ea37a2d3f7843d15c8ec"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs",
+          "before": "378570ae506c145cf76a6e703be1d7e5e7e9c22fb75eadada0f557aede22bfbf",
+          "after": "256e5db8f6e4bcbb64657014dcdf857aad18cc8598cc65f7417d4c26dfcd5cab"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs",
+          "before": "10c84b85300d27c109901beccc8dbb55840c7587d4a7c0fec47cebd549f57e88",
+          "after": "6e834dcb53194c5b93a9e25022bfe34d1b55fe139837b9b182ea3ea2497d8eb2"
+        },
+        {
+          "path": "config/propBlacksmith.xlsx",
+          "before": "f4154431debb5be9f263229a138d91f9a6cabdb8c999cdca56de45decde19141",
+          "after": "ac72351fea7ab00e9872e527aedb1efa76e248689fd1deb762fe7d3d6d8e9825"
+        },
+        {
+          "path": "config/propCommonText.xlsx",
+          "before": "8d4be82d1be0ff22898ff6cd307bde06dd375e2d3642fe23da896653d6dec728",
+          "after": "61cba28dfbaa14ae18ad36124106b022177673ccfc5afbf67ba6a2561ec57ab0"
+        },
+        {
+          "path": "config/propExploreDispatch.xlsx",
+          "before": "2c002fe7dda5c7e27de1502c40e0379e7808a1709f013b554aa26bd348424bba",
+          "after": "7b755f6e1036aca7ea31c6b1d6f52f096cc6ed7042ab28997448c831cf8a307c"
+        },
+        {
+          "path": "config/propLanguage.xlsx",
+          "before": "f917b651c94936fafea3699317db06100d9ed52d0e25f12d2861dba3109c9ca6",
+          "after": "780dc0b7ba202bb299a3a6a5debdb09149ff2549062b26f49634f0c50aa5e434"
+        },
+        {
+          "path": "tools/equipment-purchase/configuration-source.json",
+          "before": "7205b6cbaa4d9a41ec903cecf5b1a6919e1017cc51941a61a7fbbe3449e40f50",
+          "after": "7f823b956a5bbe49ab0c3cba67f877a4a73c0b903c417d34851d853000978419"
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "before": "equipment03",
+      "after": "equipment04",
+      "unchanged": 6369,
+      "changed": [
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs",
+          "before": "c03f7b2a08fef1fe5e8b3570913e433a2811495cfe59ea37a2d3f7843d15c8ec",
+          "after": "e9270d324308d280859a301661168d4e9fd3096b35ec906330d778ed0557a90b"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs",
+          "before": "6e834dcb53194c5b93a9e25022bfe34d1b55fe139837b9b182ea3ea2497d8eb2",
+          "after": "42c935a5886fb89b863370855a2e6425dc197a45f68751f47897750cb0359b61"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+          "before": "f04cd2f29fc26ef64acdc7d46a981ee12f6b3951092c2aa42ddc80bdb8b21cab",
+          "after": "77792a65cd52931a49cdde76142677053219abbab7b00a3f7dfc369f3250fd13"
+        },
+        {
+          "path": "client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs",
+          "before": "3d68b9f935acd1406812492b7185dda3e0413940cbe6cb788c8a4069af60a26e",
+          "after": "9e8293aef287c0006aa1d7fcc62661f13402451c0dea06e3a9fe27b1a74650fd"
+        }
+      ],
+      "added": [],
+      "removed": []
+    }
+  ],
+  "candidate04CurrentFileMismatches": [],
+  "unchangedContractSources": [
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "ccc1a70b3aa798965007fdca66f76fe5e72a35bd308227e38d52dd5d0d77c841",
+      "equipment04": "ccc1a70b3aa798965007fdca66f76fe5e72a35bd308227e38d52dd5d0d77c841"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightRuleSnapshot.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "6d0c5ff716f53197cbf88ee7fa23a0e9289829a92cb6a8e172d7477dfe49d333",
+      "equipment04": "6d0c5ff716f53197cbf88ee7fa23a0e9289829a92cb6a8e172d7477dfe49d333"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightResolver.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "9578f0f377b3c428936e179e9ee078d784323b72288ff7d2ae2550842cdbd98f",
+      "equipment04": "9578f0f377b3c428936e179e9ee078d784323b72288ff7d2ae2550842cdbd98f"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageDungeon.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "bb8b762a69cd31d88cac8540f1ad1cdf99f63b0811251009e5caff2f01752ed7",
+      "equipment04": "bb8b762a69cd31d88cac8540f1ad1cdf99f63b0811251009e5caff2f01752ed7"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreRandomEventRules.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "db61e9eaec8b19eb4f0014f50c2b02de6427faf00306c5bb396a6e6d7e36aca4",
+      "equipment04": "db61e9eaec8b19eb4f0014f50c2b02de6427faf00306c5bb396a6e6d7e36aca4"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreRandomEvent.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "0492e95e9d0ccdec48e78a7a15168d39fefebb2115df4cfd0a9a44260fa0251b",
+      "equipment04": "0492e95e9d0ccdec48e78a7a15168d39fefebb2115df4cfd0a9a44260fa0251b"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.entity/Runtime/XEntity.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "821a70f05e71de3e38c3d849b59ce9754174388ca9b4f58d45d4f0bdf973a63a",
+      "equipment04": "821a70f05e71de3e38c3d849b59ce9754174388ca9b4f58d45d4f0bdf973a63a"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.entity/Runtime/XEntityManager.cs",
+      "presentInBoth": true,
+      "unchanged": true,
+      "dungeon05": "bdb6dc4b786b0be664e4a1904498f14524342abb413d4d3bc45f0bf2a715922e",
+      "equipment04": "bdb6dc4b786b0be664e4a1904498f14524342abb413d4d3bc45f0bf2a715922e"
+    }
+  ],
+  "historicalRunCandidate": {
+    "path": "client/Library/GameCLI/DungeonTaxBatch/candidate04/manifest.json",
+    "bytes": 1293650,
+    "sha256": "c3ca415164ada893abeb9a4538016ad5fc9151eebb058d01be4ecc5d9d86aaad",
+    "before": {
+      "path": "client\\Library\\GameCLI\\DungeonTaxBatch\\candidate04\\manifest.json",
+      "sha256": "c3ca415164ada893abeb9a4538016ad5fc9151eebb058d01be4ecc5d9d86aaad",
+      "fileCount": 6343,
+      "changed": []
+    },
+    "after": {
+      "path": "client\\Library\\GameCLI\\DungeonTaxBatch\\candidate04\\manifest.json",
+      "sha256": "c3ca415164ada893abeb9a4538016ad5fc9151eebb058d01be4ecc5d9d86aaad",
+      "fileCount": 6343,
+      "changed": []
+    }
+  },
+  "historicalPlaybackDependencies": [
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightModelConfig.bytes",
+      "historical": "105188b7aa1901409549681d93b9ed4d67b4867858019e62e08ad91d0a77bee7",
+      "current": "105188b7aa1901409549681d93b9ed4d67b4867858019e62e08ad91d0a77bee7",
+      "unchanged": true
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightModelConfig.bytes.meta",
+      "historical": "a1d068ed5b7d4a5e1440d7e696c26d2564bbc12f6b59c1d637278ba82002537c",
+      "current": "a1d068ed5b7d4a5e1440d7e696c26d2564bbc12f6b59c1d637278ba82002537c",
+      "unchanged": true
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightPlayConfig.bytes",
+      "historical": "07d534b26971c700222bc272a8e3164769db0ed222c3195d340d0b3c19666fc4",
+      "current": "07d534b26971c700222bc272a8e3164769db0ed222c3195d340d0b3c19666fc4",
+      "unchanged": true
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightPlayConfig.bytes.meta",
+      "historical": "b50392b8e7df1e92ac7db500ed567c0fd9828ab900d232b3cb8c665cda7d9b01",
+      "current": "b50392b8e7df1e92ac7db500ed567c0fd9828ab900d232b3cb8c665cda7d9b01",
+      "unchanged": true
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightModelConfig.cs",
+      "historical": "51f7d58b559c2f8fc4c94ed7790234bb41d65472b8ad05b7179a233c39b7088f",
+      "current": "51f7d58b559c2f8fc4c94ed7790234bb41d65472b8ad05b7179a233c39b7088f",
+      "unchanged": true
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightModelConfig.cs.meta",
+      "historical": "9ed2345c32d2aa1484a29c77d7284b6162750fa92cb3e00e74c4f8fc85d05f4c",
+      "current": "9ed2345c32d2aa1484a29c77d7284b6162750fa92cb3e00e74c4f8fc85d05f4c",
+      "unchanged": true
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightPlayConfig.cs",
+      "historical": "9dfb5f60db51420073eb6da22215942c157935c84f6ca82b8e164f7ee3729e71",
+      "current": "9dfb5f60db51420073eb6da22215942c157935c84f6ca82b8e164f7ee3729e71",
+      "unchanged": true
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightPlayConfig.cs.meta",
+      "historical": "d71be74640c277558a179560b2f935593630a1bca38fc6d3059dbc0516816403",
+      "current": "d71be74640c277558a179560b2f935593630a1bca38fc6d3059dbc0516816403",
+      "unchanged": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+      "historical": "ccc1a70b3aa798965007fdca66f76fe5e72a35bd308227e38d52dd5d0d77c841",
+      "current": "ccc1a70b3aa798965007fdca66f76fe5e72a35bd308227e38d52dd5d0d77c841",
+      "unchanged": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs.meta",
+      "historical": "6389c8c834ea90979e3338f860721791d0d20d8500588da137004761d8eea4b5",
+      "current": "6389c8c834ea90979e3338f860721791d0d20d8500588da137004761d8eea4b5",
+      "unchanged": true
+    }
+  ],
+  "currentCandidate04Evidence": [
+    {
+      "run": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart",
+      "evidenceKind": "parent R retained candidate04 independent execution; read-only audit here",
+      "candidateBefore": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\candidate04\\manifest.json",
+        "sha256": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+        "fileCount": 6373,
+        "changed": []
+      },
+      "candidateAfter": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\candidate04\\manifest.json",
+        "sha256": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+        "fileCount": 6373,
+        "changed": []
+      },
+      "loadedLastFightVersions": [
+        {
+          "stageId": 201001,
+          "ruleVersion": 3,
+          "formatVersion": 5
+        }
+      ],
+      "loadedLastFightEqualsProtected": true,
+      "fullNativeRestoredEqualsProtected": true,
+      "restoredProductionVillageTextEqualsProtected": true,
+      "restoration": {
+        "exactNamespaceRestored": true,
+        "nativeValues": 7,
+        "soleRestorationSource": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\20261207-current-user-protected\\protection.json",
+        "activeBackup": false
+      },
+      "editor": {
+        "action": "status",
+        "isPlaying": false,
+        "isPaused": false,
+        "isPlayingOrWillChangePlaymode": false,
+        "respondedAtUtc": "2026-12-07T04:29:08.7337704Z"
+      },
+      "scopedResult": {
+        "case": "postcommit-restart",
+        "assertionsPassed": true,
+        "productAcceptancePassed": false,
+        "scope": "declared scoped boundary only; independent trace/media review remains required"
+      },
+      "files": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/candidate-before.json",
+          "bytes": 271,
+          "sha256": "709e81580884215c3630cef36a9a4da5ba8392061bd04db9dba4e928c9bf636c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/candidate-after.json",
+          "bytes": 271,
+          "sha256": "709e81580884215c3630cef36a9a4da5ba8392061bd04db9dba4e928c9bf636c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/exact-input-actually-loaded.json",
+          "bytes": 463042,
+          "sha256": "22073d5931e5487a0c4660e67870dcf0efb91a8c628c45a2042177c23fe965e5"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/typed-restored.json",
+          "bytes": 372,
+          "sha256": "4ff4653960d51f0c56ef1991731f78db731287444d21ec2bc916554c7c607af6"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/full-native-namespace-restored.json",
+          "bytes": 187707,
+          "sha256": "4ebc92deece11fe7201d25c94c71672d51733e1ba0b5c0ef1cc2514c7bb9bfa0"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/restoration-summary.json",
+          "bytes": 272,
+          "sha256": "b2baf1ece3dbf53918a58830172c041af63e9365ae6c1a903b62c29dcc620710"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/final-editor-status.json",
+          "bytes": 167,
+          "sha256": "f65d61751c2542fe35d60e8030662940d93962d0a674357a00ced14cebfbfd21"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-122616-party-equipment-purchase-boundary-postcommit-restart/scoped-result.json",
+          "bytes": 196,
+          "sha256": "f2003075b348153b0a4504657d795368bca7c65e09411e7894fb46a5da33792e"
+        }
+      ]
+    },
+    {
+      "run": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax",
+      "evidenceKind": "parent R retained candidate04 independent execution; read-only audit here",
+      "candidateBefore": {
+        "path": "client\\Library\\GameCLI\\EquipmentPurchase\\candidate04\\manifest.json",
+        "sha256": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+        "fileCount": 6373,
+        "changed": []
+      },
+      "candidateAfter": {
+        "path": "client\\Library\\GameCLI\\EquipmentPurchase\\candidate04\\manifest.json",
+        "sha256": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+        "fileCount": 6373,
+        "changed": []
+      },
+      "loadedLastFightVersions": [
+        {
+          "stageId": 201001,
+          "ruleVersion": 3,
+          "formatVersion": 5
+        }
+      ],
+      "loadedLastFightEqualsProtected": true,
+      "fullNativeRestoredEqualsProtected": true,
+      "restoredProductionVillageTextEqualsProtected": true,
+      "restoration": {
+        "exactNamespaceRestored": true,
+        "nativeValues": 7,
+        "soleRestorationSource": "client\\Library\\GameCLI\\EquipmentPurchase\\20261207-current-user-protected\\protection.json",
+        "activeBackup": false
+      },
+      "editor": {
+        "action": "status",
+        "isPlaying": false,
+        "isPaused": false,
+        "isPlayingOrWillChangePlaymode": false,
+        "respondedAtUtc": "2026-12-07T03:59:33.0045763Z"
+      },
+      "scopedResult": {
+        "case": "rest-tax",
+        "assertionsPassed": true,
+        "productAcceptancePassed": false,
+        "scope": "declared scoped boundary only; independent trace/media review remains required"
+      },
+      "files": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/candidate-before.json",
+          "bytes": 210,
+          "sha256": "d6ec689d88117f84233fef23bb9d466ceb8a4a63cb9ba413c03ad434c65bb635"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/candidate-after.json",
+          "bytes": 210,
+          "sha256": "d6ec689d88117f84233fef23bb9d466ceb8a4a63cb9ba413c03ad434c65bb635"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/exact-input-actually-loaded.json",
+          "bytes": 463365,
+          "sha256": "f611a952dfcd058002bee4867ef89ddcbeda94b9d643270ba70429c4f7559581"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/typed-restored.json",
+          "bytes": 372,
+          "sha256": "4ff4653960d51f0c56ef1991731f78db731287444d21ec2bc916554c7c607af6"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/full-native-namespace-restored.json",
+          "bytes": 187707,
+          "sha256": "4ebc92deece11fe7201d25c94c71672d51733e1ba0b5c0ef1cc2514c7bb9bfa0"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/restoration-summary.json",
+          "bytes": 211,
+          "sha256": "85381fe93cd4f8c669c72078dcfef5cd15f22791af8b80bc2e41aa37b7e1e07f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/final-editor-status.json",
+          "bytes": 167,
+          "sha256": "03a14af9748f054190a5ea2957445b36586826857aab98e1e1a56ed8bfad9e1a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-115619-party-equipment-purchase-boundary-rest-tax/scoped-result.json",
+          "bytes": 186,
+          "sha256": "7b165c920e33ae4f37ecb1cb8352cd7d1cfd98faa74a604c194b3c594d453be5"
+        }
+      ]
+    },
+    {
+      "run": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-121849-party-equipment-purchase-boundary-insufficient",
+      "evidenceKind": "parent R retained candidate04 independent execution; read-only audit here",
+      "candidateBefore": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\candidate04\\manifest.json",
+        "sha256": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+        "fileCount": 6373,
+        "changed": []
+      },
+      "candidateAfter": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\candidate04\\manifest.json",
+        "sha256": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+        "fileCount": 6373,
+        "changed": []
+      },
+      "loadedLastFightVersions": [
+        {
+          "stageId": 201001,
+          "ruleVersion": 3,
+          "formatVersion": 5
+        }
+      ],
+      "loadedLastFightEqualsProtected": true,
+      "fullNativeRestoredEqualsProtected": true,
+      "restoredProductionVillageTextEqualsProtected": true,
+      "restoration": {
+        "exactNamespaceRestored": true,
+        "nativeValues": 7,
+        "soleRestorationSource": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\20261207-current-user-protected\\protection.json",
+        "activeBackup": false
+      },
+      "editor": {
+        "action": "status",
+        "isPlaying": false,
+        "isPaused": false,
+        "isPlayingOrWillChangePlaymode": false,
+        "respondedAtUtc": "2026-12-07T04:21:38.7967957Z"
+      },
+      "scopedResult": {
+        "case": "insufficient",
+        "assertionsPassed": true,
+        "productAcceptancePassed": false,
+        "scope": "declared scoped boundary only; independent trace/media review remains required"
+      },
+      "files": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-121849-party-equipment-purchase-boundary-insufficient/candidate-before.json",
+          "bytes": 271,
+          "sha256": "709e81580884215c3630cef36a9a4da5ba8392061bd04db9dba4e928c9bf636c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-121849-party-equipment-purchase-boundary-insufficient/candidate-after.json",
+          "bytes": 271,
+          "sha256": "709e81580884215c3630cef36a9a4da5ba8392061bd04db9dba4e928c9bf636c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-121849-party-equipment-purchase-boundary-insufficient/exact-input-actually-loaded.json",
+          "bytes": 462971,
+          "sha256": "f9432684226005e3855e4cb97344273fe548774878b926969f54d74178a8b1c4"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-121849-party-equipment-purchase-boundary-insufficient/typed-restored.json",
+          "bytes": 372,
+          "sha256": "4ff4653960d51f0c56ef1991731f78db731287444d21ec2bc916554c7c607af6"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-121849-party-equipment-purchase-boundary-insufficient/full-native-namespace-restored.json",
+          "bytes": 187707,
+          "sha256": "4ebc92deece11fe7201d25c94c71672d51733e1ba0b5c0ef1cc2514c7bb9bfa0"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-121849-party-equipment-purchase-boundary-insufficient/restoration-summary.json",
+          "bytes": 272,
+          "sha256": "b2baf1ece3dbf53918a58830172c041af63e9365ae6c1a903b62c29dcc620710"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-121849-party-equipment-purchase-boundary-insufficient/final-editor-status.json",
+          "bytes": 167,
+          "sha256": "d4857089bf2c24375e6dd066cd43b82f695b9a7f2a4cabd61fbf9b659b9ac234"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-121849-party-equipment-purchase-boundary-insufficient/scoped-result.json",
+          "bytes": 190,
+          "sha256": "3ce01abd00a9d9afe73d24515d17812c0d38a13cd3ff7ad7302cfed7810d2fcf"
+        }
+      ]
+    }
+  ],
+  "schemaChecks": {
+    "historicalDispatchSource": {
+      "gitRef": "c17ff6704eec9e9b518c8254b7d0e6d8039756dc",
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreDispatchSave.cs",
+      "sha256": "3abb86320543d5cddce35457d9bf4d9c68bffee0d37c2870d4238635ddc45152",
+      "hashMatchesDungeon05": true
+    },
+    "oldDispatchEnum": [
+      "Home",
+      "Departing",
+      "Moving",
+      "Executing",
+      "LeavingMap",
+      "Returning",
+      "Suspended"
+    ],
+    "currentDispatchEnum": [
+      "Home",
+      "Departing",
+      "Moving",
+      "Executing",
+      "LeavingMap",
+      "Returning",
+      "Suspended",
+      "Recalling"
+    ],
+    "oldNumericIdentitiesPreserved": true,
+    "onlyAppendedRecalling": true,
+    "dispatchSaveClassUnchanged": true,
+    "blacksmithBase": {
+      "path": "tools/equipment-purchase/b/workspace/base/BlacksmithEntity.cs",
+      "bytes": 16556,
+      "sha256": "275c571481978bfe32bb9b9f92cad8fe00c264f0316d881a831bad8d54c3a4b5",
+      "hashMatchesDungeon05": true
+    },
+    "blacksmithSaveClassUnchanged": true
+  },
+  "reviewedSourceHashes": [
+    {
+      "path": "tools/next-capability-batch/acceptance/FixedBattleReviewObserver.cs",
+      "bytes": 16441,
+      "sha256": "032bdc5a986c790993422271ad5541656c30772b9d3078d37e1566c33757bcd8"
+    },
+    {
+      "path": "tools/dungeon-tax-batch/acceptance/run_runtime_cases.py",
+      "bytes": 19151,
+      "sha256": "070e0bd31dccd86cf4376ed0d6824aa18d2c02283ca37b2b1ad3868237693884"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "bytes": 46295,
+      "sha256": "77792a65cd52931a49cdde76142677053219abbab7b00a3f7dfc369f3250fd13"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageDungeon.cs",
+      "bytes": 12930,
+      "sha256": "bb8b762a69cd31d88cac8540f1ad1cdf99f63b0811251009e5caff2f01752ed7"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeEntity.cs",
+      "bytes": 13774,
+      "sha256": "1105174d0b33196d068456b16df894918945a2a3a7caa2cb1e4a6684a67d1989"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeRuntime.cs",
+      "bytes": 14125,
+      "sha256": "333f2d83c5c70f662634a65b694f0a3adeb667c7619f056c140eb9cc2404d9a4"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs",
+      "bytes": 13058,
+      "sha256": "9e8293aef287c0006aa1d7fcc62661f13402451c0dea06e3a9fe27b1a74650fd"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs",
+      "bytes": 7221,
+      "sha256": "42c935a5886fb89b863370855a2e6425dc197a45f68751f47897750cb0359b61"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs",
+      "bytes": 9845,
+      "sha256": "e9270d324308d280859a301661168d4e9fd3096b35ec906330d778ed0557a90b"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Actor/ActorEntity.cs",
+      "bytes": 13376,
+      "sha256": "45fd5fbf161eef91b6a25bd7a011e4d8bc212f6c276f70e87f122840edabe30b"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+      "bytes": 26199,
+      "sha256": "ccc1a70b3aa798965007fdca66f76fe5e72a35bd308227e38d52dd5d0d77c841"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs",
+      "bytes": 10143,
+      "sha256": "371c2ea5499f4ec9a4f78d7f2961c242fb0164aff935c7177731323ea44a36e0"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreDispatchRules.cs",
+      "bytes": 19124,
+      "sha256": "d7a522711fd3e4d84c60948c7ba1c1735503743a13af47dfb57985ebe71e7b0a"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreDispatchSave.cs",
+      "bytes": 3480,
+      "sha256": "6fe0e0219ecf41418ff84f51e15e913561c8954d55365afbebef078180bf3922"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs",
+      "bytes": 22234,
+      "sha256": "d82f15c61c692a890e46e541c2dcf22b6114c1616515974908092897fc0eaf9e"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+      "bytes": 16149,
+      "sha256": "39edb262dc99fe747b4e3ceb13ad94d774d85ae854f77e0f01ca8ca01b5b37ac"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.entity/Runtime/XEntity.cs",
+      "bytes": 37092,
+      "sha256": "821a70f05e71de3e38c3d849b59ce9754174388ca9b4f58d45d4f0bdf973a63a"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.entity/Runtime/XEntityManager.cs",
+      "bytes": 9921,
+      "sha256": "bdb6dc4b786b0be664e4a1904498f14524342abb413d4d3bc45f0bf2a715922e"
+    },
+    {
+      "path": "client/Library/PackageCache/com.unity.nuget.newtonsoft-json@3.2.1/package.json",
+      "bytes": 972,
+      "sha256": "51f09dc53f5d05140ba299c49d362d05da3662804ddcaadb94e2a1f92b70f35f"
+    },
+    {
+      "path": "client/Library/PackageCache/com.unity.nuget.newtonsoft-json@3.2.1/Runtime/Newtonsoft.Json.xml",
+      "bytes": 702415,
+      "sha256": "e0fed73a98ed4db5a2bde3dc53836cc1fac24e34eaeab2007e1cfab81adb71b0"
+    }
+  ],
+  "protectedInput": {
+    "path": "client/Library/GameCLI/EquipmentPurchase/20261207-current-user-protected/typed-after-normal-return.json",
+    "bytes": 159070,
+    "sha256": "4d6970b59c764502f40cf801b8fc9301103560e8d5f1ffe9319ed65cdad5d8bc",
+    "lastFightVersions": [
+      {
+        "stageId": 201001,
+        "ruleVersion": 3,
+        "formatVersion": 5
+      }
+    ],
+    "blacksmithSaveKeys": [
+      "equipped",
+      "forged",
+      "nextId",
+      "revenue",
+      "shelf",
+      "sold"
+    ],
+    "runtimeReservationFieldsAbsent": true,
+    "evidenceKind": "read protected file only; restoration execution belongs to parent R"
+  },
+  "developmentDrift": {
+    "path": "tools/equipment-purchase/acceptance/legacy-review/development-drift.json",
+    "bytes": 13925,
+    "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c",
+    "status": "stale",
+    "changedCount": 196,
+    "baselineRefreshed": false
+  }
+}

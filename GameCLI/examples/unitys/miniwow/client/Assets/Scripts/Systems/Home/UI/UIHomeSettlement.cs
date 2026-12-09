@@ -1,14 +1,5 @@
 using Oathx.Widget;
 
-/// <summary>Requests the original village progression page.</summary>
-public sealed class ReqHomeSettlement : UIRequestEvent { }
-
-/// <summary>Requests closure of the village progression page.</summary>
-public sealed class ReqHomeSettlementClose : UIRequestEvent { }
-
-/// <summary>Requests the configured village upgrade transaction.</summary>
-public sealed class ReqHomeSettlementUpgrade : UIRequestEvent { }
-
 /// <summary>Projects original settlement configuration and actual upgrade requirements.</summary>
 [Config("Assets/Data/Widgets/Home/UIHomeSettlement.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIHomeSettlement : UIWidget<VMHomeSettlement>
@@ -18,6 +9,9 @@ public sealed class UIHomeSettlement : UIWidget<VMHomeSettlement>
     /// <param name="tasks">Actual task receipts.</param>
     public void Invalidate(HomeVillageEntity village, TaskCollectionEntity tasks)
     {
+        if (!vm)
+            return;
+
         var current = Config.Excel.homeSettlementConfig[village.settlementLevel];
         vm.CurrentRank = current.RankPath;
         vm.CurrentLevel = current.RankLevelPath;
@@ -46,7 +40,7 @@ public sealed class UIHomeSettlement : UIWidget<VMHomeSettlement>
         string condition = next.RequiredTaskID != 0
             ? string.Format(CommonText.Get(Config.Excel.TEXT_SETTLEMENT_TASK),
                 Config.Excel.taskConfig[next.RequiredTaskID].Name)
-            : string.Format(CommonText.Get(Config.Excel.TEXT_SETTLEMENT_BOSS), next.RequiredBossID);
+            : CommonText.Get(next.RequiredBossConditionTextID);
         vm.Requirement = "<color=" + (met ? "#45C62C" : "#FD2B2B") + ">" + condition + "</color>";
         vm.Feedback = string.Empty;
     }
@@ -55,6 +49,9 @@ public sealed class UIHomeSettlement : UIWidget<VMHomeSettlement>
     /// <param name="textId">The entity's localized rejection.</param>
     public void ShowFeedback(int textId)
     {
+        if (!vm)
+            return;
+
         vm.Feedback = CommonText.Get(textId);
     }
 

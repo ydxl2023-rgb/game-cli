@@ -53,35 +53,11 @@
           },
           "children": [],
           "text": {
-            "content": "打造",
+            "content": "",
             "fontSize": 54,
             "alignment": "center",
             "color": "#3E2C1E"
           }
-        },
-        {
-          "id": "PaperFrame",
-          "name": "PaperFrame",
-          "element": "Image",
-          "rect": {
-            "x": 195,
-            "y": 411,
-            "width": 231,
-            "height": 235.5
-          },
-          "children": []
-        },
-        {
-          "id": "PaperIcon",
-          "name": "PaperIcon",
-          "element": "Image",
-          "rect": {
-            "x": 208.5,
-            "y": 418.5,
-            "width": 210,
-            "height": 210
-          },
-          "children": []
         },
         {
           "id": "ResultFrame",
@@ -126,18 +102,6 @@
           }
         },
         {
-          "id": "Arrow",
-          "name": "Arrow",
-          "element": "Image",
-          "rect": {
-            "x": 513,
-            "y": 496.5,
-            "width": 55.5,
-            "height": 96
-          },
-          "children": []
-        },
-        {
           "id": "MaterialBack",
           "name": "MaterialBack",
           "element": "Image",
@@ -148,62 +112,6 @@
             "height": 378
           },
           "children": []
-        },
-        {
-          "id": "MaterialTitle",
-          "name": "MaterialTitle",
-          "element": "Text",
-          "rect": {
-            "x": 110,
-            "y": 720,
-            "width": 861,
-            "height": 64.5
-          },
-          "children": [],
-          "text": {
-            "content": "消耗材料",
-            "fontSize": 32,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
-        },
-        {
-          "id": "Materials",
-          "name": "Materials",
-          "element": "Container",
-          "rect": {
-            "x": 115.5,
-            "y": 735,
-            "width": 847.5,
-            "height": 319.5
-          },
-          "children": [
-            {
-              "id": "MaterialViewport",
-              "name": "MaterialViewport",
-              "element": "Container",
-              "rect": {
-                "x": 115.5,
-                "y": 735,
-                "width": 847.5,
-                "height": 319.5
-              },
-              "children": [
-                {
-                  "id": "MaterialContent",
-                  "name": "MaterialContent",
-                  "element": "Container",
-                  "rect": {
-                    "x": 115.5,
-                    "y": 735,
-                    "width": 847.5,
-                    "height": 319.5
-                  },
-                  "children": []
-                }
-              ]
-            }
-          ]
         },
         {
           "id": "QuantityVisible",
@@ -389,7 +297,7 @@
               "children": [],
               "text": {
                 "content": "",
-                "fontSize": 40,
+                "fontSize": 32,
                 "alignment": "center",
                 "color": "#3E2C1E"
               }
@@ -409,22 +317,140 @@
           "children": []
         },
         {
-          "id": "Cost",
-          "name": "Cost",
-          "element": "Text",
+          "id": "ForgeVisible",
+          "name": "ForgeVisible",
+          "element": "Container",
           "rect": {
             "x": 0,
             "y": 0,
-            "width": 1,
-            "height": 1
+            "width": 1080,
+            "height": 1920
           },
-          "children": [],
-          "text": {
-            "content": "",
-            "fontSize": 1,
-            "alignment": "center",
-            "color": "#3E2C1E"
-          }
+          "children": [
+            {
+              "id": "PaperFrame",
+              "name": "PaperFrame",
+              "element": "Image",
+              "rect": {
+                "x": 195,
+                "y": 411,
+                "width": 231,
+                "height": 235.5
+              },
+              "children": []
+            },
+            {
+              "id": "PaperIcon",
+              "name": "PaperIcon",
+              "element": "Image",
+              "rect": {
+                "x": 208.5,
+                "y": 418.5,
+                "width": 210,
+                "height": 210
+              },
+              "children": []
+            },
+            {
+              "id": "Arrow",
+              "name": "Arrow",
+              "element": "Image",
+              "rect": {
+                "x": 513,
+                "y": 496.5,
+                "width": 55.5,
+                "height": 96
+              },
+              "children": []
+            },
+            {
+              "id": "MaterialTitle",
+              "name": "MaterialTitle",
+              "element": "Text",
+              "rect": {
+                "x": 110,
+                "y": 720,
+                "width": 861,
+                "height": 64.5
+              },
+              "children": [],
+              "text": {
+                "content": "消耗材料",
+                "fontSize": 32,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            },
+            {
+              "id": "Materials",
+              "name": "Materials",
+              "element": "Container",
+              "rect": {
+                "x": 115.5,
+                "y": 735,
+                "width": 847.5,
+                "height": 319.5
+              },
+              "children": [
+                {
+                  "id": "MaterialViewport",
+                  "name": "MaterialViewport",
+                  "element": "Container",
+                  "rect": {
+                    "x": 115.5,
+                    "y": 735,
+                    "width": 847.5,
+                    "height": 319.5
+                  },
+                  "children": [
+                    {
+                      "id": "MaterialContent",
+                      "name": "MaterialContent",
+                      "element": "Container",
+                      "rect": {
+                        "x": 115.5,
+                        "y": 735,
+                        "width": 847.5,
+                        "height": 319.5
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SaleVisible",
+          "name": "SaleVisible",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "children": [
+            {
+              "id": "Cost",
+              "name": "Cost",
+              "element": "Text",
+              "rect": {
+                "x": 160,
+                "y": 800,
+                "width": 760,
+                "height": 210
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 38,
+                "alignment": "center",
+                "color": "#3E2C1E"
+              }
+            }
+          ]
         }
       ]
     }

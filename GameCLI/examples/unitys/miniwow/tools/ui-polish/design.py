@@ -35,6 +35,8 @@ def restore(folder, name, change):
     materials = json.loads(path.with_suffix('.materials.json').read_text(encoding='utf8'))
     root = data['nodes'][0]
     bindings = change(root)
+    if name == 'UIBlacksmithEntry':
+        data['referenceResolution'] = dict(width=236, height=338)
     targets = {target for values in bindings.values() for target in values}
     for asset in materials['assets']:
         asset['usedBy'] = [value for value in asset['usedBy'] if value not in targets]
@@ -340,7 +342,7 @@ def battle(root):
 
 def forge_confirmation(root):
     root['children'] = [node('Shade','Image',0,0,1080,1920),
-        node('Panel','Image',33,243,1014,1378.5),label('PopupTitle',330,270,420,73.5,54,'打造'),
+        node('Panel','Image',33,243,1014,1378.5),label('PopupTitle',330,270,420,73.5,54),
         node('PaperFrame','Image',195,411,231,235.5),node('PaperIcon','Image',208.5,418.5,210,210),
         node('ResultFrame','Image',628.5,411,231,235.5),node('EquipmentIcon','Image',640.5,418.5,210,210),
         label('Title',570,660,350,60,32),node('Arrow','Image',513,496.5,55.5,96),
@@ -357,9 +359,16 @@ def forge_confirmation(root):
                 node('SliderHandle','Image',87,1174.5,69,96)]),
             node('MaximumClick','Button',858,1173,109.5,97.5,[label('MaximumLabel',858,1173,109.5,97.5,30,'最大')])]),
         label('Feedback',130,1305,820,70,30),
-        node('ConfirmClick','Button',330,1359,420,166.5,[label('ConfirmText',350,1395,380,80,40)]),
+        node('ConfirmClick','Button',330,1359,420,166.5,[label('ConfirmText',350,1395,380,80,32)]),
         node('CancelClick','Button',481.5,1638,120,127.5),
-        label('Cost',0,0,1,1,1)]
+        label('Cost',160,800,760,210,38)]
+    formula_names = {'MaterialTitle', 'Materials', 'PaperFrame', 'PaperIcon', 'Arrow'}
+    formula = [child for child in root['children'] if child['name'] in formula_names]
+    buyer = [child for child in root['children'] if child['name'] == 'Cost']
+    root['children'] = [child for child in root['children']
+                        if child['name'] not in formula_names and child['name'] != 'Cost']
+    root['children'].append(node('ForgeVisible','Container',0,0,1080,1920,formula))
+    root['children'].append(node('SaleVisible','Container',0,0,1080,1920,buyer))
     return {'common_bg_9':['Panel'],'common_bg_21':['PaperFrame','ResultFrame'],
             'common_bg_6':['MaterialBack'],'common_icon_5_5':['Arrow'],
             'shop_bg_4':['SliderBack'],'shop_bg_3':['SliderFill'],'common_icon_23':['SliderHandle'],

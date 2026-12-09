@@ -41,7 +41,8 @@ public sealed class GamePlugin : XPlugin
         running = true;
         startupGeneration++;
         XApp.GetSingleton().ShowLaunchBackground();
-        bool accepted = TryLoadConfigFilesAsync(succeeded => {
+        bool accepted = TryLoadConfigFilesAsync(succeeded =>
+        {
             if (!succeeded)
             {
                 running = false;
@@ -214,6 +215,8 @@ public sealed class GamePlugin : XPlugin
     private void InstallUISystem()
     {
         MetadataSyncFactory.GetSingleton().Register(nameof(SyncAnchoredPosition), new SyncAnchoredPosition());
+        MetadataSyncFactory.GetSingleton().Register(nameof(SyncFancyGridScrollView), new SyncFancyGridScrollView());
+        MetadataSyncFactory.GetSingleton().Register(nameof(SyncFancyGridClick), new SyncFancyGridClick());
 
         var configure = new ResourceConfigure(new GameUISender()) {
             loader = new GameUILoader(),
@@ -334,10 +337,13 @@ public sealed class GamePlugin : XPlugin
         string path, Assembly assembly, int generation, System.Action<bool> complete)
     {
         Object[] assets = null;
-        yield return XRes.LoadBundleAsync(path, bundle => {
+
+        yield return XRes.LoadBundleAsync(path, bundle =>
+        {
             if (running && generation == startupGeneration && bundle)
                 assets = bundle.LoadAllAssets();
         });
+
         if (!running || generation != startupGeneration)
             yield break;
 

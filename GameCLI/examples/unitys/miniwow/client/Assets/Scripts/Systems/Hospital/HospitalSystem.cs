@@ -7,6 +7,12 @@ using UnityEngine;
 /// <summary>Owns hospital interaction, production presentation and treatment scheduling.</summary>
 public sealed class HospitalSystem : RuntimeSystem
 {
+    /// <summary>Actual scene presentation currently permitted to request one hospital collection.</summary>
+    private HospitalIncomePresentationRequested incomeFlight;
+
+    /// <summary>Task guide owning the current hospital walk until arrival or cancellation.</summary>
+    private TaskPresentationAction navigation;
+
     /// <summary>Owned treatment clock, stopped with this system.</summary>
     private Coroutine treatment;
 
@@ -27,6 +33,10 @@ public sealed class HospitalSystem : RuntimeSystem
         Subscribe<HomeSessionAvailable>(OnSessionAvailable);
         Subscribe<HomeSessionClosing>(OnSessionClosing);
         Subscribe<HospitalPatientArrived>(OnPatientArrived);
+        Subscribe<HospitalIncomeEntered>(OnIncomeEntered);
+        Subscribe<HospitalIncomePresentationFinished>(OnIncomePresentationFinished);
+        Subscribe<TaskPresentationRequested>(OnPresentation);
+        Subscribe<TaskPresentationCancelled>(OnPresentationCancelled);
 
         XPluginUtility.FireEvent(new HomeSessionRequested());
 
@@ -43,6 +53,15 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <summary>Releases treatment and presentation when this system or its Home session closes.</summary>
     private void CloseHospital()
     {
+        incomeFlight = null;
+        if (navigation != null)
+        {
+            var action = navigation;
+            navigation = null;
+            XPluginUtility.FireEvent(new HomeResidentNavigationCancelled { action = action });
+            action.Complete(false);
+        }
+
         if (treatment != null)
             XCoroutine.StopCoroutine(treatment);
 
@@ -56,6 +75,7 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <param name="message">The initialized Home session.</param>
     private void OnHomeReady(HomeReady message)
     {
+        ReportIncome();
         StartTreatment();
     }
 
@@ -63,7 +83,92 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <param name="message">The current Home availability response.</param>
     private void OnSessionAvailable(HomeSessionAvailable message)
     {
+        ReportIncome();
         StartTreatment();
+    }
+
+    /// <summary>Accepts the existing authored hospital navigation without changing its business result.</summary>
+    /// <param name="message">Requested guide presentation.</param>
+    private void OnPresentation(TaskPresentationRequested message)
+    {
+        if (message.action.operation != TaskPresentation.Navigate)
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        int buildingId = checked((int)message.action.argument.AsNumber());
+        if (buildingId != home.village.configuration.BuildingID)
+            return;
+
+        message.accepted = true;
+        navigation = message.action;
+        XPluginUtility.FireEvent(new HospitalNavigationRequested { action = navigation });
+    }
+
+    /// <summary>Releases only the hospital guide's route when its task cancels it.</summary>
+    /// <param name="message">Cancelled guide identity.</param>
+    private void OnPresentationCancelled(TaskPresentationCancelled message)
+    {
+        if (!ReferenceEquals(navigation, message.action))
+            return;
+
+        navigation = null;
+        XPluginUtility.FireEvent(new HomeResidentNavigationCancelled { action = message.action });
+    }
+
+    /// <summary>Releases the exact hospital navigation after its actual presentation outcome.</summary>
+    /// <param name="succeeded">Actual arrival and presentation outcome.</param>
+    private void CompleteNavigation(bool succeeded)
+    {
+        if (navigation == null)
+            return;
+
+        var action = navigation;
+        navigation = null;
+        action.Complete(succeeded);
+    }
+
+    /// <summary>Collects the real service ledger after the player enters the building range.</summary>
+    /// <param name="message">Actual scene range transition.</param>
+    private void OnIncomeEntered(HospitalIncomeEntered message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (incomeFlight != null || home.village.hospitalStoredRevenue <= 0)
+            return;
+
+        incomeFlight = new HospitalIncomePresentationRequested { amount = home.village.hospitalStoredRevenue };
+        XPluginUtility.FireEvent(incomeFlight);
+    }
+
+    /// <summary>Commits only the original collection callback still owned by this hospital session.</summary>
+    /// <param name="message">Actual completion or cancellation of the source coin presentation.</param>
+    private void OnIncomePresentationFinished(HospitalIncomePresentationFinished message)
+    {
+        if (incomeFlight == null || !ReferenceEquals(incomeFlight, message.request))
+            return;
+
+        var request = incomeFlight;
+        incomeFlight = null;
+        if (!message.succeeded)
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (!home.village.ReceiveHospitalIncome(tasks, request.amount))
+            return;
+
+        ReportIncome();
+        XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
+    /// <summary>Replays durable collections after a save resumes without collecting another balance.</summary>
+    private void ReportIncome()
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        XPluginUtility.FireEvent(new TaskProgressReported {
+            condition = Config.ETaskConditionType.ReceiveBuildingGold,
+            param1 = home.village.configuration.BuildingID,
+            value = home.village.hospitalCollectionCount
+        });
     }
 
     /// <summary>Releases session references before Home disposes its scene.</summary>
@@ -93,6 +198,7 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <param name="message">Committed task state.</param>
     private void OnTaskChanged(TaskChanged message)
     {
+        ReportIncome();
         RefreshHospital();
     }
 
@@ -130,7 +236,7 @@ public sealed class HospitalSystem : RuntimeSystem
         while (true)
         {
             var task = tasks.GetTrackedTask();
-            if (village.recovery == HeroRecoveryPhase.Idle
+            if (task != null && village.recovery == HeroRecoveryPhase.Idle
                 && Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step)
                 && (HomeVillageAction)step.Action == HomeVillageAction.Heal
                 && village.Execute(step.ID, tasks))
@@ -167,6 +273,17 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <param name="message">Navigation completion.</param>
     private void OnHospitalArrived(HomeHospitalArrived message)
     {
+        if (message.action != null && !ReferenceEquals(navigation, message.action))
+            return;
+
+        if (!message.arrived)
+        {
+            CompleteNavigation(false);
+
+            return;
+        }
+
+        OnIncomeEntered(new HospitalIncomeEntered());
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var village = entity.village;
         int id = village.configuration.BuildingID;
@@ -185,6 +302,7 @@ public sealed class HospitalSystem : RuntimeSystem
             buildingId = id,
             affordable = affordable
         });
+        CompleteNavigation(true);
     }
 
     /// <summary>Commits construction after presentation while rechecking current state.</summary>
@@ -217,7 +335,10 @@ public sealed class HospitalSystem : RuntimeSystem
             var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
             var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
             widget.Invalidate(entity.village, tasks.GetTrackedTask(), entity.Snapshot().profile.gem);
+            CompleteNavigation(true);
         }
+        else
+            CompleteNavigation(false);
     }
 
     /// <summary>Commits a recipe before playing the original success animation.</summary>
@@ -263,7 +384,7 @@ public sealed class HospitalSystem : RuntimeSystem
     {
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var task = tasks.GetTrackedTask();
-        if (task.status == TaskStatus.Completed)
+        if (task != null && task.status == TaskStatus.Completed)
             XPluginUtility.FireEvent(new TaskClaimRequested { taskId = task.configuration.ID });
     }
 

@@ -1,0 +1,832 @@
+{
+  "as_of": "2026-12-03",
+  "scope": "原作客户端配置中114章主线任务；全量配置统计，不是全量源码/运行审阅或现有功能签收",
+  "sources": [
+    {
+      "path": "research/config-study/tables/tbchaptertask.json",
+      "sha256": "bc4ff281eb2d22572e273b187bc342a8b8bb6dc8686e644716f4ff3a19946102"
+    },
+    {
+      "path": "research/config-study/tables/tbtask.json",
+      "sha256": "7d53a8e02a33ef2cc97bee2ab2cb8a26ba5208edf107d114531f5b108624a4a7"
+    }
+  ],
+  "chapters": 114,
+  "chapter_task_positions": 754,
+  "unique_chapter_task_ids": 754,
+  "all_task_definitions": 1397,
+  "condition_types": 43,
+  "four_repeated_types": {
+    "types": [
+      "PassedBattleId",
+      "AreaExploreLevelTo",
+      "BuildingUpLevelTo",
+      "GuildLevelTo"
+    ],
+    "count": 485,
+    "percent": 64.3
+  },
+  "chapters_41_113": {
+    "task_count": 418,
+    "condition_counts": {
+      "PassedBattleId": 146,
+      "GuildLevelTo": 23,
+      "AreaExploreLevelTo": 145,
+      "ForgeAnyEquipment": 30,
+      "CumulativeAdventureSelectArea": 14,
+      "ClearDesignatedDungeonChapter": 15,
+      "BuildingUpLevelTo": 30,
+      "ManorGatherResourceTimes": 15
+    }
+  },
+  "groups": [
+    {
+      "name": "任务、对话与引导",
+      "conditions": [
+        "FinishTalk",
+        "OpenSystem"
+      ],
+      "task_count": 18,
+      "first_chapter": 1,
+      "current_scope": "已有章节推进、领奖收据及首章导航；完整任务页、通用引导与各新页面入口仍需补齐。",
+      "must_implement": "参数匹配、累计/当前值口径、任务激活基线、领奖幂等、章节切换、页面/场景导航；新手救火救援另有实际业务流程。",
+      "configuration_content": "章节顺序、目标、奖励、文案、NPC、对话、指引节点和已有页面入口。",
+      "status": "partial",
+      "statusLabel": "已有局部实现，仍需按阶段补齐",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "建筑与村庄成长",
+      "conditions": [
+        "BuildingUpLevelTo",
+        "GuildLevelTo"
+      ],
+      "task_count": 122,
+      "first_chapter": 1,
+      "current_scope": "医院/旅店首级修复已有证据；通用高等级升级及村庄等级尚无本次交付证据。",
+      "must_implement": "通用升级成本/前置/时间/容量/效果/模型切换、村庄升级、满级边界及持久化。",
+      "configuration_content": "建筑ID、目标等级、每级成本和效果、开放条件、表现资源；同机制升级不逐级开发。",
+      "status": "partial",
+      "statusLabel": "已有局部实现，仍需按阶段补齐",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "商店与物品购买",
+      "conditions": [
+        "CumulativeItemPurchaseCount",
+        "ItemPurchaseCount"
+      ],
+      "task_count": 3,
+      "first_chapter": 1,
+      "current_scope": "首章两种原料购买已接通；集市免费商品及限购刷新需专项补齐。",
+      "must_implement": "库存、货币原子扣除/发货、限购、免费领取及刷新规则。",
+      "configuration_content": "商品、币种、价格、数量、库存上限、刷新周期。",
+      "status": "partial",
+      "statusLabel": "已有局部实现，仍需按阶段补齐",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "生产、服务与经营收入",
+      "conditions": [
+        "CumulativeBuildItemTimes",
+        "UseCostItem",
+        "ReceiveBuildingGold"
+      ],
+      "task_count": 5,
+      "first_chapter": 1,
+      "current_scope": "首章药剂/食物/治疗/用餐已有闭环；医院收款在第二章实施中。",
+      "must_implement": "配方、生产与服务队列、计时、英雄消费、收入账本及中断结算；按实际范围补齐多英雄/自动循环。",
+      "configuration_content": "产物、原料、时长、容量、服务恢复值、收费与收入。",
+      "status": "partial",
+      "statusLabel": "已有局部实现，仍需按阶段补齐",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "英雄招募",
+      "conditions": [
+        "ReceiveFreeHero",
+        "TotalHeroRecruitmentCount",
+        "HeroRecruitmentCount"
+      ],
+      "task_count": 14,
+      "first_chapter": 1,
+      "current_scope": "免费英雄已接通；第二章常规首抽实施/复验中，不代表完整卡池。",
+      "must_implement": "消耗与获得事务、卡池/候选/概率规则、重复英雄转换、确认恢复；累计与激活后计数分别核对。",
+      "configuration_content": "英雄、职业、品质、卡池权重、消耗、碎片转换与已有动画资源。",
+      "status": "partial",
+      "statusLabel": "已有局部实现，仍需按阶段补齐",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "英雄阵容与升星",
+      "conditions": [
+        "EquipHeroTimes",
+        "AssembleHeroUpStar"
+      ],
+      "task_count": 9,
+      "first_chapter": 6,
+      "current_scope": "已有首章英雄归属与首战队伍；通用扩容、换阵、升星待专项覆盖。",
+      "must_implement": "上阵/入驻槽位与限制、碎片升星、技能版本解锁、属性合成、经验/等级/满级边界。",
+      "configuration_content": "槽位、人数门槛、星级消耗、成长曲线及技能映射。",
+      "status": "partial",
+      "statusLabel": "已有局部实现，仍需按阶段补齐",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "装备制造、交易与打造",
+      "conditions": [
+        "TradeEquipmentTimes",
+        "HeroEquipmentLevel",
+        "CumulativeBuildEquipmentConditionTimes",
+        "CumulativeTradeEquipmentConditionTimes",
+        "ForgeAnyEquipment"
+      ],
+      "task_count": 104,
+      "first_chapter": 4,
+      "current_scope": "已有铁匠首级五配方、实例与基础交易；文档明确未含随机词缀、战斗属性、高等级/强化等。",
+      "must_implement": "品质/部位/职业/等级筛选、装备属性并入战斗、交易流程、配方升级；第41章打造入口/语义需单独核对，不能直接等同已有首级制作。",
+      "configuration_content": "配方、材料、品质、部位、属性/词缀候选、目标英雄及人数；新效果类型另开发。",
+      "status": "partial",
+      "statusLabel": "已有局部实现，仍需按阶段补齐",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "区域探索",
+      "conditions": [
+        "AdventureEventTimes",
+        "AreaExploreLevelTo",
+        "CumulativeAdventureSelectArea"
+      ],
+      "task_count": 191,
+      "first_chapter": 1,
+      "current_scope": "当前是加伦首次固定采药旅程；完整地图、多英雄、随机事件、掉落、体力和经验尚未由该交付实现。",
+      "must_implement": "持续探索循环、区域切换/开放、经验等级、随机事件、掉落、体力、补给恢复与多英雄调度。",
+      "configuration_content": "区域、等级曲线、事件池/权重、掉落、旅行时间、地图与目标点资源。",
+      "status": "partial",
+      "statusLabel": "已有局部实现，仍需按阶段补齐",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "固定关卡与集结战斗",
+      "conditions": [
+        "PassedBattleId",
+        "AssembleTargetFixBossTimes"
+      ],
+      "task_count": 200,
+      "first_chapter": 1,
+      "current_scope": "已签收首战101001本地范围；第二章101002有效集结实施中，不能视为其战斗通关。",
+      "must_implement": "多关卡输入、队伍/敌人属性、所需技能/状态/目标选择、胜败/掉落结算与表现分离、集结与通关各自计数。",
+      "configuration_content": "关卡ID、敌人/波次/阵容、数值、奖励、消耗、已有地图/动作资源；全新技能效果和地图资产仍有开发/制作工作。",
+      "status": "partial",
+      "statusLabel": "已有局部实现，仍需按阶段补齐",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "随机副本、搜索与税金",
+      "conditions": [
+        "AssembleRandomBossTimes",
+        "AssembleAreaQualityRandomBoss",
+        "CumulativeExpeditionRefreshTimes",
+        "TaxTime"
+      ],
+      "task_count": 26,
+      "first_chapter": 4,
+      "current_scope": "尚无完整副本/搜索/税金专项交付证据；不把首战的三路播放等同该模式完整实现。",
+      "must_implement": "候选生成、地区/等级/品质过滤、搜索刷新、门票、集结/结果、分红归属及领取；先核对条件实际业务时点。",
+      "configuration_content": "副本池、品质/地区、搜索成本、门票、收益比例与奖励。",
+      "status": "unverified",
+      "statusLabel": "尚无完整专项交付证据，需开发或核验",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "圣印之塔与扫荡",
+      "conditions": [
+        "ClearDesignatedDungeonChapter",
+        "SweepDungeon"
+      ],
+      "task_count": 23,
+      "first_chapter": 15,
+      "current_scope": "待系统专项开发/核验。",
+      "must_implement": "逐层挑战、解锁、队伍/敌人接入、首通与重复奖励、扫荡资格/扣费/结果。",
+      "configuration_content": "楼层、敌人、难度、奖励和扫荡消耗；不是每层一套战斗代码。",
+      "status": "unverified",
+      "statusLabel": "尚无完整专项交付证据，需开发或核验",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "圣印装配与强化",
+      "conditions": [
+        "HaveStatueNumber",
+        "CumulativeStatueUpGrade"
+      ],
+      "task_count": 5,
+      "first_chapter": 15,
+      "current_scope": "待系统专项开发/核验。",
+      "must_implement": "圣印归属、槽位、品质、装配/卸下、强化和属性生效。",
+      "configuration_content": "圣印定义、品质、属性、强化成本与等级曲线。",
+      "status": "unverified",
+      "statusLabel": "尚无完整专项交付证据，需开发或核验",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "竞技场",
+      "conditions": [
+        "CumulativePVPTimes",
+        "PVPTimes"
+      ],
+      "task_count": 4,
+      "first_chapter": 15,
+      "current_scope": "待系统专项开发/核验。",
+      "must_implement": "对手、挑战资格/次数、队伍战斗、排名和奖励；累计与任务激活后次数分开。",
+      "configuration_content": "机器人阵容、段位、次数、奖励；真人匹配与在线排名另有服务需求。",
+      "status": "unverified",
+      "statusLabel": "尚无完整专项交付证据，需开发或核验",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "签到与成长活动",
+      "conditions": [
+        "ReceiveSevenDaySignReward",
+        "ReceiveTrialOfGrowthReward"
+      ],
+      "task_count": 2,
+      "first_chapter": 14,
+      "current_scope": "待系统专项开发/核验；第11章首充查看由任务/入口组统计。",
+      "must_implement": "日期周期、进度、领取资格和防重；需要查看的礼包/活动页面也须实际可用。",
+      "configuration_content": "天数、成长目标、活动周期、奖品、入口；真实支付接入不靠配置完成。",
+      "status": "unverified",
+      "statusLabel": "尚无完整专项交付证据，需开发或核验",
+      "fullMainlineAccepted": false
+    },
+    {
+      "name": "领地采集、秘境、战役与交互",
+      "conditions": [
+        "ManorHasGatheredResource",
+        "ManorGatherResourceTimes",
+        "MysticRealmCompleteStage",
+        "CampaignCompleteStage",
+        "ManorPlunderResourceTimes",
+        "UpBlessTotalTimes",
+        "ManorCheerOthersWinTimes"
+      ],
+      "task_count": 28,
+      "first_chapter": 27,
+      "current_scope": "待各领地玩法专项开发/核验。",
+      "must_implement": "资源点/占领/采集与恢复、秘境/战役接入、祝福、抢夺、助威结果；联网规则需明确采用本地产品规则还是在线服务。",
+      "configuration_content": "资源点、产出、时间、秘境层数、战役敌人、祝福成长、交互奖励；地图资源需要接入。",
+      "status": "unverified",
+      "statusLabel": "尚无完整专项交付证据，需开发或核验",
+      "fullMainlineAccepted": false
+    }
+  ],
+  "conditions": [
+    {
+      "name": "AdventureEventTimes",
+      "count": 1,
+      "first_chapter": 1,
+      "last_chapter": 1,
+      "group": "区域探索",
+      "example_task_ids": [
+        60105
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "BuildingUpLevelTo",
+      "count": 84,
+      "first_chapter": 1,
+      "last_chapter": 113,
+      "group": "建筑与村庄成长",
+      "example_task_ids": [
+        60101,
+        60107,
+        60860
+      ],
+      "distinct_parameter_variants": 5
+    },
+    {
+      "name": "CumulativeBuildItemTimes",
+      "count": 2,
+      "first_chapter": 1,
+      "last_chapter": 1,
+      "group": "生产、服务与经营收入",
+      "example_task_ids": [
+        60103,
+        60109
+      ],
+      "distinct_parameter_variants": 2
+    },
+    {
+      "name": "CumulativeItemPurchaseCount",
+      "count": 2,
+      "first_chapter": 1,
+      "last_chapter": 1,
+      "group": "商店与物品购买",
+      "example_task_ids": [
+        60102,
+        60108
+      ],
+      "distinct_parameter_variants": 2
+    },
+    {
+      "name": "FinishTalk",
+      "count": 16,
+      "first_chapter": 1,
+      "last_chapter": 36,
+      "group": "任务、对话与引导",
+      "example_task_ids": [
+        60001,
+        60002,
+        60003
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "PassedBattleId",
+      "count": 192,
+      "first_chapter": 1,
+      "last_chapter": 112,
+      "group": "固定关卡与集结战斗",
+      "example_task_ids": [
+        60111,
+        60329,
+        60756
+      ],
+      "distinct_parameter_variants": 192
+    },
+    {
+      "name": "ReceiveFreeHero",
+      "count": 3,
+      "first_chapter": 1,
+      "last_chapter": 1,
+      "group": "英雄招募",
+      "example_task_ids": [
+        60004,
+        60113,
+        60114
+      ],
+      "distinct_parameter_variants": 3
+    },
+    {
+      "name": "UseCostItem",
+      "count": 2,
+      "first_chapter": 1,
+      "last_chapter": 1,
+      "group": "生产、服务与经营收入",
+      "example_task_ids": [
+        60104,
+        60110
+      ],
+      "distinct_parameter_variants": 2
+    },
+    {
+      "name": "AssembleTargetFixBossTimes",
+      "count": 8,
+      "first_chapter": 2,
+      "last_chapter": 14,
+      "group": "固定关卡与集结战斗",
+      "example_task_ids": [
+        60220,
+        60543,
+        60981
+      ],
+      "distinct_parameter_variants": 8
+    },
+    {
+      "name": "ReceiveBuildingGold",
+      "count": 1,
+      "first_chapter": 2,
+      "last_chapter": 2,
+      "group": "生产、服务与经营收入",
+      "example_task_ids": [
+        60212
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "TotalHeroRecruitmentCount",
+      "count": 10,
+      "first_chapter": 2,
+      "last_chapter": 27,
+      "group": "英雄招募",
+      "example_task_ids": [
+        60219,
+        60327,
+        60753
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "GuildLevelTo",
+      "count": 38,
+      "first_chapter": 3,
+      "last_chapter": 108,
+      "group": "建筑与村庄成长",
+      "example_task_ids": [
+        60325,
+        60651,
+        60972
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "AssembleRandomBossTimes",
+      "count": 17,
+      "first_chapter": 4,
+      "last_chapter": 32,
+      "group": "随机副本、搜索与税金",
+      "example_task_ids": [
+        60330,
+        60437,
+        60758
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "TaxTime",
+      "count": 4,
+      "first_chapter": 4,
+      "last_chapter": 34,
+      "group": "随机副本、搜索与税金",
+      "example_task_ids": [
+        60431,
+        61417,
+        61703
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "TradeEquipmentTimes",
+      "count": 2,
+      "first_chapter": 4,
+      "last_chapter": 4,
+      "group": "装备制造、交易与打造",
+      "example_task_ids": [
+        60434,
+        60435
+      ],
+      "distinct_parameter_variants": 2
+    },
+    {
+      "name": "HeroEquipmentLevel",
+      "count": 66,
+      "first_chapter": 5,
+      "last_chapter": 32,
+      "group": "装备制造、交易与打造",
+      "example_task_ids": [
+        60540,
+        60755,
+        60980
+      ],
+      "distinct_parameter_variants": 31
+    },
+    {
+      "name": "EquipHeroTimes",
+      "count": 8,
+      "first_chapter": 6,
+      "last_chapter": 32,
+      "group": "英雄阵容与升星",
+      "example_task_ids": [
+        60754,
+        60975,
+        61708
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "AreaExploreLevelTo",
+      "count": 171,
+      "first_chapter": 7,
+      "last_chapter": 113,
+      "group": "区域探索",
+      "example_task_ids": [
+        60757,
+        61307,
+        61701
+      ],
+      "distinct_parameter_variants": 20
+    },
+    {
+      "name": "CumulativeBuildEquipmentConditionTimes",
+      "count": 1,
+      "first_chapter": 7,
+      "last_chapter": 7,
+      "group": "装备制造、交易与打造",
+      "example_task_ids": [
+        60861
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "CumulativeTradeEquipmentConditionTimes",
+      "count": 4,
+      "first_chapter": 7,
+      "last_chapter": 13,
+      "group": "装备制造、交易与打造",
+      "example_task_ids": [
+        60862,
+        61310,
+        61312
+      ],
+      "distinct_parameter_variants": 4
+    },
+    {
+      "name": "AssembleHeroUpStar",
+      "count": 1,
+      "first_chapter": 9,
+      "last_chapter": 9,
+      "group": "英雄阵容与升星",
+      "example_task_ids": [
+        60646
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "OpenSystem",
+      "count": 2,
+      "first_chapter": 11,
+      "last_chapter": 14,
+      "group": "任务、对话与引导",
+      "example_task_ids": [
+        61201,
+        61431
+      ],
+      "distinct_parameter_variants": 2
+    },
+    {
+      "name": "CumulativeAdventureSelectArea",
+      "count": 19,
+      "first_chapter": 14,
+      "last_chapter": 108,
+      "group": "区域探索",
+      "example_task_ids": [
+        61428,
+        62608,
+        63213
+      ],
+      "distinct_parameter_variants": 19
+    },
+    {
+      "name": "ItemPurchaseCount",
+      "count": 1,
+      "first_chapter": 14,
+      "last_chapter": 14,
+      "group": "商店与物品购买",
+      "example_task_ids": [
+        61418
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "ReceiveSevenDaySignReward",
+      "count": 1,
+      "first_chapter": 14,
+      "last_chapter": 14,
+      "group": "签到与成长活动",
+      "example_task_ids": [
+        61421
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "ReceiveTrialOfGrowthReward",
+      "count": 1,
+      "first_chapter": 14,
+      "last_chapter": 14,
+      "group": "签到与成长活动",
+      "example_task_ids": [
+        61423
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "ClearDesignatedDungeonChapter",
+      "count": 22,
+      "first_chapter": 15,
+      "last_chapter": 113,
+      "group": "圣印之塔与扫荡",
+      "example_task_ids": [
+        61507,
+        62001,
+        62201
+      ],
+      "distinct_parameter_variants": 22
+    },
+    {
+      "name": "CumulativePVPTimes",
+      "count": 3,
+      "first_chapter": 15,
+      "last_chapter": 24,
+      "group": "竞技场",
+      "example_task_ids": [
+        61502,
+        61801,
+        62401
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "HaveStatueNumber",
+      "count": 3,
+      "first_chapter": 15,
+      "last_chapter": 22,
+      "group": "圣印装配与强化",
+      "example_task_ids": [
+        61505,
+        62002,
+        62202
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "CumulativeStatueUpGrade",
+      "count": 2,
+      "first_chapter": 18,
+      "last_chapter": 24,
+      "group": "圣印装配与强化",
+      "example_task_ids": [
+        61802,
+        62402
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "AssembleAreaQualityRandomBoss",
+      "count": 4,
+      "first_chapter": 21,
+      "last_chapter": 114,
+      "group": "随机副本、搜索与税金",
+      "example_task_ids": [
+        62102,
+        62302,
+        63002
+      ],
+      "distinct_parameter_variants": 4
+    },
+    {
+      "name": "CumulativeExpeditionRefreshTimes",
+      "count": 1,
+      "first_chapter": 21,
+      "last_chapter": 21,
+      "group": "随机副本、搜索与税金",
+      "example_task_ids": [
+        62107
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "SweepDungeon",
+      "count": 1,
+      "first_chapter": 26,
+      "last_chapter": 26,
+      "group": "圣印之塔与扫荡",
+      "example_task_ids": [
+        62602
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "ManorHasGatheredResource",
+      "count": 1,
+      "first_chapter": 27,
+      "last_chapter": 27,
+      "group": "领地采集、秘境、战役与交互",
+      "example_task_ids": [
+        62702
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "CampaignCompleteStage",
+      "count": 1,
+      "first_chapter": 28,
+      "last_chapter": 28,
+      "group": "领地采集、秘境、战役与交互",
+      "example_task_ids": [
+        62811
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "ManorGatherResourceTimes",
+      "count": 21,
+      "first_chapter": 28,
+      "last_chapter": 114,
+      "group": "领地采集、秘境、战役与交互",
+      "example_task_ids": [
+        62809,
+        63011,
+        62907
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "MysticRealmCompleteStage",
+      "count": 1,
+      "first_chapter": 28,
+      "last_chapter": 28,
+      "group": "领地采集、秘境、战役与交互",
+      "example_task_ids": [
+        62810
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "ManorPlunderResourceTimes",
+      "count": 2,
+      "first_chapter": 33,
+      "last_chapter": 114,
+      "group": "领地采集、秘境、战役与交互",
+      "example_task_ids": [
+        62908,
+        64223
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "UpBlessTotalTimes",
+      "count": 1,
+      "first_chapter": 33,
+      "last_chapter": 33,
+      "group": "领地采集、秘境、战役与交互",
+      "example_task_ids": [
+        63302
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "ForgeAnyEquipment",
+      "count": 31,
+      "first_chapter": 41,
+      "last_chapter": 114,
+      "group": "装备制造、交易与打造",
+      "example_task_ids": [
+        63828,
+        63835,
+        63850
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "HeroRecruitmentCount",
+      "count": 1,
+      "first_chapter": 114,
+      "last_chapter": 114,
+      "group": "英雄招募",
+      "example_task_ids": [
+        64225
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "ManorCheerOthersWinTimes",
+      "count": 1,
+      "first_chapter": 114,
+      "last_chapter": 114,
+      "group": "领地采集、秘境、战役与交互",
+      "example_task_ids": [
+        64224
+      ],
+      "distinct_parameter_variants": 1
+    },
+    {
+      "name": "PVPTimes",
+      "count": 1,
+      "first_chapter": 114,
+      "last_chapter": 114,
+      "group": "竞技场",
+      "example_task_ids": [
+        64226
+      ],
+      "distinct_parameter_variants": 1
+    }
+  ],
+  "current_status_basis": [
+    "tools/chapter-one-closeout/DELIVERY.md",
+    "tools/chapter-two/IMPLEMENTATION.md",
+    "tools/blacksmith-ui/README.md",
+    "tools/explore/README.md",
+    "tools/task-system/README.md",
+    "tools/development-tasks/README.md"
+  ],
+  "database_read_only_snapshot": {
+    "done": 7,
+    "in_progress": 8,
+    "review": 6,
+    "planned": 10,
+    "MW-026": "in_progress",
+    "MW-027_to_MW-031": "planned",
+    "note": "辅助记录；早期单项状态与后期首章签收存在尚未收口的差异，不以工单比例推整体完成度。 此为修订前31项快照；修订后的57项同步结果见planning-20261203。"
+  },
+  "capabilityStatus": {
+    "unit": "上一轮定义的15组能力工作包",
+    "complete": 0,
+    "partial": 9,
+    "unverified": 6,
+    "remainingGroupsToClose": 15,
+    "basis": "交付文档与只读数据库；全主线需求范围的能力签收，不是否认首章已签收子能力，不是全量源码审计。"
+  },
+  "planningRevision": "2026-12-03-capability-order",
+  "priorityRule": "优先级按首次需要顺序；技术依赖控制可开工，章节集成与自然验收保留顺序。",
+  "parallelPlan": "tools/development-tasks/PARALLEL-PLAN.md"
+}

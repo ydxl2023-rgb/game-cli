@@ -1,0 +1,39 @@
+# 本批机制核对与差异
+
+2026-12-06；原源码是本地反编译HotUpdate，服务端实现未取得。development漂移stale（559索引、196变化），未刷新基线。本页只记录实际已读路径，不声称全量审阅。
+
+## 对话及设施导航
+
+原`Zombie/BuildingInteractiveModule.SetBroState/TriggerSetEntranceBubble`读取当前未完成任务、BuildingType、NPCTalkID，当前任务对话优先；`ConversationManager.StartConversation`结束回调才`TaskProxy.RequestTaskFinishTalk`。tbtask60432→3036铁匠两句，60644→3041狮鹫两句。目标已有`RecruitEntity.FindStep/Select/GetDialogue/NextDialogue/Execute`与`RecruitSystem.OnPresentation/OnNavigationFinished/OnContinue/CloseRecruit`提供配置化原句、真实到达、最后确认、独立手领及取消。沿用这些方法，无任务ID分支。
+
+`HomeSystem.OnTaskPresentation`以前无条件接受60002经营导航，而Recruit也监听同一广播；目标`XEventDispatcher.DispatchEvent<T>`逐模块广播，不以`accepted`短路。此次Home在实体确认有实际已派发Active对话时让对话所有者执行；手点设施同样先交对话。未修铁匠继续正常经营修复入口：源RecruitStep新增RequiredBuildingLevel=1，选择与提交均核对真实建筑等级；旧行0保留。由于章节内任务可先领最后一项，FindStep不得用前置已领推定新章任务已派发；改为实际GetTasks集合查Active，不临时派发未来任务。
+
+导航仍由HomeVillageRuntime.NavigateResident/CancelNavigation持有原TaskPresentationAction和原路网，真实到达发HomeResidentNavigationFinished，取消只释放匹配action；未引入请求代次或另一套路由。原框架`UISystem.OpenWidget<T>(Action<T>, Transform=null)`回调才代表就绪；`LoadAsyncWidget(Type,...)`用loadingMap对象身份抑制迟到页面；`CloseWidget(Type[],Action=null,bool=false)`逐个关闭，Type重载先移除loadingMap，数组回调不表示动画全部结束。沿用既有CloseRecruit/Widget.Deactive/Unref停止文字/视频，未另造加载器。
+
+参考development的`GamePlugin`配置安装机制、`RuntimeSystem`装配职责及本产品GamePlugin实际Excel读取契约沿用：Excel先经产品e2cs正式导出，资源名/生成类型/字段对应。不运行参考工程导表。商品、奖励、对话、关卡均在产品源Excel维护；configuration-source.json仅维护导出比较证据，不取代Excel权威。旧导表检查“只开前三章”的结论已过期，按本轮授权接4→5→6；第六章之后仍未配置推进。
+
+## 固定关卡、英雄与随机目标
+
+A/B各自原方法、输入、清理及资源证据见各隔离交付。固定101003/101004沿已批准v3最小阵列与RegularRewardPolicy0；原Drop1003/1004仍缺映射，不能说恢复了未知掉落。138原初星仅1380101，随机至多3敌；二、三星技能未提前开放。随机选敌沿既有场次身份冻结，目标算法是本地实现差异，不假称恢复服务端PRNG，不触及招募随机流。
+
+## 运行退修的任务观察机制
+
+候选02真实101003负局结算发现OnFinished无条件GetTask60543。实际TaskCollectionEntity.GetTask对未派发ID直接字典索引，GetTasks才是当前实际实例；原FightRuntime.PresentSettlement→UIFight.ShowResult→BattlePassageView.ShowOutcome已经支持task=null，不显示未来任务条幅。候选03只改为实际集合查询；原DungeonProxy最终战斗结算也不依赖教程任务已派发。CaptureFinishedReport/SettleFight/ReportPassed身份、幂等与经济提交均未改变。R实际两关全胜与总结果、回村/重启Console0复验关闭该异常。
+
+R随后提出并由M/A核实同Play派发观察遗漏：TaskSystem.OnClaim调用AdvanceCompletedChapter后只Post TaskChanged，OnChapter/OnDispatch亦如此；OnProgress只遍历当前GetTasks，TaskEntity.Apply只接受Active且绝对next大于progress才Post变化。候选03仅HomeReady重放passedStages/assemblies，而TaskChanged只重报部署，因此真实提前记录未在首次派发时立即投影。修复把原ReportDeployment扩成共用ReportProgress，沿HomeReady现机制从同一村庄快照读取绝对值，无新计数、状态、存档或Dispatch；部署无效不能抹掉历史通关/集结。原Apply门槛使重复TaskChanged自然收敛。A的11个摘取实际方法离线结果明确使用基础设施/部署stub，不代替R真实章界派发复验。R在03用真实战斗记录派生任务章界夹具，实际手领60435后60543为0、重启后完成，证实缺口；M收到明确租约后已单文件合入04，待R两组动态复验。
+
+## 用户档与早期环境问题
+
+初次0900目录已保存原Home运行态/typed/完整native双副本。正常Return已开始，但后台最小化Editor没推进到清理终点，45秒短检失败；Console0，原记录保留。沿已有screenshot恢复Editor窗口、SetResolution启用后台帧后，真实Login Ready、Runtime registered0且实例0。重新在Login正常捕获/Stop成功，初始内容锚点为`client/Library/GameCLI/NextCapabilityBatch/20261206-0857-current-user-protection`，业务保护SHA256 `d37db8c7ca010e5355766d0268967e47b60b7f5adfb1f06f295cc37234f219be`；完整native7值SHA256 `7258e8615d9ae43871bf7179848094944533d258164023a324cf747f608b5eef`。后续每次测试重新捕获最新档并以当次收据恢复，不将0857固定为未来恢复目录；本批最终使用1321最新保护且与初始7值逐项全等，见FINAL-HANDOFF。R已离线核对双副本，不将工具超时计产品通过。
+
+## 未批准规则
+
+C发现算法、号角取消/失败退还、随机波次分配、金币分账/税率和未知掉落裁剪仍待定。旧草案的相关建议不实施；依赖其自然任务保留未通过。英雄138的初始个人钱包没有原服务器证据，先不赠50万金币；合法第七件装备收入来源须单列，不以材料充足冒称可达。
+
+## 获得队列与既有号角链的最终验证
+
+R核到OnMovieFinished没有直接ShowHeroReward时，M/B先继续读完整原方法与目标事件链，没有立即添加调用。原UIHornAnimationView/VideoManager结束会交TaskProxy领取；目标正式60112/60218 AutoClaim=1，CompleteHorn只将真实pendingHorn加入completed并清0，随后ReportProgress→TaskProgressReported→TaskClaimRequested→成功TaskClaimed→既有OnTaskClaimed.ShowHeroReward。合法源任务必须尚未Claimed，不能把已领奖旧任务强塞pendingHorn当产品缺陷。
+
+R131535明确双pending输入实际证实paid Call和Horn各自优先，原展示结束后同Play推进已提交138；Horn只发原10金币/receipt60112，regularCount不增，确认队列不重发英雄或钱。132205又等该10金币队列/实例自然清理，原Play立即error0并完整重启；没有为此改产品。原方法/目标两UILoader重载及关闭重入研究见[B号角链记录](b/horn-reward-review/MECHANISM.md)，动态独立结论见[R报告](acceptance/REPORT.md)。获得页null资源与迟到加载两组也在05由外部故障适配器验证，pending与收据保留、Home/实例恢复；适配器不进入正式Assets/包。
+
+项目集结参考中仍把早期“路线下标选模型/开战即通关”当当前差异、要求另持随机seed及建议新增FightSession的旧说法已按实际源方法纠正。只更新相关结论，development559/196漂移基线未刷新，不把索引当完整源码审阅。

@@ -1,0 +1,70 @@
+{
+  "addColumns": [
+    {
+      "file": "config/propRecruit.xlsx",
+      "sheet": "BattleEntry",
+      "fields": [
+        {
+          "name": "DropTipItemID",
+          "type": "int",
+          "comment": "Original special item shown on this stage row"
+        }
+      ]
+    }
+  ],
+  "mergeRows": [
+    {
+      "file": "config/propRecruit.xlsx",
+      "sheet": "BattleEntry",
+      "rows": [
+        {
+          "ID": 101001,
+          "DropTipItemID": 0
+        },
+        {
+          "ID": 101002,
+          "DropTipItemID": 0
+        },
+        {
+          "ID": 101003,
+          "DropTipItemID": 0
+        },
+        {
+          "ID": 101004,
+          "DropTipItemID": 83003
+        }
+      ]
+    },
+    {
+      "file": "config/propHomeBuilding.xlsx",
+      "sheet": "HomeBuildingItem",
+      "rows": [
+        {
+          "ID": 83003,
+          "NameTextID": 16074007,
+          "DescriptionTextID": 16074008,
+          "IconSource": "ui://CommonIcon/big_cert_1",
+          "IconPath": "Assets/Data/Widgets/Common/Icons/big_cert_1.png",
+          "UseSeconds": 0
+        }
+      ]
+    }
+  ],
+  "lang": [
+    {
+      "ID": "TEXT_BATTLE_STAGE_DROP_TIP",
+      "NumID": 16074006,
+      "Context": "从本层开始，{0}掉落概率提升。"
+    },
+    {
+      "ID": "TEXT_ITEM_83003_NAME",
+      "NumID": 16074007,
+      "Context": "新生之证"
+    },
+    {
+      "ID": "TEXT_ITEM_83003_DESC",
+      "NumID": 16074008,
+      "Context": "开拓新生平原的证明，通关霍尔山集结获取。用于提升新生平原地图的探索等级，提升地图出现稀有副本的概率"
+    }
+  ]
+}

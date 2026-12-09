@@ -1,0 +1,23 @@
+{
+  "scope": "Retained tool failures; none count as product acceptance",
+  "failures": [
+    {
+      "action": "protect_current_user.py with output basename 20261207-current-user-protected",
+      "error": "Mirror directory of the same basename already existed from an earlier batch",
+      "effect": "Stopped in Protection.__init__ before any CLI call or native preference write; created only an empty local output directory",
+      "resolution": "Used unique 20261207-135844-recruit-current-user-protected; full native seven entries and dual backups verified"
+    },
+    {
+      "action": "gamecli verify code --report",
+      "error": "Unsupported report flag; CLI printed usage",
+      "effect": "No product, asset or preference changes",
+      "resolution": "Corrected to documented --output; Recruit preliminary code check passed"
+    },
+    {
+      "action": "Stopped UnityCLI call MiniwowChapterSetup.BindCallProbabilities(true)",
+      "error": "The installed call bridge only permits Play Mode, while asset authoring correctly rejects Play",
+      "effect": "Rejected before invoking the author; no asset or preference changes",
+      "resolution": "Extended the existing MiniwowChapterSetup.Poll request dispatch with call-probabilities-plan/apply operations; no new poller or Play-only authoring workaround"
+    }
+  ]
+}

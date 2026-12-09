@@ -1,0 +1,2784 @@
+{
+  "packages": {
+    "g1d8o2bx": {
+      "name": "Common",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    "1pyb9685": {
+      "name": "Main",
+      "sha256": "af11117d9e7d9e92566ae7724989bba9e5c92fed569cbd751dd3026526c6cf5d"
+    }
+  },
+  "components": [
+    {
+      "package": "g1d8o2bx",
+      "id": "103u3d7",
+      "name": "BlurBlackBG",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n90_hm9u",
+          "name": "BlurBG",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n154_103u3",
+          "name": "BlackBack",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 0.800000011920929,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "7v5lbk34g9",
+      "name": "RewardPanel",
+      "width": 720,
+      "height": 478,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "dlfobk3444",
+          "package": "g1d8o2bx",
+          "id": "n15_7v5l",
+          "name": "n15",
+          "x": 0,
+          "y": 55,
+          "sourceName": "common_bg_26",
+          "sourceSize": [
+            240,
+            41
+          ],
+          "size": [
+            720,
+            410
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "tapbbk34ag",
+          "package": "g1d8o2bx",
+          "id": "n16_7v5l",
+          "name": "n16",
+          "x": 0,
+          "y": 57,
+          "sourceName": "common_bg_26_0",
+          "sourceSize": [
+            10,
+            283
+          ],
+          "size": [
+            720,
+            283
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "lt2t1geiuy1",
+          "package": "g1d8o2bx",
+          "id": "n14_7v5l",
+          "name": "n14",
+          "x": 1,
+          "y": 15,
+          "sourceName": "common_title_14_11",
+          "sourceSize": [
+            720,
+            87
+          ],
+          "size": [
+            718,
+            87
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            },
+            {
+              "target": 3,
+              "kinds": [
+                [
+                  14,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n10_qbe3",
+          "name": "title",
+          "x": 277,
+          "y": 34,
+          "size": [
+            166,
+            41
+          ],
+          "pivot": [
+            0.5,
+            0.8880000114440918,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://g1d8o2bxrme2bk34a4",
+            "align": 1,
+            "vertical": 2,
+            "fill": 0,
+            "shrink": false,
+            "auto": true
+          },
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [
+        {
+          "name": "in",
+          "options": 0,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 3,
+              "name": "title",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 2,
+              "name": "n14",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 0,
+              "name": "n15",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 1,
+              "name": "n16",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 3,
+              "name": "title",
+              "label": null,
+              "value": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 2,
+              "name": "n14",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.10000000149011612,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.0833333358168602,
+              "target": 0,
+              "name": "n15",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.0833333358168602,
+              "target": 1,
+              "name": "n16",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.2083333432674408,
+              "target": 3,
+              "name": "title",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 29,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2083333432674408,
+              "target": 3,
+              "name": "title",
+              "label": null,
+              "duration": 0.3333333432674408,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.0,
+                0.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            }
+          ]
+        }
+      ],
+      "relations": []
+    },
+    {
+      "package": "1pyb9685",
+      "id": "878fbk34bw",
+      "name": "GuildUnlockItem",
+      "width": 184,
+      "height": 238,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 0,
+          "source": "lhvtbk33wv",
+          "package": "g1d8o2bx",
+          "id": "n56_878f",
+          "name": "n56",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_bg_11",
+          "sourceSize": [
+            168,
+            127
+          ],
+          "size": [
+            184,
+            238
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "878fbk34k4",
+          "package": "g1d8o2bx",
+          "id": "n57_878f",
+          "name": "n57",
+          "x": 22,
+          "y": 22,
+          "sourceName": "common_bg_11_4",
+          "sourceSize": [
+            140,
+            135
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            169,
+            142,
+            94,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n58_878f",
+          "name": "icon",
+          "x": 49,
+          "y": 41,
+          "size": [
+            86,
+            92
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n59_878f",
+          "name": "title",
+          "x": 37,
+          "y": 174,
+          "size": [
+            113,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 24,
+            "color": [
+              39,
+              19,
+              12,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "1pyb9685",
+      "id": "878fbk34c2",
+      "name": "FunctionLabel_2",
+      "width": 172,
+      "height": 185,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 0,
+          "source": "sz18bk34h1",
+          "package": "g1d8o2bx",
+          "id": "n9_sz18",
+          "name": "n9",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_bg_11_3",
+          "sourceSize": [
+            172,
+            167
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n10_sz18",
+          "name": "icon",
+          "x": 43,
+          "y": 34,
+          "size": [
+            86,
+            92
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk3400",
+          "package": "g1d8o2bx",
+          "id": "n11_sz18",
+          "name": "n11",
+          "x": 13,
+          "y": 148,
+          "sourceName": "common_bg_5",
+          "sourceSize": [
+            93,
+            37
+          ],
+          "size": [
+            150,
+            37
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            14,
+            10,
+            9,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n12_sz18",
+          "name": "title",
+          "x": 32,
+          "y": 147,
+          "size": [
+            113,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 24,
+            "color": [
+              255,
+              247,
+              232,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "1pyb9685",
+      "id": "878fbk34c3",
+      "name": "FunctionDesc",
+      "width": 651,
+      "height": 68,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 0,
+          "source": "q2mybk3401",
+          "package": "g1d8o2bx",
+          "id": "n15_sz18",
+          "name": "n15",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_bg_6",
+          "sourceSize": [
+            68,
+            68
+          ],
+          "size": [
+            651,
+            68
+          ],
+          "alpha": 0.30000001192092896,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n16_sz18",
+          "name": "title",
+          "x": 8,
+          "y": 2,
+          "size": [
+            634,
+            62
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              188,
+              172,
+              146,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 0,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 3,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": true
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "1pyb9685",
+      "id": "878fbk34bz",
+      "name": "GuildUpgradePage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "103u3d7",
+          "package": "g1d8o2bx",
+          "id": "n18_sz18",
+          "name": "BlurBG",
+          "x": 0,
+          "y": 0,
+          "sourceName": "BlurBlackBG",
+          "sourceSize": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "878fbk34c0",
+          "package": "1pyb9685",
+          "id": "n0_sz18",
+          "name": "n0",
+          "x": 0,
+          "y": 56,
+          "sourceName": "Pres_bg_11",
+          "sourceSize": [
+            712,
+            685
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "o0fkbk34d2",
+          "package": "1pyb9685",
+          "id": "n24_o0fk",
+          "name": "n24",
+          "x": 138,
+          "y": 417,
+          "sourceName": "guild_icon_0",
+          "sourceSize": [
+            52,
+            53
+          ],
+          "size": [
+            22,
+            22
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "o0fkbk34d2",
+          "package": "1pyb9685",
+          "id": "n25_o0fk",
+          "name": "n25",
+          "x": 178,
+          "y": 398,
+          "sourceName": "guild_icon_0",
+          "sourceSize": [
+            52,
+            53
+          ],
+          "size": [
+            28,
+            28
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "o0fkbk34d2",
+          "package": "1pyb9685",
+          "id": "n26_o0fk",
+          "name": "n26",
+          "x": 209,
+          "y": 358,
+          "sourceName": "guild_icon_0",
+          "sourceSize": [
+            52,
+            53
+          ],
+          "size": [
+            22,
+            22
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "o0fkbk34d2",
+          "package": "1pyb9685",
+          "id": "n27_o0fk",
+          "name": "n27",
+          "x": 220,
+          "y": 345,
+          "sourceName": "guild_icon_0",
+          "sourceSize": [
+            52,
+            53
+          ],
+          "size": [
+            38,
+            38
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "o0fkbk34d2",
+          "package": "1pyb9685",
+          "id": "n28_o0fk",
+          "name": "n28",
+          "x": 237,
+          "y": 425,
+          "sourceName": "guild_icon_0",
+          "sourceSize": [
+            52,
+            53
+          ],
+          "size": [
+            50,
+            50
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "o0fkbk34d2",
+          "package": "1pyb9685",
+          "id": "n29_o0fk",
+          "name": "n29",
+          "x": 455,
+          "y": 326,
+          "sourceName": "guild_icon_0",
+          "sourceSize": [
+            52,
+            53
+          ],
+          "size": [
+            50,
+            50
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "o0fkbk34d2",
+          "package": "1pyb9685",
+          "id": "n30_o0fk",
+          "name": "n30",
+          "x": 450,
+          "y": 417,
+          "sourceName": "guild_icon_0",
+          "sourceSize": [
+            52,
+            53
+          ],
+          "size": [
+            40,
+            40
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "o0fkbk34d2",
+          "package": "1pyb9685",
+          "id": "n31_o0fk",
+          "name": "n31",
+          "x": 496,
+          "y": 389,
+          "sourceName": "guild_icon_0",
+          "sourceSize": [
+            52,
+            53
+          ],
+          "size": [
+            32,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "o0fkbk34d2",
+          "package": "1pyb9685",
+          "id": "n32_o0fk",
+          "name": "n32",
+          "x": 520,
+          "y": 417,
+          "sourceName": "guild_icon_0",
+          "sourceSize": [
+            52,
+            53
+          ],
+          "size": [
+            40,
+            40
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "o0fkbk34d2",
+          "package": "1pyb9685",
+          "id": "n33_o0fk",
+          "name": "n33",
+          "x": 563,
+          "y": 421,
+          "sourceName": "guild_icon_0",
+          "sourceSize": [
+            52,
+            53
+          ],
+          "size": [
+            22,
+            22
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n22_878f",
+          "name": "rankIcon",
+          "x": 255,
+          "y": 286,
+          "size": [
+            212,
+            212
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n23_878f",
+          "name": "levelIcon",
+          "x": 309,
+          "y": 350,
+          "size": [
+            105,
+            92
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://1pyb9685o4kcbk34ac",
+            "align": 1,
+            "vertical": 1,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "7v5lbk34g9",
+          "package": "g1d8o2bx",
+          "id": "n35_lt2t",
+          "name": "n35",
+          "x": 0,
+          "y": 491,
+          "sourceName": "RewardPanel",
+          "sourceSize": [
+            720,
+            478
+          ],
+          "size": [
+            720,
+            577
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n6_sz18",
+          "name": "n6",
+          "x": 201,
+          "y": 621,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "imageColor": [
+            112,
+            68,
+            44,
+            255
+          ],
+          "flip": 1,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n7_sz18",
+          "name": "n7",
+          "x": 442,
+          "y": 621,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "imageColor": [
+            112,
+            68,
+            44,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n8_sz18",
+          "name": "n8",
+          "x": 298,
+          "y": 607,
+          "size": [
+            124,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 30,
+            "color": [
+              246,
+              218,
+              167,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                62,
+                33,
+                19,
+                255
+              ],
+              1.0
+            ]
+          },
+          "text": "成功解锁",
+          "gears": []
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n14_sz18",
+          "name": "iconList",
+          "x": 74,
+          "y": 660,
+          "size": [
+            572,
+            200
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 1,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": 38,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": false
+          },
+          "template": "ui://1pyb9685878fbk34c2",
+          "listItems": [],
+          "gears": []
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n17_sz18",
+          "name": "descList",
+          "x": 34,
+          "y": 864,
+          "size": [
+            651,
+            175
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "listLayout": {
+            "layout": 0,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 9,
+            "columnGap": 0,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": false
+          },
+          "template": "ui://1pyb9685878fbk34c3",
+          "listItems": [],
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n19_sz18",
+          "name": "n19",
+          "x": 270,
+          "y": 1366,
+          "size": [
+            180,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 0,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "点击任意位置关闭",
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [
+        {
+          "name": "in",
+          "options": 2,
+          "auto": false,
+          "times": 0,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 1,
+              "name": "n0",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 18,
+              "name": "iconList",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 19,
+              "name": "descList",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 12,
+              "name": "rankIcon",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 2,
+              "name": "n24",
+              "label": null,
+              "duration": 1.25,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 3,
+              "name": "n25",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 4,
+              "name": "n26",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 5,
+              "name": "n27",
+              "label": null,
+              "value": 1.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 5,
+              "name": "n27",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 6,
+              "name": "n28",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 6,
+              "name": "n28",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 7,
+              "name": "n29",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 7,
+              "name": "n29",
+              "label": null,
+              "value": 1.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 8,
+              "name": "n30",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 8,
+              "name": "n30",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 9,
+              "name": "n31",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 9,
+              "name": "n31",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 10,
+              "name": "n32",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 10,
+              "name": "n32",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 11,
+              "name": "n33",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 11,
+              "name": "n33",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 15,
+              "name": "n6",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 15,
+              "name": "n6",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 16,
+              "name": "n7",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 16,
+              "name": "n7",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 17,
+              "name": "n8",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 17,
+              "name": "n8",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 5,
+              "time": 0.0,
+              "target": 1,
+              "name": "n0",
+              "label": null,
+              "duration": 10.0,
+              "ease": 0,
+              "repeat": -1,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 360.0,
+              "path": []
+            },
+            {
+              "kind": 5,
+              "time": 0.0,
+              "target": 2,
+              "name": "n24",
+              "label": null,
+              "duration": 1.0,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 180.0,
+              "path": []
+            },
+            {
+              "kind": 5,
+              "time": 0.0,
+              "target": 3,
+              "name": "n25",
+              "label": null,
+              "duration": 1.0,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 180.0,
+              "path": []
+            },
+            {
+              "kind": 5,
+              "time": 0.0,
+              "target": 4,
+              "name": "n26",
+              "label": null,
+              "duration": 1.0,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 180.0,
+              "path": []
+            },
+            {
+              "kind": 5,
+              "time": 0.0,
+              "target": 5,
+              "name": "n27",
+              "label": null,
+              "duration": 1.0,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 180.0,
+              "path": []
+            },
+            {
+              "kind": 5,
+              "time": 0.0,
+              "target": 6,
+              "name": "n28",
+              "label": null,
+              "duration": 1.0,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 180.0,
+              "path": []
+            },
+            {
+              "kind": 5,
+              "time": 0.0,
+              "target": 7,
+              "name": "n29",
+              "label": null,
+              "duration": 1.0,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 180.0,
+              "path": []
+            },
+            {
+              "kind": 5,
+              "time": 0.0,
+              "target": 8,
+              "name": "n30",
+              "label": null,
+              "duration": 1.0,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 180.0,
+              "path": []
+            },
+            {
+              "kind": 5,
+              "time": 0.0,
+              "target": 9,
+              "name": "n31",
+              "label": null,
+              "duration": 1.0,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 180.0,
+              "path": []
+            },
+            {
+              "kind": 5,
+              "time": 0.0,
+              "target": 10,
+              "name": "n32",
+              "label": null,
+              "duration": 1.0,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 180.0,
+              "path": []
+            },
+            {
+              "kind": 5,
+              "time": 0.0,
+              "target": 11,
+              "name": "n33",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 5,
+              "time": 0.0,
+              "target": 11,
+              "name": "n33",
+              "label": null,
+              "duration": 1.0,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 180.0,
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 1,
+              "name": "n0",
+              "label": null,
+              "value": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "kind": 10,
+              "time": 0.0,
+              "target": 14,
+              "name": "n35",
+              "label": null,
+              "value": {
+                "transition": "in",
+                "times": 1
+              }
+            },
+            {
+              "kind": 8,
+              "time": 0.0,
+              "target": 13,
+              "name": "levelIcon",
+              "label": null,
+              "value": false
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 19,
+              "name": "descList",
+              "label": null,
+              "value": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": 34.0,
+                "y": 934.0,
+                "percent": false
+              }
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 12,
+              "name": "rankIcon",
+              "label": null,
+              "value": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": 474.0,
+                "percent": false
+              }
+            },
+            {
+              "kind": 4,
+              "time": 0.25,
+              "target": 15,
+              "name": "n6",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.25,
+              "target": 16,
+              "name": "n7",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.25,
+              "target": 17,
+              "name": "n8",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.3333333432674408,
+              "target": 18,
+              "name": "iconList",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.4583333432674408,
+              "target": 19,
+              "name": "descList",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.4583333432674408,
+              "target": 19,
+              "name": "descList",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": 34.0,
+                "y": 934.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": 34.0,
+                "y": 893.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.5416666865348816,
+              "target": 12,
+              "name": "rankIcon",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.5416666865348816,
+              "target": 12,
+              "name": "rankIcon",
+              "label": null,
+              "duration": 0.25,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": 522.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": 286.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.75,
+              "target": 1,
+              "name": "n0",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.75,
+              "target": 1,
+              "name": "n0",
+              "label": null,
+              "duration": 0.25,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.0,
+                0.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.7916666865348816,
+              "target": 13,
+              "name": "levelIcon",
+              "label": null,
+              "duration": 0.125,
+              "ease": 29,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.5,
+                1.5
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 8,
+              "time": 0.7916666865348816,
+              "target": 13,
+              "name": "levelIcon",
+              "label": null,
+              "value": true
+            },
+            {
+              "kind": 4,
+              "time": 1.25,
+              "target": 2,
+              "name": "n24",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 1.5,
+              "target": 2,
+              "name": "n24",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 1.6666667461395264,
+              "target": 4,
+              "name": "n26",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 1.7083333730697632,
+              "target": 7,
+              "name": "n29",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 1.875,
+              "target": 10,
+              "name": "n32",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 1.9166667461395264,
+              "target": 4,
+              "name": "n26",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 1.9583333730697632,
+              "target": 7,
+              "name": "n29",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 2.125,
+              "target": 10,
+              "name": "n32",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 2.25,
+              "target": 3,
+              "name": "n25",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 2.4166667461395264,
+              "target": 11,
+              "name": "n33",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 2.5,
+              "target": 3,
+              "name": "n25",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 2.625,
+              "target": 9,
+              "name": "n31",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 2.6666667461395264,
+              "target": 11,
+              "name": "n33",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 2.875,
+              "target": 5,
+              "name": "n27",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 2.875,
+              "target": 9,
+              "name": "n31",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 3.0,
+              "target": 6,
+              "name": "n28",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 3.125,
+              "target": 5,
+              "name": "n27",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 3.25,
+              "target": 6,
+              "name": "n28",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 3.25,
+              "target": 8,
+              "name": "n30",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 3.5,
+              "target": 8,
+              "name": "n30",
+              "label": null,
+              "duration": 0.25,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 0.0,
+              "path": []
+            }
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

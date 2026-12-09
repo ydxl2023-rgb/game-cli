@@ -1,6 +1,8 @@
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
+using System.Linq;
+using System;
 
 /// <summary>Requests the available conversation at an original recruitment destination.</summary>
 public sealed class RecruitOpenRequested : IEvent
@@ -42,10 +44,16 @@ public sealed class RecruitSystem : RuntimeSystem
         Subscribe<ReqRecruitContinue>(OnContinue);
         Subscribe<ReqRecruitClose>(OnClose);
         Subscribe<ReqRecruitMovieFinished>(OnMovieFinished);
+        Subscribe<ReqRecruitCall>(OnCall);
+        Subscribe<ReqRecruitCallClose>(OnCallClose);
+        Subscribe<ReqRecruitCallResultClose>(OnCallResultClose);
         Subscribe<TaskPresentationRequested>(OnPresentation);
         Subscribe<TaskPresentationCancelled>(OnPresentationCancelled);
         Subscribe<HomeResidentNavigationFinished>(OnNavigationFinished);
         Subscribe<HomeManualMovementStarted>(OnManualMovement);
+        Subscribe<TaskChanged>(OnTaskChanged);
+        Subscribe<TaskClaimed>(OnTaskClaimed);
+        Subscribe<ReqRecruitCloseHeroReward>(OnHeroRewardClose);
 
         return InstallRecruit();
     }
@@ -53,8 +61,9 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <summary>Releases presentation before subscriptions disappear.</summary>
     public override void OnDetive()
     {
-        UninstallRecruit();
         UnsubscribeAll();
+
+        UninstallRecruit();
     }
 
     /// <summary>Attaches to an available Home session.</summary>
@@ -70,6 +79,12 @@ public sealed class RecruitSystem : RuntimeSystem
     private void UninstallRecruit()
     {
         CloseRecruit();
+
+        Type[] widgets = {
+            typeof(UIHeroReward)
+        };
+
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         if (navigation != null)
         {
             var action = navigation;
@@ -112,9 +127,18 @@ public sealed class RecruitSystem : RuntimeSystem
             && !UISystem.GetSingleton().TryGetWidget<UIRecruit>(out _))
         {
             var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
-            recruit.Select(Config.Excel.recruitStepConfig[saved.recruit.pendingHorn]);
-            OpenRecruit();
+            var step = Config.Excel.recruitStepConfig[saved.recruit.pendingHorn];
+            recruit.Select(step);
+            if ((RecruitStepKind)step.Kind == RecruitStepKind.Fracture)
+                OpenWhistle();
+            else
+                OpenRecruit();
         }
+        else if (saved.recruit.pendingCall != 0)
+            OpenCall(Config.Excel.recruitStepConfig.Values
+                .Single(row => (RecruitStepKind)row.Kind == RecruitStepKind.Call));
+
+        ShowHeroReward();
     }
 
     /// <summary>Accepts only configured recruitment navigation.</summary>
@@ -194,7 +218,9 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <param name="message">Resident selected by the player.</param>
     private void OnOpen(RecruitOpenRequested message)
     {
-        if (openingStep != null || UISystem.GetSingleton().TryGetWidget<UIRecruit>(out _))
+        if (openingStep != null || UISystem.GetSingleton().TryGetWidget<UIRecruit>(out _)
+            || UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out _)
+            || UISystem.GetSingleton().TryGetWidget<UIHeroReward>(out _))
             return;
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
@@ -218,6 +244,15 @@ public sealed class RecruitSystem : RuntimeSystem
 
                 return;
             }
+        }
+
+        if ((RecruitStepKind)step.Kind == RecruitStepKind.Call
+            && home.village.Snapshot().recruit.regularCount > 0)
+        {
+            OpenCall(step);
+            CompleteNavigation(true);
+
+            return;
         }
 
         recruit.Select(step);
@@ -297,6 +332,14 @@ public sealed class RecruitSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var step = Config.Excel.recruitStepConfig[recruit.selectedStep];
+        if ((RecruitStepKind)step.Kind == RecruitStepKind.Call)
+        {
+            CloseRecruit();
+            OpenCall(step);
+
+            return;
+        }
+
         if (!home.village.ExecuteRecruit(recruit, step, tasks))
         {
             widget.ShowFailure();
@@ -305,7 +348,13 @@ public sealed class RecruitSystem : RuntimeSystem
         }
 
         XPluginUtility.FireEvent(new HomeVillageChanged());
-        if ((RecruitStepKind)step.Kind == RecruitStepKind.Horn)
+        if ((RecruitStepKind)step.Kind == RecruitStepKind.Fracture)
+        {
+            CloseRecruit();
+            recruit.Select(step);
+            OpenWhistle();
+        }
+        else if ((RecruitStepKind)step.Kind == RecruitStepKind.Horn)
             widget.PlayMovie();
         else
         {
@@ -333,6 +382,7 @@ public sealed class RecruitSystem : RuntimeSystem
     private void OnClose(ReqRecruitClose message)
     {
         CloseRecruit();
+        ShowHeroReward();
     }
 
     /// <summary>Releases modal ownership and transient dialogue selection.</summary>
@@ -342,7 +392,9 @@ public sealed class RecruitSystem : RuntimeSystem
         arrivalRequest = null;
 
         System.Type[] widgets = new System.Type[] {
-            typeof(UIRecruit)
+            typeof(UIRecruit),
+            typeof(UIRecruitWhistle),
+            typeof(UIRecruitCall)
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
@@ -351,12 +403,224 @@ public sealed class RecruitSystem : RuntimeSystem
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = false });
     }
 
+    /// <summary>Opens the recovered second-whistle animation while preserving its durable pending receipt.</summary>
+    private void OpenWhistle()
+    {
+        if (!IsActive())
+            return;
+
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = true });
+        UISystem.GetSingleton().OpenWidget<UIRecruitWhistle>(OnWhistleOpened);
+    }
+
+    /// <summary>Reports an actual resource opening failure without completing the pending story.</summary>
+    /// <param name="widget">Recovered original whistle page.</param>
+    private void OnWhistleOpened(UIRecruitWhistle widget)
+    {
+        if (widget)
+            CompleteNavigation(true);
+        else
+            CompleteNavigation(false);
+    }
+
+    /// <summary>Opens the original first-call page or its saved, unacknowledged result.</summary>
+    /// <param name="step">Source-backed normal recruitment definition.</param>
+    private void OpenCall(Config.RecruitStep step)
+    {
+        if (!IsActive())
+            return;
+
+        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+        recruit.Select(step);
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged {
+            systemId = 10010,
+            visible = true,
+            hideMainUI = true
+        });
+        UISystem.GetSingleton().OpenWidget<UIRecruitCall>(OnCallOpened);
+    }
+
+    /// <summary>Initializes the original call page only after its Widget and VM are ready.</summary>
+    /// <param name="widget">Loaded call page.</param>
+    private void OnCallOpened(UIRecruitCall widget)
+    {
+        if (widget)
+        {
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+            widget.Invalidate(home.village, recruit, Config.Excel.recruitStepConfig[recruit.selectedStep],
+                home.Snapshot().profile.gem);
+            var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+            widget.InvalidateTask(tasks.GetTrackedTask());
+        }
+    }
+
+    /// <summary>Refreshes only the visible recruitment task after authoritative task changes.</summary>
+    /// <param name="message">Committed task change notification.</param>
+    private void OnTaskChanged(TaskChanged message)
+    {
+        ReportRegularCount();
+        if (!UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out var widget))
+            return;
+
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        widget.InvalidateTask(tasks.GetTrackedTask());
+    }
+
+    /// <summary>Commits one configured normal call before any result presentation.</summary>
+    /// <param name="message">Actual call button intention.</param>
+    private void OnCall(ReqRecruitCall message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out var widget))
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var step = Config.Excel.recruitStepConfig[recruit.selectedStep];
+        if (!home.village.ExecuteRecruitCall(recruit, step, tasks, message.transactionId))
+        {
+            widget.ShowFailure(home.village.Count(step.CostItemID) < step.CostCount
+                ? Config.Excel.TEXT_RECRUIT_CALL_MISSING : Config.Excel.TEXT_RECRUIT_CALL_REJECTED);
+
+            return;
+        }
+
+        widget.PlayCalling(home.village.Snapshot().recruit.pendingCall);
+        widget.Invalidate(home.village, recruit, step, home.Snapshot().profile.gem);
+        ReportProgress();
+        XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
+    /// <summary>Closes presentation while retaining any unacknowledged paid result.</summary>
+    /// <param name="message">Actual main-page close intention.</param>
+    private void OnCallClose(ReqRecruitCallClose message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out _))
+            return;
+
+        CloseRecruit();
+        ShowHeroReward();
+    }
+
+    /// <summary>Acknowledges the displayed result and refreshes the original main recruitment page.</summary>
+    /// <param name="message">Result identity captured from the last authoritative projection.</param>
+    private void OnCallResultClose(ReqRecruitCallResultClose message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out var widget))
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home.village.AcknowledgeRecruitCall(message.transactionId))
+            return;
+
+        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+        widget.Invalidate(home.village, recruit, Config.Excel.recruitStepConfig[recruit.selectedStep],
+            home.Snapshot().profile.gem);
+    }
+
+    /// <summary>Opens activation presentation only after a successful aggregate reward commit.</summary>
+    /// <param name="message">Actual task claim result.</param>
+    private void OnTaskClaimed(TaskClaimed message)
+    {
+        if (message.result != TaskClaimResult.Claimed)
+            return;
+
+        ShowHeroReward();
+    }
+
+    /// <summary>Replays the durable reward queue through the framework's existing page ownership.</summary>
+    private void ShowHeroReward()
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var saved = home.village.Snapshot();
+        var ui = UISystem.GetSingleton();
+        if (!IsActive() || saved.recruit.pendingRewards.Count == 0 || saved.recruit.pendingCall != 0
+            || saved.recruit.pendingHorn != 0 || openingStep != null
+            || ui.TryGetWidget<UIRecruitCall>(out _) || ui.TryGetWidget<UIRecruit>(out _)
+            || ui.TryGetWidget<UIRecruitWhistle>(out _))
+            return;
+
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged {
+            systemId = 10010,
+            visible = true,
+            hideMainUI = true
+        });
+        ui.OpenWidget<UIHeroReward>(OnHeroRewardOpened);
+    }
+
+    /// <summary>Projects the latest pending receipt after actual widget resource readiness.</summary>
+    /// <param name="widget">Framework-owned obtained-hero page.</param>
+    private void OnHeroRewardOpened(UIHeroReward widget)
+    {
+        if (widget)
+        {
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            var receipt = home.village.Snapshot().recruit.pendingRewards.FirstOrDefault();
+            if (receipt != null)
+                widget.Invalidate(receipt);
+        }
+        else
+            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = false });
+    }
+
+    /// <summary>Consumes only the matching presentation receipt, never hero ownership or reward money.</summary>
+    /// <param name="message">Actual page acknowledgement.</param>
+    private void OnHeroRewardClose(ReqRecruitCloseHeroReward message)
+    {
+        var ui = UISystem.GetSingleton();
+        if (!ui.TryGetWidget<UIHeroReward>(out var widget))
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home.village.AcknowledgeHeroReward(message.taskId, message.itemId))
+            return;
+
+        var next = home.village.Snapshot().recruit.pendingRewards.FirstOrDefault();
+        if (next != null)
+            widget.Invalidate(next);
+        else
+        {
+            Type[] widgets = {
+                typeof(UIHeroReward)
+            };
+
+            ui.CloseWidget(widgets, immediate: true);
+            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = false });
+        }
+    }
+
+    /// <summary>Publishes the saved absolute count when the Home transaction owner is available.</summary>
+    /// <returns>Whether an initialized Home supplied the observation.</returns>
+    private bool ReportRegularCount()
+    {
+        var manager = XEntityManager.GetSingleton();
+        if (!manager.TryGetEntity(nameof(HomeEntity), out var value))
+            return false;
+
+        var home = (HomeEntity)value;
+        if (!home || !home.IsInitialized())
+            return false;
+
+        var saved = home.village.Snapshot();
+
+        var observation = new TaskProgressReported {
+            condition = Config.ETaskConditionType.TotalHeroRecruitmentCount,
+            value = saved.recruit.regularCount
+        };
+
+        XPluginUtility.FireEvent(observation);
+
+        return true;
+    }
+
     /// <summary>Replays absolute receipts and original automatic recruitment reward claims.</summary>
     private void ReportProgress()
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var saved = home.village.Snapshot();
+        ReportRegularCount();
         foreach (int id in saved.recruit.completed)
         {
             var definition = Config.Excel.taskConfig[id];
@@ -367,7 +631,8 @@ public sealed class RecruitSystem : RuntimeSystem
                 param1 = definition.Param1,
                 param2 = definition.Param2,
                 param3 = definition.Param3,
-                value = 1
+                value = (RecruitStepKind)Config.Excel.recruitStepConfig[id].Kind == RecruitStepKind.Call
+                    ? saved.recruit.regularCount : 1
             };
 
             XPluginUtility.FireEvent(observation);

@@ -1,0 +1,9 @@
+# candidate02 独立差异审计缺陷回执
+
+候选SHA `432abef7db37e8c991df960f397e8a826e2415bd57f266a2bacd6b9e83649156`，5682文件。尚未执行Play或新运行矩阵即发现原资源身份缺陷，停止该候选验收并退回开发。
+
+R02 / P2 / H01：`e_zhaomu_baokai_1/kuosan`的原ParticleSystemRenderer.m_Mesh引用PathID `-6987001256673052433`（CAB-3d4478614785c4361a9782fb7104421c），但制作输入和实际预制使用共用`Cylinder001.obj`，当前SHA为`2c2c9e889e1875f9f9e5c48c4785bd707a8607f23727059d8c20138315faf856`，对应另一个PathID `6061801242292332841`。kuosan正确原OBJ SHA为`cbc2502766898932df8861c222a6f9964585ac3d5f25e573a7f9918132a6f293`，顶点/面/包围盒与当前实际网格不同。根因是collector按m_Name导出而两个原网格同名；最后导出的灯光网格覆盖爆开扩散网格。源引用、实际OBJ/预制GUID和几何比较完整记录于[R02-mesh-identity.json](R02-mesh-identity.json)，当轮文件快照位于source-evidence。
+
+这会把原扩散网格替换为灯光网格，不能据六effect名称齐全或效果出现即判断原表现忠实。验收者未修改产品、collector或候选哈希，也没有运行该错误候选的完整矩阵。其余02影响项尚未签收；B01继续incomplete，不能把01旧证据批量改写为02全项通过。
+
+退回时只读核验5682文件无漂移、用户native归档SHA一致、Unity两项Play旗false。未写入夹具、未创建活动备份。明确将Unity交还实现者修复并重新冻结03；后续独立复验按03及新差异进行。

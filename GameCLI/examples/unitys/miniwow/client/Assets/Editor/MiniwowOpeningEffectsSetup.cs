@@ -50,6 +50,14 @@ public static class MiniwowOpeningEffectsSetup
         AssetDatabase.SaveAssets();
     }
 
+    /// <summary>Reuses the native source hierarchy importer for a product-owned effect prefab.</summary>
+    /// <param name="source">Recovered transforms, particle modules and material dependencies.</param>
+    /// <returns>An unsaved hierarchy owned by the caller.</returns>
+    public static GameObject CreateEffect(JToken source)
+    {
+        return CreateNode(source, null);
+    }
+
     /// <summary>Assigns persistent prefab instances and removes the obsolete generated water line.</summary>
     /// <param name="parent">The Home scene's effect owner.</param>
     /// <param name="binding">The opening component's serialized references.</param>
@@ -259,18 +267,25 @@ public static class MiniwowOpeningEffectsSetup
     {
         var data = source["material"];
         bool standard = (string)data["m_Name"] == "Default-ParticleSystem";
-        string path = folder + "/" + (string)data["m_Name"] + ".mat";
+        string destination = (string)source["outputFolder"] ?? folder;
+        bool battle = destination == "Assets/Data/Widgets/BattleEntry/RecoveredSkills";
+        string shaderName = standard ? "Particles/Standard Unlit"
+            : battle ? "Miniwow/SourceBattleParticle" : "Miniwow/RecoveredOpeningParticle";
+        var shader = Shader.Find(shaderName);
+        if (!shader)
+            throw new InvalidOperationException("Missing recovered particle shader: " + shaderName);
+
+        string path = destination + "/" + (string)data["m_Name"] + ".mat";
         var material = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (!material)
         {
-            material = new Material(Shader.Find(standard ? "Particles/Standard Unlit"
-                : "Miniwow/RecoveredOpeningParticle"));
+            material = new Material(shader);
 
             AssetDatabase.CreateAsset(material, path);
         }
 
-        if (standard)
-            material.shader = Shader.Find("Particles/Standard Unlit");
+        if (standard || battle)
+            material.shader = shader;
 
         var properties = data["m_SavedProperties"];
         foreach (var pair in properties["m_Floats"])

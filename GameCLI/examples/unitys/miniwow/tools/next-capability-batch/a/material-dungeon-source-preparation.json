@@ -1,0 +1,1774 @@
+{
+  "battle": {
+    "$type": "Zombie.Table.CfgBattle",
+    "ID": 201001,
+    "MainLevels": "",
+    "Sequence": 0,
+    "BattleValue": 0,
+    "Boss": true,
+    "Scene": "map_11",
+    "SceneName": "黑嚎兽栏-普通",
+    "BattleName": "黑嚎兽栏-普通",
+    "SceneIcon": "Background/map_2",
+    "TaskTips": "稀有材料一般由精英怪掉落",
+    "BattleDrop": {
+      "$type": "Zombie.Table.Common.Drop",
+      "DropID": 1007,
+      "Num": 3
+    },
+    "Reward": [],
+    "MonsterQualityDrop": {
+      "Normal": {
+        "$type": "Zombie.Table.Common.Drop",
+        "DropID": 1001,
+        "Num": 1
+      },
+      "Elite": {
+        "$type": "Zombie.Table.Common.Drop",
+        "DropID": 2001,
+        "Num": 1
+      }
+    },
+    "RewardPreview": [
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 70039,
+        "Num": 10000
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76001,
+        "Num": 10000
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76002,
+        "Num": 3333
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76003,
+        "Num": 3333
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76004,
+        "Num": 3333
+      }
+    ],
+    "MonsterShow": 90001,
+    "Transform": [
+      58.95,
+      1.3
+    ],
+    "NormalMonsterGroup": [
+      10013
+    ],
+    "EliteMonsterGroup": [
+      20013
+    ],
+    "WaveRule": [
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 1,
+        "Rule": {
+          "value": 1,
+          "name": "Normal"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 3,
+          "Max": 5
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 2,
+        "Rule": {
+          "value": 1,
+          "name": "Normal"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 3,
+          "Max": 5
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 3,
+        "Rule": {
+          "value": 2,
+          "name": "NormalAndElite"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 3,
+          "Max": 5
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 4,
+        "Rule": {
+          "value": 3,
+          "name": "Elite"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 2,
+          "Max": 4
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 5,
+        "Rule": {
+          "value": 3,
+          "name": "Elite"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 2,
+          "Max": 4
+        }
+      }
+    ],
+    "BossMonster": [],
+    "BattleQualityType": {
+      "value": 0,
+      "name": "Ordinary"
+    },
+    "RecommendPower": 809,
+    "AreaId": 1,
+    "BattleGroupCost": {
+      "$type": "Zombie.Table.item.IdValue",
+      "Id": 83008,
+      "Num": 1
+    },
+    "DropTips": 0,
+    "PassedNeedWinTeamNum": 0,
+    "FailTips": []
+  },
+  "events": [
+    {
+      "$type": "Zombie.Table.CfgAdventureRandomEvent",
+      "ID": 1,
+      "AreaId": 1,
+      "EventType": {
+        "value": 1,
+        "name": "Boss"
+      },
+      "Reward": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70008,
+          "Num": 20
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 500
+        }
+      ],
+      "TypeEffect": {
+        "$type": "Zombie.Table.adventure.RandomEventBossEffect",
+        "BattleId": 201001
+      },
+      "Icon": "ui://Level/expl_icon_45",
+      "Quality": 0
+    }
+  ],
+  "groups": [
+    {
+      "$type": "Zombie.Table.CfgMonsterGroup",
+      "ID": 10013,
+      "Monster": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30085,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30086,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30087,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30088,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30089,
+          "Num": 100
+        }
+      ]
+    },
+    {
+      "$type": "Zombie.Table.CfgMonsterGroup",
+      "ID": 20013,
+      "Monster": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30090,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 30091,
+          "Num": 100
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": 30085,
+      "source": {
+        "$type": "Zombie.Table.CfgMonster",
+        "ID": 30085,
+        "Name": "野猪",
+        "MonsterType": {
+          "value": 0,
+          "name": "Monster_0"
+        },
+        "Column": 0,
+        "MonsterQuality": {
+          "value": 0,
+          "name": "Normal"
+        },
+        "Age": 1,
+        "BaseAttributeRange": [
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4100,
+            "Min": 23,
+            "Max": 23
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4107,
+            "Min": 20,
+            "Max": 20
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4101,
+            "Min": 48,
+            "Max": 48
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4112,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4114,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4113,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4110,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4727,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4728,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4729,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4730,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4111,
+            "Min": 15000,
+            "Max": 15000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4124,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4120,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4756,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4757,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4758,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4759,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4106,
+            "Min": 4000,
+            "Max": 4000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4735,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4115,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4122,
+            "Min": 500,
+            "Max": 500
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4118,
+            "Min": 1000,
+            "Max": 1000
+          }
+        ],
+        "Gold": 5,
+        "Fame": 0,
+        "Exp": 50,
+        "Model": [
+          "moster_1_yezhu/moster_1_yezhu"
+        ],
+        "Skill": [],
+        "SoundID": 30002,
+        "MonsterLevel": 1,
+        "Head": "ui://CharacterIcon/monster_head_1",
+        "DropItem": [],
+        "AttackPlayId": 30001,
+        "Power": 0
+      },
+      "installedBattleSkeleton": true,
+      "extractedPayloads": [
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.atlas.txt",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.skel.bytes",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "id": 30086,
+      "source": {
+        "$type": "Zombie.Table.CfgMonster",
+        "ID": 30086,
+        "Name": "鱼人",
+        "MonsterType": {
+          "value": 0,
+          "name": "Monster_0"
+        },
+        "Column": 2,
+        "MonsterQuality": {
+          "value": 0,
+          "name": "Normal"
+        },
+        "Age": 1,
+        "BaseAttributeRange": [
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4100,
+            "Min": 25,
+            "Max": 25
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4107,
+            "Min": 20,
+            "Max": 20
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4101,
+            "Min": 48,
+            "Max": 48
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4112,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4114,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4113,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4110,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4727,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4728,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4729,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4730,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4111,
+            "Min": 15000,
+            "Max": 15000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4124,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4120,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4756,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4757,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4758,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4759,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4106,
+            "Min": 1000,
+            "Max": 1000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4735,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4115,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4122,
+            "Min": 500,
+            "Max": 500
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4118,
+            "Min": 800,
+            "Max": 800
+          }
+        ],
+        "Gold": 5,
+        "Fame": 0,
+        "Exp": 50,
+        "Model": [
+          "moster_2_yuren/moster_2_yuren"
+        ],
+        "Skill": [],
+        "SoundID": 30002,
+        "MonsterLevel": 1,
+        "Head": "ui://CharacterIcon/monster_head_2",
+        "DropItem": [],
+        "AttackPlayId": 30002,
+        "Power": 0
+      },
+      "installedBattleSkeleton": true,
+      "extractedPayloads": [
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_2_yuren/moster_2_yuren.atlas.txt",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_2_yuren/moster_2_yuren.skel.bytes",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_2_yuren/moster_2_yuren.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "id": 30087,
+      "source": {
+        "$type": "Zombie.Table.CfgMonster",
+        "ID": 30087,
+        "Name": "蜘蛛",
+        "MonsterType": {
+          "value": 0,
+          "name": "Monster_0"
+        },
+        "Column": 1,
+        "MonsterQuality": {
+          "value": 0,
+          "name": "Normal"
+        },
+        "Age": 1,
+        "BaseAttributeRange": [
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4100,
+            "Min": 24,
+            "Max": 24
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4107,
+            "Min": 20,
+            "Max": 20
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4101,
+            "Min": 48,
+            "Max": 48
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4112,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4114,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4113,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4110,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4727,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4728,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4729,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4730,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4111,
+            "Min": 15000,
+            "Max": 15000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4124,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4120,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4756,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4757,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4758,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4759,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4106,
+            "Min": 2000,
+            "Max": 2000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4735,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4115,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4122,
+            "Min": 1000,
+            "Max": 1000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4118,
+            "Min": 500,
+            "Max": 500
+          }
+        ],
+        "Gold": 5,
+        "Fame": 0,
+        "Exp": 50,
+        "Model": [
+          "moster_37_zhizhu/moster_37_zhizhu"
+        ],
+        "Skill": [],
+        "SoundID": 30002,
+        "MonsterLevel": 1,
+        "Head": "ui://CharacterIcon/monster_head_38",
+        "DropItem": [],
+        "AttackPlayId": 30026,
+        "Power": 0
+      },
+      "installedBattleSkeleton": true,
+      "extractedPayloads": [
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_37_zhizhu/moster_37_zhizhu.atlas.txt",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_37_zhizhu/moster_37_zhizhu.skel.bytes",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_37_zhizhu/moster_37_zhizhu.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "id": 30088,
+      "source": {
+        "$type": "Zombie.Table.CfgMonster",
+        "ID": 30088,
+        "Name": "豺狼人近程",
+        "MonsterType": {
+          "value": 0,
+          "name": "Monster_0"
+        },
+        "Column": 0,
+        "MonsterQuality": {
+          "value": 0,
+          "name": "Normal"
+        },
+        "Age": 1,
+        "BaseAttributeRange": [
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4100,
+            "Min": 23,
+            "Max": 23
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4107,
+            "Min": 20,
+            "Max": 20
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4101,
+            "Min": 48,
+            "Max": 48
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4112,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4114,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4113,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4110,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4727,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4728,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4729,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4730,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4111,
+            "Min": 15000,
+            "Max": 15000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4124,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4120,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4756,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4757,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4758,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4759,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4106,
+            "Min": 4000,
+            "Max": 4000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4735,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4115,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4122,
+            "Min": 500,
+            "Max": 500
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4118,
+            "Min": 1000,
+            "Max": 1000
+          }
+        ],
+        "Gold": 5,
+        "Fame": 0,
+        "Exp": 50,
+        "Model": [
+          "moster_4_chailangren/moster_4_chailangren"
+        ],
+        "Skill": [],
+        "SoundID": 30002,
+        "MonsterLevel": 1,
+        "Head": "ui://CharacterIcon/monster_head_4",
+        "DropItem": [],
+        "AttackPlayId": 30004,
+        "Power": 0
+      },
+      "installedBattleSkeleton": false,
+      "extractedPayloads": [
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_4_chailangren/moster_4_chailangren.atlas.txt",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_4_chailangren/moster_4_chailangren.skel.bytes",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_4_chailangren/moster_4_chailangren.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "id": 30089,
+      "source": {
+        "$type": "Zombie.Table.CfgMonster",
+        "ID": 30089,
+        "Name": "草原狼",
+        "MonsterType": {
+          "value": 0,
+          "name": "Monster_0"
+        },
+        "Column": 0,
+        "MonsterQuality": {
+          "value": 0,
+          "name": "Normal"
+        },
+        "Age": 1,
+        "BaseAttributeRange": [
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4100,
+            "Min": 23,
+            "Max": 23
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4107,
+            "Min": 20,
+            "Max": 20
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4101,
+            "Min": 48,
+            "Max": 48
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4112,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4114,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4113,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4110,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4727,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4728,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4729,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4730,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4111,
+            "Min": 15000,
+            "Max": 15000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4124,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4120,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4756,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4757,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4758,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4759,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4106,
+            "Min": 4000,
+            "Max": 4000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4735,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4115,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4122,
+            "Min": 500,
+            "Max": 500
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4118,
+            "Min": 1000,
+            "Max": 1000
+          }
+        ],
+        "Gold": 5,
+        "Fame": 0,
+        "Exp": 50,
+        "Model": [
+          "moster_33_heilang/moster_33_heilang"
+        ],
+        "Skill": [],
+        "SoundID": 30002,
+        "MonsterLevel": 1,
+        "Head": "ui://CharacterIcon/monster_head_33",
+        "DropItem": [],
+        "AttackPlayId": 30030,
+        "Power": 0
+      },
+      "installedBattleSkeleton": true,
+      "extractedPayloads": [
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_33_heilang/moster_33_heilang.atlas.txt",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_33_heilang/moster_33_heilang.skel.bytes",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_33_heilang/moster_33_heilang.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "id": 30090,
+      "source": {
+        "$type": "Zombie.Table.CfgMonster",
+        "ID": 30090,
+        "Name": "豺狼弓箭手",
+        "MonsterType": {
+          "value": 0,
+          "name": "Monster_0"
+        },
+        "Column": 2,
+        "MonsterQuality": {
+          "value": 1,
+          "name": "Elite"
+        },
+        "Age": 1,
+        "BaseAttributeRange": [
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4100,
+            "Min": 37,
+            "Max": 37
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4107,
+            "Min": 20,
+            "Max": 20
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4101,
+            "Min": 72,
+            "Max": 72
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4112,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4114,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4113,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4110,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4727,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4728,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4729,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4730,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4111,
+            "Min": 15000,
+            "Max": 15000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4124,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4120,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4756,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4757,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4758,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4759,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4106,
+            "Min": 1000,
+            "Max": 1000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4735,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4115,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4122,
+            "Min": 500,
+            "Max": 500
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4118,
+            "Min": 800,
+            "Max": 800
+          }
+        ],
+        "Gold": 15,
+        "Fame": 0,
+        "Exp": 200,
+        "Model": [
+          "moster_5_chailangren/moster_5_chailangren"
+        ],
+        "Skill": [],
+        "SoundID": 30002,
+        "MonsterLevel": 1,
+        "Head": "ui://CharacterIcon/monster_head_5",
+        "DropItem": [],
+        "AttackPlayId": 30044,
+        "Power": 0
+      },
+      "installedBattleSkeleton": true,
+      "extractedPayloads": [
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_5_chailangren/moster_5_chailangren.atlas.txt",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_5_chailangren/moster_5_chailangren.skel.bytes",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_5_chailangren/moster_5_chailangren.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "id": 30091,
+      "source": {
+        "$type": "Zombie.Table.CfgMonster",
+        "ID": 30091,
+        "Name": "豺狼法师",
+        "MonsterType": {
+          "value": 0,
+          "name": "Monster_0"
+        },
+        "Column": 2,
+        "MonsterQuality": {
+          "value": 1,
+          "name": "Elite"
+        },
+        "Age": 1,
+        "BaseAttributeRange": [
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4100,
+            "Min": 37,
+            "Max": 37
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4107,
+            "Min": 20,
+            "Max": 20
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4101,
+            "Min": 72,
+            "Max": 72
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4112,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4114,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4113,
+            "Min": 384,
+            "Max": 384
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4110,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4727,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4728,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4729,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4730,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4111,
+            "Min": 15000,
+            "Max": 15000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4124,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4120,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4756,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4757,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4758,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4759,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4106,
+            "Min": 1000,
+            "Max": 1000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4735,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4115,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4122,
+            "Min": 500,
+            "Max": 500
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4118,
+            "Min": 800,
+            "Max": 800
+          }
+        ],
+        "Gold": 15,
+        "Fame": 0,
+        "Exp": 200,
+        "Model": [
+          "moster_6_chailangren/moster_6_chailangren"
+        ],
+        "Skill": [],
+        "SoundID": 30002,
+        "MonsterLevel": 1,
+        "Head": "ui://CharacterIcon/monster_head_6",
+        "DropItem": [],
+        "AttackPlayId": 30045,
+        "Power": 0
+      },
+      "installedBattleSkeleton": true,
+      "extractedPayloads": [
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_6_chailangren/moster_6_chailangren.atlas.txt",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_6_chailangren/moster_6_chailangren.skel.bytes",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_6_chailangren/moster_6_chailangren.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "id": 90001,
+      "source": {
+        "$type": "Zombie.Table.CfgMonster",
+        "ID": 90001,
+        "Name": "1级野猪",
+        "MonsterType": {
+          "value": 0,
+          "name": "Monster_0"
+        },
+        "Column": 0,
+        "MonsterQuality": {
+          "value": 0,
+          "name": "Normal"
+        },
+        "Age": 1,
+        "BaseAttributeRange": [
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4100,
+            "Min": 10,
+            "Max": 10
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4107,
+            "Min": 11,
+            "Max": 11
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4101,
+            "Min": 100000,
+            "Max": 100000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4110,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4727,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4728,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4729,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4730,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4111,
+            "Min": 15000,
+            "Max": 15000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4122,
+            "Min": 1500,
+            "Max": 1500
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4124,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4735,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4118,
+            "Min": 3500,
+            "Max": 3500
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4120,
+            "Min": 10000,
+            "Max": 10000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4121,
+            "Min": 500,
+            "Max": 500
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4102,
+            "Min": 24,
+            "Max": 24
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4109,
+            "Min": 10,
+            "Max": 10
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4106,
+            "Min": 4000,
+            "Max": 4000
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4115,
+            "Min": 1,
+            "Max": 1
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4756,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4757,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4758,
+            "Min": 50,
+            "Max": 50
+          },
+          {
+            "$type": "Zombie.Table.Common.AttributeRange",
+            "AttributeID": 4759,
+            "Min": 50,
+            "Max": 50
+          }
+        ],
+        "Gold": 2,
+        "Fame": 13,
+        "Exp": 2,
+        "Model": [
+          "moster_1_yezhu/moster_1_yezhu"
+        ],
+        "Skill": [],
+        "SoundID": 30002,
+        "MonsterLevel": 1,
+        "Head": "ui://CharacterIcon/monster_head_5",
+        "DropItem": [],
+        "AttackPlayId": 30044,
+        "Power": 0
+      },
+      "installedBattleSkeleton": true,
+      "extractedPayloads": [
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.atlas.txt",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.skel.bytes",
+          "exists": true
+        },
+        {
+          "path": "examples/unitys/miniwow/extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.png",
+          "exists": true
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "source": "map_11",
+    "installed": false
+  },
+  "methods": [
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIExploreMapView.cs",
+      "sha256": "275779543d8495375f8e123079e293ded2c1b562e3edd163efd61dfaa29b9944"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIBossEntranceView.cs",
+      "sha256": "b2ffbcb454d61b30c78aeb1b374192911aab84743f5665333f7a7bf6b6ed755a"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/HeroProxy.cs",
+      "sha256": "4c6e02cffe120fbeeef5b703363c6b7e1cada158acee4a5e6fafd617ae9355be"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/LevelProxy.cs",
+      "sha256": "782dcf801125e69a3a1b300b4e8f2b572f23f5d5156884a570c5ad2f0e2ddd85"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/DungeonProxy.cs",
+      "sha256": "00aaded4481c61ef8c74345e89907a5561e275bf0791504166c6d5880bc0cc08"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/TaxProxy.cs",
+      "sha256": "c47d5deaba27326236374b6e3d87656d5f86faa04cf0a3a72fa0b7b00a3f2f43"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/BuildingHeroStateGotoTax.cs",
+      "sha256": "6e21f17ce9b56ad7429b41d311dc77f83f0b285f9804c4d6a96993c0321800b6"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/zfoocs/AdventureRandomBossMeta.cs",
+      "sha256": "caa3513a046af1429923ae07f25b6172b2bc6f11206bf479fdc7c628af0775bc"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/zfoocs/TaxSubmitItemResponse.cs",
+      "sha256": "01e31f3a614c8e87417be474ab8c68178acf6279a725a072afe09684ec3d0adf"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/zfoocs/TaxReceiveResponse.cs",
+      "sha256": "9e208ac46d675d7a4bd52a1d75ab5255ef19f1b9d01d697d12c98aa65c1b30dd"
+    }
+  ],
+  "unresolved": [
+    "Local discovery/removal authority and scheduling; original meta has no expiry time",
+    "Ticket debit commit and cancellation/failure refund",
+    "Authoritative random wave selection and lane assignment",
+    "Hero gold distribution/tax computation",
+    "Unknown DropIDs1007/1001/2001 resolution; RewardPreview Num is UI probability display, not payout"
+  ]
+}

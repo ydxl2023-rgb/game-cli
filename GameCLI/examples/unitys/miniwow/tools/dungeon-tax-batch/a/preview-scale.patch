@@ -1,0 +1,97 @@
+--- a/client/Assets/Editor/MiniwowRandomBattleUiSetup.cs
++++ b/client/Assets/Editor/MiniwowRandomBattleUiSetup.cs
+@@ -226,6 +226,48 @@
+         return evidence.ToString();
+     }
+ 
++    /// <summary>Corrects only the existing90001 preview using the target SkeletonGraphic pixel conversion.</summary>
++    /// <param name="dryRun">Whether to report the scale correction without saving the prefab.</param>
++    /// <returns>The exact previous and corrected preview scales and unchanged source identity.</returns>
++    public static string RepairPreview(bool dryRun)
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        var asset = AssetDatabase.LoadAssetAtPath<GameObject>(page);
++        var current = asset.GetComponentsInChildren<SkeletonGraphic>(true)
++            .Single(item => item.name == "PreviewMonster90001");
++        float scale = PreviewScale(current);
++        var evidence = new JObject
++        {
++            ["dryRun"] = dryRun,
++            ["prefab"] = page,
++            ["preview"] = current.name,
++            ["skeleton"] = AssetDatabase.GetAssetPath(current.skeletonDataAsset),
++            ["material"] = AssetDatabase.GetAssetPath(current.material),
++            ["oldScale"] = new JArray(current.transform.localScale.x, current.transform.localScale.y,
++                current.transform.localScale.z),
++            ["correctedScale"] = new JArray(-scale, scale, scale)
++        };
++
++        if (dryRun)
++            return evidence.ToString();
++
++        var root = PrefabUtility.LoadPrefabContents(page);
++        try
++        {
++            var graphic = root.GetComponentsInChildren<SkeletonGraphic>(true)
++                .Single(item => item.name == "PreviewMonster90001");
++            graphic.transform.localScale = new Vector3(-scale, scale, scale);
++            PrefabUtility.SaveAsPrefabAsset(root, page);
++        }
++        finally
++        {
++            PrefabUtility.UnloadPrefabContents(root);
++        }
++        AssetDatabase.SaveAssets();
++
++        return evidence.ToString();
++    }
++
+     /// <summary>Executes the existing queued authoring pattern only during exclusive edit mode.</summary>
+     private static void OnUpdate()
+     {
+@@ -244,7 +286,9 @@
+         File.Delete(request);
+         try
+         {
+-            File.WriteAllText(result, Install(operation == "plan"));
++            bool preview = operation == "preview" || operation == "preview-plan";
++            string output = preview ? RepairPreview(operation == "preview-plan") : Install(operation == "plan");
++            File.WriteAllText(result, output);
+         }
+         catch (Exception error)
+         {
+@@ -391,12 +435,24 @@
+         return (string)language["data"][languageId];
+     }
+ 
++    /// <summary>Accounts for the pixel scaling already performed by the actual SkeletonGraphic implementation.</summary>
++    /// <param name="graphic">The existing preview with its original skeleton data asset.</param>
++    /// <returns>Source1.3 multiplier mapped to this UI canvas without a duplicate100 factor.</returns>
++    private static float PreviewScale(SkeletonGraphic graphic)
++    {
++        var source = JObject.Parse(File.ReadAllText(
++            "../tools/next-capability-batch/a/material-dungeon-resource-inventory.json"));
++        float sourceScale = (float)source["sourceBattle"]["Transform"][1];
++        float pixelsPerUnit = graphic.canvas ? graphic.canvas.referencePixelsPerUnit : 100;
++
++        return sourceScale * units / (graphic.skeletonDataAsset.scale * pixelsPerUnit);
++    }
++
+     /// <summary>Uses the existing source boar skeleton exclusively as the90001 entrance preview.</summary>
+     private static void AddPreview(RectTransform owner)
+     {
+         var rect = Rect("PreviewMonster90001", owner);
+         rect.anchoredPosition = new Vector2(360, -704) * units;
+-        rect.localScale = new Vector3(-195, 195, 195);
+         var graphic = rect.gameObject.AddComponent<SkeletonGraphic>();
+         graphic.skeletonDataAsset = AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>(
+             "Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Skeleton.asset");
+@@ -407,6 +463,8 @@
+         graphic.raycastTarget = false;
+         graphic.allowMultipleCanvasRenderers = true;
+         graphic.Initialize(true);
++        float scale = PreviewScale(graphic);
++        rect.localScale = new Vector3(-scale, scale, scale);
+         rect.SetSiblingIndex(3);
+     }
+ }

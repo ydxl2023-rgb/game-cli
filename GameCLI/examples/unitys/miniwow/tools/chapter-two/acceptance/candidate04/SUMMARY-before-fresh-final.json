@@ -1,0 +1,1104 @@
+{
+  "generatedUtc": "2026-12-03T11:01:26.263289+00:00",
+  "reviewer": "/root/chapter_two_acceptance_resume",
+  "implementerIndependent": true,
+  "candidateManifest": "tools/chapter-two/candidate-review-04.json",
+  "candidateSha256": "38ae05b2cb677b06118f3205b3c9591138b8b75ce985c9fc2bdf3ace77e17653",
+  "files": 5691,
+  "passed": false,
+  "secondChapterScopedPassed": true,
+  "requiredCount": 29,
+  "requiredPassed": 28,
+  "requiredFailed": [],
+  "requiredIncomplete": [
+    "B01"
+  ],
+  "cases": [
+    {
+      "id": "A01",
+      "required": true,
+      "status": "passed",
+      "finding": "Verified binding/identity and final native-user protection;5691 frozen files unchanged, Console0, no active backup, Editor stopped.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/final-integrity/final-integrity.json",
+          "sha256": "9a710252e4f926be1ab841e114366fb74dce817b8ccd4a5278e3db280c57b66a"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "required": true,
+      "status": "passed",
+      "finding": "Five configured tasks, numeric routes, costs/pool/result, item icon and chapter2-to3 configuration reviewed against source and native export evidence. Reused within unchanged01 Entity/config/battle mechanisms, audited against04; not represented as a new runtime run.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+          "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 formal compile, Console, Metadata and native references passed; runtime C# unchanged03, with existing passed oathx-code/10 and architecture reports reused within their stated limits.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/final04/compile.json",
+          "sha256": "b12bd72314c3972e7b6714a488b4df15d917f60b8f86cb1019331276302f7389"
+        },
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/final04/console.json",
+          "sha256": "44080347d7191aca1b92baf1287e2a98a51ca726220e4e53cc1dbcec50fea2f5"
+        },
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/final04/UIRecruitCall-metadata.json",
+          "sha256": "51815bc61a93e5c9d6a97992b4bb5394c2675c361d272643f783ce25e6641401"
+        },
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/final04/UIRecruitWhistle-metadata.json",
+          "sha256": "35a21a9dcfe4bb7984f025418ed1a9332dca36e86e844130e083cf3722eac25a"
+        },
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/code-verification-final02.json",
+          "sha256": "9844b42b9cf6d51cbcd82440bceba8f3fd0b265829ea972ec040efa52c534d36"
+        },
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/architecture-verification-final02.json",
+          "sha256": "77aad5637d217efde0fcefe1a4cc80627fd64d8dc8b3977e3a9728940977c26b"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "required": true,
+      "status": "incomplete",
+      "finding": "Same fresh save all18 first-chapter and five second-chapter tasks remains uncompleted: actual paid60112 video stayed at frame0. User deferred further video work. Focused/derived fixtures and retained continuation are not B01; no waiver or full MW-026 completion claimed.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/B01-ISSUE.md",
+          "sha256": "19f202cdb573fe1b7bba478846b13eed20d070e997821fa8095e5bdfe0f44df0"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/fresh-05-skip-confirm/FAILURE.txt",
+          "sha256": "2853374e35a97dd4681279aff4ec359c769cbc267f058f6b4c00d4d32d1fe706"
+        }
+      ],
+      "missingEvidence": [
+        "Successful natural same-new-save completion of both chapters"
+      ],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 continues a retained actual chapter-one completion through all five second-chapter tasks; this is not a same-new-save B01 run.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/scoped-result.json",
+          "sha256": "d4688c77769e2eb43311634a30939f3ee74928ee0bc686dc354e6bdf66b6ee0d"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/legacy-fixture-source.json",
+          "sha256": "e74b33611d409fa036cc6846c6c6edebbd8815e8bdcf322d94389ef8f9144bbb"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/third-chapter-boundary.json",
+          "sha256": "c04abecc8db841030193088c2664d8deb38d10b0b38d3ef4a72ebc282a46b085"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 collects actual hospital50 once; task10 is a separate claim.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/hospital-collected-before-task-reward.json",
+          "sha256": "69e843ab9faf686c71fc5a16a0c679567775b534d51e38c70823b96743f7dc37"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/claimed-60212.json",
+          "sha256": "9be2d76280cfc6be0d164a547125bec8bd821334fea07c16f743b22f8c00a3f9"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "required": true,
+      "status": "passed",
+      "finding": "Two empty collections leave all ledgers unchanged; a real inn visit with hospital revenue present does not collect or advance60212. Reused within unchanged01 Entity/config/battle mechanisms, audited against04; not represented as a new runtime run.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+          "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "required": true,
+      "status": "passed",
+      "finding": "One actual new paid service survives the earlier collection; later normal hospital visit collects it once after task completion. Reused within unchanged01 Entity/config/battle mechanisms, audited against04; not represented as a new runtime run.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+          "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "required": true,
+      "status": "passed",
+      "finding": "Actual pre-submit animation cancellation/restart retains revenue; committed collection survives restart without another payment. Reused within unchanged01 Entity/config/battle mechanisms, audited against04; not represented as a new runtime run.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+          "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 actual3032 dialogue completes60217 without inventing an83010 reward.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/brother-completed-native.json",
+          "sha256": "2ee3e9af9ebfe0b76441f8b2ca122f149d0993507f2a592ac099e9dddecc6132"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/claimed-60217.json",
+          "sha256": "0d31131f76081f3b452c20b12267775f18020ed45f67d5f717281c1e2bba742b"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 original whistle idle/sui, delayed real input, interrupted animation restart and automatic receipt grant81001 once.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/whistle-original-idle-native.json",
+          "sha256": "9fa8a3dacc608b763e902f0d6aa3232611f5ccf40d6b7c336a49e8c05615352a"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/whistle-original-sui-native.json",
+          "sha256": "ba3eb81da5a27713226862d53d05cae482ab09993396bc3d06dbb08cca3197f4"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/whistle-auto-claimed.json",
+          "sha256": "163d3d39eb1638d6c6402cae49fdc33995ff48db104f2ef339c7e7f3757cdedb"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 repeated five reward intentions leave the ledger unchanged; unclaimed3032 state survives actual restart. Unacknowledged dialogue cancellation uses retained unchanged mechanism evidence.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/duplicate-five-second-reward-requests.json",
+          "sha256": "7f832f107b51e71236138d447a5929319403753ddbbec16de9e30e4b0544e6f8"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/second-completed-60217-after-restart.json",
+          "sha256": "65817bdebe4b82df5087ae86717bb1a8b7ab18749f5ea8f0e9877890922c6fd2"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "E01",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 uses actual143/127/139 Spine candidates, configured81001x1 and first result139; source Calling body icons and six original effects were independently checked on03.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/first-call-original-candidates-native.json",
+          "sha256": "5090d2f9bf1259d82d21ee5b5bf1f4bc61c6b74a5fa87db49cce55c72e755b4d"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/first-call-detached-boundaries.json",
+          "sha256": "8971c9983fc69a5c0933b85efbbfb4f573d1e3598651b60851d9ec1fbdc6ad0c"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate03/calling-normal-01/scoped-result.json",
+          "sha256": "5ca3511a619d06e1c91877fe2e451539b5c17485395dfe063685ffc44f4d95e0"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 one committed call owns139, consumes81001 once, regularCount1 and pending139. Focused first-chapter free129/133 leave regularCount0 and83010 unchanged.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/first-call-committed-unacknowledged.json",
+          "sha256": "5aa2bf1980a1cdd2813c479dc8d06ea7863bb18e4c7f0e3b01512f46e9e6b125"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/free-heroes-facilities-02/free-three-heroes-regular-count-zero.json",
+          "sha256": "c8c59bac60b3ed55cd4706c8a68360f4b90c30812e71cb535cb4656738a76afd"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "required": true,
+      "status": "passed",
+      "finding": "03 actual insufficient81001 rejects without a transaction;04 runtime and configuration unchanged, so scoped03 evidence is reused.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate03/reveal-01/call-insufficient/scoped-result.json",
+          "sha256": "b70c07779f379c18f5f5b281576dc4b0807c64403422cec4362973fffd9abe08"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "required": true,
+      "status": "passed",
+      "finding": "03 actual duplicate business intention during Calling preserves the one committed transaction; unchanged runtime evidence reused for04.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate03/calling-normal-01/repeat-business-intent-during-calling.json",
+          "sha256": "a194f2d89384f45e0d649835a2083ef08e4b2b9358af923dbcae29473f118bcc"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "required": true,
+      "status": "passed",
+      "finding": "03 actual skip/Return interruption/full Stop/lifecycle passed;04 unchanged runtime reuses those checks and current04 naturally finishes Calling and restores pending result after restart.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate03/reveal-01/matrix-results.json",
+          "sha256": "4a0764b485599cc7f605935d3b755360974f3dcb792399a10745f1260341c2d9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/first-call-result-unacknowledged-after-restart.json",
+          "sha256": "554510bab93163cde7ede7ab4ee17c749dfdcea9c5011da82533de5450776e6c"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "required": true,
+      "status": "passed",
+      "finding": "Existing139 rejection and true5/15 fragment display reuse passed03; missing legacy field migration reuses01 unchanged Entity/config evidence.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate03/reveal-01/call-owned/scoped-result.json",
+          "sha256": "541a286d4e9a62faf0bc94d9b658447ca6acf7a791d15d9b50dbbbf829f03752"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate03/reveal-01/call-fragments/actual-fragments-5-of-15.json",
+          "sha256": "072e3503cf03c0a46ae3f8aac0d5a3e35b01564dd221d889053cd90e1d7cf2a9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/boundaries-01/legacy-fields/scoped-result.json",
+          "sha256": "bdefe703fc1ffd223002a853727057e482dfd4ccec5d12928799e6931bc0de22"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "required": true,
+      "status": "passed",
+      "finding": "101002 survives actual selection and formation; actual101001 deployment leaves60220 active and101002 uncredited. Reused within unchanged01 Entity/config/battle mechanisms, audited against04; not represented as a new runtime run.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+          "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 actual101002 three-team assembly and Member0/HeroSwap preserve attempt identity and spend one action.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/actual-old-road-exchange.json",
+          "sha256": "c8271af94455c17a75bb8666aaaa19d88eca69841a89e50cd83c394680b4fcc6"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "required": true,
+      "status": "passed",
+      "finding": "Unavailable heroes reject actual gather; ready-before cancellation, explicit prefab/model faults and stale old entrance callbacks preserve ledgers and new attempt. Reused within unchanged01 Entity/config/battle mechanisms, audited against04; not represented as a new runtime run.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+          "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 assembly has no battle inputs/rooms, no101002 victory or first-clear;2000 task reward remains separate.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/actual-old-road-exchange.json",
+          "sha256": "c8271af94455c17a75bb8666aaaa19d88eca69841a89e50cd83c394680b4fcc6"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/claimed-60220.json",
+          "sha256": "c04abecc8db841030193088c2664d8deb38d10b0b38d3ef4a72ebc282a46b085"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 unclaimed101002 assembly survives full restart and task claim needs no duplicate assembly.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/old-road-assembly-unclaimed-after-restart.json",
+          "sha256": "91167d5976b9b5d762ff7a917969add0135fa8f0a574eeec16306e9ea4c7f003"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/claimed-60220.json",
+          "sha256": "c04abecc8db841030193088c2664d8deb38d10b0b38d3ef4a72ebc282a46b085"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 five actual claims naturally reach chapter3/task60321 and restore there; no chapter-three interaction executed.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/third-chapter-boundary.json",
+          "sha256": "c04abecc8db841030193088c2664d8deb38d10b0b38d3ef4a72ebc282a46b085"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/third-chapter-boundary-after-restart.json",
+          "sha256": "f5b605d5a80a3c75b5d738df58e126c873b5cc0580e5ae3dce724c0434e120a7"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "required": true,
+      "status": "passed",
+      "finding": "Current04 reconciles19110+hospital50+task2040=21200; taskwhistle+1 and call-1 cancel, ending81001 remains3.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/second-economy-audit.json",
+          "sha256": "9681c27ac41bc0a1a49411381d92f92e4221328889451b64631177cfabf582ca"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "H01",
+      "required": true,
+      "status": "passed",
+      "finding": "Original Calling presentation omissions repaired:03 full24 highlights in source order and12.451s versus source12.2058s plus frame scheduling, six original effects, original static body icons, hidden main HUD/visible town and result close restoration. Current04 naturally runs the same presentation; repaired Mesh remains correct. No per-pixel requirement inferred.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate03/calling-normal-01/source-timing-comparison.json",
+          "sha256": "a552c8bd95a07317a32e243ec586146f53a05f48dd053bd1bf6d5e2ea5237ced"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate03/calling-normal-01/observed-original-candidate-order.json",
+          "sha256": "a41ebd8b2603b1c1d01f8535e21af6d1726940f338ad506663bb3bebfefff612"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate03/calling-normal-01/scoped-result.json",
+          "sha256": "5ca3511a619d06e1c91877fe2e451539b5c17485395dfe063685ffc44f4d95e0"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/legacy-01/first-call-result-native.json",
+          "sha256": "93acca92d27bf8a6ce7f4a0df7dd4005dee3ed0e28917c396c81d70d01b750e8"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ],
+      "missingEvidence": [],
+      "previousStatusBeforeNewEvidence": "passed",
+      "reassessmentHistory": "SUMMARY-at-unity-handoff.json retained28passed/B01incomplete before the new reference was reviewed",
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "required": true,
+      "status": "passed",
+      "finding": "Latest user scope: layout anchors/stretch/major positions and interaction.04 full/safe geometry passed at1920/2160/2340/2400;1920/2400 screenshots and actual close/reopen passed. R03 back arrow clipping and R04 long-screen gap repaired. No eight full gameplay reruns or pixel matching claimed.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/layout-focus-02/scoped-result.json",
+          "sha256": "056eeecc7669be8a39f22c83720c27592b8f3691b8eb4ca9cbf3c2036510a0a3"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/layout-focus-02/visual-review.json",
+          "sha256": "f31125fcb5dafe10f503928f24ca1e591615d48816bcfada026f6bb023dcae42"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "required": true,
+      "status": "passed",
+      "finding": "03 actual modal loading cancellation, close/reopen, unpaid full restart and pending-result relogin reuse unchanged runtime. Current04 chapter-one ordinary dialogue/defaultfalse event, freeheroes and actual Inn/Hospital close/restore also pass; derived compatibility fixture does not replace B01.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate03/reveal-01/lifecycle/scoped-result.json",
+          "sha256": "e97f9cc42a590c5c68a795fbce79a885e1771fce133f30847fa8a31dd0bb3200"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/first-dialogue-01/scoped-result.json",
+          "sha256": "f994b4600c8f88773e537cabb125fb3db80a6d2bbec3722e4ecac5be782222f8"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/free-heroes-facilities-02/scoped-result.json",
+          "sha256": "3d3ae35c04b5a6452fcf9b6cf00923e0adc985904ee9336f6aea4d2713f127f8"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate03/first-chapter-after-paid-movie-derived-preferences-origin.json",
+          "sha256": "a9d3b621939318d590f9d18ff84d1a20e20e17a72545eaa5326952c4def147d8"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "required": true,
+      "status": "passed",
+      "finding": "Retained original native authoring/GUID audit plus current04 formal prefab references/Metadata validate native asset delivery. Current04 changes restricted to7 frozen files; all other runtime/config/framework bytes unchanged03.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/authoring-rebuild-review.json",
+          "sha256": "0ea312616b7a560e346ca7ad797d7c942ffde2e137873d1c0fe96846e7de244a"
+        },
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/final04/UIRecruitCall-references.json",
+          "sha256": "704cd4b069d19a19710e322f9ca9f8aaadeae27d86a4c36355c30a21f5fb51cc"
+        },
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/final04/UIRecruitWhistle-references.json",
+          "sha256": "8de3be348a4c6c5a48b190646572a2a6e35779551de97f33b9d5327acfc38ba4"
+        }
+      ],
+      "missingEvidence": [],
+      "previousCandidate": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+      "previousEvidenceRetainedIn": {
+        "path": "tools/chapter-two/acceptance/SUMMARY-candidate01-final.json",
+        "sha256": "79e582f9e1a1f53fbc9fafe8b85358fa28e98834c8272fa5347aea04e7c2dfe4"
+      },
+      "evidenceReuseAudit": [
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/candidate-diff-audit.json",
+          "sha256": "41327bfaf2fb6a98a0bd834ff6d28e34b7bd145ebe49bbd6a0238aae5e469a61"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/effect-semantic-audit.json",
+          "sha256": "f8d84ab9207bc9f871369923f05cbb3639483150afd63c3d4b3719768c22fea9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/candidate04/R02-native-inspection.json",
+          "sha256": "b4401530ab4aa8c7e6440c640db6fb381da81d0b1ac0f7c2893ef2b080964f1b"
+        }
+      ]
+    }
+  ],
+  "closedDefects": [
+    "R02",
+    "R03",
+    "R04",
+    "candidate01-H01"
+  ],
+  "harnessCorrections": [
+    {
+      "evidence": "tools/chapter-two/acceptance/candidate04/layout-focus-01/layout-focus-FAILURE.txt",
+      "reason": "Whole-save equality included autonomous exploration timers; transaction fields remained unchanged; corrected02 passes."
+    },
+    {
+      "evidence": "tools/chapter-two/acceptance/candidate04/free-heroes-facilities-01/free-heroes-facilities-FAILURE.txt",
+      "reason": "Incorrect expectation that Inn hides Camp VM. Actual established event keeps Camp true under facility cover; corrected02 passes real close/reopen."
+    }
+  ],
+  "limits": [
+    "B01 remains incomplete; no complete MW-026 status",
+    "No Android/device proof or per-pixel visual matching",
+    "No MW-027, database update, commit, push or publication",
+    "No source baseline refresh; existing source study drift limitation retained"
+  ],
+  "finalIntegrity": {
+    "path": "tools/chapter-two/acceptance/candidate04/final-integrity/final-integrity.json",
+    "sha256": "9a710252e4f926be1ab841e114366fb74dce817b8ccd4a5278e3db280c57b66a"
+  }
+}

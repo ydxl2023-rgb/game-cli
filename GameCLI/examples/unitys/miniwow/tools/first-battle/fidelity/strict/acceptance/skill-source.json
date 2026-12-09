@@ -1,0 +1,295 @@
+{
+  "tbheroskill": [
+    {
+      "$type": "Zombie.Table.CfgHeroSkill",
+      "ID": 1290101,
+      "NextLevelId": 1290201,
+      "Name": "瞬影连击",
+      "TradeType": {
+        "value": 1,
+        "name": "Captain"
+      },
+      "SkillType": {
+        "value": 1,
+        "name": "Active"
+      },
+      "CD": 3,
+      "InitCD": 0,
+      "Order": 1,
+      "AddAct": 1,
+      "Trigger": {
+        "$type": "Zombie.Table.skill.Trigger",
+        "Type": {
+          "value": 1,
+          "name": "OnCast"
+        },
+        "Num": 0,
+        "Percent": false
+      },
+      "Target": {
+        "$type": "Zombie.Table.skill.Target",
+        "Type": {
+          "value": 3,
+          "name": "Self"
+        },
+        "Num": 0,
+        "Ids": []
+      },
+      "Effects": [
+        129010101
+      ],
+      "Quality": {
+        "value": 2,
+        "name": "Quality3"
+      },
+      "Level": 1,
+      "Icon": "ui://SkillIcon/10057",
+      "Description": "本回合连击率提升[color=#206100]25%[/color]，并立即进行一次普攻，冷却3回合",
+      "PlayId": 2002901
+    }
+  ],
+  "tbheroskilleffect": [
+    {
+      "$type": "Zombie.Table.CfgHeroSkillEffect",
+      "Id": 129010101,
+      "EffectType": {
+        "value": 3,
+        "name": "ApplyState"
+      },
+      "Effect": {
+        "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+        "Id": 129010101,
+        "Round": 0,
+        "Rate": 10000,
+        "Statck": 1
+      }
+    }
+  ],
+  "tbheroskillbuff": [
+    {
+      "$type": "Zombie.Table.CfgHeroSkillBuff",
+      "ID": 129010101,
+      "Name": "瞬影连击-提升连击率",
+      "Icon": "",
+      "Bufftype": {
+        "value": 1,
+        "name": "Buff"
+      },
+      "Buffstate": null,
+      "Finish": {
+        "$type": "Zombie.Table.skill.BuffFinish",
+        "Type": {
+          "value": 3,
+          "name": "OnBattleEnd"
+        },
+        "Num": 0
+      },
+      "Mutex": false,
+      "MutexGroup": 0,
+      "MutexPriority": 0,
+      "TriggerType": {
+        "$type": "Zombie.Table.skill.BuffTrigger",
+        "Type": {
+          "value": 21,
+          "name": "OnAdd"
+        },
+        "Condition": {
+          "value": 1,
+          "name": "None"
+        },
+        "Value": 0,
+        "State": {
+          "value": 0,
+          "name": "None"
+        }
+      },
+      "Description": "提升连击率",
+      "EffectType": {
+        "value": 7,
+        "name": "AttributeChange"
+      },
+      "Effect": {
+        "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+        "Id": {
+          "value": 10014,
+          "name": "Combo_Rate"
+        },
+        "Value": 2500
+      },
+      "Stack": 1,
+      "MaxStack": 1,
+      "AddType": {
+        "value": 1,
+        "name": "Round"
+      },
+      "CanAddStack": false,
+      "CanDispel": false,
+      "RoundReduce": 0,
+      "PlayId": 0,
+      "ShowId": 1023
+    }
+  ],
+  "tbskillplay": [
+    {
+      "$type": "Zombie.Table.CfgSkillPlay",
+      "ID": 30012,
+      "Animations": [
+        {
+          "$type": "Zombie.Table.Play.Animation",
+          "Name": "attack",
+          "Time": 0.667
+        }
+      ],
+      "Particles": [
+        {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "skill/e_skill_dz_pugong_shifang_1",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        }
+      ],
+      "ParticlePoint": "",
+      "Sounds": [
+        {
+          "$type": "Zombie.Table.Play.Sound",
+          "Name": "A_Sfx_Tree_Impact_01",
+          "Volume": 0.5,
+          "Delay": 0
+        }
+      ],
+      "HideModel": null,
+      "HitTimes": [
+        0.1
+      ],
+      "DamageTimes": 0.25,
+      "HitPosition": {
+        "value": 0,
+        "name": "Character"
+      },
+      "HitPoint": {
+        "value": 0,
+        "name": "Down"
+      },
+      "HitParticle": {
+        "$type": "Zombie.Table.Play.Particle",
+        "Name": "skill/e_skill_dz_pugong_mingzhong_1",
+        "Delay": 0,
+        "Offset": {
+          "$type": "Zombie.Table.V3",
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        }
+      },
+      "AdditionalTime": 0.3,
+      "FireBullet": false,
+      "BulletParam": null
+    },
+    {
+      "$type": "Zombie.Table.CfgSkillPlay",
+      "ID": 8000001,
+      "Animations": [
+        {
+          "$type": "Zombie.Table.Play.Animation",
+          "Name": "skill",
+          "Time": 2.133
+        }
+      ],
+      "Particles": [
+        {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "skill/e_skill_monster_3_skill",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        }
+      ],
+      "ParticlePoint": "",
+      "Sounds": [],
+      "HideModel": null,
+      "HitTimes": [
+        0.2,
+        0.5,
+        1.7
+      ],
+      "DamageTimes": 0,
+      "HitPosition": {
+        "value": 0,
+        "name": "Character"
+      },
+      "HitPoint": {
+        "value": 0,
+        "name": "Down"
+      },
+      "HitParticle": null,
+      "AdditionalTime": 0.6,
+      "FireBullet": false,
+      "BulletParam": null
+    },
+    {
+      "$type": "Zombie.Table.CfgSkillPlay",
+      "ID": 2002901,
+      "Animations": [
+        {
+          "$type": "Zombie.Table.Play.Animation",
+          "Name": "skill",
+          "Time": 0.63
+        }
+      ],
+      "Particles": [
+        {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "skill/e_skill_qxz_shanxiandaji_shifa_1",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        }
+      ],
+      "ParticlePoint": "",
+      "Sounds": [],
+      "HideModel": null,
+      "HitTimes": [
+        0
+      ],
+      "DamageTimes": 0,
+      "HitPosition": {
+        "value": 0,
+        "name": "Character"
+      },
+      "HitPoint": {
+        "value": 0,
+        "name": "Down"
+      },
+      "HitParticle": null,
+      "AdditionalTime": 0.2,
+      "FireBullet": false,
+      "BulletParam": null
+    }
+  ],
+  "tbbuffplay": [],
+  "tbbuffshow": [
+    {
+      "$type": "Zombie.Table.CfgBuffShow",
+      "ID": 1023,
+      "Color": "",
+      "Size": 0,
+      "Name": "连击率提升",
+      "Icon": "ui://BuffIcon/buff_23",
+      "ShowSort": 0,
+      "ShowStack": false
+    }
+  ]
+}

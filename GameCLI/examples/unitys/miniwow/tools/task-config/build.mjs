@@ -183,8 +183,8 @@ const taskSheet = add('Task', taskColumns, sources.tbtask.map(row => {
 }));
 taskSheet.getRange('D:D').format.columnWidth = 52;
 taskSheet.getRange('E:E').format.columnWidth = 42;
-add('TaskChapter', fields('ID NumID TaskIDs', ['int','int','List<int>']),
-    sources.tbchaptertask.map(row => [row.ID, row.ID, list(row.TaskId)]));
+add('TaskChapter', fields('ID NumID TaskIDs NextChapterID', ['int','int','List<int>','int']),
+    sources.tbchaptertask.map(row => [row.ID, row.ID, list(row.TaskId), row.ID === 1 ? 2 : 0]));
 add('TaskUnlock', fields('ID NumID TaskID TaskCategory SourceTaskType Conditions TriggerRewards',
     ['int','int','int','enum','int','List<int:Type,int:Value>','List<int:Id,long:Num>']),
     sources.tbtaskunlock.map(row => [row.ID, row.ID, row.TaskId, row.TaskType.name,

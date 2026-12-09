@@ -1,0 +1,55 @@
+{
+  "scope": "readonly prefab/VM audit",
+  "metadataCount": 38,
+  "vmCount": 38,
+  "fieldOrderMatches": true,
+  "moviePlayer": [
+    {
+      "fileID": 7891761480803991780,
+      "owner": "UIHomeOpening",
+      "ownerId": 4642792228782739439,
+      "enabled": 1,
+      "audioOutputMode": 0,
+      "playOnAwake": 0,
+      "timeUpdateMode": 2
+    }
+  ],
+  "relatedBindings": [
+    {
+      "field": "skipClick",
+      "type": "SyncClick",
+      "targets": [
+        "SkipClick"
+      ]
+    },
+    {
+      "field": "confirmClick",
+      "type": "SyncClick",
+      "targets": [
+        "ConfirmClick"
+      ]
+    },
+    {
+      "field": "cancelClick",
+      "type": "SyncClick",
+      "targets": [
+        "CancelClick"
+      ]
+    },
+    {
+      "field": "movieVisible",
+      "type": "SyncVisible",
+      "targets": [
+        "MovieVisible"
+      ]
+    },
+    {
+      "field": "confirmVisible",
+      "type": "SyncVisible",
+      "targets": [
+        "ConfirmVisible"
+      ]
+    }
+  ],
+  "persistentOnClickCalls": []
+}

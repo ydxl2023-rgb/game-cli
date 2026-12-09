@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-04T13:01:23.633100+00:00",
+  "candidate": "s5-party-candidate-03",
+  "unityExclusiveOwner": "R-live",
+  "readyForIndependentReview": true,
+  "integratedDefects": [
+    "D062-UI02",
+    "D062-UI03",
+    "D062-UI04"
+  ],
+  "fileCount": 6095,
+  "manifestSha256": "6b0851df76e4396651c63eb0fd68bc14b1207b6a72519447fd50984d8de31f85",
+  "MScopedTradeSelfcheckPassed": true,
+  "independentAcceptance": false,
+  "originalArchiveSha256": "4da8d0d36b789cd7faca4b27b40f45179880845c7113bce8d9e42f5245af2096",
+  "reuse": "Only equipment UI display/authoring changed; I01, battle, ledger, archive formats and resources unchanged; independent static impact review required",
+  "files": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/s5-party-candidate-03/manifest.json",
+      "sha256": "6b0851df76e4396651c63eb0fd68bc14b1207b6a72519447fd50984d8de31f85"
+    },
+    {
+      "path": "tools/multi-party-battle/party02-to-party03.json",
+      "sha256": "08a4b4198552d6b1260951469270ad647fbd5a971093bf0962ca1602ba0c6f71"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/code-s5-joint-03-final.json",
+      "sha256": "bf2af0ee01da5d7e33c9fb0ced36c443feb53abf1a06de6bfdecc12f4be728a8"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/architecture-s5-joint-03-final.json",
+      "sha256": "1d9f4f3c77ed79c09e8a645b459d6adfb1008da56abfa760111260dc6ec9332c"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-205914-party-trade/equipment-segment-result.json",
+      "sha256": "28748765d0120305574ec277a267b4697bfd1988d0d4305ec2eadd7781afb071"
+    }
+  ]
+}

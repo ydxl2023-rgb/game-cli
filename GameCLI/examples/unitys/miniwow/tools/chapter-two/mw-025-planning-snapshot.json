@@ -1,0 +1,80 @@
+{
+  "id": "MW-025",
+  "title": "验收第一章经营与战斗闭环",
+  "milestone": "M2",
+  "priority": "P1",
+  "sort_order": 250,
+  "depends_on": [
+    "MW-017",
+    "MW-024",
+    "MW-015"
+  ],
+  "original_task_ids": [],
+  "definition": {
+    "id": "MW-025",
+    "scope": "从新账号连续完成18步，覆盖生产、消费、探索、战斗及任务恢复。",
+    "title": "验收第一章经营与战斗闭环",
+    "evidence": [
+      {
+        "kind": "静态代码与配置研究",
+        "path": "research/config-study/PLAYER-JOURNEY.md"
+      },
+      {
+        "kind": "章节顺序与任务参数",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      }
+    ],
+    "priority": "P1",
+    "dependsOn": [
+      "MW-017",
+      "MW-024",
+      "MW-015"
+    ],
+    "milestone": "M2",
+    "sortOrder": 250,
+    "acceptance": [
+      "无需编辑存档完成首章并进入下一章",
+      "货币/材料/英雄/任务结算可对账",
+      "编译、代码检查、运行录像与中断恢复证据完整"
+    ],
+    "deliverables": [
+      "实现或研究记录、配置/资源引用清单",
+      "逐项验收结果及证据路径"
+    ],
+    "initialStatus": "planned",
+    "openQuestions": [
+      "后续实现任务完成后再验收"
+    ],
+    "originalTaskIds": []
+  },
+  "definition_sha256": "2e0a818190039a5f2fc0bf14e9a1ca71a148bbbc0c35222c6746a685dc0d52aa",
+  "status": "done",
+  "assignee": null,
+  "progress_notes": "\n2026-12-02 首章收尾：已开始独立新档18步开发回归；补上源表明确配置的首章1→第二章2边界并沿用实体OpenChapter，不开发第二章玩法。自然流程首轮视频未通过，整章与独立验收均未完成。\n2026-12-02 首章收尾：234142开发侧从独立全新档自然跑通全部18项、真实首战65/58/44、手领400（18710→19110）、自然章界2及Return/Login恢复，当前用户原生存档完整还原；独立只读经济复核一致。随后已修复并实跑医院完整重建，最终新候选仍须独立fresh全流程和真正Stop→Play中断恢复签收，不能把开发跑通替代独立验收。仅配置首章1→2边界，不开发MW026。\n2026-12-02 首章收尾：2026-12-03: Independent acceptance rejected candidate 5afb1d09 for a real hospital-reconstruction regression: shared navigation rows60021/60004 were deleted. Repaired merge-by-buildingID and reused native recruitment entrance binding. Full hospital rebuild preserved all five navigation rows byte-for-byte; actual TaskClick to Brother/Horn development checks passed with Console0 and exact native restore. New candidate7b6aad8d29247d92759090fbeb0885919734c65cb721f19379cb0a9aa4b8b9ca is frozen and handed back for independent tail preflight, fresh18 and remaining matrices. Old failed candidate is retained and cannot be signed off. No task marked done; MW026 remains excluded.\n2026-12-02 首章收尾：2026-12-03：独立整章发现A02：60106哨子83010已正确发奖，但奖励飘字显示表和图标映射漏项，协程越界；旧7b6候选拒绝。已按原共享HomeBuildingItem显示机制补原作物品与本地化，UnityCLI Excel dry-run/write及正常e2cs导表全验证通过，制作时覆盖校验首章4类奖励。真实兄弟剧情完成→完整Stop/Play→手领60106定向开发回归通过，哨子1、实际图标、Console0、原用户native完整恢复。当前新候选6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829（5290文件）已再次交独立复验、完整fresh18及剩余矩阵；均未标done，MW026不开发。\n2026-12-02 首章收尾：2026-12-03：final-fresh-01在当前6e26125a候选从独立全新档、同一存档连续自然完成18项，真实治疗/探索/付费电影有帧时中断恢复，首战、手领400、重复领取、自然第二章边界60212及完整Stop→Play恢复全部通过；全库存/英雄金币/收据审计无差异。48保护轮原用户typed/native恢复及5290冻结无漂移。范围止于首章闭环和章界，MW026不开发。",
+  "completion_evidence": [
+    "client/Library/GameCLI/ChapterOneCloseout/20261202-234142-natural-development/result.json",
+    "client/Library/GameCLI/ChapterOneCloseout/20261202-234142-natural-development/natural-chapter-complete.json",
+    "client/Library/GameCLI/ChapterOneCloseout/20261202-234142-natural-development/native-after.json",
+    "tools/chapter-one-closeout/acceptance/development-economy-evidence-review.json",
+    "tools/chapter-one-closeout/candidate-current.json",
+    "tools/chapter-one-closeout/candidate-navigation-repaired.json",
+    "tools/chapter-one-closeout/acceptance/CURRENT-DEFECTS.md",
+    "client/Library/GameCLI/ChapterOneCloseout/navigation-rebuild-preservation.json",
+    "client/Library/GameCLI/ChapterOneCloseout/20261203-003211-navigation-repair-brother/result.json",
+    "client/Library/GameCLI/ChapterOneCloseout/20261203-003246-navigation-repair-horn/result.json",
+    "tools/chapter-one-closeout/candidate-reward-repaired.json",
+    "client/Library/GameCLI/ChapterOneCloseout/reward-display-repair/binding-audit.json",
+    "client/Library/GameCLI/ChapterOneCloseout/20261203-010831-reward-60106-full-restart/result.json",
+    "client/Library/GameCLI/ChapterOneCloseout/20261203-010831-reward-60106-full-restart/native-after.json",
+    "tools/chapter-one-closeout/acceptance/REPORT.md",
+    "tools/chapter-one-closeout/acceptance/final-integrity-audit.json",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/scoped-result.json",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/natural-economy-audit.json",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/native-after.json",
+    "tools/chapter-one-closeout/acceptance/SUMMARY.json",
+    "client/Library/GameCLI/ChapterOneCloseout/root-closeout-verification.json"
+  ],
+  "created_at": "2026-11-26T02:36:33.515Z",
+  "definition_updated_at": "2026-11-26T02:36:33.515Z",
+  "progress_updated_at": "2026-12-02T19:40:09.921Z"
+}

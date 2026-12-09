@@ -1,0 +1,1452 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/r_video",
+  "independentFromImplementation": true,
+  "batchStatus": "equipment-discovery-batch-complete-three-current-ui-failures-returned-to-M",
+  "permissions": "Read-only video/evidence; no Unity calls, recording, product/config/PlayerPrefs writes or shared matrix edits.",
+  "candidate": {
+    "label": "s5-party-candidate-02",
+    "manifest": "client/Library/GameCLI/MultiPartyBattle/s5-party-candidate-02/manifest.json",
+    "sha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3",
+    "fileCount": 6091,
+    "associationEvidence": [
+      "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-190008-party-fast-and-freeze/candidate-before.json",
+      "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-190008-party-fast-and-freeze/candidate-after.json",
+      "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-184237-party-construction-boundaries/candidate-before.json",
+      "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-184237-party-construction-boundaries/candidate-after.json"
+    ],
+    "associationFinding": "Both runs record matching candidate SHA and changed=[] before/after. No new product hash audit performed by this video reviewer."
+  },
+  "method": {
+    "skill": "D:/sv_client/game-cli/GameCLI/.codex/skills/analyze-video/SKILL.md",
+    "depth": "quick",
+    "mode": "ui-motion",
+    "sequence": "Scan each closed video, read timeline atlas with timestamp index, inspect only directly relevant transition uncertainty.",
+    "fullFramesExtracted": 2,
+    "newRecordingOrEncodingPerformed": "No recording. Existing approved encoder used only for newly closed native source manifests; source bytes verified, unchanged.",
+    "limits": "Quick representative visible review; does not claim all unknown defects found. Video cannot replace pointer/raycast, entity/report, economic, receipt, save or Console assertions."
+  },
+  "videos": [
+    {
+      "id": "V02-GATHER",
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-190008-party-fast-and-freeze/frozen-gathering-video/review.mp4",
+      "sha256FromVideoManifest": "a333fe37fa6fca46e1a2824d4d4851635ea7a9060d98331ca853881e844dc927",
+      "sourceManifestSha256": "c4d03f7a5edbc6c65eea1b13336cdf60434a1e47a64eda04e97f3a037d6eab1c",
+      "source": "client/Library/MW024Visual/95b15166e3d347048c08d2c865e38ce2",
+      "closedEvidence": "Native source done marker present; existing video.json exit=0, actualTimestamps=true, sourceFramesUnchanged=true, viewingOnlyVerticalFlip=true.",
+      "decoded": {
+        "durationSeconds": 5.32,
+        "width": 720,
+        "height": 1280,
+        "fps": 15.858
+      },
+      "timeMapping": {
+        "captureStartRealtime": 17.2623672,
+        "startUiTime": 17.241954900004202,
+        "startFrame": 64,
+        "firstFrameCaptureRealtime": 0.00917244,
+        "sourceFramesTsv": "client/Library/MW024Visual/95b15166e3d347048c08d2c865e38ce2/frames.tsv",
+        "note": "Encoded offsets use actual source timestamp deltas; resolve exact source UI time/frame through frames.tsv. No wall-clock action mapping invented."
+      },
+      "scanAtlas": "D:/sv_client/game-cli/.ai-debug/video-analysis/review/quick/timeline-atlas-01.jpg",
+      "scanIndex": "D:/sv_client/game-cli/.ai-debug/video-analysis/review/quick/timeline-atlas-01.txt",
+      "inspectAtlas": "D:/sv_client/game-cli/.ai-debug/video-analysis/review/quick/event-atlas-0002150-0004100ms.jpg",
+      "inspectIndex": "D:/sv_client/game-cli/.ai-debug/video-analysis/review/quick/event-atlas-0002150-0004100ms.txt",
+      "visibleProcess": [
+        {
+          "seconds": [
+            0.0,
+            1.2
+          ],
+          "observation": "Home HUD disappears, map appears, then scroll-style stage selection opens."
+        },
+        {
+          "seconds": [
+            1.2,
+            2.2
+          ],
+          "observation": "Stage panel closes and view returns to town without normal Home HUD while preparing gathering."
+        },
+        {
+          "seconds": [
+            2.276,
+            3.534
+          ],
+          "observation": "Bottom gathering panel rises initially blank, then column frames/text, portraits, empty-slot markers and charge button appear in stages."
+        },
+        {
+          "seconds": [
+            3.534,
+            5.1
+          ],
+          "observation": "Three-column gathering panel complete, characters gather in town, portal appears; final sampled transition returns to Home HUD."
+        }
+      ],
+      "scopedVisualFinding": "No persistent missing portrait/material, clipped charge/back button or lingering gathering panel is apparent in sampled complete states. Visible staged construction is tracked separately as an unresolved U6 observation. This short clip does not establish combat/death/HUD, endpoint resize or transaction UI pass."
+    },
+    {
+      "id": "V02-LEGACY-REWARD",
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-184237-party-construction-boundaries/legacy-reward-video/review.mp4",
+      "sha256FromVideoManifest": "023fa2d0f5a9cef61d9decf755e3aa4dee4ce2e59c34d7b6bb51660588b5dcec",
+      "sourceManifestSha256": "bdb2e4c7e2bd3707f39fc9bc7d7a9d7c0284cd267f0624498d797ff83a7ce420",
+      "source": "client/Library/MW024Visual/298ba8ec31af42a0a85ece4ca30a2927",
+      "closedEvidence": "Existing video.json exit=0 and actual-timestamp source manifest; stable closed local mp4 decoded successfully.",
+      "decoded": {
+        "durationSeconds": 3.12,
+        "width": 720,
+        "height": 1280,
+        "fps": 17.949
+      },
+      "timeMapping": {
+        "captureStartRealtime": 16.1949272,
+        "startUiTime": 16.18660530001216,
+        "startFrame": 143,
+        "sourceFramesTsv": "client/Library/MW024Visual/298ba8ec31af42a0a85ece4ca30a2927/frames.tsv"
+      },
+      "scanAtlas": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/.ai-debug/video-analysis/legacy-reward/quick/timeline-atlas-01.jpg",
+      "scanIndex": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/.ai-debug/video-analysis/legacy-reward/quick/timeline-atlas-01.txt",
+      "visibleProcess": [
+        {
+          "seconds": [
+            0.0,
+            1.1
+          ],
+          "observation": "Town with top completion notification, several reward-looking particles near town center; notification slides/fades away."
+        },
+        {
+          "seconds": [
+            1.1,
+            3.009
+          ],
+          "observation": "Home HUD remains, top notification is cleared; no reward panel or persistent effect covers controls in sampled frames."
+        }
+      ],
+      "scopedVisualFinding": "Reward feedback clears in this clip; no obvious persistent HUD obstruction. Clip begins in town and cannot by itself prove result-page-to-town transition, exact particle reward identity or receipt correctness. Filename legacy refers to input scenario, not proof of an old product candidate."
+    },
+    {
+      "id": "V02-GPU-PREFLIGHT",
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-184237-party-construction-boundaries/gpu-frame-preflight-video/review.mp4",
+      "sha256FromVideoManifest": "df90d4c6bc3b5216098e779732e3ed31d6355893db3fb88720aebe86fb5ee009",
+      "sourceManifestSha256": "148f6c5fd1dfda871d30a0cb3c68854cae3930ae3fce586b75dee44014706498",
+      "source": "client/Library/MW024Visual/51b03876ced3400aa286253df9a5d5dc",
+      "closedEvidence": "Existing video.json exit=0; stable closed local mp4 decoded successfully.",
+      "decoded": {
+        "durationSeconds": 1.64,
+        "width": 720,
+        "height": 1280,
+        "fps": 20.122
+      },
+      "timeMapping": {
+        "captureStartRealtime": 14.99223,
+        "startUiTime": 14.972963299995172,
+        "startFrame": 90,
+        "sourceFramesTsv": "client/Library/MW024Visual/51b03876ced3400aa286253df9a5d5dc/frames.tsv"
+      },
+      "scanAtlas": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/.ai-debug/video-analysis/gpu-preflight/quick/timeline-atlas-01.jpg",
+      "scanIndex": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/.ai-debug/video-analysis/gpu-preflight/quick/timeline-atlas-01.txt",
+      "visibleProcess": [
+        {
+          "seconds": [
+            0.0,
+            1.541
+          ],
+          "observation": "Stable town and Home HUD with minor rendered character movement; no UI operation present."
+        }
+      ],
+      "scopedVisualFinding": "Capture content preflight only; not a transaction, battle or lifecycle acceptance."
+    }
+  ],
+  "confirmedProductDefects": [
+    {
+      "id": "V02-EQUIP-01",
+      "severity": "P2",
+      "classification": "current-live-confirmed",
+      "candidate": "s5-party-candidate-02"
+    },
+    {
+      "id": "V02-EQUIP-02",
+      "severity": "P2",
+      "classification": "current-live-confirmed",
+      "candidate": "s5-party-candidate-02"
+    },
+    {
+      "id": "V02-EQUIP-03",
+      "severity": "P1",
+      "classification": "current-live-confirmed",
+      "candidate": "s5-party-candidate-02"
+    }
+  ],
+  "observationsRequiringCorrelation": [
+    {
+      "id": "V02-OBS-01",
+      "status": "closed-source-explained-expected-staged-entrance",
+      "severity": "not-a-product-defect",
+      "videoId": "V02-GATHER",
+      "seconds": [
+        2.276,
+        3.534
+      ],
+      "visibleFact": "Large lower panel is visible with almost no content for several sampled frames (2.276–2.653); columns/text then arrive (2.779–3.031), portraits/slot markers (3.156–3.408), charge button appears by 3.408–3.534.",
+      "reproductionState": "Stage-selection return into actual gathering in the existing frozen-gathering recording; no new reproduction run requested.",
+      "expectationSource": "NEXT-BATTLE-RESOURCE-UI U6 state/timing and smooth continuous transition requirement; exact original transition intent not established by this clip.",
+      "impact": [
+        "U6"
+      ],
+      "needed": "No new run required for this observation; retain source/action/atlas evidence.",
+      "resolution": {
+        "source": "tools/first-battle/fidelity/exact/source-ui.json",
+        "sourceSha256": "5aa60ebc786657a7a44547cee8c9fd0c42fdadc402f3cb6d3cbeeecfa43e5e13",
+        "bindingSource": "tools/multi-party-battle/b/battle-input-v9/bindings.json:2114",
+        "expectedSourceSha256": "5aa60ebc786657a7a44547cee8c9fd0c42fdadc402f3cb6d3cbeeecfa43e5e13",
+        "originalTransition": "GatherHeroPage.in: n51 background slides y1560→982 in0.533333s; team0/team1/team2 scale begins0.533333/0.6/0.7s for0.4s; header at0.6s; back at0.8s and enter at0.866667s. GatherHead.in icon begins0.875s; GatherTeam.join staggers members by0.125s.",
+        "actualConsumer": "client/Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs:801 TickGather",
+        "actualMechanism": "Panel slides867 authored canvas units (=578 source*1.5) over0.533333s; groups delayed0.533333/0.6/0.7s then scale0.4s; header/back/depart delayed0.6/0.8/0.866667s; memberHeadEntrance applied per-slot join time. This explicitly produces the observed blank panel then progressive content; not exposed incomplete asynchronous binding.",
+        "originalConsumer": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIGatherHeroView.cs OnInitialize/OnShow: source in transition; initializes teams, gathering readiness controls and camera focus.",
+        "existingActionLog": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-190008-party-fast-and-freeze/unity.jsonl",
+        "actionMappingUtc": {
+          "begin": "2026-12-04T11:01:00.239366+00:00",
+          "gatherRealButton": "2026-12-04T11:01:02.415686+00:00",
+          "backRealButton": "2026-12-04T11:01:05.332486+00:00",
+          "end": "2026-12-04T11:01:05.512515+00:00"
+        },
+        "conclusion": "Observed staging is explained by matching source transition and current explicit timing. Close this observation without a product patch or replay; do not use it to invalidate passed evidence."
+      }
+    }
+  ],
+  "equipmentUiReview": {
+    "currentCandidateVideoFound": true,
+    "historicalOverflowLead": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/poor-buyer-feedback.png",
+    "leadText": "出售并装备 · 113金币",
+    "currentOverflowReproduced": "yes-current-candidate02-live-trade5.539-6.271-and6.710-6.857",
+    "gatesPendingCurrentContinuousReview": [],
+    "note": "Existing E01–E06 business acceptance and buyer-list geometry do not prove confirmation-button fit. Historical screenshot is a directed lead, not current-candidate failure evidence. M/R-live own corrections to shared UI-REVIEW; this reviewer did not edit their records.",
+    "historicalImagesActuallyViewed": 8,
+    "currentStaticFindings": [
+      "V02-EQUIP-01",
+      "V02-EQUIP-02"
+    ],
+    "currentConfirmedFindings": [
+      "V02-EQUIP-01",
+      "V02-EQUIP-02",
+      "V02-EQUIP-03"
+    ],
+    "gatesFailedPendingBatchFix": [
+      "U1",
+      "U4",
+      "U5",
+      "U6"
+    ]
+  },
+  "coverageGapsForLiveQueue": [
+    {
+      "scope": "equipment-ui",
+      "states": [
+        "recipe selection",
+        "craft/material confirmation",
+        "shelf selection",
+        "buyer list and scrolling",
+        "sell-and-equip confirmation with full price",
+        "insufficient coins",
+        "insufficient materials",
+        "cancel/back",
+        "post-sale refresh"
+      ],
+      "note": "Record connected reachable UI states on protected legal checkpoints; no unrelated I01 replay."
+    },
+    {
+      "scope": "equipment-adaptation",
+      "states": [
+        "1080x1920 endpoint",
+        "1080x2400 endpoint",
+        "safe-area endpoints",
+        "resize round-trip state and real target click"
+      ],
+      "note": "720x1280 output is an encoded 9:16 frame size, not proof of runtime canvas/safe-area state. Correlate existing resolution logs and new segment metadata."
+    },
+    {
+      "scope": "battle-visible-process",
+      "states": [
+        "two identifiable members",
+        "personal health bars",
+        "hits and death with survivor progression",
+        "skill effects and targets",
+        "wave/result transition"
+      ],
+      "note": "No closed battle video found in current local inventory; keep existing business/data evidence valid and queue only still-required dynamic coverage."
+    },
+    {
+      "scope": "reward-return",
+      "states": [
+        "result page",
+        "actual return transition",
+        "normal town input after return"
+      ],
+      "note": "Existing 3.12s clip covers town reward feedback only; it is not the entire result-to-town process."
+    }
+  ],
+  "environmentTest": {
+    "excludeAsProductDefect": "User-authorized temporary 5s nonactivating occlusion-window capture test, if it intersects any desktop recording.",
+    "reviewedHere": false,
+    "reason": "Reviewed clips are native Game View frame encodes; no occluder appears. No desktop/window operations performed."
+  },
+  "sharedAcceptanceCountChangedByThisReviewer": false,
+  "nextAction": "M deduplicates three equipment UI failures with batch defects, B prepares isolated minimum fix; after shared Unity handoff integrate once/freeze candidate and R-live records affected states; independent R-video reviews new closed clips. Keep current valid economics/I01 evidence by impact.",
+  "equipmentIndependentReview": {
+    "status": "batch-current-live-review-complete-three-confirmed-ui-defects-awaiting-batch-fix",
+    "readOnly": true,
+    "imagesActuallyViewed": [
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/poor-buyer-feedback.png",
+        "sha256": "6658b26302e6a330425501fedd763e04076bc81455a6da36a34d61ca573fa3c4",
+        "evidenceScope": "historical-candidate-live-image",
+        "observed": "Old live screenshot: sell-and-equip 113-gold text extends across orange button border; craft title and formula materials remain visible despite a selling operation; no buyer name/wallet visibly identifies recipient."
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/missing-one-material-feedback.png",
+        "sha256": "8691e1e20b6aec5697798a03fea3cf4fdd5fda4ef72c5ccbac50b728cad55aec",
+        "evidenceScope": "historical-candidate-live-image",
+        "observed": "Old live screenshot: copper 11/12 marked red, other costs green, insufficient-material feedback readable; short confirm-forge label fits orange button. No pointer/lifecycle conclusion from still image."
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/wrong-profession-feedback.png",
+        "sha256": "b0dcde0294efd7c080253602b1a580c9865c0e0e53304d7ed2b1f86dcdc7e951",
+        "evidenceScope": "historical-candidate-live-image",
+        "observed": "Old live screenshot: wrong-profession feedback readable; same long sell-and-equip label crosses orange border. Still titled forge with formula costs and no visible recipient."
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/1920-full-buyers.png",
+        "sha256": "0fdf982bc6dda661a4f0cd70ca4d53cdfcee24d07e070d961a1a62ea7679f3ab",
+        "evidenceScope": "earlier-062-candidate-buyer-list-only",
+        "observed": "Buyer rows: names, wallets, equipment-tier labels and first two trade buttons readable. Third row partially clipped by scroll viewport above bottom navigation; this can be normal scrolling, not itself a defect. Does not show confirmation modal."
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/1920-safe-buyers.png",
+        "sha256": "d299c7a5f0c5bbb1e0f95ec77267ebee1a04671e358595de7d2ae0bd68d32baf",
+        "evidenceScope": "earlier-062-candidate-buyer-list-only",
+        "observed": "Buyer list visible with safe-area layout: first two rows readable, lower row partly clipped at viewport. Need current continuous scroll and actual click; no modal-fit proof."
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/2400-full-buyers.png",
+        "sha256": "ba551537ebb23c176ce7837342b099a0b350aaa274473af13be8f7a21d4c1675",
+        "evidenceScope": "earlier-062-candidate-buyer-list-only",
+        "observed": "Four visible buyer rows, labels and trade buttons fit viewport; recommendation wraps visibly. Does not show confirmation modal or transitions."
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/2400-safe-buyers.png",
+        "sha256": "584e7e922923c92661d17650cc9a6dfdb89febffb65fc603f61ba9e3ac3822e5",
+        "evidenceScope": "earlier-062-candidate-buyer-list-only",
+        "observed": "Four visible buyer rows fit available area; bottom navigation remains visible. No obvious persistent text overlap in shown list. This is list scope only."
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-180017-party-natural-I01-prefix/natural-two-real-equipped-owners.png",
+        "sha256": "48f080328c40a3166c554612f9c8ddae5a6337641f8180022f9f01fa93c6a20f",
+        "evidenceScope": "candidate02-live-image-post-sale-refresh-only",
+        "observed": "Current candidate natural-chain screenshot actually shows an empty trading shelf, stock title, and completed-trade feedback; it does not display the buyer rows or both equipment owners despite its filename."
+      }
+    ],
+    "targetedFrozenFileHashChecks": [
+      {
+        "path": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab",
+        "frozenSha256": "82911182255f3ad39634eeccf61d67ab9169453d8c1e8d71ef38a58891847f29",
+        "actualSha256": "82911182255f3ad39634eeccf61d67ab9169453d8c1e8d71ef38a58891847f29",
+        "match": true
+      },
+      {
+        "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+        "frozenSha256": "530c2b0166eeefd26327f2ad367382c144d05c117ee98671d6ef20708e31ac66",
+        "actualSha256": "530c2b0166eeefd26327f2ad367382c144d05c117ee98671d6ef20708e31ac66",
+        "match": true
+      },
+      {
+        "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs",
+        "frozenSha256": "29f5eb5a9061756dc2e8191fbc12b8a74316385c71d4910aa4bb9be5f7bf4318",
+        "actualSha256": "29f5eb5a9061756dc2e8191fbc12b8a74316385c71d4910aa4bb9be5f7bf4318",
+        "match": true
+      },
+      {
+        "path": "client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithConfirm.cs",
+        "frozenSha256": "e7bb8865ca92fcde482a7f73d387fd1ca6944d6591908cd38d3fd0097f7bc268",
+        "actualSha256": "e7bb8865ca92fcde482a7f73d387fd1ca6944d6591908cd38d3fd0097f7bc268",
+        "match": true
+      }
+    ],
+    "rulesAndReferenceStudy": {
+      "read": [
+        "AGENTS.md",
+        "client/AGENTS.md",
+        "skills/miniwow-project/SKILL.md",
+        "GameCLI/skills/oathx/development-rules/SKILL.md",
+        "GameCLI/skills/oathx/references/development/README.md",
+        "GameCLI/skills/oathx/references/development/FRAMEWORK.md",
+        "GameCLI/skills/oathx/references/development/SYSTEMS.md",
+        "GameCLI/skills/oathx/widget/SKILL.md",
+        "GameCLI/skills/oathx/widget-extension/SKILL.md"
+      ],
+      "driftCheck": {
+        "command": "python skills/oathx/references/development/index_sources.py",
+        "status": "stale",
+        "filesIndexed": 559,
+        "rawEvidenceReusedFromIndependentStaticReviewer": "client/Library/GameCLI/MultiPartyBattle/static-review-batch-02/development-source-drift.stdout.json",
+        "relevantChangedReference": "development/client/Assets/Scripts/Systems/Common/Utility/CommonText.cs",
+        "handling": "Read actual changed CommonText implementation and target overload; update conclusions here. No source-study baseline refresh and no shared documentation edits."
+      },
+      "mechanisms": [
+        {
+          "reference": "development CommonText.Get(int id, params object[] args) and UIShopPurchase.Invalidate/Bind",
+          "actualMechanism": "Resolve configured whole text, format dynamic values, project through VM SyncText; explicit purchase/cancel intentions remain separate from entity transaction.",
+          "productDifference": "Target CommonText.Get(int) has no formatting overload, so UIBlacksmithConfirm uses string.Format around target CommonText.Get; this is current actual API, not assumed params overload."
+        },
+        {
+          "reference": "miniwow target com.oathx.widget Runtime/Metadata/MetadataSyncFactory.cs:108 SyncText.Sync",
+          "actualMechanism": "Only c.text = value.ToString(); does not resize rect or enable best-fit.",
+          "productDifference": "Long configured sale text must fit authored current geometry; framework binding does not provide automatic text adaptation."
+        },
+        {
+          "reference": "target UISystem.OpenWidget<T>(Action<T>, Transform=null), TryGetWidget<T>(out T), CloseWidget(Type[], Action=null, bool=false)",
+          "actualMechanism": "BlacksmithSystem reuses live noncached confirmation via TryGetWidget, initializes through completion callback, closes using type array/immediate. UIWidget.Ref binds metadata to typed VM.",
+          "productDifference": "No new page loader or binding mechanism proposed; still need current pointer/modal/lifecycle recording."
+        },
+        {
+          "reference": "original decompiled Zombie/UIForgeView.OnShow, ChangeMaterialNum, OnClickForgeBtn",
+          "actualMechanism": "Forge-only page displays formula materials, quantity and item icon; red/green availability from inventory; validates all recipe materials before request.",
+          "productDifference": "Local product reuses confirmation for both forge and immediate sale. Forge title/formula costs should not silently describe an equipment-sale transaction."
+        },
+        {
+          "reference": "original decompiled Zombie/UIShopHeroCom.Refresh/OnClickDealBtn and UIEquipmentDealView.OnShow/OnRenderDealList/OnClickDealBtn",
+          "actualMechanism": "Buyer row shows hero identity/wallet and opens hero-specific EquipmentDealPage; deal page projects hero name, level/trade/icon/power/gold, current equipment and candidate sale price, checks buyer gold and reports insufficiency.",
+          "productDifference": "Local first-stage sale is immediate with explicit confirmation rather than original pickup movement; limited forge README records that adaptation. This does not justify hiding recipient identity or displaying manufacture costs as sale costs. Full original affix/upgrade/pickup behavior is not newly required."
+        }
+      ]
+    },
+    "findings": [
+      {
+        "id": "V02-EQUIP-01",
+        "title": "Long sale-confirmation text exceeds authored button width",
+        "severity": "P2",
+        "classification": "current-live-confirmed",
+        "currentLiveReproduced": true,
+        "candidate": "s5-party-candidate-02",
+        "affectedGates": [
+          "U1",
+          "U5"
+        ],
+        "relatedCases": [
+          "I05"
+        ],
+        "historicalEvidence": [
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/poor-buyer-feedback.png",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/wrong-profession-feedback.png"
+        ],
+        "currentEvidence": {
+          "prefab": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab:1193",
+          "generator": "tools/blacksmith-ui/UIBlacksmithConfirm.json",
+          "binding": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs:48",
+          "textConfig": "client/Assets/Data/Jsons/Excels/LanguageConfig.bytes:198",
+          "facts": "ConfirmText width380 height80 font40, bestFit=false, horizontalOverflow=Overflow; parent button width420. Configured text is 出售并装备 · {0}金币. SyncText only assigns text. Targeted prefab/C#/VM/System hashes match frozen candidate."
+        },
+        "expected": "Full configured action and actual price remain inside visible button with readable stable layout at supported endpoints.",
+        "nextValidation": "After M batch integration/new freeze, repeat affected sale modal and supported endpoint/safe/roundtrip states together with batch layout fix; reuse unaffected economic/natural-chain evidence.",
+        "status": "failed-pending-batch-fix",
+        "currentVideoEvidence": {
+          "video": "V02-EQUIP-TRADE",
+          "intervalsSeconds": [
+            [
+              5.539,
+              6.271
+            ],
+            [
+              6.71,
+              6.857
+            ]
+          ],
+          "fullFrameSeconds": 5.832,
+          "runtimeGeometry": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201136-party-trade/actual-sell-modal-geometry.json"
+        }
+      },
+      {
+        "id": "V02-EQUIP-02",
+        "title": "Sale confirmation presents forge costs while buyer identity/wallet target is hidden",
+        "severity": "P2",
+        "classification": "current-live-confirmed",
+        "currentLiveReproduced": true,
+        "candidate": "s5-party-candidate-02",
+        "affectedGates": [
+          "U1",
+          "U4",
+          "U6"
+        ],
+        "relatedCases": [
+          "E01",
+          "E02"
+        ],
+        "businessCasesReopened": false,
+        "historicalEvidence": [
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/poor-buyer-feedback.png",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/wrong-profession-feedback.png"
+        ],
+        "currentEvidence": {
+          "prefab": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab:731",
+          "metadata": "client/Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab:2350",
+          "binding": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs:32",
+          "facts": "PopupTitle stays 打造 and MaterialTitle stays 消耗材料. Invalidate chooses Sell action and hides only QuantityVisible; then still unconditionally fills Materials with recipe manufacturing costs. Sale recipient name and hero-gold text is assigned to vm.Cost, whose metadata points to inactive Cost GO with 1x1 rect/font1. No alternate visible target or sale-mode title/material visibility binding exists in reviewed VM/prefab."
+        },
+        "expectedSource": "Original UIEquipmentDealView.OnShow visibly projects selected hero name and gold; current local explicit-sale intent must distinguish its payer/price from manufacture inputs.",
+        "expected": "Sell confirmation identifies the actual buyer/payer and sale price, with titles and visible cost information matching the selected transaction. Preserve approved immediate local sale and existing original assets; no full new trade framework required.",
+        "nextValidation": "After M batch integration/new freeze, repeat affected sale modal and supported endpoint/safe/roundtrip states together with batch layout fix; reuse unaffected economic/natural-chain evidence.",
+        "status": "failed-pending-batch-fix",
+        "currentVideoEvidence": {
+          "video": "V02-EQUIP-TRADE",
+          "intervalsSeconds": [
+            [
+              5.539,
+              6.271
+            ],
+            [
+              6.71,
+              6.857
+            ]
+          ],
+          "fullFrameSeconds": 5.832,
+          "runtimeGeometry": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201136-party-trade/actual-sell-modal-geometry.json"
+        }
+      },
+      {
+        "id": "V02-EQUIP-03",
+        "title": "Recipe and stock card area positioned below visible panel and obscured by footer",
+        "severity": "P1",
+        "classification": "current-live-confirmed",
+        "status": "failed-pending-batch-fix",
+        "currentLiveReproduced": true,
+        "candidate": "s5-party-candidate-02",
+        "affectedGates": [
+          "U1",
+          "U4",
+          "U5",
+          "U6"
+        ],
+        "relatedCases": [
+          "I05"
+        ],
+        "businessCasesReopened": false,
+        "currentVideoEvidence": [
+          {
+            "video": "V02-EQUIP-RECIPE",
+            "intervalsSeconds": [
+              [
+                0.207,
+                0.742
+              ],
+              [
+                2.9,
+                3.052
+              ]
+            ],
+            "fullFrameSeconds": 0.688
+          },
+          {
+            "video": "V02-EQUIP-TRADE",
+            "intervalsSeconds": [
+              [
+                0.4,
+                0.7
+              ],
+              [
+                1.8,
+                2.2
+              ],
+              [
+                2.6,
+                4.8
+              ],
+              [
+                6.418,
+                6.564
+              ]
+            ],
+            "scope": "Same placement visible for recipe and actual stock item"
+          },
+          {
+            "video": "V02-EQUIP-LAYOUT",
+            "intervalsSeconds": [
+              [
+                0.311,
+                1.399
+              ]
+            ],
+            "scope": "Dedicated read-only initial-position/raycast confirmation; no transaction"
+          }
+        ],
+        "visibleFact": "Large empty region under catalog title, recipe/stock card icons appear only at bottom and their names/prices/action regions are hidden behind bottom navigation; fifth recipe below screen. This persists at initial scrollTop, not merely a clipped partial row while scrolling.",
+        "geometryEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201728-party-recipe-layout/actual-recipes-layout-before-selection.json",
+        "runtimeFacts": "1920full normalized1; Entries viewport y[-196.5,488.5], content[-198.5,488.5]; first row card151..488.5 with selectClick8.5..346; fifth110005 card-198.5..139, SelectClick-341..-3.5 entirely offscreen so no hit. Heroes viewport184.5..864.5.",
+        "expected": "Actual recipe/stock list starts in intended available panel below heading; card identity/price/action reachable with valid scrolling within viewport above footer, all five recipes accessible.",
+        "repairDirection": "Correct existing Entries/Viewport/Content anchoring/initialization using established list mechanism and formal authoring inputs; preserve stable row IDs and current legal transactions. Do not replace original page or create a new list framework.",
+        "nextValidation": "After batch fix record recipe/stock at1920/2400+safe and resize return, first/last row scroll and real pointer target, plus affected sell modal. No I01 replay for unrelated unchanged business."
+      }
+    ],
+    "stateCoverage": [
+      {
+        "state": "recipe selection",
+        "historicalVisibleEvidence": "Not supplied by the 8 viewed screenshots; current generated page exists but not signed from static data.",
+        "currentContinuousEvidence": "Covered by current8 segment index above; failed UI findings remain open. Existing data assertions continue under R-live."
+      },
+      {
+        "state": "forge/material confirmation and material insufficiency",
+        "historicalVisibleEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/missing-one-material-feedback.png",
+        "currentContinuousEvidence": "Covered by current8 segment index above; failed UI findings remain open. Existing data assertions continue under R-live.",
+        "observation": "Historical material amounts/feedback readable; no transient, quantity interaction or modal assertion inferred."
+      },
+      {
+        "state": "shelf selection",
+        "historicalVisibleEvidence": "Only underlying dimmed shelf in old modal images.",
+        "currentContinuousEvidence": "Covered by current8 segment index above; failed UI findings remain open. Existing data assertions continue under R-live."
+      },
+      {
+        "state": "buyer list",
+        "historicalVisibleEvidence": [
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/1920-full-buyers.png",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/1920-safe-buyers.png",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/2400-full-buyers.png",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/2400-safe-buyers.png"
+        ],
+        "currentContinuousEvidence": "Covered by current8 segment index above; failed UI findings remain open. Existing data assertions continue under R-live.",
+        "observation": "Endpoint list images look readable in visible rows; clipped partial row needs scroll evidence rather than automatic failure."
+      },
+      {
+        "state": "sell-and-equip confirmation",
+        "historicalVisibleEvidence": [
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/poor-buyer-feedback.png",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/wrong-profession-feedback.png"
+        ],
+        "currentContinuousEvidence": "Covered by current8 segment index above; failed UI findings remain open. Existing data assertions continue under R-live.",
+        "observation": "Historical overflow and transaction-description mismatch; current static risk/defect above."
+      },
+      {
+        "state": "insufficient hero coins / wrong profession",
+        "historicalVisibleEvidence": [
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/poor-buyer-feedback.png",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-125025-062-boundaries/wrong-profession-feedback.png"
+        ],
+        "currentContinuousEvidence": "Covered by current8 segment index above; failed UI findings remain open. Existing data assertions continue under R-live."
+      },
+      {
+        "state": "cancel/back and modal input blocking",
+        "historicalVisibleEvidence": "Existing independent E/U raycast logs retained by R-live, no continuous motion evidence in viewed stills.",
+        "currentContinuousEvidence": "Covered by current8 segment index above; failed UI findings remain open. Existing data assertions continue under R-live.",
+        "observation": "Close X visible in historical images; click success and no modal penetration cannot be proved by appearance."
+      },
+      {
+        "state": "post-sale refresh",
+        "historicalVisibleEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-180017-party-natural-I01-prefix/natural-two-real-equipped-owners.png",
+        "currentContinuousEvidence": "Covered by current8 segment index above; failed UI findings remain open. Existing data assertions continue under R-live.",
+        "observation": "Current natural screenshot confirms visible empty shelf and completion feedback only, not both owner rows."
+      },
+      {
+        "state": "1920/2400 + safe area + resize round-trip",
+        "historicalVisibleEvidence": [
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/1920-full-buyers.png",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/1920-safe-buyers.png",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/2400-full-buyers.png",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-130835-062-ui/2400-safe-buyers.png"
+        ],
+        "currentContinuousEvidence": "Covered by current8 segment index above; failed UI findings remain open. Existing data assertions continue under R-live.",
+        "observation": "Buyer-list endpoints available historically; confirmation endpoints and resized reopen/real clicks remain unproven."
+      }
+    ],
+    "acceptanceImpact": "Do not retain an unqualified equipment U1/U4/U5/U6 whole-UI passed conclusion from business E01–E06 or buyer-list geometry. Preserve unaffected transaction evidence; no shared matrix was edited. UI live confirmation remains incomplete and static findings return to M in this single batch.",
+    "additionalOfflineCoverage": {
+      "filesRead": [
+        "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs",
+        "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithHero.cs",
+        "client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs:Cancel",
+        "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs:OnSelect/OnSelectHero/OpenConfirmation/OnAction/OnCancel/RefreshBlacksmith/CloseConfirmation/CloseBlacksmith",
+        "client/Assets/Editor/MiniwowBlacksmithSetup.cs:Configure/BindAnchors/BindList",
+        "client/Assets/Editor/MiniwowUiPolishSetup.cs:BindForge"
+      ],
+      "observedMechanisms": [
+        "Recipe/shelf rows retain stable IDs; refreshed through VList, not list position identity.",
+        "Buyer row click submits its actual VM heroId; current selected hero survives Cancel because Cancel clears recipe/equipment/quantity only.",
+        "Quantity group hidden in Sell includes quantity/max/slider; material list itself remains visible (V02-EQUIP-02).",
+        "Modal shade authored full stretch and raycastTarget=true; appearance/static config does not substitute live no-penetration check.",
+        "CloseConfirmation cancels pending selection and immediately closes noncached page; close facility closes both pages and releases presentation ownership.",
+        "Production coroutine stops on Deactive and later feedback; close/reopen/current transition still pending dynamic recording.",
+        "Modal content center anchors and main footer/bottom feedback anchors are present; no new static endpoint geometry defect asserted."
+      ],
+      "additionalConfirmedDefectsBeyondTwo": 0,
+      "authoringReapplyRisk": "MiniwowUiPolishSetup.BindForge:88 explicitly hides Cost; tools/blacksmith-ui/UIBlacksmithConfirm.json authors1x1/font1. A batch fix must preserve intended formal authoring/binding inputs, not only edit prefab geometry."
+    },
+    "currentVideosActuallyReviewed": [
+      {
+        "id": "V02-EQUIP-RECIPE",
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-200818-party-recipe/recipe-video/review.mp4",
+        "sha256": "188ed6cabc879b8c7481b2f4564eb6b532936d8c4fc69ee8ef907c637826b743",
+        "sourceManifestSha256": "d76372c6ecda75940fa410af7dba17143784ee54f84a073662ac127d75d29a2b",
+        "closed": true,
+        "encodedBy": "/root/r_video using existing tools/chapter-one-closeout/acceptance/encode_recording.py",
+        "sourceFramesUnchanged": true,
+        "actualTimestamps": true,
+        "viewingOnlyVerticalFlip": true,
+        "seconds": 3.84,
+        "timelineAtlas": ".ai-debug/video-analysis/200818-equipment-recipe/quick/timeline-atlas-01.jpg",
+        "timelineIndex": ".ai-debug/video-analysis/200818-equipment-recipe/quick/timeline-atlas-01.txt",
+        "clock": {
+          "captureStartRealtime": 17.4296169,
+          "startUiTime": 17.41407669999171,
+          "startFrame": 80,
+          "tsvColumns": [
+            "captureRealtime",
+            "file",
+            "frame",
+            "uiTime"
+          ]
+        },
+        "sourceFramesTsv": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\15c97d3677774fb7a2061766138d796b\\frames.tsv",
+        "scope": "1920full; ordinary entry→recipe→material modal→real insufficient material rejection→cancel→town"
+      },
+      {
+        "id": "V02-EQUIP-TRADE",
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201136-party-trade/trade-video/review.mp4",
+        "sha256": "399e12fb8aa5bb94fcfa443727df8222f79b9bc288de5328115b0e5cecdaad44",
+        "sourceManifestSha256": "b00e17e970ca9e4c13ddb6e28da4c250078209be3af43bd56574ebb8cbec7106",
+        "closed": true,
+        "encodedBy": "/root/r_video using existing tools/chapter-one-closeout/acceptance/encode_recording.py",
+        "sourceFramesUnchanged": true,
+        "actualTimestamps": true,
+        "viewingOnlyVerticalFlip": true,
+        "seconds": 8.96,
+        "timelineAtlas": ".ai-debug/video-analysis/201136-equipment-trade/quick/timeline-atlas-01.jpg",
+        "timelineIndex": ".ai-debug/video-analysis/201136-equipment-trade/quick/timeline-atlas-01.txt",
+        "clock": {
+          "captureStartRealtime": 16.9239731,
+          "startUiTime": 16.91452210000716,
+          "startFrame": 77,
+          "tsvColumns": [
+            "captureRealtime",
+            "file",
+            "frame",
+            "uiTime"
+          ]
+        },
+        "sourceFramesTsv": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\a8e8017f8e364b39b2f7f63a0fb0cfef\\frames.tsv",
+        "scope": "1920full; recipe cancel/reopen→craft→natural production feedback→shelf→buyer selection→sale modal→blocked lower click→cancel/reopen→sale→buyer refresh→town"
+      },
+      {
+        "id": "V02-EQUIP-1920-full-3048717636177300",
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201434-party-adaptation/equipment-modal-1920-full-3048717636177300-video/review.mp4",
+        "sha256": "2f4c1a0be7962e516d4e9c84c47dfac12f5487688e5809fc1d049300e2c35707",
+        "sourceManifestSha256": "ba253ba0c711ff56e83ecc8f15e1f0ff593214ee48af5f94442fe38063d23df8",
+        "closed": true,
+        "encodedBy": "/root/r_video using existing tools/chapter-one-closeout/acceptance/encode_recording.py",
+        "sourceFramesUnchanged": true,
+        "actualTimestamps": true,
+        "viewingOnlyVerticalFlip": true,
+        "seconds": 2.84,
+        "timelineAtlas": ".ai-debug/video-analysis/201434-equipment-modal-1920-full-3048717636177300/quick/timeline-atlas-01.jpg",
+        "timelineIndex": ".ai-debug/video-analysis/201434-equipment-modal-1920-full-3048717636177300/quick/timeline-atlas-01.txt",
+        "clock": {
+          "captureStartRealtime": 18.271759,
+          "startUiTime": 18.259116799992626,
+          "startFrame": 122,
+          "tsvColumns": [
+            "captureRealtime",
+            "file",
+            "frame",
+            "uiTime"
+          ]
+        },
+        "sourceFramesTsv": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\15eb86c135c243b5a8a3428fbc7c141f\\frames.tsv",
+        "scope": "Stable indicated endpoint/safe area; buyer→stock selection→sale modal→112 personal gold insufficient for113→cancel; last1920 is resize return",
+        "modalIntervalSeconds": [
+          0.497,
+          2.236
+        ],
+        "geometry": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201434-party-adaptation/equipment-modal-1920-full-3048717636177300-geometry.json",
+        "visualFinding": "No new persistent modal offscreen/cancel obstruction apparent. Sale title/material/hidden payer and long-label overflow remain same defects. 2400 preserves full encoded1600px height; no bottom cropping to1280."
+      },
+      {
+        "id": "V02-EQUIP-1920-safe-3048720852650300",
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201434-party-adaptation/equipment-modal-1920-safe-3048720852650300-video/review.mp4",
+        "sha256": "3e7420deca8fe4e2c4927d0ad4f301df74b8a0622796199319d0f4f9c784e1d7",
+        "sourceManifestSha256": "038003eb331688ecc43ed0ed3c489ecec476f712d8c64fcbf783801455c37140",
+        "closed": true,
+        "encodedBy": "/root/r_video using existing tools/chapter-one-closeout/acceptance/encode_recording.py",
+        "sourceFramesUnchanged": true,
+        "actualTimestamps": true,
+        "viewingOnlyVerticalFlip": true,
+        "seconds": 2.68,
+        "timelineAtlas": ".ai-debug/video-analysis/201434-equipment-modal-1920-safe-3048720852650300/quick/timeline-atlas-01.jpg",
+        "timelineIndex": ".ai-debug/video-analysis/201434-equipment-modal-1920-safe-3048720852650300/quick/timeline-atlas-01.txt",
+        "clock": {
+          "captureStartRealtime": 21.4863682,
+          "startUiTime": 21.47536090000358,
+          "startFrame": 299,
+          "tsvColumns": [
+            "captureRealtime",
+            "file",
+            "frame",
+            "uiTime"
+          ]
+        },
+        "sourceFramesTsv": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\31ac2f03216042ba862f78c404000a2e\\frames.tsv",
+        "scope": "Stable indicated endpoint/safe area; buyer→stock selection→sale modal→112 personal gold insufficient for113→cancel; last1920 is resize return",
+        "modalIntervalSeconds": [
+          0.6,
+          2.109
+        ],
+        "geometry": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201434-party-adaptation/equipment-modal-1920-safe-3048720852650300-geometry.json",
+        "visualFinding": "No new persistent modal offscreen/cancel obstruction apparent. Sale title/material/hidden payer and long-label overflow remain same defects. 2400 preserves full encoded1600px height; no bottom cropping to1280."
+      },
+      {
+        "id": "V02-EQUIP-2400-full-3048724113137900",
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201434-party-adaptation/equipment-modal-2400-full-3048724113137900-video/review.mp4",
+        "sha256": "07f6e4a407e115964969305e2b32be654a0782892b2962958c26c2000ff3db21",
+        "sourceManifestSha256": "1af9ced4b3267a7c978a31dddf7f7a563b69d0cec335d2e8a355a879310e5325",
+        "closed": true,
+        "encodedBy": "/root/r_video using existing tools/chapter-one-closeout/acceptance/encode_recording.py",
+        "sourceFramesUnchanged": true,
+        "actualTimestamps": true,
+        "viewingOnlyVerticalFlip": true,
+        "seconds": 2.68,
+        "timelineAtlas": ".ai-debug/video-analysis/201434-equipment-modal-2400-full-3048724113137900/quick/timeline-atlas-01.jpg",
+        "timelineIndex": ".ai-debug/video-analysis/201434-equipment-modal-2400-full-3048724113137900/quick/timeline-atlas-01.txt",
+        "clock": {
+          "captureStartRealtime": 24.7476616,
+          "startUiTime": 24.742362999997567,
+          "startFrame": 487,
+          "tsvColumns": [
+            "captureRealtime",
+            "file",
+            "frame",
+            "uiTime"
+          ]
+        },
+        "sourceFramesTsv": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\1712057164fa4fae82a20ecdbcf9b529\\frames.tsv",
+        "scope": "Stable indicated endpoint/safe area; buyer→stock selection→sale modal→112 personal gold insufficient for113→cancel; last1920 is resize return",
+        "modalIntervalSeconds": [
+          0.7,
+          2.1
+        ],
+        "geometry": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201434-party-adaptation/equipment-modal-2400-full-3048724113137900-geometry.json",
+        "visualFinding": "No new persistent modal offscreen/cancel obstruction apparent. Sale title/material/hidden payer and long-label overflow remain same defects. 2400 preserves full encoded1600px height; no bottom cropping to1280."
+      },
+      {
+        "id": "V02-EQUIP-2400-safe-3048727212774600",
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201434-party-adaptation/equipment-modal-2400-safe-3048727212774600-video/review.mp4",
+        "sha256": "2b6bd28ed5acdf236285ab98159e2b27c304c5e8eabfa2ced2bd094943f68b5f",
+        "sourceManifestSha256": "9011439ec236f17d83c4246edaefdf2e475048a5840860e7c13a0930a86bab67",
+        "closed": true,
+        "encodedBy": "/root/r_video using existing tools/chapter-one-closeout/acceptance/encode_recording.py",
+        "sourceFramesUnchanged": true,
+        "actualTimestamps": true,
+        "viewingOnlyVerticalFlip": true,
+        "seconds": 2.96,
+        "timelineAtlas": ".ai-debug/video-analysis/201434-equipment-modal-2400-safe-3048727212774600/quick/timeline-atlas-01.jpg",
+        "timelineIndex": ".ai-debug/video-analysis/201434-equipment-modal-2400-safe-3048727212774600/quick/timeline-atlas-01.txt",
+        "clock": {
+          "captureStartRealtime": 27.84849,
+          "startUiTime": 27.842310699998052,
+          "startFrame": 652,
+          "tsvColumns": [
+            "captureRealtime",
+            "file",
+            "frame",
+            "uiTime"
+          ]
+        },
+        "sourceFramesTsv": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\89a2971522b04efd86448f89230c9e42\\frames.tsv",
+        "scope": "Stable indicated endpoint/safe area; buyer→stock selection→sale modal→112 personal gold insufficient for113→cancel; last1920 is resize return",
+        "modalIntervalSeconds": [
+          0.7,
+          2.33
+        ],
+        "geometry": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201434-party-adaptation/equipment-modal-2400-safe-3048727212774600-geometry.json",
+        "visualFinding": "No new persistent modal offscreen/cancel obstruction apparent. Sale title/material/hidden payer and long-label overflow remain same defects. 2400 preserves full encoded1600px height; no bottom cropping to1280."
+      },
+      {
+        "id": "V02-EQUIP-1920-full-3048730586086600",
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201434-party-adaptation/equipment-modal-1920-full-3048730586086600-video/review.mp4",
+        "sha256": "2440b5723deba5db328463ef888bb72ec1f29a347c82176de6432e4c3ee56201",
+        "sourceManifestSha256": "fe4c875d20029a65013e2678e06b3e837f7adc7723fed334919ad4498d8e7bda",
+        "closed": true,
+        "encodedBy": "/root/r_video using existing tools/chapter-one-closeout/acceptance/encode_recording.py",
+        "sourceFramesUnchanged": true,
+        "actualTimestamps": true,
+        "viewingOnlyVerticalFlip": true,
+        "seconds": 2.72,
+        "timelineAtlas": ".ai-debug/video-analysis/201434-equipment-modal-1920-full-3048730586086600/quick/timeline-atlas-01.jpg",
+        "timelineIndex": ".ai-debug/video-analysis/201434-equipment-modal-1920-full-3048730586086600/quick/timeline-atlas-01.txt",
+        "clock": {
+          "captureStartRealtime": 31.2195969,
+          "startUiTime": 31.2121552000026,
+          "startFrame": 826,
+          "tsvColumns": [
+            "captureRealtime",
+            "file",
+            "frame",
+            "uiTime"
+          ]
+        },
+        "sourceFramesTsv": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\5bca6100d7c24573a6e52e2882cd8438\\frames.tsv",
+        "scope": "Stable indicated endpoint/safe area; buyer→stock selection→sale modal→112 personal gold insufficient for113→cancel; last1920 is resize return",
+        "modalIntervalSeconds": [
+          0.6,
+          2.137
+        ],
+        "geometry": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201434-party-adaptation/equipment-modal-1920-full-3048730586086600-geometry.json",
+        "visualFinding": "No new persistent modal offscreen/cancel obstruction apparent. Sale title/material/hidden payer and long-label overflow remain same defects. 2400 preserves full encoded1600px height; no bottom cropping to1280."
+      },
+      {
+        "id": "V02-EQUIP-LAYOUT",
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201728-party-recipe-layout/recipe-layout-video/review.mp4",
+        "sha256": "88acd5af808b5e671aa0c6f652d94622b6fa532f7e952cbf865d9a9ffd06eab1",
+        "sourceManifestSha256": "aa13beaddb84a84fbb2a57b27db2c5eb531abc6b053a760f6f101337aed8c55c",
+        "closed": true,
+        "encodedBy": "/root/r_video using existing tools/chapter-one-closeout/acceptance/encode_recording.py",
+        "sourceFramesUnchanged": true,
+        "actualTimestamps": true,
+        "viewingOnlyVerticalFlip": true,
+        "seconds": 1.84,
+        "timelineAtlas": ".ai-debug/video-analysis/201728-equipment-recipe-layout/quick/timeline-atlas-01.jpg",
+        "timelineIndex": ".ai-debug/video-analysis/201728-equipment-recipe-layout/quick/timeline-atlas-01.txt",
+        "clock": {
+          "captureStartRealtime": 17.6971321,
+          "startUiTime": 17.688066000002436,
+          "startFrame": 76,
+          "tsvColumns": [
+            "captureRealtime",
+            "file",
+            "frame",
+            "uiTime"
+          ]
+        },
+        "sourceFramesTsv": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\37303653ddc04e8db417b3e5aac47bbd\\frames.tsv",
+        "scope": "1920full; ordinary entry→recipe initial normalized1 position read-only geometry/raycast→town, no transaction"
+      }
+    ],
+    "currentCoverageFinding": "Current connected clips cover requested recipe/material/shelf/buyer/sale confirmation/material+coin insufficiency/cancel/return/success refresh and modal endpoint/safe/resize return. Source-state/economy/raycast/Console assertions remain R-live ownership and are cited, not replaced by video.",
+    "evidenceSources": [
+      "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-200818-party-recipe/equipment-segment-result.json",
+      "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201136-party-trade/equipment-segment-result.json",
+      "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201434-party-adaptation/equipment-adaptation-result.json",
+      "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201728-party-recipe-layout/recipe-layout-result.json"
+    ],
+    "sourceProvenance": "Recipe uses byte-exact natural two-owner equipment checkpoint with legitimate0 remaining copper/shards. Trade uses legitimate repaired+10010 hand-reward24 copper/10 shards checkpoint and real manufacture. Adaptation uses that real shelf item plus explicitly declared personal-wallet112 boundary; no inventory/gate fabrication. Candidate before/after and original typed/native restore evidence remain with R-live.",
+    "additionalInspectEvidence": [
+      {
+        "video": "V02-EQUIP-RECIPE",
+        "interval": [
+          0.1,
+          0.85
+        ],
+        "atlas": ".ai-debug/video-analysis/200818-equipment-recipe/quick/event-atlas-0000100-0000850ms.jpg",
+        "index": ".ai-debug/video-analysis/200818-equipment-recipe/quick/event-atlas-0000100-0000850ms.txt",
+        "fullFrame": ".ai-debug/video-analysis/200818-equipment-recipe/quick/full-frame-000000688ms.png",
+        "reason": "Needed to distinguish hidden card names/price/action from thumbnail compression; confirmed actual footer coverage."
+      },
+      {
+        "video": "V02-EQUIP-TRADE",
+        "interval": [
+          5.1,
+          7.35
+        ],
+        "atlas": ".ai-debug/video-analysis/201136-equipment-trade/quick/event-atlas-0005100-0007350ms.jpg",
+        "index": ".ai-debug/video-analysis/201136-equipment-trade/quick/event-atlas-0005100-0007350ms.txt",
+        "fullFrame": ".ai-debug/video-analysis/201136-equipment-trade/quick/full-frame-000005832ms.png",
+        "reason": "Needed to resolve text across orange border and missing buyer details; runtime geometry independently confirms preferred426 vs rect380/button420."
+      }
+    ],
+    "remainingSpecificGaps": [
+      "No current wrong-profession video beyond old screenshot; original requirement current coin/material insufficiency is covered. Reopen only if final fix affects this branch.",
+      "No explicit buyer-list swipe/last-row click was required from these five modal clips; current buyer fifth ownership may require R-live existing scrolling/raycast evidence for full list accessibility; no invented pass.",
+      "Intermediate2160/2340 geometry evidence must be reused/cited by R-live, not claimed newly recorded here.",
+      "Post-fix fresh candidate needs affected states recorded/reviewed; this batch is defect discovery, not repaired UI acceptance."
+    ],
+    "captureObservation": "Native GPU first-frame white placeholders appear briefly around0.15/0.8s during sprite load and resolve in next frames; no additional persistent missing-texture defect declared from this alone. No screen occluder appears.",
+    "toolBoundary": "R-live reports first adaptation finish already restored original native/typed state and candidate; duplicate finally finish later rejected Editor-only tool calls. Preserve raw errors as harness cleanup issue, do not turn complete business/restore into product failure or silently erase logs."
+  },
+  "additionalDynamicReview": [
+    {
+      "id": "V02-SKILL-BATTLE-01",
+      "candidate": "s5-party-candidate-02",
+      "candidateSha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3",
+      "status": "scoped-visual-passed-no-new-confirmed-defect",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202456-party-skill-cases/battle-return-video/review.mp4",
+      "sha256": "805c3dcd80c2faf9e4a206f53cf9403b870b1c0a8d43e82592b7d4f513a7c33d",
+      "sourceManifestSha256": "89b9c77f51a2e800971adb9f36a43de1e4224e99917e0e6db2a7ceb85821ba41",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "durationSeconds": 45.96,
+      "encodedSize": [
+        720,
+        1280
+      ],
+      "runtimeResolution": [
+        1080,
+        1920
+      ],
+      "speed": 2,
+      "inputScope": "Four actually owned125/143/129/127;143 is I01 natural draw,127 acquired with one real lawful recruitment this run. Explicit skill boundary changes125/143 HP to99/226 and46/105; not a new natural-chain acceptance. Exact sources and legal roster with R-live.",
+      "formation": [
+        {
+          "number": 1,
+          "displayOrder": 3,
+          "members": [
+            {
+              "model": 125,
+              "instance": 1,
+              "health": 99,
+              "maxHealth": 226
+            },
+            {
+              "model": 143,
+              "instance": 4,
+              "health": 46,
+              "maxHealth": 105
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "displayOrder": 1,
+          "members": [
+            {
+              "model": 129,
+              "instance": 3,
+              "health": 84,
+              "maxHealth": 84
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "displayOrder": 2,
+          "members": [
+            {
+              "model": 127,
+              "instance": 2,
+              "health": 125,
+              "maxHealth": 125
+            }
+          ]
+        }
+      ],
+      "scan": {
+        "atlasBase": ".ai-debug/video-analysis/202456-skill-battle/quick/",
+        "files": [
+          "timeline-atlas-01.jpg",
+          "timeline-atlas-01.txt",
+          "timeline-atlas-02.jpg",
+          "timeline-atlas-02.txt"
+        ]
+      },
+      "inspectedIntervals": [
+        [
+          9.7,
+          13.3
+        ],
+        [
+          19.2,
+          22.2
+        ],
+        [
+          36.4,
+          40.1
+        ]
+      ],
+      "fullFramesExtracted": 0,
+      "visibleProcess": [
+        {
+          "seconds": [
+            0,
+            8.9
+          ],
+          "fact": "Map/stage→gathering with expected source-staged UI→portal iris→battle load/reveal. Full game region remains visible."
+        },
+        {
+          "seconds": [
+            9.7,
+            13.3
+          ],
+          "fact": "Three rows, bottom row two distinct friendly models and two distinct left-side portrait/HP indicators. Both bodies retain separation; green+24 indicators and gold healing columns appear for both bottom allies at~12.301s; effects clear. Top/middle attacks and red hit feedback progress."
+        },
+        {
+          "seconds": [
+            19.2,
+            22.2
+          ],
+          "fact": "Second-wave fighting; bottom two allies again receive separate+24 feedback/gold columns~20.378–20.968, then continue; projectile/hit feedback lands on visible enemy positions. No observed persistent effect or obvious wrong-row targeting."
+        },
+        {
+          "seconds": [
+            22.872,
+            35.456
+          ],
+          "fact": "Boss announcement transitions independently through rows, Boss models and large bars become visible, attacks continue. This scan does not numerically certify every combo/block timing."
+        },
+        {
+          "seconds": [
+            36.4,
+            40.1
+          ],
+          "fact": "Bottom success banner appears before other rows; rows finish independently, then unified results open~39.9s. No transition lock or visible stale duplicate body found."
+        },
+        {
+          "seconds": [
+            44.2,
+            45.852
+          ],
+          "fact": "Return control→loading illustration→normal Home HUD/town. No battle row, reward modal, persistent skill column or portal overlay remains visibly."
+        }
+      ],
+      "ledgerCrossReference": {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202456-party-skill-cases/independent-created-report-v3-effects.json",
+        "finding": "capturedV3EffectsPassed=true;69 damage targets checked. Audit explicitly excludes full schedule/combo/counter frequency and actual animation/UI. Video supplies scoped visible complement only.",
+        "healingTargetsFromFrozenReport": [
+          {
+            "casterInstance": 4,
+            "targetsOrdered": [
+              1,
+              4
+            ],
+            "deltas": [
+              24,
+              24
+            ],
+            "afterHealth": [
+              123,
+              70
+            ]
+          },
+          {
+            "casterInstance": 4,
+            "targetsOrdered": [
+              1,
+              4
+            ],
+            "deltas": [
+              24,
+              24
+            ],
+            "afterHealth": [
+              136,
+              94
+            ]
+          }
+        ],
+        "note": "Separate green24 on both visible allies supports two-target presentation; compressed atlas does not alone prove target ordering, exact HP or authority. Actual ordered frozen effects retain that guarantee."
+      },
+      "actionTimeMapping": {
+        "utcBegin": "2026-12-04T12:26:08.944400+00:00",
+        "utcGatherClick": "2026-12-04T12:26:11.480307+00:00",
+        "utcEnd": "2026-12-04T12:26:54.817453+00:00",
+        "clock": "client/Library/MW024Visual/c70f0a13e89b4e8787c7685becc30d97/clock.json",
+        "sourceFrameTimes": "client/Library/MW024Visual/c70f0a13e89b4e8787c7685becc30d97/frames.tsv"
+      },
+      "newConfirmedDefects": [],
+      "limitations": [
+        "Not an exhaustive frame-by-frame proof; reused passed identity/resources and inspected direct relevant skill/state intervals.",
+        "Full B05 effect/schedule/block/combo signoff belongs to R-live per-skill ledger; video does not convert scoped result into all33 pass.",
+        "P06 old-report and I02 failure/interrupt are separate pending clips.",
+        "Actual-required-healer-acquisition raw clip is valid available evidence but not re-encoded/re-reviewed here because recruitment UI already passed and live legal acquisition ledger exists; no scope expansion."
+      ],
+      "businessEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202456-party-skill-cases/actual-created-report.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202456-party-skill-cases/actual-frozen-inputs.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202456-party-skill-cases/actual-committed-report.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202456-party-skill-cases/actual-skill-battle-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202456-party-skill-cases/battle-scoped-result.json"
+      ]
+    },
+    {
+      "id": "V02-I02-FAULT",
+      "candidate": "s5-party-candidate-02",
+      "candidateSha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3",
+      "status": "scoped-visual-passed-no-new-confirmed-defect",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202938-party-load-fault/fault-recovery-video/review.mp4",
+      "sha256": "aad48b64d645802416f9465b50bebed2954052a167c9cac40b29ae8519a150e1",
+      "sourceManifestSha256": "0fcc0d4c50cd90493ddd83fdac9c3973c6514028a06c4c39e0c88185dd67e49e",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "durationSeconds": 6.4,
+      "runtimeResolution": [
+        1080,
+        1920
+      ],
+      "timelineAtlas": ".ai-debug/video-analysis/202938-fault-recovery/quick/timeline-atlas-01.jpg",
+      "timelineIndex": ".ai-debug/video-analysis/202938-fault-recovery/quick/timeline-atlas-01.txt",
+      "scope": "Declared modelId2147483647 on same-lane second139 after real Gather; captured exception is deliberate fault injection and normal FightRuntime cleanup, not an ordinary product rendering defect.",
+      "visibleProcess": [
+        {
+          "seconds": [
+            0,
+            2.281
+          ],
+          "fact": "Real stage entry→town gathering attempt→normal Home HUD restored by~2.1s, no visible battle overlay persists."
+        },
+        {
+          "seconds": [
+            2.7,
+            5.703
+          ],
+          "fact": "Immediately open map/stage again and create a fresh gathering; expected source staged cards/portraits become visible, models remain distinct."
+        },
+        {
+          "seconds": [
+            6.2,
+            6.274
+          ],
+          "fact": "Actual Back returns Home HUD/town; no portal/gather panel left over."
+        }
+      ],
+      "inspectRequired": false,
+      "fullFramesExtracted": 0,
+      "newConfirmedDefects": [],
+      "businessEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202938-party-load-fault/load-fault-scoped-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202938-party-load-fault/expected-declared-model-fault-console.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202938-party-load-fault/expected-injection-console-scope.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202938-party-load-fault/actual-invalid-model-fault-return.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202938-party-load-fault/new-attempt-after-model-fault-real-back-pointer.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202938-party-load-fault/new-attempt-after-model-fault-actual-town-return.json"
+      ],
+      "limits": "Video verifies visible transition and lack of persistent overlay only. Ownership/callback/ledger/save assertions are independent R-live raw evidence, not inferred from images. No new replay or naturally reachable condition is claimed for declared injection.",
+      "rawFailurePreservation": "Prior202822 narrow expected-exception-type harness assertion failed and remains preserved; this replay corrects tool expectation, not a product patch. Expected model injection Console is retained separately; do not summarize entire run as no exception."
+    },
+    {
+      "id": "V02-I02-INTERRUPT",
+      "candidate": "s5-party-candidate-02",
+      "candidateSha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3",
+      "status": "scoped-visual-passed-no-new-confirmed-defect",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-203130-party-interruption/interruption-video/review.mp4",
+      "sha256": "b3b025e07b8f9129bfcdcaae015cd31e6952d9a360bc386d693be6889693989c",
+      "sourceManifestSha256": "5794400cb4fe09040daf64d6f6e68f47e8ccb451553435849074c054e4a7e76c",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "durationSeconds": 12.08,
+      "runtimeResolution": [
+        1080,
+        1920
+      ],
+      "timelineAtlas": ".ai-debug/video-analysis/203130-interruption/quick/timeline-atlas-01.jpg",
+      "timelineIndex": ".ai-debug/video-analysis/203130-interruption/quick/timeline-atlas-01.txt",
+      "scope": "Actual battle entered unfinished, normal ReturnToLogin session interruption→real new login/Home→new B gathering; declared invocation of real retiredA callback checks rejection. B actual Back.",
+      "visibleProcess": [
+        {
+          "seconds": [
+            0,
+            8.2
+          ],
+          "fact": "Stage/gather→portal iris/load→real three-room battle beginning."
+        },
+        {
+          "seconds": [
+            8.5,
+            9.795
+          ],
+          "fact": "Visible transition to town/Home then map and stage again; no original battle rows remain. Login state can occur between sampled frames and is not disproven by its absence in atlas."
+        },
+        {
+          "seconds": [
+            10.4,
+            11.8
+          ],
+          "fact": "Fresh gathering assembles; original source entrance animation completes with portraits and new controls."
+        },
+        {
+          "seconds": [
+            11.971,
+            12.08
+          ],
+          "fact": "New B actual Back ends at normal Home HUD, no persistent room/portal/modal overlays."
+        }
+      ],
+      "inspectRequired": false,
+      "fullFramesExtracted": 0,
+      "newConfirmedDefects": [],
+      "businessEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-203130-party-interruption/interruption-scoped-result.json"
+      ],
+      "limits": "Video verifies visible transition and lack of persistent overlay only. Ownership/callback/ledger/save assertions are independent R-live raw evidence, not inferred from images. No new replay or naturally reachable condition is claimed for declared injection."
+    },
+    {
+      "id": "V02-B05-DUAL-SAMPLE",
+      "candidate": "s5-party-candidate-02",
+      "candidateSha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3",
+      "status": "scoped-visual-passed-no-new-confirmed-defect",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-203342-party-battle/dual-target-video/review.mp4",
+      "sha256": "dfc705b70395fbaeafcaf26bef8286dad401b3cf15607fc989d90bef9ae6bd24",
+      "sourceManifestSha256": "ff6284f71fce7cc0d5c5dca66ba32673a52a612680f799bd8fc7f5e47205d88c",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "runtimeResolution": [
+        1080,
+        1920
+      ],
+      "speed": 2,
+      "durationSeconds": 46.28,
+      "scope": "Explicit synthetic two-target/effect playback consumer sample; legal real report input except first125 allied action replaced with enemy1-3/enemy2-4 then enemy1+2. Never legal skill/formula proof, not I01. Existing receipt means no new settlement.",
+      "timelineAtlasBase": ".ai-debug/video-analysis/203342-dual-target/quick/",
+      "timelineFiles": [
+        "timeline-atlas-01.jpg",
+        "timeline-atlas-01.txt",
+        "timeline-atlas-02.jpg",
+        "timeline-atlas-02.txt"
+      ],
+      "visibleProcess": [
+        {
+          "seconds": [
+            10.5,
+            11.531
+          ],
+          "fact": "Bottom two allied models remain distinct. Enemy first/second HP bars visibly change around impact; green+2 appears on first enemy after strike, with no ally receiving this sample green number. Required exact target/value/effect order comes from sample payload/observer records; red3/4 not independently read as exact numerals in compressed atlas."
+        },
+        {
+          "seconds": [
+            39.891,
+            46.172
+          ],
+          "fact": "Results appear, then real return/loading and Home/town with no visible skill or room overlay left over."
+        }
+      ],
+      "newConfirmedDefects": [],
+      "limits": "This is the declared playback sample only; later unchanged archive not recalculated for skill authority. No new full action schedule sampling. One impact full frame clarifies target of+2 and separated personalHUD, not every hit numeral.",
+      "businessEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-203342-party-battle/battle-scoped-result.json"
+      ],
+      "inputOrigin": "client/Library/GameCLI/MultiPartyBattle/acceptance/candidate02-boundary-inputs/declared-dual-target-origin.json",
+      "inspectInterval": [
+        10.5,
+        12.1
+      ],
+      "inspectAtlas": ".ai-debug/video-analysis/203342-dual-target/quick/event-atlas-0010500-0012100ms.jpg",
+      "inspectIndex": ".ai-debug/video-analysis/203342-dual-target/quick/event-atlas-0010500-0012100ms.txt",
+      "fullFrame": ".ai-debug/video-analysis/203342-dual-target/quick/full-frame-000011222ms.png",
+      "fullFramesExtracted": 1
+    },
+    {
+      "id": "V02-P06-LEGACY4",
+      "candidate": "s5-party-candidate-02",
+      "candidateSha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3",
+      "status": "scoped-visual-passed-no-new-confirmed-defect",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-203556-party-battle/legacy4-video/review.mp4",
+      "sha256": "8f6f4070b28386a369260842be32d7466053421e0911a8ff040cc9a7a5a13a8c",
+      "sourceManifestSha256": "dfe1b73d826bf69dfacff821c235e41674c6f19567bb12a6c38a983d8ef49bfa",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "runtimeResolution": [
+        1080,
+        1920
+      ],
+      "speed": 2,
+      "durationSeconds": 40.0,
+      "scope": "Original MW026 natural60321 exact-byte checkpoint, actual receipt-bearing format4 single-member three-lane101001 replay; no newly fabricated ownership/resources.",
+      "timelineAtlasBase": ".ai-debug/video-analysis/203556-legacy4/quick/",
+      "timelineFiles": [
+        "timeline-atlas-01.jpg",
+        "timeline-atlas-01.txt",
+        "timeline-atlas-02.jpg",
+        "timeline-atlas-02.txt"
+      ],
+      "visibleProcess": [
+        {
+          "seconds": [
+            0,
+            9.044
+          ],
+          "fact": "Stage101001 selection, town gathering of old single-member-per-lane party, portal/iris and three battle rows reveal."
+        },
+        {
+          "seconds": [
+            9.044,
+            32.661
+          ],
+          "fact": "One friendly model and personal portrait/HP in each row, waves and Boss appear, attacks/skill flashes continue independently; no missing old-model visual or persistent invalid binding observed in scanned relevant states."
+        },
+        {
+          "seconds": [
+            33.9,
+            39.896
+          ],
+          "fact": "Unified win result has empty reward strip, consistent with already-receipted replay. Actual return/loading ends at Home HUD/town; no lingering fight rows or portal apparent."
+        }
+      ],
+      "newConfirmedDefects": [],
+      "limits": "Old model/HP/receipt identity migration is verified by R-live source hash and actual report/ledger, not by video alone. No new value/schedule recalculation or frame-count requirement added; no full frames needed.",
+      "businessEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-203556-party-battle/battle-scoped-result.json"
+      ],
+      "fullFramesExtracted": 0
+    },
+    {
+      "id": "V02-P06-LEGACY3",
+      "candidate": "s5-party-candidate-02",
+      "candidateSha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3",
+      "status": "scoped-visual-passed-no-new-confirmed-defect",
+      "video": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-203832-party-battle/legacy3-video/review.mp4",
+      "sha256": "5791b47437825970580234acca06930188b8139eb800fd9f21428ef832f6f314",
+      "sourceManifestSha256": "ff5a36096a5daf47d369195fa35297a15ad093764373b65120cc5e409832bf91",
+      "sourceFramesUnchanged": true,
+      "actualTimestamps": true,
+      "runtimeResolution": [
+        1080,
+        1920
+      ],
+      "speed": 2,
+      "durationSeconds": 40.04,
+      "scope": "Explicit archived original format3 import fixture from strict-round4/healthy-report.json, retains completed receipt; detached missing-choreography migration uses current configuration. No original source bytes altered, no fabricated fight outcome/ownership or naturalI01 claim.",
+      "inputOrigin": "client/Library/GameCLI/MultiPartyBattle/acceptance/candidate02-boundary-inputs/actual-legacy3-origin.json",
+      "timelineAtlasBase": ".ai-debug/video-analysis/203832-legacy3/quick/",
+      "timelineFiles": [
+        "timeline-atlas-01.jpg",
+        "timeline-atlas-01.txt",
+        "timeline-atlas-02.jpg",
+        "timeline-atlas-02.txt"
+      ],
+      "visibleProcess": [
+        {
+          "seconds": [
+            0,
+            9.053
+          ],
+          "fact": "Old101001 selection→single-member-per-lane gathering→portal/iris/load→three visible battle rows."
+        },
+        {
+          "seconds": [
+            9.053,
+            32.694
+          ],
+          "fact": "One distinct friendly body and own portrait/HP per row; waves and Boss announce and complete; attack/effect visuals progress. No persistent wrong-old-model, missing personalHUD or dangling effect apparent in relevant scanned states."
+        },
+        {
+          "seconds": [
+            33.8,
+            39.937
+          ],
+          "fact": "Independent win banners→unified result with empty reward strip→return/loading→normal Home/town, no battle row or portal overlay left."
+        }
+      ],
+      "fullFramesExtracted": 0,
+      "inspectRequired": false,
+      "newConfirmedDefects": [],
+      "businessEvidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-203832-party-battle/battle-scoped-result.json"
+      ],
+      "limits": "Exact source bytes, version migration, all11 protected fields/receipts and no recomputation are R-live raw audits; quick video is visual complement and does not recreate or certify historical formulas."
+    }
+  ],
+  "discoveryBatchCloseout": {
+    "equipmentCurrentClipsReviewed": 8,
+    "additionalRequiredDynamicClipsReviewed": 6,
+    "earlierGeneralClipsReviewed": 3,
+    "confirmedProductUiDefects": [
+      "V02-EQUIP-01",
+      "V02-EQUIP-02",
+      "V02-EQUIP-03"
+    ],
+    "newRequiredDynamicDefects": 0,
+    "sourceExplainedClosedObservation": "V02-OBS-01",
+    "candidateUnchanged": "Review evidence associations remain candidate02 SHA c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3; R-live owns final full hash/original-save return.",
+    "next": "M batch fixes3 equipment defects after R-live handoff; candidate03 affected recipe/shelf/buyer/modal/endpoint/cancel+refresh recordings receive new independent review. Preserve valid untouched dynamic/ledger/I01 evidence by impact.",
+    "matrixEditedByVideoReviewer": false
+  }
+}

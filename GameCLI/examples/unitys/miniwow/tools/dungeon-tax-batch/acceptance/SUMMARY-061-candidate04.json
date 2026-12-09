@@ -1,0 +1,36 @@
+{
+  "workOrder": "MW-061",
+  "implementationIndependent": true,
+  "passed": true,
+  "requiredCount": 3,
+  "requiredPassed": 3,
+  "requiredFailed": 0,
+  "requiredIncomplete": 0,
+  "candidateSha256": "c3ca415164ada893abeb9a4538016ad5fc9151eebb058d01be4ecc5d9d86aaad",
+  "definitionSha256": "57cf60d12ce1a027f44302322f94f4220947564221805933b8409c7182b982e6",
+  "finalCandidateSigned": false,
+  "interim": true,
+  "requirements": [
+    {
+      "index": 1,
+      "requirement": "读原作/目标框架实际机制并记录产品差异；复用已有实现，只补本阶段缺口。",
+      "status": "passed",
+      "evidence": "MECHANISMS.md; STATIC-REVIEW.md; ../CONTRACTS.md"
+    },
+    {
+      "index": 2,
+      "requirement": "用两组代表参数和所需业务真实结果验证，覆盖不足、重复提交、取消与重启恢复。",
+      "status": "passed",
+      "evidence": "Natural5/7 and declared6 parameters; actual insufficient/cancel/restart/loss,182031 detached5 cases and actual tax/report/map null/late-A cleanup passed"
+    },
+    {
+      "index": 3,
+      "requirement": "提交清晰的输入/输出/存档/配置契约，集成由指定执行者完成；自然章节验收由父工单负责。",
+      "status": "passed",
+      "evidence": "../CONTRACTS.md and frozen candidate04; M sole integration"
+    }
+  ],
+  "dbStatusModifiedByReviewer": false,
+  "runIndex": "RUN-INDEX.json",
+  "report": "REPORT.md"
+}

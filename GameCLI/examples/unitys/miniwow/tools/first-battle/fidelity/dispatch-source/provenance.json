@@ -1,0 +1,41 @@
+{
+  "source": "config/propExploreDispatch.xlsx",
+  "provenance": {
+    "research/config-study/tables/tbglobal.json": "2f5c4cecdce81447ee7fc25b226f02be0e5c4054e3fa76f156337d9aae570368",
+    "research/config-study/tables/tbadventureevent.json": "cc3290bc2bd0a69d5b8832d90384784bbe78d0cb71c80f19a93a76aa8fa01271",
+    "research/code-study/managed/decompiled/HotUpdate/ExploreSystem.cs": "34b5b732f2e3b9444139bd8ef66f003f89f6055cd9969996f23e594a72d518e1",
+    "tools/main-scene/scene.json": "2ee42ba4f4e64dcfddea8df668b1be45d4a032f7c328c1d374f71b6dbbaa3c0a"
+  },
+  "native": {
+    "capacity": 6,
+    "power": 5,
+    "moveSpeed": 15,
+    "returnSpeed": 100,
+    "events": [
+      {
+        "id": 2,
+        "type": "HerbPicking",
+        "weight": 100
+      },
+      {
+        "id": 3,
+        "type": "Fishing",
+        "weight": 100
+      },
+      {
+        "id": 4,
+        "type": "Mining",
+        "weight": 100
+      }
+    ]
+  },
+  "offlineDifferences": [
+    "Automatic multi-hero dispatch begins after the existing tutorial meal receipt60110.",
+    "Local gathering-event response uses source relative weights among implemented herb/fishing/mining activities; passive Hunting is outside this first-stage delivery.",
+    "One native power point is consumed per completed local gathering event. This is an explicit offline policy; original server cost implementation is absent.",
+    "No passive material, currency or experience reward is fabricated.",
+    "Legacy normalized primary inn energy converts to the five-point capacity; recruits initialize durable power from this source setting on their first actual dispatch."
+  ],
+  "existingWorkbooksModified": false,
+  "creationMechanism": "Existing tools/explore/build.mjs artifact workbook author; subsequent cell edits use UnityCLI"
+}

@@ -116,8 +116,8 @@ public sealed class TaskCollectionEntity : XEntity
         return tasks.TryGetValue(id, out var task) && task.status == TaskStatus.Claimed;
     }
 
-    /// <summary>Finds the first pending reward, then the first active task in chapter order.</summary>
-    /// <returns>The selected task, or null when the chapter has been fully claimed.</returns>
+    /// <summary>Prioritizes chapter rewards, issued side rewards, then active tasks in chapter order.</summary>
+    /// <returns>The selected task, or null when no supported task remains.</returns>
     public TaskEntity GetTrackedTask()
     {
         foreach (int id in chapterTasks)
@@ -126,6 +126,17 @@ public sealed class TaskCollectionEntity : XEntity
                 return tasks[id];
         }
 
+        TaskEntity sideReward = null;
+        foreach (var task in tasks.Values)
+        {
+            if (task.status == TaskStatus.Completed && !chapterTasks.Contains(task.configuration.ID)
+                && (sideReward == null || task.configuration.ID < sideReward.configuration.ID))
+                sideReward = task;
+        }
+
+        if (sideReward != null)
+            return sideReward;
+
         foreach (int id in chapterTasks)
         {
             if (tasks[id].status == TaskStatus.Active)
@@ -133,6 +144,28 @@ public sealed class TaskCollectionEntity : XEntity
         }
 
         return null;
+    }
+
+    /// <summary>Opens an explicitly configured successor only after every current reward is claimed.</summary>
+    /// <returns>Whether the chapter changed through the existing validated issuance mechanism.</returns>
+    public bool AdvanceCompletedChapter()
+    {
+        if (chapterTasks.Count == 0)
+            return false;
+
+        foreach (int id in chapterTasks)
+        {
+            if (tasks[id].status != TaskStatus.Claimed)
+                return false;
+        }
+
+        int nextId = Excel.taskChapterConfig[chapterId].NextChapterID;
+        if (nextId == 0)
+            return false;
+
+        OpenChapter(nextId);
+
+        return true;
     }
 
     /// <summary>Lists issued instances without exposing the mutable collection.</summary>

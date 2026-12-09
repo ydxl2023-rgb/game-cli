@@ -1,0 +1,32 @@
+{
+  "scope": "Editor layout, references, isolated room resize, plus live login/opening observations",
+  "assetsAudited": 32,
+  "assetsChanged": 18,
+  "preservedMetadata": 39,
+  "renders": [
+    {
+      "phase": "after",
+      "previews": 140,
+      "variants": 35,
+      "buttonBounds": 748,
+      "failures": 0
+    },
+    {
+      "phase": "after-safe",
+      "previews": 140,
+      "variants": 35,
+      "buttonBounds": 748,
+      "failures": 0
+    }
+  ],
+  "sources": {
+    "Assets\\Editor\\MiniwowUiAdaptationProbe.cs": "0e5dc8573b777241ed359dbb20208b32fa278bb406b0a8787ebc8b9660ae95ce",
+    "Assets\\Editor\\MiniwowUiAdaptationSetup.cs": "94305f2e91a7b9255a11aafcda28b483e3942c62806ac8f64bd1e62c1fda1e8e",
+    "Assets\\Scripts\\Common\\SafeAreaLayout.cs": "2f7ec3a60d7cc635ce7d4d04189c51348287000d80f043549311d762e518a649",
+    "Assets\\Scripts\\Systems\\BattleEntry\\UI\\UIFight.cs": "ef95ebbe059981a4dc7a6498f35e822f9dbd99239523154b144f3c3bb81f60a1",
+    "Assets\\Scripts\\Systems\\BattleEntry\\UI\\UIBattleEntry.cs": "588c0d4a764332d7bb0818bffa67fef7f575d67b00ac9575de83ebaeb7ed0109",
+    "Assets\\Scripts\\Systems\\BattleEntry\\BattleLaneView.cs": "e5a7d6d90fa03b415ddd95aa2eeabb3c08e38f8ed9e80fe7fcef5a5b2a87ceb5",
+    "Assets\\Scripts\\Systems\\BattleEntry\\BattlePassageView.cs": "d7a57fa9d1579a6986269822ff049733004e44bf0cc5c7444606f38c6bd8517e"
+  },
+  "businessBoundary": "No live battle/result flow verified; previews have no VM or business transactions"
+}

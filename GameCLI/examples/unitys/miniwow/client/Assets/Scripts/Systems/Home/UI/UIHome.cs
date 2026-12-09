@@ -6,6 +6,18 @@ using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>Requests the original village progression page.</summary>
+public sealed class ReqHomeSettlement : UIRequestEvent { }
+
+/// <summary>Requests closure of the village progression page.</summary>
+public sealed class ReqHomeSettlementClose : UIRequestEvent { }
+
+/// <summary>Requests the configured village upgrade transaction.</summary>
+public sealed class ReqHomeSettlementUpgrade : UIRequestEvent { }
+
+/// <summary>Closes the original village promotion result.</summary>
+public sealed class ReqHomeSettlementResultClose : UIRequestEvent { }
+
 /// <summary>Requests the existing map preview.</summary>
 public sealed class ReqHomeMap : UIRequestEvent { }
 
@@ -103,9 +115,18 @@ public sealed class UIHome : UIWidget<VMHome>
         foreach (GameObject item in openingHidden)
             item.SetActive(recruited);
 
-        taskControl.SetActive(opening.phase >= HomeOpeningPhase.CarryWater);
-        taskCompleted.SetActive(task.status == TaskStatus.Completed);
-        vm.TaskChapter = task.configuration.Name;
+        taskControl.SetActive(task != null && opening.phase >= HomeOpeningPhase.CarryWater);
+        taskCompleted.SetActive(task != null && task.status == TaskStatus.Completed);
+        if (task == null)
+        {
+            vm.TaskProgress = string.Empty;
+            vm.TaskChapter = string.Empty;
+
+            return;
+        }
+
+        vm.TaskChapter = int.TryParse(task.configuration.Name, out int taskNameId)
+            ? Config.Excel.propLanguageById(taskNameId) : task.configuration.Name;
         vm.TaskProgress = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_TASK),
             Config.Excel.propLanguageById(int.Parse(task.configuration.Description)),
             task.progress, task.configuration.FinishValue);
@@ -227,7 +248,8 @@ public sealed class UIHome : UIWidget<VMHome>
         settlementButton.onClick.AddListener(OnSettlementClick);
         vm.MapClick = Send<ReqHomeMap>;
         vm.ReturnClick = Send<ReqHomeCamp>;
-        vm.CloseFeedbackClick = button => {
+        vm.CloseFeedbackClick = button =>
+        {
             vm.FeedbackVisible = false;
 
             return true;

@@ -1,0 +1,76 @@
+{
+  "source": {
+    "$type": "Zombie.Table.CfgTask",
+    "TaskID": 60325,
+    "TaskName": "3-2",
+    "Icon": "ui://Common/shichao_icon_01",
+    "TaskDescription": "使村庄等级达到临时营地II",
+    "FinishConditionType": {
+      "value": 58,
+      "name": "GuildLevelTo"
+    },
+    "FinishConditionValues": {
+      "$type": "Zombie.Table.task.EmptyCondition"
+    },
+    "FinishValue": 2,
+    "ShowTips": true,
+    "JumpType": 1006001,
+    "Reward": [
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 70008,
+        "Num": 300
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 81001,
+        "Num": 1
+      }
+    ],
+    "QuestValue": 0,
+    "BuildingType": {
+      "value": 0,
+      "name": "None"
+    },
+    "NPCTalkID": 0,
+    "Priority": 0,
+    "TipsDelayTime": 0,
+    "GuideConversationDelayTime": 0,
+    "GuideConversationID": 8026001
+  },
+  "actual": {
+    "ID": 60325,
+    "NumID": 60325,
+    "Name": "3-2",
+    "Description": "1780851261",
+    "Icon": "ui://Common/shichao_icon_01",
+    "TaskConditionType": 34,
+    "SourceConditionType": 58,
+    "TaskConditionShape": 1,
+    "Param1": 0,
+    "Param2": 0,
+    "Param3": 0,
+    "ConditionItems": [],
+    "FinishValue": 2,
+    "ShowTips": true,
+    "GuideID": 1006001,
+    "Rewards": [
+      {
+        "Id": 70008,
+        "Num": 300
+      },
+      {
+        "Id": 81001,
+        "Num": 1
+      }
+    ],
+    "QuestValue": 0,
+    "TaskBuildingType": 0,
+    "SourceBuildingType": 0,
+    "NPCTalkID": 0,
+    "Priority": 0,
+    "TipsDelayTime": 0,
+    "GuideConversationDelayTime": 0,
+    "GuideConversationID": 8026001
+  }
+}

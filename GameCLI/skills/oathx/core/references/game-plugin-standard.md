@@ -20,12 +20,12 @@ development 也不是逐字复制的规范。用户已明确要求独立 UISende
 
 主要来源：
 
-- [development GamePlugin.cs](G:/Works/GameCLI/GameCLI/examples/unitys/development/client/Assets/Scripts/GamePlugin.cs)
-- [development RuntimeSystem.cs](G:/Works/GameCLI/GameCLI/examples/unitys/development/client/Assets/Scripts/Systems/RuntimeSystem.cs)
-- [development XApp.cs](G:/Works/GameCLI/GameCLI/examples/unitys/development/client/LocalPackages/com.oathx.core/Runtime/XApp.cs)
-- [development XPluginManager.cs](G:/Works/GameCLI/GameCLI/examples/unitys/development/client/LocalPackages/com.oathx.core/Runtime/XPluginManager.cs)
-- [development XEventDispatcher.cs](G:/Works/GameCLI/GameCLI/examples/unitys/development/client/LocalPackages/com.oathx.core/Runtime/XEventDispatcher.cs)
-- [miniwow GamePlugin.cs](G:/Works/GameCLI/GameCLI/examples/unitys/miniwow/client/Assets/Scripts/GamePlugin.cs)
+- [development GamePlugin.cs](../../../../examples/unitys/development/client/Assets/Scripts/GamePlugin.cs)
+- [development RuntimeSystem.cs](../../../../examples/unitys/development/client/Assets/Scripts/Systems/RuntimeSystem.cs)
+- [development XApp.cs](../../../../examples/unitys/development/client/LocalPackages/com.oathx.core/Runtime/XApp.cs)
+- [development XPluginManager.cs](../../../../examples/unitys/development/client/LocalPackages/com.oathx.core/Runtime/XPluginManager.cs)
+- [development XEventDispatcher.cs](../../../../examples/unitys/development/client/LocalPackages/com.oathx.core/Runtime/XEventDispatcher.cs)
+- [miniwow GamePlugin.cs](../../../../examples/unitys/miniwow/client/Assets/Scripts/GamePlugin.cs)
 
 实际主链是：XApp 按配置解析插件类型 → `XPluginManager.LoadPlugin(Type)` 构造插件并调用 `Install()` → XApp 调用 `Startup()` → development 加载配置 → 初始化实体 → 按配置安装系统。
 

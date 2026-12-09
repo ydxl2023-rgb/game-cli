@@ -1,0 +1,72 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs
+@@ -84,7 +84,7 @@
+     /// <param name="message">Committed village notification.</param>
+     private void OnVillageChanged(HomeVillageChanged message)
+     {
+-        ReportDeployment();
++        ReportProgress();
+         if (UISystem.GetSingleton().TryGetWidget<UIBattleDeployment>(out var widget))
+             RefreshDeployment(widget);
+     }
+@@ -347,25 +347,18 @@
+     /// <param name="message">Dispatched gameplay intention or notification.</param>
+     private void OnHomeReady(HomeReady message)
+     {
+-        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+-        var village = home.village;
+-        ReportDeployment();
+-        foreach (int stageId in village.Snapshot().passedStages)
+-            ReportPassed(stageId);
+-
+-        foreach (var assembly in village.Snapshot().assemblies)
+-            ReportAssembly(assembly.Key, assembly.Value.Count);
+-    }
+-
+-    /// <summary>Replays committed deployment when the task collection advances.</summary>
++        ReportProgress();
++    }
++
++    /// <summary>Replays committed observations when the task collection advances.</summary>
+     /// <param name="message">Authoritative task change.</param>
+     private void OnTaskChanged(TaskChanged message)
+     {
+-        ReportDeployment();
+-    }
+-
+-    /// <summary>Reports current real village residents, never cumulative toggle operations.</summary>
+-    private static void ReportDeployment()
++        ReportProgress();
++    }
++
++    /// <summary>Reports absolute committed deployment, stage victories and assembly receipts.</summary>
++    private static void ReportProgress()
+     {
+         var manager = XEntityManager.GetSingleton();
+         if (!manager.TryGetEntity(nameof(HomeEntity), out var value))
+@@ -378,13 +371,18 @@
+         var saved = home.village.Snapshot();
+         var deployment = BattleDeploymentEntity.Capture(saved, home.village.heroes);
+         if (BattleDeploymentEntity.Validate(saved, home.village.heroes, deployment, false)
+-            != BattleDeploymentStatus.Unchanged)
+-            return;
+-
+-        XPluginUtility.FireEvent(new TaskProgressReported {
+-            condition = Config.ETaskConditionType.EquipHeroTimes,
+-            value = deployment.slots.Count
+-        });
++            == BattleDeploymentStatus.Unchanged)
++        {
++            XPluginUtility.FireEvent(new TaskProgressReported {
++                condition = Config.ETaskConditionType.EquipHeroTimes,
++                value = deployment.slots.Count
++            });
++        }
++        foreach (int stageId in saved.passedStages)
++            ReportPassed(stageId);
++
++        foreach (var assembly in saved.assemblies)
++            ReportAssembly(assembly.Key, assembly.Value.Count);
+     }
+ 
+     /// <summary>Accepts only the current runtime's actual ready formation as an assembly observation.</summary>

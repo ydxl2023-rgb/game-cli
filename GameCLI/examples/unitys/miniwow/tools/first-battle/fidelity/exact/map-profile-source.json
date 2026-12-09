@@ -1,0 +1,1551 @@
+[
+  {
+    "package": "g1d8o2bx",
+    "id": "u8iy2f",
+    "name": "HeroStar",
+    "width": 40,
+    "height": 40,
+    "extension": 0,
+    "children": [
+      {
+        "kind": 4,
+        "source": null,
+        "package": "g1d8o2bx",
+        "id": "n17_u8iy",
+        "name": "icon",
+        "x": 0,
+        "y": 0,
+        "size": [
+          40,
+          40
+        ],
+        "pivot": [
+          0.5,
+          0.5,
+          false
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": false,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                14,
+                false
+              ],
+              [
+                15,
+                false
+              ]
+            ]
+          }
+        ],
+        "loader": {
+          "url": "ui://g1d8o2bxd23kbk34g2",
+          "align": 1,
+          "vertical": 0,
+          "fill": 2,
+          "shrink": false,
+          "auto": false
+        },
+        "gears": [
+          {
+            "kind": 7,
+            "controller": 0,
+            "values": {
+              "0": "ui://g1d8o2bxd23kbk34g2",
+              "10": "ui://g1d8o2bxlg48bk34pu",
+              "2": "ui://g1d8o2bx9l26bk344l",
+              "8": "ui://g1d8o2bxu8iybk34ca",
+              "9": "ui://g1d8o2bxu8iybk34c9",
+              "11": "ui://g1d8o2bxlg48bk34pv",
+              "12": "ui://g1d8o2bxlg48bk34pw",
+              "13": "ui://g1d8o2bxlg48bk34px"
+            },
+            "default": "ui://g1d8o2bxppaebk343x"
+          }
+        ]
+      }
+    ],
+    "controllers": [
+      {
+        "name": "tier",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            ""
+          ],
+          [
+            "1",
+            ""
+          ],
+          [
+            "10",
+            ""
+          ],
+          [
+            "2",
+            ""
+          ],
+          [
+            "8",
+            ""
+          ],
+          [
+            "9",
+            ""
+          ],
+          [
+            "11",
+            ""
+          ],
+          [
+            "12",
+            ""
+          ],
+          [
+            "13",
+            ""
+          ]
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "name": "anim",
+        "options": 4,
+        "auto": false,
+        "times": 1,
+        "delay": 0.0,
+        "items": [
+          {
+            "kind": 2,
+            "time": 0.0,
+            "target": 0,
+            "name": "icon",
+            "label": null,
+            "duration": 0.5,
+            "ease": 5,
+            "repeat": -1,
+            "yoyo": true,
+            "endLabel": null,
+            "from": [
+              1.0,
+              1.0
+            ],
+            "to": [
+              1.5,
+              1.5
+            ],
+            "path": []
+          }
+        ]
+      }
+    ],
+    "relations": []
+  },
+  {
+    "package": "p760cg09",
+    "id": "n4p3ido",
+    "name": "DispatchMapCom",
+    "width": 673,
+    "height": 194,
+    "extension": 0,
+    "children": [
+      {
+        "kind": 0,
+        "source": "ih3sbk34gl",
+        "package": "g1d8o2bx",
+        "id": "n20_xamz",
+        "name": "n20",
+        "x": 36,
+        "y": 0,
+        "sourceName": "common_bg_11_0",
+        "sourceSize": [
+          124,
+          98
+        ],
+        "size": [
+          637,
+          194
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 3,
+            "controller": 2
+          },
+          {
+            "kind": 4,
+            "controller": 2
+          }
+        ]
+      },
+      {
+        "kind": 4,
+        "source": null,
+        "package": "p760cg09",
+        "id": "n15_n4p3",
+        "name": "BG",
+        "x": 46,
+        "y": 10,
+        "size": [
+          617,
+          174
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "loader": {
+          "url": null,
+          "align": 0,
+          "vertical": 0,
+          "fill": 4,
+          "shrink": false,
+          "auto": false
+        },
+        "gears": [
+          {
+            "kind": 3,
+            "controller": 2
+          },
+          {
+            "kind": 4,
+            "controller": 2
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "n4p3idk",
+        "package": "p760cg09",
+        "id": "n5_n4p3",
+        "name": "n5",
+        "x": 46,
+        "y": 10,
+        "sourceName": "expl_bg_54",
+        "sourceSize": [
+          219,
+          40
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "1"
+            ]
+          },
+          {
+            "kind": 8,
+            "controller": 1
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "n4p3idl",
+        "package": "p760cg09",
+        "id": "n6_n4p3",
+        "name": "n6",
+        "x": 215,
+        "y": 10,
+        "sourceName": "expl_bg_54_0",
+        "sourceSize": [
+          188,
+          40
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 1,
+            "pages": [
+              "0"
+            ]
+          },
+          {
+            "kind": 8,
+            "controller": 2
+          }
+        ]
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "p760cg09",
+        "id": "n7_n4p3",
+        "name": "Name",
+        "x": 56,
+        "y": 10,
+        "size": [
+          134,
+          36
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "textFormat": {
+          "font": "HanYiJingKai",
+          "size": 26,
+          "color": [
+            255,
+            248,
+            237,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              0,
+              0,
+              0,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": "艾尔文森林",
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "1"
+            ]
+          },
+          {
+            "kind": 8,
+            "controller": 1
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "ql4nbk348l",
+        "package": "g1d8o2bx",
+        "id": "n8_n4p3",
+        "name": "n8",
+        "x": 219,
+        "y": 16,
+        "sourceName": "common_icon_19",
+        "sourceSize": [
+          29,
+          28
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 1,
+            "pages": [
+              "0"
+            ]
+          },
+          {
+            "kind": 8,
+            "controller": 2
+          }
+        ]
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "p760cg09",
+        "id": "n9_n4p3",
+        "name": "Combat",
+        "x": 255,
+        "y": 5,
+        "size": [
+          87,
+          42
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "textFormat": {
+          "font": "HanYiJingKai",
+          "size": 30,
+          "color": [
+            255,
+            217,
+            0,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              82,
+              19,
+              9,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": "15000",
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 1,
+            "pages": [
+              "0"
+            ]
+          },
+          {
+            "kind": 8,
+            "controller": 2
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "zu3cbk348b",
+        "package": "g1d8o2bx",
+        "id": "n10_n4p3",
+        "name": "n10",
+        "x": 0,
+        "y": 123,
+        "sourceName": "common_icon_17",
+        "sourceSize": [
+          48,
+          58
+        ],
+        "alpha": 1.0,
+        "rotation": -90.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 10,
+        "source": null,
+        "package": "p760cg09",
+        "id": "n12_n4p3",
+        "name": "Heroes",
+        "x": 52,
+        "y": 71,
+        "size": [
+          611,
+          113
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "listLayout": {
+          "layout": 1,
+          "selection": 0,
+          "align": 0,
+          "vertical": 0,
+          "lineGap": 0,
+          "columnGap": -3,
+          "lineCount": 0,
+          "columnCount": 0,
+          "autoResize": true
+        },
+        "template": "ui://p760cg09n4p3idm",
+        "listItems": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "p760cg09",
+        "id": "n13_n4p3",
+        "name": "HeroCount",
+        "x": 613,
+        "y": 10,
+        "size": [
+          42,
+          36
+        ],
+        "pivot": [
+          1.0,
+          0.0,
+          false
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "textFormat": {
+          "font": "HanYiJingKai",
+          "size": 26,
+          "color": [
+            255,
+            248,
+            237,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              0,
+              0,
+              0,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": "3/6",
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "p760cg09",
+        "id": "n16_n4p3",
+        "name": "UnlockDesc",
+        "x": 242,
+        "y": 79,
+        "size": [
+          224,
+          36
+        ],
+        "pivot": [
+          0.5,
+          0.0,
+          false
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "textFormat": {
+          "font": "HanYiJingKai",
+          "size": 26,
+          "color": [
+            255,
+            43,
+            43,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              55,
+              5,
+              5,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": "通关地下城4-5解锁",
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 9,
+        "source": "lhvtbk33ws",
+        "package": "g1d8o2bx",
+        "id": "n17_n4p3",
+        "name": "DispatchBtn",
+        "x": 251,
+        "y": 50,
+        "sourceName": "CommonButtonBig",
+        "sourceSize": [
+          280,
+          111
+        ],
+        "size": [
+          207,
+          111
+        ],
+        "scale": [
+          0.6000000238418579,
+          0.6000000238418579
+        ],
+        "pivot": [
+          0.5,
+          0.5,
+          false
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 3,
+            "pages": [
+              "1"
+            ]
+          },
+          {
+            "kind": 3,
+            "controller": 4
+          },
+          {
+            "kind": 8,
+            "controller": 2
+          }
+        ]
+      },
+      {
+        "kind": 9,
+        "source": "ppaebk343s",
+        "package": "g1d8o2bx",
+        "id": "n18_irqo",
+        "name": "DispatchRed",
+        "x": 393,
+        "y": 63,
+        "sourceName": "RedDot",
+        "sourceSize": [
+          27,
+          28
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 3,
+            "pages": [
+              "1"
+            ]
+          },
+          {
+            "kind": 8,
+            "controller": 2
+          }
+        ]
+      }
+    ],
+    "controllers": [
+      {
+        "name": "IsCurrent",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "非当前"
+          ],
+          [
+            "1",
+            "当前"
+          ]
+        ]
+      },
+      {
+        "name": "IsHome",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "探索区域"
+          ],
+          [
+            "1",
+            "公会营地"
+          ]
+        ]
+      },
+      {
+        "name": "IsUnlock",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "未解锁"
+          ],
+          [
+            "1",
+            "已解锁"
+          ]
+        ]
+      },
+      {
+        "name": "CanDispatch",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "不可派遣"
+          ],
+          [
+            "1",
+            "可派遣"
+          ]
+        ]
+      },
+      {
+        "name": "IsMax",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "未满位"
+          ],
+          [
+            "1",
+            "满位"
+          ]
+        ]
+      }
+    ],
+    "transitions": [],
+    "relations": []
+  },
+  {
+    "package": "p760cg09",
+    "id": "yd79i9x",
+    "name": "ExploreHeroCom",
+    "width": 90,
+    "height": 93,
+    "extension": 12,
+    "children": [
+      {
+        "kind": 0,
+        "source": "yd79ic5",
+        "package": "p760cg09",
+        "id": "n44_yd79",
+        "name": "n44",
+        "x": -50,
+        "y": -12,
+        "sourceName": "expl_bg_40",
+        "sourceSize": [
+          188,
+          111
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 1,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "yd79bk34j4",
+        "package": "g1d8o2bx",
+        "id": "n24_yd79",
+        "name": "n24",
+        "x": 5,
+        "y": 10,
+        "sourceName": "common_bg_4_5",
+        "sourceSize": [
+          181,
+          175
+        ],
+        "scale": [
+          0.44999998807907104,
+          0.44999998807907104
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 1,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "n4p3icr",
+        "package": "p760cg09",
+        "id": "n46_n4p3",
+        "name": "n46",
+        "x": 24,
+        "y": 79,
+        "sourceName": "common_bg_27",
+        "sourceSize": [
+          45,
+          30
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": []
+      },
+      {
+        "kind": 0,
+        "source": "czhjijk",
+        "package": "p760cg09",
+        "id": "n53_czhj",
+        "name": "n53",
+        "x": 14,
+        "y": 17,
+        "sourceName": "expl_bg_10_0",
+        "sourceSize": [
+          64,
+          75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 3,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "srs4ifr",
+        "package": "p760cg09",
+        "id": "n48_srs4",
+        "name": "n48",
+        "x": 14,
+        "y": 17,
+        "sourceName": "expl_bg_6",
+        "sourceSize": [
+          64,
+          75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 3,
+            "pages": [
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "srs4ifs",
+        "package": "p760cg09",
+        "id": "n49_srs4",
+        "name": "n49",
+        "x": 14,
+        "y": 17,
+        "sourceName": "expl_bg_7",
+        "sourceSize": [
+          64,
+          75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 3,
+            "pages": [
+              "3"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "srs4ift",
+        "package": "p760cg09",
+        "id": "n50_srs4",
+        "name": "n50",
+        "x": 14,
+        "y": 17,
+        "sourceName": "expl_bg_8",
+        "sourceSize": [
+          64,
+          75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 3,
+            "pages": [
+              "4"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "srs4ifu",
+        "package": "p760cg09",
+        "id": "n51_srs4",
+        "name": "n51",
+        "x": 14,
+        "y": 17,
+        "sourceName": "expl_bg_9",
+        "sourceSize": [
+          64,
+          75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 3,
+            "pages": [
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 4,
+        "source": null,
+        "package": "p760cg09",
+        "id": "n52_srs4",
+        "name": "icon",
+        "x": -7,
+        "y": -3,
+        "size": [
+          226,
+          226
+        ],
+        "scale": [
+          0.4699999988079071,
+          0.4699999988079071
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": false,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                14,
+                false
+              ],
+              [
+                15,
+                false
+              ]
+            ]
+          }
+        ],
+        "loader": {
+          "url": null,
+          "align": 0,
+          "vertical": 0,
+          "fill": 4,
+          "shrink": false,
+          "auto": false
+        },
+        "gears": []
+      },
+      {
+        "kind": 0,
+        "source": "o6gobk349v",
+        "package": "p5rgfp2d",
+        "id": "n26_yd79",
+        "name": "n26",
+        "x": 10,
+        "y": 22,
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "o6gobk349x",
+        "package": "p5rgfp2d",
+        "id": "n28_yd79",
+        "name": "n28",
+        "x": 8,
+        "y": 9,
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "o6gobk349y",
+        "package": "p5rgfp2d",
+        "id": "n29_yd79",
+        "name": "n29",
+        "x": 8,
+        "y": 9,
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "4"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "o6gobk349z",
+        "package": "p5rgfp2d",
+        "id": "n30_yd79",
+        "name": "n30",
+        "x": 8,
+        "y": 9,
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "5"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "o6gobk349u",
+        "package": "p5rgfp2d",
+        "id": "n31_yd79",
+        "name": "n31",
+        "x": 8,
+        "y": 9,
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "yd79i9v",
+        "package": "p760cg09",
+        "id": "n32_yd79",
+        "name": "n32",
+        "x": 15,
+        "y": 71,
+        "sourceName": "expl_bg_41",
+        "sourceSize": [
+          62,
+          9
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": []
+      },
+      {
+        "kind": 10,
+        "source": null,
+        "package": "p760cg09",
+        "id": "n34_yd79",
+        "name": "ActionPower",
+        "x": 17,
+        "y": 73,
+        "size": [
+          59,
+          5
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "listLayout": {
+          "layout": 1,
+          "selection": 0,
+          "align": 0,
+          "vertical": 0,
+          "lineGap": 0,
+          "columnGap": 2,
+          "lineCount": 0,
+          "columnCount": 0,
+          "autoResize": true
+        },
+        "template": "ui://p760cg09yd79i9w",
+        "listItems": [],
+        "gears": []
+      },
+      {
+        "kind": 1,
+        "source": "yd79ibz",
+        "package": "p760cg09",
+        "id": "n38_yd79",
+        "name": "n38",
+        "x": -20,
+        "y": -84,
+        "sourceName": "Herb",
+        "sourceSize": [
+          128,
+          128
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 1,
+        "source": "yd79ic1",
+        "package": "p760cg09",
+        "id": "n40_yd79",
+        "name": "n40",
+        "x": -20,
+        "y": -84,
+        "sourceName": "Fishing",
+        "sourceSize": [
+          128,
+          128
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 1,
+        "source": "yd79ic2",
+        "package": "p760cg09",
+        "id": "n41_yd79",
+        "name": "n41",
+        "x": -20,
+        "y": -84,
+        "sourceName": "Mining",
+        "sourceSize": [
+          128,
+          128
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 1,
+        "source": "yd79ic3",
+        "package": "p760cg09",
+        "id": "n42_yd79",
+        "name": "n42",
+        "x": -20,
+        "y": -84,
+        "sourceName": "Move",
+        "sourceSize": [
+          128,
+          128
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": false,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "3"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 1,
+        "source": "yd79ic4",
+        "package": "p760cg09",
+        "id": "n43_yd79",
+        "name": "n43",
+        "x": -20,
+        "y": -84,
+        "sourceName": "Battle",
+        "sourceSize": [
+          128,
+          128
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "4"
+            ]
+          }
+        ]
+      }
+    ],
+    "controllers": [
+      {
+        "name": "Trade",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "盾战"
+          ],
+          [
+            "1",
+            "盗贼"
+          ],
+          [
+            "2",
+            "猎人"
+          ],
+          [
+            "4",
+            "法师"
+          ],
+          [
+            "5",
+            "牧师"
+          ]
+        ]
+      },
+      {
+        "name": "Select",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "否"
+          ],
+          [
+            "1",
+            "是"
+          ]
+        ]
+      },
+      {
+        "name": "State",
+        "autoRadio": false,
+        "pages": [
+          [
+            "5",
+            "无"
+          ],
+          [
+            "0",
+            "采集草药"
+          ],
+          [
+            "1",
+            "钓鱼"
+          ],
+          [
+            "2",
+            "挖矿"
+          ],
+          [
+            "3",
+            "移动"
+          ],
+          [
+            "4",
+            "战斗"
+          ]
+        ]
+      },
+      {
+        "name": "Quality",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            ""
+          ],
+          [
+            "1",
+            ""
+          ],
+          [
+            "2",
+            ""
+          ],
+          [
+            "3",
+            ""
+          ],
+          [
+            "4",
+            ""
+          ]
+        ]
+      }
+    ],
+    "transitions": [],
+    "relations": []
+  }
+]

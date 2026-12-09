@@ -1,0 +1,155 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleEntry.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleEntry.cs
+@@ -278,7 +278,7 @@
+             bool cleared = passedStages.Contains(definition.ID);
+             bool locked = index > 0 && !passedStages.Contains(definitions[index - 1].ID);
+             row.itemId = definition.DropTipItemID;
+-            row.Title = CommonText.Get(definition.NameTextID);
++            row.StageTitle = CommonText.Get(definition.NameTextID);
+             row.Selected = definition.ID == selected.ID;
+             row.Latest = !cleared && !locked;
+             row.Locked = locked;
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleStage.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleStage.cs
+@@ -19,7 +19,7 @@
+ 
+     /// <summary>Original localized battle name.</summary>
+     [Binding(typeof(SyncText))]
+-    string title;
++    string stageTitle;
+ 
+     /// <summary>Original selected-row backing.</summary>
+     [Binding(typeof(SyncVisible))]
+--- a/examples/unitys/miniwow/client/Assets/Editor/MiniwowBattleStageListSetup.cs
++++ b/examples/unitys/miniwow/client/Assets/Editor/MiniwowBattleStageListSetup.cs
+@@ -107,6 +107,80 @@
+         return report.ToString();
+     }
+ 
++    /// <summary>Renames only recorded row titles while preserving the original page title binding identity.</summary>
++    /// <param name="dryRun">Whether to inspect the exact Metadata targets without saving.</param>
++    /// <returns>Recorded targets and formal regenerated Metadata results.</returns>
++    public static string RepairTitleBindings(bool dryRun)
++    {
++        if (EditorApplication.isPlayingOrWillChangePlaymode)
++            throw new InvalidOperationException("Title binding repair requires exclusive edit mode.");
++
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        var source = JObject.Parse(File.ReadAllText(sourcePath));
++        var pageAsset = AssetDatabase.LoadAssetAtPath<GameObject>(page);
++        var rowAsset = AssetDatabase.LoadAssetAtPath<GameObject>(rowPath);
++        if (!pageAsset || !rowAsset || AssetDatabase.AssetPathToGUID(page) != (string)source["pageGuid"])
++            throw new InvalidOperationException("Title repair requires the original page and installed row.");
++
++        var pageTitle = RecordedTitle(pageAsset, typeof(VMBattleEntry));
++        var rowTitle = RecordedTitle(rowAsset, typeof(VMBattleStage));
++        if (pageTitle.GetComponentInParent<UIBattleStage>())
++            throw new InvalidOperationException("Original page title must not belong to a nested stage row.");
++
++        var templates = pageAsset.GetComponentsInChildren<UIBattleStage>(true);
++        if (templates.Length != 1 || templates[0].gameObject.activeSelf)
++            throw new InvalidOperationException("Title repair requires one inactive original row template.");
++
++        var templateTitle = RecordedTitle(templates[0].gameObject, typeof(VMBattleStage));
++
++        var report = new JObject {
++            ["ok"] = true,
++            ["dryRun"] = dryRun,
++            ["pageTitleIdentity"] = GlobalObjectId.GetGlobalObjectIdSlow(pageTitle).ToString(),
++            ["pageTitleName"] = pageTitle.name,
++            ["rowTitleIdentity"] = GlobalObjectId.GetGlobalObjectIdSlow(rowTitle).ToString(),
++            ["rowTitleName"] = rowTitle.name,
++            ["templateTitleIdentity"] = GlobalObjectId.GetGlobalObjectIdSlow(templateTitle).ToString(),
++            ["plannedRowTitleName"] = "StageTitle"
++        };
++
++        if (dryRun)
++            return report.ToString();
++
++        var row = PrefabUtility.LoadPrefabContents(rowPath);
++        try
++        {
++            RecordedTitle(row, typeof(VMBattleStage)).name = "StageTitle";
++            PrefabUtility.SaveAsPrefabAsset(row, rowPath);
++        }
++        finally
++        {
++            PrefabUtility.UnloadPrefabContents(row);
++        }
++        report["rowMetadata"] = Generate(rowPath, nameof(UIBattleStage), nameof(VMBattleStage));
++        var root = PrefabUtility.LoadPrefabContents(page);
++        try
++        {
++            var currentTitle = RecordedTitle(root, typeof(VMBattleEntry));
++            currentTitle.name = "Title";
++            var template = root.GetComponentsInChildren<UIBattleStage>(true).Single();
++            RecordedTitle(template.gameObject, typeof(VMBattleStage)).name = "StageTitle";
++            PrefabUtility.SaveAsPrefabAsset(root, page);
++        }
++        finally
++        {
++            PrefabUtility.UnloadPrefabContents(root);
++        }
++        report["pageMetadata"] = Generate(page, nameof(UIBattleEntry), nameof(VMBattleEntry));
++        var restoredTitle = RecordedTitle(AssetDatabase.LoadAssetAtPath<GameObject>(page), typeof(VMBattleEntry));
++        if ((string)report["pageTitleIdentity"] != GlobalObjectId.GetGlobalObjectIdSlow(restoredTitle).ToString())
++            throw new InvalidOperationException("Original page title identity changed during native rename.");
++
++        AssetDatabase.SaveAssets();
++
++        return report.ToString();
++    }
++
+     /// <summary>Checks original page, binding inputs and any existing single-template list before asset writes.</summary>
+     /// <param name="source">Reviewed original node, source GUID and image contracts.</param>
+     /// <returns>Read-only native identity and binding evidence.</returns>
+@@ -245,7 +319,7 @@
+             Image(root.transform, "Cleared", nodes.Single(node => (string)node["name"] == "n30"), source);
+             Image(root.transform, "Locked", nodes.Single(node => (string)node["name"] == "n26"), source);
+             var label = Object.Instantiate(fontSource.gameObject, root.transform);
+-            label.name = "Title";
++            label.name = "StageTitle";
+             var titleRect = label.GetComponent<RectTransform>();
+             titleRect.anchorMin = new Vector2(0f, 1f);
+             titleRect.anchorMax = new Vector2(0f, 1f);
+@@ -428,6 +502,29 @@
+         return result;
+     }
+ 
++    /// <summary>Resolves the exact existing title target instead of searching ambiguous nested node names.</summary>
++    /// <param name="root">Actual original widget root.</param>
++    /// <param name="vmType">Expected Metadata owner type.</param>
++    /// <returns>The original recorded text component.</returns>
++    private static Text RecordedTitle(GameObject root, Type vmType)
++    {
++        var metadata = root.GetComponent<Metadata>();
++        if (!metadata || metadata.className != vmType.FullName)
++            throw new InvalidOperationException("Title Metadata owner does not match the original widget.");
++
++        var script = AssetDatabase.LoadAssetAtPath<MonoScript>(AssetDatabase.GUIDToAssetPath(metadata.classGuid));
++        if (!script || script.GetClass() != vmType)
++            throw new InvalidOperationException("Title Metadata source GUID does not match the original VM.");
++
++        var field = metadata.metadatas.Single(row => row.name == "title" || row.name == "stageTitle");
++        if (field.components.Count != 1 || field.targets.Count != 1
++            || !(field.components[0] is Text text) || text.gameObject != field.targets[0]
++            || !text.transform.IsChildOf(root.transform))
++            throw new InvalidOperationException("Title repair requires one exact recorded Text target.");
++
++        return text;
++    }
++
+     /// <summary>Reads an explicit reviewed source hash.</summary>
+     /// <param name="path">Existing source or installed asset.</param>
+     /// <returns>Lowercase SHA256.</returns>
+--- a/examples/unitys/miniwow/client/Assets/Editor/MiniwowFixedBattleSetup.cs
++++ b/examples/unitys/miniwow/client/Assets/Editor/MiniwowFixedBattleSetup.cs
+@@ -280,6 +280,8 @@
+                 result = InstallPool(dryRun);
+             else if (operation == "stage-list")
+                 result = MiniwowBattleStageListSetup.Install(dryRun);
++            else if (operation == "stage-list-title")
++                result = MiniwowBattleStageListSetup.RepairTitleBindings(dryRun);
+             else
+                 throw new InvalidOperationException("Unsupported fixed battle setup operation: " + operation);
+ 

@@ -1,9 +1,5 @@
-# GameCLI GitHub 在线安装
+# GameCLI 开发环境
 
-面向使用者的入口为 **[ONLINE.md](ONLINE.md)** 和 `Install-GitHub.ps1`。不需要手动下载或解压离线安装包。
+[新机器开发环境搭建](ONLINE.md)：安装 GameCLI、连接项目数据库、接入 Codex 和 Unity、从 CDN 获取原作资源及验收。
 
-```powershell
-pwsh.exe -File GameCLI/distribution/Install-GitHub.ps1 -Destination D:\GameCLI -DatabaseConfig .\database.env
-```
-
-内部的 `Install.ps1` 负责下载完成后的数据库初始化，`Build-GitHubRelease.ps1` 负责发布者生成 GitHub Release 组件。它们不是面向使用者的离线安装方案。
+安装入口为 `Install-GitHub.ps1`，固定发行版本为 `v0.1.0-20261130`，程序和依赖自动从 GitHub Releases 下载。具体前提、命令和现有项目接入步骤统一维护在上述文档。

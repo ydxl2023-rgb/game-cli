@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "fileCount": 6095,
+  "changed": [
+    "client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs"
+  ],
+  "added": [],
+  "removed": [],
+  "sourceBefore": "7f33b5bb8050655984549fd53c8d68a00ea17bce20b822071433530a233ad002",
+  "sourceAfter": "22d0e287d2331c1544eb4a20437b3550f1b003268b7ca2189aa69cf6ef03a472",
+  "exactInsertedCode": "var settlement = new TaskProgressReported { condition = Config.ETaskConditionType.GuildLevelTo, value = village.settlementLevel }; XPluginUtility.FireEvent(settlement);",
+  "behavior": "absolutelevel observation at existingReportProgress boundary, no task id/reward/economy mutation",
+  "configurationAndResourcesUnchanged": true
+}

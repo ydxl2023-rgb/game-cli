@@ -1,0 +1,357 @@
+--- a/client/Assets/Scripts/Systems/BattleEntry/FightRuleSnapshot.cs
++++ b/client/Assets/Scripts/Systems/BattleEntry/FightRuleSnapshot.cs
+@@ -1,10 +1,28 @@
++using System;
+ using System.Collections.Generic;
+ using System.Linq;
+ using Newtonsoft.Json;
++using Newtonsoft.Json.Linq;
+ 
+ /// <summary>Retains detached local resolution inputs for edits within one match response.</summary>
+ internal sealed class FightRuleSnapshot
+ {
++    /// <summary>Original fixed or random battle classification.</summary>
++    internal FightMode mode
++    { get; private set; }
++
++    /// <summary>Actual exploration event instance that owns this random attempt.</summary>
++    internal string eventId
++    { get; private set; }
++
++    /// <summary>Original exploration event definition.</summary>
++    internal int defId
++    { get; private set; }
++
++    /// <summary>Village tax percentage captured for this attempt.</summary>
++    internal int taxRate
++    { get; private set; }
++
+     /// <summary>Frozen stage outcome and reward rules.</summary>
+     internal Config.FightRule rule
+     { get; private set; }
+@@ -33,6 +51,7 @@
+     /// <param name="stageId">Requested stage.</param>
+     internal FightRuleSnapshot(int stageId)
+     {
++        mode = (FightMode)Config.Excel.battleEntryConfig[stageId].Mode;
+         rule = Copy(Config.Excel.fightRuleConfig[stageId]);
+         lanes = Copy(Config.Excel.fightLaneConfig.Values.Where(row => row.StageID == stageId)
+             .OrderBy(row => row.Lane).ToArray());
+@@ -40,6 +59,8 @@
+             .OrderBy(row => row.Wave).ToArray());
+         models = Copy(Config.Excel.fightModelConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+         plays = Copy(Config.Excel.fightPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
++        if (mode == FightMode.Random)
++            FreezeRandomWaves();
+     }
+ 
+     /// <summary>Freezes owned attribute inputs without retaining caller-owned arrays or equipment identities.</summary>
+@@ -50,10 +71,27 @@
+         attributes = Copy(owned.ToDictionary(row => row.heroId, row => row));
+     }
+ 
++    /// <summary>Captures the actual exploration event and village tax with the random encounter.</summary>
++    /// <param name="stageId">Configured random battle.</param>
++    /// <param name="owned">Actual equipment attribute inputs.</param>
++    /// <param name="randomEvent">Actual detached discovery instance.</param>
++    /// <param name="rate">Current village tax percentage.</param>
++    internal FightRuleSnapshot(int stageId, BlacksmithAttributes[] owned, ExploreRandomEventSave randomEvent,
++        int rate) : this(stageId, owned)
++    {
++        eventId = randomEvent.eventId;
++        defId = randomEvent.defId;
++        taxRate = rate;
++    }
++
+     /// <summary>Copies frozen inputs without reading subsequently installed configuration.</summary>
+     /// <param name="original">Previously captured match inputs.</param>
+     private FightRuleSnapshot(FightRuleSnapshot original)
+     {
++        mode = original.mode;
++        eventId = original.eventId;
++        defId = original.defId;
++        taxRate = original.taxRate;
+         rule = Copy(original.rule);
+         lanes = Copy(original.lanes);
+         waves = Copy(original.waves);
+@@ -69,6 +107,57 @@
+         return new FightRuleSnapshot(this);
+     }
+ 
++    /// <summary>Draws each original lane and wave once before any deployment editing or playback.</summary>
++    private void FreezeRandomWaves()
++    {
++        var random = new Random(Guid.NewGuid().GetHashCode());
++        for (int index = 0; index < waves.Length; index++)
++        {
++            var wave = waves[index];
++            if (wave.MinCount <= 0 || wave.MaxCount < wave.MinCount
++                || wave.WaveRule < 1 || wave.WaveRule > 3)
++                throw new InvalidOperationException("Invalid random dungeon wave range or rule.");
++
++            var value = JObject.FromObject(wave);
++            string[] names = { nameof(wave.Monsters), nameof(wave.MiddleMonsters), nameof(wave.LowerMonsters) };
++            foreach (string name in names)
++            {
++                int count = random.Next(wave.MinCount, checked(wave.MaxCount + 1));
++                var lineup = new List<int>();
++                for (int slot = 0; slot < count; slot++)
++                {
++                    bool elite = wave.WaveRule == 3 || wave.WaveRule == 2 && slot == 0;
++                    lineup.Add(DrawMonster(elite ? wave.EliteMonsters : wave.NormalMonsters,
++                        elite ? wave.EliteWeights : wave.NormalWeights, random));
++                }
++                value[name] = JArray.FromObject(lineup);
++            }
++            waves[index] = value.ToObject<Config.FightWave>();
++        }
++    }
++
++    /// <summary>Uses original configured weights without altering any other product random stream.</summary>
++    /// <param name="pool">Original monster identities in source order.</param>
++    /// <param name="weights">Original nonnegative selection weights.</param>
++    /// <param name="random">This encounter's local draw source.</param>
++    /// <returns>One actual configured monster identity.</returns>
++    private int DrawMonster(List<int> pool, List<int> weights, Random random)
++    {
++        if (pool.Count == 0 || pool.Count != weights.Count || weights.Any(weight => weight < 0)
++            || weights.Sum() <= 0 || pool.Any(id => !models.ContainsKey(id)))
++            throw new InvalidOperationException("Invalid original random dungeon monster pool.");
++
++        int choice = random.Next(weights.Sum());
++        for (int index = 0; index < pool.Count; index++)
++        {
++            choice -= weights[index];
++            if (choice < 0)
++                return pool[index];
++        }
++
++        throw new InvalidOperationException("Random dungeon monster selection did not resolve.");
++    }
++
+     /// <summary>Uses generated JSON contracts to copy nested mutable configuration lists.</summary>
+     /// <typeparam name="T">Actual generated configuration type.</typeparam>
+     /// <param name="value">Current configuration input.</param>
+--- a/client/Assets/Scripts/Systems/BattleEntry/FightReport.cs
++++ b/client/Assets/Scripts/Systems/BattleEntry/FightReport.cs
+@@ -3,6 +3,16 @@
+ using System.Linq;
+ using Newtonsoft.Json;
+ 
++/// <summary>Original business classification retained across report capture and persistence.</summary>
++public enum FightMode
++{
++    /// <summary>Fixed stage with independent pass and first-clear receipts.</summary>
++    Fixed,
++
++    /// <summary>Actual discovery instance with hero earnings and a separate event reward.</summary>
++    Random
++}
++
+ /// <summary>Persistent outcome and ordered HP changes for one local attempt.</summary>
+ public sealed class FightReport
+ {
+@@ -13,6 +23,18 @@
+ 
+     /// <summary>Unique identity of this attempt.</summary>
+     public string attemptId { get; set; }
++
++    /// <summary>Battle classification; zero retains fixed-stage legacy behavior.</summary>
++    public FightMode mode { get; set; }
++
++    /// <summary>Actual exploration event instance, absent from fixed and legacy reports.</summary>
++    public string eventId { get; set; }
++
++    /// <summary>Original exploration event definition.</summary>
++    public int defId { get; set; }
++
++    /// <summary>Village tax percentage frozen with this random attempt.</summary>
++    public int taxRate { get; set; }
+ 
+     /// <summary>Selected stage configuration ID.</summary>
+     public int stageId { get; set; }
+@@ -190,6 +212,9 @@
+ 
+     /// <summary>Configuration key used to bind the model.</summary>
+     public int modelId { get; set; }
++
++    /// <summary>Original monster Gold frozen for this unique battle participant.</summary>
++    public long gold { get; set; }
+ 
+     /// <summary>Formation power at deployment.</summary>
+     public int power { get; set; }
+--- a/client/Assets/Scripts/Systems/BattleEntry/FightResolver.cs
++++ b/client/Assets/Scripts/Systems/BattleEntry/FightResolver.cs
+@@ -111,13 +111,18 @@
+             inputs = inputs,
+             attemptId = attemptId ?? Guid.NewGuid().ToString("N"),
+             stageId = stageId,
++            mode = inputs.mode,
++            eventId = inputs.eventId,
++            defId = inputs.defId,
++            taxRate = inputs.taxRate,
+             ruleVersion = rule.Version,
+             formatVersion = 5,
+             lanes = party.Length
+         };
+ 
+-        report.firstClearRewards.Add(new FightReward { itemId = rule.RewardItemID, amount = rule.RewardAmount });
+-        if (rule.ExtraRewardItemID > 0 && rule.ExtraRewardAmount > 0)
++        if (inputs.mode == FightMode.Fixed)
++            report.firstClearRewards.Add(new FightReward { itemId = rule.RewardItemID, amount = rule.RewardAmount });
++        if (inputs.mode == FightMode.Fixed && rule.ExtraRewardItemID > 0 && rule.ExtraRewardAmount > 0)
+             report.firstClearRewards.Add(new FightReward {
+                 itemId = rule.ExtraRewardItemID,
+                 amount = rule.ExtraRewardAmount
+@@ -268,6 +273,7 @@
+         var participant = new FightParticipant {
+             instanceId = identity,
+             modelId = modelId,
++            gold = model.Gold,
+             slot = slot + 1,
+             maxHealth = maximum,
+             health = maximum,
+--- a/client/Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs
++++ b/client/Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs
+@@ -23,6 +23,10 @@
+     public int selectedId
+     { get; private set; }
+ 
++    /// <summary>Selected actual discovery instance; null denotes a fixed stage.</summary>
++    public string selectedEventId
++    { get; private set; }
++
+     /// <summary>Checks the original feature prerequisite and actual roster.</summary>
+     /// <param name="definition">Configured stage.</param>
+     /// <param name="tasks">Actual reward receipts.</param>
+@@ -38,7 +42,8 @@
+         if (heroes.count == 0)
+             return BattleEntryStatus.MissingHero;
+ 
+-        var previous = Config.Excel.battleEntryConfig.Values.TakeWhile(row => row.ID != definition.ID).LastOrDefault();
++        var previous = definition.Mode == 0 ? Config.Excel.battleEntryConfig.Values
++            .Where(row => row.Mode == 0).TakeWhile(row => row.ID != definition.ID).LastOrDefault() : null;
+         if (previous != null && (passedStages == null || !passedStages.Contains(previous.ID)))
+             return BattleEntryStatus.Locked;
+ 
+@@ -59,6 +64,31 @@
+             return result;
+ 
+         selectedId = definition.ID;
++        selectedEventId = null;
++
++        return BattleEntryStatus.Available;
++    }
++
++    /// <summary>Selects an actual unhandled exploration event without charging or resolving it.</summary>
++    /// <param name="randomEvent">Actual detached discovery instance.</param>
++    /// <param name="tasks">Actual reward receipts.</param>
++    /// <param name="heroes">Actually recruited heroes.</param>
++    /// <returns>Available only for an existing retryable configured random event.</returns>
++    public BattleEntryStatus SelectRandom(ExploreRandomEventSave randomEvent, TaskCollectionEntity tasks,
++        HeroCollectionEntity heroes)
++    {
++        if (randomEvent == null || randomEvent.status != ExploreRandomEventStatus.Available
++            || !Config.Excel.exploreRandomEventConfig.TryGetValue(randomEvent.defId, out var source)
++            || !Config.Excel.battleEntryConfig.TryGetValue(source.BattleID, out var definition)
++            || definition.Mode != 1 || definition.AreaID != randomEvent.areaId)
++            return BattleEntryStatus.Locked;
++
++        var result = Check(definition, tasks, heroes);
++        if (result != BattleEntryStatus.Available)
++            return result;
++
++        selectedId = definition.ID;
++        selectedEventId = randomEvent.eventId;
+ 
+         return BattleEntryStatus.Available;
+     }
+@@ -128,7 +158,18 @@
+         if (attributes.Any(row => row == null))
+             return null;
+ 
+-        return FightResolver.Resolve(selectedId, party, attributes);
++        if (Config.Excel.battleEntryConfig[selectedId].Mode == 0)
++            return FightResolver.Resolve(selectedId, party, attributes);
++
++        var randomEvent = village.ReadRandomEvent(selectedEventId);
++        if (randomEvent == null || randomEvent.status != ExploreRandomEventStatus.Available
++            || Config.Excel.exploreRandomEventConfig[randomEvent.defId].BattleID != selectedId)
++            return null;
++
++        var inputs = new FightRuleSnapshot(selectedId, attributes, randomEvent,
++            Config.Excel.homeSettlementConfig[saved.settlementLevel].Tax);
++
++        return FightResolver.Resolve(selectedId, party, inputs);
+     }
+ 
+     /// <summary>Retains the existing single-member first-stage probe boundary.</summary>
+@@ -154,5 +195,6 @@
+     public void Clear()
+     {
+         selectedId = 0;
++        selectedEventId = null;
+     }
+ }
+--- a/client/Assets/Scripts/Systems/Explore/ExploreEntity.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreEntity.cs
+@@ -217,6 +217,7 @@
+         {
+             saved.counts.TryGetValue(definition.EventType, out long count);
+             saved.counts[definition.EventType] = checked(count + 1);
++            DiscoverRandomEvent(next, definition.AreaID, 345, 698);
+             saved.phase = ExplorePhase.Returning;
+             saved.endTicks = 0;
+             changed = true;
+--- a/client/Assets/Scripts/Systems/Explore/ExploreDispatchRules.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreDispatchRules.cs
+@@ -106,6 +106,7 @@
+                         int type = Config.Excel.exploreDispatchEventConfig[hero.eventId].EventType;
+                         next.explore.counts.TryGetValue(type, out long count);
+                         next.explore.counts[type] = checked(count + 1);
++                        DiscoverRandomEvent(next, hero.areaId, hero.targetX, hero.targetY);
+                         if (hero.stamina > 0)
+                             BeginMapMove(hero, boundary, new Vector2(hero.targetX, hero.targetY));
+                         else
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Explore/ExploreRandomEventRules.cs
+@@ -0,0 +1,39 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++
++/// <summary>Uses the existing exploration owner to discover actual configured dungeon instances.</summary>
++public sealed partial class ExploreEntity
++{
++    /// <summary>Creates at most one unhandled event at a real exploration completion boundary.</summary>
++    /// <param name="next">The same detached village transaction that settles the exploration event.</param>
++    /// <param name="areaId">Actual exploring area.</param>
++    /// <param name="x">Original map coordinate of the completed event.</param>
++    /// <param name="y">Original map coordinate of the completed event.</param>
++    /// <returns>Whether one new discovery was added.</returns>
++    public bool DiscoverRandomEvent(HomeVillageSave next, int areaId, float x, float y)
++    {
++        if (next.explore.randomEvents != null && next.explore.randomEvents.Values.Any(item => item.status != ExploreRandomEventStatus.Claimed))
++            return false;
++
++        var definition = Config.Excel.exploreRandomEventConfig.Values
++            .FirstOrDefault(item => item.AreaID == areaId && next.receipts.Contains(item.RequiredTaskID));
++        if (definition == null)
++            return false;
++
++        var discovered = new ExploreRandomEventSave
++        {
++            eventId = Guid.NewGuid().ToString("N"),
++            defId = definition.ID,
++            areaId = areaId,
++            x = x,
++            y = y
++        };
++
++        if (next.explore.randomEvents == null)
++            next.explore.randomEvents = new Dictionary<string, ExploreRandomEventSave>();
++        next.explore.randomEvents.Add(discovered.eventId, discovered);
++
++        return true;
++    }
++}

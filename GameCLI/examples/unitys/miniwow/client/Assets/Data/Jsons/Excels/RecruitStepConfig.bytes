@@ -10,7 +10,8 @@
       "HeroID": 0,
       "CostItemID": 0,
       "CostCount": 0,
-      "AutoClaim": 0
+      "AutoClaim": 0,
+      "RequiredBuildingLevel": 0
     },
     "60112": {
       "ID": 60112,
@@ -21,7 +22,8 @@
       "HeroID": 0,
       "CostItemID": 83010,
       "CostCount": 1,
-      "AutoClaim": 1
+      "AutoClaim": 1,
+      "RequiredBuildingLevel": 0
     },
     "60113": {
       "ID": 60113,
@@ -32,7 +34,8 @@
       "HeroID": 129,
       "CostItemID": 0,
       "CostCount": 0,
-      "AutoClaim": 1
+      "AutoClaim": 1,
+      "RequiredBuildingLevel": 0
     },
     "60114": {
       "ID": 60114,
@@ -43,7 +46,80 @@
       "HeroID": 133,
       "CostItemID": 0,
       "CostCount": 0,
-      "AutoClaim": 1
+      "AutoClaim": 1,
+      "RequiredBuildingLevel": 0
+    },
+    "60217": {
+      "ID": 60217,
+      "Kind": 1,
+      "BuildingID": 60021,
+      "RequiredTaskID": 60212,
+      "DialogueGroupID": 3032,
+      "HeroID": 0,
+      "CostItemID": 0,
+      "CostCount": 0,
+      "AutoClaim": 0,
+      "RequiredBuildingLevel": 0
+    },
+    "60218": {
+      "ID": 60218,
+      "Kind": 4,
+      "BuildingID": 60004,
+      "RequiredTaskID": 60217,
+      "DialogueGroupID": 3029,
+      "HeroID": 0,
+      "CostItemID": 0,
+      "CostCount": 0,
+      "AutoClaim": 1,
+      "RequiredBuildingLevel": 0
+    },
+    "60219": {
+      "ID": 60219,
+      "Kind": 5,
+      "BuildingID": 60004,
+      "RequiredTaskID": 60218,
+      "DialogueGroupID": 3033,
+      "HeroID": 139,
+      "CostItemID": 81001,
+      "CostCount": 1,
+      "AutoClaim": 0,
+      "RequiredBuildingLevel": 0
+    },
+    "60321": {
+      "ID": 60321,
+      "Kind": 1,
+      "BuildingID": 60021,
+      "RequiredTaskID": 60220,
+      "DialogueGroupID": 3037,
+      "HeroID": 0,
+      "CostItemID": 0,
+      "CostCount": 0,
+      "AutoClaim": 0,
+      "RequiredBuildingLevel": 0
+    },
+    "60432": {
+      "ID": 60432,
+      "Kind": 1,
+      "BuildingID": 60002,
+      "RequiredTaskID": 60329,
+      "DialogueGroupID": 3036,
+      "HeroID": 0,
+      "CostItemID": 0,
+      "CostCount": 0,
+      "AutoClaim": 0,
+      "RequiredBuildingLevel": 1
+    },
+    "60644": {
+      "ID": 60644,
+      "Kind": 1,
+      "BuildingID": 60004,
+      "RequiredTaskID": 60651,
+      "DialogueGroupID": 3041,
+      "HeroID": 0,
+      "CostItemID": 0,
+      "CostCount": 0,
+      "AutoClaim": 0,
+      "RequiredBuildingLevel": 0
     }
   }
 }

@@ -1,0 +1,364 @@
+{
+  "addColumns": [
+    {
+      "file": "config/propRecruitResult.xlsx",
+      "sheet": "RecruitResult",
+      "fields": [
+        {
+          "name": "AutoUseItemID",
+          "type": "int",
+          "comment": "Original AutoUse HeroActiveEffect item; 0 means no item mapping"
+        },
+        {
+          "name": "RewardTradeTextID",
+          "type": "int"
+        },
+        {
+          "name": "RewardQualityIconPath",
+          "type": "string"
+        },
+        {
+          "name": "RewardSkillTextIDs",
+          "type": "List<int>"
+        },
+        {
+          "name": "RewardSkillIconPaths",
+          "type": "List<string>"
+        },
+        {
+          "name": "RewardSkillUnlockStars",
+          "type": "List<int>"
+        }
+      ]
+    }
+  ],
+  "mergeRows": [
+    {
+      "file": "config/propRecruitResult.xlsx",
+      "sheet": "RecruitResult",
+      "rows": [
+        {
+          "ID": 127,
+          "AutoUseItemID": 30127,
+          "RewardTradeTextID": 9071320,
+          "RewardQualityIconPath": "Assets/Data/Widgets/Recruit/HeroReward/card_2_2.png",
+          "RewardSkillTextIDs": [
+            91970101,
+            91970102,
+            91970103
+          ],
+          "RewardSkillIconPaths": [
+            "Assets/Data/Widgets/Common/Icons/Skill_10018.png",
+            "Assets/Data/Widgets/Common/Icons/Skill_10055.png",
+            "Assets/Data/Widgets/Common/Icons/Skill_10017.png"
+          ],
+          "RewardSkillUnlockStars": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ID": 139,
+          "AutoUseItemID": 30139,
+          "RewardTradeTextID": 9071323,
+          "RewardQualityIconPath": "Assets/Data/Widgets/Recruit/HeroReward/card_2_2.png",
+          "RewardSkillTextIDs": [
+            92090101,
+            92090102,
+            92090103
+          ],
+          "RewardSkillIconPaths": [
+            "Assets/Data/Widgets/Common/Icons/Skill_10072.png",
+            "Assets/Data/Widgets/Common/Icons/Skill_10073.png",
+            "Assets/Data/Widgets/Common/Icons/Skill_10040.png"
+          ],
+          "RewardSkillUnlockStars": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ID": 143,
+          "AutoUseItemID": 30143,
+          "RewardTradeTextID": 9071324,
+          "RewardQualityIconPath": "Assets/Data/Widgets/Recruit/HeroReward/card_2_2.png",
+          "RewardSkillTextIDs": [
+            92130101,
+            92130102,
+            92130103
+          ],
+          "RewardSkillIconPaths": [
+            "Assets/Data/Widgets/Common/Icons/Skill_10047.png",
+            "Assets/Data/Widgets/Common/Icons/Skill_10052.png",
+            "Assets/Data/Widgets/Common/Icons/Skill_10053.png"
+          ],
+          "RewardSkillUnlockStars": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ID": 138,
+          "InitialStar": 1,
+          "ChipID": 31138,
+          "StarCost": 15,
+          "RepeatWeight": 0,
+          "DuplicateFragments": 10,
+          "ChipIconPath": "Assets/Data/Widgets/Common/Icons/icon_samll_item_3120038.png",
+          "TradeIconPath": "Assets/Data/Widgets/Common/Icons/zhiye_04.png",
+          "AutoUseItemID": 30138,
+          "RewardTradeTextID": 9071323,
+          "RewardQualityIconPath": "Assets/Data/Widgets/Recruit/HeroReward/card_2_2.png",
+          "RewardSkillTextIDs": [
+            92080101,
+            92080102,
+            92080103
+          ],
+          "RewardSkillIconPaths": [
+            "Assets/Data/Widgets/Common/Icons/Skill_10070.png",
+            "Assets/Data/Widgets/Common/Icons/Skill_10071.png",
+            "Assets/Data/Widgets/Common/Icons/Skill_10040.png"
+          ],
+          "RewardSkillUnlockStars": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "file": "config/propRecruit.xlsx",
+      "sheet": "RecruitHero",
+      "rows": [
+        {
+          "ID": 138,
+          "ActorID": 0,
+          "TaskID": 0,
+          "NameTextID": 307138,
+          "Model": "hero_20038",
+          "SkeletonPath": "Assets/Data/Scenes/FirstBattle/hero_20038/Skeleton.asset",
+          "StartX": 0,
+          "StartY": 0,
+          "StartZ": 0,
+          "EndX": 0,
+          "EndY": 0,
+          "EndZ": 0,
+          "InitialHealthPercent": 100,
+          "InitialGold": 0
+        }
+      ]
+    },
+    {
+      "file": "config/propFight.xlsx",
+      "sheet": "FightModel",
+      "rows": [
+        {
+          "ID": 138,
+          "AttackPlayID": 30014,
+          "SkillPlayID": 2003801,
+          "SkillID": 1380101,
+          "SkillTargetCount": 3,
+          "SkillRounds": 3,
+          "InitialSkillRound": 0,
+          "SkillDamageBps": 6500,
+          "SkillHits": 1,
+          "SkillHeals": false,
+          "SkillAddAttack": false,
+          "ComboRateBps": 0,
+          "BlockRateBps": 0,
+          "CounterRateBps": 0,
+          "SkillBuffRounds": 0,
+          "LifeStealBps": 0,
+          "LifeStealRounds": 0,
+          "EnemyAttack": 0,
+          "EnemyHealth": 0,
+          "EnemyArmor": 0,
+          "Power": 0,
+          "TradeType": 3,
+          "SkillSelf": 0,
+          "Level": 1,
+          "IsBoss": false,
+          "Column": 2,
+          "IsElite": false,
+          "DisplayHeight": 1.146225
+        }
+      ]
+    },
+    {
+      "file": "config/propBlacksmith.xlsx",
+      "sheet": "BlacksmithHero",
+      "rows": [
+        {
+          "ID": 138,
+          "HeadIconPath": "Assets/Data/Widgets/Common/Icons/hero_head_20038_native.png"
+        }
+      ]
+    },
+    {
+      "file": "config/propFight.xlsx",
+      "sheet": "FightPlay",
+      "rows": [
+        {
+          "ID": 30014,
+          "Clip": "attack",
+          "Duration": 0.267,
+          "HitTimes": [
+            0.433
+          ],
+          "DamageDelay": 0,
+          "AdditionalTime": 0.3,
+          "CastDelay": 0,
+          "Projectile": 1,
+          "NameTextID": 0,
+          "BulletDelay": 0.1,
+          "BulletMoveTime": 0.333,
+          "SourceCastDelay": 0.1,
+          "HitAtFeet": false,
+          "BulletStartX": 0.221,
+          "BulletEndX": 0,
+          "SourceCastX": 0.221,
+          "HitX": 0,
+          "BulletStartY": 0.645,
+          "BulletEndY": 0,
+          "SourceCastY": 0.645,
+          "HitY": 0,
+          "BulletStartZ": 0,
+          "BulletEndZ": 0,
+          "SourceCastZ": 0,
+          "HitZ": 0
+        },
+        {
+          "ID": 2003801,
+          "Clip": "skill",
+          "Duration": 0.567,
+          "HitTimes": [
+            0.533
+          ],
+          "DamageDelay": 0,
+          "AdditionalTime": 0.3,
+          "CastDelay": 0,
+          "Projectile": 1,
+          "NameTextID": 92080101,
+          "BulletDelay": 0.2,
+          "BulletMoveTime": 0.333,
+          "SourceCastDelay": 0.2,
+          "HitAtFeet": false,
+          "BulletStartX": 0.23,
+          "BulletEndX": 0,
+          "SourceCastX": 0.23,
+          "HitX": 0,
+          "BulletStartY": 1.09,
+          "BulletEndY": 0,
+          "SourceCastY": 1.154,
+          "HitY": 0,
+          "BulletStartZ": 0,
+          "BulletEndZ": 0,
+          "SourceCastZ": 0,
+          "HitZ": 0
+        }
+      ]
+    }
+  ],
+  "lang": [
+    {
+      "ID": "TEXT_RECRUIT_HERO_138",
+      "NumID": 307138,
+      "Context": "奥术科恩"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_LEVEL",
+      "NumID": 9071300,
+      "Context": "1级"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_LOCKED",
+      "NumID": 9071301,
+      "Context": "{0}星解锁"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_1270101",
+      "NumID": 91970101,
+      "Context": "狂怒反击"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_1270102",
+      "NumID": 91970102,
+      "Context": "愈战愈勇"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_1270103",
+      "NumID": 91970103,
+      "Context": "身强体壮"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_TRADE_0",
+      "NumID": 9071320,
+      "Context": "盾战"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_1390101",
+      "NumID": 92090101,
+      "Context": "奥能静默"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_1390102",
+      "NumID": 92090102,
+      "Context": "奥能蓄守"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_1390103",
+      "NumID": 92090103,
+      "Context": "法力澎湃"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_TRADE_3",
+      "NumID": 9071323,
+      "Context": "法师"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_1430101",
+      "NumID": 92130101,
+      "Context": "圣光惠泽"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_1430102",
+      "NumID": 92130102,
+      "Context": "救赎之誓"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_1430103",
+      "NumID": 92130103,
+      "Context": "生命赐福"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_TRADE_4",
+      "NumID": 9071324,
+      "Context": "牧师"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_1380101",
+      "NumID": 92080101,
+      "Context": "法术散射"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_1380102",
+      "NumID": 92080102,
+      "Context": "术式聚能"
+    },
+    {
+      "ID": "TEXT_HERO_REWARD_SKILL_1380103",
+      "NumID": 92080103,
+      "Context": "法力澎湃"
+    }
+  ],
+  "requiredFollowups": [
+    "M/A append SkillRandomTargets configuration field after agreement.",
+    "M import source hero138 Spine/head/chip/skill resources and generate native bindings.",
+    "M preserve RecruitResult three-candidate filtering by RecruitHero.TaskID60219.",
+    "M maintain existing source configuration validation mirrors; no generated C# edits."
+  ]
+}

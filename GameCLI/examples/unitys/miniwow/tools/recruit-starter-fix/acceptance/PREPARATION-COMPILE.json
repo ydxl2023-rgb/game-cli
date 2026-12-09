@@ -1,0 +1,19 @@
+{
+  "unityOperated": false,
+  "preparationOnly": true,
+  "finalCandidateFrozen": false,
+  "firstCompile": {
+    "path": "client/Library/GameCLI/RecruitStarterFix/acceptance/observer-preparation-r01/compile.json",
+    "exit": 0,
+    "manifestParameterIsOnlyRetainedPriorEquipment04Manifest": true,
+    "acceptedAsNewCandidate": false,
+    "note": "Initial compiler required --manifest; prior equipment04 manifest parameter does not describe the current recruit changes. Raw compile evidence retained unchanged."
+  },
+  "supersedingPreparationCompile": {
+    "path": "client/Library/GameCLI/RecruitStarterFix/acceptance/observer-preparation-r02/compile.json",
+    "exit": 0,
+    "manifestSha256": null,
+    "preparationOnly": true
+  },
+  "freezeRequiresExternalRecompileAgainstFinalAssembly": true
+}

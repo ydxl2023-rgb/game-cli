@@ -8,13 +8,13 @@ public sealed class HomeNavigation : IActorMovement
     private readonly NavMeshAgent agent;
 
     /// <summary>Requires an explicitly bound navigation proxy on the original navigation data.</summary>
-    /// <param name="agent">Scene-owned agent with original configuration.</param>
-    public HomeNavigation(NavMeshAgent agent)
+    /// <param name="navigationAgent">Scene-owned agent with original configuration.</param>
+    public HomeNavigation(NavMeshAgent navigationAgent)
     {
-        if (!agent)
-            throw new System.ArgumentNullException(nameof(agent));
+        if (!navigationAgent)
+            throw new System.ArgumentNullException(nameof(navigationAgent));
 
-        this.agent = agent;
+        agent = navigationAgent;
     }
 
     /// <summary>Moves with Unity's surface constraint and wall sliding, without writing a Shape.</summary>

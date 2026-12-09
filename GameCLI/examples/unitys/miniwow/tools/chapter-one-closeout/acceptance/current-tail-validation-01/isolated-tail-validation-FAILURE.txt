@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 113, in protected_case
+    yield
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_tail_validation.py", line 35, in main
+    review.recruit_and_finish(json.loads(args.initial.read_text(encoding="utf-8")))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 220, in recruit_and_finish
+    self.buy(60102, 6001)
+    ~~~~~~~~^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 132, in conversation
+    self.wait(offer, "actual configured offer " + str(offer_id), timeout=90)
+                ^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 16, in state
+    super().begin_recording(label)
+                       ~~~~^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 169, in call
+    return self.cli("call", "--invoke-type", owner, "--invoke-member", method,
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--args-json", json.dumps(arguments))["returnSummary"]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 164, in cli
+    raise RuntimeError(value or event)
+RuntimeError: {'atUtc': '2026-12-02T16:23:29.510111+00:00', 'arguments': ('call', '--invoke-type', 'MiniwowChapterProbe', '--invoke-member', 'Observe', '--args-json', '[]'), 'exit': 1, 'stdout': '', 'stderr': 'call failed: The operation was canceled.\n'}

@@ -1,0 +1,2592 @@
+{
+  "package": "Hero",
+  "packageId": "e31fc1kb",
+  "version": 7,
+  "source": "extracted-resources\\assets\\data\\ui\\atlas\\hero\\hero_fui.bytes",
+  "sha256": "59b8019f98083562b67d299f2fbca6a8e47a0d27351223631031cf4eb456b182",
+  "components": [
+    {
+      "type": 3,
+      "id": "enm3bk34hg",
+      "name": "InvalidLabel",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 417,
+      "height": 46,
+      "extension": 11,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "ih3sbk34gc",
+          "packageId": "g1d8o2bx",
+          "id": "n10_p8ks",
+          "name": "n10",
+          "x": 0,
+          "y": 0,
+          "size": [
+            417,
+            46
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 0.5,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            0,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n11_p8ks",
+          "name": "title",
+          "x": 0,
+          "y": 3,
+          "size": [
+            416,
+            40
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 22,
+          "fontColor": [
+            255,
+            245,
+            228,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 1,
+          "text": null
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "p8ksbk34fo",
+      "name": "CallExpBar",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 363,
+      "height": 24,
+      "extension": 14,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "p8ksbk34fm",
+          "packageId": null,
+          "id": "n0_p8ks",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "size": [
+            363,
+            24
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_bg_8"
+        },
+        {
+          "type": 0,
+          "sourceId": "p8ksbk34fn",
+          "packageId": null,
+          "id": "n1_p8ks",
+          "name": "bar",
+          "x": 0,
+          "y": 0,
+          "size": [
+            363,
+            24
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_bg_9"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n2_p8ks",
+          "name": "title",
+          "x": 0,
+          "y": -3,
+          "size": [
+            363,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 20,
+          "fontColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 1,
+          "text": null
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "p8ksbk34fw",
+      "name": "CallHeroSpine",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 223,
+      "height": 360,
+      "extension": 0,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "p8ksbk34fq",
+          "packageId": null,
+          "id": "n12_p8ks",
+          "name": "n0",
+          "x": 6,
+          "y": 235,
+          "size": [
+            211,
+            124
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_bg_5"
+        },
+        {
+          "type": 3,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n22_dp35",
+          "name": "qualityGraph",
+          "x": 109,
+          "y": 273,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 3,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n13_p8ks",
+          "name": "heroGraph",
+          "x": 109,
+          "y": 273,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 9,
+          "sourceId": "kzmrbk34jg",
+          "packageId": "g1d8o2bx",
+          "id": "n14_p8ks",
+          "name": "trade",
+          "x": 18,
+          "y": 222,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 0,
+          "sourceId": "ih3sbk34gc",
+          "packageId": "g1d8o2bx",
+          "id": "n15_p8ks",
+          "name": "n2",
+          "x": 15,
+          "y": 289,
+          "size": [
+            193,
+            37
+          ],
+          "alpha": 0.5,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            0,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n16_p8ks",
+          "name": "nameTxt",
+          "x": 47,
+          "y": 287,
+          "size": [
+            124,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 24,
+          "fontColor": [
+            79,
+            236,
+            24,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n17_p8ks",
+          "name": "probTxt",
+          "x": 75,
+          "y": 325,
+          "size": [
+            72,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 24,
+          "fontColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": "66.6%"
+        },
+        {
+          "type": 0,
+          "sourceId": "p8ksbk34fr",
+          "packageId": null,
+          "id": "n18_p8ks",
+          "name": "n3",
+          "x": 151,
+          "y": 212,
+          "size": [
+            74,
+            71
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_bg_7"
+        },
+        {
+          "type": 0,
+          "sourceId": "iefhbk33vr",
+          "packageId": "g1d8o2bx",
+          "id": "n20_p8ks",
+          "name": "n20",
+          "x": 72,
+          "y": -6,
+          "size": [
+            80,
+            80
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "tapbbk34ae",
+          "packageId": "g1d8o2bx",
+          "id": "n21_p8ks",
+          "name": "n21",
+          "x": 91,
+          "y": 11,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "p8ksbk34fx",
+      "name": "MultiplyBtn",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 152,
+      "height": 42,
+      "extension": 12,
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "qbe3bk345t",
+          "packageId": "g1d8o2bx",
+          "id": "n23_p8ks",
+          "name": "n23",
+          "x": 0,
+          "y": 6,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "q2mybk340e",
+          "packageId": "g1d8o2bx",
+          "id": "n24_p8ks",
+          "name": "n24",
+          "x": 0,
+          "y": 2,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n25_p8ks",
+          "name": "n25",
+          "x": 41,
+          "y": 0,
+          "size": [
+            111,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 30,
+          "fontColor": [
+            255,
+            245,
+            228,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": "3倍招募"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "p8ksbk34fz",
+      "name": "CallBtn_1",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 296,
+      "height": 153,
+      "extension": 12,
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "children": [
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n30_czhj",
+          "name": "icon",
+          "x": 112,
+          "y": 0,
+          "size": [
+            38,
+            38
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n27_p8ks",
+          "name": "title",
+          "x": 160,
+          "y": 1,
+          "size": [
+            19,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 24,
+          "fontColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 0,
+          "sourceId": "k25zbk34f7",
+          "packageId": null,
+          "id": "n28_p8ks",
+          "name": "n28",
+          "x": 0,
+          "y": 43,
+          "size": [
+            296,
+            110
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_button_3"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n29_p8ks",
+          "name": "n29",
+          "x": 104,
+          "y": 64,
+          "size": [
+            84,
+            54
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 40,
+          "fontColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": "招募"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "p8ksbk34g0",
+      "name": "CallRefreshBtn",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 142,
+      "height": 60,
+      "extension": 12,
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "ppaebk343q",
+          "packageId": "g1d8o2bx",
+          "id": "n30_p8ks",
+          "name": "n30",
+          "x": 0,
+          "y": 0,
+          "size": [
+            142,
+            60
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n31_p8ks",
+          "name": "n31",
+          "x": 18,
+          "y": 7,
+          "size": [
+            108,
+            36
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 26,
+          "fontColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": "刷新英雄"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "p8ksbk34g1",
+      "name": "CallLvLabel",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 90,
+      "height": 64,
+      "extension": 11,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "p8ksbk34fl",
+          "packageId": null,
+          "id": "n3_p8ks",
+          "name": "n3",
+          "x": 0,
+          "y": 0,
+          "size": [
+            90,
+            64
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_icon_1"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n4_p8ks",
+          "name": "title",
+          "x": 6,
+          "y": 11,
+          "size": [
+            79,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 20,
+          "fontColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 1,
+          "text": null
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "p8ksbk34g5",
+      "name": "CallBtn_2",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 296,
+      "height": 155,
+      "extension": 12,
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "k25zbk34f7",
+          "packageId": null,
+          "id": "n39_p8ks",
+          "name": "n39",
+          "x": 0,
+          "y": 45,
+          "size": [
+            296,
+            110
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_button_3"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n40_p8ks",
+          "name": "n40",
+          "x": 64,
+          "y": 66,
+          "size": [
+            164,
+            54
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 40,
+          "fontColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": "再次招募"
+        },
+        {
+          "type": 0,
+          "sourceId": "kafbbk34cd",
+          "packageId": "p5rgfp2d",
+          "id": "n41_p8ks",
+          "name": "n41",
+          "x": 51,
+          "y": 0,
+          "size": [
+            38,
+            38
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n42_p8ks",
+          "name": "originTxt",
+          "x": 128,
+          "y": 18,
+          "size": [
+            66,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 24,
+          "fontColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n43_p8ks",
+          "name": "discountTxt",
+          "x": 173,
+          "y": 1,
+          "size": [
+            66,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 24,
+          "fontColor": [
+            79,
+            236,
+            24,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 0,
+          "sourceId": "p8ksbk34g4",
+          "packageId": null,
+          "id": "n44_p8ks",
+          "name": "n44",
+          "x": 90,
+          "y": 14,
+          "size": [
+            77,
+            11
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_line_1"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "p8ksbk34g6",
+      "name": "CallChangeBtn",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 296,
+      "height": 110,
+      "extension": 12,
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "k25zbk34f6",
+          "packageId": null,
+          "id": "n45_p8ks",
+          "name": "n45",
+          "x": 0,
+          "y": 0,
+          "size": [
+            296,
+            110
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_button_2"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n46_p8ks",
+          "name": "n46",
+          "x": 91,
+          "y": 21,
+          "size": [
+            124,
+            54
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 40,
+          "fontColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": "换一批"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "p8ksbk34g9",
+      "name": "CallingHero",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 221,
+      "height": 409,
+      "extension": 0,
+      "children": [
+        {
+          "type": 3,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n7_dp35",
+          "name": "bgGraph",
+          "x": 110,
+          "y": 374,
+          "size": [
+            100,
+            100
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 0,
+          "sourceId": "p8ksbk34g8",
+          "packageId": null,
+          "id": "n2_p8ks",
+          "name": "n2",
+          "x": 5,
+          "y": 0,
+          "size": [
+            211,
+            409
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_bg_6"
+        },
+        {
+          "type": 3,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n6_dp35",
+          "name": "qualityGraph",
+          "x": 110,
+          "y": 322,
+          "size": [
+            100,
+            100
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n5_p8ks",
+          "name": "heroIcon",
+          "x": 4,
+          "y": 154,
+          "size": [
+            212,
+            238
+          ],
+          "scale": [
+            0.699999988079071,
+            0.699999988079071
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "y07xbk34h4",
+      "name": "HeroPieceBar",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 257,
+      "height": 25,
+      "extension": 14,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "y07xbk34h2",
+          "packageId": null,
+          "id": "n0_y07x",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "size": [
+            257,
+            25
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_bg_22"
+        },
+        {
+          "type": 0,
+          "sourceId": "y07xbk34h3",
+          "packageId": null,
+          "id": "n1_y07x",
+          "name": "bar",
+          "x": 0,
+          "y": 0,
+          "size": [
+            257,
+            25
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_bg_22_0"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n2_y07x",
+          "name": "title",
+          "x": 0,
+          "y": -2,
+          "size": [
+            257,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 20,
+          "fontColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 1,
+          "text": null
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "p8ksbk34fe",
+      "name": "HeroCallMainPage",
+      "sourcePath": "/",
+      "file": null,
+      "exported": true,
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n47_mya6",
+          "name": "resList",
+          "x": 25,
+          "y": 111,
+          "size": [
+            342,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "defaultItem": "ui://g1d8o2bxq4ovbk34az",
+          "listItems": []
+        },
+        {
+          "type": 0,
+          "sourceId": "p8ksbk34g2",
+          "packageId": null,
+          "id": "n35_p8ks",
+          "name": "n35",
+          "x": 515,
+          "y": 339,
+          "size": [
+            228,
+            248
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_bg_10"
+        },
+        {
+          "type": 0,
+          "sourceId": "p8ksbk34g3",
+          "packageId": null,
+          "id": "n37_p8ks",
+          "name": "n37",
+          "x": 96,
+          "y": 293,
+          "size": [
+            426,
+            158
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_bg_11"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n38_p8ks",
+          "name": "n38",
+          "x": 155,
+          "y": 350,
+          "size": [
+            334,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 22,
+          "fontColor": [
+            255,
+            245,
+            228,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": "少量钻石即可将强力英雄带回家！"
+        },
+        {
+          "type": 0,
+          "sourceId": "f9yhbk3431",
+          "packageId": "g1d8o2bx",
+          "id": "n51_o6sd",
+          "name": "n51",
+          "x": 0,
+          "y": 579,
+          "size": [
+            720,
+            843
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "flsg1geiuwc",
+          "packageId": "g1d8o2bx",
+          "id": "n52_o6sd",
+          "name": "n52",
+          "x": 0,
+          "y": 1421,
+          "size": [
+            720,
+            139
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 9,
+          "sourceId": "kjuqbk33x2",
+          "packageId": "g1d8o2bx",
+          "id": "n53_o6sd",
+          "name": "backBtn",
+          "x": 2,
+          "y": 1441,
+          "scale": [
+            0.699999988079071,
+            0.699999988079071
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "p8ksbk34fk",
+          "packageId": null,
+          "id": "n2_p8ks",
+          "name": "n2",
+          "x": -85,
+          "y": 539,
+          "size": [
+            648,
+            67
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_title_1"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34fo",
+          "packageId": null,
+          "id": "n5_p8ks",
+          "name": "expBar",
+          "x": 79,
+          "y": 556,
+          "size": [
+            363,
+            24
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "CallExpBar"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34g1",
+          "packageId": null,
+          "id": "n3_p8ks",
+          "name": "lvLabel",
+          "x": 58,
+          "y": 565,
+          "size": [
+            90,
+            64
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "CallLvLabel"
+        },
+        {
+          "type": 9,
+          "sourceId": "stj74y",
+          "packageId": "g1d8o2bx",
+          "id": "n8_p8ks",
+          "name": "lvBtn",
+          "x": 454,
+          "y": 545,
+          "size": [
+            44,
+            47
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "buttonOverrides": [
+            null,
+            null,
+            "ui://g1d8o2bxp8ksbk34ou",
+            null
+          ]
+        },
+        {
+          "type": 5,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n34_p8ks",
+          "name": "n34",
+          "x": -85,
+          "y": 533,
+          "size": [
+            648,
+            73
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "p8ksbk34fp",
+          "packageId": null,
+          "id": "n6_p8ks",
+          "name": "n6",
+          "x": 18,
+          "y": 617,
+          "size": [
+            683,
+            716
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "zhaomu_bg_4"
+        },
+        {
+          "type": 9,
+          "sourceId": "stj74y",
+          "packageId": "g1d8o2bx",
+          "id": "n9_p8ks",
+          "name": "infoBtn",
+          "x": 35,
+          "y": 640,
+          "size": [
+            44,
+            47
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "buttonOverrides": [
+            null,
+            null,
+            "ui://g1d8o2bxbwitbk343a",
+            null
+          ]
+        },
+        {
+          "type": 9,
+          "sourceId": "enm3bk34hg",
+          "packageId": null,
+          "id": "n10_p8ks",
+          "name": "invalidLabel",
+          "x": 151,
+          "y": 638,
+          "size": [
+            417,
+            46
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "InvalidLabel"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34fw",
+          "packageId": null,
+          "id": "n12_p8ks",
+          "name": "heroSpine_0",
+          "x": 22,
+          "y": 700,
+          "size": [
+            223,
+            360
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "CallHeroSpine"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34fw",
+          "packageId": null,
+          "id": "n21_p8ks",
+          "name": "heroSpine_1",
+          "x": 249,
+          "y": 700,
+          "size": [
+            223,
+            360
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "CallHeroSpine"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34fw",
+          "packageId": null,
+          "id": "n22_p8ks",
+          "name": "heroSpine_2",
+          "x": 475,
+          "y": 700,
+          "size": [
+            223,
+            360
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "CallHeroSpine"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34fx",
+          "packageId": null,
+          "id": "n23_p8ks",
+          "name": "multiplyBtn",
+          "x": 33,
+          "y": 1218,
+          "size": [
+            152,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "MultiplyBtn"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34fz",
+          "packageId": null,
+          "id": "n26_p8ks",
+          "name": "firstCallBtn",
+          "x": 214,
+          "y": 1146,
+          "size": [
+            296,
+            153
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "CallBtn_1"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34g0",
+          "packageId": null,
+          "id": "n30_p8ks",
+          "name": "refreshBtn",
+          "x": 542,
+          "y": 1212,
+          "size": [
+            142,
+            60
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "CallRefreshBtn"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34g5",
+          "packageId": null,
+          "id": "n39_p8ks",
+          "name": "againCallBtn",
+          "x": 195,
+          "y": 1221,
+          "size": [
+            296,
+            155
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "CallBtn_2"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34g6",
+          "packageId": null,
+          "id": "n45_p8ks",
+          "name": "changeBtn",
+          "x": 525,
+          "y": 1244,
+          "size": [
+            296,
+            110
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "CallChangeBtn"
+        },
+        {
+          "type": 3,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n48_y07x",
+          "name": "doorGraph",
+          "x": 310,
+          "y": 933,
+          "size": [
+            100,
+            100
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n49_y07x",
+          "name": "doorMask",
+          "x": 0,
+          "y": 601,
+          "size": [
+            720,
+            745
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 9,
+          "sourceId": "ichk1geiuw4",
+          "packageId": "g1d8o2bx",
+          "id": "n50_qlph",
+          "name": "taskCom",
+          "x": 0,
+          "y": 460,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "p8ksbk34g7",
+      "name": "HeroCallingPage",
+      "sourcePath": "/",
+      "file": null,
+      "exported": true,
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "type": 3,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n1_p8ks",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 0.800000011920929,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n0_p8ks",
+          "name": "n0",
+          "x": 227,
+          "y": 1331,
+          "size": [
+            268,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 24,
+          "fontColor": [
+            183,
+            178,
+            167,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 1,
+          "text": "点击空白处跳过招募动画"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34g9",
+          "packageId": null,
+          "id": "n2_p8ks",
+          "name": "hero_0",
+          "x": 131,
+          "y": 899,
+          "size": [
+            221,
+            409
+          ],
+          "pivot": [
+            0.5,
+            0.7799999713897705,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "sourceName": "CallingHero"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34g9",
+          "packageId": null,
+          "id": "n5_p8ks",
+          "name": "hero_1",
+          "x": 360,
+          "y": 899,
+          "size": [
+            221,
+            409
+          ],
+          "pivot": [
+            0.5,
+            0.7799999713897705,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "sourceName": "CallingHero"
+        },
+        {
+          "type": 9,
+          "sourceId": "p8ksbk34g9",
+          "packageId": null,
+          "id": "n6_p8ks",
+          "name": "hero_2",
+          "x": 587,
+          "y": 899,
+          "size": [
+            221,
+            409
+          ],
+          "pivot": [
+            0.5,
+            0.7799999713897705,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "sourceName": "CallingHero"
+        },
+        {
+          "type": 3,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n10_p8ks",
+          "name": "lightGraph",
+          "x": 302,
+          "y": 249,
+          "size": [
+            50,
+            50
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "y07xbk34h0",
+      "name": "HeroCallResultPage",
+      "sourcePath": "/",
+      "file": null,
+      "exported": true,
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "type": 3,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n9_y07x",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 0.800000011920929,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 9,
+          "sourceId": "7v5lbk34g9",
+          "packageId": "g1d8o2bx",
+          "id": "n0_y07x",
+          "name": "n0",
+          "x": 0,
+          "y": 501,
+          "size": [
+            720,
+            487
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n1_y07x",
+          "name": "heroIcon",
+          "x": 12,
+          "y": 613,
+          "size": [
+            360,
+            360
+          ],
+          "scale": [
+            0.8999999761581421,
+            0.8999999761581421
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 9,
+          "sourceId": "kzmrbk34jg",
+          "packageId": "g1d8o2bx",
+          "id": "n2_y07x",
+          "name": "trade",
+          "x": 317,
+          "y": 673,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n3_y07x",
+          "name": "nameTxt",
+          "x": 382,
+          "y": 667,
+          "size": [
+            220,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 36,
+          "fontColor": [
+            255,
+            245,
+            228,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "火刃氏族剑圣"
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n4_y07x",
+          "name": "starList",
+          "x": 323,
+          "y": 745,
+          "size": [
+            180,
+            40
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "defaultItem": "ui://g1d8o2bxu8iy2f",
+          "listItems": []
+        },
+        {
+          "type": 9,
+          "sourceId": "y07xbk34h4",
+          "packageId": null,
+          "id": "n6_y07x",
+          "name": "pieceBar",
+          "x": 342,
+          "y": 832,
+          "size": [
+            257,
+            25
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "sourceName": "HeroPieceBar"
+        },
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n5_y07x",
+          "name": "pieceIcon",
+          "x": 303,
+          "y": 806,
+          "size": [
+            77,
+            78
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n7_y07x",
+          "name": "pieceTxt",
+          "x": 606,
+          "y": 826,
+          "size": [
+            51,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 24,
+          "fontColor": [
+            79,
+            236,
+            24,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n10_lr60",
+          "name": "n10",
+          "x": 250,
+          "y": 1331,
+          "size": [
+            220,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 24,
+          "fontColor": [
+            156,
+            155,
+            142,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "点击任意处关闭界面"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "type": 0,
+      "id": "878fbk34eb",
+      "name": "hero_bg_21",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 1080,
+      "height": 622,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "878fbk34ed",
+      "name": "hero_bg_19",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 96,
+      "height": 69,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "878fbk34ef",
+      "name": "hero_bg_20",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 95,
+      "height": 125,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "bk9pbk34ha",
+      "name": "hero_bg_29",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 308,
+      "height": 35,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "bk9pbk34hb",
+      "name": "hero_bg_29_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 308,
+      "height": 35,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "bk9pbk34hc",
+      "name": "hero_button_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 59,
+      "height": 56,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "bk9pbk34he",
+      "name": "hero_button_2",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 82,
+      "height": 80,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34d6",
+      "name": "card_1_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 236,
+      "height": 112,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34d8",
+      "name": "card_2_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 236,
+      "height": 112,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34da",
+      "name": "card_3_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 236,
+      "height": 112,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34dc",
+      "name": "card_4_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 236,
+      "height": 112,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34de",
+      "name": "card_5_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 235,
+      "height": 112,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34ds",
+      "name": "hero_bg_8_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 391,
+      "height": 26,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34dt",
+      "name": "hero_bg_8_2",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 391,
+      "height": 26,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34du",
+      "name": "hero_bg_8_3",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 391,
+      "height": 26,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34dz",
+      "name": "hero_bg_16",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 209,
+      "height": 124,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "d23kbk34e4",
+      "name": "hub_bg_8",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 144,
+      "height": 211,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k25zbk34f0",
+      "name": "zhaomu_bg_3",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 128,
+      "height": 53,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k25zbk34f2",
+      "name": "zhaomu_bg_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 720,
+      "height": 1560,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k25zbk34f5",
+      "name": "zhaomu_button_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 99,
+      "height": 29,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k25zbk34f6",
+      "name": "zhaomu_button_2",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 296,
+      "height": 110,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k25zbk34f7",
+      "name": "zhaomu_button_3",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 296,
+      "height": 110,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kfv01geiv02",
+      "name": "hero_bg_31",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 319,
+      "height": 50,
+      "scaleOption": 1,
+      "scale9Grid": [
+        82,
+        40,
+        53,
+        1
+      ]
+    },
+    {
+      "type": 0,
+      "id": "mxzsbk34ei",
+      "name": "hero_bg_22",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 154,
+      "height": 219,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "mxzsbk34er",
+      "name": "hero_bg_23",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 720,
+      "height": 68,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "mya6bk34gd",
+      "name": "zhaomu_bg_16",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 488,
+      "height": 60,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "mya6bk34gf",
+      "name": "zhaomu_bg_18",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 487,
+      "height": 64,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "mya6bk34gg",
+      "name": "zhaomu_bg_19",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 487,
+      "height": 64,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "mya6bk34gh",
+      "name": "zhaomu_bg_20",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 487,
+      "height": 64,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "mya6bk34gi",
+      "name": "zhaomu_bg_21",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 487,
+      "height": 64,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fk",
+      "name": "zhaomu_title_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 648,
+      "height": 67,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fm",
+      "name": "zhaomu_bg_8",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 363,
+      "height": 24,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fn",
+      "name": "zhaomu_bg_9",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 363,
+      "height": 24,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fp",
+      "name": "zhaomu_bg_4",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 683,
+      "height": 716,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fq",
+      "name": "zhaomu_bg_5",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 211,
+      "height": 124,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fr",
+      "name": "zhaomu_bg_7",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 74,
+      "height": 71,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34g2",
+      "name": "zhaomu_bg_10",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 228,
+      "height": 248,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34g3",
+      "name": "zhaomu_bg_11",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 426,
+      "height": 158,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34g4",
+      "name": "zhaomu_line_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 77,
+      "height": 11,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34g8",
+      "name": "zhaomu_bg_6",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 211,
+      "height": 409,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "xm7kbk34go",
+      "name": "hero_icon_6_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 84,
+      "height": 89,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "xm7kbk34gp",
+      "name": "hub_button_4",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 86,
+      "height": 92,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "y07xbk34gv",
+      "name": "zhaomu_bg_20_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 54,
+      "height": 54,
+      "scaleOption": 1,
+      "scale9Grid": [
+        29,
+        13,
+        10,
+        26
+      ]
+    },
+    {
+      "type": 0,
+      "id": "y07xbk34gw",
+      "name": "zhaomu_bg_21_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 54,
+      "height": 54,
+      "scaleOption": 1,
+      "scale9Grid": [
+        29,
+        13,
+        10,
+        26
+      ]
+    },
+    {
+      "type": 0,
+      "id": "y07xbk34gx",
+      "name": "zhaomu_bg_18_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 54,
+      "height": 54,
+      "scaleOption": 1,
+      "scale9Grid": [
+        29,
+        13,
+        10,
+        26
+      ]
+    },
+    {
+      "type": 0,
+      "id": "y07xbk34gy",
+      "name": "zhaomu_bg_19_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 54,
+      "height": 54,
+      "scaleOption": 1,
+      "scale9Grid": [
+        29,
+        13,
+        10,
+        26
+      ]
+    },
+    {
+      "type": 0,
+      "id": "y07xbk34h2",
+      "name": "zhaomu_bg_22",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 257,
+      "height": 25,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "y07xbk34h3",
+      "name": "zhaomu_bg_22_0",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": false,
+      "width": 257,
+      "height": 25,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "k25zbk34f8",
+      "name": "zhaomu_button_4",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": true,
+      "width": 226,
+      "height": 130,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "p8ksbk34fl",
+      "name": "zhaomu_icon_1",
+      "sourcePath": "/Imgs/",
+      "file": null,
+      "exported": true,
+      "width": 90,
+      "height": 64,
+      "scaleOption": 0
+    }
+  ],
+  "limits": "Base authored properties only. Relations, controller gears, transitions and viewport adaptation are not applied."
+}

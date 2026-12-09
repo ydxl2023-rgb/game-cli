@@ -97,6 +97,24 @@ namespace Config
         public int Benefit3TextID { get; private set; }
 
         /// <summary>
+        /// Original tbguildlevel deployed capacity at the actual current existing village level
+        /// </summary>
+        [JsonProperty]
+        public int DeployHero { get; private set; }
+
+        /// <summary>
+        /// Original SceneName plus BattleName and completion suffix as one localized condition
+        /// </summary>
+        [JsonProperty]
+        public int RequiredBossConditionTextID { get; private set; }
+
+        /// <summary>
+        /// Tax
+        /// </summary>
+        [JsonProperty]
+        public int Tax { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeSettlement exists)

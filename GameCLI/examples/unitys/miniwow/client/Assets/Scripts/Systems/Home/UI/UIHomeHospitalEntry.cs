@@ -1,4 +1,5 @@
 using System.Collections;
+using Oathx.Core;
 using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,6 +27,14 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     [SerializeField]
     private RectTransform buildingTitle;
 
+    /// <summary>Passive patient indicator projected onto the original hospital mount.</summary>
+    [SerializeField]
+    private RectTransform hospitalPeople;
+
+    /// <summary>Passive stored-income indicator, independent of entrance input.</summary>
+    [SerializeField]
+    private RectTransform hospitalRevenue;
+
     /// <summary>Resident titles ordered by the shared scene binding manifest.</summary>
     [SerializeField]
     private RectTransform[] residentTitles;
@@ -41,6 +50,13 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     /// <summary>Original hotel entrance projected onto its scene mount.</summary>
     [SerializeField]
     private RectTransform hotelEntry;
+
+    /// <summary>Original tax entrance projected onto its scene-authored mount.</summary>
+    [SerializeField]
+    private RectTransform taxEntry;
+
+    /// <summary>Whether the original tax feature prerequisite has actually been claimed.</summary>
+    private bool taxAvailable;
 
     /// <summary>Authored currency flight display.</summary>
     [SerializeField]
@@ -82,6 +98,9 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     /// <summary>Whether construction has committed.</summary>
     private bool built;
 
+    /// <summary>Whether the committed hospital ledger has uncollected income.</summary>
+    private bool revenueAvailable;
+
     /// <summary>Whether the map covers resident nameplates.</summary>
     private bool mapVisible;
 
@@ -91,9 +110,34 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     /// <summary>Owned cost-flight presentation.</summary>
     private Coroutine flight;
 
+    /// <summary>Original collection presentation independent of construction.</summary>
+    private Coroutine incomeFlight;
+
+    /// <summary>Exact hospital request owning this source presentation.</summary>
+    private HospitalIncomePresentationRequested incomeRequest;
+
+    /// <summary>Five temporary original coin graphics released with this Widget.</summary>
+    private readonly System.Collections.Generic.List<RectTransform> incomeCoins
+        = new System.Collections.Generic.List<RectTransform>();
+
     /// <summary>Cancels the uncommitted presentation when Home closes.</summary>
     public override void Deactive()
     {
+        if (incomeFlight != null)
+            StopCoroutine(incomeFlight);
+
+        incomeFlight = null;
+        foreach (var graphic in incomeCoins)
+            Destroy(graphic.gameObject);
+
+        incomeCoins.Clear();
+        if (incomeRequest != null)
+            XPluginUtility.FireEvent(new HospitalIncomePresentationFinished {
+                request = incomeRequest,
+                succeeded = false
+            });
+
+        incomeRequest = null;
         if (flight != null)
             StopCoroutine(flight);
 
@@ -144,6 +188,11 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         vm.BuiltVisible = built;
         vm.RepairVisible = !built;
         vm.Cost = built ? string.Empty : village.buildings.GetRepairCosts(id)[0].Amount.ToString();
+        vm.HospitalPeopleCount = string.Format(CommonText.Get(Config.Excel.TEXT_HOME_PATIENT_COUNT),
+            village.hospitalPatientCount);
+        vm.HospitalRevenueCount = village.hospitalStoredRevenue.ToString();
+        revenueAvailable = village.hospitalStoredRevenue > 0;
+        taxAvailable = tasks.IsClaimed(Config.Excel.homeTaxSettingConfig[60020].RequiredTaskID);
     }
 
     /// <summary>Shows a failed affordability check without changing the building.</summary>
@@ -160,6 +209,20 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
             flight = StartCoroutine(FlyCost(Config.Excel.homeHospitalSettingConfig[buildingId].FlightSeconds));
     }
 
+    /// <summary>Plays the original five staggered coins without committing business data in the Widget.</summary>
+    /// <param name="request">Exact collection owner and captured ledger.</param>
+    /// <returns>Whether the actual scene presentation was started.</returns>
+    public bool PlayIncome(HospitalIncomePresentationRequested request)
+    {
+        if (!scene || incomeFlight != null || incomeRequest != null)
+            return false;
+
+        incomeRequest = request;
+        incomeFlight = StartCoroutine(FlyIncome());
+
+        return true;
+    }
+
     /// <summary>Binds the world entry intention.</summary>
     /// <returns>Whether the binding completed.</returns>
     protected override bool Bind()
@@ -169,6 +232,7 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         vm.MerchantClick = OnMerchantClick;
         vm.ForgeClick = OnForgeClick;
         vm.HotelClick = OnHotelClick;
+        vm.TaxClick = OnTaxClick;
         coin.gameObject.SetActive(false);
 
         return true;
@@ -177,21 +241,26 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
     /// <summary>Tracks the original world anchor while the camera follows the player.</summary>
     private void LateUpdate()
     {
-        if (!scene)
+        if (!vm || !scene)
             return;
 
         Vector3 screen = scene.GetHospitalScreenPoint();
-        bool nearby = scene.IsPlayerAtHospital();
+        bool nearby = scene.AcceptsInput() && scene.IsPlayerAtHospital();
         bool visible = available && scene.AcceptsInput() && screen.z > 0f;
         vm.EntryVisible = visible && (!built || nearby);
         scene.ShowHospitalSelection(visible && nearby);
         Vector3 titleScreen = scene.GetHospitalTitleScreenPoint();
         buildingTitle.gameObject.SetActive(!mapVisible && !facilityVisible && titleScreen.z > 0f);
         buildingTitle.anchoredPosition = ToLocal(titleScreen);
+        RefreshHospitalMarkers();
         RefreshResidentTitles();
         RefreshResidentEntry(merchantEntry, 60019);
         RefreshResidentEntry(forgeEntry, 60002);
         RefreshResidentEntry(hotelEntry, 60017);
+        if (taxAvailable)
+            RefreshResidentEntry(taxEntry, 60020);
+        else
+            taxEntry.gameObject.SetActive(false);
         if (!scene.AcceptsInput() && flight != null)
         {
             StopCoroutine(flight);
@@ -212,6 +281,18 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         patientBubble.gameObject.SetActive(patientWaiting && !mapVisible && !facilityVisible);
         patientBubble.anchoredPosition = ToLocal(scene.ProjectOpeningPoint(
             scene.GetOpeningHeroPosition() + Vector3.up * 2.5f));
+    }
+
+    /// <summary>Projects untouchable world information while interactive entrances remain disabled.</summary>
+    private void RefreshHospitalMarkers()
+    {
+        Vector3 peopleScreen = scene.GetHospitalPeopleScreenPoint(false);
+        Vector3 revenueScreen = scene.GetHospitalPeopleScreenPoint(true);
+        bool visible = available && built && !mapVisible && !facilityVisible;
+        hospitalPeople.gameObject.SetActive(visible && peopleScreen.z > 0f);
+        hospitalRevenue.gameObject.SetActive(visible && revenueAvailable && revenueScreen.z > 0f);
+        hospitalPeople.anchoredPosition = ToLocal(peopleScreen);
+        hospitalRevenue.anchoredPosition = ToLocal(revenueScreen);
     }
 
     /// <summary>Tracks resident titles independently of hospital availability and proximity.</summary>
@@ -251,6 +332,14 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
         return Send(new ReqHomeResidentVisit { buildingId = 60017 });
     }
 
+    /// <summary>Requests the original village tax income interface.</summary>
+    /// <param name="button">The actual tax entrance button.</param>
+    /// <returns>Whether the intention was sent.</returns>
+    private bool OnTaxClick(Button button)
+    {
+        return Send(new ReqHomeResidentVisit { buildingId = 60020 });
+    }
+
     /// <summary>Projects a resident entry using the shared original proximity rule.</summary>
     /// <param name="entry">Authored entrance presentation.</param>
     /// <param name="buildingId">Original building configuration identity.</param>
@@ -270,6 +359,56 @@ public sealed class UIHomeHospitalEntry : UIWidget<VMHomeHospitalEntry>
 
         return new Vector2((screen.x / Screen.width - 0.5f) * root.rect.width,
             (screen.y / Screen.height - 0.5f) * root.rect.height);
+    }
+
+    /// <summary>Replays BuildingPlayer.ReceiveResAnim's five 0.1-second starts and 0.25-second arcs.</summary>
+    /// <returns>The Widget-owned collection presentation.</returns>
+    private IEnumerator FlyIncome()
+    {
+        const float interval = .1f;
+        const float duration = .25f;
+        const int count = 5;
+        for (int index = 0; index < count; index++)
+        {
+            var graphic = Instantiate(coin, coin.parent);
+            graphic.gameObject.SetActive(false);
+            graphic.GetComponent<Image>().raycastTarget = false;
+            incomeCoins.Add(graphic);
+        }
+
+        float elapsed = 0;
+        bool reported = false;
+        while (elapsed < interval * count + duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            for (int index = 0; index < incomeCoins.Count; index++)
+            {
+                float progress = (elapsed - interval * (index + 1)) / duration;
+                var graphic = incomeCoins[index];
+                graphic.gameObject.SetActive(progress >= 0 && progress < 1);
+                float value = Mathf.Clamp01(progress);
+                graphic.anchoredPosition = ToLocal(scene.GetHospitalIncomeFlightScreenPoint(value));
+            }
+
+            if (!reported && elapsed >= interval * count)
+            {
+                reported = true;
+                var request = incomeRequest;
+                incomeRequest = null;
+                XPluginUtility.FireEvent(new HospitalIncomePresentationFinished {
+                    request = request,
+                    succeeded = true
+                });
+            }
+
+            yield return null;
+        }
+
+        foreach (var graphic in incomeCoins)
+            Destroy(graphic.gameObject);
+
+        incomeCoins.Clear();
+        incomeFlight = null;
     }
 
     /// <summary>Moves the currency from the logical player to the repair bubble.</summary>

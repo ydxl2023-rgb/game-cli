@@ -58,10 +58,10 @@ public sealed class TaskGuideRunner
     { get { return engine.cacheCount; } }
 
     /// <summary>Creates a guide executor and registers the product command signatures.</summary>
-    /// <param name="definitions">Exported guide nodes.</param>
-    public TaskGuideRunner(IReadOnlyDictionary<int, TaskGuide> definitions)
+    /// <param name="guideDefinitions">Exported guide nodes.</param>
+    public TaskGuideRunner(IReadOnlyDictionary<int, TaskGuide> guideDefinitions)
     {
-        this.definitions = definitions;
+        definitions = guideDefinitions;
         context = engine.CreateContext();
 
         engine.Register(TaskCommands.wait, ExpressionFunctionKind.Command, ExpressionValueKind.Void,

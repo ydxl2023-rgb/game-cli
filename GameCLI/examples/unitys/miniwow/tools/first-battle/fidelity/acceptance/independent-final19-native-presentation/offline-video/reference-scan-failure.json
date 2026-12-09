@@ -1,0 +1,31 @@
+{
+  "action": "scan",
+  "source": "D:\\sv_client\\\u53c2\u8003\u89c6\u9891.mp4",
+  "depth": "deep",
+  "mode": "ui-motion",
+  "exit": 1,
+  "session": 76786,
+  "reportedError": "FFmpeg did not produce atlas tile #23 at 00:09:02.934.",
+  "outputDir": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\\u53c2\u8003\u89c6\u9891\\deep\\20261202-075845",
+  "completedTimelineAtlases": 18,
+  "requiredIntervalSeconds": [
+    240,
+    310
+  ],
+  "requiredIntervalAtlases": [
+    9,
+    10,
+    11
+  ],
+  "subsequentInspectsSucceeded": [
+    [
+      248.5,
+      252.5
+    ],
+    [
+      305.3,
+      306.5
+    ]
+  ],
+  "limitation": "Full-video scan did not complete its last atlas. Relevant earlier atlases and requested interval inspect outputs are retained; do not report full scan passed."
+}
