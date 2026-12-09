@@ -124,7 +124,7 @@ public static class ChapterTwoBoundaryDriver
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var before = home.village.Snapshot();
-        XPluginUtility.FireEvent(new ReqHomeHospitalVisit());
+        XPluginUtility.FireEvent(new ReqHospitalVisit());
 
         return JsonConvert.SerializeObject(new { before, afterIntent = home.village.Snapshot() });
     }

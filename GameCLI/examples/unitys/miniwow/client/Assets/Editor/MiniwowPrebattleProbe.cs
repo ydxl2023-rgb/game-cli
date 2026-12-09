@@ -326,10 +326,10 @@ public static class MiniwowPrebattleProbe
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         MiniwowUiPolishProbe.SelectFixtureTask(60104);
         float deadline = Time.realtimeSinceStartup + 20f;
-        UIHomeHospital hospital = null;
+        UIHospital hospital = null;
         while (!hospital && Time.realtimeSinceStartup < deadline)
         {
-            hospital = UnityEngine.Object.FindObjectOfType<UIHomeHospital>();
+            hospital = UnityEngine.Object.FindObjectOfType<UIHospital>();
             yield return null;
         }
 
@@ -344,9 +344,9 @@ public static class MiniwowPrebattleProbe
         XPluginUtility.FireEvent(new HospitalPatientArrived());
         yield return new WaitForSecondsRealtime(0.2f);
         bool chargedOnce = home.village.Count(77101) == medicine && home.village.hero.gold == money;
-        XPluginUtility.FireEvent(new ReqHomeHospitalClose());
+        XPluginUtility.FireEvent(new ReqHospitalClose());
         yield return new WaitForSecondsRealtime(0.3f);
-        bool closed = !UnityEngine.Object.FindObjectOfType<UIHomeHospital>();
+        bool closed = !UnityEngine.Object.FindObjectOfType<UIHospital>();
         yield return new WaitForSecondsRealtime(5f);
         bool healed = home.village.hero.healthPercent == 100;
         File.WriteAllText("../tools/prebattle-fidelity/hospital-auto-result.json",

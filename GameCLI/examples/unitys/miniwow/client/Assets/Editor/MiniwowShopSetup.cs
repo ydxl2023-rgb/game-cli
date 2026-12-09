@@ -111,11 +111,11 @@ public static class MiniwowShopSetup
     /// <summary>Moves only hospital-owned code and assets while preserving existing references.</summary>
     private static void MigrateHospital()
     {
-        Move("Assets/Scripts/Systems/Home/UI/UIHomeHospital.cs",
-            "Assets/Scripts/Systems/Hospital/UI/UIHomeHospital.cs");
-        Move("Assets/Scripts/Systems/Home/VM/VMHomeHospital.cs",
-            "Assets/Scripts/Systems/Hospital/VM/VMHomeHospital.cs");
-        Move("Assets/Data/Widgets/Home/UIHomeHospital.prefab", "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab");
+        Move("Assets/Scripts/Systems/Home/UI/UIHospital.cs",
+            "Assets/Scripts/Systems/Hospital/UI/UIHospital.cs");
+        Move("Assets/Scripts/Systems/Home/VM/VMHospital.cs",
+            "Assets/Scripts/Systems/Hospital/VM/VMHospital.cs");
+        Move("Assets/Data/Widgets/Home/UIHospital.prefab", "Assets/Data/Widgets/Hospital/UIHospital.prefab");
         Move("Assets/Data/Widgets/Home/Hospital", "Assets/Data/Widgets/Hospital/Resources");
     }
 

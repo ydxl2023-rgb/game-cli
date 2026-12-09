@@ -74,7 +74,7 @@ public static class HomeStructureReview
         var runtime = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
         var report = runtime ? (FightReport)typeof(FightRuntime).GetField("report", fields).GetValue(runtime) : null;
         var pages = UnityEngine.Object.FindObjectsOfType<MonoBehaviour>()
-            .Where(value => new[] { "UIBattleEntry", "UIBattleDeployment", "UIFight", "UIInn", "UIHome", "UIHomeTax", "UIHomeTaxReport", "UIHomeBuildingEntries", "UIHomeOpening", "UIHomeHospital", "UIRecruit", "UIHomeRecruitEntry" }
+            .Where(value => new[] { "UIBattleEntry", "UIBattleDeployment", "UIFight", "UIInn", "UIHome", "UIHomeTax", "UIHomeTaxReport", "UIHomeBuildingEntries", "UIHomeOpening", "UIHospital", "UIRecruit", "UIHomeRecruitEntry" }
                 .Contains(value.GetType().Name)).Select(value => new { type = value.GetType().Name,
                     id = value.GetInstanceID(), active = value.gameObject.activeInHierarchy }).ToArray();
         var buttons = UnityEngine.Object.FindObjectsOfType<Button>().Select(button => Describe(button)).ToArray();

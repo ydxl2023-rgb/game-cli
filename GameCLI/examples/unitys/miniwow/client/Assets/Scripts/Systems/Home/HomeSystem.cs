@@ -425,7 +425,7 @@ public sealed partial class HomeSystem : RuntimeSystem
                 || (HomeVillageAction)step.Action == HomeVillageAction.Craft
                 || (HomeVillageAction)step.Action == HomeVillageAction.Heal))
         {
-            XPluginUtility.FireEvent(new ReqHomeHospitalVisit());
+            XPluginUtility.FireEvent(new ReqHospitalVisit());
 
             return;
         }

@@ -58,7 +58,7 @@ public static class ChapterTwoObserver
                 culled = graphic.canvasRenderer.cull
             }),
             widgets = new[] { typeof(UIRecruit), typeof(UIRecruitCall), typeof(UIRecruitWhistle),
-                typeof(UIBattleEntry), typeof(UIFight), typeof(UIHomeHospital), typeof(UIInn) }.Select(type => new {
+                typeof(UIBattleEntry), typeof(UIFight), typeof(UIHospital), typeof(UIInn) }.Select(type => new {
                     type = type.Name,
                     count = UnityEngine.Object.FindObjectsOfType(type).Length
                 })

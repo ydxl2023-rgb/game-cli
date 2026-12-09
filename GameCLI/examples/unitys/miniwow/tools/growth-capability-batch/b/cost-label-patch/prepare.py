@@ -150,9 +150,9 @@ editor = replace_once(editor,
             cost.alignment = TextAnchor.MiddleCenter;
             cost.color = new Color32(246, 218, 167, 255);
             var hospital = AssetDatabase.LoadAssetAtPath<GameObject>(
-                "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab");''',
+                "Assets/Data/Widgets/Hospital/UIHospital.prefab");''',
     '''            var hospital = AssetDatabase.LoadAssetAtPath<GameObject>(
-                "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab");
+                "Assets/Data/Widgets/Hospital/UIHospital.prefab");
             BindForgeCost(available, title, hospital);''')
 editor = replace_once(editor,
     '    /// <summary>Binds the original completed-upgrade entrance and framework-owned formula list.</summary>',

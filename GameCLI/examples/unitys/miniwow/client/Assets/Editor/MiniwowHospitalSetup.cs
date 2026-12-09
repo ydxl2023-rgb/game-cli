@@ -137,13 +137,13 @@ public static class MiniwowHospitalSetup
     /// <param name="skeleton">Imported original interior.</param>
     private static void BindPage(SkeletonDataAsset skeleton)
     {
-        const string path = "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab";
+        const string path = "Assets/Data/Widgets/Hospital/UIHospital.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
         try
         {
             var nodes = root.GetComponentsInChildren<Transform>(true).ToDictionary(item => item.name);
             ConfigureGraphics(root);
-            var binding = new SerializedObject(root.GetComponent<UIHomeHospital>());
+            var binding = new SerializedObject(root.GetComponent<UIHospital>());
             binding.FindProperty("materialButton").objectReferenceValue = nodes["CraftClick"].GetComponent<Button>();
             binding.FindProperty("flyingMaterial").objectReferenceValue = nodes["FlyingMaterial"];
             binding.FindProperty("productionTarget").objectReferenceValue = nodes["ProductionTarget"];

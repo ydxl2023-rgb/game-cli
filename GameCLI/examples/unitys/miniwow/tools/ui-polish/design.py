@@ -384,7 +384,7 @@ def forge_material(root):
 
 restore('shop-ui', 'UIShopPurchase', purchase)
 restore('shop-ui', 'UIShop', shop)
-restore('hospital-ui', 'UIHomeHospital', consumable)
+restore('hospital-ui', 'UIHospital', consumable)
 restore('blacksmith-ui', 'UIBlacksmith', forge)
 restore('blacksmith-ui', 'UIBlacksmithEntry', forge_card)
 material_path = ROOT/'tools/blacksmith-ui/UIBlacksmithMaterial.json'

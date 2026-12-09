@@ -46,7 +46,7 @@ def main():
     bindings = []
     for ui, vm, path, expected in (
             ("UIHomeHospitalEntry", "VMHomeHospitalEntry", "Home/UIHomeHospitalEntry", 13),
-            ("UIHomeHospital", "VMHomeHospital", "Hospital/UIHomeHospital", 23),
+            ("UIHospital", "VMHospital", "Hospital/UIHospital", 23),
             ("UIHomeOpening", "VMHomeOpening", "Home/UIHomeOpening", None),
             ("UIFight", "VMFight", "BattleEntry/UIFight", None),
             ("UIBattleEntry", "VMBattleEntry", "BattleEntry/UIBattleEntry", None)):

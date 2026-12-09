@@ -169,7 +169,7 @@ public static class MiniwowBuildingGrowthSetup
         BindUpgradeResult();
         MiniwowGrowthBackdropSetup.RepairForge(false);
         BindEffects(forgePath, true, 24000);
-        BindEffects("Assets/Data/Widgets/Hospital/UIHomeHospital.prefab", false, 26000);
+        BindEffects("Assets/Data/Widgets/Hospital/UIHospital.prefab", false, 26000);
         AssetDatabase.SaveAssets();
 
         return PreviewUi();
@@ -353,7 +353,7 @@ public static class MiniwowBuildingGrowthSetup
             var blocked = EnsureRect("UpgradeRequirementVisible", visible);
             Stretch(blocked);
             var hospital = AssetDatabase.LoadAssetAtPath<GameObject>(
-                "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab");
+                "Assets/Data/Widgets/Hospital/UIHospital.prefab");
             BindForgeCost(available, title, hospital);
             var sourceButton = hospital.GetComponentsInChildren<Button>(true)
                 .Single(button => button.name == "UpgradeClick");
@@ -657,7 +657,7 @@ public static class MiniwowBuildingGrowthSetup
             commitFields.FindProperty("effectOffset").vector2Value = new Vector2(-540, 0);
             commitFields.ApplyModifiedPropertiesWithoutUndo();
             Component owner = forge ? (Component)root.GetComponent<UIBlacksmith>()
-                : new SerializedObject(root.GetComponent<UIHomeHospital>())
+                : new SerializedObject(root.GetComponent<UIHospital>())
                     .FindProperty("presentation").objectReferenceValue as ConsumablePagePresentation;
             if (!owner)
                 throw new InvalidDataException("The building page has no authored upgrade presentation: " + path);

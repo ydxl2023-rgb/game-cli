@@ -203,7 +203,7 @@ public static class MiniwowHospitalProbe
     /// <param name="visible">Whether to show the authored patient for visual inspection.</param>
     public static void PreviewPatient(bool visible)
     {
-        var widget = UnityEngine.Object.FindObjectOfType<UIHomeHospital>();
+        var widget = UnityEngine.Object.FindObjectOfType<UIHospital>();
         var patient = widget.GetComponentsInChildren<Transform>(true).Single(item => item.name == "Patient");
         patient.gameObject.SetActive(visible);
     }
@@ -216,14 +216,14 @@ public static class MiniwowHospitalProbe
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var ui = UISystem.GetSingleton();
         var texts = UnityEngine.Object.FindObjectsByType<Text>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
-            .Where(item => item.GetComponentInParent<UIHomeHospital>())
+            .Where(item => item.GetComponentInParent<UIHospital>())
             .ToDictionary(item => item.name, item => item.text);
         var data = new {
             phase = home.opening.phase.ToString(),
             task = tasks.GetTrackedTask().configuration.ID,
             taskStatus = tasks.GetTrackedTask().status.ToString(),
             village = home.village.Snapshot(),
-            hospitalOpen = ui.TryGetWidget<UIHomeHospital>(out _),
+            hospitalOpen = ui.TryGetWidget<UIHospital>(out _),
             entryOpen = ui.TryGetWidget<UIHomeBuildingEntries>(out _),
             texts = texts
         };

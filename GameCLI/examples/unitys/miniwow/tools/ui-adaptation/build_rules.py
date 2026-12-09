@@ -24,7 +24,10 @@ def point(row, anchor, parent=(1080, 1920)):
     return result
 
 
-for asset in audit:
+for source_asset in audit:
+    # Map the immutable original hierarchy audit to the renamed current hospital asset.
+    asset = copy.deepcopy(source_asset)
+    asset["asset"] = asset["asset"].replace("/Hospital/UIHomeHospital.prefab", "/Hospital/UIHospital.prefab")
     name = Path(asset["asset"]).stem
     if name in {"Dialog", "HomeEnvironment"}:
         continue
@@ -60,7 +63,7 @@ for asset in audit:
     def safe_region(*paths):
         safe.extend(p for p in paths if p in nodes)
 
-    if name in {"Launch", "UILogin", "UIHome", "UIHomeOpening", "UIHomeSettlement", "UIHomeHospital",
+    if name in {"Launch", "UILogin", "UIHome", "UIHomeOpening", "UIHomeSettlement", "UIHospital",
                 "UIInn", "UIRecruit", "UIBlacksmith", "UIBlacksmithConfirm", "UIShop", "UIShopPurchase",
                 "UITaskFinish", "UIBattleEntry", "UIFight", "UIBattlePassage", "UIActorJoystick",
                 "UIHomeHospitalEntry", "UIHomeRecruitEntry", "UITaskGuideFinger", "UIClearOperation",
@@ -80,7 +83,7 @@ for asset in audit:
         cover("Background")
         aspects["Background"] = 720 / 1560  # Source logical artwork ratio, not its packed 512x2048 storage.
         safe_region("EntryPanel")
-    elif name in {"UIInn", "UIHomeHospital", "UIShop"}:
+    elif name in {"UIInn", "UIHospital", "UIShop"}:
         cover("PageBackground" if name != "UIShop" else "Background")
         if "Information" in nodes:
             stretch("Information")
@@ -96,7 +99,7 @@ for asset in audit:
             product.update(anchorMin=[0, 0], anchorMax=[0, .648], size=[1020, -878])
             r = edit("ProductDetails")
             r.update(anchorMin=[.5, .648], anchorMax=[.5, .648], position=[-2.5, -512])
-            if name == "UIHomeHospital":
+            if name == "UIHospital":
                 r.update(anchorMin=[.5, 0], anchorMax=[.5, 0], position=[-2.5, 252])
             if name == "UIInn":
                 # Keep the complete inn catalog above its details and bottom material strip.
@@ -333,6 +336,8 @@ for asset in audit:
 
 if arguments.asset:
     existing = json.loads((HERE / "layout-rules.json").read_text(encoding="utf-8"))
+    for rule in existing:
+        rule["asset"] = rule["asset"].replace("/Hospital/UIHomeHospital.prefab", "/Hospital/UIHospital.prefab")
     selected = [rule for rule in rules if Path(rule["asset"]).stem == arguments.asset]
     if len(selected) != 1:
         raise ValueError("Expected exactly one existing prefab stem: " + arguments.asset)

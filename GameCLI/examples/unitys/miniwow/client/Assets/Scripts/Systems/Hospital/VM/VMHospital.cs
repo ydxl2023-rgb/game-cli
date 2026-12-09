@@ -1,7 +1,7 @@
 using Oathx.Widget;
 
 /// <summary>Bindings for the hospital presentation.</summary>
-public partial class VMHomeHospital : VM
+public partial class VMHospital : VM
 {
     /// <summary>Presentation binding for craftClick.</summary>
     [Binding]

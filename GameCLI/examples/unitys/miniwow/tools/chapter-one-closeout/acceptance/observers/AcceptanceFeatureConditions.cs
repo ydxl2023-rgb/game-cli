@@ -84,7 +84,7 @@ public static class AcceptanceFeatureConditions
     public static string Signal(string feature)
     {
         if (feature == "Hospital")
-            XPluginUtility.FireEvent(new ReqHomeHospitalVisit());
+            XPluginUtility.FireEvent(new ReqHospitalVisit());
         else if (feature == "Inn")
             XPluginUtility.FireEvent(new ReqHomeResidentVisit { buildingId = 60017 });
         else if (feature == "Battle")
@@ -106,7 +106,7 @@ public static class AcceptanceFeatureConditions
         var availability = entry.Check(definition, tasks, home.village.heroes);
         entry.Destroy();
         var widgets = UnityEngine.Object.FindObjectsOfType<MonoBehaviour>()
-            .Where(component => component is UIHomeHospital || component is UIInn || component is UIBattleEntry)
+            .Where(component => component is UIHospital || component is UIInn || component is UIBattleEntry)
             .Select(component => component.GetType().Name).ToArray();
 
         return new JObject

@@ -87,16 +87,16 @@ class QualificationReview(FinalReview):
         self.save("actual-hospital-world-pointer",{"accepted":accepted,
             "existingHelper":"MiniwowHospitalProbe.ClickHospitalScene / actual collider ray / BeginPointer EndPointer"})
         assert accepted
-        self.wait_page("UIHomeHospital")
+        self.wait_page("UIHospital")
         medicines = []
         for index in range(2):
-            medicine = self.pointer_page("UIHomeHospital","CraftClick")
+            medicine = self.pointer_page("UIHospital","CraftClick")
             assert medicine["after"]["items"]["77001"] == medicine["before"]["items"]["77001"] - 1
             assert medicine["after"]["items"]["77101"] == medicine["before"]["items"].get("77101",0) + 1
             medicines.append(medicine)
             self.stable(3.1,"existing medicine production presentation completes before next actual pointer")
         self.save("actual-two-real-medicine-production-pointers",medicines)
-        self.pointer_page("UIHomeHospital","CloseClick")
+        self.pointer_page("UIHospital","CloseClick")
         self.open_inn()
         request = json.loads(self.call("InnQualificationReview","RequestTreatment"))
         self.save("actual-normal-hospital-treatment-request",request)
@@ -135,10 +135,10 @@ class QualificationReview(FinalReview):
             "declaredNonfullHealthToIsolatePaidInnGuard":health_boundary,
             "declaredIdleFlagToIsolatePaidInnGuard":idle_boundary,"normalHospitalRejectedDuringPaidInn":rejected,
             "completed":completed,"samplesDuringHospitalAndHandoff":len(window),"forcedArrivalsOrPayment":False})
-        if any(page["active"] for page in self.page("UIHomeHospital")["pages"]):
-            self.pointer_page("UIHomeHospital","CloseClick")
+        if any(page["active"] for page in self.page("UIHospital")["pages"]):
+            self.pointer_page("UIHospital","CloseClick")
         self.pointer_page("UIInn","CloseClick")
-        assert not any(page["active"] for page in self.page("UIHomeHospital")["pages"])
+        assert not any(page["active"] for page in self.page("UIHospital")["pages"])
         assert not any(page["active"] for page in self.page("UIInn")["pages"])
         self.save("actual-normal-hospital-then-inn-stack-closed",self.inn())
 

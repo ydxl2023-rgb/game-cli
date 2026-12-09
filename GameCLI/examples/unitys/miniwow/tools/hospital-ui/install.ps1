@@ -12,10 +12,10 @@ function Bridge([string[]]$arguments) {
     $records | ConvertTo-Json -Depth 30 | Set-Content "$PSScriptRoot/install-evidence.json" -Encoding utf8
     if (!$result.ok) { throw ($raw -join "`n") }
 }
-$names = if ($PageOnly) { @('UIHomeHospital') } else { @('UIHomeHospitalEntry','UIHomeHospital') }
+$names = if ($PageOnly) { @('UIHospital') } else { @('UIHomeHospitalEntry','UIHospital') }
 foreach ($name in $names) {
     $prefab = "Assets/Data/Widgets/Home/$name.prefab"
-    if ($name -eq "UIHomeHospital") { $prefab = "Assets/Data/Widgets/Hospital/$name.prefab" }
+    if ($name -eq "UIHospital") { $prefab = "Assets/Data/Widgets/Hospital/$name.prefab" }
     Bridge @('ugui',$name,'--json',"$PSScriptRoot/$name.json",'--manifest',"$PSScriptRoot/$name.materials.json",'--prefab',$prefab,'--dry-run','--no-scene-replace')
     Bridge @('ugui',$name,'--json',"$PSScriptRoot/$name.json",'--manifest',"$PSScriptRoot/$name.materials.json",'--prefab',$prefab,'--no-scene-replace')
     Bridge @('components','add','--asset',$prefab,'--path',$name,'--component',$name)
@@ -38,7 +38,7 @@ if (!$bound) { throw 'Native hospital binding did not finish; Metadata was not g
 # Passive marker nodes must exist before their appended VM fields are bound.
 foreach ($name in $names) {
     $prefab = "Assets/Data/Widgets/Home/$name.prefab"
-    if ($name -eq "UIHomeHospital") { $prefab = "Assets/Data/Widgets/Hospital/$name.prefab" }
+    if ($name -eq "UIHospital") { $prefab = "Assets/Data/Widgets/Hospital/$name.prefab" }
     $vm = $name.Replace('UI','VM')
     Bridge @('widget-metadata',$name,'--vm',$vm,'--prefab',$prefab,'--dry-run')
     Bridge @('widget-metadata',$name,'--vm',$vm,'--prefab',$prefab)

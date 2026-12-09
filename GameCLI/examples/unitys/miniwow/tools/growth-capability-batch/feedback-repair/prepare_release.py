@@ -25,7 +25,7 @@ widgets = {
     "level": "client/Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs",
     "horn": "client/Assets/Scripts/Systems/Explore/UI/UIExploreHorn.cs",
     "forge": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs",
-    "hospital": "client/Assets/Scripts/Systems/Hospital/UI/UIHomeHospital.cs",
+    "hospital": "client/Assets/Scripts/Systems/Hospital/UI/UIHospital.cs",
     "confirm": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs",
 }
 for relative in [*widgets.values(), "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs"]:
@@ -45,7 +45,7 @@ for relative in widgets.values():
     elif relative == widgets["forge"]:
         needle = "public sealed class UIBlacksmith : UIWidget<VMBlacksmith>\n{\n"
     elif relative == widgets["hospital"]:
-        needle = "public sealed class UIHomeHospital : UIWidget<VMHomeHospital>\n{\n"
+        needle = "public sealed class UIHospital : UIWidget<VMHospital>\n{\n"
     else:
         needle = "public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>\n{\n"
     change(relative, needle, needle + field)
@@ -138,7 +138,7 @@ for relative in [
     "client/Assets/Scripts/Systems/Explore/VM/VMExploreLevel.cs",
     "client/Assets/Scripts/Systems/Explore/VM/VMExploreHorn.cs",
     "client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmith.cs",
-    "client/Assets/Scripts/Systems/Hospital/VM/VMHomeHospital.cs",
+    "client/Assets/Scripts/Systems/Hospital/VM/VMHospital.cs",
     "client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithConfirm.cs",
 ]:
     source = ROOT / relative

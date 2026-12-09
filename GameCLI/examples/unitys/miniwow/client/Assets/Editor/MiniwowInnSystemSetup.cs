@@ -598,8 +598,8 @@ public static class MiniwowInnSystemSetup
     private static void BindUpgradeEffects(GameObject root, Dictionary<string, RectTransform> nodes)
     {
         var hospital = AssetDatabase.LoadAssetAtPath<GameObject>(
-            "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab");
-        var hospitalFields = new SerializedObject(hospital.GetComponent<UIHomeHospital>());
+            "Assets/Data/Widgets/Hospital/UIHospital.prefab");
+        var hospitalFields = new SerializedObject(hospital.GetComponent<UIHospital>());
         var original = hospitalFields.FindProperty("presentation").objectReferenceValue;
         var originalFields = new SerializedObject(original);
         var target = new SerializedObject(root.GetComponent<ConsumablePagePresentation>());

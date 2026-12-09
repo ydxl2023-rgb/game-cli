@@ -106,7 +106,7 @@ public sealed class GrowthInspectorReview : EditorWindow
         current.started = EditorApplication.timeSinceStartup;
         current.paths = new[] { "Explore/UIExploreLevel", "Explore/UIExploreLevelTips", "Explore/UIExploreHorn",
             "Explore/UIExploreHornReward", "Blacksmith/UIBlacksmith", "Blacksmith/UIBlacksmithConfirm",
-            "Blacksmith/UIBlacksmithUpgrade", "Common/Micros/UIBlacksmithUpgradeEntry", "Hospital/UIHomeHospital" }
+            "Blacksmith/UIBlacksmithUpgrade", "Common/Micros/UIBlacksmithUpgradeEntry", "Hospital/UIHospital" }
             .Select(path => "Assets/Data/Widgets/" + path + ".prefab").ToArray();
         current.titleContent = new GUIContent("Independent Metadata GUI review");
         current.position = new Rect(80, 80, 1000, 900);

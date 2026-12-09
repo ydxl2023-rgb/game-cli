@@ -31,7 +31,7 @@ class FeatureReview(Review):
             unsupported = self.feature("UnsupportedCondition")
             self.save(boundary + "-unsupported", unsupported)
             assert unsupported["failure"] and unsupported["restored"]
-            for feature, available, widget in (("Hospital", expected_hospital, "UIHomeHospital"),
+            for feature, available, widget in (("Hospital", expected_hospital, "UIHospital"),
                                                ("Inn", expected_inn, "UIInn"),
                                                ("Battle", expected_inn, "UIBattleEntry")):
                 self.save(boundary + "-" + feature + "-direct", self.feature("Signal", feature))

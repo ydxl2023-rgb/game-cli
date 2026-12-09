@@ -29,7 +29,7 @@ for folder in ("tools/chapter-one-closeout", "tools/hospital-ui", "tools/task-co
     files.update(path for path in (ROOT / folder).iterdir() if path.is_file() and path.suffix in {".py", ".ps1", ".mjs"})
 for relative in (
         "tools/hospital-ui/UIHomeHospitalEntry.json", "tools/hospital-ui/UIHomeHospitalEntry.materials.json",
-        "tools/hospital-ui/UIHomeHospital.json", "tools/hospital-ui/UIHomeHospital.materials.json",
+        "tools/hospital-ui/UIHospital.json", "tools/hospital-ui/UIHospital.materials.json",
         "tools/hospital-ui/npc-entrances.json", "tools/ui-polish/slice-borders.json",
         "tools/hospital-ui/configuration-source.json", "research/config-study/tables/tbitem.json",
         "tools/ui-adaptation/layout-rules.json",

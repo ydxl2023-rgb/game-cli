@@ -7,8 +7,8 @@ from pathlib import Path
 product = Path(__file__).resolve().parents[3]
 area = Path(__file__).resolve().parent
 paths = [
-    "Systems/Explore/ExploreHornPresentation.cs",
-    "Systems/Explore/ExploreLevelPresentation.cs",
+    "Systems/Explore/ExploreSystem.Horn.cs",
+    "Systems/Explore/ExploreSystem.Level.cs",
     "Systems/Explore/UI/ExploreNumberText.cs",
     "Systems/Explore/UI/UIExploreLevel.cs",
     "Systems/Explore/UI/UIExploreLevelTips.cs",

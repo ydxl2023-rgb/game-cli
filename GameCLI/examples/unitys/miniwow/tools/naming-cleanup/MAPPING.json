@@ -1,0 +1,31 @@
+{
+  "moves": {
+    "Assets/Scripts/Systems/Hospital/UI/UIHomeHospital.cs": "Assets/Scripts/Systems/Hospital/UI/UIHospital.cs",
+    "Assets/Scripts/Systems/Hospital/VM/VMHomeHospital.cs": "Assets/Scripts/Systems/Hospital/VM/VMHospital.cs",
+    "Assets/Scripts/Systems/Explore/ExploreDispatchRules.cs": "Assets/Scripts/Systems/Explore/ExploreEntity.Dispatch.cs",
+    "Assets/Scripts/Systems/Explore/ExploreHornRules.cs": "Assets/Scripts/Systems/Explore/ExploreEntity.Horn.cs",
+    "Assets/Scripts/Systems/Explore/ExploreLevelRules.cs": "Assets/Scripts/Systems/Explore/ExploreEntity.Level.cs",
+    "Assets/Scripts/Systems/Explore/ExploreRandomEventRules.cs": "Assets/Scripts/Systems/Explore/ExploreEntity.RandomEvent.cs",
+    "Assets/Scripts/Systems/Explore/ExploreHornPresentation.cs": "Assets/Scripts/Systems/Explore/ExploreSystem.Horn.cs",
+    "Assets/Scripts/Systems/Explore/ExploreLevelPresentation.cs": "Assets/Scripts/Systems/Explore/ExploreSystem.Level.cs",
+    "Assets/Scripts/Systems/Home/HomeVillageDungeon.cs": "Assets/Scripts/Systems/Home/HomeVillageEntity.Dungeon.cs",
+    "Assets/Scripts/Systems/Home/HomeVillageExploreGrowth.cs": "Assets/Scripts/Systems/Home/HomeVillageEntity.ExploreGrowth.cs",
+    "Assets/Scripts/Systems/Home/HomeVillageInn.cs": "Assets/Scripts/Systems/Home/HomeVillageEntity.Inn.cs",
+    "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab": "Assets/Data/Widgets/Hospital/UIHospital.prefab"
+  },
+  "types": {
+    "UIHomeHospital": "UIHospital",
+    "VMHomeHospital": "VMHospital",
+    "ReqHomeHospitalVisit": "ReqHospitalVisit",
+    "ReqHomeHospitalCraft": "ReqHospitalCraft",
+    "ReqHomeHospitalClose": "ReqHospitalClose",
+    "ReqHomeHospitalClaim": "ReqHospitalClaim",
+    "ReqHomeHospitalRepair": "ReqHospitalRepair"
+  },
+  "sharedDataTypeFinding": "BuildingService already corrected at baseline; no remaining shared handwritten HomeHospital type; generated Config and saved fields excluded",
+  "Town": {
+    "guid": "398c40672f6bea44f85a0174a962479a",
+    "decision": "retired completed home-runtime branch/method after parent review; zero current references, native AssetDatabase deletion; Data/Scenes/Town retained",
+    "initialFinding": "historical author migration still referenced Town source path"
+  }
+}

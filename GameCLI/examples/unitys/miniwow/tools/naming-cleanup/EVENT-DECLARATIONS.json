@@ -1,0 +1,46 @@
+{
+  "source": "Systems/Common/HomeFacilityEvents.cs",
+  "count": 14,
+  "partition": {
+    "Systems/Common/HomeSessionEvents.cs": [
+      "HomeSessionRequested",
+      "HomeSessionAvailable",
+      "HomeSessionClosing"
+    ],
+    "Systems/Common/HomeFacilityEvents.cs": [
+      "HomeFacilityOpened",
+      "HomeFacilityPresentationChanged"
+    ],
+    "Systems/Common/HomeNavigationEvents.cs": [
+      "HomeResidentNavigationFinished",
+      "HomeResidentSystemReady",
+      "HomeManualMovementStarted"
+    ],
+    "Systems/Battle/BattleGatheringEvents.cs": [
+      "BattleGatheringStarted",
+      "BattleGatheringReady",
+      "BattleGatheringSceneAvailable"
+    ],
+    "Systems/Hospital/HospitalWorldEvents.cs": [
+      "HospitalNavigationRequested",
+      "HospitalPatientArrived",
+      "HospitalRepairPresentationRequested"
+    ]
+  },
+  "declarations": {
+    "HomeSessionRequested": "/// <summary>Requests the already running Home session when a facility is installed later.</summary>\npublic sealed class HomeSessionRequested : IEvent { }",
+    "HomeSessionAvailable": "/// <summary>Confirms that the existing Home scene and shared economy are available.</summary>\npublic sealed class HomeSessionAvailable : IEvent { }",
+    "HomeSessionClosing": "/// <summary>Notifies facilities before the Home scene and session references are released.</summary>\npublic sealed class HomeSessionClosing : IEvent { }",
+    "HomeFacilityOpened": "/// <summary>Reports that a facility page and its guide targets are initialized.</summary>\npublic sealed class HomeFacilityOpened : IEvent\n{\n    /// <summary>Optional guide whose page request produced this result.</summary>\n    public TaskPresentationAction action\n    { get; set; }\n\n    /// <summary>Original building served by the initialized page.</summary>\n    public int buildingId\n    { get; set; }\n\n    /// <summary>Whether the page and guide targets were initialized successfully.</summary>\n    public bool succeeded\n    { get; set; }\n}",
+    "HomeResidentNavigationFinished": "/// <summary>Reports completion or interruption of a scene-owned resident route.</summary>\npublic sealed class HomeResidentNavigationFinished : IEvent\n{\n    /// <summary>Exact guide presentation that owns this route completion.</summary>\n    public TaskPresentationAction action\n    { get; set; }\n\n    /// <summary>Original building requested by the route.</summary>\n    public int buildingId\n    { get; set; }\n\n    /// <summary>Whether the player reached the destination.</summary>\n    public bool arrived\n    { get; set; }\n}",
+    "HomeResidentSystemReady": "/// <summary>Returns a deferred system activation to the guide owner before opening its page.</summary>\npublic sealed class HomeResidentSystemReady : IEvent\n{\n    /// <summary>Exact presentation still entitled to open the destination.</summary>\n    public TaskPresentationAction action\n    { get; set; }\n\n    /// <summary>Original destination building.</summary>\n    public int buildingId\n    { get; set; }\n}",
+    "HomeManualMovementStarted": "/// <summary>Reports manual player input superseding an unfinished guide movement.</summary>\npublic sealed class HomeManualMovementStarted : IEvent { }",
+    "HomeFacilityPresentationChanged": "/// <summary>Reports whether a facility page currently owns Home input.</summary>\npublic sealed class HomeFacilityPresentationChanged : IEvent\n{\n    /// <summary>Configured system owning the page.</summary>\n    public int systemId\n    { get; set; }\n\n    /// <summary>Whether its page is open.</summary>\n    public bool visible\n    { get; set; }\n\n    /// <summary>Whether this page explicitly replaces the main HUD while keeping the town visible.</summary>\n    public bool hideMainUI\n    { get; set; }\n}",
+    "BattleGatheringStarted": "/// <summary>Requests the original wide camp focus when hero assembly actually starts.</summary>\npublic sealed class BattleGatheringStarted : IEvent { }",
+    "BattleGatheringReady": "/// <summary>Requests the original closer camp focus after every party member arrives.</summary>\npublic sealed class BattleGatheringReady : IEvent { }",
+    "BattleGatheringSceneAvailable": "/// <summary>Shares the existing camp camera and copied authoring points with its active battle presentation.</summary>\npublic sealed class BattleGatheringSceneAvailable : IEvent\n{\n    /// <summary>Borrowed scene camera, released when the Home session closes.</summary>\n    public UnityEngine.Camera camera\n    { get; set; }\n\n    /// <summary>Original three circle centers, detached from scene transforms.</summary>\n    public UnityEngine.Vector3[] points\n    { get; set; }\n\n    /// <summary>Original world destination behind the portal.</summary>\n    public UnityEngine.Vector3 entrance\n    { get; set; }\n\n    /// <summary>Original returning-hero mount on the portal side.</summary>\n    public UnityEngine.Vector3 transfer\n    { get; set; }\n\n    /// <summary>Original portal caster transform copied from the authored camp.</summary>\n    public UnityEngine.Matrix4x4 caster\n    { get; set; }\n\n    /// <summary>Original world-space iris focus mount.</summary>\n    public UnityEngine.Vector3 screenFocus\n    { get; set; }\n\n    /// <summary>Camera position at the source ready zoom.</summary>\n    public UnityEngine.Vector3 readyCameraPosition\n    { get; set; }\n}",
+    "HospitalNavigationRequested": "/// <summary>Requests scene navigation after hospital access was accepted.</summary>\npublic sealed class HospitalNavigationRequested : IEvent\n{\n    /// <summary>Optional task guide owning the existing hospital route.</summary>\n    public TaskPresentationAction action\n    { get; set; }\n}",
+    "HospitalPatientArrived": "/// <summary>Reports the patient's actual arrival without performing a transaction in the scene.</summary>\npublic sealed class HospitalPatientArrived : IEvent { }",
+    "HospitalRepairPresentationRequested": "/// <summary>Requests the scene-owned repair cost presentation.</summary>\npublic sealed class HospitalRepairPresentationRequested : IEvent\n{\n    /// <summary>Building to repair.</summary>\n    public int buildingId\n    { get; set; }\n\n    /// <summary>Whether the current inventory covers construction.</summary>\n    public bool affordable\n    { get; set; }\n}"
+  }
+}

@@ -5,9 +5,6 @@ using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Commits construction after its cost-flight presentation.</summary>
-public sealed class ReqHomeHospitalRepair : UIRequestEvent { }
-
 /// <summary>Requests the interface belonging to a restored resident.</summary>
 public sealed class ReqHomeResidentVisit : UIRequestEvent
 {
@@ -274,8 +271,8 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
     /// <returns>Whether the binding completed.</returns>
     protected override bool Bind()
     {
-        vm.EnterClick = Send<ReqHomeHospitalVisit>;
-        vm.RepairClick = Send<ReqHomeHospitalVisit>;
+        vm.EnterClick = Send<ReqHospitalVisit>;
+        vm.RepairClick = Send<ReqHospitalVisit>;
         vm.MerchantClick = OnMerchantClick;
         vm.ForgeClick = OnForgeClick;
         vm.HotelClick = OnHotelClick;
@@ -506,7 +503,7 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
 
         coin.gameObject.SetActive(false);
         entryButton.interactable = true;
-        Send(new ReqHomeHospitalRepair());
+        Send(new ReqHospitalRepair());
         if (built)
         {
             construction.SetActive(true);

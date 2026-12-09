@@ -4,21 +4,24 @@ using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>Commits construction after its cost-flight presentation.</summary>
+public sealed class ReqHospitalRepair : UIRequestEvent { }
+
 /// <summary>Requests navigation to the hospital interaction point.</summary>
-public sealed class ReqHomeHospitalVisit : UIRequestEvent { }
+public sealed class ReqHospitalVisit : UIRequestEvent { }
 
 /// <summary>Requests one production batch from the displayed material.</summary>
-public sealed class ReqHomeHospitalCraft : UIRequestEvent { }
+public sealed class ReqHospitalCraft : UIRequestEvent { }
 
 /// <summary>Requests a return from the hospital to the village.</summary>
-public sealed class ReqHomeHospitalClose : UIRequestEvent { }
+public sealed class ReqHospitalClose : UIRequestEvent { }
 
 /// <summary>Requests the tracked task reward without performing its business action.</summary>
-public sealed class ReqHomeHospitalClaim : UIRequestEvent { }
+public sealed class ReqHospitalClaim : UIRequestEvent { }
 
 /// <summary>Presents the first hospital service using the original production interaction.</summary>
-[Config("Assets/Data/Widgets/Hospital/UIHomeHospital.prefab", WidgetLayer.dialog, cacheWidget: false)]
-public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
+[Config("Assets/Data/Widgets/Hospital/UIHospital.prefab", WidgetLayer.dialog, cacheWidget: false)]
+public sealed class UIHospital : UIWidget<VMHospital>
 {
     /// <summary>Original transient refusal bar, owned and cancelled with this actual page.</summary>
     [SerializeField]
@@ -161,9 +164,9 @@ public sealed class UIHomeHospital : UIWidget<VMHomeHospital>
     /// <returns>Whether all intentions are bound.</returns>
     protected override bool Bind()
     {
-        vm.CraftClick = Send<ReqHomeHospitalCraft>;
-        vm.CloseClick = Send<ReqHomeHospitalClose>;
-        vm.ClaimClick = Send<ReqHomeHospitalClaim>;
+        vm.CraftClick = Send<ReqHospitalCraft>;
+        vm.CloseClick = Send<ReqHospitalClose>;
+        vm.ClaimClick = Send<ReqHospitalClaim>;
         flyingMaterial.gameObject.SetActive(false);
 
         return true;

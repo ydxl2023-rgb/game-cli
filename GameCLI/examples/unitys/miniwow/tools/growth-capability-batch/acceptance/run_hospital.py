@@ -68,23 +68,23 @@ class HospitalReview(GrowthReview):
         self.begin_recording(self.stamp("actual-hospital-level1-to2-and-real-medicine"))
         self.save("declared-existing-hospital-navigation-intent",
             json.loads(self.call("EquipmentPurchaseHospitalFixture", "NavigatePlayerThroughExistingOwner")))
-        self.wait_page("UIHomeHospital")
-        self.growth_pointer("UIHomeHospital", "CloseClick")
+        self.wait_page("UIHospital")
+        self.growth_pointer("UIHospital", "CloseClick")
         self.growth_pointer("UIHomeHospitalEntry", "EnterClick")
-        self.wait_page("UIHomeHospital")
-        self.page("UIHomeHospital", "actual-level1-service-and-upgrade")
-        pointer = self.growth_pointer("UIHomeHospital", "UpgradeClick")
+        self.wait_page("UIHospital")
+        self.page("UIHospital", "actual-level1-service-and-upgrade")
+        pointer = self.growth_pointer("UIHospital", "UpgradeClick")
         before, after = pointer["before"], pointer["after"]
         assert before["buildings"]["60018"] == 1 and after["buildings"]["60018"] == 2
         assert after["items"]["70001"] == before["items"]["70001"] - 280
         assert after["hospitalService"]["price"] == 52
         assert after["hospitalService"]["seconds"] == 4
-        self.page("UIHomeHospital", "actual-level2-price52-duration4-feedback")
+        self.page("UIHospital", "actual-level2-price52-duration4-feedback")
         self.capture(self.stamp("actual-hospital-upgrade-and-service-quote"))
         service = after["hospitalService"]
         product, material = str(service["productId"]), str(service["materialId"])
         if after["items"].get(product, 0) == 0:
-            craft = self.growth_pointer("UIHomeHospital", "CraftClick")
+            craft = self.growth_pointer("UIHospital", "CraftClick")
             assert craft["after"]["items"].get(product, 0) == craft["before"]["items"].get(product, 0) + 1
             assert craft["after"]["items"][material] == craft["before"]["items"][material] - 1
             self.wait(lambda: self.call("MiniwowIncomeRecruitProbe", "IsButtonReady", "CraftClick").lower()
@@ -134,7 +134,7 @@ class HospitalReview(GrowthReview):
         assert completed["items"].get(product, 0) == baseline["items"].get(product, 0) - 1
         assert completed["hospitalRevenue"] == baseline["hospitalRevenue"] + 52
         assert completed["healthPercent"] == 100
-        self.page("UIHomeHospital", "actual-declared-patient-completed-level2-service")
+        self.page("UIHospital", "actual-declared-patient-completed-level2-service")
         self.capture(self.stamp("actual-declared-patient-completed-service"))
         self.end_recording()
         self.close_pages()

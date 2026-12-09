@@ -1,0 +1,51 @@
+{
+  "action": "scan",
+  "depth": "quick",
+  "mode": "ui-motion",
+  "cache_hit": false,
+  "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\NamingCleanup\\media\\hospital1920-selected.mp4",
+  "project_root": "D:\\sv_client\\game-cli",
+  "output_dir": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\hospital1920-selected\\quick",
+  "ffmpeg_source": "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin",
+  "metadata": {
+    "duration_seconds": 16.04,
+    "width": 720,
+    "height": 1280,
+    "frame_rate": 18.08,
+    "codec": "h264"
+  },
+  "timeline_atlases": [
+    {
+      "image": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\hospital1920-selected\\quick\\timeline-atlas-01.jpg",
+      "index": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\hospital1920-selected\\quick\\timeline-atlas-01.txt",
+      "frame_count": 24,
+      "start_seconds": 0.0,
+      "end_seconds": 16.04
+    }
+  ],
+  "candidates": [
+    {
+      "start_seconds": 10.1,
+      "end_seconds": 13.8,
+      "duration_seconds": 3.7
+    },
+    {
+      "start_seconds": 14.0,
+      "end_seconds": 15.3,
+      "duration_seconds": 1.3
+    },
+    {
+      "start_seconds": 15.4,
+      "end_seconds": 15.9,
+      "duration_seconds": 0.5
+    }
+  ],
+  "candidate_count": 3,
+  "atlas_count": 1,
+  "image_files": [
+    "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\hospital1920-selected\\quick\\timeline-atlas-01.jpg"
+  ],
+  "index_files": [
+    "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\hospital1920-selected\\quick\\timeline-atlas-01.txt"
+  ]
+}

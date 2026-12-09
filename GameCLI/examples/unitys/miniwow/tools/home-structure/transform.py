@@ -102,7 +102,7 @@ for path in (S).rglob('*.cs'):
     if new != old: path.write_text(new, encoding='utf-8', newline='\r\n')
 
 # Tax data and candidate rules move to Tax; aggregate commits remain in Home.
-dungeon = read('Systems/Home/HomeVillageDungeon.cs')
+dungeon = read('Systems/Home/HomeVillageEntity.Dungeon.cs')
 a = dungeon.index('/// <summary>One hero')
 b = dungeon.index('/// <summary>Random encounters')
 write('Systems/Tax/TaxSave.cs', 'using System.Collections.Generic;\n\n' + dungeon[a:b])
@@ -119,7 +119,7 @@ for name in ['SubmitHeroTax','ReceiveTax']:
     args = 'next, heroId, receiptId' if name == 'SubmitHeroTax' else 'next, receiptId, amount, configuration.GoldID'
     thin = signature + '    {\n        var next = Snapshot();\n        if (!TaxEntity.' + name + '(' + args + '))\n            return false;\n\n        Commit(next);\n\n        return true;\n    }'
     dungeon = dungeon.rstrip()[:-1] + thin + '\n}\n'
-write('Systems/Home/HomeVillageDungeon.cs', dungeon)
+write('Systems/Home/HomeVillageEntity.Dungeon.cs', dungeon)
 write('Systems/Tax/TaxEntity.cs', 'using Oathx.Entity;\n\n/// <summary>Validates and applies tax receipts inside the unique village transaction.</summary>\npublic sealed class TaxEntity : XEntity\n{\n' + SubmitHeroTax + '\n\n' + ReceiveTax + '\n}\n')
 
 # Eligibility belongs to Recruit; following a world point remains Home presentation.

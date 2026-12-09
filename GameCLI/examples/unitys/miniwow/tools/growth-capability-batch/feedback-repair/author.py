@@ -91,7 +91,7 @@ else:
         ("UIExploreLevel", "Assets/Data/Widgets/Explore/UIExploreLevel.prefab"),
         ("UIExploreHorn", "Assets/Data/Widgets/Explore/UIExploreHorn.prefab"),
         ("UIBlacksmith", "Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab"),
-        ("UIHomeHospital", "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab"),
+        ("UIHospital", "Assets/Data/Widgets/Hospital/UIHospital.prefab"),
         ("UIBlacksmithConfirm", "Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab"),
     ]:
         formal("widget-metadata", widget, "--vm", widget.replace("UI", "VM", 1),

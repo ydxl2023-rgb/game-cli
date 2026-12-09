@@ -21,7 +21,7 @@ class HospitalReview(BoundaryReview):
             "real hospital arrival opens the original production page", 60)
         service = json.loads(self.call("EquipmentPurchaseHospitalFixture", "Service"))
         before = self.state("genuine-potion-before-original-craft")
-        self.pointer("Click", "UIHomeHospital", "CraftClick")
+        self.pointer("Click", "UIHospital", "CraftClick")
         produced = self.state("genuine-potion-after-original-craft")
         assert produced["save"]["items"][str(service["productId"])] == before["save"]["items"].get(str(service["productId"]), 0) + 1
         assert produced["save"]["items"][str(service["materialId"])] == before["save"]["items"][str(service["materialId"])] - 1

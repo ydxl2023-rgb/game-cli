@@ -54,7 +54,7 @@ update(rel,'    /// <summary>Installs the product selection interaction.</summar
     }
 
     /// <summary>Installs the product selection interaction.</summary>''')
-rel='client/Assets/Scripts/Systems/Hospital/UI/UIHomeHospital.cs'
+rel='client/Assets/Scripts/Systems/Hospital/UI/UIHospital.cs'
 update(rel,'    /// <summary>Displays a real transaction rejection.</summary>', '''    /// <summary>Reports the actual upgrade outcome through this page's existing feedback region.</summary>
     /// <param name="succeeded">Whether the unique village owner committed the upgrade.</param>
     public void ShowUpgrade(bool succeeded)
@@ -79,7 +79,7 @@ update(rel,'    /// <summary>Refreshes the task panel after progression or rewar
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         if (message.buildingId == home.village.configuration.BuildingID
-            && UISystem.GetSingleton().TryGetWidget<UIHomeHospital>(out var page))
+            && UISystem.GetSingleton().TryGetWidget<UIHospital>(out var page))
             page.ShowUpgrade(true);
     }
 
@@ -89,7 +89,7 @@ update(rel,'    /// <summary>Refreshes the task panel after progression or rewar
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         if (message.buildingId == home.village.configuration.BuildingID
-            && UISystem.GetSingleton().TryGetWidget<UIHomeHospital>(out var page))
+            && UISystem.GetSingleton().TryGetWidget<UIHospital>(out var page))
             page.ShowUpgrade(false);
     }
 

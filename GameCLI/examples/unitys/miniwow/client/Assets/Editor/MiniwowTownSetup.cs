@@ -42,8 +42,6 @@ public static class MiniwowTownSetup
                 MiniwowPlayerSetup.Install();
             else if (action == "login")
                 MiniwowLoginSetup.Bind();
-            else if (action == "home-runtime")
-                MigrateHomeRuntime();
             else if (action == "merge-home-entity")
                 AssetDatabase.DeleteAsset("Assets/Scripts/Systems/Home/TownEntity.cs");
             else if (action == "legacy-text")
@@ -60,23 +58,6 @@ public static class MiniwowTownSetup
             File.WriteAllText("../tools/town/setup-error.txt", exception.ToString());
             Debug.LogException(exception);
         }
-    }
-
-    /// <summary>Moves scene execution into Home while preserving serialized script identities.</summary>
-    private static void MigrateHomeRuntime()
-    {
-        const string source = "Assets/Scripts/Systems/Town/";
-        const string destination = "Assets/Scripts/Systems/Home/";
-        string[] files = { "TownSystem.cs", "TownEntity.cs", "TownScene.cs", "TownNavigation.cs" };
-        string[] targets = { "HomeRuntime.cs", "TownEntity.cs", "Common/TownScene.cs", "Common/TownNavigation.cs" };
-        for (int index = 0; index < files.Length; index++)
-        {
-            string error = AssetDatabase.MoveAsset(source + files[index], destination + targets[index]);
-            if (!string.IsNullOrEmpty(error))
-                throw new InvalidOperationException(error);
-        }
-
-        AssetDatabase.SaveAssets();
     }
 
     /// <summary>Imports skeletons and records authored town anchors without guessing coordinates.</summary>

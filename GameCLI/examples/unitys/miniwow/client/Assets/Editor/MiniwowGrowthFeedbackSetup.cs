@@ -76,7 +76,7 @@ public static class MiniwowGrowthFeedbackSetup
             "Assets/Data/Widgets/Explore/UIExploreLevel.prefab",
             "Assets/Data/Widgets/Explore/UIExploreHorn.prefab",
             "Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab",
-            "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab",
+            "Assets/Data/Widgets/Hospital/UIHospital.prefab",
             "Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab"
         };
     }

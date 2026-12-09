@@ -25,14 +25,14 @@ public static class MiniwowUiAdaptationSetup
     private static readonly string[] repairNames =
     {
         "UILogin", "UIHomeOpening", "UIBattleEntry", "UIFight", "UIBattlePassage",
-        "UIHomeHospital", "UIInn", "UIBlacksmith"
+        "UIHospital", "UIInn", "UIBlacksmith"
     };
 
     /// <summary>Independent product pages and overlays inspected as native assets.</summary>
     private static readonly string[] pages =
     {
         "Launch/Launch", "Login/UILogin", "Home/UIHome", "Home/UIHomeOpening", "Home/UIHomeSettlement",
-        "Hospital/UIHomeHospital", "Inn/UIInn", "Recruit/UIRecruit", "Blacksmith/UIBlacksmith",
+        "Hospital/UIHospital", "Inn/UIInn", "Recruit/UIRecruit", "Blacksmith/UIBlacksmith",
         "Blacksmith/UIBlacksmithConfirm", "Shop/UIShop", "Shop/UIShopPurchase", "Task/UITaskFinish",
         "Battle/UIBattleEntry", "Battle/UIFight", "Battle/UIBattlePassage"
     };
@@ -165,7 +165,7 @@ public static class MiniwowUiAdaptationSetup
     {
         string[] assets = new[] {
             "UIHomeBuildingEntries",
-            "UIHomeHospital"
+            "UIHospital"
         };
 
         ApplyLayouts(dryRun, assetNames: assets);
@@ -609,7 +609,7 @@ public static class MiniwowUiAdaptationSetup
         if (page.EndsWith("UIBattlePassage")) return new[] { "gather", "result", "statistics", "loading" };
         if (page.EndsWith("UIBattleEntry")) return new[] { "map", "stage" };
         if (page.EndsWith("UIInn")) return new[] { "main", "empty", "details", "rest", "repair", "information" };
-        if (page.EndsWith("UIHomeHospital")) return new[] { "main", "empty", "details", "information" };
+        if (page.EndsWith("UIHospital")) return new[] { "main", "empty", "details", "information" };
         if (page.EndsWith("UIBlacksmith")) return new[] { "catalog", "heroes" };
         if (page.EndsWith("UIRecruit")) return new[] { "dialogue", "movie" };
         if (page.EndsWith("UIHomeOpening")) return new[] { "dialogue", "recruit", "confirmation" };
@@ -707,7 +707,7 @@ public static class MiniwowUiAdaptationSetup
                 }
             }
         }
-        if (page.EndsWith("UIInn") || page.EndsWith("UIHomeHospital"))
+        if (page.EndsWith("UIInn") || page.EndsWith("UIHospital"))
         {
             string prefix = page.EndsWith("UIInn") ? "BusinessVisible/" : "";
             nodes["Information"].gameObject.SetActive(variant == "information");

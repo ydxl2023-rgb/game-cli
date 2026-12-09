@@ -28,7 +28,7 @@ for($index=0;$index -lt 120;$index++) {
 if ($index -eq 120) { throw 'Story binding timed out.' }
 $result=Get-Content "$PSScriptRoot/details-result.json" -Raw | ConvertFrom-Json
 if (!$result.ok) { throw $result.error }
-foreach($item in @(@('UIHomeHospital','VMHomeHospital','Assets/Data/Widgets/Hospital/UIHomeHospital.prefab'),@('UITaskFinish','VMTaskFinish','Assets/Data/Widgets/Task/UITaskFinish.prefab'),@('UIHomeOpening','VMHomeOpening','Assets/Data/Widgets/Opening/UIHomeOpening.prefab'))) {
+foreach($item in @(@('UIHospital','VMHospital','Assets/Data/Widgets/Hospital/UIHospital.prefab'),@('UITaskFinish','VMTaskFinish','Assets/Data/Widgets/Task/UITaskFinish.prefab'),@('UIHomeOpening','VMHomeOpening','Assets/Data/Widgets/Opening/UIHomeOpening.prefab'))) {
     $metadata=@('widget-metadata',$item[0],'--vm',$item[1],'--prefab',$item[2])
     Invoke-HospitalBridge ($metadata+@('--dry-run')) | Out-Null
     Invoke-HospitalBridge $metadata | Out-Null

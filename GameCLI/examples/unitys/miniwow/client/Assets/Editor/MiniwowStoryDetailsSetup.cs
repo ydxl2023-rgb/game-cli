@@ -342,7 +342,7 @@ public static class MiniwowStoryDetailsSetup
     /// <summary>Places the original patient and countdown on the hospital stage.</summary>
     private static void InstallPatient()
     {
-        const string path = "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab";
+        const string path = "Assets/Data/Widgets/Hospital/UIHospital.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
         var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab");
         try
@@ -381,7 +381,7 @@ public static class MiniwowStoryDetailsSetup
             var rect = (RectTransform)patient.transform;
             rect.anchoredPosition = new Vector2(820f - (x + width * 0.5f) * scale * 100f,
                 -560f - y * scale * 100f);
-            var binding = new SerializedObject(root.GetComponent<UIHomeHospital>());
+            var binding = new SerializedObject(root.GetComponent<UIHospital>());
             binding.FindProperty("treatmentProgress").objectReferenceValue = progress.gameObject;
             binding.FindProperty("treatmentFill").objectReferenceValue = fill;
             binding.ApplyModifiedPropertiesWithoutUndo();

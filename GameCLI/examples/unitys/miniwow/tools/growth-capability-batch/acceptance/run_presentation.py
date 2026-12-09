@@ -167,9 +167,9 @@ class PresentationReview(GrowthReview):
         self.save("declared-guild-one-real-requirement-without-state-change", guild)
         assert guild["liveUnchanged"] and guild["preferencesUnchanged"] and guild["requirement"]
         self.call("EquipmentPurchaseHospitalFixture", "NavigatePlayerThroughExistingOwner")
-        self.wait_page("UIHomeHospital")
-        self.negative("UIHomeHospital", "UpgradeClick", "actual-hospital-insufficient280", transient=True)
-        self.growth_pointer("UIHomeHospital", "CloseClick")
+        self.wait_page("UIHospital")
+        self.negative("UIHospital", "UpgradeClick", "actual-hospital-insufficient280", transient=True)
+        self.growth_pointer("UIHospital", "CloseClick")
         self.clean("negative-page-cleanup")
         self.end_recording()
 
@@ -367,7 +367,7 @@ class PresentationReview(GrowthReview):
     def formal_prefabs(self):
         paths = ["Explore/UIExploreLevel", "Explore/UIExploreLevelTips", "Explore/UIExploreHorn",
             "Explore/UIExploreHornReward", "Blacksmith/UIBlacksmith", "Blacksmith/UIBlacksmithConfirm",
-            "Blacksmith/UIBlacksmithUpgrade", "Common/Micros/UIBlacksmithUpgradeEntry", "Hospital/UIHomeHospital"]
+            "Blacksmith/UIBlacksmithUpgrade", "Common/Micros/UIBlacksmithUpgradeEntry", "Hospital/UIHospital"]
         for relative in paths:
             path = "Assets/Data/Widgets/" + relative + ".prefab"
             value = json.loads(self.call("GrowthPresentationReview", "FormalPrefab", path))

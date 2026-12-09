@@ -757,7 +757,7 @@ public sealed class HomeScene : MonoBehaviour
         Ray ray = sceneCamera.ScreenPointToRay(position);
         if (hospitalCollider.Raycast(ray, out _, sceneCamera.farClipPlane))
         {
-            Oathx.Core.XPluginUtility.PostEvent(new ReqHomeHospitalVisit());
+            Oathx.Core.XPluginUtility.PostEvent(new ReqHospitalVisit());
 
             return true;
         }

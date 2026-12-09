@@ -61,7 +61,7 @@ class CompatibilityReview(SupplementalReview):
                 self.click("CloseClick")
                 self.wait(lambda: self.home("first-chapter-inn-closes-restored-HUD")["home"]["CampVisible"], "HUD restores after first-chapter inn")
                 self.save("actual-hospital-navigation", self.driver("VisitHospital"))
-                self.wait(lambda: any(widget["type"] == "UIHomeHospital" and widget["count"] == 1
+                self.wait(lambda: any(widget["type"] == "UIHospital" and widget["count"] == 1
                     for widget in json.loads(self.call("ChapterTwoObserver", "Snapshot"))["widgets"]), "real first-chapter hospital page", timeout=90)
                 assert self.home("first-chapter-hospital-original-covered-HUD")["home"]["CampVisible"]
                 self.visual("first-chapter-hospital-old-facility-behavior")
