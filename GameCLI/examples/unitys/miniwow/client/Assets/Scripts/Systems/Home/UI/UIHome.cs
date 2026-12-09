@@ -338,7 +338,8 @@ public sealed class UIHome : UIWidget<VMHome>
     private static string FormatAmount(long amount)
     {
         return amount >= 10000
-            ? (amount / 10000d).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "万"
+            ? string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_NUMBER_WAN),
+                (amount / 10000d).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))
             : amount.ToString();
     }
 
