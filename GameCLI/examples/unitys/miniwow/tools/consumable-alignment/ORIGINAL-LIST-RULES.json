@@ -1,0 +1,41 @@
+{
+  "source": "extracted-resources/assets/data/ui/atlas/consumable/consumable_fui.bytes",
+  "sourceSha256": "4ce52d6174ebe09a754fd14cd8fdd4763c3df2b0a0934d61d75a73be61621106",
+  "component": "ConsumableShopPage",
+  "componentId": "nl42c",
+  "packageId": "11ubzqaa",
+  "readSource": "GList.Setup_BeforeAdd block 5; raw original package read without rewriting the export",
+  "nativeUnitsPerOriginalUnit": 1.5,
+  "lists": [
+    {
+      "name": "consumableList",
+      "id": "n36_nl42",
+      "layout": 1,
+      "align": 1,
+      "verticalAlign": 0,
+      "lineGap": 0,
+      "columnGap": 5,
+      "autoResizeItem": false,
+      "margin": null,
+      "overflow": 0,
+      "target": "Products",
+      "targetAlignment": "UpperCenter",
+      "targetSpacing": 7.5
+    },
+    {
+      "name": "materialList",
+      "id": "n49_nl42",
+      "layout": 1,
+      "align": 1,
+      "verticalAlign": 1,
+      "lineGap": 0,
+      "columnGap": 10,
+      "autoResizeItem": false,
+      "margin": null,
+      "overflow": 0,
+      "target": "Materials",
+      "targetAlignment": "MiddleCenter",
+      "targetSpacing": 15
+    }
+  ]
+}

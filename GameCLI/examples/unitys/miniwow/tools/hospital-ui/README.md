@@ -1,5 +1,7 @@
 # 医院交互：原作证据与配置契约
 
+2026-12-10列表对齐增量：按原ConsumableShopPage恢复不足整排居中、成品Top/原料Middle及原间距，独立10/10、30实际尺寸case通过，见[共享列表对齐交付](../consumable-alignment/DELIVERY.md)。旧candidate09签字保持其原候选含义，当前布局增量以本次新冻结/报告为准。
+
 2026-12-09最终状态：完整医院MW-065已交付，candidate09独立48/48通过；当前原生页面、三类签字、输入/差分界限及原档恢复见[交付记录](../hospital-system/DELIVERY.md)和[最终验收](../hospital-system/acceptance/FINAL-ACCEPTANCE-R.md)。下文“待集成/验收”均为保留的阶段记录，不是当前状态。源码/配置或原生资产有变后需重新制作和按影响复验，不直接覆盖本次冻结候选。
 
 2026-12-09完整医院MW-065实施中的当前职责与增量制作依据见[医院UI机制](../hospital-system/UI-MECHANISMS.md)。当前页面为`UIHospital`，业务规则归HospitalEntity，UI/时钟编排归HospitalSystem；Home只保留聚合事务和真实世界导航/表现。下文2026-11-26单药/单主英雄/旧UIHomeHospital名称及待定六档恢复值均是历史范围，不能覆盖本轮已批准完整规则或充当当前验收。当前完整增量入口为`install-complete-ui.ps1`（已安装三份cell）；首次无cell时先`install-full-page.ps1`。不运行旧全页生成器覆盖现有页面。当前状态仍待主Agent原生集成与独立验收，不在本记录自签完成。

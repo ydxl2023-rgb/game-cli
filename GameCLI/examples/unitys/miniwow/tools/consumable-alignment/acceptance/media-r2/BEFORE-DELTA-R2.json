@@ -1,0 +1,68 @@
+[
+  {
+    "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+    "beforeSHA256": "1036cd96231f09c40f55b27282f0439cc911a7759376bb67442d15be5b037867",
+    "currentSHA256": "34fcb3f4d1bd5191ffcdaf39dc129fa40f739021e277dc547db5f2a7793aed55",
+    "diff": "--- \n+++ \n@@ -570,6 +570,8 @@\n                 result = InstallItemIcons((bool)request[\"dryRun\"]);\n             else if ((string)request[\"operation\"] == \"material-bubble\")\n                 result = InstallMaterialBubble((bool)request[\"dryRun\"]);\n+            else if ((string)request[\"operation\"] == \"recipe-alignment\")\n+                result = MiniwowConsumableListLayout.Install((bool)request[\"dryRun\"]);\n             else\n                 result = InstallPage((bool)request[\"dryRun\"], (bool?)request[\"configureCells\"] ?? true);\n \n@@ -760,24 +762,13 @@\n         content.anchorMax = Vector2.up;\n         content.pivot = Vector2.up;\n         content.sizeDelta = Vector2.zero;\n+        scroll.viewport = viewport;\n+        scroll.content = content;\n         if (horizontal)\n-        {\n-            var layout = content.gameObject.AddComponent<HorizontalLayoutGroup>();\n-            layout.spacing = 15;\n-            layout.childControlHeight = false;\n-            layout.childControlWidth = false;\n-            layout.childForceExpandHeight = false;\n-            layout.childForceExpandWidth = false;\n-            layout.padding = new RectOffset(15, 15, 0, 0);\n-            var fitter = content.gameObject.AddComponent<ContentSizeFitter>();\n-            fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;\n-            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;\n-        }\n+            MiniwowConsumableListLayout.Configure(scroll);\n         else\n             Stretch(content);\n \n-        scroll.viewport = viewport;\n-        scroll.content = content;\n         scroll.horizontal = horizontal;\n         scroll.vertical = !horizontal;\n         scroll.movementType = ScrollRect.MovementType.Clamped;\n"
+  },
+  {
+    "path": "client/Assets/Editor/MiniwowInnSystemSetup.cs",
+    "beforeSHA256": "0816dfd77a5d9b126dee37ab4d1be4f0c1a75043594b83354c52488db93f3588",
+    "currentSHA256": "d1cdb94f2d0d68759c0365e75080ef6a3b739e2ff318cd013fb8d0e7517fc32d",
+    "diff": "--- \n+++ \n@@ -364,24 +364,13 @@\n         content.anchorMax = Vector2.up;\n         content.pivot = Vector2.up;\n         content.sizeDelta = Vector2.zero;\n+        scroll.viewport = viewport;\n+        scroll.content = content;\n         if (horizontal)\n-        {\n-            var layout = content.gameObject.AddComponent<HorizontalLayoutGroup>();\n-            layout.spacing = 15;\n-            layout.childControlHeight = false;\n-            layout.childControlWidth = false;\n-            layout.childForceExpandHeight = false;\n-            layout.childForceExpandWidth = false;\n-            layout.padding = new RectOffset(15, 15, 0, 0);\n-            var fitter = content.gameObject.AddComponent<ContentSizeFitter>();\n-            fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;\n-            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;\n-        }\n+            MiniwowConsumableListLayout.Configure(scroll);\n         else\n             Stretch(content);\n \n-        scroll.viewport = viewport;\n-        scroll.content = content;\n         scroll.horizontal = horizontal;\n         scroll.vertical = !horizontal;\n         scroll.movementType = ScrollRect.MovementType.Clamped;\n"
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Inn/UIInn.prefab",
+    "beforeSHA256": "64ca3e65b54c42e9fda95182e75d82b2c399401bdb071eeebae96de50b4760ac",
+    "currentSHA256": "965d77969628ae1c865116e00528eeb9b3cb327db9a4d20d109085f9261d5411",
+    "unchanged": 606,
+    "changed": {
+      "6168335506334158387": "--- \n+++ \n@@ -8,6 +8,7 @@\n   m_Component:\n   - component: {fileID: 3176825926000273237}\n   - component: {fileID: 2828751810417403781}\n+  - component: {fileID: 6355874440138394091}\n   m_Layer: 0\n   m_Name: Viewport\n   m_TagString: Untagged\n",
+      "7067474799739470383": "--- \n+++ \n@@ -11,12 +11,12 @@\n   m_Name: \n   m_EditorClassIdentifier: \n   m_Padding:\n-    m_Left: 15\n-    m_Right: 15\n+    m_Left: 0\n+    m_Right: 0\n     m_Top: 0\n     m_Bottom: 0\n-  m_ChildAlignment: 0\n-  m_Spacing: 15\n+  m_ChildAlignment: 1\n+  m_Spacing: 7.5\n   m_ChildForceExpandWidth: 0\n   m_ChildForceExpandHeight: 0\n   m_ChildControlWidth: 0\n",
+      "8567258307007551254": "--- \n+++ \n@@ -8,7 +8,6 @@\n   m_Component:\n   - component: {fileID: 7606305498985525658}\n   - component: {fileID: 8555288822069419965}\n-  - component: {fileID: 575203547200685264}\n   m_Layer: 0\n   m_Name: Content\n   m_TagString: Untagged\n",
+      "8555288822069419965": "--- \n+++ \n@@ -11,11 +11,11 @@\n   m_Name: \n   m_EditorClassIdentifier: \n   m_Padding:\n-    m_Left: 15\n-    m_Right: 15\n+    m_Left: 0\n+    m_Right: 0\n     m_Top: 0\n     m_Bottom: 0\n-  m_ChildAlignment: 0\n+  m_ChildAlignment: 4\n   m_Spacing: 15\n   m_ChildForceExpandWidth: 0\n   m_ChildForceExpandHeight: 0\n",
+      "1897147235168653427": "--- \n+++ \n@@ -8,6 +8,7 @@\n   m_Component:\n   - component: {fileID: 6853228957059544454}\n   - component: {fileID: 1707097073742417203}\n+  - component: {fileID: 393653284376519069}\n   m_Layer: 0\n   m_Name: Viewport\n   m_TagString: Untagged\n",
+      "6878801457939281935": "--- \n+++ \n@@ -8,7 +8,6 @@\n   m_Component:\n   - component: {fileID: 3347777218339482592}\n   - component: {fileID: 7067474799739470383}\n-  - component: {fileID: 2451223965049899710}\n   m_Layer: 0\n   m_Name: Content\n   m_TagString: Untagged\n"
+    },
+    "removed": {
+      "575203547200685264": "--- !u!114 &575203547200685264\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 8567258307007551254}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  m_HorizontalFit: 2\n  m_VerticalFit: 2\n",
+      "2451223965049899710": "--- !u!114 &2451223965049899710\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6878801457939281935}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  m_HorizontalFit: 2\n  m_VerticalFit: 2\n"
+    },
+    "added": {
+      "393653284376519069": "--- !u!114 &393653284376519069\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1897147235168653427}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  m_Padding:\n    m_Left: 0\n    m_Right: 0\n    m_Top: 0\n    m_Bottom: 0\n  m_ChildAlignment: 0\n  m_Spacing: 0\n  m_ChildForceExpandWidth: 1\n  m_ChildForceExpandHeight: 1\n  m_ChildControlWidth: 1\n  m_ChildControlHeight: 1\n  m_ChildScaleWidth: 0\n  m_ChildScaleHeight: 0\n  m_ReverseArrangement: 0\n",
+      "6355874440138394091": "--- !u!114 &6355874440138394091\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6168335506334158387}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  m_Padding:\n    m_Left: 0\n    m_Right: 0\n    m_Top: 0\n    m_Bottom: 0\n  m_ChildAlignment: 0\n  m_Spacing: 0\n  m_ChildForceExpandWidth: 1\n  m_ChildForceExpandHeight: 1\n  m_ChildControlWidth: 1\n  m_ChildControlHeight: 1\n  m_ChildScaleWidth: 0\n  m_ChildScaleHeight: 0\n  m_ReverseArrangement: 0\n"
+    }
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Inn/UIInn.prefab.meta",
+    "beforeSHA256": "0b08927f9142c9beaf04b26347d7bc973d8dc9b255dde6c33d0b9df2a34a06d5",
+    "currentSHA256": "0b08927f9142c9beaf04b26347d7bc973d8dc9b255dde6c33d0b9df2a34a06d5"
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Hospital/UIHospital.prefab",
+    "beforeSHA256": "1be63c4e3eac8f359f23253fab56ecfcf92e13e0c1b6f595b9482dd73c60b608",
+    "currentSHA256": "14ccd5dcaf740eda4bb4920e097b2f39de38c25f6d99a080cd9edf5c458d963d",
+    "unchanged": 480,
+    "changed": {
+      "6165745061664597682": "--- \n+++ \n@@ -8,6 +8,7 @@\n   m_Component:\n   - component: {fileID: 1990088291653971424}\n   - component: {fileID: 287382623874145410}\n+  - component: {fileID: 8527668412103081242}\n   m_Layer: 0\n   m_Name: Viewport\n   m_TagString: Untagged\n",
+      "6772805120802050651": "--- \n+++ \n@@ -8,6 +8,7 @@\n   m_Component:\n   - component: {fileID: 5812361024472626268}\n   - component: {fileID: 5294080786272358803}\n+  - component: {fileID: 8598790809146772635}\n   m_Layer: 0\n   m_Name: Viewport\n   m_TagString: Untagged\n",
+      "1686953183881819231": "--- \n+++ \n@@ -11,12 +11,12 @@\n   m_Name: \n   m_EditorClassIdentifier: \n   m_Padding:\n-    m_Left: 15\n-    m_Right: 15\n+    m_Left: 0\n+    m_Right: 0\n     m_Top: 0\n     m_Bottom: 0\n-  m_ChildAlignment: 0\n-  m_Spacing: 15\n+  m_ChildAlignment: 1\n+  m_Spacing: 7.5\n   m_ChildForceExpandWidth: 0\n   m_ChildForceExpandHeight: 0\n   m_ChildControlWidth: 0\n",
+      "8560822916001354691": "--- \n+++ \n@@ -11,11 +11,11 @@\n   m_Name: \n   m_EditorClassIdentifier: \n   m_Padding:\n-    m_Left: 15\n-    m_Right: 15\n+    m_Left: 0\n+    m_Right: 0\n     m_Top: 0\n     m_Bottom: 0\n-  m_ChildAlignment: 0\n+  m_ChildAlignment: 4\n   m_Spacing: 15\n   m_ChildForceExpandWidth: 0\n   m_ChildForceExpandHeight: 0\n",
+      "2333219929235679016": "--- \n+++ \n@@ -8,7 +8,6 @@\n   m_Component:\n   - component: {fileID: 867881891269468084}\n   - component: {fileID: 8560822916001354691}\n-  - component: {fileID: 7762777613682470432}\n   m_Layer: 0\n   m_Name: Content\n   m_TagString: Untagged\n",
+      "1762125117318046451": "--- \n+++ \n@@ -8,7 +8,6 @@\n   m_Component:\n   - component: {fileID: 5235913804322984914}\n   - component: {fileID: 1686953183881819231}\n-  - component: {fileID: 1751631316394338686}\n   m_Layer: 0\n   m_Name: Content\n   m_TagString: Untagged\n"
+    },
+    "removed": {
+      "7762777613682470432": "--- !u!114 &7762777613682470432\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2333219929235679016}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  m_HorizontalFit: 2\n  m_VerticalFit: 2\n",
+      "1751631316394338686": "--- !u!114 &1751631316394338686\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1762125117318046451}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  m_HorizontalFit: 2\n  m_VerticalFit: 2\n"
+    },
+    "added": {
+      "8527668412103081242": "--- !u!114 &8527668412103081242\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6165745061664597682}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  m_Padding:\n    m_Left: 0\n    m_Right: 0\n    m_Top: 0\n    m_Bottom: 0\n  m_ChildAlignment: 0\n  m_Spacing: 0\n  m_ChildForceExpandWidth: 1\n  m_ChildForceExpandHeight: 1\n  m_ChildControlWidth: 1\n  m_ChildControlHeight: 1\n  m_ChildScaleWidth: 0\n  m_ChildScaleHeight: 0\n  m_ReverseArrangement: 0\n",
+      "8598790809146772635": "--- !u!114 &8598790809146772635\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6772805120802050651}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  m_Padding:\n    m_Left: 0\n    m_Right: 0\n    m_Top: 0\n    m_Bottom: 0\n  m_ChildAlignment: 0\n  m_Spacing: 0\n  m_ChildForceExpandWidth: 1\n  m_ChildForceExpandHeight: 1\n  m_ChildControlWidth: 1\n  m_ChildControlHeight: 1\n  m_ChildScaleWidth: 0\n  m_ChildScaleHeight: 0\n  m_ReverseArrangement: 0\n"
+    }
+  },
+  {
+    "path": "client/Assets/Data/Widgets/Hospital/UIHospital.prefab.meta",
+    "beforeSHA256": "495ff88180265fe6a5afe827765df11f70bc39f7ae4188e4f3c5ce45114a903d",
+    "currentSHA256": "495ff88180265fe6a5afe827765df11f70bc39f7ae4188e4f3c5ce45114a903d"
+  }
+]

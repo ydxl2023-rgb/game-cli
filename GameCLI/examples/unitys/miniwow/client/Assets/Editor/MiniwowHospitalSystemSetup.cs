@@ -570,6 +570,8 @@ public static class MiniwowHospitalSystemSetup
                 result = InstallItemIcons((bool)request["dryRun"]);
             else if ((string)request["operation"] == "material-bubble")
                 result = InstallMaterialBubble((bool)request["dryRun"]);
+            else if ((string)request["operation"] == "recipe-alignment")
+                result = MiniwowConsumableListLayout.Install((bool)request["dryRun"]);
             else
                 result = InstallPage((bool)request["dryRun"], (bool?)request["configureCells"] ?? true);
 
@@ -760,24 +762,13 @@ public static class MiniwowHospitalSystemSetup
         content.anchorMax = Vector2.up;
         content.pivot = Vector2.up;
         content.sizeDelta = Vector2.zero;
+        scroll.viewport = viewport;
+        scroll.content = content;
         if (horizontal)
-        {
-            var layout = content.gameObject.AddComponent<HorizontalLayoutGroup>();
-            layout.spacing = 15;
-            layout.childControlHeight = false;
-            layout.childControlWidth = false;
-            layout.childForceExpandHeight = false;
-            layout.childForceExpandWidth = false;
-            layout.padding = new RectOffset(15, 15, 0, 0);
-            var fitter = content.gameObject.AddComponent<ContentSizeFitter>();
-            fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
-            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        }
+            MiniwowConsumableListLayout.Configure(scroll);
         else
             Stretch(content);
 
-        scroll.viewport = viewport;
-        scroll.content = content;
         scroll.horizontal = horizontal;
         scroll.vertical = !horizontal;
         scroll.movementType = ScrollRect.MovementType.Clamped;

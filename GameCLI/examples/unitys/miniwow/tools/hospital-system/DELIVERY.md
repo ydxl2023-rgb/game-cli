@@ -1,5 +1,7 @@
 # MW-065 医院交付记录
 
+2026-12-10后续布局增量已完成：医院与旅店的不足整排居中及原间距按原作修正，独立10/10、30实际尺寸case通过，见[对齐交付](../consumable-alignment/DELIVERY.md)。本文candidate09及48项签字保留其原时点含义，不用旧hash替代本次布局候选；业务规则未改。
+
 2026-12-09。**完整医院 MW-065 已交付并标为 done，最终 candidate09 独立验收48/48通过，必需缺陷0。** 功能R、原过程/UI与人工风格R2、规范R3三类签字齐全；62个闭合测试轮次均恢复本轮原档，主Agent最后只读复核通过。
 
 [最终独立验收](acceptance/FINAL-ACCEPTANCE-R.md) · [48项矩阵](acceptance/MATRIX-R.md) · [原始证据索引](acceptance/FINAL-EVIDENCE-INDEX-R.json) · [缺陷闭环](DEFECTS.md)。最终验收机器报告SHA256为`6d358d9e3bfbd57ec7e04f29c8fd1a32acfe9cea95e538fca657e87ca4d990c6`。
