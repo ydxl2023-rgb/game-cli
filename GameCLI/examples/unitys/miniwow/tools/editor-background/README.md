@@ -41,4 +41,57 @@ python tools/editor-background/verify.py --fixture <已付费待播检查点的�
 
 ## Game View区域录屏
 
-FFmpeg窗口区域录制的实测命令、适当放宽边界，以及分辨率/缩放/窗口布局变化后的重新定位和分段方法，统一见[开发流程第6节](../development-tasks/DEVELOPMENT-WORKFLOW.md)。不要固定复用历史坐标；允许少量外围留边，优先保证长短屏、HUD和按钮完整。录制方法不改变已通过证据的复用规则。
+FFmpeg窗口区域录制的实测命令和窗口布局变化后的重新定位方法，统一见[开发流程第6节](../development-tasks/DEVELOPMENT-WORKFLOW.md)。不要固定复用历史坐标。固定分辨率必须贴合实际游戏画面、不留两侧灰边；动态尺寸切换允许留边以保证完整画面。录制方法不改变已通过证据的复用规则。
+
+### 共享验收入口已接入（2026-12-10）
+
+`tools/chapter-one-closeout/acceptance/run_battle.py` 的 `begin_recording` / `end_recording` 默认复用本目录 `window_recording.py`，由既有 PartySession 及后续医院、成长、区域探索等派生运行器继承。已启动的 Python 进程继续使用它加载的源码版本；新启动才使用本次接入，不打断正在运行的验收。
+
+只录游戏区。通过 UnityCLI ping 的实际 Editor PID 定位唯一主窗口及其可见 `UnityEditor.GameView` 子窗口，再调用现有Editor辅助类的只读 `MiniwowHomeProbe.GameViewGeometry`，读取Unity实际 `targetInParent`、`viewInParent`、渲染尺寸与 `pixelsPerPoint`，映射到原生客户区，传给 gdigrab 的 HWND/客户区偏移输入。不再按固定22+24像素估计目标，也不加8像素侧边余量。定位不读取画面颜色或截图辨认内容；纯黑、暗色、灰度页面及淡入淡出都能开始录制。无可见停靠Game View、目标已被手工放大裁切等几何异常明确报错，不回退整窗、桌面或旧JPG。浮动Game View、其它Unity版本/DPI尚无运行验证。允许采集黑屏不代表全黑录像可以充当业务通过证据，审片判据仍按开发流程执行。
+
+24fps目标采集、CRF18、不缩放游戏像素，奇数边长只pad为偶数。窗口显示尺寸不等于原生1080逻辑分辨率。原始gdigrab采集PTS写入 `capture-timestamps.tsv`，解码后的PTS写入 `video-timestamps.tsv`；保留输入墙钟原点、请求停止与实际结束时刻，不把不匀速样本按固定24fps重排。完整解码、时间戳与帧数核对通过后才写闭合manifest，`acceptanceStatus=not-evaluated`。不生成普通JPG或源帧ZIP，不自动删除任何旧资料。
+
+最小化、主窗口尺寸或Game View面板位置/尺寸变化会停止当前段并报错，重新定位后再开新段。逻辑分辨率、缩放及UI仍须由原用例记录和原生截图核对。此机制不保证最小化后仍渲染。
+
+### 固定尺寸无灰边与动态尺寸切换
+
+默认 `start_capture(cli, folder)`、`record_command(cli, output, label)` 和共享 `begin_recording(label)` 按开录时的实际游戏矩形贴边，适用于一段内分辨率不变的录制。只补齐编码必需的偶数边长，右侧/底部最多1像素黑色pad，不是Game View灰色区域。读取实时矩形沿用UnityCLI的Play Mode调用约束；不能在停止状态猜测游戏矩形来代替实际游戏验证。被动工具检查遇到停止状态跳过Unity实录，原生窗口夹具照常验证，不自动进入Play。
+
+用例明确在单段内做尺寸往返时，统一传入 `resolution_changes=True`（上述三个入口及 `start_detached_capture` 均支持）。该段按9:16最宽竖屏画布保留完整游戏，切到长屏时允许两侧灰边；即使从2400开录再切1920也不会沿用窄裁剪。不是每段默认放宽，也不要求因逻辑尺寸切换拆段。静态采集的分辨率若将改变，调用方应在开录时声明，不把切换用例当作固定尺寸录制。
+
+`MiniwowHomeProbe.SetResolution` 已从直接写 `selectedSizeIndex` 改为Unity正常的 `SizeSelectionCallback`，沿用Unity刷新缩放与目标尺寸的机制，解决原先长屏上下裁剪。只读矩形观察与尺寸切换修复均不修改游戏业务。机制参考：[Unity GameView源码](https://github.com/Unity-Technologies/UnityCsReference/blob/2022.3/Editor/Mono/GameView/GameView.cs)，实际2022.3.61f1运行已核对。
+
+本轮固定尺寸实录在 `client/Library/GameCLI/WindowRecording/20261210-152233-fixed-edges`：1920、2400、返回1920三段后台实录完成，完整解码与逐帧PTS核对通过，原档恢复一致、Console零错误。2400固定长屏实录为299×665游戏矩形，未见两侧灰带；动态2400→1920→2400→1920使用显式切换选项另录，允许灰边并保留完整上下。边缘细查另发现首轮1920右侧多取1列灰像素，已修正为分别取整原点与尺寸，首轮短屏不作为最终贴边通过证据。
+
+取整修复后的实际短屏复核在 `20261210-152907-passive-edge-rounding`，被动录制当前正在运行的1920游戏，不操作Play或用户存档。该时窗口布局已由当前使用者改变，工具重新读取实际矩形得到470×836，未复用旧坐标。两侧边缘不存在连续灰色栏（抽样灰色像素占比0.24%/0%，用于此次已知画面的事后检查，不用于定位），91帧完整解码、PTS误差0；`analysis`有聚合图和时间索引。隔离黑屏/灰度夹具5项与跨进程/编码适配4项分别在 `20261210-152324-verification`、`20261210-152436-verification` 通过。历史灰边及失败样片保留原样。
+
+共享 `encode_recording.py` 识别 `captureKind=window-video` 后校验源哈希并完整解码，在同盘建立 `review.mp4` 硬链接：不再次编码、不vflip、不复制视频数据。旧JPG manifest仍走原编码路径。医院/商品对齐的TSV编码适配入口也已识别这种新类型；历史冻结脚本与索引保持原样。若确有原像素/Unity帧时钟测量需求，在该次运行进程显式设置 `MINIWOW_RECORDING_BACKEND=jpg`，不能把旧JPG专用工具直接套在视频manifest上。
+
+工具验证入口（不操作Unity业务、Play或用户存档）：
+
+```powershell
+python -B tools/editor-background/verify_window_recording.py
+```
+
+首次接入验证位于 `client/Library/GameCLI/WindowRecording/20261210-140912-verification/verification.json`：5项通过，覆盖隔离GDI动画遮挡/两档竖屏、窗口尺寸变化、实际Unity静态页面、完整解码、PTS、硬链接和无JPG序列；旧39帧JPG编码复现及伪造哈希拒绝也有保留记录。该版本漏测黑屏定位，用户随后指出其像素判据会拒绝正常黑屏，现已删除该内容判据，首次记录不作为修复版黑屏通过的证据。早先全Editor范围样片及失败轮仅作调试记录，不是只录游戏区验证的依据。
+
+黑屏修复回归位于 `client/Library/GameCLI/WindowRecording/20261210-142120-verification/verification.json`：6项通过。在真实原生子窗口夹具中，GameView内容完全黑屏时调用正式定位方法成功并开录，随后灰度渐变不改变定位结果；绿色工具栏和品红外围面板没有混入视频。原有遮挡/两档竖屏、尺寸变化、解码/PTS、硬链接及无整窗回退检查通过。实际Unity只做被动录制，范围仍为客户区内 `[810,76,389,661]`，输出390×662，与首次游戏区裁剪相同，采集与解码逐帧PTS误差0，无JPG序列；Play前后均false。`black-analysis` / `unity-analysis` 保存两段scan聚合图与时间索引，已目视核对。此黑屏/渐变用例为隔离原生窗口夹具，不冒充修改实际Unity画面、GPU动态战斗或业务验收。
+
+### 专项与分命令入口统一
+
+9个非冻结录制入口统一复用本目录的 `start_capture` / `finish_capture` 或 `record_command`，不再直接默认调用JPG采集器：
+
+- `tools/home-structure/review.py`、`tools/battle-structure/review.py`、`tools/naming-cleanup/review.py` 的 `record <label>` / `record-end`。开始命令派生本次录制专用的隐藏Python进程，命令返回后继续直录；结束命令通过本次目录旁的停止标记请求正常封装、解码及PTS校验。它不是常驻服务或定时清理任务，沿用240秒录制上限。先结束前一段再开始下一段；重复结束直接返回原manifest。
+- `tools/first-battle/fidelity/` 下 `presentation-source/run_health.py`、`room-flow-source/run_boundaries.py`、`speed-author-source/run_speed.py`、`battle-text-source/run_boundaries.py`、`actor-layout-source/run_entrance.py`、`actor-layout-source/run_birth_boundary.py`。只调整录制/停止、媒体摘要及新批次目录；业务操作、原生截图、状态观察、存档恢复和保护检查沿用原代码。新批次加时间后缀，避免覆盖已有证据。它们仍是各自原机制范围的专项工具，后端统一不代表其历史测试输入适用于当前候选，本轮未执行这些业务流程。
+
+新摘要标明 `captureKind=window-video`、`frameCountKind=encoded-video`、实际视频尺寸/时长/哈希及源manifest，不再写原帧ZIP哈希或把显示尺寸说成原生1080。`source.txt`仍指向本次采集目录，但新类型的时间索引是 `capture-timestamps.tsv` / `video-timestamps.tsv`，不能当作旧逐张JPG的 `frames.tsv` 使用。
+
+Home/Battle的 `encode_video.py` 默认只索引新直录，复用同盘视频硬链接，在媒体目录生成带时间后缀的新 `MEDIA-INDEX-*.json`，不重新编码旧批次或改写原媒体索引。原JPG输入必须显式 `--legacy-jpg`，结果写到全新 `legacy-jpg-*` 子目录。`exact/encode_capture.py` 识别新manifest后复用视频，不vflip、不再次编码；重复索引复用已有硬链接，遇到其它内容的同名输出报错，不覆盖。
+
+`first-battle/fidelity/acceptance` 下134份历史Python脚本以及历史报告/媒体保持原样，不作为新录制入口批量迁移。新专项脚本应调用上述公共接口，不从冻结批次拷贝JPG/ZIP管线。仍需逐张像素研究的用例明确选择既有JPG专项能力，不能静默回退或伪造视频manifest中的图片可用性。
+
+分命令和编码适配验证：`python -B tools/editor-background/verify_window_recording.py --entries-only`。本轮结果在 `client/Library/GameCLI/WindowRecording/20261210-144940-verification/verification.json`，覆盖独立进程开始/停止、重复结束、重复索引、硬链接、旧索引保持、无JPG/ZIP和Home/Battle/exact三个实际编码脚本的隔离执行。共享入口原有6项回归在 `20261210-144817-verification/verification.json`通过。历史134份脚本哈希对照记录保存在 `20261210-144417-entry-unification`。
+
+存储处理按用户最新决定：不自动删除、不定时删除，不做容量检测或提示。查看占用、清理存量只在用户明确请求时处理；本次未清理任何资料。
+
+多人战斗的帧推进预检通过现有 `PartyReviewObserver.Snapshot.frame` 读取实际 `Time.frameCount`，不通过UnityCLI调用会被过滤的属性getter，也不把视频帧数当作Unity帧时钟。提交前执行生产预检代码片段的4项隔离检查，覆盖直录帧推进、Unity帧冻结拒绝、视频样本不足拒绝及旧JPG时间索引兼容；这不是重跑历史业务验收。

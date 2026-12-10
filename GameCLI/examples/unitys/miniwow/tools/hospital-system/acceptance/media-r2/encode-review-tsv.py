@@ -1,8 +1,16 @@
 import json,hashlib,subprocess,sys
 from pathlib import Path
 ROOT=Path('D:/sv_client/game-cli/GameCLI');P=ROOT/'examples/unitys/miniwow';OUT=P/'client/Library/GameCLI/HospitalSystem/media-r2/candidate09';FF=ROOT/'.codex/skills/analyze-video/bin/ffmpeg.exe'
+sys.path.insert(0, str(P / 'tools/editor-background'))
+from window_recording import reuse_video
 for stamp,label in [x.split(':') for x in sys.argv[1:]]:
  run=P/f'client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-{stamp}-party-hospital-boundary';man=next(run.glob('*raw-manifest.json'));d=json.loads(man.read_text(encoding='utf-8'));source=Path(d['source']);assert(source/'done').exists();bad=[]
+ if d.get('captureKind') == 'window-video':
+  meta = reuse_video(man, OUT / f'candidate09-{label}.mp4')
+  meta.update(candidate='candidate09', run=str(run), orientation='upright direct window capture; no vflip', verifiedSourceFiles=len(d['files']), sourceMismatches=[])
+  (OUT / f'candidate09-{label}-encode.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+  print(label, meta['frames'], meta['seconds'])
+  continue
  for f in d['files']:
   p=source/f['name'];b=p.read_bytes()
   if len(b)!=f['size'] or hashlib.sha256(b).hexdigest()!=f['sha256']:bad.append(f['name'])

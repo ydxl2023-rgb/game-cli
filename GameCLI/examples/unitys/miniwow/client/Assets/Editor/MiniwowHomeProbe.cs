@@ -280,10 +280,40 @@ public static class MiniwowHomeProbe
 
         Type viewType = assembly.GetType("UnityEditor.GameView");
         EditorWindow view = EditorWindow.GetWindow(viewType);
-        viewType.GetProperty("selectedSizeIndex", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).SetValue(view, count);
+        MethodInfo selectSize = viewType.GetMethod(
+            "SizeSelectionCallback",
+            BindingFlags.Instance | BindingFlags.Public);
+
+        object[] sizeArguments = new object[]
+        {
+            count,
+            null
+        };
+
+        selectSize.Invoke(view, sizeArguments);
         view.Repaint();
         view.Focus();
 
         Application.runInBackground = true;
+    }
+
+    /// <summary>Reads the rendered game rectangle without inspecting pixels or changing the view.</summary>
+    /// <returns>The target and viewport rectangles in parent logical coordinates.</returns>
+    public static string GameViewGeometry()
+    {
+        Type viewType = typeof(Editor).Assembly.GetType("UnityEditor.GameView");
+        EditorWindow view = Resources.FindObjectsOfTypeAll(viewType).Cast<EditorWindow>().Single();
+        BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        Rect target = (Rect)viewType.GetProperty("targetInParent", flags).GetValue(view);
+        Rect viewport = (Rect)viewType.GetProperty("viewInParent", flags).GetValue(view);
+        Vector2 renderSize = (Vector2)viewType.GetProperty("targetRenderSize", flags).GetValue(view);
+
+        return JsonConvert.SerializeObject(new
+        {
+            target = new[] { target.x, target.y, target.width, target.height },
+            viewport = new[] { viewport.x, viewport.y, viewport.width, viewport.height },
+            renderSize = new[] { renderSize.x, renderSize.y },
+            pixelsPerPoint = EditorGUIUtility.pixelsPerPoint
+        });
     }
 }

@@ -1,4 +1,4 @@
-"""Actual weak/retry and retired-number callbacks, with protected saves and raw Unity frames."""
+"""Actual weak/retry and retired-number callbacks, with protected saves and direct game-area video."""
 from pathlib import Path
 import hashlib
 import importlib.util
@@ -7,10 +7,12 @@ import shutil
 import subprocess
 import sys
 import time
-import zipfile
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'editor-background'))
+from window_recording import start_capture, finish_capture, capture_summary, new_capture_case, write_json
 
 HERE = Path(__file__).resolve().parent.parent / 'acceptance/dev-native-numbers-boundaries'
-HERE.mkdir(exist_ok=True)
+HERE = new_capture_case(HERE)
+HERE.mkdir(exist_ok=False)
 sys.argv = [__file__, 'numbers-boundaries']
 spec = importlib.util.spec_from_file_location('protected', HERE.parent / 'independent-final2/run.py')
 r = importlib.util.module_from_spec(spec)
@@ -35,7 +37,8 @@ checkpoint = json.loads(r.probe('Backup'))
 r.save('backup', checkpoint)
 try:
     r.probe('Prepare', False)
-    capture = r.CLIENT / r.call('MiniwowBattleVisualCapture', 'Begin')
+    recording = start_capture(r.cli, HERE / 'capture-video')
+    capture = recording.folder
     (HERE / 'source.txt').write_text(str(capture), encoding='utf8')
     r.call('MiniwowBattleNumberProbe', 'Begin')
     r.call('MiniwowTaskProbe', 'EnterGame')
@@ -107,7 +110,7 @@ finally:
             shutil.copyfile(r.CLIENT / audit['path'], HERE / 'raw-number-frames.json')
         finally:
             if capture:
-                r.end_capture()
+                finish_capture(recording, HERE / 'raw-manifest.json')
     finally:
         r.restore(checkpoint)
         subprocess.run([sys.executable, str(r.ROOT / 'tools/first-battle/fidelity/exact/native_prefs_guard.py'),
@@ -115,13 +118,6 @@ finally:
                         str(r.ROOT / 'tools/first-battle/fidelity/exact/guard/native-d4b-final4-20261201.json'),
                         '--expected-sha', '53322bb25d81684f2500ad55692834724f3941ca84f58793d1dc601923cc0635'], check=True)
 if capture:
-    with zipfile.ZipFile(HERE / 'original-frames.zip', 'w', zipfile.ZIP_STORED) as archive:
-        for path in sorted(capture.iterdir()):
-            archive.write(path, path.name)
-    shutil.copyfile(capture / 'frames.tsv', HERE / 'timestamps.tsv')
-    stamps = (capture / 'frames.tsv').read_text(encoding='utf8').splitlines()
-    result = {'frames': len(stamps), 'duration': float(stamps[-1].split('\t')[0]),
-              'renderSize': [1080, 2400], 'captureSize': [720, 1600],
-              'rawZipSha256': hashlib.sha256((HERE / 'original-frames.zip').read_bytes()).hexdigest()}
-    (HERE / 'summary.json').write_text(json.dumps(result, indent=2), encoding='utf8')
-    print(json.dumps(result), flush=True)
+    summary = capture_summary(HERE / 'raw-manifest.json')
+    write_json(HERE / 'summary.json', summary)
+    print(json.dumps(summary), flush=True)

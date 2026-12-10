@@ -4,6 +4,10 @@ import argparse
 import hashlib
 import json
 import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "editor-background"))
+from window_recording import reuse_video
 
 
 def main():
@@ -12,6 +16,12 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    if manifest.get("captureKind") == "window-video":
+        args.output.mkdir(parents=True, exist_ok=False)
+        result = reuse_video(args.manifest, args.output / "review.mp4")
+        (args.output / "video.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(result))
+        return
     source = Path(manifest["source"])
     for row in manifest["files"]:
         assert hashlib.sha256((source / row["name"]).read_bytes()).hexdigest() == row["sha256"], row["name"]

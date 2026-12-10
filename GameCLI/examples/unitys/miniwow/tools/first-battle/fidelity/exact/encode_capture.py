@@ -5,7 +5,22 @@ import json
 import subprocess
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'editor-background'))
+from window_recording import reuse_video
+
 case = Path(sys.argv[1]).resolve()
+manifest = case / 'raw-manifest.json'
+if manifest.exists() and json.loads(manifest.read_text(encoding='utf8')).get('captureKind') == 'window-video':
+    record = reuse_video(manifest, case / 'review.mp4')
+    target = case / 'review-video.json'
+    if target.exists():
+        previous = json.loads(target.read_text(encoding='utf8'))
+        if previous.get('sha256') != record['sha256']:
+            raise FileExistsError(target)
+    else:
+        target.write_text(json.dumps(record, indent=2) + '\n', encoding='utf8')
+    print(json.dumps(record))
+    raise SystemExit(0)
 source = Path((case / 'source.txt').read_text(encoding='utf8'))
 frames = [(float(line.split('\t')[0]), line.split('\t')[1])
           for line in (source / 'frames.tsv').read_text(encoding='utf8').splitlines()]

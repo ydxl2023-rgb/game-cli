@@ -50,15 +50,26 @@ class ConstructionSession(NaturalSession):
         level0 = real / "after-first-victory-and-real60329-claim-natural-preferences.json"
         before = self.load_case("legal-level0", level0, "Exact real candidate02 first victory/60329 claimed checkpoint; forge not repaired", "natural-checkpoint")
         self.begin_recording("gpu-frame-preflight")
+        first_frame = int(self.state()["frame"])
         time.sleep(1.5)
+        final_frame = int(self.state()["frame"])
         self.end_recording()
         preflight = json.loads((self.output / "gpu-frame-preflight-raw-manifest.json").read_text(encoding="utf8"))
-        frames = Path(preflight["source"]) / "frames.tsv"
-        samples = [line.split("\t") for line in frames.read_text(encoding="utf8").splitlines()]
-        assert len(samples) >= 3 and int(samples[-1][2]) > int(samples[0][2]) and float(samples[-1][0]) > float(samples[0][0])
-        self.save("gpu-frame-preflight-actual-advance", {"source": preflight["source"], "samples": len(samples),
-            "firstFrame": int(samples[0][2]), "finalFrame": int(samples[-1][2]),
-            "seconds": float(samples[-1][0]) - float(samples[0][0]), "desktopRegionCapture": False})
+        if preflight.get("captureKind") == "window-video":
+            validation = preflight["validation"]
+            assert validation["frames"] >= 3 and validation["lastPts"] > validation["firstPts"]
+            assert final_frame > first_frame
+            self.save("gpu-frame-preflight-actual-advance", {"source": preflight["source"],
+                "samples": validation["frames"], "firstFrame": first_frame, "finalFrame": final_frame,
+                "seconds": validation["lastPts"] - validation["firstPts"], "desktopRegionCapture": False,
+                "captureKind": "window-video", "unityFrameEvidence": "PartyReviewObserver.Snapshot.frame reads Time.frameCount; separate from video frame numbers"})
+        else:
+            frames = Path(preflight["source"]) / "frames.tsv"
+            samples = [line.split("\t") for line in frames.read_text(encoding="utf8").splitlines()]
+            assert len(samples) >= 3 and int(samples[-1][2]) > int(samples[0][2]) and float(samples[-1][0]) > float(samples[0][0])
+            self.save("gpu-frame-preflight-actual-advance", {"source": preflight["source"], "samples": len(samples),
+                "firstFrame": int(samples[0][2]), "finalFrame": int(samples[-1][2]),
+                "seconds": float(samples[-1][0]) - float(samples[0][0]), "desktopRegionCapture": False})
         self.open_fixture_forge("legal-level0")
         assert not any(row["id"] == 10010 for row in self.state()["tasks"])
         self.click("CloseClick")

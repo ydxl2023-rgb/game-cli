@@ -7,7 +7,9 @@ import datetime
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
+import sys
 import time
 import traceback
 
@@ -15,6 +17,8 @@ import traceback
 ROOT = Path(__file__).resolve().parents[3]
 CLIENT = ROOT / "client"
 CLI = CLIENT / "Library/UnityCLI/UnityCLI.exe"
+sys.path.insert(0, str(ROOT / "tools/editor-background"))
+from window_recording import start_capture
 
 
 class Review:
@@ -73,8 +77,19 @@ class Review:
             (self.output / (label + "-editor-before-play.png")).write_bytes(destination.read_bytes())
         self.save(label + "-editor-visibility", response)
 
-    def begin_recording(self, label):
+    def begin_recording(self, label, resolution_changes=False):
         assert not getattr(self, "recording", None), "A raw recording is already active."
+        backend = os.environ.get("MINIWOW_RECORDING_BACKEND", "window")
+        if backend == "window":
+            recorder = start_capture(self.cli, self.output / (label + "-window-video"), resolution_changes)
+            self.window_recording = recorder
+            self.recording = (label, recorder.folder)
+            self.save(label + "-raw-source", {"path": str(recorder.folder), "captureKind": "window-video",
+                                              "kind": "direct Game View game-area video; not a JPG sequence",
+                                              "regionSelection": recorder.selection})
+            return
+        if backend != "jpg":
+            raise ValueError("MINIWOW_RECORDING_BACKEND must be window or jpg; no silent fallback.")
         folder = CLIENT / self.call("MiniwowBattleVisualCapture", "Begin")
         self.recording = (label, folder)
         self.save(label + "-raw-source", {"path": str(folder), "kind": "actual rendered Game View frames"})
@@ -94,6 +109,15 @@ class Review:
         if not active:
             return
         label, folder = active
+        recorder = getattr(self, "window_recording", None)
+        if recorder is not None:
+            try:
+                self.save(label + "-raw-manifest", recorder.stop())
+            finally:
+                if recorder.process.poll() is not None:
+                    self.window_recording = None
+                    self.recording = None
+            return
         self.call("MiniwowBattleVisualCapture", "End")
         self.wait(lambda: self.call("MiniwowBattleVisualCapture", "Ready").lower() == "true", "raw frame writer closed")
         files = [{"name": path.name, "size": path.stat().st_size,

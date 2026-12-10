@@ -7,13 +7,15 @@ import shutil
 import subprocess
 import sys
 import time
-import zipfile
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'editor-background'))
+from window_recording import start_capture, finish_capture, capture_summary, new_capture_case, write_json
 
 SPEED = int(sys.argv[1])
 assert SPEED in (1, 2)
 suffix = sys.argv[2] if len(sys.argv) > 2 else ''
 HERE = Path(__file__).resolve().parent.parent / 'acceptance' / ('dev-native-entrance-' + str(SPEED) + 'x' + suffix)
-HERE.mkdir(exist_ok=True)
+HERE = new_capture_case(HERE)
+HERE.mkdir(exist_ok=False)
 sys.argv = [__file__, 'entrance-' + str(SPEED) + 'x']
 spec = importlib.util.spec_from_file_location('protected', HERE.parent / 'independent-final2/run.py')
 r = importlib.util.module_from_spec(spec)
@@ -38,7 +40,8 @@ checkpoint = json.loads(r.probe('Backup'))
 r.save('backup', checkpoint)
 try:
     r.call('MiniwowExploreDispatchProbe', 'Prepare')
-    capture = r.CLIENT / r.call('MiniwowBattleVisualCapture', 'Begin')
+    recording = start_capture(r.cli, HERE / 'capture-video')
+    capture = recording.folder
     (HERE / 'source.txt').write_text(str(capture), encoding='utf8')
     r.call('MiniwowBattleHitReactionProbe', 'Begin')
     r.call('MiniwowTaskProbe', 'EnterGame')
@@ -101,7 +104,7 @@ finally:
             shutil.copyfile(r.CLIENT / audit['path'], HERE / 'raw-actor-frames.json')
         finally:
             if capture:
-                r.end_capture()
+                finish_capture(recording, HERE / 'raw-manifest.json')
     finally:
         r.restore(checkpoint)
         subprocess.run([sys.executable, str(r.ROOT / 'tools/first-battle/fidelity/exact/native_prefs_guard.py'),
@@ -110,13 +113,6 @@ finally:
                         '--expected-sha', '53322bb25d81684f2500ad55692834724f3941ca84f58793d1dc601923cc0635'],
                        check=True)
 
-with zipfile.ZipFile(HERE / 'original-frames.zip', 'w', zipfile.ZIP_STORED) as archive:
-    for path in sorted(capture.iterdir()):
-        archive.write(path, path.name)
-shutil.copyfile(capture / 'frames.tsv', HERE / 'timestamps.tsv')
-stamps = (capture / 'frames.tsv').read_text('utf8').splitlines()
-summary = {'frames': len(stamps), 'duration': float(stamps[-1].split('\t')[0]),
-           'renderSize': [1080, 2400], 'captureSize': [720, 1600],
-           'rawZipSha256': hashlib.sha256((HERE / 'original-frames.zip').read_bytes()).hexdigest()}
-(HERE / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf8')
+summary = capture_summary(HERE / 'raw-manifest.json')
+write_json(HERE / 'summary.json', summary)
 print(json.dumps(summary), flush=True)

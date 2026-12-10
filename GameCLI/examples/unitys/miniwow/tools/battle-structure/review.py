@@ -10,6 +10,8 @@ import sys
 import time
 
 from migrate import ROOT, HERE, CLIENT, WORK
+sys.path.insert(0, str(ROOT / 'tools/editor-background'))
+from window_recording import record_command
 
 OUT = WORK / 'runtime-review'
 OUT.mkdir(exist_ok=True)
@@ -96,9 +98,7 @@ def begin():
 
 
 def record(label):
-    path = call('MiniwowBattleVisualCapture', 'Begin')
-    save('recording-' + label, {'source': str(CLIENT / path), 'label': label})
-    print(path)
+    print(json.dumps(record_command(cli, OUT, label)))
 
 
 def restore():
@@ -160,6 +160,6 @@ if __name__ == '__main__':
     elif action == 'snapshot': print(json.dumps(brief(snap(sys.argv[2]))))
     elif action == 'click': print(json.dumps(click(sys.argv[2], sys.argv[3])))
     elif action == 'record': record(sys.argv[2])
-    elif action == 'record-end': print(call('MiniwowBattleVisualCapture', 'End'))
+    elif action == 'record-end': print(json.dumps(record_command(cli, OUT)))
     elif action == 'call': print(call(sys.argv[2], sys.argv[3], *[json.loads(arg) for arg in sys.argv[4:]]))
     elif action == 'restore': restore()
