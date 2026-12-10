@@ -8,6 +8,10 @@ using Oathx.Pathfinder;
 /// </summary>
 public sealed class HomeVirtualWorldConfigure : WorldConfigure
 {
+    /// <summary>Authored stationary targets.</summary>
+    public WorldBuildingConfigure[] buildings
+    { get; set; } = System.Array.Empty<WorldBuildingConfigure>();
+
     /// <summary>Timeline definitions belonging to this world.</summary>
     public WorldEventConfigure[] events
     { get; set; } = System.Array.Empty<WorldEventConfigure>();

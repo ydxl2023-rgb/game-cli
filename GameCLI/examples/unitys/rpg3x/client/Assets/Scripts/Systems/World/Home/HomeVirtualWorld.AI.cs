@@ -223,7 +223,7 @@ public sealed partial class HomeVirtualWorld
             if (receiver.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
                 continue;
 
-            var delta = GetActorPosition(receiver.actorId) - origin;
+            var delta = GetTargetPoint(origin, receiver) - origin;
             var distance = delta.X * delta.X + delta.Z * delta.Z;
             if (distance > skill.skill.maxDistance * skill.skill.maxDistance
                 || distance < skill.skill.minDistance * skill.skill.minDistance)
@@ -356,7 +356,11 @@ public sealed partial class HomeVirtualWorld
             {
                 repath = f64.Max(candidate.thinkTime, f64.Ratio(1, 5));
                 var destination = world.GetActorPosition(target.actorId);
-                if (Distance(target) < selected.minDistance * selected.minDistance)
+                if (target is BuildingActor building
+                    && !world.TryGetBuildingApproach(owner, building,
+                        selected.minDistance, selected.maxDistance, out destination))
+                    return BehaviorStatus.Failure;
+                if (!(target is BuildingActor) && Distance(target) < selected.minDistance * selected.minDistance)
                 {
                     var away = world.GetActorPosition(owner.actorId) - destination;
                     var length = f64.Sqrt(away.X * away.X + away.Z * away.Z);
@@ -394,7 +398,7 @@ public sealed partial class HomeVirtualWorld
             if (!InRange() || world.effects.HasStatus(owner, silenceStatus))
                 return BehaviorStatus.Failure;
 
-            facing = world.GetActorPosition(world.GetSkillTarget(owner).actorId)
+            facing = world.GetTargetPoint(world.GetActorPosition(owner.actorId), world.GetSkillTarget(owner))
                 - world.GetActorPosition(owner.actorId);
             world.EmitCommand(RenderCommand.CreatePose(owner.actorId, world.GetActorPosition(owner.actorId), facing));
 
@@ -414,7 +418,8 @@ public sealed partial class HomeVirtualWorld
         /// <returns>Squared planar distance.</returns>
         private f64 Distance(IActor target)
         {
-            var delta = world.GetActorPosition(target.actorId) - world.GetActorPosition(owner.actorId);
+            var origin = world.GetActorPosition(owner.actorId);
+            var delta = world.GetTargetPoint(origin, target) - origin;
 
             return delta.X * delta.X + delta.Z * delta.Z;
         }

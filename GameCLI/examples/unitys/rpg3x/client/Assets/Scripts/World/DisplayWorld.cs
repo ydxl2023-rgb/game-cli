@@ -218,7 +218,9 @@ namespace Oathx.Battle.Render
                 }
 
                 var shape = shapes[cmd.actorId];
-                if (cmd.op == RenderOp.Death)
+                if (cmd.op == RenderOp.Health)
+                    shape.SetHealth(cmd.health.Float, cmd.maxHealth.Float);
+                else if (cmd.op == RenderOp.Death)
                     shape.PlayDeath();
                 else if (cmd.op == RenderOp.Pose)
                     shape.Sample(new Vector3(cmd.position.X.Float, cmd.position.Y.Float, cmd.position.Z.Float),

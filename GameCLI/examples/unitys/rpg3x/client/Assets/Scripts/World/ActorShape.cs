@@ -88,7 +88,7 @@ namespace Oathx.Battle.Render
     /// <summary>
     /// Owns one model and renders pose samples without participating in battle decisions.
     /// </summary>
-    public sealed class ActorShape : IActorShape
+    public class ActorShape : IActorShape
     {
         /// <summary>
         /// Owned model.
@@ -247,7 +247,7 @@ namespace Oathx.Battle.Render
         }
 
         /// <summary>Enter the original death state after logical skill cleanup.</summary>
-        public void PlayDeath()
+        public virtual void PlayDeath()
         {
             SetLocomotion(0f);
             animator.SetBool("walk", false);
@@ -292,6 +292,13 @@ namespace Oathx.Battle.Render
                 skillVisuals.Add(new SkillVisual(executionId, instance,
                     definition.loop ? -1f : audio.clip.length));
             }
+        }
+
+        /// <summary>Apply authoritative health to presentation.</summary>
+        /// <param name="current">Current health.</param>
+        /// <param name="maximum">Maximum health.</param>
+        public virtual void SetHealth(float current, float maximum)
+        {
         }
 
         /// <summary>Play the source attack reaction on the actual recipient without changing its animation.</summary>
@@ -350,7 +357,7 @@ namespace Oathx.Battle.Render
         /// </summary>
         /// <param name="point">Configured bone point identity.</param>
         /// <returns>The attachment transform.</returns>
-        public Transform GetBoneNogPoint(string point)
+        public virtual Transform GetBoneNogPoint(string point)
         {
             if (point == "43")
             {
@@ -363,11 +370,19 @@ namespace Oathx.Battle.Render
             return model.GetComponent<XAvatarActor>().GetBoneNogPoint(point);
         }
 
+        /// <summary>Resolve an effect attachment relative to the logical actor position.</summary>
+        /// <param name="bone">Authored attachment identity; zero denotes the actor root.</param>
+        /// <returns>World-space attachment offset.</returns>
+        public virtual Vector3 GetEffectOffset(string bone)
+        {
+            return bone == "0" ? Vector3.zero : GetBoneNogPoint(bone).position - transform.position;
+        }
+
         /// <summary>
         /// Place the model without interpolation.
         /// </summary>
         /// <param name="position">Local position.</param>
-        public void SetPosition(Vector3 position)
+        public virtual void SetPosition(Vector3 position)
         {
             transform.localPosition = position;
         }
@@ -474,7 +489,7 @@ namespace Oathx.Battle.Render
         /// <summary>
         /// Destroy the owned model.
         /// </summary>
-        public void Dispose()
+        public virtual void Dispose()
         {
             foreach (var visual in skillVisuals)
                 UnityEngine.Object.Destroy(visual.instance);

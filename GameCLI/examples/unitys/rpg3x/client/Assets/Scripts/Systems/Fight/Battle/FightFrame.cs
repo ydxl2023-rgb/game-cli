@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Oathx.Battle.Maths;
 
 namespace Oathx.Battle
@@ -91,7 +91,10 @@ namespace Oathx.Battle
         Death,
 
         /// <summary>Play the authored reaction on a confirmed direct-hit recipient.</summary>
-        Hit
+        Hit,
+
+        /// <summary>Authoritative health sample.</summary>
+        Health
     }
 
     /// <summary>
@@ -114,6 +117,12 @@ namespace Oathx.Battle
         /// <summary>Source actor whose authored reaction belongs to a hit.</summary>
         public int sourceActorId
         { get; }
+
+        /// <summary>Current health.</summary>
+        public f64 health { get; }
+
+        /// <summary>Maximum health.</summary>
+        public f64 maxHealth { get; }
 
         /// <summary>Factory identity carried by spawn commands.</summary>
         public int actorType
@@ -189,6 +198,8 @@ namespace Oathx.Battle
             actorId = targetActorId;
             actorType = type;
             sourceActorId = 0;
+            health = default;
+            maxHealth = default;
             x = positionX;
             z = positionZ;
             position = default;
@@ -217,14 +228,19 @@ namespace Oathx.Battle
         /// <param name="visual">Static effect presentation payload.</param>
         /// <param name="calendar">Immutable calendar sample.</param>
         /// <param name="source">Source actor for confirmed hits.</param>
+        /// <param name="currentHealth">Current logical health.</param>
+        /// <param name="maximumHealth">Maximum logical health.</param>
         private RenderCommand(RenderOp operation, int id, F64Vector3D point, F64Vector3D heading,
             f64 value, string state, long execution = 0, SkillFrameEvent entry = default,
-            bool cancelled = false, BattleVisualCommand visual = null, WorldTime calendar = default, int source = 0)
+            bool cancelled = false, BattleVisualCommand visual = null, WorldTime calendar = default, int source = 0,
+            f64 currentHealth = default, f64 maximumHealth = default)
         {
             op = operation;
             actorId = id;
             actorType = 0;
             sourceActorId = source;
+            health = currentHealth;
+            maxHealth = maximumHealth;
             position = point;
             direction = heading;
             speed = value;
@@ -236,6 +252,17 @@ namespace Oathx.Battle
             worldTime = calendar;
             x = point.X;
             z = point.Z;
+        }
+
+        /// <summary>Publish logical health for presentation.</summary>
+        /// <param name="actorId">Target identity.</param>
+        /// <param name="current">Current health.</param>
+        /// <param name="maximum">Maximum health.</param>
+        /// <returns>Immutable health command.</returns>
+        public static RenderCommand CreateHealth(int actorId, f64 current, f64 maximum)
+        {
+            return new RenderCommand(RenderOp.Health, actorId, default, default, default, null,
+                currentHealth: current, maximumHealth: maximum);
         }
 
         /// <summary>Capture a confirmed direct hit independently of animation callbacks.</summary>
