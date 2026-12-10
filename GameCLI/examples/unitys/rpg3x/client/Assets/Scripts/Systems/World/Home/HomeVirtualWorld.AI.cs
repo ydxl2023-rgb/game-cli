@@ -196,10 +196,9 @@ public sealed partial class HomeVirtualWorld
                 owner.InterruptSkill();
             }
 
-            if (!publish)
+            if (!publish || !navigation.TryGetAgentState(owner.actorId, out var sample))
                 continue;
 
-            navigation.TryGetAgentState(owner.actorId, out var sample);
             var previous = GetActorPosition(owner.actorId);
             var delta = sample.position - previous;
             if (delta != F64Vector3D.Zero)

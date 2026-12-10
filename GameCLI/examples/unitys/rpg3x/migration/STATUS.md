@@ -659,3 +659,25 @@ Unity五职业真实登录验收PASS ALL：Dead动画、初始/中段溶解、�
 参考旧XAIPlayer/XAIActor/XInput，保留AIMaster接收手动意图，在Home逻辑固定帧推进独立现有战斗行为树。主角按旧默认最短配置CD选可用已学技能，全场索存活敌人，自动追击至射程、面向并施法；怪物既有选技优先级不改。摇杆/WASD方向及点击目的地优先，暂停自动树并中断技能，方向移动不调用寻路；摇杆松手/点击到达后恢复。中心按住摇杆保持手动控制，数字技能键保留。学习成功通过HeroSkillsChanged更新当前技能；武器切换刷新技能集合并保留冷却，换装帧避免连续自动施法抢占。
 
 真实Unity独立存档PASS ALL：登录、无按键自动追击与伤害、实际摇杆raycast/拖拽2秒期间无新技能且移动、松手恢复、死亡换目标、暂停、无敌停止、退出；扩展验证战斗中换弓并实际射箭伤害、换回、新学技能事件同步（内存等级fixture，未重测购买协议）。Console0错误，code/architecture passed，独立审查修正未完成初始化时的AI清理，临时探针通过AssetDatabase移除。证据runs/20261210-auto-combat，说明migration/modules/auto-combat。未做Player构建，未提交推送。
+
+## 2026-12-10：Home 场景清理与材质合并 — self-tested
+
+删除指定 pit_building-60019-f02c3e38ee4df66b0154（含其导航占地）及水井7个coin实例。194个保留对象维持变换、包围盒、法线及224966三角形，通过Unity API生成独立单子网格覆盖，17种纯色URP Lit合为32×1色板及1共享材质。保留对象材质槽368→194；建筑仍独立受击与MPB损毁变色。原FBX不改，临时制作/验证脚本已通过AssetDatabase删除，源归档runs。
+
+导航1024×1024重烘焙，释放69格、没有新增阻挡、高度不变，出生点至四角可达。实际登录、3栋建筑变色、共享材质不污染PASS ALL；同冻结画面批次753→434、三角305524不变，非FPS同比例承诺。前后非删除区域最大色差1/255，最终运行截图正常，Console0错误，代码/架构检查passed，独立只读审查无阻断。说明migration/modules/home-materials，证据runs/20261210-home-materials。未做Player性能测试，未提交推送。
+
+## 2026-12-10：Home 交互建筑与装饰分组 — self-tested
+
+HomeWorldGeometry/Buildings保留已配置旅馆、帐篷、锻造台3个交互建筑，原配置路径不变。其余191模型放Decorations/<原名称类型前缀>，共33组，同组按名称排列，移除空Vegetation/Props节点。194模型世界矩阵与Renderer bounds、140个Collider bounds全部不变；共享材质与导航文件不变（SHA256一致）。
+
+实际登录Home、3栋建筑绑定及损毁变色、191模型逐项类型分组PASS ALL，Console0错误，code/architecture passed，独立只读审查无阻断。临时工具和探针已通过AssetDatabase移除并归档。说明migration/modules/home-hierarchy，证据runs/20261210-home-hierarchy。未提交推送。
+
+## 2026-12-10：水井、狮鹫及pavilion交互建筑 — self-tested
+
+propBuilding新增99998水井、99997 gryphon_1286、99996 pavilion，均沿用HP1000、防御10、友方阵营1。水井井沿2件、井顶、桶2件共5 Renderer置于Buildings/wellrim，统一1个BuildingActor；gryphon_995及邻近桶箱仍为装饰。Buildings现6个实体根、10个模型，Decorations剩184模型。194模型世界矩阵/包围盒与140 Collider bounds、导航哈希全部不变。原3条配置与运行代码保持。
+
+三个新目标逐一真实登录、近战/远程AI伤害、弹道命中、死亡指令顺序、毁后停止攻击、RPC保存、LocalServer重启、重新登录恢复损毁PASS ALL。Console0错误，代码/架构检查passed，源表6行与导出数据一致，独立审查无阻断。临时脚本经AssetDatabase删除。说明migration/modules/interactive-buildings，证据runs/20261210-interactive-buildings。当前接入现有可攻击建筑机制，未新增专用功能菜单。未提交推送。
+
+## 怪物死亡立即释放导航（2026-12-10）
+
+死亡帧清除怪物导航代理与 swept 预约，尸体独立保留六秒溶解；缺失导航代理时不再同步默认位置。五职业死亡当帧原位占位复用、尸体位置、溶解/暂停/清理及独立审查通过。详见 modules/death-navigation，证据 runs/20261210-death-navigation。

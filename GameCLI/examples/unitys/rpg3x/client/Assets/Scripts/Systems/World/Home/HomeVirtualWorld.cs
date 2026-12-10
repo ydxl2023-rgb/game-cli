@@ -774,7 +774,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         ApplyDamage(caster, target, GetCombatSkill(caster, skillId));
     }
 
-    /// <summary>Stop a dead actor and publish death after interrupted skill cleanup.</summary>
+    /// <summary>Release dead monster navigation and publish death after interrupted skill cleanup.</summary>
     /// <param name="value">Actor whose health changed or was sampled.</param>
     private void PublishDeath(IActor value)
     {
@@ -791,7 +791,10 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         EmitCommand(RenderCommand.CreateLocomotion(value.actorId, f64.Zero));
         EmitCommand(RenderCommand.CreateDeath(value.actorId));
         if (monsters.ContainsKey(value.actorId))
+        {
+            navigation.RemoveAgent(value.actorId);
             corpseExpiry.Add(value.actorId, currentTick + f64.CeilToInt(f64.FromInt(6) / deltaTime));
+        }
     }
 
     /// <summary>Restore ordinary movement after an effect route ends.</summary>
