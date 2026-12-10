@@ -406,8 +406,7 @@ public sealed class InnEntity : XEntity
 
             bool busy = paused || busyHeroes.Contains(visit.heroId) || !CanVisit(next, visit.heroId)
                 || next.explore.IsAway(visit.heroId)
-                || visit.heroId == next.heroId
-                && (next.recovery == HeroRecoveryPhase.Healing || next.recovery == HeroRecoveryPhase.Traveling);
+                || HospitalEntity.IsVisiting(next, visit.heroId);
             var reason = busy ? InnWaitReason.Busy : CheckService(next, village, tasks, visit, out _);
             if (visit.waitReason != reason)
             {
@@ -474,7 +473,7 @@ public sealed class InnEntity : XEntity
 
         if (!CanVisit(next, visit.heroId) || next.explore.IsAway(visit.heroId)
             || ReadPower(next, visit.heroId, out int capacity) >= capacity
-            || visit.heroId == next.heroId && next.recovery == HeroRecoveryPhase.Healing)
+            || HospitalEntity.IsVisiting(next, visit.heroId))
             return InnWaitReason.Busy;
 
         int used = next.inn.visits.Values.Count(item => item.heroId != visit.heroId

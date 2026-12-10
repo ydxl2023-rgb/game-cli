@@ -22,7 +22,12 @@ public sealed class HomeHospitalArrived : IEvent
 }
 
 /// <summary>Reports the player's actual entry into the hospital's authored interaction range.</summary>
-public sealed class HospitalIncomeEntered : IEvent { }
+public sealed class HospitalIncomeEntered : IEvent
+{
+    /// <summary>Actual Home hospital attachment that observed this range transition.</summary>
+    public HomeHospitalRuntime routeOwner
+    { get; set; }
+}
 
 /// <summary>Executes hero navigation and recovery against the original Home navigation data.</summary>
 public sealed class HomeVillageRuntime
@@ -42,14 +47,11 @@ public sealed class HomeVillageRuntime
     /// <summary>Original inn waiting and rest routes owned by this Home scene.</summary>
     private readonly HomeInnRuntime inn;
 
+    /// <summary>Original per-hero hospital routes and paid service presentation.</summary>
+    private readonly HomeHospitalRuntime hospital;
+
     /// <summary>Whether the player was inside the original inn collection range on the preceding tick.</summary>
     private bool insideInn;
-
-    /// <summary>Whether this scene instance installed the persisted travel intent.</summary>
-    private bool traveling;
-
-    /// <summary>Actual navigation endpoint held by the installed hospital route.</summary>
-    private Vector3 hospitalDestination;
 
     /// <summary>Whether the player was already inside the hospital interaction range on the preceding world tick.</summary>
     private bool insideHospital;
@@ -78,6 +80,7 @@ public sealed class HomeVillageRuntime
         tax = new HomeTaxRuntime(context);
         purchase = new HomeEquipmentPurchaseRuntime(context, tax);
         inn = new HomeInnRuntime(context);
+        hospital = new HomeHospitalRuntime(context);
     }
 
     /// <summary>Runs navigation and time-based treatment independently of Shape visibility.</summary>
@@ -87,11 +90,12 @@ public sealed class HomeVillageRuntime
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var village = home.village;
         inn.RetireRoutes(home);
+        hospital.RetireRoutes(home);
         scene.ShowVillage(home.opening, village);
         MoveToDestination(home.FindActor(scene.GetPlayerId()), elapsed);
         bool atHospital = scene.IsPlayerAtHospital();
         if (atHospital && !insideHospital && scene.AcceptsInput())
-            XPluginUtility.PostEvent(new HospitalIncomeEntered());
+            XPluginUtility.PostEvent(new HospitalIncomeEntered { routeOwner = hospital });
 
         insideHospital = atHospital;
         bool atInn = scene.IsPlayerAtInn();
@@ -101,55 +105,11 @@ public sealed class HomeVillageRuntime
         insideInn = atInn;
         MoveExplorer(home);
         purchase.Recall(home);
-        bool hospitalWalkAvailable = village.recovery == HeroRecoveryPhase.Traveling;
-        if (hospitalWalkAvailable)
-        {
-            var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
-            hospitalWalkAvailable = !scene.IsGatheringPresented()
-                && !RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()
-                && !forge.HasPurchase(village.configuration.HeroID)
-                && !village.CapturePendingTaxes().Any(entry => entry.heroId == village.configuration.HeroID)
-                && !village.CaptureDispatches().Any(hero => hero.heroId == village.configuration.HeroID
-                    && hero.phase != ExploreDispatchPhase.Home);
-        }
-
-        if (traveling && !hospitalWalkAvailable)
-        {
-            if (village.recovery == HeroRecoveryPhase.Traveling)
-            {
-                var patient = home.FindActor(village.configuration.ActorID);
-                patient.FollowRoute(new[] { patient.position });
-            }
-            traveling = false;
-        }
-
         dispatch.Tick(home);
         tax.Tick(home, elapsed);
-        if (hospitalWalkAvailable)
-        {
-            var actor = home.FindActor(village.configuration.ActorID);
-            if (!traveling)
-            {
-                var target = new Vector3(village.configuration.HospitalX,
-                    village.configuration.HospitalY, village.configuration.HospitalZ);
-                var corners = scene.CalculateActorRoute(actor.position, target);
-                if (corners.Length == 0)
-                    throw new System.InvalidOperationException("The configured hospital route is unreachable.");
-
-                if (!actor.FollowRoute(corners))
-                    throw new System.InvalidOperationException("The hospital visitor rejected its navigation path.");
-
-                hospitalDestination = corners[corners.Length - 1];
-                traveling = true;
-            }
-
-            if (traveling && actor.phase == ActorPhase.Waiting
-                && (actor.position - hospitalDestination).sqrMagnitude <= .04f)
-                XPluginUtility.FireEvent(new HospitalPatientArrived());
-        }
-
         purchase.Tick(home, elapsed);
         inn.Tick(home, elapsed);
+        hospital.Tick(home, elapsed);
     }
 
     /// <summary>Releases counter effects and routes before the existing Home actors are released.</summary>
@@ -158,6 +118,7 @@ public sealed class HomeVillageRuntime
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         purchase.Clear(home);
         inn.Clear(home);
+        hospital.Clear(home);
     }
 
     /// <summary>Checks the actual inn world attachment without creating a parallel session identity.</summary>
@@ -166,6 +127,21 @@ public sealed class HomeVillageRuntime
     public bool OwnsInnRoute(HomeInnRuntime owner)
     {
         return ReferenceEquals(inn, owner);
+    }
+
+    /// <summary>Authenticates the actual hospital attachment that installed a route.</summary>
+    /// <param name="owner">Route owner carried by the arrival notification.</param>
+    /// <returns>Whether this exact Home attachment owns the notification.</returns>
+    public bool OwnsHospitalRoute(HomeHospitalRuntime owner)
+    {
+        return ReferenceEquals(hospital, owner);
+    }
+
+    /// <summary>Stops this hospital attachment's movement and visual handles without changing paid results.</summary>
+    public void ReleaseHospitalRoutes()
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        hospital.Clear(home);
     }
 
     /// <summary>Requests a real player route on the recovered navigation mesh.</summary>

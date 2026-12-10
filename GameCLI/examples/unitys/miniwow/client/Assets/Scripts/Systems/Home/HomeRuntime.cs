@@ -242,12 +242,43 @@ public sealed class HomeRuntime : GameRuntime
             context.ShowInnCollected(amount);
     }
 
+    /// <summary>Projects existing facility visibility onto the scene-owned world feedback roots.</summary>
+    /// <param name="visible">Whether the Main screen currently presents world feedback.</param>
+    public void SetWorldFeedbackVisible(bool visible)
+    {
+        if (IsReady())
+            context.SetWorldFeedbackVisible(visible);
+    }
+
+    /// <summary>Projects the original player gold feedback for an actual hospital collection.</summary>
+    /// <param name="amount">Actual credited income.</param>
+    public void ShowHospitalCollected(long amount)
+    {
+        if (IsReady())
+            context.ShowHospitalCollected(amount);
+    }
+
+    /// <summary>Clears the current hospital's scene-local routes while paid deadlines remain saved.</summary>
+    public void ReleaseHospitalRoutes()
+    {
+        if (IsReady())
+            village.ReleaseHospitalRoutes();
+    }
+
     /// <summary>Authenticates only the ready world's current inn route attachment.</summary>
     /// <param name="owner">Actual world route attachment carried by the notification.</param>
     /// <returns>Whether this ready runtime owns that exact current inn world attachment.</returns>
     public bool OwnsInnRoute(HomeInnRuntime owner)
     {
         return IsReady() && village != null && village.OwnsInnRoute(owner);
+    }
+
+    /// <summary>Authenticates the ready world's current hospital attachment.</summary>
+    /// <param name="owner">Actual world route owner.</param>
+    /// <returns>Whether this ready Home owns that exact patient route.</returns>
+    public bool OwnsHospitalRoute(HomeHospitalRuntime owner)
+    {
+        return IsReady() && village != null && village.OwnsHospitalRoute(owner);
     }
 
     /// <summary>Transfers gathering camera ownership to the existing Home scene.</summary>

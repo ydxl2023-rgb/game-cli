@@ -98,4 +98,32 @@ public partial class VMHospital : VM
     /// <summary>Actual refusal text shown by the original transient TipsBar presentation.</summary>
     [Binding(typeof(SyncText))]
     string transientFeedback;
+
+    /// <summary>Available medicines in original Goods order.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMHospitalItem> products;
+
+    /// <summary>Raw materials in the matching original recipe order.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMHospitalItem> materials;
+
+    /// <summary>Actual paid patients in the original hospital room.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMHospitalPatient> patients;
+
+    /// <summary>Committed automatic production choice.</summary>
+    [Binding(typeof(SyncText))]
+    string automatic;
+
+    /// <summary>Requests the automatic production choice.</summary>
+    [Binding]
+    ButtonClick autoClick;
+
+    /// <summary>Original switch checkmark.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool autoSelected;
+
+    /// <summary>Actual waiting patients and their current service refusals.</summary>
+    [Binding(typeof(SyncText))]
+    string waitingStatus;
 }

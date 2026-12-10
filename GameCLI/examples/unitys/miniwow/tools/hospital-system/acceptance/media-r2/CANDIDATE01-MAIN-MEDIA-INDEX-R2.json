@@ -1,0 +1,115 @@
+{
+  "candidate": "candidate01",
+  "wholeSystemAccepted": false,
+  "reviewer": "R2",
+  "report": "CANDIDATE01-MAIN-MEDIA-R2.md",
+  "sourceInput": "old lawful first recruit checkpoint, no synthetic gameplay fields, not fresh current-candidate opening",
+  "videos": [
+    {
+      "candidate": "candidate01",
+      "attempt": "main-complete",
+      "label": "candidate01-main-collection",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\d98d305fa7984367b6281eb624f6171d",
+      "sourceIndexSHA256": "39f508a797cdbedc43006368945239d36ecec718819a7027360aab1afa8f5b89",
+      "verifiedSourceFiles": 348,
+      "sourceMismatches": [],
+      "frames": 345,
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate01-main\\candidate01-main-collection.mp4",
+      "sha256": "c0b3b17209056efd6e5fd5c27b51a3a85f7b031eed09304dd0b8a09ff0394f44",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "345"
+          }
+        ],
+        "format": {
+          "duration": "19.640000"
+        }
+      },
+      "orientation": "vflip only; original preserved",
+      "timeModel": "existing TSV VFR concat, B frames disabled, exact time remains TSV; no omitted gaps"
+    },
+    {
+      "candidate": "candidate01",
+      "attempt": "main-complete",
+      "label": "candidate01-main-heal-explore",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\321406c3bfb44b2db348d53a5e47dadb",
+      "sourceIndexSHA256": "892429b60ec6a643347eeadb17ffb173552e87ed471da92641026998257be060",
+      "verifiedSourceFiles": 413,
+      "sourceMismatches": [],
+      "frames": 410,
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate01-main\\candidate01-main-heal-explore.mp4",
+      "sha256": "34466cecbc4db44c59a9fc154710994d74f995cae7b6a7bace69f10fca43955d",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "410"
+          }
+        ],
+        "format": {
+          "duration": "32.400000"
+        }
+      },
+      "orientation": "vflip only; original preserved",
+      "timeModel": "existing TSV VFR concat, B frames disabled, exact time remains TSV; no omitted gaps"
+    },
+    {
+      "candidate": "candidate01",
+      "attempt": "main-complete",
+      "label": "candidate01-main-production",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\f456df2becbd4518b0833e04f5ba8abe",
+      "sourceIndexSHA256": "9cfbe51bdcd33ad8db67c803106106c56046037873266bb6e59a41e81a9890af",
+      "verifiedSourceFiles": 347,
+      "sourceMismatches": [],
+      "frames": 344,
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate01-main\\candidate01-main-production.mp4",
+      "sha256": "12e7c60cbe2dfc7639f17f892f00f11e2ac853cffc03485271bcd0ee67bae90e",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "344"
+          }
+        ],
+        "format": {
+          "duration": "23.360000"
+        }
+      },
+      "orientation": "vflip only; original preserved",
+      "timeModel": "existing TSV VFR concat, B frames disabled, exact time remains TSV; no omitted gaps"
+    }
+  ],
+  "atlasesViewed": {
+    "production": 2,
+    "heal-explore": 3,
+    "collection": 2
+  },
+  "fullFramesViewed": {
+    "heal-explore": [
+      5.7
+    ],
+    "collection": [
+      17.15
+    ]
+  },
+  "scopedMediaPassed": [
+    "material bubble and actual merchant source",
+    "main +80percent recovery visible",
+    "actual hospital coin collection and player +50 visible"
+  ],
+  "stillOpen": [
+    "R2-P04 explicit close Unref in candidate01",
+    "full final UI/motion acceptance"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "miniwow-hospital-code-signoff/1",
+  "reviewer": "/root/hospital_code_r3",
+  "candidate": "candidate02",
+  "candidateManifestSha256": "ec3b0798d6e91e381a51b5ea86ed28732165fbd74c04537eb894bcc678f13cbb",
+  "signedUtc": "2026-12-09T11:52:06.726972+00:00",
+  "category": "code-conventions-and-reviewed-static-contracts",
+  "status": "passed",
+  "closedDefects": [
+    "H-R3-01",
+    "H-R2-12 (static lifecycle contract)"
+  ],
+  "productWrites": false,
+  "unityOrArchiveOperations": false,
+  "functionalitySigned": false,
+  "originalProcessAndUiDynamicsSigned": false,
+  "evidence": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate02-manifest-check.json",
+      "sha256": "258d9aa585ab6dcb67f08444d6c0302f3b4154ea2f373e47ae99b73741c60775"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate02-delta-verification.json",
+      "sha256": "0bc7da41d5826e5a3348edbc2239ed498caab18240560ca6548c3e2af1a64713"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate02-code.json",
+      "sha256": "a8aa4cb38f5ae1ff3d887d03b96c81760086c5d9326b1e8df75be4e2b1840cad"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate02-hospital-code.json",
+      "sha256": "da5dcf28be1dd1ae8a7eccaf3eb7f108c45e97949bf0179c7013b473b3622b48"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate02-architecture.json",
+      "sha256": "e2353bd0e8b09044d69286fb2a4ca6d481ec46a2430819f03e60322487dec716"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate02-editor-author-style.json",
+      "sha256": "e8c17ec6fe636ea68aa9b50431484cb43490209a970cfbd952a1ace44993f940"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\configuration-verification.json",
+      "sha256": "61cc6312fb151e69d6e020276d6bf4a23539d2ecbd66e078117582f5e8880423"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\preservation-and-sources.json",
+      "sha256": "70bc541862884f9cef3ab34489de29660957e6a4ebaf35cad82d68dce0c04854"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\CANDIDATE02-CODE-SIGNOFF-R3.md",
+      "sha256": "1975959695a28258ebff186a2b90ae83ebe1f12544c1bb819e1f62fd97d442a9"
+    }
+  ],
+  "limits": [
+    "Only actual method and dependency boundaries in REVIEW-R3.md apply.",
+    "R3 did not execute Unity compilation, functional matrix, UI/media, or archive restoration.",
+    "Python price calculation is preview; current Native original-table + Mathf expression is exact runtime criterion."
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIHospitalMaterial",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "UIHospitalMaterial",
+      "name": "UIHospitalMaterial",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 162.0,
+        "height": 166.5
+      },
+      "children": [
+        {
+          "id": "Select",
+          "name": "Select",
+          "element": "Button",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 162.0,
+            "height": 166.5
+          },
+          "children": [
+            {
+              "id": "Icon",
+              "name": "Icon",
+              "element": "Image",
+              "rect": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 162.0,
+                "height": 166.5
+              },
+              "children": []
+            },
+            {
+              "id": "StockBack",
+              "name": "StockBack",
+              "element": "Image",
+              "rect": {
+                "x": 34.5,
+                "y": 106.5,
+                "width": 93.0,
+                "height": 42.0
+              },
+              "children": []
+            },
+            {
+              "id": "Price",
+              "name": "Price",
+              "element": "Text",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 1,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            },
+            {
+              "id": "Stock",
+              "name": "Stock",
+              "element": "Text",
+              "rect": {
+                "x": 31.5,
+                "y": 102.0,
+                "width": 103.5,
+                "height": 49.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            },
+            {
+              "id": "Selection",
+              "name": "Selection",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1
+              },
+              "children": []
+            },
+            {
+              "id": "Shortage",
+              "name": "Shortage",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

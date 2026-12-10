@@ -171,7 +171,8 @@ public sealed partial class ExploreEntity : XEntity
         if (next.explore.IsAway() || next.explore.completed.Contains(definition.ID)
             || next.heroId != definition.HeroID
             || !next.receipts.Contains(definition.RequiredTaskID)
-            || next.recovery != HeroRecoveryPhase.Complete || InnEntity.IsVisiting(next, next.heroId))
+            || next.recovery != HeroRecoveryPhase.Complete || InnEntity.IsVisiting(next, next.heroId)
+            || HospitalEntity.IsVisiting(next, next.heroId))
             return false;
 
         next.explore.journeyId = definition.ID;

@@ -1,0 +1,22 @@
+# Local execution payloads and reproducible duplicate checker output.
+**/*-stdout.json
+**/*.jsonl
+**/workspace/
+**/local-backups/
+**/recovery/
+/ui/staging/
+/ui/development-code-check*.json
+
+# Raw captures and derived video stay local; keep reports and hash indexes.
+**/frames/
+**/video/
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.avi
+
+# Isolated compiler output, never formal Unity assets.
+*.dll
+*.pdb
+*.rsp

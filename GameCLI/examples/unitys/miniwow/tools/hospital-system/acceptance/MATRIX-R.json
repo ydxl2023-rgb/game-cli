@@ -1,0 +1,1089 @@
+{
+  "schemaVersion": "miniwow-hospital-independent-matrix/1",
+  "reviewer": "R /root/hospital_acceptance_r",
+  "implementationSeparate": true,
+  "requiredCriteria": 48,
+  "passed": 48,
+  "wholeSystemAccepted": true,
+  "signatures": {
+    "functionality": "passed:FUNCTION-SIGNOFF-R.json",
+    "originalProcessAndUi": "passed:media-r2/FINAL-UI-SIGNOFF-R2.json",
+    "codeConventions": "passed:code-r3/CANDIDATE09-CODE-SIGNOFF-R3.json"
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "aspect": "候选与保护",
+      "criteria": "冻结源码/Excel/导出/原生资源/依赖；独占Unity；现场最新完整namespace+typed双备份与hash；候选零漂移",
+      "requiredEvidence": "manifest、双副本、工程身份、独占交接",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate02",
+      "evidence": [
+        "client/Library/GameCLI/HospitalSystem/candidate02/manifest.json",
+        "tools/hospital-system/acceptance/code-r3/candidate02-manifest-check.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/independent-restoration-audit-r02.json",
+        "client/Library/GameCLI/HospitalSystem/acceptance/candidate04-delta-review-r.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-STATIC-REVIEW-R2.md"
+      ],
+      "notes": [
+        "candidate02 freeze6819 +6policy deps，独占租约，110704Z最新native7/typed3双备份及每run准确恢复均核；最终H48另签。",
+        "candidate04严格15差异核runtime/原Excel/PNG/Prefab/Scene/包/6policy全未变；本项沿实际candidate02原件和R2复核继承，未称C04重新跑主/非主。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H02",
+      "aspect": "原机制",
+      "criteria": "逐方法核输入/状态/提交、调用与中断清理→目标所有者；漂移stale先更新相关结论，不直接刷hash",
+      "requiredEvidence": "MECHANISMS、实际方法及重载/成功调用方",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate02",
+      "evidence": [
+        "tools/hospital-system/MECHANISMS.md",
+        "tools/hospital-system/UI-MECHANISMS.md",
+        "tools/hospital-system/acceptance/code-r3/REVIEW-R3.md",
+        "client/Library/GameCLI/HospitalSystem/acceptance/candidate04-delta-review-r.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-STATIC-REVIEW-R2.md"
+      ],
+      "notes": [
+        "R/R2/R3实际方法、原数据与目标框架逐职责阅读；stale559原件保留无刷新，原服务端及旧绝对作者风格路径边界明确。",
+        "candidate04严格15差异核runtime/原Excel/PNG/Prefab/Scene/包/6policy全未变；本项沿实际candidate02原件和R2复核继承，未称C04重新跑主/非主。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H03",
+      "aspect": "健康与存活",
+      "criteria": "每英雄只有一个权威健康及本人钱包；主旧百分比语义保留；单位/上限/精度/死亡资格清楚；未来HP转换无擅自Ceil或补满",
+      "requiredEvidence": "实际源码、健康前后、契约",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate02",
+      "evidence": [
+        "tools/hospital-system/RECOVERY-CONTRACT.md",
+        "tools/hospital-system/acceptance/code-r3/CANDIDATE02-CODE-SIGNOFF-R3.md",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-194050-party-hospital-boundary/detached-actual-rule-results.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/primary-natural-actual-paid-treatment.json",
+        "client/Library/GameCLI/HospitalSystem/acceptance/candidate04-delta-review-r.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-STATIC-REVIEW-R2.md"
+      ],
+      "notes": [
+        "唯一ReadHealth/RecoverHealth整数百分比权威；主20→100真实 +80，非主0/80/81/100及实际增量detached；当前candidate02领域源码与candidate01逐SHA未变。",
+        "candidate04严格15差异核runtime/原Excel/PNG/Prefab/Scene/包/6policy全未变；本项沿实际candidate02原件和R2复核继承，未称C04重新跑主/非主。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H04",
+      "aspect": "早期非主链",
+      "criteria": "真实已拥有非主；最小声明伤员→回城→Wait→占位→Heal到达→本人付款/耗药→deadline恢复→原出院→再次真实探索",
+      "requiredEvidence": "输入逐字段diff、世界trace、钱包/药/收入/健康/收据、分段媒体",
+      "required": true,
+      "status": "passed",
+      "candidate": "early02",
+      "evidence": [
+        "tools/hospital-system/acceptance/EARLY02-REPORT-R.md",
+        "tools/hospital-system/acceptance/media-r2/EARLY02-MEDIA-REVIEW-R2.md",
+        "client/Library/GameCLI/HospitalSystem/acceptance/early02-independent-trace-audit.json",
+        "client/Library/GameCLI/HospitalSystem/acceptance/early02-restoration-audit-r.json"
+      ],
+      "notes": [
+        "Actual owned129; minimal health input only; all6 phases observed; own50/medicine1/income50/deadline4s/recovered50/next Departing; independentR2 media verifies original process; finalH06 still required on final candidate.",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H05",
+      "aspect": "最终主自然链",
+      "criteria": "最终候选合法首章：实际入口/修复、商店买草药、真实制作、60104治疗及手领、60105实际探索/观察/手领；不改任务收据",
+      "requiredEvidence": "自然链CLI/指针、状态、视频、任务及探索语义",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate02",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/primary-natural-scope-result.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE02-MAIN-MEDIA-R2.md",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/independent-restoration-audit-r02.json",
+        "client/Library/GameCLI/HospitalSystem/acceptance/candidate04-delta-review-r.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-STATIC-REVIEW-R2.md"
+      ],
+      "notes": [
+        "R功能/账本/恢复与独立R2该候选真实媒体scan/inspect均已核，限本项范围；不代完整MW065签收。",
+        "candidate04严格15差异核runtime/原Excel/PNG/Prefab/Scene/包/6policy全未变；本项沿实际candidate02原件和R2复核继承，未称C04重新跑主/非主。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": [
+        "candidate02真实主链及60105手领已exit0/Console0/恢复核通过；本项待R2本候选主链媒体确认再签。"
+      ]
+    },
+    {
+      "id": "H06",
+      "aspect": "最终非主链",
+      "criteria": "同最终候选非主最小伤员完整链；钱包/库存/归属/任务/地区/seed原样，使用合法本人币和真实药品；不称自然狩猎伤员",
+      "requiredEvidence": "输入性质签字、完整操作/账本/视频、再次出发身份",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate02",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195257-party-hospital-early",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE02-NONPRIMARY-MEDIA-R2.md",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195257-party-hospital-early/early-real-nonprimary-chain-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195257-party-hospital-early/independent-restoration-audit-r02.json",
+        "client/Library/GameCLI/HospitalSystem/acceptance/candidate04-delta-review-r.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-STATIC-REVIEW-R2.md"
+      ],
+      "notes": [
+        "R功能/账本/恢复与独立R2该候选真实媒体scan/inspect均已核，限本项范围；不代完整MW065签收。",
+        "candidate04严格15差异核runtime/原Excel/PNG/Prefab/Scene/包/6policy全未变；本项沿实际candidate02原件和R2复核继承，未称C04重新跑主/非主。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": [
+        "candidate02当前最终非主真实链运行中，声明仅129健康50；药食由原合法材料真实制作。"
+      ]
+    },
+    {
+      "id": "H07",
+      "aspect": "自动门槛",
+      "criteria": "比较健康80%与略高80%；≤80自动触发，高于80不泛化；60104首次例外仅适用原身份/阶段",
+      "requiredEvidence": "声明健康边界、实际调度、无变更负例",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210557-party-hospital-boundary/actual-80-threshold-and85-final-health.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202220-party-hospital-boundary/detached-actual-rule-results.json"
+      ],
+      "notes": [
+        "实际0/81/100无收费，80实际5恢复至85不强制补满；未拥有/未建/关闭/忙与首次身份拒绝由40条detached实际Entity边界核，明确不冒充自然世界输入。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H08",
+      "aspect": "资格拒绝",
+      "criteria": "未拥有、死亡/无健康资格、忙碌、满健康、医院未开放/未建分别拒绝，不扣本人/玩家币、药品或收入，不保留名额",
+      "requiredEvidence": "逐边界前后快照/拒绝结果与反馈",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210557-party-hospital-boundary/actual-80-threshold-and85-final-health.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202220-party-hospital-boundary/detached-actual-rule-results.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-230318-party-hospital-boundary/actual-explicit-building-and-feature-entry-guards.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-230346-party-hospital-boundary/actual-explicit-building-and-feature-entry-guards.json"
+      ],
+      "notes": [
+        "实际0/81/100拒绝、80→85；46条detached覆盖未拥有/死亡健康/忙/首次身份，不能把未建/未开放说成原46条已测。当前补230318真实0且feature前置已Claimed，Execute拒绝全候选不变；230346真实1+实际任务解锁正控制成功仅detached，再隔离初始化Active任务缺领取使feature不可用，Execute拒绝全等。两个live/typed3/native7同帧全等，隔离Task是拒绝契约而非自然建成未解锁历史。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": [
+        "实际0/81/100无收费，80实际5恢复至85不强制补满；未拥有/未建/关闭/忙与首次身份拒绝由40条detached实际Entity边界核，明确不冒充自然世界输入。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ]
+    },
+    {
+      "id": "H09",
+      "aspect": "等待到达",
+      "criteria": "真实HealingWaitPoint→等候→保留名额→HealingPoint；未到达前没有付款/耗药/收入；实际到达再次核资格/库存/最终价",
+      "requiredEvidence": "Actor/routeOwner/visit/phase逐帧、提交前后",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201831-party-hospital-boundary/capacity-four-real-treatments-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210041-party-hospital-boundary/actual-unpaid-route-retired-by-system-unload.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202220-party-hospital-boundary/detached-actual-rule-results.json"
+      ],
+      "notes": [
+        "实际3+1等待/到达/一次事务、完成唤醒；真实卸载未付旧路由释放与新owner迟到负例；并发库存/资格/原序重检另外40条detached领域断言。无人工正到达或人工clock。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H10",
+      "aspect": "容量3+1",
+      "criteria": "原PeopleNum=3；3个真实患者占用、第4在等候点；身份/头像/倒计时对应本人；等待不付费，不宣称FIFO",
+      "requiredEvidence": "4人原健康/本人钱、服务占用trace与媒体",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate04",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201831-party-hospital-boundary/capacity-four-real-treatments-result.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-CAPACITY-MEDIA-R2.md"
+      ],
+      "notes": [
+        "实际3+1，个体Body/倒计时/免费第四等待及4次成功，R2按frames核1/2/3/0与患者本人；不称FIFO。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H11",
+      "aspect": "释放唤醒",
+      "criteria": "真实完成/取消/到达失败释放名额，等待者重检进入；一次释放不容纳超额；失败不串英雄",
+      "requiredEvidence": "服务phase/名额trace、经济不变量",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195944-party-hospital-boundary/capacity-four-real-treatments-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201831-party-hospital-boundary/capacity-four-real-treatments-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210041-party-hospital-boundary/actual-unpaid-route-retired-by-system-unload.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202220-party-hospital-boundary/detached-actual-rule-results.json"
+      ],
+      "notes": [
+        "实际3Healing+第四Waiting Full免费，4个真实拥有hero、每人129、药4→0、health20→100、收入516按余额+真实collection守恒。功能已发生，图缺陷及媒体复核完成前不全项签。",
+        "实际3+1等待/到达/一次事务、完成唤醒；真实卸载未付旧路由释放与新owner迟到负例；并发库存/资格/原序重检另外40条detached领域断言。无人工正到达或人工clock。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H12",
+      "aspect": "缺药唤醒",
+      "criteria": "真实已到等候点无药暂停并显示缺药；真实制作补货后重检走治疗点，实际到达再付费",
+      "requiredEvidence": "补货实际指针、库存/服务/视频",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210739-party-hospital-boundary/actual-unpaid-medicine-shortage-then-real-craft-wake.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210823-party-hospital-boundary/actual-unpaid-medicine-shortage-then-real-craft-wake.json"
+      ],
+      "notes": [
+        "原库存用尽后实际低健康NoMedicine等待→真实制作补货→走路/再次付款/恢复；UI相关媒体分项继续交R2。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H13",
+      "aspect": "本人不足唤醒",
+      "criteria": "本人余额低于最终价等待；玩家金币不能代付；合法个人收益使其足够后重检；满员/缺钱/缺药反馈独立",
+      "requiredEvidence": "真实收益来源、本人/玩家/医院分账、唤醒trace",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-204947-party-hospital-boundary",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE05-POOR-INCOME-MEDIA-R2.md"
+      ],
+      "notes": [
+        "本人138原合法钱包18，唯一声明health50；真实随机战斗gross65/net51/tax14，本人18→69，税未交Busy不扣款；实际TaxPoint提交后药1/本人50/医院50/4秒健康50→100，最后19；玩家21371始终不变。R2独立原媒体通过，C06业务逐SHA未改。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H14",
+      "aspect": "原商品仲裁",
+      "criteria": "按各等级Goods原顺序检查库存及本人最终价格；不可用档跳过规则与原调用相符；并发到达再次复核",
+      "requiredEvidence": "源码/原表、代表多档实际选择与账本",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201831-party-hospital-boundary/capacity-four-real-treatments-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210041-party-hospital-boundary/actual-unpaid-route-retired-by-system-unload.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202220-party-hospital-boundary/detached-actual-rule-results.json"
+      ],
+      "notes": [
+        "实际3+1等待/到达/一次事务、完成唤醒；真实卸载未付旧路由释放与新owner迟到负例；并发库存/资格/原序重检另外40条detached领域断言。无人工正到达或人工clock。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H15",
+      "aspect": "完整配置",
+      "criteria": "60018 1～200级、1050 Goods、全部原材料/药品/费用/条件/效果引用有效；先源Excel后正式导表，数字ID/语言不丢",
+      "requiredEvidence": "源表及导出逐行/引用/语言审计与hash",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate04",
+      "evidence": [
+        "tools/hospital-system/acceptance/code-r3/configuration-verification.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-STATIC-REVIEW-R2.md",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201735-party-hospital-boundary/actual-thirteen-XRes-Sprite-loads.json"
+      ],
+      "notes": [
+        "正式Excel/bytes200/1050及费用/条件/语言/ID独立R3全核，source Excel/bytes在C04严格delta未变；13图PNG/GUID保全且当前Importer/XRes真实加载全核。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H16",
+      "aspect": "等级1/2",
+      "criteria": "真实1→2升级资格及费用；服务价50→RoundToInt(50×1.03)=52，5−1=4秒，容量3；陈旧expectedLevel拒绝",
+      "requiredEvidence": "真实升级/服务与前后账本",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210951-party-hospital-boundary/actual-hospital-level1-to2-and-stale-level-refusal.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210951-party-hospital-boundary/actual-upgraded-level2-price52-duration4-service.json"
+      ],
+      "notes": [
+        "合法既有探索等级2检查点，真实医院1→2扣280、陈旧expectedLevel1领域拒绝全值不变；实际本人52/药1/4秒/+50，未编辑钱包或前置。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H17",
+      "aspect": "1～5档恢复",
+      "criteria": "代表1/11/21/31/41各开放档按5/15/50/80/100尾对齐；实际恢复增量及封顶、未自动每次回满",
+      "requiredEvidence": "全映射审计、各效果实际服务与健康",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210659-party-hospital-boundary/actual-level-tail-alignment-without-forced-fill.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210739-party-hospital-boundary/actual-level-tail-alignment-without-forced-fill.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210823-party-hospital-boundary/actual-level-tail-alignment-without-forced-fill.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210906-party-hospital-boundary/actual-level-tail-alignment-without-forced-fill.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/primary-natural-scope-result.json"
+      ],
+      "notes": [
+        "1级实际80；声明11/21/31/41代表级实际80/50/15/5，健康1分别81/51/16/6，后3档真实缺药等待/再制作后按实际量再恢复，无强制补满。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H18",
+      "aspect": "六档批准修正",
+      "criteria": "51+六档按原Goods顺序5/5/15/50/80/100，最旧150记录不再负值拒绝；实际最旧档能消费恢复5%",
+      "requiredEvidence": "源Excel、导出、6档实际/明确机制输入结果",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate04",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201415-party-hospital-boundary/actual-six-medicine-effects-result.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-EFFECTS-MEDIA-R2.md"
+      ],
+      "notes": [
+        "六档实际原序5/5/15/50/80/100，实际增量5/5/15/50/24/99含封顶；最旧0秒实际恢复5，R2画面+125/+5%可读；全150旧负索引修正source/data核。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H19",
+      "aspect": "等级200/地区锁",
+      "criteria": "200级完整列表/详情与无下一等级满级；61428/MapId保持原门禁，唯一地区接口未交付时锁定，不新造地区真值",
+      "requiredEvidence": "声明高等级输入、实际UI、条件负例",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195022-party-hospital-boundary/actual-all200-level1050-quotes.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-211104-party-hospital-boundary/actual-level-ui-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-211134-party-hospital-boundary/actual-level-ui-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-211204-party-hospital-boundary/actual-level-ui-result.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE06-HIGH-LEVEL-MEDIA-R2.md"
+      ],
+      "notes": [
+        "200级1050Native报价按原表+原Mathf式全相符，七点Python逐步float32仅预览差；实际50/60/200开页门禁仍待。",
+        "R2当前330源SHA及scan/inspect确认50/60原锁定文案和200满级/六药细项。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": [
+        "声明50/60/200实际开页，50/60原地区文案可读且升级拒绝/全档未变，200无201；R2原Excel/bytes映射已核。当前实际视频待R2补项独立目视。"
+      ]
+    },
+    {
+      "id": "H20",
+      "aspect": "价格与时间",
+      "criteria": "多个等级最终RoundToInt加成；最终价不足不透支；Time−CutCdSec保留0秒，0秒到达付款后恰完成一次，不强设1秒",
+      "requiredEvidence": "代表数据、实际付款/0秒/收据与UI无除零",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate04",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195022-party-hospital-boundary/actual-all200-level1050-quotes.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202220-party-hospital-boundary/detached-actual-rule-results.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201415-party-hospital-boundary/actual-six-medicine-effects-result.json"
+      ],
+      "notes": [
+        "Native原表+Mathf1050报价全核（Python预览7点边界另列）；实际六种付款125/248/682/1270/2400/3712及0/6/7/8/9/10秒，0秒一次恢复收据。最终价不足负例为detached领域，不冒充H13真实补款。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H21",
+      "aspect": "手动1:1",
+      "criteria": "真实原料点击扣1加1且按实际产物计数一次；缺料拒绝；即时经济提交后3秒制作/0.5秒飞料不再扣发",
+      "requiredEvidence": "同帧指针前后、表现trace、延后库存稳定",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate04",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201415-party-hospital-boundary/independent-six-products-immediate-1to1-audit-r.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201754-party-hospital-boundary/actual-presentation-interruption-economic-result.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-PRESENTATION-MEDIA-R2.md"
+      ],
+      "notes": [
+        "六种真实native同帧料-1药+1/各craft+1，本人钱包/医院收入不变；主自然0草拒绝已独立重放；表现0.5飞料/3秒不二次经济。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H22",
+      "aspect": "手动防重",
+      "criteria": "表现中真实连点、完成回调重放、取消/关开不因表现完成二次扣发；新的合法制作意图独立即时1:1，按实际产物3秒UI禁重；各品种库存/计数对应自身ID",
+      "requiredEvidence": "真实指针、表现前后数量及回调所有权；不假定存在craft请求ID/持久receipt",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate04",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201754-party-hospital-boundary/actual-same-material-pointer-during-three-second-disable.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201754-party-hospital-boundary/actual-mid-flight-close-old-bindings.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-PRESENTATION-MEDIA-R2.md"
+      ],
+      "notes": [
+        "真实禁用期重复pointer拒绝、两种合法新意图各即时1:1、活跃二飞料Close后重开4s不再扣发。完成回调重放子项按实际机制说明：当前制作完成仅IEnumerator展示清理，无独立经济完成回调可重放；实际走完与中断/旧引用解除覆盖，不伪造不存在入口。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H23",
+      "aspect": "自动3秒/顺序",
+      "criteria": "自动按原配方顺序每3秒1批1:1，工作身份正确；不提前产出、不因刷UI多次提交",
+      "requiredEvidence": "多批实际clock/工作/库存/计数trace",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate04",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202239-party-hospital-boundary/independent-actual-auto-order-and-deadline-audit-r.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-AUTOMATIC-MEDIA-R2.md"
+      ],
+      "notes": [
+        "59实际在线batch/59唯一work，全部不早于各真实deadline，按原序前9+其后各10，另1真实manual；非虚拟clock。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H24",
+      "aspect": "自动目标10",
+      "criteria": "各已开放品种补至10后停止；已有超过10不扣回，消费降到9后依原顺序补1，不无限超产",
+      "requiredEvidence": "多档实际库存/工作trace、最终守恒",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate04",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202239-party-hospital-boundary/actual-automatic-six-targets-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202239-party-hospital-boundary/actual-existing-stock-above-target-ten-retained.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202239-party-hospital-boundary/actual-consumer-manual-and-pending-auto-target-conservation.json"
+      ],
+      "notes": [
+        "六品种10停工；第六真实手工再制至11保留不扣回；真实首药消费10→9触发工作，真实手动9→10使原待提交auto到期无超产。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H25",
+      "aspect": "自动缺料补料",
+      "criteria": "缺当前原料暂停，真实/声明边界补料后继续，未开放档不产；无材料不空扣或错扣别档",
+      "requiredEvidence": "输入声明、实际补料操作、工作/数量",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210106-party-hospital-boundary/actual-shortage-pause-and-resume.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE06-BOUNDARIES-MEDIA-R2.md"
+      ],
+      "notes": [
+        "未来raw0明确输入；自动首药真实产至10后缺77002暂停，4秒无产；声明仅未来raw77002+1后实际3秒产1再暂停；R2禁用Source和实际动态通过。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H26",
+      "aspect": "自动开关/关页",
+      "criteria": "开关持久，关闭未提交工作不产生；普通关页继续，重开只一份工作/计时；UI状态正确",
+      "requiredEvidence": "实际开关/关开指针、工作数/库存",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate04",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202239-party-hospital-boundary/actual-auto-switch-off-and-on-result.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-AUTOMATIC-MEDIA-R2.md"
+      ],
+      "notes": [
+        "实际开关、关页后台生产、目标后开页文案、Off清未提交工作/4秒无产、On新工作；工作无重复，Switch持久。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H27",
+      "aspect": "自动退出不追产",
+      "criteria": "正常Return/卸载/完整Stop→Play后持久开关保留、未提交工作清理、不补退出期间产物；重新工作从新3秒开始",
+      "requiredEvidence": "停用前后/重启时钟/库存/工作owner",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate04",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202239-party-hospital-boundary/actual-automatic-exit-no-catchup-result.json"
+      ],
+      "notes": [
+        "真实待工作正常Return→Stop、实际离线5秒→Play，自动开关true/未提交work清，重启首读crafts与持久原值完全一致、只有新在线工作；R2按运行/持久证据核，不称视频见退出后。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H28",
+      "aspect": "制作并发守恒",
+      "criteria": "自动与手动制作及真实患者消费临界同帧，提交重检原料/目标，产物/消耗/计数守恒，无双扣双发",
+      "requiredEvidence": "同帧观察器、实际操作及精确数量等式",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202239-party-hospital-boundary/actual-consumer-manual-and-pending-auto-target-conservation.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-212822-party-hospital-boundary/detached-actual-rule-results.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-213808-party-hospital-boundary/detached-actual-rule-results.json"
+      ],
+      "notes": [
+        "Native真实临界交叉+detached实际领域六排序分层验证。46同步规则 beginFrame=111/endFrame=111，AMP/APM/MAP/MPA/PAM/PMA均在detached候选同clock/同Unity帧，实际HospitalEntity Craft/Advance/Arrive/Request方法反射，非另写模拟且零live Commit。Native未声称三事件自然恰同帧。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H29",
+      "aspect": "付款事务",
+      "criteria": "本人付款、耗药、医院收入、治疗身份/冻结效果/deadline同Snapshot/Commit；玩家钱包不变；0秒同规则",
+      "requiredEvidence": "同帧支付前后/存档/receipt、源码事务边界",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201831-party-hospital-boundary/capacity-four-real-treatments-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210041-party-hospital-boundary/actual-unpaid-route-retired-by-system-unload.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202220-party-hospital-boundary/detached-actual-rule-results.json"
+      ],
+      "notes": [
+        "实际3+1等待/到达/一次事务、完成唤醒；真实卸载未付旧路由释放与新owner迟到负例；并发库存/资格/原序重检另外40条detached领域断言。无人工正到达或人工clock。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H30",
+      "aspect": "关页/付费中断",
+      "criteria": "关页保留已付治疗；返回登录、Home清理中不退款/重扣；沿原deadline完成，截止未到不能提前恢复",
+      "requiredEvidence": "实际关页/Return/重登、deadline/经济/健康",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-205925-party-hospital-boundary",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210041-party-hospital-boundary",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE06-BOUNDARIES-MEDIA-R2.md"
+      ],
+      "notes": [
+        "实际已付9秒独立卸载11秒/重装原visit及原deadline完成一次；第二真实付费正常Return→Stop→Play原身份一次完成无重扣；真实未付卸载释放并旧owner拒绝。restart短片仅后态，执行/持久证据不冒充完整中断视频。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H31",
+      "aspect": "完整重启",
+      "criteria": "支付后完整Stop→Play，实际保存身份/deadline/收入；到期完成一次；无重收/串人/重建dispatch补满",
+      "requiredEvidence": "原生停用/重启CLI、前后值与receipt",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-205925-party-hospital-boundary",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210041-party-hospital-boundary",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE06-BOUNDARIES-MEDIA-R2.md"
+      ],
+      "notes": [
+        "实际已付9秒独立卸载11秒/重装原visit及原deadline完成一次；第二真实付费正常Return→Stop→Play原身份一次完成无重扣；真实未付卸载释放并旧owner拒绝。restart短片仅后态，执行/持久证据不冒充完整中断视频。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H32",
+      "aspect": "系统卸载恢复",
+      "criteria": "Hospital独立卸载/重载保留已付治疗，未付预约释放、世界路由清理；Home附件查询/旧到达不可提交",
+      "requiredEvidence": "实际装卸、身份/路由/协程/receipt",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-205925-party-hospital-boundary",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210041-party-hospital-boundary",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE06-BOUNDARIES-MEDIA-R2.md"
+      ],
+      "notes": [
+        "实际已付9秒独立卸载11秒/重装原visit及原deadline完成一次；第二真实付费正常Return→Stop→Play原身份一次完成无重扣；真实未付卸载释放并旧owner拒绝。restart短片仅后态，执行/持久证据不冒充完整中断视频。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H33",
+      "aspect": "旧付费档迁移",
+      "criteria": "旧healthPercent/recovery/healingEndTicks在途：保持已扣本人钱/药/收入/原deadline/收据，未到期不补满，重复加载不重复迁移",
+      "requiredEvidence": "旧生产JSON与新快照diff、真实加载/截止",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-211031-party-hospital-boundary/actual-paid-old-schema-migration.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-211031-party-hospital-boundary/actual-legacy-second-load-idempotence.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202220-party-hospital-boundary/detached-actual-rule-results.json"
+      ],
+      "notes": [
+        "当前真实旧付费来源为C02主链实际付款时捕获，仅移除新hospital schema不改原已扣/药/收入/deadline；真实双加载守恒，历史deadline此时自然已过。未到期旧schema保持由detached实际迁移路径另核，未称当前live旧deadline尚未到期。global crafts仅迁77101，新六产物累计独立。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H34",
+      "aspect": "旧制作迁移",
+      "criteria": "旧global crafts只归真实历史药品；新各产物累计独立，重复加载不复制计数；其余存档字段保持",
+      "requiredEvidence": "旧档/新档具体计数及全档允许差异",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-211031-party-hospital-boundary/actual-paid-old-schema-migration.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-211031-party-hospital-boundary/actual-legacy-second-load-idempotence.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202220-party-hospital-boundary/detached-actual-rule-results.json"
+      ],
+      "notes": [
+        "当前真实旧付费来源为C02主链实际付款时捕获，仅移除新hospital schema不改原已扣/药/收入/deadline；真实双加载守恒，历史deadline此时自然已过。未到期旧schema保持由detached实际迁移路径另核，未称当前live旧deadline尚未到期。global crafts仅迁77101，新六产物累计独立。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H35",
+      "aspect": "取消/迟到",
+      "criteria": "未付取消不收费释放名额；重复申请/开始/完成及旧routeOwner/visit/phase迟到不重复或覆盖新动作；已付不回滚",
+      "requiredEvidence": "真实取消/新动作及detached迟到边界分类",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201831-party-hospital-boundary/capacity-four-real-treatments-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-210041-party-hospital-boundary/actual-unpaid-route-retired-by-system-unload.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202220-party-hospital-boundary/detached-actual-rule-results.json"
+      ],
+      "notes": [
+        "实际3+1等待/到达/一次事务、完成唤醒；真实卸载未付旧路由释放与新owner迟到负例；并发库存/资格/原序重检另外40条detached领域断言。无人工正到达或人工clock。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H36",
+      "aspect": "收入与领取",
+      "criteria": "本人付费进医院待收；真实领取按原飞币/领取点进入玩家币，唯一收据，重复领取不再发；不误混税/旅店收入",
+      "requiredEvidence": "钱包/医院balance/collection/receipt、实际入口媒体",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate02",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/actual-hospital-income-receipt-and-duplicate-result.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE02-MAIN-MEDIA-R2.md",
+        "client/Library/GameCLI/HospitalSystem/acceptance/candidate04-delta-review-r.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-STATIC-REVIEW-R2.md"
+      ],
+      "notes": [
+        "candidate02真实医院50收入→原飞币→玩家+50/唯一collection收据、重放拒绝全状态不变已通过；R2当前本候选媒体待独立核。",
+        "R功能/账本/恢复与独立R2该候选真实媒体scan/inspect均已核，限本项范围；不代完整MW065签收。",
+        "candidate04严格15差异核runtime/原Excel/PNG/Prefab/Scene/包/6policy全未变；本项沿实际candidate02原件和R2复核继承，未称C04重新跑主/非主。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H37",
+      "aspect": "通用任务观察",
+      "criteria": "CumulativeBuildItemTimes按实际药品ID；UseCostItem(60018)在真实治疗完成、ReceiveBuildingGold在真实领取点；不按任务ID强制完成",
+      "requiredEvidence": "任务前后/通用观察源码/手领收据、重复负例",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/primary-natural-scope-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195257-party-hospital-early/early-real-nonprimary-chain-result.json",
+        "tools/hospital-system/acceptance/code-r3/CANDIDATE06-CODE-SIGNOFF-R3.json"
+      ],
+      "notes": [
+        "实际通用制作/UseCostItem60018完成和手领、真实再次探索；129实际治疗后体力仍0，需要真实Inn食物/本人付费再+5出发，未治疗补能；C06规则/配置未改并当前静态复审。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H38",
+      "aspect": "治疗与探索/召回",
+      "criteria": "逐英雄治疗访问保护、真实回城与出口到达，取消失效路线后才安装新动作；治疗结束真实再次探索",
+      "requiredEvidence": "actor+dispatch+visit完整trace/媒体",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/primary-natural-scope-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195257-party-hospital-early/early-real-nonprimary-chain-result.json",
+        "tools/hospital-system/acceptance/code-r3/CANDIDATE06-CODE-SIGNOFF-R3.json"
+      ],
+      "notes": [
+        "实际通用制作/UseCostItem60018完成和手领、真实再次探索；129实际治疗后体力仍0，需要真实Inn食物/本人付费再+5出发，未治疗补能；C06规则/配置未改并当前静态复审。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H39",
+      "aspect": "治疗与旅店",
+      "criteria": "未付和已付各阶段与旅店互斥、名额/身份不串；保留原行动力及批准食物规则；不因治疗补能",
+      "requiredEvidence": "逐英雄health/stamina/wallet/visits与路线",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/primary-natural-scope-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195257-party-hospital-early/early-real-nonprimary-chain-result.json",
+        "tools/hospital-system/acceptance/code-r3/CANDIDATE06-CODE-SIGNOFF-R3.json"
+      ],
+      "notes": [
+        "实际通用制作/UseCostItem60018完成和手领、真实再次探索；129实际治疗后体力仍0，需要真实Inn食物/本人付费再+5出发，未治疗补能；C06规则/配置未改并当前静态复审。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H40",
+      "aspect": "集结/税/购装竞争",
+      "criteria": "原仲裁按实际所有权；未付治疗可按原优先级让渡、已付保护；税/购装柜台0.5秒成交、动作等待/独立反馈不破坏",
+      "requiredEvidence": "竞争trace/收据、精确未变依赖复用依据+新医院边",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-212103-party-hospital-boundary/actual-unpaid-hospital-yields-real-weapon-purchase-then-treatment.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE05-POOR-INCOME-MEDIA-R2.md",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE06-PURCHASE-MEDIA-R2.md"
+      ],
+      "notes": [
+        "实际未付127NoMedicine让实际已造绿武185柜台0.5成交，后真实药1/50/4秒治疗；H13真实集结与TaxPoint提交前Busy/提交后治疗已过。R2竞争片待独立复核。",
+        "独立R2对应完整源hash及scan/inspect已核此子项通过；模拟安全区价格裁剪H44仍独立失败，不相互代签。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H41",
+      "aspect": "原世界过程",
+      "criteria": "HealingWaitPoint/HealingPoint/InHealingPoint实际挂点；真实走路→入院隐藏→治疗→原点出院/模型恢复/健康反馈，取消与卸载无残留",
+      "requiredEvidence": "原资源/GUID、实际trace与同步分段媒体",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate06",
+      "evidence": [
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE02-MAIN-MEDIA-R2.md",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE02-NONPRIMARY-MEDIA-R2.md",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE06-MAIN-LAYER-MEDIA-R2.md",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE05-LAYER-ZERO-MEDIA-R2.md"
+      ],
+      "notes": [
+        "实际原三点/走路/入院模型隐藏/出院模型/健康；C06原Inn NoFood复现证实三反馈根仅alpha隐藏且Main恢复。零秒Main真实+125/+5%，不要求医院页透层浮字。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": []
+    },
+    {
+      "id": "H42",
+      "aspect": "原医院UI",
+      "criteria": "医院原style/Spine/材质/药材/药品图标、商品顺序/详情/库存、返回和原制作飞料；患者原BodyIcon/本人身份，不旅店改标题/整屏截图",
+      "requiredEvidence": "原FGUI/资源映射、实际UI及对照、scan/inspect",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate09",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-185839-party-hospital-early/mandatory-restoration-native-window.png",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-185839-party-hospital-early/unity.jsonl",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195944-party-hospital-boundary/capacity-current-console.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-WORLD-CHAT-LAYER-FAILURE-R2.md",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE06-MAIN-LAYER-MEDIA-R2.md",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-213736-party-hospital-boundary/actual-lawful-first-herb-source-merchant-locked.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-212522-party-hospital-boundary/declared-cold-original-resource-old-consumer-replay.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE06-BUBBLES-MEDIA-R2.md",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE06-LIVE-BUBBLE-LOCK-MEDIA-R2.md",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE06-LIVE-SAFE-MEDIA-FAILURE-R2.md",
+        "tools/hospital-system/acceptance/media-r2/FINAL-UI-SIGNOFF-R2.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE09-ARROW-TASK-MEDIA-R2.md",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE09-WAITING-RESIZE-CAPACITY-MEDIA-R2.md"
+      ],
+      "notes": [
+        "当前C09原图/六药横拖/价格与原下选箭头、Task/低左患者/等待滚动、世界分层/飞料/解绑、来源泡全部独立R2最终passed；历史真实失败与工具失败保留，0开放必需缺陷。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": [
+        "Historical early01 HOSPITAL-R01 actual failure retained; early02 first-tier1920 list visibility/raycast repaired and3 real batches verified byR/R2. Remaining originalUI/multitier/multi-patient subcriteria await complete candidate; do not treat partial repair as wholeUI passed.",
+        "HOSPITAL-R02真实Sprite加载失败：HpItem_2/HpMaterial_2 meta非Sprite importer，Console136 error。已精确恢复、退开发；不以静态图SHA/首档通过代高档。",
+        "R02加载层C04已修并13XRes/12cell实际绑定通过；第六药横拖完整目视、来源/适配仍未全部完成，所以H42尚不通过。",
+        "R2实际发现P05：世界Main持久Chat叠到全屏医院。当前UI分层不签；自动经济/59deadline/列表/飞料已通过原件保留，显示修后按影响复验。",
+        "历史失败保留。R01/R02/H-R2-12已实际修复复验；P05由C06原Inn NoFood真实开/关页及独立R2关闭。第六药完整横拖/详情、余泡/适配仍待，不提前签全UI。",
+        "当前六图/原泡/真实首草商人locked/真实inset已执行；212522受控原质量图迟到/实际旧consumer重放不污染新泡，213736真实60101 Completed未领非detached；全UI等待R2最终目视签。",
+        "当前其余原UI/六药原图横拖详情/五未来泡及迟到回调/真实首草商人未解锁/真泡inset均独立媒体passed；同一H-R2-14使1920真inset商品图瓶底/价格被裁，故完整UI此项也失败，不另计第二缺陷。"
+      ]
+    },
+    {
+      "id": "H43",
+      "aspect": "逐英雄动态列表",
+      "criteria": "1/2/3患者及倒计时/头像/健康/剩余时间对应；增删至0/关开清理；同状态连续Invalidate无重复绑定或业务提交",
+      "requiredEvidence": "实际列表指针/Metadata/计时、清理trace",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate09",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195944-party-hospital-boundary/actual-closed-page-old-child-binding-lifetime.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195944-party-hospital-boundary/actual-reopened-page-old-child-binding-lifetime.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201831-party-hospital-boundary/independent-ui-patient-count-transitions-r.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201831-party-hospital-boundary/actual-closed-page-old-child-binding-lifetime.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE04-CAPACITY-MEDIA-R2.md",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-224216-party-hospital-boundary/actual-current-three-normalized-patients-fourth-full-UI.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE09-WAITING-RESIZE-CAPACITY-MEDIA-R2.md"
+      ],
+      "notes": [
+        "旧完整0/1/2/3/0动态与主动关闭清理在未变VM/Widget框架继承；C09新normalized Patient当前3张Body/9/8/7s、归一y降序、第四133免费Full、真Auto开关及同cell不重绑均实际复验/R2passed。当前短UI scope未声称四人全治完，容量全经济继承未变Entity的C04完整四人run。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": [
+        "非空患者页面关闭8个旧page/cell GetVM全null、oldVM订阅全0、三表[0,0,0]/production0/flight0，重开仍清；活跃飞料专项尚未跑，不代H-R2-12全部动态签。",
+        "逐50ms实际1→2→3→关0→开3→2/1/2/1→0，每cell本人Body/剩余时间/Progress/资源身份；8旧绑定全GetVMnull/订阅0，三表0，与活跃飞料专项分别核。",
+        "继承依据：C02→C04严格15差异；C04→C05严格7差异；C05→C06严格6差异。业务/配置/第一档资源未变；世界显示改动仅用C06原Inn复现和C05 Main零秒证据另核，不继承旧透页可见预期。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ]
+    },
+    {
+      "id": "H44",
+      "aspect": "1920/2400及安全区",
+      "criteria": "1080×1920、1080×2400与代表安全区真实点击原入口/列表/详情/自动/返回；关键内容不越界遮挡，背景连续比例正常",
+      "requiredEvidence": "实际视口/CanvasScaler/顶层raycast/视频",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate09",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-212257-party-hospital-boundary/actual-hospital-resolution-roundtrip.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-213359-party-hospital-boundary/actual-live-open-page-inset-1920-and2400.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-213656-party-hospital-boundary/actual-live-open-bubble-inset-1920-and2400.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-213359-party-hospital-boundary/039-actual-inset-hospital-1920.png",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-223233-party-hospital-boundary/actual-live-open-page-inset-1920-and2400.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-223356-party-hospital-boundary/actual-live-open-page-inset-1920-and2400.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE09-ARROW-TASK-MEDIA-R2.md",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE09-WAITING-RESIZE-CAPACITY-MEDIA-R2.md"
+      ],
+      "notes": [
+        "C09 normal139与合法TaskVisible125当前真实1920/2400 full/inset和回返，整Icon/Price/Stock/Currency/Arrow均在actual303 viewport、Arrow active/cull=false；Task与自然低左Body/Countdown/Progress及Waiting分区均可见/可操作，7行真实纵拖到底，R2最终passed。旧无效safe标签和真实裁剪失败保留。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": [
+        "7真实Screen尺寸及非空患者前态/第六药横拖详情/真pointer已发生。旧Apply在新page OnEnable前，safe=true标签未真正施加inset，原件保留明确无效safe子项；现补先open再Apply与实际anchor/bounds，未提前签。2160末态患者0，不把before非空说成全程非空。",
+        "R2与R独立原生PNG确认新真实产品缺陷H-R2-14 (alias H-R2-P06)：1920 top96/bottom64 inset后ProductPanel/Viewport仅218.48高，固定商品行瓶底及价格整行被mask裁切；2400正常。已完整恢复并交还Unity退开发，不能整体done。",
+        "C09两已闭合normal139与合法TaskVisible125各3视口实际Icon/Price/Stock/Currency/Arrow完整bounds及患者Mask/任务非叠交通过，Console0；低左/Waiting和R2媒体仍待，不提前整体签。"
+      ]
+    },
+    {
+      "id": "H45",
+      "aspect": "尺寸往返与中间档",
+      "criteria": "2160/2340几何；1920→2400→1920后动态列表/裁剪/身份、真实点击和关开有效；不逐像素精修",
+      "requiredEvidence": "几何/viewport/raycast、往返视频及结果",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate09",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-212257-party-hospital-boundary/actual-hospital-resolution-roundtrip.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE06-ADAPTATION-MEDIA-R2.md",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-224313-party-hospital-boundary/actual-live-same-patient2400to1920inset-no-rebind.json",
+        "tools/hospital-system/acceptance/media-r2/CANDIDATE09-WAITING-RESIZE-CAPACITY-MEDIA-R2.md"
+      ],
+      "notes": [
+        "当前同instance−1424090、anchor[.9425906,.948756456]真实2400full6s→1920safe5s→2400full2s→1920full1s，floor103.094→59.186→103.094→78.712，每站身体/计时无mask/任务遮挡，未关页/未重绑/未改pos/seed/time；2160/2340及关开往返原件按未变域和当前精确delta分层继承。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": [
+        "7真实Screen尺寸及非空患者前态/第六药横拖详情/真pointer已发生。旧Apply在新page OnEnable前，safe=true标签未真正施加inset，原件保留明确无效safe子项；现补先open再Apply与实际anchor/bounds，未提前签。2160末态患者0，不把before非空说成全程非空。",
+        "独立R2对应完整源hash及scan/inspect已核此子项通过；模拟安全区价格裁剪H44仍独立失败，不相互代签。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ]
+    },
+    {
+      "id": "H46",
+      "aspect": "当前编译与Console",
+      "criteria": "正式Unity编译完成、程序集覆盖当前候选、真实Play装配成功；最终Console无错误，原失败记录保留分类",
+      "requiredEvidence": "当前compile/Console原件、程序集时间/hash",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate09",
+      "evidence": [
+        "client/Library/GameCLI/HospitalSystem/candidate02-assembly-coverage.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/primary-natural-current-console.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195944-party-hospital-boundary/capacity-current-console.json",
+        "client/Library/GameCLI/HospitalSystem/candidate06-assembly-coverage.json",
+        "client\\Library\\GameCLI\\HospitalSystem\\acceptance\\candidate06-independent-final-state-r02.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-213808-party-hospital-boundary/rules-current-console.json",
+        "client/Library/GameCLI/HospitalSystem/acceptance/candidate09-independent-final-state-r02.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-230346-party-hospital-boundary/entry_guards-current-console.json"
+      ],
+      "notes": [
+        "正式C09 runtime288/editor126源被实际DLL覆盖；所有当前UI/边界实际Play成功，最后230346 Console0，历史产品及工具错误保留。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": [
+        "candidate02正式compile/assembly覆盖及实际主链Console0；完整矩阵最后再核当前Console。",
+        "HOSPITAL-R02真实Sprite加载失败：HpItem_2/HpMaterial_2 meta非Sprite importer，Console136 error。已精确恢复、退开发；不以静态图SHA/首档通过代高档。",
+        "C04效果/13XRes/飞料/容量/40规则/自动各完整run Console0；全矩阵结束再核最终当前Console，不提前签未来未跑项。",
+        "当前正式runtime288/editor126程序集覆盖全部当前源；最后213808运行Console0，所有13真实XRes及业务/多尺寸已实际Play成功。历史R02及外部异常原件保留，不以清Console替代修复。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。"
+      ]
+    },
+    {
+      "id": "H47",
+      "aspect": "代码/架构/人工",
+      "criteria": "当前verify code全项目及Hospital局部、architecture；人工Entity/System/Widget/VM/事件/原风格/生命周期/取消所有权/资源必要性审查；覆盖限制明确",
+      "requiredEvidence": "工具版本/规则hash/raw/source hash、review逐项解释",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate09",
+      "evidence": [
+        "tools/hospital-system/acceptance/code-r3/CANDIDATE02-CODE-SIGNOFF-R3.json",
+        "tools/hospital-system/acceptance/code-r3/CANDIDATE02-CODE-SIGNOFF-R3.md",
+        "tools/hospital-system/acceptance/code-r3/CANDIDATE06-CODE-SIGNOFF-R3.json",
+        "tools/hospital-system/acceptance/code-r3/CANDIDATE09-CODE-SIGNOFF-R3.json"
+      ],
+      "notes": [
+        "独立R3最终C09机器签passed；237全项目/16医院/288architecture及2作者0error、源SHA全匹配/31Metadata/新Scroll/原Spine核，独立R2人工原风格另签。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": [
+        "独立R3当前237/16 code0error、288 architecture0issue及Editor作者规范、实际职责/框架方法/原机制/配置人工审阅签passed；不代功能/UI运行签。",
+        "R3当前仅Editor作者新增OX018空行H-R3-02；代码规范类别待最后窄修候选，不用candidate02历史passed代当前新增文件。",
+        "独立R3当前C06全项目/医院局部/架构/Editor规范与人工职责审阅passed；H-R3-01/02已关闭，不代功能/UI签。",
+        "C07→C09严格作者/主Prefab/UIHospitalPatient三差分；Entity/System/VM/配置/原PNG/cell/bubble/Scene/包/policy未变。未变领域及原链依真实原件继承，当前患者位置/Task/Arrow/Waiting由C09各实际UI补证另核，非宣称重演旧完整链。",
+        "独立R3当前C09规范源码SHA全匹配，code237/Hospital16/architecture288/Editor作者2零error，31Metadata/新Scroll/原Spine绑定静态核；不代运行UI或恢复。"
+      ]
+    },
+    {
+      "id": "H48",
+      "aspect": "最终恢复与三签",
+      "criteria": "正常停用持久化后恢复本轮最新保护；完整native名称/类型/值+typed逐值、双副本byte/hash一致、无activeBackup、Stopped/unpaused；最终候选零漂移；功能/UI动态/规范三签，0开放必需缺陷",
+      "requiredEvidence": "最终恢复原件/manifest/evidence index/独立签字；旧019/020另核",
+      "required": true,
+      "status": "passed",
+      "candidate": "candidate09",
+      "evidence": [
+        "client/Library/GameCLI/HospitalSystem/acceptance/candidate06-independent-final-state-r02.json",
+        "client/Library/GameCLI/HospitalSystem/acceptance/candidate09-independent-final-state-r02.json",
+        "tools/hospital-system/acceptance/FUNCTION-SIGNOFF-R.json",
+        "tools/hospital-system/acceptance/media-r2/FINAL-UI-SIGNOFF-R2.json",
+        "tools/hospital-system/acceptance/code-r3/CANDIDATE09-CODE-SIGNOFF-R3.json"
+      ],
+      "notes": [
+        "最新110704Z保护；62个C01后闭合run含失败均正常退出后native7/typed3/双副本SHA逐值恢复，最后230346 Stopped/unpaused/activeBackup=false；6820+6policy零漂移；功能R、原过程UI R2、规范R3同当前C09三签passed。旧019/020各三条按定义另签，不代完整区域探索。"
+      ],
+      "applicableCandidate": "candidate09",
+      "historyNotes": [
+        "当前49闭合run恢复/最后Stopped/namespace及candidate/policy零漂移均已核；功能与规范类别passed。唯一H-R2-14未关闭，完整原过程UI动态未签，不能整体done；租约已正式交还开发。"
+      ]
+    }
+  ],
+  "openRequiredProductDefects": [],
+  "currentCandidate": "candidate09",
+  "unverifiedRepairs": [],
+  "updatedUtc": "2026-12-09T15:08:59.021360+00:00",
+  "defectAliases": {
+    "H-R2-P06": "H-R2-14",
+    "H-R2-15-selected-arrow-clipping": "H-R2-15"
+  },
+  "candidateManifestSha256": "d7355a07b9f2b59d9dfcbb8354e0818e98364c4e61c66a44ab20af783b538d81",
+  "requiredCount": 48,
+  "passedCount": 48,
+  "status": "passed",
+  "openRequiredDefects": []
+}

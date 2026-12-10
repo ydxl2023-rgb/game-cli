@@ -36,6 +36,10 @@ public enum HeroRecoveryPhase
 /// <summary>Atomic local save for village costs, results and reward receipts.</summary>
 public sealed class HomeVillageSave
 {
+    /// <summary>Hospital visits and production within the existing atomic village save.</summary>
+    public HospitalSave hospital
+    { get; set; }
+
     /// <summary>Per-hero inn service and production records in the existing atomic save.</summary>
     public InnSave inn
     { get; set; }
@@ -219,9 +223,9 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public bool dining
     { get { return IsInnServing(state.heroId); } }
 
-    /// <summary>Paid patients currently using the implemented single-hero hospital service.</summary>
+    /// <summary>Actual patients occupying a paid hospital service.</summary>
     public int hospitalPatientCount
-    { get { return state.recovery == HeroRecoveryPhase.Healing ? 1 : 0; } }
+    { get { return state.hospital.visits.Values.Count(visit => visit.phase == HospitalVisitPhase.Healing); } }
 
     /// <summary>Committed service income awaiting collection, separate from player currency.</summary>
     public long hospitalStoredRevenue
@@ -288,6 +292,13 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         {
             var next = Snapshot();
             InnEntity.Migrate(next, buildings.GetService(60017));
+            Commit(next);
+        }
+
+        if (state.hospital == null)
+        {
+            var next = Snapshot();
+            HospitalEntity.Migrate(next, buildings.GetService(configuration.BuildingID));
             Commit(next);
         }
     }
@@ -544,11 +555,14 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             case HomeVillageAction.Purchase:
                 throw new InvalidOperationException("Purchases require the trading system's explicit confirmation.");
             case HomeVillageAction.Craft:
-                if (!HospitalEntity.Craft(next, buildings, service, configuration))
+                var hospital = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
+                if (!hospital.Execute(HospitalAction.Craft, next, this, tasks))
                     return false;
                 break;
             case HomeVillageAction.Heal:
-                if (!HospitalEntity.RequestTreatment(next, hero, service))
+                var treatment = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
+                if (!treatment.Execute(HospitalAction.Heal, next, this, tasks,
+                        firstTreatment: tasks.GetTrackedTask()?.configuration.ID == 60104))
                     return false;
                 break;
             default:
@@ -663,11 +677,13 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <summary>Transfers the current hospital ledger into player gold in one durable village transaction.</summary>
     /// <param name="tasks">Current building feature prerequisites.</param>
     /// <param name="amount">Ledger quantity captured when the original collection presentation started.</param>
+    /// <param name="receiptId">Exact completed income-flight identity, accepted only once.</param>
     /// <returns>Whether a nonempty collection committed.</returns>
-    public bool ReceiveHospitalIncome(TaskCollectionEntity tasks, long amount)
+    public bool ReceiveHospitalIncome(TaskCollectionEntity tasks, long amount, string receiptId)
     {
         int buildingId = configuration.BuildingID;
         if (buildings.Level(buildingId) <= 0 || !buildings.IsAvailable(buildingId, tasks)
+            || string.IsNullOrEmpty(receiptId) || state.hospital.collectionReceipts.ContainsKey(receiptId)
             || amount <= 0 || amount > state.hospitalRevenue)
             return false;
 
@@ -675,6 +691,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         Add(next, configuration.GoldID, amount);
         next.hospitalRevenue -= amount;
         next.hospitalCollections = checked(next.hospitalCollections + 1);
+        next.hospital.collectionReceipts.Add(receiptId, amount);
 
         Commit(next);
 
@@ -912,8 +929,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
         var order = forge.CapturePurchases().FirstOrDefault(item => item.purchaseId == purchaseId);
-        if (order != null && (InnEntity.IsServing(state, order.heroId) || order.heroId == state.heroId
-            && state.recovery == HeroRecoveryPhase.Healing
+        if (order != null && (InnEntity.IsServing(state, order.heroId) || HospitalEntity.IsServing(state, order.heroId)
             || state.tax.entries.Values.Any(entry => entry.heroId == order.heroId && entry.tax > 0 && !entry.submitted)
             || state.explore.dispatches != null && state.explore.dispatches.TryGetValue(order.heroId, out var dispatch)
             && dispatch.phase != ExploreDispatchPhase.Home))
@@ -951,32 +967,6 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         return true;
     }
 
-    /// <summary>Consumes medicine only after the logical actor actually reaches the hospital.</summary>
-    /// <returns>Whether treatment started.</returns>
-    public bool BeginHealing()
-    {
-        var next = Snapshot();
-        if (!HospitalEntity.BeginTreatment(next, hero, service))
-            return false;
-
-        Commit(next);
-
-        return true;
-    }
-
-    /// <summary>Completes elapsed treatment without consuming a second potion after reconnecting.</summary>
-    /// <returns>Whether recovery completed now.</returns>
-    public bool CompleteHealing()
-    {
-        var next = Snapshot();
-        if (!HospitalEntity.CompleteTreatment(next, hero, service))
-            return false;
-
-        Commit(next);
-
-        return true;
-    }
-
     /// <summary>Reads actual committed business progress for the configured task adapter.</summary>
     /// <param name="action">Business observation kind.</param>
     /// <returns>Absolute completion evidence.</returns>
@@ -988,7 +978,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             case HomeVillageAction.Repair: return buildings.Level(configuration.BuildingID);
             case HomeVillageAction.Purchase: return state.purchases;
             case HomeVillageAction.Craft: return state.crafts;
-            case HomeVillageAction.Heal: return state.recovery == HeroRecoveryPhase.Complete ? 1 : 0;
+            case HomeVillageAction.Heal: return state.hospital.treatments;
             default: throw new InvalidOperationException("Unsupported village observation: " + action);
         }
     }

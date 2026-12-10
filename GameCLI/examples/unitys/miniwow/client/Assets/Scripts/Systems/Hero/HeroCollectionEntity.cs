@@ -74,18 +74,10 @@ public sealed class HeroCollectionEntity : XEntity
             if (id == saved.heroId)
                 continue;
 
-            var definition = Config.Excel.recruitHeroConfig[id];
-
-            var data = new HomeVillageSave {
-                heroId = id,
-                healthPercent = saved.recruit.health.TryGetValue(id, out int hp) ? hp : definition.InitialHealthPercent,
-                heroGold = HomeVillageEntity.ReadHeroGold(saved, id)
-            };
-
             if (members.TryGetValue(id, out var hero))
-                hero.Restore(data);
+                hero.Restore(saved, id);
             else
-                members.Add(id, new HeroEntity(data));
+                members.Add(id, new HeroEntity(saved, id));
         }
     }
 }

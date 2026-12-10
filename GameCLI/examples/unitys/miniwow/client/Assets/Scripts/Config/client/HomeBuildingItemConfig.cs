@@ -55,6 +55,24 @@ namespace Config
         public string QualityFramePath { get; private set; }
 
         /// <summary>
+        /// SourceGuideID
+        /// </summary>
+        [JsonProperty]
+        public int SourceGuideID { get; private set; }
+
+        /// <summary>
+        /// SourceTextID
+        /// </summary>
+        [JsonProperty]
+        public int SourceTextID { get; private set; }
+
+        /// <summary>
+        /// Tier
+        /// </summary>
+        [JsonProperty]
+        public int Tier { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeBuildingItem exists)

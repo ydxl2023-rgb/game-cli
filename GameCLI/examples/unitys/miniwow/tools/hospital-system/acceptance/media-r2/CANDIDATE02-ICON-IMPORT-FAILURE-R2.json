@@ -1,0 +1,105 @@
+{
+  "candidate": "candidate02",
+  "readOnly": true,
+  "actualSpriteRequest": "SyncSprite→UIResourceManager.LoadAsync<Sprite>→GameUILoader→XRes.LoadAsync<Sprite>",
+  "rows": [
+    {
+      "path": "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpItem_1.png.meta",
+      "sha256": "1fd8588e493b7421aeea4fc66ea6ab7592f3135d6522d879880bd671ddccb748",
+      "guid": "f0772dddf25cf9c4e94c2f7d418a78af",
+      "spriteMode": 1,
+      "textureType": 8
+    },
+    {
+      "path": "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpItem_2.png.meta",
+      "sha256": "0ecc2e955e440c580de1820f822ceeecb5eb9f6d378f9d79b1696786a1cdbe1b",
+      "guid": "0b3ce8671ad7e4a4cb4f2a9f27d4301d",
+      "spriteMode": 0,
+      "textureType": 0
+    },
+    {
+      "path": "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpItem_3.png.meta",
+      "sha256": "b0b17724d57733907389f267198c6c6fe639134faaf473f287780786087ea2a2",
+      "guid": "1ed0957f51d980f4ba222594674d0983",
+      "spriteMode": 0,
+      "textureType": 0
+    },
+    {
+      "path": "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpItem_4.png.meta",
+      "sha256": "b8703c188c73bc1dedec48ff3bd30823b5486279edfe1fb4a6488225c0e0d9db",
+      "guid": "81b1937055f468045bfe98ebdbcc2324",
+      "spriteMode": 0,
+      "textureType": 0
+    },
+    {
+      "path": "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpItem_5.png.meta",
+      "sha256": "83de0c7b177705edaab2feaecddd019c7cb76c65b182b97666ec46308f8fcce2",
+      "guid": "018d4d9ba2efda2428a09f80e3d82be9",
+      "spriteMode": 0,
+      "textureType": 0
+    },
+    {
+      "path": "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpItem_6.png.meta",
+      "sha256": "cd59bbd686f39ea8bebde61dc08a314c758d3ef62ded977b0cf34e820138078f",
+      "guid": "cd8c04240d82ec74f934950d6d0d854d",
+      "spriteMode": 0,
+      "textureType": 0
+    },
+    {
+      "path": "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpMaterial_1.png.meta",
+      "sha256": "977bc99a3f5869d2ae1613a085b3942f92560c9d0dba3084a1ef27f255ace177",
+      "guid": "6f9c78b83d2bf4f41b6f27e711956fe3",
+      "spriteMode": 1,
+      "textureType": 8
+    },
+    {
+      "path": "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpMaterial_2.png.meta",
+      "sha256": "c4f451273f38642bbe9041d553b1e3da1c3b6855ee921b259f845e88ef4087bc",
+      "guid": "adc2b8c467fb5e942b248dd151b34ec5",
+      "spriteMode": 0,
+      "textureType": 0
+    },
+    {
+      "path": "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpMaterial_3.png.meta",
+      "sha256": "da5924270a350dc179992da404bae4b6772cd0a17100393deca26f78e89b832b",
+      "guid": "717629b86d1399444ba8bca65ddfc0a2",
+      "spriteMode": 0,
+      "textureType": 0
+    },
+    {
+      "path": "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpMaterial_4.png.meta",
+      "sha256": "8f14fb12c314f32a1daf4490165ad83d8e9a6e2f9ae9699da3c8bc1b3abb62a1",
+      "guid": "924db210656624845a0db4deabd5e32d",
+      "spriteMode": 0,
+      "textureType": 0
+    },
+    {
+      "path": "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpMaterial_5.png.meta",
+      "sha256": "ea68abed7ca782556e9b206be3bc14f08c18211194b498fb2b06d6892f092f30",
+      "guid": "1cd22dda441a0ef4b9bc2ca9dc743351",
+      "spriteMode": 0,
+      "textureType": 0
+    },
+    {
+      "path": "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpMaterial_6.png.meta",
+      "sha256": "de6670a1716bbf6e81259feb5843691b1ea7cbb4825baa6869380113e49fe3be",
+      "guid": "62d9f27d1ac72454ca07ea0efd606c2b",
+      "spriteMode": 0,
+      "textureType": 0
+    }
+  ],
+  "unreadySpriteMetas": [
+    "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpItem_2.png.meta",
+    "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpItem_3.png.meta",
+    "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpItem_4.png.meta",
+    "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpItem_5.png.meta",
+    "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpItem_6.png.meta",
+    "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpMaterial_2.png.meta",
+    "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpMaterial_3.png.meta",
+    "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpMaterial_4.png.meta",
+    "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpMaterial_5.png.meta",
+    "client\\Assets\\Data\\Widgets\\Common\\Icons\\HpMaterial_6.png.meta"
+  ],
+  "productDefect": "multi-tier icons are physically present but not imported as Sprite; actual R195944 Console failure corroborates",
+  "status": "failed_returned_to_implementation"
+}

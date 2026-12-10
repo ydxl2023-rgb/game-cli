@@ -76,8 +76,7 @@ public sealed class HomeTaxRuntime
                 continue;
 
             if (home.village.IsInnServing(entry.heroId)
-                || entry.heroId == home.village.configuration.HeroID
-                && home.village.recovery == HeroRecoveryPhase.Healing)
+                || home.village.IsHospitalServing(entry.heroId))
             {
                 if (routes.TryGetValue(entry.heroId, out var paused))
                 {

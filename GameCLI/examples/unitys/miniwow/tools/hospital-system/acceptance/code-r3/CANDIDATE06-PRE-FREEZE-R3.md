@@ -1,0 +1,13 @@
+# candidate06 冻结前独立预检查 R3
+
+2026-12-09。**当前源码预检查passed，不签未冻结候选。** R3只读产品/旧Scene，写本目录；未操作Unity、场景或存档。
+
+独立以现有CSharp检查器核两Editor及HomeSystem/Runtime/Scene/医院WorldView共6源：0 error，2既有人工接受review（World作者制作用查询OX015、HomeScene.Initialize真实必需绑定拒绝OX020）。`candidate06-pre-freeze-style.json`保存精确6源SHA。SystemSetup未新增变更，额外覆盖它以防遗漏既有作者风格修正。
+
+实际读取当前5份变更源码：HomeSystem仍由既有facilityPages边界调用Runtime，Ready Runtime交Scene；HomeScene持私有[SerializeField] CanvasGroup[] worldFeedback，仅逐组改alpha。医院WorldView移除candidate05的单组字段和接口，不新增可见状态。医院/Inn/购装View原有Tick、数据集合、OnDisable/Clear与经济/时钟没有因此改变；alpha遮盖不会触发OnDisable，不停业务或动画时间。
+
+WorldSetup从实际序列化hospitalView、innView、purchaseView组件取得各自gameObject，分别原生Get/Add CanvasGroup，默认alpha1/interactable0/blocksRaycasts0，绑定三元素数组；没有使用三者的公共Canvas或父祖先，没有重挂对象，没有改Inn/购装View源码。三个窄反馈根属于共享Main显示边界，而摇杆是同Canvas的独立子树，故不应把公共Canvas整体设为不拦射线。
+
+已独立读真实candidate05 Scene中的stripped RectTransform2046935897及PrefabInstance2046935895，源GUID190719e3d74800f439c7f0d1b3c3133b与UIActorJoystick.prefab.meta一致、父为PlayerInputCanvas587668655。不能因stripped节点缺m_GameObject忽略它。当前作者只对三已序列化反馈owner配置，不会触该摇杆或公共Canvas；最后须以原生Scene精确差分证明这些绑定落在正确的三个根。
+
+当前没有确认的新规范/职责阻塞项。等待冻结后全manifest+6policy核验、当前源SHA复核、与已保存且符合candidate05 manifest SHA的真实Home.unity精确record/字节对照，再续签。原生数组非空/三根关联、设施页隐藏全部旧反馈、返回和摇杆真实输入仍须R/R2动态签署；这份预审不把尚未落地的Scene绑定当成已验证。

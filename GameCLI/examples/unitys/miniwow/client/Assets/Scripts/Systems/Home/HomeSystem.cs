@@ -65,6 +65,8 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HomeSessionRequested>(OnSessionRequested);
         Subscribe<HospitalRepairPresentationRequested>(OnHospitalRepairPresentation);
         Subscribe<HospitalIncomePresentationRequested>(OnHospitalIncomePresentation);
+        Subscribe<HospitalIncomeCollected>(OnHospitalIncomeCollected);
+        Subscribe<HospitalAttachmentReleased>(OnHospitalAttachmentReleased);
         Subscribe<InnIncomePresentationRequested>(OnInnIncomePresentation);
         Subscribe<InnIncomeCollected>(OnInnIncomeCollected);
         Subscribe<ReqHomeMap>(OnHomeMap);
@@ -768,6 +770,8 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <summary>Keeps passive camp markers while deployment still owns input and hides main controls.</summary>
     private void RefreshWorldMarkerCover()
     {
+        GetRuntime().SetWorldFeedbackVisible(facilityPages.Count == 0);
+
         bool gatheringOnly = facilityPages.Count == 1 && facilityPages.Contains(10011)
             && GetRuntime().IsGatheringPresented();
         bool covered = facilityPages.Count > 0 && !gatheringOnly;
@@ -800,6 +804,22 @@ public sealed partial class HomeSystem : RuntimeSystem
             return;
 
         XPluginUtility.FireEvent(new HospitalIncomePresentationFinished { request = message, succeeded = false });
+    }
+
+    /// <summary>Displays original player gold feedback after the actual hospital income commit.</summary>
+    /// <param name="message">Actual amount already credited.</param>
+    private void OnHospitalIncomeCollected(HospitalIncomeCollected message)
+    {
+        var runtime = GetRuntime();
+        runtime.ShowHospitalCollected(message.amount);
+    }
+
+    /// <summary>Retires hospital-owned movement before another hero action can install its route.</summary>
+    /// <param name="message">Current hospital scheduling attachment release.</param>
+    private void OnHospitalAttachmentReleased(HospitalAttachmentReleased message)
+    {
+        var runtime = GetRuntime();
+        runtime.ReleaseHospitalRoutes();
     }
 
     /// <summary>Delegates the original inn collection flight to the existing Home-owned Widget.</summary>

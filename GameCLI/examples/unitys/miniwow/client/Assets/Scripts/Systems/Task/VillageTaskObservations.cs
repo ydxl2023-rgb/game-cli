@@ -18,6 +18,10 @@ public static class VillageTaskObservations
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         foreach (var step in Config.Excel.villageTaskConfig.Values)
         {
+            var action = (HomeVillageAction)step.Action;
+            if (action == HomeVillageAction.Craft || action == HomeVillageAction.Heal)
+                continue;
+
             var task = Config.Excel.taskConfig[step.ID];
 
             var observation = new TaskProgressReported {

@@ -1,0 +1,644 @@
+{
+  "status": "passed",
+  "dataStatus": "passed",
+  "resourceStatus": "passed",
+  "missingAssets": [],
+  "checkedUtc": "2026-12-09T12:14:08.197916+00:00",
+  "scope": "Source Excel, complete original hospital configuration and installed resource references; computed price expectations are not runtime service or independent acceptance.",
+  "hospitalLevels": 200,
+  "hospitalGoods": 1050,
+  "costs": 200,
+  "conditions": 21,
+  "itemDefinitions": 13,
+  "approvedSixTierCorrections": 150,
+  "zeroSecondServices": 150,
+  "levelsByGoodsCount": {
+    "1": 10,
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10,
+    "6": 150
+  },
+  "finalPriceRange": [
+    50,
+    10350
+  ],
+  "priceAlgorithm": "Python stepwise float32 preview of original Mathf expression; not Native Mono precision",
+  "exactPriceVerification": "Compare original table inputs and Mathf.RoundToInt in the actual Unity runtime; seven half-value previews differ from Native Mono and are documented in MECHANISMS.md.",
+  "automaticTarget": 10,
+  "automaticBatchSeconds": 3.0,
+  "localizedTexts": [
+    {
+      "alias": "TEXT_HOSPITAL_AUTO_ON",
+      "numId": 92130160,
+      "localized": true
+    },
+    {
+      "alias": "TEXT_HOSPITAL_AUTO_OFF",
+      "numId": 92130161,
+      "localized": true
+    },
+    {
+      "alias": "TEXT_HOSPITAL_WAIT_FULL",
+      "numId": 92130162,
+      "localized": true
+    },
+    {
+      "alias": "TEXT_HOSPITAL_WAIT_MEDICINE",
+      "numId": 92130163,
+      "localized": true
+    },
+    {
+      "alias": "TEXT_HOSPITAL_WAIT_GOLD",
+      "numId": 92130164,
+      "localized": true
+    },
+    {
+      "alias": "TEXT_HOSPITAL_WAIT_BUSY",
+      "numId": 92130165,
+      "localized": true
+    },
+    {
+      "alias": "TEXT_HOSPITAL_WAIT_LOCKED",
+      "numId": 92130166,
+      "localized": true
+    },
+    {
+      "alias": "TEXT_HOSPITAL_PRODUCTION_REJECTED",
+      "numId": 92130167,
+      "localized": true
+    },
+    {
+      "alias": "TEXT_HOSPITAL_WAIT_HERO",
+      "numId": 92130168,
+      "localized": false
+    },
+    {
+      "alias": "TEXT_HOSPITAL_ITEM_COUNT",
+      "numId": 92130169,
+      "localized": true
+    }
+  ],
+  "representativeExpectations": [
+    {
+      "level": 1,
+      "capacity": 3,
+      "pricePercent": 0,
+      "cutSeconds": 1,
+      "goods": [
+        {
+          "productId": 77101,
+          "basePrice": 50,
+          "finalPrice": 50,
+          "seconds": 4,
+          "recoveryPercent": 100,
+          "originalResponseIndex": 4,
+          "approvedCorrection": false
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "capacity": 3,
+      "pricePercent": 3,
+      "cutSeconds": 1,
+      "goods": [
+        {
+          "productId": 77101,
+          "basePrice": 50,
+          "finalPrice": 52,
+          "seconds": 4,
+          "recoveryPercent": 100,
+          "originalResponseIndex": 4,
+          "approvedCorrection": false
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "capacity": 3,
+      "pricePercent": 30,
+      "cutSeconds": 2,
+      "goods": [
+        {
+          "productId": 77101,
+          "basePrice": 50,
+          "finalPrice": 65,
+          "seconds": 3,
+          "recoveryPercent": 80,
+          "originalResponseIndex": 3,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77102,
+          "basePrice": 99,
+          "finalPrice": 129,
+          "seconds": 9,
+          "recoveryPercent": 100,
+          "originalResponseIndex": 4,
+          "approvedCorrection": false
+        }
+      ]
+    },
+    {
+      "level": 21,
+      "capacity": 3,
+      "pricePercent": 60,
+      "cutSeconds": 3,
+      "goods": [
+        {
+          "productId": 77101,
+          "basePrice": 50,
+          "finalPrice": 80,
+          "seconds": 2,
+          "recoveryPercent": 50,
+          "originalResponseIndex": 2,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77102,
+          "basePrice": 99,
+          "finalPrice": 158,
+          "seconds": 8,
+          "recoveryPercent": 80,
+          "originalResponseIndex": 3,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77103,
+          "basePrice": 273,
+          "finalPrice": 437,
+          "seconds": 9,
+          "recoveryPercent": 100,
+          "originalResponseIndex": 4,
+          "approvedCorrection": false
+        }
+      ]
+    },
+    {
+      "level": 31,
+      "capacity": 3,
+      "pricePercent": 90,
+      "cutSeconds": 4,
+      "goods": [
+        {
+          "productId": 77101,
+          "basePrice": 50,
+          "finalPrice": 95,
+          "seconds": 1,
+          "recoveryPercent": 15,
+          "originalResponseIndex": 1,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77102,
+          "basePrice": 99,
+          "finalPrice": 188,
+          "seconds": 7,
+          "recoveryPercent": 50,
+          "originalResponseIndex": 2,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77103,
+          "basePrice": 273,
+          "finalPrice": 519,
+          "seconds": 8,
+          "recoveryPercent": 80,
+          "originalResponseIndex": 3,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77104,
+          "basePrice": 508,
+          "finalPrice": 965,
+          "seconds": 9,
+          "recoveryPercent": 100,
+          "originalResponseIndex": 4,
+          "approvedCorrection": false
+        }
+      ]
+    },
+    {
+      "level": 41,
+      "capacity": 3,
+      "pricePercent": 120,
+      "cutSeconds": 4,
+      "goods": [
+        {
+          "productId": 77101,
+          "basePrice": 50,
+          "finalPrice": 110,
+          "seconds": 1,
+          "recoveryPercent": 5,
+          "originalResponseIndex": 0,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77102,
+          "basePrice": 99,
+          "finalPrice": 218,
+          "seconds": 7,
+          "recoveryPercent": 15,
+          "originalResponseIndex": 1,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77103,
+          "basePrice": 273,
+          "finalPrice": 601,
+          "seconds": 8,
+          "recoveryPercent": 50,
+          "originalResponseIndex": 2,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77104,
+          "basePrice": 508,
+          "finalPrice": 1118,
+          "seconds": 9,
+          "recoveryPercent": 80,
+          "originalResponseIndex": 3,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77105,
+          "basePrice": 960,
+          "finalPrice": 2112,
+          "seconds": 10,
+          "recoveryPercent": 100,
+          "originalResponseIndex": 4,
+          "approvedCorrection": false
+        }
+      ]
+    },
+    {
+      "level": 51,
+      "capacity": 3,
+      "pricePercent": 150,
+      "cutSeconds": 5,
+      "goods": [
+        {
+          "productId": 77101,
+          "basePrice": 50,
+          "finalPrice": 125,
+          "seconds": 0,
+          "recoveryPercent": 5,
+          "originalResponseIndex": -1,
+          "approvedCorrection": true
+        },
+        {
+          "productId": 77102,
+          "basePrice": 99,
+          "finalPrice": 248,
+          "seconds": 6,
+          "recoveryPercent": 5,
+          "originalResponseIndex": 0,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77103,
+          "basePrice": 273,
+          "finalPrice": 682,
+          "seconds": 7,
+          "recoveryPercent": 15,
+          "originalResponseIndex": 1,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77104,
+          "basePrice": 508,
+          "finalPrice": 1270,
+          "seconds": 8,
+          "recoveryPercent": 50,
+          "originalResponseIndex": 2,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77105,
+          "basePrice": 960,
+          "finalPrice": 2400,
+          "seconds": 9,
+          "recoveryPercent": 80,
+          "originalResponseIndex": 3,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77106,
+          "basePrice": 1485,
+          "finalPrice": 3712,
+          "seconds": 10,
+          "recoveryPercent": 100,
+          "originalResponseIndex": 4,
+          "approvedCorrection": false
+        }
+      ]
+    },
+    {
+      "level": 200,
+      "capacity": 3,
+      "pricePercent": 597,
+      "cutSeconds": 5,
+      "goods": [
+        {
+          "productId": 77101,
+          "basePrice": 50,
+          "finalPrice": 348,
+          "seconds": 0,
+          "recoveryPercent": 5,
+          "originalResponseIndex": -1,
+          "approvedCorrection": true
+        },
+        {
+          "productId": 77102,
+          "basePrice": 99,
+          "finalPrice": 690,
+          "seconds": 6,
+          "recoveryPercent": 5,
+          "originalResponseIndex": 0,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77103,
+          "basePrice": 273,
+          "finalPrice": 1903,
+          "seconds": 7,
+          "recoveryPercent": 15,
+          "originalResponseIndex": 1,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77104,
+          "basePrice": 508,
+          "finalPrice": 3541,
+          "seconds": 8,
+          "recoveryPercent": 50,
+          "originalResponseIndex": 2,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77105,
+          "basePrice": 960,
+          "finalPrice": 6691,
+          "seconds": 9,
+          "recoveryPercent": 80,
+          "originalResponseIndex": 3,
+          "approvedCorrection": false
+        },
+        {
+          "productId": 77106,
+          "basePrice": 1485,
+          "finalPrice": 10350,
+          "seconds": 10,
+          "recoveryPercent": 100,
+          "originalResponseIndex": 4,
+          "approvedCorrection": false
+        }
+      ]
+    }
+  ],
+  "sourceWorkbookDimensionNotes": [
+    {
+      "part": "xl/worksheets/sheet1.xml",
+      "declared": "A1:C714",
+      "actualLastRow": 802,
+      "consequence": "streaming dimension-limited readers can omit real appended rows"
+    }
+  ],
+  "emptyStringExportNormalizations": [
+    {
+      "table": "HomeBuildingItem",
+      "id": 77001,
+      "field": "SmallIconPath",
+      "source": null,
+      "exported": "",
+      "mechanism": "Existing e2cs expands an absent interior string cell when later fields are populated"
+    },
+    {
+      "table": "HomeBuildingItem",
+      "id": 77002,
+      "field": "SmallIconPath",
+      "source": null,
+      "exported": "",
+      "mechanism": "Existing e2cs expands an absent interior string cell when later fields are populated"
+    },
+    {
+      "table": "HomeBuildingItem",
+      "id": 77003,
+      "field": "SmallIconPath",
+      "source": null,
+      "exported": "",
+      "mechanism": "Existing e2cs expands an absent interior string cell when later fields are populated"
+    },
+    {
+      "table": "HomeBuildingItem",
+      "id": 77004,
+      "field": "SmallIconPath",
+      "source": null,
+      "exported": "",
+      "mechanism": "Existing e2cs expands an absent interior string cell when later fields are populated"
+    },
+    {
+      "table": "HomeBuildingItem",
+      "id": 77005,
+      "field": "SmallIconPath",
+      "source": null,
+      "exported": "",
+      "mechanism": "Existing e2cs expands an absent interior string cell when later fields are populated"
+    },
+    {
+      "table": "HomeBuildingItem",
+      "id": 77006,
+      "field": "SmallIconPath",
+      "source": null,
+      "exported": "",
+      "mechanism": "Existing e2cs expands an absent interior string cell when later fields are populated"
+    }
+  ],
+  "resources": [
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/big_gold.png",
+      "sha256": "ca5fe7cdd64bd039d9ab45f317d079ec112e206f8e286fcd0f02fed24529fb8f",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\big_gold.png",
+      "sourceSha256": "ca5fe7cdd64bd039d9ab45f317d079ec112e206f8e286fcd0f02fed24529fb8f",
+      "metaSha256": "0bbf5ee61c9f2375318fa1ed0e547bf7136c434fad8d9d11b747326a5378ddb7",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/HpMaterial_1.png",
+      "sha256": "87271758396c0137a4f9dc191f8dd58f54e40382dbe5aa10cd3daa925c03ca67",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\HpMaterial_1.png",
+      "sourceSha256": "87271758396c0137a4f9dc191f8dd58f54e40382dbe5aa10cd3daa925c03ca67",
+      "metaSha256": "977bc99a3f5869d2ae1613a085b3942f92560c9d0dba3084a1ef27f255ace177",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/HpMaterial_2.png",
+      "sha256": "17e5ec39dbacdbaf3dcf706f4658d6f8ca8dc5f057937a1379b52f6c20be2077",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\HpMaterial_2.png",
+      "sourceSha256": "17e5ec39dbacdbaf3dcf706f4658d6f8ca8dc5f057937a1379b52f6c20be2077",
+      "metaSha256": "859281aaa8baf235f8cdad900e85c92de995a81ba56d2cd633b0cfbad8a78476",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/HpMaterial_3.png",
+      "sha256": "1126284f86ca6bf246e99acfde4179a1d8864b26cfbf217fe76cb07bcb2b14e5",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\HpMaterial_3.png",
+      "sourceSha256": "1126284f86ca6bf246e99acfde4179a1d8864b26cfbf217fe76cb07bcb2b14e5",
+      "metaSha256": "9d0b2ee83cf34ef1b1d4e2bb77882b395a910be46fb19efe0a3bbee778a3d48b",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/HpMaterial_4.png",
+      "sha256": "66286f9d5371d71a090f1a4077071613646cdb9fe8eb9abd2ef6cf54038329a9",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\HpMaterial_4.png",
+      "sourceSha256": "66286f9d5371d71a090f1a4077071613646cdb9fe8eb9abd2ef6cf54038329a9",
+      "metaSha256": "b649978bdf6c2c45d95932133b05184af8263f8aa08c305ef374479fab8ae178",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/HpMaterial_5.png",
+      "sha256": "4a57b3b1e0d00173fe367a8e5c5363c5f90416b9edc3d49682411cbcfb1531fa",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\HpMaterial_5.png",
+      "sourceSha256": "4a57b3b1e0d00173fe367a8e5c5363c5f90416b9edc3d49682411cbcfb1531fa",
+      "metaSha256": "4d9d3019182660c5fec1ba48861ad3d148d4aeaf05c178e5645e98124284aec7",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/HpMaterial_6.png",
+      "sha256": "89e7e9c40abf9a05f76d9d110eb4f8060a9b61bd3bb9736db7d041367008e010",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\HpMaterial_6.png",
+      "sourceSha256": "89e7e9c40abf9a05f76d9d110eb4f8060a9b61bd3bb9736db7d041367008e010",
+      "metaSha256": "7da85b29ba71da65867df689891e0197a97291ec404711f1be8823c77a2811ea",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/HpItem_1.png",
+      "sha256": "887a8933d17814149a2de1917f54e441833ef5ad4f7dd64bb7bf76a7492803cc",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\HpItem_1.png",
+      "sourceSha256": "887a8933d17814149a2de1917f54e441833ef5ad4f7dd64bb7bf76a7492803cc",
+      "metaSha256": "1fd8588e493b7421aeea4fc66ea6ab7592f3135d6522d879880bd671ddccb748",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/HpItem_2.png",
+      "sha256": "b821c30de5cbe00d3e3e4219e4fcb8596b4572d552bd600be004c226e68b1a35",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\HpItem_2.png",
+      "sourceSha256": "b821c30de5cbe00d3e3e4219e4fcb8596b4572d552bd600be004c226e68b1a35",
+      "metaSha256": "a2f3da6dc98a5b4a46ef3d0d33814c49b6901d38d212b20461431ee561fc105b",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/HpItem_3.png",
+      "sha256": "a5f29c9bb56557b8e8efd507a6d53ea53d7798229108abaa63e5cb5cf6111bf6",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\HpItem_3.png",
+      "sourceSha256": "a5f29c9bb56557b8e8efd507a6d53ea53d7798229108abaa63e5cb5cf6111bf6",
+      "metaSha256": "915da25698efb820ef5ee53d1f164b8e575c0d2e5e0fd9ddaa3861350626383e",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/HpItem_4.png",
+      "sha256": "1a34545b4c0f03aa51dc322521fe6f276313aec2eb8c2bad0a40d816a11cf431",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\HpItem_4.png",
+      "sourceSha256": "1a34545b4c0f03aa51dc322521fe6f276313aec2eb8c2bad0a40d816a11cf431",
+      "metaSha256": "3847ac0b2446f237c18af00bd5874edd5aac839acbfcffcfea9821de523bce28",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/HpItem_5.png",
+      "sha256": "d56c0bbe09829cf05baebbf933d6158d447d08b6342b6f8055a33661f640a075",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\HpItem_5.png",
+      "sourceSha256": "d56c0bbe09829cf05baebbf933d6158d447d08b6342b6f8055a33661f640a075",
+      "metaSha256": "9be772bf62fc7c38ef0f5d7c7703cbb76bf0601e584a988e43a75e57dcace97b",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Icons/HpItem_6.png",
+      "sha256": "b1024f224ea66e05acc79ae22efe6d078ccd249650f781ac914ebbc9a6cae9d3",
+      "sourcePath": "extracted-resources\\fairygui\\CommonIcon\\HpItem_6.png",
+      "sourceSha256": "b1024f224ea66e05acc79ae22efe6d078ccd249650f781ac914ebbc9a6cae9d3",
+      "metaSha256": "5e376a751a63d29e8715d636ade872788482ff294c347cdf51f17dd024f6b376",
+      "spriteImportDeclared": "Single Sprite",
+      "nativeSpriteLoadRequiresSeparateVerification": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propHomeBuilding.xlsx",
+      "sha256": "0134752e8eef36408eefe5f7e633905920691a9645809255870d8fa6f591c399"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propCommonText.xlsx",
+      "sha256": "16d4ca39da5c7c9a19902de3f01c546ee6f926bb8f257ce9285858469309b8a8"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\config-study\\tables\\tbbuilding.json",
+      "sha256": "bc531472d1b5a30321a1e03f1328f581889df774434cd84b28c233ee539f0d06"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\config-study\\tables\\tbbuildinglevel.json",
+      "sha256": "ec5cb0bb267735e70f6b992f4e8be1d0237a81f87c64840a7e3ffb20846a5a12"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\config-study\\tables\\tbfeatureunlock.json",
+      "sha256": "2e3f27639a352290a2007d12c49b5aa8a05acff1f833a41225a2a7088c57f06e"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\config-study\\tables\\tbglobal.json",
+      "sha256": "2f5c4cecdce81447ee7fc25b226f02be0e5c4054e3fa76f156337d9aae570368"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\config-study\\tables\\tbitem.json",
+      "sha256": "23f16c6cf10d4aab341180a641de1807ace6a64a4045ede20e2cc6ef41d7ebbd"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\HomeBuildingConfig.bytes",
+      "sha256": "ca89c57162e4fa03e401ed0f30db2be593afc518dcdd71aa3d7caf2c9b256b40"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\HomeBuildingLevelConfig.bytes",
+      "sha256": "67b1ef9e2b7e4a7f2f50fad93d7c87797c1adc170c9e60b02a8790be71649dde"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\HomeBuildingCostConfig.bytes",
+      "sha256": "130c937129c0dcb53e1d0b657991f99373bd83c5414f2985630c75349dca5f74"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\HomeBuildingConditionConfig.bytes",
+      "sha256": "521273d570e291080a7117a393e74c06d26ed7ac7abefb09ba934477d3a8a204"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\HomeBuildingGoodsConfig.bytes",
+      "sha256": "17c310d1b1848829177a33c39b4232015b1738855d1b9d97afa75470ec474403"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\HomeBuildingItemConfig.bytes",
+      "sha256": "3ab9cc2f8a716054c47e6e20557e0089de15341fd7c72954999042b08896e3c8"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\HomeHospitalSettingConfig.bytes",
+      "sha256": "9d2e7e79c4387f52c2bded848e88d550d1eb88b0149bb8ca10b58bfb544043f8"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\CommonTextConfig.bytes",
+      "sha256": "0813ffa32839a939167ccc61d3366b50c47565574b71dad90475c463b8f194d3"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\LanguageConfig.bytes",
+      "sha256": "333c3a9dd8d4cbc458cc7eb9ebe01ed2d7d671cf6298d6a0805d00d41afc983c"
+    }
+  ]
+}

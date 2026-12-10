@@ -1,0 +1,221 @@
+{
+  "reviewer": "R2",
+  "candidate": "early02",
+  "wholeSystemAccepted": false,
+  "report": "EARLY02-MEDIA-REVIEW-R2.md",
+  "videos": [
+    {
+      "candidate": "early02",
+      "label": "early02-inn-food",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\4cc37b00c0114e69ab2ad1a869b4ef65",
+      "sourceIndexSHA256": "94d7c3c93c065c89a332f7652df8429098c02d6a95b089c42c11b6d44fcde84c",
+      "verifiedSourceFiles": 381,
+      "sourceMismatches": [],
+      "frames": 378,
+      "sourceFirst": 0.00365257263,
+      "sourceLast": 39.302124,
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\early02\\early02-inn-food.mp4",
+      "sha256": "50e631cfea5dcc53fd167b814f608fc42a4e4860874d1faa3c0794e45aa7ef46",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "378"
+          }
+        ],
+        "format": {
+          "duration": "39.320000"
+        }
+      },
+      "orientation": "vflip only because raw JPEG proven D3D vertical inversion; original source preserved",
+      "timeModel": "existing TSV VFR concat with B frames disabled, exact timestamps remain TSV; no omitted gaps",
+      "command": [
+        "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+        "-y",
+        "-v",
+        "error",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\early02\\early02-inn-food.concat.txt",
+        "-vf",
+        "vflip",
+        "-fps_mode",
+        "vfr",
+        "-c:v",
+        "libx264",
+        "-bf",
+        "0",
+        "-preset",
+        "fast",
+        "-crf",
+        "23",
+        "-pix_fmt",
+        "yuv420p",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\early02\\early02-inn-food.mp4"
+      ]
+    },
+    {
+      "candidate": "early02",
+      "label": "early02-medicine",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\fb48d4742caa48278bebc372c46343e6",
+      "sourceIndexSHA256": "4a3c1c5d3e6adbdf233eadd65ed795a1624d69ddbc8514bc3ab21f1e2407201f",
+      "verifiedSourceFiles": 254,
+      "sourceMismatches": [],
+      "frames": 251,
+      "sourceFirst": 0.0378332138,
+      "sourceLast": 18.09318,
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\early02\\early02-medicine.mp4",
+      "sha256": "5c33c458858fd53a602169bade9c49e2d5b817c14edaec1929420bba572aa071",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "251"
+          }
+        ],
+        "format": {
+          "duration": "18.080000"
+        }
+      },
+      "orientation": "vflip only because raw JPEG proven D3D vertical inversion; original source preserved",
+      "timeModel": "existing TSV VFR concat with B frames disabled, exact timestamps remain TSV; no omitted gaps",
+      "command": [
+        "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+        "-y",
+        "-v",
+        "error",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\early02\\early02-medicine.concat.txt",
+        "-vf",
+        "vflip",
+        "-fps_mode",
+        "vfr",
+        "-c:v",
+        "libx264",
+        "-bf",
+        "0",
+        "-preset",
+        "fast",
+        "-crf",
+        "23",
+        "-pix_fmt",
+        "yuv420p",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\early02\\early02-medicine.mp4"
+      ]
+    },
+    {
+      "candidate": "early02",
+      "label": "early02-nonprimary-chain",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\543dc7d70cce4cf2908d1f802f3cedaa",
+      "sourceIndexSHA256": "4ec7967a4914612a6b0bdd89bc1d2cfa940b499b979af3c5b9c37b6c37fe4462",
+      "verifiedSourceFiles": 500,
+      "sourceMismatches": [],
+      "frames": 497,
+      "sourceFirst": 0.08320618,
+      "sourceLast": 55.12889,
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\early02\\early02-nonprimary-chain.mp4",
+      "sha256": "80f2416ad3ff5db10e279db9061ebf16089d5c995563cbf09a5b4a72aa089190",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "497"
+          }
+        ],
+        "format": {
+          "duration": "55.080000"
+        }
+      },
+      "orientation": "vflip only; original source preserved",
+      "timeModel": "existing TSV VFR concat, B frames disabled, exact time remains TSV; no omissions",
+      "command": [
+        "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+        "-y",
+        "-v",
+        "error",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\early02\\early02-nonprimary-chain.concat.txt",
+        "-vf",
+        "vflip",
+        "-fps_mode",
+        "vfr",
+        "-c:v",
+        "libx264",
+        "-bf",
+        "0",
+        "-preset",
+        "fast",
+        "-crf",
+        "23",
+        "-pix_fmt",
+        "yuv420p",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\early02\\early02-nonprimary-chain.mp4"
+      ]
+    }
+  ],
+  "independentDeclaredInputDiff": [
+    {
+      "path": "/recruit/health/129",
+      "before": null,
+      "after": 50
+    }
+  ],
+  "visibleVerified": [
+    "first recipe material list visible",
+    "three successful material flights",
+    "shared production progress",
+    "real nonprimary model walk and interior disappearance",
+    "hospital yellow gold +50 at42.7",
+    "health red-heart +50percent at46.8",
+    "same model exit and next action"
+  ],
+  "functionalValuesAreNotVideo": [
+    "wallet payment",
+    "inventory decrement",
+    "health change",
+    "exact persisted deadline",
+    "visit and receipt identity",
+    "next dispatch Departing"
+  ],
+  "openMediaCoverage": [
+    "multi-patient UI",
+    "hospital collection/player gold float",
+    "multi-recipe concurrent flights",
+    "material bubble and source qualification",
+    "1920/2400/safe-area and roundtrip",
+    "restart/unload cleanup"
+  ],
+  "atlasCountsViewed": {
+    "medicine": 4,
+    "inn-food": 2,
+    "nonprimary-chain": 4
+  },
+  "fullFramesViewed": {
+    "medicine": 0,
+    "inn-food": 0,
+    "nonprimary-chain": [
+      42.7,
+      46.8
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "status": "passed",
+  "changes": [
+    {
+      "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+      "before": {
+        "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+        "bytes": 52093,
+        "sha256": "057b546e8136ee78a5e94b593e58c6b9f5cfb44f7b6f3d5a78f53b8ffa4e02b8"
+      },
+      "after": {
+        "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+        "bytes": 52095,
+        "sha256": "6be437b68a94b1e581a30b307f0bd89800d9552a7ba2366bffc243efc30747c4"
+      }
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowHospitalWorldSetup.cs",
+      "before": {
+        "path": "client/Assets/Editor/MiniwowHospitalWorldSetup.cs",
+        "bytes": 15826,
+        "sha256": "45ffec963fb94c7f061dd0b59bf4eeb460f24aaa518b0258ec0d8c8db5b8ae4f"
+      },
+      "after": {
+        "path": "client/Assets/Editor/MiniwowHospitalWorldSetup.cs",
+        "bytes": 16273,
+        "sha256": "cbb07d3e96a5e71d0b73402dc449a834444a99baea4d3a44d4865ba4ee993627"
+      }
+    },
+    {
+      "path": "client/Assets/Scenes/Home.unity",
+      "before": {
+        "path": "client/Assets/Scenes/Home.unity",
+        "bytes": 2603988,
+        "sha256": "b5c65271396d5b975ceffb8617b2cc3c3da7eeaf4efeed2217afb347ec7a5ea7"
+      },
+      "after": {
+        "path": "client/Assets/Scenes/Home.unity",
+        "bytes": 2604345,
+        "sha256": "a710af2c6563c48a676fc1f0211d89eb0b192d575cee5e2f781328a88725dc90"
+      }
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeRuntime.cs",
+      "before": {
+        "path": "client/Assets/Scripts/Systems/Home/HomeRuntime.cs",
+        "bytes": 16086,
+        "sha256": "5e96ee6cef4b2582f7477ac2a1446a415e9f2bfe989edd7c7640e55c5f68ca60"
+      },
+      "after": {
+        "path": "client/Assets/Scripts/Systems/Home/HomeRuntime.cs",
+        "bytes": 16460,
+        "sha256": "956396e9eb1a136d69c92d0d1f2d16c5544491f4631d5be2082ec8a24dc001a1"
+      }
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "before": {
+        "path": "client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+        "bytes": 34353,
+        "sha256": "fb6768ad97de91794fc15e5e9fc7f745073c6be4080582a60d9ce6a90aadee23"
+      },
+      "after": {
+        "path": "client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+        "bytes": 34433,
+        "sha256": "f068f747c37607a5998a0847d89b0eda9fcbea9ad2019a4450bd535d96ce882b"
+      }
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeHospitalWorldView.cs",
+      "before": {
+        "path": "client/Assets/Scripts/Systems/Home/Scene/HomeHospitalWorldView.cs",
+        "bytes": 10810,
+        "sha256": "5b9095c37a391f1248f124adc4f1655e5a6d10c728d61c024841ff17dab3446f"
+      },
+      "after": {
+        "path": "client/Assets/Scripts/Systems/Home/Scene/HomeHospitalWorldView.cs",
+        "bytes": 11306,
+        "sha256": "5a38e9fffb9a235ea4b9e6758f1bf94dceddc11edc284d8237124e04ea77f79e"
+      }
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+      "before": {
+        "path": "client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+        "bytes": 40039,
+        "sha256": "9b064847a7076fffa9645a5a7c75944326fa806575777ba1385341755443a066"
+      },
+      "after": {
+        "path": "client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+        "bytes": 40368,
+        "sha256": "00318c9653297e8acc396141c10a1eb702cb6b1778fc12da3fa9f048579b5616"
+      }
+    }
+  ],
+  "policyDependenciesUnchanged": true,
+  "sourceChecks": [
+    {
+      "report": "candidate05-pre-freeze-style.json",
+      "sources": 6,
+      "mismatches": [],
+      "errors": []
+    },
+    {
+      "report": "candidate05-editor-author-style.json",
+      "sources": 2,
+      "mismatches": [],
+      "errors": []
+    },
+    {
+      "report": "candidate05-code.json",
+      "sources": 237,
+      "mismatches": [],
+      "errors": []
+    },
+    {
+      "report": "candidate05-hospital-code.json",
+      "sources": 16,
+      "mismatches": [],
+      "errors": []
+    },
+    {
+      "report": "candidate05-architecture.json",
+      "sources": 288,
+      "mismatches": [],
+      "errors": []
+    }
+  ],
+  "sceneBinding": {
+    "canvasGroupFileId": 1024284039,
+    "rootFileId": 1024284036,
+    "active": true,
+    "alpha": 1,
+    "interactable": false,
+    "blocksRaycasts": false,
+    "serializedVisibilityReferences": 1
+  },
+  "nativeDryWritePreservedFields": [
+    "sceneGuid",
+    "wait",
+    "healing",
+    "interior",
+    "hospitalBubble",
+    "innPresentationRetained",
+    "heroIds"
+  ],
+  "limits": "Scene binding and raw dry/write fields verified; byte-exact reverse-delta proof is tracked separately."
+}

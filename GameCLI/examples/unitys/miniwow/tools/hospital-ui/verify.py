@@ -1,4 +1,4 @@
-"""Verify e2cs output, preserving hospital gaps and the approved six-food inn correction."""
+"""Verify e2cs output, preserving raw gaps and the approved six-tier hospital and inn corrections."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -16,10 +16,14 @@ def main():
     source_directory = ROOT/'research/config-study/tables'
     original = [r for r in json.loads((source_directory/'tbbuildinglevel.json').read_text())
                 if r['ID']//1000 in (60017,60018)]
-    # Only the inn's oldest good in the six-good rows received the 2026-12-08 correction.
+    # Keep the raw negative-index evidence; both systems now have explicit, separate local approval.
     approved_inn_recovery = {row['ID']*10+1 for row in original
                              if row['ID']//1000 == 60017 and len(row['Effect']['Goods']) == 6}
     assert len(approved_inn_recovery) == 150
+    approved_hospital_recovery = {row['ID']*10+1 for row in original
+                                  if row['ID']//1000 == 60018 and len(row['Effect']['Goods']) == 6}
+    assert len(approved_hospital_recovery) == 150
+    approved_recovery = approved_inn_recovery | approved_hospital_recovery
     actual = {}
     for source in manifest['sources']:
         assert hashlib.sha256((ROOT/source['path']).read_bytes()).hexdigest() == source['sha256'], source['path']
@@ -33,7 +37,7 @@ def main():
                 if isinstance(value, str):
                     value = value.replace('Assets/Data/Widgets/BattleEntry/', 'Assets/Data/Widgets/Battle/')
                 if (sheet['name'] == 'HomeBuildingGoods' and column[0] == 'RecoveryPercent'
-                        and row[0] in approved_inn_recovery):
+                        and row[0] in approved_recovery):
                     assert value in (-1, 5)
                     value = 5
                 assert exported[column[0]] == value, (sheet['name'], row[0], column[0])
@@ -60,14 +64,14 @@ def main():
             position = len(response)-len(goods)+index
             if position < 0:
                 failures.append(product['ID'])
-                assert product['RecoveryPercent'] == (5 if product['ID'] in approved_inn_recovery else -1)
+                assert product['RecoveryPercent'] == (5 if product['ID'] in approved_recovery else -1)
             else:
                 assert product['RecoveryPercent']==response[position]
     assert sorted(failures) == sorted(r['goodsID'] for r in manifest['unresolved'])
     # Historical manifests keep raw -1 evidence; new provenance marks only the approved local resolution.
     for evidence in manifest['unresolved']:
         if evidence.get('resolved'):
-            assert evidence['goodsID'] in approved_inn_recovery
+            assert evidence['goodsID'] in approved_recovery
             assert evidence['responseIndex'] == -1 and evidence['recoveryPercent'] == 5
     inn = actual['HomeBuildingGoods']['600170011']
     assert inn['RecoveryPercent']==100 and inn['ServiceBasePrice']==17
@@ -90,9 +94,11 @@ def main():
                   firstLevel=dict(repairGold=280,serviceGold=50,useSeconds=4,recoveryPercent=100),
                   originalNegativeIndexGoods=len(failures),
                   approvedInnRecoveryCorrections=len(approved_inn_recovery),
-                  unresolvedOriginalGoods=len(failures)-len(approved_inn_recovery),
-                  limitation='Hospital level 51-200 first-good recovery remains unresolved; inn uses the '
-                             '2026-12-08 approved six-food mapping. Configuration validation is not runtime acceptance.')
+                  approvedHospitalRecoveryCorrections=len(approved_hospital_recovery),
+                  unresolvedOriginalGoods=len(failures)-len(approved_recovery),
+                  limitation='Original six-tier negative-index evidence retained; hospital uses the '
+                             '2026-12-09 approved mapping, inn the 2026-12-08 mapping. '
+                             'Configuration validation is not runtime acceptance.')
     (DIRECTORY/'configuration-validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False))
 

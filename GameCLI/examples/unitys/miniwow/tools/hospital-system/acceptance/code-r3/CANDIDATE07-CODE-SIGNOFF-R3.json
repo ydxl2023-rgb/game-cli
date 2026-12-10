@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "miniwow-hospital-code-signoff/1",
+  "reviewer": "/root/hospital_code_r3",
+  "candidate": "candidate07",
+  "candidateManifestSha256": "84050d88e3a3852ec332ff77545a17197e851785661495d6a1535b05e8bf0042",
+  "signedUtc": "2026-12-09T14:05:47.493782+00:00",
+  "category": "code-conventions-and-reviewed-static-contracts",
+  "status": "passed",
+  "closedDefects": [
+    "H-R3-01",
+    "H-R3-02",
+    "H-R2-12 (static lifecycle contract)"
+  ],
+  "functionalitySigned": false,
+  "originalProcessAndUiDynamicsSigned": false,
+  "unityOrArchiveOperations": false,
+  "productWrites": false,
+  "evidence": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate07-manifest-check.json",
+      "sha256": "5a927161854d42f7aea2c2a1067014f29464eba3891ec736c59589419c3b8334"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate07-delta-verification.json",
+      "sha256": "5dd19beb5dd6329ca9a6020ab3dc5815eeeef51cb1b12eaf16aeedb851f1772d"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate07-prefab-scope.json",
+      "sha256": "bee742a9b1fe1481da26ac0a2a542e2962a6aef7d3a99c2ef9fbd93f9c59944d"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate07-code.json",
+      "sha256": "622385059f8a9a70cc8d869924d8c7b7f4a2aac61caee3449c06c74c4b79789a"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate07-hospital-code.json",
+      "sha256": "3d7b00ee5a1f7e61c5fcc6c0f865c99c3d4dc3a3c68f2fc46f1428961418b376"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate07-architecture.json",
+      "sha256": "fd51ac4f0b5516da174cb2b577d82ac1793ab0e71b49ac9c599425e748222f58"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate07-editor-author-style.json",
+      "sha256": "4ed9d26fef7ea524a2dce025ae48c21323a68945ac1cfaa04dd364349c4a70d8"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\CANDIDATE07-CODE-SIGNOFF-R3.md",
+      "sha256": "a24ae05389d0db6a4ff0d1415a2fcde9ea00441b22481ab418f7acc396d0f51f"
+    }
+  ],
+  "limits": [
+    "Only actual static methods and dependency coverage documented in reports apply.",
+    "Native prefab records, original decoration and Metadata references were read; no live Inspector or UI geometry operation by R3.",
+    "H-R2-14 actual adaptation and all function/UI/media/archive gates remain R/R2 responsibilities."
+  ]
+}

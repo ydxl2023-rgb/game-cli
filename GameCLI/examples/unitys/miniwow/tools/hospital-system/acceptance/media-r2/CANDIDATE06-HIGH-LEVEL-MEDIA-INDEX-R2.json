@@ -1,0 +1,137 @@
+{
+  "candidate": "candidate06",
+  "status": "H19-actual-high-level-page-passed",
+  "completeUIDynamicSignoff": false,
+  "frames": [
+    6.1
+  ],
+  "scanAtlasesViewedPerVideo": 1,
+  "inspectViewedPerVideo": [
+    [
+      5.4,
+      6.5
+    ]
+  ],
+  "sources": {
+    "50": {
+      "candidate": "candidate06",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-211104-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\8c20b3033e1946e19033bacf8c98105f",
+      "sourceManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-211104-party-hospital-boundary\\003-levels-actual-native-operations-raw-manifest.json",
+      "verifiedSourceFiles": 111,
+      "sourceMismatches": [],
+      "frames": 108,
+      "sourceIndexSHA256": "3017fe1ef07439f0e8bb7c9c7232042d6d837f27e78e90a5bfa645e1c39b2fc1",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate06-matrix\\candidate06-level50.mp4",
+      "sha256": "47445e83caea793bb43c6b00638bfcacf0afce65f99b05105a37ea580ab4d358",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "108"
+          }
+        ],
+        "format": {
+          "duration": "7.360000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, no gaps omitted"
+    },
+    "60": {
+      "candidate": "candidate06",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-211134-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\56a2ba6029ac4a2c98f2bd327b2e595d",
+      "sourceManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-211134-party-hospital-boundary\\003-levels-actual-native-operations-raw-manifest.json",
+      "verifiedSourceFiles": 116,
+      "sourceMismatches": [],
+      "frames": 113,
+      "sourceIndexSHA256": "a631af565c0ae1e29aedc1a32939f4c1f710f1656be3e8e396ecf8010acd854b",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate06-matrix\\candidate06-level60.mp4",
+      "sha256": "3d0a252cf102cc8d20ba675a5b8103bb20f5d67dbe68178987ad64e092f36613",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "113"
+          }
+        ],
+        "format": {
+          "duration": "8.040000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, no gaps omitted"
+    },
+    "200": {
+      "candidate": "candidate06",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-211204-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\710c7206097c4ff2b08d9562a8d0e572",
+      "sourceManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-211204-party-hospital-boundary\\003-levels-actual-native-operations-raw-manifest.json",
+      "verifiedSourceFiles": 103,
+      "sourceMismatches": [],
+      "frames": 100,
+      "sourceIndexSHA256": "2a3434a3f6c73ed0faa553351f46a53cadf75d4b4dc30b18fba8e068fa1152a7",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate06-matrix\\candidate06-level200.mp4",
+      "sha256": "72cf8f8674f79a8fd2140af12ebf82836247e988fdbd946e3d55504bf3b9cbde",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "100"
+          }
+        ],
+        "format": {
+          "duration": "6.920000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, no gaps omitted"
+    }
+  },
+  "requirements": {
+    "50": {
+      "accepted": false,
+      "buildingId": 60018,
+      "currentLevel": 50,
+      "expectedLevel": 50,
+      "requirement": {
+        "ID": 600180511,
+        "OwnerKind": 2,
+        "OwnerID": 60018051,
+        "Type": 1,
+        "Value": 6,
+        "DescriptionTextID": 30531
+      },
+      "insufficient": false,
+      "liveUnchanged": true,
+      "preferencesUnchanged": true
+    },
+    "60": {
+      "accepted": false,
+      "buildingId": 60018,
+      "currentLevel": 60,
+      "expectedLevel": 60,
+      "requirement": {
+        "ID": 600180611,
+        "OwnerKind": 2,
+        "OwnerID": 60018061,
+        "Type": 1,
+        "Value": 7,
+        "DescriptionTextID": 30532
+      },
+      "insufficient": false,
+      "liveUnchanged": true,
+      "preferencesUnchanged": true
+    }
+  }
+}

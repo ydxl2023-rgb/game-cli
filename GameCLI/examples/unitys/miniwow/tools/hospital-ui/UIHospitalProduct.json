@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIHospitalProduct",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "UIHospitalProduct",
+      "name": "UIHospitalProduct",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 184.5,
+        "height": 264.0
+      },
+      "children": [
+        {
+          "id": "Select",
+          "name": "Select",
+          "element": "Button",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 184.5,
+            "height": 264.0
+          },
+          "children": [
+            {
+              "id": "Frame",
+              "name": "Frame",
+              "element": "Image",
+              "rect": {
+                "x": 12.0,
+                "y": 15.0,
+                "width": 162.0,
+                "height": 162.0
+              },
+              "children": []
+            },
+            {
+              "id": "Icon",
+              "name": "Icon",
+              "element": "Image",
+              "rect": {
+                "x": -6.0,
+                "y": 0.0,
+                "width": 196.5,
+                "height": 199.5
+              },
+              "children": []
+            },
+            {
+              "id": "PriceBack",
+              "name": "PriceBack",
+              "element": "Image",
+              "rect": {
+                "x": 18.0,
+                "y": 199.5,
+                "width": 193.5,
+                "height": 55.5
+              },
+              "children": []
+            },
+            {
+              "id": "Currency",
+              "name": "Currency",
+              "element": "Image",
+              "rect": {
+                "x": 0.0,
+                "y": 192.0,
+                "width": 72.0,
+                "height": 72.0
+              },
+              "children": []
+            },
+            {
+              "id": "Price",
+              "name": "Price",
+              "element": "Text",
+              "rect": {
+                "x": 54.0,
+                "y": 196.5,
+                "width": 114.0,
+                "height": 49.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            },
+            {
+              "id": "Stock",
+              "name": "Stock",
+              "element": "Text",
+              "rect": {
+                "x": 15.0,
+                "y": 127.5,
+                "width": 154.5,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            },
+            {
+              "id": "Selection",
+              "name": "Selection",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1
+              },
+              "children": []
+            },
+            {
+              "id": "Shortage",
+              "name": "Shortage",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

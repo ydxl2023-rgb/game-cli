@@ -21,6 +21,25 @@ public sealed class HomeScene : MonoBehaviour
     [SerializeField]
     private Transform hospitalAnchor;
 
+    /// <summary>Original HealingWaitPoint bound through native scene authoring.</summary>
+    [SerializeField]
+    private Transform hospitalWaitPoint;
+
+    /// <summary>Original HealingPoint used for payment arrival and discharge.</summary>
+    [SerializeField]
+    private Transform hospitalHealingPoint;
+
+    /// <summary>Original InHealingPoint occupied by hidden paid patients.</summary>
+    [SerializeField]
+    private Transform hospitalInHealingPoint;
+
+    /// <summary>Hospital-owned original speech, income and health recovery feedback.</summary>
+    [SerializeField]
+    private HomeHospitalWorldView hospitalView;
+
+    /// <summary>Original fifteen-position discharge sequence.</summary>
+    private int hospitalExitIndex;
+
     /// <summary>Original hero waiting point in front of the inn.</summary>
     [SerializeField]
     private Transform innWaitPoint;
@@ -50,6 +69,10 @@ public sealed class HomeScene : MonoBehaviour
     /// <summary>Original counter purchase effects owned by this Home scene.</summary>
     [SerializeField]
     private HomeEquipmentPurchaseView purchaseView;
+
+    /// <summary>Existing world feedback roots sharing the original Main screen visibility boundary.</summary>
+    [SerializeField]
+    private CanvasGroup[] worldFeedback;
 
     /// <summary>Original Point_60002 counter destination.</summary>
     [SerializeField]
@@ -170,6 +193,70 @@ public sealed class HomeScene : MonoBehaviour
     public HomeEquipmentPurchaseView GetPurchaseView()
     {
         return purchaseView;
+    }
+
+    /// <summary>Reads this scene's original hospital feedback attachment.</summary>
+    /// <returns>Serialized original hospital presentation.</returns>
+    public HomeHospitalWorldView GetHospitalView()
+    {
+        return hospitalView;
+    }
+
+    /// <summary>Follows the Main screen's existing facility cover without disabling feedback time.</summary>
+    /// <param name="visible">Whether Main owns the visible world presentation.</param>
+    public void SetWorldFeedbackVisible(bool visible)
+    {
+        foreach (var group in worldFeedback)
+            group.alpha = visible ? 1 : 0;
+    }
+
+    /// <summary>Displays original player money feedback after a real hospital collection.</summary>
+    /// <param name="amount">Actual credited gold.</param>
+    public void ShowHospitalCollected(long amount)
+    {
+        hospitalView.ShowCollection(amount);
+    }
+
+    /// <summary>Calculates real navigation to the original hospital wait or payment point.</summary>
+    /// <param name="origin">Actual existing patient position.</param>
+    /// <param name="waiting">Whether this visit is approaching the waiting point.</param>
+    /// <returns>Reachable complete native corners.</returns>
+    public Vector3[] CalculateHospitalPatientRoute(Vector3 origin, bool waiting)
+    {
+        var point = waiting ? hospitalWaitPoint : hospitalHealingPoint;
+        if (!point)
+            return System.Array.Empty<Vector3>();
+
+        Vector2 offset = waiting ? UnityEngine.Random.insideUnitCircle * 2f : Vector2.zero;
+
+        return CalculateActorRoute(origin, point.position + new Vector3(offset.x, 0, offset.y));
+    }
+
+    /// <summary>Reads the original hospital payment and discharge mount.</summary>
+    /// <returns>Original HealingPoint world position.</returns>
+    public Vector3 GetHospitalHealingPosition()
+    {
+        return hospitalHealingPoint.position;
+    }
+
+    /// <summary>Places a paid, hidden patient at the original interior point.</summary>
+    /// <returns>Original interior position with the original radius.</returns>
+    public Vector3 GetHospitalInHealingPosition()
+    {
+        Vector2 offset = UnityEngine.Random.insideUnitCircle * 1.5f;
+
+        return hospitalInHealingPoint.position + new Vector3(offset.x, 0, offset.y);
+    }
+
+    /// <summary>Uses the original hospital-specific rotated fifteen-position discharge offsets.</summary>
+    /// <returns>Original HealingPoint plus its hospital exit offset.</returns>
+    public Vector3 GetHospitalExitPosition()
+    {
+        int index = hospitalExitIndex++ % 15;
+        float x = (index % 3 - 2) * .5f + UnityEngine.Random.Range(-.1f, .1f);
+        float z = -(index / 3) * .5f + UnityEngine.Random.Range(-.2f, .2f);
+
+        return hospitalHealingPoint.position + Quaternion.Euler(0, 45f, 0) * new Vector3(x, 0, z);
     }
 
     /// <summary>Reads the original scene-owned inn feedback.</summary>
@@ -497,6 +584,10 @@ public sealed class HomeScene : MonoBehaviour
         innDiningActors.Clear();
         foreach (var visit in village.CaptureInnVisits())
             if (visit.phase == InnVisitPhase.Dining)
+                innDiningActors.Add(visit.heroId == village.configuration.HeroID
+                    ? village.configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID);
+        foreach (var visit in village.CaptureHospitalVisits())
+            if (visit.phase == HospitalVisitPhase.Healing)
                 innDiningActors.Add(visit.heroId == village.configuration.HeroID
                     ? village.configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID);
         sceneInput.HidePrototypeTargets();

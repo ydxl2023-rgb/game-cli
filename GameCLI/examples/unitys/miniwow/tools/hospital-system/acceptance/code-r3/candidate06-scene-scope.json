@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "actualBeforeSha256": "a710af2c6563c48a676fc1f0211d89eb0b192d575cee5e2f781328a88725dc90",
+  "actualAfterSha256": "47d3a53fa407a74af6243ba895c3ff8b83d9a8228aeaae0ada3714c9bb34413f",
+  "changedCommonRecords": [
+    {
+      "fileId": 1024284037,
+      "diff": "--- \n+++ \n@@ -10,9 +10,9 @@\n   m_LocalScale: {x: 1, y: 1, z: 1}\n   m_ConstrainProportionsScale: 0\n   m_Children:\n-  - {fileID: 816851123}\n-  - {fileID: 1567021258}\n-  - {fileID: 200276451}\n+  - {fileID: 647842040}\n+  - {fileID: 1724184419}\n+  - {fileID: 1712061098}\n   m_Father: {fileID: 587668655}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n   m_AnchorMin: {x: 0, y: 0}\n"
+    },
+    {
+      "fileId": 1024284038,
+      "diff": "--- \n+++ \n@@ -12,11 +12,10 @@\n   m_EditorClassIdentifier: \n   sceneCamera: {fileID: 450782334}\n   canvas: {fileID: 587668657}\n-  visibility: {fileID: 1024284039}\n-  speechTemplate: {fileID: 816851124}\n-  recoveryTemplate: {fileID: 200276452}\n+  speechTemplate: {fileID: 647842041}\n+  recoveryTemplate: {fileID: 1712061099}\n   recoveryAnimation: {fileID: 7400000, guid: 93a43bd138ce9ff4fb60c43a1689d157, type: 2}\n-  moneyTemplate: {fileID: 1567021259}\n+  moneyTemplate: {fileID: 1724184420}\n   moneyAnimation: {fileID: 7400000, guid: 0c14de1b4e92ffd489e3d8ef2d62fabf, type: 2}\n   hospitalTitlePoint: {fileID: 670132873}\n   playerPoint: {fileID: 365597029}\n"
+    },
+    {
+      "fileId": 1857048052,
+      "diff": "--- \n+++ \n@@ -8,6 +8,7 @@\n   m_Component:\n   - component: {fileID: 1857048053}\n   - component: {fileID: 1857048054}\n+  - component: {fileID: 1857048055}\n   m_Layer: 0\n   m_Name: InnWorldPresentation\n   m_TagString: Untagged\n"
+    },
+    {
+      "fileId": 1998943123,
+      "diff": "--- \n+++ \n@@ -26,6 +26,10 @@\n   - {fileID: 968805434}\n   - {fileID: 1415543277}\n   purchaseView: {fileID: 607102631}\n+  worldFeedback:\n+  - {fileID: 1024284039}\n+  - {fileID: 1857048055}\n+  - {fileID: 607102632}\n   equipmentCounter: {fileID: 2111337437}\n   blacksmithTitlePoint: {fileID: 2056243307}\n   hospitalTitleAnchor: {fileID: 670132873}\n"
+    },
+    {
+      "fileId": 607102629,
+      "diff": "--- \n+++ \n@@ -8,6 +8,7 @@\n   m_Component:\n   - component: {fileID: 607102630}\n   - component: {fileID: 607102631}\n+  - component: {fileID: 607102632}\n   m_Layer: 0\n   m_Name: EquipmentPurchasePresentation\n   m_TagString: Untagged\n"
+    }
+  ],
+  "removedHospitalTemplateRecords": 59,
+  "recreatedEquivalentTemplateRecords": 59,
+  "canonicalTemplateDifferences": [],
+  "newCanvasGroups": [
+    1857048055,
+    607102632
+  ],
+  "worldFeedback": [
+    1024284039,
+    1857048055,
+    607102632
+  ],
+  "unchangedPublicCanvasJoystickAndViews": true,
+  "method": "Exact raw common-record diff; recreated hospital records compared after mapping each local reference to owner hierarchy/type/script identity."
+}

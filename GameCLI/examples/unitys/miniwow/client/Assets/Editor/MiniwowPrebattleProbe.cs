@@ -341,7 +341,7 @@ public static class MiniwowPrebattleProbe
         long medicine = home.village.Count(77101);
         long money = home.village.hero.gold;
         ScreenCapture.CaptureScreenshot("../tools/prebattle-fidelity/hospital-auto-patient.png");
-        XPluginUtility.FireEvent(new HospitalPatientArrived());
+        XPluginUtility.FireEvent(new HospitalHeroArrived());
         yield return new WaitForSecondsRealtime(0.2f);
         bool chargedOnce = home.village.Count(77101) == medicine && home.village.hero.gold == money;
         XPluginUtility.FireEvent(new ReqHospitalClose());

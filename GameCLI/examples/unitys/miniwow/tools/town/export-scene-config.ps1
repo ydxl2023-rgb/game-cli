@@ -55,6 +55,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Exploration growth, green dungeon and represen
 if ($LASTEXITCODE -ne 0) { throw 'Complete inn source and installed resource references failed.' }
 & python -X utf8 "$root/tools/inn-system/condition-description/prepare_merge.py" --verify-output $outputDirectory
 if ($LASTEXITCODE -ne 0) { throw 'Inn original area requirement descriptions failed.' }
+& python -X utf8 "$root/tools/hospital-system/configuration/verify_export.py" --output $outputDirectory `
+    --report "$workspace/hospital-complete-validation.json"
+if ($LASTEXITCODE -ne 0) { throw 'Complete hospital source and resource references failed.' }
+& python -X utf8 "$root/tools/hospital-system/condition_descriptions.py" --verify-output $outputDirectory
+if ($LASTEXITCODE -ne 0) { throw 'Hospital original area requirement descriptions failed.' }
 $table = Get-Content -Raw "$outputDirectory/json/SceneConfig.bytes" | ConvertFrom-Json
 if (!$table.data.'10001'.Path -or !$table.data.'10002'.Path) { throw 'Required scene entries are missing.' }
 foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/FunctionSystemConfig.cs', 'client/CommonTextConfig.cs', 'client/TaskConfig.cs', 'client/TaskChapterConfig.cs', 'client/TaskUnlockConfig.cs', 'client/TaskGuideConfig.cs', 'client/TaskSettingConfig.cs', 'client/HomeInnSettingConfig.cs', 'client/HomeHospitalSettingConfig.cs', 'client/HomeBuildingConfig.cs', 'client/HomeBuildingLevelConfig.cs', 'client/HomeBuildingCostConfig.cs', 'client/HomeBuildingConditionConfig.cs', 'client/HomeBuildingGoodsConfig.cs', 'client/HomeBuildingItemConfig.cs', 'client/VillageSettingConfig.cs', 'client/VillageTaskConfig.cs', 'client/HomeOpeningConfig.cs', 'client/OpeningDialogueConfig.cs', 'client/OpeningRescueConfig.cs', 'client/ExcelEnumDefine.cs', 'language/LanguageConfig.cs', 'common/Excel.cs')) {

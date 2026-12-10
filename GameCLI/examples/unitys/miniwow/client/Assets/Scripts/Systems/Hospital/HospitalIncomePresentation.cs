@@ -1,8 +1,20 @@
 using Oathx.Core;
 
+/// <summary>Projects original player gold feedback after an actual durable hospital transfer.</summary>
+public sealed class HospitalIncomeCollected : IEvent
+{
+    /// <summary>Actual amount already credited by the village transaction.</summary>
+    public long amount
+    { get; set; }
+}
+
 /// <summary>Requests the original five-coin scene presentation for a captured hospital ledger.</summary>
 public sealed class HospitalIncomePresentationRequested : IEvent
 {
+    /// <summary>Identity accepted once by the persistent collection ledger.</summary>
+    public string receiptId
+    { get; set; }
+
     /// <summary>Captured nonempty ledger; income produced later remains outside this transfer.</summary>
     public long amount
     { get; set; }

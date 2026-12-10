@@ -3260,6 +3260,36 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext79120 = 584693518;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130160-Context-792-2-0
+        /// 自动生产：开启
+        /// </summary>
+        public const int LGCommonTextContext79220 = 775367342;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130161-Context-793-2-0
+        /// 自动生产：关闭
+        /// </summary>
+        public const int LGCommonTextContext79320 = 1464900346;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130162-Context-794-2-0
+        /// 里面的人快点啊！疼死啦！
+        /// </summary>
+        public const int LGCommonTextContext79420 = 137697874;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130165-Context-797-2-0
+        /// 当前无法治疗
+        /// </summary>
+        public const int LGCommonTextContext79720 = 1525420202;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130167-Context-799-2-0
+        /// 原料不足或配方尚未开放
+        /// </summary>
+        public const int LGCommonTextContext79920 = 219160758;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130169-Context-801-2-0
+        /// 拥有数量：{0}
+        /// </summary>
+        public const int LGCommonTextContext80120 = 548236616;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

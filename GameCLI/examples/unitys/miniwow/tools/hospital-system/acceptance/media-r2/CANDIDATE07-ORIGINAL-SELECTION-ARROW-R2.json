@@ -1,0 +1,85 @@
+{
+  "package": {
+    "name": "Consumable",
+    "sha256": "4ce52d6174ebe09a754fd14cd8fdd4763c3df2b0a0934d61d75a73be61621106"
+  },
+  "component": {
+    "package": "11ubzqaa",
+    "id": "nl42i",
+    "name": "Consumable",
+    "width": 123,
+    "height": 176,
+    "controllers": [
+      {
+        "name": "button",
+        "autoRadio": false,
+        "pages": [
+          [
+            "2",
+            "up"
+          ],
+          [
+            "3",
+            "down"
+          ]
+        ]
+      }
+    ]
+  },
+  "arrow": {
+    "kind": 0,
+    "source": "bwitbk343d",
+    "package": "g1d8o2bx",
+    "id": "n36_nl42",
+    "name": "n36",
+    "x": 54,
+    "y": 179,
+    "sourceName": "common_icon_5_1",
+    "sourceSize": [
+      25,
+      23
+    ],
+    "alpha": 1.0,
+    "rotation": 0.0,
+    "visible": true,
+    "touchable": true,
+    "gray": false,
+    "relations": [],
+    "flip": 0,
+    "gears": [
+      {
+        "kind": 0,
+        "controller": 0,
+        "pages": [
+          "3"
+        ]
+      }
+    ]
+  },
+  "rawList": [
+    {
+      "name": "consumableList",
+      "id": "n36_nl42",
+      "block5LayoutValues": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "margin": null,
+      "overflowByte": 0
+    }
+  ],
+  "nativeUnits": 1.5,
+  "fullArrowVerticalExtent": 303.0,
+  "ordinaryCellHeight": 264.0,
+  "targetViewportMinIncludingTop50": 353.0,
+  "SyncVisibleActual": "MetadataSyncFactory.cs SyncVisible.Sync => targetGo.SetActive(c.value), not alpha"
+}

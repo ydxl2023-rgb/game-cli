@@ -284,7 +284,7 @@ public sealed class BattleDeploymentEntity
     public static bool IsEligible(HomeVillageSave saved, HeroEntity hero)
     {
         return hero != null && hero.configurationId > 0 && hero.healthPercent > 0 && hero.healthPercent <= 100
-            && hero.recovery != HeroRecoveryPhase.Healing && hero.recovery != HeroRecoveryPhase.Traveling
+            && !HospitalEntity.IsServing(saved, hero.configurationId)
             && !(saved.explore.IsAway()
                 && Config.Excel.exploreJourneyConfig[saved.explore.journeyId].HeroID == hero.configurationId)
             && !InnEntity.IsServing(saved, hero.configurationId)

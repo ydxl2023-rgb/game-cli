@@ -1,0 +1,11 @@
+{
+  "candidate": "candidate03",
+  "status": "withdrawn-not-accepted",
+  "officialAcceptanceHandoffReceived": false,
+  "observedManifestSHA256": "cc1a90b9bcc2611ad04c01d8abc2dff7ce40432f29d57daa26472cb142583d84",
+  "observedManifestFiles": 6820,
+  "reviewFinding": "InstallItemIcons uses HashSet<int> without System.Collections.Generic import; Editor may keep stale prior assembly despite CLI request returning. Root confirmed actual author compilation failure, withdrew candidate and added using.",
+  "additionalFinding": "Pre-handoff manifest contained broader unrelated icon meta changes and disk drift. Root confirmed prior assembly caused incorrect broad authoring. Original failed evidence retained; explicit count13 assertion blocked handoff to R.",
+  "rootCorrectiveActionReported": "Restore out-of-scope meta original bytes with candidate02 SHA verification; verify actual compiled DLL and Console before importing13 intended assets, only ten tier2..6 Hp meta may differ. Await new candidate04 formal handoff.",
+  "reviewerActions": "Read-only; no Unity/product/asset modification; no candidate03 video success or code/UI signature."
+}

@@ -1,0 +1,145 @@
+{
+  "checkedUtc": "2026-12-09T11:44:02.924190+00:00",
+  "status": "passed",
+  "language": {
+    "baseline": "HEAD",
+    "baselineSha256": "15e86ee7120d9528501d3ad511a68721d8dd4bea2b363215cc2fe73b985da031",
+    "currentSha256": "bccac4edfc0610e7c9425f2014e09069cdeffcfde436e57c96778e2e6eb4fbbf",
+    "sheets": [
+      {
+        "sheet": "Language",
+        "oldRows": 1736,
+        "currentRows": 1742,
+        "comparison": "Exact header cells and every old stable NumID row, including all foreign columns"
+      }
+    ],
+    "differences": []
+  },
+  "reviewedSourceIdentities": [
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\HospitalEntity.cs",
+      "sha256": "00be91f3755c5044e9084d2df45f953fcda43bb0d4c22abd4b4b71ad2abc7762"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\HospitalIncomePresentation.cs",
+      "sha256": "5f8140bfea024008e9f2ea7f454c5b0a9147b88bb3586101b7d4113642cb8499"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\HospitalSystem.cs",
+      "sha256": "df6da87b79480e33f7fb13509878d09d68e69a706a1c4f0dd57dc1c24856bf1a"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\HospitalWorldEvents.cs",
+      "sha256": "403359262ec75595847bf47e450f82d7fb4417cb4c8d236cee5ff18d31dc5ddc"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\UI\\UIHospital.cs",
+      "sha256": "112fb8efe892b75a5dad9a26486de5425d5bd69ed7d9a4a158c39e3677782fc0"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\UI\\UIHospitalItem.cs",
+      "sha256": "43536fe3da471cfe1247253b6004731fbbdc00ee73a1c53365842fa6da8a81b6"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\UI\\UIHospitalMaterialBubble.cs",
+      "sha256": "fa48d6f1c01e62b7b2f714a3b9cb8ea81d2cdc4c68db7772e5f9f9943d330793"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\UI\\UIHospitalMaterialFlight.cs",
+      "sha256": "5fafd0e91fc88feb920acb1814f1566ddcd7695043327eee2b6977cabc90afdf"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\UI\\UIHospitalPatient.cs",
+      "sha256": "12b9bd59e6dde6e43e5028cf14c6a768cf0cf3b4dd72fa8a4ce1557cd96fb01a"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\VM\\VMHospital.cs",
+      "sha256": "42e4f96f674f64ef0c798790e89eaa9fe16abfec89563e33d6fc4f3ceef27624"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\VM\\VMHospitalItem.cs",
+      "sha256": "19e1f8bca205f795e25cf7607bade41e8def803e3931805222ca6a8c6a869be5"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\VM\\VMHospitalMaterialBubble.cs",
+      "sha256": "58e2f345c884978f7bd5790d5551932927dc20a09ddccaf9f8d33916d0b5a1f0"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\VM\\VMHospitalMaterialFlight.cs",
+      "sha256": "9eec02678b3fabd4adb38b46128a707ef6ed3d33c08b5e6309582e4750486c0d"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hospital\\VM\\VMHospitalPatient.cs",
+      "sha256": "cd2bddc20004a8dba2a471b0dc9179002c961b52c6ce9fc4636958663ef16a48"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Home\\HomeVillageEntity.cs",
+      "sha256": "278574c8e133458b9d9c59c7ea9a2f579e5ba1555cd506197d6fdf1089893059"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Home\\HomeVillageEntity.Hospital.cs",
+      "sha256": "2a4188e39e7d207868702c88d93d881f2e66e406694e8c060f90a0d4742dbc49"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Home\\HomeHospitalRuntime.cs",
+      "sha256": "578027b981c2f3c0ccc14363097622fe9b441c8b5070eda9b04ce9e722d6a70f"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Home\\Scene\\HomeHospitalWorldView.cs",
+      "sha256": "5b9095c37a391f1248f124adc4f1655e5a6d10c728d61c024841ff17dab3446f"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hero\\HeroEntity.cs",
+      "sha256": "274fe0a79fd1242f17a1e44ba4b47c5fa9022a066fe7ceb54cd4d25ba1272cdf"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Hero\\HeroCollectionEntity.cs",
+      "sha256": "32ddf0701307bba75a10357e593531420134d156d7a61ef12fb3b2c3d36bed2a"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Explore\\ExploreEntity.cs",
+      "sha256": "796a0edf9b0fb5a1b9a171178ae2c7f54a0cf791ee5ffcf14c72b78fc0e8cbfb"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Explore\\ExploreEntity.Dispatch.cs",
+      "sha256": "16f327b4378284ee2fd536c85a7c2c341fb51d210828ca7650fc52258d03134a"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Home\\HomeVillageRuntime.cs",
+      "sha256": "2355d18679d0517a158343f1e0d7ba3c3de51f6320f9ec3852a661be9ad63e8d"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Home\\HomeTaxRuntime.cs",
+      "sha256": "33159f3bdd4d548f52aba6289199eb64d16f86a7a390574ac18750627f0c02be"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Home\\HomeEquipmentPurchaseRuntime.cs",
+      "sha256": "8653b3f854978a1cf32f1fc0d49340709b3a4d10cf3264f0961befc9c25c0e71"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Home\\HomeInnRuntime.cs",
+      "sha256": "1c754ab71169bbd4f398f27582d7e5ed805342ae594f3e4dd01518c5234d92e5"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Inn\\InnEntity.cs",
+      "sha256": "383e2845c91ffef9da93d55bd9367c0058e55dde10119658187707d3f73c81a9"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Battle\\BattleDeploymentEntity.cs",
+      "sha256": "88a8a4b8a492072e005504cc65704360ee387247c843705da42321a596861680"
+    },
+    {
+      "path": "client\\Assets\\Scripts\\Systems\\Task\\VillageTaskObservations.cs",
+      "sha256": "2936f53f6e4f2d19dedb8fbc26477e59dcd6a1f60851e1b737061df1a334b289"
+    },
+    {
+      "path": "client\\Assets\\Editor\\MiniwowHospitalSystemSetup.cs",
+      "sha256": "5d40eccd1b282e1c09dd87063ef4033f3063237a8f9cea978f55d1054357b1fe"
+    },
+    {
+      "path": "client\\Assets\\Editor\\MiniwowHospitalWorldSetup.cs",
+      "sha256": "3ea4484db222eaadaaae01401e4e304643f6bc6ab0713b59fc77b2e69a947c94"
+    }
+  ],
+  "limits": "Source identities do not prove execution; reading coverage and method boundaries are in REVIEW-R3.md."
+}

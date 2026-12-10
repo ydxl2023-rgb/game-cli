@@ -1,0 +1,82 @@
+{
+  "candidate": "candidate06",
+  "status": "passed-actual-unpaid-purchase-then-treatment-media",
+  "fullUIDynamicSignoff": false,
+  "source": {
+    "candidate": "candidate06",
+    "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-212103-party-hospital-boundary",
+    "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\4bcdbb034be44d35aad4e1478a4abc89",
+    "sourceManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-212103-party-hospital-boundary\\003-purchase_competition-actual-native-operations-raw-manifest.json",
+    "verifiedSourceFiles": 726,
+    "sourceMismatches": [],
+    "frames": 723,
+    "sourceIndexSHA256": "8fa3d58037162512408e901d0d333009bf1bb1cd01e60eb020eae48af954f40e",
+    "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate06-matrix\\candidate06-purchase.mp4",
+    "sha256": "b52084cbccf117953d27cf1f3c3e0173f851a768464ef990652684f770f66e57",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 720,
+          "height": 1280,
+          "nb_frames": "723"
+        }
+      ],
+      "format": {
+        "duration": "58.360000"
+      }
+    },
+    "orientation": "vflip only; originals preserved",
+    "timeModel": "TSV VFR, B frames disabled, no gaps omitted"
+  },
+  "scanAtlasesViewed": 2,
+  "inspectViewed": [
+    [
+      16.0,
+      19.0
+    ],
+    [
+      20.0,
+      22.8
+    ],
+    [
+      53.8,
+      58.3
+    ]
+  ],
+  "fullFramesViewed": [],
+  "actualResultPath": "examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-212103-party-hospital-boundary\\actual-unpaid-hospital-yields-real-weapon-purchase-then-treatment.json",
+  "actualResultSHA256": "36def8ecb2d46c6c0f0411e63a06b8717ab7d3a1caa0a5b62790595321120d05",
+  "reservation": {
+    "purchaseId": "ffd82c568c1742e7a4c8935585b5c348",
+    "equipmentId": 8,
+    "heroId": 127,
+    "recipeId": 110101,
+    "price": 185,
+    "committed": false
+  },
+  "treatmentVisits": [
+    {
+      "heroId": 127,
+      "visitId": "9b94f4c80f5941c39b31d6d51e6cf5d2",
+      "phase": "Complete",
+      "waitReason": "None",
+      "startTicks": 639324193363609485,
+      "endTicks": 639324193403609485,
+      "productId": 77101,
+      "paidGold": 50,
+      "recoveryPercent": 100,
+      "recoveredHealth": 50,
+      "healthUnit": "integer-percent",
+      "healthCapacity": 100,
+      "completionEvidence": "direct observed Complete"
+    }
+  ],
+  "finalHero127Gold": 499795,
+  "finalHealth127": 100,
+  "hospitalRevenue": 50,
+  "treatmentReceipts": [
+    "9b94f4c80f5941c39b31d6d51e6cf5d2"
+  ]
+}

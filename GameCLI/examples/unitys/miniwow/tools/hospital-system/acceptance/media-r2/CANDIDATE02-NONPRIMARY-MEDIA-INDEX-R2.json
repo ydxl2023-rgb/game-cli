@@ -1,0 +1,98 @@
+{
+  "candidate": "candidate02",
+  "scope": "nonprimary first-tier process subset",
+  "status": "passed-with-explicit-input",
+  "entries": [
+    {
+      "candidate": "candidate02",
+      "label": "candidate02-nonprimary-medicine",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\801472fe3fc74402b2cc84000c8936a5",
+      "sourceIndexSHA256": "b85d049e09e7a43ed3de026ae25c0359ea47379e314630ba706dcefa5dfe630e",
+      "verifiedSourceFiles": 255,
+      "sourceMismatches": [],
+      "frames": 252,
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate02-nonprimary\\candidate02-nonprimary-medicine.mp4",
+      "sha256": "d4528b5a351c891b04c9b5035f54002f267db9df0e90e7e3a7db2663b9b053b3",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "252"
+          }
+        ],
+        "format": {
+          "duration": "18.000000"
+        }
+      },
+      "orientation": "vflip only; original preserved",
+      "timeModel": "existing TSV VFR concat, B frames disabled, exact time remains TSV; no omitted gaps"
+    },
+    {
+      "candidate": "candidate02",
+      "label": "candidate02-nonprimary-food",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\2cabf1fba3a54a9d85928fc0596c40f2",
+      "sourceIndexSHA256": "b50dddd57fb980e1c1c2fd08beb58db659c3ea4b6f3f2e85438e67ccbdc04d16",
+      "verifiedSourceFiles": 464,
+      "sourceMismatches": [],
+      "frames": 461,
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate02-nonprimary\\candidate02-nonprimary-food.mp4",
+      "sha256": "f2690b2626f51c38f11675de5e3b4fb24b9e44fd03e04dfb2578c9aedd40435d",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "461"
+          }
+        ],
+        "format": {
+          "duration": "41.040000"
+        }
+      },
+      "orientation": "vflip only; original preserved",
+      "timeModel": "existing TSV VFR concat, B frames disabled, exact time remains TSV; no omitted gaps"
+    },
+    {
+      "candidate": "candidate02",
+      "label": "candidate02-nonprimary-chain",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\e23fde7e6876406ba655d6b95dd1b4d0",
+      "sourceIndexSHA256": "ac2b9310a570aaf4db8ce4c85d6cb254d8c274a4e6f2c1933297897719f3f0b4",
+      "verifiedSourceFiles": 696,
+      "sourceMismatches": [],
+      "frames": 693,
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate02-nonprimary\\candidate02-nonprimary-chain.mp4",
+      "sha256": "becb145f5901343c16b2af1ab13d8ac111b0fdbd0a8a4237f3a280fb8c3db25e",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "693"
+          }
+        ],
+        "format": {
+          "duration": "58.040000"
+        }
+      },
+      "orientation": "vflip only; original preserved",
+      "timeModel": "existing TSV VFR concat, B frames disabled, exact time remains TSV; no omitted gaps"
+    }
+  ],
+  "scanAtlasesViewed": 5,
+  "inspectAtlasesViewed": 3,
+  "fullFramesViewed": [
+    {
+      "video": "chain",
+      "seconds": 49.19,
+      "observed": "heart +50%"
+    }
+  ],
+  "fullUIDynamicSignoff": false
+}

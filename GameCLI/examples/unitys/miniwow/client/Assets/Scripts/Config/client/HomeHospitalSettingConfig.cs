@@ -25,6 +25,18 @@ namespace Config
         public float FlightSeconds { get; private set; }
 
         /// <summary>
+        /// AutoTargetCount
+        /// </summary>
+        [JsonProperty]
+        public int AutoTargetCount { get; private set; }
+
+        /// <summary>
+        /// AutoBatchSeconds
+        /// </summary>
+        [JsonProperty]
+        public float AutoBatchSeconds { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeHospitalSetting exists)

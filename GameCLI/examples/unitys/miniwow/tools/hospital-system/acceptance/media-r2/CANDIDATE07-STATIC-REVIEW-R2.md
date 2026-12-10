@@ -1,0 +1,23 @@
+# C07 独立静态与人工原作风格复核 R2
+
+静态/人工代码规范与原作风格机制子项passed；H-R2-14实际修复是否通过，等待独立新片，不用静态几何代签。正式manifest84050d88e3a3852ec332ff77545a17197e851785661495d6a1535b05e8bf0042。
+
+## 冻结和精确范围
+
+独立读取6820files及6policy全部size/SHA，零不符。与C06 manifest独立逐path比较，严格只有MiniwowHospitalSystemSetup作者、consumable-layout.json、UIHospital.prefab三项；runtime/VM/经济/Excel/配置/PNG/单元prefab/泡/Scene/包/policy原件均不变。完整输入见CANDIDATE07-FREEZE-HASH-R2.json，不以主声称delta代核。
+
+C06真实旧prefab字节copy匹配dfb09b56…b50155；新native副本与正式当前prefab均4773a567…4305cba。独立Unity YAML逐record分拆：448→479记录，388共有记录逐字相同，12共有记录修改，48移除/79新增。移除/新增含原3动态模板实例的原生重建，其sourceGUID multiset相同；不称只改三处YAML。完整原前后记录与owner路径见CANDIDATE07-PREFAB-DELTA-R2.json。
+
+原Room rect在去除children数组后逐字相同；其装饰与Spine不随新竖布局变形。仅原Patients/Waiting前景转入RoomSection，增加局部RectMask2D防患者越过前景底边；原Products/Materials滚动Mask保留，原字形/图/按钮资源记录没有新增自绘替身。TaskVisible转HeaderSection，保留原相对位置，后续需实际任务条证明无重叠。PageBase满屏、Information原层次保留。
+
+## 机制及原作差异
+
+完整实读新BindConsumableSections/ConsumableSection/BindSafeAreaRegions及调用上下文。沿既有原医院ConsumableShop视觉材料和已核Inn同原页面布局适配；原药行/字体保留，ProductsVisible原高264与顶部50推导原最小行高314，固定各段总976。Native VerticalLayoutGroup+LayoutElement给Room/Products .352/.648弹性；窄1920安全区先压Room首选高，商品段仍最小314，不缩字体/药图、不关mask、不造异步runtime布局事务。详情/材料原固定高度各自分段，避免价格被压后与详情重叠。
+
+实际目标包com.unity.ugui@1.0.0源码VerticalLayoutGroup.CalculateLayoutInputVertical/SetLayoutVertical及HorizontalOrVerticalLayoutGroup.CalcAlongAxis/SetChildrenAlongAxis已只读核，min/preferred间按available height插值，extra按flex分配，符合此作者参数含义；不是仅凭类名假设Unity会保min。SafeArea仅映射新ConsumableSections owner一次，倒序移除其所有descendant旧region，避免父/子重复压缩；其余原顶栏/页脚仍沿原SafeAreaLayout。
+
+## 人工规范签署范围
+
+本轮实际新作者方法逐行阅读，显式Editor原生API/SerializedObject/Prefab内容finally卸载、类型/方法/成员与非显然语义XML注释、局部创建/引用绑定均符合项目既有作者方式。代码只负责医院原生authoring，无业务经济/事件或通用框架变更；没有新增接口/partial/类型分支替代原entity方法。原14医院C#、关联Home实际原机制与Framework方法的既有人工阅读保持，原作风格采用原图/字体/实例资源；不把本轮三文件复核声称全237历史源重新人工阅读。R3/CLI规范结果属于另一独立证据，R2此项为自己实际方法/原件阅读。
+
+已读development-rules/README相关章节/AUTHOR-STYLE及医院acceptance/完整计划/workflow沿此前记录；源漂移历史未刷基线，原结论纠正均保留。旧C06价格裁剪失败不删除。新物理画幅/full+真实inset价格数量/患者/任务条和点击必须由R当前候选实际运行及R2审片再关闭，当前完整UI签字仍false。

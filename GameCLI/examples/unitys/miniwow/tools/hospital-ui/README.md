@@ -1,5 +1,72 @@
 # 医院交互：原作证据与配置契约
 
+2026-12-09最终状态：完整医院MW-065已交付，candidate09独立48/48通过；当前原生页面、三类签字、输入/差分界限及原档恢复见[交付记录](../hospital-system/DELIVERY.md)和[最终验收](../hospital-system/acceptance/FINAL-ACCEPTANCE-R.md)。下文“待集成/验收”均为保留的阶段记录，不是当前状态。源码/配置或原生资产有变后需重新制作和按影响复验，不直接覆盖本次冻结候选。
+
+2026-12-09完整医院MW-065实施中的当前职责与增量制作依据见[医院UI机制](../hospital-system/UI-MECHANISMS.md)。当前页面为`UIHospital`，业务规则归HospitalEntity，UI/时钟编排归HospitalSystem；Home只保留聚合事务和真实世界导航/表现。下文2026-11-26单药/单主英雄/旧UIHomeHospital名称及待定六档恢复值均是历史范围，不能覆盖本轮已批准完整规则或充当当前验收。当前完整增量入口为`install-complete-ui.ps1`（已安装三份cell）；首次无cell时先`install-full-page.ps1`。不运行旧全页生成器覆盖现有页面。当前状态仍待主Agent原生集成与独立验收，不在本记录自签完成。
+
+2026-12-09 H-R2-14增量：`MiniwowHospitalSystemSetup.BindConsumableSections`沿用
+`MiniwowUiAdaptationSetup.ApplySections`的原生`VerticalLayoutGroup`和`LayoutElement`最小高度机制。
+旧ProductPanel两端由SafeAreaLayout映射，1920上96/下64后高度从322.16变218.48，
+不足原50头区+264商品行；仅加高会挤到详情和材料。新`ConsumableSections`作为唯一安全区父区，
+患者前景RoomSection、Header、TaskVisible、Bonus、Products、Details和Materials继承，不重复映射子区。
+初版C07固定段976、Products314保住了瓶图/库存/价格，但遗漏原选择箭头的外延，不能作为完整交付。
+原Consumable cell高176；n36选择箭头为x54/y179/25x23，仅button/down gear显示，
+故完整外延为(179+23)×1.5=303，超过cell的264。此次只由原数据推导ProductsVisible高303，
+cell、箭头坐标和水平Mask均保留；50头区加303可见区使Products最小/首选353、固定段总计1015。
+原consumable包SHA256为4ce52d6174ebe09a754fd14cd8fdd4763c3df2b0a0934d61d75a73be61621106，
+只读解析consumableList的overflowByte=0（Visible），原列表不会垂直裁掉该箭头；
+UIConsumableShopView.Refresh明确选中末药并展示详情，不能用详情文本代替选中标记。
+
+RoomSection最小0、首选692.592593，富余权重0.352；Products富余权重0.648。
+首选反算仍沿原1920几何：surplus=0.648×1920−260−1015=−30.84，
+roomPreferred=0.352×1920−surplus×0.352/0.648；没有运行时屏幕特判。
+1920full因原商品区域322.16不足353，必要收缩前景Room至645，Products为353；
+1920inset可用1500大于1015，按原生min/preferred插值收Room至485，Products保353。
+2400full原Room844.8/Products633.2、2400inset Room788.48/Products529.52均保留。
+full高度达到1967.592593后保留原中间高度连续分配；更矮时只保留完整商品外延，Room承担收缩。
+1920inset商品Viewport为y684..987、箭头为y684..718.5；详情顶669/底494，
+材料顶494/底324，箭头不进入详情，返回区不动。
+原药品行、图片、字体、Mask、业务和VM不变，详情即使隐藏仍保留原段位。
+
+必要适配差异：原装饰Room未映射安全区，保留其原根层级、Mask、三层Spine固定锚点及等比scale，
+PageBase仍stretch全屏。新RoomSection只拥有Patients/WaitingStatus前景及原生Mask，随安全区缩放前景floor，
+避免只抬Header而覆盖原floor最低患者，也避免直接缩装饰Room把固定Top锚的牧师挪下并裁掉主体。
+Patients仍使用原heroArea比例，
+220748独立原件076证实合法TaskVisible与左下患者倒计时完整相交，不能以RoomSection的Mask代替避让。
+原AddHero仅在heroArea内Random.Range并按y排序；UIBuildingPanel.RefreshTaskCom/UITaskCom.Refresh
+只控制任务内容和显隐，没有原任务占区算法可复制。医院原生作者因此只上移患者随机带：
+保持原横向范围83/720..637/720及原纵向随机带高度72/590×RoomSection.height，
+其底部由Task完整上界−Patient全部Graphic最低外延+1原像素（1.5原生单位）计算。
+实际GetComponentsInChildren<Graphic>(true)+GetWorldCorners包含inactive模板和任务状态，
+再按真实Outline/Shadow effectDistance展开；不使用可能忽略inactive的RectTransformUtility包围盒。
+Body原生scale为0.6，矩形外延x±115.2/y−15.375..230.325；
+Progress原生scale1，含Countdown原3单位Outline后的完整最低外延为−41.775、横向±81。
+Task保持Header+125的原位置，若完整上界125，则随机带底168.275。
+最坏shortsafe Room485，随机根Y168.275..227.461，所有倒计时含Outline底≥126.5，
+与Task顶保1.5空隙；所有Body底≥152.9、最高顶≤457.786（离Room顶≥27.214）。
+任意随机X下Body x9.3..1070.7、倒计时含Outline x43.5..1036.5，均在1080宽Mask内。
+这是一条固定的原生前景安全带，Task隐藏/领取后也不重新随机或跳动。
+
+C09对同一活跃患者的跨尺寸补充：`UIHospitalPatient.Bind`仍只取两次原float均匀随机，
+保存为RectTransform同点归一anchor而非绝对像素；朝向和Y排序使用对应anchor分量。
+父随机带随尺寸变动时保持同实例、同随机位置比例，无重新Bind/随机重播、Update适配器或业务变化。
+这项UGUI必要差异由R另作真实2400→1920安全区同cell往返验证，不能用关开页重抽样替代。
+
+WaitingStatus原x35..1045/y8..100同时与任务条相交，七条实际等待原因也无法在92高内完整静态展示。
+此次将其现Text直接作为原生纵向ScrollRect的content，ContentSizeFitter.PreferredSize保留全部文本高度，
+原font/25字号/VM绑定和string.Join聚合不变；Wrap、Clamped、仅纵向滚动。
+固定Viewport左边为Task完整right+1.5（预计502.425），右1045、y8..100，宽预计542.575、高92。
+新增的透明raycast Image只在此右侧92高区域，原生拖动读取全部等待者；Text不挡射线，
+Mask裁剪viewport，页面关闭销毁，和Task水平方向分离、和所有患者含描边最低点相隔26.5，离Header8。
+作者dry/write的patientFloor结果记录真实Body/Progress scale、含描边Bounds、实际Task完整上界和padding，
+并使用正式Unity Font/TextGenerator测各正式英雄×5种原reason、最坏七条聚合的preferredHeight/最大单行宽。
+测量串只用于结果，不写入产品Text；七条实际内容由原VM刷新，允许原生滚动读完，不缩字号。
+这些是静态矩形计算，不能替代真实患者Body/倒计时、合法可见任务条和关键控件的独立画面验收。
+已实际阅读UGUI `HorizontalOrVerticalLayoutGroup.SetChildrenAlongAxis`：同轴负surplus不执行
+GetStartOffset，故本方案不依赖LowerLeft在总高度不足时向上溢出的错误假设，也不引入CSF或公共适配改动。
+正式制作只需主Agent在停止Editor独占下运行`install-full-page.ps1 -BindOnly`的既有dry/write链，
+保留cell和页面GUID；随后冻结交R做1920/2400 full/inset往返、非空六药列表和任务条检查点。
+
 日期：2026-11-26。范围：医院 60018；对应 MW-016、MW-017、MW-019、MW-020。
 
 本目录已实现首级医院交互：场景修复气泡、蓝色进入按钮、原料生产、药剂库存、英雄治疗和任务领取。UIHomeHospital 与 UIHomeHospitalEntry 由 HomeSystem 管理。导入全部等级数据不表示已开放全部等级玩法。

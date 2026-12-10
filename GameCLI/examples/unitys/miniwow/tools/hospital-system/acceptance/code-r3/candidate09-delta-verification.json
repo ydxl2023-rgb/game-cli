@@ -1,0 +1,111 @@
+{
+  "status": "passed",
+  "candidate07To09": [
+    {
+      "path": "client/Assets/Data/Widgets/Hospital/UIHospital.prefab",
+      "before": {
+        "path": "client/Assets/Data/Widgets/Hospital/UIHospital.prefab",
+        "bytes": 299989,
+        "sha256": "4773a567f18e9adcf45c0c9b1ce13bca849bde1e39a75a0797592e0644305cba"
+      },
+      "after": {
+        "path": "client/Assets/Data/Widgets/Hospital/UIHospital.prefab",
+        "bytes": 305074,
+        "sha256": "1be63c4e3eac8f359f23253fab56ecfcf92e13e0c1b6f595b9482dd73c60b608"
+      }
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+      "before": {
+        "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+        "bytes": 57348,
+        "sha256": "35597e06c03279e499e206672f6c12fb6933e528c326bdbaff9162271fa219a9"
+      },
+      "after": {
+        "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+        "bytes": 66740,
+        "sha256": "1036cd96231f09c40f55b27282f0439cc911a7759376bb67442d15be5b037867"
+      }
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/UI/UIHospitalPatient.cs",
+      "before": {
+        "path": "client/Assets/Scripts/Systems/Hospital/UI/UIHospitalPatient.cs",
+        "bytes": 2046,
+        "sha256": "12b9bd59e6dde6e43e5028cf14c6a768cf0cf3b4dd72fa8a4ce1557cd96fb01a"
+      },
+      "after": {
+        "path": "client/Assets/Scripts/Systems/Hospital/UI/UIHospitalPatient.cs",
+        "bytes": 1979,
+        "sha256": "11b0a211827ca5f4a1cc6eb1757b4e8444673bbe78acda19ec6374c7dd34435b"
+      }
+    }
+  ],
+  "candidate08To09": [
+    {
+      "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+      "before": {
+        "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+        "bytes": 66721,
+        "sha256": "fe799330a06566b22e3f5884b67e8123f8e1fde79833bfe1b50040767781ed9b"
+      },
+      "after": {
+        "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+        "bytes": 66740,
+        "sha256": "1036cd96231f09c40f55b27282f0439cc911a7759376bb67442d15be5b037867"
+      }
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/UI/UIHospitalPatient.cs",
+      "before": {
+        "path": "client/Assets/Scripts/Systems/Hospital/UI/UIHospitalPatient.cs",
+        "bytes": 2046,
+        "sha256": "12b9bd59e6dde6e43e5028cf14c6a768cf0cf3b4dd72fa8a4ce1557cd96fb01a"
+      },
+      "after": {
+        "path": "client/Assets/Scripts/Systems/Hospital/UI/UIHospitalPatient.cs",
+        "bytes": 1979,
+        "sha256": "11b0a211827ca5f4a1cc6eb1757b4e8444673bbe78acda19ec6374c7dd34435b"
+      }
+    }
+  ],
+  "policyDependenciesUnchanged": true,
+  "author08To09WhitespaceOnlyReverseHash": "fe799330a06566b22e3f5884b67e8123f8e1fde79833bfe1b50040767781ed9b",
+  "beforePatientCopyMatches07And08": true,
+  "actualBeforeNativeCopies": 6,
+  "native08PrefabEqualsFinal09": true,
+  "sourceChecks": [
+    {
+      "report": "candidate09-pre-freeze-style.json",
+      "sources": 2,
+      "errors": [],
+      "mismatches": []
+    },
+    {
+      "report": "candidate09-editor-author-style.json",
+      "sources": 2,
+      "errors": [],
+      "mismatches": []
+    },
+    {
+      "report": "candidate09-code.json",
+      "sources": 237,
+      "errors": [],
+      "mismatches": []
+    },
+    {
+      "report": "candidate09-hospital-code.json",
+      "sources": 16,
+      "errors": [],
+      "mismatches": []
+    },
+    {
+      "report": "candidate09-architecture.json",
+      "sources": 288,
+      "errors": [],
+      "mismatches": []
+    }
+  ],
+  "entitiesSystemsVMExcelPNGLayoutJSONCellsBubbleScenePackageUnchanged": true,
+  "limits": "Whitespace reversal checked only in memory; no older source or product file was created or overwritten."
+}

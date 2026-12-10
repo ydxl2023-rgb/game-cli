@@ -1,0 +1,1720 @@
+{
+  "candidate": "candidate06",
+  "status": "passed-original-content-disabled-sources-old-callback; inset-labelled-cases-fullscreen-only",
+  "fullUIDynamicSignoff": false,
+  "source": {
+    "candidate": "candidate06",
+    "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-212522-party-hospital-boundary",
+    "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\f2a2646d19464dfab40560d39a7efa43",
+    "sourceManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-212522-party-hospital-boundary\\003-source_bubbles-actual-native-operations-raw-manifest.json",
+    "verifiedSourceFiles": 472,
+    "sourceMismatches": [],
+    "frames": 469,
+    "sourceIndexSHA256": "c4280e54fabd9d57413efd7495593107adb8fe61a74295f527626f56991f187e",
+    "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate06-matrix\\candidate06-bubbles.mp4",
+    "sha256": "5f081e322cf446cffef07694aab08ee2a8face65602c6b7476c1056ad1f1889e",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 720,
+          "height": 1280,
+          "nb_frames": "469"
+        }
+      ],
+      "format": {
+        "duration": "39.360000"
+      }
+    },
+    "orientation": "vflip only; originals preserved",
+    "timeModel": "TSV VFR, B frames disabled, no gaps omitted"
+  },
+  "scanAtlasesViewed": 2,
+  "inspectViewed": [
+    [
+      8.95,
+      12.7
+    ],
+    [
+      13.4,
+      19.7
+    ],
+    [
+      25.6,
+      32.8
+    ],
+    [
+      33.3,
+      37.2
+    ]
+  ],
+  "fullFramesViewed": [
+    11.6,
+    19.1
+  ],
+  "actualOriginalTableSHA256": "23f16c6cf10d4aab341180a641de1807ace6a64a4045ede20e2cc6ef41d7ebbd",
+  "cases": [
+    {
+      "height": 1920,
+      "labelledSafe": false,
+      "bubble": {
+        "frame": 326,
+        "instance": -1192582,
+        "width": 1080,
+        "height": 1920,
+        "materialId": 77002,
+        "ItemName": "银叶草",
+        "ItemDescription": "优质的草药，可以在中等难度的探索中获得",
+        "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_2.png",
+        "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_22.png",
+        "ItemCount": "拥有数量：0",
+        "ItemLevel": "20级",
+        "SourceVisible": true,
+        "SourceText": "商人",
+        "SourceInteractable": false,
+        "panelPosition": [
+          -168.0,
+          -272.0
+        ],
+        "panelSize": [
+          744.0,
+          540.0
+        ],
+        "safeRect": [
+          -540.0,
+          -960.0,
+          540.0,
+          960.0
+        ],
+        "panelCornersInSafe": [
+          [
+            -540.0,
+            -542.0
+          ],
+          [
+            -540.0,
+            -2.0
+          ],
+          [
+            204.0,
+            -2.0
+          ],
+          [
+            204.0,
+            -542.0
+          ]
+        ],
+        "images": [
+          {
+            "name": "CloseClick",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "Panel",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+          },
+          {
+            "name": "QualityFrame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_22.png"
+          },
+          {
+            "name": "ItemIcon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_2.png"
+          },
+          {
+            "name": "ItemLevelBadge",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+          },
+          {
+            "name": "SourceHeaderBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+          },
+          {
+            "name": "Source",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "GoUnderline",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          }
+        ]
+      },
+      "checks": {
+        "name": true,
+        "description": true,
+        "level": true,
+        "sourceText": true,
+        "icon": true,
+        "quality": true,
+        "countZero": true,
+        "sourceDisabled": true,
+        "allPanelCornersInActualSafeRect": true
+      },
+      "actualDisabledPointerAccepted": false
+    },
+    {
+      "height": 1920,
+      "labelledSafe": false,
+      "bubble": {
+        "frame": 370,
+        "instance": -1192742,
+        "width": 1080,
+        "height": 1920,
+        "materialId": 77003,
+        "ItemName": "皇血草",
+        "ItemDescription": "稀有的草药，可以在困难难度的探索中获得",
+        "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_3.png",
+        "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_23.png",
+        "ItemCount": "拥有数量：0",
+        "ItemLevel": "30级",
+        "SourceVisible": true,
+        "SourceText": "商人",
+        "SourceInteractable": false,
+        "panelPosition": [
+          -80.0,
+          -272.0
+        ],
+        "panelSize": [
+          744.0,
+          540.0
+        ],
+        "safeRect": [
+          -540.0,
+          -960.0,
+          540.0,
+          960.0
+        ],
+        "panelCornersInSafe": [
+          [
+            -452.0,
+            -542.0
+          ],
+          [
+            -452.0,
+            -2.0
+          ],
+          [
+            292.0,
+            -2.0
+          ],
+          [
+            292.0,
+            -542.0
+          ]
+        ],
+        "images": [
+          {
+            "name": "CloseClick",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "Panel",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+          },
+          {
+            "name": "QualityFrame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_23.png"
+          },
+          {
+            "name": "ItemIcon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_3.png"
+          },
+          {
+            "name": "ItemLevelBadge",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+          },
+          {
+            "name": "SourceHeaderBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+          },
+          {
+            "name": "Source",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "GoUnderline",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          }
+        ]
+      },
+      "checks": {
+        "name": true,
+        "description": true,
+        "level": true,
+        "sourceText": true,
+        "icon": true,
+        "quality": true,
+        "countZero": true,
+        "sourceDisabled": true,
+        "allPanelCornersInActualSafeRect": true
+      },
+      "actualDisabledPointerAccepted": false
+    },
+    {
+      "height": 1920,
+      "labelledSafe": false,
+      "bubble": {
+        "frame": 408,
+        "instance": -1192902,
+        "width": 1080,
+        "height": 1920,
+        "materialId": 77004,
+        "ItemName": "哀伤苔",
+        "ItemDescription": "珍贵的草药，可以在噩梦难度的探索中获得",
+        "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_4.png",
+        "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+        "ItemCount": "拥有数量：0",
+        "ItemLevel": "40级",
+        "SourceVisible": true,
+        "SourceText": "商人",
+        "SourceInteractable": false,
+        "panelPosition": [
+          97.0,
+          -272.0
+        ],
+        "panelSize": [
+          744.0,
+          540.0
+        ],
+        "safeRect": [
+          -540.0,
+          -960.0,
+          540.0,
+          960.0
+        ],
+        "panelCornersInSafe": [
+          [
+            -275.0,
+            -542.0
+          ],
+          [
+            -275.0,
+            -2.0
+          ],
+          [
+            469.0,
+            -2.0
+          ],
+          [
+            469.0,
+            -542.0
+          ]
+        ],
+        "images": [
+          {
+            "name": "CloseClick",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "Panel",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+          },
+          {
+            "name": "QualityFrame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_24.png"
+          },
+          {
+            "name": "ItemIcon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_4.png"
+          },
+          {
+            "name": "ItemLevelBadge",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+          },
+          {
+            "name": "SourceHeaderBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+          },
+          {
+            "name": "Source",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "GoUnderline",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          }
+        ]
+      },
+      "checks": {
+        "name": true,
+        "description": true,
+        "level": true,
+        "sourceText": true,
+        "icon": true,
+        "quality": true,
+        "countZero": true,
+        "sourceDisabled": true,
+        "allPanelCornersInActualSafeRect": true
+      },
+      "actualDisabledPointerAccepted": false
+    },
+    {
+      "height": 1920,
+      "labelledSafe": false,
+      "bubble": {
+        "frame": 449,
+        "instance": -1193062,
+        "width": 1080,
+        "height": 1920,
+        "materialId": 77005,
+        "ItemName": "冰盖草",
+        "ItemDescription": "传说的草药，可以在地狱难度的探索中获得",
+        "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_5.png",
+        "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_25.png",
+        "ItemCount": "拥有数量：0",
+        "ItemLevel": "50级",
+        "SourceVisible": true,
+        "SourceText": "商人",
+        "SourceInteractable": false,
+        "panelPosition": [
+          168.0,
+          -272.0
+        ],
+        "panelSize": [
+          744.0,
+          540.0
+        ],
+        "safeRect": [
+          -540.0,
+          -960.0,
+          540.0,
+          960.0
+        ],
+        "panelCornersInSafe": [
+          [
+            -204.0,
+            -542.0
+          ],
+          [
+            -204.0,
+            -2.0
+          ],
+          [
+            540.0,
+            -2.0
+          ],
+          [
+            540.0,
+            -542.0
+          ]
+        ],
+        "images": [
+          {
+            "name": "CloseClick",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "Panel",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+          },
+          {
+            "name": "QualityFrame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_25.png"
+          },
+          {
+            "name": "ItemIcon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_5.png"
+          },
+          {
+            "name": "ItemLevelBadge",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+          },
+          {
+            "name": "SourceHeaderBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+          },
+          {
+            "name": "Source",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "GoUnderline",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          }
+        ]
+      },
+      "checks": {
+        "name": true,
+        "description": true,
+        "level": true,
+        "sourceText": true,
+        "icon": true,
+        "quality": true,
+        "countZero": true,
+        "sourceDisabled": true,
+        "allPanelCornersInActualSafeRect": true
+      },
+      "actualDisabledPointerAccepted": false
+    },
+    {
+      "height": 1920,
+      "labelledSafe": false,
+      "bubble": {
+        "frame": 491,
+        "instance": -1193222,
+        "width": 1080,
+        "height": 1920,
+        "materialId": 77006,
+        "ItemName": "曦光草",
+        "ItemDescription": "传说的草药，可以在地狱难度的探索中获得",
+        "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_6.png",
+        "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_25.png",
+        "ItemCount": "拥有数量：0",
+        "ItemLevel": "60级",
+        "SourceVisible": true,
+        "SourceText": "商人",
+        "SourceInteractable": false,
+        "panelPosition": [
+          168.0,
+          -272.0
+        ],
+        "panelSize": [
+          744.0,
+          540.0
+        ],
+        "safeRect": [
+          -540.0,
+          -960.0,
+          540.0,
+          960.0
+        ],
+        "panelCornersInSafe": [
+          [
+            -204.0,
+            -542.0
+          ],
+          [
+            -204.0,
+            -2.0
+          ],
+          [
+            540.0,
+            -2.0
+          ],
+          [
+            540.0,
+            -542.0
+          ]
+        ],
+        "images": [
+          {
+            "name": "CloseClick",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "Panel",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+          },
+          {
+            "name": "QualityFrame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_25.png"
+          },
+          {
+            "name": "ItemIcon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_6.png"
+          },
+          {
+            "name": "ItemLevelBadge",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+          },
+          {
+            "name": "SourceHeaderBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+          },
+          {
+            "name": "Source",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "GoUnderline",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          }
+        ]
+      },
+      "checks": {
+        "name": true,
+        "description": true,
+        "level": true,
+        "sourceText": true,
+        "icon": true,
+        "quality": true,
+        "countZero": true,
+        "sourceDisabled": true,
+        "allPanelCornersInActualSafeRect": true
+      },
+      "actualDisabledPointerAccepted": false
+    },
+    {
+      "height": 2400,
+      "labelledSafe": true,
+      "bubble": {
+        "frame": 577,
+        "instance": -1195704,
+        "width": 1080,
+        "height": 2400,
+        "materialId": 77002,
+        "ItemName": "银叶草",
+        "ItemDescription": "优质的草药，可以在中等难度的探索中获得",
+        "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_2.png",
+        "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_22.png",
+        "ItemCount": "拥有数量：0",
+        "ItemLevel": "20级",
+        "SourceVisible": true,
+        "SourceText": "商人",
+        "SourceInteractable": false,
+        "panelPosition": [
+          -168.0,
+          -512.0
+        ],
+        "panelSize": [
+          744.0,
+          540.0
+        ],
+        "safeRect": [
+          -540.0,
+          -1200.0,
+          540.0,
+          1200.0
+        ],
+        "panelCornersInSafe": [
+          [
+            -540.0,
+            -782.0
+          ],
+          [
+            -540.0,
+            -242.0
+          ],
+          [
+            204.0,
+            -242.0
+          ],
+          [
+            204.0,
+            -782.0
+          ]
+        ],
+        "images": [
+          {
+            "name": "CloseClick",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "Panel",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+          },
+          {
+            "name": "QualityFrame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_22.png"
+          },
+          {
+            "name": "ItemIcon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_2.png"
+          },
+          {
+            "name": "ItemLevelBadge",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+          },
+          {
+            "name": "SourceHeaderBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+          },
+          {
+            "name": "Source",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "GoUnderline",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          }
+        ]
+      },
+      "checks": {
+        "name": true,
+        "description": true,
+        "level": true,
+        "sourceText": true,
+        "icon": true,
+        "quality": true,
+        "countZero": true,
+        "sourceDisabled": true,
+        "allPanelCornersInActualSafeRect": true
+      },
+      "actualDisabledPointerAccepted": false
+    },
+    {
+      "height": 2400,
+      "labelledSafe": true,
+      "bubble": {
+        "frame": 618,
+        "instance": -1195864,
+        "width": 1080,
+        "height": 2400,
+        "materialId": 77003,
+        "ItemName": "皇血草",
+        "ItemDescription": "稀有的草药，可以在困难难度的探索中获得",
+        "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_3.png",
+        "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_23.png",
+        "ItemCount": "拥有数量：0",
+        "ItemLevel": "30级",
+        "SourceVisible": true,
+        "SourceText": "商人",
+        "SourceInteractable": false,
+        "panelPosition": [
+          -80.0,
+          -512.0
+        ],
+        "panelSize": [
+          744.0,
+          540.0
+        ],
+        "safeRect": [
+          -540.0,
+          -1200.0,
+          540.0,
+          1200.0
+        ],
+        "panelCornersInSafe": [
+          [
+            -452.0,
+            -782.0
+          ],
+          [
+            -452.0,
+            -242.0
+          ],
+          [
+            292.0,
+            -242.0
+          ],
+          [
+            292.0,
+            -782.0
+          ]
+        ],
+        "images": [
+          {
+            "name": "CloseClick",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "Panel",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+          },
+          {
+            "name": "QualityFrame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_23.png"
+          },
+          {
+            "name": "ItemIcon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_3.png"
+          },
+          {
+            "name": "ItemLevelBadge",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+          },
+          {
+            "name": "SourceHeaderBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+          },
+          {
+            "name": "Source",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "GoUnderline",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          }
+        ]
+      },
+      "checks": {
+        "name": true,
+        "description": true,
+        "level": true,
+        "sourceText": true,
+        "icon": true,
+        "quality": true,
+        "countZero": true,
+        "sourceDisabled": true,
+        "allPanelCornersInActualSafeRect": true
+      },
+      "actualDisabledPointerAccepted": false
+    },
+    {
+      "height": 2400,
+      "labelledSafe": true,
+      "bubble": {
+        "frame": 649,
+        "instance": -1196024,
+        "width": 1080,
+        "height": 2400,
+        "materialId": 77004,
+        "ItemName": "哀伤苔",
+        "ItemDescription": "珍贵的草药，可以在噩梦难度的探索中获得",
+        "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_4.png",
+        "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+        "ItemCount": "拥有数量：0",
+        "ItemLevel": "40级",
+        "SourceVisible": true,
+        "SourceText": "商人",
+        "SourceInteractable": false,
+        "panelPosition": [
+          97.0,
+          -512.0
+        ],
+        "panelSize": [
+          744.0,
+          540.0
+        ],
+        "safeRect": [
+          -540.0,
+          -1200.0,
+          540.0,
+          1200.0
+        ],
+        "panelCornersInSafe": [
+          [
+            -275.0,
+            -782.0
+          ],
+          [
+            -275.0,
+            -242.0
+          ],
+          [
+            469.0,
+            -242.0
+          ],
+          [
+            469.0,
+            -782.0
+          ]
+        ],
+        "images": [
+          {
+            "name": "CloseClick",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "Panel",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+          },
+          {
+            "name": "QualityFrame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_24.png"
+          },
+          {
+            "name": "ItemIcon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_4.png"
+          },
+          {
+            "name": "ItemLevelBadge",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+          },
+          {
+            "name": "SourceHeaderBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+          },
+          {
+            "name": "Source",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "GoUnderline",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          }
+        ]
+      },
+      "checks": {
+        "name": true,
+        "description": true,
+        "level": true,
+        "sourceText": true,
+        "icon": true,
+        "quality": true,
+        "countZero": true,
+        "sourceDisabled": true,
+        "allPanelCornersInActualSafeRect": true
+      },
+      "actualDisabledPointerAccepted": false
+    },
+    {
+      "height": 2400,
+      "labelledSafe": true,
+      "bubble": {
+        "frame": 689,
+        "instance": -1196184,
+        "width": 1080,
+        "height": 2400,
+        "materialId": 77005,
+        "ItemName": "冰盖草",
+        "ItemDescription": "传说的草药，可以在地狱难度的探索中获得",
+        "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_5.png",
+        "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_25.png",
+        "ItemCount": "拥有数量：0",
+        "ItemLevel": "50级",
+        "SourceVisible": true,
+        "SourceText": "商人",
+        "SourceInteractable": false,
+        "panelPosition": [
+          168.0,
+          -512.0
+        ],
+        "panelSize": [
+          744.0,
+          540.0
+        ],
+        "safeRect": [
+          -540.0,
+          -1200.0,
+          540.0,
+          1200.0
+        ],
+        "panelCornersInSafe": [
+          [
+            -204.0,
+            -782.0
+          ],
+          [
+            -204.0,
+            -242.0
+          ],
+          [
+            540.0,
+            -242.0
+          ],
+          [
+            540.0,
+            -782.0
+          ]
+        ],
+        "images": [
+          {
+            "name": "CloseClick",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "Panel",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+          },
+          {
+            "name": "QualityFrame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_25.png"
+          },
+          {
+            "name": "ItemIcon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_5.png"
+          },
+          {
+            "name": "ItemLevelBadge",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+          },
+          {
+            "name": "SourceHeaderBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+          },
+          {
+            "name": "Source",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "GoUnderline",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          }
+        ]
+      },
+      "checks": {
+        "name": true,
+        "description": true,
+        "level": true,
+        "sourceText": true,
+        "icon": true,
+        "quality": true,
+        "countZero": true,
+        "sourceDisabled": true,
+        "allPanelCornersInActualSafeRect": true
+      },
+      "actualDisabledPointerAccepted": false
+    },
+    {
+      "height": 2400,
+      "labelledSafe": true,
+      "bubble": {
+        "frame": 740,
+        "instance": -1196344,
+        "width": 1080,
+        "height": 2400,
+        "materialId": 77006,
+        "ItemName": "曦光草",
+        "ItemDescription": "传说的草药，可以在地狱难度的探索中获得",
+        "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_6.png",
+        "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_25.png",
+        "ItemCount": "拥有数量：0",
+        "ItemLevel": "60级",
+        "SourceVisible": true,
+        "SourceText": "商人",
+        "SourceInteractable": false,
+        "panelPosition": [
+          168.0,
+          -512.0
+        ],
+        "panelSize": [
+          744.0,
+          540.0
+        ],
+        "safeRect": [
+          -540.0,
+          -1200.0,
+          540.0,
+          1200.0
+        ],
+        "panelCornersInSafe": [
+          [
+            -204.0,
+            -782.0
+          ],
+          [
+            -204.0,
+            -242.0
+          ],
+          [
+            540.0,
+            -242.0
+          ],
+          [
+            540.0,
+            -782.0
+          ]
+        ],
+        "images": [
+          {
+            "name": "CloseClick",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "Panel",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+          },
+          {
+            "name": "QualityFrame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_25.png"
+          },
+          {
+            "name": "ItemIcon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_6.png"
+          },
+          {
+            "name": "ItemLevelBadge",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+          },
+          {
+            "name": "SourceHeaderBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+          },
+          {
+            "name": "Source",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          },
+          {
+            "name": "GoUnderline",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "sprite": null
+          }
+        ]
+      },
+      "checks": {
+        "name": true,
+        "description": true,
+        "level": true,
+        "sourceText": true,
+        "icon": true,
+        "quality": true,
+        "countZero": true,
+        "sourceDisabled": true,
+        "allPanelCornersInActualSafeRect": true
+      },
+      "actualDisabledPointerAccepted": false
+    }
+  ],
+  "callbackChecks": {
+    "instance": true,
+    "materialId": true,
+    "ItemIcon": true,
+    "QualityFrame": true,
+    "ItemName": true,
+    "ItemCount": true,
+    "SourceInteractable": true
+  },
+  "callbackOriginal": {
+    "passed": true,
+    "controlledLoadTimingOnly": true,
+    "delayedOriginal": {
+      "frame": 785,
+      "instance": -1196504,
+      "width": 1080,
+      "height": 2400,
+      "materialId": 77003,
+      "ItemName": "皇血草",
+      "ItemDescription": "稀有的草药，可以在困难难度的探索中获得",
+      "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_3.png",
+      "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_23.png",
+      "ItemCount": "拥有数量：0",
+      "ItemLevel": "30级",
+      "SourceVisible": true,
+      "SourceText": "商人",
+      "SourceInteractable": false,
+      "panelPosition": [
+        -80.0,
+        -512.0
+      ],
+      "panelSize": [
+        744.0,
+        540.0
+      ],
+      "safeRect": [
+        -540.0,
+        -1200.0,
+        540.0,
+        1200.0
+      ],
+      "panelCornersInSafe": [
+        [
+          -452.0,
+          -782.0
+        ],
+        [
+          -452.0,
+          -242.0
+        ],
+        [
+          292.0,
+          -242.0
+        ],
+        [
+          292.0,
+          -782.0
+        ]
+      ],
+      "images": [
+        {
+          "name": "CloseClick",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": null
+        },
+        {
+          "name": "Panel",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+        },
+        {
+          "name": "Arrow",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+        },
+        {
+          "name": "QualityFrame",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_21.png"
+        },
+        {
+          "name": "ItemIcon",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_3.png"
+        },
+        {
+          "name": "ItemLevelBadge",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+        },
+        {
+          "name": "SourceHeaderBack",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+        },
+        {
+          "name": "Source",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": null
+        },
+        {
+          "name": "GoUnderline",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": null
+        }
+      ]
+    },
+    "oldBindingReleased": [
+      {
+        "type": "UIHospitalMaterialBubble",
+        "instance": -1196504,
+        "destroyed": true,
+        "active": false,
+        "stillBoundToOldModel": false,
+        "currentModelIsNull": true,
+        "oldModelSubscriptionCount": 0,
+        "oldPageLists": null,
+        "oldPageProductionPending": false,
+        "oldPageFlightHandles": 0,
+        "buttonListeners": null
+      }
+    ],
+    "currentReplacementBefore": {
+      "frame": 817,
+      "instance": -1196662,
+      "width": 1080,
+      "height": 2400,
+      "materialId": 77004,
+      "ItemName": "哀伤苔",
+      "ItemDescription": "珍贵的草药，可以在噩梦难度的探索中获得",
+      "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_4.png",
+      "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+      "ItemCount": "拥有数量：0",
+      "ItemLevel": "40级",
+      "SourceVisible": true,
+      "SourceText": "商人",
+      "SourceInteractable": false,
+      "panelPosition": [
+        97.0,
+        -512.0
+      ],
+      "panelSize": [
+        744.0,
+        540.0
+      ],
+      "safeRect": [
+        -540.0,
+        -1200.0,
+        540.0,
+        1200.0
+      ],
+      "panelCornersInSafe": [
+        [
+          -275.0,
+          -782.0
+        ],
+        [
+          -275.0,
+          -242.0
+        ],
+        [
+          469.0,
+          -242.0
+        ],
+        [
+          469.0,
+          -782.0
+        ]
+      ],
+      "images": [
+        {
+          "name": "CloseClick",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": null
+        },
+        {
+          "name": "Panel",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+        },
+        {
+          "name": "Arrow",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+        },
+        {
+          "name": "QualityFrame",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_24.png"
+        },
+        {
+          "name": "ItemIcon",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_4.png"
+        },
+        {
+          "name": "ItemLevelBadge",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+        },
+        {
+          "name": "SourceHeaderBack",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+        },
+        {
+          "name": "Source",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": null
+        },
+        {
+          "name": "GoUnderline",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": null
+        }
+      ]
+    },
+    "originalCallbackAddressReplayed": "assets/data/widgets/common/icons/common_bg_23.png",
+    "currentReplacementAfter": {
+      "frame": 829,
+      "instance": -1196662,
+      "width": 1080,
+      "height": 2400,
+      "materialId": 77004,
+      "ItemName": "哀伤苔",
+      "ItemDescription": "珍贵的草药，可以在噩梦难度的探索中获得",
+      "ItemIcon": "Assets/Data/Widgets/Common/Icons/HpMaterial_4.png",
+      "QualityFrame": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+      "ItemCount": "拥有数量：0",
+      "ItemLevel": "40级",
+      "SourceVisible": true,
+      "SourceText": "商人",
+      "SourceInteractable": false,
+      "panelPosition": [
+        97.0,
+        -512.0
+      ],
+      "panelSize": [
+        744.0,
+        540.0
+      ],
+      "safeRect": [
+        -540.0,
+        -1200.0,
+        540.0,
+        1200.0
+      ],
+      "panelCornersInSafe": [
+        [
+          -275.0,
+          -782.0
+        ],
+        [
+          -275.0,
+          -242.0
+        ],
+        [
+          469.0,
+          -242.0
+        ],
+        [
+          469.0,
+          -782.0
+        ]
+      ],
+      "images": [
+        {
+          "name": "CloseClick",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": null
+        },
+        {
+          "name": "Panel",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png"
+        },
+        {
+          "name": "Arrow",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_13_3.png"
+        },
+        {
+          "name": "QualityFrame",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Common/Icons/common_bg_24.png"
+        },
+        {
+          "name": "ItemIcon",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Common/Icons/HpMaterial_4.png"
+        },
+        {
+          "name": "ItemLevelBadge",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Common/Icons/shop_title_1.png"
+        },
+        {
+          "name": "SourceHeaderBack",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png"
+        },
+        {
+          "name": "Source",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": null
+        },
+        {
+          "name": "GoUnderline",
+          "enabled": true,
+          "active": true,
+          "cull": false,
+          "sprite": null
+        }
+      ]
+    },
+    "naturalNetworkDelayClaimed": false
+  },
+  "insetGap": "2400 labelled safe cases actual safeRect remained [-540,-1200,540,1200], not inset proof",
+  "firstMerchantLockedBoundary": "detached unclaimed TaskCollection guard only; live lawful reachable built-but-unclaimed60101 being separately investigated"
+}

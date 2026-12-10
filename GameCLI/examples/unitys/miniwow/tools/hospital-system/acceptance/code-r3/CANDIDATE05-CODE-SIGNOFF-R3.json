@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "miniwow-hospital-code-signoff/1",
+  "reviewer": "/root/hospital_code_r3",
+  "candidate": "candidate05",
+  "candidateManifestSha256": "0fbd496122bd06187465ee7dbf2fc31ee587c16a117a5060b7d5a48e4002f6d3",
+  "signedUtc": "2026-12-09T12:47:13.129271+00:00",
+  "category": "code-conventions-and-reviewed-static-contracts",
+  "status": "passed",
+  "closedDefects": [
+    "H-R3-01",
+    "H-R3-02",
+    "H-R2-12 (static lifecycle contract)"
+  ],
+  "functionalitySigned": false,
+  "originalProcessAndUiDynamicsSigned": false,
+  "unityOrArchiveOperations": false,
+  "productWrites": false,
+  "evidence": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate05-manifest-check.json",
+      "sha256": "de2ae440da0eb4b34dcd0c813ca44474e8e38c89b6977e5c78847e6673b8f83d"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate05-delta-verification.json",
+      "sha256": "fe3a76ac5d783e5b606490a490ebcabe8a93f4560a00a266c44f25116ce666ba"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate05-scene-scope.json",
+      "sha256": "1644579cd9922a28010548817f8c9b097347cd0ed9ad0be8fcae2ce6cdeeabb2"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate05-code.json",
+      "sha256": "b1bae75923b4485c196bbb6aeb5d324860ce58026e1cb3cf1ece9ebed49b24fd"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate05-hospital-code.json",
+      "sha256": "a723699dfc15eef948fac729e484e3c2914142eafc08b6cf7bd7a4ecb481839a"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate05-architecture.json",
+      "sha256": "cdbe159671d33af7b9551ca36fa7d4db871653e1c2787d01a2a08c63f1e7d5c6"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate05-editor-author-style.json",
+      "sha256": "c6ba36d167cee57680c7777f857394aade63c9924585010fc0e563bd9856c15c"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\CANDIDATE05-CODE-SIGNOFF-R3.md",
+      "sha256": "18ca80b846e0ee745243a40d0dd46e44e3e060fa80a93648e9071b0ae3ba8e43"
+    }
+  ],
+  "limits": [
+    "Only actual method and dependency boundaries in the reports apply.",
+    "No complete candidate04 Scene byte copy exists; current Scene is independently audited against actual HEAD record ownership and native bindings, not claimed fully byte-diffed to04.",
+    "Python price is preview; Native original-table + Mathf expression is runtime exact criterion.",
+    "R3 did not execute Unity compile, function/UI/media or archive restoration."
+  ]
+}

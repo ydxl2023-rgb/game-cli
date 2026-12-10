@@ -76,9 +76,8 @@ public sealed class HomeInnRuntime
             if (!serving)
                 busy |= forge.HasPurchase(visit.heroId)
                     || home.village.CapturePendingTaxes().Any(entry => entry.heroId == visit.heroId)
-                    || visit.heroId == home.village.configuration.HeroID
-                    && (home.village.recovery == HeroRecoveryPhase.Traveling
-                        || home.village.recovery == HeroRecoveryPhase.Healing);
+                    || home.village.CaptureHospitalVisits().Any(patient => patient.heroId == visit.heroId
+                        && patient.phase != HospitalVisitPhase.Complete);
 
             if (busy)
             {

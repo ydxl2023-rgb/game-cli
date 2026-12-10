@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "miniwow-hospital-final-acceptance/1",
+  "reviewer": "R /root/hospital_acceptance_r",
+  "independentFromImplementation": true,
+  "candidate": "candidate09",
+  "manifestPath": "client/Library/GameCLI/HospitalSystem/candidate09/manifest.json",
+  "manifestSha256": "d7355a07b9f2b59d9dfcbb8354e0818e98364c4e61c66a44ab20af783b538d81",
+  "candidateManifestSha256": "d7355a07b9f2b59d9dfcbb8354e0818e98364c4e61c66a44ab20af783b538d81",
+  "status": "passed",
+  "signedUtc": "2026-12-09T15:08:59.021360+00:00",
+  "requiredCount": 48,
+  "passedCount": 48,
+  "openRequiredDefects": [],
+  "wholeSystemAccepted": true,
+  "matrix": {
+    "path": "tools/hospital-system/acceptance/MATRIX-R.json",
+    "sha256": "5223c49e141ea4337190c620e1bcf482e0752913224c2d96ce9849076872598e",
+    "currentCandidate": "candidate09",
+    "requiredCount": 48,
+    "passedCount": 48
+  },
+  "restoration": {
+    "path": "client/Library/GameCLI/HospitalSystem/acceptance/candidate09-independent-final-state-r02.json",
+    "sha256": "6209e66dbb7c47a4fc44487712b840a9ba139d5e0ee1210c5a878e84018e9c38",
+    "status": "passed",
+    "protectionPath": "client/Library/GameCLI/HospitalSystem/20261209-110704Z-current-user-protected/protection.json",
+    "protectionSha256": "314dc863859ffd4a068724a5f2134af0751be2ad48846f34aebb5a1f955efe1d",
+    "closedRunCount": 62,
+    "allClosedRunsRestored": true,
+    "nativeValueCount": 7,
+    "typedValueCount": 3,
+    "nativeNameTypeValueExactlyEqual": true,
+    "typedThreeValuesDecodedExactlyEqual": true,
+    "mirrorSha256Verified": true,
+    "canonicalNamespaceSha256": "6349b6d1dc7514ccb55e3eaeac48f5bf1fdeb947cfde99bbf6c83ee25ee6f6ea",
+    "stopped": true,
+    "unpaused": true,
+    "activeBackup": false,
+    "latestRun": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-230346-party-hospital-boundary"
+  },
+  "signatures": {
+    "functionality": {
+      "path": "tools/hospital-system/acceptance/FUNCTION-SIGNOFF-R.json",
+      "sha256": "6081ea002181e75e6ab49c27f7506405e80098edae9373a5ec1ece028bac7f4d",
+      "status": "passed",
+      "reviewer": "R",
+      "candidate": "candidate09",
+      "manifestSha256": "d7355a07b9f2b59d9dfcbb8354e0818e98364c4e61c66a44ab20af783b538d81"
+    },
+    "originalProcessAndUi": {
+      "path": "tools/hospital-system/acceptance/media-r2/FINAL-UI-SIGNOFF-R2.json",
+      "sha256": "5fe62145fa25c0e4bb691e38a8b22b8c63e7b54f9551e0031c3b07844303b13c",
+      "status": "passed",
+      "reviewer": "R2",
+      "candidate": "candidate09",
+      "manifestSha256": "d7355a07b9f2b59d9dfcbb8354e0818e98364c4e61c66a44ab20af783b538d81"
+    },
+    "codeConventions": {
+      "path": "tools/hospital-system/acceptance/code-r3/CANDIDATE09-CODE-SIGNOFF-R3.json",
+      "sha256": "5f3695a5535b91547aab89a774a5f26fc813024428a15a77bda2513ffee54e3f",
+      "status": "passed",
+      "reviewer": "R3",
+      "candidate": "candidate09",
+      "manifestSha256": "d7355a07b9f2b59d9dfcbb8354e0818e98364c4e61c66a44ab20af783b538d81"
+    }
+  },
+  "evidenceIndex": {
+    "path": "tools/hospital-system/acceptance/FINAL-EVIDENCE-INDEX-R.json",
+    "sha256": "ddeea993f70153cefc03091bc758d7e216a97d9b8eace769940b75fd14ebb9df",
+    "entryCount": 1154
+  },
+  "markdown": {
+    "path": "tools/hospital-system/acceptance/FINAL-ACCEPTANCE-R.md",
+    "sha256": "5f8327d23eb8acdfe883087e8d68b0a8be2203a7dc49a6df213a37d73e8fc127"
+  },
+  "legacyWorkOrders": {
+    "path": "tools/hospital-system/acceptance/OLD-MW019-MW020-INDEPENDENT-R.json",
+    "sha256": "6c427ae567f543d62081b1e86ac351efba0cfa8c2d585ed5f714a94a64321994",
+    "eachRequiredCount": 3,
+    "eachPassedCount": 3,
+    "workOrderStateMutatedByR": false
+  },
+  "unityLeaseReturned": true,
+  "noFurtherUnityRunsQueued": true,
+  "productExcelResourceMigrationWritesByR": false,
+  "gitCommitsByR": false,
+  "explicitLimits": [
+    "Actual old first-recruit continuation; no claim of fresh opening on current candidate.",
+    "Nonprimary/future representative injuries/raw levels declared; medicines and lawful personal income actually earned/crafted.",
+    "Same-frame six orders actual-domain detached with no live Commit; Native three events not claimed naturally coincident.",
+    "C09 short3+1 UI does not claim all four completed anew; unchanged Entity full economics inherited from C04 actual full run.",
+    "Complete regions/hunting death/grave and future region unlocks excluded; MW020 first actual HerbPicking4 independently signed."
+  ]
+}

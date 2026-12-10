@@ -260,15 +260,14 @@ public sealed partial class ExploreEntity
     /// <returns>Whether that hero is healthy and free of mutually exclusive services.</returns>
     private static bool Eligible(HomeVillageSave saved, int heroId)
     {
-        if (InnEntity.IsVisiting(saved, heroId))
+        if (InnEntity.IsVisiting(saved, heroId) || HospitalEntity.IsVisiting(saved, heroId))
             return false;
 
         if (saved.tax.entries.Values.Any(entry => entry.heroId == heroId && entry.tax > 0 && !entry.submitted))
             return false;
 
         if (heroId == saved.heroId)
-            return saved.healthPercent == 100 && saved.recovery == HeroRecoveryPhase.Complete
-                && !InnEntity.IsServing(saved, heroId);
+            return saved.recruitmentAcknowledged && HeroEntity.ReadHealth(saved, heroId) > 80;
 
         if (!saved.recruit.heroes.Contains(heroId))
             return false;
@@ -276,7 +275,7 @@ public sealed partial class ExploreEntity
         int health = saved.recruit.health.TryGetValue(heroId, out int current)
             ? current : Config.Excel.recruitHeroConfig[heroId].InitialHealthPercent;
 
-        return health == 100;
+        return health > 80;
     }
 
     /// <summary>Converts actual primary energy or initializes a newly deployed recruit's source power.</summary>

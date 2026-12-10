@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "changes": [
+    {
+      "path": "client/Assets/Data/Widgets/Hospital/UIHospital.prefab",
+      "before": {
+        "path": "client/Assets/Data/Widgets/Hospital/UIHospital.prefab",
+        "bytes": 283419,
+        "sha256": "dfb09b56f92d6f7a5e5bc3d52e9508f82eb6c3f45d1ac7fe266e3eab87b50155"
+      },
+      "after": {
+        "path": "client/Assets/Data/Widgets/Hospital/UIHospital.prefab",
+        "bytes": 299989,
+        "sha256": "4773a567f18e9adcf45c0c9b1ce13bca849bde1e39a75a0797592e0644305cba"
+      }
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+      "before": {
+        "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+        "bytes": 52095,
+        "sha256": "6be437b68a94b1e581a30b307f0bd89800d9552a7ba2366bffc243efc30747c4"
+      },
+      "after": {
+        "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+        "bytes": 57348,
+        "sha256": "35597e06c03279e499e206672f6c12fb6933e528c326bdbaff9162271fa219a9"
+      }
+    },
+    {
+      "path": "tools/hospital-ui/consumable-layout.json",
+      "before": {
+        "path": "tools/hospital-ui/consumable-layout.json",
+        "bytes": 1089,
+        "sha256": "e223e45dc2a6b989fdcb9998f6f90cea693ac3bfa395facc9250f40e10a073c8"
+      },
+      "after": {
+        "path": "tools/hospital-ui/consumable-layout.json",
+        "bytes": 1171,
+        "sha256": "7781724ec16be3064190e18eceb8b5c7b6c6b547a6b63e8a1239488867fd2652"
+      }
+    }
+  ],
+  "policyDependenciesUnchanged": true,
+  "sourceChecks": [
+    {
+      "report": "candidate07-pre-freeze-style.json",
+      "sources": 1,
+      "mismatches": [],
+      "errors": []
+    },
+    {
+      "report": "candidate07-editor-author-style.json",
+      "sources": 2,
+      "mismatches": [],
+      "errors": []
+    },
+    {
+      "report": "candidate07-code.json",
+      "sources": 237,
+      "mismatches": [],
+      "errors": []
+    },
+    {
+      "report": "candidate07-hospital-code.json",
+      "sources": 16,
+      "mismatches": [],
+      "errors": []
+    },
+    {
+      "report": "candidate07-architecture.json",
+      "sources": 288,
+      "mismatches": [],
+      "errors": []
+    }
+  ],
+  "beforeCopyChecks": [
+    {
+      "path": "client/Assets/Data/Widgets/Hospital/UIHospital.prefab",
+      "beforeCopyMatchesManifest": true,
+      "currentUnchanged": false
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Hospital/UIHospital.prefab.meta",
+      "beforeCopyMatchesManifest": true,
+      "currentUnchanged": true
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Hospital/UIHospitalMaterialBubble.prefab",
+      "beforeCopyMatchesManifest": true,
+      "currentUnchanged": true
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Hospital/Parts/UIHospitalProduct.prefab",
+      "beforeCopyMatchesManifest": true,
+      "currentUnchanged": true
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Hospital/Parts/UIHospitalMaterial.prefab",
+      "beforeCopyMatchesManifest": true,
+      "currentUnchanged": true
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Hospital/Parts/UIHospitalPatient.prefab",
+      "beforeCopyMatchesManifest": true,
+      "currentUnchanged": true
+    }
+  ],
+  "mainPrefabGuid": "80bd7395187bb844eb03bfee7e8effc3",
+  "formalNativeBindOnly": true,
+  "runtimeVMExcelPNGSceneBubbleCellMetaAndPackageUnchanged": true
+}

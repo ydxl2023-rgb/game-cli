@@ -795,6 +795,16 @@ namespace Config
         public const int TEXT_BUILDING_AREA_REQUIREMENT_18 = 30543;
         public const int TEXT_BUILDING_AREA_REQUIREMENT_19 = 30544;
         public const int TEXT_BUILDING_AREA_REQUIREMENT_20 = 30545;
+        public const int TEXT_HOSPITAL_AUTO_ON = 92130160;
+        public const int TEXT_HOSPITAL_AUTO_OFF = 92130161;
+        public const int TEXT_HOSPITAL_WAIT_FULL = 92130162;
+        public const int TEXT_HOSPITAL_WAIT_MEDICINE = 92130163;
+        public const int TEXT_HOSPITAL_WAIT_GOLD = 92130164;
+        public const int TEXT_HOSPITAL_WAIT_BUSY = 92130165;
+        public const int TEXT_HOSPITAL_WAIT_LOCKED = 92130166;
+        public const int TEXT_HOSPITAL_PRODUCTION_REJECTED = 92130167;
+        public const int TEXT_HOSPITAL_WAIT_HERO = 92130168;
+        public const int TEXT_HOSPITAL_ITEM_COUNT = 92130169;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>
