@@ -18,9 +18,6 @@ public sealed class HomeDaylight : IDisposable
     /// <summary>Authored daylight color.</summary>
     private readonly Color dayColor;
 
-    /// <summary>Authored sun orientation restored when Home closes.</summary>
-    private readonly Quaternion originalRotation;
-
     /// <summary>Authored shadow strength.</summary>
     private readonly float dayShadowStrength;
 
@@ -48,9 +45,6 @@ public sealed class HomeDaylight : IDisposable
     /// <summary>Warm dusk weight from the last calendar sample.</summary>
     private float twilight;
 
-    /// <summary>Sun or moon direction resolved from the logical minute.</summary>
-    private Quaternion targetRotation;
-
     /// <summary>Capture scene settings and apply the configured initial hour.</summary>
     /// <param name="directionalLight">Home scene sun.</param>
     /// <param name="configuration">Logical phase boundaries.</param>
@@ -60,7 +54,6 @@ public sealed class HomeDaylight : IDisposable
         configure = configuration;
         dayIntensity = sun.intensity;
         dayColor = sun.color;
-        originalRotation = sun.transform.rotation;
         dayShadowStrength = sun.shadowStrength;
         ambientMode = RenderSettings.ambientMode;
         dayAmbient = RenderSettings.ambientLight;
@@ -99,7 +92,6 @@ public sealed class HomeDaylight : IDisposable
         {
             sun.intensity = dayIntensity;
             sun.color = dayColor;
-            sun.transform.rotation = originalRotation;
             sun.shadowStrength = dayShadowStrength;
         }
 
@@ -115,14 +107,6 @@ public sealed class HomeDaylight : IDisposable
     /// <param name="hour">Hour within the current game day.</param>
     private void Sample(float hour)
     {
-        float dayLength = configure.nightStartHour - configure.dayStartHour;
-        float elapsed = Mathf.Repeat(hour - configure.dayStartHour, 24f);
-        bool isDay = elapsed < dayLength;
-        float progress = isDay ? elapsed / dayLength : (elapsed - dayLength) / (24f - dayLength);
-        float elevation = 12f + Mathf.Sin(progress * Mathf.PI) * (isDay ? 60f : 35f);
-        float azimuth = originalRotation.eulerAngles.y - 90f + progress * 180f + (isDay ? 0f : 180f);
-        targetRotation = Quaternion.Euler(elevation, azimuth, 0f);
-
         if (hour >= configure.dayStartHour && hour < configure.duskStartHour)
         {
             daylight = Mathf.SmoothStep(0f, 1f, hour - configure.dayStartHour);
@@ -153,7 +137,6 @@ public sealed class HomeDaylight : IDisposable
         ambient = Color.Lerp(ambient, new Color(0.25f, 0.14f, 0.13f), twilight * 0.6f);
         sun.intensity = Mathf.Lerp(sun.intensity, dayIntensity * Mathf.Lerp(0.28f, 1f, daylight), blend);
         sun.color = Color.Lerp(sun.color, color, blend);
-        sun.transform.rotation = Quaternion.Slerp(sun.transform.rotation, targetRotation, blend);
         sun.shadowStrength = Mathf.Lerp(sun.shadowStrength,
             dayShadowStrength * Mathf.Lerp(0.45f, 1f, daylight), blend);
         RenderSettings.ambientLight = Color.Lerp(RenderSettings.ambientLight, ambient, blend);

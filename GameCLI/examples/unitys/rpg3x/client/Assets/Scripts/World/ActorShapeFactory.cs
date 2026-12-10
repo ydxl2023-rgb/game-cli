@@ -71,8 +71,9 @@ namespace Oathx.Battle.Render
             var paths = new List<string> { avatar.skeleton, avatar.overrideController };
             paths.AddRange(avatar.elements);
             paths.AddRange(avatar.attachments.Values.SelectMany(value => value));
-            if (!string.IsNullOrEmpty(avatar.shadow))
-                paths.Add(avatar.shadow);
+            var shadowPath = string.IsNullOrEmpty(avatar.shadow)
+                ? "Assets/Data/Prefabs/Common/common_unit_foot_shadow.prefab" : avatar.shadow;
+            paths.Add(shadowPath);
             if (!string.IsNullOrEmpty(avatar.dissolve))
                 paths.Add(avatar.dissolve);
 
@@ -161,8 +162,8 @@ namespace Oathx.Battle.Render
                     }
                 }
 
-                if (!string.IsNullOrEmpty(avatar.shadow))
-                    Object.Instantiate(assets[avatar.shadow], shape.transform, false);
+                var shadow = (GameObject)Object.Instantiate(assets[shadowPath], shape.transform, false);
+                shape.SetFootShadow(shadow.transform);
 
                 instance.SetActive(true);
                 shape.EnableAnimator(true);

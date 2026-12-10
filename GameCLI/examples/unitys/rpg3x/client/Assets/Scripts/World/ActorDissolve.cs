@@ -22,6 +22,15 @@ namespace Oathx.Battle.Render
         /// <summary>Elapsed presentation time.</summary>
         private float elapsed;
 
+        /// <summary>Remaining circular shadow opacity on the same clock as dissolution.</summary>
+        public float opacity
+        {
+            get
+            {
+                return 1f - elapsed / duration;
+            }
+        }
+
         /// <summary>Replace opaque body and equipment slots with private death materials.</summary>
         /// <param name="instance">Owned character model.</param>
         /// <param name="template">Shared original material.</param>

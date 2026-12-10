@@ -141,6 +141,15 @@ namespace Oathx.Battle.Render
         /// <summary>Private material animation owned by this dying shape.</summary>
         private ActorDissolve dissolve;
 
+        /// <summary>Root of the shared circular ground shadow.</summary>
+        private Transform footShadow;
+
+        /// <summary>Ground shadow renderer using the original shared material.</summary>
+        private Renderer footShadowRenderer;
+
+        /// <summary>Per-corpse opacity without cloning the shared shadow material.</summary>
+        private MaterialPropertyBlock shadowProperties;
+
         /// <summary>Static battle presentation resource catalog.</summary>
         public BattlePresentationCatalog battlePresentation
         { get; private set; }
@@ -192,6 +201,9 @@ namespace Oathx.Battle.Render
         {
             var instance = UnityEngine.Object.Instantiate(model, parent, false);
             var shape = new ActorShape(instance);
+            if (footShadow)
+                shape.SetFootShadow(instance.transform.Find(footShadow.name));
+
             shape.SetDissolve(dissolveTemplate);
             shape.SetBattlePresentation(battlePresentation, battleResources);
             shape.SetSkillPresentations(skillPresentations, skillResources);
@@ -260,6 +272,19 @@ namespace Oathx.Battle.Render
             dissolveTemplate = template;
         }
 
+        /// <summary>Use the configured circular plane instead of body and weapon shadow passes.</summary>
+        /// <param name="shadow">Owned shadow root directly below the model root.</param>
+        public void SetFootShadow(Transform shadow)
+        {
+            footShadow = shadow;
+            footShadowRenderer = shadow.GetComponentInChildren<Renderer>(true);
+            footShadowRenderer.receiveShadows = false;
+            foreach (var renderer in model.GetComponentsInChildren<Renderer>(true))
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+
+            footShadow.rotation = Quaternion.identity;
+        }
+
         /// <summary>Enter the original death state after logical skill cleanup.</summary>
         public virtual void PlayDeath()
         {
@@ -271,7 +296,11 @@ namespace Oathx.Battle.Render
             animator.SetBool(ActorAnimationNames.dead, true);
             animator.Play(ActorAnimationNames.deadState, 0, 0f);
             if (dissolveTemplate && dissolve == null)
+            {
                 dissolve = new ActorDissolve(model, dissolveTemplate);
+                if (footShadow)
+                    shadowProperties = new MaterialPropertyBlock();
+            }
         }
 
         /// <summary>Play an authoritative skill animation.</summary>
@@ -440,6 +469,13 @@ namespace Oathx.Battle.Render
         public void Update(float deltaTime, float interpolation)
         {
             dissolve?.Update(deltaTime);
+            if (shadowProperties != null)
+            {
+                var color = footShadowRenderer.sharedMaterial.GetColor("_BaseColor");
+                color.a *= dissolve.opacity;
+                shadowProperties.SetColor("_BaseColor", color);
+                footShadowRenderer.SetPropertyBlock(shadowProperties);
+            }
 
             for (int i = skillVisuals.Count - 1; i >= 0; i--)
             {
@@ -459,6 +495,8 @@ namespace Oathx.Battle.Render
                 SetPosition(Vector3.Lerp(previous, current, Mathf.Clamp01(interpolation)));
 
             transform.localRotation = Quaternion.RotateTowards(transform.localRotation, heading, 720f * deltaTime);
+            if (footShadow)
+                footShadow.rotation = Quaternion.identity;
         }
 
         /// <summary>
