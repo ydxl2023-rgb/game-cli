@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Oathx.Behavior;
 using Oathx.Pathfinder;
 using System.Collections.Generic;
@@ -17,6 +17,9 @@ public sealed partial class HomeVirtualWorld
 
     /// <summary>Active control bindings indexed by actor identity.</summary>
     private readonly Dictionary<int, MonsterControl> monsterControls = new Dictionary<int, MonsterControl>();
+
+    /// <summary>Automatic combat resumed whenever manual movement releases control.</summary>
+    private BehaviorAIAgent masterAI;
 
 
     /// <summary>Paired skill event cleanup owned by each installed actor.</summary>
@@ -60,11 +63,24 @@ public sealed partial class HomeVirtualWorld
     /// <returns>Selected live target.</returns>
     private IActor GetSkillTarget(IActor caster)
     {
+        var definition = caster.currentSkillExecution == null ? null
+            : GetCombatSkill(caster, caster.currentSkillExecution.skillId);
+        if (definition?.targetType == 0)
+            return caster;
+
         if (monsterTargets.TryGetValue(caster.actorId, out var target))
             return TryFindActor(target.actorId, out var current) && ReferenceEquals(current, target)
                 && target.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero ? target : null;
 
-        return caster.enemies.FirstOrDefault(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero);
+        IEnumerable<IActor> candidates = caster.enemies;
+        if (definition?.skillType == 2)
+            candidates = caster.friends.Concat(new[] { caster }).Where(value => !(value is BuildingActor));
+
+        return candidates.Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
+            .OrderBy(value => definition?.skillType == 2 ? value.GetPropertyValue((int)UnitProperty.Hp)
+                : F64Vector3D.Distance(GetActorPosition(caster.actorId),
+                    GetTargetPoint(GetActorPosition(caster.actorId), value)))
+            .ThenBy(value => value.actorId).FirstOrDefault();
     }
 
     /// <summary>Forward autonomous skill events with the owning actor identity.</summary>
@@ -156,7 +172,7 @@ public sealed partial class HomeVirtualWorld
     /// <param name="caster">Skill owner.</param>
     /// <param name="skillId">Original skill identity.</param>
     /// <returns>Monster-specific skill definition, or null for the player.</returns>
-    private MonsterSkillConfigure GetMonsterSkill(IActor caster, int skillId)
+    private WorldSkillConfigure GetMonsterSkill(IActor caster, int skillId)
     {
         if (monsterControls.TryGetValue(caster.actorId, out var control))
             return control.candidate.skills.FirstOrDefault(value => value.skill.skillId == skillId);
@@ -196,17 +212,15 @@ public sealed partial class HomeVirtualWorld
         }
     }
 
-    /// <summary>Apply direct strikes when no projectile or area owns impact timing.</summary>
+    /// <summary>Apply direct strikes only for authored normal attack frames.</summary>
     /// <param name="caster">Attacking actor.</param>
     /// <param name="skill">Prepared monster skill.</param>
     /// <param name="executionId">Source execution of the confirmed hit.</param>
     /// <param name="entry">Authored reaction frame.</param>
-    private void ApplyMonsterHit(IActor caster, MonsterSkillConfigure skill,
+    private void ApplyDirectHit(IActor caster, WorldSkillConfigure skill,
         long executionId, SkillFrameEvent entry)
     {
-        if (skill.effects.momentarys.Concat(skill.effects.frameEffects).Any(value =>
-            value.kind == BattleEffectKind.Bullet || value.kind == BattleEffectKind.AOE
-                || value.kind == BattleEffectKind.Heal || value.kind == BattleEffectKind.HealChain))
+        if (entry.checkType != SkillAttackCheckType.Normal)
             return;
 
         var target = GetSkillTarget(caster);
@@ -214,9 +228,9 @@ public sealed partial class HomeVirtualWorld
             return;
 
         var origin = GetActorPosition(caster.actorId);
-        var heading = monsterControls[caster.actorId].facing;
-        IEnumerable<IActor> targets = skill.skillType == 2 || skill.checkType == 7
-            ? new[] { target } : caster.enemies;
+        var heading = caster == actor ? facing : monsterControls[caster.actorId].facing;
+        IEnumerable<IActor> targets = skill.checkType == 7 ? new[] { target }
+            : skill.skillType == 2 ? caster.friends.Concat(new[] { caster }) : caster.enemies;
         int remaining = Math.Max(1, skill.checkCount);
         foreach (var receiver in targets.OrderBy(value => value.actorId))
         {
@@ -226,21 +240,18 @@ public sealed partial class HomeVirtualWorld
             var delta = GetTargetPoint(origin, receiver) - origin;
             var distance = delta.X * delta.X + delta.Z * delta.Z;
             if (distance > skill.skill.maxDistance * skill.skill.maxDistance
-                || distance < skill.skill.minDistance * skill.skill.minDistance)
+                || skill.checkType == 7 && distance < skill.skill.minDistance * skill.skill.minDistance)
                 continue;
 
-            if (skill.checkType == 0 || skill.checkType == 5)
+            if ((skill.checkType == 0 || skill.checkType == 5) && skill.angle < f64.FromInt(180))
             {
                 var length = f64.Sqrt(distance * (heading.X * heading.X + heading.Z * heading.Z));
-                var cosine = f64.Cos(f64.DegToRad(skill.angle / f64.FromInt(2)));
+                var cosine = f64.Cos(f64.DegToRad(skill.angle));
                 if (length > f64.Zero && delta.X * heading.X + delta.Z * heading.Z < cosine * length)
                     continue;
             }
 
-            if (skill.skillType != 2)
-                EmitCommand(RenderCommand.CreateHit(receiver.actorId, caster.actorId, executionId, entry));
-
-            OnEffectHit(caster, receiver, skill.skill.skillId, f64.One);
+            ApplyDamage(caster, receiver, skill, executionId, entry);
             remaining--;
             if (remaining == 0)
                 break;
@@ -294,12 +305,17 @@ public sealed partial class HomeVirtualWorld
         /// <returns>Whether a skill and target were selected.</returns>
         public bool Select()
         {
-            foreach (var entry in candidate.skills.OrderByDescending(value => value.priority)
-                .ThenBy(value => value.skill.cooldown).ThenBy(value => value.skill.skillId))
+            var entries = owner == world.actor
+                ? ((HomeVirtualWorldConfigure)world.configure).skills.Values
+                    .Where(value => owner.TryGetSkill(value.skill.skillId, out var learned) && learned.isEnabled)
+                    .OrderBy(value => value.skill.cooldown).ThenBy(value => value.skill.skillId)
+                : candidate.skills.OrderByDescending(value => value.priority)
+                    .ThenBy(value => value.skill.cooldown).ThenBy(value => value.skill.skillId);
+            foreach (var entry in entries)
             {
                 owner.TryGetSkill(entry.skill.skillId, out var owned);
                 var skill = (ActorSkill)owned;
-                if (!skill.isEnabled || skill.isPassive || skill.remainingCooldown > f64.Zero)
+                if (!skill.isEnabled || skill.isPassive || skill.timeline == null || skill.remainingCooldown > f64.Zero)
                     continue;
 
                 IEnumerable<IActor> targets = owner.enemies;
@@ -354,7 +370,7 @@ public sealed partial class HomeVirtualWorld
             repath -= deltaTime;
             if (repath <= f64.Zero)
             {
-                repath = f64.Max(candidate.thinkTime, f64.Ratio(1, 5));
+                repath = f64.Max(candidate?.thinkTime ?? f64.Ratio(1, 5), f64.Ratio(1, 5));
                 var destination = world.GetActorPosition(target.actorId);
                 if (target is BuildingActor building
                     && !world.TryGetBuildingApproach(owner, building,
@@ -401,6 +417,13 @@ public sealed partial class HomeVirtualWorld
             facing = world.GetTargetPoint(world.GetActorPosition(owner.actorId), world.GetSkillTarget(owner))
                 - world.GetActorPosition(owner.actorId);
             world.EmitCommand(RenderCommand.CreatePose(owner.actorId, world.GetActorPosition(owner.actorId), facing));
+            if (owner == world.actor)
+            {
+                world.facing = facing;
+
+                return world.TryCastSkill(selected.skillId) == SkillCastResult.Accepted
+                    ? BehaviorStatus.Success : BehaviorStatus.Failure;
+            }
 
             return owner.TryStartSkill(selected.skillId, f64.One, out _)
                 ? BehaviorStatus.Success : BehaviorStatus.Failure;

@@ -1,0 +1,7 @@
+G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\runs\20261210-damage\projectile-repro\Program.cs(10,1): warning CS0162: 检测到无法访问的代码 [G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\runs\20261210-damage\projectile-repro\Tests.csproj]
+Straight Bullet pos=(-15.5, 0, 5.83333335397765) target=(-15.5, 0, -4.01247215247713) impacted=False
+Straight Stop pos=(-15.5, 0, -4.01247215247713) target=(0, 0, 0) impacted=False
+Unhandled exception. System.Exception: actual coordinates Straight
+   at Program.Check(Boolean ok, String text) in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\runs\20261210-damage\projectile-repro\Program.cs:line 7
+   at Program.RealCase() in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\runs\20261210-damage\projectile-repro\Program.cs:line 47
+   at Program.Main() in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\runs\20261210-damage\projectile-repro\Program.cs:line 9

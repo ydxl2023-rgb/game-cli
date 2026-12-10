@@ -69,6 +69,10 @@ namespace Oathx.Battle.Render
         public int dataId
         { get; set; }
 
+        /// <summary>Original attack frame dispatch type.</summary>
+        public SkillAttackCheckType checkType
+        { get; set; }
+
     }
 
     /// <summary>Exported SkillEffectDefinition data without runtime ownership.</summary>

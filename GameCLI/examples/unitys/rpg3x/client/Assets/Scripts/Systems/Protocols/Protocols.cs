@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using Oathx.Rpc;
@@ -755,6 +755,10 @@ public sealed class SaveWorldResponse
 /// <summary>Atomic snapshot of world time, event progress and surviving monsters.</summary>
 public sealed class HomeWorldCheckpoint
 {
+    /// <summary>Deterministic damage random stream retained across login.</summary>
+    public uint damageRandomState
+    { get; set; }
+
     /// <summary>Spawn random sequence state; zero denotes a checkpoint predating random spawning.</summary>
     public uint spawnRandomState
     { get; set; }

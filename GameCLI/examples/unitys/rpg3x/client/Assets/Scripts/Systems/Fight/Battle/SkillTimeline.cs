@@ -24,6 +24,16 @@ namespace Oathx.Battle
         WarningEnd
     }
 
+    /// <summary>Authored attack frame dispatch, independent of configured skill effects.</summary>
+    public enum SkillAttackCheckType
+    {
+        /// <summary>Resolve targets directly on the attack frame.</summary>
+        Normal,
+
+        /// <summary>Resolve impact through the authored projectile.</summary>
+        Bullet
+    }
+
     /// <summary>Immutable event at a fixed skill-local time.</summary>
     public readonly struct SkillFrameEvent
     {
@@ -39,15 +49,22 @@ namespace Oathx.Battle
         public int dataId
         { get; }
 
+        /// <summary>Original attack frame dispatch type.</summary>
+        public SkillAttackCheckType checkType
+        { get; }
+
         /// <summary>Capture one authored event.</summary>
         /// <param name="eventTime">Nonnegative local time.</param>
         /// <param name="eventKind">Event category.</param>
         /// <param name="entryId">Consumer configuration identity.</param>
-        public SkillFrameEvent(f64 eventTime, SkillEventKind eventKind, int entryId)
+        /// <param name="attackCheckType">Original attack frame dispatch type.</param>
+        public SkillFrameEvent(f64 eventTime, SkillEventKind eventKind, int entryId,
+            SkillAttackCheckType attackCheckType = SkillAttackCheckType.Normal)
         {
             time = eventTime;
             kind = eventKind;
             dataId = entryId;
+            checkType = attackCheckType;
         }
     }
 

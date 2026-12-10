@@ -14,6 +14,9 @@ public static class UnitEquipmentParts
     /// Off hand equipment slot in the original item table.
     /// </summary>
     public const int assistant = 13;
+
+    /// <summary>Original item subtype enabling shield block rolls.</summary>
+    public const int shield = 1;
 }
 
 /// <summary>
@@ -51,6 +54,10 @@ public sealed class UnitAvatar
     public bool armed
     { get; set; }
 
+    /// <summary>Resolved equipment includes a shield.</summary>
+    public bool canBlock
+    { get; set; }
+
     /// <summary>
     /// Character scale with the original missing-value default applied.
     /// </summary>
@@ -61,5 +68,9 @@ public sealed class UnitAvatar
     /// Optional ground shadow resource.
     /// </summary>
     public string shadow
+    { get; set; }
+
+    /// <summary>Optional original monster dissolve material.</summary>
+    public string dissolve
     { get; set; }
 }

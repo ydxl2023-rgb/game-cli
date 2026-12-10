@@ -57,6 +57,8 @@ public static class WorldEventConfiguration
                     candidates.Add(new WorldSpawnCandidate
                     {
                         characterId = characterId,
+                        canBlock = Config.Excel.characterConfig[characterId].Equips
+                            .Any(id => Config.Excel.itemConfig[id].PartSubType == UnitEquipmentParts.shield),
                         skills = BuildSkills(characterId, template(characterId)),
                         thinkTime = GetThinkTime(characterId),
                         properties = Enum.GetValues(typeof(UnitProperty)).Cast<UnitProperty>()
@@ -96,7 +98,9 @@ public static class WorldEventConfiguration
             skeleton = character.Skeleton,
             overrideController = character.OverrideController,
             scale = character.MissingFields.Split(',').Contains("Scale") ? 1 : character.Scale,
-            shadow = character.Shadow
+            shadow = character.Shadow,
+            dissolve = string.IsNullOrEmpty(character.Dissolve) ? null
+                : "Assets/Data/Resources/" + character.Dissolve + ".mat"
         };
 
         foreach (var item in character.Equips.Select(id => Config.Excel.itemConfig[id])
@@ -127,6 +131,51 @@ public static class WorldEventConfiguration
         return avatar;
     }
 
+    /// <summary>Resolve the same damage metadata for manually and automatically controlled actors.</summary>
+    /// <param name="id">Original skill identity.</param>
+    /// <param name="level">Learned rank.</param>
+    /// <param name="timeline">Logical animation timing.</param>
+    /// <param name="catalog">Loaded projectile metadata.</param>
+    /// <returns>Detached skill rules.</returns>
+    public static WorldSkillConfigure BuildSkill(int id, int level, SkillTimeline timeline,
+        BattlePresentationCatalog catalog)
+    {
+        var definition = Config.Excel.skillConfig[id];
+        var attributes = Config.Excel.skillAttrConfig[definition.Attr * 100 + level];
+        var stages = BattleEffectConfiguration.BuildSkill(attributes);
+        BattleEffectConfiguration.BindProjectiles(stages.momentarys, catalog.projectiles);
+        BattleEffectConfiguration.BindProjectiles(stages.frameEffects, catalog.projectiles);
+        BattleEffectConfiguration.BindProjectiles(stages.effects, catalog.projectiles);
+
+        return new WorldSkillConfigure
+        {
+            skill = new ActorSkill
+            {
+                skillId = id,
+                level = level,
+                animation = definition.Clip,
+                isEnabled = true,
+                isPassive = !string.IsNullOrEmpty(attributes.Passives) && attributes.Passives != "[]",
+                cooldown = ToFixed(attributes.cd),
+                minDistance = ToFixed(attributes.MinCastDistance),
+                maxDistance = ToFixed(attributes.MaxCastDistance),
+                timeline = timeline
+            },
+            checkType = attributes.CheckType,
+            angle = ToFixed(attributes.Angle),
+            checkCount = attributes.CheckCount,
+            targetType = attributes.Target,
+            priority = definition.Priority,
+            skillType = definition.Type,
+            effects = stages,
+            damageRate = ToFixed(attributes.DamageRate),
+            passives = Newtonsoft.Json.Linq.JArray.Parse(
+                string.IsNullOrEmpty(attributes.Passives) ? "[]" : attributes.Passives),
+            value = BattleEffectConfiguration.Formula(
+                Newtonsoft.Json.Linq.JToken.FromObject(attributes.Value ?? "0"))
+        };
+    }
+
     /// <summary>Resolve the character AI row or the configured default row.</summary>
     /// <param name="characterId">Original character identity.</param>
     /// <returns>Fixed decision interval.</returns>
@@ -143,44 +192,16 @@ public static class WorldEventConfiguration
     /// <param name="characterId">Original monster identity.</param>
     /// <param name="shape">Fully prepared character appearance.</param>
     /// <returns>Detached skills and effects.</returns>
-    private static MonsterSkillConfigure[] BuildSkills(int characterId, ActorShape shape)
+    private static WorldSkillConfigure[] BuildSkills(int characterId, ActorShape shape)
     {
         return Config.Excel.characterConfig[characterId].Skills.Select(id =>
         {
-            var definition = Config.Excel.skillConfig[id];
-            var attributes = Config.Excel.skillAttrConfig[definition.Attr * 100 + 1];
-            var authored = shape.skillPresentations.Single(value => value.animation == definition.Clip);
-            var stages = BattleEffectConfiguration.BuildSkill(attributes);
-            BattleEffectConfiguration.BindProjectiles(stages.momentarys, shape.battlePresentation.projectiles);
-            BattleEffectConfiguration.BindProjectiles(stages.frameEffects, shape.battlePresentation.projectiles);
-            BattleEffectConfiguration.BindProjectiles(stages.effects, shape.battlePresentation.projectiles);
+            var authored = shape.skillPresentations.Single(
+                value => value.animation == Config.Excel.skillConfig[id].Clip);
+            var timeline = new SkillTimeline(ToFixed(authored.duration), authored.events.Select(value =>
+                new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId, value.checkType)));
 
-            return new MonsterSkillConfigure
-            {
-                skill = new ActorSkill
-                {
-                    skillId = id,
-                    level = 1,
-                    animation = definition.Clip,
-                    isEnabled = true,
-                    isPassive = !string.IsNullOrEmpty(attributes.Passives) && attributes.Passives != "[]",
-                    cooldown = ToFixed(attributes.cd),
-                    minDistance = ToFixed(attributes.MinCastDistance),
-                    maxDistance = ToFixed(attributes.MaxCastDistance),
-                    timeline = new SkillTimeline(ToFixed(authored.duration), authored.events.Select(value =>
-                        new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId)))
-                },
-                checkType = attributes.CheckType,
-                angle = ToFixed(attributes.Angle),
-                checkCount = attributes.CheckCount,
-                targetType = attributes.Target,
-                priority = definition.Priority,
-                skillType = definition.Type,
-                effects = stages,
-                damageRate = ToFixed(attributes.DamageRate),
-                value = BattleEffectConfiguration.Formula(
-                    Newtonsoft.Json.Linq.JToken.FromObject(attributes.Value ?? "0"))
-            };
+            return BuildSkill(id, 1, timeline, shape.battlePresentation);
         }).ToArray();
     }
 

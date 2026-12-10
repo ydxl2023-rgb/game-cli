@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Oathx.Entity;
@@ -350,6 +350,7 @@ public sealed class MasterEntity : XEntity
         {
             worldId = source.worldId,
             elapsedRaw = source.elapsedRaw,
+            damageRandomState = source.damageRandomState,
             spawnRandomState = source.spawnRandomState
         };
 

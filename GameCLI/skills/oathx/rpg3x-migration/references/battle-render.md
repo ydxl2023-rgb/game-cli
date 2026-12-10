@@ -267,7 +267,7 @@ DisplayWorld只消费死亡命令；ActorShape按原控制器清除run/walk/bloc
 
 ### 实际命中与受击特效（2026-12-09）
 
-迁移OnAnimationAttackStart不能只保留时间和Hit类型，必须读取原react.hitEffects并预载资源；原事件允许无对象参数，此时保留逻辑Hit，特效列表为空。攻击者施法特效与受击者命中特效分开。直击只在逻辑目标/距离/角度检查通过后通知表现，用攻击者执行快照解析原效果，挂受击者原骨点，不能在每个挥刀帧无条件闪光。原effect_hit为Center=6、follow=Both；PlayEffectConfigObject(effectObject,1)中的1是资源索引，duration=0表示粒子自然结束，不能硬编码一秒。
+迁移OnAnimationAttackStart不能只保留时间和Hit类型，必须读取原react.hitEffects并预载资源。2026-12-10源码复核纠正：原事件无对象参数时，旧接收方法跳过整段打击；不能生成额外逻辑Hit。攻击者施法特效与受击者命中特效分开。直击只在逻辑目标/距离/角度检查通过后通知表现，用攻击者执行快照解析原效果，挂受击者原骨点，不能在每个挥刀帧无条件闪光。原effect_hit为Center=6、follow=Both；PlayEffectConfigObject(effectObject,1)中的1是资源索引，duration=0表示粒子自然结束，不能硬编码一秒。
 
 弓Attack1的hitEffects为空，ArrowFire01已有bullet_bow_fire_hit，继续在逻辑弹道到达时播放，不在发射帧追加通用特效。治疗不播放伤害Hit。致死命中先Hit后Death，受击特效不改变动画、不覆盖Dead；受击实例不能被目标自身技能结束误清理，世界释放时仍须清理。验收检查实际扣血、命令顺序、粒子实例/位置和截图，不以看到攻击动画代替命中验证。
 
@@ -286,3 +286,17 @@ Health/Death来自逻辑；BuildingShape仅做表现。建筑模型pivot可能�
 ### 角色半径线框只在 Scene 显示（2026-12-10）
 
 用户要求角色周围的红色半径调试线框不得出现在 Game，仅在 Scene 保留。rpg3x 的 XAvatarActor.OnDrawGizmos 按 Camera.current.cameraType == CameraType.SceneView 限定绘制，不依赖用户关闭 Game 的 Gizmos 总开关。既有绿色导航网格和路线显示不受此规则影响。
+
+### 原作属性与正式伤害（2026-12-10）
+
+角色属性必须应用Character.AttrFactor，不能把怪物的原始Attr行直接当最终属性；恢复英雄存档时应用装备main/core/vice及已学天赋Attr，派生五围重新计算且重载不叠加。BattleDamage是纯定点共享结算入口，玩家直击、怪物、弹道、AOE与治疗共用命中/闪避/暴击/格挡/护盾和资源结算。命中失败不能执行命中后Effects；治疗不触发受击Hit被动。
+
+动画必须保留原Normal/Bullet打击类型，先FrameEffects再按类型处理直击，不能用配置是否包含AOE推断。原Fanshaped角度是半角，>=180表示全向。旧Lua实际未消费的event.rate、未加入结果的elementDamage不能擅自启用；源代码错误与帧同步随机流适配单独记录。随机状态保存与SQL版本上限必须一起升级并验证二次打开。公式测试之外，必须验证真实玩家按键施法、怪物攻击与存档恢复。详见rpg3x migration/modules/damage。
+
+### 怪物死亡溶解（2026-12-10）
+
+原XStaticEffect是6秒_Clip0→2 InCubic，噪声裁切加金边，不是粒子散射；Character.Dissolve资源与身体/武器原MainTex一起迁移。私有材质不得污染存活角色或模板，退出需释放。逻辑在固定帧边界移除怪物，渲染只展示溶解，不能以Shader/动画完成回调决定Actor生命周期。玩家与建筑不自动溶解；暂停同时冻结表现和逻辑清理时钟。
+
+### 主角自动战斗与移动优先（2026-12-10）
+
+用户要求默认自动索敌施法、摇杆移动优先、松手恢复。保留AIMaster手动意图，逻辑固定帧推进自动行为；不能靠渲染Update或Animator决定打击。旧主角全场索敌，默认GetPrioritySkill选最短配置CD而非未调用的GetMaxPrioritySkill。手动方向保持直接移动，接管时中断技能并清追击，点击目的地也保持优先至到达。切武器与新学技能必须同步自动技能集合，不能重新启用不匹配武器的历史技能或每帧重置冷却。验收需真实摇杆拖拽与松手、死亡换敌、无敌停止、暂停和换武器自动攻击。

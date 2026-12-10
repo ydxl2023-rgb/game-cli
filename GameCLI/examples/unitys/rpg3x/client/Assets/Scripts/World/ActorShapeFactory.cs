@@ -73,6 +73,8 @@ namespace Oathx.Battle.Render
             paths.AddRange(avatar.attachments.Values.SelectMany(value => value));
             if (!string.IsNullOrEmpty(avatar.shadow))
                 paths.Add(avatar.shadow);
+            if (!string.IsNullOrEmpty(avatar.dissolve))
+                paths.Add(avatar.dissolve);
 
             TextAsset catalogAsset = null;
             var catalogPath = Config.Excel.propConstById(Config.Excel.CONST_SKILL_TIMELINE_CATALOG).Value;
@@ -146,6 +148,8 @@ namespace Oathx.Battle.Render
                 shape.SetBattlePresentation(battle, assets);
                 shape.SetAnimatorController((RuntimeAnimatorController)assets[avatar.overrideController]);
                 shape.SetSkillPresentations(presentations, assets);
+                if (!string.IsNullOrEmpty(avatar.dissolve))
+                    shape.SetDissolve((Material)assets[avatar.dissolve]);
 
                 foreach (var attachment in avatar.attachments)
                 {

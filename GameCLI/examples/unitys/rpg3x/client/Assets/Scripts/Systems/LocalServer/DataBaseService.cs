@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Linq;
 using Oathx.Sql;
@@ -115,8 +115,11 @@ public sealed class DataBaseService : IDisposable
             session.Execute("DELETE FROM world_events WHERE world_id=?", checkpoint.worldId);
             session.Execute("DELETE FROM world_monsters WHERE world_id=?", checkpoint.worldId);
             session.Execute("DELETE FROM world_buildings WHERE world_id=?", checkpoint.worldId);
-            session.Execute("INSERT OR REPLACE INTO world_clock(world_id,elapsed_raw,spawn_random_state) VALUES(?,?,?)",
-                checkpoint.worldId, checkpoint.elapsedRaw, (long)checkpoint.spawnRandomState);
+            session.Execute("INSERT OR REPLACE INTO world_clock"
+                + "(world_id,elapsed_raw,spawn_random_state,damage_random_state)"
+                + " VALUES(?,?,?,?)",
+                checkpoint.worldId, checkpoint.elapsedRaw, (long)checkpoint.spawnRandomState,
+                (long)checkpoint.damageRandomState);
             foreach (var value in checkpoint.events)
                 session.Execute("INSERT INTO world_events VALUES(?,?,?,?)", checkpoint.worldId,
                     value.eventId, value.lastMinute, value.completed);
@@ -246,6 +249,13 @@ public sealed class DataBaseService : IDisposable
             + "hp_raw INTEGER NOT NULL CHECK(hp_raw>=0),PRIMARY KEY(world_id,building_id))");
     }
 
+    /// <summary>Preserve earlier worlds while adding the damage random stream.</summary>
+    /// <param name="session">Migration transaction.</param>
+    private static void UpgradeDamageRandom(ISqlSession session)
+    {
+        session.Execute("ALTER TABLE world_clock ADD COLUMN damage_random_state INTEGER NOT NULL DEFAULT 0");
+    }
+
     /// <summary>Keep legacy checkpoints while adding the spawn random sequence state.</summary>
     /// <param name="session">Active migration transaction.</param>
     private static void UpgradeWorldRandom(ISqlSession session)
@@ -280,6 +290,7 @@ public sealed class DataBaseService : IDisposable
         {
             worldId = Int(row, "world_id"),
             elapsedRaw = row.GetInt64("elapsed_raw"),
+            damageRandomState = checked((uint)row.GetInt64("damage_random_state")),
             spawnRandomState = checked((uint)row.GetInt64("spawn_random_state"))
         };
 
@@ -408,7 +419,7 @@ public sealed class DataBaseService : IDisposable
         database = SqlDatabase.Open(databasePath);
         try
         {
-            if (database.schemaVersion > 7)
+            if (database.schemaVersion > 8)
                 throw new InvalidOperationException("Unsupported future local server schema.");
 
             database.Migrate(1, CreateSchema);
@@ -418,6 +429,7 @@ public sealed class DataBaseService : IDisposable
             database.Migrate(5, CreateWorldSchema);
             database.Migrate(6, UpgradeWorldRandom);
             database.Migrate(7, CreateBuildingSchema);
+            database.Migrate(8, UpgradeDamageRandom);
         }
         catch
         {

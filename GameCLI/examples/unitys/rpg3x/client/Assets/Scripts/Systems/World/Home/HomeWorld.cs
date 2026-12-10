@@ -266,6 +266,8 @@ public sealed class HomeWorld : PlayWorld
         {
             SynchronizeInput();
             ReadDirectionalInput();
+            if (loadedWeapon != null)
+                logic.SetMoveDirection(F64Vector3D.Zero);
             logic.Update(logic.deltaTime);
             accumulated -= step;
         }
@@ -359,49 +361,53 @@ public sealed class HomeWorld : PlayWorld
 
         if (level > 0)
         {
-            var definition = Config.Excel.skillConfig[skillId];
-            var attributes = Config.Excel.skillAttrConfig[definition.Attr * 100 + level];
-            if (!logic.actor.TryGetSkill(skillId, out var existing))
-            {
-                existing = new ActorSkill
-                {
-                    skillId = skillId,
-                    level = level,
-                    ownerActorId = logic.actor.actorId,
-                    isEnabled = true
-                };
-                logic.actor.AddSkill(existing);
-            }
-
-            var skill = (ActorSkill)existing;
-            skill.level = level;
-            skill.isPassive = definition.Type != 1;
-            skill.cooldown = ToFixed(attributes.cd);
-            skill.minDistance = ToFixed(attributes.MinCastDistance);
-            skill.maxDistance = ToFixed(attributes.MaxCastDistance);
-            skill.animation = definition.Clip;
-            skill.timeline = logic.GetSkillTimeline(definition.Clip);
-            if (skill.timeline == null)
+            var definition = CreateEffectSkill(skillId, level);
+            if (definition.timeline == null)
             {
                 OnSkillRequested(skillId, SkillCastResult.Unavailable);
 
                 return false;
             }
-            var effectDefinition = BattleEffectConfiguration.BuildSkill(attributes);
-            BattleEffectConfiguration.BindProjectiles(
-                effectDefinition.momentarys, presentation.battlePresentation.projectiles);
-            BattleEffectConfiguration.BindProjectiles(
-                effectDefinition.frameEffects, presentation.battlePresentation.projectiles);
-            BattleEffectConfiguration.BindProjectiles(
-                effectDefinition.effects, presentation.battlePresentation.projectiles);
-            logic.ConfigureSkillEffects(skillId, effectDefinition,
-                ToFixed(attributes.DamageRate), BattleEffectConfiguration.Formula(
-                    Newtonsoft.Json.Linq.JToken.FromObject(attributes.Value ?? "0")), definition.Type);
+            if (logic.actor.TryGetSkill(skillId, out var existing))
+                definition.remainingCooldown = existing.remainingCooldown;
+
+            logic.actor.RemoveSkill(skillId);
+            logic.actor.AddSkill(definition);
         }
         else
             logic.actor.RemoveSkill(skillId);
 
         manual.RequestSkill(skillId);
+
+        return true;
+    }
+
+    /// <summary>Synchronize learned skills and the current weapon's automatic combat repertoire.</summary>
+    /// <param name="heroId">Persistent hero whose progression changed.</param>
+    /// <returns>Whether this world's hero was refreshed.</returns>
+    public bool RefreshSkills(int heroId)
+    {
+        if (logic == null || hero.heroId != heroId)
+            return false;
+
+        var character = Config.Excel.characterConfig[weaponPreviews[weaponIndex].skillCharacterId];
+        var learned = character.ID == hero.configurationId
+            ? hero.GetSkills().ToDictionary(value => value.configurationId, value => value.level)
+            : character.Skills.ToDictionary(value => value, value => 1);
+        foreach (var skill in logic.actor.GetSkills())
+            skill.isEnabled = learned.ContainsKey(skill.skillId);
+
+        foreach (var pair in learned)
+        {
+            if (logic.actor.TryGetSkill(pair.Key, out var existing) && existing.level == pair.Value)
+                continue;
+
+            var skill = CreateEffectSkill(pair.Key, pair.Value);
+            if (existing != null)
+                skill.remainingCooldown = existing.remainingCooldown;
+            logic.actor.RemoveSkill(pair.Key);
+            logic.actor.AddSkill(skill);
+        }
 
         return true;
     }
@@ -439,6 +445,7 @@ public sealed class HomeWorld : PlayWorld
             deltaTime = setting.deltaTime,
             actorId = setting.actorId,
             campId = setting.campId,
+            canBlock = weaponPreviews[weaponIndex].avatar.canBlock,
             time = new WorldTimeConfigure
             {
                 realMinutesPerDay = ToFixed(setting.realMinutesPerDay),
@@ -463,7 +470,7 @@ public sealed class HomeWorld : PlayWorld
         configuration.skillTimelines = presentation.skillPresentations.ToDictionary(
             authored => authored.animation,
             authored => new SkillTimeline(ToFixed(authored.duration), authored.events.Select(
-                value => new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId))));
+                value => new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId, value.checkType))));
 
         configuration.properties = Enum.GetValues(typeof(UnitProperty)).Cast<UnitProperty>()
             .ToDictionary(value => (int)value, value => ToFixed(hero.GetPropertyValue(value)));
@@ -475,6 +482,8 @@ public sealed class HomeWorld : PlayWorld
         logic.frameProduced += presentation.Apply;
         logic.skillRequested += OnSkillRequested;
         logic.Startup(configuration);
+        RefreshSkills(hero.heroId);
+
         logic.actor.SetInput(null);
         previousInput = null;
     }
@@ -577,12 +586,15 @@ public sealed class HomeWorld : PlayWorld
         logic.SetSkillTimelines(presentation.skillPresentations.ToDictionary(
             authored => authored.animation,
             authored => new SkillTimeline(ToFixed(authored.duration), authored.events.Select(
-                value => new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId)))));
+                value => new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId, value.checkType)))));
         actorView = loadedWeapon.transform;
         cameraController.Follow(actorView);
         loadedWeapon = null;
         weaponLoading = null;
         weaponIndex = requestedWeaponIndex;
+        logic.SetPlayerBlock(weaponPreviews[weaponIndex].avatar.canBlock);
+        RefreshSkills(hero.heroId);
+        logic.StopMove();
     }
 
     /// <summary>Translate weapon and number key edges once per rendered frame.</summary>
@@ -658,7 +670,9 @@ public sealed class HomeWorld : PlayWorld
         }
         if (x == 0f && z == 0f)
         {
-            if (keyboardMoving || joystick.pressed)
+            if (joystick.pressed)
+                logic.SetMoveDirection(F64Vector3D.Zero);
+            else if (keyboardMoving)
                 StopMove();
             keyboardMoving = false;
 
@@ -759,26 +773,12 @@ public sealed class HomeWorld : PlayWorld
     /// <returns>Detached runtime skill.</returns>
     private ActorSkill CreateEffectSkill(int id, int level)
     {
-        var definition = Config.Excel.skillConfig[id];
-        var attributes = Config.Excel.propSkillAttrById(definition.Attr * 100 + level);
-        var stages = BattleEffectConfiguration.BuildSkill(attributes);
-        BattleEffectConfiguration.BindProjectiles(stages.momentarys, presentation.battlePresentation.projectiles);
-        BattleEffectConfiguration.BindProjectiles(stages.frameEffects, presentation.battlePresentation.projectiles);
-        BattleEffectConfiguration.BindProjectiles(stages.effects, presentation.battlePresentation.projectiles);
-        logic.ConfigureSkillEffects(id, stages, ToFixed(attributes.DamageRate),
-            BattleEffectConfiguration.Formula(
-                Newtonsoft.Json.Linq.JToken.FromObject(attributes.Value ?? "0")), definition.Type);
+        var animation = Config.Excel.skillConfig[id].Clip;
+        var definition = WorldEventConfiguration.BuildSkill(id, level,
+            logic.GetSkillTimeline(animation), presentation.battlePresentation);
+        definition.skill.ownerActorId = setting.actorId;
+        logic.ConfigureSkill(definition);
 
-        return new ActorSkill
-        {
-            skillId = id,
-            ownerActorId = setting.actorId,
-            level = level,
-            animation = definition.Clip,
-            timeline = logic.GetSkillTimeline(definition.Clip),
-            cooldown = ToFixed(attributes.cd),
-            isEnabled = true,
-            isPassive = !string.IsNullOrEmpty(attributes.Passives) && attributes.Passives != "[]"
-        };
+        return definition.skill;
     }
 }

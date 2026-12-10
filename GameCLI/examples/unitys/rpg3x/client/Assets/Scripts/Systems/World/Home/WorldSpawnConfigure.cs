@@ -39,7 +39,11 @@ public sealed class WorldSpawnCandidate
     { get; set; }
 
     /// <summary>Configured level-one skills with character animation timing.</summary>
-    public IReadOnlyList<MonsterSkillConfigure> skills
+    public IReadOnlyList<WorldSkillConfigure> skills
+    { get; set; }
+
+    /// <summary>Whether configured equipment includes a shield.</summary>
+    public bool canBlock
     { get; set; }
 
     /// <summary>Fixed decision interval from the AI table.</summary>
@@ -84,8 +88,8 @@ public sealed class WorldMonsterFactory : IActorFactory
     }
 }
 
-/// <summary>Detached monster skill data and its original effects.</summary>
-public sealed class MonsterSkillConfigure
+/// <summary>Shared player and monster skill data with original hit rules.</summary>
+public sealed class WorldSkillConfigure
 {
     /// <summary>Template copied for each actor.</summary>
     public ActorSkill skill
@@ -121,6 +125,10 @@ public sealed class MonsterSkillConfigure
 
     /// <summary>Damage multiplier percentage.</summary>
     public f64 damageRate
+    { get; set; }
+
+    /// <summary>Original passive event conditions.</summary>
+    public Newtonsoft.Json.Linq.JArray passives
     { get; set; }
 
     /// <summary>Flat value expression.</summary>

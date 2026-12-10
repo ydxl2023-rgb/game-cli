@@ -189,6 +189,8 @@ public sealed class HeroEntity : UnitEntity
                 parts.Remove(part);
         }
 
+        avatar.canBlock = parts.Values.Any(item => item.PartSubType == UnitEquipmentParts.shield);
+
         foreach (var item in parts.Values)
         {
             // Main hand precedes off hand, which selects the combined weapon stance.
@@ -484,6 +486,7 @@ public sealed class HeroEntity : UnitEntity
             pair => pair.Key, pair => new TalentEntity(pair.Key, pair.Value));
         Validate(candidate, nextEquipment, nextSkills, nextTalents);
         var properties = CreateProperties(candidate.level, candidate.experience);
+        ApplyStoredAttributes(properties, nextEquipment, nextTalents);
 
         currentLevel = candidate.level;
         currentExperience = candidate.experience;
@@ -492,6 +495,114 @@ public sealed class HeroEntity : UnitEntity
         skills = nextSkills;
         talents = nextTalents;
         attrs = properties;
+    }
+
+    /// <summary>Restore persisted equipment and learned talent attribute contributions.</summary>
+    /// <param name="properties">Fresh base property container.</param>
+    /// <param name="items">Owned stored equipment.</param>
+    /// <param name="learned">Owned talent ranks.</param>
+    private void ApplyStoredAttributes(Oathx.Entity.Property[] properties,
+        Dictionary<int, ItemEntity> items, Dictionary<int, TalentEntity> learned)
+    {
+        var original = properties.ToArray();
+        foreach (var pair in items.OrderBy(value => value.Key))
+        {
+            var item = pair.Value;
+            foreach (var modifier in item.GetMainAttributes().Concat(item.GetCoreAttributes())
+                .Concat(item.GetViceAttributes()))
+                ApplyStoredModifier(properties, modifier.attrId, modifier.type, modifier.value);
+        }
+
+        foreach (var pair in learned.OrderBy(value => value.Key))
+        {
+            if (pair.Value.level == 0)
+                continue;
+
+            foreach (var effect in JArray.Parse(pair.Value.GetAttributes().Effects))
+            {
+                if ((string)effect[0] != "Attr")
+                    continue;
+
+                foreach (var modifier in effect[1])
+                {
+                    string name = (string)modifier[0];
+                    var operation = name == "MUL" ? ItemAttributeOperation.Multiply
+                        : name == "SET" ? ItemAttributeOperation.Set : ItemAttributeOperation.Add;
+                    ApplyStoredModifier(properties, (int)modifier[1], operation, (decimal)modifier[2]);
+                }
+            }
+        }
+
+        RefreshDerivedAttribute(properties, original, UnitProperty.Strength, UnitProperty.Attack,
+            Config.Excel.CONST_STRENGTH);
+        RefreshDerivedAttribute(properties, original, UnitProperty.Agility, UnitProperty.Defense,
+            Config.Excel.CONST_AGILITY);
+        RefreshDerivedAttribute(properties, original, UnitProperty.Stamina, UnitProperty.MaxHp,
+            Config.Excel.CONST_STAMINA);
+        RefreshDerivedAttribute(properties, original, UnitProperty.Wit, UnitProperty.MaxMp, Config.Excel.CONST_WIT);
+        RefreshDerivedAttribute(properties, original, UnitProperty.Spirit, UnitProperty.HpRecover,
+            Config.Excel.CONST_SPIRT);
+        RefreshDerivedAttribute(properties, original, UnitProperty.Spirit, UnitProperty.MpRecover,
+            Config.Excel.CONST_SPIRT);
+        var elements = new[] { UnitProperty.Light, UnitProperty.Fire, UnitProperty.Ice, UnitProperty.Dark };
+        decimal elementalChange = elements.Sum(value =>
+            ReadStoredValue(properties, value) - ReadStoredValue(original, value));
+        var externalDamage = properties[(int)UnitProperty.Damage];
+        externalDamage.baseValue += checked((int)(elementalChange * GetPropertyScale(UnitProperty.Damage)));
+        properties[(int)UnitProperty.Damage] = externalDamage;
+        properties[(int)UnitProperty.Hp] = new Oathx.Entity.Property(
+            (int)(ReadStoredValue(properties, UnitProperty.MaxHp) * GetPropertyScale(UnitProperty.Hp)));
+        properties[(int)UnitProperty.Mp] = new Oathx.Entity.Property(
+            (int)(ReadStoredValue(properties, UnitProperty.MaxMp) * GetPropertyScale(UnitProperty.Mp)));
+    }
+
+    /// <summary>Apply one persisted modifier using the entity's encoded property units.</summary>
+    /// <param name="values">Candidate property container.</param>
+    /// <param name="identity">Legacy property identifier.</param>
+    /// <param name="operation">Stored add, percentage or base operation.</param>
+    /// <param name="value">Unscaled authored value.</param>
+    private static void ApplyStoredModifier(Oathx.Entity.Property[] values, int identity,
+        ItemAttributeOperation operation, decimal value)
+    {
+        var property = values[identity];
+        int encoded = checked((int)Math.Floor(value * GetPropertyScale((UnitProperty)identity) + 0.5m));
+        if (operation == ItemAttributeOperation.Multiply)
+            property.mulValue += checked((int)value);
+        else if (operation == ItemAttributeOperation.Set)
+            property.baseValue = encoded;
+        else
+            property.addValue += encoded;
+
+        values[identity] = property;
+    }
+
+    /// <summary>Decode a candidate property using the legacy final-value rounding.</summary>
+    /// <param name="values">Candidate container.</param>
+    /// <param name="identity">Property identity.</param>
+    /// <returns>Unscaled rounded final value.</returns>
+    private static decimal ReadStoredValue(Oathx.Entity.Property[] values, UnitProperty identity)
+    {
+        var property = values[(int)identity];
+        decimal value = (property.baseValue + property.addValue) * (1 + property.mulValue / 100m)
+            / GetPropertyScale(identity);
+
+        return Math.Floor(value * 100m + 0.5m) / 100m;
+    }
+
+    /// <summary>Recompute a dependent base after equipment or talents change a primary property.</summary>
+    /// <param name="values">Modified candidate container.</param>
+    /// <param name="original">Initial base container.</param>
+    /// <param name="primary">Dependency identity.</param>
+    /// <param name="derived">Dependent property identity.</param>
+    /// <param name="constant">Configured conversion coefficient.</param>
+    private static void RefreshDerivedAttribute(Oathx.Entity.Property[] values, Oathx.Entity.Property[] original,
+        UnitProperty primary, UnitProperty derived, int constant)
+    {
+        decimal difference = ReadStoredValue(values, primary) - ReadStoredValue(original, primary);
+        decimal coefficient = JToken.Parse(Config.Excel.constConfig[constant].Value).Value<decimal>();
+        var property = values[(int)derived];
+        property.baseValue += checked((int)Math.Floor(difference * coefficient * GetPropertyScale(derived) + 0.5m));
+        values[(int)derived] = property;
     }
 
     /// <summary>
