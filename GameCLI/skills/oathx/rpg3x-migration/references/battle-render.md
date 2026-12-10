@@ -276,3 +276,13 @@ DisplayWorld只消费死亡命令；ActorShape按原控制器清除run/walk/bloc
 追击更新目的地时不要先调用StopAgentImmediately；停止用于技能、失能或取消移动，目的地替换由寻路服务负责。相邻预约段完成后再接新路径，避免目标频繁换格导致怪物反复回格心；无限平滑长段仍立即中断，以及时响应目标转向。
 
 从非格心连续坐标接相邻段时，只有CanShortcut的continuousStart保守扫掠检查通过才能跳过起点格心。不安全的障碍拐角、坡高和四向限制仍走原安全路径。不能直接把所有路径waypoint设为1，也不能仅降低表现转向速度掩盖逻辑反复折返。验收必须包括非格心重定向前进、频繁贴墙追击无反向、长段下一tick改向，以及原多人避让/动态阻挡/确定性回归。
+
+### 静态建筑攻击接入（2026-12-10）
+
+Home建筑沿用原场景模型与占地，不克隆或重设原Transform。BuildingEntity由MasterEntity拥有，BuildingActor属于纯Battle且不注册移动Agent；HomeWorld传入持久化HP及脱离Unity的轮廓数据。近战距离、追击站位与投射物命中使用建筑XZ轮廓，不能用模型pivot或建筑中心替代攻击边缘。远程站位搜索覆盖合法[minDistance,maxDistance]可达区域，不能从最近可走格推导退让方向，也不能只查最小射程附近。
+
+Health/Death来自逻辑；BuildingShape仅做表现。建筑模型pivot可能偏离逻辑中心，弹道表现挂点偏移不能把该XZ差值再次叠到逻辑命中点。当前首座客栈损毁为材质变暗且继续阻挡，并非新废墟模型；平面投射物不支持飞越屋顶。存档必须保留HP0，不可恢复成满血。数据库迁移同时更新可接受版本上限，必须在关闭并重新打开数据库后验收，不能只验证首次保存。
+
+### 角色半径线框只在 Scene 显示（2026-12-10）
+
+用户要求角色周围的红色半径调试线框不得出现在 Game，仅在 Scene 保留。rpg3x 的 XAvatarActor.OnDrawGizmos 按 Camera.current.cameraType == CameraType.SceneView 限定绘制，不依赖用户关闭 Game 的 Gizmos 总开关。既有绿色导航网格和路线显示不受此规则影响。

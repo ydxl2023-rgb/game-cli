@@ -627,3 +627,15 @@ URP旧GrabPass特效通过运行时私有材质克隆和Opaque Texture Shader适
 定位到追击重定向先强停、非格心SetPath先回格心、相邻段再次被目标换格中断的组合。Home移除重定向前显式Stop；GridCrowd只中断无限平滑的长段，相邻预约段完成后接新路径。从连续位置接相邻段须通过continuousStart保守扫掠检查才能跳过回格心，不安全时保持原路径。未改转身速度、全局lookAhead、寻路算法或移除避让。
 
 独立测试重现X5.7→5.6倒退，修复后5.7→5.8前进；贴墙每0.2秒更新目标三秒内反向0；长段下一tick改向。原多人避让、确定性、动态阻挡、窄通道和坡高回归全PASS。Unity真实登录自然三怪，移动12秒+转向8秒+停止5秒的采样中，>120度方向变化从合计60次降为5次（760与759tick），>60度变化从60次降为7次。场景中仍包含避让和绕障的必要转向，不宣称全部路径零转向。证据runs/20261209-chase-stability及runs/20261209-chase-audit。运行Console0错误，变更CodeVerify无问题，正式项目code/architecture passed；临时探针已归档清理，未做Player构建。
+
+## 2026-12-10：Home 首座可攻击建筑 — self-tested
+
+新增propBuilding.xlsx，先绑定现有客栈100001（HP1000、防御10、玩家阵营），不改变场景原位置、旋转、比例和烘焙阻挡。MasterEntity拥有BuildingEntity，HomeWorld传入纯数据，BuildingActor不注册移动Agent。怪物根据建筑轮廓选择攻击距离和可达站位；远程站位覆盖完整合法射程，弹道按XZ轮廓扫掠命中。逻辑Health/Death驱动原模型变暗，HP0后不再被选为活目标，仍保留占地。本轮没有新废墟模型、修复或升级。
+
+world_buildings与数据库迁移7保存全部建筑，包括HP0。运行验收发现版本上限仍为6导致二次登录拒绝，已同步修为7。真实Unity确认近战/弓箭扣血、外围站位、唯一死亡命令、停止攻击、原Transform/阻挡保持、RPC保存、关闭重开数据库、重启LocalServer及重新登录恢复HP0和损毁材质，最终PASS ALL、Console0错误。专项弹道/AOE与原效果器回归通过，code/architecture passed；历史测试失败保留在runs/20261210-buildings，临时探针已归档清理，未做Player构建。详见migration/modules/buildings/README.md。
+
+## 2026-12-10：帐篷、锻造台接入可攻击建筑 — self-tested
+
+propBuilding.xlsx追加帐篷100000和锻造台99999，均暂用1000生命/10防御/阵营1，固定编号低于客栈100001，避免占用此前版本从100002开始分配的怪物编号。Home现有3座可攻击建筑。复用现有逻辑、表现和存档，不修改模型布局或生产C#。
+
+独立测试存档分别验证两座建筑的真实近战及弓箭伤害、外围站位、摧毁后停止攻击、原Transform/阻挡保持、RPC保存、LocalServer重启及重新登录后HP0和材质恢复，均PASS ALL，Console错误0。证据runs/20261210-building-expansion；临时探针已归档并通过AssetDatabase清理，未做Player构建。

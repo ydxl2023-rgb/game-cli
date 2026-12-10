@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -48,8 +48,8 @@ namespace Oathx.Battle.Render
                     && !string.IsNullOrEmpty(impact.projectile.hitEffectPath))
                 {
                     var offset = command.targetActorId == 0 ? Vector3.zero
-                        : Bone(command.targetActorId, impact.command.targetBone).position
-                            - findShape(command.targetActorId).transform.position;
+                        : findShape(command.targetActorId).GetEffectOffset(
+                            impact.command.targetBone.ToString(CultureInfo.InvariantCulture));
                     PlayOneShot((GameObject)resources[impact.projectile.hitEffectPath],
                         ToVector(command.position) + offset);
                 }
@@ -63,8 +63,8 @@ namespace Oathx.Battle.Render
                 {
                     var position = ToVector(command.position);
                     var targetOffset = command.targetActorId == 0 ? bullet.sourceOffset
-                        : Bone(command.targetActorId, bullet.command.targetBone).position
-                            - findShape(command.targetActorId).transform.position;
+                        : findShape(command.targetActorId).GetEffectOffset(
+                            bullet.command.targetBone.ToString(CultureInfo.InvariantCulture));
                     var presented = position + Vector3.Lerp(bullet.sourceOffset, targetOffset, command.progress.Float);
                     var movement = presented - bullet.root.transform.position;
                     if (movement.sqrMagnitude > 0f && bullet.projectile.euler)
@@ -130,8 +130,8 @@ namespace Oathx.Battle.Render
                         - findShape(command.sourceActorId).transform.position;
                     visual.root.transform.position = ToVector(command.position) + visual.sourceOffset;
                     var destinationOffset = command.targetActorId == 0 ? visual.sourceOffset
-                        : Bone(command.targetActorId, command.targetBone).position
-                            - findShape(command.targetActorId).transform.position;
+                        : findShape(command.targetActorId).GetEffectOffset(
+                            command.targetBone.ToString(CultureInfo.InvariantCulture));
                     var direction = ToVector(command.targetPosition) + destinationOffset
                         - visual.root.transform.position;
                     if (direction.sqrMagnitude > 0f)

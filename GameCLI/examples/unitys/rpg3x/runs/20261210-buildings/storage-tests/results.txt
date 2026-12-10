@@ -1,0 +1,15 @@
+PASS fresh profile has no checkpoint
+PASS unauthorized checkpoint rejected
+PASS generated local SaveWorld succeeds
+PASS schema7 second open retains destroyed building
+PASS unsigned random state survives RPC and SQL
+PASS relogin restores exact fixed raw time
+PASS event receipt restored
+PASS surviving monster fully restored
+PASS duplicate receipt fails transaction
+PASS failed transaction rolls back entire snapshot
+PASS version ceiling and latest migration agree
+PASS schema6 fixture
+PASS upgrade schema6 preserves prior world
+PASS upgraded schema7 second open preserves ruin
+PASS ALL

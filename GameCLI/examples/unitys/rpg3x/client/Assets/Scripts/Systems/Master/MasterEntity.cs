@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Oathx.Entity;
@@ -12,6 +12,9 @@ public sealed class MasterEntity : XEntity
     /// <summary>Owned committed checkpoint, detached from protocol buffers.</summary>
     private HomeWorldCheckpoint worldCheckpoint;
 
+    /// <summary>Persistent building entities indexed by authored identity.</summary>
+    private readonly Dictionary<int, BuildingEntity> buildings = new Dictionary<int, BuildingEntity>();
+
     /// <summary>Independent copy of the latest committed Home checkpoint.</summary>
     public HomeWorldCheckpoint homeWorld
     {
@@ -22,6 +25,19 @@ public sealed class MasterEntity : XEntity
         set
         {
             worldCheckpoint = CopyWorld(value);
+            foreach (var building in buildings.Values)
+                building.Destroy();
+
+            buildings.Clear();
+            if (worldCheckpoint != null)
+            {
+                foreach (var record in worldCheckpoint.buildings)
+                {
+                    var building = new BuildingEntity();
+                    building.Apply(record);
+                    buildings.Add(record.buildingId, building);
+                }
+            }
         }
     }
 
@@ -306,6 +322,22 @@ public sealed class MasterEntity : XEntity
         base.Destroy();
     }
 
+    /// <summary>Resolve a saved building or initialize a newly authored building.</summary>
+    /// <param name="id">Stable authored building identity.</param>
+    /// <param name="initialHp">Configured health for a building without a saved record.</param>
+    /// <returns>The master-owned persistent building entity.</returns>
+    public BuildingEntity GetOrCreateBuilding(int id, Oathx.Battle.Maths.f64 initialHp)
+    {
+        if (!buildings.TryGetValue(id, out var building))
+        {
+            building = new BuildingEntity();
+            building.Initialize(id, initialHp);
+            buildings.Add(id, building);
+        }
+
+        return building;
+    }
+
     /// <summary>Detach checkpoint collections from received messages and callers.</summary>
     /// <param name="source">Saved world state, or null before the first save.</param>
     /// <returns>Independent checkpoint graph.</returns>
@@ -328,6 +360,15 @@ public sealed class MasterEntity : XEntity
                 eventId = value.eventId,
                 lastMinute = value.lastMinute,
                 completed = value.completed
+            });
+        }
+
+        foreach (var value in source.buildings)
+        {
+            result.buildings.Add(new WorldBuildingCheckpoint
+            {
+                buildingId = value.buildingId,
+                hpRaw = value.hpRaw
             });
         }
 

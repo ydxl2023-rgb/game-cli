@@ -451,10 +451,14 @@ public sealed class HomeWorld : PlayWorld
             events = WorldEventConfiguration.BuildEvents(setting.fightId),
             spawnGroups = WorldEventConfiguration.BuildSpawnGroups(presentation.GetMonsterTemplate),
             checkpoint = master.homeWorld,
+            buildings = presentation.buildings.ToArray(),
             map = map,
             spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw),
             speed = ToFixed(hero.GetPropertyValue(UnitProperty.Speed))
         };
+
+        foreach (var building in configuration.buildings)
+            building.hp = master.GetOrCreateBuilding(building.buildingId, building.maxHp).hp;
 
         configuration.skillTimelines = presentation.skillPresentations.ToDictionary(
             authored => authored.animation,

@@ -1,8 +1,9 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Oathx.Battle;
+using Oathx.Battle.Maths;
 using Oathx.Battle.Render;
 using Oathx.Core;
 using Oathx.Widget;
@@ -16,6 +17,10 @@ using UnityEngine.Rendering.Universal;
 /// </summary>
 public sealed class HomeDisplayWorld : DisplayWorld
 {
+    /// <summary>Static building geometry detached from the loaded scene.</summary>
+    public IReadOnlyList<WorldBuildingConfigure> buildings
+    { get; private set; }
+
     /// <summary>Preloaded monster appearances cloned when spawn commands arrive.</summary>
     private readonly Dictionary<int, ActorShape> monsterTemplates = new Dictionary<int, ActorShape>();
 
@@ -258,6 +263,40 @@ public sealed class HomeDisplayWorld : DisplayWorld
         }
     }
 
+    /// <summary>Bind configured scene buildings without cloning or repositioning them.</summary>
+    private void PrepareBuildings()
+    {
+        var result = new List<WorldBuildingConfigure>();
+        var scene = SceneManager.GetSceneByPath(scenePath);
+        foreach (var row in Config.Excel.buildingConfig.Values.Where(value => value.WorldId == configure.fightId))
+        {
+            var parts = row.ScenePath.Split(new[] { '/' }, 2);
+            var sceneRoot = scene.GetRootGameObjects().Single(value => value.name == parts[0]).transform;
+            var target = parts.Length == 1 ? sceneRoot : sceneRoot.Find(parts[1]);
+            var renderers = target.GetComponentsInChildren<Renderer>(true);
+            var bounds = renderers[0].bounds;
+            foreach (var renderer in renderers)
+                bounds.Encapsulate(renderer.bounds);
+
+            result.Add(new WorldBuildingConfigure
+            {
+                buildingId = row.ID,
+                campId = row.CampId,
+                position = new F64Vector3D(f64.FromFloat(bounds.center.x),
+                    f64.FromFloat(bounds.min.y), f64.FromFloat(bounds.center.z)),
+                min = new F64Vector3D(f64.FromFloat(bounds.min.x),
+                    f64.FromFloat(bounds.min.y), f64.FromFloat(bounds.min.z)),
+                max = new F64Vector3D(f64.FromFloat(bounds.max.x),
+                    f64.FromFloat(bounds.max.y), f64.FromFloat(bounds.max.z)),
+                maxHp = f64.FromFloat(row.MaxHp),
+                defense = f64.FromFloat(row.Defense)
+            });
+            AddShape(row.ID, new BuildingShape(target.gameObject, bounds));
+        }
+
+        buildings = result;
+    }
+
     /// <summary>Preload every configured monster before starting the logical timeline.</summary>
     /// <param name="navigation">Authored navigation asset.</param>
     /// <param name="joystick">Loaded manual input.</param>
@@ -288,6 +327,7 @@ public sealed class HomeDisplayWorld : DisplayWorld
         var map = navigation.CreateMap();
         gridView = new HomeGridView(map, root.transform);
         gridView.Update(hero.transform.position);
+        PrepareBuildings();
         installLogic(map);
         bindControls(joystick, camera, hero.transform);
         installLogic = null;

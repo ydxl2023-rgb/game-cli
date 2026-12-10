@@ -439,6 +439,16 @@ namespace Oathx.Battle
         /// <returns>Operation result.</returns>
         public abstract F64Vector3D GetPosition(IActor actor);
 
+        /// <summary>Resolve the nearest target contact point for projectile and area queries.</summary>
+        /// <param name="origin">Origin of the query.</param>
+        /// <param name="target">Queried target.</param>
+        /// <returns>Contact point, or the ordinary actor position.</returns>
+        public virtual F64Vector3D GetTargetPosition(F64Vector3D origin, IActor target)
+        {
+            return GetPosition(target);
+        }
+
+
         /// <summary>TryMove through the owning world.</summary>
         /// <param name="actor">actor input.</param>
         /// <param name="point">point input.</param>
@@ -1332,7 +1342,7 @@ namespace Oathx.Battle
             {
                 foreach (var target in Select(anchor, caster, BattleEffectTarget.Enemy, f64.Zero))
                 {
-                    if (F64Vector3D.Distance(center, host.GetPosition(target)) <= effect.radius)
+                    if (F64Vector3D.Distance(center, host.GetTargetPosition(center, target)) <= effect.radius)
                         hit?.Invoke(caster, target, skill, f64.One / f64.FromInt(count));
                 }
             };
@@ -1362,7 +1372,7 @@ namespace Oathx.Battle
             var facing = host.GetFacing(caster);
             if (facing == F64Vector3D.Zero)
                 facing = F64Vector3D.FromRaw(0, 0, f64.One.Raw);
-            var destination = Alive(target) ? host.GetPosition(target)
+            var destination = Alive(target) ? host.GetTargetPosition(origin, target)
                 : origin + F64Vector3D.Normalize(facing) * effect.projectileDistance;
 
             var job = new EffectJob { actor = Alive(target) ? target : null, caster = caster, source = source,
@@ -1381,6 +1391,47 @@ namespace Oathx.Battle
             return true;
         }
 
+        /// <summary>Sweep a projectile against a building footprint expanded by its radius.</summary>
+        /// <param name="start">Segment origin.</param>
+        /// <param name="direction">Segment displacement.</param>
+        /// <param name="building">Static footprint.</param>
+        /// <param name="radius">Projectile radius.</param>
+        /// <param name="entry">First contact fraction.</param>
+        /// <returns>Whether the segment crosses the footprint.</returns>
+        private static bool IntersectBuilding(F64Vector3D start, F64Vector3D direction,
+            BuildingActor building, f64 radius, out f64 entry)
+        {
+            entry = f64.Zero;
+            var exit = f64.One;
+
+            return IntersectAxis(start.X, direction.X, building.min.X - radius,
+                building.max.X + radius, ref entry, ref exit)
+                && IntersectAxis(start.Z, direction.Z, building.min.Z - radius,
+                    building.max.Z + radius, ref entry, ref exit);
+        }
+
+        /// <summary>Clip a segment interval against one planar slab.</summary>
+        /// <param name="origin">Axis origin.</param>
+        /// <param name="delta">Axis displacement.</param>
+        /// <param name="minimum">Lower boundary.</param>
+        /// <param name="maximum">Upper boundary.</param>
+        /// <param name="entry">Current entry fraction.</param>
+        /// <param name="exit">Current exit fraction.</param>
+        /// <returns>Whether an intersecting interval remains.</returns>
+        private static bool IntersectAxis(f64 origin, f64 delta, f64 minimum, f64 maximum,
+            ref f64 entry, ref f64 exit)
+        {
+            if (delta == f64.Zero)
+                return origin >= minimum && origin <= maximum;
+
+            var first = (minimum - origin) / delta;
+            var last = (maximum - origin) / delta;
+            entry = f64.Max(entry, f64.Min(first, last));
+            exit = f64.Min(exit, f64.Max(first, last));
+
+            return entry <= exit;
+        }
+
         /// <summary>Advance flight and sweep living enemies in stable impact order.</summary>
         /// <param name="job">Active projectile.</param>
         private void AdvanceBullet(EffectJob job)
@@ -1394,7 +1445,7 @@ namespace Oathx.Battle
 
             var effect = job.definition;
             if (effect.trackTarget && Alive(job.actor))
-                job.destination = host.GetPosition(job.actor);
+                job.destination = host.GetTargetPosition(job.origin, job.actor);
             var updatedAt = f64.Min(clock, job.end);
             var delta = f64.Max(f64.Zero, updatedAt - job.next);
             job.next = updatedAt;
@@ -1433,11 +1484,16 @@ namespace Oathx.Battle
             {
                 if (!Alive(candidate) || candidate == job.caster)
                     continue;
-                var relative = host.GetPosition(candidate) - start;
+                var relative = host.GetTargetPosition(start, candidate) - start;
                 var radiusSquared = effect.projectileRadius * effect.projectileRadius;
                 var relativeSquared = F64Vector3D.Dot(relative, relative);
                 var t = f64.Zero;
-                if (relativeSquared > radiusSquared)
+                if (candidate is BuildingActor building)
+                {
+                    if (!IntersectBuilding(start, segment, building, effect.projectileRadius, out t))
+                        continue;
+                }
+                else if (relativeSquared > radiusSquared)
                 {
                     if (lengthSquared == f64.Zero)
                         continue;

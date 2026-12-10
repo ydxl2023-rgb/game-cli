@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using Oathx.Rpc;
@@ -771,6 +771,10 @@ public sealed class HomeWorldCheckpoint
     public List<WorldEventCheckpoint> events
     { get; set; } = new List<WorldEventCheckpoint>();
 
+    /// <summary>Building health including destroyed buildings.</summary>
+    public List<WorldBuildingCheckpoint> buildings
+    { get; set; } = new List<WorldBuildingCheckpoint>();
+
     /// <summary>Surviving spawned actors restored with the clock.</summary>
     public List<WorldMonsterCheckpoint> monsters
     { get; set; } = new List<WorldMonsterCheckpoint>();
@@ -825,4 +829,16 @@ public sealed class WorldMonsterCheckpoint
     public long hpRaw
     { get; set; }
 
+}
+
+/// <summary>Persistent health of an authored Home building.</summary>
+public sealed class WorldBuildingCheckpoint
+{
+    /// <summary>Stable authored building identity.</summary>
+    public int buildingId
+    { get; set; }
+
+    /// <summary>Remaining fixed-point health; zero preserves destruction.</summary>
+    public long hpRaw
+    { get; set; }
 }

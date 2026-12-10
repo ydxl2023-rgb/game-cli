@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Oathx.Battle;
@@ -176,6 +176,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         SetActorPosition(actorId, position);
         EmitCommand(RenderCommand.CreatePose(actorId, position, facing));
         EmitCommand(RenderCommand.CreateLocomotion(actorId, f64.Zero));
+        InstallBuildings(setting);
         InstallWorldEvents(setting);
     }
 
@@ -378,6 +379,15 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
                 yRaw = point.RawY,
                 zRaw = point.RawZ,
                 hpRaw = hp.Raw
+            });
+        }
+
+        foreach (var item in ((HomeVirtualWorldConfigure)configure).buildings)
+        {
+            checkpoint.buildings.Add(new WorldBuildingCheckpoint
+            {
+                buildingId = item.buildingId,
+                hpRaw = FindActor(item.buildingId).GetPropertyValue((int)UnitProperty.Hp).Raw
             });
         }
 
@@ -743,6 +753,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         target.SetPropertyBaseValue((int)UnitProperty.Hp,
             health.baseValue + (next - health.finalValue) / health.multiplyValue);
 
+        EmitCommand(RenderCommand.CreateHealth(target.actorId, next,
+            target.GetPropertyValue((int)UnitProperty.MaxHp)));
         if (next == f64.Zero)
             PublishDeath(target);
 
@@ -793,6 +805,15 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         public override F64Vector3D GetPosition(IActor value)
         {
             return world.GetActorPosition(value.actorId);
+        }
+
+        /// <summary>Use the building footprint for projectile destinations and area distance.</summary>
+        /// <param name="origin">Query origin.</param>
+        /// <param name="target">Combat target.</param>
+        /// <returns>Nearest planar contact or ordinary actor position.</returns>
+        public override F64Vector3D GetTargetPosition(F64Vector3D origin, IActor target)
+        {
+            return world.GetTargetPoint(origin, target);
         }
 
         /// <summary>Read logical facing without consulting a rendered bone or transform.</summary>
