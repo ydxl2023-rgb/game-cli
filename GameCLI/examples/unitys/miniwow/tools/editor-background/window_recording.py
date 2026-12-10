@@ -28,7 +28,7 @@ def sha(path):
     return digest.hexdigest()
 
 
-def window_state(pid):
+def window_state(pid, require_drawable=True):
     """Read the unique visible, unowned Editor window without changing focus or layout."""
     native = ctypes.WinDLL("user32", use_last_error=True)
     native.SetProcessDPIAware()
@@ -62,14 +62,14 @@ def window_state(pid):
     if len(windows) != 1:
         raise RuntimeError("Window recording requires one visible main Editor window: " + str(windows))
     state = windows[0]
-    if state["minimized"] or min(state["clientSize"]) <= 0:
+    if require_drawable and (state["minimized"] or min(state["clientSize"]) <= 0):
         raise RuntimeError("Editor is minimized or has no drawable client area; no recording started.")
     return state
 
 
-def game_view_state(pid):
+def game_view_state(pid, main=None):
     """Locate the live native GameView child; never focus or open a hidden Game tab."""
-    main = window_state(pid)
+    main = main if main is not None else window_state(pid)
     native = ctypes.WinDLL("user32")
     native.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
     native.IsWindowVisible.argtypes = [wintypes.HWND]
@@ -87,8 +87,9 @@ def game_view_state(pid):
             origin = wintypes.POINT()
             native.GetClientRect(handle, ctypes.byref(rect))
             native.MapWindowPoints(handle, main["hwnd"], ctypes.byref(origin), 1)
+            dpi = native.GetDpiForWindow(handle)
             views.append({"hwnd": int(handle), "rect": [origin.x, origin.y, rect.right, rect.bottom],
-                          "toolbarPixels": round(46 * native.GetDpiForWindow(handle) / 96)})
+                          "dpi": dpi, "toolbarPixels": round(46 * dpi / 96)})
         return True
 
     native.EnumChildWindows(wintypes.HWND(main["hwnd"]), collect, 0)
@@ -172,6 +173,7 @@ class WindowRecording:
                 or region[0] + region[2] > width or region[1] + region[3] > height):
             raise ValueError("Recording region must be an integer x,y,width,height inside the Unity client area.")
         self.folder.mkdir(parents=True, exist_ok=False)
+        (self.folder / "geometry-events.jsonl").touch(exist_ok=False)
         self.started = time.time()
         self.metadata = {"schemaVersion": 1, "captureKind": "window-video", "status": "starting",
                          "window": self.initial, "region": region, "requestedStartUnix": self.started,
@@ -180,6 +182,7 @@ class WindowRecording:
                                           if self.game_view is not None else "explicit isolated native test fixture"),
                          "gameView": self.game_view,
                          "regionSelection": getattr(self, "selection", None),
+                         "geometryEvents": "geometry-events.jsonl", "geometryReviewRequired": False,
                          "fpsCeiling": 24, "maximumSeconds": 240,
                          "nativeGameResolution": getattr(self, "selection", {}).get("geometry", {}).get("renderSize"),
                          "unityFrameClock": False,
@@ -230,16 +233,71 @@ class WindowRecording:
             except (BrokenPipeError, OSError):
                 pass
 
+    def _observe_geometry(self):
+        sample = {"observedUnix": time.time()}
+        try:
+            sample["window"] = window_state(self.pid, require_drawable=False)
+            if self.game_view is not None and not sample["window"]["minimized"]:
+                sample["gameView"] = game_view_state(self.pid, sample["window"])
+        except Exception as error:
+            sample["readError"] = str(error)
+        return sample
+
+    def _geometry_issue(self, sample):
+        if sample.get("readError"):
+            return "Window geometry could not be read: " + sample["readError"]
+        current = sample["window"]
+        if current["hwnd"] != self.initial["hwnd"]:
+            return "FFmpeg's target Editor window handle changed; end this segment."
+        if current["minimized"] or min(current["clientSize"]) <= 0:
+            return "Editor is minimized or has no drawable client area; end this segment."
+        x, y, width, height = self.region
+        if x + width > current["clientSize"][0] or y + height > current["clientSize"][1]:
+            return "The recorded game region is outside the Editor client area; end this segment."
+        if self.game_view is not None:
+            view = sample["gameView"]
+            if any(view.get(key) != self.game_view.get(key) for key in ("rect", "dpi", "toolbarPixels")):
+                return "Game View viewport or DPI changed; capture coordinates need revalidation."
+        return None
+
+    def _geometry_event(self, action, before, after, reason):
+        event = {"unix": time.time(), "action": action, "reason": reason,
+                 "before": before, "after": after, "recordedRegion": self.region}
+        with (self.folder / "geometry-events.jsonl").open("a", encoding="utf-8") as output:
+            output.write(json.dumps(event, ensure_ascii=False) + "\n")
+        return event
+
     def _watch(self):
+        previous = {"window": self.initial, "gameView": self.game_view}
+        pending = None
         while not self.finish.wait(.2) and self.process.poll() is None:
             try:
-                current = window_state(self.pid)
-                if any(current[key] != self.initial[key] for key in ("hwnd", "clientSize")):
-                    raise RuntimeError("Editor window geometry changed; end this segment and start a new one.")
-                if self.game_view is not None and game_view_state(self.pid) != self.game_view:
-                    raise RuntimeError("Game View geometry changed; end this segment and locate the game region again.")
+                sample = self._observe_geometry()
+                issue = self._geometry_issue(sample)
+                if issue:
+                    self.metadata["geometryReviewRequired"] = True
+                    if pending is None:
+                        pending = sample
+                        self._geometry_event("suspected", previous, sample, issue)
+                        continue
+                    event = self._geometry_event("confirmed-stop", pending, sample, issue)
+                    self.metadata["geometryFailure"] = event
+                    self.problem = issue + " See geometry-events.jsonl for both observations."
+                    self._request_stop()
+                    return
+                if pending is not None:
+                    self._geometry_event("recovered-review-required", pending, sample,
+                                         "The next observation is valid; inspect the uncertain interval in the video.")
+                    pending = None
+                # Foreground/title changes and a replacement child HWND do not move the capture.
+                changed = any(sample["window"][key] != previous["window"][key]
+                              for key in ("hwnd", "clientSize", "minimized"))
+                if changed or sample.get("gameView") != previous.get("gameView"):
+                    self._geometry_event("continued", previous, sample,
+                                         "Capture bounds and Game View viewport remain valid.")
+                previous = sample
             except Exception as error:
-                self.problem = str(error)
+                self.problem = "Recording geometry monitor failed: " + str(error)
                 self._request_stop()
                 return
 
@@ -328,7 +386,8 @@ def reuse_video(manifest_path, target):
             "viewingOnlyVerticalFlip": False, "actualTimestamps": True, "exit": 0,
             "frames": validation["frames"], "seconds": float(validation["probe"]["format"]["duration"]),
             "probe": validation["probe"], "sourceIndexSHA256": sha(source / manifest["timestampIndex"]),
-            "timeModel": manifest["capture"]["timeModel"]}
+            "timeModel": manifest["capture"]["timeModel"],
+            "geometryReviewRequired": manifest["capture"].get("geometryReviewRequired", False)}
 
 
 def start_capture(cli, folder, resolution_changes=False):
@@ -359,7 +418,8 @@ def capture_summary(manifest_path):
             "video": str(video), "sha256": sha(video), "sourceManifest": str(path),
             "sourceManifestSha256": sha(path), "captureSize": [
                 manifest["validation"]["probe"]["streams"][0][key] for key in ("width", "height")],
-            "originalFrameZip": False, "acceptanceStatus": "not-evaluated"}
+            "originalFrameZip": False, "acceptanceStatus": "not-evaluated",
+            "geometryReviewRequired": manifest["capture"].get("geometryReviewRequired", False)}
 
 
 def new_capture_case(base):
