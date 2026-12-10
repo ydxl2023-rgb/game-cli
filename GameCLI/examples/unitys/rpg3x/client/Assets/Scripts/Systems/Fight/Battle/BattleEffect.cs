@@ -1421,13 +1421,21 @@ namespace Oathx.Battle
         private static bool IntersectAxis(f64 origin, f64 delta, f64 minimum, f64 maximum,
             ref f64 entry, ref f64 exit)
         {
-            if (delta == f64.Zero)
-                return origin >= minimum && origin <= maximum;
+            var finish = origin + delta;
+            if (origin >= minimum && origin <= maximum && finish >= minimum && finish <= maximum)
+                return true;
+            if (origin < minimum && finish < minimum || origin > maximum && finish > maximum)
+                return false;
 
-            var first = (minimum - origin) / delta;
-            var last = (maximum - origin) / delta;
-            entry = f64.Max(entry, f64.Min(first, last));
-            exit = f64.Min(exit, f64.Max(first, last));
+            if (origin < minimum)
+                entry = f64.Max(entry, (minimum - origin) / delta);
+            else if (origin > maximum)
+                entry = f64.Max(entry, (maximum - origin) / delta);
+
+            if (finish < minimum)
+                exit = f64.Min(exit, (minimum - origin) / delta);
+            else if (finish > maximum)
+                exit = f64.Min(exit, (maximum - origin) / delta);
 
             return entry <= exit;
         }

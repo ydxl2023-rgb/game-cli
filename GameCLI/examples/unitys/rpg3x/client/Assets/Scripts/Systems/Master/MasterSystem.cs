@@ -72,6 +72,8 @@ public sealed class MasterSystem : RuntimeSystem
             return false;
 
         bool success = code == (int)ServerError.None && master.ApplySkill(response);
+        if (success)
+            XPluginUtility.FireEvent(new HeroSkillsChanged { heroId = response.heroId });
         if (UISystem.GetSingleton().TryGetWidget<UISkill>(out var widget))
         {
             widget.Invalidate(master);

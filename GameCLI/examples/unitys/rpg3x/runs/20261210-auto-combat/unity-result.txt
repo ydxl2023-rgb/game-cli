@@ -1,0 +1,35 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS spawn test targets
+AUTO SKILL 11001
+HIT 100002 52
+PASS automatic pursuit and skill damage without skill key
+PASS automatic pursuit moves player
+PASS real raycast reaches joystick
+PASS pointer drag creates manual direction
+PASS holding joystick suppresses automatic skill starts
+PASS joystick movement overrides pursuit
+PASS manual movement interrupts skill
+PASS pointer release clears manual capture
+AUTO SKILL 11001
+HIT 100002 52
+PASS release resumes automatic combat
+PASS switch weapon while automatic combat active
+PASS automatic casting does not starve weapon swap
+PASS weapon selects matching automatic skills
+AUTO SKILL 12001
+HIT 100002 52
+PASS new weapon resumes automatic damage
+PASS restore original weapon
+PASS original weapon restored
+PASS learned skill event updates combat without pressing skill key
+AUTO SKILL 11001
+HIT 100003 52
+PASS death reselects another live target
+PASS pause freezes automatic combat
+PASS no living enemies stops skill starts
+PASS no living enemies stops pursuit
+PASS exit cleans world and returns login
+PASS ALL

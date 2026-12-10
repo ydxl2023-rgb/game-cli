@@ -66,27 +66,20 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
     public IReadOnlyDictionary<int, f64> properties
     { get; set; }
 
-    /// <summary>Parsed skill effect stages supplied by the product bridge.</summary>
-    public Dictionary<int, BattleSkillEffects> skillEffects
-    { get; set; } = new Dictionary<int, BattleSkillEffects>();
+    /// <summary>Player skill metadata shared by effects and direct strikes.</summary>
+    public Dictionary<int, WorldSkillConfigure> skills
+    { get; set; } = new Dictionary<int, WorldSkillConfigure>();
+
+    /// <summary>Whether the resolved player equipment includes a shield.</summary>
+    public bool canBlock
+    { get; set; }
 
     /// <summary>Parsed buff definitions.</summary>
     public IReadOnlyDictionary<int, BattleBuffDefinition> buffs
     { get; set; }
 
-    /// <summary>Skill damage percentages.</summary>
-    public Dictionary<int, f64> damageRates
-    { get; set; } = new Dictionary<int, f64>();
-
-    /// <summary>Skill flat-value expressions.</summary>
-    public Dictionary<int, string> skillValues
-    { get; set; } = new Dictionary<int, string>();
-
     /// <summary>Resolve a runtime skill from product configuration.</summary>
     public System.Func<int, int, ActorSkill> skillFactory
     { get; set; }
 
-    /// <summary>Configured damage or healing skill kind.</summary>
-    public Dictionary<int, int> skillTypes
-    { get; set; } = new Dictionary<int, int>();
 }

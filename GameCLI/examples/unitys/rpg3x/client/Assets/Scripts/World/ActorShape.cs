@@ -135,6 +135,12 @@ namespace Oathx.Battle.Render
         /// <summary>Execution currently controlling animation speed.</summary>
         private long animationExecution;
 
+        /// <summary>Shared original death material, never mutated by an instance.</summary>
+        private Material dissolveTemplate;
+
+        /// <summary>Private material animation owned by this dying shape.</summary>
+        private ActorDissolve dissolve;
+
         /// <summary>Static battle presentation resource catalog.</summary>
         public BattlePresentationCatalog battlePresentation
         { get; private set; }
@@ -186,6 +192,7 @@ namespace Oathx.Battle.Render
         {
             var instance = UnityEngine.Object.Instantiate(model, parent, false);
             var shape = new ActorShape(instance);
+            shape.SetDissolve(dissolveTemplate);
             shape.SetBattlePresentation(battlePresentation, battleResources);
             shape.SetSkillPresentations(skillPresentations, skillResources);
             instance.SetActive(true);
@@ -246,6 +253,13 @@ namespace Oathx.Battle.Render
             animator.runtimeAnimatorController = skillController;
         }
 
+        /// <summary>Bind the preloaded death material for disposable monster appearances.</summary>
+        /// <param name="template">Shared original dissolve material.</param>
+        public void SetDissolve(Material template)
+        {
+            dissolveTemplate = template;
+        }
+
         /// <summary>Enter the original death state after logical skill cleanup.</summary>
         public virtual void PlayDeath()
         {
@@ -256,6 +270,8 @@ namespace Oathx.Battle.Render
             animator.speed = 1f;
             animator.SetBool(ActorAnimationNames.dead, true);
             animator.Play(ActorAnimationNames.deadState, 0, 0f);
+            if (dissolveTemplate && dissolve == null)
+                dissolve = new ActorDissolve(model, dissolveTemplate);
         }
 
         /// <summary>Play an authoritative skill animation.</summary>
@@ -423,6 +439,8 @@ namespace Oathx.Battle.Render
         /// <param name="interpolation">Fixed-step remainder fraction.</param>
         public void Update(float deltaTime, float interpolation)
         {
+            dissolve?.Update(deltaTime);
+
             for (int i = skillVisuals.Count - 1; i >= 0; i--)
             {
                 var visual = skillVisuals[i];
@@ -491,6 +509,9 @@ namespace Oathx.Battle.Render
         /// </summary>
         public virtual void Dispose()
         {
+            dissolve?.Dispose();
+            dissolve = null;
+
             foreach (var visual in skillVisuals)
                 UnityEngine.Object.Destroy(visual.instance);
             skillVisuals.Clear();

@@ -29,6 +29,7 @@ public sealed class HomeSystem : RuntimeSystem
     public override bool OnActive()
     {
         Subscribe<HomeReady>(OnHomeReady);
+        Subscribe<HeroSkillsChanged>(OnHeroSkillsChanged);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<ReqHomeTask>(OnTask);
 
@@ -159,6 +160,14 @@ public sealed class HomeSystem : RuntimeSystem
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
 
         return UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget) && widget.Invalidate(master);
+    }
+
+    /// <summary>Apply committed learned skills to the active world.</summary>
+    /// <param name="result">Changed hero identity.</param>
+    /// <returns>Whether the active hero was refreshed.</returns>
+    private bool OnHeroSkillsChanged(HeroSkillsChanged result)
+    {
+        return world != null && world.RefreshSkills(result.heroId);
     }
 
     /// <summary>Forward the task UI intention to the task system event boundary.</summary>

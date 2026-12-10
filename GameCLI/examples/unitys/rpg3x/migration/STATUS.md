@@ -639,3 +639,23 @@ world_buildings与数据库迁移7保存全部建筑，包括HP0。运行验收�
 propBuilding.xlsx追加帐篷100000和锻造台99999，均暂用1000生命/10防御/阵营1，固定编号低于客栈100001，避免占用此前版本从100002开始分配的怪物编号。Home现有3座可攻击建筑。复用现有逻辑、表现和存档，不修改模型布局或生产C#。
 
 独立测试存档分别验证两座建筑的真实近战及弓箭伤害、外围站位、摧毁后停止攻击、原Transform/阻挡保持、RPC保存、LocalServer重启及重新登录后HP0和材质恢复，均PASS ALL，Console错误0。证据runs/20261210-building-expansion；临时探针已归档并通过AssetDatabase清理，未做Player构建。
+
+## 2026-12-10：原作属性与正式战斗伤害 — self-tested
+
+修复Character.AttrFactor遗漏，主角10001仍HP283/攻击50/防御18，战士怪21001恢复HP40.6/攻击5.2/防御2.4。Hero恢复存档装备main/core/vice和已学天赋属性，重载不叠加。BattleDamage统一玩家、怪物、弹道/AOE命中及治疗的定点命中/闪避/暴击/格挡/护盾/资源结算；保留旧有效公式与取整顺序，旧未消费event.rate与elementDamage不擅自启用。原动画Normal/Bullet元数据贯通，无参数旧打击帧按原逻辑忽略，360度攻击按全向处理。已学技能启动安装，被动条件在逻辑命中事件中执行。schema8保存伤害随机状态，旧怪物存档HP限制到修正后的MaxHp。
+
+真实Unity独立存档PASS ALL：实际登录、五职业属性、主角52伤害、怪物格挡后1伤害、近战/弓箭打建筑、唯一死亡与停止攻击、原Transform/阻挡保持、RPC保存、SQL重开和LocalServer重启恢复，Console0错误。发现并修复近轴向弹道的定点slab除法溢出，真实坐标回归及原效果器测试通过。属性、公式、被动、时间线、schema升级/事务专项通过，code/architecture passed。证据runs/20261210-damage，映射migration/modules/damage。
+
+本轮未完成施法MP消耗、五秒自然恢复、通用BUFF/Attr资源变更的被动事件、完整战斗快照、Player构建或联机验收；未提交推送。
+
+## 2026-12-10：怪物死亡原作溶解 — self-tested
+
+按XFightLogic/XUnitShape/XStaticEffect还原非英雄死亡的6秒InCubic溶解，迁移原Dissolve材质、CenterDissolve shader、noise09及默认贴图并保留Data内原相对目录/GUID。怪物外观预载后克隆私有材质，身体与武器共同_Clip0→2金边噪声裁切，原作无额外飞散粒子。逻辑层固定帧计时6秒后移除Actor，下一帧Despawn清表现；不由渲染完成回调决定逻辑。主角与建筑保留原死亡行为。
+
+Unity五职业真实登录验收PASS ALL：Dead动画、初始/中段溶解、暂停冻结与恢复、6秒前保留/之后Actor和view清除、私有材质释放、存活邻居不污染、玩家与建筑排除、退出中途清理。截图0/2/3.5秒已查看，当前URP可直接渲染原Shader；Console0错误，code/architecture passed，临时探针通过AssetDatabase清理。证据runs/20261210-dissolve，说明migration/modules/death-dissolve。未做Player构建，未提交推送。
+
+## 2026-12-10：主角自动战斗与摇杆优先 — self-tested
+
+参考旧XAIPlayer/XAIActor/XInput，保留AIMaster接收手动意图，在Home逻辑固定帧推进独立现有战斗行为树。主角按旧默认最短配置CD选可用已学技能，全场索存活敌人，自动追击至射程、面向并施法；怪物既有选技优先级不改。摇杆/WASD方向及点击目的地优先，暂停自动树并中断技能，方向移动不调用寻路；摇杆松手/点击到达后恢复。中心按住摇杆保持手动控制，数字技能键保留。学习成功通过HeroSkillsChanged更新当前技能；武器切换刷新技能集合并保留冷却，换装帧避免连续自动施法抢占。
+
+真实Unity独立存档PASS ALL：登录、无按键自动追击与伤害、实际摇杆raycast/拖拽2秒期间无新技能且移动、松手恢复、死亡换目标、暂停、无敌停止、退出；扩展验证战斗中换弓并实际射箭伤害、换回、新学技能事件同步（内存等级fixture，未重测购买协议）。Console0错误，code/architecture passed，独立审查修正未完成初始化时的AI清理，临时探针通过AssetDatabase移除。证据runs/20261210-auto-combat，说明migration/modules/auto-combat。未做Player构建，未提交推送。

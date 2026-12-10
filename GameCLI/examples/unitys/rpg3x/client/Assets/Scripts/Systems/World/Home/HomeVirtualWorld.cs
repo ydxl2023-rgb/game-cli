@@ -14,6 +14,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <summary>Actors whose terminal presentation has already been published.</summary>
     private readonly HashSet<int> deadActors = new HashSet<int>();
 
+    /// <summary>Logical corpse removal ticks, independent of rendered animation callbacks.</summary>
+    private readonly Dictionary<int, long> corpseExpiry = new Dictionary<int, long>();
+
     /// <summary>Independent deterministic random stream used only for spawning.</summary>
     private WorldSpawnRandom spawnRandom;
 
@@ -135,6 +138,18 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <summary>Reports a consumed skill request to the application bridge.</summary>
     public event Action<int, SkillCastResult> skillRequested;
 
+    /// <summary>Remove expired monster corpses at a completed simulation boundary.</summary>
+    /// <param name="step">Configured fixed duration.</param>
+    public override void Update(f64 step)
+    {
+        base.Update(step);
+        if (state != VirtualWorldState.Running)
+            return;
+
+        foreach (var entry in corpseExpiry.Where(value => value.Value <= currentTick).ToArray())
+            DestroyActor(entry.Key);
+    }
+
     /// <summary>
     /// Install Home navigation and create the player through the registered factory.
     /// </summary>
@@ -168,6 +183,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         RegisterActorFactory(masterActorType, new MasterActorFactory());
         AddActor(masterActorType, actorId, campId);
         InstallBattleEffects(setting);
+        damageRandom = new BattleDamageRandom(setting.checkpoint?.damageRandomState ?? (uint)fightId);
         actor.skillStarted += OnSkillStarted;
         actor.skillEvent += OnSkillEvent;
         actor.skillEnded += OnSkillEnded;
@@ -178,6 +194,10 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         EmitCommand(RenderCommand.CreateLocomotion(actorId, f64.Zero));
         InstallBuildings(setting);
         InstallWorldEvents(setting);
+        var control = new MonsterControl(this, actor, null);
+        masterAI = MonsterBehavior.Create(actor, control.CanAct,
+            () => actor.currentSkillExecution != null, control.Select, control.InRange,
+            control.Chase, control.Cast, control.Stop);
     }
 
     /// <summary>
@@ -195,6 +215,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
 
         effects?.RemoveActor(removed);
         monsters.Remove(removed.actorId);
+        corpseExpiry.Remove(removed.actorId);
         deadActors.Remove(removed.actorId);
         monsterControls.Remove(removed.actorId);
         monsterTargets.Remove(removed.actorId);
@@ -216,9 +237,12 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// </summary>
     protected override void OnShutdown()
     {
+        if (masterAI != null)
+            masterAI.enabled = false;
         effects?.Shutdown();
         effectSources.Clear();
         deadActors.Clear();
+        corpseExpiry.Clear();
         foreach (var unbind in monsterUnbind.Values)
             unbind();
 
@@ -244,6 +268,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
 
         if (!ReferenceEquals(previousInput, actor.input))
         {
+            masterAI.enabled = false;
             navigation.StopAgentImmediately(actorId);
             movementGoal = null;
             previousInput = actor.input;
@@ -251,29 +276,52 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
 
         var heading = F64Vector3D.Zero;
         bool directional = false;
-        if (actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero && !effectMoving
+        if (actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
             && !effects.HasStatus(actor, stunStatus) && actor.input is AIMaster manual)
         {
             if (manual.TryTakeStop())
             {
+                masterAI.enabled = false;
                 navigation.StopAgentImmediately(actorId);
                 movementGoal = null;
             }
             if (manual.TryTakeDestination(out var target))
+            {
+                masterAI.enabled = false;
+                actor.InterruptSkill();
+                effectMoving = false;
+                navigation.SetAgentSpeed(actorId, speed);
                 ApplyDestination(target);
+            }
             if (manual.TryGetMoveDirection(out heading))
             {
+                masterAI.enabled = false;
+                monsterTargets.Remove(actorId);
+                actor.InterruptSkill();
+                effectMoving = false;
+                navigation.SetAgentSpeed(actorId, speed);
                 directional = true;
                 movementGoal = null;
                 navigation.MoveAgent(actorId, heading, step);
             }
         }
 
-        if (actor.input is AIMaster skillInput && skillInput.TryTakeSkill(out var skillId))
+        if (movementGoal.HasValue && !navigation.HasDestination(actorId))
+            movementGoal = null;
+
+        int skillId = 0;
+        bool requested = actor.input is AIMaster skillInput && skillInput.TryTakeSkill(out skillId);
+        if (requested)
         {
-            var result = TryCastSkill(skillId);
+            masterAI.enabled = false;
+            monsterTargets.Remove(actorId);
+            var result = directional || movementGoal.HasValue ? SkillCastResult.Unavailable : TryCastSkill(skillId);
             skillRequested?.Invoke(skillId, result);
         }
+
+        masterAI.enabled = actor.input is AIMaster && !directional && !movementGoal.HasValue
+            && !requested && !effectMoving;
+        masterAI.Update(step);
 
         effects.Update(step);
         PublishDeath(actor);
@@ -354,6 +402,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             worldId = fightId,
             elapsedRaw = clock.elapsedSeconds.Raw,
             spawnRandomState = spawnRandom.state,
+            damageRandomState = damageRandom.state,
             events = scheduler.Capture().Select(value => new WorldEventCheckpoint
             {
                 eventId = value.eventId,
@@ -394,19 +443,18 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         return checkpoint;
     }
 
-    /// <summary>Refresh skill stages when learned ranks change.</summary>
-    /// <param name="id">Skill identifier.</param>
-    /// <param name="definition">Parsed effect stages.</param>
-    /// <param name="rate">Configured damage percentage.</param>
-    /// <param name="value">Flat-value expression.</param>
-    /// <param name="type">Original skill category; two denotes healing.</param>
-    public void ConfigureSkillEffects(int id, BattleSkillEffects definition, f64 rate, string value, int type = 1)
+    /// <summary>Refresh one shared skill definition when a rank or weapon changes.</summary>
+    /// <param name="definition">Detached skill metadata.</param>
+    public void ConfigureSkill(WorldSkillConfigure definition)
     {
-        var setting = (HomeVirtualWorldConfigure)configure;
-        setting.skillEffects[id] = definition;
-        setting.damageRates[id] = rate;
-        setting.skillValues[id] = value;
-        setting.skillTypes[id] = type;
+        ((HomeVirtualWorldConfigure)configure).skills[definition.skill.skillId] = definition;
+    }
+
+    /// <summary>Apply the shield capability of the resolved player equipment.</summary>
+    /// <param name="enabled">Whether an equipped shield permits block rolls.</param>
+    public void SetPlayerBlock(bool enabled)
+    {
+        ((HomeVirtualWorldConfigure)configure).canBlock = enabled;
     }
 
     /// <summary>Activate a learned skill in the current facing without requiring a target.</summary>
@@ -612,7 +660,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             foreach (var saved in setting.checkpoint.monsters.OrderBy(value => value.actorId))
             {
                 var monster = AddActor(saved.characterId, saved.actorId, saved.campId);
-                monster.SetPropertyBaseValue((int)UnitProperty.Hp, f64.FromRaw(saved.hpRaw));
+                monster.SetPropertyBaseValue((int)UnitProperty.Hp,
+                    f64.Min(f64.FromRaw(saved.hpRaw), monster.GetPropertyValue((int)UnitProperty.MaxHp)));
                 var requested = F64Vector3D.FromRaw(saved.xRaw, saved.yRaw, saved.zRaw);
                 if (!TryReserveMonsterSpawn(int.MinValue, requested, out var point))
                     throw new InvalidOperationException("No free navigation cell near the saved monster position.");
@@ -679,11 +728,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         effectSources.Add((caster.actorId, execution.executionId), source);
         var target = GetSkillTarget(caster);
         effects.SetTarget(caster, target);
-        var setting = (HomeVirtualWorldConfigure)configure;
-        var monsterSkill = GetMonsterSkill(caster, execution.skillId);
-        var definition = monsterSkill?.effects;
-        if (definition != null || setting.skillEffects.TryGetValue(execution.skillId, out definition))
-            BattleEffect.Execute(effects, target, caster, source, execution.skillId, definition.momentarys);
+        var definition = GetCombatSkill(caster, execution.skillId);
+        BattleEffect.Execute(effects, target, caster, source, execution.skillId, definition.effects.momentarys);
     }
 
     /// <summary>Evaluate configured frame commands at the authoritative hit time.</summary>
@@ -693,18 +739,11 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     private void ApplySkillFrameEffects(IActor caster, long executionId, SkillFrameEvent entry)
     {
         var execution = caster.currentSkillExecution;
-        var setting = (HomeVirtualWorldConfigure)configure;
-        var monsterSkill = GetMonsterSkill(caster, execution.skillId);
-        var definition = monsterSkill?.effects;
-        if (definition != null || setting.skillEffects.TryGetValue(execution.skillId, out definition))
-        {
-            var target = GetSkillTarget(caster);
-            BattleEffect.Execute(effects, target, caster, effectSources[(caster.actorId, executionId)],
-                execution.skillId, definition.frameEffects);
-
-            if (monsterSkill != null)
-                ApplyMonsterHit(caster, monsterSkill, executionId, entry);
-        }
+        var definition = GetCombatSkill(caster, execution.skillId);
+        var target = GetSkillTarget(caster);
+        BattleEffect.Execute(effects, target, caster, effectSources[(caster.actorId, executionId)],
+            execution.skillId, definition.effects.frameEffects);
+        ApplyDirectHit(caster, definition, executionId, entry);
     }
 
     /// <summary>Revoke interrupted jobs while allowing completed effects their own lifetime.</summary>
@@ -725,40 +764,14 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         }
     }
 
-    /// <summary>
-    /// Apply basic fixed-point hits and healing from effect-controlled areas and projectiles.
-    /// Critical, evasion, block, elemental and random external damage are not implemented here.
-    /// </summary>
+    /// <summary>Resolve an impact emitted by a simulated projectile or area.</summary>
     /// <param name="caster">Damage source.</param>
-    /// <param name="target">Validated target.</param>
-    /// <param name="skillId">Damage configuration.</param>
-    /// <param name="rate">Fraction assigned to this hit.</param>
+    /// <param name="target">Impact recipient.</param>
+    /// <param name="skillId">Original skill identity.</param>
+    /// <param name="rate">Legacy metadata; the original damage function did not apply this fraction.</param>
     private void OnEffectHit(IActor caster, IActor target, int skillId, f64 rate)
     {
-        var setting = (HomeVirtualWorldConfigure)configure;
-        var monsterSkill = GetMonsterSkill(caster, skillId);
-        var definition = monsterSkill?.effects;
-        if (definition == null && !setting.skillEffects.TryGetValue(skillId, out definition))
-            throw new InvalidOperationException("Missing effect skill configuration: " + skillId);
-
-        var attack = caster.GetPropertyValue((int)UnitProperty.Attack);
-        var defense = target.GetPropertyValue((int)UnitProperty.Defense);
-        var damage = f64.Max(attack - defense, attack * f64.Ratio(5, 100));
-        damage *= (f64.One + (monsterSkill?.damageRate ?? setting.damageRates[skillId]) / f64.Ratio(100, 1)) * rate;
-        damage += effects.Evaluate(target, caster, monsterSkill?.value ?? setting.skillValues[skillId]) * rate;
-        target.TryGetProperty((int)UnitProperty.Hp, out var health);
-        var delta = (monsterSkill?.skillType ?? setting.skillTypes[skillId]) == 2 ? damage : -damage;
-        var next = f64.Clamp(health.finalValue + delta, f64.Zero,
-            target.GetPropertyValue((int)UnitProperty.MaxHp));
-        target.SetPropertyBaseValue((int)UnitProperty.Hp,
-            health.baseValue + (next - health.finalValue) / health.multiplyValue);
-
-        EmitCommand(RenderCommand.CreateHealth(target.actorId, next,
-            target.GetPropertyValue((int)UnitProperty.MaxHp)));
-        if (next == f64.Zero)
-            PublishDeath(target);
-
-        BattleEffect.Execute(effects, target, caster, effects.AllocateSourceId(), skillId, definition.effects);
+        ApplyDamage(caster, target, GetCombatSkill(caster, skillId));
     }
 
     /// <summary>Stop a dead actor and publish death after interrupted skill cleanup.</summary>
@@ -772,8 +785,13 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             navigation.StopAgentImmediately(value.actorId);
 
         value.InterruptSkill();
+        foreach (var buff in value.GetBuffs().OfType<EffectBuff>().ToArray())
+            effects.RemoveBuff(buff);
+
         EmitCommand(RenderCommand.CreateLocomotion(value.actorId, f64.Zero));
         EmitCommand(RenderCommand.CreateDeath(value.actorId));
+        if (monsters.ContainsKey(value.actorId))
+            corpseExpiry.Add(value.actorId, currentTick + f64.CeilToInt(f64.FromInt(6) / deltaTime));
     }
 
     /// <summary>Restore ordinary movement after an effect route ends.</summary>

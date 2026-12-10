@@ -109,7 +109,9 @@ public static class SkillTimelineExporter
                     sourceEvents.Add(new
                     {
                         function, normalized, guid, parameters = body, referencedConfiguration = parameter,
-                        status = function == "OnAnimationEvent"
+                        status = function == "OnAnimationAttackStart" && parameter == null
+                            ? "No attack frame object; legacy receiver ignores this event"
+                            : function == "OnAnimationEvent"
                             ? "Legacy generic event has no receiver; preserved in audit only"
                             : function == "OnAnimationAttackEnd" ? "Editor-only DrawSectorEnd; no gameplay event"
                             : !string.IsNullOrEmpty(guid) && parameter == null
@@ -119,10 +121,19 @@ public static class SkillTimelineExporter
                         continue;
                     int dataId = ++id;
                     SkillEventKind kind;
+                    var checkType = SkillAttackCheckType.Normal;
                     switch (function)
                     {
                         case "OnAnimationAttackStart":
+                            if (parameter == null)
+                                continue;
+
                             kind = SkillEventKind.Hit;
+                            var authoredCheckType = Value(parameter, "checkType");
+                            if (!string.IsNullOrEmpty(authoredCheckType))
+                                checkType = (SkillAttackCheckType)int.Parse(authoredCheckType,
+                                    CultureInfo.InvariantCulture);
+
                             var reactions = Regex.Match(parameter ?? string.Empty,
                                 @"(?ms)^    hitEffects:(.*?)(?=^    \w+:|\z)").Groups[1].Value;
                             foreach (Match reaction in Regex.Matches(reactions, @"guid: (\w+)"))
@@ -206,7 +217,8 @@ public static class SkillTimelineExporter
                     {
                         time = normalized * clip.length,
                         kind = kind,
-                        dataId = dataId
+                        dataId = dataId,
+                        checkType = checkType
                     });
                 }
 
