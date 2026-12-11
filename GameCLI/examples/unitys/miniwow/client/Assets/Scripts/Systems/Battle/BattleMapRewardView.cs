@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,13 +9,29 @@ public sealed class BattleMapRewardView : MonoBehaviour
     [SerializeField]
     private Text[] tierLabels;
 
+    /// <summary>Actual three source thumbnail icons, hidden when no configured item occupies that slot.</summary>
+    [SerializeField]
+    private Image[] icons;
+
+    /// <summary>Actual three source quality frames, paired with the source thumbnail icons.</summary>
+    [SerializeField]
+    private Image[] frames;
+
     /// <summary>Applies UICommonItem.Show tier visibility and material-level formatting.</summary>
     /// <param name="itemIds">Actual configured area-preview item identities.</param>
     public void Show(IReadOnlyList<int> itemIds)
     {
         for (int index = 0; index < tierLabels.Length; index++)
         {
-            int tier = Config.Excel.shopGoodsConfig.Values.First(row => row.ItemID == itemIds[index]).Tier;
+            bool visible = index < itemIds.Count;
+            icons[index].gameObject.SetActive(visible);
+            frames[index].gameObject.SetActive(visible);
+
+            tierLabels[index].transform.parent.gameObject.SetActive(visible);
+            if (!visible)
+                continue;
+
+            int tier = Config.Excel.homeBuildingItemConfig[itemIds[index]].Tier;
             tierLabels[index].transform.parent.gameObject.SetActive(tier != 0);
             tierLabels[index].text = string.Format(CommonText.Get(Config.Excel.TEXT_BATTLE_MAP_ITEM_LEVEL), tier * 10);
         }

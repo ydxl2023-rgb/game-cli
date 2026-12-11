@@ -151,12 +151,13 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
     }
 
     /// <summary>Starts original health feedback without delaying the next exploration or service action.</summary>
-    /// <param name="visit">Actual completed treatment and its real percentage-point recovery.</param>
+    /// <param name="visit">Actual completed treatment with its frozen current or legacy feedback unit.</param>
     public void BeginRecovery(HospitalVisitSave visit)
     {
         int index = System.Array.IndexOf(heroIds, visit.heroId);
         StartFloat(recoveryTemplate, recoveryAnimation, heroPoints[index], 2.5f,
-            "+" + visit.recoveredHealth + "%");
+            "+" + visit.recoveredHealth
+                + (visit.recoveredHealthUnit == HospitalRecoveryUnit.LegacyPercent ? "%" : string.Empty));
     }
 
     /// <summary>Displays original player feedback only after a real hospital-income collection.</summary>

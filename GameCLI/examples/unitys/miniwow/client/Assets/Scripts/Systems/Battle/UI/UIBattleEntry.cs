@@ -48,6 +48,14 @@ public sealed class ReqBattleRandomGather : UIRequestEvent
 /// <summary>Closes exploration entry.</summary>
 public sealed class ReqBattleEntryClose : UIRequestEvent { }
 
+/// <summary>Reports successful initialization of the actual region background and live detail scene.</summary>
+public sealed class ReqExploreAreaViewed : UIRequestEvent
+{
+    /// <summary>Actual region whose required map resources are ready.</summary>
+    public int areaId
+    { get; set; }
+}
+
 /// <summary>Displays original entry assets and emits explicit selection intentions.</summary>
 [Config("Assets/Data/Widgets/Battle/UIBattleEntry.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
@@ -118,6 +126,16 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     /// <summary>Configuration key of the visible stage.</summary>
     private int displayedStage;
 
+    /// <summary>Actual selected region, independent from the available fixed-battle consumers.</summary>
+    private int displayedArea;
+
+    /// <summary>Actual background image whose loaded sprite is checked before acknowledging a view.</summary>
+    [SerializeField]
+    private Image areaBackground;
+
+    /// <summary>One pending resource-ready acknowledgement for the actual displayed map.</summary>
+    private int pendingAreaView;
+
     /// <summary>Restarts the original entrance only when opening the page.</summary>
     /// <returns>Whether the page and its authored transition were activated.</returns>
     public override bool Active()
@@ -137,6 +155,43 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     public int DisplayedStage()
     {
         return displayedStage;
+    }
+
+    /// <summary>Reads the actual displayed region without inferring it from a fixed battle.</summary>
+    /// <returns>Actual region identity.</returns>
+    public int DisplayedArea()
+    {
+        return displayedArea;
+    }
+
+    /// <summary>Projects region data even when its later fixed-battle consumer has not been delivered.</summary>
+    /// <param name="area">Actual original region.</param>
+    public void InvalidateArea(Config.ExploreArea area)
+    {
+        if (!vm)
+            return;
+
+        displayedArea = area.ID;
+        pendingAreaView = area.ID;
+        bool fixedAvailable = Config.Excel.battleEntryConfig.Values.Any(row => row.AreaID == area.ID
+            && row.Mode == (int)FightMode.Fixed);
+        bool reactivated = fixedAvailable && !mapCell.gameObject.activeSelf;
+        mapCell.gameObject.SetActive(fixedAvailable);
+        if (reactivated)
+            mapCell.Open();
+        if (!fixedAvailable)
+            displayedStage = 0;
+
+        vm.Title = CommonText.Get(area.NameTextID);
+        vm.MapBackground = area.MapPath;
+        ShowPreview(area.RewardItemIDs);
+    }
+
+    /// <summary>Reads the original region actually displayed by this live map.</summary>
+    /// <returns>Actual displayed area configuration identity.</returns>
+    public int ReadArea()
+    {
+        return displayedArea;
     }
 
     /// <summary>Projects the real regional level on the original map entry.</summary>
@@ -167,7 +222,8 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     /// <param name="events">Detached actual discovery instances.</param>
     public void InvalidateRandomEvents(ExploreRandomEventSave[] events)
     {
-        var current = events.FirstOrDefault(item => item.status != ExploreRandomEventStatus.Claimed);
+        var current = events.FirstOrDefault(item => item.areaId == displayedArea
+            && item.status != ExploreRandomEventStatus.Claimed);
         randomEventCell.Show(current, OnRandomEvent);
         if (!string.IsNullOrEmpty(displayedRandomEvent)
             && (current == null || current.eventId != displayedRandomEvent
@@ -210,13 +266,14 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
             return;
 
         displayedStage = definition.ID;
+        displayedArea = definition.AreaID;
         InvalidateStages(definition, passedStages);
-        vm.FirstDrop = DropIcon(definition.PreviewItemIDs[0]);
-        vm.SecondDrop = DropIcon(definition.PreviewItemIDs[1]);
-        vm.ThirdDrop = DropIcon(definition.PreviewItemIDs[2]);
-        mapRewards.Show(definition.PreviewItemIDs);
+        ShowPreview(definition.PreviewItemIDs);
         vm.Title = CommonText.Get(definition.AreaTitleTextID);
         vm.DetailTitle = CommonText.Get(definition.TitleTextID);
+        var area = Config.Excel.exploreAreaConfig[definition.AreaID];
+        vm.MapName = area.BossIDs.All(passedStages.Contains)
+            ? CommonText.Get(Config.Excel.TEXT_EXPLORE_AREA_CLEARED) : vm.DetailTitle;
         vm.StageName = CommonText.Get(definition.NameTextID);
         vm.Description = CommonText.Get(definition.DescriptionTextID);
         vm.Power = string.Format(CommonText.Get(Config.Excel.TEXT_BATTLE_ENTRY_POWER), string.Empty);
@@ -319,16 +376,53 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
             return true;
         };
         vm.CloseClick = Send<ReqBattleEntryClose>;
+        vm.RegionLabelClick = Send<ReqExploreAreaOpen>;
+        vm.FirstDropClick = OnRewardPreview;
+        vm.SecondDropClick = OnRewardPreview;
+        vm.ThirdDropClick = OnRewardPreview;
         vm.ExploreLevelClick = button =>
         {
             return Send(new ReqExploreLevelOpen
             {
-                areaId = Config.Excel.battleEntryConfig[displayedStage].AreaID
+                areaId = displayedArea
             });
         };
         vm.StrengthClick = Send<ReqExploreHornOpen>;
 
         return true;
+    }
+
+    /// <summary>Forwards any original area thumbnail to the complete configured preview.</summary>
+    /// <param name="button">Actual common-item thumbnail.</param>
+    /// <returns>Whether the actual map accepted this original preview intention.</returns>
+    private bool OnRewardPreview(Button button)
+    {
+        return Send(new ReqExploreRewardPreviewOpen
+        {
+            areaId = displayedArea
+        });
+    }
+
+    /// <summary>Projects at most the first three configured items, matching the original source list limit.</summary>
+    /// <param name="items">Actual complete configured item list.</param>
+    private void ShowPreview(IReadOnlyList<int> items)
+    {
+        if (items.Count > 0)
+        {
+            vm.FirstDrop = DropIcon(items[0]);
+            vm.DropFrame0 = Config.Excel.homeBuildingItemConfig[items[0]].QualityFramePath;
+        }
+        if (items.Count > 1)
+        {
+            vm.SecondDrop = DropIcon(items[1]);
+            vm.DropFrame1 = Config.Excel.homeBuildingItemConfig[items[1]].QualityFramePath;
+        }
+        if (items.Count > 2)
+        {
+            vm.ThirdDrop = DropIcon(items[2]);
+            vm.DropFrame2 = Config.Excel.homeBuildingItemConfig[items[2]].QualityFramePath;
+        }
+        mapRewards.Show(items);
     }
 
     /// <summary>Updates reusable original boss rows from the ordered configured area entries.</summary>
@@ -399,6 +493,16 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     /// <summary>Preserves the source task text-width relation independently of viewport positioning.</summary>
     private void LateUpdate()
     {
+        if (pendingAreaView != 0 && areaBackground.sprite
+            && areaBackground.sprite.name == System.IO.Path.GetFileNameWithoutExtension(
+                Config.Excel.exploreAreaConfig[pendingAreaView].MapPath)
+            && mapRoster.IsDetailReady(pendingAreaView))
+        {
+            int areaId = pendingAreaView;
+            pendingAreaView = 0;
+
+            Send(new ReqExploreAreaViewed { areaId = areaId });
+        }
         if (!mapTaskRoot.gameObject.activeSelf)
             return;
 

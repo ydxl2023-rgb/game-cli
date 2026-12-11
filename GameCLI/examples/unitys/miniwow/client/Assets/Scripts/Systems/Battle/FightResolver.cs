@@ -242,7 +242,8 @@ public static partial class FightResolver
             ownedHeroId = hero.configurationId,
             slot = slot + 1,
             modelId = hero.configurationId,
-            health = Math.Max(1, checked(maximum * hero.healthPercent / 100)),
+            health = checked((int)Math.Min(maximum,
+                (hero.health * rule.HealthOutput + rule.HealthInput - 1) / rule.HealthInput)),
             maxHealth = maximum,
             attack = Math.Max(1, checked((int)((long)(attributes.baseAttack + attributes.equipmentAttack)
                 * rule.AttackOutput / rule.AttackInput))),

@@ -188,6 +188,7 @@ def verify(directory):
             'Model': raw['ModelPath'], 'BuildSeconds': raw['BuildingUpNeedTime'],
             'PricePercent': effect['PricePct'], 'CutSeconds': effect['CutCdSec'],
             'Capacity': effect['PeopleNum'], 'JumpGuideID': raw['JumpType'],
+            'ReviveSeconds': 0, 'ReviveHealthPercent': 0,
         }
         assert level == expected, ('original level mismatch', level_id)
         assert level['BuildSeconds'] == 0 and level['Capacity'] == 3

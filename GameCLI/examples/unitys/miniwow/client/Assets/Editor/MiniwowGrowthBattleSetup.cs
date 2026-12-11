@@ -153,12 +153,7 @@ public static class MiniwowGrowthBattleSetup
 
             var cell = root.GetComponentInChildren<BattleRandomMapCellView>(true);
             var cellFields = new SerializedObject(cell);
-            SetSprites(cellFields.FindProperty("qualityIcons"),
-                "Assets/Data/Widgets/Battle/Random/expl_icon_45.png",
-                "Assets/Data/Widgets/Battle/Images/expl_icon_45_1.png");
-            SetSprites(cellFields.FindProperty("qualityMarkers"),
-                "Assets/Data/Widgets/Battle/Random/expl_icon_42_1.png",
-                "Assets/Data/Widgets/Battle/Images/expl_icon_42_2.png");
+            MiniwowExploreWorldSetup.BindDiscoveryCatalog(root);
             cellFields.FindProperty("icon").objectReferenceValue = cell.GetComponentsInChildren<Image>(true)
                 .Single(image => image.name == "Icon");
             cellFields.FindProperty("qualityMarker").objectReferenceValue = cell.GetComponentsInChildren<Image>(true)
@@ -309,6 +304,8 @@ public static class MiniwowGrowthBattleSetup
             string response = scope == "explore" ? MiniwowExploreLevelSetup.Install(dryRun)
                 : scope == "explore-colors" ? MiniwowExploreLevelSetup.RepairColors(dryRun)
                 : scope == "explore-items" ? MiniwowExploreLevelSetup.RepairItemStyles(dryRun)
+                : scope == "explore-projection" ? MiniwowExploreLevelSetup.RepairProjection(dryRun)
+                : scope == "explore-projection-inspector" ? MiniwowExploreLevelSetup.InspectProjectionMetadata(dryRun)
                 : scope == "backdrop" ? MiniwowGrowthBackdropSetup.Repair(dryRun)
                 : scope == "feedback" ? (dryRun ? MiniwowGrowthFeedbackSetup.Preview()
                     : MiniwowGrowthFeedbackSetup.Apply((string)input["planSha256"]))

@@ -35,6 +35,8 @@ description: 整理和使用 com.oathx.* Unity 框架的开发规范，按框架
 | system/shop | Shop：[开发](system/shop/development/SKILL.md) / [验收](system/shop/acceptance/SKILL.md) |
 | system/inn | Inn：[开发](system/inn/development/SKILL.md) / [验收](system/inn/acceptance/SKILL.md) |
 | system/hospital | Hospital：[开发](system/hospital/development/SKILL.md) / [验收](system/hospital/acceptance/SKILL.md) |
+| system/explore | Exploration：[开发](system/explore/development/SKILL.md) / [验收](system/explore/acceptance/SKILL.md) |
+| system/graveyard | Soul sanctuary：[开发](system/graveyard/development/SKILL.md) / [验收](system/graveyard/acceptance/SKILL.md) |
 | system/tax | Tax：[开发](system/tax/development/SKILL.md) / [验收](system/tax/acceptance/SKILL.md) |
 | system/notice | Notice：[开发](system/notice/development/SKILL.md) / [验收](system/notice/acceptance/SKILL.md) |
 | system/mail | Mail：[开发](system/mail/development/SKILL.md) / [验收](system/mail/acceptance/SKILL.md) |

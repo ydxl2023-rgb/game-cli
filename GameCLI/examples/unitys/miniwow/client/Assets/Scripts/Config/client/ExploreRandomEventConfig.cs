@@ -67,6 +67,12 @@ namespace Config
         public int Quality { get; private set; }
 
         /// <summary>
+        /// ConsumerAvailable
+        /// </summary>
+        [JsonProperty]
+        public bool ConsumerAvailable { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (ExploreRandomEvent exists)

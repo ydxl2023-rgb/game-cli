@@ -1,0 +1,5363 @@
+{
+  "scope": "Original source evidence, not product acceptance or recovered server algorithms",
+  "sources": {
+    "BuildingHeroAI": {
+      "path": "research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\BuildingHeroAI.cs",
+      "sha256": "b7900526a78d14cbe69e7373608d8647df0147bb8532a4a29c5d040104d59fd3"
+    },
+    "BuildingHero": {
+      "path": "research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\BuildingHero.cs",
+      "sha256": "90c2eb3efd88455751eec872c3de2f1a905f2d0a966d8c3128d293e2e124b971"
+    },
+    "BuildingHeroStateGotoRebirth": {
+      "path": "research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\BuildingHeroStateGotoRebirth.cs",
+      "sha256": "2ca6c5e052bf4e437584c157498b91ec9efa29ae0f1f38870e4cee5b6e10fc4d"
+    },
+    "BuildingHeroStateRebirth": {
+      "path": "research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\BuildingHeroStateRebirth.cs",
+      "sha256": "9c65c0a48dafb46e2247b4ef18d673a6fa8fab2ce4e6ed65835bfd47fcfcda68"
+    },
+    "GraveyardProxy": {
+      "path": "research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\GraveyardProxy.cs",
+      "sha256": "b614df3283931086a1b3d0c8e5114a5c1e81a76adc28222ef007d935c72c3e53"
+    },
+    "UIGraveyardMainView": {
+      "path": "research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIGraveyardMainView.cs",
+      "sha256": "955a81d08888544c1da1e8f8c8be139d14658ae272c928ae8837408d2a853e87"
+    },
+    "UIGraveyardItem": {
+      "path": "research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIGraveyardItem.cs",
+      "sha256": "926a8c6ac109610ad7666afc4dfb68b441e9b053fba181617e2c7691b7501394"
+    },
+    "UIGraveyardUpgradeView": {
+      "path": "research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIGraveyardUpgradeView.cs",
+      "sha256": "d1580edb21bd684517727eb938634be7ad92edd2aa1d006f50f80ffcc2209fcc"
+    },
+    "UIHeroBehaviorBubble": {
+      "path": "research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIHeroBehaviorBubble.cs",
+      "sha256": "cb345e597aefd30df751ab631c78e7d3de115b5c313d19ddd8b47ffced8acf9f"
+    },
+    "ItemProxy": {
+      "path": "research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\ItemProxy.cs",
+      "sha256": "5caff57874baa460322ea17ebad9166c845170c5135a5c28ad9782af74e4784d"
+    }
+  },
+  "tables": {
+    "tbbuilding": {
+      "sha256": "bc531472d1b5a30321a1e03f1328f581889df774434cd84b28c233ee539f0d06",
+      "rows": [
+        {
+          "$type": "Zombie.Table.CfgBuilding",
+          "ID": 60005,
+          "Name": "灵魂圣所",
+          "BuildingType": {
+            "value": 6,
+            "name": "Graveyard"
+          },
+          "Feature": {
+            "value": 1041,
+            "name": "Graveyard"
+          },
+          "NPCName": "灵魂医者",
+          "NPCModel": "",
+          "NPCUiModel": "",
+          "NPCIcon": "",
+          "InitialModelPath": "",
+          "Effect": "ef_ms_shengji_jianzhu",
+          "EffectTrans": {
+            "$type": "Zombie.Table.ObjectTransform",
+            "Position": {
+              "$type": "Zombie.Table.V3",
+              "X": 0,
+              "Y": -3.5,
+              "Z": 0
+            },
+            "Rotation": {
+              "$type": "Zombie.Table.V3",
+              "X": -90,
+              "Y": 0,
+              "Z": 0
+            },
+            "Scale": {
+              "$type": "Zombie.Table.V3",
+              "X": 0.3,
+              "Y": 0.3,
+              "Z": 0.3
+            }
+          },
+          "BaseEffect": null,
+          "GuideConversationDelayTime": 0,
+          "GuideConversationID": 0,
+          "JumpType": 0
+        }
+      ]
+    },
+    "tbbuildinglevel": {
+      "sha256": "ec5cb0bb267735e70f6b992f4e8be1d0237a81f87c64840a7e3ffb20846a5a12",
+      "rows": [
+        {
+          "$type": "Zombie.Table.CfgBuildingLevel",
+          "ID": 60005001,
+          "Level": 1,
+          "BuildingPower": 100,
+          "ModelPath": "",
+          "BuildingUpCost": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70001,
+              "Num": 1100
+            }
+          ],
+          "BuildingUpNeedTime": 0,
+          "AttributeID": [],
+          "LevelUpShow": [],
+          "JumpType": 1006001,
+          "BuildingUpCondition": [],
+          "Effect": {
+            "$type": "Zombie.Table.building.ReviveEffect",
+            "CdSec": 10,
+            "PeopleNum": 10,
+            "HP": 100
+          },
+          "BuyRates": [],
+          "PopupInterfaceDelayTime": 0
+        },
+        {
+          "$type": "Zombie.Table.CfgBuildingLevel",
+          "ID": 60005002,
+          "Level": 2,
+          "BuildingPower": 100,
+          "ModelPath": "",
+          "BuildingUpCost": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70001,
+              "Num": 1100
+            }
+          ],
+          "BuildingUpNeedTime": 0,
+          "AttributeID": [],
+          "LevelUpShow": [],
+          "JumpType": 1006001,
+          "BuildingUpCondition": [
+            {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 7,
+                "name": "GuildLevel"
+              },
+              "Value": 2
+            }
+          ],
+          "Effect": {
+            "$type": "Zombie.Table.building.ReviveEffect",
+            "CdSec": 10,
+            "PeopleNum": 11,
+            "HP": 100
+          },
+          "BuyRates": [],
+          "PopupInterfaceDelayTime": 0
+        },
+        {
+          "$type": "Zombie.Table.CfgBuildingLevel",
+          "ID": 60005003,
+          "Level": 3,
+          "BuildingPower": 100,
+          "ModelPath": "",
+          "BuildingUpCost": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70001,
+              "Num": 1100
+            }
+          ],
+          "BuildingUpNeedTime": 0,
+          "AttributeID": [],
+          "LevelUpShow": [],
+          "JumpType": 1006001,
+          "BuildingUpCondition": [
+            {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 7,
+                "name": "GuildLevel"
+              },
+              "Value": 4
+            }
+          ],
+          "Effect": {
+            "$type": "Zombie.Table.building.ReviveEffect",
+            "CdSec": 10,
+            "PeopleNum": 12,
+            "HP": 100
+          },
+          "BuyRates": [],
+          "PopupInterfaceDelayTime": 0
+        },
+        {
+          "$type": "Zombie.Table.CfgBuildingLevel",
+          "ID": 60005004,
+          "Level": 4,
+          "BuildingPower": 100,
+          "ModelPath": "",
+          "BuildingUpCost": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70001,
+              "Num": 2200
+            }
+          ],
+          "BuildingUpNeedTime": 0,
+          "AttributeID": [],
+          "LevelUpShow": [],
+          "JumpType": 1006001,
+          "BuildingUpCondition": [
+            {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 7,
+                "name": "GuildLevel"
+              },
+              "Value": 6
+            }
+          ],
+          "Effect": {
+            "$type": "Zombie.Table.building.ReviveEffect",
+            "CdSec": 10,
+            "PeopleNum": 13,
+            "HP": 100
+          },
+          "BuyRates": [],
+          "PopupInterfaceDelayTime": 0
+        },
+        {
+          "$type": "Zombie.Table.CfgBuildingLevel",
+          "ID": 60005005,
+          "Level": 5,
+          "BuildingPower": 100,
+          "ModelPath": "",
+          "BuildingUpCost": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70001,
+              "Num": 2200
+            }
+          ],
+          "BuildingUpNeedTime": 0,
+          "AttributeID": [],
+          "LevelUpShow": [],
+          "JumpType": 1006001,
+          "BuildingUpCondition": [
+            {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 7,
+                "name": "GuildLevel"
+              },
+              "Value": 8
+            }
+          ],
+          "Effect": {
+            "$type": "Zombie.Table.building.ReviveEffect",
+            "CdSec": 10,
+            "PeopleNum": 14,
+            "HP": 100
+          },
+          "BuyRates": [],
+          "PopupInterfaceDelayTime": 0
+        },
+        {
+          "$type": "Zombie.Table.CfgBuildingLevel",
+          "ID": 60005006,
+          "Level": 6,
+          "BuildingPower": 100,
+          "ModelPath": "",
+          "BuildingUpCost": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70001,
+              "Num": 2200
+            }
+          ],
+          "BuildingUpNeedTime": 0,
+          "AttributeID": [],
+          "LevelUpShow": [],
+          "JumpType": 1006001,
+          "BuildingUpCondition": [
+            {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 7,
+                "name": "GuildLevel"
+              },
+              "Value": 10
+            }
+          ],
+          "Effect": {
+            "$type": "Zombie.Table.building.ReviveEffect",
+            "CdSec": 10,
+            "PeopleNum": 15,
+            "HP": 100
+          },
+          "BuyRates": [],
+          "PopupInterfaceDelayTime": 0
+        },
+        {
+          "$type": "Zombie.Table.CfgBuildingLevel",
+          "ID": 60005007,
+          "Level": 7,
+          "BuildingPower": 100,
+          "ModelPath": "",
+          "BuildingUpCost": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70001,
+              "Num": 10300
+            }
+          ],
+          "BuildingUpNeedTime": 0,
+          "AttributeID": [],
+          "LevelUpShow": [],
+          "JumpType": 1006001,
+          "BuildingUpCondition": [
+            {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 7,
+                "name": "GuildLevel"
+              },
+              "Value": 12
+            }
+          ],
+          "Effect": {
+            "$type": "Zombie.Table.building.ReviveEffect",
+            "CdSec": 10,
+            "PeopleNum": 16,
+            "HP": 100
+          },
+          "BuyRates": [],
+          "PopupInterfaceDelayTime": 0
+        },
+        {
+          "$type": "Zombie.Table.CfgBuildingLevel",
+          "ID": 60005008,
+          "Level": 8,
+          "BuildingPower": 100,
+          "ModelPath": "",
+          "BuildingUpCost": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70001,
+              "Num": 10300
+            }
+          ],
+          "BuildingUpNeedTime": 0,
+          "AttributeID": [],
+          "LevelUpShow": [],
+          "JumpType": 1006001,
+          "BuildingUpCondition": [
+            {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 7,
+                "name": "GuildLevel"
+              },
+              "Value": 15
+            }
+          ],
+          "Effect": {
+            "$type": "Zombie.Table.building.ReviveEffect",
+            "CdSec": 10,
+            "PeopleNum": 17,
+            "HP": 100
+          },
+          "BuyRates": [],
+          "PopupInterfaceDelayTime": 0
+        },
+        {
+          "$type": "Zombie.Table.CfgBuildingLevel",
+          "ID": 60005009,
+          "Level": 9,
+          "BuildingPower": 100,
+          "ModelPath": "",
+          "BuildingUpCost": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70001,
+              "Num": 10300
+            }
+          ],
+          "BuildingUpNeedTime": 0,
+          "AttributeID": [],
+          "LevelUpShow": [],
+          "JumpType": 1006001,
+          "BuildingUpCondition": [
+            {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 7,
+                "name": "GuildLevel"
+              },
+              "Value": 20
+            }
+          ],
+          "Effect": {
+            "$type": "Zombie.Table.building.ReviveEffect",
+            "CdSec": 10,
+            "PeopleNum": 18,
+            "HP": 100
+          },
+          "BuyRates": [],
+          "PopupInterfaceDelayTime": 0
+        },
+        {
+          "$type": "Zombie.Table.CfgBuildingLevel",
+          "ID": 60005010,
+          "Level": 10,
+          "BuildingPower": 100,
+          "ModelPath": "",
+          "BuildingUpCost": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70001,
+              "Num": 19600
+            }
+          ],
+          "BuildingUpNeedTime": 0,
+          "AttributeID": [],
+          "LevelUpShow": [],
+          "JumpType": 0,
+          "BuildingUpCondition": [],
+          "Effect": {
+            "$type": "Zombie.Table.building.ReviveEffect",
+            "CdSec": 10,
+            "PeopleNum": 19,
+            "HP": 100
+          },
+          "BuyRates": [],
+          "PopupInterfaceDelayTime": 0
+        }
+      ]
+    },
+    "tbfeatureunlock": {
+      "sha256": "2e3f27639a352290a2007d12c49b5aa8a05acff1f833a41225a2a7088c57f06e",
+      "rows": [
+        {
+          "$type": "Zombie.Table.CfgFeatureUnlock",
+          "ID": {
+            "value": 1041,
+            "name": "Graveyard"
+          },
+          "UnlockNeedCondition": [
+            {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 6,
+                "name": "ChapterTask"
+              },
+              "Value": 60101
+            }
+          ],
+          "ShowPopup": false,
+          "Name": "",
+          "Icon": "",
+          "UnlockDesc": "",
+          "UnlockGuideID": 0
+        }
+      ]
+    },
+    "tbglobal": {
+      "sha256": "2f5c4cecdce81447ee7fc25b226f02be0e5c4054e3fa76f156337d9aae570368",
+      "rows": [
+        {
+          "$type": "Zombie.Table.CfgGlobal",
+          "ProductInterval": 5000,
+          "ProfessionIcon": [
+            "ui://Common/gg_fu_02",
+            "ui://Common/gg_dun_02",
+            "ui://Common/gg_qiang_02"
+          ],
+          "ProfessionIconSmall": [
+            "ui://Common/gg_fu_01",
+            "ui://Common/gg_dun_01",
+            "ui://Common/gg_qiang_01"
+          ],
+          "TroopIcon": [
+            "ui://Common/army_Lancer",
+            "ui://Common/army_shield",
+            "ui://Common/army_throw"
+          ],
+          "TroopTab": [
+            "ui://Hero/yx_icon_all2",
+            "ui://Common/gg_pb_02",
+            "ui://Common/gg_jz_02",
+            "ui://Common/gg_ss_02"
+          ],
+          "TroopTabUnchoose": [
+            "ui://Hero/yx_icon_all",
+            "ui://Common/gg_pb_01",
+            "ui://Common/gg_jz_01",
+            "ui://Common/gg_ss_01"
+          ],
+          "InitialIron": 10,
+          "TimeFinishPrice": {
+            "$type": "Zombie.Table.time.priceSec",
+            "TimeUnit": 100,
+            "Id": 70001,
+            "Num": 25
+          },
+          "InitialItem": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70010,
+              "Num": 100
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70001,
+              "Num": 800
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 3001,
+              "Num": 1
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 83008,
+              "Num": 20
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70041,
+              "Num": 5
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70047,
+              "Num": 10
+            }
+          ],
+          "InitialBuilding": [
+            {
+              "$type": "Zombie.Table.Common.BuildingInitial",
+              "Id": 60004,
+              "Level": 1
+            },
+            {
+              "$type": "Zombie.Table.Common.BuildingInitial",
+              "Id": 60005,
+              "Level": 1
+            },
+            {
+              "$type": "Zombie.Table.Common.BuildingInitial",
+              "Id": 60006,
+              "Level": 1
+            },
+            {
+              "$type": "Zombie.Table.Common.BuildingInitial",
+              "Id": 60007,
+              "Level": 1
+            },
+            {
+              "$type": "Zombie.Table.Common.BuildingInitial",
+              "Id": 60008,
+              "Level": 1
+            },
+            {
+              "$type": "Zombie.Table.Common.BuildingInitial",
+              "Id": 60019,
+              "Level": 1
+            },
+            {
+              "$type": "Zombie.Table.Common.BuildingInitial",
+              "Id": 60021,
+              "Level": 1
+            }
+          ],
+          "Heroinitial": [],
+          "HeroAttribute": [
+            4101
+          ],
+          "WorldChatSize": 100,
+          "FamilyChatSize": 100,
+          "CreatGuildCost": 400,
+          "CreateGuildFree": 8,
+          "HeroDrawRecordSize": 100,
+          "ChangeFamilyName": 200,
+          "ChangeFamilyShortName": 200,
+          "FamilyInviteListSize": 20,
+          "ConversationSpeed": 0.05,
+          "TaskGuideTime": 50,
+          "OneStrengthRefreshTime": 60,
+          "FirstCallNumber": 7,
+          "CallNumber": 3,
+          "HeroInitGold": 8,
+          "CoinsId": 70001,
+          "Taxation": 50,
+          "AttributeShowList": [
+            {
+              "value": 1,
+              "name": "Base_damage"
+            },
+            {
+              "value": 2,
+              "name": "Health"
+            },
+            {
+              "value": 3,
+              "name": "Morale"
+            },
+            {
+              "value": 4,
+              "name": "Evasion"
+            },
+            {
+              "value": 5,
+              "name": "Armor"
+            },
+            {
+              "value": 6,
+              "name": "Health_Regeneration"
+            },
+            {
+              "value": 7,
+              "name": "Morale_Win"
+            },
+            {
+              "value": 8,
+              "name": "Speed"
+            },
+            {
+              "value": 9,
+              "name": "Hatred_Reduction"
+            },
+            {
+              "value": 12,
+              "name": "Recruit_Investment"
+            }
+          ],
+          "HeroDetailAttrList": [
+            {
+              "value": 1,
+              "name": "Base_damage"
+            },
+            {
+              "value": 2,
+              "name": "Health"
+            },
+            {
+              "value": 5,
+              "name": "Armor"
+            },
+            {
+              "value": 8,
+              "name": "Speed"
+            },
+            {
+              "value": 10018,
+              "name": "Life_Steal"
+            },
+            {
+              "value": 43,
+              "name": "Crit_Value"
+            },
+            {
+              "value": 44,
+              "name": "Crit_Resist_Value"
+            },
+            {
+              "value": 45,
+              "name": "Hit_Value"
+            },
+            {
+              "value": 46,
+              "name": "Evasion_Value"
+            },
+            {
+              "value": 10030,
+              "name": "Evasion_Chance"
+            }
+          ],
+          "HeroBaseAttrArray": [
+            {
+              "value": 1,
+              "name": "Base_damage"
+            },
+            {
+              "value": 5,
+              "name": "Armor"
+            },
+            {
+              "value": 2,
+              "name": "Health"
+            },
+            {
+              "value": 8,
+              "name": "Speed"
+            },
+            {
+              "value": 3,
+              "name": "Morale"
+            },
+            {
+              "value": 43,
+              "name": "Crit_Value"
+            },
+            {
+              "value": 44,
+              "name": "Crit_Resist_Value"
+            },
+            {
+              "value": 45,
+              "name": "Hit_Value"
+            },
+            {
+              "value": 46,
+              "name": "Evasion_Value"
+            },
+            {
+              "value": 10003,
+              "name": "Blockage"
+            },
+            {
+              "value": 68,
+              "name": "BaseActDamage_Pen"
+            },
+            {
+              "value": 69,
+              "name": "BaseActDamage_Block"
+            },
+            {
+              "value": 70,
+              "name": "SkillActDamage_Pen"
+            },
+            {
+              "value": 71,
+              "name": "SkillActDamage_Block"
+            }
+          ],
+          "HeroAdditiveAttrArray": [
+            {
+              "value": 10005,
+              "name": "Base_damage_Bonus"
+            },
+            {
+              "value": 10007,
+              "name": "Armor_Bonus"
+            },
+            {
+              "value": 10006,
+              "name": "Health_Bonus"
+            },
+            {
+              "value": 10027,
+              "name": "Speed_Bonus"
+            },
+            {
+              "value": 10028,
+              "name": "Crit_Value_Bonus"
+            },
+            {
+              "value": 10029,
+              "name": "Crit_Resist_Value_Bonus"
+            },
+            {
+              "value": 10031,
+              "name": "Hit_Value_Bonus"
+            },
+            {
+              "value": 10032,
+              "name": "Evasion_Value_Bonus"
+            }
+          ],
+          "HeroSpecialAttrArray": [
+            {
+              "value": 10002,
+              "name": "Crit_Chance"
+            },
+            {
+              "value": 10008,
+              "name": "Crit_Chance_Reduction"
+            },
+            {
+              "value": 10004,
+              "name": "Crit_Damage"
+            },
+            {
+              "value": 10009,
+              "name": "Crit_Damage_Reduction"
+            },
+            {
+              "value": 10014,
+              "name": "Combo_Rate"
+            },
+            {
+              "value": 10015,
+              "name": "Combo_Resistance"
+            },
+            {
+              "value": 10016,
+              "name": "Combo_Damage"
+            },
+            {
+              "value": 10017,
+              "name": "Combo_Damage_Reduction"
+            },
+            {
+              "value": 10010,
+              "name": "Counter_Rate"
+            },
+            {
+              "value": 10011,
+              "name": "Counter_Resistance"
+            },
+            {
+              "value": 10012,
+              "name": "Counter_Damage"
+            },
+            {
+              "value": 10013,
+              "name": "Counter_Damage_Reduction"
+            },
+            {
+              "value": 10030,
+              "name": "Evasion_Chance"
+            },
+            {
+              "value": 10001,
+              "name": "Hit_Chance"
+            },
+            {
+              "value": 10018,
+              "name": "Life_Steal"
+            },
+            {
+              "value": 10,
+              "name": "Life_Steal_Reduction"
+            },
+            {
+              "value": 10019,
+              "name": "HealEffect"
+            },
+            {
+              "value": 10020,
+              "name": "BeHealEffect"
+            },
+            {
+              "value": 10079,
+              "name": "Damage_Over_Time_Bonus"
+            },
+            {
+              "value": 10080,
+              "name": "Reduced_Over_Time_Bonus"
+            },
+            {
+              "value": 10023,
+              "name": "BaseActDamageIncreased"
+            },
+            {
+              "value": 10024,
+              "name": "BaseActDamageReduction"
+            },
+            {
+              "value": 10025,
+              "name": "SkillActDamageIncreased"
+            },
+            {
+              "value": 10026,
+              "name": "SkillActDamageReduction"
+            },
+            {
+              "value": 10021,
+              "name": "DamageIncreased"
+            },
+            {
+              "value": 10022,
+              "name": "DamageReduction"
+            }
+          ],
+          "HeroEquipAttrArray": [
+            {
+              "value": 10027,
+              "name": "Speed_Bonus"
+            },
+            {
+              "value": 10005,
+              "name": "Base_damage_Bonus"
+            },
+            {
+              "value": 10007,
+              "name": "Armor_Bonus"
+            },
+            {
+              "value": 10006,
+              "name": "Health_Bonus"
+            },
+            {
+              "value": 10031,
+              "name": "Hit_Value_Bonus"
+            },
+            {
+              "value": 10032,
+              "name": "Evasion_Value_Bonus"
+            },
+            {
+              "value": 10028,
+              "name": "Crit_Value_Bonus"
+            },
+            {
+              "value": 10029,
+              "name": "Crit_Resist_Value_Bonus"
+            },
+            {
+              "value": 10004,
+              "name": "Crit_Damage"
+            },
+            {
+              "value": 10009,
+              "name": "Crit_Damage_Reduction"
+            },
+            {
+              "value": 10012,
+              "name": "Counter_Damage"
+            },
+            {
+              "value": 10013,
+              "name": "Counter_Damage_Reduction"
+            },
+            {
+              "value": 10016,
+              "name": "Combo_Damage"
+            },
+            {
+              "value": 10017,
+              "name": "Combo_Damage_Reduction"
+            },
+            {
+              "value": 10018,
+              "name": "Life_Steal"
+            },
+            {
+              "value": 10002,
+              "name": "Crit_Chance"
+            },
+            {
+              "value": 10008,
+              "name": "Crit_Chance_Reduction"
+            }
+          ],
+          "CemeteryMax": 13,
+          "MoralDegradationChance": 0.3,
+          "BattleTaxation": 30,
+          "DrawNum": [
+            1,
+            10
+          ],
+          "RelicLevelResetConsumption": {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 70008,
+            "Num": 100
+          },
+          "RelicLevelResetCooldown": 86400,
+          "EquipmentShopChangePriceMaxTimes": 3,
+          "EquipmentShopChangeUpPriceProbability": [
+            {
+              "$type": "Zombie.Table.NormalWeight",
+              "Id": 10,
+              "Num": 40
+            },
+            {
+              "$type": "Zombie.Table.NormalWeight",
+              "Id": 20,
+              "Num": 30
+            },
+            {
+              "$type": "Zombie.Table.NormalWeight",
+              "Id": 30,
+              "Num": 30
+            }
+          ],
+          "EquipmentShopChangeDownPriceProbability": [
+            {
+              "$type": "Zombie.Table.NormalWeight",
+              "Id": 10,
+              "Num": 40
+            },
+            {
+              "$type": "Zombie.Table.NormalWeight",
+              "Id": 20,
+              "Num": 30
+            },
+            {
+              "$type": "Zombie.Table.NormalWeight",
+              "Id": 30,
+              "Num": 30
+            }
+          ],
+          "HeroUnderframeLevel": 5,
+          "MaxLevel": 35,
+          "DangerousLevel": 1,
+          "MainBuildingID": 60008,
+          "Year": 10,
+          "CombatPowerFactor": 10,
+          "FriendshipGroup": 5,
+          "FriendshipWave": 5,
+          "FriendshipBattle": 30,
+          "FriendshipFlee": -15,
+          "FriendshipChatType": {
+            "$type": "Zombie.Table.ValueRange",
+            "Min": -50,
+            "Max": 50
+          },
+          "MoodValueBattle": {
+            "$type": "Zombie.Table.ValueRange",
+            "Min": 30,
+            "Max": 100
+          },
+          "MoodValueFlee": {
+            "$type": "Zombie.Table.ValueRange",
+            "Min": -100,
+            "Max": -30
+          },
+          "MoodValueAdd": {
+            "$type": "Zombie.Table.KeyValue",
+            "Key": 50,
+            "Value": 55
+          },
+          "MoodValueSub": {
+            "$type": "Zombie.Table.KeyValue",
+            "Key": -50,
+            "Value": 55
+          },
+          "MoodAddBySpa": 55,
+          "LegionExpId": 70005,
+          "AtkEvaluateRange": {
+            "$type": "Zombie.Table.ValueRange",
+            "Min": 0,
+            "Max": 15
+          },
+          "HpEvaluateRange": {
+            "$type": "Zombie.Table.ValueRange",
+            "Min": 20,
+            "Max": 100
+          },
+          "DefEvaluateRange": {
+            "$type": "Zombie.Table.ValueRange",
+            "Min": 0,
+            "Max": 8
+          },
+          "MoralEvaluateRange": {
+            "$type": "Zombie.Table.ValueRange",
+            "Min": 0,
+            "Max": 32
+          },
+          "TradeEquipmentUpgradeNeed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7,
+            8,
+            8,
+            8,
+            8,
+            8,
+            9,
+            9,
+            9,
+            9,
+            9,
+            10,
+            10,
+            10,
+            10,
+            10,
+            11,
+            11,
+            11,
+            11,
+            11,
+            12,
+            12,
+            12,
+            12,
+            12,
+            13,
+            13,
+            13,
+            13,
+            13,
+            14,
+            14,
+            14,
+            14,
+            14,
+            15,
+            15,
+            15,
+            15,
+            15,
+            16,
+            16,
+            16,
+            16,
+            16,
+            17,
+            17,
+            17,
+            17,
+            17,
+            18,
+            18,
+            18,
+            18,
+            18,
+            19,
+            19,
+            19,
+            19,
+            19,
+            20,
+            20,
+            20,
+            20,
+            20,
+            21,
+            21,
+            21,
+            21,
+            21,
+            22,
+            22,
+            22,
+            22,
+            22,
+            23,
+            23,
+            23,
+            23
+          ],
+          "MaxRound": 15,
+          "BattleGroupCost": {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 70015,
+            "Num": 100
+          },
+          "TradeEquipmentEquipUpgradeFactor": [
+            1,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5
+          ],
+          "TradeEquipmentPassiveUpgradeFactor": [
+            1,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5
+          ],
+          "EquipmentForceQualityWeight": 10,
+          "EquipmentForceLevelWeight": 1,
+          "SummonPoolExp5": 5,
+          "SummonItem": 70016,
+          "SummonPoolExp30": 30,
+          "PointID": 41001,
+          "ResourceExchangeExperience": 100,
+          "ManorLandRebuildTime": 10,
+          "ManorRes": [
+            70001,
+            70015
+          ],
+          "HeroGeneralFragments": {
+            "1": 70018,
+            "2": 70019,
+            "3": 70020,
+            "4": 70021
+          },
+          "HeroStarExchangeScore": {
+            "0": 1,
+            "1": 2,
+            "2": 3,
+            "3": 4
+          },
+          "HeroArchiveProgress": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110
+          ],
+          "GuildExp": 70038,
+          "MainRes": [
+            70001,
+            70008,
+            83008
+          ],
+          "AdventureInitPower": 5,
+          "EventTime": 5,
+          "ExploreMoveSpeed": 1,
+          "ExploreDiscussTime": 2,
+          "HeroCombatPowerLevelCoefficient": [
+            {
+              "$type": "Zombie.Table.Common.LevelCoefficient",
+              "MinLevel": 1,
+              "MaxLevel": 9,
+              "Param": 2
+            },
+            {
+              "$type": "Zombie.Table.Common.LevelCoefficient",
+              "MinLevel": 10,
+              "MaxLevel": 19,
+              "Param": 2.2
+            },
+            {
+              "$type": "Zombie.Table.Common.LevelCoefficient",
+              "MinLevel": 20,
+              "MaxLevel": 29,
+              "Param": 2.5
+            },
+            {
+              "$type": "Zombie.Table.Common.LevelCoefficient",
+              "MinLevel": 30,
+              "MaxLevel": 60,
+              "Param": 2.75
+            }
+          ],
+          "HeroCombatPowerQualityCoefficient": {
+            "Elite": 0.88,
+            "Rare": 1.125,
+            "Epic": 1.45,
+            "Legendary": 1.815,
+            "Star": 2.4
+          },
+          "HeroCombatPowerPow": 0.8,
+          "SprintTaskScoreItem": 81004,
+          "AdventureYieldMinTime": 10,
+          "AdventureYieldMaxTime": 57600,
+          "RankReduction": 4,
+          "DailyTaskScoreItem": 20005,
+          "PresidentExpItemId": 81005,
+          "MinimumRankingScore": 1000,
+          "MaximumItemCount": 300,
+          "AdventureEventExecuteTime": {
+            "Hunting": 3000,
+            "Mining": 2499,
+            "Fishing": 7267,
+            "HerbPicking": 1599
+          },
+          "AdventureAreaCoordinateRange": {
+            "$type": "Zombie.Table.RegionalCoordinates",
+            "BeginX": 48,
+            "BeginY": 293,
+            "EndX": 671,
+            "EndY": 913
+          },
+          "HeroStars": [
+            "common_icon_10",
+            "common_icon_10_0",
+            "common_icon_10_1",
+            "common_icon_10_2"
+          ],
+          "AreaMaxHeroNum": 6,
+          "ReviveSpeedUpCost": 81,
+          "SoulSanctuary": 60005,
+          "ResponseEffect": [
+            5,
+            15,
+            50,
+            80,
+            100
+          ],
+          "AutoProductionQty": 10,
+          "DungeonJumps": [
+            {
+              "$type": "Zombie.Table.JumpInfoPro",
+              "Id": 6000001,
+              "Desc": "更换装备-武器",
+              "Icon": "ui://FunctionIcon/Function_4"
+            },
+            {
+              "$type": "Zombie.Table.JumpInfoPro",
+              "Id": 6000003,
+              "Desc": "更换装备-防具",
+              "Icon": "ui://FunctionIcon/Function_21"
+            },
+            {
+              "$type": "Zombie.Table.JumpInfoPro",
+              "Id": 6000005,
+              "Desc": "更换装备-饰品",
+              "Icon": "ui://FunctionIcon/Function_5"
+            },
+            {
+              "$type": "Zombie.Table.JumpInfoPro",
+              "Id": 6000007,
+              "Desc": "招募英雄",
+              "Icon": "ui://FunctionIcon/Function_15"
+            }
+          ],
+          "HospitalID": 60018,
+          "HotalID": 60017,
+          "GraveyardID": 60005,
+          "FinalCountdown": 180,
+          "QuickRecoverDelay": 5,
+          "MaxWave": 4,
+          "HeroActionNeedSupply": 1,
+          "SupplyItemId": 70010,
+          "SupplyRefreshTime": 86400,
+          "SupplyFreeReceiveList": [
+            {
+              "$type": "Zombie.Table.supply.FreeValue",
+              "FreeTime": 28800,
+              "AddSupplyNum": 1000
+            },
+            {
+              "$type": "Zombie.Table.supply.FreeValue",
+              "FreeTime": 32400,
+              "AddSupplyNum": 1000
+            },
+            {
+              "$type": "Zombie.Table.supply.FreeValue",
+              "FreeTime": 39600,
+              "AddSupplyNum": 1000
+            }
+          ],
+          "SupplyBuyList": [
+            {
+              "$type": "Zombie.Table.supply.BuyValue",
+              "NeedItemNum": 50,
+              "AddSupplyNum": 1000
+            },
+            {
+              "$type": "Zombie.Table.supply.BuyValue",
+              "NeedItemNum": 100,
+              "AddSupplyNum": 1000
+            },
+            {
+              "$type": "Zombie.Table.supply.BuyValue",
+              "NeedItemNum": 150,
+              "AddSupplyNum": 2700
+            },
+            {
+              "$type": "Zombie.Table.supply.BuyValue",
+              "NeedItemNum": 150,
+              "AddSupplyNum": 1000
+            },
+            {
+              "$type": "Zombie.Table.supply.BuyValue",
+              "NeedItemNum": 150,
+              "AddSupplyNum": 1000
+            }
+          ],
+          "SupplyBuyItemId": 70008,
+          "AdventureRandomEventRefreshStage": [
+            {
+              "$type": "Zombie.Table.Common.HourAndMinute",
+              "Hour": 0,
+              "Minute": 0
+            },
+            {
+              "$type": "Zombie.Table.Common.HourAndMinute",
+              "Hour": 8,
+              "Minute": 0
+            },
+            {
+              "$type": "Zombie.Table.Common.HourAndMinute",
+              "Hour": 10,
+              "Minute": 0
+            },
+            {
+              "$type": "Zombie.Table.Common.HourAndMinute",
+              "Hour": 12,
+              "Minute": 0
+            },
+            {
+              "$type": "Zombie.Table.Common.HourAndMinute",
+              "Hour": 14,
+              "Minute": 0
+            },
+            {
+              "$type": "Zombie.Table.Common.HourAndMinute",
+              "Hour": 16,
+              "Minute": 0
+            },
+            {
+              "$type": "Zombie.Table.Common.HourAndMinute",
+              "Hour": 18,
+              "Minute": 0
+            },
+            {
+              "$type": "Zombie.Table.Common.HourAndMinute",
+              "Hour": 20,
+              "Minute": 0
+            },
+            {
+              "$type": "Zombie.Table.Common.HourAndMinute",
+              "Hour": 22,
+              "Minute": 0
+            }
+          ],
+          "AdventureRandomEventRefreshNum": 3,
+          "AdventureRandomEventAliveTime": 54000,
+          "LoginGuideConversation": 8000001,
+          "HotelGuideConversation": 1019001,
+          "HospitalGuideConversation": 1020001,
+          "ForgeGuideConversation": 8000005,
+          "ExploreGuideConversation": 8000003,
+          "DefeatGuideConversation": 8000006,
+          "AdventureRandomEventShowNum": 3,
+          "MaterialShopRefreshStage": [
+            {
+              "$type": "Zombie.Table.Common.HourAndMinute",
+              "Hour": 0,
+              "Minute": 0
+            },
+            {
+              "$type": "Zombie.Table.Common.HourAndMinute",
+              "Hour": 8,
+              "Minute": 0
+            },
+            {
+              "$type": "Zombie.Table.Common.HourAndMinute",
+              "Hour": 16,
+              "Minute": 0
+            }
+          ],
+          "HeroInitialGold": 500000,
+          "DiamondId": 70008,
+          "HeroCallBase": {
+            "$type": "Zombie.Table.drop.HeroCallBase",
+            "NeedItem": 81001,
+            "NeedNum": 1,
+            "Multiple": 3
+          },
+          "HeroCallOnceAgain": {
+            "$type": "Zombie.Table.drop.HeroCallOnceAgain",
+            "SecondDiscount": 80,
+            "ThirdDiscount": 80
+          },
+          "HeroCallRefresh": {
+            "$type": "Zombie.Table.drop.HeroCallRefresh",
+            "FreeRefreshTimes": 3,
+            "RefreshNeedDiamondNum": 50,
+            "SystemRefreshTimes": 10,
+            "InvalidTime": 1800
+          },
+          "HeroCallQualityWeight": {
+            "Elite": 60,
+            "Rare": 40,
+            "Epic": 30,
+            "Legendary": 20,
+            "Star": 10
+          },
+          "EquipBuildingMap": {
+            "Weapon": 60002,
+            "Armor": 60016,
+            "Ring": 60003
+          },
+          "InitialRelic": [
+            10100,
+            20100,
+            30100,
+            40100,
+            50100
+          ],
+          "AuraAttrs": [
+            4101,
+            4100,
+            4107,
+            4727,
+            4728,
+            4729,
+            4730,
+            4111,
+            4124,
+            4120
+          ],
+          "AuraLevel": [
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100,
+            105,
+            110,
+            115,
+            120,
+            125,
+            130,
+            135,
+            140,
+            145,
+            150,
+            155,
+            160,
+            165,
+            170,
+            175,
+            180,
+            185,
+            190,
+            195,
+            200,
+            205,
+            210,
+            215,
+            220,
+            225,
+            230
+          ],
+          "HeroCallFirst": {
+            "$type": "Zombie.Table.drop.HeroCallFirst",
+            "Pool": [
+              143,
+              127,
+              139
+            ],
+            "DrawHero": 139
+          },
+          "SevenDaySign": {
+            "$type": "Zombie.Table.Common.SevenDaySignConfig",
+            "Items": [
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 70008,
+                "Num": 1000
+              },
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 30145,
+                "Num": 1
+              },
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 81001,
+                "Num": 5
+              },
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 70008,
+                "Num": 1000
+              },
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 70008,
+                "Num": 1000
+              },
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 70008,
+                "Num": 1000
+              },
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 70021,
+                "Num": 50
+              }
+            ]
+          },
+          "GatherTipsGuideID": 1033001,
+          "PvpRankChallengeCount": 70041,
+          "PvpRankChallengeCost": {
+            "$type": "Zombie.Table.Common.CostDay",
+            "ItemID": 70008,
+            "ItemNum": 50,
+            "DayNum": 10,
+            "DayBuy": 10
+          },
+          "PvpRankShopItem": 70042,
+          "PvpRankRefresCost": {
+            "$type": "Zombie.Table.Common.Cost",
+            "ItemID": 70008,
+            "ItemNum": 10
+          },
+          "PvpRankCrushPct": 10000,
+          "PvpMatchConfig1": {
+            "$type": "Zombie.Table.Common.PvpMatchConfig",
+            "M": 0,
+            "N": 5000,
+            "P": 2500
+          },
+          "PvpMatchConfig2": {
+            "$type": "Zombie.Table.Common.PvpMatchConfig",
+            "M": 0,
+            "N": 5000,
+            "P": 2500
+          },
+          "PvpMatchConfig3": {
+            "$type": "Zombie.Table.Common.PvpMatchConfig",
+            "M": 5000,
+            "N": 0,
+            "P": 2500
+          },
+          "PvpMatchConfig4": {
+            "$type": "Zombie.Table.Common.PvpMatchConfig",
+            "M": 5000,
+            "N": 0,
+            "P": 2500
+          },
+          "PvpMatchConfig5": {
+            "$type": "Zombie.Table.Common.PvpMatchConfig",
+            "M": 10000,
+            "N": 5000,
+            "P": 2500
+          },
+          "VictoryBasePoints": 30,
+          "VictoryBonusCoefficient": 500,
+          "DefeatBasePoints": 2,
+          "DefeatDeductionCoefficient": 50,
+          "DailyResetTime": 0,
+          "PVPVictoryRewards": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70042,
+              "Num": 30
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 190003,
+              "Num": 6
+            }
+          ],
+          "PVPDefeatRewards": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 70042,
+              "Num": 20
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 190003,
+              "Num": 4
+            }
+          ],
+          "PvPInitialPoint": 1000,
+          "ActualPvPBattleCount": 5,
+          "ActualPvPBattlePoints": 1070,
+          "EquipmentSoldInvalidTime": 43200,
+          "MaterialShopTierLimit": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "AuctionHouseInitial": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 77001,
+              "Num": 10
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 77002,
+              "Num": 10
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 77003,
+              "Num": 10
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 77004,
+              "Num": 10
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 77005,
+              "Num": 10
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 77011,
+              "Num": 10
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 77012,
+              "Num": 10
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 77013,
+              "Num": 10
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 77014,
+              "Num": 10
+            },
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 77015,
+              "Num": 10
+            }
+          ],
+          "Bread": 70015,
+          "InitHead": 3001,
+          "InitBody": 2001,
+          "InitBorder": 1001,
+          "NameChangeConsumption": {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 70008,
+            "Num": 100
+          },
+          "TotemDecomposReward": 70043,
+          "PayScoreItemId": 83002,
+          "DmageOverTimeBaseToShield": 20000,
+          "TurfWarProtectTime": 7200,
+          "TurfWarStamina": {
+            "$type": "Zombie.Table.Common.ItemRefresh",
+            "CostItemID": 70008,
+            "CostItemNum": 200,
+            "DayBuyLimit": 5,
+            "OnceBuyNum": 1,
+            "ItemID": 70045,
+            "Limit": 10,
+            "RefreshTime": 4320,
+            "RefreshNum": 1
+          },
+          "TurfWarProtector": {
+            "$type": "Zombie.Table.Common.ItemDayRefresh",
+            "ItemID": 70046,
+            "Num": 2,
+            "Limit": 2,
+            "RefreshCount": 2
+          },
+          "TurfWarDeployUnlockCondition": [
+            {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 6,
+                "name": "ChapterTask"
+              },
+              "Value": 61100
+            },
+            {
+              "$type": "Zombie.Table.Common.UnlockCondition",
+              "Type": {
+                "value": 7,
+                "name": "GuildLevel"
+              },
+              "Value": 10
+            }
+          ],
+          "TurfWarOrdinaryMaxVelocity": [
+            5.55,
+            11.11,
+            16.66
+          ],
+          "TurfWarOrdinaryMinVelocity": 1.38,
+          "TurfWarFamilyMaxVelocity": 1.38,
+          "TurfWarFamilyMinVelocity": 0.694,
+          "TurfWarBoxRefreshCD": 120,
+          "DungeonBattleNeedItem": {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 70047,
+            "Num": 1
+          },
+          "DungeonBattleStamina": {
+            "$type": "Zombie.Table.Common.ItemRefresh",
+            "CostItemID": 70008,
+            "CostItemNum": 100,
+            "DayBuyLimit": 10,
+            "OnceBuyNum": 1,
+            "ItemID": 70047,
+            "Limit": 10,
+            "RefreshTime": 3600,
+            "RefreshNum": 1
+          },
+          "TurfWarSearchRefreshCD": 900,
+          "TurfWarSearchRefreshCost": {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 70008,
+            "Num": 10
+          },
+          "AdventureEventRefreshNeedItem": {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 83009,
+            "Num": 1
+          },
+          "AdventureRandomEventStamina": {
+            "$type": "Zombie.Table.Common.ItemRefresh",
+            "CostItemID": 70008,
+            "CostItemNum": 100,
+            "DayBuyLimit": 10,
+            "OnceBuyNum": 1,
+            "ItemID": 83008,
+            "Limit": 20,
+            "RefreshTime": 3600,
+            "RefreshNum": 1
+          },
+          "TurfWarMatchConfig1": {
+            "$type": "Zombie.Table.Common.PvpMatchConfig",
+            "M": 2000,
+            "N": 4000,
+            "P": 25000
+          },
+          "TurfWarMatchConfig2": {
+            "$type": "Zombie.Table.Common.PvpMatchConfig",
+            "M": 2000,
+            "N": 4000,
+            "P": 1000
+          },
+          "TurfWarMatchConfig3": {
+            "$type": "Zombie.Table.Common.PvpMatchConfig",
+            "M": 1000,
+            "N": 1000,
+            "P": 500
+          },
+          "TurfWarMatchConfig4": {
+            "$type": "Zombie.Table.Common.PvpMatchConfig",
+            "M": 1000,
+            "N": 1000,
+            "P": 500
+          },
+          "TurfWarMatchConfig5": {
+            "$type": "Zombie.Table.Common.PvpMatchConfig",
+            "M": 2000,
+            "N": 5000,
+            "P": 2500
+          },
+          "TurfWarMonsterPowerCoefficient": {
+            "$type": "Zombie.Table.ValueRange",
+            "Min": 8000,
+            "Max": 12000
+          },
+          "AutoDeployedHeroes": 6,
+          "SpecialCallHeroRes": {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 83010,
+            "Num": 1
+          },
+          "FreeHero": [
+            125,
+            129,
+            133
+          ],
+          "RuneSlotUnlock1": [
+            1,
+            15,
+            25,
+            110,
+            130
+          ],
+          "RuneSlotUnlock2": [
+            1,
+            15,
+            25,
+            110,
+            130
+          ],
+          "RuneSlotUnlock3": [
+            1,
+            15,
+            25,
+            110,
+            130
+          ],
+          "RuneSlotUnlock4": [
+            1,
+            15,
+            25,
+            110,
+            130
+          ],
+          "RuneSlotUnlock5": [
+            1,
+            15,
+            25,
+            110,
+            130
+          ],
+          "MaterialShopFreeRefresh": {
+            "$type": "Zombie.Table.Common.ItemRefresh",
+            "CostItemID": 70008,
+            "CostItemNum": 50,
+            "DayBuyLimit": 0,
+            "OnceBuyNum": 1,
+            "ItemID": 70049,
+            "Limit": 1,
+            "RefreshTime": 86400,
+            "RefreshNum": 1
+          },
+          "MaterialShopDiamondRefresh": [],
+          "ChatShowDegree": 4,
+          "FirstJoinReward": {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 70008,
+            "Num": 200
+          },
+          "WorldChatInterval": 3,
+          "FirstChargeHighLevelRewards": [
+            30153,
+            31153,
+            31151
+          ],
+          "RandomBossRate": [
+            {
+              "$type": "Zombie.Table.Common.RandomBossRate",
+              "Rate": 1,
+              "Feature": {
+                "value": 0,
+                "name": "None"
+              }
+            },
+            {
+              "$type": "Zombie.Table.Common.RandomBossRate",
+              "Rate": 3,
+              "Feature": {
+                "value": 1046,
+                "name": "Rate2"
+              }
+            },
+            {
+              "$type": "Zombie.Table.Common.RandomBossRate",
+              "Rate": 5,
+              "Feature": {
+                "value": 1047,
+                "name": "Rate3"
+              }
+            }
+          ],
+          "PvpRankChallengeStamina": {
+            "$type": "Zombie.Table.Common.ItemRefresh",
+            "CostItemID": 70008,
+            "CostItemNum": 50,
+            "DayBuyLimit": 10,
+            "OnceBuyNum": 1,
+            "ItemID": 70041,
+            "Limit": 10,
+            "RefreshTime": 999999,
+            "RefreshNum": 0
+          },
+          "StatuePartUp": 70043,
+          "StatuePromotionUp": 70044,
+          "FishMaterialRefresh": {
+            "$type": "Zombie.Table.Common.ItemRefresh",
+            "CostItemID": 70008,
+            "CostItemNum": 50,
+            "DayBuyLimit": 20,
+            "OnceBuyNum": 1,
+            "ItemID": 77011,
+            "Limit": 6,
+            "RefreshTime": 60,
+            "RefreshNum": 6
+          },
+          "FlowerMaterialRefresh": {
+            "$type": "Zombie.Table.Common.ItemRefresh",
+            "CostItemID": 70008,
+            "CostItemNum": 50,
+            "DayBuyLimit": 20,
+            "OnceBuyNum": 1,
+            "ItemID": 77001,
+            "Limit": 10,
+            "RefreshTime": 60,
+            "RefreshNum": 10
+          },
+          "BattleCombatPowerPct": [
+            {
+              "$type": "Zombie.Table.Common.MinMaxValue",
+              "Min": 0,
+              "Max": 0.2,
+              "Value": 1
+            },
+            {
+              "$type": "Zombie.Table.Common.MinMaxValue",
+              "Min": 0.2,
+              "Max": 0.3,
+              "Value": 0.7
+            },
+            {
+              "$type": "Zombie.Table.Common.MinMaxValue",
+              "Min": 0.3,
+              "Max": 0.5,
+              "Value": 0.5
+            },
+            {
+              "$type": "Zombie.Table.Common.MinMaxValue",
+              "Min": 0.6,
+              "Max": 1,
+              "Value": 0.25
+            }
+          ],
+          "JoinFamilyTime": 30000,
+          "IdleProductionMinTime": 10,
+          "IdleProductionMaxTime": 57600,
+          "BookExpExchange": {
+            "$type": "Zombie.Table.book.BookExpExchange",
+            "Exp": 10,
+            "NeedItems": [
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 70001,
+                "Num": 100
+              },
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 70051,
+                "Num": 10
+              }
+            ]
+          },
+          "TalentCost": [
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            32,
+            34,
+            36,
+            38,
+            40,
+            42,
+            44,
+            46,
+            48
+          ],
+          "BookSkillRefreshNeed": [
+            {
+              "$type": "Zombie.Table.item.IdValue",
+              "Id": 42001,
+              "Num": 1
+            }
+          ],
+          "BookSkillLockNeed": {
+            "0": [
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 42001,
+                "Num": 1
+              }
+            ],
+            "1": [
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 42001,
+                "Num": 2
+              }
+            ],
+            "2": [
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 42001,
+                "Num": 4
+              }
+            ],
+            "3": [
+              {
+                "$type": "Zombie.Table.item.IdValue",
+                "Id": 42001,
+                "Num": 8
+              }
+            ]
+          },
+          "BookCommonFragment": 42004,
+          "BookQualityName": {
+            "0": "学徒",
+            "1": "专家",
+            "2": "传奇",
+            "3": "神话"
+          },
+          "BookExpItemList": [
+            70052,
+            70053,
+            70054
+          ],
+          "BookExpItem": 70051,
+          "EquipmentAffixRandomGrade": [
+            {
+              "$type": "Zombie.Table.NormalWeight",
+              "Id": 1,
+              "Num": 500
+            },
+            {
+              "$type": "Zombie.Table.NormalWeight",
+              "Id": 2,
+              "Num": 50
+            },
+            {
+              "$type": "Zombie.Table.NormalWeight",
+              "Id": 3,
+              "Num": 20
+            }
+          ],
+          "FamilyBossEndTime": 10,
+          "PvpDamgeSuppress": 0.035,
+          "GameClubDailyTask": [
+            120002,
+            120003,
+            120004
+          ],
+          "GameClubPermanentTask": [
+            120001
+          ],
+          "WeChatPublishNeed": {
+            "$type": "Zombie.Table.item.IdValue",
+            "Id": 70008,
+            "Num": 100
+          },
+          "WeChatTag": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "WeChatTagSelectMaxNum": 4,
+          "MysticRealmInitAp": 300,
+          "MysticRealmCostAp": 3,
+          "MysticRealmDailyExploreLimit": 2,
+          "VoucherItemId": 70068,
+          "MysticRealmTicketId": 70069,
+          "APBadgeId": 70063,
+          "RealRechargeItemId": 70071,
+          "ConvoyRefreshItem": {
+            "$type": "Zombie.Table.Common.ItemDayRefresh",
+            "ItemID": 70065,
+            "Num": 10,
+            "Limit": 0,
+            "RefreshCount": 0
+          },
+          "ConvoyRefreshTime": 20,
+          "ConvoyCostGem": 1,
+          "ConvoyDayExpeditionTimes": 3,
+          "ConvoyDayAssistTimes": 10,
+          "WeChatUploadTimes": 3,
+          "ConvoyAutoRefreshTime": 3600,
+          "PetMax": 600,
+          "RelicFreeMax": 1,
+          "ShareGiftShareParam": {
+            "$type": "Zombie.Table.Common.WxShareParam",
+            "ImageId": "qfSTi3P0QxmNuh14U8bKNQ==",
+            "ImageUrl": "https://mmocgame.qpic.cn/wechatgame/zrJQu4HPqPY3lpriaG0PR38e0x6DGo3a0zxZmG4zgGYF2U7r6P17icbZ02hHhyZ5GZ/0",
+            "Title": "送你一份小礼物~"
+          },
+          "AuraTotalResources": [
+            83038,
+            83039,
+            83040,
+            83041,
+            83042,
+            83043,
+            83044,
+            83045,
+            83046,
+            83047,
+            83048,
+            83049,
+            83056,
+            83057,
+            83058,
+            83116,
+            83117,
+            83118
+          ],
+          "AuraShowResources": [
+            83038,
+            83041,
+            83044,
+            83047,
+            83056,
+            83116
+          ],
+          "JoinFamilyText": [
+            "加入公会才能参与公会活动",
+            "协力攻打公会首领，领取稀有奖励",
+            "每日捐献公会，助力提升公会等级解锁更多兑换商品",
+            "成员之间互相帮助，共同成长"
+          ],
+          "BookUpStarNeedBookNum": 15,
+          "BookUpStarNeedBookStar": {
+            "5": 5,
+            "10": 10,
+            "15": 15,
+            "20": 20,
+            "25": 25
+          },
+          "MysticRealmSweepRecordValidTime": 604800,
+          "HeroRandGold": [
+            50000,
+            100000
+          ],
+          "HeroExpAddValue1": 60,
+          "HeroExpAddValue2": 5
+        }
+      ]
+    }
+  },
+  "packages": {
+    "g1d8o2bx": {
+      "name": "Common",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    "vl61mvdh": {
+      "name": "Building",
+      "sha256": "ffe81041b7ef035f21c693b59ddc56fbf1eb46555b866089c29a5b7b62ae3561"
+    },
+    "1pyb9685": {
+      "name": "Main",
+      "sha256": "af11117d9e7d9e92566ae7724989bba9e5c92fed569cbd751dd3026526c6cf5d"
+    },
+    "e31fc1kb": {
+      "name": "Hero",
+      "sha256": "59b8019f98083562b67d299f2fbca6a8e47a0d27351223631031cf4eb456b182"
+    },
+    "0kxajjxc": {
+      "name": "Graveyard",
+      "sha256": "90adc1d64356ea50f63b06e153017a2e20fe7dc797adbbf5a0437da50dbf38fa"
+    }
+  },
+  "components": [
+    {
+      "package": "g1d8o2bx",
+      "id": "kzmrbk34je",
+      "name": "HeroHeadPro",
+      "width": 160,
+      "height": 160,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "p6hibk348j",
+          "package": "g1d8o2bx",
+          "id": "n31_kzmr",
+          "name": "headCom",
+          "x": 0,
+          "y": 0,
+          "sourceName": "HeroHead",
+          "sourceSize": [
+            160,
+            160
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ivjbbk344d",
+          "package": "g1d8o2bx",
+          "id": "n32_kzmr",
+          "name": "levelCom",
+          "x": 130,
+          "y": 122,
+          "sourceName": "HeroLevel",
+          "sourceSize": [
+            70,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "kzmrbk34jg",
+          "package": "g1d8o2bx",
+          "id": "n33_kzmr",
+          "name": "tradeIcon",
+          "x": 9,
+          "y": 3,
+          "sourceName": "HeroTrade",
+          "sourceSize": [
+            50,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n34_kzmr",
+          "name": "starList",
+          "x": 9,
+          "y": 119,
+          "size": [
+            100,
+            40
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": -12,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": true
+          },
+          "template": "ui://g1d8o2bxu8iy2f",
+          "listItems": [],
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "lhvtbk33ws",
+      "name": "CommonButtonBig",
+      "width": 280,
+      "height": 111,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n8_eegh",
+          "name": "back",
+          "x": 0,
+          "y": 0,
+          "size": [
+            280,
+            111
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://g1d8o2bxq2mybk340g",
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 1,
+              "values": {
+                "0": "ui://g1d8o2bxq2mybk340g",
+                "1": "ui://g1d8o2bxq2mybk3407",
+                "2": "ui://g1d8o2bxq2mybk3408",
+                "7": "ui://g1d8o2bxq2mybk3409",
+                "3": "ui://g1d8o2bxq2mybk340a"
+              },
+              "default": null
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n4_i0tz",
+          "name": "title",
+          "x": 139,
+          "y": 50,
+          "size": [
+            210,
+            62
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 46,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 3,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                10,
+                74,
+                124,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "确定",
+          "gears": [
+            {
+              "kind": 1,
+              "controller": 2
+            },
+            {
+              "kind": 4,
+              "controller": 1,
+              "values": {
+                "0": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    10,
+                    74,
+                    124,
+                    255
+                  ]
+                ],
+                "1": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    157,
+                    83,
+                    11,
+                    255
+                  ]
+                ],
+                "2": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    125,
+                    18,
+                    18,
+                    255
+                  ]
+                ],
+                "7": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    77,
+                    108,
+                    8,
+                    255
+                  ]
+                ],
+                "3": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    106,
+                    105,
+                    96,
+                    255
+                  ]
+                ]
+              },
+              "default": null
+            },
+            {
+              "kind": 9,
+              "controller": 2
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n9_eegh",
+          "name": "icon",
+          "x": 107,
+          "y": 56,
+          "size": [
+            38,
+            38
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": 3,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 1,
+            "vertical": 1,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n10_eegh",
+          "name": "num",
+          "x": 149,
+          "y": 55,
+          "size": [
+            22,
+            39
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 28,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                10,
+                74,
+                124,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 3,
+              "pages": [
+                "1"
+              ]
+            },
+            {
+              "kind": 4,
+              "controller": 1,
+              "values": {
+                "0": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    10,
+                    74,
+                    124,
+                    255
+                  ]
+                ],
+                "1": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    157,
+                    83,
+                    11,
+                    255
+                  ]
+                ],
+                "2": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    125,
+                    18,
+                    18,
+                    255
+                  ]
+                ],
+                "7": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    77,
+                    108,
+                    8,
+                    255
+                  ]
+                ],
+                "3": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    106,
+                    105,
+                    96,
+                    255
+                  ]
+                ]
+              },
+              "default": null
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n13_z1wp",
+          "name": "numRed",
+          "x": 149,
+          "y": 55,
+          "size": [
+            22,
+            39
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 28,
+            "color": [
+              255,
+              43,
+              43,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                125,
+                18,
+                18,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 3,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n12_nve5",
+          "name": "n12",
+          "x": 107,
+          "y": 55,
+          "size": [
+            64,
+            39
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 2,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "up"
+            ],
+            [
+              "1",
+              "down"
+            ]
+          ]
+        },
+        {
+          "name": "color",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "蓝"
+            ],
+            [
+              "1",
+              "黄"
+            ],
+            [
+              "2",
+              "红"
+            ],
+            [
+              "7",
+              "绿"
+            ],
+            [
+              "3",
+              "灰"
+            ]
+          ]
+        },
+        {
+          "name": "line",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "单行"
+            ],
+            [
+              "1",
+              "两行"
+            ]
+          ]
+        },
+        {
+          "name": "enough",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "不够"
+            ],
+            [
+              "1",
+              "够"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "nl422z",
+      "name": "BuildingPanel",
+      "width": 720,
+      "height": 1123,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "ws012l",
+          "package": "g1d8o2bx",
+          "id": "n0_kzmr",
+          "name": "n0",
+          "x": 0,
+          "y": 85,
+          "sourceName": "shop_bg_1",
+          "sourceSize": [
+            104,
+            63
+          ],
+          "size": [
+            720,
+            65
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "f9yhbk3431",
+          "package": "g1d8o2bx",
+          "id": "n43_myuk",
+          "name": "n43",
+          "x": 0,
+          "y": 149,
+          "sourceName": "common_bg_18",
+          "sourceSize": [
+            385,
+            180
+          ],
+          "size": [
+            720,
+            835
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "f7wjbk342b",
+          "package": "g1d8o2bx",
+          "id": "n44_f7wj",
+          "name": "n44",
+          "x": 0,
+          "y": 150,
+          "sourceName": "goldshop_bg_10",
+          "sourceSize": [
+            720,
+            453
+          ],
+          "size": [
+            720,
+            835
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "flsg1geiuwc",
+          "package": "g1d8o2bx",
+          "id": "n42_myuk",
+          "name": "n42",
+          "x": 0,
+          "y": 984,
+          "sourceName": "hub_bg_7",
+          "sourceSize": [
+            365,
+            139
+          ],
+          "size": [
+            720,
+            139
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "ichk1geiuw1",
+          "package": "g1d8o2bx",
+          "id": "n38_ichk",
+          "name": "n38",
+          "x": 0,
+          "y": 89,
+          "sourceName": "common_title_27",
+          "sourceSize": [
+            296,
+            63
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n39_ichk",
+          "name": "title",
+          "x": 16,
+          "y": 90,
+          "size": [
+            188,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 36,
+            "color": [
+              255,
+              217,
+              0,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                42,
+                28,
+                17,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ws012n",
+          "package": "g1d8o2bx",
+          "id": "n8_kzmr",
+          "name": "goldLabel",
+          "x": 403,
+          "y": 94,
+          "sourceName": "GoldLabel",
+          "sourceSize": [
+            142,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "ws012p",
+          "package": "g1d8o2bx",
+          "id": "n11_kzmr",
+          "name": "upgradeBtn",
+          "x": 555,
+          "y": 77,
+          "sourceName": "UpgradeButton",
+          "sourceSize": [
+            159,
+            83
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n34_kzmr",
+          "name": "conditionTxt",
+          "x": 309,
+          "y": 102,
+          "size": [
+            278,
+            32
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": true,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "升级条件:  通关地下城3-24",
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "ws012r",
+          "package": "g1d8o2bx",
+          "id": "n36_kzmr",
+          "name": "goBtn",
+          "x": 605,
+          "y": 89,
+          "sourceName": "GoButton",
+          "sourceSize": [
+            90,
+            56
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "kjuqbk33x2",
+          "package": "g1d8o2bx",
+          "id": "n28_kzmr",
+          "name": "backBtn",
+          "x": 1,
+          "y": 1003,
+          "sourceName": "BackButton",
+          "sourceSize": [
+            116,
+            96
+          ],
+          "scale": [
+            0.75,
+            0.75
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n37_gbgy",
+          "name": "upgradeEffect",
+          "x": 0,
+          "y": 111,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ichk1geiuw4",
+          "package": "g1d8o2bx",
+          "id": "n40_ichk",
+          "name": "taskCom",
+          "x": 22,
+          "y": 0,
+          "sourceName": "TaskCom",
+          "sourceSize": [
+            367,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "lv",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "bgType",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "1pyb9685",
+      "id": "hjkabk34cf",
+      "name": "HeroBehaviorBubble",
+      "width": 59,
+      "height": 67,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "hjkabk34ce",
+          "package": "1pyb9685",
+          "id": "n0_hjka",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "sourceName": "hub_bg_17",
+          "sourceSize": [
+            59,
+            67
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n1_hjka",
+          "name": "progress",
+          "x": 2,
+          "y": 1,
+          "size": [
+            55,
+            55
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": "ui://1pyb9685hjkabk34cg",
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "2": "ui://1pyb9685hjkabk34ch",
+                "1": "ui://1pyb9685hjkabk34cg"
+              },
+              "default": "ui://1pyb9685hjkabk34ci"
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n2_hjka",
+          "name": "n2",
+          "x": 0,
+          "y": 0,
+          "size": [
+            59,
+            67
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": "ui://1pyb9685hjkabk34cj",
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "2": "ui://1pyb9685hjkabk34ck",
+                "1": "ui://1pyb9685hjkabk34cj"
+              },
+              "default": "ui://1pyb9685hjkabk34cl"
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "status",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "0kxajjxc",
+      "id": "ws012w",
+      "name": "GraveyardItem",
+      "width": 653,
+      "height": 161,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "lhvtbk33wv",
+          "package": "g1d8o2bx",
+          "id": "n42_ws01",
+          "name": "n42",
+          "x": 0,
+          "y": 4,
+          "sourceName": "common_bg_11",
+          "sourceSize": [
+            168,
+            127
+          ],
+          "size": [
+            653,
+            153
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "kzmrbk34je",
+          "package": "g1d8o2bx",
+          "id": "n43_ws01",
+          "name": "headIcon",
+          "x": 4,
+          "y": 0,
+          "sourceName": "HeroHeadPro",
+          "sourceSize": [
+            160,
+            160
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "ql4nbk348l",
+          "package": "g1d8o2bx",
+          "id": "n44_ws01",
+          "name": "n44",
+          "x": 159,
+          "y": 19,
+          "sourceName": "common_icon_19",
+          "sourceSize": [
+            29,
+            28
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n45_ws01",
+          "name": "nameTxt",
+          "x": 195,
+          "y": 17,
+          "size": [
+            217,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              35,
+              26,
+              16,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": true,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk3401",
+          "package": "g1d8o2bx",
+          "id": "n46_ws01",
+          "name": "n46",
+          "x": 159,
+          "y": 53,
+          "sourceName": "common_bg_6",
+          "sourceSize": [
+            68,
+            68
+          ],
+          "size": [
+            344,
+            86
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            186,
+            161,
+            109,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n47_ws01",
+          "name": "n47",
+          "x": 218,
+          "y": 54,
+          "size": [
+            227,
+            37
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              108,
+              85,
+              50,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                199,
+                173,
+                120,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "正在复活中...",
+          "gears": [
+            {
+              "kind": 1,
+              "controller": 0
+            },
+            {
+              "kind": 6,
+              "controller": 0
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "ws012t",
+          "package": "0kxajjxc",
+          "id": "n48_ws01",
+          "name": "n48",
+          "x": 166,
+          "y": 94,
+          "sourceName": "resurrect_bg_1",
+          "sourceSize": [
+            330,
+            26
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "ws012u",
+          "package": "0kxajjxc",
+          "id": "n49_ws01",
+          "name": "barImg",
+          "x": 166,
+          "y": 94,
+          "sourceName": "resurrect_bg_2",
+          "sourceSize": [
+            330,
+            26
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n50_ws01",
+          "name": "barTxt",
+          "x": 302,
+          "y": 92,
+          "size": [
+            59,
+            29
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                86,
+                141,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "00:13",
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n58_ws01",
+          "name": "bar",
+          "x": 166,
+          "y": 92,
+          "size": [
+            330,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "ws012v",
+          "package": "0kxajjxc",
+          "id": "n52_ws01",
+          "name": "speedBtn",
+          "x": 516,
+          "y": 74,
+          "sourceName": "SpeedUpButton",
+          "sourceSize": [
+            116,
+            61
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 3,
+              "controller": 1
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n55_ws01",
+          "name": "diamondIcon",
+          "x": 538,
+          "y": 31,
+          "size": [
+            38,
+            38
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n56_ws01",
+          "name": "diamondTxt",
+          "x": 581,
+          "y": 35,
+          "size": [
+            27,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              96,
+              39,
+              6,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "10",
+          "gears": [
+            {
+              "kind": 4,
+              "controller": 1,
+              "values": {
+                "1": [
+                  [
+                    176,
+                    0,
+                    0,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ]
+              },
+              "default": [
+                [
+                  96,
+                  39,
+                  6,
+                  255
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  255
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n57_ws01",
+          "name": "diamond",
+          "x": 516,
+          "y": 31,
+          "size": [
+            116,
+            104
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n59_ws01",
+          "name": "group",
+          "x": 4,
+          "y": 0,
+          "size": [
+            628,
+            160
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "d23kbk34g5",
+          "package": "g1d8o2bx",
+          "id": "n60_ws01",
+          "name": "n60",
+          "x": 224,
+          "y": 68,
+          "sourceName": "common_line_3",
+          "sourceSize": [
+            47,
+            16
+          ],
+          "size": [
+            33,
+            11
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            171,
+            145,
+            105,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "d23kbk34g5",
+          "package": "g1d8o2bx",
+          "id": "n61_ws01",
+          "name": "n61",
+          "x": 400,
+          "y": 68,
+          "sourceName": "common_line_3",
+          "sourceSize": [
+            47,
+            16
+          ],
+          "size": [
+            33,
+            11
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            171,
+            145,
+            105,
+            255
+          ],
+          "flip": 1,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n62_ws01",
+          "name": "n62",
+          "x": 276,
+          "y": 54,
+          "size": [
+            100,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 24,
+            "color": [
+              140,
+              111,
+              79,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "暂无英雄",
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n63_ws01",
+          "name": "empty",
+          "x": 224,
+          "y": 54,
+          "size": [
+            208,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "3"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "status",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "3",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "gray",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "0kxajjxc",
+      "id": "ws012k",
+      "name": "GraveyardMainPage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "nl422z",
+          "package": "g1d8o2bx",
+          "id": "n0_kzmr",
+          "name": "panel",
+          "x": 0,
+          "y": 437,
+          "sourceName": "BuildingPanel",
+          "sourceSize": [
+            720,
+            1123
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n37_ws01",
+          "name": "n37",
+          "x": 232,
+          "y": 633,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            150,
+            121,
+            86,
+            255
+          ],
+          "flip": 1,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n38_ws01",
+          "name": "n38",
+          "x": 412,
+          "y": 633,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            150,
+            121,
+            86,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n39_ws01",
+          "name": "n39",
+          "x": 328,
+          "y": 616,
+          "size": [
+            64,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 30,
+            "color": [
+              35,
+              26,
+              16,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "复活",
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n58_ws01",
+          "name": "n58",
+          "x": 232,
+          "y": 616,
+          "size": [
+            256,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "stj74y",
+          "package": "g1d8o2bx",
+          "id": "n40_ws01",
+          "name": "infoBtn",
+          "x": 638,
+          "y": 614,
+          "sourceName": "CommonButton",
+          "sourceSize": [
+            200,
+            100
+          ],
+          "size": [
+            44,
+            47
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk3403",
+          "package": "g1d8o2bx",
+          "id": "n41_ws01",
+          "name": "n41",
+          "x": 22,
+          "y": 668,
+          "sourceName": "common_bg_8",
+          "sourceSize": [
+            102,
+            100
+          ],
+          "size": [
+            676,
+            744
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n57_ws01",
+          "name": "heroList",
+          "x": 32,
+          "y": 677,
+          "size": [
+            658,
+            730
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "listLayout": {
+            "layout": 0,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": 0,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": false
+          },
+          "template": "ui://0kxajjxcws012w",
+          "listItems": [],
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "lv",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "0kxajjxc",
+      "id": "ws012x",
+      "name": "GraveyardUpgradePage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "103u3d7",
+          "package": "g1d8o2bx",
+          "id": "n0_ws01",
+          "name": "BlurBG",
+          "x": 0,
+          "y": 0,
+          "sourceName": "BlurBlackBG",
+          "sourceSize": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "dlfobk3444",
+          "package": "g1d8o2bx",
+          "id": "n5_ws01",
+          "name": "n5",
+          "x": 0,
+          "y": 575,
+          "sourceName": "common_bg_26",
+          "sourceSize": [
+            240,
+            41
+          ],
+          "size": [
+            720,
+            407
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "tapbbk34ag",
+          "package": "g1d8o2bx",
+          "id": "n6_ws01",
+          "name": "n6",
+          "x": 0,
+          "y": 577,
+          "sourceName": "common_bg_26_0",
+          "sourceSize": [
+            10,
+            283
+          ],
+          "size": [
+            720,
+            283
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "nve5bk3493",
+          "package": "g1d8o2bx",
+          "id": "n7_ws01",
+          "name": "n7",
+          "x": 0,
+          "y": 507,
+          "sourceName": "common_title_14",
+          "sourceSize": [
+            720,
+            125
+          ],
+          "size": [
+            720,
+            125
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n9_ws01",
+          "name": "lvTxt",
+          "x": 327,
+          "y": 518,
+          "size": [
+            66,
+            54
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 40,
+            "color": [
+              39,
+              19,
+              12,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n2_ws01",
+          "name": "n2",
+          "x": 217,
+          "y": 649,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            112,
+            68,
+            44,
+            255
+          ],
+          "flip": 1,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n3_ws01",
+          "name": "n3",
+          "x": 429,
+          "y": 649,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            112,
+            68,
+            44,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n4_ws01",
+          "name": "n4",
+          "x": 315,
+          "y": 635,
+          "size": [
+            94,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 30,
+            "color": [
+              246,
+              218,
+              167,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "新能力",
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n17_nd8u",
+          "name": "n17",
+          "x": 217,
+          "y": 635,
+          "size": [
+            288,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "nd8u2y",
+          "package": "0kxajjxc",
+          "id": "n10_ws01",
+          "name": "hpLabel",
+          "x": 168,
+          "y": 688,
+          "sourceName": "UpgradeLabel",
+          "sourceSize": [
+            172,
+            184
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 1,
+              "controller": 0
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "nd8u2y",
+          "package": "0kxajjxc",
+          "id": "n15_nd8u",
+          "name": "numLabel",
+          "x": 380,
+          "y": 688,
+          "sourceName": "UpgradeLabel",
+          "sourceSize": [
+            172,
+            184
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "addNum",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    }
+  ]
+}

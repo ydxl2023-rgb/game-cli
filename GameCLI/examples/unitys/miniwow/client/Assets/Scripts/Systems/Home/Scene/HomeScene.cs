@@ -37,6 +37,10 @@ public sealed class HomeScene : MonoBehaviour
     [SerializeField]
     private HomeHospitalWorldView hospitalView;
 
+    /// <summary>Original soul-sanctuary points, behavior bubbles and revival feedback.</summary>
+    [SerializeField]
+    private HomeGraveyardWorldView graveyardView;
+
     /// <summary>Original fifteen-position discharge sequence.</summary>
     private int hospitalExitIndex;
 
@@ -202,12 +206,33 @@ public sealed class HomeScene : MonoBehaviour
         return hospitalView;
     }
 
+    /// <summary>Returns this scene's serialized sanctuary presentation owner.</summary>
+    /// <returns>Original-point presentation bound by native authoring.</returns>
+    public HomeGraveyardWorldView GetGraveyardView()
+    {
+        return graveyardView;
+    }
+
+    /// <summary>Hands camera framing to the original sanctuary or resumes player following.</summary>
+    /// <param name="visible">Whether the initialized sanctuary page owns framing.</param>
+    public void FocusGraveyard(bool visible)
+    {
+        cameraControls.FocusGraveyard(visible);
+    }
+
     /// <summary>Follows the Main screen's existing facility cover without disabling feedback time.</summary>
     /// <param name="visible">Whether Main owns the visible world presentation.</param>
     public void SetWorldFeedbackVisible(bool visible)
     {
         foreach (var group in worldFeedback)
             group.alpha = visible ? 1 : 0;
+    }
+
+    /// <summary>Projects the original sanctuary's behavior layer independently of entrance bubbles.</summary>
+    /// <param name="visible">Whether the sanctuary can show its current revival behavior.</param>
+    public void SetGraveyardFeedbackVisible(bool visible)
+    {
+        graveyardView.SetFeedbackVisible(visible);
     }
 
     /// <summary>Displays original player money feedback after a real hospital collection.</summary>
@@ -711,6 +736,15 @@ public sealed class HomeScene : MonoBehaviour
     /// <returns>A complete route, or an empty array when no reachable entrance exists.</returns>
     public Vector3[] CalculateResidentRoute(int buildingId)
     {
+        if (buildingId == 60005)
+        {
+            if (!graveyardView || !NavMesh.SamplePosition(graveyardView.GetNavigationPosition(),
+                out var entrance, 3f, NavMesh.AllAreas))
+                return System.Array.Empty<Vector3>();
+
+            return CalculateRoute(entrance.position);
+        }
+
         var resident = GetResident(buildingId);
         if (!NavMesh.SamplePosition(resident.GetNavigationPosition(), out var ground, 3f, NavMesh.AllAreas))
             return System.Array.Empty<Vector3>();
@@ -843,6 +877,14 @@ public sealed class HomeScene : MonoBehaviour
         var resident = GetResident(60017);
 
         return resident.IsNearby(player.position, playerConfig.AgentRadius, playerConfig.AgentHeight);
+    }
+
+    /// <summary>Tests the sanctuary entrance using the bound player's actual configuration and source volume.</summary>
+    /// <returns>Whether the player overlaps the original sanctuary entrance while input is available.</returns>
+    public bool IsPlayerAtGraveyard()
+    {
+        return graveyardView && graveyardView.IsEntryNearby(player.position,
+            playerConfig.AgentRadius, playerConfig.AgentHeight, AcceptsInput());
     }
 
     /// <summary>Projects the original inn income arc toward the real player.</summary>

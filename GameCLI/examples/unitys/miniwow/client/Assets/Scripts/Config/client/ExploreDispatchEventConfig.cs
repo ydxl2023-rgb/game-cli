@@ -49,6 +49,12 @@ namespace Config
         public int RewardAmount { get; private set; }
 
         /// <summary>
+        /// MonsterID
+        /// </summary>
+        [JsonProperty]
+        public int MonsterID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (ExploreDispatchEvent exists)

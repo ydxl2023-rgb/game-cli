@@ -10,8 +10,9 @@
 
 | 文档 | 维护内容 |
 | --- | --- |
-| [完整系统需求路线](SYSTEM-DEVELOPMENT-ROADMAP.md) | 2026-12-09接续及历史基线、系统完整交付边界、原工单归属及进入集中配置的门槛；替代跨系统能力凑批 |
-| [下一系统：完整医院](NEXT-HOSPITAL-SYSTEM-PLAN.md) / [启动提示词](NEXT-HOSPITAL-SYSTEM-PROMPT.md) | 2026-12-09接续：旅店已交付，持久狩猎伤害所需的逐英雄医院先行；MW-065及本轮批准规则 |
+| [完整系统需求路线](SYSTEM-DEVELOPMENT-ROADMAP.md) | 2026-12-10接续及历史基线、系统完整交付边界、原工单归属及进入集中配置的门槛；替代跨系统能力凑批 |
+| [下一系统：完整区域探索](NEXT-EXPLORE-SYSTEM-PLAN.md) / [启动提示词](NEXT-EXPLORE-SYSTEM-PROMPT.md) | 2026-12-10接续：旅店/医院已交付，MW-066完整探索、实际HP及显式死亡恢复依赖；实现全程核原代码/配置 |
+| [医院完整系统计划](NEXT-HOSPITAL-SYSTEM-PLAN.md) | MW-065已交付；保留2026-12-09原规划、批准规则和历史边界 |
 | [开发流程](DEVELOPMENT-WORKFLOW.md) | 从“继续复刻”到交付新会话提示词，以及实施、验收和耗时控制 |
 | [能力规划](CHAPTER-CAPABILITY-PLAN.md) | 原作任务归类、能力缺口与章节配置批次；统计注明日期 |
 | [并行计划](PARALLEL-PLAN.md) | 技术依赖、共享资源和章节集成安排 |

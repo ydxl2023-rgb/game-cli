@@ -77,6 +77,15 @@ public sealed class HomeEquipmentPurchaseRuntime
         var pendingTaxes = home.village.CapturePendingTaxes();
         foreach (var order in orders)
         {
+            if (!order.committed && (home.village.heroes.Find(order.heroId).health <= 0
+                || home.village.IsGraveyardVisiting(order.heroId)))
+            {
+                Remove(home, order.heroId);
+                forge.CancelPurchase(order.purchaseId);
+
+                continue;
+            }
+
             if (!order.committed && routes.ContainsKey(order.heroId)
                 && (pendingTaxes.Any(entry => entry.heroId == order.heroId)
                     || home.village.IsInnServing(order.heroId)

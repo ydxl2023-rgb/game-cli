@@ -78,6 +78,12 @@ public sealed class UIExploreLevel : UIWidget<VMExploreLevel>
     /// <returns>Whether this page acquired its one original backdrop capture.</returns>
     public bool PrepareBackdrop(IWidget previous)
     {
+        var rectangle = (RectTransform)transform;
+        rectangle.anchorMin = Vector2.zero;
+        rectangle.anchorMax = Vector2.one;
+        rectangle.offsetMin = Vector2.zero;
+        rectangle.offsetMax = Vector2.zero;
+
         return backdrop.Capture(previous);
     }
 
@@ -102,9 +108,12 @@ public sealed class UIExploreLevel : UIWidget<VMExploreLevel>
         var next = explore.NextLevel(current);
         areaId = area;
         currentId = current.ID;
+        vm.PanelTitle = CommonText.Get(Config.Excel.exploreAreaConfig[area].NameTextID);
         vm.CurrentLevel = current.Level.ToString();
         vm.NextLevel = next == null ? string.Empty : next.Level.ToString();
         vm.NextLevelVisible = next != null;
+        vm.UpgradeVisible = next != null;
+        vm.MaxVisible = next == null;
         vm.CostIcon = Config.Excel.homeBuildingItemConfig[current.CostItemID].IconPath;
         vm.CostFrame = Config.Excel.homeBuildingItemConfig[current.CostItemID].QualityFramePath;
         long balance = village.Count(current.CostItemID);
@@ -165,6 +174,7 @@ public sealed class UIExploreLevel : UIWidget<VMExploreLevel>
     {
         vm.CloseClick = Send<ReqExploreLevelClose>;
         vm.UpgradeClick = OnUpgrade;
+        vm.MaxClick = button => ShowFeedback(ExploreUpgradeStatus.MaxLevel);
 
         return true;
     }

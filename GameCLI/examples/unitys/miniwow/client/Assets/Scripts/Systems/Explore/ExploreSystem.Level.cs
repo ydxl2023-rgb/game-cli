@@ -17,7 +17,7 @@ public sealed partial class ExploreSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var saved = home.village.Snapshot();
         var current = explore.ReadLevel(saved, message.areaId);
-        if (current == null || !saved.receipts.Contains(current.RequiredTaskID))
+        if (current == null || current.RequiredTaskID != 0 && !saved.receipts.Contains(current.RequiredTaskID))
             return;
 
         UISystem.GetSingleton().OpenWidget<UIExploreLevel>(widget =>
@@ -113,7 +113,8 @@ public sealed partial class ExploreSystem
             typeof(UIExploreLevelTips),
             typeof(UIExploreLevel),
             typeof(UIExploreHornReward),
-            typeof(UIExploreHorn)
+            typeof(UIExploreHorn),
+            typeof(UIExploreRewardPreview)
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);

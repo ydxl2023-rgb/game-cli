@@ -177,6 +177,21 @@ public sealed class HomeRuntime : GameRuntime
         widget.BindScene(context);
     }
 
+    /// <summary>Supplies the current world's sanctuary entry projection without exposing scene fields.</summary>
+    /// <param name="widget">Initialized sanctuary entrance widget.</param>
+    public void BindGraveyardEntry(UIGraveyardEntry widget)
+    {
+        widget.BindWorld(context);
+    }
+
+    /// <summary>Frames the original sanctuary through this ready world's serialized camera owner.</summary>
+    /// <param name="visible">Whether the sanctuary page currently owns framing.</param>
+    public void FocusGraveyard(bool visible)
+    {
+        if (IsReady())
+            context.FocusGraveyard(visible);
+    }
+
     /// <summary>Supplies original world mounts to the opening presentation.</summary>
     /// <param name="widget">Initialized opening overlay.</param>
     public void BindOpening(UIHomeOpening widget)
@@ -250,6 +265,14 @@ public sealed class HomeRuntime : GameRuntime
             context.SetWorldFeedbackVisible(visible);
     }
 
+    /// <summary>Keeps original revival behavior bubbles visible while their sanctuary page owns input.</summary>
+    /// <param name="visible">Whether the current facility presents sanctuary behavior.</param>
+    public void SetGraveyardFeedbackVisible(bool visible)
+    {
+        if (IsReady())
+            context.SetGraveyardFeedbackVisible(visible);
+    }
+
     /// <summary>Projects the original player gold feedback for an actual hospital collection.</summary>
     /// <param name="amount">Actual credited income.</param>
     public void ShowHospitalCollected(long amount)
@@ -279,6 +302,50 @@ public sealed class HomeRuntime : GameRuntime
     public bool OwnsHospitalRoute(HomeHospitalRuntime owner)
     {
         return IsReady() && village != null && village.OwnsHospitalRoute(owner);
+    }
+
+    /// <summary>Authenticates exploration arrivals only from this ready world's current attachment.</summary>
+    /// <param name="owner">Exact route owner carried by the actual arrival.</param>
+    /// <returns>Whether this ready world still owns that navigation attachment.</returns>
+    public bool OwnsExploreRoute(HomeExploreDispatchRuntime owner)
+    {
+        return IsReady() && village != null && village.OwnsExploreRoute(owner);
+    }
+
+    /// <summary>Authenticates the ready world's current sanctuary route owner.</summary>
+    /// <param name="owner">Exact scene attachment carried by the actual arrival.</param>
+    /// <returns>Whether the current ready world owns the attachment.</returns>
+    public bool OwnsGraveyardRoute(HomeGraveyardRuntime owner)
+    {
+        return IsReady() && village != null && village.OwnsGraveyardRoute(owner);
+    }
+
+    /// <summary>Releases scene-local sanctuary resources without discarding paid or timed business.</summary>
+    public void ReleaseGraveyardRoutes()
+    {
+        if (IsReady())
+            village.ReleaseGraveyardRoutes();
+    }
+
+    /// <summary>Attaches the live sanctuary scheduler to the current world's existing actors.</summary>
+    public void AttachGraveyardRoutes()
+    {
+        if (IsReady())
+            village.AttachGraveyardRoutes();
+    }
+
+    /// <summary>Attaches the live exploration scheduler to the current world's existing actors.</summary>
+    public void AttachExploreRoutes()
+    {
+        if (IsReady())
+            village.AttachExploreRoutes();
+    }
+
+    /// <summary>Releases current exploration movement while preserving its durable intent.</summary>
+    public void ReleaseExploreRoutes()
+    {
+        if (IsReady())
+            village.ReleaseExploreRoutes();
     }
 
     /// <summary>Transfers gathering camera ownership to the existing Home scene.</summary>

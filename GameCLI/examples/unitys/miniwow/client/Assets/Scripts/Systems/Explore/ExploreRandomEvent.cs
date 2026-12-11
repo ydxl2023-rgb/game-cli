@@ -1,5 +1,16 @@
 using System.Collections.Generic;
 
+/// <summary>Availability of the actual delivered consumer for a discovered original definition.</summary>
+public enum ExploreRandomEventConsumerStatus
+{
+    /// <summary>The delivered battle and reward consumer can accept this original definition.</summary>
+    Available,
+    /// <summary>The original discovery is valid but its consumer belongs to a later delivery.</summary>
+    Unsupported,
+    /// <summary>The instance no longer identifies a definition in its original area.</summary>
+    Invalid
+}
+
 /// <summary>Durable lifecycle of one discovered exploration encounter.</summary>
 public enum ExploreRandomEventStatus
 {
@@ -26,6 +37,10 @@ public sealed class ExploreRandomEventSave
 
     /// <summary>Original exploration area identity.</summary>
     public int areaId
+    { get; set; }
+
+    /// <summary>Original area-level row used by this discovery; zero only for legacy instances.</summary>
+    public int discoveryLevelId
     { get; set; }
 
     /// <summary>Frozen original map horizontal coordinate.</summary>

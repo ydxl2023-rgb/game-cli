@@ -1,0 +1,91 @@
+{
+  "shader": "extracted-resources\\assets\\data\\shaders\\fxshader.shader.json",
+  "shaderSha256": "407266da1c171b3e98fd55fb7eef283a781121c3e5d71f503bae590bd9b3613f",
+  "program": 1,
+  "programSource": "tools\\multi-party-battle\\b\\source-skill-shader-v10\\program-1.glsl",
+  "programSha256": "efa4372d1a4ecfa128c905af6524946f8d2010dae6ea7fef6f45ac021b4102e4",
+  "sourceBlendState": {
+    "srcBlend": {
+      "val": 0.0,
+      "name": "_BlendModeSrc"
+    },
+    "destBlend": {
+      "val": 0.0,
+      "name": "_BlendModeDst"
+    },
+    "srcBlendAlpha": {
+      "val": 0.0,
+      "name": "_BlendModeSrc"
+    },
+    "destBlendAlpha": {
+      "val": 0.0,
+      "name": "_BlendModeDst"
+    },
+    "blendOp": {
+      "val": 0.0,
+      "name": "<noninit>"
+    },
+    "blendOpAlpha": {
+      "val": 0.0,
+      "name": "<noninit>"
+    },
+    "colMask": {
+      "val": 15.0,
+      "name": "<noninit>"
+    }
+  },
+  "materials": [
+    {
+      "name": "mat_tansuoditu_01",
+      "shaderPointer": {
+        "m_FileID": 1,
+        "m_PathID": 6343347784163577601
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "activeUniformValues": {
+        "_AddColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "_MaskPower": 1.0,
+        "_IsGenerateAlpha": 0.0
+      },
+      "blendSource": 5.0,
+      "blendDestination": 10.0
+    },
+    {
+      "name": "mat_tansuoditu_02",
+      "shaderPointer": {
+        "m_FileID": 1,
+        "m_PathID": 6343347784163577601
+      },
+      "keywords": [
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "activeUniformValues": {
+        "_AddColor": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "_MaskPower": 1.0,
+        "_IsGenerateAlpha": 0.0
+      },
+      "blendSource": 5.0,
+      "blendDestination": 10.0
+    }
+  ],
+  "adaptations": [
+    "Existing recovered shader identical simple program-1 RGB path",
+    "Preserve destination alpha for the private map camera composition",
+    "Source unit ancestor scales permit one uniform camera projection via hierarchy scaling",
+    "UI overlay sorting transferred above original world sprites; original relative order retained"
+  ]
+}

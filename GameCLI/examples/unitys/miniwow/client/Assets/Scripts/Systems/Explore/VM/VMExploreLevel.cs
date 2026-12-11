@@ -46,4 +46,20 @@ public partial class VMExploreLevel : VM
     /// <summary>Actual refusal text shown by the original transient TipsBar presentation.</summary>
     [Binding(typeof(SyncText))]
     string transientFeedback;
+
+    /// <summary>Original selected-area name on this popup's panel.</summary>
+    [Binding(typeof(SyncText))]
+    string panelTitle;
+
+    /// <summary>Original upgrade control when a following level exists.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool upgradeVisible;
+
+    /// <summary>Original maximum-level control when the configuration chain ends.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool maxVisible;
+
+    /// <summary>Shows the original maximum-level explanation without an upgrade request.</summary>
+    [Binding]
+    ButtonClick maxClick;
 }

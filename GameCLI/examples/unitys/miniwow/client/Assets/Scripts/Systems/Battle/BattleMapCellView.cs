@@ -36,7 +36,7 @@ public sealed class BattleMapCellView : MonoBehaviour
     /// <summary>Whether the source half-second idle handoff has occurred.</summary>
     private bool idleStarted;
 
-    /// <summary>Restarts only on a new page activation, never on repeated business invalidation.</summary>
+    /// <summary>Restarts on page activation or when a region makes the stopped cell visible again.</summary>
     /// <returns>Whether the authored entrance clip started.</returns>
     public bool Open()
     {

@@ -1,0 +1,839 @@
+{
+  "source": "extracted-resources/assets/plugins/spine/runtime/spine-unity/shaders/spine-skeleton.shader.json",
+  "sourceSha256": "218f2668bc1d64a7af6a49f6db1c61520b9617a2e99b97abf367315829fc0c1d",
+  "material": "extracted-resources/assets/data/spines/hero_20025/hero_20025_material.mat.json",
+  "materialSha256": "9b7c93ee62bff064f950dbe884f9f1145fffcaf8cbc9f7fa0abf8b41582ca06d",
+  "materialShader": {
+    "m_FileID": 1,
+    "m_PathID": -905636281508599772
+  },
+  "materialProperties": {
+    "m_TexEnvs": [
+      [
+        "_MainTex",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 4028639010881656370
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_Cutoff",
+        0.10000000149011612
+      ],
+      [
+        "_Ghost",
+        0.0
+      ],
+      [
+        "_Glitter",
+        0.0
+      ],
+      [
+        "_Gray",
+        1.0
+      ],
+      [
+        "_OutlineMipLevel",
+        0.0
+      ],
+      [
+        "_OutlineOpaqueAlpha",
+        1.0
+      ],
+      [
+        "_OutlineReferenceTexWidth",
+        1024.0
+      ],
+      [
+        "_OutlineSmoothness",
+        1.0
+      ],
+      [
+        "_OutlineWidth",
+        3.0
+      ],
+      [
+        "_StencilComp",
+        8.0
+      ],
+      [
+        "_StencilRef",
+        0.0
+      ],
+      [
+        "_StraightAlphaInput",
+        0.0
+      ],
+      [
+        "_ThresholdEnd",
+        0.25
+      ],
+      [
+        "_Use8Neighbourhood",
+        1.0
+      ],
+      [
+        "_UseScreenSpaceOutlineWidth",
+        0.0
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_Color",
+        {
+          "r": 0.49528300762176514,
+          "g": 0.7068411111831665,
+          "b": 1.0,
+          "a": 0.49803921580314636
+        }
+      ],
+      [
+        "_GhostColor",
+        {
+          "r": 0.5676507949829102,
+          "g": 1.5342952013015747,
+          "b": 2.2706031799316406,
+          "a": 0.3921568691730499
+        }
+      ],
+      [
+        "_GlitterColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_OutlineColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_RoomEnvColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_RoomLightMapTilling",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ]
+    ]
+  },
+  "shaderName": "Spine/Skeleton",
+  "platforms": [
+    5
+  ],
+  "programCount": 4,
+  "normalBlobIndex": 1,
+  "programSha256": "2ca6c2b35e0ea357cf7485bc05b4d93fe4644c008c2ccd710743c83fc12c65e5",
+  "originalNormalState": {
+    "m_Name": "Normal",
+    "rtBlend0": {
+      "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlend": {
+        "val": 10.0,
+        "name": "<noninit>"
+      },
+      "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlendAlpha": {
+        "val": 10.0,
+        "name": "<noninit>"
+      },
+      "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+      }
+    },
+    "rtBlend1": {
+      "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+      }
+    },
+    "rtBlend2": {
+      "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+      }
+    },
+    "rtBlend3": {
+      "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+      }
+    },
+    "rtBlend4": {
+      "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+      }
+    },
+    "rtBlend5": {
+      "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+      }
+    },
+    "rtBlend6": {
+      "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+      }
+    },
+    "rtBlend7": {
+      "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+      },
+      "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+      }
+    },
+    "rtSeparateBlend": false,
+    "zClip": {
+      "val": 1.0,
+      "name": "<noninit>"
+    },
+    "zTest": {
+      "val": 4.0,
+      "name": "<noninit>"
+    },
+    "zWrite": {
+      "val": 0.0,
+      "name": "<noninit>"
+    },
+    "culling": {
+      "val": 0.0,
+      "name": "<noninit>"
+    },
+    "conservative": {
+      "val": 0.0,
+      "name": "<noninit>"
+    },
+    "offsetFactor": {
+      "val": 0.0,
+      "name": "<noninit>"
+    },
+    "offsetUnits": {
+      "val": 0.0,
+      "name": "<noninit>"
+    },
+    "alphaToMask": {
+      "val": 0.0,
+      "name": "<noninit>"
+    },
+    "stencilOp": {
+      "pass": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "fail": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "zFail": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "comp": {
+        "val": 0.0,
+        "name": "_StencilComp"
+      }
+    },
+    "stencilOpFront": {
+      "pass": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "fail": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "zFail": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "comp": {
+        "val": 8.0,
+        "name": "<noninit>"
+      }
+    },
+    "stencilOpBack": {
+      "pass": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "fail": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "zFail": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "comp": {
+        "val": 8.0,
+        "name": "<noninit>"
+      }
+    },
+    "stencilReadMask": {
+      "val": 255.0,
+      "name": "<noninit>"
+    },
+    "stencilWriteMask": {
+      "val": 255.0,
+      "name": "<noninit>"
+    },
+    "stencilRef": {
+      "val": 0.0,
+      "name": "_StencilRef"
+    },
+    "fogStart": {
+      "val": 0.0,
+      "name": "unity_FogStart"
+    },
+    "fogEnd": {
+      "val": 0.0,
+      "name": "unity_FogEnd"
+    },
+    "fogDensity": {
+      "val": 0.0,
+      "name": "unity_FogDensity"
+    },
+    "fogColor": {
+      "x": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "y": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "z": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "w": {
+        "val": 0.0,
+        "name": "<noninit>"
+      },
+      "name": "unity_FogColor"
+    },
+    "fogMode": 0,
+    "gpuProgramID": 64102,
+    "m_Tags": {
+      "tags": [
+        [
+          "IGNOREPROJECTOR",
+          "true"
+        ],
+        [
+          "PreviewType",
+          "Plane"
+        ],
+        [
+          "QUEUE",
+          "Transparent"
+        ],
+        [
+          "RenderType",
+          "Transparent"
+        ]
+      ]
+    },
+    "m_LOD": 0,
+    "lighting": false
+  },
+  "originalProperties": {
+    "m_Props": [
+      {
+        "m_Name": "_Cutoff",
+        "m_Description": "Shadow alpha cutoff",
+        "m_Attributes": [],
+        "m_Type": 3,
+        "m_Flags": 0,
+        "m_DefValue[0]": 0.10000000149011612,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 1.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_MainTex",
+        "m_Description": "Main Texture",
+        "m_Attributes": [],
+        "m_Type": 4,
+        "m_Flags": 4,
+        "m_DefValue[0]": 0.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 0.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "black",
+          "m_TexDim": 2
+        }
+      },
+      {
+        "m_Name": "_GhostColor",
+        "m_Description": "GhostColor",
+        "m_Attributes": [],
+        "m_Type": 0,
+        "m_Flags": 16,
+        "m_DefValue[0]": 1.0,
+        "m_DefValue[1]": 1.0,
+        "m_DefValue[2]": 1.0,
+        "m_DefValue[3]": 1.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_Ghost",
+        "m_Description": "Ghost",
+        "m_Attributes": [],
+        "m_Type": 2,
+        "m_Flags": 0,
+        "m_DefValue[0]": 0.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 0.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_Glitter",
+        "m_Description": "Glitter",
+        "m_Attributes": [],
+        "m_Type": 2,
+        "m_Flags": 0,
+        "m_DefValue[0]": 0.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 0.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_GlitterColor",
+        "m_Description": "Glitter Color",
+        "m_Attributes": [],
+        "m_Type": 0,
+        "m_Flags": 0,
+        "m_DefValue[0]": 1.0,
+        "m_DefValue[1]": 1.0,
+        "m_DefValue[2]": 1.0,
+        "m_DefValue[3]": 1.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_StraightAlphaInput",
+        "m_Description": "Straight Alpha Texture",
+        "m_Attributes": [
+          "Toggle(_STRAIGHT_ALPHA_INPUT)"
+        ],
+        "m_Type": 2,
+        "m_Flags": 0,
+        "m_DefValue[0]": 0.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 0.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_StencilRef",
+        "m_Description": "Stencil Reference",
+        "m_Attributes": [],
+        "m_Type": 2,
+        "m_Flags": 1,
+        "m_DefValue[0]": 1.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 0.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_StencilComp",
+        "m_Description": "Stencil Comparison",
+        "m_Attributes": [
+          "Enum(UnityEngine.Rendering.CompareFunction)"
+        ],
+        "m_Type": 2,
+        "m_Flags": 1,
+        "m_DefValue[0]": 8.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 0.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_OutlineWidth",
+        "m_Description": "Outline Width",
+        "m_Attributes": [],
+        "m_Type": 3,
+        "m_Flags": 1,
+        "m_DefValue[0]": 3.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 8.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_UseScreenSpaceOutlineWidth",
+        "m_Description": "Width in Screen Space",
+        "m_Attributes": [
+          "MaterialToggle(_USE_SCREENSPACE_OUTLINE_WIDTH)"
+        ],
+        "m_Type": 2,
+        "m_Flags": 1,
+        "m_DefValue[0]": 0.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 0.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_OutlineColor",
+        "m_Description": "Outline Color",
+        "m_Attributes": [],
+        "m_Type": 0,
+        "m_Flags": 1,
+        "m_DefValue[0]": 1.0,
+        "m_DefValue[1]": 1.0,
+        "m_DefValue[2]": 0.0,
+        "m_DefValue[3]": 1.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_OutlineReferenceTexWidth",
+        "m_Description": "Reference Texture Width",
+        "m_Attributes": [],
+        "m_Type": 2,
+        "m_Flags": 1,
+        "m_DefValue[0]": 1024.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 0.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_ThresholdEnd",
+        "m_Description": "Outline Threshold",
+        "m_Attributes": [],
+        "m_Type": 3,
+        "m_Flags": 1,
+        "m_DefValue[0]": 0.25,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 1.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_OutlineSmoothness",
+        "m_Description": "Outline Smoothness",
+        "m_Attributes": [],
+        "m_Type": 3,
+        "m_Flags": 1,
+        "m_DefValue[0]": 1.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 1.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_Use8Neighbourhood",
+        "m_Description": "Sample 8 Neighbours",
+        "m_Attributes": [
+          "MaterialToggle(_USE8NEIGHBOURHOOD_ON)"
+        ],
+        "m_Type": 2,
+        "m_Flags": 1,
+        "m_DefValue[0]": 1.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 0.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_OutlineOpaqueAlpha",
+        "m_Description": "Opaque Alpha",
+        "m_Attributes": [],
+        "m_Type": 3,
+        "m_Flags": 1,
+        "m_DefValue[0]": 1.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 1.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      },
+      {
+        "m_Name": "_OutlineMipLevel",
+        "m_Description": "Outline Mip Level",
+        "m_Attributes": [],
+        "m_Type": 3,
+        "m_Flags": 1,
+        "m_DefValue[0]": 0.0,
+        "m_DefValue[1]": 0.0,
+        "m_DefValue[2]": 3.0,
+        "m_DefValue[3]": 0.0,
+        "m_DefTexture": {
+          "m_DefaultName": "",
+          "m_TexDim": 1
+        }
+      }
+    ]
+  },
+  "target": "Assets/Scripts/Systems/Graveyard/Rendering/SourceSanctuarySkeleton.shader",
+  "targetMechanism": "Exact original Normal arithmetic and raw vertex color; existing Spine Caster retained. Per-renderer _Ghost; private Spine material override handles; no source/shared material mutation.",
+  "deadResult": "Original GhostColor=(1,1,1,1) yields luminance gray at unchanged alpha; this is not an invented translucent tint."
+}

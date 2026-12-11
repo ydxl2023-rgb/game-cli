@@ -15,6 +15,10 @@ public sealed class HomeExploreDispatchRuntime
         /// <summary>World phase that installed this route.</summary>
         public ExploreDispatchPhase phase
         { get; set; }
+
+        /// <summary>Actual final navigation corner that must be reached before an arrival notification.</summary>
+        public Vector3 destination
+        { get; set; }
     }
 
     /// <summary>Existing Home scene and original NavMesh adapter.</summary>
@@ -107,20 +111,64 @@ public sealed class HomeExploreDispatchRuntime
                     throw new System.InvalidOperationException(
                         "An actual dispatched actor rejected its original navigation route.");
 
-                route = new WorldRoute { dispatchId = hero.dispatchId, phase = hero.phase };
+                route = new WorldRoute
+                {
+                    dispatchId = hero.dispatchId,
+                    phase = hero.phase,
+                    destination = corners[corners.Length - 1]
+                };
+
                 routes[actorId] = route;
             }
-            if (actor.phase != ActorPhase.Waiting)
+            if (!HasArrived(actor, route))
                 continue;
 
             XPluginUtility.FireEvent(new ExploreDispatchArrived
             {
+                routeOwner = this,
+                route = route,
                 heroId = hero.heroId,
                 dispatchId = route.dispatchId,
                 phase = route.phase
             });
             routes.Remove(actorId);
         }
+    }
+
+    /// <summary>Stops only this world's exploration routes while keeping durable dispatch intent.</summary>
+    /// <param name="home">Existing actor owner before the scene is released.</param>
+    public void Clear(HomeEntity home)
+    {
+        foreach (int actorId in routes.Keys)
+        {
+            var actor = home.FindActor(actorId);
+            if (actor)
+                actor.FollowRoute(new[] { actor.position });
+        }
+
+        routes.Clear();
+    }
+
+    /// <summary>Accepts only the current route instance after its actor actually reaches the endpoint.</summary>
+    /// <param name="home">Current authoritative actor owner.</param>
+    /// <param name="arrival">World route and frozen dispatch identity carried by the notification.</param>
+    /// <returns>Whether the exact route is still owned and physically complete.</returns>
+    public bool IsCurrentArrival(HomeEntity home, ExploreDispatchArrived arrival)
+    {
+        int actorId = Config.Excel.exploreDispatchHeroConfig[arrival.heroId].ActorID;
+
+        return routes.TryGetValue(actorId, out var route) && ReferenceEquals(route, arrival.route)
+            && route.dispatchId == arrival.dispatchId && route.phase == arrival.phase
+            && HasArrived(home.FindActor(actorId), route);
+    }
+
+    /// <summary>Uses the existing world navigation completion condition for both sending and accepting arrival.</summary>
+    /// <param name="actor">Actual actor following the route.</param>
+    /// <param name="route">Current route's final navigation corner.</param>
+    /// <returns>Whether navigation has stopped at its endpoint.</returns>
+    private bool HasArrived(ActorEntity actor, WorldRoute route)
+    {
+        return actor.phase == ActorPhase.Waiting && (actor.position - route.destination).sqrMagnitude < .04f;
     }
 
     /// <summary>Returns the next original shared transfer offset for a real world return action.</summary>

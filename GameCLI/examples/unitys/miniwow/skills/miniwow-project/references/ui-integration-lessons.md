@@ -32,6 +32,20 @@
 
 依据：[当前运行时约定](runtime-conventions.md)、[项目规范](../SKILL.md)、[多人任务执行流程](../../../tools/development-tasks/NEXT-BATTLE-WORKFLOW.md)、[原作资源与UI门槛](../../../tools/development-tasks/NEXT-BATTLE-RESOURCE-UI.md)。
 
+## 探索配置接续：旧工作表维度（2026-12-10）
+
+正式 Excel CLI 可以保留旧 `dimension` 元数据。当前 CommonText 的元数据为 `A1:C714`，实际已有更多行；openpyxl `read_only=True` 会据此截断读取。为新增稳定 NumID、查既有别名或证明翻译保留时，使用普通完整工作表读取，或先按库的实际接口重置维度并验证末行；不得用截断后的最大 ID 分配新编号。写后核全表别名和数字 ID 唯一、基线所有旧行逐值相同，再正式导出。
+
+MW-066 初轮因此产生101个新增文案的 NumID 碰撞，导表被拦且生成物未安装。修复仅重分配本轮新增别名并通过 CLI 同步地区/物品/建筑引用，保留773条原文案及翻译工作簿，原失败与修复收据在 `client/Library/GameCLI/ExploreSystem/configuration`。医院历史机制记录已记过该问题；后续不能只把它留在报告而不应用到共用读取 helper。
+
+## 探索动态与原生检查（2026-12-10）
+
+- Unity `Destroy` 延迟至帧末，跨事件分支前必须清空已退役引用。early03从狩猎切钓鱼时，旧怪物仍可见于本帧，误被要求播放采集模型的 `idle`，异常中断了发送村庄事件的探索协程。按原 `LoadEventModelInMoveState` 先置空再分支新建，不能用“缺动画则忽略”掩盖归属问题；原件见 `ExploreSystem/development/early03-run01.txt` 与对应 Console。
+- 秒以下动作不能先做整数秒除法；当前 Spine `SkeletonGraphic` 还会自动乘 Canvas `referencePixelsPerUnit`。读取实际源挂点、目标网格缩放和已有156像素换算，避免把人物、烟幕和云层重复放大100倍。源几何在 `tools/explore-system/world-ui/MECHANISMS.md`。
+- Stopped Editor 中 `Config.Excel` 尚未必初始化。原生计划读正式导出的 bytes/JSON并核资产，不为制作进入Play，也不把Runtime空字典当作配置缺失。
+- 当前正式 `widget-metadata --validate-existing` 仅校验Prefab根，忽略 `--path`；生成分支才支持子路径。嵌入列表项须另留原生 Inspector、实际Ref/VM和顶层点击证据，不能把父页面通过借给子项。不要因此手写Metadata或另造绑定器。
+- 运行时 Python 工具源也要冻结。执行中改同路径文件会令 traceback 的行号与新读文本错位；按已归档的实际执行脚本解释原件。周期Console门禁或显式停止请求均应先留当前证据，再走原有正常停用和完整用户档恢复。
+
 ## 旅店接续发现（2026-12-08）
 
 以下为MW-064实际发现，系统仍在独立验收，记录事实与下轮预检，不代签交付。
@@ -50,3 +64,18 @@
 本次目标版本的`EditorJsonUtility.ToJson(BattleMapRosterView)`实际返回`MonoBehaviour`包装。只在外层Remove允许字段会一个都没删，导致窄作者把全部六项正常身份变化误报成覆盖。先保留实际before/after、读取具体包装，再在同一层剔原允许字段严格比较；不扩大白名单，也不先猜Import副作用。该JSON把本地对象引用保存成instanceID0，不能靠它证明引用保全。另以保存预制全部1507对象语义和实际fileID逐槽比较确认，原始保护失败保留。见`tools/inn-system/a/MAP-IDENTITY-PRESERVATION-REVIEW.md`。
 
 旅店`GoingToRest`占容量不代表预留某份食物，也没有原严格FIFO保证。final03真实四人试验中，三人先持名额，125先结束后近处138获得释放名额，并在仍走路的133之前到达付费；133到达时再次复核缺货，回等待且未扣。验收不能硬等最初三个身份先吃完再补货，应按实际任意三笔收据和本人身份审账，再真实制作一份唤醒剩余等待者。脚本顺序假设错误与业务缺陷分开记录，不改产品迎合脚本；原失败与有效容量/释放/到达重检证据一起保留。
+
+## 探索独立退回：动画包络与采集方向（2026-12-10）
+
+- 旧`MapMotion_EventCom`是整页动画包络，其非标准pivot维护动画挂点及底边关系，不是原EventCom的局部内容框。新子级不能默认top-left零偏移；先核旧实际内容Rect和原可见overflow，再保原动画路径建立同一局部投影。候选01的真实heroY=1990.5超出1920视口，由R独立窗口/PNG/Rect共同确认，资产和RT存在不能代替主体可见。
+- 连续录像图文倒置先与同页独立GPU PNG和原生窗口交叉核对。候选01的JPEG局部倒置亦发生在医院，而实际窗口方向正常，故不修改产品图文/Shader掩盖采集问题。现有采集器沿本工程已有`CaptureScreenshotAsTexture`的帧末取样/释放路径保存完整Game View；修后必须重新对照真实帧与录屏，再签动态过程。异常原件保留，后处理不能只翻整张图冒充产品修复。
+- 原94×15的血条不能把已设sizeDelta的Image直接交给Slider后就当尺寸保真。目标Slider将fillRect的锚点驱动到父框范围；本次实际从141×22.5扩成282×78。沿原bar矩形建立FillArea，保原Fill对象但重挂后offset归零，再通过fillRect setter刷新缓存；原脚下位置不动，不缩整个模型。新运行几何应核FillArea和Fill实际尺寸，静态prefab的sizeDelta不代表Slider运行后Rect。
+- 继承的验收工具也是当次证据来源。另行工作的共享录屏工具在本轮两次短跑之间新增window默认后端；不覆盖他人实现，不用环境默认假定仍是旧路径。实际选择既有jpg后端，登记环境、实际源和完整transitive工具SHA；新窗口后端的时长门禁失败原件保留，不放宽门禁借其签UI。
+- **页面根不能沿用独立Canvas制作结果。** 圣所四页自身Canvas在独立保存/实例化时驱动根锚归零；进入已有系统layer成为nested后，根实际为0×0，子面板整体偏到右上。先取真实layer/root/祖先Rect，不能拿App.unity保存的0尺寸冒称运行layer也为0。沿正式UGUI作者使用普通Stretch Rect根，继承系统层Canvas/缩放/拾取；本轮保全部子对象、GUID和Metadata，实际建造与按钮坐标再验证。Root的Metadata通过不证明页面根或按钮可见。
+- **静态截图也要响应持页尺寸变化。** 原BlurBG及黑遮罩按Width/Height关系铺满；只在Capture时Fit一次，会在1920→2400留下各240的上下露带。沿既有尺寸通知重映实际rootCanvas边界，保持同一surface，采用目标背景保比例居中裁切，不重拍或重复业务。原fill数值4在固定公开参考中是ScaleFree，不能误称ScaleNoBorder；目标crop属于明确技术适配。运行同时核截图/遮罩全边界、texture实例、UV、返原尺寸和关闭释放，不能以中心关闭按钮可点代铺满。
+- **组件实例尺寸覆盖仍须消费内部关系。** 圣所Info的CommonPopup实例高812、模板高730；背景n0声明Height关系，应随实例变为1218目标像素，不能只把父Rect改812而留背景1095。只改对应背景Rect，保九宫格和其他子控件原位置，记录实例与模板的输入差异。
+
+- **新Button必须有真实射线Graphic。** 在旧不可交互Image上加Button，不会自动把raycastTarget从false改true。地区入口虽然active/interactable且Metadata绑定齐全，实际中心仍打到MapBackground。保原对象/图形，明确同一Image承担targetGraphic与raycastTarget，沿正式原生作者保存，再核真实顶层射线与业务结果；不能用VM回调名称、直接请求或增加整页透明面绕过。
+
+- **同类页面根修复先核借用消费者。** 普通探索页可继承系统层Canvas；Level/Tips与Horn/Reward的静态截图协议却借用父页自身Canvas和Raycaster。只修普通根，两个父页在已挂层的PrepareBackdrop恢复stretch，保持借用/关闭恢复协议；不能机械删除所有Canvas。用逐fileID文本与完整host字节证明原生修改范围。
+- **原切区复用页面，不能等同销毁重建。** 同帧Close(immediate)+Open仍可能在Destroy末帧前触发相同TaskGuideTarget key注册。先读原SelectedMap，复用现页刷新区域/场景/预览和真实ready ACK；不放宽注册字典、不复制页面代次或重放业务请求。实际原始Console与正常恢复先保留，再补完整切区验证。

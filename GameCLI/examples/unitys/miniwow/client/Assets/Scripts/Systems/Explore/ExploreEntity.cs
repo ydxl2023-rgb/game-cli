@@ -42,6 +42,30 @@ public enum ExplorePhase
 /// <summary>Saved excursion intent, independent of its current scene presentation.</summary>
 public sealed class ExploreSave
 {
+    /// <summary>Exploration-owned selected region; zero is migrated to the first original region.</summary>
+    public int currentAreaId
+    { get; set; }
+
+    /// <summary>Save creation day at Beijing midnight expressed as UTC ticks.</summary>
+    public long createdDayTicks
+    { get; set; }
+
+    /// <summary>Unique durable unlocked-region set consumed by building requirements.</summary>
+    public HashSet<int> unlockedAreas
+    { get; set; } = new HashSet<int>();
+
+    /// <summary>Regions whose selection has actually been acknowledged.</summary>
+    public HashSet<int> viewedAreas
+    { get; set; } = new HashSet<int>();
+
+    /// <summary>Committed real selections per region; rejected and repeated current selections do not count.</summary>
+    public Dictionary<int, long> areaSelections
+    { get; set; } = new Dictionary<int, long>();
+
+    /// <summary>Accepted dispatch event receipts committed with materials, health and energy.</summary>
+    public HashSet<string> eventReceipts
+    { get; set; } = new HashSet<string>();
+
     /// <summary>Original area-level configuration identities, omitted by legacy archives.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public Dictionary<int, int> areaLevels

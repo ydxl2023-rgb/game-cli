@@ -218,27 +218,7 @@ public sealed class BlacksmithEntity : XEntity
         if (!village.heroes.Contains(heroId))
             return null;
 
-        var hero = Config.Excel.blacksmithHeroConfig[heroId];
-        var saved = village.Snapshot().blacksmith;
-
-        var result = new BlacksmithAttributes {
-            heroId = heroId,
-            ruleVersion = Config.Excel.blacksmithSettingConfig[60002].AttributeVersion,
-            baseAttack = hero.BaseAttack,
-            baseHealth = hero.BaseHealth,
-            baseArmor = hero.BaseArmor
-        };
-
-        if (saved.equipped.TryGetValue(heroId, out var equipment))
-        {
-            var recipe = Config.Excel.blacksmithRecipeConfig[equipment.recipeId];
-            result.equipmentAttack = recipe.Attack;
-            result.equipmentHealth = recipe.Health;
-            result.equipmentArmor = recipe.Armor;
-            result.equipmentIds = new[] { equipment.id };
-        }
-
-        return result;
+        return CaptureAttributes(village.Snapshot(), heroId);
     }
 
     /// <summary>Counts real equipped owners independently of equipment pieces and distinct slots.</summary>
@@ -386,6 +366,9 @@ public sealed class BlacksmithEntity : XEntity
         if (order.heroId != next.heroId && !next.recruit.heroes.Contains(order.heroId))
             return Config.Excel.TEXT_BLACKSMITH_NO_HERO;
 
+        if (HeroEntity.ReadHealth(next, order.heroId) <= 0 || GraveyardEntity.IsVisiting(next, order.heroId))
+            return Config.Excel.TEXT_BLACKSMITH_BUSY;
+
         var recipe = Config.Excel.blacksmithRecipeConfig[order.recipeId];
         var hero = Config.Excel.blacksmithHeroConfig[order.heroId];
         if (recipe.Trade != (int)BlacksmithTrade.Common && recipe.Trade != hero.Trade)
@@ -404,6 +387,35 @@ public sealed class BlacksmithEntity : XEntity
         next.blacksmith.sold[recipe.ID] = checked(count + 1);
 
         return 0;
+    }
+
+    /// <summary>Reads original-unit attributes from the same detached transaction used by health and equipment.</summary>
+    /// <param name="village">Committed or candidate village data.</param>
+    /// <param name="heroId">Actually owned hero identity.</param>
+    /// <returns>Detached base and equipped attributes without another state source.</returns>
+    internal static BlacksmithAttributes CaptureAttributes(HomeVillageSave village, int heroId)
+    {
+        var hero = Config.Excel.blacksmithHeroConfig[heroId];
+        var saved = village.blacksmith;
+
+        var result = new BlacksmithAttributes {
+            heroId = heroId,
+            ruleVersion = Config.Excel.blacksmithSettingConfig[60002].AttributeVersion,
+            baseAttack = hero.BaseAttack,
+            baseHealth = hero.BaseHealth,
+            baseArmor = hero.BaseArmor
+        };
+
+        if (saved.equipped.TryGetValue(heroId, out var equipment))
+        {
+            var recipe = Config.Excel.blacksmithRecipeConfig[equipment.recipeId];
+            result.equipmentAttack = recipe.Attack;
+            result.equipmentHealth = recipe.Health;
+            result.equipmentArmor = recipe.Armor;
+            result.equipmentIds = new[] { equipment.id };
+        }
+
+        return result;
     }
 
     /// <summary>Validates and mutates only an isolated save candidate.</summary>
@@ -502,6 +514,9 @@ public sealed class BlacksmithEntity : XEntity
         int buyer = selectedHero != 0 ? selectedHero : next.heroId;
         if (buyer == 0 || (buyer != next.heroId && !next.recruit.heroes.Contains(buyer)))
             return Config.Excel.TEXT_BLACKSMITH_NO_HERO;
+
+        if (HeroEntity.ReadHealth(next, buyer) <= 0 || GraveyardEntity.IsVisiting(next, buyer))
+            return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
         if (orders.Any(order => order.heroId == buyer || order.equipmentId == equipment.id))
             return Config.Excel.TEXT_BLACKSMITH_BUSY;

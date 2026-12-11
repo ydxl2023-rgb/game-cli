@@ -36,6 +36,14 @@ public enum HeroRecoveryPhase
 /// <summary>Atomic local save for village costs, results and reward receipts.</summary>
 public sealed class HomeVillageSave
 {
+    /// <summary>Explicit soul-sanctuary queue, durable revival deadlines and completion receipts.</summary>
+    public GraveyardSave graveyard
+    { get; set; } = new GraveyardSave();
+
+    /// <summary>Unique original-unit integer health; missing owners migrate once from the legacy percentages.</summary>
+    public Dictionary<int, long> healthPoints
+    { get; set; } = new Dictionary<int, long>();
+
     /// <summary>Hospital visits and production within the existing atomic village save.</summary>
     public HospitalSave hospital
     { get; set; }
@@ -247,6 +255,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <param name="initialGold">Existing product Home configuration balance.</param>
     public HomeVillageEntity(long initialGold)
     {
+        long now = DateTime.UtcNow.Ticks;
         configuration = Config.Excel.villageSettingConfig[1];
         state = PlayerPrefs.HasKey(storageKey)
             ? JsonConvert.DeserializeObject<HomeVillageSave>(PlayerPrefs.GetString(storageKey))
@@ -254,8 +263,21 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (!PlayerPrefs.HasKey(storageKey))
             state.items.Add(configuration.GoldID, initialGold);
 
+        bool healthMigrated = HeroEntity.MigrateHealth(state);
+        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        bool areasInitialized = explore.InitializeAreas(state, now);
         buildings = new BuildingEntity(state.buildings);
         heroes = new HeroCollectionEntity(state);
+        if (healthMigrated || areasInitialized)
+            Commit(state);
+
+        if (state.graveyard == null)
+        {
+            var next = Snapshot();
+            next.graveyard = new GraveyardSave();
+            Commit(next);
+        }
+
         if (state.explore.randomEvents.Values.Any(item => item.status == ExploreRandomEventStatus.Assembled))
         {
             var next = Snapshot();
@@ -491,7 +513,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>The first unmet configured requirement, or null.</returns>
     public Config.HomeBuildingCondition GetBuildingUpgradeRequirement(int buildingId, TaskCollectionEntity tasks)
     {
-        return buildings.GetUpgradeRequirement(buildingId, state.settlementLevel, tasks, state.passedStages);
+        return buildings.GetUpgradeRequirement(buildingId, state.settlementLevel, tasks, state.passedStages,
+            state.explore.unlockedAreas);
     }
 
     /// <summary>Commits an available zero-duration building upgrade with its original costs.</summary>
@@ -616,7 +639,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (report.mode == FightMode.Random)
             return SettleRandomFight(report);
 
-        if (state.lastFight?.attemptId == report.attemptId || state.fightReceipts.Contains(report.attemptId))
+        if (HasFightReceipt(report.attemptId))
             return false;
 
         var settled = report.Capture();
@@ -703,6 +726,9 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether this exact assembly attempt was newly committed.</returns>
     public bool RecordAssembly(FightReport report)
     {
+        if (HasFightReceipt(report.attemptId))
+            return false;
+
         if (report.mode == FightMode.Random)
             return RecordRandomAssembly(report);
 
@@ -726,6 +752,14 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         Commit(next);
 
         return true;
+    }
+
+    /// <summary>Reads existing settlement ownership without synthesizing an old assembly receipt.</summary>
+    /// <param name="attemptId">Frozen battle identity.</param>
+    /// <returns>Whether this attempt already completed its durable settlement.</returns>
+    public bool HasFightReceipt(string attemptId)
+    {
+        return state.lastFight?.attemptId == attemptId || state.fightReceipts.Contains(attemptId);
     }
 
     /// <summary>Commits a recruitment intention with inventory and ownership.</summary>
@@ -1156,6 +1190,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <param name="next">Fully calculated transaction candidate.</param>
     private void Commit(HomeVillageSave next)
     {
+        HeroEntity.MigrateHealth(next);
         if (next.heroGoldById == null)
             next.heroGoldById = new Dictionary<int, long>();
 

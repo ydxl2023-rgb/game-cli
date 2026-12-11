@@ -34,6 +34,17 @@ public sealed class HomeSceneCamera : MonoBehaviour
     [SerializeField]
     private Vector4 gatheringFocus;
 
+    /// <summary>Original soul-sanctuary focus and zoom from BuildingGameMode.rebirthCameraFocus.</summary>
+    [SerializeField]
+    private Vector4 graveyardFocus;
+
+    /// <summary>Original temporary sanctuary handle range from FocusTarget's third argument.</summary>
+    [SerializeField]
+    private Vector2 graveyardVerticalRange;
+
+    /// <summary>Actual zoom borrowed by the sanctuary, zero when the page does not own framing.</summary>
+    private float previousGraveyardZoom;
+
     /// <summary>Camera zoom restored when the group-battle presentation closes.</summary>
     private float previousGatheringZoom;
 
@@ -78,6 +89,35 @@ public sealed class HomeSceneCamera : MonoBehaviour
             Vector3 framed = sceneCamera.ViewportToWorldPoint(new Vector3(.5f, .84f, depth));
             facilityCameraPosition = cameraHandle.position + target.Value - framed;
         }
+    }
+
+    /// <summary>Uses the original instant sanctuary focus and restores the actual previous camera on exit.</summary>
+    /// <param name="visible">Whether the initialized sanctuary page owns framing.</param>
+    public void FocusGraveyard(bool visible)
+    {
+        if (!visible)
+        {
+            if (previousGraveyardZoom <= 0)
+                return;
+
+            sceneCamera.transform.localPosition = new Vector3(0, 0, -previousGraveyardZoom);
+            previousGraveyardZoom = 0;
+            facilityCameraPosition = null;
+            cameraHandle.position = player.position + cameraOffset;
+
+            return;
+        }
+        if (previousGraveyardZoom <= 0)
+            previousGraveyardZoom = -sceneCamera.transform.localPosition.z;
+
+        var focus = new Vector3(graveyardFocus.x, graveyardFocus.y, graveyardFocus.z);
+        Vector3 forward = sceneCamera.transform.forward;
+        Vector3 target = focus - forward * (focus.y / forward.y);
+        Vector3 local = cameraHandle.parent.InverseTransformPoint(target);
+        local.z = Mathf.Clamp(local.z, graveyardVerticalRange.x, graveyardVerticalRange.y);
+        facilityCameraPosition = cameraHandle.parent.TransformPoint(local);
+        cameraHandle.position = facilityCameraPosition.Value;
+        sceneCamera.transform.localPosition = new Vector3(0, 0, -graveyardFocus.w);
     }
 
     /// <summary>Starts the original wide camp framing and saves the actual previous zoom.</summary>
@@ -129,6 +169,7 @@ public sealed class HomeSceneCamera : MonoBehaviour
     /// <summary>Releases logical follow ownership without changing actor data.</summary>
     public void Release()
     {
+        FocusGraveyard(false);
         EndGathering();
         player = null;
         playerConfig = null;

@@ -32,9 +32,9 @@ for row in table('ExploreLevel').values():
     assert row['RewardAmounts'] == [value['Num'] for value in source['Reward']]
     assert row['NextID'] == next((value['ID'] for value in levels.values()
         if value['AreaId'] == row['AreaID'] and value['Level'] == row['Level'] + 1), 0)
-    assert row['AllowUpgrade'] == (row['ID'] == 1)
+    assert row['AllowUpgrade'] == (row['NextID'] != 0)
     assert row['RequiredTaskID'] == level_feature['UnlockNeedCondition'][0]['Value']
-assert set(table('ExploreLevel')) == {'1', '2', '3'}
+assert set(table('ExploreLevel')) == {str(identity) for identity in levels}
 horn = table('ExploreHornSetting')['1']
 native = json.loads((ROOT / 'research/config-study/tables/tbglobal.json').read_text(encoding='utf8'))[0]
 supply = native['AdventureRandomEventStamina']
@@ -52,7 +52,7 @@ for row in table('ExploreRandomEvent').values():
     assert (row['Quality'], row['BattleID']) == (source['Quality'], source['TypeEffect']['BattleId'])
     assert row['RewardItemIDs'] == [value['Id'] for value in source['Reward']]
     assert row['RewardAmounts'] == [value['Num'] for value in source['Reward']]
-assert set(table('ExploreRandomEvent')) == {'1', '2'}
+assert set(table('ExploreRandomEvent')) == {str(identity) for identity in events}
 green = original('tbbattle')[201002]
 groups = original('tbmonstergroup')
 monsters = original('tbmonster')
@@ -108,7 +108,7 @@ for identity in [60002002, 60018002]:
     costs = [value for value in table('HomeBuildingCost').values() if value['LevelID'] == identity]
     assert [(value['ItemID'], value['Amount']) for value in costs] == [
         (value['Id'], value['Num']) for value in building[identity]['BuildingUpCost']]
-print(json.dumps(dict(passed=True, levels=3, supportedTransition='1->2', originalGreenWaves=5,
+print(json.dumps(dict(passed=True, levels=len(levels), supportedTransition='all original area-local next rows', originalGreenWaves=5,
                      gatheringOutput='three user-approved quantities of one',
                      horn='original cost/capacity/recovery; approved UTC+8 daily boundary',
                      representativeTasks=5, chapterSevenEnabled=False)))

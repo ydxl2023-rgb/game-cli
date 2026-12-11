@@ -67,6 +67,8 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HospitalIncomePresentationRequested>(OnHospitalIncomePresentation);
         Subscribe<HospitalIncomeCollected>(OnHospitalIncomeCollected);
         Subscribe<HospitalAttachmentReleased>(OnHospitalAttachmentReleased);
+        Subscribe<ExploreAttachmentReady>(OnExploreAttachmentReady);
+        Subscribe<ExploreAttachmentReleased>(OnExploreAttachmentReleased);
         Subscribe<InnIncomePresentationRequested>(OnInnIncomePresentation);
         Subscribe<InnIncomeCollected>(OnInnIncomeCollected);
         Subscribe<ReqHomeMap>(OnHomeMap);
@@ -345,6 +347,13 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="message">The resident entrance intention.</param>
     private void OnResidentVisit(ReqHomeResidentVisit message)
     {
+        if (message.buildingId == 60005)
+        {
+            XPluginUtility.FireEvent(new SystemActive { id = 10013, complete = new GraveyardOpenRequested() });
+
+            return;
+        }
+
         if (message.buildingId == 60020)
         {
             OpenTax();
@@ -749,7 +758,7 @@ public sealed partial class HomeSystem : RuntimeSystem
 
         RefreshWorldMarkerCover();
 
-        if ((message.systemId == 10008 || message.systemId == 10011 || recruitment)
+        if ((message.systemId == 10008 || message.systemId == 10011 || message.systemId == 10013 || recruitment)
             && UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
             home.ShowFacility(facilityPages.Count > 0);
 
@@ -771,6 +780,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     private void RefreshWorldMarkerCover()
     {
         GetRuntime().SetWorldFeedbackVisible(facilityPages.Count == 0);
+        GetRuntime().SetGraveyardFeedbackVisible(facilityPages.Count == 0 || facilityPages.Contains(10013));
 
         bool gatheringOnly = facilityPages.Count == 1 && facilityPages.Contains(10011)
             && GetRuntime().IsGatheringPresented();
@@ -820,6 +830,20 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         var runtime = GetRuntime();
         runtime.ReleaseHospitalRoutes();
+    }
+
+    /// <summary>Hands this world's existing actors to the current exploration scheduler.</summary>
+    /// <param name="message">The ready current exploration attachment.</param>
+    private void OnExploreAttachmentReady(ExploreAttachmentReady message)
+    {
+        GetRuntime().AttachExploreRoutes();
+    }
+
+    /// <summary>Stops exploration movement before a scheduler can leave stale world ownership.</summary>
+    /// <param name="message">The current exploration attachment release.</param>
+    private void OnExploreAttachmentReleased(ExploreAttachmentReleased message)
+    {
+        GetRuntime().ReleaseExploreRoutes();
     }
 
     /// <summary>Delegates the original inn collection flight to the existing Home-owned Widget.</summary>

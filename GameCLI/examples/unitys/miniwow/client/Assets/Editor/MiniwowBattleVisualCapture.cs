@@ -8,8 +8,13 @@ using UnityEngine;
 /// <summary>Records consecutive rendered Game View frames with their realtime timestamps.</summary>
 public static class MiniwowBattleVisualCapture
 {
+    /// <summary>Whether the current source-frame segment accepts another sample.</summary>
     private static bool recording;
+
+    /// <summary>Current segment's original frames and timestamp index.</summary>
     private static string directory;
+
+    /// <summary>Number of completed original frame files.</summary>
     private static int frames;
 
     /// <summary>Records active graphics and their effective alpha during village assembly.</summary>
@@ -37,11 +42,13 @@ public static class MiniwowBattleVisualCapture
     {
         if (recording)
             throw new InvalidOperationException("Recording already active.");
+
         directory = Path.Combine("Library/MW024Visual", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(directory);
         recording = true;
         frames = 0;
         XCoroutine.Run(Capture());
+
         return directory;
     }
 
@@ -61,11 +68,6 @@ public static class MiniwowBattleVisualCapture
     /// <summary>Saves the visible frame at up to 24 samples per real second.</summary>
     private static IEnumerator Capture()
     {
-        const int width = 720;
-        int height = Mathf.RoundToInt((float)Screen.height * width / Screen.width / 2) * 2;
-        var source = RenderTexture.GetTemporary(Screen.width, Screen.height);
-        var target = RenderTexture.GetTemporary(width, height);
-        var image = new Texture2D(width, height, TextureFormat.RGB24, false);
         var wait = new WaitForEndOfFrame();
         float start = Time.realtimeSinceStartup;
         File.WriteAllText(Path.Combine(directory, "clock.json"),
@@ -74,6 +76,9 @@ public static class MiniwowBattleVisualCapture
                 captureStartRealtime = start,
                 startUiTime = Time.unscaledTimeAsDouble,
                 startFrame = Time.frameCount,
+                captureApi = "ScreenCapture.CaptureScreenshotAsTexture",
+                sourceWidth = Screen.width,
+                sourceHeight = Screen.height,
                 tsvColumns = new[] { "captureRealtime", "file", "frame", "uiTime" }
             }));
         float next = start;
@@ -85,23 +90,21 @@ public static class MiniwowBattleVisualCapture
                 {
                     yield return wait;
                     float now = Time.realtimeSinceStartup;
-                    if (now < next) continue;
+                    if (now < next)
+                        continue;
+
                     next = now + 1f / 24f;
-                    ScreenCapture.CaptureScreenshotIntoRenderTexture(source);
-                    var previous = RenderTexture.active;
+                    var image = ScreenCapture.CaptureScreenshotAsTexture();
+                    string name = frames.ToString("D5") + ".jpg";
                     try
                     {
-                        Graphics.Blit(source, target);
-                        RenderTexture.active = target;
-                        image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
-                        image.Apply(false, false);
+                        File.WriteAllBytes(Path.Combine(directory, name), image.EncodeToJPG(97));
                     }
                     finally
                     {
-                        RenderTexture.active = previous;
+                        UnityEngine.Object.Destroy(image);
                     }
-                    string name = frames.ToString("D5") + ".jpg";
-                    File.WriteAllBytes(Path.Combine(directory, name), image.EncodeToJPG(97));
+
                     index.WriteLine((now - start).ToString("R", CultureInfo.InvariantCulture) + "\t" + name
                         + "\t" + Time.frameCount + "\t"
                         + Time.unscaledTimeAsDouble.ToString("R", CultureInfo.InvariantCulture));
@@ -112,9 +115,6 @@ public static class MiniwowBattleVisualCapture
         finally
         {
             recording = false;
-            UnityEngine.Object.Destroy(image);
-            RenderTexture.ReleaseTemporary(source);
-            RenderTexture.ReleaseTemporary(target);
             File.WriteAllText(Path.Combine(directory, "done"), frames.ToString());
         }
     }

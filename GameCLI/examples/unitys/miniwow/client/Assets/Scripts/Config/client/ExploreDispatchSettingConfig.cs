@@ -103,6 +103,12 @@ namespace Config
         public float WorldHeroMoveSpeed { get; private set; }
 
         /// <summary>
+        /// HuntingRuleID
+        /// </summary>
+        [JsonProperty]
+        public int HuntingRuleID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (ExploreDispatchSetting exists)

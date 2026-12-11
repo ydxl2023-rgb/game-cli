@@ -10,7 +10,10 @@ public enum FightMode
     Fixed,
 
     /// <summary>Actual discovery instance with hero earnings and a separate event reward.</summary>
-    Random
+    Random,
+
+    /// <summary>One exploration hunting event without dungeon rewards or tax.</summary>
+    Hunting
 }
 
 /// <summary>Persistent outcome and ordered HP changes for one local attempt.</summary>

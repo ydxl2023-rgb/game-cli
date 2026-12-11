@@ -15,9 +15,23 @@ public sealed class ExploreWorldArrived : IEvent
 /// <summary>Reports that actual exploration presentation can advance on its owned session clock.</summary>
 public sealed class ExploreMapPresentationChanged : IEvent { }
 
+/// <summary>Releases only the current Home navigation attachment while durable exploration intent remains saved.</summary>
+public sealed class ExploreAttachmentReleased : IEvent { }
+
+/// <summary>Attaches actual Home routes only while this exploration scheduler owns the current session clock.</summary>
+public sealed class ExploreAttachmentReady : IEvent { }
+
 /// <summary>Reports an actual current per-hero route arrival from the Home scene owner.</summary>
 public sealed class ExploreDispatchArrived : IEvent
 {
+    /// <summary>Actual current Home navigation attachment that owns this arrival.</summary>
+    public HomeExploreDispatchRuntime routeOwner
+    { get; set; }
+
+    /// <summary>Exact existing world route instance that observed this arrival.</summary>
+    public object route
+    { get; set; }
+
     /// <summary>Actually arrived hero identity.</summary>
     public int heroId
     { get; set; }
@@ -58,6 +72,16 @@ public sealed partial class ExploreSystem : RuntimeSystem
         Subscribe<ReqExploreHornBuy>(OnHornBuy);
         Subscribe<ReqExploreHornClose>(OnHornClose);
         Subscribe<ReqExploreHornRewardClose>(OnHornRewardClose);
+        Subscribe<ReqExploreAreaOpen>(OnAreaOpen);
+        Subscribe<ReqExploreAreaClose>(OnAreaClose);
+        Subscribe<ReqExploreAreaSelect>(OnAreaSelect);
+        Subscribe<ReqExploreAreaViewed>(OnAreaViewed);
+        Subscribe<ReqExploreCloudClose>(OnCloudClose);
+        Subscribe<ReqExploreRewardPreviewOpen>(OnRewardPreviewOpen);
+        Subscribe<ReqExploreRewardPreviewClose>(OnRewardPreviewClose);
+        Subscribe<ReqExploreRewardPreviewItem>(OnRewardPreviewItem);
+        Subscribe<TaskPresentationRequested>(OnAreaPresentation);
+        Subscribe<TaskPresentationCancelled>(OnAreaPresentationCancelled);
 
         return InstallExplore();
     }
@@ -69,6 +93,7 @@ public sealed partial class ExploreSystem : RuntimeSystem
 
         UninstallExplore();
         CloseLevelPages();
+        CloseAreaPages();
     }
 
     /// <summary>Attaches to an existing session without loading another gameplay system.</summary>
@@ -87,6 +112,8 @@ public sealed partial class ExploreSystem : RuntimeSystem
             XCoroutine.StopCoroutine(clock);
 
         clock = null;
+
+        XPluginUtility.FireEvent(new ExploreAttachmentReleased());
     }
 
     /// <summary>Starts scheduling after the world has loaded.</summary>
@@ -109,15 +136,24 @@ public sealed partial class ExploreSystem : RuntimeSystem
     {
         UninstallExplore();
         CloseLevelPages();
+        CloseAreaPages();
     }
 
-    /// <summary>Replaces the owned session clock and replays committed observations.</summary>
+    /// <summary>Attaches one owned session clock and replays committed observations for that Home.</summary>
     private void StartExplore()
     {
-        UninstallExplore();
+        if (clock != null)
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        home.village.InitializeExploreAreas(explore);
+
         ReportProgress();
         BeginExplore();
         clock = XCoroutine.Run(UpdateExplore());
+
+        XPluginUtility.FireEvent(new ExploreAttachmentReady());
     }
 
     /// <summary>Checks newly available excursions only after a reward receipt changes.</summary>
@@ -142,6 +178,7 @@ public sealed partial class ExploreSystem : RuntimeSystem
         BeginExplore();
         RefreshLevelPage();
         RefreshHornPage();
+        RefreshAreaPage();
     }
 
     /// <summary>Issues the first eligible configured excursion after a business change.</summary>
@@ -182,10 +219,17 @@ public sealed partial class ExploreSystem : RuntimeSystem
     /// <param name="message">Actual navigation completion carrying its frozen departure identity.</param>
     private void OnDispatchArrived(ExploreDispatchArrived message)
     {
+        var runtime = RuntimeManager.GetSingleton().QueryRuntime<HomeRuntime>();
+        if (!runtime || !runtime.OwnsExploreRoute(message.routeOwner))
+            return;
+
         if (RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
             return;
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!message.routeOwner.IsCurrentArrival(home, message))
+            return;
+
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
         if (home.village.ArriveDispatch(explore, message.heroId, message.dispatchId, message.phase))
             XPluginUtility.FireEvent(new HomeVillageChanged());
@@ -201,6 +245,7 @@ public sealed partial class ExploreSystem : RuntimeSystem
         while (true)
         {
             bool changed = false;
+            changed |= home.village.InitializeExploreAreas(explore);
             changed |= home.village.AdvanceExploreHorn(explore);
             bool paused = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>() != null;
             var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
@@ -258,6 +303,18 @@ public sealed partial class ExploreSystem : RuntimeSystem
             };
 
             XPluginUtility.FireEvent(observation);
+        }
+        if (saved.explore.areaSelections != null)
+        {
+            foreach (var selection in saved.explore.areaSelections)
+            {
+                XPluginUtility.FireEvent(new TaskProgressReported
+                {
+                    condition = Config.ETaskConditionType.CumulativeAdventureSelectArea,
+                    param1 = selection.Key,
+                    value = selection.Value
+                });
+            }
         }
 
         return true;

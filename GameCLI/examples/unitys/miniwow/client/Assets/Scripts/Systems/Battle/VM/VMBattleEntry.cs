@@ -118,4 +118,40 @@ public partial class VMBattleEntry : VM
     /// <summary>Original EventLevel feature gate projected from the committed prerequisite reward.</summary>
     [Binding(typeof(SyncVisible))]
     bool exploreLevelVisible;
+
+    /// <summary>Original map-switch intention.</summary>
+    [Binding]
+    ButtonClick regionLabelClick;
+
+    /// <summary>Current original area background resolved by the existing sprite loader.</summary>
+    [Binding(typeof(SyncSprite))]
+    string mapBackground;
+
+    /// <summary>Opens the complete original area preview from its first common-item thumbnail.</summary>
+    [Binding]
+    ButtonClick firstDropClick;
+
+    /// <summary>Opens the complete original area preview from its second common-item thumbnail.</summary>
+    [Binding]
+    ButtonClick secondDropClick;
+
+    /// <summary>Opens the complete original area preview from its third common-item thumbnail.</summary>
+    [Binding]
+    ButtonClick thirdDropClick;
+
+    /// <summary>Original quality border for the first configured map-preview item.</summary>
+    [Binding(typeof(SyncSprite))]
+    string dropFrame0;
+
+    /// <summary>Original quality border for the second configured map-preview item.</summary>
+    [Binding(typeof(SyncSprite))]
+    string dropFrame1;
+
+    /// <summary>Original quality border for the third configured map-preview item.</summary>
+    [Binding(typeof(SyncSprite))]
+    string dropFrame2;
+
+    /// <summary>Original map-cell scene caption, independent from the stage-detail title.</summary>
+    [Binding(typeof(SyncText))]
+    string mapName;
 }

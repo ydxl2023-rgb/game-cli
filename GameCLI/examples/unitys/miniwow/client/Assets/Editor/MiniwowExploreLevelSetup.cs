@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json.Linq;
+using Oathx.Widget;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,6 +23,13 @@ public static class MiniwowExploreLevelSetup
 
     /// <summary>Original720-wide coordinates mapped to the approved1080-wide canvas.</summary>
     private const float units = 1.5f;
+
+    /// <summary>Product-owned source-button grayscale material using the existing Spine UI shader.</summary>
+    private const string grayscaleMaterial = folder + "ExploreLevelGrayscale.mat";
+
+    /// <summary>Existing UI shader whose actual fragment branch implements source grayscale.</summary>
+    private const string grayscaleShader = "Assets/Plugins/Spine/Runtime/spine-unity/Shaders/"
+        + "SkeletonGraphic/Spine-SkeletonGraphic-Grayscale.shader";
 
     /// <summary>Plans or saves only the explicitly requested popup assets.</summary>
     /// <param name="dryRun">Whether to validate source inputs without writing assets.</param>
@@ -143,6 +151,172 @@ public static class MiniwowExploreLevelSetup
             ["dryRun"] = dryRun,
             ["pages"] = pages
         }.ToString();
+    }
+
+    /// <summary>Restores the source IsMax groups without rebuilding existing page objects.</summary>
+    /// <param name="dryRun">Whether to report the exact native projection repair without saving.</param>
+    /// <returns>Source controller states and preserved native page identities.</returns>
+    public static string RepairProjection(bool dryRun)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+            throw new InvalidOperationException("Exploration projection repair requires exclusive edit mode.");
+
+        var source = JObject.Parse(File.ReadAllText(sourcePath));
+        var original = Component(source, "ExploreUpgradeLevelPage");
+        string path = folder + "UIExploreLevel.prefab";
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var nodes = root.GetComponentsInChildren<RectTransform>(true);
+            var canvas = nodes.Single(node => node.name == "SourceCanvas");
+            var title = nodes.Single(node => node.name == "PanelTitle").GetComponent<Text>();
+            var evidence = new JObject
+            {
+                ["path"] = path,
+                ["dryRun"] = dryRun,
+                ["previousPanelTitle"] = title.text,
+                ["titleBinding"] = "panelTitle",
+                ["originalIsMax"] = "nextLevelCfg == null",
+                ["maximumButton"] = Child(original, "MaxBtn").DeepClone(),
+                ["existingCanvasPreserved"] = true,
+                ["existingObjectIdentitiesPreserved"] = true,
+                ["editorAsyncShaderCompilation"] = EditorSettings.asyncShaderCompilation,
+                ["requiresFormalMetadataGeneration"] = true
+            };
+            if (dryRun)
+                return evidence.ToString();
+
+            title.text = string.Empty;
+            var upgrade = nodes.SingleOrDefault(node => node.name == "UpgradeVisible");
+            if (!upgrade)
+                upgrade = Full("UpgradeVisible", canvas);
+            foreach (string name in new[] { "n18", "CostCaption", "CostItem", "Cost", "UpgradeBtn" })
+                ReparentUpgradeControl(nodes.Single(node => node.name == name), upgrade, original);
+
+            var maximum = nodes.SingleOrDefault(node => node.name == "MaxVisible");
+            if (!maximum)
+                maximum = Full("MaxVisible", canvas);
+            if (!nodes.Any(node => node.name == "MaxBtn"))
+            {
+                var sprites = new Dictionary<string, Sprite>();
+                foreach (var asset in source["assets"])
+                    sprites[(string)asset["name"]] = AssetDatabase.LoadAssetAtPath<Sprite>(
+                        (string)asset["reusePath"] ?? (string)asset["destination"]);
+
+                LevelButton("MaxBtn", maximum, original, source, sprites);
+            }
+
+            var maximumButton = root.GetComponentsInChildren<RectTransform>(true)
+                .Single(node => node.name == "MaxBtn");
+            var material = GrayscaleMaterial();
+            maximumButton.GetComponentsInChildren<Image>(true)
+                .Single(image => image.name == "Backing").material = material;
+            evidence["grayscalePassCompiled"] = ShaderUtil.IsPassCompiled(material, 0);
+            evidence["grayscaleShader"] = material.shader.name;
+
+            maximum.gameObject.SetActive(false);
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+            AssetDatabase.SaveAssets();
+
+            return evidence.ToString();
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    /// <summary>Reviews real page and child Metadata through the installed native Inspector.</summary>
+    /// <param name="dryRun">Whether to list the actual targets without opening the Inspector.</param>
+    /// <returns>The actual Inspector targets and asynchronous result path.</returns>
+    public static string InspectProjectionMetadata(bool dryRun)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+            throw new InvalidOperationException("Metadata Inspector review requires exclusive edit mode.");
+
+        var map = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/Battle/UIBattleEntry.prefab");
+        var level = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "UIExploreLevel.prefab");
+        var targets = new[] { map.GetComponent<Metadata>(), level.GetComponent<Metadata>(),
+            level.GetComponentsInChildren<UIExploreProbability>(true).First().GetComponent<Metadata>() };
+        const string output = "Library/GameCLI/GrowthCapability/explore-projection-inspector.json";
+        var result = new JObject { ["dryRun"] = dryRun, ["resultPath"] = output,
+            ["targets"] = new JArray(targets.Select(target => target.name)) };
+        if (dryRun)
+            return result.ToString();
+
+        var previousSelection = Selection.objects;
+        bool hadFoldout = EditorPrefs.HasKey("MetadataField");
+        bool previousFoldout = EditorPrefs.GetBool("MetadataField", true);
+        var inspector = ScriptableObject.CreateInstance<ProjectionInspectorWindow>();
+        var records = new JArray();
+        int index = 0;
+        bool painted = false;
+        string before = null;
+        double deadline = 0;
+        Metadata selected = null;
+        EditorApplication.CallbackFunction tick = null;
+        Action finish = () =>
+        {
+            EditorApplication.update -= tick;
+            if (hadFoldout)
+                EditorPrefs.SetBool("MetadataField", previousFoldout);
+            else
+                EditorPrefs.DeleteKey("MetadataField");
+            inspector.Close();
+            Selection.objects = previousSelection;
+            result["records"] = records;
+            result["completed"] = true;
+            File.WriteAllText(output, result.ToString());
+        };
+        Action select = () =>
+        {
+            selected = targets[index];
+            before = InspectorBindings(selected);
+            painted = false;
+            deadline = EditorApplication.timeSinceStartup + 10;
+            Selection.activeObject = selected;
+            inspector.Review(selected, () => painted = true);
+        };
+        tick = () =>
+        {
+            if (!painted && EditorApplication.timeSinceStartup < deadline)
+                return;
+
+            try
+            {
+                string after = InspectorBindings(selected);
+                records.Add(new JObject { ["target"] = selected.name, ["actualInspectorRepaint"] = painted,
+                    ["identical"] = before == after, ["before"] = JObject.Parse(before),
+                    ["after"] = JObject.Parse(after), ["hashCacheExcluded"] = true });
+                if (!painted || before != after)
+                    throw new InvalidOperationException(
+                        "The actual Metadata Inspector review did not preserve bindings.");
+
+                index++;
+                if (index == targets.Length)
+                {
+                    result["ok"] = true;
+                    finish();
+                }
+                else
+                    select();
+            }
+            catch (Exception error)
+            {
+                result["ok"] = false;
+                result["error"] = error.ToString();
+                finish();
+            }
+        };
+
+        EditorPrefs.SetBool("MetadataField", true);
+        inspector.Show();
+        EditorApplication.update += tick;
+        select();
+
+        return result.ToString();
     }
 
     /// <summary>Repairs config-driven item styles while preserving Metadata objects and original layout.</summary>
@@ -268,7 +442,7 @@ public static class MiniwowExploreLevelSetup
     internal static void BuildLevel(JObject source, Dictionary<string, Sprite> sprites)
     {
         var original = Component(source, "ExploreUpgradeLevelPage");
-        var root = Page("UIExploreLevel", false);
+        var root = Page("UIExploreLevel", false, true);
         root.AddComponent<UIExploreLevel>();
         try
         {
@@ -279,7 +453,7 @@ public static class MiniwowExploreLevelSetup
                 sprites["common_bg_9_1"], new Vector2(676, 943));
             var popup = Component(source, "CommonPopupMiddle");
             Picture("PanelRibbon", panelRect, Child(popup, "n2"), sprites["common_title_21"]);
-            var title = Label("PanelTitle", panelRect, Child(popup, "title"), "新生平原");
+            var title = Label("PanelTitle", panelRect, Child(popup, "title"), string.Empty);
             title.rectTransform.sizeDelta = new Vector2(330, title.rectTransform.sizeDelta.y);
             foreach (string name in new[] { "n29", "n30", "n18", "n8" })
                 Picture(name, canvas, Child(original, name), sprites[(string)Child(original, name)["sourceName"]]);
@@ -322,17 +496,14 @@ public static class MiniwowExploreLevelSetup
                 ApplyControllerColor(nextProbability, Child(rowSource, "prob2"), 0, (quality + 1).ToString());
             }
 
-            var upgrade = Node("UpgradeBtn", canvas, Child(original, "UpgradeBtn"));
-            var buttonSource = Component(source, "CommonButtonBig");
-            Picture("Backing", upgrade, Child(buttonSource, "back"), ButtonBacking(source,
-                Child(original, "UpgradeBtn"), sprites));
-            var upgradeLabel = Label("Title", upgrade, Child(buttonSource, "title"),
-                (string)Child(original, "UpgradeBtn")["instanceTitle"]);
-            ApplyControllerColor(upgradeLabel, Child(buttonSource, "title"), 1, "2");
-            upgradeLabel.rectTransform.pivot = new Vector2(.5f, .5f);
-            upgradeLabel.rectTransform.anchoredPosition = new Vector2(140, -55.5f) * units;
-            upgradeLabel.alignment = TextAnchor.MiddleCenter;
-            Hit("UpgradeClick", upgrade);
+            var upgrade = Full("UpgradeVisible", canvas);
+            foreach (string name in new[] { "n18", "CostCaption", "CostItem", "Cost" })
+                ReparentUpgradeControl(canvas.Cast<RectTransform>().Single(item => item.name == name),
+                    upgrade, original);
+            LevelButton("UpgradeBtn", upgrade, original, source, sprites);
+            var maximum = Full("MaxVisible", canvas);
+            LevelButton("MaxBtn", maximum, original, source, sprites);
+            maximum.gameObject.SetActive(false);
             var close = Node("CloseBtn", canvas, Child(original, "CloseBtn"));
             var closeSource = Component(source, "CloseButton");
             foreach (var child in closeSource["children"].Where(item => item["sourceName"] != null))
@@ -443,27 +614,31 @@ public static class MiniwowExploreLevelSetup
         }
     }
 
-    /// <summary>Creates a full-screen approved portrait canvas with the existing safe-area component.</summary>
+    /// <summary>Creates a stretched page with a local Canvas only when an overlay must borrow its presentation.</summary>
     /// <param name="name">Formal page identity.</param>
     /// <param name="dismiss">Whether the original background dismisses this overlay.</param>
+    /// <param name="popupParent">Whether a child overlay requires this page's own Canvas and raycaster.</param>
     /// <returns>The temporary native page root.</returns>
-    internal static GameObject Page(string name, bool dismiss)
+    internal static GameObject Page(string name, bool dismiss, bool popupParent = false)
     {
-        var root = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler),
-            typeof(GraphicRaycaster));
+        var root = new GameObject(name, typeof(RectTransform));
         var rectangle = root.GetComponent<RectTransform>();
         rectangle.anchorMin = Vector2.zero;
         rectangle.anchorMax = Vector2.one;
         rectangle.pivot = new Vector2(.5f, .5f);
         rectangle.offsetMin = Vector2.zero;
         rectangle.offsetMax = Vector2.zero;
-        var canvas = root.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        var scaler = root.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1080, 1920);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 0;
+        if (popupParent)
+        {
+            var canvas = root.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = root.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080, 1920);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = 0;
+            root.AddComponent<GraphicRaycaster>();
+        }
         var shade = Full(dismiss ? "CloseClick" : "BlurBG", root.transform);
         var image = shade.gameObject.AddComponent<Image>();
         image.color = new Color(0, 0, 0, .65f);
@@ -733,4 +908,153 @@ public static class MiniwowExploreLevelSetup
     {
         PrefabUtility.SaveAsPrefabAsset(root, folder + name + ".prefab");
     }
+
+    /// <summary>Preserves authored Rect coordinates when the visibility group replaces its coordinate parent.</summary>
+    /// <param name="control">Existing original control whose identity and layout must remain.</param>
+    /// <param name="parent">Full-size visibility group in the same source coordinate system.</param>
+    /// <param name="page">Original page containing the material item's explicit scale.</param>
+    private static void ReparentUpgradeControl(RectTransform control, RectTransform parent, JToken page)
+    {
+        var position = control.anchoredPosition;
+        var size = control.sizeDelta;
+        var minimum = control.anchorMin;
+        var maximum = control.anchorMax;
+        var pivot = control.pivot;
+        var scale = control.name == "CostItem" ? (JArray)Child(page, "UpgradeCostItem")["scale"] : null;
+        control.SetParent(parent, false);
+        control.anchorMin = minimum;
+        control.anchorMax = maximum;
+        control.pivot = pivot;
+        control.sizeDelta = size;
+        control.anchoredPosition = position;
+        control.localScale = scale == null ? Vector3.one : new Vector3((float)scale[0], (float)scale[1], 1);
+    }
+
+    /// <summary>Compares binding identities while permitting the documented Inspector hash-cache refresh.</summary>
+    /// <param name="target">Actual selected native Metadata.</param>
+    /// <returns>Serialized class, field types and object references without the nonauthoritative cache.</returns>
+    private static string InspectorBindings(Metadata target)
+    {
+        var snapshot = JObject.Parse(EditorJsonUtility.ToJson(target));
+        foreach (JObject field in snapshot["MonoBehaviour"]["metadatas"])
+            field.Remove("hash");
+
+        return snapshot.ToString(Newtonsoft.Json.Formatting.None);
+    }
+
+    /// <summary>Displays the installed Metadata Inspector in an actual native GUI repaint.</summary>
+    private sealed class ProjectionInspectorWindow : EditorWindow
+    {
+        /// <summary>Real installed custom Inspector for the selected page or child.</summary>
+        private Editor inspector;
+
+        /// <summary>One completion notification after its actual GUI body rendered.</summary>
+        private Action painted;
+
+        /// <summary>Native Inspector scroll position.</summary>
+        private Vector2 scroll;
+
+        /// <summary>Creates the actual registered custom editor for one selected Metadata.</summary>
+        /// <param name="target">Actual page or child Metadata.</param>
+        /// <param name="complete">Notification after its GUI body completed a repaint.</param>
+        public void Review(Metadata target, Action complete)
+        {
+            if (inspector)
+                Object.DestroyImmediate(inspector);
+
+            inspector = Editor.CreateEditor(target);
+            painted = complete;
+            titleContent = new GUIContent("Metadata Inspector");
+            minSize = new Vector2(500, 650);
+            Repaint();
+        }
+
+        /// <summary>Renders the real package Inspector rather than an inventory of its fields.</summary>
+        private void OnGUI()
+        {
+            if (!inspector)
+                return;
+
+            scroll = EditorGUILayout.BeginScrollView(scroll);
+            try
+            {
+                inspector.OnInspectorGUI();
+            }
+            finally
+            {
+                EditorGUILayout.EndScrollView();
+            }
+
+            if (Event.current.type == EventType.Repaint)
+                painted();
+        }
+
+        /// <summary>Releases the temporary native custom editor on ordinary or forced window close.</summary>
+        private void OnDisable()
+        {
+            if (inspector)
+                Object.DestroyImmediate(inspector);
+        }
+    }
+
+    /// <summary>Creates the original upgrade or maximum button, including its source grayscale state.</summary>
+    /// <param name="name">Original controller-owned button name.</param>
+    /// <param name="parent">Corresponding IsMax visibility group.</param>
+    /// <param name="page">Original level-page component.</param>
+    /// <param name="source">Reviewed source components and artwork.</param>
+    /// <param name="sprites">Existing imported original sprites.</param>
+    private static void LevelButton(string name, RectTransform parent, JToken page,
+        JObject source, Dictionary<string, Sprite> sprites)
+    {
+        var instance = Child(page, name);
+        var button = Node(name, parent, instance);
+        var original = Component(source, "CommonButtonBig");
+        var backing = Picture("Backing", button, Child(original, "back"),
+            ButtonBacking(source, instance, sprites));
+        var label = Label("Title", button, Child(original, "title"), (string)instance["instanceTitle"]);
+        string color = (string)instance["instanceControllers"].Single(item => (string)item[0] == "color")[1];
+        ApplyControllerColor(label, Child(original, "title"), 1, color);
+        label.rectTransform.pivot = new Vector2(.5f, .5f);
+        label.rectTransform.anchoredPosition = new Vector2(140, -55.5f) * units;
+        label.alignment = TextAnchor.MiddleCenter;
+        if ((bool?)instance["gray"] == true)
+        {
+            backing.material = GrayscaleMaterial();
+
+            var fill = label.color;
+            label.color = new Color(fill.grayscale, fill.grayscale, fill.grayscale, fill.a);
+            var outline = label.GetComponent<Outline>();
+            var stroke = outline.effectColor;
+            outline.effectColor = new Color(stroke.grayscale, stroke.grayscale, stroke.grayscale, stroke.a);
+        }
+
+        Hit(name == "MaxBtn" ? "MaxClick" : "UpgradeClick", button);
+    }
+
+    /// <summary>Authors only the product material; the shared vendor material is never modified.</summary>
+    /// <returns>The actual grayscale shader with straight-alpha and CanvasGroup inputs.</returns>
+    private static Material GrayscaleMaterial()
+    {
+        var material = AssetDatabase.LoadAssetAtPath<Material>(grayscaleMaterial);
+        if (!material)
+        {
+            var shader = AssetDatabase.LoadAssetAtPath<Shader>(grayscaleShader);
+            material = new Material(shader);
+            material.name = "ExploreLevelGrayscale";
+
+            AssetDatabase.CreateAsset(material, grayscaleMaterial);
+        }
+
+        material.SetFloat("_GrayPhase", 1);
+        material.SetFloat("_StraightAlphaInput", 1);
+        material.SetFloat("_CanvasGroupCompatible", 1);
+        material.EnableKeyword("_STRAIGHT_ALPHA_INPUT");
+        material.EnableKeyword("_CANVAS_GROUP_COMPATIBLE");
+        ShaderUtil.CompilePass(material, 0, true);
+        EditorUtility.SetDirty(material);
+
+        return material;
+    }
+
+
 }

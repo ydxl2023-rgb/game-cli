@@ -24,12 +24,30 @@ def main():
                                   if row['ID']//1000 == 60018 and len(row['Effect']['Goods']) == 6}
     assert len(approved_hospital_recovery) == 150
     approved_recovery = approved_inn_recovery | approved_hospital_recovery
+    sanctuary = [row for row in json.loads((source_directory/'tbbuildinglevel.json').read_text())
+                 if row['ID']//1000 == 60005]
+    areas = json.loads((source_directory/'tbbattlearea.json').read_text())
+    explore_levels = json.loads((source_directory/'tbadventurerandomeventlevel.json').read_text())
+    explore_items = {item['Id'] for area in areas for item in area['RewardPreview']}
+    explore_items |= {row['UpgradeNeed']['Id'] for row in explore_levels}
+    explore_items |= {item['Id'] for row in explore_levels for item in row['Reward']}
+    item_sources = {row['Id']: row for row in json.loads((source_directory/'tbitem.json').read_text())}
+    permitted_additions = {
+        'HomeBuilding': {60005},
+        'HomeBuildingLevel': {row['ID'] for row in sanctuary},
+        'HomeBuildingCost': {row['ID']*10+index for row in sanctuary
+                             for index in range(1, len(row['BuildingUpCost'])+1)},
+        'HomeBuildingCondition': {10411} | {row['ID']*10+index for row in sanctuary
+                                          for index in range(1, len(row['BuildingUpCondition'])+1)},
+        'HomeBuildingItem': explore_items,
+    }
     actual = {}
     for source in manifest['sources']:
         assert hashlib.sha256((ROOT/source['path']).read_bytes()).hexdigest() == source['sha256'], source['path']
     for sheet in manifest['sheets']:
         data = json.loads((args.output/'json'/f'{sheet["name"]}Config.bytes').read_text(encoding='utf-8-sig'))['data']
-        assert len(data) == len(sheet['rows']), sheet['name']
+        historical_ids = {row[0] for row in sheet['rows']}
+        assert {int(identity) for identity in data} == historical_ids | permitted_additions.get(sheet['name'], set()), sheet['name']
         for row in sheet['rows']:
             exported = data[str(row[0])]
             for column, value in zip(sheet['columns'], row):
@@ -40,6 +58,8 @@ def main():
                         and row[0] in approved_recovery):
                     assert value in (-1, 5)
                     value = 5
+                if sheet['name'] == 'HomeBuildingItem' and column[0] == 'Tier' and row[0] in explore_items:
+                    value = item_sources[row[0]]['Tier']
                 assert exported[column[0]] == value, (sheet['name'], row[0], column[0])
         actual[sheet['name']] = data
     level = actual['HomeBuildingLevel']
@@ -51,7 +71,7 @@ def main():
     for row in level.values():
         assert row['ID'] == row['BuildingID']*1000+row['Level']
     assert len([row for row in level.values() if row['BuildingID'] in (60017, 60018)]) == len(original) == 400
-    assert len(level) == 402
+    assert len(level) == 402 + len(sanctuary)
     response = json.loads((source_directory/'tbglobal.json').read_text())[0]['ResponseEffect']
     failures = []
     for row in original:

@@ -31,7 +31,7 @@ public static class MiniwowExploreSupplySetup
     private static void BuildSupply(JObject source, Dictionary<string, Sprite> sprites)
     {
         var original = Component(source, "BuyStrengthPage");
-        var root = Page("UIExploreHorn", false);
+        var root = Page("UIExploreHorn", false, true);
         root.AddComponent<UIExploreHorn>();
         try
         {

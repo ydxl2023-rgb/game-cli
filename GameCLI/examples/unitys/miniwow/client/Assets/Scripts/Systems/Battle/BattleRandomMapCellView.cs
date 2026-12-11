@@ -27,9 +27,13 @@ public sealed class BattleRandomMapCellView : MonoBehaviour
     [SerializeField]
     private float units;
 
-    /// <summary>Original event icons indexed by the original quality controller.</summary>
+    /// <summary>Exact configured icon paths paired with the original imported discovery artwork.</summary>
     [SerializeField]
-    private Sprite[] qualityIcons;
+    private string[] iconPaths;
+
+    /// <summary>Exact original icons paired with their configured paths, independent from rarity.</summary>
+    [SerializeField]
+    private Sprite[] eventIcons;
 
     /// <summary>Original colored marker sprites indexed by the quality controller.</summary>
     [SerializeField]
@@ -74,8 +78,9 @@ public sealed class BattleRandomMapCellView : MonoBehaviour
         if (current == null)
             return false;
 
-        int quality = Config.Excel.exploreRandomEventConfig[current.defId].Quality;
-        icon.sprite = qualityIcons[quality];
+        var definition = Config.Excel.exploreRandomEventConfig[current.defId];
+        int quality = definition.Quality;
+        icon.sprite = eventIcons[Array.IndexOf(iconPaths, definition.IconPath)];
         qualityMarker.sprite = qualityMarkers[quality];
         marker.anchoredPosition = new Vector2(current.x, -current.y) * units;
         foreach (var item in completed)

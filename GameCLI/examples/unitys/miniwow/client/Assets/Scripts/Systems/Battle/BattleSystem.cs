@@ -40,6 +40,7 @@ public sealed class BattleSystem : RuntimeSystem
         Subscribe<BattleGatheringSceneAvailable>(OnGatheringSceneAvailable);
         Subscribe<BattleAssemblyReady>(OnAssemblyReady);
         Subscribe<ExploreMapPresentationChanged>(OnExploreMapPresentationChanged);
+        Subscribe<ExploreAreaSelected>(OnExploreAreaSelected);
 
         return true;
     }
@@ -206,17 +207,36 @@ public sealed class BattleSystem : RuntimeSystem
         }
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var passed = home.village.Snapshot().passedStages;
-        var fixedStages = Config.Excel.battleEntryConfig.Values.Where(row => row.Mode == (int)FightMode.Fixed);
-        var definition = fixedStages.FirstOrDefault(row => !passed.Contains(row.ID)) ?? fixedStages.Last();
-        widget.Invalidate(definition, passed);
+        var saved = home.village.Snapshot();
+        var passed = saved.passedStages;
+        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        int areaId = explore.ReadCurrentArea(saved);
+        var fixedStages = Config.Excel.battleEntryConfig.Values.Where(row => row.Mode == (int)FightMode.Fixed
+            && row.AreaID == areaId).ToArray();
+        var definition = fixedStages.FirstOrDefault(row => !passed.Contains(row.ID)) ?? fixedStages.LastOrDefault();
+        if (definition != null)
+            widget.Invalidate(definition, passed);
+
+        widget.InvalidateArea(Config.Excel.exploreAreaConfig[areaId]);
         widget.InvalidateRandomEvents(home.village.CaptureRandomEvents());
-        widget.InvalidateResource(home.village.Count(definition.MapResourceItemID), definition.MapResourceLimit);
         RefreshExplorers(widget, home);
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        widget.InvalidateTask(tasks.GetTasks()
+        widget.InvalidateTask(definition == null ? null : tasks.GetTasks()
             .FirstOrDefault(task => task.configuration.ID == definition.TutorialTaskID));
         widget.ShowStage(false);
+    }
+
+    /// <summary>Refreshes the existing original small map while the area owner's clouds cover the viewport.</summary>
+    /// <param name="message">Actual committed area selection.</param>
+    private void OnExploreAreaSelected(ExploreAreaSelected message)
+    {
+        if (!IsActive())
+            return;
+
+        if (!UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
+            return;
+
+        RefreshEntry(widget);
     }
 
     /// <summary>Refreshes actual map data without replaying entrance or resetting detail navigation.</summary>
@@ -237,15 +257,15 @@ public sealed class BattleSystem : RuntimeSystem
     private void RefreshExplorers(UIBattleEntry widget, HomeEntity home)
     {
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
-        int areaId = Config.Excel.battleEntryConfig[widget.DisplayedStage()].AreaID;
+        int areaId = widget.DisplayedArea();
         var saved = home.village.Snapshot();
         var level = explore.ReadLevel(saved, areaId);
-        widget.InvalidateExploreLevel(level.Level, saved.receipts.Contains(level.RequiredTaskID));
-        var definition = Config.Excel.battleEntryConfig[widget.DisplayedStage()];
-        widget.InvalidateResource(home.village.Count(definition.MapResourceItemID), definition.MapResourceLimit);
+        widget.InvalidateExploreLevel(level.Level,
+            level.RequiredTaskID == 0 || saved.receipts.Contains(level.RequiredTaskID));
+        var horn = Config.Excel.exploreHornSettingConfig[1];
+        widget.InvalidateResource(home.village.Count(horn.ItemID), horn.Capacity);
         var actual = explore.CaptureMapHeroes(saved, DateTime.UtcNow.Ticks);
-        widget.InvalidateRoster(home.village.heroes, actual,
-            Config.Excel.battleEntryConfig[widget.DisplayedStage()].AreaID);
+        widget.InvalidateRoster(home.village.heroes, actual, areaId);
     }
 
     /// <summary>Opens the original boss list after its map button is clicked.</summary>
@@ -254,6 +274,13 @@ public sealed class BattleSystem : RuntimeSystem
     {
         if (!UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
             return;
+
+        if (widget.DisplayedStage() == 0)
+        {
+            widget.ShowFeedback(Config.Excel.TEXT_EXPLORE_CONSUMER_UNAVAILABLE);
+
+            return;
+        }
 
         var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
@@ -273,8 +300,19 @@ public sealed class BattleSystem : RuntimeSystem
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var current = home.village.ReadRandomEvent(message.eventId);
-        if (current == null)
+        if (current == null || current.areaId != widget.DisplayedArea())
             return;
+
+        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        if (current.areaId != explore.ReadCurrentArea(home.village.Snapshot()))
+            return;
+
+        if (explore.ReadRandomEventConsumer(current) != ExploreRandomEventConsumerStatus.Available)
+        {
+            widget.ShowFeedback(Config.Excel.TEXT_EXPLORE_CONSUMER_UNAVAILABLE);
+
+            return;
+        }
 
         if (current.status == ExploreRandomEventStatus.Reward)
         {
@@ -314,8 +352,18 @@ public sealed class BattleSystem : RuntimeSystem
     /// <param name="message">Original entrance button intention carrying its event identity.</param>
     private void OnRandomGather(ReqBattleRandomGather message)
     {
+        if (!UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
+            return;
+
         var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
         if (entry.selectedEventId != message.eventId)
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var current = home.village.ReadRandomEvent(message.eventId);
+        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        if (current == null || current.areaId != widget.DisplayedArea()
+            || current.areaId != explore.ReadCurrentArea(home.village.Snapshot()))
             return;
 
         OnGather(new ReqBattleEntryGather());
@@ -339,6 +387,9 @@ public sealed class BattleSystem : RuntimeSystem
         if (!Config.Excel.battleEntryConfig.TryGetValue(message.stageId, out var definition)
             || definition.Mode != (int)FightMode.Fixed
             || !UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
+            return;
+
+        if (definition.AreaID != widget.DisplayedArea())
             return;
 
         var result = entry.Select(definition, tasks, home.village.heroes, home.village.Snapshot().passedStages);
@@ -368,6 +419,10 @@ public sealed class BattleSystem : RuntimeSystem
 
             return;
         }
+        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        if (definition.AreaID != widget.DisplayedArea()
+            || definition.AreaID != explore.ReadCurrentArea(village.Snapshot()))
+            return;
         if (definition.Mode == (int)FightMode.Random)
         {
             var current = village.ReadRandomEvent(entry.selectedEventId);
@@ -495,6 +550,9 @@ public sealed class BattleSystem : RuntimeSystem
             return;
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (home.village.HasFightReceipt(report.attemptId))
+            return;
+
         if (!home.village.RecordAssembly(report))
         {
             if (report.mode == FightMode.Random)

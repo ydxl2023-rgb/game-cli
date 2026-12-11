@@ -17,7 +17,8 @@ public sealed class HomeResidentGuide
             return false;
 
         int buildingId = checked((int)request.action.argument.AsNumber());
-        if (buildingId != 60017 && buildingId != 60019 && buildingId != 60002 && buildingId != 60020)
+        if (buildingId != 60017 && buildingId != 60019 && buildingId != 60002
+            && buildingId != 60020 && buildingId != 60005)
             return false;
 
         var manager = XEntityManager.GetSingleton();
@@ -96,7 +97,8 @@ public sealed class HomeResidentGuide
         };
 
         XPluginUtility.FireEvent(new SystemActive {
-            id = message.buildingId == 60002 ? 10008 : message.buildingId == 60017 ? 10007 : 10005,
+            id = message.buildingId == 60005 ? 10013
+                : message.buildingId == 60002 ? 10008 : message.buildingId == 60017 ? 10007 : 10005,
             complete = complete
         });
     }
@@ -109,7 +111,9 @@ public sealed class HomeResidentGuide
             || message.action.status != TaskActionStatus.Running)
             return;
 
-        if (message.buildingId == 60002)
+        if (message.buildingId == 60005)
+            XPluginUtility.FireEvent(new GraveyardOpenRequested { guide = message.action });
+        else if (message.buildingId == 60002)
             XPluginUtility.FireEvent(new BlacksmithOpenRequested { guide = message.action });
         else if (message.buildingId == 60017)
             XPluginUtility.FireEvent(new InnOpenRequested { guide = message.action });

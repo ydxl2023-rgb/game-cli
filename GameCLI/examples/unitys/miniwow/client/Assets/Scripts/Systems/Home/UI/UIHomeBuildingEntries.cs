@@ -98,7 +98,7 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
     [SerializeField]
     private Text patientText;
 
-    /// <summary>Whether the wounded hero is waiting for hospital treatment.</summary>
+    /// <summary>Whether the wounded opening hero still needs the hospital to be repaired.</summary>
     private bool patientWaiting;
 
     /// <summary>Scene projection adapter supplied by the Home owner.</summary>
@@ -205,7 +205,8 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         int id = village.configuration.BuildingID;
         available = village.buildings.IsAvailable(id, tasks);
         built = village.buildings.Level(id) > 0;
-        patientWaiting = village.initialRecruitmentComplete && village.hero.healthPercent < 100;
+        patientWaiting = !built && village.initialRecruitmentComplete && village.hero.health > 0
+            && village.hero.health < village.hero.maxHealth;
         patientText.text = CommonText.Get(Config.Excel.homeOpeningConfig[1].PatientBubbleTextID);
         vm.BuildingName = CommonText.Get(Config.Excel.homeBuildingConfig[id].NpcNameTextID);
         vm.BuiltVisible = built;

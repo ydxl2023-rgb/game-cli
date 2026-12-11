@@ -4,7 +4,7 @@ using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Owns only the five growth popups' original static screenshot and temporary parent visibility.</summary>
+/// <summary>Owns each popup's original static screenshot and temporary parent visibility.</summary>
 public sealed class GrowthPopupBackdrop : MonoBehaviour
 {
     /// <summary>Original full-page screenshot below the source black overlay.</summary>
@@ -59,9 +59,7 @@ public sealed class GrowthPopupBackdrop : MonoBehaviour
         if (previous && (!parentCanvas || !parentRaycaster))
             throw new InvalidOperationException("The growth Popup parent requires its native Canvas and raycaster.");
 
-        var viewport = (RectTransform)snapshot.canvas.rootCanvas.transform;
-        FitViewport(snapshot.rectTransform, viewport);
-        FitViewport(shade, viewport);
+        FitBackdrop();
         presentation.alpha = 0;
         presentation.interactable = false;
         presentation.blocksRaycasts = true;
@@ -129,6 +127,26 @@ public sealed class GrowthPopupBackdrop : MonoBehaviour
         target.sizeDelta = upper - lower;
     }
 
+    /// <summary>Fills the current viewport and preserves the static frame's proportions with centered cropping.</summary>
+    private void FitBackdrop()
+    {
+        var viewport = (RectTransform)snapshot.canvas.rootCanvas.transform;
+        FitViewport(snapshot.rectTransform, viewport);
+        FitViewport(shade, viewport);
+        if (!surface)
+            return;
+
+        float sourceAspect = (float)surface.width / surface.height;
+        var bounds = snapshot.rectTransform.rect;
+        float viewportAspect = bounds.width / bounds.height;
+        float width = viewportAspect < sourceAspect ? viewportAspect / sourceAspect : 1;
+        float height = viewportAspect > sourceAspect ? sourceAspect / viewportAspect : 1;
+        float x = (1 - width) * .5f;
+        float y = (1 - height) * .5f;
+        snapshot.uvRect = SystemInfo.graphicsUVStartsAtTop
+            ? new Rect(x, 1 - y, width, -height) : new Rect(x, y, width, height);
+    }
+
     /// <summary>Captures completed pixels before hiding the old Popup; no blur algorithm is inferred.</summary>
     /// <returns>The one page-owned completed-render-frame wait.</returns>
     private IEnumerator CaptureFrame()
@@ -149,8 +167,7 @@ public sealed class GrowthPopupBackdrop : MonoBehaviour
             ScreenCapture.CaptureScreenshotIntoRenderTexture(full);
             Graphics.Blit(full, surface);
             snapshot.texture = surface;
-            snapshot.uvRect = SystemInfo.graphicsUVStartsAtTop
-                ? new Rect(0, 1, 1, -1) : new Rect(0, 0, 1, 1);
+            FitBackdrop();
             if (parentCanvas)
             {
                 canvasEnabled = parentCanvas.enabled;
@@ -178,6 +195,13 @@ public sealed class GrowthPopupBackdrop : MonoBehaviour
         }
 
         presentationReady?.Invoke();
+    }
+
+    /// <summary>Retains full-screen coverage when an open popup's viewport changes without recapturing its frame.</summary>
+    private void OnRectTransformDimensionsChange()
+    {
+        if (isActiveAndEnabled && (capture != null || surface))
+            FitBackdrop();
     }
 
     /// <summary>Handles forced removal as well as the framework's normal close path.</summary>

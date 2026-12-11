@@ -74,7 +74,6 @@ public static class MiniwowBattleMapCellSetup
             foreach (var target in targets.Values) target.SetAsLastSibling();
 
             var metadata = root.GetComponent<Metadata>();
-            Bind("detailTitle", targets["Name"].GetComponent<Text>());
             Bind("stageName", targets["SubName"].GetComponent<Text>());
             var animation = cell.GetComponent<Animation>();
             if (!animation) animation = cell.gameObject.AddComponent<Animation>();

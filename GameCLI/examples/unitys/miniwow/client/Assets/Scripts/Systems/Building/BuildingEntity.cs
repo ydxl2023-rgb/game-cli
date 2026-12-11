@@ -175,7 +175,8 @@ public sealed class BuildingEntity : XEntity
     internal bool Upgrade(HomeVillageSave next, int buildingId, TaskCollectionEntity tasks, int expectedLevel)
     {
         if (expectedLevel <= 0 || Level(buildingId) != expectedLevel
-            || GetUpgradeRequirement(buildingId, next.settlementLevel, tasks, next.passedStages) != null)
+            || GetUpgradeRequirement(buildingId, next.settlementLevel, tasks, next.passedStages,
+                next.explore.unlockedAreas) != null)
             return false;
 
         int target = buildingId * 1000 + Level(buildingId) + 1;

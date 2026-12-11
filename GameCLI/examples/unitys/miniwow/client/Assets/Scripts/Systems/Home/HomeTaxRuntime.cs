@@ -76,7 +76,9 @@ public sealed class HomeTaxRuntime
                 continue;
 
             if (home.village.IsInnServing(entry.heroId)
-                || home.village.IsHospitalServing(entry.heroId))
+                || home.village.IsHospitalServing(entry.heroId)
+                || home.village.IsGraveyardVisiting(entry.heroId)
+                || home.village.heroes.Find(entry.heroId).health <= 0)
             {
                 if (routes.TryGetValue(entry.heroId, out var paused))
                 {

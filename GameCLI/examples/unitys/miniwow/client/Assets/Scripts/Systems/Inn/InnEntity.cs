@@ -593,15 +593,15 @@ public sealed class InnEntity : XEntity
     /// <returns>Whether living ownership permits a rest intention.</returns>
     private static bool CanVisit(HomeVillageSave saved, int heroId)
     {
+        if (GraveyardEntity.IsVisiting(saved, heroId))
+            return false;
+
         if (heroId == saved.heroId)
-            return saved.recruitmentAcknowledged && saved.healthPercent > 0;
+            return saved.recruitmentAcknowledged && HeroEntity.ReadHealth(saved, heroId) > 0;
 
         if (!saved.recruit.heroes.Contains(heroId))
             return false;
 
-        int health = saved.recruit.health.TryGetValue(heroId, out int current)
-            ? current : Config.Excel.recruitHeroConfig[heroId].InitialHealthPercent;
-
-        return health > 0;
+        return HeroEntity.ReadHealth(saved, heroId) > 0;
     }
 }

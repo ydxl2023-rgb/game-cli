@@ -32,24 +32,24 @@ for prefix, name in (("Exit", "ExplorePoint"), ("Transfer", "TransferPoint")):
     for axis in "XYZ":
         assert math.isclose(setting[prefix + axis], point[axis.lower()], abs_tol=.0001)
 heroes = table("ExploreDispatchHero")
-# Hero 138 is one representative inn consumer, not the complete original roster.
-assert set(heroes) == {"125", "129", "133", "138"}
-assert len({row["ActorID"] for row in heroes.values()}) == 4
+# The delivered starter six and hero 138 share six concurrent original exploration places.
+assert set(heroes) == {"125", "127", "129", "133", "138", "139", "143"}
+assert len({row["ActorID"] for row in heroes.values()}) == 7
 assert heroes["125"]["ActorID"] == table("VillageSetting")["1"]["ActorID"]
-for identity in ("129", "133", "138"):
+for identity in ("127", "129", "133", "138", "139", "143"):
     assert heroes[identity]["ActorID"] == table("RecruitHero")[identity]["ActorID"]
-for axis in "XYZ":
-    assert math.isclose(heroes["138"]["Return" + axis], table("RecruitHero")["138"]["End" + axis], abs_tol=.000001)
+    for axis in "XYZ":
+        assert math.isclose(heroes[identity]["Return" + axis], table("RecruitHero")[identity]["End" + axis], abs_tol=.000001)
 definitions = table("ExploreDispatchEvent")
-assert set(definitions) == {"2", "3", "4"}
+assert set(definitions) == {str(identity) for identity in events}
 for row in definitions.values():
     source = events[row["ID"]]
-    assert row["AreaID"] == source["AreaId"] == setting["AreaID"]
+    assert row["AreaID"] == source["AreaId"]
     assert row["EventType"] == source["EventType"]["value"]
     assert row["Weight"] == source["Weight"] > 0
     assert math.isclose(row["ExecuteSeconds"], native["AdventureEventExecuteTime"][source["EventType"]["name"]] / 1000, abs_tol=.000001)
-print(json.dumps({"passed": True, "sourceHeroes": len(heroes), "gatheringEvents": len(definitions),
+print(json.dumps({"passed": True, "sourceHeroes": len(heroes), "configuredEvents": len(definitions),
                   "nativeCapacity": 6, "nativeInitialPower": 5, "offlineEventPowerCost": 1,
-                  "heroScope": "Configured representative consumers, not the complete original roster",
+                  "heroScope": "Delivered starter six and hero 138; six concurrent journeys, not every original hero",
                   "representativeHero138": True,
-                  "passiveCombatAndRewardsImplemented": False}))
+                  "scope": "Configuration only; full exploration source validation owns hunting and region output."}))

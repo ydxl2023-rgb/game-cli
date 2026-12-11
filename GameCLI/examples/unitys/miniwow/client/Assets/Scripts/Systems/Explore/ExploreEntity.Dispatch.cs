@@ -33,6 +33,9 @@ public sealed partial class ExploreEntity
         }
         if (paused || saved.explore.IsAway())
             return false;
+        if (dispatches != null && dispatches.Values.Count(hero => hero.phase != ExploreDispatchPhase.Home)
+            >= setting.MaxHeroes)
+            return false;
 
         foreach (var definition in Config.Excel.exploreDispatchHeroConfig.Values)
         {
@@ -100,24 +103,35 @@ public sealed partial class ExploreEntity
                     }
                     else if (hero.phase == ExploreDispatchPhase.Executing)
                     {
-                        int consumed = hero.stamina - hero.pendingStamina;
-                        hero.stamina = hero.pendingStamina;
-                        if (hero.heroId == next.heroId)
-                            next.energyPercent = Math.Max(0, next.energyPercent
-                                - consumed * 100 / hero.staminaCapacity);
                         var completed = Config.Excel.exploreDispatchEventConfig[hero.eventId];
-                        int type = completed.EventType;
-                        next.explore.counts.TryGetValue(type, out long count);
-                        next.explore.counts[type] = checked(count + 1);
-                        if (completed.RewardItemID != 0 && completed.RewardAmount > 0)
+                        string receipt = hero.dispatchId + ":" + hero.sequence;
+                        if (next.explore.eventReceipts.Add(receipt))
                         {
-                            next.items.TryGetValue(completed.RewardItemID, out long amount);
-                            next.items[completed.RewardItemID] = checked(amount + completed.RewardAmount);
+                            int consumed = hero.stamina - hero.pendingStamina;
+                            hero.stamina = hero.pendingStamina;
+                            if (hero.heroId == next.heroId)
+                                next.energyPercent = Math.Max(0, next.energyPercent
+                                    - consumed * 100 / hero.staminaCapacity);
+
+                            if (hero.hunting != null)
+                                next.healthPoints[hero.heroId] = hero.hunting.healthAfter;
+
+                            int type = completed.EventType;
+                            next.explore.counts.TryGetValue(type, out long count);
+                            next.explore.counts[type] = checked(count + 1);
+                            if (completed.RewardItemID != 0 && completed.RewardAmount > 0)
+                            {
+                                next.items.TryGetValue(completed.RewardItemID, out long amount);
+                                next.items[completed.RewardItemID] = checked(amount + completed.RewardAmount);
+                            }
+
+                            DiscoverRandomEvent(next, hero.areaId, hero.targetX, hero.targetY);
                         }
 
-                        DiscoverRandomEvent(next, hero.areaId, hero.targetX, hero.targetY);
-                        if (hero.stamina > 0)
-                            BeginMapMove(hero, boundary, new Vector2(hero.targetX, hero.targetY));
+                        if (hero.stamina > 0 && HeroEntity.ReadHealth(next, hero.heroId) * 100
+                            > HeroEntity.ReadMaxHealth(next, hero.heroId) * 80
+                            && hero.areaId == ReadCurrentArea(next))
+                            BeginMapMove(next, hero, boundary, new Vector2(hero.targetX, hero.targetY));
                         else
                             BeginMapReturn(hero, boundary);
                     }
@@ -161,16 +175,18 @@ public sealed partial class ExploreEntity
                 hero = new ExploreDispatchSave
                 {
                     heroId = definition.ID,
-                    areaId = setting.AreaID,
-                    staminaCapacity = setting.InitialPower,
-                    seed = Guid.NewGuid().GetHashCode()
+                    areaId = ReadCurrentArea(next),
+                    staminaCapacity = setting.InitialPower
                 };
 
                 next.explore.dispatches.Add(hero.heroId, hero);
             }
             hero.stamina = power;
+            hero.areaId = ReadCurrentArea(next);
+            hero.hunting = null;
             hero.phase = ExploreDispatchPhase.Departing;
             hero.dispatchId = Guid.NewGuid().ToString("N");
+            hero.seed = Guid.NewGuid().GetHashCode();
             hero.startedTicks = now;
             hero.endTicks = 0;
             hero.sequence = 0;
@@ -196,7 +212,7 @@ public sealed partial class ExploreEntity
 
         if (phase == ExploreDispatchPhase.Departing)
         {
-            BeginMapMove(hero, now, new Vector2(345, 698));
+            BeginMapMove(next, hero, now, new Vector2(345, 698));
 
             return true;
         }
@@ -245,6 +261,15 @@ public sealed partial class ExploreEntity
             {
                 heroId = hero.heroId,
                 areaId = hero.areaId,
+                dispatchId = hero.dispatchId,
+                eventId = hero.eventId,
+                phase = hero.phase,
+                startedTicks = hero.startedTicks,
+                endTicks = hero.endTicks,
+                remainingSeconds = (float)Math.Max(0, (hero.endTicks - now) / (double)TimeSpan.TicksPerSecond),
+                health = HeroEntity.ReadHealth(saved, hero.heroId),
+                maxHealth = HeroEntity.ReadMaxHealth(saved, hero.heroId),
+                hunting = hero.hunting,
                 position = position,
                 state = hero.phase == ExploreDispatchPhase.Moving ? ExploreMapHeroState.Move
                     : hero.phase == ExploreDispatchPhase.LeavingMap ? ExploreMapHeroState.None : hero.eventState,
@@ -260,22 +285,21 @@ public sealed partial class ExploreEntity
     /// <returns>Whether that hero is healthy and free of mutually exclusive services.</returns>
     private static bool Eligible(HomeVillageSave saved, int heroId)
     {
-        if (InnEntity.IsVisiting(saved, heroId) || HospitalEntity.IsVisiting(saved, heroId))
+        if (InnEntity.IsVisiting(saved, heroId) || HospitalEntity.IsVisiting(saved, heroId)
+            || GraveyardEntity.IsVisiting(saved, heroId))
             return false;
 
         if (saved.tax.entries.Values.Any(entry => entry.heroId == heroId && entry.tax > 0 && !entry.submitted))
             return false;
 
         if (heroId == saved.heroId)
-            return saved.recruitmentAcknowledged && HeroEntity.ReadHealth(saved, heroId) > 80;
+            return saved.recruitmentAcknowledged
+                && HeroEntity.ReadHealth(saved, heroId) * 100 > HeroEntity.ReadMaxHealth(saved, heroId) * 80;
 
         if (!saved.recruit.heroes.Contains(heroId))
             return false;
 
-        int health = saved.recruit.health.TryGetValue(heroId, out int current)
-            ? current : Config.Excel.recruitHeroConfig[heroId].InitialHealthPercent;
-
-        return health > 80;
+        return HeroEntity.ReadHealth(saved, heroId) * 100 > HeroEntity.ReadMaxHealth(saved, heroId) * 80;
     }
 
     /// <summary>Converts actual primary energy or initializes a newly deployed recruit's source power.</summary>
@@ -307,11 +331,12 @@ public sealed partial class ExploreEntity
             || phase == ExploreDispatchPhase.LeavingMap;
     }
 
-    /// <summary>Chooses a configured local gathering response and freezes the source-derived random path.</summary>
+    /// <summary>Chooses a configured event response and freezes the current journey's source-derived random path.</summary>
+    /// <param name="saved">Detached transaction containing actual hero and equipment inputs.</param>
     /// <param name="hero">Detached dispatch being advanced.</param>
     /// <param name="now">Accepted event boundary in UTC ticks.</param>
     /// <param name="origin">Current native map position.</param>
-    private static void BeginMapMove(ExploreDispatchSave hero, long now, Vector2 origin)
+    private static void BeginMapMove(HomeVillageSave saved, ExploreDispatchSave hero, long now, Vector2 origin)
     {
         var setting = Config.Excel.exploreDispatchSettingConfig[1];
         var random = new System.Random(unchecked(hero.seed + hero.sequence++));
@@ -328,6 +353,8 @@ public sealed partial class ExploreEntity
             break;
         }
         hero.eventId = selected.ID;
+        hero.hunting = selected.EventType == (int)ExploreEventKind.Hunting
+            ? FightResolver.ResolveHunting(saved, hero.heroId, selected, hero.dispatchId + ":" + hero.sequence) : null;
         hero.eventState = EventState(selected.EventType);
         hero.pendingStamina = Math.Max(0, hero.stamina - setting.EventPowerCost);
         float angle = (float)random.NextDouble() * Mathf.PI * 2;

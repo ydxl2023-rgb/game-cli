@@ -24,6 +24,10 @@ public enum ExploreDispatchPhase
 /// <summary>Detached persisted state of one real dispatch, using plain numeric coordinates.</summary>
 public sealed class ExploreDispatchSave
 {
+    /// <summary>Frozen accepted hunting input and output, absent for gathering or old saves.</summary>
+    public ExploreHuntingSave hunting
+    { get; set; }
+
     /// <summary>Stable owned hero configuration identity.</summary>
     public int heroId
     { get; set; }

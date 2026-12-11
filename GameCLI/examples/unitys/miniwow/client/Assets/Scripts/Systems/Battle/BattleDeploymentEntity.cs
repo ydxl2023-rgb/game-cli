@@ -283,7 +283,8 @@ public sealed class BattleDeploymentEntity
     /// <returns>Whether this hero may newly deploy or gather.</returns>
     public static bool IsEligible(HomeVillageSave saved, HeroEntity hero)
     {
-        return hero != null && hero.configurationId > 0 && hero.healthPercent > 0 && hero.healthPercent <= 100
+        return hero != null && hero.configurationId > 0 && HeroEntity.ReadHealth(saved, hero.configurationId) > 0
+            && !GraveyardEntity.IsVisiting(saved, hero.configurationId)
             && !HospitalEntity.IsServing(saved, hero.configurationId)
             && !(saved.explore.IsAway()
                 && Config.Excel.exploreJourneyConfig[saved.explore.journeyId].HeroID == hero.configurationId)

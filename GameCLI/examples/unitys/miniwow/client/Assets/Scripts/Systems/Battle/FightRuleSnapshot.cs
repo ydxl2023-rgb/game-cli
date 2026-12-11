@@ -71,6 +71,23 @@ internal sealed class FightRuleSnapshot
         attributes = Copy(owned.ToDictionary(row => row.heroId, row => row));
     }
 
+    /// <summary>Captures the existing v3 rule and original models for a single exploration encounter.</summary>
+    /// <param name="definition">Actual original exploration event.</param>
+    /// <param name="owned">The event owner's real original-unit attributes.</param>
+    /// <param name="receiptId">Unique accepted dispatch event identity.</param>
+    internal FightRuleSnapshot(Config.ExploreDispatchEvent definition, BlacksmithAttributes owned, string receiptId)
+    {
+        mode = FightMode.Hunting;
+        eventId = receiptId;
+        defId = definition.ID;
+        rule = Copy(Config.Excel.fightRuleConfig[Config.Excel.exploreDispatchSettingConfig[1].HuntingRuleID]);
+        lanes = Array.Empty<Config.FightLane>();
+        waves = Array.Empty<Config.FightWave>();
+        models = Copy(Config.Excel.fightModelConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        plays = Copy(Config.Excel.fightPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        attributes = Copy(new Dictionary<int, BlacksmithAttributes> { { owned.heroId, owned } });
+    }
+
     /// <summary>Captures the actual exploration event and village tax with the random encounter.</summary>
     /// <param name="stageId">Configured random battle.</param>
     /// <param name="owned">Actual equipment attribute inputs.</param>

@@ -12,7 +12,7 @@ public enum ExploreUpgradeStatus
     Insufficient,
     /// <summary>The displayed current row no longer matches the saved level.</summary>
     Stale,
-    /// <summary>This stage does not implement the requested transition.</summary>
+    /// <summary>The area is locked, not current, or its configured feature gate is unmet.</summary>
     Unavailable
 }
 
@@ -50,7 +50,8 @@ public sealed partial class ExploreEntity
     public ExploreUpgradeStatus UpgradeLevel(HomeVillageSave next, int areaId, int expectedCurrentId)
     {
         var current = ReadLevel(next, areaId);
-        if (current == null || !next.receipts.Contains(current.RequiredTaskID))
+        if (current == null || areaId != ReadCurrentArea(next) || !IsAreaUnlocked(next, areaId)
+            || current.RequiredTaskID != 0 && !next.receipts.Contains(current.RequiredTaskID))
             return ExploreUpgradeStatus.Unavailable;
         if (current.ID != expectedCurrentId)
             return ExploreUpgradeStatus.Stale;

@@ -85,6 +85,81 @@ public static class MiniwowBattleSceneSetup
                 File.WriteAllText(result, "ok");
                 return;
             }
+            if (operation == "explore-map-details-plan" || operation == "explore-map-details-native")
+            {
+                File.WriteAllText(result, MiniwowExploreWorldSetup.InstallMapDetails(
+                    operation == "explore-map-details-plan"));
+
+                return;
+            }
+            if (operation == "explore-map-rebind-plan" || operation == "explore-map-rebind-native")
+            {
+                File.WriteAllText(result, MiniwowExploreWorldSetup.RebindMapDetails(
+                    operation == "explore-map-rebind-plan"));
+
+                return;
+            }
+            if (operation == "explore-map-geometry-plan" || operation == "explore-map-geometry-native")
+            {
+                File.WriteAllText(result, MiniwowExploreWorldSetup.RepairMapDetailGeometry(
+                    operation == "explore-map-geometry-plan"));
+
+                return;
+            }
+            if (operation == "explore-map-region-plan" || operation == "explore-map-region-native")
+            {
+                File.WriteAllText(result, MiniwowExploreWorldSetup.RepairMapRegionEntry(
+                    operation == "explore-map-region-plan"));
+
+                return;
+            }
+            if (operation == "explore-page-roots-plan" || operation == "explore-page-roots-native")
+            {
+                File.WriteAllText(result, MiniwowExploreWorldSetup.RepairPageRoots(
+                    operation == "explore-page-roots-plan"));
+
+                return;
+            }
+            if (operation == "explore-cloud-presentation-plan" || operation == "explore-cloud-presentation-native")
+            {
+                File.WriteAllText(result, MiniwowExploreWorldSetup.RepairCloudPresentation(
+                    operation == "explore-cloud-presentation-plan"));
+
+                return;
+            }
+            if (operation == "explore-bigmap-plan" || operation == "explore-bigmap-native")
+            {
+                File.WriteAllText(result, MiniwowExploreWorldSetup.InstallBigMap(operation == "explore-bigmap-plan"));
+
+                return;
+            }
+            if (operation == "explore-supplement-plan" || operation == "explore-supplement-native")
+            {
+                File.WriteAllText(result, MiniwowExploreWorldSetup.InstallSupplement(
+                    operation == "explore-supplement-plan"));
+
+                return;
+            }
+            if (operation == "explore-preview-plan" || operation == "explore-preview-native")
+            {
+                File.WriteAllText(result, MiniwowExploreWorldSetup.InstallPreview(
+                    operation == "explore-preview-plan"));
+
+                return;
+            }
+            if (operation == "explore-preview-inspect")
+            {
+                File.WriteAllText(result, MiniwowExploreWorldSetup.InspectPreviewItem());
+
+                return;
+            }
+            if (operation == "explore-selection-plan" || operation == "explore-selection-native")
+            {
+                File.WriteAllText(result, MiniwowExploreWorldSetup.InstallSelection(
+                    operation == "explore-selection-plan"));
+
+                return;
+            }
             if (operation == "result-native-plan" || operation == "result-native")
             {
                 File.WriteAllText(result, MiniwowBattleResultSetup.Install(operation == "result-native-plan"));

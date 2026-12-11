@@ -77,6 +77,10 @@ public sealed class BattleMapRosterView : MonoBehaviour
     [SerializeField]
     private Sprite[] portraitBackings;
 
+    /// <summary>Original selected hero event detail with its private scene and source model choreography.</summary>
+    [SerializeField]
+    private ExploreEventDetailView eventDetail;
+
     /// <summary>Actual selected identity, retained through refreshes and reordered snapshots.</summary>
     private int selectedId;
 
@@ -95,6 +99,14 @@ public sealed class BattleMapRosterView : MonoBehaviour
     {
         if (slot >= 0 && slot < explorers.Length)
             SelectHero(explorers[slot].heroId);
+    }
+
+    /// <summary>Reads the actual initialized source scene instead of assuming selection implies readiness.</summary>
+    /// <param name="area">Region whose actual native resources are required.</param>
+    /// <returns>Whether the native event scene has actually been instantiated for that region.</returns>
+    public bool IsDetailReady(int area)
+    {
+        return eventDetail && eventDetail.IsAreaReady(area);
     }
 
     /// <summary>Refreshes the visible roster without changing hero ownership or battle selection.</summary>
@@ -152,6 +164,9 @@ public sealed class BattleMapRosterView : MonoBehaviour
             markers[index].Show(explorer, rawPortraits[modelIndex], portraitQualities[modelIndex],
                 Config.Excel.fightModelConfig[explorer.heroId].TradeType, explorer.heroId == selectedId, SelectHero);
         }
+        if (eventDetail)
+            eventDetail.Show(current.FirstOrDefault(hero => hero.heroId == selectedId
+                && hero.areaId == areaId), areaId);
     }
 
     /// <summary>Updates local map selection by stable hero identity.</summary>

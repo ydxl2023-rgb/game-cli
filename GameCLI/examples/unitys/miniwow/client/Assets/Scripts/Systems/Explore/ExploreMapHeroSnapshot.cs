@@ -43,4 +43,40 @@ public sealed class ExploreMapHeroSnapshot
     /// <summary>Capacity using the same unit as the actual energy numerator.</summary>
     public int staminaCapacity
     { get; set; }
+
+    /// <summary>Actual durable departure identity, independent from page selection.</summary>
+    public string dispatchId
+    { get; set; }
+
+    /// <summary>Original configured event identity frozen by this journey step.</summary>
+    public int eventId
+    { get; set; }
+
+    /// <summary>Durable phase whose clock drives presentation without committing a result.</summary>
+    public ExploreDispatchPhase phase
+    { get; set; }
+
+    /// <summary>Actual current phase start in UTC ticks.</summary>
+    public long startedTicks
+    { get; set; }
+
+    /// <summary>Actual current phase deadline in UTC ticks.</summary>
+    public long endTicks
+    { get; set; }
+
+    /// <summary>Remaining current-phase time at this detached capture.</summary>
+    public float remainingSeconds
+    { get; set; }
+
+    /// <summary>Actual persistent health in original attribute units.</summary>
+    public long health
+    { get; set; }
+
+    /// <summary>Actual maximum health in the same original units.</summary>
+    public long maxHealth
+    { get; set; }
+
+    /// <summary>Frozen local hunting outcome; presentation never resolves or commits this result.</summary>
+    public ExploreHuntingSave hunting
+    { get; set; }
 }

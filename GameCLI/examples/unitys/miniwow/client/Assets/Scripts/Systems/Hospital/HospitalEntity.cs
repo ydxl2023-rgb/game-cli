@@ -20,6 +20,15 @@ public enum HospitalVisitPhase
     Complete
 }
 
+/// <summary>Unit of the frozen completion feedback, independent from the hero's unique actual health.</summary>
+public enum HospitalRecoveryUnit
+{
+    /// <summary>Historical completion archives recorded percentage points.</summary>
+    LegacyPercent,
+    /// <summary>New completions record original-attribute integer health.</summary>
+    ActualHealth
+}
+
 /// <summary>Actual cause of an unpaid service wait.</summary>
 public enum HospitalWaitReason
 {
@@ -77,7 +86,11 @@ public sealed class HospitalVisitSave
     { get; set; }
 
     /// <summary>Actual recovered units after the capacity limit.</summary>
-    public int recoveredHealth
+    public long recoveredHealth
+    { get; set; }
+
+    /// <summary>Frozen feedback unit; missing legacy fields retain their original percentage display.</summary>
+    public HospitalRecoveryUnit recoveredHealthUnit
     { get; set; }
 
 
@@ -269,9 +282,10 @@ public sealed class HospitalEntity : XEntity
     /// <returns>Whether a new visit was accepted.</returns>
     internal static bool Request(HomeVillageSave next, int heroId, bool firstTreatment = false)
     {
-        int health = HeroEntity.ReadHealth(next, heroId);
+        long health = HeroEntity.ReadHealth(next, heroId);
+        long maximum = HeroEntity.ReadMaxHealth(next, heroId);
         if (!CanVisit(next, heroId) || next.explore.IsAway(heroId) || InnEntity.IsServing(next, heroId)
-            || health >= 100 || health > 80 && !(firstTreatment && heroId == next.heroId)
+            || health >= maximum || health * 100 > maximum * 80 && !(firstTreatment && heroId == next.heroId)
             || next.hospital.visits.TryGetValue(heroId, out var previous)
             && previous.phase != HospitalVisitPhase.Complete)
             return false;
@@ -386,6 +400,7 @@ public sealed class HospitalEntity : XEntity
             {
                 long treatments = checked(next.hospital.treatments + 1);
                 visit.recoveredHealth = HeroEntity.RecoverHealth(next, visit.heroId, visit.recoveryPercent);
+                visit.recoveredHealthUnit = HospitalRecoveryUnit.ActualHealth;
                 next.hospital.treatmentReceipts.Add(visit.visitId);
                 next.hospital.treatments = treatments;
                 if (visit.heroId == next.heroId)
@@ -493,7 +508,7 @@ public sealed class HospitalEntity : XEntity
             return HospitalWaitReason.Locked;
 
         if (!CanVisit(next, visit.heroId) || next.explore.IsAway(visit.heroId)
-            || HeroEntity.ReadHealth(next, visit.heroId) >= 100
+            || HeroEntity.ReadHealth(next, visit.heroId) >= HeroEntity.ReadMaxHealth(next, visit.heroId)
             || InnEntity.IsServing(next, visit.heroId))
             return HospitalWaitReason.Busy;
 
@@ -618,6 +633,6 @@ public sealed class HospitalEntity : XEntity
             return false;
 
         return (heroId != saved.heroId || saved.recruitmentAcknowledged)
-            && HeroEntity.ReadHealth(saved, heroId) > 0;
+            && HeroEntity.ReadHealth(saved, heroId) > 0 && !GraveyardEntity.IsVisiting(saved, heroId);
     }
 }
