@@ -12,6 +12,7 @@ propBuildingConfig = {
 	[99997]:{ID:99997,NumID:99997,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/gryphon_1286",MaxHp:1000,Defense:10,CampId:1},
 	[99996]:{ID:99996,NumID:99996,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/pavilion_building-60019-6ee9c9e9301a0aa97d23",MaxHp:1000,Defense:10,CampId:1},
 	[99995]:{ID:99995,NumID:99995,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/rubble_building-60016-6034b8473a1e7dfc69d3",MaxHp:1000,Defense:10,CampId:1},
-	[99994]:{ID:99994,NumID:99994,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/rubble_building-60003-83a4ac9a4dcd4df8bae3",MaxHp:1000,Defense:10,CampId:1}
+	[99994]:{ID:99994,NumID:99994,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/rubble_building-60003-83a4ac9a4dcd4df8bae3",MaxHp:1000,Defense:10,CampId:1},
+	[99993]:{ID:99993,NumID:99993,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/fire_850",MaxHp:1000,Defense:10,CampId:1}
 
 }

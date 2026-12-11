@@ -8,6 +8,9 @@ namespace Oathx.Battle.Render
         /// <summary>Original renderers receiving private visual overrides.</summary>
         private readonly Renderer[] renderers;
 
+        /// <summary>Operational effects hidden when the building has no health.</summary>
+        private readonly Transform effects;
+
         /// <summary>Original material colors by renderer and material slot.</summary>
         private readonly Color[][] colors;
 
@@ -25,7 +28,12 @@ namespace Oathx.Battle.Render
         /// <param name="bounds">Original world renderer bounds before adding presentation objects.</param>
         public BuildingShape(GameObject instance, Bounds bounds) : base(instance)
         {
-            renderers = instance.GetComponentsInChildren<Renderer>(true);
+            renderers = instance.GetComponentsInChildren<MeshRenderer>(true);
+            effects = new GameObject("BuildingEffects").transform;
+            effects.SetParent(instance.GetComponentInChildren<MeshFilter>().transform, false);
+            foreach (var fire in instance.GetComponentsInChildren<CampfireView>(true))
+                fire.transform.SetParent(effects, true);
+
             colors = new Color[renderers.Length][];
             for (int i = 0; i < renderers.Length; i++)
             {
@@ -72,6 +80,7 @@ namespace Oathx.Battle.Render
         /// <param name="maximum">Maximum health.</param>
         public override void SetHealth(float current, float maximum)
         {
+            effects.gameObject.SetActive(current > 0f);
             float brightness = current <= 0f ? 0.25f : Mathf.Lerp(0.6f, 1f, Mathf.Clamp01(current / maximum));
             for (int i = 0; i < renderers.Length; i++)
             {

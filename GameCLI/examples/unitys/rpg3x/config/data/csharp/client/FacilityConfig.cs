@@ -115,6 +115,12 @@ namespace Config
         public List<string> RepairHidePaths { get; private set; }
 
         /// <summary>
+        /// NpcName
+        /// </summary>
+        [JsonProperty]
+        public string NpcName { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (Facility exists)

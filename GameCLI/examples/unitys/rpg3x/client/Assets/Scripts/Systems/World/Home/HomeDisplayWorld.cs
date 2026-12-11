@@ -131,6 +131,10 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             npc.Dispose();
 
         facilityNpcs.Clear();
+        foreach (var name in npcNames.Values)
+            name.Dispose();
+
+        npcNames.Clear();
         facilityBounds.Clear();
         foreach (var repair in facilityRepairs.Values)
             repair.Dispose();
@@ -163,6 +167,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     public override void Update(float deltaTime, float interpolation)
     {
         base.Update(deltaTime, interpolation);
+
+        if (state == DisplayWorldState.Running || state == DisplayWorldState.Ready)
+            UpdateNpcNames();
 
         if (state == DisplayWorldState.Running)
         {
@@ -295,7 +302,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             var parts = row.ScenePath.Split(new[] { '/' }, 2);
             var sceneRoot = scene.GetRootGameObjects().Single(value => value.name == parts[0]).transform;
             var target = parts.Length == 1 ? sceneRoot : sceneRoot.Find(parts[1]);
-            var renderers = target.GetComponentsInChildren<Renderer>(true);
+            var renderers = target.GetComponentsInChildren<MeshRenderer>(true);
             var bounds = renderers[0].bounds;
             foreach (var renderer in renderers)
                 bounds.Encapsulate(renderer.bounds);
@@ -350,7 +357,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         gridView = new HomeGridView(map, root.transform);
         gridView.Update(hero.transform.position);
         PrepareBuildings();
-        yield return PrepareFacilities();
+        yield return PrepareFacilities(camera.GetComponent<Camera>());
         if (state != DisplayWorldState.Loading)
             yield break;
 
