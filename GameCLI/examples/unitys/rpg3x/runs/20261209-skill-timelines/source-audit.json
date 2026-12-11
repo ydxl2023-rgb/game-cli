@@ -1,0 +1,1353 @@
+{
+  "swordShield": [
+    {
+      "animation": "Attack1",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\Animations\\SwordShield\\Boy01@Attack1.fbx",
+      "events": [
+        {
+          "time": "0",
+          "function": "OnAnimationAttackWarnStart",
+          "data": "Attack1",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "069486787384d1a4388699c15b8b66cf",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\EventObject\\Warn\\Attack1.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 57e62688d10956c478b0eeb3d39e09ec, type: 3}\n  m_Name: Attack1\n  m_EditorClassIdentifier: \n  AssetGUID: \n  material: {fileID: 2100000, guid: 706c072ffe33ef049be59f0b89a61904, type: 2}\n",
+          "references": [
+            {
+              "guid": "57e62688d10956c478b0eeb3d39e09ec",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XScriptable\\XAttackWarnFrameObject.cs"
+            },
+            {
+              "guid": "706c072ffe33ef049be59f0b89a61904",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Materials\\Common\\AttackWarn.mat"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        },
+        {
+          "time": "0",
+          "function": "OnAnimationSound",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "9c9c82bdb065047409b16c8e47f75104",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Audio\\Fight\\Sword\\jian_qing.prefab",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1 &3586576558222503973\nGameObject:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  serializedVersion: 6\n  m_Component:\n  - component: {fileID: 7770506174688941171}\n  - component: {fileID: 3077120102118618182}\n  m_Layer: 0\n  m_Name: jian_qing\n  m_TagString: Untagged\n  m_Icon: {fileID: 0}\n  m_NavMeshLayer: 0\n  m_StaticEditorFlags: 0\n  m_IsActive: 1\n--- !u!4 &7770506174688941171\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 3586576558222503973}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n--- !u!114 &3077120102118618182\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 3586576558222503973}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 8c074da9350cf5c41a68745ae9d869ac, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  clip: {fileID: 8300000, guid: 119dcbe1c30b5374eaa2939dde1b6260, type: 3}\n  loop: 0\n",
+          "references": [
+            {
+              "guid": "119dcbe1c30b5374eaa2939dde1b6260",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Audio\\Fight\\Sword\\jian_qing.ogg"
+            },
+            {
+              "guid": "8c074da9350cf5c41a68745ae9d869ac",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XAudioComponent.cs"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [
+              "0"
+            ],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        },
+        {
+          "time": "0.3",
+          "function": "OnAnimationAttackWarnEnd",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": null,
+          "path": null,
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        },
+        {
+          "time": "0.36666667",
+          "function": "OnAnimationEffect",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "538858f466759c24dbc684aaf956b0ba",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\skills\\sword01_attack01.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack01\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack01\n  linkBone: 6\n  follow: 1\n",
+          "references": [
+            {
+              "guid": "d0543e0a9006e6241bac360f98a53d8f",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XEffect\\XEffectConfigObject.cs"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [
+              "6"
+            ],
+            "follow": [
+              "1"
+            ],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          },
+          "effectPaths": [
+            "effects/prefabs/skills/sword01_attack01"
+          ],
+          "prefabSettings": [
+            {
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\Prefabs\\Skills\\Sword01_Attack01.prefab",
+              "component": "m_Script: {fileID: 11500000, guid: bbf9ca70eef4cce40809ae425a1ac0a7, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  gid: 0\n  owner: {fileID: 0}\n  resPath: \n  forceUnfollow: 0\n  isOneShot: 1\n  keepLooping: 0\n  playTime: 5\n  triggerNextTime: 3\n  autoDestroy: 1\n"
+            }
+          ]
+        },
+        {
+          "time": "0.36666667",
+          "function": "OnAnimationAttackStart",
+          "data": "Attack1",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "f8046bb56fdc8f24ab9e2847b839f0fa",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\EventObject\\Attack\\Attack1.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: dcc4204cf89318743be63602be83845a, type: 3}\n  m_Name: Attack1\n  m_EditorClassIdentifier: \n  AssetGUID: \n  bone: 0\n  position: {x: 0, y: 0, z: 0}\n  rotation: {x: 0, y: 0, z: 0, w: 0}\n  range: 0\n  checkType: 0\n  bulletPrefab: {fileID: 0}\n  fireNogType: 0\n  fireOffset: {x: 0, y: 0, z: 0}\n  blur: 0\n  blurDist: 0.1\n  blurStrength: 3.5\n  blurFrame: 3\n  react:\n    hitAudioClip: {fileID: 9076992761133982965, guid: 8c8653157e88bf147a9155567f5efbc5,\n      type: 3}\n    hitEffects:\n    - {fileID: 11400000, guid: cafde15df067a944695c867bfd5a4676, type: 2}\n    hitGround: 0\n    hitAir: 0\n    hitBlock: 2\n",
+          "references": [
+            {
+              "guid": "8c8653157e88bf147a9155567f5efbc5",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Audio\\Fight\\Sword\\hit.prefab"
+            },
+            {
+              "guid": "dcc4204cf89318743be63602be83845a",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XScriptable\\XAttackFrameObject.cs"
+            },
+            {
+              "guid": "cafde15df067a944695c867bfd5a4676",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\common\\effect_hit.asset"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [
+              "0"
+            ],
+            "checkType": [
+              "0"
+            ],
+            "blur": [
+              "0"
+            ],
+            "blurDist": [
+              "0.1"
+            ],
+            "blurStrength": [
+              "3.5"
+            ],
+            "blurFrame": [
+              "3"
+            ]
+          }
+        },
+        {
+          "time": "0.5",
+          "function": "OnAnimationAttackEnd",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": null,
+          "path": null,
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        }
+      ],
+      "clipImporterFields": {
+        "firstFrame": [
+          "0"
+        ],
+        "lastFrame": [
+          "15"
+        ],
+        "loopTime": [
+          "0"
+        ],
+        "cycleOffset": [
+          "0"
+        ]
+      }
+    },
+    {
+      "animation": "Attack2",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\Animations\\SwordShield\\Boy01@Attack2.fbx",
+      "events": [
+        {
+          "time": "0",
+          "function": "OnAnimationSound",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "e0ba3296b4a1de949865c8eda87b8228",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Audio\\Fight\\Sword\\jian_qing2.prefab",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1 &5506060700280288616\nGameObject:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  serializedVersion: 6\n  m_Component:\n  - component: {fileID: 7495816309752934070}\n  - component: {fileID: 1955082340617364926}\n  m_Layer: 0\n  m_Name: jian_qing2\n  m_TagString: Untagged\n  m_Icon: {fileID: 0}\n  m_NavMeshLayer: 0\n  m_StaticEditorFlags: 0\n  m_IsActive: 1\n--- !u!4 &7495816309752934070\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 5506060700280288616}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n--- !u!114 &1955082340617364926\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 5506060700280288616}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 8c074da9350cf5c41a68745ae9d869ac, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  clip: {fileID: 8300000, guid: 8c4f7e028daca4f41aa57f2ccf79a73e, type: 3}\n  loop: 0\n",
+          "references": [
+            {
+              "guid": "8c074da9350cf5c41a68745ae9d869ac",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XAudioComponent.cs"
+            },
+            {
+              "guid": "8c4f7e028daca4f41aa57f2ccf79a73e",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Audio\\Fight\\Sword\\jian_qing2.ogg"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [
+              "0"
+            ],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        },
+        {
+          "time": "0.43333334",
+          "function": "OnAnimationAttackStart",
+          "data": "Attack2",
+          "floatParameter": "1",
+          "intParameter": "1",
+          "guid": "1917b848fe1a5b74f99f60f7e89f24c1",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\EventObject\\Attack\\Attack2.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: dcc4204cf89318743be63602be83845a, type: 3}\n  m_Name: Attack2\n  m_EditorClassIdentifier: \n  AssetGUID: \n  bone: 0\n  position: {x: 0, y: 0, z: 0}\n  rotation: {x: 0, y: 0, z: 0, w: 0}\n  range: 0\n  checkType: 0\n  bulletPrefab: {fileID: 0}\n  fireNogType: 0\n  fireOffset: {x: 0, y: 0, z: 0}\n  blur: 0\n  blurDist: 0.1\n  blurStrength: 3.5\n  blurFrame: 3\n  react:\n    hitAudioClip: {fileID: 3558766157504174777, guid: 63ae5fff82fcfa44f9c51d511e8aa4a8,\n      type: 3}\n    hitEffects:\n    - {fileID: 11400000, guid: cafde15df067a944695c867bfd5a4676, type: 2}\n    hitGround: 0\n    hitAir: 0\n    hitBlock: 2\n",
+          "references": [
+            {
+              "guid": "63ae5fff82fcfa44f9c51d511e8aa4a8",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Audio\\Fight\\Sword\\hit_cut02.prefab"
+            },
+            {
+              "guid": "dcc4204cf89318743be63602be83845a",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XScriptable\\XAttackFrameObject.cs"
+            },
+            {
+              "guid": "cafde15df067a944695c867bfd5a4676",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\common\\effect_hit.asset"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [
+              "0"
+            ],
+            "checkType": [
+              "0"
+            ],
+            "blur": [
+              "0"
+            ],
+            "blurDist": [
+              "0.1"
+            ],
+            "blurStrength": [
+              "3.5"
+            ],
+            "blurFrame": [
+              "3"
+            ]
+          }
+        },
+        {
+          "time": "0.5",
+          "function": "OnAnimationEffect",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "05840c8242010da4a8040deb7bc752c0",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\skills\\sword01_attack02.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack02\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack02\n  linkBone: 6\n  follow: 1\n",
+          "references": [
+            {
+              "guid": "d0543e0a9006e6241bac360f98a53d8f",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XEffect\\XEffectConfigObject.cs"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [
+              "6"
+            ],
+            "follow": [
+              "1"
+            ],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          },
+          "effectPaths": [
+            "effects/prefabs/skills/sword01_attack02"
+          ],
+          "prefabSettings": [
+            {
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\Prefabs\\Skills\\Sword01_Attack02.prefab",
+              "component": "m_Script: {fileID: 11500000, guid: bbf9ca70eef4cce40809ae425a1ac0a7, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  gid: 0\n  owner: {fileID: 0}\n  resPath: \n  forceUnfollow: 0\n  isOneShot: 1\n  keepLooping: 0\n  playTime: 5\n  triggerNextTime: 3\n  autoDestroy: 1\n"
+            }
+          ]
+        },
+        {
+          "time": "0.7",
+          "function": "OnAnimationAttackEnd",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": null,
+          "path": null,
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        }
+      ],
+      "clipImporterFields": {
+        "firstFrame": [
+          "0"
+        ],
+        "lastFrame": [
+          "15"
+        ],
+        "loopTime": [
+          "0"
+        ],
+        "cycleOffset": [
+          "0"
+        ]
+      }
+    },
+    {
+      "animation": "Attack3",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\Animations\\SwordShield\\Boy01@Attack3.fbx",
+      "events": [
+        {
+          "time": "0",
+          "function": "OnAnimationSound",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "d2b2c035f86b9c941ac032de84b48df4",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Audio\\Fight\\Sword\\jian_zhong.prefab",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1 &8702745495338494076\nGameObject:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  serializedVersion: 6\n  m_Component:\n  - component: {fileID: 3884326357188538038}\n  - component: {fileID: 3243673257361346992}\n  m_Layer: 0\n  m_Name: jian_zhong\n  m_TagString: Untagged\n  m_Icon: {fileID: 0}\n  m_NavMeshLayer: 0\n  m_StaticEditorFlags: 0\n  m_IsActive: 1\n--- !u!4 &3884326357188538038\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 8702745495338494076}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n--- !u!114 &3243673257361346992\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 8702745495338494076}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 8c074da9350cf5c41a68745ae9d869ac, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  clip: {fileID: 8300000, guid: 39005d4f2bfb21444816755a3afb81af, type: 3}\n  loop: 0\n",
+          "references": [
+            {
+              "guid": "8c074da9350cf5c41a68745ae9d869ac",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XAudioComponent.cs"
+            },
+            {
+              "guid": "39005d4f2bfb21444816755a3afb81af",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Audio\\Fight\\Sword\\jian_zhong.ogg"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [
+              "0"
+            ],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        },
+        {
+          "time": "0.32352942",
+          "function": "OnAnimationEffect",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "ac9e31db06647d94b8fe213ffd115c12",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\skills\\sword01_attack03.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack03\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack03\n  linkBone: 6\n  follow: 1\n",
+          "references": [
+            {
+              "guid": "d0543e0a9006e6241bac360f98a53d8f",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XEffect\\XEffectConfigObject.cs"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [
+              "6"
+            ],
+            "follow": [
+              "1"
+            ],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          },
+          "effectPaths": [
+            "effects/prefabs/skills/sword01_attack03"
+          ],
+          "prefabSettings": [
+            {
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\Prefabs\\Skills\\Sword01_Attack03.prefab",
+              "component": "m_Script: {fileID: 11500000, guid: bbf9ca70eef4cce40809ae425a1ac0a7, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  gid: 0\n  owner: {fileID: 0}\n  resPath: \n  forceUnfollow: 0\n  isOneShot: 1\n  keepLooping: 0\n  playTime: 5\n  triggerNextTime: 3\n  autoDestroy: 1\n"
+            }
+          ]
+        },
+        {
+          "time": "0.5",
+          "function": "OnAnimationAttackStart",
+          "data": "Attack3",
+          "floatParameter": "1",
+          "intParameter": "1",
+          "guid": "e02d4da8f766ca24ebc3d05c6584d25b",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\EventObject\\Attack\\Attack3.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: dcc4204cf89318743be63602be83845a, type: 3}\n  m_Name: Attack3\n  m_EditorClassIdentifier: \n  AssetGUID: \n  bone: 0\n  position: {x: 0, y: 0, z: 0}\n  rotation: {x: 0, y: 0, z: 0, w: 0}\n  range: 0\n  checkType: 0\n  bulletPrefab: {fileID: 0}\n  fireNogType: 0\n  fireOffset: {x: 0, y: 0, z: 0}\n  blur: 0\n  blurDist: 0.1\n  blurStrength: 3.5\n  blurFrame: 3\n  react:\n    hitAudioClip: {fileID: 6626291336572500672, guid: f890b3d58d6a48342a6e6f2c62ad871f,\n      type: 3}\n    hitEffects:\n    - {fileID: 11400000, guid: cafde15df067a944695c867bfd5a4676, type: 2}\n    hitGround: 3\n    hitAir: 0\n    hitBlock: 2\n",
+          "references": [
+            {
+              "guid": "dcc4204cf89318743be63602be83845a",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XScriptable\\XAttackFrameObject.cs"
+            },
+            {
+              "guid": "f890b3d58d6a48342a6e6f2c62ad871f",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Audio\\Fight\\Sword\\hit_cut03.prefab"
+            },
+            {
+              "guid": "cafde15df067a944695c867bfd5a4676",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\common\\effect_hit.asset"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [
+              "0"
+            ],
+            "checkType": [
+              "0"
+            ],
+            "blur": [
+              "0"
+            ],
+            "blurDist": [
+              "0.1"
+            ],
+            "blurStrength": [
+              "3.5"
+            ],
+            "blurFrame": [
+              "3"
+            ]
+          }
+        },
+        {
+          "time": "0.67647064",
+          "function": "OnAnimationAttackEnd",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": null,
+          "path": null,
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        }
+      ],
+      "clipImporterFields": {
+        "firstFrame": [
+          "0"
+        ],
+        "lastFrame": [
+          "17"
+        ],
+        "loopTime": [
+          "0"
+        ],
+        "cycleOffset": [
+          "0"
+        ]
+      }
+    },
+    {
+      "animation": "Attack4",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\Animations\\SwordShield\\Boy01@Attack4.fbx",
+      "events": [
+        {
+          "time": "0",
+          "function": "OnAnimationSound",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "502f99f8e3bb0ac4d8dfaec992d7a8cb",
+          "path": null,
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        },
+        {
+          "time": "0.17999999",
+          "function": "OnAnimationEffect",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "c2c67397f1f88af4c945161a8fcd9196",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\skills\\sword01_attack04_xishou.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack04_xishou\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack04_xishou\n  linkBone: 6\n  follow: 1\n",
+          "references": [
+            {
+              "guid": "d0543e0a9006e6241bac360f98a53d8f",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XEffect\\XEffectConfigObject.cs"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [
+              "6"
+            ],
+            "follow": [
+              "1"
+            ],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          },
+          "effectPaths": [
+            "effects/prefabs/skills/sword01_attack04_xishou"
+          ],
+          "prefabSettings": [
+            {
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\Prefabs\\Skills\\Sword01_Attack04_xishou.prefab",
+              "component": "m_Script: {fileID: 11500000, guid: bbf9ca70eef4cce40809ae425a1ac0a7, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  gid: 0\n  owner: {fileID: 0}\n  resPath: \n  forceUnfollow: 0\n  isOneShot: 1\n  keepLooping: 0\n  playTime: 5\n  triggerNextTime: 3\n  autoDestroy: 1\n"
+            }
+          ]
+        },
+        {
+          "time": "0.58",
+          "function": "OnAnimationEffect",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "6a05d3783c6111f47a50c0a388af7c22",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\skills\\sword01_attack04.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack04\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack04\n  linkBone: 6\n  follow: 1\n",
+          "references": [
+            {
+              "guid": "d0543e0a9006e6241bac360f98a53d8f",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XEffect\\XEffectConfigObject.cs"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [
+              "6"
+            ],
+            "follow": [
+              "1"
+            ],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          },
+          "effectPaths": [
+            "effects/prefabs/skills/sword01_attack04"
+          ],
+          "prefabSettings": [
+            {
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\Prefabs\\Skills\\Sword01_Attack04.prefab",
+              "component": "m_Script: {fileID: 11500000, guid: bbf9ca70eef4cce40809ae425a1ac0a7, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  gid: 0\n  owner: {fileID: 0}\n  resPath: \n  forceUnfollow: 0\n  isOneShot: 1\n  keepLooping: 0\n  playTime: 5\n  triggerNextTime: 3\n  autoDestroy: 1\n"
+            }
+          ]
+        },
+        {
+          "time": "0.65999997",
+          "function": "OnAnimationAttackStart",
+          "data": "Attack4",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": null,
+          "path": null,
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        },
+        {
+          "time": "0.82",
+          "function": "OnAnimationAttackEnd",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": null,
+          "path": null,
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        }
+      ],
+      "clipImporterFields": {
+        "firstFrame": [
+          "0"
+        ],
+        "lastFrame": [
+          "25"
+        ],
+        "loopTime": [
+          "0"
+        ],
+        "cycleOffset": [
+          "0"
+        ]
+      }
+    },
+    {
+      "animation": "Attack5",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\Animations\\SwordShield\\Boy01@Attack5.fbx",
+      "events": [
+        {
+          "time": "0.1375",
+          "function": "OnAnimationEffect",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "adbdcd35e2edc644393b49aefa4d010e",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\skills\\sword01_attack05.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack05\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack05\n  linkBone: 6\n  follow: 1\n",
+          "references": [
+            {
+              "guid": "d0543e0a9006e6241bac360f98a53d8f",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XEffect\\XEffectConfigObject.cs"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [
+              "6"
+            ],
+            "follow": [
+              "1"
+            ],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          },
+          "effectPaths": [
+            "effects/prefabs/skills/sword01_attack05"
+          ],
+          "prefabSettings": [
+            {
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\Prefabs\\Skills\\Sword01_Attack05.prefab",
+              "component": "m_Script: {fileID: 11500000, guid: bbf9ca70eef4cce40809ae425a1ac0a7, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  gid: 0\n  owner: {fileID: 0}\n  resPath: \n  forceUnfollow: 0\n  isOneShot: 1\n  keepLooping: 0\n  playTime: 5\n  triggerNextTime: 3\n  autoDestroy: 1\n"
+            }
+          ]
+        },
+        {
+          "time": "0.26250002",
+          "function": "OnAnimationAttackStart",
+          "data": "Attack5",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": null,
+          "path": null,
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        },
+        {
+          "time": "0.4875",
+          "function": "OnAnimationAttackEnd",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": null,
+          "path": null,
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        }
+      ],
+      "clipImporterFields": {
+        "firstFrame": [
+          "0"
+        ],
+        "lastFrame": [
+          "40"
+        ],
+        "loopTime": [
+          "0"
+        ],
+        "cycleOffset": [
+          "0"
+        ]
+      }
+    },
+    {
+      "animation": "Attack6",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\Animations\\SwordShield\\Boy01@Attack6.fbx",
+      "events": [
+        {
+          "time": "0.325",
+          "function": "OnAnimationEffect",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "e66f7b6a0c4ff3a469ea10f7bd2b9247",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\skills\\sword01_attack06.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack06\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack06\n  linkBone: 6\n  follow: 1\n",
+          "references": [
+            {
+              "guid": "d0543e0a9006e6241bac360f98a53d8f",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XEffect\\XEffectConfigObject.cs"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [
+              "6"
+            ],
+            "follow": [
+              "1"
+            ],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          },
+          "effectPaths": [
+            "effects/prefabs/skills/sword01_attack06"
+          ],
+          "prefabSettings": [
+            {
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\Prefabs\\Skills\\Sword01_Attack06.prefab",
+              "component": "m_Script: {fileID: 11500000, guid: bbf9ca70eef4cce40809ae425a1ac0a7, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  gid: 0\n  owner: {fileID: 0}\n  resPath: \n  forceUnfollow: 0\n  isOneShot: 1\n  keepLooping: 0\n  playTime: 5\n  triggerNextTime: 3\n  autoDestroy: 1\n"
+            }
+          ]
+        },
+        {
+          "time": "0.52500004",
+          "function": "OnAnimationAttackStart",
+          "data": "Attack6",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": null,
+          "path": null,
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        },
+        {
+          "time": "0.675",
+          "function": "OnAnimationAttackEnd",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": null,
+          "path": null,
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        }
+      ],
+      "clipImporterFields": {
+        "firstFrame": [
+          "0"
+        ],
+        "lastFrame": [
+          "20"
+        ],
+        "loopTime": [
+          "0"
+        ],
+        "cycleOffset": [
+          "0"
+        ]
+      }
+    },
+    {
+      "animation": "Attack7",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\Animations\\SwordShield\\Boy01@Attack7.fbx",
+      "events": [
+        {
+          "time": "0.1375",
+          "function": "OnAnimationEffect",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "bfb8e9e480c295941b968f5294a79533",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\skills\\sword01_attack07.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack07\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack07\n  linkBone: 6\n  follow: 1\n",
+          "references": [
+            {
+              "guid": "d0543e0a9006e6241bac360f98a53d8f",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XEffect\\XEffectConfigObject.cs"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [
+              "6"
+            ],
+            "follow": [
+              "1"
+            ],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          },
+          "effectPaths": [
+            "effects/prefabs/skills/sword01_attack07"
+          ],
+          "prefabSettings": [
+            {
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\Prefabs\\Skills\\Sword01_Attack07.prefab",
+              "component": "m_Script: {fileID: 11500000, guid: bbf9ca70eef4cce40809ae425a1ac0a7, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  gid: 0\n  owner: {fileID: 0}\n  resPath: \n  forceUnfollow: 0\n  isOneShot: 1\n  keepLooping: 0\n  playTime: 5\n  triggerNextTime: 3\n  autoDestroy: 1\n"
+            }
+          ]
+        }
+      ],
+      "clipImporterFields": {
+        "firstFrame": [
+          "0"
+        ],
+        "lastFrame": [
+          "40"
+        ],
+        "loopTime": [
+          "0"
+        ],
+        "cycleOffset": [
+          "0"
+        ]
+      }
+    },
+    {
+      "animation": "Charge",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\Animations\\SwordShield\\Boy01@Charge.fbx",
+      "events": [
+        {
+          "time": "0",
+          "function": "OnAnimationEffect",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "2f9c8221115d56f4ca4e809c5c427547",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\skills\\sword01_charge.asset",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_charge\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_charge\n  linkBone: 6\n  follow: 1\n",
+          "references": [
+            {
+              "guid": "d0543e0a9006e6241bac360f98a53d8f",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XEffect\\XEffectConfigObject.cs"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [
+              "6"
+            ],
+            "follow": [
+              "1"
+            ],
+            "loop": [],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          },
+          "effectPaths": [
+            "effects/prefabs/skills/sword01_charge"
+          ],
+          "prefabSettings": [
+            {
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\Prefabs\\Skills\\Sword01_Charge.prefab",
+              "component": "m_Script: {fileID: 11500000, guid: bbf9ca70eef4cce40809ae425a1ac0a7, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  gid: 0\n  owner: {fileID: 0}\n  resPath: \n  forceUnfollow: 0\n  isOneShot: 1\n  keepLooping: 0\n  playTime: 5\n  triggerNextTime: 3\n  autoDestroy: 1\n"
+            }
+          ]
+        },
+        {
+          "time": "0",
+          "function": "OnAnimationSound",
+          "data": "",
+          "floatParameter": "0",
+          "intParameter": "0",
+          "guid": "e5c8cda6f6ffea74581c1b270c1c82a2",
+          "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Audio\\Fight\\Sword\\chagreStart.prefab",
+          "object": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1 &6694347837328687931\nGameObject:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  serializedVersion: 6\n  m_Component:\n  - component: {fileID: 5979283261205117164}\n  - component: {fileID: 3449150920714583783}\n  m_Layer: 0\n  m_Name: chagreStart\n  m_TagString: Untagged\n  m_Icon: {fileID: 0}\n  m_NavMeshLayer: 0\n  m_StaticEditorFlags: 0\n  m_IsActive: 1\n--- !u!4 &5979283261205117164\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6694347837328687931}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n--- !u!114 &3449150920714583783\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6694347837328687931}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 8c074da9350cf5c41a68745ae9d869ac, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  clip: {fileID: 8300000, guid: f16bd728c1d99044f93820b4b1586800, type: 3}\n  loop: 0\n",
+          "references": [
+            {
+              "guid": "8c074da9350cf5c41a68745ae9d869ac",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XAudioComponent.cs"
+            },
+            {
+              "guid": "f16bd728c1d99044f93820b4b1586800",
+              "path": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Audio\\Fight\\Sword\\chagreStart.ogg"
+            }
+          ],
+          "resolvedParameters": {
+            "linkBone": [],
+            "follow": [],
+            "loop": [
+              "0"
+            ],
+            "bone": [],
+            "checkType": [],
+            "blur": [],
+            "blurDist": [],
+            "blurStrength": [],
+            "blurFrame": []
+          }
+        }
+      ],
+      "clipImporterFields": {
+        "firstFrame": [
+          "0"
+        ],
+        "lastFrame": [
+          "20"
+        ],
+        "loopTime": [
+          "1"
+        ],
+        "cycleOffset": [
+          "0"
+        ]
+      }
+    }
+  ],
+  "heroes": [
+    {
+      "ID": 10001,
+      "Name": 60018,
+      "Skeleton": "Assets/Data/Heros/Boy01/Boy01.prefab",
+      "OverrideController": "Assets/Data/Heros/Boy01/animatoroverridecontroller/NoWeapon.OverrideController",
+      "Equips": [
+        2000019,
+        2000085,
+        2000109,
+        2000145,
+        2000265,
+        2000379,
+        2000349
+      ],
+      "Skills": [
+        11001,
+        11002,
+        11003,
+        11008
+      ],
+      "SkillList": [
+        11001,
+        11002,
+        11003,
+        11004,
+        11005,
+        11006,
+        11007,
+        11008
+      ],
+      "equipmentControllers": [
+        {
+          "item": 2000379,
+          "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+          "part": 11
+        },
+        {
+          "item": 2000349,
+          "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController",
+          "part": 13
+        }
+      ]
+    },
+    {
+      "ID": 10002,
+      "Name": 60021,
+      "Skeleton": "Assets/Data/Heros/Boy01/Boy01.prefab",
+      "OverrideController": "Assets/Data/Heros/Boy01/animatoroverridecontroller/NoWeapon.OverrideController",
+      "Equips": [
+        3000037,
+        3000103,
+        3000127,
+        3000163,
+        3000283,
+        3000427
+      ],
+      "Skills": [
+        14001,
+        14002,
+        14003,
+        14004,
+        14005,
+        14006,
+        14007
+      ],
+      "SkillList": [
+        14001,
+        14002,
+        14003,
+        14004,
+        14005,
+        14006,
+        14007
+      ],
+      "equipmentControllers": [
+        {
+          "item": 3000427,
+          "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/MagicWand.OverrideController",
+          "part": 11
+        }
+      ]
+    },
+    {
+      "ID": 10003,
+      "Name": 60022,
+      "Skeleton": "Assets/Data/Heros/Boy01/Boy01.prefab",
+      "OverrideController": "Assets/Data/Heros/Boy01/animatoroverridecontroller/NoWeapon.OverrideController",
+      "Equips": [
+        4000043,
+        4000085,
+        4000133,
+        4000169,
+        4000289,
+        4000433
+      ],
+      "Skills": [
+        15001,
+        15002,
+        15003,
+        15004
+      ],
+      "SkillList": [
+        15001,
+        15002,
+        15003,
+        15004
+      ],
+      "equipmentControllers": [
+        {
+          "item": 4000433,
+          "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/MagicWand.OverrideController",
+          "part": 11
+        }
+      ]
+    },
+    {
+      "ID": 10004,
+      "Name": 60020,
+      "Skeleton": "Assets/Data/Heros/Boy01/Boy01.prefab",
+      "OverrideController": "Assets/Data/Heros/Boy01/animatoroverridecontroller/NoWeapon.OverrideController",
+      "Equips": [
+        2000031,
+        2000097,
+        2000121,
+        2000157,
+        2000277,
+        2000379,
+        2000403
+      ],
+      "Skills": [
+        13001,
+        13002,
+        13003
+      ],
+      "SkillList": [
+        13001,
+        13002,
+        13003,
+        13004,
+        13005,
+        13006,
+        13007
+      ],
+      "equipmentControllers": [
+        {
+          "item": 2000379,
+          "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+          "part": 11
+        },
+        {
+          "item": 2000403,
+          "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+          "part": 13
+        }
+      ]
+    },
+    {
+      "ID": 10005,
+      "Name": 60019,
+      "Skeleton": "Assets/Data/Heros/Boy01/Boy01.prefab",
+      "OverrideController": "Assets/Data/Heros/Boy01/animatoroverridecontroller/NoWeapon.OverrideController",
+      "Equips": [
+        6000025,
+        6000091,
+        6000115,
+        6000151,
+        6000271,
+        6000349,
+        6000337
+      ],
+      "Skills": [
+        12001,
+        12002,
+        12003
+      ],
+      "SkillList": [
+        12001,
+        12002,
+        12003,
+        12004,
+        12005
+      ],
+      "equipmentControllers": [
+        {
+          "item": 6000349,
+          "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/Bow.OverrideController",
+          "part": 11
+        },
+        {
+          "item": 6000337,
+          "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/Bow.OverrideController",
+          "part": 13
+        }
+      ]
+    },
+    {
+      "ID": 40001,
+      "Name": 60018,
+      "Skeleton": "prefabs/interactive/magic_firerain",
+      "OverrideController": "",
+      "Equips": [],
+      "Skills": [
+        20001
+      ],
+      "SkillList": [
+        20001
+      ],
+      "equipmentControllers": []
+    }
+  ],
+  "skillDefinitions": {
+    "11001": {
+      "ID": 11001,
+      "Name": 40000,
+      "Type": 1,
+      "Attr": 11001,
+      "Clip": "Attack1",
+      "Priority": 0,
+      "Icon": "ui/sprites/skills/icon_skill_warrior01",
+      "Version": "",
+      "MissingFields": "Priority,Version"
+    },
+    "11002": {
+      "ID": 11002,
+      "Name": 40001,
+      "Type": 1,
+      "Attr": 11002,
+      "Clip": "Attack2",
+      "Priority": 0,
+      "Icon": "ui/sprites/skills/icon_skill_warrior02",
+      "Version": "",
+      "MissingFields": "Priority,Version"
+    },
+    "11003": {
+      "ID": 11003,
+      "Name": 40002,
+      "Type": 1,
+      "Attr": 11003,
+      "Clip": "Attack3",
+      "Priority": 0,
+      "Icon": "ui/sprites/skills/icon_skill_warrior03",
+      "Version": "",
+      "MissingFields": "Priority,Version"
+    },
+    "11004": {
+      "ID": 11004,
+      "Name": 40003,
+      "Type": 1,
+      "Attr": 11004,
+      "Clip": "Attack4",
+      "Priority": 0,
+      "Icon": "ui/sprites/skills/icon_skill_warrior04",
+      "Version": "",
+      "MissingFields": "Priority,Version"
+    },
+    "11005": {
+      "ID": 11005,
+      "Name": 40004,
+      "Type": 1,
+      "Attr": 11005,
+      "Clip": "Attack5",
+      "Priority": 0,
+      "Icon": "ui/sprites/skills/icon_skill_warrior05",
+      "Version": "",
+      "MissingFields": "Priority,Version"
+    },
+    "11006": {
+      "ID": 11006,
+      "Name": 40005,
+      "Type": 1,
+      "Attr": 11006,
+      "Clip": "Attack6",
+      "Priority": 0,
+      "Icon": "ui/sprites/skills/icon_skill_warrior06",
+      "Version": "",
+      "MissingFields": "Priority,Version"
+    },
+    "11007": {
+      "ID": 11007,
+      "Name": 40006,
+      "Type": 1,
+      "Attr": 11007,
+      "Clip": "Attack7",
+      "Priority": 0,
+      "Icon": "ui/sprites/skills/icon_skill_warrior07",
+      "Version": "",
+      "MissingFields": "Priority,Version"
+    },
+    "11008": {
+      "ID": 11008,
+      "Name": 40007,
+      "Type": 1,
+      "Attr": 11008,
+      "Clip": "Charge",
+      "Priority": 10,
+      "Icon": "ui/sprites/skills/icon_skill_warrior08",
+      "Version": "",
+      "MissingFields": "Version"
+    }
+  },
+  "notes": [
+    "FBX importer event times are normalized authored clip positions; runtime seconds must come from imported AnimationClip.events/length, not assume these raw values are seconds.",
+    "Unresolved object references are retained in guid fields; null references must not be replaced with Attack1 objects."
+  ]
+}

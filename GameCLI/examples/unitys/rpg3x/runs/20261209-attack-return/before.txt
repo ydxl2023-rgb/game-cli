@@ -1,0 +1,16 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS runtime animation events removed
+PASS original Boy01 Attack1 duration preserved
+PASS real Attack1 request accepted
+Fight transition=False nextIdle=False normalized=0.01331423
+Attack1 transition=False nextIdle=False normalized=0
+Idle transition=False nextIdle=False normalized=0
+Fight transition=False nextIdle=False normalized=0
+Idle frames=1
+FAIL System.Exception: armed attack returns without any Idle frame
+  at SkillTimelineProbe.Require (System.Boolean condition, System.String message) [0x00024] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\SkillTimelineProbe.cs:188 
+  at SkillTimelineProbe+<Verify>d__7.MoveNext () [0x004de] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\SkillTimelineProbe.cs:151 
+  at SkillTimelineProbe+<Guard>d__6.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\SkillTimelineProbe.cs:98 

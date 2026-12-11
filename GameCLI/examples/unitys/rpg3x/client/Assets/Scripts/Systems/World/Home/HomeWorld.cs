@@ -1,9 +1,10 @@
 using System;
+using System.Linq;
+using System.Collections.Generic;
 using Oathx.Core;
-using Oathx.Rpc;
+using Oathx.Widget;
 using Oathx.Entity;
 using System.Globalization;
-using Newtonsoft.Json;
 using Oathx.Battle;
 using Oathx.Battle.Maths;
 using Oathx.Expression;
@@ -20,12 +21,23 @@ public sealed class HomeWorld : PlayWorld
     /// <summary>
     /// Configured Home defaults prepared before scene loading.
     /// </summary>
-    private HomeRuntimeSetting setting;
+    private HomeWorldConfigure setting;
 
     /// <summary>
     /// Presentation owner responsible for loading and unloading Unity resources.
     /// </summary>
-    private HomeRenderWorld presentation;
+    private HomeDisplayWorld presentation;
+
+    /// <summary>
+    /// Runtime display of the actual accepted navigation route.
+    /// </summary>
+    private HomePathView pathView;
+
+    /// <summary>
+    /// Reused fixed-point route transfer buffer.
+    /// </summary>
+    private readonly System.Collections.Generic.List<F64Vector3D> pathPoints =
+        new System.Collections.Generic.List<F64Vector3D>();
 
     /// <summary>
     /// Last observed application focus.
@@ -35,7 +47,7 @@ public sealed class HomeWorld : PlayWorld
     /// <summary>
     /// Pure logic owner for the loaded Home scene.
     /// </summary>
-    private HomeLogicWorld logic;
+    private HomeVirtualWorld logic;
 
     /// <summary>
     /// Current directional pointer control.
@@ -48,14 +60,24 @@ public sealed class HomeWorld : PlayWorld
     private IInput previousInput;
 
     /// <summary>
-    /// Application-owned Home data; this world does not own its persistent hero.
+    /// Borrowed main hero owned by the application master entity.
     /// </summary>
-    private HomeEntity home;
+    private HeroEntity hero;
 
-    /// <summary>
-    /// Authoritative hero request awaited during the Load state.
-    /// </summary>
-    private HomeServerReply loadingHero;
+    /// <summary>Detached keyboard preview options; never written to hero equipment.</summary>
+    private IReadOnlyList<HomeWeaponPreview> weaponPreviews;
+
+    /// <summary>Currently installed weapon preview.</summary>
+    private int weaponIndex;
+
+    /// <summary>Requested preview committed after its resources and old skill frame are ready.</summary>
+    private int requestedWeaponIndex;
+
+    /// <summary>Owned asynchronous appearance request.</summary>
+    private Coroutine weaponLoading;
+
+    /// <summary>Loaded appearance waiting for the next completed logic frame.</summary>
+    private ActorShape loadedWeapon;
 
     /// <summary>
     /// Actor presentation transform.
@@ -97,64 +119,45 @@ public sealed class HomeWorld : PlayWorld
     /// </summary>
     private float pointerTravel;
 
+    /// <summary>Consumed timeline occurrences since this Home instance started.</summary>
+    public int eventRevision
+    {
+        get
+        {
+            return logic == null ? 0 : logic.eventRevision;
+        }
+    }
+
     /// <summary>
     /// Prepare persistent actors before entering the loading state.
     /// </summary>
     protected override void PrepareActors()
     {
-        setting = JsonConvert.DeserializeObject<HomeRuntimeSetting>(
-            Config.Excel.propConstById(Config.Excel.CONST_HOME_RUNTIME).Value);
-        if (setting.tickRate <= 0 || setting.tickRate > 120)
-            throw new InvalidOperationException("Invalid Home fixed tick rate.");
+        setting = (HomeWorldConfigure)configure;
 
-        home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-    }
-
-    /// <summary>
-    /// Wait for authoritative data before loading any scene resources.
-    /// </summary>
-    /// <param name="deltaTime">Application frame duration.</param>
-    protected override void OnLoadUpdate(float deltaTime)
-    {
-        if (loadingHero != null)
-        {
-            var reply = loadingHero;
-            loadingHero = null;
-            XNetRpc.UnregisterProtocol(this);
-
-            if (reply.error != ServerError.None)
-                throw new InvalidOperationException("EnterHome failed: " + reply.error + ": " + reply.message);
-
-            home.ApplyHero(reply.data);
-            if (reply.data.recoveredFromBackup)
-                Debug.LogWarning("LocalServer recovered the legacy hero backup.");
-
-            LoadPresentation();
-        }
-
-        base.OnLoadUpdate(deltaTime);
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        hero = master.GetHero(master.mainHeroId);
     }
 
     /// <summary>
     /// Home enters interactive play immediately after loading dependencies complete.
     /// </summary>
-    protected override void OnReadyEnter()
+    /// <returns>Whether the state callback completed.</returns>
+    protected override bool OnReadyEnter()
     {
         if (isClosing || isClosed)
-        {
-            base.OnReadyEnter();
-
-            return;
-        }
+            return false;
 
         Run();
-        base.OnReadyEnter();
+
+        return base.OnReadyEnter();
     }
 
     /// <summary>
     /// Enable manual control only after entering Fight.
     /// </summary>
-    protected override void OnFightEnter()
+    /// <returns>Whether the state callback completed.</returns>
+    protected override bool OnFightEnter()
     {
         logic.actor.SetInput(new AIMaster(logic.actor));
         previousInput = logic.actor.input;
@@ -162,12 +165,15 @@ public sealed class HomeWorld : PlayWorld
         cameraController.Follow(actorView);
         joystick.pressedChanged += OnJoystickPressedChanged;
         cameraController.SetPointerBlocker(joystick.BlocksPointer);
+
+        return true;
     }
 
     /// <summary>
     /// Detach active controls while keeping loaded scene resources intact.
     /// </summary>
-    protected override void OnFightExit()
+    /// <returns>Whether the state callback completed.</returns>
+    protected override bool OnFightExit()
     {
         if (joystick)
         {
@@ -187,25 +193,16 @@ public sealed class HomeWorld : PlayWorld
         pointerPressed = false;
         keyboardMoving = false;
         accumulated = 0;
+
+        return true;
     }
 
     /// <summary>
-    /// Subscribe to the server response before sending the generated request.
+    /// Load the presentation using the hero initialized during login.
     /// </summary>
     protected override void BeginLoad()
     {
-        XNetRpc.RegisterProtocol(this);
-
-        var login = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
-
-        var request = new ReqEnterHome {
-            requestId = Guid.NewGuid().ToString("N"),
-            pid = login.pid,
-            serverId = login.selectedServer,
-            sessionToken = login.sessionToken
-        };
-
-        Rpc.EnterHome(request);
+        LoadPresentation();
     }
 
     /// <summary>
@@ -213,6 +210,12 @@ public sealed class HomeWorld : PlayWorld
     /// </summary>
     protected override void BeginClose()
     {
+        if (logic != null)
+            logic.frameProduced -= OnWeaponFrame;
+        loadedWeapon?.Dispose();
+        loadedWeapon = null;
+        weaponLoading = null;
+
         try
         {
             // Keep the renderer subscribed until the final despawn frame has been consumed.
@@ -222,18 +225,19 @@ public sealed class HomeWorld : PlayWorld
         {
             if (logic != null && presentation != null)
                 logic.frameProduced -= presentation.Apply;
+            pathView?.Dispose();
+            pathView = null;
+            pathPoints.Clear();
             logic = null;
-            logicWorld = null;
+            virtualWorld = null;
             previousInput = null;
-            loadingHero = null;
-            XNetRpc.UnregisterProtocol(this);
 
-            home = null;
+            hero = null;
             accumulated = 0;
             keyboardMoving = false;
             pointerPressed = false;
             if (presentation != null)
-                presentation.Dispose();
+                presentation.Shutdown();
             else
                 CompleteClose();
         }
@@ -254,34 +258,42 @@ public sealed class HomeWorld : PlayWorld
             OnApplicationFocus(focused);
         }
 
+        ReadSkillInput();
         ReadPointer();
-        accumulated += Math.Min(deltaTime, 0.25f);
+        accumulated += deltaTime;
         var step = logic.deltaTime.Double;
         while (accumulated >= step)
         {
             SynchronizeInput();
             ReadDirectionalInput();
+            if (loadedWeapon != null)
+                logic.SetMoveDirection(F64Vector3D.Zero);
             logic.Update(logic.deltaTime);
             accumulated -= step;
         }
 
-        renderWorld.Update(deltaTime, (float)(accumulated / step));
+        displayWorld.Update(deltaTime, (float)(accumulated / step));
+        logic.CopyMovePath(pathPoints);
+
+        if (presentation.TryGetView(setting.actorId, out var view))
+        {
+            if (pathView == null)
+                pathView = new HomePathView(view.parent);
+
+            pathView.Update(pathPoints, view.position);
+        }
+        else
+        {
+            pathPoints.Clear();
+            pathView?.Update(pathPoints, Vector3.zero);
+        }
     }
 
-    /// <summary>
-    /// Receive authoritative data through the original server-to-client protocol dispatcher.
-    /// </summary>
-    /// <param name="reply">Authoritative response received while Home is loading.</param>
-    /// <returns>True when the reply was accepted for loading.</returns>
-    [RpcServerCallClient(XRpcType.Tcp)]
-    public bool EnterHome(HomeServerReply reply)
+    /// <summary>Capture a running world before application persistence.</summary>
+    /// <returns>Detached checkpoint, or null while loading.</returns>
+    public HomeWorldCheckpoint CaptureWorld()
     {
-        if (state != PlayWorldState.Load)
-            return false;
-
-        loadingHero = reply;
-
-        return true;
+        return logic == null || logic.scheduler == null ? null : logic.CaptureWorld();
     }
 
     /// <summary>
@@ -307,19 +319,113 @@ public sealed class HomeWorld : PlayWorld
         logic?.StopMove();
     }
 
+    /// <summary>Load a neighboring weapon preview without changing persistent equipment.</summary>
+    /// <param name="direction">Positive for next, negative for previous.</param>
+    /// <returns>Whether an appearance load was started.</returns>
+    public bool RequestWeaponSwitch(int direction = 1)
+    {
+        if (state != PlayWorldState.Fight || weaponLoading != null)
+            return false;
+
+        requestedWeaponIndex = (weaponIndex + (direction < 0 ? -1 : 1) + weaponPreviews.Count)
+            % weaponPreviews.Count;
+        weaponLoading = presentation.LoadAppearance(weaponPreviews[requestedWeaponIndex].avatar,
+            OnWeaponLoaded, OnWeaponLoadFailed);
+
+        return true;
+    }
+
+    /// <summary>Queue an original catalog slot, preserving slots for unlearned skills.</summary>
+    /// <param name="slot">Zero-based keyboard slot; nine corresponds to key zero.</param>
+    /// <returns>Whether a configured skill request was queued.</returns>
+    public bool RequestSkillSlot(int slot)
+    {
+        if (weaponLoading != null || logic.actor.input is not AIMaster manual)
+            return false;
+
+        var character = Config.Excel.characterConfig[weaponPreviews[weaponIndex].skillCharacterId];
+        var catalog = character.SkillList;
+        if (slot < 0 || slot >= 10 || slot >= catalog.Count)
+        {
+            ShowSkillFeedback(CommonText.Get(Config.Excel.SKILL_SHORTCUT_EMPTY));
+
+            return false;
+        }
+
+        int skillId = catalog[slot];
+        int level = 0;
+        if (character.ID == hero.configurationId && hero.TryGetSkill(skillId, out var learned))
+            level = learned.level;
+        else if (character.ID != hero.configurationId && character.Skills.Contains(skillId))
+            level = 1;
+
+        if (level > 0)
+        {
+            var definition = CreateEffectSkill(skillId, level);
+            if (definition.timeline == null)
+            {
+                OnSkillRequested(skillId, SkillCastResult.Unavailable);
+
+                return false;
+            }
+            if (logic.actor.TryGetSkill(skillId, out var existing))
+                definition.remainingCooldown = existing.remainingCooldown;
+
+            logic.actor.RemoveSkill(skillId);
+            logic.actor.AddSkill(definition);
+        }
+        else
+            logic.actor.RemoveSkill(skillId);
+
+        manual.RequestSkill(skillId);
+
+        return true;
+    }
+
+    /// <summary>Synchronize learned skills and the current weapon's automatic combat repertoire.</summary>
+    /// <param name="heroId">Persistent hero whose progression changed.</param>
+    /// <returns>Whether this world's hero was refreshed.</returns>
+    public bool RefreshSkills(int heroId)
+    {
+        if (logic == null || hero.heroId != heroId)
+            return false;
+
+        var character = Config.Excel.characterConfig[weaponPreviews[weaponIndex].skillCharacterId];
+        var learned = character.ID == hero.configurationId
+            ? hero.GetSkills().ToDictionary(value => value.configurationId, value => value.level)
+            : character.Skills.ToDictionary(value => value, value => 1);
+        foreach (var skill in logic.actor.GetSkills())
+            skill.isEnabled = learned.ContainsKey(skill.skillId);
+
+        foreach (var pair in learned)
+        {
+            if (logic.actor.TryGetSkill(pair.Key, out var existing) && existing.level == pair.Value)
+                continue;
+
+            var skill = CreateEffectSkill(pair.Key, pair.Value);
+            if (existing != null)
+                skill.remainingCooldown = existing.remainingCooldown;
+            logic.actor.RemoveSkill(pair.Key);
+            logic.actor.AddSkill(skill);
+        }
+
+        return true;
+    }
+
     /// <summary>
-    /// Begin presentation loading only after the server reply has been applied.
+    /// Begin presentation loading from the initialized out-of-battle hero.
     /// </summary>
     private void LoadPresentation()
     {
-        presentation = new HomeRenderWorld(setting.fightId, setting.actorId);
-        renderWorld = presentation;
+        weaponPreviews = HomeWeaponPreview.Create(hero);
+        weaponIndex = 0;
+        presentation = new HomeDisplayWorld(hero.GetAvatar(), InstallLogic, BindControls);
+        displayWorld = presentation;
 
         presentation.failed += Fail;
         presentation.closed += OnRenderClosed;
 
-        presentation.Load(Config.Excel.propSceneById(Config.Excel.SCENE_HOME).Path,
-            InstallLogic, BindControls);
+        presentation.Startup(setting);
     }
 
     /// <summary>
@@ -331,13 +437,53 @@ public sealed class HomeWorld : PlayWorld
         if (isClosing || isClosed)
             return;
 
-        var spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw);
-        logic = new HomeLogicWorld(map, setting.fightId, setting.actorId,
-            setting.campId, spawn, ToFixed(home.hero.GetPropertyValue(UnitProperty.Speed)),
-            f64.Ratio(1, setting.tickRate));
-        logicWorld = logic;
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+
+        var configuration = new HomeVirtualWorldConfigure
+        {
+            fightId = setting.fightId,
+            deltaTime = setting.deltaTime,
+            actorId = setting.actorId,
+            campId = setting.campId,
+            canBlock = weaponPreviews[weaponIndex].avatar.canBlock,
+            time = new WorldTimeConfigure
+            {
+                realMinutesPerDay = ToFixed(setting.realMinutesPerDay),
+                daysPerMonth = setting.daysPerMonth,
+                startHour = setting.startHour,
+                dayStartHour = setting.dayStartHour,
+                duskStartHour = setting.duskStartHour,
+                nightStartHour = setting.nightStartHour
+            },
+            events = WorldEventConfiguration.BuildEvents(setting.fightId),
+            spawnGroups = WorldEventConfiguration.BuildSpawnGroups(presentation.GetMonsterTemplate),
+            checkpoint = master.homeWorld,
+            buildings = presentation.buildings.ToArray(),
+            map = map,
+            spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw),
+            speed = ToFixed(hero.GetPropertyValue(UnitProperty.Speed))
+        };
+
+        foreach (var building in configuration.buildings)
+            building.hp = master.GetOrCreateBuilding(building.buildingId, building.maxHp).hp;
+
+        configuration.skillTimelines = presentation.skillPresentations.ToDictionary(
+            authored => authored.animation,
+            authored => new SkillTimeline(ToFixed(authored.duration), authored.events.Select(
+                value => new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId, value.checkType))));
+
+        configuration.properties = Enum.GetValues(typeof(UnitProperty)).Cast<UnitProperty>()
+            .ToDictionary(value => (int)value, value => ToFixed(hero.GetPropertyValue(value)));
+        configuration.buffs = BattleEffectConfiguration.BuildBuffs();
+        configuration.skillFactory = CreateEffectSkill;
+
+        logic = new HomeVirtualWorld();
+        virtualWorld = logic;
         logic.frameProduced += presentation.Apply;
-        logic.Startup();
+        logic.skillRequested += OnSkillRequested;
+        logic.Startup(configuration);
+        RefreshSkills(hero.heroId);
+
         logic.actor.SetInput(null);
         previousInput = null;
     }
@@ -364,7 +510,7 @@ public sealed class HomeWorld : PlayWorld
         presentation.failed -= Fail;
         presentation.closed -= OnRenderClosed;
         presentation = null;
-        renderWorld = null;
+        displayWorld = null;
         joystick = null;
         actorView = null;
         cameraController = null;
@@ -399,6 +545,112 @@ public sealed class HomeWorld : PlayWorld
         StopMove();
     }
 
+    /// <summary>Stop the old skill and transfer appearance ownership at the next frame boundary.</summary>
+    /// <param name="shape">Fully loaded replacement.</param>
+    /// <returns>Whether this world accepts ownership.</returns>
+    private bool OnWeaponLoaded(ActorShape shape)
+    {
+        if (isClosing || isClosed)
+            return false;
+
+        shape.transform.gameObject.SetActive(false);
+        loadedWeapon = shape;
+        logic.actor.InterruptSkill();
+        logic.StopMove();
+        logic.frameProduced += OnWeaponFrame;
+
+        return true;
+    }
+
+    /// <summary>Keep the previous appearance when preview loading fails.</summary>
+    /// <param name="error">Resource loading error.</param>
+    private void OnWeaponLoadFailed(Exception error)
+    {
+        weaponLoading = null;
+        Debug.LogException(error);
+    }
+
+    /// <summary>Commit model, controller, timing and camera after old skill commands are consumed.</summary>
+    /// <param name="frame">Completed frame already applied to the previous shape.</param>
+    private void OnWeaponFrame(FightFrame frame)
+    {
+        if (logic.actor.currentSkillExecution != null)
+        {
+            logic.actor.InterruptSkill();
+
+            return;
+        }
+
+        logic.frameProduced -= OnWeaponFrame;
+        presentation.ReplaceAppearance(loadedWeapon);
+        logic.SetSkillTimelines(presentation.skillPresentations.ToDictionary(
+            authored => authored.animation,
+            authored => new SkillTimeline(ToFixed(authored.duration), authored.events.Select(
+                value => new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId, value.checkType)))));
+        actorView = loadedWeapon.transform;
+        cameraController.Follow(actorView);
+        loadedWeapon = null;
+        weaponLoading = null;
+        weaponIndex = requestedWeaponIndex;
+        logic.SetPlayerBlock(weaponPreviews[weaponIndex].avatar.canBlock);
+        RefreshSkills(hero.heroId);
+        logic.StopMove();
+    }
+
+    /// <summary>Translate weapon and number key edges once per rendered frame.</summary>
+    private void ReadSkillInput()
+    {
+        if (!Application.isFocused || logic.actor.input is not AIMaster)
+            return;
+        if (UISystem.GetSingleton().TryGetWidget<UISkill>(out _))
+            return;
+        if (EventSystem.current && EventSystem.current.currentSelectedGameObject
+            && EventSystem.current.currentSelectedGameObject.GetComponent<UnityEngine.UI.InputField>())
+            return;
+
+        if (Input.GetKeyDown(KeyCode.Q))
+            RequestWeaponSwitch(-1);
+        else if (Input.GetKeyDown(KeyCode.E))
+            RequestWeaponSwitch(1);
+
+        for (int slot = 0; slot < 10; slot++)
+        {
+            var key = slot == 9 ? KeyCode.Alpha0 : KeyCode.Alpha1 + slot;
+            var keypad = slot == 9 ? KeyCode.Keypad0 : KeyCode.Keypad1 + slot;
+            if (Input.GetKeyDown(key) || Input.GetKeyDown(keypad))
+            {
+                RequestSkillSlot(slot);
+                break;
+            }
+        }
+    }
+
+    /// <summary>Show the logical outcome without changing skill ownership.</summary>
+    /// <param name="skillId">Requested skill identity.</param>
+    /// <param name="result">Authoritative simulation outcome.</param>
+    private void OnSkillRequested(int skillId, SkillCastResult result)
+    {
+        int textId = result switch
+        {
+            SkillCastResult.Accepted => Config.Excel.SKILL_CAST_ACCEPTED,
+            SkillCastResult.NotLearned => Config.Excel.SKILL_CAST_NOT_LEARNED,
+            SkillCastResult.CoolingDown => Config.Excel.SKILL_CAST_COOLDOWN,
+            SkillCastResult.NoTarget => Config.Excel.SKILL_CAST_NO_TARGET,
+            _ => Config.Excel.SKILL_CAST_UNAVAILABLE
+        };
+        ShowSkillFeedback(CommonText.Get(textId,
+            CommonText.GetLegacy(Config.Excel.skillConfig[skillId].Name)));
+    }
+
+    /// <summary>Display the latest shortcut outcome on the Home HUD.</summary>
+    /// <param name="message">Localized feedback.</param>
+    /// <returns>Whether the HUD received the feedback.</returns>
+    private bool ShowSkillFeedback(string message)
+    {
+        return UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget)
+            && widget.ShowSkillFeedback(message);
+    }
+
     /// <summary>
     /// Submit joystick or keyboard directions without constructing path destinations.
     /// </summary>
@@ -418,7 +670,9 @@ public sealed class HomeWorld : PlayWorld
         }
         if (x == 0f && z == 0f)
         {
-            if (keyboardMoving || joystick.pressed)
+            if (joystick.pressed)
+                logic.SetMoveDirection(F64Vector3D.Zero);
+            else if (keyboardMoving)
                 StopMove();
             keyboardMoving = false;
 
@@ -498,6 +752,7 @@ public sealed class HomeWorld : PlayWorld
             if (joystick)
                 joystick.Cancel();
             keyboardMoving = false;
+            logic?.actor?.input?.Reset();
             StopMove();
         }
     }
@@ -511,46 +766,19 @@ public sealed class HomeWorld : PlayWorld
     {
         return ExpressionFixed.Parse(value.ToString("R", CultureInfo.InvariantCulture));
     }
-}
 
-/// <summary>
-/// Local Home defaults exported from the product constant table.
-/// </summary>
-public sealed class HomeRuntimeSetting
-{
-    /// <summary>
-    /// Local actor identity.
-    /// </summary>
-    public int actorId
-    { get; set; }
+    /// <summary>Build a configured skill requested by a battle effect.</summary>
+    /// <param name="id">Skill configuration identifier.</param>
+    /// <param name="level">Requested rank.</param>
+    /// <returns>Detached runtime skill.</returns>
+    private ActorSkill CreateEffectSkill(int id, int level)
+    {
+        var animation = Config.Excel.skillConfig[id].Clip;
+        var definition = WorldEventConfiguration.BuildSkill(id, level,
+            logic.GetSkillTimeline(animation), presentation.battlePresentation);
+        definition.skill.ownerActorId = setting.actorId;
+        logic.ConfigureSkill(definition);
 
-    /// <summary>
-    /// Local fight identity.
-    /// </summary>
-    public int fightId
-    { get; set; }
-
-    /// <summary>
-    /// Player camp.
-    /// </summary>
-    public int campId
-    { get; set; }
-
-    /// <summary>
-    /// Configured spawn X.
-    /// </summary>
-    public double spawnX
-    { get; set; }
-
-    /// <summary>
-    /// Configured spawn Z.
-    /// </summary>
-    public double spawnZ
-    { get; set; }
-
-    /// <summary>
-    /// Fixed logic frames per second.
-    /// </summary>
-    public int tickRate
-    { get; set; }
+        return definition.skill;
+    }
 }

@@ -1,5 +1,13 @@
 using Oathx.Core;
 
+/// <summary>Committed hero skill progression available to the active world.</summary>
+public sealed class HeroSkillsChanged : IEvent
+{
+    /// <summary>Persistent hero identity.</summary>
+    public int heroId
+    { get; set; }
+}
+
 /// <summary>
 /// Reports a successful login protocol result ready to enter Home.
 /// </summary>

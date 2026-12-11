@@ -73,7 +73,28 @@ namespace Oathx.Battle
         /// <summary>
         /// Play an explicit animation state.
         /// </summary>
-        PlayAnimation
+        PlayAnimation,
+
+        /// <summary>Consume a simulation timeline event.</summary>
+        SkillEvent,
+
+        /// <summary>Release presentation belonging to a finished execution.</summary>
+        SkillEnd,
+
+        /// <summary>Static battle effect presentation.</summary>
+        BattleVisual,
+
+        /// <summary>Publish authoritative calendar state.</summary>
+        WorldTime,
+
+        /// <summary>Play the terminal death presentation.</summary>
+        Death,
+
+        /// <summary>Play the authored reaction on a confirmed direct-hit recipient.</summary>
+        Hit,
+
+        /// <summary>Authoritative health sample.</summary>
+        Health
     }
 
     /// <summary>
@@ -91,6 +112,20 @@ namespace Oathx.Battle
         /// Actor targeted by the command.
         /// </summary>
         public int actorId
+        { get; }
+
+        /// <summary>Source actor whose authored reaction belongs to a hit.</summary>
+        public int sourceActorId
+        { get; }
+
+        /// <summary>Current health.</summary>
+        public f64 health { get; }
+
+        /// <summary>Maximum health.</summary>
+        public f64 maxHealth { get; }
+
+        /// <summary>Factory identity carried by spawn commands.</summary>
+        public int actorType
         { get; }
 
         /// <summary>
@@ -129,6 +164,26 @@ namespace Oathx.Battle
         public string animationName
         { get; }
 
+        /// <summary>Actor-local execution identity.</summary>
+        public long executionId
+        { get; }
+
+        /// <summary>Simulation event payload.</summary>
+        public SkillFrameEvent frameEvent
+        { get; }
+
+        /// <summary>Detached static battle visual payload.</summary>
+        public BattleVisualCommand battleVisual
+        { get; }
+
+        /// <summary>Authoritative calendar sample.</summary>
+        public WorldTime worldTime
+        { get; }
+
+        /// <summary>Whether execution ended by cancellation.</summary>
+        public bool interrupted
+        { get; }
+
         /// <summary>
         /// Record an actor update.
         /// </summary>
@@ -136,16 +191,26 @@ namespace Oathx.Battle
         /// <param name="targetActorId">Target actor identifier.</param>
         /// <param name="positionX">Absolute x coordinate.</param>
         /// <param name="positionZ">Absolute z coordinate.</param>
-        internal RenderCommand(RenderOp operation, int targetActorId, f64 positionX, f64 positionZ)
+        /// <param name="type">Factory identity for spawn commands.</param>
+        internal RenderCommand(RenderOp operation, int targetActorId, f64 positionX, f64 positionZ, int type = 0)
         {
             op = operation;
             actorId = targetActorId;
+            actorType = type;
+            sourceActorId = 0;
+            health = default;
+            maxHealth = default;
             x = positionX;
             z = positionZ;
             position = default;
             direction = default;
             speed = default;
             animationName = null;
+            executionId = 0;
+            frameEvent = default;
+            interrupted = false;
+            battleVisual = null;
+            worldTime = default;
         }
 
         /// <summary>
@@ -157,17 +222,117 @@ namespace Oathx.Battle
         /// <param name="heading">Facing direction.</param>
         /// <param name="value">Speed parameter.</param>
         /// <param name="state">Animation state.</param>
+        /// <param name="execution">Actor-local execution identity.</param>
+        /// <param name="entry">Timeline event payload.</param>
+        /// <param name="cancelled">Whether execution was interrupted.</param>
+        /// <param name="visual">Static effect presentation payload.</param>
+        /// <param name="calendar">Immutable calendar sample.</param>
+        /// <param name="source">Source actor for confirmed hits.</param>
+        /// <param name="currentHealth">Current logical health.</param>
+        /// <param name="maximumHealth">Maximum logical health.</param>
         private RenderCommand(RenderOp operation, int id, F64Vector3D point, F64Vector3D heading,
-            f64 value, string state)
+            f64 value, string state, long execution = 0, SkillFrameEvent entry = default,
+            bool cancelled = false, BattleVisualCommand visual = null, WorldTime calendar = default, int source = 0,
+            f64 currentHealth = default, f64 maximumHealth = default)
         {
             op = operation;
             actorId = id;
+            actorType = 0;
+            sourceActorId = source;
+            health = currentHealth;
+            maxHealth = maximumHealth;
             position = point;
             direction = heading;
             speed = value;
             animationName = state;
+            executionId = execution;
+            frameEvent = entry;
+            interrupted = cancelled;
+            battleVisual = visual;
+            worldTime = calendar;
             x = point.X;
             z = point.Z;
+        }
+
+        /// <summary>Publish logical health for presentation.</summary>
+        /// <param name="actorId">Target identity.</param>
+        /// <param name="current">Current health.</param>
+        /// <param name="maximum">Maximum health.</param>
+        /// <returns>Immutable health command.</returns>
+        public static RenderCommand CreateHealth(int actorId, f64 current, f64 maximum)
+        {
+            return new RenderCommand(RenderOp.Health, actorId, default, default, default, null,
+                currentHealth: current, maximumHealth: maximum);
+        }
+
+        /// <summary>Capture a confirmed direct hit independently of animation callbacks.</summary>
+        /// <param name="targetActorId">Actual recipient.</param>
+        /// <param name="sourceActorId">Attacking actor.</param>
+        /// <param name="executionId">Source skill execution.</param>
+        /// <param name="entry">Authored hit frame.</param>
+        /// <returns>Recipient reaction command.</returns>
+        public static RenderCommand CreateHit(int targetActorId, int sourceActorId,
+            long executionId, SkillFrameEvent entry)
+        {
+            return new RenderCommand(RenderOp.Hit, targetActorId, default, default, default, null,
+                executionId, entry, source: sourceActorId);
+        }
+
+        /// <summary>Notify presentation of an authoritative death once.</summary>
+        /// <param name="actorId">Dead logical actor.</param>
+        /// <returns>A terminal presentation command.</returns>
+        public static RenderCommand CreateDeath(int actorId)
+        {
+            return new RenderCommand(RenderOp.Death, actorId, default, default, default, null);
+        }
+
+        /// <summary>Capture a calendar update without an actor target.</summary>
+        /// <param name="value">Authoritative calendar sample.</param>
+        /// <returns>Calendar frame command.</returns>
+        public static RenderCommand CreateWorldTime(WorldTime value)
+        {
+            return new RenderCommand(RenderOp.WorldTime, 0, default, default, default, null, calendar: value);
+        }
+
+        /// <summary>Capture a logical static effect presentation command.</summary>
+        /// <param name="visual">Resolved presentation payload.</param>
+        /// <returns>A frame command with no gameplay callback.</returns>
+        public static RenderCommand CreateBattleVisual(BattleVisualCommand visual)
+        {
+            return new RenderCommand(RenderOp.BattleVisual, visual.targetActorId, default, default,
+                default, null, visual: visual);
+        }
+
+        /// <summary>Create execution animation playback.</summary>
+        /// <param name="actorId">Actor identity.</param>
+        /// <param name="executionId">Execution identity.</param>
+        /// <param name="animation">Animation state.</param>
+        /// <param name="speed">Playback multiplier.</param>
+        /// <returns>Animation command.</returns>
+        public static RenderCommand CreateSkillAnimation(int actorId, long executionId, string animation, f64 speed)
+        {
+            return new RenderCommand(RenderOp.PlayAnimation, actorId, default, default, speed, animation, executionId);
+        }
+
+        /// <summary>Create a timeline event presentation command.</summary>
+        /// <param name="actorId">Actor identity.</param>
+        /// <param name="executionId">Execution identity.</param>
+        /// <param name="evt">Simulation event.</param>
+        /// <returns>Event command.</returns>
+        public static RenderCommand CreateSkillEvent(int actorId, long executionId, SkillFrameEvent evt)
+        {
+            return new RenderCommand(RenderOp.SkillEvent, actorId, default, default, default, null, executionId, evt);
+        }
+
+        /// <summary>Release execution presentation.</summary>
+        /// <param name="actorId">Actor identity.</param>
+        /// <param name="executionId">Execution identity.</param>
+        /// <param name="interrupted">Whether execution was cancelled.</param>
+        /// <returns>Completion command.</returns>
+        public static RenderCommand CreateSkillEnd(int actorId, long executionId, bool interrupted)
+        {
+            return new RenderCommand(RenderOp.SkillEnd, actorId, default, default, default, null,
+                executionId, default, interrupted);
         }
 
         /// <summary>

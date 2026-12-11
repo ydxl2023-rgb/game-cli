@@ -1,0 +1,26 @@
+RUNNING
+PASS URP distortion shader compiles
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS natural 06:30 monster spawn
+PASS spawn profession test batch
+PASS five professions available
+HIT tick=503 target=1 hp=999964.800000004
+PASS actual damage profession 21001
+PASS melee emits actual hit command
+PASS hit command targets victim
+PASS original hit prefab instantiated effect_hit
+PASS hit particles playing effect_hit
+PASS effect placed on victim effect_hit
+PASS actual damage profession 25001
+PASS arrow impact emitted on arrival
+PASS original hit prefab instantiated bullet_bow_fire_hit
+PASS hit particles playing bullet_bow_fire_hit
+PASS effect placed on victim bullet_bow_fire_hit
+HIT tick=727 target=1 hp=0
+PASS fatal melee damage
+PASS fatal hit command precedes death in same frame
+PASS hit does not suppress death animation
+PASS shutdown releases actor and hit effects
+PASS ALL

@@ -33,43 +33,6 @@ public sealed class DataBaseService : IDisposable
     }
 
     /// <summary>
-    /// Read the hero already committed during login.
-    /// </summary>
-    /// <returns>Independent authoritative progression.</returns>
-    public ServerHeroData EnterHome()
-    {
-        EnsureStorage();
-
-        return database.Transaction(Read);
-    }
-
-    /// <summary>
-    /// Explicitly import an existing save only when no authoritative hero exists.
-    /// </summary>
-    /// <param name="path">Read-only legacy save location.</param>
-    public void ImportLegacy(string path)
-    {
-        EnsureStorage();
-
-        database.Transaction(session =>
-        {
-            if ((long)session.Scalar("SELECT count(*) FROM server_hero") != 0)
-                return;
-
-            var entity = HeroStore.Load(path, out var recovered);
-            try
-            {
-                entity.Unlock();
-                Insert(session, entity.Capture(), true, recovered);
-            }
-            finally
-            {
-                entity.Destroy();
-            }
-        });
-    }
-
-    /// <summary>
     /// Close the owned connection and reject further storage access.
     /// </summary>
     public void Dispose()
@@ -87,9 +50,9 @@ public sealed class DataBaseService : IDisposable
     /// </summary>
     /// <param name="accountId">Random application account GUID in the N format.</param>
     /// <param name="serverId">Latest selected server; it does not partition local progression.</param>
-    /// <param name="createHero">Server initializer invoked only for a missing hero within the transaction.</param>
+    /// <param name="createMaster">Server initializer invoked only for a missing hero within the transaction.</param>
     /// <returns>Independent committed profile metadata.</returns>
-    public LocalAccountData Login(string accountId, int serverId, Func<HeroData> createHero)
+    public LocalAccountData Login(string accountId, int serverId, Func<MasterData> createMaster)
     {
         if (!Guid.TryParseExact(accountId, "N", out var identity))
             throw new ArgumentException("The local account identifier must use GUID N format.", nameof(accountId));
@@ -97,7 +60,7 @@ public sealed class DataBaseService : IDisposable
         if (serverId <= 0)
             throw new ArgumentOutOfRangeException(nameof(serverId));
 
-        EnsureStorage();
+        EnsureStorage(createMaster);
 
         var normalized = identity.ToString("N");
 
@@ -122,21 +85,331 @@ public sealed class DataBaseService : IDisposable
                 session.Execute("UPDATE local_account SET login_at=?,server_id=? WHERE pid=1", now, serverId);
             }
 
-            if ((long)session.Scalar("SELECT count(*) FROM server_hero") == 0)
-                Insert(session, createHero(), false, false);
+            if ((long)session.Scalar("SELECT count(*) FROM master_player") == 0)
+                InsertMaster(session, createMaster());
+
+            foreach (var chapter in Config.Excel.taskChapterConfig.Values)
+            {
+                foreach (var taskId in chapter.TaskIDs)
+                    session.Execute("INSERT OR IGNORE INTO master_tasks VALUES(?,0,0)", taskId);
+            }
 
             return new LocalAccountData {
                 pid = 1,
                 tmcreate = created,
-                loginAt = now
+                loginAt = now,
+                data = Read(session)
             };
         });
+    }
+
+    /// <summary>Atomically store clock, event receipts and surviving monsters.</summary>
+    /// <param name="checkpoint">Complete state after a logical tick.</param>
+    public void SaveWorld(HomeWorldCheckpoint checkpoint)
+    {
+        if (checkpoint.worldId <= 0 || checkpoint.elapsedRaw < 0)
+            throw new ArgumentOutOfRangeException(nameof(checkpoint));
+
+        database.Transaction(session =>
+        {
+            session.Execute("DELETE FROM world_events WHERE world_id=?", checkpoint.worldId);
+            session.Execute("DELETE FROM world_monsters WHERE world_id=?", checkpoint.worldId);
+            session.Execute("DELETE FROM world_buildings WHERE world_id=?", checkpoint.worldId);
+            session.Execute("INSERT OR REPLACE INTO world_clock"
+                + "(world_id,elapsed_raw,spawn_random_state,damage_random_state)"
+                + " VALUES(?,?,?,?)",
+                checkpoint.worldId, checkpoint.elapsedRaw, (long)checkpoint.spawnRandomState,
+                (long)checkpoint.damageRandomState);
+            foreach (var value in checkpoint.events)
+                session.Execute("INSERT INTO world_events VALUES(?,?,?,?)", checkpoint.worldId,
+                    value.eventId, value.lastMinute, value.completed);
+
+            foreach (var value in checkpoint.buildings)
+                session.Execute("INSERT INTO world_buildings VALUES(?,?,?)", checkpoint.worldId,
+                    value.buildingId, value.hpRaw);
+
+            foreach (var value in checkpoint.monsters)
+                session.Execute("INSERT INTO world_monsters VALUES(?,?,?,?,?,?,?,?)", checkpoint.worldId,
+                    value.actorId, value.characterId, value.campId, value.xRaw, value.yRaw, value.zRaw, value.hpRaw);
+        });
+    }
+
+    /// <summary>Learn a skill once while preserving any existing rank.</summary>
+    /// <param name="heroId">Persistent unlocked hero identity.</param>
+    /// <param name="skillId">Skill in the hero learning catalog.</param>
+    /// <returns>Committed rank, or null when learning is not allowed.</returns>
+    public SkillResponse StudySkill(int heroId, int skillId)
+    {
+        return database.Transaction(session =>
+        {
+            var rows = session.Query("SELECT config,unlocked FROM server_hero WHERE id=?", heroId);
+            if (rows.Count == 0 || rows[0].GetInt64("unlocked") == 0)
+                return null;
+
+            var character = Config.Excel.characterConfig[Int(rows[0], "config")];
+            if (!character.SkillList.Contains(skillId)
+                || !Config.Excel.skillConfig.TryGetValue(skillId, out var skill)
+                || !Config.Excel.skillAttrConfig.ContainsKey(skill.Attr * 100 + 1))
+                return null;
+
+            var ranks = session.Query("SELECT level FROM hero_ranks WHERE hero_id=? AND kind=0 AND id=?",
+                heroId, skillId);
+            var level = ranks.Count == 0 ? 1 : Int(ranks[0], "level");
+            if (ranks.Count == 0)
+            {
+                session.Execute("INSERT INTO hero_ranks VALUES(?,0,?,1)", heroId, skillId);
+                session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
+            }
+
+            return new SkillResponse
+            {
+                heroId = heroId,
+                skillId = skillId,
+                level = level,
+                revision = (long)session.Scalar("SELECT revision FROM master_player WHERE pid=1")
+            };
+        });
+    }
+
+    /// <summary>Complete the current scripted task using its configured target.</summary>
+    /// <param name="taskId">Scripted task identity.</param>
+    /// <returns>Committed snapshot, or null for a non-scripted task.</returns>
+    public TaskResponse FinishTaskTalk(int taskId)
+    {
+        if (!Config.Excel.taskConfig.TryGetValue(taskId, out var config) || config.Condition != "FinishTalk")
+            return null;
+
+        return AdvanceTask(taskId, config.Target);
+    }
+
+    /// <summary>Commit progress validated by a server gameplay operation; this is not a client RPC.</summary>
+    /// <param name="taskId">Task evaluated by the server gameplay handler.</param>
+    /// <param name="progress">Absolute condition progress, not a retry-sensitive increment.</param>
+    /// <returns>Committed snapshot, or null when the task cannot advance.</returns>
+    public TaskResponse AdvanceTask(int taskId, long progress)
+    {
+        return database.Transaction(session =>
+        {
+            var tasks = ReadTasks(session);
+            var task = tasks.FirstOrDefault(value => value.taskId == taskId);
+            if (task == null || progress < 0)
+                return null;
+
+            if (task.claimed)
+                return ReadTaskResponse(session);
+
+            if (CurrentTask(tasks) != taskId)
+                return null;
+
+            var config = Config.Excel.taskConfig[taskId];
+            var next = Math.Min(progress, config.Target);
+            if (next <= task.progress)
+                return ReadTaskResponse(session);
+
+            session.Execute("UPDATE master_tasks SET progress=? WHERE task_id=?", next, taskId);
+            if (next == config.Target && config.AutoReceive != 0)
+                ReceiveTaskReward(session, taskId);
+
+            session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
+
+            return ReadTaskResponse(session);
+        });
+    }
+
+    /// <summary>Receive a pending reward exactly once in the same transaction as task advancement.</summary>
+    /// <param name="taskId">Task to receive.</param>
+    /// <returns>Committed snapshot, or null when the reward is not available.</returns>
+    public TaskResponse ReceiveTask(int taskId)
+    {
+        return database.Transaction(session =>
+        {
+            var tasks = ReadTasks(session);
+            var task = tasks.FirstOrDefault(value => value.taskId == taskId);
+            if (task == null)
+                return null;
+
+            if (task.claimed)
+                return ReadTaskResponse(session);
+
+            if (CurrentTask(tasks) != taskId || task.progress < Config.Excel.taskConfig[taskId].Target)
+                return null;
+
+            ReceiveTaskReward(session, taskId);
+            session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
+
+            return ReadTaskResponse(session);
+        });
+    }
+
+    /// <summary>Add persistent building health without modifying existing world records.</summary>
+    /// <param name="session">Migration transaction.</param>
+    private static void CreateBuildingSchema(ISqlSession session)
+    {
+        session.Execute("CREATE TABLE world_buildings(world_id INTEGER NOT NULL,building_id INTEGER NOT NULL,"
+            + "hp_raw INTEGER NOT NULL CHECK(hp_raw>=0),PRIMARY KEY(world_id,building_id))");
+    }
+
+    /// <summary>Preserve earlier worlds while adding the damage random stream.</summary>
+    /// <param name="session">Migration transaction.</param>
+    private static void UpgradeDamageRandom(ISqlSession session)
+    {
+        session.Execute("ALTER TABLE world_clock ADD COLUMN damage_random_state INTEGER NOT NULL DEFAULT 0");
+    }
+
+    /// <summary>Keep legacy checkpoints while adding the spawn random sequence state.</summary>
+    /// <param name="session">Active migration transaction.</param>
+    private static void UpgradeWorldRandom(ISqlSession session)
+    {
+        session.Execute("ALTER TABLE world_clock ADD COLUMN spawn_random_state INTEGER NOT NULL DEFAULT 0");
+    }
+
+    /// <summary>Create relational Home checkpoint storage without resetting player data.</summary>
+    /// <param name="session">Migration transaction.</param>
+    private static void CreateWorldSchema(ISqlSession session)
+    {
+        session.Execute("CREATE TABLE world_clock(world_id INTEGER PRIMARY KEY,elapsed_raw INTEGER NOT NULL)");
+        session.Execute("CREATE TABLE world_events(world_id INTEGER NOT NULL,event_id INTEGER NOT NULL,"
+            + "last_minute INTEGER NOT NULL,completed INTEGER NOT NULL,PRIMARY KEY(world_id,event_id))");
+        session.Execute("CREATE TABLE world_monsters(world_id INTEGER NOT NULL,actor_id INTEGER NOT NULL,"
+            + "character_id INTEGER NOT NULL,camp_id INTEGER NOT NULL,x_raw INTEGER NOT NULL,"
+            + "y_raw INTEGER NOT NULL,z_raw INTEGER NOT NULL,hp_raw INTEGER NOT NULL,PRIMARY KEY(world_id,actor_id))");
+    }
+
+    /// <summary>Read the current Home checkpoint with its event receipts and monsters.</summary>
+    /// <param name="session">Consistent login transaction.</param>
+    /// <returns>Saved Home state, or null for a new profile.</returns>
+    private static HomeWorldCheckpoint ReadWorld(ISqlSession session)
+    {
+        var rows = session.Query("SELECT * FROM world_clock ORDER BY world_id LIMIT 1");
+        if (rows.Count == 0)
+            return null;
+
+        var row = rows[0];
+
+        var result = new HomeWorldCheckpoint
+        {
+            worldId = Int(row, "world_id"),
+            elapsedRaw = row.GetInt64("elapsed_raw"),
+            damageRandomState = checked((uint)row.GetInt64("damage_random_state")),
+            spawnRandomState = checked((uint)row.GetInt64("spawn_random_state"))
+        };
+
+        foreach (var value in session.Query("SELECT * FROM world_events WHERE world_id=? ORDER BY event_id",
+            result.worldId))
+        {
+            result.events.Add(new WorldEventCheckpoint
+            {
+                eventId = Int(value, "event_id"),
+                lastMinute = value.GetInt64("last_minute"),
+                completed = value.GetInt64("completed") != 0
+            });
+        }
+
+        foreach (var value in session.Query("SELECT * FROM world_buildings WHERE world_id=? ORDER BY building_id",
+            result.worldId))
+        {
+            result.buildings.Add(new WorldBuildingCheckpoint
+            {
+                buildingId = Int(value, "building_id"),
+                hpRaw = value.GetInt64("hp_raw")
+            });
+        }
+
+        foreach (var value in session.Query("SELECT * FROM world_monsters WHERE world_id=? ORDER BY actor_id",
+            result.worldId))
+        {
+            result.monsters.Add(new WorldMonsterCheckpoint
+            {
+                actorId = Int(value, "actor_id"),
+                characterId = Int(value, "character_id"),
+                campId = Int(value, "camp_id"),
+                xRaw = value.GetInt64("x_raw"),
+                yRaw = value.GetInt64("y_raw"),
+                zRaw = value.GetInt64("z_raw"),
+                hpRaw = value.GetInt64("hp_raw")
+            });
+        }
+
+        return result;
+    }
+
+    /// <summary>Create task storage without resetting existing player data.</summary>
+    /// <param name="session">Schema migration transaction.</param>
+    private static void CreateTaskSchema(ISqlSession session)
+    {
+        session.Execute("CREATE TABLE master_tasks(task_id INTEGER PRIMARY KEY,"
+            + "progress INTEGER NOT NULL CHECK(progress>=0),claimed INTEGER NOT NULL CHECK(claimed IN(0,1)))");
+    }
+
+    /// <summary>Read detached task progress.</summary>
+    /// <param name="session">Current transaction.</param>
+    /// <returns>Stored task records.</returns>
+    private static System.Collections.Generic.List<TaskData> ReadTasks(ISqlSession session)
+    {
+        return session.Query("SELECT * FROM master_tasks ORDER BY task_id").Select(row => new TaskData
+        {
+            taskId = Int(row, "task_id"),
+            progress = row.GetInt64("progress"),
+            claimed = row.GetInt64("claimed") != 0
+        }).ToList();
+    }
+
+    /// <summary>Resolve the first unclaimed configured task.</summary>
+    /// <param name="tasks">Current progress records.</param>
+    /// <returns>Task identity, or zero after all configured chapters finish.</returns>
+    private static int CurrentTask(System.Collections.Generic.List<TaskData> tasks)
+    {
+        var progress = tasks.ToDictionary(value => value.taskId);
+        foreach (var chapter in Config.Excel.taskChapterConfig.Values.OrderBy(value => value.ID))
+        {
+            foreach (var id in chapter.TaskIDs)
+            {
+                if (!progress[id].claimed)
+                    return id;
+            }
+        }
+
+        return 0;
+    }
+
+    /// <summary>Commit configured resource rewards and the receipt together.</summary>
+    /// <param name="session">Active transaction.</param>
+    /// <param name="taskId">Validated task identity.</param>
+    private static void ReceiveTaskReward(ISqlSession session, int taskId)
+    {
+        foreach (var reward in Config.Excel.taskConfig[taskId].Rewards)
+        {
+            var rows = session.Query("SELECT number FROM master_resources WHERE prop_id=?", reward.Id);
+            var previous = rows.Count == 0 ? 0 : rows[0].GetInt64("number");
+            var number = checked(previous + reward.Num);
+            session.Execute("INSERT OR REPLACE INTO master_resources VALUES(?,?)", reward.Id, number);
+        }
+
+        session.Execute("UPDATE master_tasks SET claimed=1 WHERE task_id=?", taskId);
+    }
+
+    /// <summary>Read task progress and balances from one committed-operation transaction.</summary>
+    /// <param name="session">Active transaction.</param>
+    /// <returns>Detached task and resource snapshot.</returns>
+    private static TaskResponse ReadTaskResponse(ISqlSession session)
+    {
+        var response = new TaskResponse
+        {
+            revision = (long)session.Scalar("SELECT revision FROM master_player WHERE pid=1"),
+            tasks = ReadTasks(session)
+        };
+
+        foreach (var row in session.Query("SELECT * FROM master_resources ORDER BY prop_id"))
+            response.resources.Add(Int(row, "prop_id"), row.GetInt64("number"));
+
+        return response;
     }
 
     /// <summary>
     /// Open and migrate storage lazily, releasing failed initialization for a later retry.
     /// </summary>
-    private void EnsureStorage()
+    /// <param name="createMaster">Defaults used to complete a migrated roster.</param>
+    private void EnsureStorage(Func<MasterData> createMaster)
     {
         if (disposed)
             throw new ObjectDisposedException(nameof(DataBaseService));
@@ -146,11 +419,17 @@ public sealed class DataBaseService : IDisposable
         database = SqlDatabase.Open(databasePath);
         try
         {
-            if (database.schemaVersion > 2)
+            if (database.schemaVersion > 8)
                 throw new InvalidOperationException("Unsupported future local server schema.");
 
             database.Migrate(1, CreateSchema);
             database.Migrate(2, CreateAccountSchema);
+            database.Migrate(3, session => UpgradeMaster(session, createMaster));
+            database.Migrate(4, CreateTaskSchema);
+            database.Migrate(5, CreateWorldSchema);
+            database.Migrate(6, UpgradeWorldRandom);
+            database.Migrate(7, CreateBuildingSchema);
+            database.Migrate(8, UpgradeDamageRandom);
         }
         catch
         {
@@ -186,6 +465,15 @@ public sealed class DataBaseService : IDisposable
         session.Execute("CREATE TABLE hero_items(guid TEXT PRIMARY KEY,part INTEGER NOT NULL UNIQUE,"
             + "config INTEGER NOT NULL,number INTEGER NOT NULL,level INTEGER NOT NULL,quality INTEGER NOT NULL,"
             + "apparel INTEGER NOT NULL,reward_id INTEGER,reward_number INTEGER)");
+        CreateItemTables(session);
+    }
+
+    /// <summary>
+    /// Create ordered item child tables shared by both storage versions.
+    /// </summary>
+    /// <param name="session">Schema migration transaction.</param>
+    private static void CreateItemTables(ISqlSession session)
+    {
         session.Execute("CREATE TABLE item_attributes(guid TEXT REFERENCES hero_items(guid),grp INTEGER NOT NULL,"
             + "ordinal INTEGER NOT NULL,attr INTEGER NOT NULL,operation INTEGER NOT NULL,value TEXT NOT NULL,"
             + "entry INTEGER,effect INTEGER,PRIMARY KEY(guid,grp,ordinal))");
@@ -198,24 +486,117 @@ public sealed class DataBaseService : IDisposable
     }
 
     /// <summary>
+    /// Upgrade the single hero schema while preserving identities and every item child row.
+    /// </summary>
+    /// <param name="session">Atomic schema migration transaction.</param>
+    /// <param name="createMaster">Defaults for missing locked roster entries and chapters.</param>
+    private static void UpgradeMaster(ISqlSession session, Func<MasterData> createMaster)
+    {
+        var children = new[] { "item_attributes", "item_sockets", "item_skills", "item_extensions" };
+        foreach (var table in children)
+            session.Execute("ALTER TABLE " + table + " RENAME TO legacy_" + table);
+
+        session.Execute("ALTER TABLE hero_items RENAME TO legacy_items");
+        session.Execute("ALTER TABLE hero_ranks RENAME TO legacy_ranks");
+        session.Execute("ALTER TABLE server_hero RENAME TO legacy_hero");
+        session.Execute("CREATE TABLE master_player(pid INTEGER PRIMARY KEY,vip INTEGER NOT NULL,"
+            + "main_hero_id INTEGER NOT NULL,revision INTEGER NOT NULL,imported INTEGER NOT NULL,"
+            + "recovered INTEGER NOT NULL)");
+        session.Execute("CREATE TABLE master_resources(prop_id INTEGER PRIMARY KEY,number INTEGER NOT NULL)");
+        session.Execute("CREATE TABLE master_chapters(chapter_id INTEGER PRIMARY KEY,cur_layer INTEGER NOT NULL,"
+            + "max_layer INTEGER NOT NULL,cur_level INTEGER NOT NULL)");
+        session.Execute("CREATE TABLE server_hero(id INTEGER PRIMARY KEY,config INTEGER NOT NULL,"
+            + "level INTEGER NOT NULL,experience INTEGER NOT NULL,unlocked INTEGER NOT NULL)");
+        session.Execute("CREATE TABLE hero_ranks(hero_id INTEGER NOT NULL REFERENCES server_hero(id),"
+            + "kind INTEGER NOT NULL,id INTEGER NOT NULL,level INTEGER NOT NULL,PRIMARY KEY(hero_id,kind,id))");
+        session.Execute("CREATE TABLE hero_items(guid TEXT PRIMARY KEY,"
+            + "hero_id INTEGER NOT NULL REFERENCES server_hero(id),part INTEGER NOT NULL,"
+            + "config INTEGER NOT NULL,number INTEGER NOT NULL,level INTEGER NOT NULL,quality INTEGER NOT NULL,"
+            + "apparel INTEGER NOT NULL,reward_id INTEGER,reward_number INTEGER,UNIQUE(hero_id,part))");
+        CreateItemTables(session);
+        session.Execute("INSERT INTO master_player SELECT 1,0,id,revision,imported,recovered FROM legacy_hero");
+        session.Execute("INSERT INTO server_hero SELECT id,config,level,experience,unlocked FROM legacy_hero");
+        session.Execute("INSERT INTO hero_ranks SELECT hero.id,ranks.kind,ranks.id,ranks.level "
+            + "FROM legacy_ranks ranks CROSS JOIN legacy_hero hero");
+        session.Execute("INSERT INTO hero_items SELECT item.guid,hero.id,item.part,item.config,item.number,"
+            + "item.level,item.quality,item.apparel,item.reward_id,item.reward_number "
+            + "FROM legacy_items item CROSS JOIN legacy_hero hero");
+        foreach (var table in children)
+        {
+            session.Execute("INSERT INTO " + table + " SELECT * FROM legacy_" + table);
+            session.Execute("DROP TABLE legacy_" + table);
+        }
+
+        session.Execute("DROP TABLE legacy_items");
+        session.Execute("DROP TABLE legacy_ranks");
+        session.Execute("DROP TABLE legacy_hero");
+        var existing = session.Query("SELECT id,config FROM server_hero");
+        if (existing.Count > 0)
+        {
+            var defaults = createMaster();
+            var identity = existing.Max(row => Int(row, "id"));
+            var configurations = existing.Select(row => Int(row, "config")).ToHashSet();
+            foreach (var hero in defaults.heros)
+            {
+                if (configurations.Contains(hero.configurationId))
+                    continue;
+
+                hero.heroId = checked(++identity);
+                hero.unlocked = false;
+                InsertHero(session, hero);
+            }
+
+            InsertChapters(session, defaults);
+        }
+    }
+
+    /// <summary>
+    /// Insert the initial player root and all owned progression collections.
+    /// </summary>
+    /// <param name="session">Login transaction.</param>
+    /// <param name="data">Initial complete player data.</param>
+    private static void InsertMaster(ISqlSession session, MasterData data)
+    {
+        session.Execute("INSERT INTO master_player VALUES(?,?,?,?,?,?)", data.pid, data.vip,
+            data.mainHeroId, data.revision, data.importedLegacy, data.recoveredFromBackup);
+        foreach (var hero in data.heros)
+            InsertHero(session, hero);
+
+        foreach (var resource in data.resources)
+            session.Execute("INSERT INTO master_resources VALUES(?,?)", resource.Key, resource.Value);
+
+        InsertChapters(session, data);
+    }
+
+    /// <summary>
+    /// Store the original chapter progression fields.
+    /// </summary>
+    /// <param name="session">Initialization transaction.</param>
+    /// <param name="data">Player chapter defaults.</param>
+    private static void InsertChapters(ISqlSession session, MasterData data)
+    {
+        foreach (var chapter in data.chapters.Values)
+            session.Execute("INSERT INTO master_chapters VALUES(?,?,?,?)", chapter.chapterId,
+                chapter.curLayer, chapter.maxLayer, chapter.curLevel);
+    }
+
+    /// <summary>
     /// Insert the complete initial graph in the caller transaction.
     /// </summary>
     /// <param name="session">Active transaction.</param>
     /// <param name="hero">Validated progression.</param>
-    /// <param name="imported">Whether a legacy save was used.</param>
-    /// <param name="recovered">Whether its backup was recovered.</param>
-    private static void Insert(ISqlSession session, HeroData hero, bool imported, bool recovered)
+    private static void InsertHero(ISqlSession session, HeroData hero)
     {
-        session.Execute("INSERT INTO server_hero VALUES(1,?,?,?,?,?,1,?,?)",
-            hero.heroId, hero.configurationId, hero.level, hero.experience, hero.unlocked, imported, recovered);
+        session.Execute("INSERT INTO server_hero VALUES(?,?,?,?,?)",
+            hero.heroId, hero.configurationId, hero.level, hero.experience, hero.unlocked);
         foreach (var pair in hero.skills)
-            session.Execute("INSERT INTO hero_ranks VALUES(0,?,?)", pair.Key, pair.Value);
+            session.Execute("INSERT INTO hero_ranks VALUES(?,0,?,?)", hero.heroId, pair.Key, pair.Value);
         foreach (var pair in hero.talents)
-            session.Execute("INSERT INTO hero_ranks VALUES(1,?,?)", pair.Key, pair.Value);
+            session.Execute("INSERT INTO hero_ranks VALUES(?,1,?,?)", hero.heroId, pair.Key, pair.Value);
         foreach (var pair in hero.equipment)
         {
-            var item = ItemSchema.Read(pair.Value);
-            session.Execute("INSERT INTO hero_items VALUES(?,?,?,?,?,?,?,?,?)", item.guid, pair.Key,
+            var item = pair.Value;
+            session.Execute("INSERT INTO hero_items VALUES(?,?,?,?,?,?,?,?,?,?)", item.guid, hero.heroId, pair.Key,
                 item.propId, item.number, item.level, item.quality, item.apparel,
                 item.resolvePrice?.resourceId, item.resolvePrice?.number);
             var groups = new[] { item.coreAttrs, item.mainAttrs, item.viceAttrs, item.backAttrs };
@@ -246,19 +627,58 @@ public sealed class DataBaseService : IDisposable
     }
 
     /// <summary>
-    /// Read a detached relational graph.
+    /// Read the complete player graph from one consistent login transaction.
     /// </summary>
     /// <param name="session">Consistent read transaction.</param>
-    /// <returns>Committed hero and import metadata.</returns>
-    private static ServerHeroData Read(ISqlSession session)
+    /// <returns>Detached player, roster, resource and chapter data.</returns>
+    private static MasterData Read(ISqlSession session)
     {
-        var rows = session.Query("SELECT * FROM server_hero WHERE slot=1");
-        if (rows.Count == 0)
-            throw new InvalidOperationException("Login must initialize the player before entering Home.");
+        var row = session.Query("SELECT * FROM master_player WHERE pid=1")[0];
 
-        var row = rows[0];
+        var data = new MasterData
+        {
+            tasks = ReadTasks(session),
+            homeWorld = ReadWorld(session),
+            pid = Int(row, "pid"),
+            vip = Int(row, "vip"),
+            mainHeroId = Int(row, "main_hero_id"),
+            revision = row.GetInt64("revision"),
+            importedLegacy = row.GetInt64("imported") != 0,
+            recoveredFromBackup = row.GetInt64("recovered") != 0
+        };
 
-        var hero = new HeroData {
+        foreach (var entry in session.Query("SELECT * FROM server_hero ORDER BY id"))
+            data.heros.Add(ReadHero(session, entry));
+
+        foreach (var entry in session.Query("SELECT * FROM master_resources ORDER BY prop_id"))
+            data.resources.Add(Int(entry, "prop_id"), entry.GetInt64("number"));
+
+        foreach (var entry in session.Query("SELECT * FROM master_chapters ORDER BY chapter_id"))
+        {
+            var chapter = new ChapterData
+            {
+                chapterId = Int(entry, "chapter_id"),
+                curLayer = Int(entry, "cur_layer"),
+                maxLayer = Int(entry, "max_layer"),
+                curLevel = Int(entry, "cur_level")
+            };
+
+            data.chapters.Add(chapter.chapterId, chapter);
+        }
+
+        return data;
+    }
+
+    /// <summary>
+    /// Read one hero's equipment, skills and talents using its persistent identity.
+    /// </summary>
+    /// <param name="session">Consistent read transaction.</param>
+    /// <param name="row">Hero progression row.</param>
+    /// <returns>Independent complete hero progression.</returns>
+    private static HeroData ReadHero(ISqlSession session, SqlRow row)
+    {
+        var hero = new HeroData
+        {
             heroId = Int(row, "id"),
             configurationId = Int(row, "config"),
             level = Int(row, "level"),
@@ -266,23 +686,16 @@ public sealed class DataBaseService : IDisposable
             unlocked = row.GetInt64("unlocked") != 0
         };
 
-        foreach (var rank in session.Query("SELECT * FROM hero_ranks ORDER BY kind,id"))
+        foreach (var rank in session.Query("SELECT * FROM hero_ranks WHERE hero_id=? ORDER BY kind,id", hero.heroId))
         {
             var target = rank.GetInt64("kind") == 0 ? hero.skills : hero.talents;
             target.Add(Int(rank, "id"), Int(rank, "level"));
         }
-        foreach (var entry in session.Query("SELECT * FROM hero_items ORDER BY part"))
-        {
-            var item = ReadItem(session, entry);
-            hero.equipment.Add(Int(entry, "part"), ItemSchema.Write(item));
-        }
 
-        return new ServerHeroData {
-            hero = hero,
-            revision = row.GetInt64("revision"),
-            importedLegacy = row.GetInt64("imported") != 0,
-            recoveredFromBackup = row.GetInt64("recovered") != 0
-        };
+        foreach (var entry in session.Query("SELECT * FROM hero_items WHERE hero_id=? ORDER BY part", hero.heroId))
+            hero.equipment.Add(Int(entry, "part"), ReadItem(session, entry));
+
+        return hero;
     }
 
     /// <summary>
@@ -380,4 +793,11 @@ public sealed class LocalAccountData
     /// </summary>
     public long loginAt
     { get; set; }
+
+    /// <summary>
+    /// Complete player data read within the login transaction.
+    /// </summary>
+    public MasterData data
+    { get; set; }
+
 }

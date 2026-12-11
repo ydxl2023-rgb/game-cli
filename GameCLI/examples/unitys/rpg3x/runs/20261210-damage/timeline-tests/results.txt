@@ -1,0 +1,3 @@
+PASS JSON -> detached timeline preserves Normal/Bullet through stable ordering.
+PASS serialization roundtrip preserves Bullet.
+PASS missing serialized checkType defaults Normal for actual frame objects.

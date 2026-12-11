@@ -483,21 +483,18 @@ namespace Oathx.Avatar
                 yield return loader.LoadAsync<GameObject>(name, delegate (Object obj)
                 {
                     // Find the ones that have been loaded and remove them
-                    var index = loading.FindIndex((v) => {
-                        bool findFlag = true;
-                        if (v.skeleton == name)
+                    var index = loading.FindIndex(value =>
+                    {
+                        if (value.skeleton != name || value.elements.Count != elementList.Length)
+                            return false;
+
+                        for (int i = 0; i < elementList.Length; i++)
                         {
-                            for (int index = 0; index < elementList.Length; index++)
-                            {
-                                if (v.elements[index] != elementList[index])
-                                {
-                                    findFlag = false;
-                                    break;
-                                }
-                            }
+                            if (value.elements[i] != elementList[i])
+                                return false;
                         }
 
-                        return findFlag;
+                        return true;
                     });
 
                     if (index >= 0)
@@ -510,6 +507,7 @@ namespace Oathx.Avatar
                         List<CombineInstance> combineInstances = new List<CombineInstance>();
                         Transform[] trans = skeleton.GetComponentsInChildren<Transform>();
                         List<Matrix4x4> bindPoses = new List<Matrix4x4>();
+                        List<BoneWeight> weights = new List<BoneWeight>();
                         List<Transform> boneTrans = new List<Transform>();
                         List<Material> shardMatList = new List<Material>();
 
@@ -535,30 +533,24 @@ namespace Oathx.Avatar
                                             if (transName == trans[transIndex].name)
                                             {
                                                 curBones.Add(trans[transIndex]);
-                                                bindPoses.Add(trans[transIndex].worldToLocalMatrix * skeleton.transform.localToWorldMatrix);
+
                                                 break;
                                             }
                                         }
                                     }
 
+                                    int boneOffset = boneTrans.Count;
                                     boneTrans.AddRange(curBones);
+                                    bindPoses.AddRange(skin.sharedMesh.bindposes);
 
-                                    try
+                                    foreach (BoneWeight sourceWeight in skin.sharedMesh.boneWeights)
                                     {
-                                        Dictionary<string, int> boneWeightDic = element.GenBoneWeightsDic();
-                                        foreach (BoneWeight boneWeight in skin.sharedMesh.boneWeights)
-                                        {
-                                            BoneWeight bw = boneWeight;
-
-                                            bw.boneIndex0 = boneWeightDic[curBones[boneWeight.boneIndex0].name];
-                                            bw.boneIndex1 = boneWeightDic[curBones[boneWeight.boneIndex1].name];
-                                            bw.boneIndex2 = boneWeightDic[curBones[boneWeight.boneIndex2].name];
-                                            bw.boneIndex3 = boneWeightDic[curBones[boneWeight.boneIndex3].name];
-                                        }
-                                    }
-                                    catch (System.Exception e)
-                                    {
-                                        Debug.LogError($"{name} {prefab.name} {e.Message}");
+                                        BoneWeight weight = sourceWeight;
+                                        weight.boneIndex0 += boneOffset;
+                                        weight.boneIndex1 += boneOffset;
+                                        weight.boneIndex2 += boneOffset;
+                                        weight.boneIndex3 += boneOffset;
+                                        weights.Add(weight);
                                     }
 
                                     shardMatList.AddRange(element.SharedMaterials);
@@ -588,6 +580,9 @@ namespace Oathx.Avatar
                         SkinnedMeshRenderer smr = renderGo.AddComponent<SkinnedMeshRenderer>();
                         smr.sharedMesh = new Mesh();
                         smr.sharedMesh.CombineMeshes(combineInstances.ToArray(), false, false);
+                        smr.sharedMesh.bindposes = bindPoses.ToArray();
+                        smr.sharedMesh.boneWeights = weights.ToArray();
+                        renderComp.SetGeneratedMesh(smr.sharedMesh);
                         smr.bones = boneTrans.ToArray();
                         smr.sharedMaterials = shardMatList.ToArray();
 

@@ -1,0 +1,134 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using Oathx.Core;
+using Oathx.Entity;
+using Oathx.Rpc;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class TaskSystemProbe
+{
+    const string Output = "../runs/20261207-task-system/unity-result.txt";
+    static LocalServer server;
+    static TaskSystemProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/TaskSystemProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        string action = File.ReadAllText(marker).Trim(); File.Delete(marker);
+        if (action == "prepare")
+        {
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(AssetDatabase.GUIDToAssetPath("9cc22a46d753150469d6fd31221de411"));
+            return;
+        }
+        if (!EditorApplication.isPlaying) return;
+        File.WriteAllText(Output, "RUNNING\n");
+        XCoroutine.Run(Guard(Verify()));
+    }
+    static IEnumerator Guard(IEnumerator routine)
+    {
+        while (true)
+        {
+            bool more;
+            try { more = routine.MoveNext(); }
+            catch (Exception e) { File.AppendAllText(Output, "FAIL " + e); Debug.LogException(e); yield break; }
+            if (!more) yield break;
+            yield return routine.Current;
+        }
+    }
+    static IEnumerator Verify()
+    {
+        Application.runInBackground = true;
+        float deadline = Time.realtimeSinceStartup + 30;
+        while (!UnityEngine.Object.FindObjectOfType<UILogin>() && Time.realtimeSinceStartup < deadline) yield return null;
+        var plugin = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>();
+        Require(plugin.Query<TaskSystem>().IsActive(), "TaskSystem installed from configuration");
+        var observer = plugin.Load<TaskProbeObserver>();
+        string root = Path.GetFullPath("../runs/20261207-task-system/unity-profile-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        server = new LocalServer(root, Application.version);
+        XNetRpc.BindSession(XRpcType.Http, new XLocalSession(server));
+        XNetRpc.BindSession(XRpcType.Tcp, new XLocalSession(server));
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 90;
+        while (observer.changes == 0 && Time.realtimeSinceStartup < deadline) yield return null;
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        Require(observer.changes == 1 && observer.current == 60001, "HomeReady resumes first task exactly once");
+        Require(master.tasks.Capture().Count == 18 && master.tasks.GetStatus(60001) == TaskStatus.Active, "login initializes 18 active/locked tasks");
+        var hero = master.GetHero(master.mainHeroId);
+        XPluginUtility.FireEvent(new TaskActionRequested());
+        Require(observer.guide == 60001, "active task action publishes story guidance with guide ID zero");
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = 60002 });
+        yield return null; yield return null;
+        Require(observer.failures == 1 && observer.current == 60001, "out of order story completion rejected");
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = 60001 });
+        yield return null; yield return null;
+        Require(master.tasks.GetStatus(60001) == TaskStatus.Ready && observer.current == 60001, "completed task waits for reward");
+        XPluginUtility.FireEvent(new TaskActionRequested());
+        yield return null; yield return null;
+        Require(observer.current == 60002 && master.tasks.GetStatus(60001) == TaskStatus.Claimed, "reward commit advances to next configured task");
+        var changes = observer.changes;
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = 60001 });
+        yield return null; yield return null;
+        Require(observer.changes == changes, "repeated reply does not restart flow consumers");
+        Require(ReferenceEquals(hero, master.GetHero(master.mainHeroId)), "task update preserves live hero handle");
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = 60002 });
+        yield return null; yield return null;
+        XPluginUtility.FireEvent(new TaskActionRequested());
+        yield return null; yield return null;
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = 60003 });
+        yield return null; yield return null;
+        Require(observer.current == 60004 && master.tasks.GetStatus(60003) == TaskStatus.Claimed, "rescue task auto receipt advances to recruitment");
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = 60004 });
+        yield return null; yield return null;
+        Require(observer.current == 60004 && master.tasks.GetStatus(60004) == TaskStatus.Active, "recruitment cannot be completed as dialogue");
+        XPluginUtility.FireEvent(new ReturnToLogin());
+        deadline = Time.realtimeSinceStartup + 30;
+        while ((!UnityEngine.Object.FindObjectOfType<UILogin>() || XEntityManager.GetSingleton().QueryEntity<LoginEntity>().enteringHome) && Time.realtimeSinceStartup < deadline) yield return null;
+        yield return null; yield return null;
+        server.Dispose(); server = new LocalServer(root, Application.version);
+        XNetRpc.BindSession(XRpcType.Http, new XLocalSession(server));
+        XNetRpc.BindSession(XRpcType.Tcp, new XLocalSession(server));
+        changes = observer.changes;
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 90;
+        while (observer.changes == changes && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(observer.current == 60004 && master.tasks.GetStatus(60003) == TaskStatus.Claimed, "relogin after database reopen resumes committed task");
+        File.AppendAllText(Output, "PASS ALL\n");
+        server.Dispose();
+    }
+    static void ClickLogin()
+    {
+        var login = UnityEngine.Object.FindObjectOfType<UILogin>();
+        Require(login, "Login widget available");
+        var button = login.GetComponentsInChildren<Button>().Single(value => value.name == "Enter");
+        ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
+    }
+    static void Require(bool condition, string message)
+    {
+        if (!condition) throw new Exception(message);
+        File.AppendAllText(Output, "PASS " + message + "\n");
+    }
+}
+
+public sealed class TaskProbeObserver : RuntimeSystem
+{
+    public int current, changes, failures, guide;
+    public override bool OnActive()
+    {
+        Subscribe<TaskChanged>(OnChanged);
+        Subscribe<TaskRequestFailed>(OnFailed);
+        Subscribe<TaskGuideRequested>(OnGuide);
+        return true;
+    }
+    public override void OnDetive() { UnsubscribeAll(); }
+    private bool OnChanged(TaskChanged result) { current = result.task?.taskId ?? 0; changes++; return true; }
+    private bool OnFailed(TaskRequestFailed result) { failures++; return true; }
+    private bool OnGuide(TaskGuideRequested result) { guide = result.taskId; return true; }
+}

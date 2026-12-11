@@ -1,0 +1,131 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using Oathx.Battle.Render;
+using Oathx.Core;
+using UnityEditor;
+using UnityEngine;
+
+[InitializeOnLoad]
+public static class ActorAppearanceProbe
+{
+    const string output = "../runs/20261207-actor-appearance/";
+    static ActorAppearanceProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/ActorAppearanceProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || !EditorApplication.isPlaying) return;
+        File.Delete(marker);
+        File.WriteAllText(output + "avatar-result.txt", "RUNNING\n");
+        XCoroutine.Run(Guard(Verify()));
+    }
+    static IEnumerator Guard(IEnumerator sequence)
+    {
+        while (true)
+        {
+            bool next;
+            try { next = sequence.MoveNext(); }
+            catch (Exception e) { File.AppendAllText(output + "avatar-result.txt", "FAIL " + e); Debug.LogException(e); yield break; }
+            if (!next) yield break;
+            yield return sequence.Current;
+        }
+    }
+    static void Require(bool value, string text)
+    {
+        if (!value) throw new Exception(text);
+        File.AppendAllText(output + "avatar-result.txt", "PASS " + text + "\n");
+    }
+    static void Inspect(ActorShape shape, string label)
+    {
+        var actor = shape.transform.GetComponent<Oathx.Avatar.XAvatarActor>();
+        var animator = shape.transform.GetComponent<Animator>();
+        var weapon = actor.GetBoneNogPoint("41");
+        var hand = animator.GetBoneTransform(HumanBodyBones.RightHand);
+        File.AppendAllText(output + "poses.txt", label + " path=" + AnimationUtility.CalculateTransformPath(weapon, shape.transform) + " weapon=" + weapon.localPosition + " distance=" + Vector3.Distance(weapon.position,hand.position) + " clips=" + string.Join(",",animator.GetCurrentAnimatorClipInfo(0).Select(v => v.clip.name)) + "\n");
+    }
+    static IEnumerator Verify()
+    {
+        var hero = new HeroEntity(99001, 10001);
+        var standard = hero.GetAvatar();
+        var cloth = Config.Excel.itemConfig.Values.First(v => v.Elements == "[\"Heros/Boy01/element/Cloth3\"]");
+        Require(hero.SetEquipment(cloth.PartType, new ItemEntity(cloth.ID)), "equipment replacement accepted");
+        var changed = hero.GetAvatar();
+        Require(changed.elements.Contains("Heros/Boy01/element/Cloth3") && !changed.elements.Contains("Heros/Boy01/element/Cloth1"), "equipped part replaces default");
+        Require(standard.elements.Contains("Heros/Boy01/element/Cloth1"), "prior descriptor remains detached");
+        hero.RemoveEquipment(cloth.PartType);
+        Require(hero.GetAvatar().elements.Contains("Heros/Boy01/element/Cloth1"), "unequipping restores default body part");
+        hero.Destroy();
+
+        Oathx.Avatar.XAvatarSystem.Initialize(new ActorAvatarLoader(), 1);
+        var root = new GameObject("AppearanceProbe");
+        root.transform.position = new Vector3(5000, 0, 5000);
+        ActorShape a = null, b = null, c = null;
+        Exception error = null;
+        ActorShapeFactory.LoadAsync(standard, root.transform, v => { a = v; return true; }, e => error = e);
+        ActorShapeFactory.LoadAsync(changed, root.transform, v => { b = v; return true; }, e => error = e);
+        ActorShapeFactory.LoadAsync(standard, root.transform, v => { c = v; return true; }, e => error = e);
+        float deadline = Time.realtimeSinceStartup + 20;
+        while ((a == null || b == null || c == null) && error == null && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(error == null && a != null && b != null && c != null, "concurrent same and different appearances finish " + error);
+        Require(a.transform != c.transform, "cache templates produce independent owned instances");
+        Require(a.transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh != b.transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh, "different equipment has a distinct cached mesh");
+        a.SetPosition(new Vector3(-1.3f, 0, 0));
+        b.SetPosition(new Vector3(1.3f, 0, 0));
+        c.Dispose();
+        yield return null;
+        Require(a.transform && b.transform, "disposing a shared-template instance preserves other views");
+        yield return new WaitForSeconds(.5f);
+        Inspect(a, "idle");
+        var skin = a.transform.GetComponentInChildren<SkinnedMeshRenderer>();
+        var idle = new Mesh(); skin.BakeMesh(idle);
+        var controller = (AnimatorOverrideController)a.transform.GetComponent<Animator>().runtimeAnimatorController;
+        var overrides = new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<AnimationClip, AnimationClip>>();
+        controller.GetOverrides(overrides);
+        File.WriteAllText(output + "clips.txt", string.Join("\n", overrides.Select(pair => pair.Key.name + " => " + (pair.Value ? pair.Value.name + " : " + AssetDatabase.GetAssetPath(pair.Value) : "NULL"))));
+        a.SetLocomotion(1);
+        yield return new WaitForSeconds(.35f);
+        File.AppendAllText(output + "clips.txt", "\nWALK: " + string.Join(",", a.transform.GetComponent<Animator>().GetCurrentAnimatorClipInfo(0).Select(v => v.clip.name + " " + v.weight)));
+        Inspect(a, "walk");
+        var walk = new Mesh(); skin.BakeMesh(walk);
+        Require(idle.vertices.Zip(walk.vertices, (x,y) => Vector3.Distance(x,y)).Max() > .01f, "walking deforms the assembled body");
+        UnityEngine.Object.Destroy(idle); UnityEngine.Object.Destroy(walk);
+        a.SetLocomotion(0);
+        var cameraObject = new GameObject("AppearanceCamera");
+        var camera = cameraObject.AddComponent<Camera>();
+        camera.transform.position = root.transform.position + new Vector3(0, 2.1f, 6);
+        camera.transform.LookAt(root.transform.position + Vector3.up);
+        camera.orthographic = true; camera.orthographicSize = 1.55f;
+        camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.18f,.2f,.23f);
+        var target = new RenderTexture(1200, 700, 24); camera.targetTexture = target;
+        yield return new WaitForSeconds(.3f);
+        Inspect(a, "stopped");
+        camera.Render(); var previous = RenderTexture.active; RenderTexture.active = target;
+        var texture = new Texture2D(1200,700,TextureFormat.RGB24,false);
+        texture.ReadPixels(new Rect(0,0,1200,700),0,0); texture.Apply();
+        File.WriteAllBytes(output + "appearance.png",texture.EncodeToPNG());
+        RenderTexture.active = previous; camera.targetTexture = null;
+        target.Release(); UnityEngine.Object.Destroy(target); UnityEngine.Object.Destroy(texture); UnityEngine.Object.Destroy(cameraObject);
+
+        bool canceledCallback = false;
+        var canceled = new GameObject("CanceledAppearance");
+        ActorShapeFactory.LoadAsync(standard,canceled.transform,v => { canceledCallback = true; return false; }, e => error=e);
+        UnityEngine.Object.Destroy(canceled);
+        yield return new WaitForSeconds(.3f);
+        Require(!canceledCallback, "destroying owner during loading cancels installation");
+        var bad = new UnitAvatar { skeleton="Missing/Actor", overrideController=standard.overrideController, scale=1 };
+        error=null;
+        ActorShapeFactory.LoadAsync(bad,root.transform,v => false,e => error=e);
+        yield return new WaitForSeconds(.3f);
+        Require(error != null && error.Message.Contains("Missing/Actor"), "missing resource reports failure instead of readiness");
+        var meshes = new[]{a.transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh, b.transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh};
+        Oathx.Avatar.XAvatarSystem.DestroyAllAvatar();
+        yield return null;
+        Require(meshes.All(m => m), "cache eviction preserves meshes held by active views");
+        a.Dispose(); b.Dispose(); UnityEngine.Object.Destroy(root);
+        yield return null; yield return null;
+        Require(meshes.All(m => !m), "last view releases generated meshes");
+        Oathx.Avatar.XAvatarSystem.Initialize(new ActorAvatarLoader());
+        File.AppendAllText(output + "avatar-result.txt", "PASS ALL\n");
+    }
+}

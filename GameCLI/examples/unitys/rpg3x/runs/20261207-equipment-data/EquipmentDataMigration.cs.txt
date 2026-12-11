@@ -1,0 +1,91 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Oathx.UnityCLI.Editor;
+using UnityEditor;
+using UnityEngine;
+
+[InitializeOnLoad]
+public static class EquipmentDataMigration
+{
+    const string run = "../runs/20261207-equipment-data/";
+    static JArray operations;
+    static int next;
+    static EquipmentDataMigration() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlaying) return;
+        const string marker = "Library/EquipmentDataMigration.request";
+        try
+        {
+            if (File.Exists(marker))
+            {
+                var command = File.ReadAllText(marker).Trim(); File.Delete(marker);
+                if (command == "assets") { Migrate(); File.WriteAllText(run+"asset-result.txt","PASS"); }
+                if (command == "config") { operations = JArray.Parse(File.ReadAllText(run+"config-changes.json")); next=0; }
+            }
+            if (operations != null)
+            {
+                var service = typeof(UnityCliBridgeRequest).Assembly.GetType("Oathx.UnityCLI.Editor.UnityCliExcelService");
+                var execute = service.GetMethod("Execute",BindingFlags.Public|BindingFlags.Static);
+                for (int batch=0; batch<20 && next<operations.Count; batch++,next++)
+                {
+                    var op=operations[next];
+                    var request = new UnityCliBridgeRequest { action="set",excelFilePath="../config/prop"+(string)op["table"]+".xlsx",excelHeaderRow=2,excelHeaderRowSet=true,excelKeyField="NumID",excelKey=(string)op["id"],excelField=(string)op["field"],value=(string)op["value"],dryRun=true };
+                    execute.Invoke(null,new object[]{request});
+                    request.dryRun=false;
+                    var result=execute.Invoke(null,new object[]{request});
+                    File.AppendAllText(run+"excel-backend.jsonl",JsonConvert.SerializeObject(result)+"\n");
+                }
+                File.WriteAllText(run+"config-progress.txt",next+"/"+operations.Count);
+                if (next==operations.Count) { File.WriteAllText(run+"config-result.txt","PASS "+next);operations=null; }
+            }
+        }
+        catch(Exception e) { operations=null; File.WriteAllText(run+"migration-error.txt",e.ToString());Debug.LogException(e); }
+    }
+    static void Migrate()
+    {
+        var plan=JArray.Parse(File.ReadAllText(run+"asset-plan.json"));
+        AssetDatabase.StartAssetEditing();
+        try
+        {
+            foreach(var op in plan)
+            {
+                var old=(string)op["existing"]; var path=(string)op["target"];
+                if(string.IsNullOrEmpty(old) || old==path) continue;
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+            }
+        }
+        finally { AssetDatabase.StopAssetEditing(); }
+        AssetDatabase.Refresh();
+        foreach(var op in plan)
+        {
+            var old=(string)op["existing"];var path=(string)op["target"];
+            if(string.IsNullOrEmpty(old) || old==path) continue;
+            var error=AssetDatabase.MoveAsset(old,path); if(!string.IsNullOrEmpty(error)) throw new Exception(error);
+        }
+        foreach(var op in plan)
+        {
+            var path=(string)op["target"];
+            var importer=AssetImporter.GetAtPath(path) as ModelImporter;
+            if(importer)
+            {
+                var clips=importer.clipAnimations.Length>0 ? importer.clipAnimations : importer.defaultClipAnimations;
+                foreach(var clip in clips) clip.events=Array.Empty<AnimationEvent>();
+                importer.clipAnimations=clips;importer.isReadable=true;importer.SaveAndReimport();
+            }
+            if(path.EndsWith(".mat",StringComparison.OrdinalIgnoreCase) && op["existing"].Type==JTokenType.Null)
+            {
+                var material=AssetDatabase.LoadAssetAtPath<Material>(path);
+                var texture=material.HasProperty("_MainTex") ? material.GetTexture("_MainTex") : null;
+                var color=material.HasProperty("_Color") ? material.GetColor("_Color") : Color.white;
+                material.shader=Shader.Find("Universal Render Pipeline/Lit");
+                material.SetTexture("_BaseMap",texture);material.SetColor("_BaseColor",color);EditorUtility.SetDirty(material);
+            }
+        }
+        AssetDatabase.SaveAssets();
+    }
+}

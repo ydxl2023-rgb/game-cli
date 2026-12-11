@@ -1,0 +1,184 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using Oathx.Core;
+using Oathx.Entity;
+using Oathx.Rpc;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class HomeHudProbe
+{
+    const string Output = "../runs/20261207-home-ui/unity-result.txt";
+    static LocalServer server;
+    static HomeHudProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/HomeHudProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        string action = File.ReadAllText(marker).Trim(); File.Delete(marker);
+        if (action == "prepare")
+        {
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(AssetDatabase.GUIDToAssetPath("9cc22a46d753150469d6fd31221de411"));
+            return;
+        }
+        if (!EditorApplication.isPlaying) return;
+        File.WriteAllText(Output, "RUNNING\n");
+        XCoroutine.Run(Guard(Verify()));
+    }
+    static IEnumerator Guard(IEnumerator routine)
+    {
+        while (true)
+        {
+            bool more;
+            try { more = routine.MoveNext(); }
+            catch (Exception e) { File.AppendAllText(Output, "FAIL " + e); Debug.LogException(e); yield break; }
+            if (!more) yield break;
+            yield return routine.Current;
+        }
+    }
+    static IEnumerator Verify()
+    {
+        Application.runInBackground = true;
+        Rpg3xIntegration.SetGameView();
+        float deadline = Time.realtimeSinceStartup + 30;
+        while (!UnityEngine.Object.FindObjectOfType<UILogin>() && Time.realtimeSinceStartup < deadline) yield return null;
+        var plugin = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>();
+        Require(plugin.Query<TaskSystem>().IsActive(), "TaskSystem installed from configuration");
+        var observer = plugin.Load<TaskProbeObserver>();
+        string root = Path.GetFullPath("../runs/20261207-home-ui/unity-profile-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        server = new LocalServer(root, Application.version);
+        XNetRpc.BindSession(XRpcType.Http, new XLocalSession(server));
+        XNetRpc.BindSession(XRpcType.Tcp, new XLocalSession(server));
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 90;
+        while (observer.changes == 0 && Time.realtimeSinceStartup < deadline) yield return null;
+        while (!UnityEngine.Object.FindObjectOfType<UIHome>() && Time.realtimeSinceStartup < deadline) yield return null;
+        yield return null; yield return null;
+        var hud = UnityEngine.Object.FindObjectOfType<UIHome>();
+        Require(hud && UnityEngine.Object.FindObjectsOfType<UIHome>().Length == 1, "Home HUD loaded once");
+        Require(hud.GetComponentsInChildren<Text>(true).All(value => value.font && value.font.name != "LegacyRuntime"), "all Home texts use original fonts");
+        Require(hud.GetComponentsInChildren<Button>(true).Count(value => value.interactable) == 1, "only implemented task action is enabled");
+        var rect = (RectTransform)hud.transform;
+        Require(rect.anchorMin == Vector2.zero && rect.anchorMax == Vector2.one, "HUD root is full-screen stretch");
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        Require(observer.changes == 1 && observer.current == 60001, "HomeReady resumes first task exactly once");
+        Require(master.tasks.Capture().Count == 18 && master.tasks.GetStatus(60001) == TaskStatus.Active, "login initializes 18 active/locked tasks");
+        Require(hud.GetComponentsInChildren<Text>().Single(value => value.name == "ChapterText").text == "1-1", "original chapter task label bound");
+        var joystick = UnityEngine.Object.FindObjectOfType<UIJoystick>();
+        var pad = (RectTransform)typeof(UIJoystick).GetField("pad", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(joystick);
+        var pointer = new PointerEventData(EventSystem.current) { position = RectTransformUtility.WorldToScreenPoint(null, pad.position), pointerId = 64 };
+        var joystickHits = new System.Collections.Generic.List<RaycastResult>(); EventSystem.current.RaycastAll(pointer, joystickHits);
+        Require(joystickHits.Count > 0 && joystickHits[0].gameObject.GetComponentInParent<UIJoystick>() == joystick, "HUD does not intercept the centered joystick");
+        ExecuteEvents.ExecuteHierarchy(joystickHits[0].gameObject, pointer, ExecuteEvents.pointerDownHandler);
+        Require(joystick.pressed, "real joystick pointer capture works with HUD open");
+        pointer.position += new Vector2(70, 0); joystick.OnDrag(pointer);
+        Require(joystick.axis.x > 0, "joystick direction survives HUD overlay");
+        joystick.OnPointerUp(pointer);
+        var hero = master.GetHero(master.mainHeroId);
+        ClickTask();
+        Require(observer.guide == 60001, "active task action publishes story guidance with guide ID zero");
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = 60002 });
+        yield return null; yield return null;
+        Require(observer.failures == 1 && observer.current == 60001, "out of order story completion rejected");
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = 60001 });
+        yield return null; yield return null;
+        Require(UnityEngine.Object.FindObjectOfType<UIHome>().GetComponentsInChildren<Text>().Single(value => value.name == "TaskAction").text == CommonText.Get(Config.Excel.HOME_TASK_RECEIVE), "task label updates to receive");
+        Require(master.tasks.GetStatus(60001) == TaskStatus.Ready && observer.current == 60001, "completed task waits for reward");
+        ClickTask();
+        yield return null; yield return null;
+        Require(observer.current == 60002 && master.tasks.GetStatus(60001) == TaskStatus.Claimed, "reward commit advances to next configured task");
+        var changes = observer.changes;
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = 60001 });
+        yield return null; yield return null;
+        Require(observer.changes == changes, "repeated reply does not restart flow consumers");
+        Require(ReferenceEquals(hero, master.GetHero(master.mainHeroId)), "task update preserves live hero handle");
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = 60002 });
+        yield return null; yield return null;
+        ClickTask();
+        yield return null; yield return null;
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = 60003 });
+        yield return null; yield return null;
+        Require(observer.current == 60004 && master.tasks.GetStatus(60003) == TaskStatus.Claimed, "rescue task auto receipt advances to recruitment");
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = 60004 });
+        yield return null; yield return null;
+        Require(observer.current == 60004 && master.tasks.GetStatus(60004) == TaskStatus.Active, "recruitment cannot be completed as dialogue");
+        XPluginUtility.FireEvent(new ReturnToLogin());
+        deadline = Time.realtimeSinceStartup + 30;
+        while ((!UnityEngine.Object.FindObjectOfType<UILogin>() || XEntityManager.GetSingleton().QueryEntity<LoginEntity>().enteringHome) && Time.realtimeSinceStartup < deadline) yield return null;
+        yield return null; yield return null;
+        Require(UnityEngine.Object.FindObjectsOfType<UIHome>().Length == 0, "Home exit releases HUD");
+        server.Dispose(); server = new LocalServer(root, Application.version);
+        XNetRpc.BindSession(XRpcType.Http, new XLocalSession(server));
+        XNetRpc.BindSession(XRpcType.Tcp, new XLocalSession(server));
+        changes = observer.changes;
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 90;
+        while (observer.changes == changes && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(observer.current == 60004 && master.tasks.GetStatus(60003) == TaskStatus.Claimed, "relogin after database reopen resumes committed task");
+        while (!UnityEngine.Object.FindObjectOfType<UIHome>() && Time.realtimeSinceStartup < deadline) yield return null;
+        yield return null; yield return null;
+        Require(UnityEngine.Object.FindObjectsOfType<UIHome>().Length == 1, "reentry restores one HUD");
+        File.AppendAllText(Output, "PASS ALL\n");
+        DumpLayout();
+        server.Dispose();
+    }
+    static void ClickTask()
+    {
+        var hud = UnityEngine.Object.FindObjectOfType<UIHome>();
+        var button = hud.GetComponentsInChildren<Button>().Single(value => value.name == "TaskClick");
+        var corners = new Vector3[4]; ((RectTransform)button.transform).GetWorldCorners(corners);
+        var data = new PointerEventData(EventSystem.current) { position = RectTransformUtility.WorldToScreenPoint(null, (corners[0] + corners[2]) / 2) };
+        var hits = new System.Collections.Generic.List<RaycastResult>(); EventSystem.current.RaycastAll(data, hits);
+        Require(hits.Count > 0 && hits[0].gameObject == button.gameObject, "actual task button is the first UI raycast hit");
+        ExecuteEvents.Execute(button.gameObject, data, ExecuteEvents.pointerClickHandler);
+    }
+    public static void DumpLayout()
+    {
+        var hud = UnityEngine.Object.FindObjectOfType<UIHome>();
+        var lines = new System.Collections.Generic.List<string>();
+        lines.Add("Screen=" + Screen.width + "x" + Screen.height + " safe=" + Screen.safeArea);
+        foreach (var rect in hud.GetComponentsInChildren<RectTransform>(true).Where(r => new[] { "UIHome", "SafeArea", "CampVisible", "GoldRail", "GemRail", "EnergyRail", "SettingsClick", "PlayerName" }.Contains(r.name)))
+        {
+            var corners = new Vector3[4]; rect.GetWorldCorners(corners);
+            var canvas = rect.GetComponentInParent<Canvas>();
+            lines.Add(rect.name + " rect=" + rect.rect + " scale=" + rect.lossyScale + " bottom=" + corners[0] + " top=" + corners[2] + " canvas=" + canvas.name + " factor=" + canvas.scaleFactor + " camera=" + canvas.worldCamera);
+        }
+        File.WriteAllLines("../runs/20261207-home-ui/top-layout.txt", lines);
+        ScreenCapture.CaptureScreenshot("UNITY-CLI/UIHome/top-render.png");
+    }
+    static void ClickLogin()
+    {
+        var login = UnityEngine.Object.FindObjectOfType<UILogin>();
+        Require(login, "Login widget available");
+        var button = login.GetComponentsInChildren<Button>().Single(value => value.name == "Enter");
+        ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
+    }
+    static void Require(bool condition, string message)
+    {
+        if (!condition) throw new Exception(message);
+        File.AppendAllText(Output, "PASS " + message + "\n");
+    }
+}
+
+public sealed class TaskProbeObserver : RuntimeSystem
+{
+    public int current, changes, failures, guide;
+    public override bool OnActive()
+    {
+        Subscribe<TaskChanged>(OnChanged);
+        Subscribe<TaskRequestFailed>(OnFailed);
+        Subscribe<TaskGuideRequested>(OnGuide);
+        return true;
+    }
+    public override void OnDetive() { UnsubscribeAll(); }
+    private bool OnChanged(TaskChanged result) { current = result.task?.taskId ?? 0; changes++; return true; }
+    private bool OnFailed(TaskRequestFailed result) { failures++; return true; }
+    private bool OnGuide(TaskGuideRequested result) { guide = result.taskId; return true; }
+}

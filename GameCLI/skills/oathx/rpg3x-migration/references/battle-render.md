@@ -134,3 +134,173 @@ GamePlugin 启动 IGameServer/LocalServer，XLocalRpc 专属工作线程持有 S
 HomeJoystick 已抽取为 Systems/Common/UI/UIJoystick.cs，预制为 Assets/Data/Widgets/Common/Micros/Joystick.prefab。组件只输出 pad-local axis、pressed、pressedChanged，提供 Cancel/BlocksPointer，不依赖 Home、Battle、Actor 或相机。主场景与未来战斗各自消费输入、转换相机方向、驱动角色并管理实例和订阅；不复制摇杆实现、不增加空接口或继承层。HomeWorld/HomeRenderWorld 已使用公共组件。移资产保留GUID及序列化字段。
 
 Unity脚本改名并移动后，除GUID外必须实际核对预制实例的序列化引用；遇到源资源引用存在但导入缓存失效，重新导入关联预制/场景并验证，不在运行时增加查找补丁掩盖资源问题。
+
+## 2026-12-07：渲染归入客户端程序集
+
+用户确认取消 rpg3x 独立渲染程序集。IRenderWorld.cs、ActorShape.cs（含 IActorShape）、XFightRenderer.cs 位于 client/Assets/Scripts/World/，编译到 Assembly-CSharp；删除 Systems/Fight/Render 和 oathx.battle.render.asmdef。保留 Oathx.Battle.Render 命名空间只是源码组织，不代表独立库。禁止重新创建独立渲染 asmdef/包。
+
+世界集成 PlayWorld/HomeWorld/HomeRenderWorld 仍位于 Systems/World；本次仅迁移渲染接口与公共实现。Oathx.Battle 仍是独立纯逻辑程序集，帧协议留在 Battle，渲染消费它，不引入反向依赖。资产迁移通过 AssetDatabase 保留原脚本 GUID，不改变现有接口及动画逻辑。
+
+## 2026-12-07：世界改为基类与虚方法
+
+用户确认：PlayWorld、VirtualWorld、DisplayWorld 直接继承 XActionStateMachine，不再保留 ILogicWorld/IRenderWorld 或新的世界接口。HomeVirtualWorld : VirtualWorld；HomeDisplayWorld : DisplayWorld；PlayWorld 持有 virtualWorld/displayWorld 基类句柄。LogicWorld/RenderWorld 及相应状态枚举、Home 子类已改名。
+
+VirtualWorld 在 Battle 内保留角色/工厂/帧管理和 Update(f64)，由状态机管理 Created/Initializing/Ready/Running/Paused/Stopped，state 从 GetCurrentState 读取，不维护第二套状态字段。Battle 引用 Oathx.Core 以继承原有纯 C# XActionStateMachine，仍保持 noEngineReferences；不将定点步长转换成 float。DisplayWorld 位于 Scripts/World，共享状态注册、Run/Pause、失败与关闭通知；Home 子类重写帧消费、显示更新和资源释放。公共行为使用 virtual，必须由子类提供的显示操作使用 abstract/override，不恢复接口包装。
+
+本条覆盖前文世界接口约定。保留 Home 实际场景加载/释放及帧消费顺序；未新增世界防御标记。
+
+## 2026-12-07：外部配置与统一生命周期
+
+PlayWorld、VirtualWorld、DisplayWorld 的初始化入口统一 Startup(WorldConfigure configuration)，更新为 Update，释放统一 Shutdown。删除世界的 Start/Close/Dispose/Load 旧入口，不添加兼容别名。虚拟世界保持 Update(f64)，显示世界保持 Update(float, float interpolation)，PlayWorld 保持 Update(float)。Shutdown 的返回不代表 Unity 异步卸载结束，完成仍通过 closed 通知。
+
+WorldConfigure 位于 Battle，包含 fightId 与 f64 deltaTime，不引用 Unity。HomeSystem 读取配置表构造 HomeWorldConfigure（场景、角色、出生点、tickRate），计算定点步长后传给 HomeWorld；HomeDisplayWorld 使用同一配置。导航和服务器角色数据就绪后，HomeWorld 构造 HomeVirtualWorldConfigure 并传入虚拟世界。世界内部不自行读取常量或场景配置表，构造函数不再接收世界 ID、步长和出生配置。HomeDisplayWorld 构造函数只绑定场景装配回调。
+
+## 2026-12-07：状态回调显式 bool 结果
+
+rpg3x 本地 Core 的 ActionStateNormal（进入/退出）、ActionStateUpdate 改为 bool，PlayWorld 及 Home 的状态回调同步改为 bool，拒绝处理用 return false，正常完成用 return true。禁止添加 void 适配层丢弃结果。UpdateMachine 返回更新结果，PlayWorld.Update 同步返回 bool；状态变更通知 ActionStateChanged 仍是 void 通知，不是可拒绝的操作回调。
+
+进入回调 false：移除未完成的新状态，不通知其已进入；PushState/SetState 返回 false。退出先移除状态再调用清理，退出 false 表示清理结果失败，不回滚已释放资源；PopState 返回结果。ClearOrBlockState 继续清理快照中其他状态并聚合结果，空栈清理成功；SetState 在清理失败时不进入新状态。Update false 仅报告本次未处理，不隐式退出、重试或添加防御状态。回调自身可能切换状态，必须保留其实际状态结果。
+
+验收覆盖拒绝进入、更新结果、失败退出、重入切换、关闭中的回调及实际 Home 重进；证据 runs/20261207-state-bool。此修改仅作用 rpg3x 的 LocalPackages，不自动修改 development 或其他产品。
+
+
+## 2026-12-07：按旧 UnitShape 装配角色
+
+- Entity.GetAvatar 只解析并输出外观数据；默认装备 → 当前装备覆盖 → IgnoreParts → 骨架/网格/挂点/控制器。空 Scale 在旧表代表未指定，保留默认 1。副手覆盖主手的顺序必须确定，不依赖字典迭代。
+- DisplayWorld 通过公共 ActorShapeFactory 异步装配，完成后 AddShape，再将对应 Actor 加入 VirtualWorld。不能恢复统一固定 prefab 的 Spawn 实现，不能把 Unity 形象放进 Battle Actor。
+- ActorShape 管模型、骨骼挂点、动画和姿态插值；旧 Shape 的 AI、NavMeshAgent 和伤害逻辑不迁入表现层。使用控制器已有武器姿态参数，不能把表现参数当作逻辑战斗状态。
+- XAvatarSystem 回调给出借用的缓存模板，调用方必须在回调内立即实例化，不能跨 yield 借用可能被 LRU 淘汰的对象。生成网格由缓存与活实例共享，最后持有者释放；不可淘汰缓存时直接销毁仍被实例引用的 Mesh。
+- 资源导入先做 GUID 闭包/冲突检查，复用已有包类型及已有资源；用 Unity API 清旧脚本、旧事件和处理材质。检查动画非人形曲线路径是否与最终骨架一致，不只验证 Animator 正在播放。
+- 装配验收必须含：外观覆盖/卸装回退、真实蒙皮运动、武器挂接、并发同/不同外观、缓存淘汰后的实例存活、加载中关闭、缺资源失败和最终生成 Mesh 释放。新资源只导入已验证的角色切片，不宣称所有装备均已迁移。
+
+
+## 2026-12-07：渲染消费合并到 DisplayWorld
+
+按用户要求删除 XFightRenderer（含脚本meta），不保留包装或兼容类。DisplayWorld 直接拥有 ActorShape 字典及 nextTick，提供虚方法 AddShape、Apply、Update、TryGetView、Shutdown。fightId 使用 Startup 传入的 configure，不增加镜像字段；释放状态使用现有状态机，不保留 disposed 标记。
+
+基类 Shutdown 进入 Unloading 并释放所有形象，再调用 OnShutdown；默认直接 CompleteClose。HomeDisplayWorld 仅重写 OnStartup/OnShutdown，处理场景、摇杆、相机和角色资源装配，异步卸载完毕后 CompleteClose。逻辑世界最终 Despawn 帧仍在显示世界 Shutdown 之前消费。
+
+验证：Unity 编译、角色外观、摇杆移动与动画、退出重进、加载取消及失败恢复 PASS ALL；code/architecture检查无issue；Assets内无XFightRenderer源码引用。证据 runs/20261207-display-world-merge。
+
+
+## 2026-12-07：Home 待机武器脱手的实际复现
+
+独立 Shape 截图不能代替 Home 接入验收。已确认 AddShape 禁用模型、Spawn 再激活会在默认设置下清掉 Animator 的 fight 参数，导致持武器角色退回无武器 Idle。ActorShape 应使用当前 Unity API keepAnimatorStateOnDisable 保留状态；验收必须在真实 Home 中检查 Spawn 后、停止移动后及反复禁用/激活后 GetBool(fight) 与左右手挂点位置。
+
+用户新要求：使用旧已生成的 Heros/Boy01 与 Weapons 资源，内部层级原样迁到 Assets/Data，依赖归 Data/Art 等目录。装备表 Elements 仍指向 XAvatarElement/XAvatarAttachElement .asset，不改成直接 prefab。修改 propCharacter.xlsx/propItem.xlsx 后正式导表；通过 XRes 读取含扩展名的 Assets/Data 完整路径。不要重新创建资源GUID，已导入资源用AssetDatabase.MoveAsset。
+
+配置1646处变更与导出一致性、467项Data资源路径与GUID、真实Home停止移动及3次禁用/激活后持武器待机均已验证。证据runs/20261207-equipment-data与runs/20261207-locomotion-fix。
+
+## 2026-12-07：移动动画验收不能只检查 speed
+
+原ACHero控制器从Fight按speed>0.1进入Run，同时Run在run=false且fight=true时立即返回Fight。ActorShape.SetLocomotion必须同步speed与run（阈值与原控制器0.1一致），停止时清run，不通过逐帧Play重启动画。
+
+真实Home验收应同时检查状态时间连续推进、多个非整周期采样点的实际蒙皮变形、松开输入回到持武器待机；仅检查speed>0或Animator当前状态不能证明动作正常。整周期前后模型姿态可能相同，变形检查需跨多个采样点。此次真实Home全流程PASS ALL，Console错误0。
+
+## MasterActorFactory 归属（2026-12-07）
+
+通用MasterActorFactory与MasterActor共同归入Oathx.Battle，创建MasterActor并安装AIMaster，不依赖Home、HeroEntity或Unity。HomeVirtualWorld只负责注册工厂及按世界配置添加角色、设置出生与导航。不能因Home当前是唯一调用方而把通用角色工厂放回Home目录。
+
+## 登录数据与战斗外实体（2026-12-07）
+
+按用户修正，战斗外实体只管理内存中的角色/道具/技能/天赋；SQL归LocalServer持有的DataBaseService。登录立即返回全量强类型角色图，客户端初始化后才发LoginSucceeded并创建Home；Home不再请求角色快照。协议及验证规则见../../rpc-protocol/SKILL.md的“登录全量初始化与实体边界”。不得恢复Entity直连SQL或ItemSchema的业务JSON转换。
+
+## 玩家数据根 MasterEntity（2026-12-07，覆盖单Hero的HomeEntity归属）
+
+按旧XMasterEntity，MasterEntity持有pid/vip/resources/heros/chapters；HeroEntity拥有装备、技能和天赋。HomeWorld仅借用mainHeroId对应HeroEntity，不负责玩家根数据生命周期。GetHero按持久化ID，GetHeroByConfiguration按配置ID；不可再混用这两种身份。
+
+登录下发MasterData完整图，由MasterEntity.ApplyData初始化所有英雄和章节资源后再进入Home。新玩家服务器建立配置中的锁定英雄目录，仅解锁初始英雄；不得把用户“40英雄”的举例变成默认赠送40英雄。数据库需要支持多英雄所有权，并迁移保留旧单角色及装备数据。旧Master对背包/商店/引导是转发同步，不代表将全部玩法集中进一个实体。
+
+## 技能结束的待机姿态（2026-12-09）
+
+持武器角色结束技能不能强制先Play Idle再由控制器切Fight。实际逐帧复现Attack1→Idle（1帧）→Fight，会瞬时切换武器骨骼姿态。EndSkill根据控制器fight参数选择Fight或Idle；已在退出技能的过渡中时保留原过渡，需要主动结束时沿用0.25秒混合，不能插入无关待机帧。验证需记录攻击结束前后的逐帧当前/目标状态，不能只检查最终已回Fight。Fight本身通过ModelImporter.loopTime开启循环，不能靠每帧Play重播。
+
+## 武器预览切换（2026-12-09）
+
+武器更换必须同步模型挂点、AnimatorOverrideController和由对应动画导出的逻辑技能时间线，不能只换模型或沿用上一武器时长。异步加载完成后先让旧shape消费旧技能End，再于帧边界替换；关闭时拒绝迟到资源。用户本轮选择Q/E快捷预览，禁止因此改写正式装备/SQL，正式穿戴另行接业务。未映射的动作明确不可施放，不借用其他武器攻击。
+
+
+## 2026-12-09：远程弹道与武器挂点
+
+远程命中必须由Battle定点帧推进，渲染不可通过Collider或动画回调决定伤害。保留原prefab的speed/gravity/trace/lifetime，但旧height是最低高度，不是弧顶。Bullet命中Stop命令必须携带实际接触位置与实际受击Actor，不能只发原锁定目标。43号WeaponMount按旧XActorComponent：41号右武器槽首个装备下查WeaponMount；不存在则使用角色根。不能把43直接当身体骨骼查询。武器预览切换必须选对应角色配置的SkillList和时间线；跨职业预览不写Hero/SQL。新自由弹道扫掠规则与原固定目标结算的区别记录在projectiles模块，不声称完全等价。
+
+
+### 弹道根旋转适配
+
+原XBulletComponent.Start的LookAt会覆盖预制根旋转；新表现使用外层BattleVisual承载朝向时，实例根必须localPosition=zero/localRotation=identity，保留内部子模型旋转与原缩放。ArrowFire01/ArrowIce01预制根带88.263度历史编辑旋转，不能再叠加到飞行朝向。验收须检查实际实例forward与发射方向点积，并观察截图，不能只检查箭矢存在和位移。
+
+
+### 世界昼夜表现
+
+昼夜光照消费逻辑WorldTime快照，不能在渲染另起时钟。场景灯光在Home成为活动场景后捕获，退出卸载前恢复；天空材质必须克隆再改曝光，关闭销毁，禁止修改共享原资源。以实际日/暮/夜截图检查可玩性，不能仅凭强度数值通过验收。当前实现以Home独占活动场景为前提。
+
+
+### 世界时间事件与刷怪
+
+日历事件配置来自propWorldEvent/propWorldSpawn，逻辑以绝对分钟及稳定ID排序执行；条件仅纯查询，动作显式注册到既有定点表达式库，不用Unity时间或任意反射调用。保存时必须原子保存时钟Raw、已消费事件和存活刷怪角色，避免恢复重复刷怪或已消费事件的怪物丢失。当前快照不包含技能/Buff/弹道，不宣称完整战斗恢复。动态Spawn携带actorType，渲染在Ready前预载原作外观并按帧克隆；资源加载异常进入已有Fail生命周期，未就绪逻辑不生成快照，不能阻断退出清理。普通怪物使用UnitEntity属性初始化，不绕过HeroEntity对英雄Type的约束。
+
+
+### 预载外观克隆保留武器姿态
+
+动态角色不能在Clone中统一播放Idle。原角色表21001以NoWeapon为基础，剑盾装备覆盖控制器；克隆安装独立控制器后必须激活实例、恢复模板fight参数、选择Fight/Idle并评估初始姿态，保持原装备骨骼挂接。单纯检查挂点父子关系或控制器名字不足以证明武器握持正确，须检查首次可见帧动画状态及近景截图。当前31行角色表和原Lua19个运行字段已迁入，不能为修复姿态擅自把角色基础控制器改成某种武器控制器。
+
+
+### 配置随机刷怪
+
+职业候选来自propWorldSpawn.CharacterIds，逻辑层以独立确定性随机流抽取；不得使用Unity.Random或系统时间在逻辑帧内决定职业。当前每批无放回，超过池容量后再开一轮。角色属性工厂和表现预载必须覆盖整个候选池，不能只初始化第一个职业。随机状态与时钟/事件/存活怪物同事务保存，旧存档升级不丢角色；验收须比较保存恢复后的下一批与不中断抽取结果一致，并实际加载五职业装备控制器。
+
+
+### 怪物行为树与多角色技能（2026-12-09）
+
+每个怪物拥有独立AIInput/BehaviorAIAgent，世界绑定导航、选目标、施法；Actor不持有世界。技能按角色复制，使用该角色武器对应动画时间线，多角色回调/效果以施法者和执行身份隔离。定点逻辑决定移动与命中，同分目标按稳定ID排序，不能由动画回调结算伤害。
+
+空FrameEffects不代表无普通打击：近战/治疗在逻辑Hit帧按CheckType/Angle/CheckCount处理，Bullet/Check延迟效果不能在发射帧重复伤害。验收分别验证五职业真实扣血、牧师治疗、并发、禁用和死亡；仅动画或单个远程伤害通过不足。恢复AI不是恢复技能冷却/Buff/弹道执行状态。
+
+URP不支持原GrabPass。只给运行时特效实例克隆私有材质，用Opaque Texture Shader适配，原共享材质/Shader不变，实例销毁释放克隆。Home相机需请求颜色纹理；说明额外拷贝成本尚未量化和旧深度淡出未完全复刻，不能宣称零开销或完全同效。
+
+
+### 逻辑死亡必须通知原角色死亡表现（2026-12-09）
+
+HP归零不能仅停止输入。逻辑世界负责判定死亡，并按角色只发布一次Death命令；先停止存在的导航Agent、中断技能并产生SkillEnd，再发死亡表现，避免技能收尾将Dead覆盖回Fight。通知去重记录不替代HP作为死亡依据，角色释放/世界关闭时清理。对没有导航的召唤或静态Actor不得无条件调用停止导航。
+
+DisplayWorld只消费死亡命令；ActorShape按原控制器清除run/walk/block/stun，恢复播放速度，设置dead=true并播放原Dead状态。禁止逐帧重播、通过动画结束回调决定逻辑死亡，或在本轮加入未经要求的复活/奖励流程。验收需实际自然受击至HP0，检查Dead状态、非循环进度持续推进且不重播、倒地截图、移动/施法禁止，以及怪物同样生效和退出清理。
+
+### 实际命中与受击特效（2026-12-09）
+
+迁移OnAnimationAttackStart不能只保留时间和Hit类型，必须读取原react.hitEffects并预载资源。2026-12-10源码复核纠正：原事件无对象参数时，旧接收方法跳过整段打击；不能生成额外逻辑Hit。攻击者施法特效与受击者命中特效分开。直击只在逻辑目标/距离/角度检查通过后通知表现，用攻击者执行快照解析原效果，挂受击者原骨点，不能在每个挥刀帧无条件闪光。原effect_hit为Center=6、follow=Both；PlayEffectConfigObject(effectObject,1)中的1是资源索引，duration=0表示粒子自然结束，不能硬编码一秒。
+
+弓Attack1的hitEffects为空，ArrowFire01已有bullet_bow_fire_hit，继续在逻辑弹道到达时播放，不在发射帧追加通用特效。治疗不播放伤害Hit。致死命中先Hit后Death，受击特效不改变动画、不覆盖Dead；受击实例不能被目标自身技能结束误清理，世界释放时仍须清理。验收检查实际扣血、命令顺序、粒子实例/位置和截图，不以看到攻击动画代替命中验证。
+
+### 追击重定向保留连续移动（2026-12-09）
+
+追击更新目的地时不要先调用StopAgentImmediately；停止用于技能、失能或取消移动，目的地替换由寻路服务负责。相邻预约段完成后再接新路径，避免目标频繁换格导致怪物反复回格心；无限平滑长段仍立即中断，以及时响应目标转向。
+
+从非格心连续坐标接相邻段时，只有CanShortcut的continuousStart保守扫掠检查通过才能跳过起点格心。不安全的障碍拐角、坡高和四向限制仍走原安全路径。不能直接把所有路径waypoint设为1，也不能仅降低表现转向速度掩盖逻辑反复折返。验收必须包括非格心重定向前进、频繁贴墙追击无反向、长段下一tick改向，以及原多人避让/动态阻挡/确定性回归。
+
+### 静态建筑攻击接入（2026-12-10）
+
+Home建筑沿用原场景模型与占地，不克隆或重设原Transform。BuildingEntity由MasterEntity拥有，BuildingActor属于纯Battle且不注册移动Agent；HomeWorld传入持久化HP及脱离Unity的轮廓数据。近战距离、追击站位与投射物命中使用建筑XZ轮廓，不能用模型pivot或建筑中心替代攻击边缘。远程站位搜索覆盖合法[minDistance,maxDistance]可达区域，不能从最近可走格推导退让方向，也不能只查最小射程附近。
+
+Health/Death来自逻辑；BuildingShape仅做表现。建筑模型pivot可能偏离逻辑中心，弹道表现挂点偏移不能把该XZ差值再次叠到逻辑命中点。当前首座客栈损毁为材质变暗且继续阻挡，并非新废墟模型；平面投射物不支持飞越屋顶。存档必须保留HP0，不可恢复成满血。数据库迁移同时更新可接受版本上限，必须在关闭并重新打开数据库后验收，不能只验证首次保存。
+
+### 角色半径线框只在 Scene 显示（2026-12-10）
+
+用户要求角色周围的红色半径调试线框不得出现在 Game，仅在 Scene 保留。rpg3x 的 XAvatarActor.OnDrawGizmos 按 Camera.current.cameraType == CameraType.SceneView 限定绘制，不依赖用户关闭 Game 的 Gizmos 总开关。既有绿色导航网格和路线显示不受此规则影响。
+
+### 原作属性与正式伤害（2026-12-10）
+
+角色属性必须应用Character.AttrFactor，不能把怪物的原始Attr行直接当最终属性；恢复英雄存档时应用装备main/core/vice及已学天赋Attr，派生五围重新计算且重载不叠加。BattleDamage是纯定点共享结算入口，玩家直击、怪物、弹道、AOE与治疗共用命中/闪避/暴击/格挡/护盾和资源结算。命中失败不能执行命中后Effects；治疗不触发受击Hit被动。
+
+动画必须保留原Normal/Bullet打击类型，先FrameEffects再按类型处理直击，不能用配置是否包含AOE推断。原Fanshaped角度是半角，>=180表示全向。旧Lua实际未消费的event.rate、未加入结果的elementDamage不能擅自启用；源代码错误与帧同步随机流适配单独记录。随机状态保存与SQL版本上限必须一起升级并验证二次打开。公式测试之外，必须验证真实玩家按键施法、怪物攻击与存档恢复。详见rpg3x migration/modules/damage。
+
+### 怪物死亡溶解（2026-12-10）
+
+原XStaticEffect是6秒_Clip0→2 InCubic，噪声裁切加金边，不是粒子散射；Character.Dissolve资源与身体/武器原MainTex一起迁移。私有材质不得污染存活角色或模板，退出需释放。逻辑在固定帧边界移除怪物，渲染只展示溶解，不能以Shader/动画完成回调决定Actor生命周期。玩家与建筑不自动溶解；暂停同时冻结表现和逻辑清理时钟。
+
+### 主角自动战斗与移动优先（2026-12-10）
+
+用户要求默认自动索敌施法、摇杆移动优先、松手恢复。保留AIMaster手动意图，逻辑固定帧推进自动行为；不能靠渲染Update或Animator决定打击。旧主角全场索敌，默认GetPrioritySkill选最短配置CD而非未调用的GetMaxPrioritySkill。手动方向保持直接移动，接管时中断技能并清追击，点击目的地也保持优先至到达。切武器与新学技能必须同步自动技能集合，不能重新启用不匹配武器的历史技能或每帧重置冷却。验收需真实摇杆拖拽与松手、死亡换敌、无敌停止、暂停和换武器自动攻击。
+
+## 2026-12-10：怪物死亡立即释放导航占位
+
+怪物死亡不能继续作为寻路代理阻挡其他角色。HomeVirtualWorld.PublishDeath 保留 StopAgentImmediately 清除 swept 预约，再立即 RemoveAgent；六秒尸体溶解与 Actor 销毁期限独立保留。UpdateMonsters 在导航代理不存在时跳过姿态同步，保留最后位置，不能把缺失状态的默认坐标写回尸体。玩家与建筑不套用怪物移除逻辑。验收应检查死亡当帧可在原位置注册新代理、溶解期间尸体不移位、存活邻居导航及退出清理。

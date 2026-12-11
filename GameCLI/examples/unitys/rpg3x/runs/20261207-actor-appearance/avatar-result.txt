@@ -1,0 +1,15 @@
+RUNNING
+PASS equipment replacement accepted
+PASS equipped part replaces default
+PASS prior descriptor remains detached
+PASS unequipping restores default body part
+PASS concurrent same and different appearances finish 
+PASS cache templates produce independent owned instances
+PASS different equipment has a distinct cached mesh
+PASS disposing a shared-template instance preserves other views
+PASS walking deforms the assembled body
+PASS destroying owner during loading cancels installation
+PASS missing resource reports failure instead of readiness
+PASS cache eviction preserves meshes held by active views
+PASS last view releases generated meshes
+PASS ALL

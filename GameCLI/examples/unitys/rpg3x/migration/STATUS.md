@@ -334,3 +334,350 @@ Removed Master homeRequested/homeCreated/closing/failed, HomeWorld heroRequestId
 Validation: 28 PlayWorld lifecycle checks passed; real Unity login, rejection/retry, joystick movement/animation, normal return, cancellation during Load, injected running-world failure, and reentry passed. CodeVerify policy12 code and architecture checks: no errors. Console recorded one temporary test-marker sharing violation (HomePartitionProbe.Check), not a product exception; probe subsequently completed PASS ALL and has been removed. The injected failure is intentionally logged as a warning. No remote stale-response isolation is claimed.
 
 Evidence: runs/20261204-direct-system-flow. This supersedes the prior systems-style review that justified Master's mirrored lifecycle fields.
+
+## 2026-12-07 Render migration — self-tested
+
+Moved IRenderWorld, ActorShape and XFightRenderer from Systems/Fight/Render to Assets/Scripts/World using AssetDatabase with GUID checks. Deleted the independent oathx.battle.render asmdef and old folder; retained namespaces and APIs. Existing Home/PlayWorld integration stays under Systems/World. Battle frame contracts remain in the independent pure logic assembly. No gameplay changes or new wrappers.
+
+Verified: actual renderer assembly is Assembly-CSharp; Unity Login/Home entry, joystick motion and animation, return, loading cancellation, injected failure recovery and reentry PASS ALL. Console has zero errors. CodeVerify code and architecture checks have zero errors. Source drift check current (559 files). Temporary Editor migration/test helpers archived and removed. Historical runs retain their original paths as evidence of earlier revisions.
+
+Evidence: runs/20261207-render-migration.
+
+## 2026-12-07 World base classes — self-tested
+
+Renamed LogicWorld/HomeLogicWorld to VirtualWorld/HomeVirtualWorld and RenderWorld/HomeRenderWorld to DisplayWorld/HomeDisplayWorld. Removed world interfaces. PlayWorld owns VirtualWorld and DisplayWorld handles. All three bases directly inherit XActionStateMachine. VirtualWorld now reads lifecycle from that state machine while retaining f64 simulation updates, factory/actor ownership and ordered frames. Added Oathx.Core reference to Battle for its non-MonoBehaviour state machine; noEngineReferences remains true. DisplayWorld shares lifecycle registration, run/pause and failure/closed notifications; Home overrides presentation operations and owns scene resources. No interface adapters or mirrored lifecycle flags added.
+
+Reference: existing XActionStateMachine AddState/SetState/GetCurrentState; existing Home loading/disposal sequence retained. AssetDatabase moves preserved script GUIDs. Source drift: current, 559 files.
+
+Validation: 27 core + 42 Home simulation checks pass; Unity checks direct base types and completes real Login/Home, joystick motion/animation, loading cancellation, failure cleanup and reentry (PASS ALL). Console zero errors. CodeVerify code/architecture zero errors. Evidence and adapted repeatable pure logic tests are in runs/20261207-world-bases. Temporary Editor probe removed. Earlier historical test projects retain old class paths and should not be used for the current revision.
+
+## 2026-12-07 Unified world startup — self-tested
+
+World lifecycle entry points are Startup(WorldConfigure), Update and Shutdown. Removed PlayWorld Start/Close and display Load/Dispose entry points. WorldConfigure supplies fightId and fixed deltaTime. HomeSystem resolves Excel settings into HomeWorldConfigure; HomeWorld forwards it to display startup and creates HomeVirtualWorldConfigure after navigation/server hero data are ready. VirtualWorld constructor now only registers states. No new lifecycle mirror fields or compatibility wrappers.
+
+Validation: 27 core + 42 Home logic tests; Unity configuration signature assertions and real Login/Home movement/animation, loading cancellation, failure cleanup, reentry all passed. Console zero errors; CodeVerify code/architecture zero errors. Generated VS projects include all three configuration files. Temporary Editor probe archived and removed. Updated tests for this lifecycle revision live in runs/20261207-world-startup/LogicTests; older runs are historical.
+
+## 2026-12-07 State callback bool results — self-tested
+
+Changed rpg3x Core ActionStateNormal and ActionStateUpdate delegates to bool. PlayWorld registered state callbacks and Home overrides return explicit outcomes; OnReadyEnter rejects closing/closed worlds with false. UpdateMachine and PlayWorld.Update propagate the update result. PushState removes rejected entry; SetState stops after unsuccessful exit cleanup. Pop/Clear return cleanup outcomes and never restore already-released resources. No extra flags, retry loops or void adapters. State-change notification remains a void observation.
+
+13 focused Core tests pass (accepted/rejected entry, update propagation, exit failure/draining, empty operations, exception and reentrant transitions). Existing 27 core roster + 42 Home logic checks pass. Unity real login, movement/animation, normal return, loading cancellation, injected failure recovery and reentry PASS ALL. CodeVerify code including modified Core and architecture: zero errors. Console zero errors. Temporary Editor probe archived then removed. Only rpg3x LocalPackages changed; development and other products untouched.
+
+Evidence: runs/20261207-state-bool. ClearOrBlockState now returns successful cleanup (empty stack true), superseding old changed-any-state semantics; current call sites were audited.
+
+
+## 2026-12-07：角色外观装配（self-tested）
+
+按旧 XUnitEntity.GetAvatar → XAvatarSystem → XShapeFactory/XUnitShape 迁移当前 Home 角色加载链：
+- HeroEntity.GetAvatar 输出纯数据 UnitAvatar：默认装备、当前装备覆盖、IgnoreParts、骨架、部件、挂点、控制器、缩放和脚底效果。副手控制器确定性覆盖主手；旧 Scale 缺失按 1 处理。
+- ActorShapeFactory 异步加载 Resources 依赖，复用 Oathx.Avatar 的骨架/换装模板，在缓存回调内立即实例化，再装配附件与控制器。HomeDisplayWorld 完成装配后把 Shape 交给 XFightRenderer，再启动 VirtualWorld；Spawn 激活已装配实例，不再为所有 Actor 复制固定 HomeHero.prefab。
+- ActorShape 仅负责模型、骨骼挂点、Animator 和帧插值。Battle Actor 不持有 Unity、Entity 或资源加载器。按原控制器 fight 参数选择持武器姿态，这是动画参数，不修改逻辑战斗状态。
+- 导入默认 10001 的部件/剑盾/动画/脚底效果以及 Cloth3 换装验证依赖，复用已有 GUID；清理旧脚本、NavMeshAgent、旧动画事件，材质适配 URP。骨架 root 调整为 Animator 的直接子节点，保持世界变换，使 root/... 武器曲线实际命中，避免武器悬空。
+- Avatar 合并网格修复骨骼索引偏移、bindposes 写回和并发加载签名匹配。XAvatarRenderer 对缓存和实例共享的生成 Mesh 计数，最后持有者释放；不允许缓存淘汰破坏仍显示的实例。
+
+验证：Unity 编译及错误控制台通过；Home 登录、移动动画、摇杆、退出重进、加载取消及失败恢复 PASS；默认外观、Cloth3 更换/卸装恢复、并发不同/相同外观、缓存容量 1 淘汰、实例隔离、缺资源失败、取消安装和最终 Mesh 释放 PASS。证据位于 runs/20261207-actor-appearance；独立只读审查与资源闭包位于 runs/20261207-avatar-resource-audit。
+
+边界：本轮未实现战斗血条、伤害/特效事件、装备界面实时刷新，以及全部英雄/装备资源导入。现有 Player 配置打包未完成的限制不因本轮 Resources 加载可运行而改变。
+
+
+## 2026-12-07：渲染消费合并到 DisplayWorld
+
+按用户要求删除 XFightRenderer（含脚本meta），不保留包装或兼容类。DisplayWorld 直接拥有 ActorShape 字典及 nextTick，提供虚方法 AddShape、Apply、Update、TryGetView、Shutdown。fightId 使用 Startup 传入的 configure，不增加镜像字段；释放状态使用现有状态机，不保留 disposed 标记。
+
+基类 Shutdown 进入 Unloading 并释放所有形象，再调用 OnShutdown；默认直接 CompleteClose。HomeDisplayWorld 仅重写 OnStartup/OnShutdown，处理场景、摇杆、相机和角色资源装配，异步卸载完毕后 CompleteClose。逻辑世界最终 Despawn 帧仍在显示世界 Shutdown 之前消费。
+
+验证：Unity 编译、角色外观、摇杆移动与动画、退出重进、加载取消及失败恢复 PASS ALL；code/architecture检查无issue；Assets内无XFightRenderer源码引用。证据 runs/20261207-display-world-merge。
+
+
+## 2026-12-07：装备资源归入 Data、待机与移动动画修复（self-tested）
+
+467项旧生成角色装备资源及依赖已归入Assets/Data，保留内部层级和原GUID；逐项路径/GUID检查通过。propCharacter/propItem共1646处路径完成更新、导出及运行数据一致性验证，资源入口统一XRes。
+
+ActorShape保留Animator禁用前状态，修复真实Home的AddShape/Spawn清掉fight造成待机脱手。移动同时设置speed与run，满足原控制器的Run/Fight过渡条件；此前仅设置speed导致Run刚进入即退出，动画时间反复归零。
+
+真实Home验收PASS ALL：连续5次Run时间递增、蒙皮顶点实际变形、停止后恢复Fight、3次禁用/激活后剑盾仍在左右手、退出重进、加载取消及失败恢复。Console错误0，code/architecture检查无issue。临时Editor脚本已归档移出Assets。证据runs/20261207-locomotion-fix；配置和迁移证据runs/20261207-equipment-data。
+
+范围仍为Boy01与Weapons依赖闭包；未宣称全部英雄资源迁移或Player发布验证完成。
+
+## 2026-12-07：MasterActorFactory 迁入 Battle（self-tested）
+
+沿用IActorFactory.CreateActor/DestroyActor契约与原创建逻辑；脚本通过UnityCLI移动到Scripts/Systems/Fight/Battle，保留GUID，命名空间改为Oathx.Battle。HomeVirtualWorld原有using和注册调用保持有效，不新增包装或依赖。源码漂移检查559项current；Unity编译通过、Console错误0、代码与架构检查无issue。本轮仅模块归属调整，未重复运行Home交互验收。
+
+## 2026-12-07：登录下发全量角色并初始化内存实体（self-tested）
+
+LocalServer.Login通过DataBaseService.Login在同一SQL事务读取完整角色图，LoginResponse.data直接下发；客户端LoginSystem验证登录身份并应用HomeEntity，初始化HeroEntity及装备ItemEntity、SkillEntity、TalentEntity，全部完成后发LoginSucceeded。HomeWorld直接使用已初始化角色，移除EnterHome RPC及等待字段。
+
+HeroData.equipment改Dictionary<int, ItemData>，所有数据契约集中Protocols.cs。HeroEntity直接从快照构造，Restore/装备替换使用类型化数据及嵌套复制，不再JSON深拷贝或比较。ItemSchema、HeroStore及未使用的ImportLegacy删除；LocalServer创建默认数据不实例化客户端Entity。SQL schema不变、现有数据不重置；legacyFields作为已有SQL存量字段保留。
+
+验证：独立真实生成RPC+XLocalSession+XNetRpc+SQLite链路12项PASS ALL，含精确decimal/18KB数据/子集合/数据库重开/失败回复/客户端隔离。Unity真实登录在Home构造前完成实体初始化；失败及缺数据拒绝、移动动画、装备待机、取消加载、退出重进与失败恢复PASS ALL。最终编译、Console错误0、代码与架构检查0issue。证据runs/20261207-login-hero-data。
+
+范围为现有单主角模型的完整数据，未接实际远端服务器。本轮未新增装备修改协议。临时探针已归档，首次验收的异步取消检查改为等待LoginEntryReset完成，而非假定一个固定帧即完成。
+
+## 2026-12-07：按旧XMasterEntity重构玩家数据根（self-tested）
+
+MasterEntity替代HomeEntity，持有pid/vip、多英雄实体、资源、章节及mainHeroId。LoginResponse.data为MasterData，完整初始化后才发登录成功；HomeWorld借用主控HeroEntity不拥有玩家存档。英雄持久化ID与配置ID分离，兼容GetHeroByConfiguration查询。旧Master转发到背包/商店等实体的边界保留为后续模块范围，不将它们混入本次根实体。
+
+LocalServer按已导配置初始化完整锁定目录（实际5种英雄）、仅解锁初始英雄，章节默认采用旧curLayer/maxLayer/curLevel。SQL v3解除单英雄约束，为装备/技能/天赋加hero_id，增加玩家资源/章节表。事务升级保留旧heroId、主控、解锁、装备GUID、全部道具子表，补齐缺失锁定目录；数据库文件名不变。实际玩家升级前备份位于runs/20261207-master-entity/player-before-v3.sqlite3（忽略提交）。
+
+独立验收：真实SQLite、生成RPC及MasterEntity，合成40独立英雄全量与隔离；大整数资源、章节、重启、v2子表逐字段保留、外键、失败回滚全部PASS。Unity实际登录、完整5英雄/章节初始化先于Home、模型动画/装备、加载取消、退出重进及失败恢复PASS ALL。首次探针从错误启动场景运行未加载GamePlugin，正确设置App启动场景后重跑通过；保留诊断记录。最终Unity编译通过、Console错误0、code/architecture无issue。验证与来源记录runs/20261207-master-entity，模块说明migration/modules/master-entity。
+
+未实现真实远端服务器、招募/主控切换协议、背包商店玩法；40英雄为隔离测试数据，不是默认赠送或新增40种美术配置。
+
+
+## 2026-12-07：TaskSystem 主流程驱动（self-tested，独立规则验收通过）
+
+新增TaskSystem/TaskEntity/TaskEvents，MasterEntity持有任务实体，英雄职责保留MasterSystem。propTask.xlsx导入小骑士第一章18条原始任务及章节顺序，TaskSystem由FunctionSystem配置启动。登录快照包含任务；HomeReady发布当前任务，完成与领奖分开；领奖提交后推进，60003/60004自动领取。TaskFinishTalk只接受当前FinishTalk任务，其他业务待后续服务端验证操作接入AdvanceTask，不提供任意客户端完成入口。
+
+SQL v4新增master_tasks，旧v3升级保留完整英雄、资源、章节及玩家身份。进度、奖励、领取状态和revision事务提交；重复领奖不重复奖励。TaskResponse只更新任务和资源，保留HeroEntity句柄。RPC回复沿用请求同名方法，修复首次验收发现未注册TaskUpdate hash的问题，未修改RPC库或生成器。
+
+独立真实SQL/生成RPC验收29项PASS，含奖励溢出回滚、幂等、v3升级；Unity独立存档实际登录Home、任务事件推进、退出/重开数据库再登录恢复PASS ALL。代码及架构检查无issue。临时Editor探针已移除。证据runs/20261207-task-system，说明migration/modules/task-system/index.html。
+
+范围：任务核心与流程接口，无任务面板、救火/建筑/招募玩法、通用条件求值；第一章其他业务不会自动完成。原奖励ID后续需与产品物品目录映射。未做Player发布验证，现有配置打包限制仍保留。Target采用原int类型（当前e2cs标量long会导出0）；18条目标均为1，已逐条对照。此轮未提交推送。
+
+
+## 2026-12-07：原作UIHome主界面迁移（self-tested）
+
+UIHome.prefab按小骑士MainPage原始结构与独立拆图构建，1080×1920参考、189节点；原字体、资源栏、头像区、活动/功能入口、底部导航、任务栏。正式GameCLI ugui dry-run后生成，UnityCLI导入字体并绑定10个VM字段，Metadata无缺失。第三资源经tbglobal和tbitem核对为83008副本号角，使用small_horn；金币70001、晶钻70008。玩家无昵称字段时用CommonText的ID显示，不伪造战力或运营数据。
+
+HomeSystem随HomeReady开窗并消费TaskChanged，退出关闭及迟到回调清理；UI任务按钮通过ReqHomeTask转TaskActionRequested。任务描述、进度、领取状态和章节编号来自现有实体与配置。未实现的其他按钮禁用；前往暂发引导请求，后续Guide/Story接入。原开场IsGuide/VisibleTaskCom显隐与世界气泡未实现，不声称完整原作体验。
+
+真实Unity独立测试存档：登录、任务按钮实际射线点击、领取刷新/推进、重复请求、退出清理、重开数据库重登恢复及HUD单实例PASS；居中摇杆首命中/捕获/拖动方向PASS。最终编译、Console错误0、代码/架构无issue、Metadata10字段无缺失。临时探针归档并移除。证据runs/20261207-home-ui，制作输入client/UNITY-CLI/UIHome，说明migration/modules/home-ui/index.html。截图为506×857实际GameView窗口，参考布局为1080×1920；未做Player发布或设备安全区实机验收。本轮未提交推送。
+
+## 2026-12-07：Home 顶栏修正
+
+按用户要求移除Header和空LeaderPlate装饰面板，货币栏距安全区顶部16设计单位，头像在其下方78处、ID垂直对齐头像。更新UIHome.payload并通过正式ugui重新生成187节点和10字段Metadata，保留原字体及安全区。
+
+
+顶部布局最终验收：实际Screen=1080x1920，三个货币栏top=1904（顶部16），头像top=1842，在货币栏下方20间距；ID与头像中心对齐。完整ScreenCapture证据client/UNITY-CLI/UIHome/top-render.png显示全部货币栏，先前506x857窗口截图裁切不代表实际渲染缺失。任务/摇杆/退出重入测试PASS ALL，诊断脚本归档后移除。
+
+
+## 2026-12-08：Home按钮上移
+左侧活动Entry101–105顶部从342改为215，右上Entry301–303从225改为78（1080×1920设计单位），保留组内间距。通过正式ugui重新生成并恢复10字段Metadata和字体；实际运行截图buttons-raised.png确认，任务点击、摇杆和退出重进PASS ALL。
+
+
+## 2026-12-08：Home 运行时寻路显示
+
+按用户确认同时显示网格和路线。HomeGridView以已安装GridMap绘制角色附近绿色可行走网格，半径18世界单位、最多每方向32格；只在角色换格时重建单个Mesh，按实际origin/cellSize及地形高度绘制，不渲染整张1024×1024地图。展示静态烘焙可行走数据，不代替动态障碍可视化。
+
+PathfinderService.CopyAgentPath只读复制当前保留段和剩余规划路线，不重新求路；HomeWorld将定点路径交给HomePathView绘制较粗亮绿色线，起点使用插值后的角色位置。到达/停止/摇杆接管随实际导航清空，退出释放Mesh、Material和GameObject。未修改寻路算法、平滑设置、角色移动和动画行为。
+
+独立本地存档真实Unity登录Home验收：4484个网格顶点、shader有效、请求目的地、10个路径点逐点一致、角色实际移动、摇杆接管清线及退出清理全部PASS。1080×1920完整截图与探针归档在runs/20261208-navigation-view。本轮8文件CodeVerify代码/架构检查无issue；架构静态检查不替代世界职责人工核对。尚未验证Player构建。本轮未提交推送。
+
+## 2026-12-08：平地实际路线平滑（self-tested）
+
+Home原来smoothPaths=false且公共平滑仅前看8节点，空地保留格子折线。现在Home开启smoothPaths，显式shortcutLookAhead=0用于单主角整路直达；公共默认仍8，保留多人短预约范围。GridPathSmoother检查整数扫掠走廊（半格半径）、平地高度与中心线墙距偏好，安全才合并；不使用渲染曲线隐藏逻辑折线。预先生成corners，实际移动和CopyAgentPath共用，障碍版本变化/相邻回退后更新。
+
+长solo路段换目标立即停止旧段，保留连续position，不回拉起点格中心；实际起点偏离中心时扩大硬碰撞走廊检测。普通移动、坡地与墙角约束保持；多人仍默认8格预约。0设置仅用于当前单主角Home，未来多人Home需恢复有限预约或另做短期走廊预约，不能直接复用无限预约。
+
+验证：100×63格空地仅2点，实际偏离直线小于1e-8单位；中途换目标及时且速度连续；墙体绕行、半格贴墙、连续起点旁障碍反例、坡地、多人交叉、动态重算、确定性与100例加权Dijkstra回归PASS。1024格跨度100次走廊检查约25ms（本机.NET测试，非Unity帧耗时）。真实Unity独立存档进入Home，非45°目标(-5,-8)实际2点直线，渲染与导航一致、摇杆接管及退出清理PASS。证据runs/20261208-path-smoothing；未做Player构建或全面性能重测，未提交推送。
+
+### 2026-12-08：Home 取消靠墙惩罚试验
+
+按用户要求将HomeVirtualWorld的PathfinderOptions.wallPenalty显式设为f64.Zero。仅改变Home实例，不修改公共默认值；保留障碍、角色半径、墙角及高差检查。Unity编译与Console错误检查通过，单文件代码/架构检查无issue；本次未重新做运行路线验收，需重进Home创建新的导航实例观察效果。
+
+## 2026-12-08：有限圆角的性能评估与Home接入（self-tested）
+
+用户要求先衡量成本，若大幅增加则不做。参考本地NarDevGH快照SimpleSmoothModifier/AIPath的后处理和距离推进机制，未照搬逐帧转向漂移或整路细分。独立原型比较逐段精确碰撞与控制点包围范围一次验证；采用后者，仅每个安全拐角8个定点二次Bezier样点，倒角最大0.4格且不超过相邻边1/4，最多3次减小，失败保留原折线。直线不细分。
+
+GridCornerRounder只在生成路径时运行。roundSoloCorners默认false，Home显式true，沿用wallPenalty=0；仅solo且shortcutLookAhead=0生成。GridAIAgent沿样点按距离预算移动，CopyAgentPath及绿色路线共享真实样点。整路加半格足迹预约交Free/TrySetObstacle共同使用；动态变更重算，安全预约外放置不额外重算且不掩盖旧未验证版本；StopAgent/StopImmediately可立即停圆角。第二角色成功加入前按实际足迹检查，加入后取消solo圆角并恢复8格预约。多人暂不启用圆角，不能将本次数字解释为多人圆角成本。
+
+性能证据runs/20261208-curve-cost：Unity Editor Mono，128²地图长墙绕行，7组×100次，另100次预热；完整寻路+首帧中位数1.46443ms→1.51013ms，+0.04570ms约3.1%，组间区间重叠，不声称所有地图恒定增加3%。.NET Release集成对比每路径分配28672→29872字节，多1200字节；采样点8→32。200角色回退模式180tick结果hash相同，P95约0.046ms，两开关接近；非整场战斗或设备性能结论。未做Player/IL2CPP/移动设备测试。
+
+功能：位精确重复、拒绝不安全圆角、速度预算/终点、换目标、完整预约、动态变更、预约内远处加入新actor与公开Stop接口PASS；旧平滑/多人交叉/确定性回归PASS。真实Unity独立存档Home35个剩余样点，显示逐点匹配、实际移动、摇杆清线及退出释放PASS。代码与架构检查无issue，独立审查问题已修复。无临时Editor探针残留。本轮未提交推送。
+
+## 2026-12-08：按用户反馈撤回弧线圆角（当前生效）
+
+用户实看认为改善不大，要求恢复。已删除运行时GridCornerRounder及roundSoloCorners选项，撤回圆角专用整路预约、动态版本处理和多人切换分支，恢复弧线前的GridCrowd逻辑。Home继续使用直线平滑（smoothPaths=true、shortcutLookAhead=0）、wallPenalty=f64.Zero，保留运行时绿色网格/实际路线显示。
+
+弧线实现仅存runs/20261208-curve-cost/ArchivedRuntime作为历史研究证据，其Bench/Integration工程改为引用该隔离快照，不参与Unity编译。此前“Home圆角已启用”的记录已被本条覆盖，不得再次自动启用。
+
+恢复后Unity编译与Console错误0；原直线长路、连续换目标、墙角/半径和绕障测试通过；原多人平滑/动态重算回归通过；代码/架构检查无issue。证据runs/20261208-curve-revert。未提交推送。
+
+## 2026-12-08：战斗外技能学习（self-tested，独立复核通过）
+
+Home底部英雄入口打开UISkill，使用旧UISkill面板、技能图标、英雄头像和原字体，1080×1920竖屏，复用FancyGrid/VList。显示已解锁英雄和其SkillList；未学按钮学习等级1，已学隐藏学习按钮，不开放升级/天赋。MasterSystem接管养成，不新增HeroSystem或SkillSystem。
+
+ReqStudySkill经生成Rpc、现有本地会话、LocalServer认证进入DataBaseService事务；校验解锁英雄、可学目录、一级配置，写入hero_ranks并递增revision。重复请求保留已有等级，不重复写入或降级。MasterEntity原位更新HeroEntity，Home角色句柄不变。无新增费用：旧一级UpgradeConds全部为空。新增固定提示维护propCommonText并正式导表。旧技能/角色文本经CommonText.GetLegacy解析LegacyLanguage.CN再查生成语言表；原缺描述保留空白，缺图用原透明common_empty。
+
+真实Unity独立profile：Home入口、学习11004、4→5技能、已学状态、保持当前行与英雄、重复请求、关闭重开、返回登录清理、数据库重开重登恢复、第二英雄格真实射线点击均PASS。生成RPC+SQLite专项9项PASS。最终编译通过，Console错误0；全量手写代码检查无error，三个既有review为GamePlugin预处理分支及CommonText/LoginEntity已有判空，架构无issue。临时Editor探针已删除，证据runs/20261208-skill-learning，说明migration/modules/skill-learning/index.html。未做Player/移动设备验证，未提交推送。
+
+制作修正：当前widget-metadata子路径调用不能替cell生成Metadata，使用正式CLI显式绑定root7/hero3/skill7字段，顺序严格对应VM声明。独立PNG导入必须设置Sprite。旧非玩家角色40001的技能20001没有一级配置，此轮不补造源数据。
+
+## 2026-12-08：技能界面按旧预制修正 — accepted
+
+恢复原纸张底板、黄色学习按钮、圆形头像与技能图标框；按有效prefab覆盖还原Image类型、border、PPU、内缩与尺寸。未学仅底板沿用旧UIGradientGray shader，学会后恢复原色。29节点；Metadata为root7/hero2/skill7。实际1080×1920截图、原参数对照、真实点击学习、滚动、关闭重开、重登存档恢复、第二英雄选择全部通过。独立只读复核无新问题；代码/架构检查无error，Unity控制台0error。证据：runs/20261208-skill-fidelity；临时Editor探针已移除，尚未做移动端/Player构建。
+
+## 2026-12-08：数字键技能请求 — self-tested
+
+Home读取主键盘及小键盘1–9、0的按下边沿，按角色SkillList固定槽位，不按已学列表压缩。当前1–8分别英勇攻击/横扫/刺杀术/割喉/斩杀/轻盈一击/反击/冲锋，9与0为空。按键入AIMaster，固定帧在HomeVirtualWorld校验已学、启用、冷却、敌对关系、存活及距离。无目标时HUD明确反馈，不发技能动作且不消耗CD；用户明确选择严格目标，不允许Home空放。新学习在请求时同步到Actor。原Clip经帧命令驱动动画；伤害、资源消耗、眩晕和冲锋效果仍未实现，本切片不是完整战斗施放系统。
+
+真实Windows数字1按键产生一次请求；无目标/未学/空槽/新学习即时生效/移动保留意图/重置输入均通过。隔离逻辑世界校验超距离、死亡目标、有效目标动画命令和定点冷却；未在产品场景加入敌人。原生按键首次焦点失败后复测focus=True、requests=1。Unity控制台0错误，代码及架构检查无error；临时测试脚本已删除。证据runs/20261208-skill-shortcuts。
+
+## 2026-12-08：取消技能目标限制 — self-tested
+
+覆盖上一条严格目标要求。Home技能按当前朝向释放，不查敌人/距离；保留已学、启用、非被动与冷却条件。实际Windows数字1按键产生一次请求，真实角色Animator进入Attack1，无目标施放开始CD；未学/空槽/新学即时生效/移动意图/重复CD检查通过，控制台0错误。证据runs/20261208-skill-free-cast，临时Editor探针已删除。伤害、眩晕、冲锋位移仍未实现。
+
+## 2026-12-08：Attack1 逻辑时间线与原特效 — self-tested
+
+已按定点逻辑时间推进 Attack1 的 Hit、原挥剑声和刀光；保留原资源目录、挂点及参数，旧 AlphaBlend Shader 仅适配 URP Pass。关闭 Animator 仍触发 Hit、中断取消后续事件并清理表现、退出 Home 无遗留，Unity PASS ALL，独立只读审查无阻塞。详情 migration/modules/skill-timeline/README.md，证据 runs/20261208-skill-timeline。未接伤害、实际预警图形及其他技能事件；未做 Player 构建。
+
+## 2026-12-09：当前剑盾8技能帧与原特效补齐 — self-tested
+
+Attack1–7/Charge已按主角SkillList和实际override导出，保留原事件时间与差异。显示按executionId绑定定义，防止多个技能的相同dataId串用；正常完成退出本次仍在播放的技能动作，修复Charge循环不退出。新增44项原资源，目录与GUID不变，唯一AddAlways Shader通道适配URP；全部9个技能特效无Missing Script。Attack4缺失原声音对象明确跳过，Attack4/5/6空Hit参数保留，Attack7/Charge不补造Hit。
+
+真实登录+RPC学习+8槽逐个施放、原效果实例、事件顺序/数量、逻辑Hit数量、Animator禁用下两段效果、中断、循环Charge退出、全部尾效结束和世界释放均PASS ALL。源码及架构无error，截图无粉色Shader问题。证据runs/20261209-skill-timelines，映射migration/modules/skill-timeline。未实现伤害/预警图形/实际冲锋位移，其他英雄和武器事件另行迁移，未做Player构建。临时探针已移除。
+
+## 2026-12-09：帧同步效果器与 Home 桥接 — self-tested
+
+按原 XBattleEffect 的命令方式新增 BattleEffect 静态入口，运行状态由各世界 BattleEffectRuntime 持有；支持23类命令，技能、BUFF、天赋可复用。配置适配沿用现有表列和定点表达式，命中/定时/弹道由逻辑帧推进，渲染仅消费命令。新增334项原表现资源，保留目录与GUID，实例化时禁用旧玩法组件；骨骼挂点仅影响显示。
+
+37项核心用例、8项实际VirtualWorld召唤用例、325行配置457条定义，以及293条技能Value表达式执行通过。Unity真实登录后验证属性撤销、周期治疗BUFF、原特效/声音/皮肤/链条、弹道到达扣血及回收、原网格位移、眩晕停止已开始路径、退出清理，PASS ALL，控制台0错误。修复空Value生成floor()；本地pathfinder增加SetAgentSpeed以避免效果速度切换吸附格心。独立审查提出的眩晕/路径返回值问题已修正。临时探针归档后删除。
+
+基础攻防命中已接入；完整暴击/闪避/格挡/元素/死亡结算、普通攻击完整目标结算、各产品召唤工厂与表现装配、完整天赋业务流程仍不属于已完成范围。确定性仅验证相同固定步长/输入/种子，未进行联网或Player构建。详情migration/modules/battle-effects/README.md，证据runs/20261209-battle-effects。
+
+## 2026-12-09：Fight 循环播放修复 — self-tested
+
+Fight FBX 的 ModelImporter.loopTime 原为 false；通过 Unity ModelImporter API 为 Boy01 六种武器及通用占位 Fight 开启循环。UnityCLI animator 当前仅接受独立.anim，故导入器设置使用 Editor API；没有手改资源YAML。GUID/引用与攻击动画保持原有资源，Unity升级了旧导入器序列化版本。
+
+真实登录Home后验证运行时克隆Fight.isLooping=true，连续播放2.41周期仍处于Fight；清除fight参数后按原结束点正常返回Idle，世界清理通过。PASS ALL，临时探针已移除，证据runs/20261209-fight-loop。
+
+## 2026-12-09：攻击结束姿态闪烁修复 — self-tested
+
+实际逐帧复现Attack1→Idle（1帧）→Fight。原因是ActorShape.EndSkill无条件选择Idle恢复，与持武器fight参数引导的Fight状态冲突。现按fight参数选择正确待机，保留已开始的过渡，主动结束时使用原0.25秒混合。复测Attack1→过渡→Fight，Idle frames=0，退出释放通过、Console0错误、CodeVerify0问题。修正约定已记录battle-render参考，证据runs/20261209-attack-return，临时探针已移除。
+
+## 2026-12-09：Q/E 武器与动作同步预览 — self-tested
+
+用户选择快捷键验证，不接正式装备持久化。Q/E循环当前剑盾、弓箭、双剑、法杖、徒手、双手武器；外观来自现有表，模型/控制器/技能逻辑时间线在旧技能结束帧消费后一起替换，位置朝向及输入保持，未修改Hero装备或SQL。补齐五种持武器方案34条实际技能动画及24项依赖资源，徒手及未映射动作拒绝施放，保留原作缺失事件/资源审计。
+
+真实键盘E/Q、六方案循环、攻击中切换、准备异常回调、加载中退出全部PASS ALL；旧模型/待装模型正常释放，Hero.Capture不变，Unity控制台0错误，规范0错误。临时探针已移除。使用与边界见migration/modules/weapon-switch/README.md，证据runs/20261209-weapon-switch。未做Player构建。
+
+
+## 2026-12-09：远程技能与弹道 — self-tested
+
+修复弓武器预览误用战士SkillList、无目标Bullet拒绝发射、43号WeaponMount查找失败。按原配置导出弓/法杖等profile时间线及原弹道参数，加入定点直线/追踪/抛物线、逐帧扫掠、实际命中位置/受击者命令。渲染仅执行命令；原动画事件与旧弹道组件不结算伤害。Q/E选弓后数字1射箭，选法杖后1发火球；预览默认技能不写Hero/SQL。
+
+核心48项测试、293行SkillAttr/45个Bullet绑定、参数覆盖全部通过。Unity真实登录和全武器循环：弓直线/法球弧线、无目标回收、关闭Animator后按逻辑帧发射、真实目标扣血与命中特效位置、退出清理、Hero.Capture不变均PASS ALL。独立审查发现命中位置缺失并已修复；有意自由弹道与旧锁定结算差异已记录。证据runs/20261209-projectiles与projectile-options，说明migration/modules/projectiles。临时探针已归档移除，未做Player构建或联机验收。
+
+
+## 2026-12-09：箭矢朝向修正 — self-tested
+
+ArrowFire01/ArrowIce01预制根存在88.263度旋转，新表现错误叠加到朝向容器。现将实例根位置/旋转归零，由外层承载飞行方向，与旧LookAt覆盖根旋转一致，内部模型/粒子变换保留。真实Unity验证箭矢forward与发射方向点积>0.999，截图确认箭头朝前，目标伤害/爆点/法球回归PASS ALL，CodeVerify0问题。探针归档runs/20261209-projectile-direction并移除。
+
+
+## 2026-12-09：可配置世界时间 — self-tested
+
+CONST_HOME_RUNTIME新增realMinutesPerDay=8等六参数：游戏日按现实分钟配置，Battle WorldClock使用f64累计秒推导日历，支持12月、四季、昼夜和逐分钟边界。HomeVirtualWorld经帧命令驱动DisplayWorld/UIWorldTime，原技能/移动步长不随日历倍率改变。正式表导出和本地化文案、独立安全区HUD已接入。18项时钟规则测试和Unity真实登录/显示/物理速率/Pause/Run/关闭清理PASS ALL，规范0问题。当前每次新建Home重置，未接时间SQL存档、离线推进、光照或怪物入侵。说明migration/modules/world-time，证据runs/20261209-world-clock与world-time。
+
+
+## 2026-12-09：Home昼夜光照 — self-tested
+
+HomeDisplayWorld拥有HomeDaylight，消费既有WorldTime帧快照，平滑调整原Sun、环境光、天空曝光和反射。白天原光照，黄昏暖色，夜间冷色月光并保留最低可见度；初版夜晚偏暗，截图检查后将月光下限调至原强度28%，环境光调至(0.18,0.22,0.32)。原共享材质与场景资产不修改，私有天空克隆在退出释放并恢复原参数。
+
+真实Unity正午/黄昏/夜晚/次晨截图及强度、色彩、Pause、退出释放全部PASS ALL；独立只读生命周期审查无当前流程阻断。证据runs/20261209-daylight，临时探针已移除。
+
+## 2026-12-09：太阳移动与动态阴影 — self-tested
+
+HomeDaylight从WorldTime计算太阳方位和高度，清晨长影、午间短影、傍晚反向；夜间沿用原方向光模拟月光并降低阴影强度。表现插值不影响逻辑，关闭恢复原朝向/阴影强度，不增加灯光或提高阴影质量。真实Unity五时段、暂停和退出清理PASS ALL，独立边界/生命周期审查通过。更新CPU中位数约0.012–0.013ms，Editor GPU波动不足以量化性能差异；未做Player基准。证据runs/20261209-sun-motion，临时探针已归档移除。
+
+
+## 2026-12-09：世界时间事件与定时刷怪 — self-tested
+
+新增propWorldEvent/propWorldSpawn源表及正式导出，Battle有序日历调度支持年月日/季节过滤和一次、每日、每月、每年循环，既有定点表达式驱动纯条件和显式注册的SpawnGroup。Home每晚20:00敌人少于6时生成3个原作敌方战士，阻挡点整组拒绝；运行验证后将出生点调整至实际可走的(-16,10)。Spawn帧携带角色类型，显示世界预载外观、收到逻辑命令克隆，不让异步加载参与逻辑。
+
+SQL schema5同事务保存时间Raw、事件消费记录和存活怪物，整点/事件后/正常关闭保存；常驻Master接收成功确认再更新内存快照，登录恢复。调度跨年/跨世纪、条件消费/一次恢复与存储事务/升级测试通过；真实Unity两晚生成、第三晚跳过、数据库重开恢复6人且不重复PASS ALL，代码与架构检查passed，独立生命周期审查已修正。证据runs/20261209-world-events，说明migration/modules/world-events。当前敌方单位未接主动追击/攻击AI，不代表完整入侵战斗或完整战斗中途存档；未做Player/远端验收。
+
+
+## 2026-12-09：怪物持武器姿态与06:30测试刷怪 — self-tested
+
+用户反馈刷怪武器脱手。原因是ActorShape.Clone重建控制器后统一播放Idle且未恢复fight参数；现与原外观工厂一致，激活后复制持武器标记、选择Fight/Idle并评估初始动画。原角色表BIFF XLS与当前propCharacter.xlsx均31个ID，原Lua19个运行字段完整；21001基础NoWeapon+剑盾装备覆盖原配置正确，未擅自改基础控制器或重复覆盖既有路径适配。审计范围为全表ID/字段和21001源行，未重新执行全部Lua数值表达式。
+
+propWorldEvent源表通过UnityCLI单元格dry-run/写入并正式导出改为每日06:30。新世界06:00、8分钟/天时约10现实秒首次触发；既有存档仍等待下次匹配时刻，不重置。Unity自然推进刷出3人、Fight参数与状态、剑41/盾40挂点、近景握持截图、次日触发、条件跳过及SQL重开恢复全部PASS ALL；代码检查0问题，独立克隆状态/控制器所有权审查通过。临时探针已归档移除，证据runs/20261209-monster-appearance。
+
+
+## 2026-12-09：五职业随机刷怪 — self-tested
+
+propWorldSpawn.CharacterIds替代单角色ID，候选21001战士、22001法师、23001牧师、24001盗贼、25001猎人。每批3人采用逻辑层独立xorshift32部分洗牌无放回抽取，批内不重复；数量超过候选池时耗尽后重新一轮。06:30、出生点及存活数量条件保持。每职业独立属性工厂，表现预载全部候选并沿用原装备/持武器控制器。
+
+SQL schema6将spawnRandomState与同帧时间/事件/怪物原子保存；schema5旧存档保留数据，随机状态0回退稳定worldId种子。核心重复性/恢复/多轮池测试、14项存储升级/回滚测试通过；Unity自然06:30第一批猎人/牧师/法师，跨日条件、数据库重开后下一批与不中断序列一致，8批覆盖五职业模型与持武器姿态PASS ALL。正式代码与架构检查passed，变更检查0错误（可选空快照人工复核），临时探针归档移除。证据runs/20261209-random-spawn；本次未接主动战斗AI，未做Player构建。
+
+
+## 2026-12-09：Home 怪物行为树 AI — self-tested
+
+每个怪物独立绑定 AIInput/BehaviorAIAgent，按原角色配置初始化五职业技能和装备对应时间线。世界逻辑负责选目标、追击、施法、打击帧和治疗；多角色技能效果按角色与执行隔离。选择按Priority降序、CD升序、技能ID，同分目标以Actor ID排序。ThinkTime[0]用于重寻路间隔且至少0.2秒，不是全部决策降频。
+
+真实Unity PASS ALL：五职业分别真实扣血（含近战）、牧师治疗、暂停、禁用AI、死亡停止、占用出生点重复刷怪、退出和SQL重进恢复AI；核心14项测试通过，Console错误0，Combat截图已检查。变更文件CodeVerify无问题，正式项目code/architecture检查passed；项目既有人工复核提示和静态分析限制保留。证据归runs/20261209-monster-ai。
+
+URP旧GrabPass特效通过运行时私有材质克隆和Opaque Texture Shader适配，原资源不修改，克隆随实例释放。相机颜色拷贝成本未做性能对比，旧深度淡出未完整复刻。存档仅恢复存活身份/HP/位置及重新安装AI，未恢复技能冷却、BUFF、弹道。MP消耗、特殊Boss规则、完整死亡奖励清理重生、Player构建与联机不属于已完成范围。详见migration/modules/monster-ai/README.md。
+
+
+## 2026-12-09：主角和怪物死亡动画 — self-tested
+
+确认主角被攻击后停止是HP归零，原逻辑已禁止移动/施法但缺少死亡表现通知。HomeVirtualWorld现以HP为死亡依据，记录已发布通知的Actor ID，停止已注册导航、先中断技能，再发送一次Death帧命令；清理角色/世界时释放通知记录。DisplayWorld消费命令，ActorShape清除run/walk/block/stun、恢复动画速度并设置dead=true，播放原Dead状态，不增加另一套死亡计时。
+
+真实Unity确认主角自然HP283→0，Dead非循环动画持续推进且两秒内不重播，移动/技能被禁止；怪物HP归零同样播放Dead，退出清理通过，截图确认倒地。单次复测PASS ALL；控制台仅有测试触发文件读写竞争的IOException，无业务异常，原始记录保留在runs/20261209-death-animation。四个变更文件CodeVerify无问题，正式code/architecture检查通过。未实现复活、死亡奖励或尸体回收。
+
+## 2026-12-09：确认命中的原版 Hit 特效 — self-tested
+
+旧 OnAnimationAttackStart 引用的 react.hitEffects 曾在导出时遗漏。现导出34条武器时间线中的16条命中特效引用，保留原 effect_hit 资源、Center骨点6、follow=1，并在角色加载阶段预载。无参数打击帧仍保留逻辑Hit且不附加特效。实际怪物近战通过目标、范围与角度检查后发 RenderOp.Hit，表现从攻击者执行快照读取特效，在受击者挂点播放；粒子自然结束回收，不修改受击者动画。致命攻击Hit先于Death。弓Attack1原hitEffects为空，继续使用弹道真正到达时的bullet_bow_fire_hit，不重复添加通用特效。
+
+真实Unity隔离验证剑盾Attack1与猎人Attack1：HP降低、对应命令、原粒子实例播放、贴近受击者、致命Hit/Death同帧顺序与退出清理全部PASS；两类截图已检查，Console错误0。正式code/architecture检查passed，目录runs/20261209-hit-effects保存源码审计、探针、报告和截图。首次导出暴露空参数事件后已修复并重新导出。未扩展玩家直击伤害缺口、其他延迟AOE的通用受击配置传递、受击硬直、完整闪避/格挡或Player构建。
+
+## 2026-12-09：怪物追击摇摆修复 — self-tested
+
+定位到追击重定向先强停、非格心SetPath先回格心、相邻段再次被目标换格中断的组合。Home移除重定向前显式Stop；GridCrowd只中断无限平滑的长段，相邻预约段完成后接新路径。从连续位置接相邻段须通过continuousStart保守扫掠检查才能跳过回格心，不安全时保持原路径。未改转身速度、全局lookAhead、寻路算法或移除避让。
+
+独立测试重现X5.7→5.6倒退，修复后5.7→5.8前进；贴墙每0.2秒更新目标三秒内反向0；长段下一tick改向。原多人避让、确定性、动态阻挡、窄通道和坡高回归全PASS。Unity真实登录自然三怪，移动12秒+转向8秒+停止5秒的采样中，>120度方向变化从合计60次降为5次（760与759tick），>60度变化从60次降为7次。场景中仍包含避让和绕障的必要转向，不宣称全部路径零转向。证据runs/20261209-chase-stability及runs/20261209-chase-audit。运行Console0错误，变更CodeVerify无问题，正式项目code/architecture passed；临时探针已归档清理，未做Player构建。
+
+## 2026-12-10：Home 首座可攻击建筑 — self-tested
+
+新增propBuilding.xlsx，先绑定现有客栈100001（HP1000、防御10、玩家阵营），不改变场景原位置、旋转、比例和烘焙阻挡。MasterEntity拥有BuildingEntity，HomeWorld传入纯数据，BuildingActor不注册移动Agent。怪物根据建筑轮廓选择攻击距离和可达站位；远程站位覆盖完整合法射程，弹道按XZ轮廓扫掠命中。逻辑Health/Death驱动原模型变暗，HP0后不再被选为活目标，仍保留占地。本轮没有新废墟模型、修复或升级。
+
+world_buildings与数据库迁移7保存全部建筑，包括HP0。运行验收发现版本上限仍为6导致二次登录拒绝，已同步修为7。真实Unity确认近战/弓箭扣血、外围站位、唯一死亡命令、停止攻击、原Transform/阻挡保持、RPC保存、关闭重开数据库、重启LocalServer及重新登录恢复HP0和损毁材质，最终PASS ALL、Console0错误。专项弹道/AOE与原效果器回归通过，code/architecture passed；历史测试失败保留在runs/20261210-buildings，临时探针已归档清理，未做Player构建。详见migration/modules/buildings/README.md。
+
+## 2026-12-10：帐篷、锻造台接入可攻击建筑 — self-tested
+
+propBuilding.xlsx追加帐篷100000和锻造台99999，均暂用1000生命/10防御/阵营1，固定编号低于客栈100001，避免占用此前版本从100002开始分配的怪物编号。Home现有3座可攻击建筑。复用现有逻辑、表现和存档，不修改模型布局或生产C#。
+
+独立测试存档分别验证两座建筑的真实近战及弓箭伤害、外围站位、摧毁后停止攻击、原Transform/阻挡保持、RPC保存、LocalServer重启及重新登录后HP0和材质恢复，均PASS ALL，Console错误0。证据runs/20261210-building-expansion；临时探针已归档并通过AssetDatabase清理，未做Player构建。
+
+## 2026-12-10：原作属性与正式战斗伤害 — self-tested
+
+修复Character.AttrFactor遗漏，主角10001仍HP283/攻击50/防御18，战士怪21001恢复HP40.6/攻击5.2/防御2.4。Hero恢复存档装备main/core/vice和已学天赋属性，重载不叠加。BattleDamage统一玩家、怪物、弹道/AOE命中及治疗的定点命中/闪避/暴击/格挡/护盾/资源结算；保留旧有效公式与取整顺序，旧未消费event.rate与elementDamage不擅自启用。原动画Normal/Bullet元数据贯通，无参数旧打击帧按原逻辑忽略，360度攻击按全向处理。已学技能启动安装，被动条件在逻辑命中事件中执行。schema8保存伤害随机状态，旧怪物存档HP限制到修正后的MaxHp。
+
+真实Unity独立存档PASS ALL：实际登录、五职业属性、主角52伤害、怪物格挡后1伤害、近战/弓箭打建筑、唯一死亡与停止攻击、原Transform/阻挡保持、RPC保存、SQL重开和LocalServer重启恢复，Console0错误。发现并修复近轴向弹道的定点slab除法溢出，真实坐标回归及原效果器测试通过。属性、公式、被动、时间线、schema升级/事务专项通过，code/architecture passed。证据runs/20261210-damage，映射migration/modules/damage。
+
+本轮未完成施法MP消耗、五秒自然恢复、通用BUFF/Attr资源变更的被动事件、完整战斗快照、Player构建或联机验收；未提交推送。
+
+## 2026-12-10：怪物死亡原作溶解 — self-tested
+
+按XFightLogic/XUnitShape/XStaticEffect还原非英雄死亡的6秒InCubic溶解，迁移原Dissolve材质、CenterDissolve shader、noise09及默认贴图并保留Data内原相对目录/GUID。怪物外观预载后克隆私有材质，身体与武器共同_Clip0→2金边噪声裁切，原作无额外飞散粒子。逻辑层固定帧计时6秒后移除Actor，下一帧Despawn清表现；不由渲染完成回调决定逻辑。主角与建筑保留原死亡行为。
+
+Unity五职业真实登录验收PASS ALL：Dead动画、初始/中段溶解、暂停冻结与恢复、6秒前保留/之后Actor和view清除、私有材质释放、存活邻居不污染、玩家与建筑排除、退出中途清理。截图0/2/3.5秒已查看，当前URP可直接渲染原Shader；Console0错误，code/architecture passed，临时探针通过AssetDatabase清理。证据runs/20261210-dissolve，说明migration/modules/death-dissolve。未做Player构建，未提交推送。
+
+## 2026-12-10：主角自动战斗与摇杆优先 — self-tested
+
+参考旧XAIPlayer/XAIActor/XInput，保留AIMaster接收手动意图，在Home逻辑固定帧推进独立现有战斗行为树。主角按旧默认最短配置CD选可用已学技能，全场索存活敌人，自动追击至射程、面向并施法；怪物既有选技优先级不改。摇杆/WASD方向及点击目的地优先，暂停自动树并中断技能，方向移动不调用寻路；摇杆松手/点击到达后恢复。中心按住摇杆保持手动控制，数字技能键保留。学习成功通过HeroSkillsChanged更新当前技能；武器切换刷新技能集合并保留冷却，换装帧避免连续自动施法抢占。
+
+真实Unity独立存档PASS ALL：登录、无按键自动追击与伤害、实际摇杆raycast/拖拽2秒期间无新技能且移动、松手恢复、死亡换目标、暂停、无敌停止、退出；扩展验证战斗中换弓并实际射箭伤害、换回、新学技能事件同步（内存等级fixture，未重测购买协议）。Console0错误，code/architecture passed，独立审查修正未完成初始化时的AI清理，临时探针通过AssetDatabase移除。证据runs/20261210-auto-combat，说明migration/modules/auto-combat。未做Player构建，未提交推送。
+
+## 2026-12-10：Home 场景清理与材质合并 — self-tested
+
+删除指定 pit_building-60019-f02c3e38ee4df66b0154（含其导航占地）及水井7个coin实例。194个保留对象维持变换、包围盒、法线及224966三角形，通过Unity API生成独立单子网格覆盖，17种纯色URP Lit合为32×1色板及1共享材质。保留对象材质槽368→194；建筑仍独立受击与MPB损毁变色。原FBX不改，临时制作/验证脚本已通过AssetDatabase删除，源归档runs。
+
+导航1024×1024重烘焙，释放69格、没有新增阻挡、高度不变，出生点至四角可达。实际登录、3栋建筑变色、共享材质不污染PASS ALL；同冻结画面批次753→434、三角305524不变，非FPS同比例承诺。前后非删除区域最大色差1/255，最终运行截图正常，Console0错误，代码/架构检查passed，独立只读审查无阻断。说明migration/modules/home-materials，证据runs/20261210-home-materials。未做Player性能测试，未提交推送。
+
+## 2026-12-10：Home 交互建筑与装饰分组 — self-tested
+
+HomeWorldGeometry/Buildings保留已配置旅馆、帐篷、锻造台3个交互建筑，原配置路径不变。其余191模型放Decorations/<原名称类型前缀>，共33组，同组按名称排列，移除空Vegetation/Props节点。194模型世界矩阵与Renderer bounds、140个Collider bounds全部不变；共享材质与导航文件不变（SHA256一致）。
+
+实际登录Home、3栋建筑绑定及损毁变色、191模型逐项类型分组PASS ALL，Console0错误，code/architecture passed，独立只读审查无阻断。临时工具和探针已通过AssetDatabase移除并归档。说明migration/modules/home-hierarchy，证据runs/20261210-home-hierarchy。未提交推送。
+
+## 2026-12-10：水井、狮鹫及pavilion交互建筑 — self-tested
+
+propBuilding新增99998水井、99997 gryphon_1286、99996 pavilion，均沿用HP1000、防御10、友方阵营1。水井井沿2件、井顶、桶2件共5 Renderer置于Buildings/wellrim，统一1个BuildingActor；gryphon_995及邻近桶箱仍为装饰。Buildings现6个实体根、10个模型，Decorations剩184模型。194模型世界矩阵/包围盒与140 Collider bounds、导航哈希全部不变。原3条配置与运行代码保持。
+
+三个新目标逐一真实登录、近战/远程AI伤害、弹道命中、死亡指令顺序、毁后停止攻击、RPC保存、LocalServer重启、重新登录恢复损毁PASS ALL。Console0错误，代码/架构检查passed，源表6行与导出数据一致，独立审查无阻断。临时脚本经AssetDatabase删除。说明migration/modules/interactive-buildings，证据runs/20261210-interactive-buildings。当前接入现有可攻击建筑机制，未新增专用功能菜单。未提交推送。
+
+## 怪物死亡立即释放导航（2026-12-10）
+
+死亡帧清除怪物导航代理与 swept 预约，尸体独立保留六秒溶解；缺失导航代理时不再同步默认位置。五职业死亡当帧原位占位复用、尸体位置、溶解/暂停/清理及独立审查通过。详见 modules/death-navigation，证据 runs/20261210-death-navigation。

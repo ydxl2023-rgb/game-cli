@@ -1,0 +1,76 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS runtime animation events removed
+PASS original Boy01 Attack1 duration preserved
+PASS all eight sword-shield timelines exported
+PASS learn through RPC 11004
+PASS learn through RPC 11005
+PASS learn through RPC 11006
+PASS learn through RPC 11007
+PASS original effect has no missing scripts Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack01.prefab
+PASS original effect has no missing scripts Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack02.prefab
+PASS original effect has no missing scripts Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack03.prefab
+PASS original effect has no missing scripts Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack04_xishou.prefab
+PASS original effect has no missing scripts Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack04.prefab
+PASS original effect has no missing scripts Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack05.prefab
+PASS original effect has no missing scripts Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack06.prefab
+PASS original effect has no missing scripts Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Attack07.prefab
+PASS original effect has no missing scripts Assets/Data/Resources/Effects/Prefabs/Skills/Sword01_Charge.prefab
+PASS request slot 0
+PASS logical execution Attack1
+PASS correct original effect Attack1 Sword01_Attack01(Clone)
+PASS execution ends Attack1
+PASS exact authored event order/count Attack1
+PASS authored hit count Attack1
+PASS request slot 1
+PASS logical execution Attack2
+PASS correct original effect Attack2 Sword01_Attack02(Clone)
+PASS execution ends Attack2
+PASS exact authored event order/count Attack2
+PASS authored hit count Attack2
+PASS request slot 2
+PASS logical execution Attack3
+PASS correct original effect Attack3 Sword01_Attack03(Clone)
+PASS execution ends Attack3
+PASS exact authored event order/count Attack3
+PASS authored hit count Attack3
+PASS request slot 3
+PASS logical execution Attack4
+PASS correct original effect Attack4 Sword01_Attack04_xishou(Clone)
+PASS correct original effect Attack4 Sword01_Attack04(Clone)
+PASS execution ends Attack4
+PASS exact authored event order/count Attack4
+PASS authored hit count Attack4
+PASS request slot 4
+PASS logical execution Attack5
+PASS correct original effect Attack5 Sword01_Attack05(Clone)
+PASS execution ends Attack5
+PASS exact authored event order/count Attack5
+PASS authored hit count Attack5
+PASS request slot 5
+PASS logical execution Attack6
+PASS correct original effect Attack6 Sword01_Attack06(Clone)
+PASS execution ends Attack6
+PASS exact authored event order/count Attack6
+PASS authored hit count Attack6
+PASS request slot 6
+PASS logical execution Attack7
+PASS correct original effect Attack7 Sword01_Attack07(Clone)
+PASS execution ends Attack7
+PASS exact authored event order/count Attack7
+PASS authored hit count Attack7
+PASS request slot 7
+PASS logical execution Charge
+PASS correct original effect Charge Sword01_Charge(Clone)
+PASS execution ends Charge
+PASS Charge returns from looping animation after logical completion
+PASS exact authored event order/count Charge
+PASS authored hit count Charge
+PASS all finite particle tails complete
+PASS Attack4 logical two-stage effect and hit independent of Animator
+PASS interrupt before Attack3 hit cancels remaining timeline
+PASS world shutdown releases actor and owned resources
+PASS world shutdown leaves no detached effect
+PASS ALL

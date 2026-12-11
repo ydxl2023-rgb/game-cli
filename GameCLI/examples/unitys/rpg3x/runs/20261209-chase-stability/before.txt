@@ -1,0 +1,11 @@
+RUNNING
+PASS URP distortion shader compiles
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS natural spawn
+METRIC actor=2 turnsOver60=14 movingTicks=296
+METRIC actor=3 turnsOver60=18 movingTicks=296
+METRIC actor=4 turnsOver60=28 movingTicks=391
+PASS shutdown releases actor and hit effects
+PASS ALL

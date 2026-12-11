@@ -1,0 +1,137 @@
+using System.Collections.Generic;
+using Oathx.Battle;
+using Oathx.Battle.Maths;
+
+/// <summary>Detached deterministic spawn group resolved from the product table.</summary>
+public sealed class WorldSpawnConfigure
+{
+    /// <summary>Spawn group identity.</summary>
+    public int id
+    { get; set; }
+
+    /// <summary>Original character candidates in configured sampling order.</summary>
+    public IReadOnlyList<WorldSpawnCandidate> candidates
+    { get; set; }
+
+    /// <summary>Number of actors in one occurrence.</summary>
+    public int count
+    { get; set; }
+
+    /// <summary>Team assigned to every group member.</summary>
+    public int campId
+    { get; set; }
+
+    /// <summary>First spawn point.</summary>
+    public F64Vector3D position
+    { get; set; }
+
+    /// <summary>Spacing along the world X axis.</summary>
+    public f64 spacing
+    { get; set; }
+
+}
+
+/// <summary>One profession candidate with its own character properties.</summary>
+public sealed class WorldSpawnCandidate
+{
+    /// <summary>Original character identity.</summary>
+    public int characterId
+    { get; set; }
+
+    /// <summary>Configured level-one skills with character animation timing.</summary>
+    public IReadOnlyList<WorldSkillConfigure> skills
+    { get; set; }
+
+    /// <summary>Whether configured equipment includes a shield.</summary>
+    public bool canBlock
+    { get; set; }
+
+    /// <summary>Fixed decision interval from the AI table.</summary>
+    public f64 thinkTime
+    { get; set; }
+
+    /// <summary>Detached level-one properties.</summary>
+    public IReadOnlyDictionary<int, f64> properties
+    { get; set; }
+}
+
+/// <summary>Creates ordinary logical monsters without a render or world dependency.</summary>
+public sealed class WorldMonsterFactory : IActorFactory
+{
+    /// <summary>Configured initial properties.</summary>
+    private readonly IReadOnlyDictionary<int, f64> properties;
+
+    /// <summary>Bind detached properties once for this character factory.</summary>
+    /// <param name="values">Level-one property values.</param>
+    public WorldMonsterFactory(IReadOnlyDictionary<int, f64> values)
+    {
+        properties = values;
+    }
+
+    /// <summary>Create a world-owned logical monster.</summary>
+    /// <param name="actorId">Reserved world identity.</param>
+    /// <param name="campId">Configured team.</param>
+    /// <returns>The new actor.</returns>
+    public IActor CreateActor(int actorId, int campId)
+    {
+        var actor = new XActor(actorId, campId);
+        foreach (var property in properties)
+            actor.AddProperty(property.Key, property.Value);
+
+        return actor;
+    }
+
+    /// <summary>Release factory-owned resources; this factory only owns shared definitions.</summary>
+    /// <param name="actor">Removed logical actor.</param>
+    public void DestroyActor(IActor actor)
+    {
+    }
+}
+
+/// <summary>Shared player and monster skill data with original hit rules.</summary>
+public sealed class WorldSkillConfigure
+{
+    /// <summary>Template copied for each actor.</summary>
+    public ActorSkill skill
+    { get; set; }
+
+    /// <summary>Original hit geometry category.</summary>
+    public int checkType
+    { get; set; }
+
+    /// <summary>Configured attack cone angle in degrees.</summary>
+    public f64 angle
+    { get; set; }
+
+    /// <summary>Maximum hit target count.</summary>
+    public int checkCount
+    { get; set; }
+
+    /// <summary>Original target selection category.</summary>
+    public int targetType
+    { get; set; }
+
+    /// <summary>Original skill priority.</summary>
+    public int priority
+    { get; set; }
+
+    /// <summary>Original damage or healing category.</summary>
+    public int skillType
+    { get; set; }
+
+    /// <summary>Parsed effect stages.</summary>
+    public BattleSkillEffects effects
+    { get; set; }
+
+    /// <summary>Damage multiplier percentage.</summary>
+    public f64 damageRate
+    { get; set; }
+
+    /// <summary>Original passive event conditions.</summary>
+    public Newtonsoft.Json.Linq.JArray passives
+    { get; set; }
+
+    /// <summary>Flat value expression.</summary>
+    public string value
+    { get; set; }
+}

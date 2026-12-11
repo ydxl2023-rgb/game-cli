@@ -1,0 +1,9 @@
+PASS same-tick factory summon with authoritative position
+PASS OnUpdate summon not advanced in birth tick
+PASS spawn published in birth frame
+PASS summon starts next tick
+PASS actor callback summon excluded from current actor snapshot
+PASS actor callback summon advances next tick
+PASS missing factory rejects
+PASS Shutdown releases all summoned inputs and factory actors
+PASS ALL

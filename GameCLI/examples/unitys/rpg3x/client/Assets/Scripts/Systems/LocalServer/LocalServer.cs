@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Oathx.Rpc;
 
 /// <summary>
@@ -13,6 +14,9 @@ public sealed class LocalServer : IDisposable
     /// </summary>
     private readonly DataBaseService database;
 
+    /// <summary>Session authorized to mutate the local player.</summary>
+    private string sessionToken;
+
     /// <summary>
     /// Expected client build.
     /// </summary>
@@ -22,21 +26,6 @@ public sealed class LocalServer : IDisposable
     /// Outstanding one-time host grants.
     /// </summary>
     private readonly Dictionary<string, HostGrant> grants = new Dictionary<string, HostGrant>();
-
-    /// <summary>
-    /// Latest authorized session.
-    /// </summary>
-    private string sessionToken;
-
-    /// <summary>
-    /// Authorized player identity.
-    /// </summary>
-    private int playerId;
-
-    /// <summary>
-    /// Authorized server selection.
-    /// </summary>
-    private int serverId;
 
     /// <summary>
     /// Whether this protocol implementation has closed.
@@ -66,8 +55,6 @@ public sealed class LocalServer : IDisposable
         disposed = true;
         grants.Clear();
         sessionToken = null;
-        playerId = 0;
-        serverId = 0;
 
         database.Dispose();
     }
@@ -139,15 +126,14 @@ public sealed class LocalServer : IDisposable
             {
                 try
                 {
-                    var account = database.Login(request.accountId, request.serverId, CreateInitialHero);
+                    var account = database.Login(request.accountId, request.serverId, CreateInitialMaster);
                     grants.Remove(request.ticket);
-                    sessionToken = Guid.NewGuid().ToString("N");
-                    playerId = account.pid;
-                    serverId = request.serverId;
                     response.pid = account.pid;
                     response.tmcreate = account.tmcreate;
                     response.loginAt = account.loginAt;
-                    response.sessionToken = sessionToken;
+                    response.sessionToken = Guid.NewGuid().ToString("N");
+                    response.data = account.data;
+                    sessionToken = response.sessionToken;
                 }
                 catch (Exception exception)
                 {
@@ -163,65 +149,155 @@ public sealed class LocalServer : IDisposable
         Rpc.Post(XRpcType.Http, nameof(Login), (int)error, response);
     }
 
-    /// <summary>
-    /// Read the authorized hero and post its committed state to the client.
-    /// </summary>
-    /// <param name="request">Decoded identity and hero selection.</param>
+    /// <summary>Commit an authorized local simulation checkpoint.</summary>
+    /// <param name="request">Session and completed world state.</param>
     [RpcOfflineCallLocal]
-    public void EnterHome(ReqEnterHome request)
+    public void SaveWorld(ReqSaveWorld request)
     {
         RequireAvailable();
-        var response = new HomeServerReply { requestId = request.requestId };
-        if (string.IsNullOrWhiteSpace(request.requestId))
+        var error = ServerError.Unauthorized;
+        var response = new SaveWorldResponse();
+        if (!string.IsNullOrEmpty(sessionToken) && request.sessionToken == sessionToken)
         {
-            response.error = ServerError.InvalidRequest;
-            response.message = "A request identity is required.";
+            try
+            {
+                database.SaveWorld(request.checkpoint);
+                response.worldId = request.checkpoint.worldId;
+                response.checkpoint = request.checkpoint;
+                error = ServerError.None;
+            }
+            catch (Exception exception)
+            {
+                UnityEngine.Debug.LogWarning("World storage failed: " + exception.Message);
+                error = ServerError.StorageFailure;
+            }
         }
-        else if (string.IsNullOrEmpty(sessionToken) || request.sessionToken != sessionToken
-            || request.pid != playerId || request.serverId != serverId)
+
+        Rpc.Post(XRpcType.Tcp, nameof(SaveWorld), (int)error, response);
+    }
+
+    /// <summary>Commit skill learning before notifying the client.</summary>
+    /// <param name="request">Hero, skill and login session.</param>
+    [RpcOfflineCallLocal]
+    public void StudySkill(ReqStudySkill request)
+    {
+        RequireAvailable();
+        var response = new SkillResponse { heroId = request.heroId, skillId = request.skillId };
+        var error = ServerError.Unauthorized;
+        if (!string.IsNullOrEmpty(sessionToken) && request.sessionToken == sessionToken)
         {
-            response.error = ServerError.Unauthorized;
-            response.message = "Login is required before entering Home.";
+            try
+            {
+                var result = database.StudySkill(request.heroId, request.skillId);
+                error = result == null ? ServerError.InvalidRequest : ServerError.None;
+                if (result != null)
+                    response = result;
+            }
+            catch (Exception exception)
+            {
+                UnityEngine.Debug.LogWarning("Skill storage failed: " + exception.Message);
+                error = ServerError.StorageFailure;
+            }
+        }
+
+        Rpc.Post(XRpcType.Tcp, nameof(StudySkill), (int)error, response);
+    }
+
+    /// <summary>Complete a scripted interaction through the original task condition.</summary>
+    /// <param name="request">Current task and login session.</param>
+    [RpcOfflineCallLocal]
+    public void TaskFinishTalk(ReqTaskFinishTalk request)
+    {
+        ReplyTask(nameof(TaskFinishTalk), request.sessionToken, () => database.FinishTaskTalk(request.taskId));
+    }
+
+    /// <summary>Receive a task reward after its condition has completed.</summary>
+    /// <param name="request">Completed task and login session.</param>
+    [RpcOfflineCallLocal]
+    public void TaskReceive(ReqTaskReceive request)
+    {
+        ReplyTask(nameof(TaskReceive), request.sessionToken, () => database.ReceiveTask(request.taskId));
+    }
+
+    /// <summary>Validate login, commit the operation and queue its result.</summary>
+    /// <param name="method">Registered request and reply method.</param>
+    /// <param name="token">Caller session.</param>
+    /// <param name="operation">Synchronous database operation.</param>
+    private void ReplyTask(string method, string token, Func<TaskResponse> operation)
+    {
+        RequireAvailable();
+        if (string.IsNullOrEmpty(sessionToken) || token != sessionToken)
+        {
+            Rpc.Post(XRpcType.Tcp, method, (int)ServerError.Unauthorized, new TaskResponse());
         }
         else
         {
             try
             {
-                response.data = database.EnterHome();
+                var response = operation();
+                var error = response == null ? ServerError.InvalidRequest : ServerError.None;
+                Rpc.Post(XRpcType.Tcp, method, (int)error, response ?? new TaskResponse());
             }
-            catch (Exception error)
+            catch (Exception exception)
             {
-                response.error = ServerError.StorageFailure;
-                response.message = error.Message;
+                UnityEngine.Debug.LogWarning("Task storage failed: " + exception.Message);
+                Rpc.Post(XRpcType.Tcp, method, (int)ServerError.StorageFailure, new TaskResponse());
             }
         }
-
-        Rpc.Post(XRpcType.Tcp, nameof(EnterHome), response);
     }
 
     /// <summary>
-    /// Create the first authoritative hero from server initialization constants.
+    /// Initialize the complete locked roster and chapter list, unlocking the configured starter.
     /// </summary>
-    /// <returns>Detached initial progression for the login transaction.</returns>
-    private static HeroData CreateInitialHero()
+    /// <returns>Detached initial player data for the login transaction.</returns>
+    private static MasterData CreateInitialMaster()
     {
-        var identity = int.Parse(Config.Excel.propConstById(Config.Excel.CONST_INITIAL_HERO_ID).Value,
+        var starter = int.Parse(Config.Excel.propConstById(Config.Excel.CONST_INITIAL_HERO_ID).Value,
             System.Globalization.CultureInfo.InvariantCulture);
         var level = int.Parse(Config.Excel.propConstById(Config.Excel.CONST_INITIAL_HERO_LEVEL).Value,
             System.Globalization.CultureInfo.InvariantCulture);
-        if (identity <= 0 || !Config.Excel.characterConfig.TryGetValue(identity, out var character)
-            || character.Type != 1)
-            throw new InvalidOperationException("Invalid initial hero configuration.");
 
-        if (level <= 0 || !Config.Excel.attrConfig.TryGetValue(checked(character.Attr + level), out var attributes)
-            || attributes.Level != level)
-            throw new InvalidOperationException("Invalid initial hero level.");
+        var data = new MasterData
+        {
+            pid = 1,
+            revision = 1
+        };
 
-        var hero = new HeroData {
+        foreach (var character in Config.Excel.characterConfig.Values.Where(value => value.Type == 1)
+            .OrderBy(value => value.ID))
+        {
+            var hero = CreateHero(data.heros.Count + 1, character.ID, character.ID == starter ? level : 1);
+            hero.unlocked = character.ID == starter;
+            data.heros.Add(hero);
+            if (hero.unlocked)
+                data.mainHeroId = hero.heroId;
+        }
+
+        if (data.mainHeroId == 0)
+            throw new InvalidOperationException("The configured starter is not in the hero roster.");
+
+        foreach (var chapter in Config.Excel.chapterConfig.Values.OrderBy(value => value.ID))
+            data.chapters.Add(chapter.ID, new ChapterData { chapterId = chapter.ID });
+
+        return data;
+    }
+
+    /// <summary>
+    /// Create detached hero defaults without constructing client entities.
+    /// </summary>
+    /// <param name="identity">Persistent roster identity.</param>
+    /// <param name="configurationId">Character configuration identity.</param>
+    /// <param name="level">Initial progression level.</param>
+    /// <returns>Typed hero progression and equipment.</returns>
+    private static HeroData CreateHero(int identity, int configurationId, int level)
+    {
+        var character = Config.Excel.characterConfig[configurationId];
+
+        var hero = new HeroData
+        {
             heroId = identity,
-            configurationId = identity,
-            level = level,
-            unlocked = true
+            configurationId = configurationId,
+            level = level
         };
 
         foreach (var skill in character.Skills)
@@ -229,8 +305,13 @@ public sealed class LocalServer : IDisposable
 
         foreach (var equipment in character.Equips)
         {
-            var item = new ItemEntity(equipment);
-            hero.equipment.Add(item.partType, ItemSchema.Write(item.Capture()));
+            var item = new ItemData
+            {
+                propId = equipment,
+                guid = Guid.NewGuid().ToString("N")
+            };
+
+            hero.equipment.Add(Config.Excel.itemConfig[equipment].PartType, item);
         }
 
         var talents = Newtonsoft.Json.Linq.JToken.Parse(character.Talents);

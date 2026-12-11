@@ -1,0 +1,60 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS runtime animation events removed
+PASS original Boy01 Attack1 duration preserved
+PASS Home owns deterministic effect runtime
+PASS static Heal updates authoritative HP
+PASS apply property effect
+PASS property modifier applied
+PASS property source removal restores value
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/buff_addhp.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/bullet_magic_base_fire_hit.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/effect_hit_elec.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/effect_surround01.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/effect_surround02.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/effect_surround03_thunder.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/effect_telport.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/fx_magicwand_lightning_fire.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/fx_magicwand_lightning_hit.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/fx_magicwand_rainfire_fire.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/lu_war01.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/lu_war02.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/lu_war03.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/lu_war05.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/lu_war07.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/lu_war08.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/lu_war11.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/lu_war13.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/skill_effect_addhp_once.prefab
+PASS effect prefab references Assets/Data/Resources/Effects/Prefabs/Common/skill_effect_stun.prefab
+PASS accept visual effect [["Sfx",0.5,"effects/configs/common/skill_effect_stun",1,true]]
+PASS logical frame created owned visual
+PASS accept visual effect [["Sound","audio/common/recover"]]
+PASS logical frame created owned visual
+PASS accept visual effect [["Skin",1,0.5,"effects/skin/status_super"]]
+PASS logical frame created owned visual
+PASS accept visual effect [["UVChain",0.5,"effects/prefabs/lines/skill_effect_lighting_uvchain"]]
+PASS logical frame created owned visual
+PASS real configured periodic healing buff added
+PASS buff tick heals in logic
+PASS buff expires without duplicate actor countdown
+PASS expired healing is retained and timer stops
+PASS existing skill timeline request still works
+PASS existing skill execution completes
+PASS real second actor presentation loads
+PASS configured projectile accepted
+PASS original projectile prefab follows logical flight
+PASS legacy projectile control is disabled
+SHOT ticks=44 hp=111.30000000447 old=146.5 attack=50 defense=18 distance=23.9999999701977
+PASS logical projectile arrival causes configured damage
+PASS projectile released after logical impact
+PASS Path effect accepts actual grid route
+PASS Path effect moves actual Home actor
+PASS stun applied during movement
+STUN before=-109521666037,0,62277025792 after=-109521666037,0,62277025792 status=True
+PASS stun stops existing effect route
+PASS world shutdown releases actor and owned resources
+PASS world shutdown leaves no battle visuals
+PASS ALL

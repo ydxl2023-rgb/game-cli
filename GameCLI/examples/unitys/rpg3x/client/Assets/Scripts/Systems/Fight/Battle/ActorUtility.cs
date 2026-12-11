@@ -8,6 +8,29 @@ namespace Oathx.Battle
     /// </summary>
     public static class ActorUtility
     {
+        /// <summary>Start a learned runtime skill.</summary>
+        /// <param name="actor">Owning actor.</param>
+        /// <param name="skillId">Skill configuration identity.</param>
+        /// <param name="speed">Positive simulation multiplier.</param>
+        /// <param name="execution">Accepted execution.</param>
+        /// <returns>Whether the execution started.</returns>
+        public static bool TryStartSkill(this IActor actor, int skillId, f64 speed, out SkillExecution execution)
+        {
+            execution = null;
+            if (!actor.TryGetSkill(skillId, out var skill) || !(skill is ActorSkill runtimeSkill))
+                return false;
+
+            return actor.StartSkillExecution(runtimeSkill, speed, out execution);
+        }
+
+        /// <summary>Stop the active skill without dispatching remaining events.</summary>
+        /// <param name="actor">Owning actor.</param>
+        /// <returns>Whether a skill was interrupted.</returns>
+        public static bool InterruptSkill(this IActor actor)
+        {
+            return actor.InterruptSkillExecution();
+        }
+
         /// <summary>
         /// Set a positive skill level; configuration limits are checked by the caller.
         /// </summary>
@@ -52,6 +75,9 @@ namespace Oathx.Battle
         /// <returns>Whether the buff existed.</returns>
         public static bool RemoveBuffEffects(this IActor actor, long instanceId)
         {
+            if (actor.TryGetBuff(instanceId, out var buff) && buff is EffectBuff effectBuff)
+                return effectBuff.runtime.RemoveBuff(effectBuff);
+
             if (!actor.RemoveBuff(instanceId))
                 return false;
 

@@ -90,7 +90,7 @@ public static class HomeAssetsSetup
             animator = model.AddComponent<Animator>();
         animator.runtimeAnimatorController = controller;
         animator.avatar = AssetDatabase.LoadAllAssetsAtPath(
-            "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Boy01.fbx").OfType<Avatar>().Single();
+            "Assets/Data/Art/Heros/Boy01/Boy01.fbx").OfType<Avatar>().Single();
         animator.applyRootMotion = false;
         PrefabUtility.SaveAsPrefabAsset(model, "Assets/Data/Actors/HomeHero.prefab");
         var renderers = model.GetComponentsInChildren<Renderer>().Where(item => item.enabled).ToArray();
@@ -139,8 +139,6 @@ public static class HomeAssetsSetup
         if (!world)
             world = root.AddComponent(type);
         var serialized = new SerializedObject(world);
-        serialized.FindProperty("actorPrefab").objectReferenceValue =
-            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Actors/HomeHero.prefab");
         serialized.FindProperty("navigationAsset").objectReferenceValue =
             AssetDatabase.LoadAssetAtPath<GridMapAsset>("Assets/Data/Navigation/HomeGrid.asset");
         serialized.ApplyModifiedPropertiesWithoutUndo();

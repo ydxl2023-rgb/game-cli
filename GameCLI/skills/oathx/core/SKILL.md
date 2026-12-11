@@ -32,3 +32,11 @@ description: 使用或维护 com.oathx.core 的 XApp、插件、XEventModule 生
 ## bool 事件回调（rpg3x 本地包已接入）
 
 XEventModule.Subscribe<T> 保留 GenericCallback<T> 的 void 重载，新增 Func<T, bool> 重载并复用原注册路径。bool 表示业务操作是否接受；事件派发忽略返回值，不短路、不聚合，也不表示异步完成。业务直接用具名 On 方法订阅，不另加 void 包装。取消订阅继续使用原订阅 ID。其他产品包使用前核对是否已有该重载。
+
+## 2026-12-07：状态回调显式 bool 结果
+
+rpg3x 本地 Core 的 ActionStateNormal（进入/退出）、ActionStateUpdate 改为 bool，PlayWorld 及 Home 的状态回调同步改为 bool，拒绝处理用 return false，正常完成用 return true。禁止添加 void 适配层丢弃结果。UpdateMachine 返回更新结果，PlayWorld.Update 同步返回 bool；状态变更通知 ActionStateChanged 仍是 void 通知，不是可拒绝的操作回调。
+
+进入回调 false：移除未完成的新状态，不通知其已进入；PushState/SetState 返回 false。退出先移除状态再调用清理，退出 false 表示清理结果失败，不回滚已释放资源；PopState 返回结果。ClearOrBlockState 继续清理快照中其他状态并聚合结果，空栈清理成功；SetState 在清理失败时不进入新状态。Update false 仅报告本次未处理，不隐式退出、重试或添加防御状态。回调自身可能切换状态，必须保留其实际状态结果。
+
+验收覆盖拒绝进入、更新结果、失败退出、重入切换、关闭中的回调及实际 Home 重进；证据 runs/20261207-state-bool。此修改仅作用 rpg3x 的 LocalPackages，不自动修改 development 或其他产品。

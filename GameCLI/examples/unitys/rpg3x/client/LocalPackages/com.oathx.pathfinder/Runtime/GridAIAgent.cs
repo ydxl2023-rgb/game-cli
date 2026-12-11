@@ -10,7 +10,7 @@ namespace Oathx.Pathfinder
         private readonly GridMap grid;
 
         /// <summary>World units travelled per simulation second.</summary>
-        private readonly f64 movementSpeed;
+        private f64 movementSpeed;
 
         /// <summary>Accepted route.</summary>
         private GridPath route;
@@ -57,6 +57,16 @@ namespace Oathx.Pathfinder
             position = map.GetCenter(startX, startZ);
         }
 
+        /// <summary>Change travel speed without changing the current position.</summary>
+        /// <param name="speed">Positive world units per second.</param>
+        public void SetSpeed(f64 speed)
+        {
+            if (speed <= f64.Zero)
+                throw new ArgumentOutOfRangeException(nameof(speed));
+
+            movementSpeed = speed;
+        }
+
         /// <summary>Accept a complete route while stationary at a grid center.</summary>
         /// <param name="path">Successful route from this agent's current cell.</param>
         public void SetPath(GridPath path)
@@ -90,6 +100,21 @@ namespace Oathx.Pathfinder
             needsPath = false;
             if (stopRequested || waypoint == route.points.Count)
                 CompleteRoute();
+        }
+
+        /// <summary>Copy the remaining accepted route into a reusable buffer.</summary>
+        /// <param name="points">Destination buffer, cleared before copying.</param>
+        public void CopyPath(System.Collections.Generic.List<F64Vector3D> points)
+        {
+            points.Clear();
+
+            if (!needsPath)
+            {
+                points.Add(position);
+
+                for (int index = waypoint; index < route.points.Count; index++)
+                    points.Add(route.points[index]);
+            }
         }
 
         /// <summary>Advance along all waypoints covered by this simulation interval.</summary>
@@ -155,7 +180,8 @@ namespace Oathx.Pathfinder
                 throw new InvalidOperationException("Agent is still moving.");
             stopRequested = false;
             route = path;
-            waypoint = position == path.points[0] ? 1 : 0;
+            // The conservative corridor includes the continuous position inside the start cell.
+            waypoint = 1;
             needsPath = false;
         }
 

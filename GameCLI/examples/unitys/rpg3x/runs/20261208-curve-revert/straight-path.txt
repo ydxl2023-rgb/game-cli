@@ -1,0 +1,11 @@
+PASS 100x63-cell open route has only current position and goal
+PASS actual long-route motion stays straight; max deviation=4.129036846127339E-09
+PASS arrival clears route
+PASS mid-route retarget immediately replaces the old endpoint
+PASS retarget preserves speed without snapping to cell center
+PASS unrelated obstacle inside broad rectangle does not block straight corridor
+PASS obstacle on swept line blocks shortcut
+PASS half-cell agent clearance prevents wall grazing
+PASS off-center retarget footprint cannot graze a neighboring obstacle
+PASS wall detour reaches goal without entering blocked cells
+PERF 100 visibility checks across 1024 grid: 16.6062 ms

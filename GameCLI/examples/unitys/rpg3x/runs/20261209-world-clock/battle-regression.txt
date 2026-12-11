@@ -1,0 +1,49 @@
+PASS Heal fixed expression
+PASS Attr source modifier
+PASS source revoke
+PASS Timer crossed four ticks including zero
+PASS Timer reliable revoke
+PASS Cond fixed conditions
+PASS redirected status bitmask
+PASS status expiration
+PASS RemoveStatus
+PASS AddBuff modifies actual property
+PASS duration stacking does not duplicate attributes
+PASS combined lifetime
+PASS buff expiry revokes modifiers
+PASS RemoveBuff cleanup
+PASS forced hostility
+PASS hostility expires
+PASS Path accepts host movement result (isolated host)
+PASS Teleport host delegation (not grid validation)
+PASS Summon host creation contract (not VirtualWorld registration)
+PASS skill host commands
+PASS Play emits real command
+PASS Sound emits real command
+PASS Sfx emits real command
+PASS PlaySfx emits real command
+PASS Skin emits real command
+PASS UVChain emits real command
+PASS HealChain selected recipients
+PASS AOE fixed pulses hit actual health
+PASS Bullet no early hit
+PASS Bullet simulation impact once
+PASS actor removal cancels timers
+PASS periodic HP survives source cancellation
+PASS older Set removal preserves later source
+PASS Set removal restores original base
+PASS escaping projectile target expires without damage
+PASS large step clamps projectile travel to lifetime
+PASS untargeted shot accepted without hit subscriber
+PASS free shot follows authoritative facing
+PASS free shot reaches endpoint without invented damage
+PASS parabolic midpoint follows gravity times duration squared over eight
+PASS arc returns to endpoint height
+PASS high speed segment hits exactly once
+PASS impact Stop carries contact position and target
+PASS fixed endpoint does not teleport damage to moved target
+PASS tracking reaches moved target
+PASS intercept Stop uses actual swept victim and contact point
+PASS impact does not mutate tracking target
+PASS same seed identical per-frame health and visual trace
+PASS ALL

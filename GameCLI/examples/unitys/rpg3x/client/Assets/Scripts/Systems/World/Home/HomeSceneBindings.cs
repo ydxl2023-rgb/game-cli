@@ -7,12 +7,6 @@ using Oathx.Pathfinder;
 public sealed class HomeSceneBindings : MonoBehaviour
 {
     /// <summary>
-    /// Actor visual template.
-    /// </summary>
-    [SerializeField]
-    private GameObject actorPrefab;
-
-    /// <summary>
     /// Baked navigation asset.
     /// </summary>
     [SerializeField]
@@ -29,9 +23,9 @@ public sealed class HomeSceneBindings : MonoBehaviour
     /// </summary>
     /// <param name="world">World owning this loaded scene.</param>
     /// <param name="controller">Scene camera.</param>
-    public void Bind(HomeRenderWorld world, HomeCamera controller)
+    public void Bind(HomeDisplayWorld world, HomeCamera controller)
     {
-        world.InstallSceneResources(actorPrefab, navigationAsset, joystickPrefab, transform, controller);
+        world.InstallSceneResources(navigationAsset, joystickPrefab, transform, controller);
     }
 }
 
