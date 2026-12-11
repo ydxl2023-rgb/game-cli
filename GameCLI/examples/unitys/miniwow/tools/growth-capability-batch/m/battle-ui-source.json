@@ -1,0 +1,2937 @@
+{
+  "assets": [
+    {
+      "name": "expl_icon_45_1",
+      "source": "extracted-resources\\fairygui\\Level\\icons\\expl_icon_45_1.png",
+      "sourceSha256": "6f7c1e912d49980524b4b86f8171b0e74194dd9da14efe2b4b7c04c619d8a0c5",
+      "output": "expl_icon_45_1.png",
+      "outputSha256": "0b1080da98f38bf26a768e0ccf2d2d1853520b71e109bbd4ee6f22eb30808984",
+      "destination": "Assets/Data/Widgets/BattleEntry/Images/expl_icon_45_1.png"
+    },
+    {
+      "name": "expl_icon_42_2",
+      "source": "extracted-resources\\fairygui\\Level\\images\\expl_icon_42_2.png",
+      "sourceSha256": "2dd122914bbb7c9011e24cdee1e77200fac931b8e605d6b9e8acb314db21cfb7",
+      "output": "expl_icon_42_2.png",
+      "outputSha256": "24ad0c3f9b9724ded752eb3d9388cc510b218dd4f66802bc62c2ec1e2a0bb60a",
+      "destination": "Assets/Data/Widgets/BattleEntry/Images/expl_icon_42_2.png"
+    }
+  ],
+  "components": [
+    {
+      "package": "p760cg09",
+      "id": "s4ecii2",
+      "name": "ExploreLevelButton",
+      "width": 117,
+      "height": 114,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 0,
+          "source": "y9xyigs",
+          "package": "p760cg09",
+          "id": "n80_s4ec",
+          "name": "n80",
+          "x": 0,
+          "y": 7,
+          "sourceName": "hero_icon_3",
+          "sourceSize": [
+            192,
+            165
+          ],
+          "scale": [
+            0.6000000238418579,
+            0.6000000238418579
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ppaebk343s",
+          "package": "g1d8o2bx",
+          "id": "n81_s4ec",
+          "name": "RedDot",
+          "x": 84,
+          "y": 0,
+          "sourceName": "RedDot",
+          "sourceSize": [
+            27,
+            28
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "p760cg09",
+          "id": "n82_s4ec",
+          "name": "Level",
+          "x": 34,
+          "y": 30,
+          "size": [
+            44,
+            49
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 36,
+            "color": [
+              255,
+              232,
+              77,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "vqoeijq",
+          "package": "p760cg09",
+          "id": "n84_vqoe",
+          "name": "n84",
+          "x": 0,
+          "y": 84,
+          "sourceName": "Pres_bg_1",
+          "sourceSize": [
+            117,
+            31
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "p760cg09",
+          "id": "n83_s4ec",
+          "name": "n83",
+          "x": 8,
+          "y": 81,
+          "size": [
+            100,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 24,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "探索等级",
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "autoRadio": false,
+          "pages": [
+            [
+              "3",
+              "up"
+            ],
+            [
+              "4",
+              "down"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "p760cg09",
+      "id": "hvszi9l",
+      "name": "ExploreMapPage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "p760cg09",
+          "id": "n42_aryo",
+          "name": "BG",
+          "x": 358,
+          "y": 780,
+          "size": [
+            1080,
+            1560
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "xokoifq",
+          "package": "p760cg09",
+          "id": "n74_srs4",
+          "name": "EntranceCom",
+          "x": 345,
+          "y": 698,
+          "sourceName": "ExploreEntranceCom",
+          "sourceSize": [
+            131,
+            131
+          ],
+          "pivot": [
+            0.5,
+            0.8130000233650208,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "sqcfikd",
+          "package": "p760cg09",
+          "id": "n87_sqcf",
+          "name": "ShotBg",
+          "x": 360,
+          "y": 624,
+          "sourceName": "ScreenShot",
+          "sourceSize": [
+            720,
+            1560
+          ],
+          "pivot": [
+            0.5,
+            0.4000000059604645,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ewwu47",
+          "package": "p760cg09",
+          "id": "n37_yd79",
+          "name": "HeroLayer",
+          "x": 360,
+          "y": 780,
+          "sourceName": "TouchLayer",
+          "sourceSize": [
+            720,
+            1560
+          ],
+          "size": [
+            720,
+            1560
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ewwu48",
+          "package": "p760cg09",
+          "id": "n38_u0m1",
+          "name": "BossLayer",
+          "x": 360,
+          "y": 780,
+          "sourceName": "BubbleLayer",
+          "sourceSize": [
+            720,
+            1560
+          ],
+          "size": [
+            720,
+            1560
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "p760cg09",
+          "id": "n76_iei2",
+          "name": "ResList",
+          "x": 30,
+          "y": 185,
+          "size": [
+            309,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": 10,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": true
+          },
+          "template": "ui://g1d8o2bxq4ovbk34az",
+          "listItems": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "ewwu48",
+          "package": "p760cg09",
+          "id": "n57_sirb",
+          "name": "DropItemLayer",
+          "x": 0,
+          "y": 0,
+          "sourceName": "BubbleLayer",
+          "sourceSize": [
+            720,
+            1560
+          ],
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "ih3sbk34gc",
+          "package": "g1d8o2bx",
+          "id": "n43_n4p3",
+          "name": "n43",
+          "x": -54,
+          "y": 421,
+          "sourceName": "common_bg_6_8",
+          "sourceSize": [
+            73,
+            46
+          ],
+          "size": [
+            157,
+            216
+          ],
+          "alpha": 0.5,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "n4p3icm",
+          "package": "p760cg09",
+          "id": "n44_n4p3",
+          "name": "n44",
+          "x": 11,
+          "y": 410,
+          "sourceName": "expl_bg_50",
+          "sourceSize": [
+            58,
+            25
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "p760cg09",
+          "id": "n45_n4p3",
+          "name": "RewardPreview",
+          "x": 14,
+          "y": 444,
+          "size": [
+            162,
+            525
+          ],
+          "scale": [
+            0.3499999940395355,
+            0.3499999940395355
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "listLayout": {
+            "layout": 0,
+            "selection": 0,
+            "align": 1,
+            "vertical": 0,
+            "lineGap": 21,
+            "columnGap": 16,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": true
+          },
+          "template": "ui://g1d8o2bxlhvtbk33wt",
+          "listItems": [
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "p760cg09",
+          "id": "n62_iitn",
+          "name": "n62",
+          "x": -54,
+          "y": 410,
+          "size": [
+            230,
+            559
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  10,
+                  false
+                ],
+                [
+                  0,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "p760cg09",
+          "id": "n73_pexy",
+          "name": "CloudEffect",
+          "x": 359,
+          "y": 779,
+          "size": [
+            2,
+            2
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "pexyieg",
+          "package": "p760cg09",
+          "id": "n66_pexy",
+          "name": "n66",
+          "x": 0,
+          "y": 1164,
+          "sourceName": "expl_bg_59",
+          "sourceSize": [
+            31,
+            279
+          ],
+          "size": [
+            720,
+            396
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "yd79ic6",
+          "package": "p760cg09",
+          "id": "n19_yd79",
+          "name": "EventCom",
+          "x": 0,
+          "y": 922,
+          "sourceName": "ExploreEventDetailCom",
+          "sourceSize": [
+            720,
+            428
+          ],
+          "pivot": [
+            0.5,
+            0.6330000162124634,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "p760cg09",
+          "id": "n18_yd79",
+          "name": "DispatchList",
+          "x": 40,
+          "y": 1285,
+          "size": [
+            640,
+            89
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": 21,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": true
+          },
+          "template": "ui://p760cg09yd79i9r",
+          "listItems": [
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "ewwu48",
+          "package": "p760cg09",
+          "id": "n63_feqc",
+          "name": "BulletScreenLayer",
+          "x": 0,
+          "y": 0,
+          "sourceName": "BubbleLayer",
+          "sourceSize": [
+            720,
+            1560
+          ],
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "kjuqbk33x2",
+          "package": "g1d8o2bx",
+          "id": "n2_hvsz",
+          "name": "CloseBtn",
+          "x": 2,
+          "y": 1441,
+          "sourceName": "BackButton",
+          "sourceSize": [
+            116,
+            96
+          ],
+          "scale": [
+            0.699999988079071,
+            0.699999988079071
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "lhvtbk33ws",
+          "package": "g1d8o2bx",
+          "id": "n47_n4p3",
+          "name": "SwitchMapBtn",
+          "x": 220,
+          "y": 1425,
+          "sourceName": "CommonButtonBig",
+          "sourceSize": [
+            280,
+            111
+          ],
+          "scale": [
+            0.8500000238418579,
+            0.8500000238418579
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "hyvhij7",
+          "package": "p760cg09",
+          "id": "n86_hyvh",
+          "name": "TipsBubble",
+          "x": 441,
+          "y": 1463,
+          "sourceName": "TipsBubble",
+          "sourceSize": [
+            269,
+            51
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            },
+            {
+              "kind": 8,
+              "controller": 2
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "ppaebk343s",
+          "package": "g1d8o2bx",
+          "id": "n60_irqo",
+          "name": "n60",
+          "x": 446,
+          "y": 1410,
+          "sourceName": "RedDot",
+          "sourceSize": [
+            27,
+            28
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "p760cg09",
+          "id": "n67_pexy",
+          "name": "UnlockTips",
+          "x": 205,
+          "y": 684,
+          "size": [
+            310,
+            46
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 34,
+            "color": [
+              85,
+              84,
+              88,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                228,
+                215,
+                202,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            },
+            {
+              "kind": 8,
+              "controller": 1
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "lhvtbk33ws",
+          "package": "g1d8o2bx",
+          "id": "n69_pexy",
+          "name": "UnlockJumpButton",
+          "x": 220,
+          "y": 730,
+          "sourceName": "CommonButtonBig",
+          "sourceSize": [
+            280,
+            111
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            },
+            {
+              "kind": 8,
+              "controller": 1
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "lhvtbk33ws",
+          "package": "g1d8o2bx",
+          "id": "n70_pexy",
+          "name": "UnlockButton",
+          "x": 220,
+          "y": 731,
+          "sourceName": "CommonButtonBig",
+          "sourceSize": [
+            280,
+            111
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            },
+            {
+              "kind": 8,
+              "controller": 1
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "p760cg09",
+          "id": "n71_pexy",
+          "name": "n71",
+          "x": 214,
+          "y": 1447,
+          "size": [
+            292,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 24,
+            "color": [
+              192,
+              192,
+              192,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "地区未发现，无法进行探索",
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "ppde1geiux7",
+          "package": "g1d8o2bx",
+          "id": "n13_yd79",
+          "name": "n13",
+          "x": 153,
+          "y": 97,
+          "sourceName": "common_title_25_0",
+          "sourceSize": [
+            413,
+            71
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "p760cg09",
+          "id": "n14_yd79",
+          "name": "MapTitle",
+          "x": 268,
+          "y": 104,
+          "size": [
+            184,
+            49
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 36,
+            "color": [
+              255,
+              240,
+              222,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "艾尔文森林",
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "hojkbk3449",
+          "package": "g1d8o2bx",
+          "id": "n72_pexy",
+          "name": "n72",
+          "x": 229,
+          "y": 108,
+          "sourceName": "common_icon_16",
+          "sourceSize": [
+            67,
+            98
+          ],
+          "scale": [
+            0.5,
+            0.5
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": 25,
+              "kinds": [
+                [
+                  4,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "s4ecii2",
+          "package": "p760cg09",
+          "id": "n80_s4ec",
+          "name": "ExploreLevelBtn",
+          "x": 577,
+          "y": 159,
+          "sourceName": "ExploreLevelButton",
+          "sourceSize": [
+            117,
+            114
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ichk1geiuw4",
+          "package": "g1d8o2bx",
+          "id": "n84_s4ec",
+          "name": "TaskCom",
+          "x": 22,
+          "y": 932,
+          "sourceName": "TaskCom",
+          "sourceSize": [
+            367,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "s4ecii3",
+          "package": "p760cg09",
+          "id": "n85_s4ec",
+          "name": "SearchBtn",
+          "x": 588,
+          "y": 984,
+          "sourceName": "SearchButton",
+          "sourceSize": [
+            132,
+            100
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "IsUnlock",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "否"
+            ],
+            [
+              "1",
+              "是"
+            ]
+          ]
+        },
+        {
+          "name": "CanUnlock",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "否"
+            ],
+            [
+              "1",
+              "是"
+            ]
+          ]
+        },
+        {
+          "name": "ShowTips",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "name": "anim",
+          "options": 0,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 25,
+              "name": "MapTitle",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 14,
+              "name": "DispatchList",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 13,
+              "name": "EventCom",
+              "label": null,
+              "duration": 0.4583333432674408,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 3,
+              "name": "HeroLayer",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 0,
+              "name": "BG",
+              "label": null,
+              "duration": 0.7083333730697632,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 15,
+              "name": "BulletScreenLayer",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 12,
+              "name": "n66",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 20,
+              "name": "UnlockTips",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 23,
+              "name": "n71",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 26,
+              "name": "n72",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 5,
+              "name": "ResList",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 27,
+              "name": "ExploreLevelBtn",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 28,
+              "name": "TaskCom",
+              "label": null,
+              "value": 0.0
+            },
+            {
+              "kind": 4,
+              "time": 0.0,
+              "target": 2,
+              "name": "ShotBg",
+              "label": null,
+              "duration": 0.375,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 0.0,
+              "path": []
+            },
+            {
+              "kind": 6,
+              "time": 0.0,
+              "target": 0,
+              "name": "BG",
+              "label": null,
+              "duration": 0.7083333730697632,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                141,
+                123,
+                98,
+                255
+              ],
+              "to": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 24,
+              "name": "n13",
+              "label": null,
+              "value": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 3,
+              "name": "HeroLayer",
+              "label": null,
+              "duration": 0.7083333730697632,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 4,
+              "name": "BossLayer",
+              "label": null,
+              "duration": 0.7083333730697632,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                2.0,
+                2.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 0,
+              "name": "BG",
+              "label": null,
+              "duration": 0.7083333730697632,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                2.0,
+                2.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 17,
+              "name": "SwitchMapBtn",
+              "label": null,
+              "value": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 19,
+              "name": "n60",
+              "label": null,
+              "value": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 21,
+              "name": "UnlockJumpButton",
+              "label": null,
+              "value": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 22,
+              "name": "UnlockButton",
+              "label": null,
+              "value": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 18,
+              "name": "TipsBubble",
+              "label": null,
+              "value": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 2,
+              "name": "ShotBg",
+              "label": null,
+              "duration": 0.7083333730697632,
+              "ease": 31,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                0.0,
+                0.0
+              ],
+              "path": [],
+              "customEase": [
+                {
+                  "curve": 2,
+                  "point": [
+                    0.0,
+                    0.0
+                  ],
+                  "control1": [
+                    0.8125,
+                    -0.014999999664723873
+                  ],
+                  "control2": [
+                    0.4675000011920929,
+                    1.0225000381469727
+                  ]
+                },
+                {
+                  "curve": 0,
+                  "point": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": 8,
+              "time": 0.0,
+              "target": 16,
+              "name": "CloseBtn",
+              "label": null,
+              "value": false
+            },
+            {
+              "kind": 8,
+              "time": 0.0,
+              "target": 2,
+              "name": "ShotBg",
+              "label": null,
+              "value": true
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 14,
+              "name": "DispatchList",
+              "label": null,
+              "value": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": 1285.0,
+                "percent": false
+              }
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 13,
+              "name": "EventCom",
+              "label": null,
+              "duration": 0.4583333432674408,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": 1105.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": 922.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 10,
+              "name": "n62",
+              "label": null,
+              "value": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -235.0,
+                "y": 0.0,
+                "percent": false
+              }
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 12,
+              "name": "n66",
+              "label": null,
+              "value": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": 1432.800048828125,
+                "percent": false
+              }
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 28,
+              "name": "TaskCom",
+              "label": null,
+              "value": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -54.0,
+                "y": 0.0,
+                "percent": false
+              }
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 29,
+              "name": "SearchBtn",
+              "label": null,
+              "value": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 730.0,
+                "y": 0.0,
+                "percent": false
+              }
+            },
+            {
+              "kind": 4,
+              "time": 0.2916666865348816,
+              "target": 3,
+              "name": "HeroLayer",
+              "label": null,
+              "duration": 0.4166666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.4166666865348816,
+              "target": 14,
+              "name": "DispatchList",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.4166666865348816,
+              "target": 15,
+              "name": "BulletScreenLayer",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.4166666865348816,
+              "target": 12,
+              "name": "n66",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.4166666865348816,
+              "target": 20,
+              "name": "UnlockTips",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.4166666865348816,
+              "target": 5,
+              "name": "ResList",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.4166666865348816,
+              "target": 28,
+              "name": "TaskCom",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.4166666865348816,
+              "target": 24,
+              "name": "n13",
+              "label": null,
+              "duration": 0.1666666716337204,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.0,
+                0.5
+              ],
+              "to": [
+                0.30000001192092896,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.4166666865348816,
+              "target": 17,
+              "name": "SwitchMapBtn",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.0,
+                0.0
+              ],
+              "to": [
+                0.8500000238418579,
+                0.8500000238418579
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.4166666865348816,
+              "target": 21,
+              "name": "UnlockJumpButton",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.0,
+                0.0
+              ],
+              "to": [
+                0.800000011920929,
+                0.800000011920929
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.4166666865348816,
+              "target": 22,
+              "name": "UnlockButton",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.0,
+                0.0
+              ],
+              "to": [
+                0.800000011920929,
+                0.800000011920929
+              ],
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.4166666865348816,
+              "target": 14,
+              "name": "DispatchList",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": 1332.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": 1285.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.4166666865348816,
+              "target": 10,
+              "name": "n62",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -235.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -54.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.4166666865348816,
+              "target": 12,
+              "name": "n66",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": 1432.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": false,
+                "yEnabled": true,
+                "x": 0.0,
+                "y": 1164.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.4166666865348816,
+              "target": 28,
+              "name": "TaskCom",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -54.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 22.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.4166666865348816,
+              "target": 29,
+              "name": "SearchBtn",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 730.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 588.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.5,
+              "target": 16,
+              "name": "CloseBtn",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.0,
+                0.0
+              ],
+              "to": [
+                0.699999988079071,
+                0.699999988079071
+              ],
+              "path": []
+            },
+            {
+              "kind": 8,
+              "time": 0.5,
+              "target": 16,
+              "name": "CloseBtn",
+              "label": null,
+              "value": true
+            },
+            {
+              "kind": 4,
+              "time": 0.5416666865348816,
+              "target": 27,
+              "name": "ExploreLevelBtn",
+              "label": null,
+              "duration": 0.2916666865348816,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.5833333730697632,
+              "target": 23,
+              "name": "n71",
+              "label": null,
+              "duration": 0.125,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.5833333730697632,
+              "target": 24,
+              "name": "n13",
+              "label": null,
+              "duration": 0.1666666716337204,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.30000001192092896,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.5833333730697632,
+              "target": 19,
+              "name": "n60",
+              "label": null,
+              "duration": 0.1666666716337204,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.0,
+                0.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.5833333730697632,
+              "target": 18,
+              "name": "TipsBubble",
+              "label": null,
+              "duration": 0.2083333432674408,
+              "ease": 26,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.6666666865348816,
+              "target": 26,
+              "name": "n72",
+              "label": null,
+              "duration": 0.125,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 1.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 4,
+              "time": 0.7083333730697632,
+              "target": 25,
+              "name": "MapTitle",
+              "label": null,
+              "duration": 0.125,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": 0.0,
+              "to": 1.0,
+              "path": []
+            },
+            {
+              "kind": 8,
+              "time": 0.7083333730697632,
+              "target": 2,
+              "name": "ShotBg",
+              "label": null,
+              "value": false
+            }
+          ]
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "greenBattle": {
+    "$type": "Zombie.Table.CfgBattle",
+    "ID": 201002,
+    "MainLevels": "",
+    "Sequence": 0,
+    "BattleValue": 0,
+    "Boss": true,
+    "Scene": "map_11",
+    "SceneName": "黑嚎兽栏-困难",
+    "BattleName": "黑嚎兽栏-困难",
+    "SceneIcon": "Background/map_2",
+    "TaskTips": "稀有材料一般由精英怪掉落",
+    "BattleDrop": {
+      "$type": "Zombie.Table.Common.Drop",
+      "DropID": 1008,
+      "Num": 1
+    },
+    "Reward": [],
+    "MonsterQualityDrop": {
+      "Normal": {
+        "$type": "Zombie.Table.Common.Drop",
+        "DropID": 1002,
+        "Num": 3
+      },
+      "Elite": {
+        "$type": "Zombie.Table.Common.Drop",
+        "DropID": 2002,
+        "Num": 5
+      }
+    },
+    "RewardPreview": [
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 70039,
+        "Num": 10000
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76001,
+        "Num": 10000
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76005,
+        "Num": 3333
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76006,
+        "Num": 3333
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76007,
+        "Num": 3333
+      }
+    ],
+    "MonsterShow": 91096,
+    "Transform": [
+      65.82,
+      1.3
+    ],
+    "NormalMonsterGroup": [
+      10014
+    ],
+    "EliteMonsterGroup": [
+      20014
+    ],
+    "WaveRule": [
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 1,
+        "Rule": {
+          "value": 1,
+          "name": "Normal"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 3,
+          "Max": 5
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 2,
+        "Rule": {
+          "value": 1,
+          "name": "Normal"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 3,
+          "Max": 5
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 3,
+        "Rule": {
+          "value": 2,
+          "name": "NormalAndElite"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 3,
+          "Max": 5
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 4,
+        "Rule": {
+          "value": 3,
+          "name": "Elite"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 2,
+          "Max": 4
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 5,
+        "Rule": {
+          "value": 3,
+          "name": "Elite"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 2,
+          "Max": 4
+        }
+      }
+    ],
+    "BossMonster": [],
+    "BattleQualityType": {
+      "value": 1,
+      "name": "HighQuality"
+    },
+    "RecommendPower": 2085,
+    "AreaId": 1,
+    "BattleGroupCost": {
+      "$type": "Zombie.Table.item.IdValue",
+      "Id": 83008,
+      "Num": 1
+    },
+    "DropTips": 0,
+    "PassedNeedWinTeamNum": 0,
+    "FailTips": []
+  },
+  "ordinaryBattle": {
+    "$type": "Zombie.Table.CfgBattle",
+    "ID": 201001,
+    "MainLevels": "",
+    "Sequence": 0,
+    "BattleValue": 0,
+    "Boss": true,
+    "Scene": "map_11",
+    "SceneName": "黑嚎兽栏-普通",
+    "BattleName": "黑嚎兽栏-普通",
+    "SceneIcon": "Background/map_2",
+    "TaskTips": "稀有材料一般由精英怪掉落",
+    "BattleDrop": {
+      "$type": "Zombie.Table.Common.Drop",
+      "DropID": 1007,
+      "Num": 3
+    },
+    "Reward": [],
+    "MonsterQualityDrop": {
+      "Normal": {
+        "$type": "Zombie.Table.Common.Drop",
+        "DropID": 1001,
+        "Num": 1
+      },
+      "Elite": {
+        "$type": "Zombie.Table.Common.Drop",
+        "DropID": 2001,
+        "Num": 1
+      }
+    },
+    "RewardPreview": [
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 70039,
+        "Num": 10000
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76001,
+        "Num": 10000
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76002,
+        "Num": 3333
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76003,
+        "Num": 3333
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76004,
+        "Num": 3333
+      }
+    ],
+    "MonsterShow": 90001,
+    "Transform": [
+      58.95,
+      1.3
+    ],
+    "NormalMonsterGroup": [
+      10013
+    ],
+    "EliteMonsterGroup": [
+      20013
+    ],
+    "WaveRule": [
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 1,
+        "Rule": {
+          "value": 1,
+          "name": "Normal"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 3,
+          "Max": 5
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 2,
+        "Rule": {
+          "value": 1,
+          "name": "Normal"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 3,
+          "Max": 5
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 3,
+        "Rule": {
+          "value": 2,
+          "name": "NormalAndElite"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 3,
+          "Max": 5
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 4,
+        "Rule": {
+          "value": 3,
+          "name": "Elite"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 2,
+          "Max": 4
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 5,
+        "Rule": {
+          "value": 3,
+          "name": "Elite"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 2,
+          "Max": 4
+        }
+      }
+    ],
+    "BossMonster": [],
+    "BattleQualityType": {
+      "value": 0,
+      "name": "Ordinary"
+    },
+    "RecommendPower": 809,
+    "AreaId": 1,
+    "BattleGroupCost": {
+      "$type": "Zombie.Table.item.IdValue",
+      "Id": 83008,
+      "Num": 1
+    },
+    "DropTips": 0,
+    "PassedNeedWinTeamNum": 0,
+    "FailTips": []
+  }
+}

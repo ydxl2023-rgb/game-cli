@@ -43,6 +43,36 @@ namespace Config
         public float ForgeSeconds { get; private set; }
 
         /// <summary>
+        /// AttributeVersion
+        /// </summary>
+        [JsonProperty]
+        public int AttributeVersion { get; private set; }
+
+        /// <summary>
+        /// Approved one-time construction objective
+        /// </summary>
+        [JsonProperty]
+        public int ConstructionTaskID { get; private set; }
+
+        /// <summary>
+        /// PurchaseMoveSpeed
+        /// </summary>
+        [JsonProperty]
+        public float PurchaseMoveSpeed { get; private set; }
+
+        /// <summary>
+        /// PurchaseCommitSeconds
+        /// </summary>
+        [JsonProperty]
+        public float PurchaseCommitSeconds { get; private set; }
+
+        /// <summary>
+        /// PurchaseWaitSeconds
+        /// </summary>
+        [JsonProperty]
+        public float PurchaseWaitSeconds { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BlacksmithSetting exists)

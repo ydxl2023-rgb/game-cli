@@ -1,0 +1,57 @@
+{
+  "oldType": "ReqHeroRewardClose",
+  "newType": "ReqRecruitCloseHeroReward",
+  "files": [
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/UI/UIRecruit.cs",
+      "baseSha256": "698243bc8633618ec91a78cd374c333f08d939489af615a021f8506e795903f5",
+      "candidateSha256": "fe03148d2fc853389d6eae596388e3402c6a7be1abf30907697d983a267ecec7"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/UI/UIHeroReward.cs",
+      "baseSha256": "6366817cad1d850e98a212047019a3e2ef2f30531cfe80e98e1778fc03fa3a21",
+      "candidateSha256": "2becab96cad6cfc3d3e364f725054100672fd43d31163a18fc65639e22924ece"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/RecruitSystem.cs",
+      "baseSha256": "b659bfa551df61639bdb758075e9cbc916f9aa03037e9c3a5e50a67ba88e1b57",
+      "candidateSha256": "9b152293408a7d05e7194b52c7c44db1aa6ec5f17a4324d3ec0ac342ac9e01fe"
+    }
+  ],
+  "equivalenceProof": {
+    "declaration": "Only name changes; exact original comments/properties/base class retained",
+    "send": "Same Acknowledge method, fresh request, taskId/itemId payload and source widget",
+    "subscribe": "Same OnHeroRewardClose method and same synchronous event path",
+    "handlerBody": "Byte-for-byte text unchanged after reversing the type-name replacement",
+    "save": "No event instance/type persisted; pending reward receipt schema unchanged",
+    "legacyCall": "All historical Call requests untouched"
+  },
+  "supersedes": "ui-request-location.patch; use this combined move+rename patch on the recorded current base",
+  "patchSha256": "282886a94bfaa7f5ca05cb76f0170923fb4833ae9c04bf088bd7338b104d22f6",
+  "compileFiles": 311,
+  "compileExitCode": 0,
+  "developmentDriftExitCode": 1,
+  "externalReferences": "R confirms no active acceptance observer references/reflection/filtering; filesystem current executable scans outside B history found none.",
+  "reviewEvidence": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\next-capability-batch\\b\\recruit-reward-request\\REVIEW.md",
+      "sha256": "78f8ede0564c5e6eaf79061c741039379a08a530bcb0d41e2e6a95d40c9b8f3d"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\next-capability-batch\\b\\recruit-reward-request\\development-drift.txt",
+      "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\next-capability-batch\\b\\recruit-reward-request\\roslyn-output.json",
+      "sha256": "222eedc6898b26e41a5f1ac6e10efeb466d8f1fff53f32dd2ff14f51bbed2008"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\next-capability-batch\\b\\recruit-reward-request\\architecture-output.json",
+      "sha256": "4169b23666f27769ac403a0cc53eb564e43e20ee05cdc5bb970e436aa72a5bdd"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\next-capability-batch\\b\\recruit-reward-request\\build.log",
+      "sha256": "9c9371dc3c86c3a7c29ede941d621f68177f773a38a1d34ef6442746f90e2be3"
+    }
+  ]
+}

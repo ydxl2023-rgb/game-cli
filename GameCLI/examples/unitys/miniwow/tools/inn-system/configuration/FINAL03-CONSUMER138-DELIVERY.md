@@ -1,0 +1,15 @@
+# final03 旅店第四消费者配置增量
+
+正式候选final03，6725文件，manifest SHA256 `35b02fefff630af21c380aa25824a3b8f765717c6417bf66b761bfb7977cde9b`。本记录为M配置/集成结果，不代替R的真实容量和个人收入验收。
+
+`propExploreDispatch.xlsx/ExploreDispatchHero`经正式Excel CLI先dry再write，仅追加第7行：138、Actor12、Return(-19.59,35.3,-5.33)，逐字段取现Recruit138。原所有表头/旧行/其他工作表逐值相同，ZIP只改变sheet2.xml。源SHA从`543a4eea29616379e48b99afdc7a79463c6a95197d6ba12b077ca53d0b554cf9`变为`67215513a9323d3e1ab453b8b351dac40a3671b63b5937350d99c628090d00ab`。
+
+原MaxHeroes6、InitialPower5、六个原生地图槽和六个标记保持；只把正式消费者身份集合由125/129/133扩为125/129/133/138，不增加139或配置章节。既有记录不重建、不补行动力或个人金币；首次创建继续使用现有初始化。138历史合法余额18的来源与声明输入限制见workspace合同，实际不足22及战斗收入后的唤醒由R验证，不能由配置记录代签。
+
+正常town导表链全通过，dispatch源校验保留所有原条件，仅新增138的Recruit Actor/Return检查。正式ExploreDispatchHeroConfig.bytes SHA为`bdf83ba64d0f5ddf2285a764d5dbf753850d8fbd854b0bfc81b9858ba35d9187`，仅追加138；生成类schema字节不变，其余48份正式bytes精确不变。200级/1050旅店配方、150六档修正及150零秒配置仍原值。
+
+导表前保护全部17份源表并使用当前语言源作为输入。重新生成的语言工作簿与原文件全部单元格相同，只有容器差异；保留原语言文件二进制，最终SHA仍`9ea2ac3499529b3e4464fbfd7111a7b9f4a7e1a02afd0320c8e68c75ef57fe28`，没有丢失翻译或引入无关源改动。
+
+地图只补同一身份字典和已有Frame品质投影；原226留白头像由正式AssetDatabase导入，GUID `ea795f413a62b5940bda195ee2441ded`，原160页脚与Epic2底框复用既有GUID。窄作者保存后，全部1507地图对象除六允许字段外语义相同；该证明另见A原生检查结果，不宣称动态身份验收通过。
+
+原始CLI dry/write、正式导表日志、源/导出验证、原源表保护及语言逐值证明在`client/Library/GameCLI/InnSystem/final03-integration/`；索引为`tools/inn-system/FINAL03-INPUT-AND-CLI-INDEX.json`。Library证据为本机保留，不冒称已随Git提交或发布。

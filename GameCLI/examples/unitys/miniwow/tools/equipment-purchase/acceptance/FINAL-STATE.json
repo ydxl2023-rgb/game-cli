@@ -1,0 +1,46 @@
+{
+  "capturedUtc": "2026-12-07T04:56:53.799517+00:00",
+  "independentReadOnlyFinalCheck": true,
+  "unityCLICommand": [
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+    "--project",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+    "--format",
+    "json",
+    "run",
+    "status"
+  ],
+  "unityCLIRawStdout": "{\"ok\":true,\"status\":\"completed\",\"message\":\"editor run state changed\",\"data\":{\"action\":\"status\",\"isPlaying\":false,\"isPaused\":false,\"isPlayingOrWillChangePlaymode\":false,\"respondedAtUtc\":\"2026-12-07T04:56:53.1134759Z\"},\"error\":{\"code\":\"\",\"message\":\"\"}}\n",
+  "unityCLIStderr": "",
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\candidate04\\manifest.json",
+    "sha256": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+    "fileCount": 6373,
+    "changed": []
+  },
+  "latestUserNamespaceEntries": 7,
+  "exactNativeNamespaceEqual": true,
+  "typedSource": {
+    "path": "client/Library/GameCLI/EquipmentPurchase/20261207-current-user-protected/typed-after-normal-return.json",
+    "bytes": 159070,
+    "sha256": "4d6970b59c764502f40cf801b8fc9301103560e8d5f1ffe9319ed65cdad5d8bc"
+  },
+  "namespaceReference": {
+    "path": "client/Library/GameCLI/EquipmentPurchase/20261207-current-user-protected/full-native-namespace-stopped.json",
+    "bytes": 187679,
+    "sha256": "ca8b66c8e262e8d95d95c7bc08ea55ab0d6b8d016d82704cc03adf2a90a6e9f8"
+  },
+  "dualProtectedArchives": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ChapterOneCloseout\\20261207-100659\\native-original.json",
+      "sha256": "2163ae35b50137620849975f098988a4ed6362c03388fae2cac35f858becf8e5"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-one-closeout\\local-backups\\20261207-100659\\native-original.json",
+      "sha256": "2163ae35b50137620849975f098988a4ed6362c03388fae2cac35f858becf8e5"
+    }
+  ],
+  "activeBackup": false,
+  "stopped": true,
+  "businessIntentReplayed": false
+}

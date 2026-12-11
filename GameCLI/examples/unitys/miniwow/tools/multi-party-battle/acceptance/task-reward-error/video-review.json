@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "reviewer": "/root/r_acceptance",
+  "implementationIndependent": true,
+  "method": "analyze-video quick/ui-motion:scan2closed nativeGPU clips,read bothatlas+txt,2necessary fullframes for sequential actualcaptions; exactsprite identity sampled live independently",
+  "clips": [
+    {
+      "raw": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\reward60325-natural-complete-and-cover-raw-manifest.json",
+        "sha256": "da11f0a2e89b3acbe5fa9acbfbf59b7674e4e7ea1c356f197823c8fe6cc6c51c"
+      },
+      "video": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\reward60325-natural-complete-and-cover-video\\review.mp4",
+        "sha256": "32b2fd99ffcbe372940a28721e7f333486eea5c2d4d8463accadc3e50432b934"
+      },
+      "scan": {
+        "path": "tools\\multi-party-battle\\acceptance\\task-reward-error\\natural-cover-scan.json",
+        "sha256": "8847b934c8691428717373619939825e80e009bdbe43c8ff7cab345889952fc9"
+      },
+      "metadata": {
+        "duration_seconds": 8.2,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 19.053,
+        "codec": "h264"
+      },
+      "atlas": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\task-reward-60325-full\\quick\\timeline-atlas-01.jpg",
+        "sha256": "35429fa2526ccfd1df8f1e928480851c1b9ad9851297036f851b8f2d104f28f5"
+      },
+      "index": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\task-reward-60325-full\\quick\\timeline-atlas-01.txt",
+        "sha256": "561556d090ab5d1b6ec929eb54bc549f6331fb16c3a013168f0f4cf1f927f9b1"
+      }
+    },
+    {
+      "raw": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\reward-view-only-exit-return-and-next-queue-raw-manifest.json",
+        "sha256": "85f72ad56282aef02a0588a4df2092ec1505fb2d1a24d972e4a3db600bdc1cd8"
+      },
+      "video": {
+        "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-123825-task-reward-display-live\\reward-view-only-exit-return-and-next-queue-video\\review.mp4",
+        "sha256": "54ab7b0c9d1e4e17312ad9359e18a97ee78a715b39e1e91b81f1488136dfb851"
+      },
+      "scan": {
+        "path": "tools\\multi-party-battle\\acceptance\\task-reward-error\\exit-next-scan.json",
+        "sha256": "0c41c5789444fb02bf75041212051805d1562582584311a68a166f90001e5a25"
+      },
+      "metadata": {
+        "duration_seconds": 3.6,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 19.231,
+        "codec": "h264"
+      },
+      "atlas": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\task-reward-exit-next\\quick\\timeline-atlas-01.jpg",
+        "sha256": "f6795539a0f462922bc614959fcdcbc6c8243b8205c98cd68b2be4569e98764f"
+      },
+      "index": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\task-reward-exit-next\\quick\\timeline-atlas-01.txt",
+        "sha256": "a4ffdb96844b1f555a746011b1f9bf8bf1ab6f5c25d13758a8efa3886a40fbae"
+      }
+    }
+  ],
+  "fullFrames": [
+    {
+      "record": {
+        "path": "tools\\multi-party-battle\\acceptance\\task-reward-error\\crystal-frame.json",
+        "sha256": "6b63c5fd177c4bfcd6a824632667e43c54f2cf04e0393a440d789af01e1bff11"
+      },
+      "frame": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\task-reward-60325-full\\quick\\full-frame-000001450ms.png",
+        "sha256": "b22c0ea9493d730c96f6930d7f6780246117ea0351eefb807e9e0202eb0bfb7e"
+      }
+    },
+    {
+      "record": {
+        "path": "tools\\multi-party-battle\\acceptance\\task-reward-error\\whistle-frame.json",
+        "sha256": "6b9f707e637d69e009242a2b4ce863de1c45fc196bf3bb53ff2727400231edd8"
+      },
+      "frame": {
+        "path": "D:\\sv_client\\game-cli\\.ai-debug\\video-analysis\\task-reward-60325-full\\quick\\full-frame-000002200ms.png",
+        "sha256": "3b771eb625c4907f827cc18f548afea0f7965c1fd134ac5156d6b66a72785d43"
+      }
+    }
+  ],
+  "findings": [
+    "ActualHUD60325claim visibly scatters original crystal/whistle sprites, collects toplayer and separately displays永恒晶钻+300 then狮鹫哨+1; bothcaptions fit.",
+    "Fullnaturalflight ends before subsequentdeclaredviewreplay; realvillagepopup covers the reward layer and closing resumes remainingflight to normalidle.",
+    "Separateview-only clip shows active rewardflight then realLoginreturn, newHome with noleftover and a healthy ordinarygold queue ending normally.",
+    "Live readbacks confirm exactsprite paths/GUIDs, realcaptions and naturalrewardPlaybacknull/queue0/tracked0/rootChildren2; samePlayConsole sampled before anyscene orPlaytransition.",
+    "View-only replay tests do not represent newclaims or economygrants."
+  ],
+  "confirmedNewDefects": [],
+  "closedDefects": [
+    "RWD-70008-01 missing70008displaydefinition/sprite"
+  ],
+  "scope": "Focused known60325 reward display/datafix; nofuturechapter gameplay,MW058 orfull33 rerun."
+}

@@ -1,0 +1,71 @@
+{
+  "baseHead": "331c4d7323f36adce9079f8161f034f0f283d06b",
+  "checks": [
+    {
+      "contract": "Recruit.ActivateReward method body",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "RecruitInitial original grant",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "Hospital.RequestTreatment original method body",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "Hospital.BeginTreatment original method body",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "Hospital.CompleteTreatment original method body",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "Frozen battle income/tax loop",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "Opening rules except aggregate key resolution",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "UIHomeOpening.Dialogue.cs unchanged",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "UIHomeOpening.Resources.cs unchanged",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "UIHomeOpening.Story.cs unchanged",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "Opening VM unchanged",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "ViewportSafeArea only name change",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "OperationArrowRenderer only name change",
+      "equalIgnoringWhitespace": true
+    },
+    {
+      "contract": "HomeVillageSave and phase declarations",
+      "equalIgnoringWhitespace": true
+    }
+  ],
+  "movedFileRecords": 160,
+  "preservedOriginalGuids": 83,
+  "allGuidsEqual": true,
+  "manualAdapters": [
+    "Hospital medicine recipe retains original Add negative-output guard and checked addition",
+    "Building upgrade checks move to existing BuildingEntity; Snapshot/Commit remain village",
+    "Tax submission/receive mutate same candidate; receipt and wallet commit once",
+    "Recruit world eligibility same source checks moved out of world widget",
+    "Home reward rendering copied with persistent Home parent and removed retired safe-area reference"
+  ]
+}

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 258, in scenario
+    self.restore_visible_editor("natural-start")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 63, in restore_visible_editor
+    response = self.cli("screenshot", "--dst", str(self.output / (label + "-editor-before-play.png")))
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 154, in cli
+    raise RuntimeError(value or event)
+RuntimeError: {'ok': False, 'status': 'error', 'message': 'Screenshot output must stay under the Unity project root: D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client', 'data': {'endpoint': {'protocolVersion': '', 'transport': '', 'pipeName': '', 'token': '', 'pid': 0, 'projectPath': '', 'startedAtUtc': ''}, 'respondedAtUtc': '', 'supportedRoutes': ''}, 'error': {'code': 'screenshot_failed', 'message': 'Screenshot output must stay under the Unity project root: D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client'}}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "miniwow-hospital-code-signoff/1",
+  "reviewer": "/root/hospital_code_r3",
+  "candidate": "candidate09",
+  "candidateManifestSha256": "d7355a07b9f2b59d9dfcbb8354e0818e98364c4e61c66a44ab20af783b538d81",
+  "signedUtc": "2026-12-09T14:36:02.442973+00:00",
+  "category": "code-conventions-and-reviewed-static-contracts",
+  "status": "passed",
+  "closedFindings": [
+    "H-R3-01",
+    "H-R3-02",
+    "H-R2-12 (static lifecycle contract)",
+    "C08 OX019/OX010 author formatting"
+  ],
+  "functionalitySigned": false,
+  "originalProcessAndUiDynamicsSigned": false,
+  "unityOrArchiveOperations": false,
+  "productWrites": false,
+  "evidence": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate09-manifest-check.json",
+      "sha256": "31db93510300815003072be75130dbdc32558e860fcc4a7824b748b599680e9f"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate09-delta-verification.json",
+      "sha256": "e87951524e5e95afa874df91fa0d3631e6d6b538e25689435a9c885081e4e383"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate09-prefab-scope.json",
+      "sha256": "453392b5812b386f4e9004a0c93f696163c544ba4f94bf5ddadfa87d95fe6dfa"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate09-code.json",
+      "sha256": "d80f720a7a22f0fd042016e7c24d2c3e5e0b573c95885d76b0ba152442e4d76d"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate09-hospital-code.json",
+      "sha256": "6a14710cf31d91d689d59cd1e686a37df2f5a8309b3ad50649263a16e50e5bb1"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate09-architecture.json",
+      "sha256": "d7ce8128ecd9ae58d1b9305249927180daec49b3b1ff1f093ab46c137f58a15e"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate09-editor-author-style.json",
+      "sha256": "db3e72c574f799e60aeb53f3d4a167ea7b2811efba1dea5a569e38a520e6061d"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\CANDIDATE09-CODE-SIGNOFF-R3.md",
+      "sha256": "8e3ab0fd8301c7f4b5dc562df64e84e0b59cbb11ac3efd4ffbbe9b8e16426fbf"
+    }
+  ],
+  "limits": [
+    "Only documented actual method and static dependency coverage is signed.",
+    "R3 reads actual native metadata, author measurements and bounded geometry but did not operate Unity/Inspector or perform UI resize/scroll/media acceptance.",
+    "Actual patient/Task/arrow/waiting display, function matrix and protected archive restoration require R/R2 signatures.",
+    "Python price remains preview; Native original-table plus Mathf original expression is exact runtime criterion."
+  ]
+}

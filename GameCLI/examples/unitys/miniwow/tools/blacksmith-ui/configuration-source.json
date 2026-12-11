@@ -32,6 +32,11 @@
           "ForgeSeconds",
           "float",
           "ForgeSeconds"
+        ],
+        [
+          "ConstructionTaskID",
+          "int",
+          "Approved local one-time construction task"
         ]
       ],
       "rows": [
@@ -41,7 +46,8 @@
           70001,
           1100,
           10,
-          1
+          1,
+          10010
         ]
       ]
     },
@@ -77,6 +83,11 @@
           "IconPath",
           "string",
           "IconPath"
+        ],
+        [
+          "QualityFramePath",
+          "string",
+          "Original CommonEquipment quality-controller image"
         ]
       ],
       "rows": [
@@ -86,7 +97,8 @@
           710001,
           0,
           113,
-          "Assets/Data/Widgets/Common/Icons/Equipment_110001.png"
+          "Assets/Data/Widgets/Common/Icons/Equipment_110001.png",
+          "Assets/Data/Widgets/Common/Icons/common_bg_21.png"
         ],
         [
           110002,
@@ -94,7 +106,8 @@
           710002,
           1,
           113,
-          "Assets/Data/Widgets/Common/Icons/Equipment_110002.png"
+          "Assets/Data/Widgets/Common/Icons/Equipment_110002.png",
+          "Assets/Data/Widgets/Common/Icons/common_bg_21.png"
         ],
         [
           110003,
@@ -102,7 +115,8 @@
           710003,
           2,
           113,
-          "Assets/Data/Widgets/Common/Icons/Equipment_110003.png"
+          "Assets/Data/Widgets/Common/Icons/Equipment_110003.png",
+          "Assets/Data/Widgets/Common/Icons/common_bg_21.png"
         ],
         [
           110004,
@@ -110,7 +124,8 @@
           710004,
           3,
           113,
-          "Assets/Data/Widgets/Common/Icons/Equipment_110004.png"
+          "Assets/Data/Widgets/Common/Icons/Equipment_110004.png",
+          "Assets/Data/Widgets/Common/Icons/common_bg_21.png"
         ],
         [
           110005,
@@ -118,7 +133,53 @@
           710005,
           4,
           113,
-          "Assets/Data/Widgets/Common/Icons/Equipment_110005.png"
+          "Assets/Data/Widgets/Common/Icons/Equipment_110005.png",
+          "Assets/Data/Widgets/Common/Icons/common_bg_21.png"
+        ],
+        [
+          110101,
+          2,
+          710101,
+          0,
+          185,
+          "Assets/Data/Widgets/Common/Icons/Equipment_110101.png",
+          "Assets/Data/Widgets/Common/Icons/OriginalPadding/common_bg_22.png"
+        ],
+        [
+          110102,
+          2,
+          710102,
+          1,
+          185,
+          "Assets/Data/Widgets/Common/Icons/Equipment_110102.png",
+          "Assets/Data/Widgets/Common/Icons/OriginalPadding/common_bg_22.png"
+        ],
+        [
+          110103,
+          2,
+          710103,
+          2,
+          185,
+          "Assets/Data/Widgets/Common/Icons/Equipment_110103.png",
+          "Assets/Data/Widgets/Common/Icons/OriginalPadding/common_bg_22.png"
+        ],
+        [
+          110104,
+          2,
+          710104,
+          3,
+          185,
+          "Assets/Data/Widgets/Common/Icons/Equipment_110104.png",
+          "Assets/Data/Widgets/Common/Icons/OriginalPadding/common_bg_22.png"
+        ],
+        [
+          110105,
+          2,
+          710105,
+          4,
+          185,
+          "Assets/Data/Widgets/Common/Icons/Equipment_110105.png",
+          "Assets/Data/Widgets/Common/Icons/OriginalPadding/common_bg_22.png"
         ]
       ]
     },
@@ -236,6 +297,96 @@
           110005,
           70001,
           67
+        ],
+        [
+          1101011,
+          110101,
+          76001,
+          18
+        ],
+        [
+          1101012,
+          110101,
+          76005,
+          8
+        ],
+        [
+          1101013,
+          110101,
+          70001,
+          67
+        ],
+        [
+          1101021,
+          110102,
+          76001,
+          18
+        ],
+        [
+          1101022,
+          110102,
+          76005,
+          8
+        ],
+        [
+          1101023,
+          110102,
+          70001,
+          67
+        ],
+        [
+          1101031,
+          110103,
+          76001,
+          18
+        ],
+        [
+          1101032,
+          110103,
+          76005,
+          8
+        ],
+        [
+          1101033,
+          110103,
+          70001,
+          67
+        ],
+        [
+          1101041,
+          110104,
+          76001,
+          18
+        ],
+        [
+          1101042,
+          110104,
+          76005,
+          8
+        ],
+        [
+          1101043,
+          110104,
+          70001,
+          67
+        ],
+        [
+          1101051,
+          110105,
+          76001,
+          18
+        ],
+        [
+          1101052,
+          110105,
+          76005,
+          8
+        ],
+        [
+          1101053,
+          110105,
+          70001,
+          67
         ]
       ]
     },
@@ -273,6 +424,11 @@
           76002,
           876002,
           "Assets/Data/Widgets/Common/Icons/material_76002.png"
+        ],
+        [
+          76005,
+          876005,
+          "Assets/Data/Widgets/Common/Icons/material_76005.png"
         ]
       ]
     },
@@ -1114,6 +1270,126 @@
       900181,
       "TEXT_FORGE_HERO_181",
       "斩杀之刺"
+    ],
+    [
+      307138,
+      "TEXT_RECRUIT_HERO_138",
+      "奥术科恩"
+    ],
+    [
+      9071300,
+      "TEXT_HERO_REWARD_SKILL_LEVEL",
+      "1级"
+    ],
+    [
+      9071301,
+      "TEXT_HERO_REWARD_SKILL_LOCKED",
+      "{0}星解锁"
+    ],
+    [
+      91970101,
+      "TEXT_HERO_REWARD_SKILL_1270101",
+      "狂怒反击"
+    ],
+    [
+      91970102,
+      "TEXT_HERO_REWARD_SKILL_1270102",
+      "愈战愈勇"
+    ],
+    [
+      91970103,
+      "TEXT_HERO_REWARD_SKILL_1270103",
+      "身强体壮"
+    ],
+    [
+      9071320,
+      "TEXT_HERO_REWARD_TRADE_0",
+      "盾战"
+    ],
+    [
+      92090101,
+      "TEXT_HERO_REWARD_SKILL_1390101",
+      "奥能静默"
+    ],
+    [
+      92090102,
+      "TEXT_HERO_REWARD_SKILL_1390102",
+      "奥能蓄守"
+    ],
+    [
+      92090103,
+      "TEXT_HERO_REWARD_SKILL_1390103",
+      "法力澎湃"
+    ],
+    [
+      9071323,
+      "TEXT_HERO_REWARD_TRADE_3",
+      "法师"
+    ],
+    [
+      92130101,
+      "TEXT_HERO_REWARD_SKILL_1430101",
+      "圣光惠泽"
+    ],
+    [
+      92130102,
+      "TEXT_HERO_REWARD_SKILL_1430102",
+      "救赎之誓"
+    ],
+    [
+      92130103,
+      "TEXT_HERO_REWARD_SKILL_1430103",
+      "生命赐福"
+    ],
+    [
+      9071324,
+      "TEXT_HERO_REWARD_TRADE_4",
+      "牧师"
+    ],
+    [
+      92080101,
+      "TEXT_HERO_REWARD_SKILL_1380101",
+      "法术散射"
+    ],
+    [
+      92080102,
+      "TEXT_HERO_REWARD_SKILL_1380102",
+      "术式聚能"
+    ],
+    [
+      92080103,
+      "TEXT_HERO_REWARD_SKILL_1380103",
+      "法力澎湃"
+    ],
+    [
+      710101,
+      "TEXT_FORGE_RECIPE_110101",
+      "铁刃大剑"
+    ],
+    [
+      710102,
+      "TEXT_FORGE_RECIPE_110102",
+      "锋锐匕首"
+    ],
+    [
+      710103,
+      "TEXT_FORGE_RECIPE_110103",
+      "硬木火枪"
+    ],
+    [
+      710104,
+      "TEXT_FORGE_RECIPE_110104",
+      "藤蔓法杖"
+    ],
+    [
+      710105,
+      "TEXT_FORGE_RECIPE_110105",
+      "灵语魔导书"
+    ],
+    [
+      876005,
+      "TEXT_FORGE_MATERIAL_76005",
+      "坚硬的兽爪"
     ]
   ],
   "sources": [

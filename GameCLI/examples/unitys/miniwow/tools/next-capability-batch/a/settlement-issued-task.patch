@@ -1,0 +1,12 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs
+@@ -338,7 +338,8 @@
+ 
+         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+         var definition = Config.Excel.battleEntryConfig[completed.stageId];
+-        var task = tasks.GetTask(definition.TutorialTaskID);
++        var task = tasks.GetTasks()
++            .FirstOrDefault(item => item.configuration.ID == definition.TutorialTaskID);
+         runtime.PresentSettlement(completed, task);
+     }
+ 

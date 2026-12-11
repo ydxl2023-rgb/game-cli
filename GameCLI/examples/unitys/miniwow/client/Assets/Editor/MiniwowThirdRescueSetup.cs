@@ -77,7 +77,7 @@ public static class MiniwowThirdRescueSetup
         MiniwowOpeningEffectsSetup.BindClearing(home.transform, opening);
         opening.ApplyModifiedPropertiesWithoutUndo();
 
-        const string widgetPath = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
+        const string widgetPath = "Assets/Data/Widgets/Opening/UIHomeOpening.prefab";
         var widget = PrefabUtility.LoadPrefabContents(widgetPath);
         try
         {

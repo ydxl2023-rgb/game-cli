@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
@@ -6,6 +6,26 @@ using UnityEngine;
 
 /// <summary>Reports that Home resources and its initialized main page are ready.</summary>
 public sealed class HomeReady : IEvent { }
+
+/// <summary>Actual item quantity queued for the existing Home reward presentation.</summary>
+public sealed class HomeReward
+{
+    /// <summary>Committed inventory item identity.</summary>
+    public int itemId
+    { get; set; }
+
+    /// <summary>Committed quantity, retaining the existing task and tax ledger range.</summary>
+    public long amount
+    { get; set; }
+}
+
+/// <summary>Displays actual inventory rewards after their distinct transaction has committed.</summary>
+public sealed class HomeRewardsGranted : IEvent
+{
+    /// <summary>Detached committed item quantities for the existing Home reward queue.</summary>
+    public HomeReward[] rewards
+    { get; set; }
+}
 
 /// <summary>Owns the Home page and its scene runtime.</summary>
 public sealed partial class HomeSystem : RuntimeSystem
@@ -18,7 +38,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     private Coroutine initialization;
 
     /// <summary>Current task-owned resident navigation awaiting movement and page readiness.</summary>
-    private TaskPresentationAction residentGuide;
+    private readonly HomeResidentGuide residentGuide = new HomeResidentGuide();
 
     /// <summary>Starts the scene transition and registers the implemented intents.</summary>
     /// <returns>True when the transition has been requested.</returns>
@@ -32,29 +52,41 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HomeOpeningOperationProgress>(OnOpeningOperationProgress);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<TaskClaimed>(OnTaskClaimed);
+        Subscribe<HomeRewardsGranted>(OnRewardsGranted);
         Subscribe<ReqHomeVillageAction>(OnVillageAction);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<HomeVillageTreatmentProgress>(OnVillageTreatmentProgress);
         Subscribe<ReqHomeResidentVisit>(OnResidentVisit);
+        Subscribe<ReqHomeRecruit>(OnHomeRecruit);
         Subscribe<HomeFacilityPresentationChanged>(OnFacilityPresentationChanged);
+        Subscribe<BattleGatheringStarted>(OnBattleGatheringStarted);
+        Subscribe<BattleGatheringReady>(OnBattleGatheringReady);
         Subscribe<HospitalNavigationRequested>(OnHospitalNavigation);
         Subscribe<HomeSessionRequested>(OnSessionRequested);
         Subscribe<HospitalRepairPresentationRequested>(OnHospitalRepairPresentation);
+        Subscribe<HospitalIncomePresentationRequested>(OnHospitalIncomePresentation);
+        Subscribe<HospitalIncomeCollected>(OnHospitalIncomeCollected);
+        Subscribe<HospitalAttachmentReleased>(OnHospitalAttachmentReleased);
+        Subscribe<ExploreAttachmentReady>(OnExploreAttachmentReady);
+        Subscribe<ExploreAttachmentReleased>(OnExploreAttachmentReleased);
+        Subscribe<InnIncomePresentationRequested>(OnInnIncomePresentation);
+        Subscribe<InnIncomeCollected>(OnInnIncomeCollected);
         Subscribe<ReqHomeMap>(OnHomeMap);
         Subscribe<ReqHomeCamp>(OnHomeCamp);
         Subscribe<ReqHomeEntry>(OnHomeEntry);
         Subscribe<ReqHomeShortcut>(OnHomeShortcut);
         Subscribe<TaskPresentationRequested>(OnTaskPresentation);
         Subscribe<TaskPresentationCancelled>(OnTaskPresentationCancelled);
-        Subscribe<HomeResidentNavigationFinished>(OnResidentNavigationFinished);
-        Subscribe<HomeFacilityOpened>(OnFacilityOpened);
-        Subscribe<HomeResidentSystemReady>(OnResidentSystemReady);
-        Subscribe<HomeManualMovementStarted>(OnManualMovementStarted);
+        Subscribe<HomeResidentNavigationFinished>(residentGuide.OnResidentNavigationFinished);
+        Subscribe<HomeFacilityOpened>(residentGuide.OnFacilityOpened);
+        Subscribe<HomeResidentSystemReady>(residentGuide.OnResidentSystemReady);
+        Subscribe<HomeManualMovementStarted>(residentGuide.OnManualMovementStarted);
         Subscribe<HomeResidentNavigationRequested>(OnResidentNavigationRequested);
         Subscribe<HomeResidentNavigationCancelled>(OnResidentNavigationCancelled);
         Subscribe<ReqHomeSettlement>(OnSettlement);
         Subscribe<ReqHomeSettlementClose>(OnSettlementClose);
         Subscribe<ReqHomeSettlementUpgrade>(OnSettlementUpgrade);
+        Subscribe<ReqHomeSettlementResultClose>(OnSettlementResultClose);
         Subscribe<HomeBuildingUpgradeRequested>(OnBuildingUpgrade);
 
         return InstallHome();
@@ -100,7 +132,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         if (changed)
         {
             runtime.SetInputEnabled(!visible);
-            if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry))
+            if (UISystem.GetSingleton().TryGetWidget<UIHomeBuildingEntries>(out var entry))
                 entry.ShowMap(visible);
         }
 
@@ -156,6 +188,8 @@ public sealed partial class HomeSystem : RuntimeSystem
 
                 return;
             }
+            if (route == HomeEntryRoute.Heroes)
+                return;
         }
 
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
@@ -193,10 +227,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <summary>Cancels initialization and releases the Home page and scene runtime.</summary>
     private void UninstallHome()
     {
-        if (residentGuide != null)
-            residentGuide.Complete(false);
-
-        residentGuide = null;
+        residentGuide.Clear(GetRuntime());
         XPluginUtility.FireEvent(new TaskGuideCancelled());
         XPluginUtility.FireEvent(new HomeSessionClosing());
         facilityPages.Clear();
@@ -207,12 +238,14 @@ public sealed partial class HomeSystem : RuntimeSystem
             initialization = null;
         }
 
-        System.Type[] widgets = new System.Type[] {
+        System.Type[] widgets = new System.Type[]
+        {
             typeof(UIHome),
             typeof(UIHomeOpening),
-            typeof(UIHomeHospitalEntry),
+            typeof(UIHomeBuildingEntries),
             typeof(UIHomeRecruitEntry),
-            typeof(UIHomeSettlement)
+            typeof(UIHomeSettlement),
+            typeof(UIHomeSettlementUpgrade),
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
@@ -248,37 +281,50 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="widget">The Home page supplied by the UI framework.</param>
     private void OnHomeOpened(UIHome widget)
     {
-        if (!widget)
-            throw new System.InvalidOperationException("Home page could not be loaded.");
+        if (widget)
+        {
+            var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            widget.Invalidate(entity.Snapshot());
+            widget.ShowMap(false);
 
-        var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        widget.Invalidate(entity.Snapshot());
-        widget.ShowMap(false);
-
-        var runtime = GetRuntime();
-        runtime.SetInputEnabled(false);
-        UISystem.GetSingleton().OpenWidget<UIHomeOpening>(OnOpeningOpened);
-
+            var runtime = GetRuntime();
+            runtime.BindHome(widget);
+            runtime.SetInputEnabled(false);
+            UISystem.GetSingleton().OpenWidget<UIHomeOpening>(OnOpeningOpened);
+        }
+        else
+        {
+            Debug.LogError("Home page could not be loaded. Returning to Login.");
+            XPluginUtility.PostEvent(new ReturnToLogin { failed = true });
+        }
     }
 
     /// <summary>Opens the original intro after Home owns its scene and page.</summary>
     /// <param name="widget">The initialized opening overlay.</param>
     private void OnOpeningOpened(UIHomeOpening widget)
     {
-        var runtime = GetRuntime();
-        runtime.BindOpening(widget);
-        var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        entity.opening.Reconcile(tasks);
-        XPluginUtility.FireEvent(new TaskRewardsRegistered { receiver = entity.village });
-        HomeVillageRuntime.ReportProgress(entity.village);
-        if (entity.opening.taskCompleted)
-            HomeOpeningRuntime.ReportCompletion(entity.opening);
+        if (widget)
+        {
+            var runtime = GetRuntime();
+            runtime.BindOpening(widget);
+            var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+            entity.opening.Reconcile(tasks);
+            XPluginUtility.FireEvent(new TaskRewardsRegistered { receiver = entity.village });
+            VillageTaskObservations.ReportProgress(entity.village);
+            if (entity.opening.taskCompleted)
+                HomeOpeningRuntime.ReportCompletion(entity.opening);
 
-        UISystem.GetSingleton().OpenWidget<UIHomeHospitalEntry>(OnHospitalEntryOpened);
-        UISystem.GetSingleton().OpenWidget<UIHomeRecruitEntry>(OnRecruitEntryOpened);
-        RefreshOpening();
-        XPluginUtility.FireEvent(new HomeReady());
+            UISystem.GetSingleton().OpenWidget<UIHomeBuildingEntries>(OnHospitalEntryOpened);
+            UISystem.GetSingleton().OpenWidget<UIHomeRecruitEntry>(OnRecruitEntryOpened);
+            RefreshOpening();
+            XPluginUtility.FireEvent(new HomeReady());
+        }
+        else
+        {
+            Debug.LogError("Home opening page could not be loaded. Returning to Login.");
+            XPluginUtility.PostEvent(new ReturnToLogin { failed = true });
+        }
     }
 
     /// <summary>Advances the current movie or dialogue boundary.</summary>
@@ -290,10 +336,38 @@ public sealed partial class HomeSystem : RuntimeSystem
             RefreshOpening();
     }
 
+    /// <summary>Forwards the world bubble's configured conversation without resident entrance routing.</summary>
+    /// <param name="message">Displayed recruitment step destination.</param>
+    private void OnHomeRecruit(ReqHomeRecruit message)
+    {
+        XPluginUtility.FireEvent(new RecruitOpenRequested { buildingId = message.buildingId });
+    }
+
     /// <summary>Routes resident entrances to their independently owned facility systems.</summary>
     /// <param name="message">The resident entrance intention.</param>
     private void OnResidentVisit(ReqHomeResidentVisit message)
     {
+        if (message.buildingId == 60005)
+        {
+            XPluginUtility.FireEvent(new SystemActive { id = 10013, complete = new GraveyardOpenRequested() });
+
+            return;
+        }
+
+        if (message.buildingId == 60020)
+        {
+            OpenTax();
+
+            return;
+        }
+
+        if (HasResidentConversation(message.buildingId))
+        {
+            XPluginUtility.FireEvent(new RecruitOpenRequested { buildingId = message.buildingId });
+
+            return;
+        }
+
         if (message.buildingId == 60002)
         {
             XPluginUtility.FireEvent(new SystemActive { id = 10008, complete = new BlacksmithOpenRequested() });
@@ -362,13 +436,13 @@ public sealed partial class HomeSystem : RuntimeSystem
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var village = entity.village;
         var task = tasks.GetTrackedTask();
-        if (entity.opening.phase != HomeOpeningPhase.AwaitRecruit)
+        if (entity.opening.phase != HomeOpeningPhase.AwaitRecruit || task == null)
             return;
 
         if (village.awaitingRecruitmentConfirmation)
         {
             village.ConfirmRecruitment();
-            HomeVillageRuntime.ReportProgress(village);
+            VillageTaskObservations.ReportProgress(village);
         }
         else if (task.status == TaskStatus.Completed)
         {
@@ -379,7 +453,7 @@ public sealed partial class HomeSystem : RuntimeSystem
                 || (HomeVillageAction)step.Action == HomeVillageAction.Craft
                 || (HomeVillageAction)step.Action == HomeVillageAction.Heal))
         {
-            XPluginUtility.FireEvent(new ReqHomeHospitalVisit());
+            XPluginUtility.FireEvent(new ReqHospitalVisit());
 
             return;
         }
@@ -392,7 +466,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         }
         else if (village.Execute(task.configuration.ID, tasks))
         {
-            HomeVillageRuntime.ReportProgress(village);
+            VillageTaskObservations.ReportProgress(village);
         }
         else if (!Config.Excel.villageTaskConfig.ContainsKey(task.configuration.ID)
             && task.configuration.GuideID != 0)
@@ -421,7 +495,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     private void OnVillageChanged(HomeVillageChanged message)
     {
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        HomeVillageRuntime.ReportProgress(entity.village);
+        VillageTaskObservations.ReportProgress(entity.village);
         RefreshVillage();
     }
 
@@ -440,9 +514,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        var snapshot = entity.Snapshot();
-        entity.UpdateResources(entity.village.Count(entity.village.configuration.GoldID), snapshot.profile.gem,
-            snapshot.profile.energy, snapshot.profile.energyLimit);
+        entity.RefreshVillageResources();
         Refresh();
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
             home.InvalidateOpening(entity.opening, tasks.GetTrackedTask(), entity.village.initialRecruitmentComplete);
@@ -452,7 +524,7 @@ public sealed partial class HomeSystem : RuntimeSystem
             overlay.InvalidateVillage(entity.village, tasks.GetTrackedTask());
 
         var ui = UISystem.GetSingleton();
-        if (ui.TryGetWidget<UIHomeHospitalEntry>(out var entry))
+        if (ui.TryGetWidget<UIHomeBuildingEntries>(out var entry))
             entry.Invalidate(entity.village, tasks);
 
     }
@@ -498,12 +570,21 @@ public sealed partial class HomeSystem : RuntimeSystem
         if (message.result != TaskClaimResult.Claimed)
             return;
 
+        XPluginUtility.FireEvent(new HomeVillageChanged());
         var configuration = Config.Excel.taskConfig[message.taskId];
         if (configuration.Rewards.Count == 0)
             return;
 
-        if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
+        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var overlay))
             overlay.PlayTaskRewards(configuration);
+    }
+
+    /// <summary>Reuses the task reward presentation for actual dungeon and tax receipts.</summary>
+    /// <param name="message">Committed rewards from the owning transaction.</param>
+    private void OnRewardsGranted(HomeRewardsGranted message)
+    {
+        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var overlay))
+            overlay.PlayRewards(message.rewards);
     }
 
     /// <summary>Projects entity progress to Home without accessing either view model.</summary>
@@ -522,7 +603,7 @@ public sealed partial class HomeSystem : RuntimeSystem
             home.InvalidateOpening(opening, task, entity.village.initialRecruitmentComplete);
 
         var runtime = GetRuntime();
-        bool villagePanel = opening.phase == HomeOpeningPhase.AwaitRecruit
+        bool villagePanel = task != null && opening.phase == HomeOpeningPhase.AwaitRecruit
             && Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step)
             && (HomeVillageAction)step.Action == HomeVillageAction.Recruit;
         villagePanel |= facilityPages.Count > 0;
@@ -533,13 +614,14 @@ public sealed partial class HomeSystem : RuntimeSystem
 
     /// <summary>Connects the hospital entry to its scene and current feature state.</summary>
     /// <param name="widget">Newly initialized entry.</param>
-    private void OnHospitalEntryOpened(UIHomeHospitalEntry widget)
+    private void OnHospitalEntryOpened(UIHomeBuildingEntries widget)
     {
         if (widget)
         {
             var runtime = GetRuntime();
             runtime.BindHospitalEntry(widget);
             RefreshVillage();
+            RefreshWorldMarkerCover();
         }
     }
 
@@ -547,11 +629,25 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="widget">Newly initialized recruitment overlay.</param>
     private void OnRecruitEntryOpened(UIHomeRecruitEntry widget)
     {
-        if (!widget)
-            return;
+        if (widget)
+        {
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            if (!home)
+                return;
 
-        var runtime = GetRuntime();
-        runtime.BindRecruitEntry(widget);
+            var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+            if (!tasks)
+                return;
+
+            var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+            if (!recruit)
+                return;
+
+            widget.BindEntities(home, tasks, recruit);
+
+            var runtime = GetRuntime();
+            runtime.BindRecruitEntry(widget);
+        }
     }
 
 
@@ -574,18 +670,31 @@ public sealed partial class HomeSystem : RuntimeSystem
             return;
         }
 
-        if (message.action.operation != TaskPresentation.Navigate)
-            return;
+        residentGuide.TryNavigate(message, GetRuntime());
+    }
 
-        int buildingId = checked((int)message.action.argument.AsNumber());
-        if (buildingId != 60017 && buildingId != 60019 && buildingId != 60002)
-            return;
+    /// <summary>Forwards a world entrance to the independent tax owner.</summary>
+    /// <param name="guide">Original optional navigation identity.</param>
+    /// <returns>Whether that owner accepted the intention.</returns>
+    private bool OpenTax(TaskPresentationAction guide = null)
+    {
+        var request = new TaxOpenRequested { guide = guide };
+        XPluginUtility.FireEvent(request);
 
-        var runtime = GetRuntime();
-        runtime.CancelResidentNavigation();
-        message.accepted = true;
-        residentGuide = message.action;
-        runtime.NavigateResident(buildingId, residentGuide);
+        return request.accepted;
+    }
+
+    /// <summary>Lets an available configured conversation own its resident before ordinary facility navigation.</summary>
+    /// <param name="buildingId">Original resident destination.</param>
+    /// <returns>Whether the conversation module has an available interaction.</returns>
+    private static bool HasResidentConversation(int buildingId)
+    {
+        var manager = XEntityManager.GetSingleton();
+        var home = manager.QueryEntity<HomeEntity>();
+        var tasks = manager.QueryEntity<TaskCollectionEntity>();
+        var recruit = manager.QueryEntity<RecruitEntity>();
+
+        return home.village.HasResidentConversation(recruit, buildingId, tasks);
     }
 
     /// <summary>Executes navigation without taking ownership of another module's interaction.</summary>
@@ -604,81 +713,16 @@ public sealed partial class HomeSystem : RuntimeSystem
         runtime.CancelResidentNavigation(message.action);
     }
 
-    /// <summary>Releases only the movement owned by the canceled guide.</summary>
-    /// <param name="message">Guide canceled by replacement or TaskSystem shutdown.</param>
+    /// <summary>Cancels only the current task-owned route.</summary>
+    /// <param name="message">Original guide cancellation.</param>
     private void OnTaskPresentationCancelled(TaskPresentationCancelled message)
     {
-        if (!ReferenceEquals(residentGuide, message.action))
-            return;
-
-        residentGuide = null;
-        var runtime = GetRuntime();
-        runtime.CancelResidentNavigation();
+        residentGuide.Cancel(message.action, GetRuntime());
     }
 
-    /// <summary>Opens the destination only after actual player arrival.</summary>
-    /// <param name="message">Scene movement completion or interruption.</param>
-    private void OnResidentNavigationFinished(HomeResidentNavigationFinished message)
-    {
-        if (residentGuide == null || !ReferenceEquals(residentGuide, message.action))
-            return;
 
-        if (!message.arrived)
-        {
-            residentGuide.Complete(false);
-            residentGuide = null;
 
-            return;
-        }
 
-        var complete = new HomeResidentSystemReady {
-            action = residentGuide,
-            buildingId = message.buildingId
-        };
-
-        XPluginUtility.FireEvent(new SystemActive {
-            id = message.buildingId == 60002 ? 10008 : message.buildingId == 60017 ? 10007 : 10005,
-            complete = complete
-        });
-    }
-
-    /// <summary>Checks guide ownership after deferred activation before opening a destination page.</summary>
-    /// <param name="message">The activation completion carrying its original presentation identity.</param>
-    private void OnResidentSystemReady(HomeResidentSystemReady message)
-    {
-        if (!ReferenceEquals(residentGuide, message.action)
-            || message.action.status != TaskActionStatus.Running)
-            return;
-
-        if (message.buildingId == 60002)
-            XPluginUtility.FireEvent(new BlacksmithOpenRequested { guide = message.action });
-        else if (message.buildingId == 60017)
-            XPluginUtility.FireEvent(new InnOpenRequested { guide = message.action });
-        else
-            XPluginUtility.FireEvent(new ShopOpenRequested { guide = message.action });
-    }
-
-    /// <summary>Stops the task-owned route when the player explicitly takes movement control.</summary>
-    /// <param name="message">Manual movement intention.</param>
-    private void OnManualMovementStarted(HomeManualMovementStarted message)
-    {
-        if (residentGuide == null)
-            return;
-
-        residentGuide.Cancel();
-        residentGuide = null;
-    }
-
-    /// <summary>Completes navigation only after the destination's UI targets are available.</summary>
-    /// <param name="message">Successful page initialization or an explicit opening failure.</param>
-    private void OnFacilityOpened(HomeFacilityOpened message)
-    {
-        if (residentGuide == null || !ReferenceEquals(residentGuide, message.action))
-            return;
-
-        residentGuide.Complete(message.succeeded);
-        residentGuide = null;
-    }
 
     /// <summary>Answers late facility installation using actual scene and UI readiness.</summary>
     /// <param name="message">The facility session query.</param>
@@ -697,21 +741,60 @@ public sealed partial class HomeSystem : RuntimeSystem
         else
             facilityPages.Remove(message.systemId);
 
-        if (UISystem.GetSingleton().TryGetWidget<UIHomeHospitalEntry>(out var entry))
-            entry.ShowFacility(facilityPages.Count > 0);
-
-        if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
+        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var overlay))
             overlay.CoverTaskRewards(facilityPages.Count > 0);
 
         if (message.systemId == 10008)
         {
             var runtime = GetRuntime();
             runtime.FocusFacility(message.visible ? 60002 : 0);
-            if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
-                home.ShowFacility(message.visible);
         }
+        if (message.systemId == 10011 && !message.visible)
+            GetRuntime().FocusGathering(false);
+
+        bool recruitment = message.systemId == 10010 && (message.hideMainUI || !message.visible);
+        if (recruitment)
+            GetRuntime().FocusFacility(message.visible ? 60004 : 0);
+
+        RefreshWorldMarkerCover();
+
+        if ((message.systemId == 10008 || message.systemId == 10011 || message.systemId == 10013 || recruitment)
+            && UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
+            home.ShowFacility(facilityPages.Count > 0);
 
         RefreshOpening();
+    }
+
+    /// <summary>Starts camp framing when deployment replaces map selection.</summary>
+    /// <param name="message">Current deployment start notification.</param>
+    private void OnBattleGatheringStarted(BattleGatheringStarted message)
+    {
+        if (facilityPages.Contains(10011))
+        {
+            GetRuntime().FocusGathering(true);
+            RefreshWorldMarkerCover();
+        }
+    }
+
+    /// <summary>Keeps passive camp markers while deployment still owns input and hides main controls.</summary>
+    private void RefreshWorldMarkerCover()
+    {
+        GetRuntime().SetWorldFeedbackVisible(facilityPages.Count == 0);
+        GetRuntime().SetGraveyardFeedbackVisible(facilityPages.Count == 0 || facilityPages.Contains(10013));
+
+        bool gatheringOnly = facilityPages.Count == 1 && facilityPages.Contains(10011)
+            && GetRuntime().IsGatheringPresented();
+        bool covered = facilityPages.Count > 0 && !gatheringOnly;
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeBuildingEntries>(out var entry))
+            entry.ShowFacility(covered);
+    }
+
+    /// <summary>Moves the same camp camera closer after all heroes arrive.</summary>
+    /// <param name="message">Current deployment completion notification.</param>
+    private void OnBattleGatheringReady(BattleGatheringReady message)
+    {
+        if (facilityPages.Contains(10011))
+            GetRuntime().FinishGathering();
     }
 
     /// <summary>Executes only scene navigation on behalf of the hospital.</summary>
@@ -719,7 +802,67 @@ public sealed partial class HomeSystem : RuntimeSystem
     private void OnHospitalNavigation(HospitalNavigationRequested message)
     {
         var runtime = GetRuntime();
-        runtime.NavigateHospital();
+        runtime.NavigateHospital(message.action);
+    }
+
+    /// <summary>Delegates the original five-coin collection presentation to the scene-owned Widget.</summary>
+    /// <param name="message">Exact hospital transaction presentation request.</param>
+    private void OnHospitalIncomePresentation(HospitalIncomePresentationRequested message)
+    {
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeBuildingEntries>(out var entry)
+            && entry.PlayIncome(message))
+            return;
+
+        XPluginUtility.FireEvent(new HospitalIncomePresentationFinished { request = message, succeeded = false });
+    }
+
+    /// <summary>Displays original player gold feedback after the actual hospital income commit.</summary>
+    /// <param name="message">Actual amount already credited.</param>
+    private void OnHospitalIncomeCollected(HospitalIncomeCollected message)
+    {
+        var runtime = GetRuntime();
+        runtime.ShowHospitalCollected(message.amount);
+    }
+
+    /// <summary>Retires hospital-owned movement before another hero action can install its route.</summary>
+    /// <param name="message">Current hospital scheduling attachment release.</param>
+    private void OnHospitalAttachmentReleased(HospitalAttachmentReleased message)
+    {
+        var runtime = GetRuntime();
+        runtime.ReleaseHospitalRoutes();
+    }
+
+    /// <summary>Hands this world's existing actors to the current exploration scheduler.</summary>
+    /// <param name="message">The ready current exploration attachment.</param>
+    private void OnExploreAttachmentReady(ExploreAttachmentReady message)
+    {
+        GetRuntime().AttachExploreRoutes();
+    }
+
+    /// <summary>Stops exploration movement before a scheduler can leave stale world ownership.</summary>
+    /// <param name="message">The current exploration attachment release.</param>
+    private void OnExploreAttachmentReleased(ExploreAttachmentReleased message)
+    {
+        GetRuntime().ReleaseExploreRoutes();
+    }
+
+    /// <summary>Delegates the original inn collection flight to the existing Home-owned Widget.</summary>
+    /// <param name="message">Exact frozen inn collection request.</param>
+    private void OnInnIncomePresentation(InnIncomePresentationRequested message)
+    {
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeBuildingEntries>(out var entry)
+            && entry.PlayIncome(message))
+            return;
+
+        XPluginUtility.FireEvent(new InnIncomePresentationFinished { request = message, succeeded = false });
+    }
+
+    /// <summary>Projects original player money feedback only after the inn transfer committed.</summary>
+    /// <param name="message">Actual credited income.</param>
+    private void OnInnIncomeCollected(InnIncomeCollected message)
+    {
+        var runtime = GetRuntime();
+        runtime.ShowInnCollected(message.amount);
     }
 
     /// <summary>Plays scene-owned construction feedback requested by the hospital.</summary>
@@ -727,7 +870,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     private void OnHospitalRepairPresentation(HospitalRepairPresentationRequested message)
     {
         var ui = UISystem.GetSingleton();
-        if (ui.TryGetWidget<UIHomeHospitalEntry>(out var entry))
+        if (ui.TryGetWidget<UIHomeBuildingEntries>(out var entry))
         {
             if (message.affordable)
                 entry.PlayRepair(message.buildingId);

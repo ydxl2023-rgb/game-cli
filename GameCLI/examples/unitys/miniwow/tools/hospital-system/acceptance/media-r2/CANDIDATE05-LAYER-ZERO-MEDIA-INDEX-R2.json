@@ -1,0 +1,79 @@
+{
+  "candidate": "candidate05",
+  "status": "passed-subset-P05-not-closed",
+  "entries": [
+    {
+      "candidate": "candidate05",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-204502-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\2b1160fc3f8549ccb82621a6468f3d01",
+      "verifiedSourceFiles": 413,
+      "sourceMismatches": [],
+      "frames": 410,
+      "sourceIndexSHA256": "41ff3c4785135e1215aa9edb02d3ba64d25614ac1609f373cb08d33845ac807c",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate05-layering\\candidate05-layering.mp4",
+      "sha256": "6b3e61d2fd70b1b8117e1758d6f8431a1a61066f67e19eca1540d81760b9c797",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "410"
+          }
+        ],
+        "format": {
+          "duration": "32.360000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, exact authority TSV, no gaps omitted"
+    },
+    {
+      "candidate": "candidate05",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-204556-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\5f67a34e76ac4668ba7cc343ec9fc849",
+      "verifiedSourceFiles": 254,
+      "sourceMismatches": [],
+      "frames": 251,
+      "sourceIndexSHA256": "fac2d1da13c20dd366f5ea473e303acaca4f51f84db66ff72a3a721e2d9a9a38",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate05-layering\\candidate05-zero_world.mp4",
+      "sha256": "16356335a99fd408f79727f38a838a73009aa00d850fda057e1b2b0269334699",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "251"
+          }
+        ],
+        "format": {
+          "duration": "19.600000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, exact authority TSV, no gaps omitted"
+    }
+  ],
+  "sourceFilesVerified": 667,
+  "scanAtlasesViewed": [
+    2,
+    1
+  ],
+  "inspectAtlasesViewed": [
+    2,
+    1
+  ],
+  "fullFramesViewed": {
+    "layering": [
+      20.55
+    ],
+    "zero_world": [
+      16.2
+    ]
+  },
+  "completeUIDynamicSignoff": false,
+  "P05OriginalInnNoFoodReproductionVerified": false
+}

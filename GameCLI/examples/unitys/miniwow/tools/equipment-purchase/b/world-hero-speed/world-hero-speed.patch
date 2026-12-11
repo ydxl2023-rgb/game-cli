@@ -1,0 +1,157 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Actor/ActorEntity.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Actor/ActorEntity.cs
+@@ -107,6 +107,10 @@
+     /// <summary>Logical movement speed.</summary>
+     public float moveSpeed
+     { get; private set; }
++
++    /// <summary>Original multiplier of the currently accepted route, independent of rendering.</summary>
++    public float routeSpeedMultiplier
++    { get; private set; } = 1f;
+ 
+     /// <summary>Current logical movement phase.</summary>
+     public ActorPhase phase
+@@ -178,18 +182,22 @@
+         }
+ 
+         phase = outbound ? ActorPhase.Waiting : ActorPhase.Idle;
++        routeSpeedMultiplier = 1f;
++        moveSpeed = baseMoveSpeed;
+         if (outbound)
+             arrivals++;
+     }
+ 
+     /// <summary>Follows a complete native navigation path without modifying the presentation directly.</summary>
+     /// <param name="corners">Reachable world-space corners beginning at the current logical position.</param>
+-    /// <param name="speedMultiplier">Original action-specific speed multiplier, reset by the next route.</param>
++    /// <param name="speedMultiplier">Original action-specific multiplier, reset when the route finishes.</param>
++    /// <param name="sourceBaseSpeed">Optional original world-hero speed; zero retains the configured actor speed.</param>
+     /// <returns>Whether this live NPC accepted a nonempty finite path.</returns>
+-    public bool FollowRoute(Vector3[] corners, float speedMultiplier = 1f)
++    public bool FollowRoute(Vector3[] corners, float speedMultiplier = 1f, float sourceBaseSpeed = 0f)
+     {
+         if (!initialized || phase == ActorPhase.Stopped || movement != null || corners.Length == 0
+-            || !Finite(speedMultiplier) || speedMultiplier <= 0)
++            || !Finite(speedMultiplier) || speedMultiplier <= 0
++            || !Finite(sourceBaseSpeed) || sourceBaseSpeed < 0)
+             return false;
+ 
+         foreach (Vector3 point in corners)
+@@ -197,7 +205,8 @@
+                 return false;
+ 
+         route = (Vector3[])corners.Clone();
+-        moveSpeed = baseMoveSpeed * speedMultiplier;
++        moveSpeed = (sourceBaseSpeed > 0 ? sourceBaseSpeed : baseMoveSpeed) * speedMultiplier;
++        routeSpeedMultiplier = speedMultiplier;
+         waypoint = 0;
+         phase = ActorPhase.Moving;
+ 
+@@ -217,6 +226,7 @@
+         route = new[] { point };
+         waypoint = 0;
+         moveSpeed = baseMoveSpeed;
++        routeSpeedMultiplier = 1f;
+         phase = ActorPhase.Waiting;
+ 
+         return true;
+@@ -226,6 +236,8 @@
+     public override void Destroy()
+     {
+         phase = ActorPhase.Stopped;
++        routeSpeedMultiplier = 1f;
++        moveSpeed = baseMoveSpeed;
+         route = null;
+         movement = null;
+         input = Vector3.zero;
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Actor/ActorShape.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Actor/ActorShape.cs
+@@ -92,7 +92,10 @@
+         ClearOrBlockState(null);
+ 
+         if (animationView && animationView.AnimationState != null)
++        {
++            animationView.AnimationState.TimeScale = 1f;
+             animationView.AnimationState.ClearTracks();
++        }
+     }
+ 
+     /// <summary>Transfers rendering ownership without stopping the actor's logical state.</summary>
+@@ -120,6 +123,11 @@
+ 
+         if (actor.phase == ActorPhase.Stopped)
+             return false;
++
++        if (!actor.carryingResource && (actor.phase == ActorPhase.Moving || actor.phase == ActorPhase.Returning))
++            RefreshMovingAnimation();
++        else
++            animationView.AnimationState.TimeScale = 1f;
+ 
+         transform.position = actor.position;
+         float facing = Vector3.Dot(sceneCamera.transform.right, actor.direction);
+@@ -175,13 +183,26 @@
+     /// <summary>Starts locomotion, retaining idle for residents without a walk animation.</summary>
+     private void EnterMoving()
+     {
+-        string animation = string.IsNullOrEmpty(walkAnimation) ? idleAnimation : walkAnimation;
+-        animationView.AnimationState.SetAnimation(0, animation, true);
++        RefreshMovingAnimation();
++    }
++
++    /// <summary>Updates the original route gait and speed without restarting an unchanged animation.</summary>
++    private void RefreshMovingAnimation()
++    {
++        float multiplier = actor.routeSpeedMultiplier;
++        string animation = multiplier >= 1.5f ? ActorAnimationNames.run
++            : string.IsNullOrEmpty(walkAnimation) ? idleAnimation : walkAnimation;
++        var current = animationView.AnimationState.GetCurrent(0);
++        if (current == null || current.Animation.Name != animation)
++            animationView.AnimationState.SetAnimation(0, animation, true);
++
++        animationView.AnimationState.TimeScale = multiplier >= 1.5f ? multiplier / 1.5f : multiplier;
+     }
+ 
+     /// <summary>Stops presentation when the owning entity has been released.</summary>
+     private void EnterStopped()
+     {
++        animationView.AnimationState.TimeScale = 1f;
+         animationView.AnimationState.ClearTracks();
+     }
+ 
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs
+@@ -125,7 +125,8 @@
+                 var actor = home.FindActor(actorId);
+                 var view = scene.GetPurchaseView();
+                 var corners = actor ? scene.CalculateEquipmentCounterRoute(actor.position) : new Vector3[0];
+-                if (!actor || !view || corners.Length == 0 || !actor.FollowRoute(corners, setting.PurchaseMoveSpeed))
++                if (!actor || !view || corners.Length == 0 || !actor.FollowRoute(corners, setting.PurchaseMoveSpeed,
++                    Config.Excel.exploreDispatchSettingConfig[1].WorldHeroMoveSpeed))
+                 {
+                     Fail(forge, order, Config.Excel.TEXT_BLACKSMITH_COUNTER_UNAVAILABLE);
+                     continue;
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs
+@@ -101,7 +101,8 @@
+                 var corners = scene.CalculateTaxRoute(actor.position, entry.slot);
+                 float speed = purchase != null
+                     ? Config.Excel.blacksmithSettingConfig[60002].PurchaseMoveSpeed : 1f;
+-                if (corners.Length == 0 || !actor.FollowRoute(corners, speed))
++                if (corners.Length == 0 || !actor.FollowRoute(corners, speed,
++                    Config.Excel.exploreDispatchSettingConfig[1].WorldHeroMoveSpeed))
+                     throw new System.InvalidOperationException("An owned hero cannot reach its original tax point.");
+ 
+                 route = new TaxRoute
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs
+@@ -101,7 +101,9 @@
+                 float speed = hero.phase == ExploreDispatchPhase.Recalling
+                     ? Config.Excel.blacksmithSettingConfig[60002].PurchaseMoveSpeed
+                     : hero.phase == ExploreDispatchPhase.Returning ? setting.ReturnMoveSpeed : 1f;
+-                if (corners.Length == 0 || !actor.FollowRoute(corners, speed))
++                float sourceSpeed = hero.phase == ExploreDispatchPhase.Returning
++                    || hero.phase == ExploreDispatchPhase.Recalling ? setting.WorldHeroMoveSpeed : 0f;
++                if (corners.Length == 0 || !actor.FollowRoute(corners, speed, sourceSpeed))
+                     throw new System.InvalidOperationException(
+                         "An actual dispatched actor rejected its original navigation route.");
+ 

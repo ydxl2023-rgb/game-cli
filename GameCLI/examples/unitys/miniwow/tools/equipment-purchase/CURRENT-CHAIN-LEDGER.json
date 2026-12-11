@@ -1,0 +1,93 @@
+{
+  "scope": "Current protected user-derived test copy: existing wand to139, real gun forge to133, two original manual task claims. Not a fresh1-6 or historical funding audit.",
+  "sources": [
+    {
+      "path": "client/Library/GameCLI/EquipmentPurchase/20261207-current-user-protected/typed-after-normal-return.json",
+      "sha256": "4d6970b59c764502f40cf801b8fc9301103560e8d5f1ffe9319ed65cdad5d8bc"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-105504-party-equipment-purchase-current-chain/two-current-original-counter-purchases-final-state.json",
+      "sha256": "785ea750325abb286bfb3fe197366b6daa7ddb7a862ff72fbe9a0df64e59b13d"
+    }
+  ],
+  "playerGold": {
+    "before": 19929,
+    "forge": -67,
+    "claimed60434": 10,
+    "claimed60435": 10,
+    "after": 19882
+  },
+  "materials": {
+    "76001": {
+      "before": 18,
+      "consumed": 12,
+      "after": 6
+    },
+    "76002": {
+      "before": 20,
+      "consumed": 5,
+      "after": 15
+    }
+  },
+  "personalGold": {
+    "139": {
+      "before": 500072,
+      "cost": 113,
+      "after": 499959
+    },
+    "133": {
+      "before": 500072,
+      "cost": 113,
+      "after": 499959
+    }
+  },
+  "primaryHeroGold": {
+    "before": 499916,
+    "after": 499916
+  },
+  "blacksmithBefore": {
+    "nextId": 2,
+    "shelf": [
+      {
+        "id": 1,
+        "recipeId": 110004
+      }
+    ],
+    "equipped": {},
+    "forged": {
+      "110004": 1
+    },
+    "sold": {},
+    "revenue": 0
+  },
+  "blacksmithAfter": {
+    "nextId": 3,
+    "shelf": [],
+    "equipped": {
+      "139": {
+        "id": 1,
+        "recipeId": 110004
+      },
+      "133": {
+        "id": 2,
+        "recipeId": 110003
+      }
+    },
+    "forged": {
+      "110004": 1,
+      "110003": 1
+    },
+    "sold": {
+      "110004": 1,
+      "110003": 1
+    },
+    "revenue": 226
+  },
+  "originalTaxLedgerUnchanged": true,
+  "banknotes": "No currencies, ownership or outcomes manufactured in these two chains. Existing500072 balances are preserved user input; original funding provenance stays in the prior batch evidence.",
+  "actualEnd": {
+    "chapter": 5,
+    "tracked": 60437
+  },
+  "userSaveRestoration": "See independent raw full-native-after and final-editor-status in both actual runs; this ledger itself does not restore data."
+}

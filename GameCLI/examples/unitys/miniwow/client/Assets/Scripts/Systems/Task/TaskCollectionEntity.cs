@@ -100,6 +100,21 @@ public sealed class TaskCollectionEntity : XEntity
         return true;
     }
 
+    /// <summary>Issues the configured representative tasks after their real prerequisite reward.</summary>
+    /// <param name="settings">Product task settings with the original task identities.</param>
+    /// <returns>Whether at least one previously unissued task was added.</returns>
+    public bool DispatchCapabilities(Config.TaskSetting settings)
+    {
+        if (!IsClaimed(settings.CapabilityRequiredTaskID))
+            return false;
+
+        bool changed = false;
+        foreach (int taskId in settings.CapabilityTaskIDs)
+            changed |= Dispatch(taskId);
+
+        return changed;
+    }
+
     /// <summary>Queries an issued instance; unknown IDs expose a caller error.</summary>
     /// <param name="id">Task configuration ID.</param>
     /// <returns>The task owned by this collection.</returns>
@@ -116,8 +131,16 @@ public sealed class TaskCollectionEntity : XEntity
         return tasks.TryGetValue(id, out var task) && task.status == TaskStatus.Claimed;
     }
 
-    /// <summary>Finds the first pending reward, then the first active task in chapter order.</summary>
-    /// <returns>The selected task, or null when the chapter has been fully claimed.</returns>
+    /// <summary>Checks an issued active task without copying the task collection.</summary>
+    /// <param name="id">Original task identity.</param>
+    /// <returns>Whether this task currently accepts progress.</returns>
+    public bool IsActive(int id)
+    {
+        return tasks.TryGetValue(id, out var task) && task.status == TaskStatus.Active;
+    }
+
+    /// <summary>Tracks chapter rewards, configured capability order, then remaining issued tasks.</summary>
+    /// <returns>The selected task, or null when no supported task remains.</returns>
     public TaskEntity GetTrackedTask()
     {
         foreach (int id in chapterTasks)
@@ -126,6 +149,25 @@ public sealed class TaskCollectionEntity : XEntity
                 return tasks[id];
         }
 
+        var settings = Excel.taskSettingConfig[TaskConfigurationIds.settings];
+        foreach (int id in settings.CapabilityTaskIDs)
+        {
+            if (tasks.TryGetValue(id, out var representative)
+                && representative.status != TaskStatus.Claimed)
+                return representative;
+        }
+
+        TaskEntity sideReward = null;
+        foreach (var task in tasks.Values)
+        {
+            if (task.status == TaskStatus.Completed && !chapterTasks.Contains(task.configuration.ID)
+                && (sideReward == null || task.configuration.ID < sideReward.configuration.ID))
+                sideReward = task;
+        }
+
+        if (sideReward != null)
+            return sideReward;
+
         foreach (int id in chapterTasks)
         {
             if (tasks[id].status == TaskStatus.Active)
@@ -133,6 +175,28 @@ public sealed class TaskCollectionEntity : XEntity
         }
 
         return null;
+    }
+
+    /// <summary>Opens an explicitly configured successor only after every current reward is claimed.</summary>
+    /// <returns>Whether the chapter changed through the existing validated issuance mechanism.</returns>
+    public bool AdvanceCompletedChapter()
+    {
+        if (chapterTasks.Count == 0)
+            return false;
+
+        foreach (int id in chapterTasks)
+        {
+            if (tasks[id].status != TaskStatus.Claimed)
+                return false;
+        }
+
+        int nextId = Excel.taskChapterConfig[chapterId].NextChapterID;
+        if (nextId == 0)
+            return false;
+
+        OpenChapter(nextId);
+
+        return true;
     }
 
     /// <summary>Lists issued instances without exposing the mutable collection.</summary>

@@ -1,0 +1,22 @@
+{
+  "1879049094": {
+    "before": "首级武器 · 基础装备，无随机词缀",
+    "after": "首级武器 · 打造并出售给英雄",
+    "reason": "Replace implementation commentary in the forge UI with a player-facing action description."
+  },
+  "209878511": {
+    "before": "载入中…",
+    "after": "载入中...",
+    "reason": "Restore original LoadingPage literal ASCII three periods from the reference 308.0s frame and native n0 text; CommonText stable ID309109 stays unchanged."
+  },
+  "1433914594": {
+    "before": "灵魂圣所 Lv.{0}",
+    "after": "{0}级灵魂圣所",
+    "reason": "Correct this run new sanctuary title to actual UIBuildingPanel.Refresh Common_Lv plus source building Name. Original pre-MW066 language rows remain unchanged."
+  },
+  "443351799": {
+    "before": "通关{0}后解锁",
+    "after": "{0}解锁",
+    "reason": "Pass the complete original localized PassedBoss condition, which already ends in 通关, then original area 解锁 suffix; stop exposing internal battle IDs."
+  }
+}

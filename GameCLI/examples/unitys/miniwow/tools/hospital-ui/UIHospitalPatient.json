@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIHospitalPatient",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "UIHospitalPatient",
+      "name": "UIHospitalPatient",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 219.0,
+        "height": 352.5
+      },
+      "children": [
+        {
+          "id": "Body",
+          "name": "Body",
+          "element": "Image",
+          "rect": {
+            "x": -82.5,
+            "y": 1.5,
+            "width": 384.0,
+            "height": 409.5
+          },
+          "children": []
+        },
+        {
+          "id": "Progress",
+          "name": "Progress",
+          "element": "Image",
+          "rect": {
+            "x": 31.5,
+            "y": 315,
+            "width": 156,
+            "height": 37.5
+          },
+          "children": [
+            {
+              "id": "Fill",
+              "name": "Fill",
+              "element": "Image",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 156,
+                "height": 37.5
+              },
+              "children": []
+            },
+            {
+              "id": "Countdown",
+              "name": "Countdown",
+              "element": "Text",
+              "rect": {
+                "x": 49.5,
+                "y": -1.5,
+                "width": 55.5,
+                "height": 43.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30,
+                "alignment": "center",
+                "color": "#FFF5E4"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

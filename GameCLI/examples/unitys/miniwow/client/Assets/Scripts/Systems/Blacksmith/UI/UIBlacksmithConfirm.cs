@@ -7,6 +7,10 @@ using UnityEngine.UI;
 [Config("Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
 {
+    /// <summary>Original transient refusal bar, owned and cancelled with this actual page.</summary>
+    [SerializeField]
+    private GrowthFeedbackMotion feedbackMotion;
+
     /// <summary>Original whole-item quantity slider.</summary>
     [SerializeField]
     private Slider quantitySlider;
@@ -27,15 +31,25 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
     /// <summary>Projects the current pending selection.</summary>
     /// <param name="forge">Selection owner.</param>
     /// <param name="village">Committed inventory.</param>
-    public void Invalidate(BlacksmithEntity forge, HomeVillageEntity village)
+    /// <returns>Whether the current view accepted the projection.</returns>
+    public bool Invalidate(BlacksmithEntity forge, HomeVillageEntity village)
     {
+        if (!vm)
+            return false;
+
         action = forge.selectedEquipment != 0 ? BlacksmithAction.Sell : BlacksmithAction.Forge;
+        vm.PopupTitle = CommonText.Get(action == BlacksmithAction.Forge
+            ? Config.Excel.TEXT_BLACKSMITH_FORGE : Config.Excel.TEXT_BLACKSMITH_SELL);
+        vm.ForgeVisible = action == BlacksmithAction.Forge;
+        vm.SaleVisible = action == BlacksmithAction.Sell;
         var saved = village.Snapshot();
         int recipeId = action == BlacksmithAction.Forge ? forge.selectedRecipe
             : saved.blacksmith.shelf.Single(item => item.id == forge.selectedEquipment).recipeId;
         var recipe = Config.Excel.blacksmithRecipeConfig[recipeId];
         vm.Title = CommonText.Get(recipe.NameTextID);
         vm.EquipmentIcon = recipe.IconPath;
+        vm.ResultFrame = recipe.QualityFramePath;
+        vm.PaperFrame = recipe.QualityFramePath;
         vm.PaperIcon = recipe.IconPath;
         vm.QuantityVisible = action == BlacksmithAction.Forge;
         vm.Quantity = forge.quantity.ToString();
@@ -51,11 +65,17 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
                 string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_COST),
                     CommonText.Get(Config.Excel.blacksmithMaterialConfig[row.ItemID].NameTextID),
                     village.Count(row.ItemID), (long)row.Amount * forge.quantity)))
-            : string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_HERO_GOLD), saved.heroGold);
+            : string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_HERO_NAME),
+                CommonText.Get(Config.Excel.blacksmithHeroConfig[
+                    forge.selectedHero != 0 ? forge.selectedHero : saved.heroId].NameTextID))
+                + "\n" + string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_HERO_GOLD),
+                    village.ReadHeroGold(forge.selectedHero != 0 ? forge.selectedHero : saved.heroId))
+                + "\n" + string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_PRICE), recipe.Price);
         if (vm.Materials == null)
             vm.Materials = new VList<VMBlacksmithMaterial>();
 
-        var costs = Config.Excel.blacksmithCostConfig.Values.Where(row => row.RecipeID == recipeId).ToArray();
+        var costs = Config.Excel.blacksmithCostConfig.Values.Where(row =>
+            action == BlacksmithAction.Forge && row.RecipeID == recipeId).ToArray();
         for (int index = 0; index < costs.Length; index++)
         {
             var cost = costs[index];
@@ -71,13 +91,21 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
 
         while (vm.Materials.Count > costs.Length)
             vm.Materials.RemoveAt(vm.Materials.Count - 1);
+
+        return true;
     }
 
     /// <summary>Displays a localized rejection without dismissing the confirmation.</summary>
     /// <param name="textId">Feedback identity.</param>
     public void ShowFeedback(int textId)
     {
-        vm.Feedback = CommonText.Get(textId);
+        if (action == BlacksmithAction.Forge && textId == Config.Excel.TEXT_BLACKSMITH_NO_MATERIAL)
+        {
+            vm.TransientFeedback = CommonText.Get(textId);
+            feedbackMotion.Play();
+        }
+        else
+            vm.Feedback = CommonText.Get(textId);
     }
 
     /// <summary>Releases page-owned quantity callbacks.</summary>

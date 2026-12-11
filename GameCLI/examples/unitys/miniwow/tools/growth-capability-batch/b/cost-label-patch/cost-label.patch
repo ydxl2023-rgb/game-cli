@@ -1,0 +1,121 @@
+--- a/GameCLI/examples/unitys/miniwow/client/Assets/Editor/MiniwowBuildingGrowthSetup.cs
++++ b/GameCLI/examples/unitys/miniwow/client/Assets/Editor/MiniwowBuildingGrowthSetup.cs
+@@ -174,6 +174,23 @@
+         return PreviewUi();
+     }
+ 
++    /// <summary>Reapplies only the forge panel after a reviewed original cost-label correction.</summary>
++    /// <param name="expectedForgeHash">Current forge hash obtained from PreviewUi.</param>
++    /// <returns>The current formal-binding targets and persisted prefab hashes.</returns>
++    public static string ApplyForgeCost(string expectedForgeHash)
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        if (EditorApplication.isPlayingOrWillChangePlaymode)
++            throw new InvalidOperationException("Forge cost authoring requires exclusive edit mode.");
++        if (Hash(forgePath) != expectedForgeHash)
++            throw new InvalidOperationException("The forge changed after its cost-label preview.");
++
++        BindForgePanel();
++        AssetDatabase.SaveAssets();
++
++        return PreviewUi();
++    }
++
+     /// <summary>Inspects the current shared scene, actual recipe export and captured icon geometry before rebinding.</summary>
+     /// <returns>Current hashes required by the scoped native purchase binding operation.</returns>
+     public static string PreviewPurchaseBindings()
+@@ -334,13 +351,9 @@
+             Stretch(available);
+             var blocked = EnsureRect("UpgradeRequirementVisible", visible);
+             Stretch(blocked);
+-            var cost = EnsureText("UpgradeCost", available, title);
+-            Place(cost.rectTransform, 604.5f, 13.5f, 213, 72);
+-            cost.fontSize = 36;
+-            cost.alignment = TextAnchor.MiddleCenter;
+-            cost.color = new Color32(246, 218, 167, 255);
+             var hospital = AssetDatabase.LoadAssetAtPath<GameObject>(
+                 "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab");
++            BindForgeCost(available, title, hospital);
+             var sourceButton = hospital.GetComponentsInChildren<Button>(true)
+                 .Single(button => button.name == "UpgradeClick");
+             var button = available.GetComponentsInChildren<Button>(true)
+@@ -369,6 +382,58 @@
+         {
+             PrefabUtility.UnloadPrefabContents(root);
+         }
++    }
++
++    /// <summary>Restores the original GoldLabel children while retaining its existing text binding.</summary>
++    /// <param name="available">Forge-only cost and upgrade control region.</param>
++    /// <param name="style">Existing original heading used only for the page font.</param>
++    /// <param name="hospital">Existing native source for the shared cost Image component.</param>
++    private static void BindForgeCost(RectTransform available, Text style, GameObject hospital)
++    {
++        const string backgroundPath = "Assets/Data/Widgets/Common/Icons/hub_bg_2.png";
++        AssetDatabase.ImportAsset(backgroundPath, ImportAssetOptions.ForceUpdate);
++        var importer = (TextureImporter)AssetImporter.GetAtPath(backgroundPath);
++        importer.textureType = TextureImporterType.Sprite;
++        importer.spriteImportMode = SpriteImportMode.Single;
++        importer.mipmapEnabled = false;
++        importer.alphaIsTransparency = true;
++        importer.spriteBorder = new Vector4(9, 0, 20, 0);
++        importer.SaveAndReimport();
++        var label = EnsureRect("UpgradeGold", available);
++        Place(label, 604.5f, 13.5f, 213, 72);
++        var previous = available.Find("UpgradeCost");
++        if (previous)
++            previous.SetParent(label, false);
++
++        var cost = EnsureText("UpgradeCost", label, style);
++        Place(cost.rectTransform, 81, 10.5f, 129, 54);
++        cost.fontSize = 33;
++        cost.alignment = TextAnchor.MiddleLeft;
++        cost.color = Color.white;
++        var source = hospital.transform.Find("Header/UpgradeAvailable/RevenueIcon").GetComponent<Image>();
++        var backgroundRect = EnsureRect("UpgradeGoldBackground", label);
++        var background = backgroundRect.GetComponent<Image>();
++        if (!background)
++            background = backgroundRect.gameObject.AddComponent<Image>();
++
++        background.sprite = RequiredSprite(backgroundPath);
++        background.type = Image.Type.Sliced;
++        background.pixelsPerUnitMultiplier = 2f / 3f;
++        background.raycastTarget = false;
++        Place(backgroundRect, 36, 10.5f, 177, 54);
++        backgroundRect.SetAsFirstSibling();
++        cost.transform.SetSiblingIndex(1);
++        var icon = label.GetComponentsInChildren<Image>(true)
++            .SingleOrDefault(image => image.name == "UpgradeGoldIcon");
++        if (!icon)
++            icon = UnityEngine.Object.Instantiate(source, label, false);
++
++        icon.name = "UpgradeGoldIcon";
++        icon.sprite = RequiredSprite("Assets/Data/Widgets/Common/Icons/small_gold.png");
++        icon.raycastTarget = false;
++        icon.rectTransform.localScale = Vector3.one;
++        Place(icon.rectTransform, 0, 1.5f, 72, 70.5f);
++        icon.transform.SetAsLastSibling();
+     }
+ 
+     /// <summary>Binds the original completed-upgrade entrance and framework-owned formula list.</summary>
+--- a/GameCLI/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs
++++ b/GameCLI/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs
+@@ -115,11 +115,13 @@
+         vm.UpgradeAvailable = vm.UpgradeVisible && requirement == null;
+         vm.UpgradeRequirementVisible = vm.UpgradeVisible && requirement != null;
+         vm.UpgradeRequirement = string.Empty;
+-        upgradeGlow.gameObject.SetActive(vm.UpgradeAvailable
+-            && Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == nextLevelId)
+-                .All(row => village.Count(row.ItemID) >= row.Amount));
+-        vm.UpgradeCost = string.Join(" / ", Config.Excel.homeBuildingCostConfig.Values
+-            .Where(row => row.LevelID == nextLevelId).OrderBy(row => row.ID).Select(row => row.Amount.ToString()));
++        var costs = Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == nextLevelId)
++            .OrderBy(row => row.ID).ToArray();
++        bool enough = costs.All(row => village.Count(row.ItemID) >= row.Amount);
++        upgradeGlow.gameObject.SetActive(vm.UpgradeAvailable && enough);
++        string cost = string.Join(" / ", costs.Select(row => row.Amount.ToString()));
++        vm.UpgradeCost = enough ? "<color=#FFF5E4>" + cost + "</color>"
++            : "<color=#FD2B2B>" + cost + "</color>";
+         if (requirement != null)
+             vm.UpgradeRequirement = requirement.Type == (int)HomeBuildingConditionType.PassedBoss
+                 ? string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_BOSS_REQUIREMENT), requirement.Value)

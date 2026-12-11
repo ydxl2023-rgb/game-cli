@@ -1,0 +1,6471 @@
+{
+  "packages": {
+    "g8lmuvcn": {
+      "name": "Activity",
+      "sha256": "d963b8f9b829adea96da0b20e0eadbee7e8f9752d24f323b3cea6308a52ee4c5"
+    },
+    "e4pbn9i9": {
+      "name": "BuffIcon",
+      "sha256": "fa6f6a3580800718c69c87c9f7743d523300d1d7b694b752ef0122b624ce6a22"
+    },
+    "vl61mvdh": {
+      "name": "Building",
+      "sha256": "ffe81041b7ef035f21c693b59ddc56fbf1eb46555b866089c29a5b7b62ae3561"
+    },
+    "y9cg3f1j": {
+      "name": "CharacterIcon",
+      "sha256": "312ae29d62c1a33220055ba61cdccec3ed6c7570d2ac64704a96dce89b1a68a8"
+    },
+    "g1d8o2bx": {
+      "name": "Common",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    "f4fyhjf4": {
+      "name": "CommonBattle",
+      "sha256": "de96d5cf8f60495de5767e2f79447224108d1c3698ea82cd2755d5ce72dea91c"
+    },
+    "p5rgfp2d": {
+      "name": "CommonIcon",
+      "sha256": "dc7e3a8f552482bea6985151c909cc7ace122b236fa511c0fd5e4273190cb83e"
+    },
+    "11ubzqaa": {
+      "name": "Consumable",
+      "sha256": "4ce52d6174ebe09a754fd14cd8fdd4763c3df2b0a0934d61d75a73be61621106"
+    },
+    "g8gbqjvf": {
+      "name": "EquipmentIcon",
+      "sha256": "a5bedc4554e8dd3051a721ec180591b6928d93b7d0f1073eff263cb686294d68"
+    },
+    "yn8tfz1x": {
+      "name": "Forge",
+      "sha256": "782bcef87bcc585a262f8f6d36dd03bdc90f2b1b6787c7a659e092788471be1b"
+    },
+    "14pwp6qn": {
+      "name": "FunctionIcon",
+      "sha256": "d0d412eebf7c7a9656a798667361de784d2b0039579974713dbc3bff60244bc6"
+    },
+    "sozyngbc": {
+      "name": "Fund",
+      "sha256": "242109b56d5864dc3ed6031c0d8dabced9ac7e32cc0c19e15c89205f18ddbb64"
+    },
+    "e7vj4cmj": {
+      "name": "GroupBattle",
+      "sha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a"
+    },
+    "aqqh0ijt": {
+      "name": "Guide",
+      "sha256": "f562fd772ecbe3b9e859f6d707666de172defedcbc2f6cb271c80211cb0404cb"
+    },
+    "e31fc1kb": {
+      "name": "Hero",
+      "sha256": "59b8019f98083562b67d299f2fbca6a8e47a0d27351223631031cf4eb456b182"
+    },
+    "p760cg09": {
+      "name": "Level",
+      "sha256": "5b2bc1aee0248fcc90a3576d53896b22a63029246c4fe02193b79e1674456e03"
+    },
+    "5i8zywjx": {
+      "name": "Loading",
+      "sha256": "81bfc1c8e280c3f2801e05a77687c19c4b987a34a7d111d70f95eb75fa203cd6"
+    },
+    "4ac8pdmo": {
+      "name": "Login",
+      "sha256": "16d239c2f64f30a3c06f37036e5e5d6f018c8a87f8fa6a25a8adf19c9330cdcf"
+    },
+    "1pyb9685": {
+      "name": "Main",
+      "sha256": "af11117d9e7d9e92566ae7724989bba9e5c92fed569cbd751dd3026526c6cf5d"
+    },
+    "mb69wm9t": {
+      "name": "Mall",
+      "sha256": "5146d0500003602a187d6b4b93bea1ac6b8889d68bb89dfd738b57ae28a05229"
+    },
+    "h6fz1g1k": {
+      "name": "PetIcon",
+      "sha256": "38a524578f4b5852611130efcbc29464cb0a972059bcd1f0543e57165dd887f9"
+    },
+    "nshnf8kw": {
+      "name": "Shop",
+      "sha256": "a271ee490785e38dba16d47ec94b4e835bf4a8cabaec7c3d1d33d2f1c636d57f"
+    },
+    "wesikcaa": {
+      "name": "SkillIcon",
+      "sha256": "0a49dd84cf0acc8b1cdc82e8b7e7a232f5303a09986a3ad20bd8c3b5801e17db"
+    },
+    "c07mqqbv": {
+      "name": "Tax",
+      "sha256": "81d4a638f3ef99552cd49676862f10e40819fcc6ba9ba087815b2f62192f81c5"
+    },
+    "0kxajjxc": {
+      "name": "Graveyard",
+      "sha256": "90adc1d64356ea50f63b06e153017a2e20fe7dc797adbbf5a0437da50dbf38fa"
+    }
+  },
+  "components": [
+    {
+      "package": "vl61mvdh",
+      "id": "tf72bk3407",
+      "name": "BuildingEntranceBubble",
+      "width": 78,
+      "height": 83,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "stj74y",
+          "package": "g1d8o2bx",
+          "id": "n4_tf72",
+          "name": "EnterBtn",
+          "x": 0,
+          "y": 0,
+          "sourceName": "CommonButton",
+          "sourceSize": [
+            200,
+            100
+          ],
+          "size": [
+            78,
+            83
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "instanceButton": {
+            "title": null,
+            "selectedTitle": null,
+            "icon": "ui://vl61mvdhq3pgbk340w",
+            "selectedIcon": null
+          },
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            },
+            {
+              "kind": 8,
+              "controller": 2
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "q3pgbk340y",
+          "package": "vl61mvdh",
+          "id": "n7_q3pg",
+          "name": "TalkBtn",
+          "x": 0,
+          "y": 0,
+          "sourceName": "TalkButton",
+          "sourceSize": [
+            78,
+            77
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 2,
+              "pages": [
+                "1",
+                "4"
+              ]
+            },
+            {
+              "kind": 6,
+              "controller": 2
+            },
+            {
+              "kind": 8,
+              "controller": 0
+            }
+          ]
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "vl61mvdh",
+          "id": "n9_cnei",
+          "name": "Effect",
+          "x": 36,
+          "y": -60,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "1"
+              ]
+            },
+            {
+              "kind": 8,
+              "controller": 0
+            }
+          ]
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "vl61mvdh",
+          "id": "n8_e37r",
+          "name": "n8",
+          "x": 0,
+          "y": -60,
+          "size": [
+            78,
+            143
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 3,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "Enable",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "关闭"
+            ],
+            [
+              "1",
+              "开启"
+            ]
+          ]
+        },
+        {
+          "name": "ShowArrow",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "Type",
+          "autoRadio": false,
+          "pages": [
+            [
+              "2",
+              "空"
+            ],
+            [
+              "0",
+              "进入"
+            ],
+            [
+              "1",
+              "交谈"
+            ],
+            [
+              "4",
+              "招募"
+            ]
+          ]
+        },
+        {
+          "name": "IsShow",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "不显示"
+            ],
+            [
+              "1",
+              "显示"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "k25zbk34cv",
+      "name": "CommonInfoPage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "103u3d7",
+          "package": "g1d8o2bx",
+          "id": "n6_k25z",
+          "name": "BlurBG",
+          "x": 0,
+          "y": 0,
+          "sourceName": "BlurBlackBG",
+          "sourceSize": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ih3sbk34gt",
+          "package": "g1d8o2bx",
+          "id": "n3_k25z",
+          "name": "panel",
+          "x": 21,
+          "y": 353,
+          "sourceName": "CommonPopupMiddle",
+          "sourceSize": [
+            677,
+            730
+          ],
+          "size": [
+            677,
+            812
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [
+            {
+              "target": "title",
+              "property": 0,
+              "value": "物资说明"
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk3401",
+          "package": "g1d8o2bx",
+          "id": "n4_k25z",
+          "name": "n4",
+          "x": 112,
+          "y": 449,
+          "sourceName": "common_bg_6",
+          "sourceSize": [
+            68,
+            68
+          ],
+          "size": [
+            495,
+            617
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            181,
+            152,
+            101,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "tbrb1geiuxw",
+          "package": "g1d8o2bx",
+          "id": "n5_k25z",
+          "name": "content",
+          "x": 132,
+          "y": 463,
+          "sourceName": "CommonInfoContent",
+          "sourceSize": [
+            466,
+            590
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "rlx91geiuw6",
+          "package": "g1d8o2bx",
+          "id": "n9_rlx9",
+          "name": "closeBtn",
+          "x": 320,
+          "y": 1164,
+          "sourceName": "CloseButton",
+          "sourceSize": [
+            80,
+            85
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n7_k25z",
+          "name": "n7",
+          "x": 21,
+          "y": 353,
+          "size": [
+            677,
+            896
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "1pyb9685",
+      "id": "hjkabk34cf",
+      "name": "HeroBehaviorBubble",
+      "width": 59,
+      "height": 67,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "hjkabk34ce",
+          "package": "1pyb9685",
+          "id": "n0_hjka",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "sourceName": "hub_bg_17",
+          "sourceSize": [
+            59,
+            67
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n1_hjka",
+          "name": "progress",
+          "x": 2,
+          "y": 1,
+          "size": [
+            55,
+            55
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": "ui://1pyb9685hjkabk34cg",
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "2": "ui://1pyb9685hjkabk34ch",
+                "1": "ui://1pyb9685hjkabk34cg"
+              },
+              "default": "ui://1pyb9685hjkabk34ci"
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n2_hjka",
+          "name": "n2",
+          "x": 0,
+          "y": 0,
+          "size": [
+            59,
+            67
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": "ui://1pyb9685hjkabk34cj",
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "2": "ui://1pyb9685hjkabk34ck",
+                "1": "ui://1pyb9685hjkabk34cj"
+              },
+              "default": "ui://1pyb9685hjkabk34cl"
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "status",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "0kxajjxc",
+      "id": "ws012w",
+      "name": "GraveyardItem",
+      "width": 653,
+      "height": 161,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "lhvtbk33wv",
+          "package": "g1d8o2bx",
+          "id": "n42_ws01",
+          "name": "n42",
+          "x": 0,
+          "y": 4,
+          "sourceName": "common_bg_11",
+          "sourceSize": [
+            168,
+            127
+          ],
+          "size": [
+            653,
+            153
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "kzmrbk34je",
+          "package": "g1d8o2bx",
+          "id": "n43_ws01",
+          "name": "headIcon",
+          "x": 4,
+          "y": 0,
+          "sourceName": "HeroHeadPro",
+          "sourceSize": [
+            160,
+            160
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "ql4nbk348l",
+          "package": "g1d8o2bx",
+          "id": "n44_ws01",
+          "name": "n44",
+          "x": 159,
+          "y": 19,
+          "sourceName": "common_icon_19",
+          "sourceSize": [
+            29,
+            28
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n45_ws01",
+          "name": "nameTxt",
+          "x": 195,
+          "y": 17,
+          "size": [
+            217,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              35,
+              26,
+              16,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": true,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk3401",
+          "package": "g1d8o2bx",
+          "id": "n46_ws01",
+          "name": "n46",
+          "x": 159,
+          "y": 53,
+          "sourceName": "common_bg_6",
+          "sourceSize": [
+            68,
+            68
+          ],
+          "size": [
+            344,
+            86
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            186,
+            161,
+            109,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n47_ws01",
+          "name": "n47",
+          "x": 218,
+          "y": 54,
+          "size": [
+            227,
+            37
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              108,
+              85,
+              50,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                199,
+                173,
+                120,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "正在复活中...",
+          "gears": [
+            {
+              "kind": 1,
+              "controller": 0
+            },
+            {
+              "kind": 6,
+              "controller": 0
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "ws012t",
+          "package": "0kxajjxc",
+          "id": "n48_ws01",
+          "name": "n48",
+          "x": 166,
+          "y": 94,
+          "sourceName": "resurrect_bg_1",
+          "sourceSize": [
+            330,
+            26
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "ws012u",
+          "package": "0kxajjxc",
+          "id": "n49_ws01",
+          "name": "barImg",
+          "x": 166,
+          "y": 94,
+          "sourceName": "resurrect_bg_2",
+          "sourceSize": [
+            330,
+            26
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n50_ws01",
+          "name": "barTxt",
+          "x": 302,
+          "y": 92,
+          "size": [
+            59,
+            29
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                86,
+                141,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "00:13",
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n58_ws01",
+          "name": "bar",
+          "x": 166,
+          "y": 92,
+          "size": [
+            330,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "ws012v",
+          "package": "0kxajjxc",
+          "id": "n52_ws01",
+          "name": "speedBtn",
+          "x": 516,
+          "y": 74,
+          "sourceName": "SpeedUpButton",
+          "sourceSize": [
+            116,
+            61
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": [
+            {
+              "kind": 3,
+              "controller": 1
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n55_ws01",
+          "name": "diamondIcon",
+          "x": 538,
+          "y": 31,
+          "size": [
+            38,
+            38
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n56_ws01",
+          "name": "diamondTxt",
+          "x": 581,
+          "y": 35,
+          "size": [
+            27,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              96,
+              39,
+              6,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "10",
+          "gears": [
+            {
+              "kind": 4,
+              "controller": 1,
+              "values": {
+                "1": [
+                  [
+                    176,
+                    0,
+                    0,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ]
+              },
+              "default": [
+                [
+                  96,
+                  39,
+                  6,
+                  255
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  255
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n57_ws01",
+          "name": "diamond",
+          "x": 516,
+          "y": 31,
+          "size": [
+            116,
+            104
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n59_ws01",
+          "name": "group",
+          "x": 4,
+          "y": 0,
+          "size": [
+            628,
+            160
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "d23kbk34g5",
+          "package": "g1d8o2bx",
+          "id": "n60_ws01",
+          "name": "n60",
+          "x": 224,
+          "y": 68,
+          "sourceName": "common_line_3",
+          "sourceSize": [
+            47,
+            16
+          ],
+          "size": [
+            33,
+            11
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            171,
+            145,
+            105,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "d23kbk34g5",
+          "package": "g1d8o2bx",
+          "id": "n61_ws01",
+          "name": "n61",
+          "x": 400,
+          "y": 68,
+          "sourceName": "common_line_3",
+          "sourceSize": [
+            47,
+            16
+          ],
+          "size": [
+            33,
+            11
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            171,
+            145,
+            105,
+            255
+          ],
+          "flip": 1,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n62_ws01",
+          "name": "n62",
+          "x": 276,
+          "y": 54,
+          "size": [
+            100,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 24,
+            "color": [
+              140,
+              111,
+              79,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "暂无英雄",
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n63_ws01",
+          "name": "empty",
+          "x": 224,
+          "y": 54,
+          "size": [
+            208,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "3"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "status",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "3",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "gray",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "0kxajjxc",
+      "id": "ws012k",
+      "name": "GraveyardMainPage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "nl422z",
+          "package": "g1d8o2bx",
+          "id": "n0_kzmr",
+          "name": "panel",
+          "x": 0,
+          "y": 437,
+          "sourceName": "BuildingPanel",
+          "sourceSize": [
+            720,
+            1123
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n37_ws01",
+          "name": "n37",
+          "x": 232,
+          "y": 633,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            150,
+            121,
+            86,
+            255
+          ],
+          "flip": 1,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n38_ws01",
+          "name": "n38",
+          "x": 412,
+          "y": 633,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            150,
+            121,
+            86,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n39_ws01",
+          "name": "n39",
+          "x": 328,
+          "y": 616,
+          "size": [
+            64,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 30,
+            "color": [
+              35,
+              26,
+              16,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "复活",
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n58_ws01",
+          "name": "n58",
+          "x": 232,
+          "y": 616,
+          "size": [
+            256,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "stj74y",
+          "package": "g1d8o2bx",
+          "id": "n40_ws01",
+          "name": "infoBtn",
+          "x": 638,
+          "y": 614,
+          "sourceName": "CommonButton",
+          "sourceSize": [
+            200,
+            100
+          ],
+          "size": [
+            44,
+            47
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "instanceButton": {
+            "title": null,
+            "selectedTitle": null,
+            "icon": "ui://g1d8o2bxbwitbk343a",
+            "selectedIcon": null
+          },
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk3403",
+          "package": "g1d8o2bx",
+          "id": "n41_ws01",
+          "name": "n41",
+          "x": 22,
+          "y": 668,
+          "sourceName": "common_bg_8",
+          "sourceSize": [
+            102,
+            100
+          ],
+          "size": [
+            676,
+            744
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n57_ws01",
+          "name": "heroList",
+          "x": 32,
+          "y": 677,
+          "size": [
+            658,
+            730
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  9,
+                  false
+                ]
+              ]
+            }
+          ],
+          "listLayout": {
+            "layout": 0,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": 0,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": false
+          },
+          "template": "ui://0kxajjxcws012w",
+          "listItems": [],
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "lv",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "0kxajjxc",
+      "id": "ws012x",
+      "name": "GraveyardUpgradePage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "103u3d7",
+          "package": "g1d8o2bx",
+          "id": "n0_ws01",
+          "name": "BlurBG",
+          "x": 0,
+          "y": 0,
+          "sourceName": "BlurBlackBG",
+          "sourceSize": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "dlfobk3444",
+          "package": "g1d8o2bx",
+          "id": "n5_ws01",
+          "name": "n5",
+          "x": 0,
+          "y": 575,
+          "sourceName": "common_bg_26",
+          "sourceSize": [
+            240,
+            41
+          ],
+          "size": [
+            720,
+            407
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "tapbbk34ag",
+          "package": "g1d8o2bx",
+          "id": "n6_ws01",
+          "name": "n6",
+          "x": 0,
+          "y": 577,
+          "sourceName": "common_bg_26_0",
+          "sourceSize": [
+            10,
+            283
+          ],
+          "size": [
+            720,
+            283
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "nve5bk3493",
+          "package": "g1d8o2bx",
+          "id": "n7_ws01",
+          "name": "n7",
+          "x": 0,
+          "y": 507,
+          "sourceName": "common_title_14",
+          "sourceSize": [
+            720,
+            125
+          ],
+          "size": [
+            720,
+            125
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n9_ws01",
+          "name": "lvTxt",
+          "x": 327,
+          "y": 518,
+          "size": [
+            66,
+            54
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 40,
+            "color": [
+              39,
+              19,
+              12,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n2_ws01",
+          "name": "n2",
+          "x": 217,
+          "y": 649,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            112,
+            68,
+            44,
+            255
+          ],
+          "flip": 1,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n3_ws01",
+          "name": "n3",
+          "x": 429,
+          "y": 649,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            112,
+            68,
+            44,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n4_ws01",
+          "name": "n4",
+          "x": 315,
+          "y": 635,
+          "size": [
+            94,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 30,
+            "color": [
+              246,
+              218,
+              167,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "新能力",
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n17_nd8u",
+          "name": "n17",
+          "x": 217,
+          "y": 635,
+          "size": [
+            288,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "nd8u2y",
+          "package": "0kxajjxc",
+          "id": "n10_ws01",
+          "name": "hpLabel",
+          "x": 168,
+          "y": 688,
+          "sourceName": "UpgradeLabel",
+          "sourceSize": [
+            172,
+            184
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [
+            {
+              "target": "name",
+              "property": 0,
+              "value": "恢复生命值"
+            }
+          ],
+          "instanceLabel": {
+            "title": null,
+            "icon": "ui://14pwp6qnnd8u1"
+          },
+          "gears": [
+            {
+              "kind": 1,
+              "controller": 0
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "nd8u2y",
+          "package": "0kxajjxc",
+          "id": "n15_nd8u",
+          "name": "numLabel",
+          "x": 380,
+          "y": 688,
+          "sourceName": "UpgradeLabel",
+          "sourceSize": [
+            172,
+            184
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [
+            {
+              "target": "name",
+              "property": 0,
+              "value": "复活人数"
+            }
+          ],
+          "instanceLabel": {
+            "title": null,
+            "icon": "ui://14pwp6qnnd8u2"
+          },
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "addNum",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "stj74y",
+      "name": "CommonButton",
+      "width": 200,
+      "height": 100,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n3_i0tz",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            200,
+            100
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "vl61mvdh",
+      "id": "q3pgbk340y",
+      "name": "TalkButton",
+      "width": 78,
+      "height": 77,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 0,
+          "source": "q3pgbk340v",
+          "package": "vl61mvdh",
+          "id": "n7_q3pg",
+          "name": "n7",
+          "x": 0,
+          "y": 0,
+          "sourceName": "hub_button_15_1",
+          "sourceSize": [
+            78,
+            77
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "vl61mvdh",
+          "id": "n8_q3pg",
+          "name": "title",
+          "x": 15,
+          "y": 21,
+          "size": [
+            48,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                173,
+                107,
+                42,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "交谈",
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "autoRadio": false,
+          "pages": [
+            [
+              "2",
+              "up"
+            ],
+            [
+              "3",
+              "down"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "103u3d7",
+      "name": "BlurBlackBG",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n90_hm9u",
+          "name": "BlurBG",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n154_103u3",
+          "name": "BlackBack",
+          "x": 0,
+          "y": 0,
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 0.800000011920929,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "ih3sbk34gt",
+      "name": "CommonPopupMiddle",
+      "width": 677,
+      "height": 730,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "a1zxbk34cz",
+          "package": "g1d8o2bx",
+          "id": "n0_ih3s",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_bg_9_1",
+          "sourceSize": [
+            374,
+            417
+          ],
+          "size": [
+            677,
+            730
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "ih3sbk34go",
+          "package": "g1d8o2bx",
+          "id": "n2_ih3s",
+          "name": "n2",
+          "x": 134,
+          "y": 3,
+          "sourceName": "common_title_21",
+          "sourceSize": [
+            408,
+            66
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n3_ih3s",
+          "name": "title",
+          "x": 264,
+          "y": 11,
+          "size": [
+            148,
+            49
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 36,
+            "color": [
+              255,
+              217,
+              0,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                82,
+                46,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "tbrb1geiuxw",
+      "name": "CommonInfoContent",
+      "width": 466,
+      "height": 590,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n5_k25z",
+          "name": "content",
+          "x": 0,
+          "y": 0,
+          "size": [
+            466,
+            232
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              31,
+              24,
+              13,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 13,
+            "letterSpacing": 0,
+            "ubb": true,
+            "auto": 2,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "rlx91geiuw6",
+      "name": "CloseButton",
+      "width": 80,
+      "height": 85,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 0,
+          "source": "q2mybk3406",
+          "package": "g1d8o2bx",
+          "id": "n0_rlx9",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_button_1",
+          "sourceSize": [
+            80,
+            85
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "up"
+            ],
+            [
+              "1",
+              "down"
+            ],
+            [
+              "2",
+              "over"
+            ],
+            [
+              "3",
+              "selectedOver"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "kzmrbk34je",
+      "name": "HeroHeadPro",
+      "width": 160,
+      "height": 160,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "p6hibk348j",
+          "package": "g1d8o2bx",
+          "id": "n31_kzmr",
+          "name": "headCom",
+          "x": 0,
+          "y": 0,
+          "sourceName": "HeroHead",
+          "sourceSize": [
+            160,
+            160
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ivjbbk344d",
+          "package": "g1d8o2bx",
+          "id": "n32_kzmr",
+          "name": "levelCom",
+          "x": 130,
+          "y": 122,
+          "sourceName": "HeroLevel",
+          "sourceSize": [
+            70,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "kzmrbk34jg",
+          "package": "g1d8o2bx",
+          "id": "n33_kzmr",
+          "name": "tradeIcon",
+          "x": 9,
+          "y": 3,
+          "sourceName": "HeroTrade",
+          "sourceSize": [
+            50,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": []
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n34_kzmr",
+          "name": "starList",
+          "x": 9,
+          "y": 119,
+          "size": [
+            100,
+            40
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": -12,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": true
+          },
+          "template": "ui://g1d8o2bxu8iy2f",
+          "listItems": [],
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "0kxajjxc",
+      "id": "ws012v",
+      "name": "SpeedUpButton",
+      "width": 116,
+      "height": 61,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 0,
+          "source": "nve5bk3498",
+          "package": "g1d8o2bx",
+          "id": "n52_ws01",
+          "name": "n52",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_button_5_0",
+          "sourceSize": [
+            211,
+            111
+          ],
+          "size": [
+            116,
+            61
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n54_ws01",
+          "name": "title",
+          "x": 31,
+          "y": 8,
+          "size": [
+            54,
+            35
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 25,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                77,
+                108,
+                8,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "加速",
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "nl422z",
+      "name": "BuildingPanel",
+      "width": 720,
+      "height": 1123,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "ws012l",
+          "package": "g1d8o2bx",
+          "id": "n0_kzmr",
+          "name": "n0",
+          "x": 0,
+          "y": 85,
+          "sourceName": "shop_bg_1",
+          "sourceSize": [
+            104,
+            63
+          ],
+          "size": [
+            720,
+            65
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "f9yhbk3431",
+          "package": "g1d8o2bx",
+          "id": "n43_myuk",
+          "name": "n43",
+          "x": 0,
+          "y": 149,
+          "sourceName": "common_bg_18",
+          "sourceSize": [
+            385,
+            180
+          ],
+          "size": [
+            720,
+            835
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "f7wjbk342b",
+          "package": "g1d8o2bx",
+          "id": "n44_f7wj",
+          "name": "n44",
+          "x": 0,
+          "y": 150,
+          "sourceName": "goldshop_bg_10",
+          "sourceSize": [
+            720,
+            453
+          ],
+          "size": [
+            720,
+            835
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "flsg1geiuwc",
+          "package": "g1d8o2bx",
+          "id": "n42_myuk",
+          "name": "n42",
+          "x": 0,
+          "y": 984,
+          "sourceName": "hub_bg_7",
+          "sourceSize": [
+            365,
+            139
+          ],
+          "size": [
+            720,
+            139
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "ichk1geiuw1",
+          "package": "g1d8o2bx",
+          "id": "n38_ichk",
+          "name": "n38",
+          "x": 0,
+          "y": 89,
+          "sourceName": "common_title_27",
+          "sourceSize": [
+            296,
+            63
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n39_ichk",
+          "name": "title",
+          "x": 16,
+          "y": 90,
+          "size": [
+            188,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 36,
+            "color": [
+              255,
+              217,
+              0,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                42,
+                28,
+                17,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ws012n",
+          "package": "g1d8o2bx",
+          "id": "n8_kzmr",
+          "name": "goldLabel",
+          "x": 403,
+          "y": 94,
+          "sourceName": "GoldLabel",
+          "sourceSize": [
+            142,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ]
+              ]
+            }
+          ],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "ws012p",
+          "package": "g1d8o2bx",
+          "id": "n11_kzmr",
+          "name": "upgradeBtn",
+          "x": 555,
+          "y": 77,
+          "sourceName": "UpgradeButton",
+          "sourceSize": [
+            159,
+            83
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ]
+              ]
+            }
+          ],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n34_kzmr",
+          "name": "conditionTxt",
+          "x": 309,
+          "y": 102,
+          "size": [
+            278,
+            32
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": true,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "升级条件:  通关地下城3-24",
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "ws012r",
+          "package": "g1d8o2bx",
+          "id": "n36_kzmr",
+          "name": "goBtn",
+          "x": 605,
+          "y": 89,
+          "sourceName": "GoButton",
+          "sourceSize": [
+            90,
+            56
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ]
+              ]
+            }
+          ],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "kjuqbk33x2",
+          "package": "g1d8o2bx",
+          "id": "n28_kzmr",
+          "name": "backBtn",
+          "x": 1,
+          "y": 1003,
+          "sourceName": "BackButton",
+          "sourceSize": [
+            116,
+            96
+          ],
+          "scale": [
+            0.75,
+            0.75
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ]
+              ]
+            }
+          ],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": []
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n37_gbgy",
+          "name": "upgradeEffect",
+          "x": 0,
+          "y": 111,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ichk1geiuw4",
+          "package": "g1d8o2bx",
+          "id": "n40_ichk",
+          "name": "taskCom",
+          "x": 22,
+          "y": 0,
+          "sourceName": "TaskCom",
+          "sourceSize": [
+            367,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "lv",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "bgType",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "0kxajjxc",
+      "id": "nd8u2y",
+      "name": "UpgradeLabel",
+      "width": 172,
+      "height": 184,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 0,
+          "source": "sz18bk34h1",
+          "package": "g1d8o2bx",
+          "id": "n10_ws01",
+          "name": "n10",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_bg_11_3",
+          "sourceSize": [
+            172,
+            167
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n11_ws01",
+          "name": "icon",
+          "x": 46,
+          "y": 40,
+          "size": [
+            86,
+            92
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n14_nd8u",
+          "name": "title",
+          "x": 63,
+          "y": 92,
+          "size": [
+            52,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 24,
+            "color": [
+              83,
+              228,
+              37,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                33,
+                53,
+                27,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk3400",
+          "package": "g1d8o2bx",
+          "id": "n12_nd8u",
+          "name": "n12",
+          "x": 13,
+          "y": 147,
+          "sourceName": "common_bg_5",
+          "sourceSize": [
+            93,
+            37
+          ],
+          "size": [
+            151,
+            37
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            14,
+            10,
+            9,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "0kxajjxc",
+          "id": "n13_nd8u",
+          "name": "name",
+          "x": 27,
+          "y": 146,
+          "size": [
+            124,
+            34
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 24,
+            "color": [
+              255,
+              247,
+              232,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "恢复生命值",
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "p6hibk348j",
+      "name": "HeroHead",
+      "width": 160,
+      "height": 160,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n48_ih3s",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "size": [
+            160,
+            160
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://g1d8o2bxiefhbk33vr",
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "1": "ui://g1d8o2bxiefhbk33vr",
+                "3": "ui://g1d8o2bxkafbbk34ce",
+                "4": "ui://g1d8o2bxkafbbk34cf",
+                "6": "ui://g1d8o2bxfqx3bk34iv"
+              },
+              "default": "ui://g1d8o2bxq2mybk33zz"
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "mm2sbk34q5",
+          "package": "g1d8o2bx",
+          "id": "n49_ih3s",
+          "name": "icon",
+          "x": -33,
+          "y": -34,
+          "sourceName": "HeroHeadMask",
+          "sourceSize": [
+            226,
+            226
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  true
+                ],
+                [
+                  15,
+                  true
+                ],
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "pageController": -1,
+          "instanceControllers": [],
+          "instanceProperties": [],
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "quality",
+          "autoRadio": false,
+          "pages": [
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "3",
+              ""
+            ],
+            [
+              "4",
+              ""
+            ],
+            [
+              "6",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "ivjbbk344d",
+      "name": "HeroLevel",
+      "width": 70,
+      "height": 70,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n1_ivjb",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            70,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": "ui://p5rgfp2divjbbk3448",
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "0": "ui://p5rgfp2divjbbk3448",
+                "1": "ui://p5rgfp2divjbbk3449",
+                "2": "ui://p5rgfp2divjbbk344a",
+                "3": "ui://p5rgfp2divjbbk344b",
+                "4": "ui://p5rgfp2divjbbk344c",
+                "5": "ui://p5rgfp2divjbbk3447"
+              },
+              "default": null
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n2_ivjb",
+          "name": "title",
+          "x": 5,
+          "y": 16,
+          "size": [
+            60,
+            36
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "FangZhengLanTing",
+            "size": 26,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 0,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 2,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "style",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "3",
+              ""
+            ],
+            [
+              "4",
+              ""
+            ],
+            [
+              "5",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "kzmrbk34jg",
+      "name": "HeroTrade",
+      "width": 50,
+      "height": 49,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n33_kzmr",
+          "name": "tradeIcon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            50,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://p5rgfp2do6gobk349z",
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "1": "ui://p5rgfp2do6gobk349u",
+                "2": "ui://p5rgfp2do6gobk349x",
+                "4": "ui://p5rgfp2do6gobk349y",
+                "5": "ui://p5rgfp2do6gobk349z"
+              },
+              "default": "ui://p5rgfp2do6gobk349v"
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "trade",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "4",
+              ""
+            ],
+            [
+              "5",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "u8iy2f",
+      "name": "HeroStar",
+      "width": 40,
+      "height": 40,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n17_u8iy",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            40,
+            40
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://g1d8o2bxd23kbk34g2",
+            "align": 1,
+            "vertical": 0,
+            "fill": 2,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "0": "ui://g1d8o2bxd23kbk34g2",
+                "10": "ui://g1d8o2bxlg48bk34pu",
+                "2": "ui://g1d8o2bx9l26bk344l",
+                "8": "ui://g1d8o2bxu8iybk34ca",
+                "9": "ui://g1d8o2bxu8iybk34c9",
+                "11": "ui://g1d8o2bxlg48bk34pv",
+                "12": "ui://g1d8o2bxlg48bk34pw",
+                "13": "ui://g1d8o2bxlg48bk34px"
+              },
+              "default": "ui://g1d8o2bxppaebk343x"
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "tier",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "10",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "8",
+              ""
+            ],
+            [
+              "9",
+              ""
+            ],
+            [
+              "11",
+              ""
+            ],
+            [
+              "12",
+              ""
+            ],
+            [
+              "13",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "name": "anim",
+          "options": 4,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 0,
+              "name": "icon",
+              "label": null,
+              "duration": 0.5,
+              "ease": 5,
+              "repeat": -1,
+              "yoyo": true,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.5,
+                1.5
+              ],
+              "path": []
+            }
+          ]
+        }
+      ],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "ws012n",
+      "name": "GoldLabel",
+      "width": 142,
+      "height": 48,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 0,
+          "source": "fr4hbk34ci",
+          "package": "g1d8o2bx",
+          "id": "n8_kzmr",
+          "name": "n8",
+          "x": 24,
+          "y": 7,
+          "sourceName": "hub_bg_2",
+          "sourceSize": [
+            37,
+            36
+          ],
+          "size": [
+            118,
+            36
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n9_kzmr",
+          "name": "title",
+          "x": 54,
+          "y": 7,
+          "size": [
+            86,
+            36
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              253,
+              43,
+              43,
+              255
+            ],
+            "align": 0,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 3,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 4,
+              "controller": 0,
+              "values": {
+                "0": [
+                  [
+                    253,
+                    43,
+                    43,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ]
+              },
+              "default": [
+                [
+                  255,
+                  245,
+                  228,
+                  255
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  255
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n10_kzmr",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            48,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": "ui://p5rgfp2diefhbk33w3",
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "enough",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "ws012p",
+      "name": "UpgradeButton",
+      "width": 159,
+      "height": 83,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 0,
+          "source": "ichk1geiuw2",
+          "package": "g1d8o2bx",
+          "id": "n11_kzmr",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "sourceName": "shop_button_8",
+          "sourceSize": [
+            159,
+            83
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n13_gbgy",
+          "name": "effect",
+          "x": 79,
+          "y": 41,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "autoRadio": false,
+          "pages": [
+            [
+              "2",
+              "up"
+            ],
+            [
+              "3",
+              "down"
+            ]
+          ]
+        },
+        {
+          "name": "effect",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "ws012r",
+      "name": "GoButton",
+      "width": 90,
+      "height": 56,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n36_kzmr",
+          "name": "n36",
+          "x": 0,
+          "y": 0,
+          "size": [
+            90,
+            56
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 34,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": true,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "前往",
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "kjuqbk33x2",
+      "name": "BackButton",
+      "width": 116,
+      "height": 96,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 0,
+          "source": "zfoibk342t",
+          "package": "g1d8o2bx",
+          "id": "n1_nve5",
+          "name": "n1",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_button_7",
+          "sourceSize": [
+            116,
+            96
+          ],
+          "size": [
+            116,
+            96
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "up"
+            ],
+            [
+              "1",
+              "down"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "ichk1geiuw4",
+      "name": "TaskCom",
+      "width": 367,
+      "height": 70,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "m407bk34q2",
+          "package": "g1d8o2bx",
+          "id": "n40_ichk",
+          "name": "n40",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_bg_13_2",
+          "sourceSize": [
+            70,
+            70
+          ],
+          "size": [
+            367,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "ichk1geiuw5",
+          "package": "g1d8o2bx",
+          "id": "n43_ichk",
+          "name": "n43",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_bg_13_4",
+          "sourceSize": [
+            70,
+            70
+          ],
+          "size": [
+            367,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "ichk1geiuw3",
+          "package": "g1d8o2bx",
+          "id": "n41_ichk",
+          "name": "n41",
+          "x": 17,
+          "y": 13,
+          "sourceName": "hub_button_14_0",
+          "sourceSize": [
+            36,
+            39
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            165,
+            146,
+            111,
+            255
+          ],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 4,
+              "controller": 0,
+              "values": {
+                "1": [
+                  [
+                    162,
+                    124,
+                    58,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    255
+                  ]
+                ]
+              },
+              "default": [
+                [
+                  165,
+                  146,
+                  111,
+                  255
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  255
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n42_ichk",
+          "name": "title",
+          "x": 63,
+          "y": 18,
+          "size": [
+            284,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              39,
+              19,
+              12,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340e",
+          "package": "g1d8o2bx",
+          "id": "n44_ichk",
+          "name": "n44",
+          "x": 26,
+          "y": 26,
+          "sourceName": "common_icon_4",
+          "sourceSize": [
+            37,
+            31
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "state",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": [
+        {
+          "target": 3,
+          "kinds": [
+            [
+              19,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "mm2sbk34q5",
+      "name": "HeroHeadMask",
+      "width": 226,
+      "height": 226,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n49_ih3s",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            226,
+            226
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 5,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "mm2sbk34q4",
+          "package": "g1d8o2bx",
+          "id": "n51_mm2s",
+          "name": "n51",
+          "x": 0,
+          "y": 0,
+          "sourceName": "hero_head_01",
+          "sourceSize": [
+            226,
+            226
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    }
+  ],
+  "assets": [
+    {
+      "name": "resurrect_bg_1",
+      "url": "ui://0kxajjxcws012t",
+      "source": "tools\\explore-system\\graveyard\\recovery\\extracted-resources\\assets\\data\\ui\\atlas\\graveyard\\graveyard_atlas0.png",
+      "sourceSha256": "9b3fff5e3adeacc20c5077d3a4b3bdbc3de51dc445e089287161e0d5c8f7b1e2",
+      "output": "ui-assets\\resurrect_bg_1.png",
+      "outputSha256": "876030eecb91211a6176745f4a8f21574aea350c75ad56b580bbc1f99b10e914",
+      "size": [
+        330,
+        26
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/resurrect_bg_1.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/resurrect_bg_1.png"
+    },
+    {
+      "name": "resurrect_bg_2",
+      "url": "ui://0kxajjxcws012u",
+      "source": "tools\\explore-system\\graveyard\\recovery\\extracted-resources\\assets\\data\\ui\\atlas\\graveyard\\graveyard_atlas0.png",
+      "sourceSha256": "9b3fff5e3adeacc20c5077d3a4b3bdbc3de51dc445e089287161e0d5c8f7b1e2",
+      "output": "ui-assets\\resurrect_bg_2.png",
+      "outputSha256": "cbe24d062cf8797fbb17d9af6b421ac3e36e087f5b4808b144818a81b75e0584",
+      "size": [
+        330,
+        26
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/resurrect_bg_2.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/resurrect_bg_2.png"
+    },
+    {
+      "name": "Function_13",
+      "url": "ui://14pwp6qnnd8u1",
+      "source": "extracted-resources\\fairygui\\FunctionIcon\\FunctionIcon\\Function_13.png",
+      "sourceSha256": "a7f4bfd011cb034ae4ed44ae29f06077a7a628c420f0fa7fad1230a0098bb144",
+      "output": "ui-assets\\Function_13.png",
+      "outputSha256": "e8a472f4ac5dd668faf8d4a46c600d5078d3253bab972f7241f7b641c5a55046",
+      "size": [
+        86,
+        92
+      ],
+      "offset": [
+        3,
+        10
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/Function_13.png",
+      "reusePath": null
+    },
+    {
+      "name": "Function_14",
+      "url": "ui://14pwp6qnnd8u2",
+      "source": "extracted-resources\\fairygui\\FunctionIcon\\FunctionIcon\\Function_14.png",
+      "sourceSha256": "cf1e6c624a8158397be9d304c703a3c234510cc596aba4cb48ca668ff32bb616",
+      "output": "ui-assets\\Function_14.png",
+      "outputSha256": "8970e2fe0b1570a56459ef86b754afd773b853d30875f14e918602ae566875df",
+      "size": [
+        86,
+        92
+      ],
+      "offset": [
+        1,
+        7
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/Function_14.png",
+      "reusePath": null
+    },
+    {
+      "name": "hub_bg_17",
+      "url": "ui://1pyb9685hjkabk34ce",
+      "source": "extracted-resources\\fairygui\\Main\\Images\\hub_bg_17.png",
+      "sourceSha256": "0685078e879bb1cf3ff3e35ebb8aa4d640cfa626eef75c096fb2482faf0f775d",
+      "output": "ui-assets\\hub_bg_17.png",
+      "outputSha256": "a389ee93a212a9a7ed950eea22299880b0f8edde456b989a470bc41eb0d9357c",
+      "size": [
+        59,
+        67
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17.png"
+    },
+    {
+      "name": "hub_bg_17_0",
+      "url": "ui://1pyb9685hjkabk34cg",
+      "source": "extracted-resources\\fairygui\\Main\\Images\\hub_bg_17_0.png",
+      "sourceSha256": "fd97dd93e9aa5c0e8d4ade8506eadd7f38de07ae9fcade7cadaf836b50c4604b",
+      "output": "ui-assets\\hub_bg_17_0.png",
+      "outputSha256": "8b3f57a98ef04fc711be6cc3de604045f9fca1247777cc47cb20f038d48fcd5a",
+      "size": [
+        55,
+        55
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17_0.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17_0.png"
+    },
+    {
+      "name": "hub_bg_17_1",
+      "url": "ui://1pyb9685hjkabk34ch",
+      "source": "extracted-resources\\fairygui\\Main\\Images\\hub_bg_17_1.png",
+      "sourceSha256": "dd87362cd551dcf91a05572ad98c024df7460c402bb61f1d91de0c7443ff6c5c",
+      "output": "ui-assets\\hub_bg_17_1.png",
+      "outputSha256": "2ad7a65af99d3e8007946c413d5c2706f8f78e63ac1d5b976f0c19e2fc7529b2",
+      "size": [
+        55,
+        55
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17_1.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17_1.png"
+    },
+    {
+      "name": "hub_bg_17_2",
+      "url": "ui://1pyb9685hjkabk34ci",
+      "source": "extracted-resources\\fairygui\\Main\\Images\\hub_bg_17_2.png",
+      "sourceSha256": "fb5691d321dfe29ce6470ff6d086ecfd1c34bb38bb34fe9a5fa6d95b3413d6c2",
+      "output": "ui-assets\\hub_bg_17_2.png",
+      "outputSha256": "0d9ef3d064d9d7fa35c5ce0bf9cbaf21f7d4961472f61489627ba196fe093b78",
+      "size": [
+        55,
+        55
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17_2.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17_2.png"
+    },
+    {
+      "name": "hub_bg_17_3",
+      "url": "ui://1pyb9685hjkabk34cj",
+      "source": "extracted-resources\\fairygui\\Main\\Images\\hub_bg_17_3.png",
+      "sourceSha256": "365eb58c6767cb4c405da5815c7e9422e12b4837652ba87d9a3a941e389475f6",
+      "output": "ui-assets\\hub_bg_17_3.png",
+      "outputSha256": "141a14fd49b821bdfd0bfd36e65fa10d52c033b63b263c00af5a146ba43c54cb",
+      "size": [
+        59,
+        67
+      ],
+      "offset": [
+        1,
+        16
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17_3.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17_3.png"
+    },
+    {
+      "name": "hub_bg_17_4",
+      "url": "ui://1pyb9685hjkabk34ck",
+      "source": "extracted-resources\\fairygui\\Main\\Images\\hub_bg_17_4.png",
+      "sourceSha256": "3996c6a46f9af7e29134eaad1f8c3a5257de5c05ed85d18e007ac52f0e03ccdc",
+      "output": "ui-assets\\hub_bg_17_4.png",
+      "outputSha256": "bfab010e6affaa7ca09c3a6fd8cd927c0b5d499b1ff1e12d49617b95d3f21bd1",
+      "size": [
+        59,
+        67
+      ],
+      "offset": [
+        12,
+        12
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17_4.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17_4.png"
+    },
+    {
+      "name": "hub_bg_17_5",
+      "url": "ui://1pyb9685hjkabk34cl",
+      "source": "extracted-resources\\fairygui\\Main\\Images\\hub_bg_17_5.png",
+      "sourceSha256": "77546fd40cc150da6128b209ea376c32d21cb615165a2b675d328bb46fc45652",
+      "output": "ui-assets\\hub_bg_17_5.png",
+      "outputSha256": "886ea5b9148ac5ed6abad81a148257e44fda735ec8e89409427c3ce52a2a85e4",
+      "size": [
+        59,
+        67
+      ],
+      "offset": [
+        15,
+        14
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17_5.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_17_5.png"
+    },
+    {
+      "name": "common_icon_10_0",
+      "url": "ui://g1d8o2bx9l26bk344l",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_icon_10_0.png",
+      "sourceSha256": "c2bcfde39a7485523c44c57023ec87cc736251020874f6b5fe17fe1fff6730ca",
+      "output": "ui-assets\\common_icon_10_0.png",
+      "outputSha256": "05130188228f81c7b050f8976d887e6bab5034a45886ef87167abfbbe946caad",
+      "size": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Common/Icons/common_icon_10_0.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_icon_10_0.png"
+    },
+    {
+      "name": "common_bg_9_1",
+      "url": "ui://g1d8o2bxa1zxbk34cz",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_9_1.png",
+      "sourceSha256": "55cc7ba568c6ba7af5ade093cf84113adefe4e901ed29290e1aa635247f007da",
+      "output": "ui-assets\\common_bg_9_1.png",
+      "outputSha256": "b977135b97ca5e1ddae0de6bb5e177ae87798fd9cbf42711ee7623d5205faeca",
+      "size": [
+        374,
+        417
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        180,
+        194,
+        11,
+        30
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_9_1.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_bg_9_1.png"
+    },
+    {
+      "name": "common_button_10",
+      "url": "ui://g1d8o2bxbwitbk343a",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_button_10.png",
+      "sourceSha256": "c24906f95a2741fac5f60399e53f2dea365a494cc187de7d8ba08116e92e0528",
+      "output": "ui-assets\\common_button_10.png",
+      "outputSha256": "e89b98fd87e3aa45c89396067d618e12901fef0d26361f8f0fa74de47afce765",
+      "size": [
+        44,
+        47
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_button_10.png",
+      "reusePath": null
+    },
+    {
+      "name": "common_icon_10_3",
+      "url": "ui://g1d8o2bxd23kbk34g2",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_icon_10_3.png",
+      "sourceSha256": "1ed3b79c77d6e043e283626a092c15e511fad46b1635dcb70e5008cd0bb46478",
+      "output": "ui-assets\\common_icon_10_3.png",
+      "outputSha256": "1fba45e8f834b32b4a0e82b693f5617bc04aab3b3b26be1f803c5b62a38ed81b",
+      "size": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Common/Icons/common_icon_10_3.png",
+      "reusePath": "Assets/Data/Widgets/Blacksmith/Images/common_icon_10_3.png"
+    },
+    {
+      "name": "common_line_3",
+      "url": "ui://g1d8o2bxd23kbk34g5",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_line_3.png",
+      "sourceSha256": "719b1bdcceda75e68e1e36be833a152618bf85ee74ddb0cec749069ed26f723a",
+      "output": "ui-assets\\common_line_3.png",
+      "outputSha256": "5ae441b6fdc0a6f633007d721ffbd8c14268579de68343ed7c387dc6d4c1cae8",
+      "size": [
+        47,
+        16
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_line_3.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/common_line_3.png"
+    },
+    {
+      "name": "common_bg_26",
+      "url": "ui://g1d8o2bxdlfobk3444",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_26.png",
+      "sourceSha256": "bcc3988eaaf0073cfe0ae9726172c03849cedb705018f1cb4599dd5d6ddd3ce1",
+      "output": "ui-assets\\common_bg_26.png",
+      "outputSha256": "bcc3988eaaf0073cfe0ae9726172c03849cedb705018f1cb4599dd5d6ddd3ce1",
+      "size": [
+        240,
+        41
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        76,
+        15,
+        10,
+        7
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_26.png",
+      "reusePath": "Assets/Data/Widgets/Recruit/Call/common_bg_26.png"
+    },
+    {
+      "name": "goldshop_bg_10",
+      "url": "ui://g1d8o2bxf7wjbk342b",
+      "source": "extracted-resources\\fairygui\\Common\\images\\goldshop_bg_10.png",
+      "sourceSha256": "6a227d06249addac23e1ab00ac053eb07256f6be8003fb0133669ee6afc46558",
+      "output": "ui-assets\\goldshop_bg_10.png",
+      "outputSha256": "6a227d06249addac23e1ab00ac053eb07256f6be8003fb0133669ee6afc46558",
+      "size": [
+        720,
+        453
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        180,
+        222,
+        360,
+        117
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/goldshop_bg_10.png",
+      "reusePath": "Assets/Data/Widgets/Shop/Images/goldshop_bg_10.png"
+    },
+    {
+      "name": "common_bg_18",
+      "url": "ui://g1d8o2bxf9yhbk3431",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_18.png",
+      "sourceSha256": "ad68a365237192b95cd602033f5bd8693f4f57f152f0ee6725ba99dd438e7144",
+      "output": "ui-assets\\common_bg_18.png",
+      "outputSha256": "ad68a365237192b95cd602033f5bd8693f4f57f152f0ee6725ba99dd438e7144",
+      "size": [
+        385,
+        180
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        189,
+        156,
+        8,
+        9
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_18.png",
+      "reusePath": "Assets/Data/Widgets/Shop/Images/common_bg_18.png"
+    },
+    {
+      "name": "hub_bg_7",
+      "url": "ui://g1d8o2bxflsg1geiuwc",
+      "source": "extracted-resources\\fairygui\\Common\\images\\hub_bg_7.png",
+      "sourceSha256": "2b8bb3c8c58a8c40558465ac1f0465146088cc413de9580a18d2312d15275343",
+      "output": "ui-assets\\hub_bg_7.png",
+      "outputSha256": "2b8bb3c8c58a8c40558465ac1f0465146088cc413de9580a18d2312d15275343",
+      "size": [
+        365,
+        139
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        186,
+        52,
+        5,
+        11
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_7.png",
+      "reusePath": "Assets/Data/Widgets/Recruit/Call/hub_bg_7.png"
+    },
+    {
+      "name": "common_bg_4_3",
+      "url": "ui://g1d8o2bxfqx3bk34iv",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_4_3.png",
+      "sourceSha256": "6ff40321aa82d35b813de23b5ad52069ac6b9bf7f7e0d5eceab0ec904442ea15",
+      "output": "ui-assets\\common_bg_4_3.png",
+      "outputSha256": "905fddb9684a97f6473187e5b804b42ad371b364bf2912797fd3e8dcdd56bb3c",
+      "size": [
+        160,
+        160
+      ],
+      "offset": [
+        9,
+        9
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_4_3.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/common_bg_4_3.png"
+    },
+    {
+      "name": "hub_bg_2",
+      "url": "ui://g1d8o2bxfr4hbk34ci",
+      "source": "extracted-resources\\fairygui\\Common\\images\\hub_bg_2.png",
+      "sourceSha256": "8cb1403e04a1aeacca185ac51c29934b4a009985ba15e954120fec5e9cf66cf2",
+      "output": "ui-assets\\hub_bg_2.png",
+      "outputSha256": "484b960b93f5ad0238ee0e3eea24783980d8f644cbe7ffb8a31ce6b924cbdab6",
+      "size": [
+        37,
+        36
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        9,
+        0,
+        8,
+        36
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_2.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/hub_bg_2.png"
+    },
+    {
+      "name": "common_title_27",
+      "url": "ui://g1d8o2bxichk1geiuw1",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_title_27.png",
+      "sourceSha256": "a77bf071240f278ff3af8760c726f16d14c8b7fc5c6237146e881158b573b271",
+      "output": "ui-assets\\common_title_27.png",
+      "outputSha256": "1af282d70e1bb17a2d41a85f04f966dc0380361a8ab73e03396b7bf1099b2e21",
+      "size": [
+        296,
+        63
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        102,
+        15,
+        6,
+        30
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_title_27.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/common_title_27.png"
+    },
+    {
+      "name": "shop_button_8",
+      "url": "ui://g1d8o2bxichk1geiuw2",
+      "source": "extracted-resources\\fairygui\\Common\\images\\shop_button_8.png",
+      "sourceSha256": "2bb885086f9657b664fb72f06f2fde552bff0b7541c024b2cdaf9fda5f692484",
+      "output": "ui-assets\\shop_button_8.png",
+      "outputSha256": "c6908007784d0d8e83c76239c866e4c25bb252a3724d0d1445ec135f16ae596b",
+      "size": [
+        159,
+        83
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/shop_button_8.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/shop_button_8.png"
+    },
+    {
+      "name": "hub_button_14_0",
+      "url": "ui://g1d8o2bxichk1geiuw3",
+      "source": "extracted-resources\\fairygui\\Common\\images\\hub_button_14_0.png",
+      "sourceSha256": "275ec2f7b39efed19b90202cfd38384048a414142a013ad4c1a646f03fb8355b",
+      "output": "ui-assets\\hub_button_14_0.png",
+      "outputSha256": "b29f97786eeeadcf083885a75a9238b582be432ee2ce1507395fbcf5afdddf85",
+      "size": [
+        36,
+        39
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hub_button_14_0.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/hub_button_14_0.png"
+    },
+    {
+      "name": "common_bg_13_4",
+      "url": "ui://g1d8o2bxichk1geiuw5",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_13_4.png",
+      "sourceSha256": "48b91e3b5c9d8760650ca8c3018b219cd57a22c0b7f20e9769d8a39a9e0f61af",
+      "output": "ui-assets\\common_bg_13_4.png",
+      "outputSha256": "cb746a8450bccd0cd5e5976520ecf08be0b66e2540688af69b843264d20be734",
+      "size": [
+        70,
+        70
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        34,
+        32,
+        3,
+        6
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_13_4.png",
+      "reusePath": "Assets/Data/Widgets/Battle/Images/common_bg_13_4.png"
+    },
+    {
+      "name": "common_bg_4",
+      "url": "ui://g1d8o2bxiefhbk33vr",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_4.png",
+      "sourceSha256": "b626c7cd8c088c6aad7109349854afc7b1e8475231658b3211a1a55cebfb597a",
+      "output": "ui-assets\\common_bg_4.png",
+      "outputSha256": "5313a821ebc67a4cebb2617fd169b9a0547363cd4c20ac77c6d7ff6b7e0cfad7",
+      "size": [
+        160,
+        160
+      ],
+      "offset": [
+        9,
+        9
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_4.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/common_bg_4.png"
+    },
+    {
+      "name": "common_title_21",
+      "url": "ui://g1d8o2bxih3sbk34go",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_title_21.png",
+      "sourceSha256": "07cef2324ca50aa49d4561439541198e9cefa12db145f184e6b3df71547ad560",
+      "output": "ui-assets\\common_title_21.png",
+      "outputSha256": "10f5e1acecd1681e454c31b2d7b2a1fbd64b56a1639814b05885cb15d834d4a5",
+      "size": [
+        408,
+        66
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        204,
+        16,
+        7,
+        32
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_title_21.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_title_21.png"
+    },
+    {
+      "name": "common_bg_4_1",
+      "url": "ui://g1d8o2bxkafbbk34ce",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_4_1.png",
+      "sourceSha256": "cd1f91e665b4ec1f0d3bba671a0596697096968d785c048267237f8609a7328e",
+      "output": "ui-assets\\common_bg_4_1.png",
+      "outputSha256": "1692041cc45f83f3aa079737c1901cebe3f90d2a08e3869bd3b957f5723a165e",
+      "size": [
+        160,
+        160
+      ],
+      "offset": [
+        9,
+        9
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_4_1.png",
+      "reusePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png"
+    },
+    {
+      "name": "common_bg_4_2",
+      "url": "ui://g1d8o2bxkafbbk34cf",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_4_2.png",
+      "sourceSha256": "77fdfe09d4282fdb1f64d21744b8bcff52f9e13dbcba82cb67cbe2a1e5ee9e7b",
+      "output": "ui-assets\\common_bg_4_2.png",
+      "outputSha256": "389f8b4467d83a30494f891480b7b5e8bba4b3f1b16f98281ab1ff5389dc09f1",
+      "size": [
+        160,
+        160
+      ],
+      "offset": [
+        9,
+        9
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_4_2.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/common_bg_4_2.png"
+    },
+    {
+      "name": "common_icon_10_4",
+      "url": "ui://g1d8o2bxlg48bk34pu",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_icon_10_4.png",
+      "sourceSha256": "942640484ff266fd46f6a32df8602a78ffcc5df9dce8085148438af9bd74ae05",
+      "output": "ui-assets\\common_icon_10_4.png",
+      "outputSha256": "89d4a90f68c6a3412600fad5233e54af8ff44b494827181c48c178f6d40b6918",
+      "size": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Common/Icons/common_icon_10_4.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_icon_10_4.png"
+    },
+    {
+      "name": "common_icon_10_5",
+      "url": "ui://g1d8o2bxlg48bk34pv",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_icon_10_5.png",
+      "sourceSha256": "3d060ae7ae830ef9aaf50c36b23e702a7a88f0b569d0d59d9d510b7655091dbf",
+      "output": "ui-assets\\common_icon_10_5.png",
+      "outputSha256": "c48c257caa80c7b273278145fbc00f8dbbe79f693ccd2adfa2a153502619f1bc",
+      "size": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Common/Icons/common_icon_10_5.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_icon_10_5.png"
+    },
+    {
+      "name": "common_icon_10_6",
+      "url": "ui://g1d8o2bxlg48bk34pw",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_icon_10_6.png",
+      "sourceSha256": "651cea1c2bbc0c84b1380ae90fb3a31d1a9afd400cb8c804f50ce25e4e96a1ef",
+      "output": "ui-assets\\common_icon_10_6.png",
+      "outputSha256": "a8889633a077190b789a24c28c6efcfb8097865ec197a1ac32149ef8702d4520",
+      "size": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Common/Icons/common_icon_10_6.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_icon_10_6.png"
+    },
+    {
+      "name": "common_icon_10_7",
+      "url": "ui://g1d8o2bxlg48bk34px",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_icon_10_7.png",
+      "sourceSha256": "331ef36a725a1e7ed82fada4fcaeba7b18e4070ead1b40aae42c36fe5ba46488",
+      "output": "ui-assets\\common_icon_10_7.png",
+      "outputSha256": "527875b261ccab66f30497552d969cf1e54fa9b9fa1517d4391665d8e794bae1",
+      "size": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Common/Icons/common_icon_10_7.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_icon_10_7.png"
+    },
+    {
+      "name": "common_bg_11",
+      "url": "ui://g1d8o2bxlhvtbk33wv",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_11.png",
+      "sourceSha256": "a5e99be93f4a144836426e84aa7845e67c28922bd0a37a303d3a06d0d70c71be",
+      "output": "ui-assets\\common_bg_11.png",
+      "outputSha256": "9e1fd4c059f80b8e40d2af33b3397c7ff5355ced046030602fccde7e82af8f64",
+      "size": [
+        168,
+        127
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        75,
+        56,
+        25,
+        11
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_11.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/common_bg_11.png"
+    },
+    {
+      "name": "common_bg_13_2",
+      "url": "ui://g1d8o2bxm407bk34q2",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_13_2.png",
+      "sourceSha256": "dcb8dfd48175be7c76510bbaf75237900c5a92a58b5dcf73ea2f4cc52b7e62df",
+      "output": "ui-assets\\common_bg_13_2.png",
+      "outputSha256": "55fdebf451c5116c00cb27933b877662eb552528b0c0b6e164d61fe2dea0a019",
+      "size": [
+        70,
+        70
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        34,
+        31,
+        3,
+        5
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_13_2.png",
+      "reusePath": "Assets/Data/Widgets/Battle/Images/common_bg_13_2.png"
+    },
+    {
+      "name": "hero_head_01",
+      "url": "ui://g1d8o2bxmm2sbk34q4",
+      "source": "extracted-resources\\fairygui\\Common\\images\\hero_head_01.png",
+      "sourceSha256": "38f66fbb0b499e15cad49a06606c9c72d489827f80142a18365b5bae06399bbf",
+      "output": "ui-assets\\hero_head_01.png",
+      "outputSha256": "615d27faca940a369d4571d83ff749648c0c74301408f01eab56718be19bbc7a",
+      "size": [
+        226,
+        226
+      ],
+      "offset": [
+        53,
+        57
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hero_head_01.png",
+      "reusePath": "Assets/Data/Widgets/Blacksmith/Images/hero_head_01.png"
+    },
+    {
+      "name": "common_title_14",
+      "url": "ui://g1d8o2bxnve5bk3493",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_title_14.png",
+      "sourceSha256": "b1c2404a2f3e01f8c6e40213f20b4ce183d07129e764f8d797e64c07919dc8d0",
+      "output": "ui-assets\\common_title_14.png",
+      "outputSha256": "8ef45e1e24c180e5a2f87a202cdf3001e681245a8887e397af440ec2388128d4",
+      "size": [
+        720,
+        125
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_title_14.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/common_title_14.png"
+    },
+    {
+      "name": "common_button_5_0",
+      "url": "ui://g1d8o2bxnve5bk3498",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_button_5_0.png",
+      "sourceSha256": "c51320b3f2f6e88541f9ecec707003ebfee2beda5d041040dda38b94796d7923",
+      "output": "ui-assets\\common_button_5_0.png",
+      "outputSha256": "46ce3aae8ceaa5167113a4166091629b40eefdc938989f86dc7b4659cdc11277",
+      "size": [
+        211,
+        111
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_button_5_0.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/common_button_5_0.png"
+    },
+    {
+      "name": "common_icon_10",
+      "url": "ui://g1d8o2bxppaebk343x",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_icon_10.png",
+      "sourceSha256": "fe5afa1b6d78c4e57cb6197691d8c5ad5bfd8f389909ddf4d51d6a974323ee74",
+      "output": "ui-assets\\common_icon_10.png",
+      "outputSha256": "47ee2d03eac23593642bd53c9848288522da36c696f1b3f9569813df55ee7055",
+      "size": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Common/Icons/common_icon_10.png",
+      "reusePath": "Assets/Data/Widgets/Blacksmith/Images/common_icon_10.png"
+    },
+    {
+      "name": "common_bg_4_0",
+      "url": "ui://g1d8o2bxq2mybk33zz",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_4_0.png",
+      "sourceSha256": "56eb089fc5b0f1a08d107ac780c56f09adf1d4f1c7734371de1b0ba5aa6e0db4",
+      "output": "ui-assets\\common_bg_4_0.png",
+      "outputSha256": "481157b174230cedd695e0a8ef52dd8dff679aa9d3d0289fca0790b7f7fcd397",
+      "size": [
+        160,
+        160
+      ],
+      "offset": [
+        9,
+        9
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_4_0.png",
+      "reusePath": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_0.png"
+    },
+    {
+      "name": "common_bg_5",
+      "url": "ui://g1d8o2bxq2mybk3400",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_5.png",
+      "sourceSha256": "bf416ccfe97e4e07f34fe82723ff6909f18140ffb42fe089ef2f128806d41ce3",
+      "output": "ui-assets\\common_bg_5.png",
+      "outputSha256": "270640f7f22ed6c1f17f8a2e62eea51ddb765420fffaa0904311702433b16d92",
+      "size": [
+        93,
+        37
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        51,
+        0,
+        4,
+        37
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_5.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/common_bg_5.png"
+    },
+    {
+      "name": "common_bg_6",
+      "url": "ui://g1d8o2bxq2mybk3401",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_6.png",
+      "sourceSha256": "420ea8848e3841c63e83bc46f1ca6ea1e07633df9281ba9bffd5b374f887aa42",
+      "output": "ui-assets\\common_bg_6.png",
+      "outputSha256": "b963f294d73fb916cd22cf8e618a421ad1bc8d5148d25760ec8613248b34b99d",
+      "size": [
+        68,
+        68
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        27,
+        29,
+        6,
+        7
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_6.png",
+      "reusePath": "Assets/Data/Widgets/Battle/Images/common_bg_6.png"
+    },
+    {
+      "name": "common_bg_8",
+      "url": "ui://g1d8o2bxq2mybk3403",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_8.png",
+      "sourceSha256": "35881e1265dfa880b26b09f319ff06e3fbc7e1d560070ee5cd2a749f74bbd6ba",
+      "output": "ui-assets\\common_bg_8.png",
+      "outputSha256": "38c96698c810d0f1ea1a5a033c9c6e964ef65e96f069d6df9784bac9a5a15f14",
+      "size": [
+        102,
+        100
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        57,
+        44,
+        8,
+        5
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_8.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/common_bg_8.png"
+    },
+    {
+      "name": "common_button_1",
+      "url": "ui://g1d8o2bxq2mybk3406",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_button_1.png",
+      "sourceSha256": "003cbf2933c58949154a202f30eeac80f0f34822692e0c48b4acfef242e4f164",
+      "output": "ui-assets\\common_button_1.png",
+      "outputSha256": "3ea53ac214b2e24077f2cff04bf8d34d57d8383abfcd6bd4a930bb2ab9c87253",
+      "size": [
+        80,
+        85
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_button_1.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_button_1.png"
+    },
+    {
+      "name": "common_icon_4",
+      "url": "ui://g1d8o2bxq2mybk340e",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_icon_4.png",
+      "sourceSha256": "9056a27075085bce1bc7264ac5a9ce044eabb3b89d708cb28d665642a7f91c7b",
+      "output": "ui-assets\\common_icon_4.png",
+      "outputSha256": "d8016a50ca528c4a3b70bad1cfd966940d71608c466bd055f28471c856e1c99d",
+      "size": [
+        37,
+        31
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Common/Icons/common_icon_4.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_icon_4.png"
+    },
+    {
+      "name": "common_line_2",
+      "url": "ui://g1d8o2bxq2mybk340h",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_line_2.png",
+      "sourceSha256": "4593b5479f73ca1461a531e5bc6795f3c70054bac646b32a300ea1877156d4e1",
+      "output": "ui-assets\\common_line_2.png",
+      "outputSha256": "38423c52fc8993df6bec2ed0d798478b49d5aa870d2cbfd73b0a4b779a248c41",
+      "size": [
+        76,
+        16
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        50,
+        0,
+        7,
+        16
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_line_2.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_line_2.png"
+    },
+    {
+      "name": "common_icon_19",
+      "url": "ui://g1d8o2bxql4nbk348l",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_icon_19.png",
+      "sourceSha256": "9df35876176a8eafac415d093dbb97d159f0e002f44a1e081da661a225989b3b",
+      "output": "ui-assets\\common_icon_19.png",
+      "outputSha256": "1955082da8ab2d0a66bc5b9b337de5f92fd5df828d1888aa7367cd919cb68b40",
+      "size": [
+        29,
+        28
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Common/Icons/common_icon_19.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_icon_19.png"
+    },
+    {
+      "name": "common_bg_11_3",
+      "url": "ui://g1d8o2bxsz18bk34h1",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_11_3.png",
+      "sourceSha256": "6fa3ae7ca9a16f831b7d3d7c3ed18ca9dd373b7173a702f917f787c1266e3366",
+      "output": "ui-assets\\common_bg_11_3.png",
+      "outputSha256": "1cb18825ff21c3f258f897de055ba8969f09d75bc1057f5ec9a7b1e14e125f3d",
+      "size": [
+        172,
+        167
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_11_3.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/common_bg_11_3.png"
+    },
+    {
+      "name": "common_bg_26_0",
+      "url": "ui://g1d8o2bxtapbbk34ag",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_bg_26_0.png",
+      "sourceSha256": "ced6c4c6eb221572d7b00cb6196f11f137aa9acd291a22a674fd9531249f0437",
+      "output": "ui-assets\\common_bg_26_0.png",
+      "outputSha256": "1ff293ce3de8f76d230372d566bbdb8f51fcaf53ed905331adcb67f39161c04b",
+      "size": [
+        10,
+        283
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_bg_26_0.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_bg_26_0.png"
+    },
+    {
+      "name": "common_icon_10_2",
+      "url": "ui://g1d8o2bxu8iybk34c9",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_icon_10_2.png",
+      "sourceSha256": "952df1cf7314fd4c7ea264994ccd778df9331161f2ec1f593c76ddd47313850d",
+      "output": "ui-assets\\common_icon_10_2.png",
+      "outputSha256": "6d706e38a9f62e0957c64fd6dc44e7ae43ca8b2e8dd001184307a9c85279ddf0",
+      "size": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Common/Icons/common_icon_10_2.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_icon_10_2.png"
+    },
+    {
+      "name": "common_icon_10_1",
+      "url": "ui://g1d8o2bxu8iybk34ca",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_icon_10_1.png",
+      "sourceSha256": "3bed49fdb0699a2660b2e295e196220be3276da3c6603288bfe2c9233342aab7",
+      "output": "ui-assets\\common_icon_10_1.png",
+      "outputSha256": "89f53a729f73dceb504f4382718a63ee85f583e85781bf85bcb3ed91f042e019",
+      "size": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Common/Icons/common_icon_10_1.png",
+      "reusePath": "Assets/Data/Widgets/Common/Icons/common_icon_10_1.png"
+    },
+    {
+      "name": "shop_bg_1",
+      "url": "ui://g1d8o2bxws012l",
+      "source": "extracted-resources\\fairygui\\Common\\images\\shop_bg_1.png",
+      "sourceSha256": "9d19c5f2f390cc88ed878cfb1a6cfa414017d91ed0b64578117ed886bf068b69",
+      "output": "ui-assets\\shop_bg_1.png",
+      "outputSha256": "9d19c5f2f390cc88ed878cfb1a6cfa414017d91ed0b64578117ed886bf068b69",
+      "size": [
+        104,
+        63
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 1,
+      "scale9Grid": [
+        26,
+        30,
+        12,
+        15
+      ],
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/shop_bg_1.png",
+      "reusePath": "Assets/Data/Widgets/Shop/Images/shop_bg_1.png"
+    },
+    {
+      "name": "common_button_7",
+      "url": "ui://g1d8o2bxzfoibk342t",
+      "source": "extracted-resources\\fairygui\\Common\\images\\common_button_7.png",
+      "sourceSha256": "bb1c9b5e6a62b62ede3f3c12c365a0d94d9d7e4b87f9e34a5b1364c42441cfb9",
+      "output": "ui-assets\\common_button_7.png",
+      "outputSha256": "dd9916a7556b895e03242703dde96032db2ba11a23848d9c8c80097e33a4313e",
+      "size": [
+        116,
+        96
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/common_button_7.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/common_button_7.png"
+    },
+    {
+      "name": "small_gold",
+      "url": "ui://p5rgfp2diefhbk33w3",
+      "source": "extracted-resources\\fairygui\\CommonIcon\\small_gold.png",
+      "sourceSha256": "5f87b0a72f39dfeb5a4a06e0b0be06e4b14a5aa2b71332033f43a545f121a55d",
+      "output": "ui-assets\\small_gold.png",
+      "outputSha256": "a0f3480dc460d3ba39a17b9ef842a3c7834ddba47379f8532a1a31c0558a12b2",
+      "size": [
+        48,
+        48
+      ],
+      "offset": [
+        0,
+        1
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/small_gold.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/small_gold.png"
+    },
+    {
+      "name": "yxpz_icon_6",
+      "url": "ui://p5rgfp2divjbbk3447",
+      "source": "extracted-resources\\fairygui\\CommonIcon\\yxpz_icon_6.png",
+      "sourceSha256": "80c8e433548fbe09b14f6b37b7cadc71437284819ed9abe4f76ccf299455bd2e",
+      "output": "ui-assets\\yxpz_icon_6.png",
+      "outputSha256": "8468b972c2e8a494a960382e9a3fd175f17ad81d5fd0eff848c6708af7cd35e5",
+      "size": [
+        70,
+        70
+      ],
+      "offset": [
+        2,
+        1
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/yxpz_icon_6.png",
+      "reusePath": "Assets/Data/Widgets/Battle/MemberHud/yxpz_icon_6.png"
+    },
+    {
+      "name": "yxpz_icon_1",
+      "url": "ui://p5rgfp2divjbbk3448",
+      "source": "extracted-resources\\fairygui\\CommonIcon\\yxpz_icon_1.png",
+      "sourceSha256": "c24eb8c6d5c8a942ca84224331d9120c791e53aaf8c4f755f62a28592dac74d5",
+      "output": "ui-assets\\yxpz_icon_1.png",
+      "outputSha256": "ead2409758789167d5ef25acbe25dc52a49bcc1540c1cb37b4019698988c89e3",
+      "size": [
+        70,
+        70
+      ],
+      "offset": [
+        8,
+        9
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/yxpz_icon_1.png",
+      "reusePath": "Assets/Data/Widgets/Blacksmith/Images/yxpz_icon_1.png"
+    },
+    {
+      "name": "yxpz_icon_2",
+      "url": "ui://p5rgfp2divjbbk3449",
+      "source": "extracted-resources\\fairygui\\CommonIcon\\yxpz_icon_2.png",
+      "sourceSha256": "4f15761ba6e85a7b6245f3e8172d11402b1c9abb0792d0eb0c76a5f443f25c71",
+      "output": "ui-assets\\yxpz_icon_2.png",
+      "outputSha256": "494a1a8865bad4d32d26593cb0500b8117ecab2c44576ae3060d6ac62d8c6a23",
+      "size": [
+        70,
+        70
+      ],
+      "offset": [
+        8,
+        9
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/yxpz_icon_2.png",
+      "reusePath": "Assets/Data/Widgets/Battle/MemberHud/yxpz_icon_2.png"
+    },
+    {
+      "name": "yxpz_icon_3",
+      "url": "ui://p5rgfp2divjbbk344a",
+      "source": "extracted-resources\\fairygui\\CommonIcon\\yxpz_icon_3.png",
+      "sourceSha256": "7a2d480f72eebbe249fb7cefe19f536a911fc831c0f832dd1cda949559421119",
+      "output": "ui-assets\\yxpz_icon_3.png",
+      "outputSha256": "d5158361bf2140f646af669756a652d00ded996feab76e62d41bec92efc5ab54",
+      "size": [
+        70,
+        70
+      ],
+      "offset": [
+        8,
+        9
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/yxpz_icon_3.png",
+      "reusePath": "Assets/Data/Widgets/Battle/MemberHud/yxpz_icon_3.png"
+    },
+    {
+      "name": "yxpz_icon_4",
+      "url": "ui://p5rgfp2divjbbk344b",
+      "source": "extracted-resources\\fairygui\\CommonIcon\\yxpz_icon_4.png",
+      "sourceSha256": "afa5374f3aea5c660a5035146b822cd0649433b11d24a46f1d804cf01ba866f5",
+      "output": "ui-assets\\yxpz_icon_4.png",
+      "outputSha256": "f02e406c68193b083ba7f1b76f76ccd89e5d1d39f07126e068235953e65cd9cc",
+      "size": [
+        70,
+        70
+      ],
+      "offset": [
+        3,
+        9
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/yxpz_icon_4.png",
+      "reusePath": "Assets/Data/Widgets/Battle/MemberHud/yxpz_icon_4.png"
+    },
+    {
+      "name": "yxpz_icon_5",
+      "url": "ui://p5rgfp2divjbbk344c",
+      "source": "extracted-resources\\fairygui\\CommonIcon\\yxpz_icon_5.png",
+      "sourceSha256": "82498240a28b523d45f8b3923a4f8f8536d0c9f030a7bd2768b62c4c0132e1b5",
+      "output": "ui-assets\\yxpz_icon_5.png",
+      "outputSha256": "77256b952afe18cb4a86a3ed12dcce121288cfbc577175cd66957f6486ecf467",
+      "size": [
+        70,
+        70
+      ],
+      "offset": [
+        2,
+        6
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/yxpz_icon_5.png",
+      "reusePath": "Assets/Data/Widgets/Battle/MemberHud/yxpz_icon_5.png"
+    },
+    {
+      "name": "zhiye_06",
+      "url": "ui://p5rgfp2do6gobk349u",
+      "source": "extracted-resources\\fairygui\\CommonIcon\\zhiye_06.png",
+      "sourceSha256": "86b854491865d8906c6407b32b821dbd56ffcc9e4c0e1695385ac36f73cce9a5",
+      "output": "ui-assets\\zhiye_06.png",
+      "outputSha256": "e384a89da0fc1eb106935053dd410c3005f0ee34384471023a9367e39e746a4e",
+      "size": [
+        50,
+        49
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/zhiye_06.png",
+      "reusePath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_06.png"
+    },
+    {
+      "name": "zhiye_01",
+      "url": "ui://p5rgfp2do6gobk349v",
+      "source": "extracted-resources\\fairygui\\CommonIcon\\zhiye_01.png",
+      "sourceSha256": "625a562fcba4dad68be9428742e9fa7e09daa7d79a3c44c249752879dd3230f2",
+      "output": "ui-assets\\zhiye_01.png",
+      "outputSha256": "38dff5fcb6181544df7ddca822494a19e3603eafba609b58ddb9a3876c340a77",
+      "size": [
+        50,
+        49
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/zhiye_01.png",
+      "reusePath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_01.png"
+    },
+    {
+      "name": "zhiye_03",
+      "url": "ui://p5rgfp2do6gobk349x",
+      "source": "extracted-resources\\fairygui\\CommonIcon\\zhiye_03.png",
+      "sourceSha256": "75f8c91adaf05b4c8e88f68a71fc10b9e453c92db933cad57b70be972221eeed",
+      "output": "ui-assets\\zhiye_03.png",
+      "outputSha256": "dcd42b51d054b2a422ee5b9605314c859c2dbedbc4355516c0464b9069c932e4",
+      "size": [
+        50,
+        49
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/zhiye_03.png",
+      "reusePath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_03.png"
+    },
+    {
+      "name": "zhiye_04",
+      "url": "ui://p5rgfp2do6gobk349y",
+      "source": "extracted-resources\\fairygui\\CommonIcon\\zhiye_04.png",
+      "sourceSha256": "dd134d63b8394e1574471d68bf359943db8bb4498f3f218a38586894c903cc64",
+      "output": "ui-assets\\zhiye_04.png",
+      "outputSha256": "fe84af901111e6f68966fb039155b145d0dc2f5be542e8dd9b4a1f2141000faf",
+      "size": [
+        50,
+        49
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/zhiye_04.png",
+      "reusePath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_04.png"
+    },
+    {
+      "name": "zhiye_05",
+      "url": "ui://p5rgfp2do6gobk349z",
+      "source": "extracted-resources\\fairygui\\CommonIcon\\zhiye_05.png",
+      "sourceSha256": "03b429446407cd5197979c05582bfd084eff1f2ab5a71f74ceca412d0fc4407d",
+      "output": "ui-assets\\zhiye_05.png",
+      "outputSha256": "648a2f50211172eb257d8e99d2d6c1aaf30018e11be761ed4f3379f52582642f",
+      "size": [
+        50,
+        49
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/zhiye_05.png",
+      "reusePath": "Assets/Data/Widgets/Blacksmith/Images/zhiye_05.png"
+    },
+    {
+      "name": "hub_button_15_1",
+      "url": "ui://vl61mvdhq3pgbk340v",
+      "source": "extracted-resources\\fairygui\\Building\\images\\hub_button_15_1.png",
+      "sourceSha256": "c404c43c58848bf3d88b6da528fb63177c532f54d0d6b8b1aff1f4796979067d",
+      "output": "ui-assets\\hub_button_15_1.png",
+      "outputSha256": "aacc293e7791709438b79bf89ec96518e3db01d6901b342c245593d3bed6ad8c",
+      "size": [
+        78,
+        77
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hub_button_15_1.png",
+      "reusePath": "Assets/Data/Widgets/Graveyard/Resources/hub_button_15_1.png"
+    },
+    {
+      "name": "hub_button_15_0",
+      "url": "ui://vl61mvdhq3pgbk340w",
+      "source": "extracted-resources\\fairygui\\Building\\images\\hub_button_15_0.png",
+      "sourceSha256": "699d6d0d315c79a7a6691e3394358ab54f96ebfc90c6153762142f7ac7fc4d50",
+      "output": "ui-assets\\hub_button_15_0.png",
+      "outputSha256": "4577ca12cdccc4a3b455586fcec5a070aadccd95434fb6c5cd49dae418c196c3",
+      "size": [
+        78,
+        83
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "scaleOption": 0,
+      "scale9Grid": null,
+      "destination": "Assets/Data/Widgets/Graveyard/Resources/hub_button_15_0.png",
+      "reusePath": null
+    }
+  ],
+  "entranceVolume": {
+    "source": "extracted-resources\\_unmapped\\assets_data_scenes_building_sdc_6c9ebbdb5a4bd3e3c8f4d0cec71c420f\\BoxCollider\\2190__2a342b98359c.json",
+    "sha256": "faf4c48f1e666a9ecbd49f6ce6ae666b8c96083f8951d2d9fbaa1ab4fe3a220c",
+    "center": {
+      "x": -1.0199999809265137,
+      "y": 0.0,
+      "z": -0.44999998807907104
+    },
+    "size": {
+      "x": 6.0,
+      "y": 2.2899999618530273,
+      "z": 6.0
+    }
+  },
+  "units": 1.5,
+  "mechanism": "Existing FGUI reader, original atlas rectangles/padding/scale9; no Unity writes"
+}

@@ -6,11 +6,31 @@ using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>Requests the original village progression page.</summary>
+public sealed class ReqHomeSettlement : UIRequestEvent { }
+
+/// <summary>Requests closure of the village progression page.</summary>
+public sealed class ReqHomeSettlementClose : UIRequestEvent { }
+
+/// <summary>Requests the configured village upgrade transaction.</summary>
+public sealed class ReqHomeSettlementUpgrade : UIRequestEvent { }
+
+/// <summary>Closes the original village promotion result.</summary>
+public sealed class ReqHomeSettlementResultClose : UIRequestEvent { }
+
 /// <summary>Requests the existing map preview.</summary>
 public sealed class ReqHomeMap : UIRequestEvent { }
 
 /// <summary>Requests a return to the camp.</summary>
 public sealed class ReqHomeCamp : UIRequestEvent { }
+
+/// <summary>Requests the configured recruitment conversation from a world bubble.</summary>
+public sealed class ReqHomeRecruit : UIRequestEvent
+{
+    /// <summary>Building configured for the displayed recruitment step.</summary>
+    public int buildingId
+    { get; set; }
+}
 
 /// <summary>Requests a configured MainPage entry.</summary>
 public sealed class ReqHomeEntry : UIRequestEvent
@@ -72,6 +92,10 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     private string entryOrder;
 
+    /// <summary>Home-owned world reward scatter, independent of opening story lifetime.</summary>
+    [SerializeField]
+    private HomeRewardView rewards;
+
     /// <summary>Resets transient page presentation on activation.</summary>
     /// <returns>Whether the page became active.</returns>
     public override bool Active()
@@ -90,8 +114,37 @@ public sealed class UIHome : UIWidget<VMHome>
     public override void Unref(VM model)
     {
         settlementButton.onClick.RemoveListener(OnSettlementClick);
+        rewards.Clear();
 
         base.Unref(model);
+    }
+
+    /// <summary>Attaches the original Home world projection to its persistent reward view.</summary>
+    /// <param name="scene">Actual ready Home scene.</param>
+    public void BindWorld(HomeScene scene)
+    {
+        rewards.BindScene(scene);
+    }
+
+    /// <summary>Projects one committed task reward without changing inventory.</summary>
+    /// <param name="configuration">Claimed task configuration.</param>
+    public void PlayTaskRewards(Config.Task configuration)
+    {
+        rewards.PlayTaskRewards(configuration);
+    }
+
+    /// <summary>Projects already committed event or tax rewards.</summary>
+    /// <param name="values">Actual committed quantities.</param>
+    public void PlayRewards(HomeReward[] values)
+    {
+        rewards.PlayRewards(values);
+    }
+
+    /// <summary>Defers only reward animation while a facility covers the scene.</summary>
+    /// <param name="covered">Whether an interior owns the screen.</param>
+    public void CoverTaskRewards(bool covered)
+    {
+        rewards.CoverTaskRewards(covered);
     }
 
     /// <summary>Displays the authoritative selected task and opening HUD visibility.</summary>
@@ -103,9 +156,18 @@ public sealed class UIHome : UIWidget<VMHome>
         foreach (GameObject item in openingHidden)
             item.SetActive(recruited);
 
-        taskControl.SetActive(opening.phase >= HomeOpeningPhase.CarryWater);
-        taskCompleted.SetActive(task.status == TaskStatus.Completed);
-        vm.TaskChapter = task.configuration.Name;
+        taskControl.SetActive(task != null && opening.phase >= HomeOpeningPhase.CarryWater);
+        taskCompleted.SetActive(task != null && task.status == TaskStatus.Completed);
+        if (task == null)
+        {
+            vm.TaskProgress = string.Empty;
+            vm.TaskChapter = string.Empty;
+
+            return;
+        }
+
+        vm.TaskChapter = int.TryParse(task.configuration.Name, out int taskNameId)
+            ? Config.Excel.propLanguageById(taskNameId) : task.configuration.Name;
         vm.TaskProgress = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_TASK),
             Config.Excel.propLanguageById(int.Parse(task.configuration.Description)),
             task.progress, task.configuration.FinishValue);
@@ -227,7 +289,8 @@ public sealed class UIHome : UIWidget<VMHome>
         settlementButton.onClick.AddListener(OnSettlementClick);
         vm.MapClick = Send<ReqHomeMap>;
         vm.ReturnClick = Send<ReqHomeCamp>;
-        vm.CloseFeedbackClick = button => {
+        vm.CloseFeedbackClick = button =>
+        {
             vm.FeedbackVisible = false;
 
             return true;
@@ -275,7 +338,8 @@ public sealed class UIHome : UIWidget<VMHome>
     private static string FormatAmount(long amount)
     {
         return amount >= 10000
-            ? (amount / 10000d).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "万"
+            ? string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_NUMBER_WAN),
+                (amount / 10000d).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))
             : amount.ToString();
     }
 

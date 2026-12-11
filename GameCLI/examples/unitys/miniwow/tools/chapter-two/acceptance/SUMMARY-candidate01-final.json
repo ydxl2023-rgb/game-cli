@@ -1,0 +1,716 @@
+{
+  "generatedUtc": "2026-12-03T07:56:19.118763+00:00",
+  "reviewer": "/root/chapter_two_acceptance_resume",
+  "implementerIndependent": true,
+  "candidateManifest": "tools/chapter-two/candidate-review-01.json",
+  "candidateSha256": "573d8a56c9cda9befa433f4dc7d1c49f4ca88e856816e29820eb306ba94097bd",
+  "passed": false,
+  "requiredCount": 29,
+  "requiredPassed": 27,
+  "requiredFailed": [
+    "H01"
+  ],
+  "requiredIncomplete": [
+    "B01"
+  ],
+  "cases": [
+    {
+      "id": "A01",
+      "required": true,
+      "status": "passed",
+      "finding": "Verified Studio/Unity identity; each round protected native and typed values, restored before Stop, and checked all 5565 frozen files.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/final-integrity.json",
+          "sha256": "1918b4c9f0efc158dec8ce34a179961579612f5fd6f8b2909ecebb293625aafd"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/native-before.json",
+          "sha256": "21a348fc73daff3076b92d19a259326fbf2da67b1a560758bcd3a8174f7a44a4"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/native-after.json",
+          "sha256": "21a348fc73daff3076b92d19a259326fbf2da67b1a560758bcd3a8174f7a44a4"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/frozen-before.json",
+          "sha256": "d980c7fa81f651e04c73199997a53f8897de62b4492c46fafbcccbf2b1aecd42"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/frozen-after.json",
+          "sha256": "d980c7fa81f651e04c73199997a53f8897de62b4492c46fafbcccbf2b1aecd42"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "A02",
+      "required": true,
+      "status": "passed",
+      "finding": "Five configured tasks, numeric routes, costs/pool/result, item icon and chapter2-to3 configuration reviewed against source and native export evidence.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/source-review-evidence.json",
+          "sha256": "c453c39e4db6167aaf6d4a9502609e6cc03f2e64d1e9999307839ef9dfd40769"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/static-review-sources.json",
+          "sha256": "d117224d8a2f5e98e440ff5b8095bb181dd5c9e1e842ae5ef207a685ee2b335c"
+        },
+        {
+          "path": "tools/chapter-two/configuration-source.json",
+          "sha256": "0787ec8c3009053c31ec7cebd37028edf41e57ad1b7bab1ea90ae9e7322831f3"
+        },
+        {
+          "path": "tools/chapter-two/install-result.json",
+          "sha256": "acd749c87643272b51b8dd5bebbb31a721a81022bca8e3a48d806ded3939ba11"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "A03",
+      "required": true,
+      "status": "passed",
+      "finding": "Frozen candidate has formal compilation, Metadata, code oathx-code/10 and architecture reports; manual review limitations retained.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/compile-final.json",
+          "sha256": "bd51c4e78d31c5c04ac1d72cf9b98b62d684cde0e4f923561c2a922c1e7dc534"
+        },
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/console-final.json",
+          "sha256": "2455e80d09f4bde275dfd3e2bfa0dc878efc6c89812e9c042f72731331c79d6e"
+        },
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/code-verification-final.log",
+          "sha256": "4e9101f3523ca8b8523700721a259d82560c3372569f43667266a41a387cf0f8"
+        },
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/architecture-verification-final.log",
+          "sha256": "437d2f0c8e85c99cb5623e31fa58930e0b8d0220efb7475afd336e7bfd9ebaa3"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/authoring-rebuild-review.json",
+          "sha256": "0ea312616b7a560e346ca7ad797d7c942ffde2e137873d1c0fe96846e7de244a"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "B01",
+      "required": true,
+      "status": "incomplete",
+      "finding": "Same new save must naturally complete all 18 first-chapter tasks and five second-chapter tasks. Opening uses actual Skip/visible Confirm; paid 60112 movie cannot be synthetically completed.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/fresh-05-skip-confirm/unity.jsonl",
+          "sha256": "6474b6c11731bcb136a8432651fe7c0ba9f8f43c978776dc5ca5eebab6d2d812"
+        }
+      ],
+      "missingEvidence": [
+        "tools/chapter-two/acceptance/fresh-05-skip-confirm/scoped-result.json",
+        "tools/chapter-two/acceptance/fresh-05-skip-confirm/natural-economy-audit.json",
+        "tools/chapter-two/acceptance/fresh-05-skip-confirm/second-economy-audit.json"
+      ]
+    },
+    {
+      "id": "B02",
+      "required": true,
+      "status": "passed",
+      "finding": "Retained actual first-chapter ending continues through all five tasks, preserving old heroes, inventory, receipts and 101001 victory.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/scoped-result.json",
+          "sha256": "d4688c77769e2eb43311634a30939f3ee74928ee0bc686dc354e6bdf66b6ee0d"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/legacy-fixture-source.json",
+          "sha256": "3a2f23eb9fb01c237d2a630b1958c678338b449aa66541e7549f8bcc5d0a94d7"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/second-initial-natural.json",
+          "sha256": "eed56f8b66c21b58aad461dd91d5699dc74a38efe38144499c9ff232fd597abf"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/third-chapter-boundary.json",
+          "sha256": "c730f951e194575d18921152e063417a027e6592aaabd47a601deea1abe0b960"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "C01",
+      "required": true,
+      "status": "passed",
+      "finding": "Actual stored hospital revenue moves into player wallet; task reward is a separate 10-gold claim.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/hospital-collected-before-task-reward.json",
+          "sha256": "c97668d9ad5b485a90e8a536674f4115e0862924bba5328bdc21fa48ac137721"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/claimed-60212.json",
+          "sha256": "46aec40f6b72789d56c9c189c81f9c6b25f0f879a0bf55552af5fdfccbaa8945"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/second-economy-audit.json",
+          "sha256": "9681c27ac41bc0a1a49411381d92f92e4221328889451b64631177cfabf582ca"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "C02",
+      "required": true,
+      "status": "passed",
+      "finding": "Two empty collections leave all ledgers unchanged; a real inn visit with hospital revenue present does not collect or advance60212.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/boundaries-01/income-empty/scoped-result.json",
+          "sha256": "9577ca293f134c311749a271f65580be7abcd7e167460b5a6a445932a3744670"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-05/income-other-building/scoped-result.json",
+          "sha256": "1d4b5d4d759d986ae8ac30d6e0cbfaeb9a992f4c26a17ac1ad5c7ebb213df9eb"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-05/income-other-building/unity.jsonl",
+          "sha256": "6c5f100a8034b9f75f4d5ad237b886b6c953ce44110b4aa5a4e2a91974f3119a"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "C03",
+      "required": true,
+      "status": "passed",
+      "finding": "One actual new paid service survives the earlier collection; later normal hospital visit collects it once after task completion.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-01/income-service/scoped-result.json",
+          "sha256": "f7f312842a24a5ecb382610e807ea861369094b69b2e2e08fcb106050e4df747"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-01/income-service/new-paid-service-preserved.json",
+          "sha256": "678e9cbf230f6f847d1f07d86dde09b46d1824b38eb41600e8fb2dca352a1fb9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-01/income-service/actual-second-independent-collection.json",
+          "sha256": "c2289aad382e0be1340e884cc6eb16a07e77db8971ff6e6f0f334e7b9005ac8a"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "C04",
+      "required": true,
+      "status": "passed",
+      "finding": "Actual pre-submit animation cancellation/restart retains revenue; committed collection survives restart without another payment.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-01/income-cancel/scoped-result.json",
+          "sha256": "6999a7638951bb6da74ff7c3dc0a951a1f3a9dd0da77ec396da386063817cdbf"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-01/income-cancel/unity.jsonl",
+          "sha256": "c71f1edb7cea95229d368ac36c08e94b6310d717bb0a1427ecde45c077b9b26a"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/second-completed-60212-after-restart.json",
+          "sha256": "0b77ea41e056ae88b374cb9721264a060d485ada82d2308558000ad5d8eb8fe1"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "D01",
+      "required": true,
+      "status": "passed",
+      "finding": "Actual brother navigation and3032 dialogue complete60217; no new83010 and60218 remains separate.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/brother-completed-native.json",
+          "sha256": "940ddc6992d99e397e0bff87696077fe41f57c32063b9a9bf9be795e22f6d27c"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/completed-60217.json",
+          "sha256": "ef2509a52e2cfcdc9a4be0d61f52cf7cf4ced3b5644b3a8b4918c82d73b59842"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/claimed-60217.json",
+          "sha256": "650ebc43cad1396e76a5d1647d0cd3dad7dc10d76eb7879af18e1c85080c7685"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "D02",
+      "required": true,
+      "status": "passed",
+      "finding": "Source3029 and type2 idle/sui, actual accepted input and interrupted animation recovery; automatic task receipt grants81001 once.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/whistle-original-idle-native.json",
+          "sha256": "55391fe87c2d39cd38ddbafb7897f49f85c62363a5f311d375845e0d28fb1a37"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/whistle-original-sui-native.json",
+          "sha256": "cb1665f123fa420c08852cda2592fff93aa6425c875d282d65df567c43c8fbd7"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/whistle-sui-interrupted-after-restart.json",
+          "sha256": "30ca88da4a0be8f767af65c6035c8cb6499edfcfabaa808ce857feea00efe81a"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/whistle-auto-claimed.json",
+          "sha256": "ac2ea650bfa930b64c54af0df1fbec2096e6e5d11379a9288d59c4fec2511454"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "D03",
+      "required": true,
+      "status": "passed",
+      "finding": "Unacknowledged3032/3029 cancellation preserves state; completed unclaimed state restores; repeated five reward requests must preserve inventory and receipts.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-03/dialogue-cancel/scoped-result.json",
+          "sha256": "6318c356e4d2d11d53a73eaa8baefa57848eaffac9af0fb1b248ceacd455d2fe"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/second-completed-60217-after-restart.json",
+          "sha256": "f504052f3d626eaa080a7a654d5bfaa954355728f0a723ebe8300fb8311eb41d"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-reward-02/scoped-result.json",
+          "sha256": "644317a1591045895d8c53dbeefa1802bd6e2b8744294136b05677c12ba1b1dd"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-reward-02/unity.jsonl",
+          "sha256": "d575fd307ab7bd62470848d285740d8b2685598a9168a8d45669b34ce2e20b2a"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-reward-02/actual-five-duplicate-reward-requests-0.json",
+          "sha256": "868a87b7b5cc0a07413cc48bd2e3f9efe079b0b93ac0876e4e1af863c12de699"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-reward-02/actual-five-duplicate-reward-requests-1.json",
+          "sha256": "868a87b7b5cc0a07413cc48bd2e3f9efe079b0b93ac0876e4e1af863c12de699"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "E01",
+      "required": true,
+      "status": "passed",
+      "finding": "Three actual source Spine candidates143/127/139, configured81001x1 cost and first result139; no invented dynamic server pool.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/first-call-original-candidates-native.json",
+          "sha256": "6cd911816bd0a910e5172aeef671facecd15812108565dd887f4cd228f492acc"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/first-call-original-candidates-source-graphics.json",
+          "sha256": "e178cf316e3031acd750538ebda8aa90d2013e55213ff70d11bb0dc071dbf57c"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/first-call-detached-boundaries.json",
+          "sha256": "8971c9983fc69a5c0933b85efbbfb4f573d1e3598651b60851d9ec1fbdc6ad0c"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "E02",
+      "required": true,
+      "status": "passed",
+      "finding": "One transaction consumes81001, owns139, saves pending result and regularCount1. Three free heroes previously left count0.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/first-call-unpaid.json",
+          "sha256": "6b4df3923f0f316ed069380aac47f63f3b645deed3e9422e6887ccf29855e1b1"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/first-call-committed-unacknowledged.json",
+          "sha256": "8cb26056f58c43a5a507493e98264d6e843abb4bf2e2facfcb2d5462904507e6"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/first-call-result-native.json",
+          "sha256": "6bad9be2900f144307644ebe6f2e03ee43882017153ced792bf6a4a746b034df"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "E03",
+      "required": true,
+      "status": "passed",
+      "finding": "Only83010 and no81001 rejects twice with visible feedback, no inventory/hero/count changes.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/boundaries-01/call-insufficient/scoped-result.json",
+          "sha256": "b70c07779f379c18f5f5b281576dc4b0807c64403422cec4362973fffd9abe08"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/boundaries-01/call-insufficient/unity.jsonl",
+          "sha256": "fda8af5533a2ab2fb3ca3ded633b50d5299d3b674bd0d34db82cdcbef975dce3"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "E04",
+      "required": true,
+      "status": "passed",
+      "finding": "Duplicate actual call intentions before and after result close preserve the committed result and one transaction.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-01/call-duplicate/scoped-result.json",
+          "sha256": "0e4b56e51e659d050e55276e8a897dd9849723bacdd9c07628b7e7278336cdab"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-01/call-duplicate/actual-duplicate-call-intention.json",
+          "sha256": "a194f2d89384f45e0d649835a2083ef08e4b2b9358af923dbcae29473f118bcc"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-01/call-duplicate/after-result-duplicate-call-intention.json",
+          "sha256": "215504743e8d5adce437766a63a08e264824d9a963e7c65b015f0e3a564082c8"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "E05",
+      "required": true,
+      "status": "passed",
+      "finding": "Unpaid page full Stop/Play retains pre-submit inventory; committed result interruption and Login reconstruction retain139 and one cost/count.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/first-call-result-unacknowledged-after-restart.json",
+          "sha256": "dbae26cecaf4241bb58730d92925df1a27815b554128804b9d577ff83884811a"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-lifecycle-01/unpaid-call-full-interruption-after-restart.json",
+          "sha256": "702732aeff30a7de478cf4737d6aa2029db7d9a1efb1885b3933c1c4403013cd"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-lifecycle-01/call-result-return-login-restored.json",
+          "sha256": "a8da25e6a1096b3b5df50e648079e74acab93f289397c81683bdbba7dda57542"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "E06",
+      "required": true,
+      "status": "passed",
+      "finding": "Missing legacy fields default safely without deleting heroes; existing139 rejects; real five fragments remain5 and display5/15 with one-third fill.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/boundaries-01/legacy-fields/scoped-result.json",
+          "sha256": "bdefe703fc1ffd223002a853727057e482dfd4ccec5d12928799e6931bc0de22"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/boundaries-01/call-owned/scoped-result.json",
+          "sha256": "541a286d4e9a62faf0bc94d9b658447ca6acf7a791d15d9b50dbbbf829f03752"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/boundaries-01/call-fragments/scoped-result.json",
+          "sha256": "63f4f346527d9a960021fe37c8cd38d75d85530210dc7b7ee8b8dec27b736e31"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/boundaries-01/call-fragments/actual-fragments-5-of-15.json",
+          "sha256": "299ebc07ff1dd1a52106883b690f3cd558c015d48ca77e5c59e858a94acd983f"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "F01",
+      "required": true,
+      "status": "passed",
+      "finding": "101002 survives actual selection and formation; actual101001 deployment leaves60220 active and101002 uncredited.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/old-road-before-gather.json",
+          "sha256": "b200d0492250def15141e6999672884103299238645739d23f1b0be00a427466"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-05/stage-wrong-stage/scoped-result.json",
+          "sha256": "76131e119f1104af742bb1535228ef1fcb66efedcfc3909beed235e8e92d5103"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-05/stage-wrong-stage/actual-wrong-stage-gathering.json",
+          "sha256": "27978e228db2854828b7031ddecbbf57f4ef5fbbf44b3c15cdf3e55ee910b7e7"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "F02",
+      "required": true,
+      "status": "passed",
+      "finding": "Actual three-team ready event persists one101002 attempt; Member0/HeroSwap changes actual formation and actions3to2 in same attempt.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/old-road-valid-assembly-unclaimed.json",
+          "sha256": "4cbdcc5d4b3e9c4fc9fb1519b19e2fd7a10d6e362445aaac056b2372685dfbac"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/actual-old-road-exchange.json",
+          "sha256": "5cbe8cce71ccd4d2a358de1566adbf4e6eafa25745866c4f4a19557b9f5e62b5"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/old-road-exchanged-native.json",
+          "sha256": "ee612138ac7a57dc8a89455f77a1bb4fd191a8e4641004229c17f091196931ba"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "F03",
+      "required": true,
+      "status": "passed",
+      "finding": "Unavailable heroes reject actual gather; ready-before cancellation, explicit prefab/model faults and stale old entrance callbacks preserve ledgers and new attempt.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/boundaries-01/stage-invalid/scoped-result.json",
+          "sha256": "5aef7a7047737b706f7026a16d123dc3d1fb491f1adc263953a2656dafb81bb1"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-02/stage-cancel/scoped-result.json",
+          "sha256": "76423f5120c2f0eaffe8cc9535f83b3202b77022da0b83af70f536fc25280c2b"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-02/stage-cancel/old-callbacks-after-new-gather.json",
+          "sha256": "69fe12138911e3263f8eff65c16b745fc110955039cc2de7fa9d653b5964a310"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-03/stage-load-fail/scoped-result.json",
+          "sha256": "6e7621dc4b708b294035d21d6e6444460c9f97a72df757c71f6b35a7c92bd6e1"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-03/stage-model-fail/scoped-result.json",
+          "sha256": "a388768118c82962ad5ba727ada7a08b73433c5bc8b11e711ce67fde935605c7"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "F04",
+      "required": true,
+      "status": "passed",
+      "finding": "101002 assembly has null battle inputs, zero rooms, no victory/first-clear settlement. Task2000 is separately claimed.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/actual-old-road-exchange.json",
+          "sha256": "5cbe8cce71ccd4d2a358de1566adbf4e6eafa25745866c4f4a19557b9f5e62b5"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/old-road-valid-assembly-unclaimed.json",
+          "sha256": "4cbdcc5d4b3e9c4fc9fb1519b19e2fd7a10d6e362445aaac056b2372685dfbac"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/claimed-60220.json",
+          "sha256": "c730f951e194575d18921152e063417a027e6592aaabd47a601deea1abe0b960"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "F05",
+      "required": true,
+      "status": "passed",
+      "finding": "Unclaimed assembly persists across full restart; claim requires no second assembly and later reward repeats are rejected.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/old-road-assembly-unclaimed-after-restart.json",
+          "sha256": "6c39dc70aeffbdb863844d20e200f16f8911a1bfe212b669c5a22389fead0905"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/claimed-60220.json",
+          "sha256": "c730f951e194575d18921152e063417a027e6592aaabd47a601deea1abe0b960"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "G01",
+      "required": true,
+      "status": "passed",
+      "finding": "All five actual claims naturally reach chapter3/task60321 and restore there; no third-chapter interaction executed.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/third-chapter-boundary.json",
+          "sha256": "c730f951e194575d18921152e063417a027e6592aaabd47a601deea1abe0b960"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/third-chapter-boundary-after-restart.json",
+          "sha256": "100ecf084d73a84844d83012162d4252ed3dd51f1ee00111f80c8a3ed7bb0f78"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/third-chapter-boundary-restored-native.json",
+          "sha256": "0376b10475009475592e47d5c6de94c88f9844bdaf7455121c12f4a0098e74a0"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "G02",
+      "required": true,
+      "status": "passed",
+      "finding": "Retained route19110+actual50+task2040=21200; taskwhistle+1 and actualcall-1 cancel. Separate concurrent service50 also reconciled.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/second-economy-audit.json",
+          "sha256": "9681c27ac41bc0a1a49411381d92f92e4221328889451b64631177cfabf582ca"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-01/income-service/actual-second-independent-collection.json",
+          "sha256": "c2289aad382e0be1340e884cc6eb16a07e77db8971ff6e6f0f334e7b9005ac8a"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "H01",
+      "required": true,
+      "status": "failed",
+      "finding": "After Unity handoff, the newly supplied original video independently shows candidate spotlight looping before139/result, no multiple/refresh controls during this first guide, and the3D world visible behind hidden main HUD. Frozen candidate01 directly reveals result and shows3x/refresh on an opaque top background. These are visual omissions; prior H01 passed is superseded for the current final decision. Transactions are not inferred from compressed video.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/resource-recovery-summary.json",
+          "sha256": "412374dddba569138fd45d48d7de0788ea30cde7fd581b4153b24031bce4a632"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/first-call-star-source.json",
+          "sha256": "061fd51c77b07c6350b29b0c629562d3fe29fa22b005de8f34b4a8aa6af6a89a"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/whistle-original-sui.png",
+          "sha256": "f78832fd73173e5e998c2f55f1aee240a132ff451100b576d5261d78ff2bce39"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/first-call-original-candidates.png",
+          "sha256": "b5ede74743a82538089f3cc896a653584301363da755246639e8dfb293ab795c"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/first-call-result.png",
+          "sha256": "91678540f7d0583405e7428fda782b995bc7e27ffa533548a23aa62f6b0c5ba0"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/old-road-exchanged.png",
+          "sha256": "46ae812f8e18413ad5ecb15c19c2e26b11fe4ae1acf3a4727f77823df4cab448"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/VIDEO-ADDENDUM.md",
+          "sha256": "de8fe8ff707ed7e9f820fb54416f80dc135d5301071cd555cd1f806a594d8658"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/video-reference-01/manifest.json",
+          "sha256": "49debd7d5c63dfef7b3bc1ee0ee39743db726288d3a84e373f74507ee812b180"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/video-reference-01/event-atlas-0332000-0356000ms.jpg",
+          "sha256": "e60fd008268d78283bc4aa4ba78da79335ddd22b46bb5c9d7417864e8fd1c0e1"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/video-reference-01/full-frame-000339330ms.png",
+          "sha256": "6b23d36faab356203fc93d1e8766f06746789400e0549382d9fc3cf67931de38"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/video-reference-01/full-frame-000350600ms.png",
+          "sha256": "685fa4af9f839467a21a8dce48f9e573dca20832edf5f08135c3602b6f2c09e4"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/first-call-original-candidates.png",
+          "sha256": "b5ede74743a82538089f3cc896a653584301363da755246639e8dfb293ab795c"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/legacy-02/first-call-result-native.json",
+          "sha256": "6bad9be2900f144307644ebe6f2e03ee43882017153ced792bf6a4a746b034df"
+        }
+      ],
+      "missingEvidence": [],
+      "previousStatusBeforeNewEvidence": "passed",
+      "reassessmentHistory": "SUMMARY-at-unity-handoff.json retained28passed/B01incomplete before the new reference was reviewed"
+    },
+    {
+      "id": "H02",
+      "required": true,
+      "status": "passed",
+      "finding": "1080x1920/2160/2340/2400, each full and simulatedtop96/bottom64; income entrance/hospital, whistle, call, result, stage and assembly require rendered visual review plus native hits.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/viewports-02/matrix-results.json",
+          "sha256": "a73de234b634266ebc663876200597b48245433342b798725f0cfea613fcca36"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/viewports-02/visual-review.json",
+          "sha256": "3c330bc7625b81751e73d73449d5d9a737d53e5014f26b5d0b4da5787946b138"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "H03",
+      "required": true,
+      "status": "passed",
+      "finding": "Actual call modal loading exits to Login; stale load cannot create page. Two close/reopens have one instance; unpaid full restart and pending-result relogin preserve state. Existing dialogue and assembly cancellation cover their owned resources.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-lifecycle-01/scoped-result.json",
+          "sha256": "e97f9cc42a590c5c68a795fbce79a885e1771fce133f30847fa8a31dd0bb3200"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-lifecycle-01/real-call-loading-then-return.json",
+          "sha256": "0a9b27adc01c042f90b3064de913cd09747717ad2ac892996a0966b7b3f766e9"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-lifecycle-01/cancelled-call-load-no-late-modal.json",
+          "sha256": "4970ec7f4c7ba3bfcf6bb132460e2292d4ac80c4c591552f9d6b8d38b7f9b8d2"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-lifecycle-01/unity.jsonl",
+          "sha256": "598aea3cdf4b84edca6e278e18d53cab20549e556749c4dacc0fb752439cb14d"
+        },
+        {
+          "path": "tools/chapter-two/acceptance/supplemental-02/stage-cancel/old-callbacks-after-new-gather.json",
+          "sha256": "69fe12138911e3263f8eff65c16b745fc110955039cc2de7fa9d653b5964a310"
+        }
+      ],
+      "missingEvidence": []
+    },
+    {
+      "id": "H04",
+      "required": true,
+      "status": "passed",
+      "finding": "191 native authoring CLI records, UGUI/Metadata dry-run/write, four prefab references and14 retained GUIDs independently reviewed. Frozen assets were not rewritten during acceptance.",
+      "evidence": [
+        {
+          "path": "tools/chapter-two/acceptance/authoring-rebuild-review.json",
+          "sha256": "0ea312616b7a560e346ca7ad797d7c942ffde2e137873d1c0fe96846e7de244a"
+        },
+        {
+          "path": "client/Library/GameCLI/ChapterTwo/installation/unity.jsonl",
+          "sha256": "5b03c736030a5c14d39f2f2cbdfaae5720d900399659f4122a4c776183671d1d"
+        },
+        {
+          "path": "tools/chapter-two/install-result.json",
+          "sha256": "acd749c87643272b51b8dd5bebbb31a721a81022bca8e3a48d806ded3939ba11"
+        }
+      ],
+      "missingEvidence": []
+    }
+  ],
+  "scope": "MW-026 only; no101002 combat/MW-027, no commit/push/publish/database update",
+  "expectedInjectedErrors": [
+    "tools/chapter-two/acceptance/supplemental-03/stage-load-fail/injected-failure-console.json",
+    "tools/chapter-two/acceptance/supplemental-03/stage-model-fail/injected-failure-console.json"
+  ],
+  "historicalFailuresPreserved": true,
+  "finalIntegrity": "tools/chapter-two/acceptance/final-integrity.json"
+}

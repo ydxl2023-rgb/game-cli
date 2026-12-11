@@ -1,0 +1,96 @@
+{
+  "addColumns": [
+    {
+      "file": "config/propRecruitResult.xlsx",
+      "sheet": "RecruitResult",
+      "fields": [
+        {
+          "name": "RepeatWeight",
+          "type": "int",
+          "comment": "Approved local fixed-pool weight; not recovered server pool algorithm"
+        },
+        {
+          "name": "DuplicateFragments",
+          "type": "int",
+          "comment": "Approved local duplicate fragment amount from source TranslateChip"
+        },
+        {
+          "name": "ChipIconPath",
+          "type": "string",
+          "comment": "Original fragment icon for the actual result hero"
+        },
+        {
+          "name": "TradeIconPath",
+          "type": "string",
+          "comment": "Original HeroTrade controller icon for the actual result hero"
+        }
+      ]
+    }
+  ],
+  "mergeRows": [
+    {
+      "file": "config/propRecruitResult.xlsx",
+      "sheet": "RecruitResult",
+      "rows": [
+        {
+          "ID": 127,
+          "RepeatWeight": 20,
+          "DuplicateFragments": 10,
+          "ChipIconPath": "Assets/Data/Widgets/Common/Icons/icon_samll_item_3120027.png",
+          "TradeIconPath": "Assets/Data/Widgets/Common/Icons/zhiye_01.png"
+        },
+        {
+          "ID": 139,
+          "RepeatWeight": 20,
+          "DuplicateFragments": 10,
+          "ChipIconPath": "Assets/Data/Widgets/Common/Icons/icon_samll_item_3120039.png",
+          "TradeIconPath": "Assets/Data/Widgets/Common/Icons/zhiye_04.png"
+        },
+        {
+          "ID": 143,
+          "RepeatWeight": 20,
+          "DuplicateFragments": 10,
+          "ChipIconPath": "Assets/Data/Widgets/Common/Icons/icon_samll_item_3120043.png",
+          "TradeIconPath": "Assets/Data/Widgets/Common/Icons/zhiye_05.png"
+        }
+      ]
+    }
+  ],
+  "lang": [
+    {
+      "ID": "TEXT_RECRUIT_CALL_REJECTED",
+      "NumID": "M_ALLOCATE",
+      "Context": "本次招募未能完成，请确认当前招募状态后重试。"
+    },
+    {
+      "ID": "TEXT_RECRUIT_CALL_FRAGMENTS",
+      "NumID": "M_ALLOCATE",
+      "Context": "+{0}"
+    }
+  ],
+  "metadata": [
+    {
+      "prefab": "Assets/Data/Widgets/Recruit/UIRecruitCall.prefab",
+      "existingNode": "Result_pieceTxt",
+      "field": "resultFragmentText",
+      "sync": "SyncText"
+    },
+    {
+      "prefab": "Assets/Data/Widgets/Recruit/UIRecruitCall.prefab",
+      "existingNode": "ResultPieceIcon",
+      "field": "resultPieceIcon",
+      "sync": "SyncSprite"
+    },
+    {
+      "prefab": "Assets/Data/Widgets/Recruit/UIRecruitCall.prefab",
+      "existingNode": "Result_trade_tradeIcon",
+      "field": "resultTradeIcon",
+      "sync": "SyncSprite"
+    }
+  ],
+  "source": {
+    "pool": "tbherocallpool ID11/14/15 Probability20; fixed candidates approved by user",
+    "fragments": "tbhero ID127/139/143 TranslateChip10; ChipID31127/31139/31143",
+    "icons": "tbitem Icon urls ui://CommonIcon/icon_samll_item_3120027,3120039,3120043; original objects must be mapped by M"
+  }
+}

@@ -1,0 +1,185 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
+
+/// <summary>Random encounters and tax use the existing village transaction boundary.</summary>
+public sealed partial class HomeVillageEntity
+{
+    /// <summary>Delivered tax available to the original tax page.</summary>
+    public long taxBalance
+    { get { return state.tax.balance; } }
+
+    /// <summary>Durable tax collection observation, distinct from assembly and victory.</summary>
+    public long taxCollectionCount
+    { get { return state.tax.collections; } }
+
+    /// <summary>Captures map-event instances without exposing live mutable save data.</summary>
+    /// <returns>Detached exploration events in discovery order.</returns>
+    public ExploreRandomEventSave[] CaptureRandomEvents()
+    {
+        return JsonConvert.DeserializeObject<ExploreRandomEventSave[]>(
+            JsonConvert.SerializeObject(state.explore.randomEvents.Values));
+    }
+
+    /// <summary>Reads one detached discovery using its actual instance identity.</summary>
+    /// <param name="eventId">Discovery identity selected on the map.</param>
+    /// <returns>The instance or null when no such discovery exists.</returns>
+    public ExploreRandomEventSave ReadRandomEvent(string eventId)
+    {
+        if (string.IsNullOrEmpty(eventId) || !state.explore.randomEvents.TryGetValue(eventId, out var value))
+            return null;
+
+        return JsonConvert.DeserializeObject<ExploreRandomEventSave>(JsonConvert.SerializeObject(value));
+    }
+
+    /// <summary>Captures all committed hero income for the tax report.</summary>
+    /// <returns>Detached conserved income and delivery records.</returns>
+    public HomeHeroTaxSave[] CaptureTaxes()
+    {
+        return JsonConvert.DeserializeObject<HomeHeroTaxSave[]>(JsonConvert.SerializeObject(state.tax.entries.Values));
+    }
+
+    /// <summary>Captures only withheld tax that still requires actual village navigation.</summary>
+    /// <returns>Detached pending hero deliveries.</returns>
+    public HomeHeroTaxSave[] CapturePendingTaxes()
+    {
+        return CaptureTaxes().Where(entry => !entry.submitted && entry.tax > 0).ToArray();
+    }
+
+    /// <summary>Claims the original event reward separately from monster gold and tax.</summary>
+    /// <param name="eventId">Victorious discovery instance selected on the original map.</param>
+    /// <returns>Whether this one-time event claim committed.</returns>
+    public bool ClaimRandomEvent(string eventId)
+    {
+        if (string.IsNullOrEmpty(eventId) || !state.explore.randomEvents.TryGetValue(eventId, out var current)
+            || current.status != ExploreRandomEventStatus.Reward)
+            return false;
+
+        var definition = Config.Excel.exploreRandomEventConfig[current.defId];
+        var next = Snapshot();
+        for (int index = 0; index < definition.RewardItemIDs.Count; index++)
+            Add(next, definition.RewardItemIDs[index], definition.RewardAmounts[index]);
+
+        next.explore.randomEvents[eventId].status = ExploreRandomEventStatus.Claimed;
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Abandons only the current paid attempt without refunding its cost or granting income.</summary>
+    /// <param name="eventId">Discovery instance owned by the closing runtime.</param>
+    /// <param name="attemptId">Exact paid attempt being interrupted.</param>
+    /// <returns>Whether the active attempt was released.</returns>
+    public bool CancelRandomAssembly(string eventId, string attemptId)
+    {
+        if (!state.explore.randomEvents.TryGetValue(eventId, out var current)
+            || current.status != ExploreRandomEventStatus.Assembled || current.attemptId != attemptId)
+            return false;
+
+        var next = Snapshot();
+        next.explore.randomEvents[eventId].status = ExploreRandomEventStatus.Available;
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Moves withheld tax to the village balance exactly once after real arrival.</summary>
+    /// <param name="heroId">Actual hero at the original tax point.</param>
+    /// <param name="receiptId">Income receipt carried by this route.</param>
+    /// <returns>Whether this delivery committed.</returns>
+    public bool SubmitHeroTax(int heroId, string receiptId)
+    {
+        var next = Snapshot();
+        if (!TaxEntity.SubmitHeroTax(next, heroId, receiptId))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Collects delivered tax with a separate nonempty collection receipt.</summary>
+    /// <param name="receiptId">Unique request identity retained for repeated delivery.</param>
+    /// <param name="amount">Balance frozen by the actual receive button.</param>
+    /// <returns>Whether player gold and the collection observation committed.</returns>
+    public bool ReceiveTax(string receiptId, long amount)
+    {
+        var next = Snapshot();
+        if (!TaxEntity.ReceiveTax(next, receiptId, amount, configuration.GoldID))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Commits the nonrefundable horn and frozen attempt at successful assembly.</summary>
+    /// <param name="report">Current runtime-owned frozen formation.</param>
+    /// <returns>Whether this exact event owns an accepted paid attempt.</returns>
+    private bool RecordRandomAssembly(FightReport report)
+    {
+        if (string.IsNullOrEmpty(report.eventId) || string.IsNullOrEmpty(report.attemptId)
+            || !state.explore.randomEvents.TryGetValue(report.eventId, out var current)
+            || current.defId != report.defId || report.formation.Count != 3
+            || report.formation.Any(lane => lane.GetMembers().Length == 0)
+            || report.formation.SelectMany(lane => lane.GetMembers())
+                .Any(member => !heroes.Contains(member.ownedHeroId)))
+            return false;
+
+        bool updating = current.status == ExploreRandomEventStatus.Assembled
+            && current.attemptId == report.attemptId;
+        if (!updating && (current.status != ExploreRandomEventStatus.Available
+            || current.assemblies.Contains(report.attemptId)))
+            return false;
+
+        var definition = Config.Excel.exploreRandomEventConfig[current.defId];
+        if (definition.BattleID != report.stageId || !updating && Count(definition.CostItemID) < definition.CostAmount)
+            return false;
+
+        var next = Snapshot();
+        var accepted = next.explore.randomEvents[report.eventId];
+        if (!updating)
+        {
+            next.items[definition.CostItemID] -= definition.CostAmount;
+            accepted.assemblies.Add(report.attemptId);
+            accepted.attemptId = report.attemptId;
+            accepted.status = ExploreRandomEventStatus.Assembled;
+        }
+        report.taxRate = updating ? current.assembly.taxRate
+            : Config.Excel.homeSettlementConfig[state.settlementLevel].Tax;
+        accepted.assembly = report.Capture();
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Conserves each victorious lane's killed gold with personal and pending-tax receipts.</summary>
+    /// <param name="report">Exact terminal report accepted by the existing runtime.</param>
+    /// <returns>Whether this current paid attempt settled for the first time.</returns>
+    private bool SettleRandomFight(FightReport report)
+    {
+        if (string.IsNullOrEmpty(report.eventId) || state.fightReceipts.Contains(report.attemptId)
+            || !state.explore.randomEvents.TryGetValue(report.eventId, out var current)
+            || current.status != ExploreRandomEventStatus.Assembled || current.attemptId != report.attemptId)
+            return false;
+
+        var settled = current.assembly.Capture();
+        var next = Snapshot();
+        settled.rewardCount = 0;
+        settled.grantedRewards = new List<FightReward>();
+        TaxEntity.AccrueBattleIncome(next, settled);
+        var randomEvent = next.explore.randomEvents[report.eventId];
+        randomEvent.status = settled.won ? ExploreRandomEventStatus.Reward : ExploreRandomEventStatus.Available;
+        if (settled.won)
+            randomEvent.victories = checked(randomEvent.victories + 1);
+        next.fightReceipts.Add(settled.attemptId);
+        next.lastFight = settled;
+        Commit(next);
+        report.taxRate = settled.taxRate;
+        report.rewardCount = 0;
+        report.grantedRewards = settled.grantedRewards;
+
+        return true;
+    }
+}

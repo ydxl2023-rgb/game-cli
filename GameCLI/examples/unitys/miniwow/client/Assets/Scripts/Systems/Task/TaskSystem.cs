@@ -72,6 +72,11 @@ public sealed class TaskSystem : RuntimeSystem
             collection.OpenChapter(settings.InitialChapterID);
         }
 
+        bool changed = collection.AdvanceCompletedChapter();
+        changed |= collection.DispatchCapabilities(Config.Excel.taskSettingConfig[TaskConfigurationIds.settings]);
+        if (changed)
+            collection.Save();
+
         UISystem.GetSingleton().OpenWidget<UITaskFinish>(OnAnnouncementsOpened);
         guides = new TaskGuideRunner(Config.Excel.taskGuideConfig);
         guideClock = XCoroutine.Run(UpdateGuides());
@@ -101,8 +106,15 @@ public sealed class TaskSystem : RuntimeSystem
     /// <param name="widget">Loaded announcement widget.</param>
     private void OnAnnouncementsOpened(UITaskFinish widget)
     {
-        while (announcements.Count > 0)
-            widget.Show(announcements.Dequeue());
+        if (widget)
+        {
+            while (announcements.Count > 0)
+                widget.Show(announcements.Dequeue());
+        }
+        else
+        {
+            Debug.LogError("Task completion page could not be loaded. Announcements remain queued.");
+        }
     }
 
     /// <summary>Ticks presentation without polling task completion rules.</summary>
@@ -168,7 +180,10 @@ public sealed class TaskSystem : RuntimeSystem
                 if (ui.TryGetWidget<UITaskFinish>(out var announcement))
                     announcement.Show(task.configuration.ID);
                 else
+                {
                     announcements.Enqueue(task.configuration.ID);
+                    ui.OpenWidget<UITaskFinish>(OnAnnouncementsOpened);
+                }
             }
 
             if (task.status == TaskStatus.Completed && guidedTaskId == task.configuration.ID)
@@ -191,6 +206,15 @@ public sealed class TaskSystem : RuntimeSystem
         var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var task = collection.GetTask(message.taskId);
         TaskClaimResult result = task.Claim(rewards);
+
+        if (result == TaskClaimResult.Claimed && collection.AdvanceCompletedChapter())
+        {
+            guides.Cancel();
+            guidedTaskId = 0;
+        }
+
+        if (result == TaskClaimResult.Claimed)
+            collection.DispatchCapabilities(Config.Excel.taskSettingConfig[TaskConfigurationIds.settings]);
 
         collection.Save();
 

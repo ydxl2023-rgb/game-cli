@@ -53,7 +53,7 @@ def text(name,x,y,w,h,size=28,color='#725939'):
     n['text'].update(color=color)
     return n
 
-write('UIHomeHospital',[
+write('UIHospital',[
     node('PageBackground','Image',0,0,1080,1920),
     node('Room','Container',0,0,1080,650,[node('RoomSpine','Container',0,0,1080,650),
         node('Priest','Container',440,260,200,220),node('CounterSpine','Container',0,0,1080,650),
@@ -145,7 +145,7 @@ for name in ['npc_priest_2.skel.bytes','npc_priest.atlas.txt','npc_priest.png']:
 atlas = target/'npc_priest.atlas.txt'
 atlas.write_text(atlas.read_text(encoding='utf8').replace('NPC_priest.png','npc_priest.png'),encoding='utf8')
 
-for entry in json.loads((OUT/'UIHomeHospital.materials.json').read_text())['assets']:
+for entry in json.loads((OUT/'UIHospital.materials.json').read_text())['assets']:
     original=(OUT/entry['file']).resolve()
     imports.append(dict(source=str(original.relative_to(ROOT)),destination=entry['path'],
         sourceAssetID=sources[entry['id']]['sourceAssetID'],uses=entry['usedBy'],

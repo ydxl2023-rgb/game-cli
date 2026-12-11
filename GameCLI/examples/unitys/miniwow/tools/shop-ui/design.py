@@ -29,7 +29,8 @@ def write(name,children,bindings,w=1080,h=1920):
     assets=[]
     for resource,targets in bindings.items():
         source,row=next((v for (package,n),v in records.items() if n==resource))
-        target=f'Assets/Data/Widgets/Shop/Images/{resource}.png'
+        directory='Common/Icons' if resource == 'shop_title_1' else 'Shop/Images'
+        target=f'Assets/Data/Widgets/{directory}/{resource}.png'
         assets.append(dict(id=resource,file='../../'+source.relative_to(ROOT).as_posix(),path=target,usedBy=targets))
         imports.append(dict(source=source.relative_to(ROOT).as_posix(),sourceAssetID=row['id'],destination=target,
             sha256=hashlib.sha256(source.read_bytes()).hexdigest(),uses=targets))

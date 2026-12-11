@@ -1,0 +1,574 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Oathx.Entity;
+
+/// <summary>Transactions owned by the forge.</summary>
+public enum BlacksmithAction
+{
+    /// <summary>Constructs the first forge.</summary>
+    Repair,
+    /// <summary>Consumes the selected recipe materials.</summary>
+    Forge,
+    /// <summary>Transfers the selected equipment to the recruited hero.</summary>
+    Sell,
+    /// <summary>Transfers earned income into the shared wallet.</summary>
+    Collect
+}
+
+/// <summary>Equipment identity, independent of its UI representation.</summary>
+public sealed class BlacksmithEquipment
+{
+    /// <summary>Unique saved instance identity.</summary>
+    public long id
+    { get; set; }
+
+    /// <summary>Original equipment definition.</summary>
+    public int recipeId
+    { get; set; }
+}
+
+/// <summary>Forge data persisted atomically with village inventory.</summary>
+public sealed class BlacksmithSave
+{
+    /// <summary>Next unique equipment identity.</summary>
+    public long nextId
+    { get; set; } = 1;
+
+    /// <summary>Equipment available for trading.</summary>
+    public List<BlacksmithEquipment> shelf
+    { get; set; } = new List<BlacksmithEquipment>();
+
+    /// <summary>Equipped weapons keyed by hero identity.</summary>
+    public Dictionary<int, BlacksmithEquipment> equipped
+    { get; set; } = new Dictionary<int, BlacksmithEquipment>();
+
+    /// <summary>Cumulative production by recipe.</summary>
+    public Dictionary<int, long> forged
+    { get; set; } = new Dictionary<int, long>();
+
+    /// <summary>Cumulative sales by recipe.</summary>
+    public Dictionary<int, long> sold
+    { get; set; } = new Dictionary<int, long>();
+
+    /// <summary>Income awaiting collection.</summary>
+    public long revenue
+    { get; set; }
+}
+
+/// <summary>Transient reservation retained until the original counter action finishes.</summary>
+public sealed class BlacksmithPurchase
+{
+    /// <summary>Unique identity of this particular accepted purchase.</summary>
+    public string purchaseId
+    { get; set; }
+
+    /// <summary>Actual shelf equipment instance reserved by the buyer.</summary>
+    public long equipmentId
+    { get; set; }
+
+    /// <summary>Actually owned hero whose personal wallet pays.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Original recipe frozen when the reservation was accepted.</summary>
+    public int recipeId
+    { get; set; }
+
+    /// <summary>Original personal price frozen before navigation.</summary>
+    public long price
+    { get; set; }
+
+    /// <summary>Whether durable exchange committed and only the final wait remains.</summary>
+    public bool committed
+    { get; set; }
+}
+
+/// <summary>Owns forge selections and validates complete economy transactions.</summary>
+[Initialize(InstallType.Startup, true)]
+public sealed class BlacksmithEntity : XEntity
+{
+    /// <summary>Single owner of accepted reservations and their final counter wait.</summary>
+    private readonly List<BlacksmithPurchase> orders = new List<BlacksmithPurchase>();
+
+    /// <summary>Owned hero explicitly selected for the current trading page.</summary>
+    public int selectedHero
+    { get; private set; }
+
+    /// <summary>Selected recipe, or zero before selection.</summary>
+    public int selectedRecipe
+    { get; private set; }
+
+    /// <summary>Selected shelf instance, or zero before selection.</summary>
+    public long selectedEquipment
+    { get; private set; }
+
+    /// <summary>Quantity awaiting explicit confirmation.</summary>
+    public int quantity
+    { get; private set; }
+
+    /// <summary>Checks the recovered chapter reward prerequisite.</summary>
+    /// <param name="tasks">Authoritative task collection.</param>
+    /// <returns>Whether the forge is accessible.</returns>
+    public bool IsAvailable(TaskCollectionEntity tasks)
+    {
+        var setting = Config.Excel.blacksmithSettingConfig[60002];
+
+        return tasks.IsClaimed(setting.RequiredTaskID);
+    }
+
+    /// <summary>Finds the configured construction task only after legal construction has committed.</summary>
+    /// <param name="village">Authoritative village and building state.</param>
+    /// <param name="tasks">Committed feature access receipts.</param>
+    /// <returns>The satisfied construction definition, or null before access or construction.</returns>
+    public Config.Task GetConstructionTask(HomeVillageEntity village, TaskCollectionEntity tasks)
+    {
+        if (!IsAvailable(tasks))
+            return null;
+
+        var setting = Config.Excel.blacksmithSettingConfig[60002];
+        var definition = Config.Excel.taskConfig[setting.ConstructionTaskID];
+        if (definition.TaskConditionType != Config.ETaskConditionType.BuildingUpLevelTo
+            || definition.Param1 != setting.ID || definition.FinishValue != 1)
+            throw new InvalidOperationException("Forge construction task does not match its building.");
+
+        return village.buildings.Level(setting.ID) >= definition.FinishValue ? definition : null;
+    }
+
+    /// <summary>Returns recipes available at the constructed level.</summary>
+    /// <param name="village">Committed village state.</param>
+    /// <returns>Ordered configuration rows.</returns>
+    public Config.BlacksmithRecipe[] GetRecipes(HomeVillageEntity village)
+    {
+        int level = Math.Max(1, village.buildings.Level(60002));
+
+        return Config.Excel.blacksmithRecipeConfig.Values.Where(row => row.Level <= level)
+            .OrderBy(row => row.ID).ToArray();
+    }
+
+    /// <summary>Counts committed instances matching one original tier, quality and slot parameter tuple.</summary>
+    /// <param name="totals">Committed manufacture or counter-sale totals keyed by actual recipe.</param>
+    /// <param name="tier">Original equipment tier, displayed as ten levels per tier.</param>
+    /// <param name="quality">Original equipment quality.</param>
+    /// <param name="slot">Original equipment type.</param>
+    /// <returns>The cumulative count from the existing unique business ledger.</returns>
+    public long CountEquipment(System.Collections.Generic.IReadOnlyDictionary<int, long> totals,
+        int tier, int quality, int slot)
+    {
+        long result = 0;
+        foreach (var pair in totals)
+        {
+            var recipe = Config.Excel.blacksmithRecipeConfig[pair.Key];
+            if (recipe.Tier == tier && recipe.Quality == quality && recipe.Slot == slot)
+                result = checked(result + pair.Value);
+        }
+
+        return result;
+    }
+
+    /// <summary>Calculates the original maximum shortcut from recipe costs and available inventory.</summary>
+    /// <param name="village">Committed ingredient inventory.</param>
+    /// <returns>Maximum selectable quantity, keeping one selectable when materials are missing.</returns>
+    public int GetMaximumQuantity(HomeVillageEntity village)
+    {
+        long maximum = Config.Excel.blacksmithSettingConfig[60002].MaxQuantity;
+        foreach (var cost in Config.Excel.blacksmithCostConfig.Values.Where(row => row.RecipeID == selectedRecipe))
+            maximum = Math.Min(maximum, village.Count(cost.ItemID) / cost.Amount);
+
+        return (int)Math.Max(1, maximum);
+    }
+
+    /// <summary>Selects a recipe without spending resources.</summary>
+    /// <param name="id">Configured recipe identity.</param>
+    public void SelectRecipe(int id)
+    {
+        var recipe = Config.Excel.blacksmithRecipeConfig[id];
+        selectedRecipe = recipe.ID;
+        quantity = 1;
+    }
+
+    /// <summary>Selects a shelf instance without transferring ownership.</summary>
+    /// <param name="id">Persistent equipment identity.</param>
+    public void SelectEquipment(long id)
+    {
+        selectedEquipment = id;
+    }
+
+    /// <summary>Selects an actually owned buyer without transferring equipment or currency.</summary>
+    /// <param name="village">Current authoritative ownership.</param>
+    /// <param name="heroId">Requested owned hero key.</param>
+    /// <returns>Whether this owned buyer was selected.</returns>
+    public bool SelectHero(HomeVillageEntity village, int heroId)
+    {
+        if (!village.heroes.Contains(heroId))
+            return false;
+
+        Cancel();
+        selectedHero = heroId;
+
+        return true;
+    }
+
+    /// <summary>Captures original-unit attributes from the single committed equipment ownership record.</summary>
+    /// <param name="village">Authoritative village aggregate.</param>
+    /// <param name="heroId">Actually owned hero key.</param>
+    /// <returns>A detached attribute projection, or null for an unowned hero.</returns>
+    public BlacksmithAttributes CaptureAttributes(HomeVillageEntity village, int heroId)
+    {
+        if (!village.heroes.Contains(heroId))
+            return null;
+
+        var hero = Config.Excel.blacksmithHeroConfig[heroId];
+        var saved = village.Snapshot().blacksmith;
+
+        var result = new BlacksmithAttributes {
+            heroId = heroId,
+            ruleVersion = Config.Excel.blacksmithSettingConfig[60002].AttributeVersion,
+            baseAttack = hero.BaseAttack,
+            baseHealth = hero.BaseHealth,
+            baseArmor = hero.BaseArmor
+        };
+
+        if (saved.equipped.TryGetValue(heroId, out var equipment))
+        {
+            var recipe = Config.Excel.blacksmithRecipeConfig[equipment.recipeId];
+            result.equipmentAttack = recipe.Attack;
+            result.equipmentHealth = recipe.Health;
+            result.equipmentArmor = recipe.Armor;
+            result.equipmentIds = new[] { equipment.id };
+        }
+
+        return result;
+    }
+
+    /// <summary>Counts real equipped owners independently of equipment pieces and distinct slots.</summary>
+    /// <param name="village">Authoritative village aggregate.</param>
+    /// <returns>Number of actually owned heroes wearing an equipment instance.</returns>
+    public int CountEquippedHeroes(HomeVillageEntity village)
+    {
+        return village.Snapshot().blacksmith.equipped.Keys.Count(village.heroes.Contains);
+    }
+
+    /// <summary>Counts owned heroes whose committed weapon meets one original tier and quality requirement.</summary>
+    /// <param name="village">Authoritative ownership and equipment state.</param>
+    /// <param name="tier">Minimum original equipment tier.</param>
+    /// <param name="quality">Minimum original equipment quality.</param>
+    /// <param name="slot">Exact original equipment type.</param>
+    /// <returns>Owned heroes satisfying the actual configured equipment requirement.</returns>
+    public int CountEquippedHeroes(HomeVillageEntity village, int tier, int quality, int slot)
+    {
+        return village.Snapshot().blacksmith.equipped.Count(pair =>
+        {
+            if (!village.heroes.Contains(pair.Key))
+                return false;
+
+            var recipe = Config.Excel.blacksmithRecipeConfig[pair.Value.recipeId];
+
+            return recipe.Tier >= tier && recipe.Quality >= quality && recipe.Slot == slot;
+        });
+    }
+
+    /// <summary>Counts the real equipment instances worn by one owned hero.</summary>
+    /// <param name="village">Authoritative village aggregate.</param>
+    /// <param name="heroId">Requested owned hero key.</param>
+    /// <returns>Equipped pieces for the supported weapon slot.</returns>
+    public int CountEquippedPieces(HomeVillageEntity village, int heroId)
+    {
+        return village.heroes.Contains(heroId) && village.Snapshot().blacksmith.equipped.ContainsKey(heroId) ? 1 : 0;
+    }
+
+    /// <summary>Returns the actual distinct slot types without pretending one weapon occupies several parts.</summary>
+    /// <param name="village">Authoritative village aggregate.</param>
+    /// <param name="heroId">Requested owned hero key.</param>
+    /// <returns>Detached configured slot identities.</returns>
+    public int[] GetEquippedSlots(HomeVillageEntity village, int heroId)
+    {
+        if (!village.heroes.Contains(heroId))
+            return Array.Empty<int>();
+
+        var saved = village.Snapshot().blacksmith;
+        if (!saved.equipped.TryGetValue(heroId, out var equipment))
+            return Array.Empty<int>();
+
+        return new[] { Config.Excel.blacksmithRecipeConfig[equipment.recipeId].Slot };
+    }
+
+    /// <summary>Changes quantity within the recovered per-order limit.</summary>
+    /// <param name="delta">Quantity step.</param>
+    public void ChangeQuantity(int delta)
+    {
+        var setting = Config.Excel.blacksmithSettingConfig[60002];
+        quantity = Math.Max(1, Math.Min(setting.MaxQuantity, quantity + delta));
+    }
+
+    /// <summary>Discards page-owned selections.</summary>
+    public void Cancel()
+    {
+        selectedRecipe = 0;
+        selectedEquipment = 0;
+        quantity = 0;
+    }
+
+    /// <summary>Captures accepted counter actions without exposing their mutable ownership.</summary>
+    /// <returns>Detached reservations, including committed actions still waiting.</returns>
+    public BlacksmithPurchase[] CapturePurchases()
+    {
+        return orders.Select(order => new BlacksmithPurchase {
+            purchaseId = order.purchaseId,
+            equipmentId = order.equipmentId,
+            heroId = order.heroId,
+            recipeId = order.recipeId,
+            price = order.price,
+            committed = order.committed
+        }).ToArray();
+    }
+
+    /// <summary>Checks whether one hero is reserved or completing the original final wait.</summary>
+    /// <param name="heroId">Actually owned buyer identity.</param>
+    /// <returns>Whether this hero still owns a counter action.</returns>
+    public bool HasPurchase(int heroId)
+    {
+        return orders.Any(order => order.heroId == heroId);
+    }
+
+    /// <summary>Releases only the matching reservation or completed counter action.</summary>
+    /// <param name="purchaseId">Original accepted action identity.</param>
+    /// <returns>Whether this action was released.</returns>
+    public bool CancelPurchase(string purchaseId)
+    {
+        return orders.RemoveAll(order => order.purchaseId == purchaseId) != 0;
+    }
+
+    /// <summary>Releases selected heroes' actions, or every action when the session ends.</summary>
+    /// <param name="heroIds">Heroes being taken over, or null for all actions.</param>
+    public void CancelPurchases(IEnumerable<int> heroIds = null)
+    {
+        if (heroIds == null)
+            orders.Clear();
+        else
+        {
+            var selected = new HashSet<int>(heroIds);
+            orders.RemoveAll(order => selected.Contains(order.heroId));
+        }
+    }
+
+    /// <summary>Retains a committed exchange only for the original final presentation wait.</summary>
+    /// <param name="purchaseId">Action whose village transaction already committed.</param>
+    /// <returns>Whether the current uncommitted action was marked.</returns>
+    public bool MarkPurchaseCommitted(string purchaseId)
+    {
+        var order = orders.FirstOrDefault(item => item.purchaseId == purchaseId);
+        if (order == null || order.committed)
+            return false;
+
+        order.committed = true;
+
+        return true;
+    }
+
+    /// <summary>Exchanges the exact reserved instance on a detached village candidate.</summary>
+    /// <param name="next">Candidate committed by the village owner only on success.</param>
+    /// <param name="purchaseId">Counter action that actually arrived and finished its initial wait.</param>
+    /// <returns>Zero on success, otherwise a localized rejection.</returns>
+    public int CompletePurchase(HomeVillageSave next, string purchaseId)
+    {
+        var order = orders.FirstOrDefault(item => item.purchaseId == purchaseId);
+        if (order == null || order.committed)
+            return Config.Excel.TEXT_BLACKSMITH_NO_SELECTION;
+
+        if (!next.buildings.ContainsKey(60002))
+            return Config.Excel.TEXT_BLACKSMITH_REPAIR_FIRST;
+
+        var equipment = next.blacksmith.shelf.FirstOrDefault(item => item.id == order.equipmentId);
+        if (equipment == null || equipment.recipeId != order.recipeId)
+            return Config.Excel.TEXT_BLACKSMITH_NO_STOCK;
+
+        if (order.heroId != next.heroId && !next.recruit.heroes.Contains(order.heroId))
+            return Config.Excel.TEXT_BLACKSMITH_NO_HERO;
+
+        var recipe = Config.Excel.blacksmithRecipeConfig[order.recipeId];
+        var hero = Config.Excel.blacksmithHeroConfig[order.heroId];
+        if (recipe.Trade != (int)BlacksmithTrade.Common && recipe.Trade != hero.Trade)
+            return Config.Excel.TEXT_BLACKSMITH_INCOMPATIBLE;
+
+        if (!HomeVillageEntity.SpendHeroGold(next, order.heroId, order.price))
+            return Config.Excel.TEXT_BLACKSMITH_NO_GOLD;
+
+        next.blacksmith.revenue = checked(next.blacksmith.revenue + order.price);
+        next.blacksmith.shelf.Remove(equipment);
+        if (next.blacksmith.equipped.TryGetValue(order.heroId, out var previous))
+            next.blacksmith.shelf.Add(previous);
+
+        next.blacksmith.equipped[order.heroId] = equipment;
+        next.blacksmith.sold.TryGetValue(recipe.ID, out long count);
+        next.blacksmith.sold[recipe.ID] = checked(count + 1);
+
+        return 0;
+    }
+
+    /// <summary>Validates and mutates only an isolated save candidate.</summary>
+    /// <param name="action">Requested operation.</param>
+    /// <param name="next">Detached save candidate.</param>
+    /// <param name="tasks">Feature prerequisites.</param>
+    /// <returns>Zero on success, otherwise a localized feedback ID.</returns>
+    internal int Execute(BlacksmithAction action, HomeVillageSave next, TaskCollectionEntity tasks)
+    {
+        if (!IsAvailable(tasks))
+            return Config.Excel.TEXT_BLACKSMITH_LOCKED;
+
+        var setting = Config.Excel.blacksmithSettingConfig[60002];
+        if (action == BlacksmithAction.Repair)
+        {
+            if (next.buildings.ContainsKey(setting.ID))
+                return Config.Excel.TEXT_BLACKSMITH_REPAIRED;
+
+            if (!next.items.TryGetValue(setting.RepairCurrencyID, out long gold) || gold < setting.RepairCost)
+                return Config.Excel.TEXT_BLACKSMITH_NO_REPAIR_GOLD;
+
+            next.items[setting.RepairCurrencyID] -= setting.RepairCost;
+            next.buildings.Add(setting.ID, 1);
+
+            return 0;
+        }
+
+        if (!next.buildings.ContainsKey(setting.ID))
+            return Config.Excel.TEXT_BLACKSMITH_REPAIR_FIRST;
+
+        switch (action)
+        {
+            case BlacksmithAction.Forge:
+                return Forge(next);
+            case BlacksmithAction.Sell:
+                return ReservePurchase(next);
+            case BlacksmithAction.Collect:
+                next.items.TryGetValue(setting.RepairCurrencyID, out long current);
+                next.items[setting.RepairCurrencyID] = checked(current + next.blacksmith.revenue);
+                next.blacksmith.revenue = 0;
+
+                return 0;
+            default:
+                throw new InvalidOperationException("Unsupported forge operation: " + action);
+        }
+    }
+
+    /// <summary>Commits materials and unique output instances together.</summary>
+    /// <param name="next">Detached save candidate.</param>
+    /// <returns>Localized rejection or zero.</returns>
+    private int Forge(HomeVillageSave next)
+    {
+        if (selectedRecipe == 0 || quantity <= 0
+            || quantity > Config.Excel.blacksmithSettingConfig[60002].MaxQuantity)
+            return Config.Excel.TEXT_BLACKSMITH_NO_SELECTION;
+
+        var recipe = Config.Excel.blacksmithRecipeConfig[selectedRecipe];
+        if (recipe.Level > next.buildings[60002])
+            return Config.Excel.TEXT_BLACKSMITH_REPAIR_FIRST;
+
+        var costs = Config.Excel.blacksmithCostConfig.Values.Where(row => row.RecipeID == selectedRecipe).ToArray();
+        foreach (var cost in costs)
+        {
+            if (!next.items.TryGetValue(cost.ItemID, out long owned) || owned < (long)cost.Amount * quantity)
+                return Config.Excel.TEXT_BLACKSMITH_NO_MATERIAL;
+        }
+
+        foreach (var cost in costs)
+            next.items[cost.ItemID] -= (long)cost.Amount * quantity;
+
+        for (int i = 0; i < quantity; i++)
+        {
+            var equipment = new BlacksmithEquipment {
+                id = next.blacksmith.nextId++,
+                recipeId = selectedRecipe
+            };
+
+            next.blacksmith.shelf.Add(equipment);
+        }
+
+        next.blacksmith.forged.TryGetValue(selectedRecipe, out long count);
+        next.blacksmith.forged[selectedRecipe] = checked(count + quantity);
+
+        return 0;
+    }
+
+    /// <summary>Reserves one compatible actual shelf instance without spending personal currency.</summary>
+    /// <param name="next">Current detached village state used to validate the quote.</param>
+    /// <returns>Localized rejection or zero when the original counter action was accepted.</returns>
+    private int ReservePurchase(HomeVillageSave next)
+    {
+        var equipment = next.blacksmith.shelf.FirstOrDefault(item => item.id == selectedEquipment);
+        if (equipment == null)
+            return Config.Excel.TEXT_BLACKSMITH_NO_STOCK;
+
+        int buyer = selectedHero != 0 ? selectedHero : next.heroId;
+        if (buyer == 0 || (buyer != next.heroId && !next.recruit.heroes.Contains(buyer)))
+            return Config.Excel.TEXT_BLACKSMITH_NO_HERO;
+
+        if (orders.Any(order => order.heroId == buyer || order.equipmentId == equipment.id))
+            return Config.Excel.TEXT_BLACKSMITH_BUSY;
+
+        var recipe = Config.Excel.blacksmithRecipeConfig[equipment.recipeId];
+        var hero = Config.Excel.blacksmithHeroConfig[buyer];
+        if (recipe.Trade != (int)BlacksmithTrade.Common && recipe.Trade != hero.Trade)
+            return Config.Excel.TEXT_BLACKSMITH_INCOMPATIBLE;
+
+        if (HomeVillageEntity.ReadHeroGold(next, buyer) < recipe.Price)
+            return Config.Excel.TEXT_BLACKSMITH_NO_GOLD;
+
+        orders.Add(new BlacksmithPurchase {
+            purchaseId = Guid.NewGuid().ToString("N"),
+            equipmentId = equipment.id,
+            heroId = buyer,
+            recipeId = recipe.ID,
+            price = recipe.Price
+        });
+
+        return 0;
+    }
+}
+
+/// <summary>Original trade boundary needed by compatible equipment transactions.</summary>
+internal enum BlacksmithTrade
+{
+    /// <summary>Equipment usable by every hero trade in the original configuration.</summary>
+    Common = 999
+}
+
+/// <summary>Detached original-unit battle input derived from committed ownership, never a second saved truth.</summary>
+public sealed class BlacksmithAttributes
+{
+    /// <summary>Configured original-unit attribute projection version.</summary>
+    public int ruleVersion
+    { get; set; }
+
+    /// <summary>Actually owned hero key.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Level-one attack in original absolute units.</summary>
+    public int baseAttack
+    { get; set; }
+
+    /// <summary>Level-one health in original absolute units.</summary>
+    public int baseHealth
+    { get; set; }
+
+    /// <summary>Level-one armor in original absolute units.</summary>
+    public int baseArmor
+    { get; set; }
+
+    /// <summary>Original absolute attack provided by the equipped weapon.</summary>
+    public int equipmentAttack
+    { get; set; }
+
+    /// <summary>Original absolute health provided by the equipped weapon.</summary>
+    public int equipmentHealth
+    { get; set; }
+
+    /// <summary>Original absolute armor provided by the equipped weapon.</summary>
+    public int equipmentArmor
+    { get; set; }
+
+    /// <summary>Equipment instances that produced these values.</summary>
+    public long[] equipmentIds
+    { get; set; } = Array.Empty<long>();
+}

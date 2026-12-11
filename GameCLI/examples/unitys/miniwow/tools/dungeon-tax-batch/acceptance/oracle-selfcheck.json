@@ -1,0 +1,42 @@
+{
+  "offlineOnly": true,
+  "declaredSyntheticToolSelfcheck": true,
+  "productRun": false,
+  "productAcceptancePassed": false,
+  "retainedToolFailure": "Initial inline selfcheck read a UTF-8 original table using Windows default GBK; corrected to explicit utf-8-sig before any product or Unity call.",
+  "checks": [
+    {
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "rate": 21,
+      "knownExpectedNet": [
+        46,
+        46
+      ],
+      "corruptNetRejected": true,
+      "gross": 345,
+      "net": 276,
+      "tax": 69
+    },
+    {
+      "counts": [
+        2,
+        3,
+        2
+      ],
+      "rate": 22,
+      "knownExpectedNet": [
+        54,
+        54,
+        54
+      ],
+      "corruptNetRejected": true,
+      "gross": 615,
+      "net": 484,
+      "tax": 131
+    }
+  ]
+}

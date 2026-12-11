@@ -1,0 +1,52 @@
+[
+  {
+    "operation": "transition-native-plan",
+    "result": {
+      "dryRun": true,
+      "source": "BuildingGameMode.EnterGroupBattle / SceneManager.EnterSingleScene / UILoadingFadeOutView",
+      "sourcePixelWidth": 1080,
+      "sourceRenderResolutionInferred": true,
+      "recordedLoadingHoldSeconds": 1.34,
+      "nativeFadeSeconds": 1,
+      "offlineDifference": "Recorded latency hold replaces unavailable original network/asset loading time"
+    },
+    "mapSha256": "0c949970b9be1e9bddf8c71adcd36a61af30ccea879d9da2817896978e5d91f1",
+    "fightSha256": "b1efa81f75d6d549dcb7c6c82c03023f0eab7f455641e9359e8b74626e7279e5"
+  },
+  {
+    "operation": "transition-native",
+    "result": {
+      "dryRun": false,
+      "source": "BuildingGameMode.EnterGroupBattle / SceneManager.EnterSingleScene / UILoadingFadeOutView",
+      "sourcePixelWidth": 1080,
+      "sourceRenderResolutionInferred": true,
+      "recordedLoadingHoldSeconds": 1.34,
+      "nativeFadeSeconds": 1,
+      "offlineDifference": "Recorded latency hold replaces unavailable original network/asset loading time"
+    },
+    "mapSha256": "0c949970b9be1e9bddf8c71adcd36a61af30ccea879d9da2817896978e5d91f1",
+    "fightSha256": "2e84af410716bbb284c461be1f5bfc0ed6ba3de4c29178af5b8760528a81d12c"
+  },
+  {
+    "operation": "map-reward",
+    "result": {
+      "source": "UICommonItem.Init / Show(int), UIExploreMapView.InitLevelMap",
+      "dryRun": false,
+      "tierIcon": "Assets/Data/Widgets/Common/Icons/shop_title_1.png",
+      "backing": "Assets/Data/Widgets/Common/Icons/common_bg_6_8.png"
+    },
+    "mapSha256": "0c949970b9be1e9bddf8c71adcd36a61af30ccea879d9da2817896978e5d91f1",
+    "fightSha256": "2e84af410716bbb284c461be1f5bfc0ed6ba3de4c29178af5b8760528a81d12c"
+  },
+  {
+    "operation": "map-reward",
+    "result": {
+      "source": "UICommonItem.Init / Show(int), UIExploreMapView.InitLevelMap",
+      "dryRun": false,
+      "tierIcon": "Assets/Data/Widgets/Common/Icons/shop_title_1.png",
+      "backing": "Assets/Data/Widgets/Common/Icons/common_bg_6_8.png"
+    },
+    "mapSha256": "0c949970b9be1e9bddf8c71adcd36a61af30ccea879d9da2817896978e5d91f1",
+    "fightSha256": "2e84af410716bbb284c461be1f5bfc0ed6ba3de4c29178af5b8760528a81d12c"
+  }
+]

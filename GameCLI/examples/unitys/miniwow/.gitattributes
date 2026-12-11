@@ -1,0 +1,16 @@
+# Keep recovered OBJ source hashes stable across Windows and other hosts.
+*.obj text eol=lf
+
+# Unity's native serializer writes empty YAML values with a trailing space.
+# Preserve those authored bytes instead of rewriting validated assets by hand.
+*.prefab whitespace=-blank-at-eol
+*.unity whitespace=-blank-at-eol
+*.asset whitespace=-blank-at-eol
+*.mat whitespace=-blank-at-eol
+*.meta whitespace=-blank-at-eol
+*.anim whitespace=-blank-at-eol
+*.controller whitespace=-blank-at-eol
+
+# Preserve generated configuration and verbatim reference source snapshots.
+/client/Assets/Scripts/Config/** whitespace=-blank-at-eol
+/research/chapter-two-original/calling/source-evidence/** whitespace=-blank-at-eol

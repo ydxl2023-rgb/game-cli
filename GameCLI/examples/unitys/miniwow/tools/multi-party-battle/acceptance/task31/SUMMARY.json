@@ -1,0 +1,200 @@
+{
+  "generatedUtc": "2026-12-05T01:58:16.283509+00:00",
+  "reviewer": "/root/r_acceptance",
+  "implementationIndependent": true,
+  "scope": "Fix current60321 Navigate presentation registration only; noMW058 or chapter3 upgrade/integration approval",
+  "passed": true,
+  "accepted": true,
+  "requiredCount": 6,
+  "requiredPassed": 6,
+  "requiredFailed": 0,
+  "requiredIncomplete": 0,
+  "videoPassed": true,
+  "candidate": {
+    "path": "client\\Library\\GameCLI\\MultiPartyBattle\\task31-dialogue-candidate-01\\manifest.json",
+    "sha256": "af9c816f344fe3759d4bdad90593b75e36aa28172e430d1be26f7343a972d44d",
+    "fileCount": 6095,
+    "changed": []
+  },
+  "cases": [
+    {
+      "id": "T31-01",
+      "status": "passed",
+      "scope": "Source/configuration/identity and frozen delta",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\candidate-before.json",
+          "sha256": "ce04b3ad1e0672d7c0788eebd47e7f473521d799f29dc8af333eaaaeb6cbeba0"
+        },
+        {
+          "path": "tools\\multi-party-battle\\acceptance\\task31\\independent-configuration-review.json",
+          "sha256": "570fcca66a18c33b4a448d684ef3879d213b4e47386aadc379d616b90b0347de"
+        },
+        {
+          "path": "tools\\multi-party-battle\\acceptance\\task31\\original60321-3037.json",
+          "sha256": "1e79dc669d26aabb9a5e321ddfd74571a063e66484ba00694db86d6f7d562393"
+        }
+      ]
+    },
+    {
+      "id": "T31-02",
+      "status": "passed",
+      "scope": "RealTaskClick navigation, original3037 page before final confirm",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\current-user-opening.json",
+          "sha256": "a8722363b564b5f9e5403a3269629e3d421df0816be3110ae8b821408a428620"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\first-click-actual-navigation.json",
+          "sha256": "e93427f2e6a13088d5a88650de3a48ca7dda885cdf52f76778f92e0a907e8487"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\first-dialogue-presented.json",
+          "sha256": "ff16f6569dd100801fc228d29230ed4a11a494799036f121d9ec8846dac61b6f"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\original-dialogue-identity.json",
+          "sha256": "17b84cf2bcd340bc56307c752da1b0c97323033201ceea8c497457d1438caaa6"
+        }
+      ]
+    },
+    {
+      "id": "T31-03",
+      "status": "passed",
+      "scope": "Manual-route interruption and session-return dialogue abort/reopen preserve Active0/no receipts",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\manual-route-interrupted.json",
+          "sha256": "a8722363b564b5f9e5403a3269629e3d421df0816be3110ae8b821408a428620"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\before-dialogue-session-abort.json",
+          "sha256": "cad09b7f64fc54b4e46ce6abcd600115893693757aa7f5fcebd41db34c520e24"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\after-dialogue-cancel-login-preferences.json",
+          "sha256": "f42401de262ab1dbbd1cf4dbd9e0592474b2835f49506326fabd5338b5ad1fb8"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\after-dialogue-cancel-reopened.json",
+          "sha256": "a8722363b564b5f9e5403a3269629e3d421df0816be3110ae8b821408a428620"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\reopened-dialogue-identity.json",
+          "sha256": "778fa45bc8929f684f27c1243096aeed3ecf9fa5cccb563b46cacbe973907e29"
+        }
+      ]
+    },
+    {
+      "id": "T31-04",
+      "status": "passed",
+      "scope": "Single original3037 final pointer confirmation adds one interaction receipt,Completed1/noAutoClaim/no reward",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\full-original-before-last-confirm.json",
+          "sha256": "fd04ab2c9a4dd583a947bda844b0fb9b71d15f1d5b17eda6bc2d1bb75698421f"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\after-final-confirm-completed-only.json",
+          "sha256": "1b5c5995c48d7309502f326f7cd1706973b58fc76588cc952c6b13daecd7d985"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\completed-after-full-restart.json",
+          "sha256": "1b5c5995c48d7309502f326f7cd1706973b58fc76588cc952c6b13daecd7d985"
+        }
+      ]
+    },
+    {
+      "id": "T31-05",
+      "status": "passed",
+      "scope": "Actual manual reward10, late completion/duplicate claim no extra grant",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\before-real-manual-claim.json",
+          "sha256": "1b5c5995c48d7309502f326f7cd1706973b58fc76588cc952c6b13daecd7d985"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\after-real-manual-claim.json",
+          "sha256": "f04e9a21e4b103c506aa58bf6d3e0e5451b0eaab3020dd787c656a10f55b06a3"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\explicit-late-complete-and-duplicate-claim.json",
+          "sha256": "b91839d6ecfaa5a4a5c6a03da359568cbdc20566aa36cf9270d12866d1491fa2"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\after-duplicate-boundary.json",
+          "sha256": "f04e9a21e4b103c506aa58bf6d3e0e5451b0eaab3020dd787c656a10f55b06a3"
+        }
+      ]
+    },
+    {
+      "id": "T31-06",
+      "status": "passed",
+      "scope": "Claimed full restart,Console0/frozen6095/current-user native archive restored",
+      "evidence": [
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\claimed-after-full-restart.json",
+          "sha256": "f04e9a21e4b103c506aa58bf6d3e0e5451b0eaab3020dd787c656a10f55b06a3"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\runtime-result.json",
+          "sha256": "10e9595a3500e1e139f68fdab90f1be4a6880c8322c0882c6c86b42e542092f3"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\console-after-stop.json",
+          "sha256": "3601234f44c64e70b79b64e1b3fe53d00f539c4349782eda5c904eebd88a5d81"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\typed-restored.json",
+          "sha256": "7b6ba576ed2f871da720d2595b58203dc2af246f5eb1848ec1980437f113c171"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\current-user-restored.json",
+          "sha256": "729745ad79794cbd8dd93e0d46d26ddd381f3dd2717aa241ac96400c59233906"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\candidate-after.json",
+          "sha256": "ce04b3ad1e0672d7c0788eebd47e7f473521d799f29dc8af333eaaaeb6cbeba0"
+        },
+        {
+          "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\handoff.json",
+          "sha256": "0e1e4cedc5906f4bc5e9936304f53e10fd8538412e672348cb3aefa862b35739"
+        }
+      ]
+    }
+  ],
+  "videoReview": {
+    "path": "tools\\multi-party-battle\\acceptance\\task31\\video-review.json",
+    "sha256": "eeee096b2a507a57bcf86951a888f90e7f412ddb5bdb7e21331985eb5790c7c6"
+  },
+  "handoff": {
+    "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\handoff.json",
+    "sha256": "0e1e4cedc5906f4bc5e9936304f53e10fd8538412e672348cb3aefa862b35739"
+  },
+  "userArchiveRestoredSha256": "070c6490da6db26a826e26eb6ed1171935a507380f9c0c1f783b765b03e16248",
+  "userTaskRestored": "60321 Active0 before this test; tests do not leave the user task completed or claimed",
+  "actualGold": {
+    "beforeFinal": 21200,
+    "afterCompleted": 21200,
+    "afterManualClaim": 21210,
+    "afterDuplicate": 21210,
+    "afterFullRestart": 21210
+  },
+  "noHistoricalFixtureInstalled": true,
+  "noFurtherUnityUse": true,
+  "unityReturnedToM": true,
+  "unsupportedScope": [
+    "3-2 or later chapter work",
+    "MW058",
+    "building upgrades",
+    "all33 acceptance replay"
+  ],
+  "rawCli": {
+    "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261205-095112-task31-live\\unity.jsonl",
+    "sha256": "d9e5217548867af256690251cef9542c6af28a73acc68d9812062f02f68e5a79"
+  },
+  "noGitOperation": true,
+  "sourceBaseline": "stale559 retained, actual relevant source/overloads inspected; no baseline refresh",
+  "configurationOnly": "Independent exactmanifest comparison9files,0add/remove; unchanged runtime C#/resources. Excel actual XML inspected: existing rows unchanged, onlyRecruitStep1/RecruitDialogue1/CommonText2/Language1 additions."
+}

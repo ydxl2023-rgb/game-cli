@@ -1,0 +1,885 @@
+[
+  {
+    "old": "Assets/Scripts/Systems/Home/HeroEntity.cs",
+    "new": "Assets/Scripts/Systems/Hero/HeroEntity.cs",
+    "sha256": "cdf2e1cc6b4cf500dd3e2054937b558d6f073041a37bad3c2da93f3c8abd655b"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/HeroEntity.cs.meta",
+    "new": "Assets/Scripts/Systems/Hero/HeroEntity.cs.meta",
+    "sha256": "0e71d40e2d8cdfc33654e70950470d8e3db1d382a281750841e963783fdcf7ab",
+    "guid": "639db99ea5595fa408d81592947ba3b5"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/HeroCollectionEntity.cs",
+    "new": "Assets/Scripts/Systems/Hero/HeroCollectionEntity.cs",
+    "sha256": "d89d59edeb983b80edc80607de1ba8e57b5f6175d16b94367a956a9a537e5d19"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/HeroCollectionEntity.cs.meta",
+    "new": "Assets/Scripts/Systems/Hero/HeroCollectionEntity.cs.meta",
+    "sha256": "47401df119ee0618c701529c93d30c3bfd958e06c72d195234ec47d055a4a7eb",
+    "guid": "f2886dc73c1e65849872c87be3df7c42"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/BuildingEntity.cs",
+    "new": "Assets/Scripts/Systems/Building/BuildingEntity.cs",
+    "sha256": "bb6481287fb04eb0dbe39b7684602dd41cc8549a2075ce50323799e5f74c8049"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/BuildingEntity.cs.meta",
+    "new": "Assets/Scripts/Systems/Building/BuildingEntity.cs.meta",
+    "sha256": "423fdb7b9d0cf27ad109338f89bfc0c7a96742e62b1b99a3a699e82c8f4cbe24",
+    "guid": "de2e296b669d1e84d8d35d48c36f76a9"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/HomeOpening.cs",
+    "new": "Assets/Scripts/Systems/Opening/HomeOpening.cs",
+    "sha256": "5baa244f3da250ea11af0989e025efaa5a8249d7134c4ed39dba96e803fc3f70"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/HomeOpening.cs.meta",
+    "new": "Assets/Scripts/Systems/Opening/HomeOpening.cs.meta",
+    "sha256": "e23bb3b36ffae51caf29a3b1d689b79ba5ba699bcb7b38ba368ae2e6bf2b0d65",
+    "guid": "c529277ed9c4d5f4c998e8ddf7541809"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.cs",
+    "new": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.cs",
+    "sha256": "c85e1e03725ca72b5632f81f81fbff19ceaa148584ed7d777180a892c1e42764"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.cs.meta",
+    "new": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.cs.meta",
+    "sha256": "30fb9f3e163dac55761c1b8fc74765c8633d56fb5c484839d0543ae500f6b04f",
+    "guid": "aacb01fd2295d57498f737b0ce4c17ce"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.Dialogue.cs",
+    "new": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Dialogue.cs",
+    "sha256": "0cc19481463071629f1aca327e4b135aba9754c4963baeda3c111bb61688aa66"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.Dialogue.cs.meta",
+    "new": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Dialogue.cs.meta",
+    "sha256": "af14c6be46799a8c7c139b4e5c342de832d8550effed5944cd937cad20b2c547",
+    "guid": "02e4a67a14b9def4193a7f31c2c586ea"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.Resources.cs",
+    "new": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Resources.cs",
+    "sha256": "91aeccce002ddd990bd73cf04318f2be8879776db8d15847c634b7e8d6fa37de"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.Resources.cs.meta",
+    "new": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Resources.cs.meta",
+    "sha256": "85c92b1f0ca002e17163030fb4dec5bd63b8412ac8a3b235bd0af15b5109f2f3",
+    "guid": "a23e4bd2ede365045863355251a8db4b"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.Story.cs",
+    "new": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Story.cs",
+    "sha256": "2648c75f4e6b4c2af67deb237743f6bcc8d867d47aee41b89ab6aae014db2e96"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeOpening.Story.cs.meta",
+    "new": "Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Story.cs.meta",
+    "sha256": "3ae1d5c560d12106301bbbbc4803d57f6ffcddbdc7d5141abb450e7f3ae5f4e6",
+    "guid": "1c7fbf17299e4b24cbd42f6a59570aa6"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/VM/VMHomeOpening.cs",
+    "new": "Assets/Scripts/Systems/Opening/VM/VMHomeOpening.cs",
+    "sha256": "e03e2a5a9ae850940abcce27129d7bd7e39e03447f196e9537443aabad885761"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/VM/VMHomeOpening.cs.meta",
+    "new": "Assets/Scripts/Systems/Opening/VM/VMHomeOpening.cs.meta",
+    "sha256": "32a092752c26bbf57b431754bc157cfbb3703c12f92260ce7ffd059fca29a24c",
+    "guid": "08de7cf01d89f6f4e86bd09725357364"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeTax.cs",
+    "new": "Assets/Scripts/Systems/Tax/UI/UIHomeTax.cs",
+    "sha256": "5506cfac927abbde7474b7b105a7c4e704e28dcd888efce8d24abd72e2d11e5f"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeTax.cs.meta",
+    "new": "Assets/Scripts/Systems/Tax/UI/UIHomeTax.cs.meta",
+    "sha256": "4c116dea1e56240095a3dc1ecec916ca8749d32761eaddda3fdfef8453a9a38a",
+    "guid": "578f24661104bfb46b792996f1a7cbbe"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/VM/VMHomeTax.cs",
+    "new": "Assets/Scripts/Systems/Tax/VM/VMHomeTax.cs",
+    "sha256": "a459744379c17dab752fba981f650c5fdcfc5cdd3e0920558c4aa3b414fec28f"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/VM/VMHomeTax.cs.meta",
+    "new": "Assets/Scripts/Systems/Tax/VM/VMHomeTax.cs.meta",
+    "sha256": "480d04075cdc31024e3c96f523cc6ac58de230f6b0bfa5588573a10062fa15e5",
+    "guid": "54061b06f6c70ef40b00962b72bcc492"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeTaxRecord.cs",
+    "new": "Assets/Scripts/Systems/Tax/UI/UIHomeTaxRecord.cs",
+    "sha256": "83af864cc530ebbc3bf6b01e242957a491d28f321969c7e35d3888b0d2d44e45"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeTaxRecord.cs.meta",
+    "new": "Assets/Scripts/Systems/Tax/UI/UIHomeTaxRecord.cs.meta",
+    "sha256": "ce638801042da014f71345beebbb16ccdd7038e7711f516130ce693bd831b6a9",
+    "guid": "2765aca6771444e429dbd15ca82527b7"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/VM/VMHomeTaxRecord.cs",
+    "new": "Assets/Scripts/Systems/Tax/VM/VMHomeTaxRecord.cs",
+    "sha256": "43c47a3e893e5159d1235b0940e8b11607408ee86264d4ec427d19060514960d"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/VM/VMHomeTaxRecord.cs.meta",
+    "new": "Assets/Scripts/Systems/Tax/VM/VMHomeTaxRecord.cs.meta",
+    "sha256": "9e3a0f2065c50993641fe24194a62a9bef640feb0ba7a980307ead8ab4b747bb",
+    "guid": "33d239381b15fd24496e03217d13226b"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeTaxReport.cs",
+    "new": "Assets/Scripts/Systems/Tax/UI/UIHomeTaxReport.cs",
+    "sha256": "729aa926e3a6241b5be374701694dfd54c80382e7dc2cea161c0ca2579b4cf77"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeTaxReport.cs.meta",
+    "new": "Assets/Scripts/Systems/Tax/UI/UIHomeTaxReport.cs.meta",
+    "sha256": "e5310aea0bb92bc1eec4bece13629b5c5ed9d34b7270f2c2c56eaf88a7d469f4",
+    "guid": "c73fe41ef57f1c3408a193016e747b8b"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/VM/VMHomeTaxReport.cs",
+    "new": "Assets/Scripts/Systems/Tax/VM/VMHomeTaxReport.cs",
+    "sha256": "98b4e940b0fac5c24374ccd3f3e992757033c5aca723f06ac36b10b14857785f"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/VM/VMHomeTaxReport.cs.meta",
+    "new": "Assets/Scripts/Systems/Tax/VM/VMHomeTaxReport.cs.meta",
+    "sha256": "dc96d17208685902c3eaa4eda108169ade1a3440113841096288a7449a3a2715",
+    "guid": "f440891e7f73d494895e87ce322449e3"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/Common/HomeSafeArea.cs",
+    "new": "Assets/Scripts/Common/ViewportSafeArea.cs",
+    "sha256": "05b271f8d6537f4d8cae44fc59a1294e9a7214dba0715c897cf623c89c1311e4"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/Common/HomeSafeArea.cs.meta",
+    "new": "Assets/Scripts/Common/ViewportSafeArea.cs.meta",
+    "sha256": "2d797f30ed05efb04c6faa98f02773ed7bba5911998e63749c5eeb4c1354fd1a",
+    "guid": "5a57e79a3ed214a47bc2f9ed9664cd3e"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/Common/HomeOperationArrow.cs",
+    "new": "Assets/Scripts/Common/OperationArrowRenderer.cs",
+    "sha256": "f3c89b48cc6da09ae2bce87143b809c865eceb2357376df69bdae85d2784d26b"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/Common/HomeOperationArrow.cs.meta",
+    "new": "Assets/Scripts/Common/OperationArrowRenderer.cs.meta",
+    "sha256": "fab02f2fa84eaa1ff6295ddf1f286fefcc46eaa0585c34bcc386b6d53376f6c0",
+    "guid": "d584771bd480836418a9aed3918f5fd5"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeHospitalEntry.cs",
+    "new": "Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs",
+    "sha256": "b424279fda5cb5500130cc64833f0b150e3a997fd17f5f58dfe7b914d0135702"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/UI/UIHomeHospitalEntry.cs.meta",
+    "new": "Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs.meta",
+    "sha256": "a8134b35bad710b7f5b0ac68065a6b8eb1dfdfb981d22f18523d0fa06ca4f58e",
+    "guid": "6999e6a621aa3e5419a581e8263fb032"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/VM/VMHomeHospitalEntry.cs",
+    "new": "Assets/Scripts/Systems/Home/VM/VMHomeBuildingEntries.cs",
+    "sha256": "f614180297593616fbc6b325c04e8e4cf523bd92ce06c6639e23c1cf32848ce6"
+  },
+  {
+    "old": "Assets/Scripts/Systems/Home/VM/VMHomeHospitalEntry.cs.meta",
+    "new": "Assets/Scripts/Systems/Home/VM/VMHomeBuildingEntries.cs.meta",
+    "sha256": "040dfb1625b1b720cd3c04115db1a9d80db5c692139e13154194eace80e729fa",
+    "guid": "15bcc97062a144149b7e6c98c7ab806b"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab",
+    "new": "Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab",
+    "sha256": "9e146f292000fcb07d7df8da2af1f249639cae6ea42591d6511aa7c6b7efdcf2"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab.meta",
+    "new": "Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab.meta",
+    "sha256": "6fcbe3b4fec54a6dadb60bdf19f4d6cbb78b6f5dca02b3c7bc9bc07cd0745215",
+    "guid": "12d9c39ef2501f240b1ec87f12a0ab23"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening.meta",
+    "sha256": "1fc77349138938ab560884c5a3b772c733a41cf00dcebc644023694d4bd5c415",
+    "guid": "44925065518942044a968d037fc35027"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/button.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/button.png",
+    "sha256": "bb7742c60dc573daaafc4c748bd36490f444a3356176074d6174d4294bc9000d"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/button.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/button.png.meta",
+    "sha256": "07a1da41e4f9f14e87e9d667ca07058423369d6862135d05c75d03eefb7df003",
+    "guid": "8434326c383676647982174a12284e6a"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/common_icon_5_1.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/common_icon_5_1.png",
+    "sha256": "412d348097e6a9f867fd5351a179f3a12c390597133f48aa19a23fe74342ad72"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/common_icon_5_1.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/common_icon_5_1.png.meta",
+    "sha256": "356cc9e76657e4b5580f79f177466043f535f366e235ad1d5eef3142160946c8",
+    "guid": "43e78f51867efad4aa085ae01e5fcdbf"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/conversation_auction_2.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/conversation_auction_2.png",
+    "sha256": "fd73ab213a4dd3ba32a3a6f749e7c5fb8cd9bc44d92ead1dab423a154718baa7"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/conversation_auction_2.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/conversation_auction_2.png.meta",
+    "sha256": "b1e3690b33600847416bce32da611238b359b69973c9385f02da8e23e8a39981",
+    "guid": "2e9212a484ae72b41838c6b1ac2ab2a4"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/conversation_hero_20025_2.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/conversation_hero_20025_2.png",
+    "sha256": "7c5b7095fd1a0779a2a1c7d0b7679b024ab1ef67520ef4319746d0929dc416ff"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/conversation_hero_20025_2.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/conversation_hero_20025_2.png.meta",
+    "sha256": "818388713ee44b4af0772d7cb9787647ad9c94fff26e5513c1767e9cf5d00861",
+    "guid": "f8db0a8f88f490b448bf075f672f93cb"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/conversation_hotel_2.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/conversation_hotel_2.png",
+    "sha256": "4528b976bb02b5e92a7d4fa816d958b851a64d43c323877684f92cc28eb950dc"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/conversation_hotel_2.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/conversation_hotel_2.png.meta",
+    "sha256": "c5c5963ecfe964715e04aa78768ef79649205f4c9cfa30546f19c40a71c2178e",
+    "guid": "a7a626d9a1bc90443817f804bebfb174"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/conversation_priest.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/conversation_priest.png",
+    "sha256": "6f572550c165e6f8f4983f13bdf4e6499c0cf2f94406a5d2f03824babcf1431a"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/conversation_priest.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/conversation_priest.png.meta",
+    "sha256": "1fc74284f840cec9e1724b71e77a1828c1e13ca10d72feb9b4deae86c5db353a",
+    "guid": "d2952fa9445a1064a8326b75aecc632a"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/Conversation_priest_2.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/Conversation_priest_2.png",
+    "sha256": "4fc28c6652712fd7d330f9f2bb4a6fa5886e523220db7f325fc36403ecb3d9db"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/Conversation_priest_2.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/Conversation_priest_2.png.meta",
+    "sha256": "5b46a9f909f90027f8a6f6ddaf335a903a5b69e064af40c1a0839c59c37dfedf",
+    "guid": "37ab87565d0cd8a4bb343bc76f37b918"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/dialogue.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/dialogue.png",
+    "sha256": "23c51687cba40b6bd1c96c5a21a84bffbe38b902adef9632b0de628b8112b7aa"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/dialogue.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/dialogue.png.meta",
+    "sha256": "ec6644f67ba1c684664803d90efd6efabb640bec3bc4bf32ceaf19c2aa301666",
+    "guid": "51a631b231b4bb14e90684a6aef606c6"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/GuideArrow.anim",
+    "new": "Assets/Data/Widgets/Opening/Opening/GuideArrow.anim",
+    "sha256": "bf40a7e94b84ebe92ab50f73850105f533cc9d5fb867857dd3172070d36cc409"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/GuideArrow.anim.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/GuideArrow.anim.meta",
+    "sha256": "d92a6d110908c94d3637a9ab8d608b4905ff4bafa3751d32bad9174e8bf63897",
+    "guid": "04e9a8edd10401141974f8a24f966523"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/GuideArrow.controller",
+    "new": "Assets/Data/Widgets/Opening/Opening/GuideArrow.controller",
+    "sha256": "b56786bfe9652fd410f595bdf05e31e8f8f4b20becd09bd62c45fe49609252ab"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/GuideArrow.controller.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/GuideArrow.controller.meta",
+    "sha256": "6709d497e0e53c0eab954e4c9c1e8b5eec2f9e61a553ba7838bb2d7b69f33161",
+    "guid": "300f30644cddf71429919bb05da3c064"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/GuideArrowSurface.mat",
+    "new": "Assets/Data/Widgets/Opening/Opening/GuideArrowSurface.mat",
+    "sha256": "34f3fb9accd26044669bd80924e605aa3885208cf30329de787c4118a4cb5ac0"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/GuideArrowSurface.mat.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/GuideArrowSurface.mat.meta",
+    "sha256": "ecf165264bd4199bdb07d705130a4edad2fa5ff9540ded60c320c9b2137bca55",
+    "guid": "c12f37dd63d3ddc43b4d97b9c9e5c570"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/guild_icon_3_1.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/guild_icon_3_1.png",
+    "sha256": "532833861eba6af163b9eacb9d7d0f091a6815161dba7a7261309507dd2ecdeb"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/guild_icon_3_1.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/guild_icon_3_1.png.meta",
+    "sha256": "c855fb20078de1b23f65b595fa32fa70b9481bbf57c5ab47b4c4cf03d7689460",
+    "guid": "6b087478596492143ad689ae1e29ece5"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/guild_icon_3_2.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/guild_icon_3_2.png",
+    "sha256": "ef1fe901d2bf843693faa72c298cfa8d1fe7f5decc2d5cf2a5896fe940fd97a7"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/guild_icon_3_2.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/guild_icon_3_2.png.meta",
+    "sha256": "519579c115490edcf48033474d0e0f4bb458544c91a2a7889c0a258cac12b4a8",
+    "guid": "e6136de8b2838a747853a46d1af1cb4d"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_bg_20.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_bg_20.png",
+    "sha256": "2dc9b3ef29a5d1117599b7ae324a5dcf46564f5a3d45624c4a81a92d50756839"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_bg_20.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_bg_20.png.meta",
+    "sha256": "77cd71ea9dbd768bdbf697804008980ef04b23934e4365a37d2976a134b69366",
+    "guid": "55bc7b2498a979d4fbcba498d95d9e09"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_bg_23.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_bg_23.png",
+    "sha256": "bb7742c60dc573daaafc4c748bd36490f444a3356176074d6174d4294bc9000d"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_bg_23.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_bg_23.png.meta",
+    "sha256": "84881a17673f33284a776be04e2d1679a480adf6070b241db12254412910345e",
+    "guid": "72cb8a6e0f4a27341b21cbefa34175e7"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_bg_4.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_bg_4.png",
+    "sha256": "2ee1ef89e2a04fbd028b24a6c5a5f45f4b0bfbd74c22f9bcd6f289af1e0326b1"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_bg_4.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_bg_4.png.meta",
+    "sha256": "ec65c469a852a166ff97c3bcf248a751312496fd88cc7f4ce6e3bad2d3a779e2",
+    "guid": "ec25748e00f027e4cac0b1d6111d10c9"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_bg_4_1.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_bg_4_1.png",
+    "sha256": "48f416e69d05f7cdf1326b155021d24803b3355265258b294f83f42f747729df"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_bg_4_1.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_bg_4_1.png.meta",
+    "sha256": "04fffa7953cbf3050dfde1b9fa18c6f967f2c6dd2352975ea789771036b09f2c",
+    "guid": "b314679cb327b534190b0064c3f3fd29"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_button_15_1.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_button_15_1.png",
+    "sha256": "c404c43c58848bf3d88b6da528fb63177c532f54d0d6b8b1aff1f4796979067d"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_button_15_1.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_button_15_1.png.meta",
+    "sha256": "b0ff8d59f73f539f267b4a568e829c8d782b3ab2ff6e5e88370bc9dda0c07349",
+    "guid": "98b0142bb4101ce4996f2cdaa21c0d3a"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_line_2.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_line_2.png",
+    "sha256": "fa0d9da9ed79d7352259543ca1e06930af0087d84765e451a0c77aea29f4d356"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_line_2.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_line_2.png.meta",
+    "sha256": "1d9850b7bca04ea3d44aa83a460ecccfa6b1887ecafe17586b52b3fdb816ece2",
+    "guid": "3a5dd99c806c21c4190d8ef730fe8920"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_title_1.png",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_title_1.png",
+    "sha256": "42c4c3f5b40bce49bcc733f1bd024c6a50ae153d5e77bf3f2d6dcd7bc8c816ed"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/hub_title_1.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/hub_title_1.png.meta",
+    "sha256": "86b0130e42dd6679201458feb35570cc19a6de9108bfbea16f6fb0564586bff7",
+    "guid": "e18373361b85aef4492bd0114be6a0a4"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/start_game.wav",
+    "new": "Assets/Data/Widgets/Opening/Opening/start_game.wav",
+    "sha256": "628f93e75ad21fa21aadcf2a0b0527a7f91ef82fe18a371ae3cc82ad4aa268cf"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/start_game.wav.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/start_game.wav.meta",
+    "sha256": "0e2d0c4f35e84c8f16ec0be137d2c370b57c7e3004c3ccd86f45877b425a37e3",
+    "guid": "3417a6e86a9ac254ea4bb3c732d8840e"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/startVideo.mp4",
+    "new": "Assets/Data/Widgets/Opening/Opening/startVideo.mp4",
+    "sha256": "ffa12ccb5e7eb43102348b8a86c7ea236a323d6d94418aeb4565b94dc007be13"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/startVideo.mp4.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/startVideo.mp4.meta",
+    "sha256": "feccbd6d1a763a5f70f07453ed60ded6a53b236c74daffb9f49e97ca87bceba2",
+    "guid": "002a49a647656bf479379151a99be5cd"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/UIClearOperation.prefab",
+    "new": "Assets/Data/Widgets/Opening/Opening/UIClearOperation.prefab",
+    "sha256": "9be387c6928617ad36cb79b6e54a2440fa823dc02202a3ee35a44b1dfc72274d"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Opening/UIClearOperation.prefab.meta",
+    "new": "Assets/Data/Widgets/Opening/Opening/UIClearOperation.prefab.meta",
+    "sha256": "fdd5b5a19ee1b223fea8a47899b4099037753790e1107fd1099783faea1bb612",
+    "guid": "2752bd17a1bf47a40aad7b3e73313049"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story.meta",
+    "new": "Assets/Data/Widgets/Opening/Story.meta",
+    "sha256": "dbaa88c922ff260056547fa7bbf61945058a7a7881d281e32797d21422dc86b8",
+    "guid": "dcb451e4f87d6a24cbff9b4e7d2f7fdf"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/common_bg_13.png",
+    "new": "Assets/Data/Widgets/Opening/Story/common_bg_13.png",
+    "sha256": "eafb84f99b1c2fcf93f5e2a97fcf66c52c7bb587291d332250ecd8e856ad1d12"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/common_bg_13.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/common_bg_13.png.meta",
+    "sha256": "77ff222c270d86c32f8655f1f3aa14138c3ee7a833fc1df1fbeda6090cbeeb08",
+    "guid": "86f2c4545d7ef6049bc03db09f4fe0bc"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/common_bg_13_1.png",
+    "new": "Assets/Data/Widgets/Opening/Story/common_bg_13_1.png",
+    "sha256": "4326e3bd7a9c2d88b545ab33d81c258bef3d3d10fd5347d7a00e0e73cbea33a3"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/common_bg_13_1.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/common_bg_13_1.png.meta",
+    "sha256": "bb91340a04496dd640782a6c0584381c352b4fa60fe14afaf364f73e40c6959a",
+    "guid": "61d19c25a1e9987419289894327b8477"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/guild_icon_3_1.png",
+    "new": "Assets/Data/Widgets/Opening/Story/guild_icon_3_1.png",
+    "sha256": "532833861eba6af163b9eacb9d7d0f091a6815161dba7a7261309507dd2ecdeb"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/guild_icon_3_1.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/guild_icon_3_1.png.meta",
+    "sha256": "e0b169157cfc708cfad103f4384f0f7a262468400a482554f70ef6c102f2bb2c",
+    "guid": "c3634669f3bf5804b8a423a7260eaaa7"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/guild_icon_3_2.png",
+    "new": "Assets/Data/Widgets/Opening/Story/guild_icon_3_2.png",
+    "sha256": "ef1fe901d2bf843693faa72c298cfa8d1fe7f5decc2d5cf2a5896fe940fd97a7"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/guild_icon_3_2.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/guild_icon_3_2.png.meta",
+    "sha256": "850449c066fbbbe2460c29bfec9319b01809419cd9b4579a32e2ae462167aa87",
+    "guid": "b97956731a2a0ff4baf627da3ee4fd1e"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/10016.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/10016.png",
+    "sha256": "783821f28f723ef0b61bb300efb915a0efb52d4283eca030f2c4a436c2e05f61"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/10016.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/10016.png.meta",
+    "sha256": "811ee414e3dd175d870579825ef606cab495bae34a9a7d5e6a93aaea4dda27eb",
+    "guid": "0b9294e137e0d6a43967e590ca3e17c0"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/card_2_0.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/card_2_0.png",
+    "sha256": "c7f0f2ceae293a244300f9823111f7f852f6da61349d55b6dbf591e16b02d726"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/card_2_0.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/card_2_0.png.meta",
+    "sha256": "25a9da7c0f7007fa02ba5457c2e2f7bf8c4b3660d6558e97f17b46ab9c670557",
+    "guid": "5426f444387df424cacab1a3d9a71530"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/common_icon_10.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/common_icon_10.png",
+    "sha256": "fe5afa1b6d78c4e57cb6197691d8c5ad5bfd8f389909ddf4d51d6a974323ee74"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/common_icon_10.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/common_icon_10.png.meta",
+    "sha256": "47e2f2b1ec9e7b790e22e523286351dfef35765b6c14c2e8908465482fc1a993",
+    "guid": "ed4fc0c1a91da2e4dad0bb69dd9932f9"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/common_icon_16.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/common_icon_16.png",
+    "sha256": "1d17419b1d4cb346517216a4f3c64eab34312162eb3b68abbff84f5b77a5717a"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/common_icon_16.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/common_icon_16.png.meta",
+    "sha256": "d6457c1aa7707142be82d3b4c677da8c7f083d60cce1e509f271ff6d71913faf",
+    "guid": "c2039b0717f19cc4293b063694bce687"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/common_title_14.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/common_title_14.png",
+    "sha256": "b1c2404a2f3e01f8c6e40213f20b4ce183d07129e764f8d797e64c07919dc8d0"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/common_title_14.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/common_title_14.png.meta",
+    "sha256": "363464568491df785bb44e543c71cf1f7de09b39daaad4b54e62341c797e5dd5",
+    "guid": "24dd8a62da763244ab0bc6608e7b0b60"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/common_title_20.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/common_title_20.png",
+    "sha256": "874d051ab000a5e971250854699761852ee46fc1ae55bbad41b5b61baceb6ec5"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/common_title_20.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/common_title_20.png.meta",
+    "sha256": "b5d74e35f8bb9e508c5eac7fd51024d268048802ab9a49243f9e940036c65609",
+    "guid": "9ddf40ada803b854cbc13c26dab35829"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/skill_bg_0_1.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/skill_bg_0_1.png",
+    "sha256": "4f688a698f993adc0ce3ba1a9cf9f0d36d1dbab641c45588ea1252ae7470bbac"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/skill_bg_0_1.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/skill_bg_0_1.png.meta",
+    "sha256": "ec00edf7cee5d64248b973145c8e728c6da729b853054d539eaf0ce40f755431",
+    "guid": "2430b2e45dc41ec459c64b7a84ed8652"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/skill_bg_2.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/skill_bg_2.png",
+    "sha256": "fe807c98b2d6ff20023f2dc454fcccd7752e95525dc0074277245edeb8981415"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/skill_bg_2.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/skill_bg_2.png.meta",
+    "sha256": "79318a0789223f06d0867e34a1d2e1f7ae4a8d924ee6e4988f89f57ab7b0669b",
+    "guid": "586023096f37c8a41880fc542fc8850b"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/zhiye_01.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/zhiye_01.png",
+    "sha256": "625a562fcba4dad68be9428742e9fa7e09daa7d79a3c44c249752879dd3230f2"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero/zhiye_01.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero/zhiye_01.png.meta",
+    "sha256": "39b45b9680600e1627fac2d56b19b1bd5018196ee40311c2f8d7d70ab0a86461",
+    "guid": "90849b09c49b313488b2dfa4b35627dd"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Hero.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Hero.meta",
+    "sha256": "a37d76f665867f1cb9a10e6fbfab103f19b12f2e020c40fde026b5bf912e5578",
+    "guid": "9bbff4a0ba3da3746813d79a357c9590"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/hub_bg_5_1.png",
+    "new": "Assets/Data/Widgets/Opening/Story/hub_bg_5_1.png",
+    "sha256": "959f36135415376aedd9f8aa67e9d4c281b6fbce2ea48f6e488a8576ed411458"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/hub_bg_5_1.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/hub_bg_5_1.png.meta",
+    "sha256": "f01f417c547b5860d80a50dd8e8689ca3a9a8dd034a2e49ed85feda73fe915c5",
+    "guid": "dc335aad7e6a7cd4fa17116ef4ff653a"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/hub_button_15_1.png",
+    "new": "Assets/Data/Widgets/Opening/Story/hub_button_15_1.png",
+    "sha256": "c404c43c58848bf3d88b6da528fb63177c532f54d0d6b8b1aff1f4796979067d"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/hub_button_15_1.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/hub_button_15_1.png.meta",
+    "sha256": "ee840ee07ffff817e8455889fe31bd063cb39875f2ef00debe075c735b25240d",
+    "guid": "c37bb567d48b79c438e0ba71de6091a1"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/00.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/00.png",
+    "sha256": "76c80bc5ca715a56035c82a70fdb7de09a00379f1895695fe25c0fefb3830786"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/00.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/00.png.meta",
+    "sha256": "5602bb7e9594bb1d6ef77413f49508f51d1f908cf966872a0f9f06abb428f750",
+    "guid": "1e701cc82677e2e4c83ae1d429e7e4b7"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/01.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/01.png",
+    "sha256": "69a124cddcf93fd617c6b1b03bc2529ed1e15b4a0eb7dddbbfc8f25655e0a29b"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/01.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/01.png.meta",
+    "sha256": "11677036bd2ddf82cb354bafb9657881493e9b741e9d34faf4e82949c60773ec",
+    "guid": "06b08f4dc3ac3b54f8395fa1f24caac2"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/02.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/02.png",
+    "sha256": "50bb46cd9f32aa9cc8992b461feed12320dd24b82d5a09fdbf84b65ef522ba16"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/02.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/02.png.meta",
+    "sha256": "58c3a510010cb0b1a0e8081545e3e8e214b34e7018b9c1f293318e15b94a25ef",
+    "guid": "a26f41d104759784cbaa1a14598728be"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/03.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/03.png",
+    "sha256": "255598f31ae5234dfb5d85611301ecc41981f43c1def28521b0838ea48f2bd8f"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/03.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/03.png.meta",
+    "sha256": "71665ceda42dfec0f7e694904183a45883af7a0fb28f9d48ee02c4bce74fa578",
+    "guid": "858586fc218398a41b1968359654f81c"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/04.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/04.png",
+    "sha256": "e5e7dcd0fa0ac8516bdd0aa4da85c7a0a88225ffd39cbd57992e59de8c3910e6"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/04.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/04.png.meta",
+    "sha256": "66db8fe66d1b6db2846e99604efc48cd280c3417328e717529fa94bac427b38e",
+    "guid": "7c583b948b0bf4849a3d7fbc43a02bac"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/05.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/05.png",
+    "sha256": "a811bba47c0046776776bf56f5025e5d4a0f5a5ca11ae843753fb9b2df084cbc"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/05.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/05.png.meta",
+    "sha256": "f435f0e1af0697789e35cafbe6c642267c61c23983d02ce8b72d10f4df58e0a9",
+    "guid": "25c155422e97dd5488b2433a88c54d65"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/06.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/06.png",
+    "sha256": "e9f9ba35c1d8825967f3d280f27e0cb8168a420bbfcd0c8109a1ea21b121f425"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/06.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/06.png.meta",
+    "sha256": "acc2be3703d89649d4c7b49026afdf1a26d9d09ea767782f00ac3038d60ba06b",
+    "guid": "be91afaf847c2774d901bbe6a3b7994c"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/07.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/07.png",
+    "sha256": "4e704d9b6cce3f5eee7fbf285b9e4e64d2d18f2a46b325fdfffa44ca0811bf50"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/07.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/07.png.meta",
+    "sha256": "a6acf8df39642cf5b3444f28110c69d70841f46f5ef3c519965758c3519c4228",
+    "guid": "8df2cd5e72e3e7e46ab0b6053cf97fe9"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/08.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/08.png",
+    "sha256": "664414cb2fc97ea78f3fa0219ca353bbf64619e673a09de4bae2b8c5ae4bd060"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/08.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/08.png.meta",
+    "sha256": "aae7ccb3042570fff14c63cab77135a34cf6e254093f2d5359a9f73cdb25bb3a",
+    "guid": "c176dbf1c2f18404a98ab72260faa598"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/09.png",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/09.png",
+    "sha256": "70d3d5696e020c34e449c705a7024b0fd45a330cc406d5af6f7e9215bd450a5a"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power/09.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Power/09.png.meta",
+    "sha256": "3e14ffdec92fda12c623d70ae219feb3b122bd558e129e2054c7c6313168586b",
+    "guid": "fba12154df6fc9b4c961fa7d5b1692f8"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/Power.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/Power.meta",
+    "sha256": "fb936cbdce41bf99b9d7eb9de08138fccf44a6c0387d91095f280d638088b50d",
+    "guid": "aacfa47486df49642b1cc0ccd6e87bab"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/UIHomeStory.prefab",
+    "new": "Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab",
+    "sha256": "0087b3695cc0bb9b4e69c534d6c88ed1f8bcfdbf393c1fa12b67c0e1c83997d7"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/UIHomeStory.prefab.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab.meta",
+    "sha256": "a8c407dd2e839b27aedb30ec67d5b742f22747c89e323c08277e7737ba48c723",
+    "guid": "6670a88ca3315304c99fd6ab77e1b66a"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/zhaomu_bg_1.png",
+    "new": "Assets/Data/Widgets/Opening/Story/zhaomu_bg_1.png",
+    "sha256": "af6cd561908070d771978bd937fcc229f0cef806cbff4ebe92f094b6f1ec4df0"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Story/zhaomu_bg_1.png.meta",
+    "new": "Assets/Data/Widgets/Opening/Story/zhaomu_bg_1.png.meta",
+    "sha256": "597110c7da7e3a06066628878dfa84270c0daf648884b5f94823335672fc9ea8",
+    "guid": "32dd6d14fe45cd448a7832bebb67513a"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+    "new": "Assets/Data/Widgets/Opening/UIHomeOpening.prefab",
+    "sha256": "9a46eb70486c0fa7db6cb196a70548f63a2f36f32a188a250e88f83ad67a761f"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/UIHomeOpening.prefab.meta",
+    "new": "Assets/Data/Widgets/Opening/UIHomeOpening.prefab.meta",
+    "sha256": "1c7a70b556e88224c5bdec2ff40db9403752f6766a43b8a8f3c4a367b580b86a",
+    "guid": "ea4526bd96dc145479e2c6b2b84876f0"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Tax.meta",
+    "new": "Assets/Data/Widgets/Tax/Tax.meta",
+    "sha256": "55c27f34f265353395e5075c3debb26960f3efb1b91cb4aa00f83ec4dfdd8e5f",
+    "guid": "67f9d804b25e14a4ca8f35fcdf92c349"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Tax/Images/cons_button_1.png",
+    "new": "Assets/Data/Widgets/Tax/Tax/Images/cons_button_1.png",
+    "sha256": "8ed2b12ac9a62bae9488dac62305eb9450783c67d157cb96cbbac15ec669d665"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Tax/Images/cons_button_1.png.meta",
+    "new": "Assets/Data/Widgets/Tax/Tax/Images/cons_button_1.png.meta",
+    "sha256": "31383f20a8ae7668bb73e98494c910a1c6de4ba8fbdc23c8f623f60fcbff19bb",
+    "guid": "05613d074ec3d9b41baf97c98f077005"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Tax/Images/cons_icon_1.png",
+    "new": "Assets/Data/Widgets/Tax/Tax/Images/cons_icon_1.png",
+    "sha256": "56c67f028cc015e06ef5be95c30f11bb86daa3bd5c30923125d7f23aed8c1117"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Tax/Images/cons_icon_1.png.meta",
+    "new": "Assets/Data/Widgets/Tax/Tax/Images/cons_icon_1.png.meta",
+    "sha256": "5b42681bda91639f831ab6d40b8610b7facc95d4e51824f0fe3378cb9a41426f",
+    "guid": "2386a126244956f4fa057b35a3a8a7bb"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Tax/Images/guaji_bg_4.png",
+    "new": "Assets/Data/Widgets/Tax/Tax/Images/guaji_bg_4.png",
+    "sha256": "d8054aa63621c2a7190c9e6f97e4ecedcb02076ef0a29c4418669ac993b01109"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Tax/Images/guaji_bg_4.png.meta",
+    "new": "Assets/Data/Widgets/Tax/Tax/Images/guaji_bg_4.png.meta",
+    "sha256": "935f100f31c63dec93b15bbc0b1a747d7b8ff58bd41c3ac71fa8f2b525e39b9b",
+    "guid": "3d81ea848bc44034a9eb2d475bf9a99b"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Tax/Images.meta",
+    "new": "Assets/Data/Widgets/Tax/Tax/Images.meta",
+    "sha256": "c77c967f5bd1996cb16756120ad2380ac4d5d8ff680b0e6f9a1a4460a27c439e",
+    "guid": "9e88474c65e00c64596ffd74a16c5e5b"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Tax/UIHomeTaxRecord.prefab",
+    "new": "Assets/Data/Widgets/Tax/Tax/UIHomeTaxRecord.prefab",
+    "sha256": "bf61d920fac25400af033db3c7011fe68fc3f98fcd9ffd61ecb707b9ee8d6549"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/Tax/UIHomeTaxRecord.prefab.meta",
+    "new": "Assets/Data/Widgets/Tax/Tax/UIHomeTaxRecord.prefab.meta",
+    "sha256": "1956423a576fe3d8728f249919f5e1d44911049d6e8845c61812078cbfd26acc",
+    "guid": "665cbdcc3bfdefc448c6c5ae3fe58a12"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/UIHomeTax.prefab",
+    "new": "Assets/Data/Widgets/Tax/UIHomeTax.prefab",
+    "sha256": "d82cbda41a9884fce7d889009e7e6e5e84bb6237386a7810b94042526cd7604e"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/UIHomeTax.prefab.meta",
+    "new": "Assets/Data/Widgets/Tax/UIHomeTax.prefab.meta",
+    "sha256": "c7674d2d5fd8f32491c9e70fbc7f3c9e90c1c2dcb4d5ec05ec22b8c5e152f4da",
+    "guid": "9dbf9c1c41353674b83e00b020a01a14"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/UIHomeTaxReport.prefab",
+    "new": "Assets/Data/Widgets/Tax/UIHomeTaxReport.prefab",
+    "sha256": "6a568a6e7a85f378fca770e0fa50303cda4180ea5b2f83a7024f49ba022023c8"
+  },
+  {
+    "old": "Assets/Data/Widgets/Home/UIHomeTaxReport.prefab.meta",
+    "new": "Assets/Data/Widgets/Tax/UIHomeTaxReport.prefab.meta",
+    "sha256": "9ed3136d07f90f7ccd559134603b87ad5f44b9fc2ace50309b3d01af11bd7a18",
+    "guid": "9dfeb0d7b01bb61419fd3d2ae7ad3a0c"
+  }
+]

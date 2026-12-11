@@ -9,7 +9,7 @@ OUT = Path(__file__).resolve().parent
 resources = json.loads((OUT/'resource-index.json').read_text(encoding='utf-8'))['resources']
 index = {r['png'].replace('\\','/'):r for r in resources if r['png']}
 imports = json.loads((OUT/'imports.json').read_text(encoding='utf-8'))
-for name in ['UIHomeHospital','UIHomeHospitalEntry']:
+for name in ['UIHospital','UIHomeHospitalEntry']:
     manifest = json.loads((OUT/(name+'.materials.json')).read_text())
     for asset in manifest['assets']:
         source = (OUT/asset['file']).resolve().relative_to(ROOT).as_posix()

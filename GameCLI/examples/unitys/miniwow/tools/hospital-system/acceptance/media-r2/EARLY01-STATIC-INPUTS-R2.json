@@ -1,0 +1,147 @@
+{
+  "reviewer": "/root/hospital_media_r2",
+  "utc": "2026-12-09T11:00:51.022114+00:00",
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\early01\\manifest.json",
+    "sha256": "ec0279c6b032ecfa625d24e3405bdd6d8a144f2c3d0a39fcec749e6cdba4e31a",
+    "stage": "early-integration-only"
+  },
+  "sources": [
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/HospitalEntity.cs",
+      "sha256": "c13d670b8e52906a4e361ea82b645447e6b00a565e9ce9d4d4b1fb5136f23aee",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/HospitalSystem.cs",
+      "sha256": "2b27692832b36491d04021466475df8730b93a726fe8b8106bbdb280a50f105a",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/UI/UIHospital.cs",
+      "sha256": "30804e89e3fe43c4defe3bf66553044e1a0783bfad943ff01bc496e7d55cd5e3",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/UI/UIHospitalItem.cs",
+      "sha256": "09388c93cd4732f4291f9d26ce82b83483ffbd672fd9fd87cbf7b38f56637eea",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/UI/UIHospitalPatient.cs",
+      "sha256": "12b9bd59e6dde6e43e5028cf14c6a768cf0cf3b4dd72fa8a4ce1557cd96fb01a",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/VM/VMHospital.cs",
+      "sha256": "4bd1a888d1499f6f36c12dbcf9e0b9cedf32840119ab2b55d073df31dc7b9a98",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/VM/VMHospitalItem.cs",
+      "sha256": "07fc3ac23e54a2967a19a4df7a2f52c4af588c6d3ab6af8fdf259c664b555387",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/VM/VMHospitalPatient.cs",
+      "sha256": "cd2bddc20004a8dba2a471b0dc9179002c961b52c6ce9fc4636958663ef16a48",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeHospitalRuntime.cs",
+      "sha256": "5bbd19b48b485e546f06c69b492733f43371b581767a49946a17c522273c1754",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeHospitalWorldView.cs",
+      "sha256": "3b2845e47a06dfdf236259ad333e94c5e479dc856a59916001a325b17123c61d",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.Hospital.cs",
+      "sha256": "c6484c7bf505652545eb4c6a85b46f16b9e3e9c9bbdcfa002151c87e36f58ed3",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hero/HeroEntity.cs",
+      "sha256": "3bc4f0ed529b793ab8b734af195bc00a10d4ea002fd3182125f88ed8d048bc71",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hero/HeroCollectionEntity.cs",
+      "sha256": "32ddf0701307bba75a10357e593531420134d156d7a61ef12fb3b2c3d36bed2a",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Common/ConsumablePagePresentation.cs",
+      "sha256": "fd05834e0f68fa70a047f93475fe6e67eb4e10c516f5c30824fecd12ce8182fc",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs",
+      "sha256": "fe75bf1fee387223507b880a75a2c2e236fafae1805c12ef443bc9f8694b1c25",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "sha256": "968f287eff230e8dbd1974f777f6673e15b69d16c48b1198ee0b61ad82ccb1bc",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Runtime/UIWidget.cs",
+      "sha256": "9e68c8cad4021eaf93f79f3fe105a15028a9d48d744cc467d2960ef43acaa6b7",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Runtime/Metadata/MetadataSyncFactory.cs",
+      "sha256": "42e003532a2e333aed3f4e14277c40a008d75905896542e0fe608ddf6f8b5fe9",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget.extension/Runtime/Scripts/UISystem.cs",
+      "sha256": "ca5ad74e067b179be1acc37b40e7a7b3ea46553d46baf354ccdf711e811ba637",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowHospitalSystemSetup.cs",
+      "sha256": "cf44fbc60c6e32ad94514bf27397e215d387c6d7fcbb4d98f53d8b463cb2160d",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowHospitalWorldSetup.cs",
+      "sha256": "3ea4484db222eaadaaae01401e4e304643f6bc6ab0713b59fc77b2e69a947c94",
+      "inEarlyManifest": true,
+      "equalsEarly": true
+    }
+  ],
+  "sourceDrift": {
+    "status": "stale",
+    "files": 559,
+    "baselineRefreshed": false
+  },
+  "unityOperated": false,
+  "productModified": false,
+  "mediaReviewed": false,
+  "functionalAcceptanceClaimed": false,
+  "fullCodeSignoff": false
+}

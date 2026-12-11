@@ -1,0 +1,36 @@
+{
+  "reviewer": "R2",
+  "candidate": "early01",
+  "accepted": false,
+  "failure": "R2-M01 material list blank, legal real-pointer craft blocked",
+  "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\0c458a5783cb419c9093cd4c78a38aa1",
+  "sourceManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-185839-party-hospital-early\\003-lawful-herb-to-medicine-real-pointers-raw-manifest.json",
+  "independentSourceManifestFileVerification": {
+    "files": 350,
+    "mismatches": []
+  },
+  "frames": 347,
+  "width": 720,
+  "height": 1280,
+  "duration": 40.08,
+  "exactTimeAuthority": "frames.tsv",
+  "orientation": "raw JPEG vertically inverted; vflip derivative only, native window normal",
+  "atlasCountViewed": 7,
+  "sourceSingleFramesViewed": [
+    "00310.jpg"
+  ],
+  "nativeScreenshotViewed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-185839-party-hospital-early\\mandatory-restoration-native-window.png",
+  "videos": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\early01-ui-blocked\\early01-ui-blocked.mp4",
+      "sha256": "d3a72ab5da101e3c080cdf8e71b8ec621f4b478d309bb796af380bbb7277a888",
+      "transformation": "original TSV VFR concat"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\early01-ui-blocked\\early01-ui-blocked-oriented.mp4",
+      "sha256": "f5d1c98a6ead7d9194356128f88c68ee0f2b9fccee4d044b92cb131976495567",
+      "transformation": "vflip of preserved uncorrected MP4"
+    }
+  ],
+  "review": "EARLY01-MEDIA-REVIEW-R2.md"
+}

@@ -1,0 +1,103 @@
+{
+  "candidate": "2ee0bdac9b8227e07c1e21219cf4eca28e311955f645ba1e7de29202d6c28e4f",
+  "files": 6373,
+  "baseEquipment04": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c",
+  "changedOnly7": [
+    "client/Assets/Data/Widgets/Recruit/UIRecruitCall.prefab",
+    "client/Assets/Editor/MiniwowChapterSetup.cs",
+    "client/Assets/Editor/MiniwowRecruitTransactionProbe.cs",
+    "client/Assets/Scripts/Systems/Recruit/RecruitEntity.cs",
+    "client/Assets/Scripts/Systems/Recruit/RecruitSystem.cs",
+    "client/Assets/Scripts/Systems/Recruit/UI/UIRecruitCall.cs",
+    "client/Assets/Scripts/Systems/Recruit/VM/VMRecruitCall.cs"
+  ],
+  "added": [],
+  "removed": [],
+  "reviewedFinalChangedSources": [
+    {
+      "path": "client/Assets/Data/Widgets/Recruit/UIRecruitCall.prefab",
+      "bytes": 243798,
+      "sha256": "690d43335cb4f4a33b5d43509512ae66d1e112095b96b106d5cd8c99947765f3"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowChapterSetup.cs",
+      "bytes": 33266,
+      "sha256": "20050763c892fabf8fda89cea5727a3ff24e7cc65ebd78d1a90638a05288bc04"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowRecruitTransactionProbe.cs",
+      "bytes": 6216,
+      "sha256": "b2a2d49fd84054e5c723386238a2f1eb57816bf1b7fa5e04e5d715786ea4a761"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/RecruitEntity.cs",
+      "bytes": 16545,
+      "sha256": "bb184d346a765173be6fb9dc16a75f63a20d4616fc66da5b265ea8d91a81faff"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/RecruitSystem.cs",
+      "bytes": 25009,
+      "sha256": "71f5c29adae6b6ce48c1587d15847470e428b40fe376fb39a6e10355e059db88"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/UI/UIRecruitCall.cs",
+      "bytes": 9297,
+      "sha256": "85e0dde9d61bcea05664f3f3e3943e776eddd6948f07a3f0f783b55e5b929f33"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/VM/VMRecruitCall.cs",
+      "bytes": 4670,
+      "sha256": "4a1b9325d2b84356c84c4a9f1ed63076cc3aabdf70c0021686a1dd27ca276e61"
+    }
+  ],
+  "unchangedMechanismDependencies": [
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "bytes": 46295,
+      "sha256": "77792a65cd52931a49cdde76142677053219abbab7b00a3f7dfc369f3250fd13"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageDungeon.cs",
+      "bytes": 12930,
+      "sha256": "bb8b762a69cd31d88cac8540f1ad1cdf99f63b0811251009e5caff2f01752ed7"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+      "bytes": 26199,
+      "sha256": "ccc1a70b3aa798965007fdca66f76fe5e72a35bd308227e38d52dd5d0d77c841"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/RecruitResultConfig.bytes",
+      "bytes": 3670,
+      "sha256": "2defa8f8df4c86629909eb91699892acc7e7633679eb75bd046f47c739b4f41b"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/RecruitHeroConfig.bytes",
+      "bytes": 2640,
+      "sha256": "669ca6d8de1bd983301fa9177ae2ef61511225550a0ec6b329dfcf74ec0a99e0"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/RecruitStepConfig.bytes",
+      "bytes": 2847,
+      "sha256": "0efeb10d169cd9e856da1e48dbd67b99c6b958a6bd2e40866fb848c4384e5f42"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Recruit/UIRecruitCall.prefab.meta",
+      "bytes": 154,
+      "sha256": "a92cff5c5c397b5ecd6ece368e1dceb19d3255f36712028de2121f8e53774ac9"
+    }
+  ],
+  "actualMethods": {
+    "RecruitEntity": "Call,GetCallProbability,GetAvailableCallRules,Draw; first139 persists; missing by actual ownership; all-owned originalweights/fragments; readonly probability does not mutate stream",
+    "RecruitSystem": "OnCallOpened,OnCall,OnCallResultClose pass same existingRecruitEntity; pending result authoritative before animation",
+    "UIRecruitCall": "Invalidate,FormatProbability,AcknowledgeResult,Bind; actual sourcecard IDs143127139; F2 basispoint text and emptyzero, shared unavailable flag",
+    "VMRecruitCall": "original26 field order retained; append3probability+3visible only",
+    "MiniwowChapterSetup": "BindCallProbabilities,RestoreCallUnavailable,Poll; original labels/rect/fonts remain; currentsource marker images reused; one existing authoringrequest loop, no runtime loader",
+    "MiniwowRecruitTransactionProbe": "only declared duplicate fixture now complete-threeowned; no old raw evidence rewritten",
+    "HomeVillageEntity": "ExecuteRecruitCall,AcknowledgeRecruitCall,Commit exact unchanged fromequipment04; first-only13line autoDeployment remains; original InitialGold map populates newhero only"
+  },
+  "fullInspectorVisualReviewClaimed": false,
+  "freshSixChapterRunClaimed": false,
+  "developmentDriftBaselineRefreshed": false,
+  "runtimeEvidence": "142515 current-copy real next127, natural reveal, exact pending restart, native confirmation, all33.33 then duplicate127+10, closeConsole0; 141844seven detached pass retained"
+}

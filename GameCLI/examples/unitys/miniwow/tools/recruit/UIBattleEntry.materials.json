@@ -43,23 +43,11 @@
       ]
     },
     {
-      "id": "expl_bg_2",
-      "file": "../../extracted-resources/fairygui/Level/images/expl_bg_2.png",
-      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_2.png",
+      "id": "expl_bg_4-selected",
+      "file": "../../extracted-resources/fairygui/Level/images/expl_bg_4.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_4.png",
       "usedBy": [
-        "SelectClick",
-        "StageBack101001",
-        "StageBack101002",
-        "StageBack101003",
-        "StageBack101004",
-        "StageBack101005",
-        "StageBack101006",
-        "StageBack101007",
-        "StageBack101008",
-        "StageBack101009",
-        "StageBack101010",
-        "StageBack101011",
-        "StageBack101012"
+        "SelectClick"
       ]
     },
     {
@@ -79,53 +67,275 @@
       ]
     },
     {
-      "id": "expl_bg_4",
-      "file": "../../extracted-resources/fairygui/Level/images/expl_bg_4.png",
-      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_4.png",
+      "id": "hero_head_20029-map",
+      "file": "../../extracted-resources/fairygui/CharacterIcon/HeroHead/hero_head_20029.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hero_head_20029.png",
       "usedBy": [
-        "SelectedFrame"
+        "PlayerMarker"
       ]
+    },
+    {
+      "id": "hero_head_20029",
+      "file": "../../extracted-resources/fairygui/CharacterIcon/HeroHead/hero_head_20029.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hero_head_20029.png",
+      "usedBy": [
+        "FirstCompanion"
+      ]
+    },
+    {
+      "id": "hero_head_20033",
+      "file": "../../extracted-resources/fairygui/CharacterIcon/HeroHead/hero_head_20033.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hero_head_20033.png",
+      "usedBy": [
+        "SecondCompanion"
+      ]
+    },
+    {
+      "id": "tansuo_bg_1",
+      "file": "../../extracted-resources/fairygui/GroupBattle/Imgs/tansuo_bg_1.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/tansuo_bg_1.png",
+      "usedBy": [
+        "DispatchBar"
+      ]
+    },
+    {
+      "id": "expl_bg_3",
+      "file": "../../extracted-resources/fairygui/Level/images/expl_bg_3.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_3.png",
+      "usedBy": []
     },
     {
       "id": "common_icon_16",
       "file": "../../extracted-resources/fairygui/Common/images/common_icon_16.png",
       "path": "Assets/Data/Widgets/BattleEntry/Images/common_icon_16.png",
       "usedBy": [
-        "StageLock101002",
-        "StageLock101003",
-        "StageLock101004",
-        "StageLock101005",
-        "StageLock101006",
-        "StageLock101007",
-        "StageLock101008",
-        "StageLock101009",
-        "StageLock101010",
-        "StageLock101011",
-        "StageLock101012"
-      ]
-    },
-    {
-      "id": "common_bg_23",
-      "file": "../../extracted-resources/fairygui/Common/images/common_bg_23.png",
-      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_23.png",
-      "usedBy": [
-        "RewardFrame"
+        "StageLock1",
+        "StageLock2",
+        "StageLock3",
+        "StageLock4"
       ]
     },
     {
       "id": "big_whistle",
-      "file": "../../extracted-resources/fairygui/CommonIcon/big_whistle.png",
-      "path": "Assets/Data/Widgets/BattleEntry/Images/big_whistle.png",
+      "file": "../first-battle/fidelity/exact/result-native-assets/big_whistle.png",
+      "path": "Assets/Data/Widgets/Common/Icons/big_whistle.png",
       "usedBy": [
-        "RewardIcon"
+        "RewardPreview"
       ]
     },
     {
-      "id": "common_icon_19",
+      "id": "common_button_1-stage",
+      "file": "../../extracted-resources/fairygui/Common/images/common_button_1.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_button_1.png",
+      "usedBy": [
+        "StageBackClick"
+      ]
+    },
+    {
+      "id": "common_bg_24",
+      "file": "../../extracted-resources/fairygui/Common/images/common_bg_24.png",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+      "usedBy": [
+        "PreviewFrame"
+      ]
+    },
+    {
+      "id": "common_icon_7",
+      "file": "../../extracted-resources/fairygui/Common/images/common_icon_7.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_icon_7.png",
+      "usedBy": [
+        "NewStageVisible"
+      ]
+    },
+    {
+      "id": "map_queue_circle",
+      "file": "../../extracted-resources/fairygui/Common/images/common_bg_4_0.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_4_0.png",
+      "usedBy": [
+        "QueueCircle0",
+        "QueueCircle1"
+      ]
+    },
+    {
+      "id": "map_queue_empty",
+      "file": "../../extracted-resources/fairygui/Level/images/expl_bg_38.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_38.png",
+      "usedBy": [
+        "QueueEmpty2",
+        "QueueEmpty3",
+        "QueueEmpty4",
+        "QueueEmpty5"
+      ]
+    },
+    {
+      "id": "first_stage_backing",
+      "file": "../../extracted-resources/fairygui/Level/images/expl_bg_3.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_3.png",
+      "usedBy": [
+        "SelectBacking"
+      ]
+    },
+    {
+      "id": "map_region_button",
+      "file": "../../extracted-resources/fairygui/Common/images/common_button_4.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_button_4.png",
+      "usedBy": [
+        "RegionLabel"
+      ]
+    },
+    {
+      "id": "first_clear_badge",
+      "file": "../../extracted-resources/fairygui/Common/images/common_bg_11_3.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_11_3.png",
+      "usedBy": []
+    },
+    {
+      "id": "map_rest_board",
+      "file": "../../extracted-resources/fairygui/Level/images/expl_bg_57.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_57.png",
+      "usedBy": [
+        "RestBoard"
+      ]
+    },
+    {
+      "id": "map_task_backing",
+      "file": "../../extracted-resources/fairygui/Common/images/common_bg_13_2.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_13_2.png",
+      "usedBy": [
+        "MapTaskBacking"
+      ]
+    },
+    {
+      "id": "map_task_icon",
+      "file": "../../extracted-resources/fairygui/Common/images/hub_button_14.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/hub_button_14.png",
+      "usedBy": [
+        "MapTaskIcon"
+      ]
+    },
+    {
+      "id": "map_marker_glow",
+      "file": "../../extracted-resources/fairygui/Level/images/expl_bg_40.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_40.png",
+      "usedBy": [
+        "MapGlow"
+      ]
+    },
+    {
+      "id": "map_landscape",
+      "file": "../first-battle/fidelity/strict/AreaLandscape.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/AreaLandscape.png",
+      "usedBy": [
+        "AreaLandscape"
+      ]
+    },
+    {
+      "id": "area_drop_frame",
+      "file": "../../extracted-resources/fairygui/Common/images/common_bg_21.png",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_21.png",
+      "usedBy": [
+        "DropFrame0",
+        "DropFrame1",
+        "DropFrame2"
+      ]
+    },
+    {
+      "id": "area_drop_caption",
+      "file": "../../extracted-resources/fairygui/Level/images/expl_bg_50.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/expl_bg_50.png",
+      "usedBy": [
+        "DropCaption"
+      ]
+    },
+    {
+      "id": "map_title_backing",
+      "file": "../../extracted-resources/fairygui/Common/images/common_title_25.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_title_25.png",
+      "usedBy": [
+        "MapTitleBacking"
+      ]
+    },
+    {
+      "id": "recommend_power_icon",
       "file": "../../extracted-resources/fairygui/Common/images/common_icon_19.png",
       "path": "Assets/Data/Widgets/BattleEntry/Images/common_icon_19.png",
       "usedBy": [
-        "PowerIcon"
+        "RecommendPowerIcon"
+      ]
+    },
+    {
+      "id": "exact_fourth_drop",
+      "file": "../../extracted-resources/fairygui/CommonIcon/big_cert_1.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/big_cert_1.png",
+      "usedBy": [
+        "FourthStageDrop"
+      ]
+    },
+    {
+      "id": "exact_first_clear",
+      "file": "../../extracted-resources/fairygui/Common/images/common_bg_11_4.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_11_4.png",
+      "usedBy": [
+        "FirstClearBadge"
+      ]
+    },
+    {
+      "id": "exact_fourth_frame",
+      "file": "../../extracted-resources/fairygui/Common/images/common_bg_24.png",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+      "usedBy": [
+        "FourthStageDropFrame"
+      ]
+    },
+    {
+      "id": "exact_map_resource_back",
+      "file": "../../extracted-resources/fairygui/Common/images/common_bg_10_0.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_10_0.png",
+      "usedBy": [
+        "MapResourceBacking"
+      ]
+    },
+    {
+      "id": "exact_map_resource_icon",
+      "file": "../../extracted-resources/fairygui/CommonIcon/big_horn.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/big_horn.png",
+      "usedBy": [
+        "MapResourceIcon"
+      ]
+    },
+    {
+      "id": "exact_map_resource_plus",
+      "file": "../../extracted-resources/fairygui/Common/images/common_icon_5_4.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_icon_5_4.png",
+      "usedBy": [
+        "MapResourcePlus"
+      ]
+    },
+    {
+      "id": "exact_drop_tip",
+      "file": "../../extracted-resources/fairygui/Common/images/common_bg_9_5.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_bg_9_5.png",
+      "usedBy": [
+        "DropTipBacking"
+      ]
+    },
+    {
+      "id": "exact_drop_tip_close",
+      "file": "../../extracted-resources/fairygui/Common/images/common_button_1.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/common_button_1.png",
+      "usedBy": [
+        "DropTipClose"
+      ]
+    },
+    {
+      "id": "exact_locked_stage",
+      "file": "../../extracted-resources/fairygui/Level/images/tansuo_liebiap_bg_2.png",
+      "path": "Assets/Data/Widgets/BattleEntry/Images/tansuo_liebiap_bg_2.png",
+      "usedBy": [
+        "LockedStage1",
+        "LockedStage2",
+        "LockedStage3",
+        "LockedStage4"
       ]
     }
   ]

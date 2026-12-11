@@ -1,0 +1,489 @@
+{
+  "candidateSha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3",
+  "reviewer": "/root/r_acceptance",
+  "accepted": false,
+  "cases": [
+    {
+      "id": "R01",
+      "status": "passed",
+      "finding": "此前独立签收保留；候选02招募/装备事务未改，真实联合链另证消费。",
+      "evidence": [
+        "tools\\multi-party-battle\\acceptance\\SUMMARY-059.json"
+      ]
+    },
+    {
+      "id": "R02",
+      "status": "passed",
+      "finding": "此前独立签收保留；候选02招募/装备事务未改，真实联合链另证消费。",
+      "evidence": [
+        "tools\\multi-party-battle\\acceptance\\SUMMARY-059.json"
+      ]
+    },
+    {
+      "id": "R03",
+      "status": "passed",
+      "finding": "此前独立签收保留；候选02招募/装备事务未改，真实联合链另证消费。",
+      "evidence": [
+        "tools\\multi-party-battle\\acceptance\\SUMMARY-059.json"
+      ]
+    },
+    {
+      "id": "R04",
+      "status": "passed",
+      "finding": "此前独立签收保留；候选02招募/装备事务未改，真实联合链另证消费。",
+      "evidence": [
+        "tools\\multi-party-battle\\acceptance\\SUMMARY-059.json"
+      ]
+    },
+    {
+      "id": "R05",
+      "status": "passed",
+      "finding": "此前独立签收保留；候选02招募/装备事务未改，真实联合链另证消费。",
+      "evidence": [
+        "tools\\multi-party-battle\\acceptance\\SUMMARY-059.json"
+      ]
+    },
+    {
+      "id": "R06",
+      "status": "passed",
+      "finding": "此前独立签收保留；候选02招募/装备事务未改，真实联合链另证消费。",
+      "evidence": [
+        "tools\\multi-party-battle\\acceptance\\SUMMARY-059.json"
+      ]
+    },
+    {
+      "id": "E01",
+      "status": "passed",
+      "finding": "此前独立签收保留；候选02招募/装备事务未改，真实联合链另证消费。",
+      "evidence": [
+        "tools\\multi-party-battle\\acceptance\\SUMMARY-062.json"
+      ]
+    },
+    {
+      "id": "E02",
+      "status": "passed",
+      "finding": "此前独立签收保留；候选02招募/装备事务未改，真实联合链另证消费。",
+      "evidence": [
+        "tools\\multi-party-battle\\acceptance\\SUMMARY-062.json"
+      ]
+    },
+    {
+      "id": "E03",
+      "status": "passed",
+      "finding": "此前独立签收保留；候选02招募/装备事务未改，真实联合链另证消费。",
+      "evidence": [
+        "tools\\multi-party-battle\\acceptance\\SUMMARY-062.json"
+      ]
+    },
+    {
+      "id": "E04",
+      "status": "passed",
+      "finding": "此前独立签收保留；候选02招募/装备事务未改，真实联合链另证消费。",
+      "evidence": [
+        "tools\\multi-party-battle\\acceptance\\SUMMARY-062.json"
+      ]
+    },
+    {
+      "id": "E05",
+      "status": "passed",
+      "finding": "此前独立签收保留；候选02招募/装备事务未改，真实联合链另证消费。",
+      "evidence": [
+        "tools\\multi-party-battle\\acceptance\\SUMMARY-062.json"
+      ]
+    },
+    {
+      "id": "E06",
+      "status": "passed",
+      "finding": "此前独立签收保留；候选02招募/装备事务未改，真实联合链另证消费。",
+      "evidence": [
+        "tools\\multi-party-battle\\acceptance\\SUMMARY-062.json"
+      ]
+    },
+    {
+      "id": "P01",
+      "status": "passed",
+      "finding": "合法第二人、模型、装备属性、实际行动和结算在最终自然链贯通",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-180017-party-natural-I01-prefix/natural-I01-result.json"
+      ]
+    },
+    {
+      "id": "P02",
+      "status": "passed",
+      "finding": "44%真实装备输入同路/跨路实际Swap；冻结身份绝对HP装备不变，返回重启位置保持",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-181132-party-formation-swaps/formation-swap-scoped-result.json"
+      ]
+    },
+    {
+      "id": "P03",
+      "status": "passed",
+      "finding": "真实0HP139/治疗125/休息125入驻原子拒绝、各自资格和反馈对得上；此前重复/未拥有、无效lane/slot aggregate拒绝及缺一路实际Gather拒绝均保持资源/旧阵容，无造英雄。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-190637-party-qualification-statistics/qualification-and-stats-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-190008-party-fast-and-freeze/declared-malformed-formation-duplicate.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-185605-party-missing-and-freeze/actual-missing-party-gather-rejected.json"
+      ]
+    },
+    {
+      "id": "P04",
+      "status": "passed",
+      "finding": "真实五拥有者/总容量4时第5入驻拒绝、原下一容量锁可见；139真实离驻/再入驻、Back即时提交语义无草稿另存；真实Fast/关闭/重启正确。185225已过步骤保留，190008仅补剩余。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-185225-party-deployment-batch/fifth-member-real-ui-rejected.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-190008-party-fast-and-freeze/fast-and-freeze-result.json"
+      ]
+    },
+    {
+      "id": "P05",
+      "status": "passed",
+      "finding": "真实即时阵容关闭/完整重启保持；当前场已冻结后，显式外部aggregate移除实际139，持久名单变而本场report/装备/HP完全不变；真实Back取消不结算。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-190008-party-fast-and-freeze/frozen-explicit-external-aggregate-change.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-190008-party-fast-and-freeze/frozen-external-scoped-result.json"
+      ]
+    },
+    {
+      "id": "P06",
+      "status": "passed",
+      "finding": "当前候选真实旧format4与原始format3单人成员报告都经实际Gather/出发/原生帧完整回放/结果/返回/重启；旧hero fallback与缺失choreography只在detached playback补，源报告SHA未变，11类归属/装备/余额/通关/收据字段保持、重播无奖。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/candidate02-legacy3-and4-independent-audit.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-203832-party-battle/scoped-result.json"
+      ]
+    },
+    {
+      "id": "P07",
+      "status": "passed",
+      "finding": "实际原0装备/默认3入驻、I01真实125成交后1装备、真实125+139两装备/4入驻三组；当前provider人数/本人件数/Weapon1槽位与页面人数件数和实际名单一致，源统计无taskID特判。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-190637-party-qualification-statistics/actual-one-owner-statistics.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-180017-party-natural-I01-prefix/natural-two-owner-attributes.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-180924-party-deployment-ui/initial-source-deployment-page.json"
+      ]
+    },
+    {
+      "id": "B01",
+      "status": "passed",
+      "finding": "当前候选真实分别完成101002与101001，stage贯穿配置/集结/波次/模型/报告/通关；101001 v2多人扩展实际回城和重启正常，182658run。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-182658-party-late-results/late-results-scoped-result.json"
+      ]
+    },
+    {
+      "id": "B02",
+      "status": "passed",
+      "finding": "候选02最终自然100%真实全胜及182118四名真实拥有者5%HP合法2/1/1真实0路失败；有序公式/目标/HP核账，败局空奖励、不新增101002通过，回城完整重启保持。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-180017-party-natural-I01-prefix/natural-I01-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-182118-party-battle/scoped-result.json"
+      ]
+    },
+    {
+      "id": "B03",
+      "status": "passed",
+      "finding": "同一已捕获真实多人report，实际Map/Gather/出发后原生帧1x与2x播放；报告/逐effect/终HP/胜负完全相同，记录真实倍速按钮与可见HUD，未用手动Tick替代实跑。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/candidate02-same-report-speed-and-live-ui.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-183316-party-battle/scoped-result.json"
+      ]
+    },
+    {
+      "id": "B04",
+      "status": "passed",
+      "finding": "125先死，139继续4次行动；163 HUD样本/652本人HP对照、伤亡目标合法",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-181729-party-battle/independent-individual-hud-and-death-audit.json"
+      ]
+    },
+    {
+      "id": "B05",
+      "status": "passed",
+      "finding": "真实139最多3活敌；202456125143/129/127合法拥有者，143双治疗精确HP分数/+24，127确定格挡第4/7有效防御击及第5counter，129自身9回合/skills1,4,7加普攻且第4/8基本攻击combo，Boss三击后状态/后续有序吸血；独立公式/目标审计、R-static逐行动核账及R-video动态通过。203342另声明双目标有序damage/heal播放样本，明确不冒充合法公式。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202456-party-skill-cases/independent-created-report-v3-effects.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-203342-party-battle/scoped-result.json",
+        "tools/multi-party-battle/acceptance/static-review-batch-02.json",
+        "tools/multi-party-battle/acceptance/video-review-batch-02.json"
+      ]
+    },
+    {
+      "id": "B06",
+      "status": "passed",
+      "finding": "真实ready/播放中不通关，最后一路完成后唯一收据提交，回城/重启保持",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-180017-party-natural-I01-prefix/natural-I01-result.json"
+      ]
+    },
+    {
+      "id": "B07",
+      "status": "passed",
+      "finding": "实际首通两奖/重复通关空策略与任务手领分开；真实A重复迟到拒绝、60329/10010重复claim经Task正常事件原子拒绝，旧档双奖手领/重开/完整重启无重复收据或库存增量。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-184237-party-construction-boundaries/construction-boundaries-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-182658-party-late-results/actual-A-after-B-explicit-late-delivery.json"
+      ]
+    },
+    {
+      "id": "B08",
+      "status": "passed",
+      "finding": "实际A101002完整提交返回→B101001完整提交返回→保留的真实A迟到事件/aggregate拒绝；B与两关进度/奖励/收据保持，完整重启保持。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-182658-party-late-results/actual-A-after-B-explicit-late-delivery.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-182658-party-late-results/late-results-scoped-result.json"
+      ]
+    },
+    {
+      "id": "I01",
+      "status": "passed",
+      "finding": "原60321字节连续真实招募/合法装备/两人同路/101002首胜和再次胜利/回城完整重启",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-180017-party-natural-I01-prefix/natural-I01-result.json"
+      ]
+    },
+    {
+      "id": "I02",
+      "status": "passed",
+      "finding": "真实Back取消、故意第二成员无效model加载失败正常回城/无账变、马上健康新场；203130真实进房中途ReturnToLogin/再登录新B，retiredA的OnOpened/FightClosed/FightFinished均不污染新owner，真实Back清理，无未提交奖励。预期注入异常原样另存。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-202938-party-load-fault/load-fault-scoped-result.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-203130-party-interruption/interruption-scoped-result.json"
+      ]
+    },
+    {
+      "id": "I03",
+      "status": "passed",
+      "finding": "181729正常回城/完整重启精确回App+Home、2camera(target0)、0room/healthbars/effects/rawimages、9Actor/Spine与正常输入；其余Actor差异由已核Home派遣显隐/阶段解释，Battle资源均释放，未以总粒子差异冒充战斗泄漏。",
+      "evidence": [
+        "tools/multi-party-battle/acceptance/static-review-batch-02.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-181729-party-battle/actual-post-battle-full-restart.json"
+      ]
+    },
+    {
+      "id": "I04",
+      "status": "passed",
+      "finding": "独立精确重建chapter04/059旧源码SHA及完整实际diff；首章任务/影片/修理制作治疗原方法未改，共享HUD/收据/额外钱包/多奖影响由已签059当前自然链和182658首关实跑覆盖，不重29或I01。",
+      "evidence": [
+        "tools/multi-party-battle/acceptance/static-review-batch-02.json",
+        "client/Library/GameCLI/MultiPartyBattle/static-review-batch-02/I04-impact-reuse.json"
+      ]
+    },
+    {
+      "id": "I05",
+      "status": "failed",
+      "finding": "部署/战斗1920/2400full/safe与尺寸往返部分通过保留；新增当前装备Sell确认113金币文字preferred426>rect380/按钮420且实图越框，端点safe5片均已录，当前确认弹窗适配失败，待集中修复。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201136-party-trade/actual-sell-modal-geometry.json",
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-201136-party-trade/actual-sell-and-equip-confirmation.png",
+        "tools/multi-party-battle/acceptance/video-review-batch-02.json"
+      ]
+    },
+    {
+      "id": "I06",
+      "status": "incomplete",
+      "finding": "静态/编译/当前Console0与原档恢复已核；所有验收轮次结束后的最终冻结及交接待完成",
+      "evidence": []
+    }
+  ],
+  "currentRun": "Unity已正式归还M，R仅离线封证；M集中修3项装备UI，31passed/1failed/1待最终I06，待新冻结候选定向复验",
+  "blocker": "I05及U1/U4/U5/U6受3项当前装备UI缺陷阻塞；无原档/环境阻塞，I01与未受影响业务证据保留。",
+  "newRequiredSubcases": [
+    {
+      "id": "N01",
+      "status": "passed",
+      "finding": "10010 locked/level0/failed repair不派发不发奖；184237真实批次通过（锁定子项先前183810已独立完成，未重复）。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-184237-party-construction-boundaries/construction-boundaries-result.json"
+      ]
+    },
+    {
+      "id": "N02",
+      "status": "passed",
+      "finding": "真实1100修理后10010 Completed且未自动发奖，180017run"
+    },
+    {
+      "id": "N03",
+      "status": "passed",
+      "finding": "HUD真领76002×10/81005×100及原图/名字/队列自然清理，180017run"
+    },
+    {
+      "id": "N04",
+      "status": "passed",
+      "finding": "重复报告/领取幂等与重启；自然重启已过，显式重试待补；184237真实批次通过（锁定子项先前183810已独立完成，未重复）。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-184237-party-construction-boundaries/construction-boundaries-result.json"
+      ]
+    },
+    {
+      "id": "N05",
+      "status": "passed",
+      "finding": "旧合法已修复但缺10010一次补派；184237真实批次通过（锁定子项先前183810已独立完成，未重复）。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-184237-party-construction-boundaries/construction-boundaries-result.json"
+      ]
+    },
+    {
+      "id": "N06",
+      "status": "passed",
+      "finding": "旧Active/Completed/Claimed不覆盖收据/状态；184237真实批次通过（锁定子项先前183810已独立完成，未重复）。",
+      "evidence": [
+        "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-184237-party-construction-boundaries/construction-boundaries-result.json"
+      ]
+    },
+    {
+      "id": "N07",
+      "status": "passed",
+      "finding": "自然链未伪领60321/60325、不把10010插入chapterTasks或推进父章"
+    }
+  ],
+  "booleanDelta": {
+    "status": "passed",
+    "cells": 3078,
+    "fightCells": 87,
+    "evidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/candidate02-source-export-runtime-bools.json"
+  },
+  "uiGates": [
+    {
+      "id": "U1",
+      "status": "failed",
+      "finding": "Current candidate equipment confirmed modal text overflow, misleading forging material content in sell, and recipe viewport clipping; concentrated repair needed. Earlier unaffected battle/deployment evidence retained."
+    },
+    {
+      "id": "U2",
+      "status": "incomplete",
+      "finding": "已有原资源/自然链/个人HUD/部署尺寸证据；待完整影响范围封证"
+    },
+    {
+      "id": "U3",
+      "status": "incomplete",
+      "finding": "已有原资源/自然链/个人HUD/部署尺寸证据；待完整影响范围封证"
+    },
+    {
+      "id": "U4",
+      "status": "failed",
+      "finding": "Current candidate equipment confirmed modal text overflow, misleading forging material content in sell, and recipe viewport clipping; concentrated repair needed. Earlier unaffected battle/deployment evidence retained."
+    },
+    {
+      "id": "U5",
+      "status": "failed",
+      "finding": "Current candidate equipment confirmed modal text overflow, misleading forging material content in sell, and recipe viewport clipping; concentrated repair needed. Earlier unaffected battle/deployment evidence retained."
+    },
+    {
+      "id": "U6",
+      "status": "failed",
+      "finding": "Current candidate equipment confirmed modal text overflow, misleading forging material content in sell, and recipe viewport clipping; concentrated repair needed. Earlier unaffected battle/deployment evidence retained."
+    }
+  ],
+  "history": [
+    {
+      "id": "B02",
+      "status": "passed",
+      "utc": "2026-12-04T10:26:57.809448+00:00"
+    },
+    {
+      "id": "B01",
+      "status": "passed",
+      "utc": "2026-12-04T10:29:43.743129+00:00"
+    },
+    {
+      "id": "B08",
+      "status": "passed",
+      "utc": "2026-12-04T10:29:43.801784+00:00"
+    },
+    {
+      "id": "B03",
+      "status": "passed",
+      "utc": "2026-12-04T10:38:49.209768+00:00"
+    },
+    {
+      "id": "I05",
+      "status": "passed",
+      "utc": "2026-12-04T10:46:00.533916+00:00"
+    },
+    {
+      "id": "B07",
+      "status": "passed",
+      "utc": "2026-12-04T10:47:57.874655+00:00"
+    },
+    {
+      "id": "P04",
+      "status": "passed",
+      "utc": "2026-12-04T11:02:21.881049+00:00"
+    },
+    {
+      "id": "P05",
+      "status": "passed",
+      "utc": "2026-12-04T11:02:23.196452+00:00"
+    },
+    {
+      "id": "P03",
+      "status": "passed",
+      "utc": "2026-12-04T11:14:22.342599+00:00"
+    },
+    {
+      "id": "P07",
+      "status": "passed",
+      "utc": "2026-12-04T11:14:22.740599+00:00"
+    },
+    {
+      "id": "I03",
+      "status": "passed",
+      "utc": "2026-12-04T11:41:36.790827+00:00"
+    },
+    {
+      "id": "I04",
+      "status": "passed",
+      "utc": "2026-12-04T11:52:21.739344+00:00"
+    },
+    {
+      "id": "I05",
+      "status": "failed",
+      "utc": "2026-12-04T12:17:37.770069+00:00"
+    },
+    {
+      "id": "I02",
+      "status": "passed",
+      "utc": "2026-12-04T12:33:52.185913+00:00"
+    },
+    {
+      "id": "P06",
+      "status": "passed",
+      "utc": "2026-12-04T12:42:13.294255+00:00"
+    },
+    {
+      "id": "B05",
+      "status": "passed",
+      "utc": "2026-12-04T12:42:13.649999+00:00"
+    }
+  ],
+  "generatedUtc": "2026-12-04T12:48:04.496673+00:00",
+  "counts": {
+    "total": 33,
+    "passed": 31,
+    "failed": 1,
+    "pending": 1
+  },
+  "newSubcaseCounts": {
+    "passed": 7,
+    "failed": 0,
+    "incomplete": 0
+  },
+  "additionalUiReview": {
+    "status": "failed",
+    "requested": "Current candidate full equipment UI including recipe/material/shelf/buyer/trade confirmation/insufficient funds/cancel/refresh at endpoint sizes, safe areas and resize return; segment recordings and quick/ui-motion review",
+    "originalEvidence": "Old poor-buyer-feedback.png is a lead only, current reproduction required",
+    "affectedUiGates": [
+      "U1",
+      "U4",
+      "U5",
+      "U6"
+    ],
+    "businessCasesReopened": [],
+    "recordedSegments": [
+      "200818 recipe",
+      "201136 real trade",
+      "201434 five stable endpoint/safe/return segments",
+      "201728 current recipe layout"
+    ]
+  }
+}

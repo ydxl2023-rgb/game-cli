@@ -1,0 +1,741 @@
+{
+  "mode": "merge into existing Excel source via CLI then formal export; never write generated data",
+  "sheets": {
+    "HomeBuildingLevel": [
+      {
+        "ID": 60002001,
+        "BuildingID": 60002,
+        "Level": 1,
+        "Power": 100,
+        "Model": "WeaponStore/WeaponStore",
+        "BuildSeconds": 0,
+        "PricePercent": 0,
+        "CutSeconds": 0,
+        "Capacity": 0,
+        "JumpGuideID": 1036001
+      },
+      {
+        "ID": 60002002,
+        "BuildingID": 60002,
+        "Level": 2,
+        "Power": 100,
+        "Model": "WeaponStore/WeaponStore2",
+        "BuildSeconds": 0,
+        "PricePercent": 0,
+        "CutSeconds": 0,
+        "Capacity": 0,
+        "JumpGuideID": 1036001
+      }
+    ],
+    "HomeBuildingCost": [
+      {
+        "ID": 600020011,
+        "LevelID": 60002001,
+        "ItemID": 70001,
+        "Amount": 1100
+      },
+      {
+        "ID": 600020021,
+        "LevelID": 60002002,
+        "ItemID": 70001,
+        "Amount": 1100
+      }
+    ],
+    "HomeBuildingCondition": [
+      {
+        "ID": 600020021,
+        "OwnerKind": 2,
+        "OwnerID": 60002002,
+        "Type": 8,
+        "Value": 101004
+      }
+    ],
+    "BlacksmithRecipe": [
+      {
+        "ID": 110001,
+        "Level": 1,
+        "NameTextID": 710001,
+        "Trade": 0,
+        "Price": 113,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/Equipment_110001.png",
+        "Slot": 1,
+        "Attack": 0,
+        "Health": 724,
+        "Armor": 60,
+        "Quality": 0,
+        "Tier": 1,
+        "Stars": 1,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/common_bg_21.png"
+      },
+      {
+        "ID": 110002,
+        "Level": 1,
+        "NameTextID": 710002,
+        "Trade": 1,
+        "Price": 113,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/Equipment_110002.png",
+        "Slot": 1,
+        "Attack": 50,
+        "Health": 322,
+        "Armor": 0,
+        "Quality": 0,
+        "Tier": 1,
+        "Stars": 1,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/common_bg_21.png"
+      },
+      {
+        "ID": 110003,
+        "Level": 1,
+        "NameTextID": 710003,
+        "Trade": 2,
+        "Price": 113,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/Equipment_110003.png",
+        "Slot": 1,
+        "Attack": 91,
+        "Health": 322,
+        "Armor": 0,
+        "Quality": 0,
+        "Tier": 1,
+        "Stars": 1,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/common_bg_21.png"
+      },
+      {
+        "ID": 110004,
+        "Level": 1,
+        "NameTextID": 710004,
+        "Trade": 3,
+        "Price": 113,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/Equipment_110004.png",
+        "Slot": 1,
+        "Attack": 50,
+        "Health": 322,
+        "Armor": 0,
+        "Quality": 0,
+        "Tier": 1,
+        "Stars": 1,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/common_bg_21.png"
+      },
+      {
+        "ID": 110005,
+        "Level": 1,
+        "NameTextID": 710005,
+        "Trade": 4,
+        "Price": 113,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/Equipment_110005.png",
+        "Slot": 1,
+        "Attack": 30,
+        "Health": 322,
+        "Armor": 0,
+        "Quality": 0,
+        "Tier": 1,
+        "Stars": 1,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/common_bg_21.png"
+      },
+      {
+        "ID": 110101,
+        "Level": 2,
+        "NameTextID": 710101,
+        "Trade": 0,
+        "Price": 185,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/Equipment_110101.png",
+        "Slot": 1,
+        "Attack": 0,
+        "Health": 987,
+        "Armor": 82,
+        "Quality": 1,
+        "Tier": 1,
+        "Stars": 1,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/OriginalPadding/common_bg_22.png"
+      },
+      {
+        "ID": 110102,
+        "Level": 2,
+        "NameTextID": 710102,
+        "Trade": 1,
+        "Price": 185,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/Equipment_110102.png",
+        "Slot": 1,
+        "Attack": 69,
+        "Health": 439,
+        "Armor": 0,
+        "Quality": 1,
+        "Tier": 1,
+        "Stars": 1,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/OriginalPadding/common_bg_22.png"
+      },
+      {
+        "ID": 110103,
+        "Level": 2,
+        "NameTextID": 710103,
+        "Trade": 2,
+        "Price": 185,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/Equipment_110103.png",
+        "Slot": 1,
+        "Attack": 123,
+        "Health": 439,
+        "Armor": 0,
+        "Quality": 1,
+        "Tier": 1,
+        "Stars": 1,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/OriginalPadding/common_bg_22.png"
+      },
+      {
+        "ID": 110104,
+        "Level": 2,
+        "NameTextID": 710104,
+        "Trade": 3,
+        "Price": 185,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/Equipment_110104.png",
+        "Slot": 1,
+        "Attack": 69,
+        "Health": 439,
+        "Armor": 0,
+        "Quality": 1,
+        "Tier": 1,
+        "Stars": 1,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/OriginalPadding/common_bg_22.png"
+      },
+      {
+        "ID": 110105,
+        "Level": 2,
+        "NameTextID": 710105,
+        "Trade": 4,
+        "Price": 185,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/Equipment_110105.png",
+        "Slot": 1,
+        "Attack": 41,
+        "Health": 439,
+        "Armor": 0,
+        "Quality": 1,
+        "Tier": 1,
+        "Stars": 1,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/OriginalPadding/common_bg_22.png"
+      }
+    ],
+    "BlacksmithCost": [
+      {
+        "ID": 1100011,
+        "RecipeID": 110001,
+        "ItemID": 76001,
+        "Amount": 12
+      },
+      {
+        "ID": 1100012,
+        "RecipeID": 110001,
+        "ItemID": 76002,
+        "Amount": 5
+      },
+      {
+        "ID": 1100013,
+        "RecipeID": 110001,
+        "ItemID": 70001,
+        "Amount": 67
+      },
+      {
+        "ID": 1100021,
+        "RecipeID": 110002,
+        "ItemID": 76001,
+        "Amount": 12
+      },
+      {
+        "ID": 1100022,
+        "RecipeID": 110002,
+        "ItemID": 76002,
+        "Amount": 5
+      },
+      {
+        "ID": 1100023,
+        "RecipeID": 110002,
+        "ItemID": 70001,
+        "Amount": 67
+      },
+      {
+        "ID": 1100031,
+        "RecipeID": 110003,
+        "ItemID": 76001,
+        "Amount": 12
+      },
+      {
+        "ID": 1100032,
+        "RecipeID": 110003,
+        "ItemID": 76002,
+        "Amount": 5
+      },
+      {
+        "ID": 1100033,
+        "RecipeID": 110003,
+        "ItemID": 70001,
+        "Amount": 67
+      },
+      {
+        "ID": 1100041,
+        "RecipeID": 110004,
+        "ItemID": 76001,
+        "Amount": 12
+      },
+      {
+        "ID": 1100042,
+        "RecipeID": 110004,
+        "ItemID": 76002,
+        "Amount": 5
+      },
+      {
+        "ID": 1100043,
+        "RecipeID": 110004,
+        "ItemID": 70001,
+        "Amount": 67
+      },
+      {
+        "ID": 1100051,
+        "RecipeID": 110005,
+        "ItemID": 76001,
+        "Amount": 12
+      },
+      {
+        "ID": 1100052,
+        "RecipeID": 110005,
+        "ItemID": 76002,
+        "Amount": 5
+      },
+      {
+        "ID": 1100053,
+        "RecipeID": 110005,
+        "ItemID": 70001,
+        "Amount": 67
+      },
+      {
+        "ID": 1101011,
+        "RecipeID": 110101,
+        "ItemID": 76001,
+        "Amount": 18
+      },
+      {
+        "ID": 1101012,
+        "RecipeID": 110101,
+        "ItemID": 76005,
+        "Amount": 8
+      },
+      {
+        "ID": 1101013,
+        "RecipeID": 110101,
+        "ItemID": 70001,
+        "Amount": 67
+      },
+      {
+        "ID": 1101021,
+        "RecipeID": 110102,
+        "ItemID": 76001,
+        "Amount": 18
+      },
+      {
+        "ID": 1101022,
+        "RecipeID": 110102,
+        "ItemID": 76005,
+        "Amount": 8
+      },
+      {
+        "ID": 1101023,
+        "RecipeID": 110102,
+        "ItemID": 70001,
+        "Amount": 67
+      },
+      {
+        "ID": 1101031,
+        "RecipeID": 110103,
+        "ItemID": 76001,
+        "Amount": 18
+      },
+      {
+        "ID": 1101032,
+        "RecipeID": 110103,
+        "ItemID": 76005,
+        "Amount": 8
+      },
+      {
+        "ID": 1101033,
+        "RecipeID": 110103,
+        "ItemID": 70001,
+        "Amount": 67
+      },
+      {
+        "ID": 1101041,
+        "RecipeID": 110104,
+        "ItemID": 76001,
+        "Amount": 18
+      },
+      {
+        "ID": 1101042,
+        "RecipeID": 110104,
+        "ItemID": 76005,
+        "Amount": 8
+      },
+      {
+        "ID": 1101043,
+        "RecipeID": 110104,
+        "ItemID": 70001,
+        "Amount": 67
+      },
+      {
+        "ID": 1101051,
+        "RecipeID": 110105,
+        "ItemID": 76001,
+        "Amount": 18
+      },
+      {
+        "ID": 1101052,
+        "RecipeID": 110105,
+        "ItemID": 76005,
+        "Amount": 8
+      },
+      {
+        "ID": 1101053,
+        "RecipeID": 110105,
+        "ItemID": 70001,
+        "Amount": 67
+      }
+    ],
+    "BlacksmithMaterial": [
+      {
+        "ID": 76005,
+        "NameTextID": 876005,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/material_76005.png"
+      }
+    ],
+    "HomeBuilding": [
+      {
+        "ID": 60002,
+        "FeatureID": 1005,
+        "NameTextID": 30601,
+        "NpcNameTextID": 30642,
+        "InitialModel": "WeaponStore/WeaponStore_initial",
+        "EntryGuideID": 1000001,
+        "ConversationID": 0
+      }
+    ],
+    "HomeBuildingItem": [
+      {
+        "ID": 76005,
+        "NameTextID": 876005,
+        "DescriptionTextID": 252011,
+        "IconSource": "ui://CommonIcon/material_76005",
+        "IconPath": "Assets/Data/Widgets/Common/Icons/material_76005.png",
+        "UseSeconds": 0
+      }
+    ]
+  },
+  "texts": [
+    {
+      "ID": "TEXT_FORGE_RECIPE_110101",
+      "NumID": 710101,
+      "Context": "\u94c1\u5203\u5927\u5251"
+    },
+    {
+      "ID": "TEXT_FORGE_RECIPE_110102",
+      "NumID": 710102,
+      "Context": "\u950b\u9510\u5315\u9996"
+    },
+    {
+      "ID": "TEXT_FORGE_RECIPE_110103",
+      "NumID": 710103,
+      "Context": "\u786c\u6728\u706b\u67aa"
+    },
+    {
+      "ID": "TEXT_FORGE_RECIPE_110104",
+      "NumID": 710104,
+      "Context": "\u85e4\u8513\u6cd5\u6756"
+    },
+    {
+      "ID": "TEXT_FORGE_RECIPE_110105",
+      "NumID": 710105,
+      "Context": "\u7075\u8bed\u9b54\u5bfc\u4e66"
+    },
+    {
+      "ID": "TEXT_FORGE_MATERIAL_76005",
+      "NumID": 876005,
+      "Context": "\u575a\u786c\u7684\u517d\u722a"
+    },
+    {
+      "ID": "TEXT_BUILDING_ITEM_DESC_76005",
+      "NumID": 252011,
+      "Context": "\u6253\u902010\u7ea7\u7eff\u54c1\u6b66\u5668\u7684\u6750\u6599\uff0c\u51f6\u731b\u91ce\u517d\u7684\u5229\u722a\u7ecf\u98ce\u5e72\u786c\u5316\u540e\u575a\u9510\u65e0\u6bd4\uff0c\u5e38\u88ab\u7528\u4e8e\u6b66\u5668\u5c16\u7aef\u6216\u62a4\u624b\uff0c\u589e\u5f3a\u6b66\u5668\u7684\u6495\u88c2\u4f24\u5bb3\u4e0e\u8010\u7528\u6027\u3002"
+    }
+  ],
+  "homeBuildingOriginal": {
+    "$type": "Zombie.Table.CfgBuilding",
+    "ID": 60002,
+    "Name": "\u94c1\u5320\u94fa",
+    "BuildingType": {
+      "value": 4,
+      "name": "WeaponStore"
+    },
+    "Feature": {
+      "value": 1005,
+      "name": "WeaponStore"
+    },
+    "NPCName": "\u94c1\u5320",
+    "NPCModel": "NPC_forgingtable/NPC_forgingtable",
+    "NPCUiModel": "NPC_UI_forgingtable/NPC_UI_forgingtable",
+    "NPCIcon": "ui://CharacterIcon/hero_1",
+    "InitialModelPath": "WeaponStore/WeaponStore_initial",
+    "Effect": "ef_ms_shengji_jianzhu",
+    "EffectTrans": {
+      "$type": "Zombie.Table.ObjectTransform",
+      "Position": {
+        "$type": "Zombie.Table.V3",
+        "X": 1.54,
+        "Y": -4.39,
+        "Z": -4.07
+      },
+      "Rotation": {
+        "$type": "Zombie.Table.V3",
+        "X": -90,
+        "Y": -3.98,
+        "Z": -1.99
+      },
+      "Scale": {
+        "$type": "Zombie.Table.V3",
+        "X": 0.45,
+        "Y": 0.45,
+        "Z": 0.45
+      }
+    },
+    "BaseEffect": {
+      "$type": "Zombie.Table.building.ForgeBaseEffect",
+      "EquipmentType": {
+        "value": 1,
+        "name": "Weapon"
+      },
+      "TierFormula": [
+        110301,
+        110302,
+        110303,
+        110304,
+        110305,
+        210301,
+        210302,
+        210303,
+        210304,
+        210305,
+        310301,
+        310302,
+        310303,
+        310304,
+        310305,
+        310401,
+        310402,
+        310403,
+        310404,
+        310405,
+        410301,
+        410302,
+        410303,
+        410304,
+        410305,
+        410401,
+        410402,
+        410403,
+        410404,
+        410405,
+        510301,
+        510302,
+        510303,
+        510304,
+        510305,
+        510401,
+        510402,
+        510403,
+        510404,
+        510405,
+        520301,
+        520302,
+        520303,
+        520304,
+        520305,
+        520401,
+        520402,
+        520403,
+        520404,
+        520405
+      ]
+    },
+    "GuideConversationDelayTime": 0,
+    "GuideConversationID": 0,
+    "JumpType": 1000001
+  },
+  "enumAdditions": [],
+  "tasks": [
+    {
+      "$type": "Zombie.Table.CfgTask",
+      "TaskID": 60860,
+      "TaskName": "7-3",
+      "Icon": "ui://Common/shichao_icon_01",
+      "TaskDescription": "\u5347\u7ea7\u94c1\u5320\u94fa\u52302\u7ea7",
+      "FinishConditionType": {
+        "value": 2,
+        "name": "BuildingUpLevelTo"
+      },
+      "FinishConditionValues": {
+        "$type": "Zombie.Table.task.OneParamCondition",
+        "Param1": 60002
+      },
+      "FinishValue": 2,
+      "ShowTips": true,
+      "JumpType": 1023001,
+      "Reward": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 10
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76005,
+          "Num": 8
+        }
+      ],
+      "QuestValue": 0,
+      "BuildingType": {
+        "value": 4,
+        "name": "WeaponStore"
+      },
+      "NPCTalkID": 0,
+      "Priority": 0,
+      "TipsDelayTime": 0,
+      "GuideConversationDelayTime": 0,
+      "GuideConversationID": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgTask",
+      "TaskID": 60861,
+      "TaskName": "7-4",
+      "Icon": "ui://Common/shichao_icon_03",
+      "TaskDescription": "\u9996\u6b21\u5236\u4f5c10\u7ea7\u7eff\u54c1\u6b66\u5668",
+      "FinishConditionType": {
+        "value": 128,
+        "name": "CumulativeBuildEquipmentConditionTimes"
+      },
+      "FinishConditionValues": {
+        "$type": "Zombie.Table.task.ThreeParamCondition",
+        "Param1": 1,
+        "Param2": 1,
+        "Param3": 1
+      },
+      "FinishValue": 1,
+      "ShowTips": true,
+      "JumpType": 1041001,
+      "Reward": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 10
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76005,
+          "Num": 6
+        }
+      ],
+      "QuestValue": 0,
+      "BuildingType": {
+        "value": 4,
+        "name": "WeaponStore"
+      },
+      "NPCTalkID": 0,
+      "Priority": 0,
+      "TipsDelayTime": 0,
+      "GuideConversationDelayTime": 0,
+      "GuideConversationID": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgTask",
+      "TaskID": 60862,
+      "TaskName": "7-5",
+      "Icon": "ui://Common/shichao_icon_01",
+      "TaskDescription": "\u51fa\u552e\u521a\u505a\u597d\u7684\u7eff\u54c1\u6b66\u5668",
+      "FinishConditionType": {
+        "value": 129,
+        "name": "CumulativeTradeEquipmentConditionTimes"
+      },
+      "FinishConditionValues": {
+        "$type": "Zombie.Table.task.ThreeParamCondition",
+        "Param1": 1,
+        "Param2": 1,
+        "Param3": 1
+      },
+      "FinishValue": 1,
+      "ShowTips": true,
+      "JumpType": 1041001,
+      "Reward": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 10
+        }
+      ],
+      "QuestValue": 0,
+      "BuildingType": {
+        "value": 4,
+        "name": "WeaponStore"
+      },
+      "NPCTalkID": 0,
+      "Priority": 0,
+      "TipsDelayTime": 0,
+      "GuideConversationDelayTime": 0,
+      "GuideConversationID": 0
+    }
+  ],
+  "sources": [
+    {
+      "path": "research/config-study/tables/tbbuildinglevel.json",
+      "sha256": "ec5cb0bb267735e70f6b992f4e8be1d0237a81f87c64840a7e3ffb20846a5a12"
+    },
+    {
+      "path": "research/config-study/tables/tbbuilding.json",
+      "sha256": "bc531472d1b5a30321a1e03f1328f581889df774434cd84b28c233ee539f0d06"
+    },
+    {
+      "path": "research/config-study/tables/tbheroequip.json",
+      "sha256": "43c866b59e7a2c1b186cb8ab97fd24b7a5e1155e72e0e98b78a15ae9a61f54e9"
+    },
+    {
+      "path": "research/config-study/tables/tbequipmentenhancelevel.json",
+      "sha256": "755f8e580d2ad8d518f87e483e4ae199579c9834ab89bbcce3aab15e48a12725"
+    },
+    {
+      "path": "research/config-study/tables/tbitem.json",
+      "sha256": "23f16c6cf10d4aab341180a641de1807ace6a64a4045ede20e2cc6ef41d7ebbd"
+    },
+    {
+      "path": "research/config-study/tables/tbtask.json",
+      "sha256": "7d53a8e02a33ef2cc97bee2ab2cb8a26ba5208edf107d114531f5b108624a4a7"
+    }
+  ],
+  "newColumns": {
+    "BlacksmithRecipe": [
+      [
+        "QualityFramePath",
+        "string",
+        "Original CommonEquipment quality-controller image"
+      ]
+    ]
+  },
+  "textAdditions": [
+    {
+      "ID": "TEXT_BLACKSMITH_LEVEL",
+      "Context": "{0}\u7ea7 \u94c1\u5320\u94fa"
+    },
+    {
+      "ID": "TEXT_BUILDING_BOSS_REQUIREMENT",
+      "Context": "\u5347\u7ea7\u6761\u4ef6\uff1a\u901a\u5173 {0}"
+    },
+    {
+      "ID": "TEXT_BUILDING_UPGRADE_REJECTED",
+      "Context": "\u5347\u7ea7\u672a\u5b8c\u6210\uff0c\u8bf7\u68c0\u67e5\u5347\u7ea7\u6761\u4ef6\u3001\u91d1\u5e01\u548c\u5f53\u524d\u7b49\u7ea7"
+    },
+    {
+      "ID": "TEXT_BUILDING_UPGRADE_SUCCESS",
+      "Context": "\u5efa\u7b51\u5347\u7ea7\u5b8c\u6210"
+    }
+  ],
+  "homeBuildingNote": "Use M-integrated field GuideConversationID=0 and name text30642. UIEquipmentShopView global ForgeGuideConversation8000005 is a separate existing page behavior, not this table field."
+}

@@ -1,0 +1,595 @@
+{
+  "package": "nshnf8kw",
+  "id": "nve526",
+  "name": "ShopUpgradePage",
+  "width": 720,
+  "height": 1560,
+  "extension": 0,
+  "children": [
+    {
+      "kind": 9,
+      "source": "103u3d7",
+      "package": "g1d8o2bx",
+      "id": "n10_nve5",
+      "name": "BlurBG",
+      "x": 0,
+      "y": 1,
+      "sourceName": "BlurBlackBG",
+      "sourceSize": [
+        720,
+        1560
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [
+        {
+          "target": -1,
+          "kinds": [
+            [
+              14,
+              false
+            ],
+            [
+              15,
+              false
+            ]
+          ]
+        }
+      ],
+      "gears": []
+    },
+    {
+      "kind": 9,
+      "source": "7v5lbk34g9",
+      "package": "g1d8o2bx",
+      "id": "n15_lt2t",
+      "name": "n15",
+      "x": 0,
+      "y": 558,
+      "sourceName": "RewardPanel",
+      "sourceSize": [
+        720,
+        478
+      ],
+      "size": [
+        720,
+        416
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [
+        {
+          "target": -1,
+          "kinds": [
+            [
+              14,
+              false
+            ],
+            [
+              10,
+              false
+            ]
+          ]
+        }
+      ],
+      "gears": []
+    },
+    {
+      "kind": 6,
+      "source": null,
+      "package": "nshnf8kw",
+      "id": "n4_nve5",
+      "name": "lastLevelTxt",
+      "x": 141,
+      "y": 673,
+      "size": [
+        157,
+        42
+      ],
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [
+        {
+          "target": -1,
+          "kinds": [
+            [
+              3,
+              false
+            ],
+            [
+              10,
+              false
+            ]
+          ]
+        }
+      ],
+      "textFormat": {
+        "font": "HanYiJingKai",
+        "size": 30,
+        "color": [
+          246,
+          218,
+          167,
+          255
+        ],
+        "align": 0,
+        "vertical": 0,
+        "lineSpacing": 3,
+        "letterSpacing": 0,
+        "ubb": false,
+        "auto": 1,
+        "underline": false,
+        "italic": false,
+        "bold": false,
+        "single": false
+      },
+      "text": null,
+      "gears": []
+    },
+    {
+      "kind": 6,
+      "source": null,
+      "package": "nshnf8kw",
+      "id": "n5_nve5",
+      "name": "nextLevelTxt",
+      "x": 426,
+      "y": 673,
+      "size": [
+        157,
+        42
+      ],
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [
+        {
+          "target": -1,
+          "kinds": [
+            [
+              3,
+              false
+            ],
+            [
+              10,
+              false
+            ]
+          ]
+        }
+      ],
+      "textFormat": {
+        "font": "HanYiJingKai",
+        "size": 30,
+        "color": [
+          246,
+          218,
+          167,
+          255
+        ],
+        "align": 0,
+        "vertical": 0,
+        "lineSpacing": 3,
+        "letterSpacing": 0,
+        "ubb": false,
+        "auto": 1,
+        "underline": false,
+        "italic": false,
+        "bold": false,
+        "single": false
+      },
+      "text": null,
+      "gears": []
+    },
+    {
+      "kind": 0,
+      "source": "o4kcbk34d5",
+      "package": "g1d8o2bx",
+      "id": "n6_nve5",
+      "name": "n6",
+      "x": 351,
+      "y": 686,
+      "sourceName": "common_icon_3_2",
+      "sourceSize": [
+        26,
+        29
+      ],
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [
+        {
+          "target": -1,
+          "kinds": [
+            [
+              3,
+              false
+            ],
+            [
+              10,
+              false
+            ]
+          ]
+        }
+      ],
+      "flip": 0,
+      "gears": []
+    },
+    {
+      "kind": 6,
+      "source": null,
+      "package": "nshnf8kw",
+      "id": "n11_nve5",
+      "name": "n11",
+      "x": 273,
+      "y": 1332,
+      "size": [
+        172,
+        34
+      ],
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [
+        {
+          "target": -1,
+          "kinds": [
+            [
+              3,
+              false
+            ],
+            [
+              13,
+              false
+            ]
+          ]
+        }
+      ],
+      "textFormat": {
+        "font": null,
+        "size": 24,
+        "color": [
+          167,
+          166,
+          166,
+          255
+        ],
+        "align": 0,
+        "vertical": 0,
+        "lineSpacing": 3,
+        "letterSpacing": 0,
+        "ubb": false,
+        "auto": 1,
+        "underline": false,
+        "italic": false,
+        "bold": false,
+        "single": false
+      },
+      "text": "\u70b9\u51fb\u4efb\u610f\u5904\u5173\u95ed",
+      "gears": []
+    },
+    {
+      "kind": 4,
+      "source": null,
+      "package": "nshnf8kw",
+      "id": "n13_nve5",
+      "name": "empty",
+      "x": 0,
+      "y": 0,
+      "size": [
+        720,
+        1560
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [
+        {
+          "target": -1,
+          "kinds": [
+            [
+              14,
+              false
+            ],
+            [
+              15,
+              false
+            ]
+          ]
+        }
+      ],
+      "loader": {
+        "url": null,
+        "align": 0,
+        "vertical": 0,
+        "fill": 0,
+        "shrink": false,
+        "auto": false
+      },
+      "gears": []
+    },
+    {
+      "kind": 10,
+      "source": null,
+      "package": "nshnf8kw",
+      "id": "n12_nve5",
+      "name": "equipmentList",
+      "x": 0,
+      "y": 748,
+      "size": [
+        720,
+        157
+      ],
+      "pivot": [
+        0.5,
+        0.0,
+        false
+      ],
+      "alpha": 1.0,
+      "rotation": 0.0,
+      "visible": true,
+      "touchable": true,
+      "gray": false,
+      "relations": [
+        {
+          "target": -1,
+          "kinds": [
+            [
+              14,
+              false
+            ],
+            [
+              10,
+              false
+            ]
+          ]
+        }
+      ],
+      "listLayout": {
+        "layout": 1,
+        "selection": 0,
+        "align": 1,
+        "vertical": 0,
+        "lineGap": 8,
+        "columnGap": -24,
+        "lineCount": 0,
+        "columnCount": 0,
+        "autoResize": true
+      },
+      "template": "ui://p5rgfp2dd0i3bk34or",
+      "listItems": [],
+      "gears": []
+    }
+  ],
+  "controllers": [],
+  "transitions": [
+    {
+      "name": "in",
+      "options": 0,
+      "auto": false,
+      "times": 1,
+      "delay": 0.0,
+      "items": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 5,
+          "name": "n11",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 7,
+          "name": "equipmentList",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 6,
+          "name": "empty",
+          "label": null,
+          "duration": 0.10000000894069672,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 2,
+          "name": "lastLevelTxt",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 3,
+          "name": "nextLevelTxt",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 4,
+          "name": "n6",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 10,
+          "time": 0.0,
+          "target": 1,
+          "name": "n15",
+          "label": null,
+          "value": {
+            "transition": "in",
+            "times": 1
+          }
+        },
+        {
+          "kind": 4,
+          "time": 0.13333334028720856,
+          "target": 2,
+          "name": "lastLevelTxt",
+          "label": null,
+          "duration": 0.10000000894069672,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 2,
+          "time": 0.13333334028720856,
+          "target": 2,
+          "name": "lastLevelTxt",
+          "label": null,
+          "duration": 0.10000000894069672,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": [
+            1.2000000476837158,
+            1.2000000476837158
+          ],
+          "to": [
+            1.0,
+            1.0
+          ],
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 0.20000001788139343,
+          "target": 4,
+          "name": "n6",
+          "label": null,
+          "duration": 0.10000000894069672,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 0.2666666805744171,
+          "target": 7,
+          "name": "equipmentList",
+          "label": null,
+          "duration": 0.1666666716337204,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 0.2666666805744171,
+          "target": 3,
+          "name": "nextLevelTxt",
+          "label": null,
+          "duration": 0.13333334028720856,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 2,
+          "time": 0.2666666805744171,
+          "target": 3,
+          "name": "nextLevelTxt",
+          "label": null,
+          "duration": 0.13333334028720856,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": [
+            1.2000000476837158,
+            1.2000000476837158
+          ],
+          "to": [
+            1.0,
+            1.0
+          ],
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 0.30000001192092896,
+          "target": 5,
+          "name": "n11",
+          "label": null,
+          "duration": 0.1666666716337204,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 1.0,
+          "to": 1.0,
+          "path": []
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

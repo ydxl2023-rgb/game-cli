@@ -1,0 +1,494 @@
+--- a/client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs
++++ b/client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs
+@@ -25,6 +25,8 @@
+         Subscribe<ReqBattleDeploymentToggle>(OnDeploymentToggle);
+         Subscribe<ReqBattleDeploymentFast>(OnDeploymentFast);
+         Subscribe<ReqBattleEntryClose>(OnClose);
++        Subscribe<ReqBattleRandomEvent>(OnRandomEvent);
++        Subscribe<ReqBattleRandomGather>(OnRandomGather);
+         Subscribe<ReqBattleEntryStage>(OnStage);
+         Subscribe<ReqBattleEntryGather>(OnGather);
+         Subscribe<ReqBattleEntrySelect>(OnSelect);
+@@ -87,6 +89,11 @@
+         ReportProgress();
+         if (UISystem.GetSingleton().TryGetWidget<UIBattleDeployment>(out var widget))
+             RefreshDeployment(widget);
++        if (UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var map))
++        {
++            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++            map.InvalidateRandomEvents(home.village.CaptureRandomEvents());
++        }
+     }
+ 
+     /// <summary>Submits original immediate deploy or undeploy semantics through one aggregate commit.</summary>
+@@ -160,7 +167,7 @@
+         var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+-        var definition = Config.Excel.battleEntryConfig.Values.First();
++        var definition = Config.Excel.battleEntryConfig.Values.First(row => row.Mode == (int)FightMode.Fixed);
+         var result = entry.Check(definition, tasks, home.village.heroes, home.village.Snapshot().passedStages);
+         if (result != 0)
+         {
+@@ -199,9 +206,10 @@
+ 
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+         var passed = home.village.Snapshot().passedStages;
+-        var definition = Config.Excel.battleEntryConfig.Values.FirstOrDefault(row => !passed.Contains(row.ID))
+-            ?? Config.Excel.battleEntryConfig.Values.Last();
++        var fixedStages = Config.Excel.battleEntryConfig.Values.Where(row => row.Mode == (int)FightMode.Fixed);
++        var definition = fixedStages.FirstOrDefault(row => !passed.Contains(row.ID)) ?? fixedStages.Last();
+         widget.Invalidate(definition, passed);
++        widget.InvalidateRandomEvents(home.village.CaptureRandomEvents());
+         widget.InvalidateResource(home.village.Count(definition.MapResourceItemID), definition.MapResourceLimit);
+         RefreshExplorers(widget, home);
+         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+@@ -219,6 +227,7 @@
+ 
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+         RefreshExplorers(widget, home);
++        widget.InvalidateRandomEvents(home.village.CaptureRandomEvents());
+     }
+ 
+     /// <summary>Projects actual explorers rather than all heroes in the owned roster.</summary>
+@@ -247,6 +256,53 @@
+         widget.ShowStage(true);
+     }
+ 
++    /// <summary>Opens the original random entrance or manually claims a victorious map instance.</summary>
++    /// <param name="message">Actual map-cell identity selected by its native button.</param>
++    private void OnRandomEvent(ReqBattleRandomEvent message)
++    {
++        if (RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()
++            || !UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
++            return;
++
++        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++        var current = home.village.ReadRandomEvent(message.eventId);
++        if (current == null)
++            return;
++
++        if (current.status == ExploreRandomEventStatus.Reward)
++        {
++            if (home.village.ClaimRandomEvent(current.eventId))
++                XPluginUtility.FireEvent(new HomeVillageChanged());
++
++            return;
++        }
++
++        var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
++        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
++        var result = entry.SelectRandom(current, tasks, home.village.heroes);
++        if (result != BattleEntryStatus.Available)
++        {
++            widget.ShowFeedback(UIBattleEntry.TextFor(result));
++
++            return;
++        }
++
++        var definition = Config.Excel.exploreRandomEventConfig[current.defId];
++        widget.ShowRandomEntrance(current, Config.Excel.battleEntryConfig[definition.BattleID], definition,
++            home.village.Count(definition.CostItemID));
++    }
++
++    /// <summary>Accepts only the currently displayed actual discovery before gathering.</summary>
++    /// <param name="message">Original entrance button intention carrying its event identity.</param>
++    private void OnRandomGather(ReqBattleRandomGather message)
++    {
++        var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
++        if (entry.selectedEventId != message.eventId)
++            return;
++
++        OnGather(new ReqBattleEntryGather());
++    }
++
+     /// <summary>Shows original stage information without selecting or starting a battle.</summary>
+     /// <param name="message">Item identity represented by the original row.</param>
+     private void OnDropTip(ReqBattleEntryDropTip message)
+@@ -263,6 +319,7 @@
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+         if (!Config.Excel.battleEntryConfig.TryGetValue(message.stageId, out var definition)
++            || definition.Mode != (int)FightMode.Fixed
+             || !UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
+             return;
+ 
+@@ -293,6 +350,20 @@
+ 
+             return;
+         }
++        if (definition.Mode == (int)FightMode.Random)
++        {
++            var current = village.ReadRandomEvent(entry.selectedEventId);
++            if (current == null || current.status != ExploreRandomEventStatus.Available)
++                return;
++
++            var source = Config.Excel.exploreRandomEventConfig[current.defId];
++            if (village.Count(source.CostItemID) < source.CostAmount)
++            {
++                widget.ShowFeedback(Config.Excel.TEXT_DUNGEON_HORN_LACK);
++
++                return;
++            }
++        }
+         var reason = entry.Check(definition, tasks, village.heroes, village.Snapshot().passedStages);
+         var blacksmith = entities.QueryEntity<BlacksmithEntity>();
+         var report = reason == BattleEntryStatus.Available ? entry.Gather(village, blacksmith) : null;
+@@ -333,8 +404,10 @@
+             completed.rewardCount = 0;
+             completed.grantedRewards = new System.Collections.Generic.List<FightReward>();
+         }
+-        if (committed && completed.won)
++        if (committed && completed.won && completed.mode == FightMode.Fixed)
+             ReportPassed(completed.stageId);
++        if (committed)
++            XPluginUtility.FireEvent(new HomeVillageChanged());
+ 
+         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+         var definition = Config.Excel.battleEntryConfig[completed.stageId];
+@@ -383,6 +456,12 @@
+ 
+         foreach (var assembly in saved.assemblies)
+             ReportAssembly(assembly.Key, assembly.Value.Count);
++
++        XPluginUtility.FireEvent(new TaskProgressReported
++        {
++            condition = Config.ETaskConditionType.AssembleRandomBossTimes,
++            value = home.village.CaptureRandomEvents().Sum(item => item.victories)
++        });
+     }
+ 
+     /// <summary>Accepts only the current runtime's actual ready formation as an assembly observation.</summary>
+@@ -399,9 +478,16 @@
+ 
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+         if (!home.village.RecordAssembly(report))
+-            return;
+-
+-        ReportAssembly(report.stageId, home.village.Snapshot().assemblies[report.stageId].Count);
++        {
++            if (report.mode == FightMode.Random)
++                CloseEntry();
++
++            return;
++        }
++
++        runtime.ApplyAssembly(report);
++        if (report.mode == FightMode.Fixed)
++            ReportAssembly(report.stageId, home.village.Snapshot().assemblies[report.stageId].Count);
+         XPluginUtility.FireEvent(new HomeVillageChanged());
+     }
+ 
+@@ -451,7 +537,11 @@
+         var home = entities.QueryEntity<HomeEntity>();
+         var entry = entities.QueryEntity<BattleEntryEntity>();
+         if (home.village.SaveDeployment(entry, report))
++        {
++            if (report.mode == FightMode.Random && home.village.RecordAssembly(report))
++                runtime.ApplyAssembly(report);
+             XPluginUtility.FireEvent(new HomeVillageChanged());
++        }
+     }
+ 
+     /// <summary>Releases the fight and restores town input.</summary>
+@@ -489,7 +579,15 @@
+     private void CloseEntry()
+     {
+         openingRequest = null;
+-        RuntimeManager.GetSingleton().DestroyRuntime<FightRuntime>();
++        var manager = RuntimeManager.GetSingleton();
++        var runtime = manager.QueryRuntime<FightRuntime>();
++        var gathered = runtime ? runtime.CaptureGatheredReport() : null;
++        if (gathered != null && gathered.mode == FightMode.Random)
++        {
++            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
++            home.village.CancelRandomAssembly(gathered.eventId, gathered.attemptId);
++        }
++        manager.DestroyRuntime<FightRuntime>();
+ 
+         System.Type[] widgets = new System.Type[] {
+             typeof(UIBattleEntry),
+--- a/client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs
++++ b/client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs
+@@ -100,7 +100,7 @@
+             }
+             if (!screen.Passage().TickGather(deltaTime))
+                 return;
+-            if (assemblyOnly)
++            if (assemblyOnly || !GetCurrentState().state.Equals(RuntimeState.Load))
+                 return;
+             OpenRooms();
+         }
+@@ -176,6 +176,16 @@
+     public FightReport CaptureGatheredReport()
+     {
+         return gathered ? report.Capture() : null;
++    }
++
++    /// <summary>Retains the aggregate's accepted tax snapshot after the actual assembly commit.</summary>
++    /// <param name="accepted">Same-attempt formation returned by the aggregate commit.</param>
++    public void ApplyAssembly(FightReport accepted)
++    {
++        if (!gathered || accepted.attemptId != report.attemptId || accepted.eventId != report.eventId)
++            throw new System.InvalidOperationException("Assembly does not belong to the current runtime.");
++
++        report.taxRate = accepted.taxRate;
+     }
+ 
+     /// <summary>Accepts an exchange only while the current deployment still owns the controls.</summary>
+@@ -300,7 +310,7 @@
+     /// <summary>Creates one room per configured lane and attaches its camera to the HUD.</summary>
+     private void OpenRooms()
+     {
+-        var room = screen.GetRoom();
++        var room = screen.GetRoom(report);
+         battlefield = SceneManager.CreateScene("GroupBattle_" + report.attemptId);
+         lanes = new BattleLaneView[report.formation.Count];
+         var ordered = report.formation.OrderBy(path => path.displayOrder).ToArray();
+--- a/client/Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs
++++ b/client/Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs
+@@ -19,6 +19,10 @@
+ [Config("Assets/Data/Widgets/BattleEntry/UIFight.prefab", WidgetLayer.dialog, cacheWidget: false)]
+ public sealed class UIFight : UIWidget<VMFight>
+ {
++    /// <summary>Original map_11 room template used only by actual random encounters.</summary>
++    [SerializeField]
++    private BattleLaneView randomRoom;
++
+     /// <summary>First-stage room template.</summary>
+     [SerializeField]
+     private BattleLaneView room;
+@@ -145,10 +149,11 @@
+     }
+ 
+     /// <summary>Authored lane template.</summary>
++    /// <param name="report">Actual frozen battle classification.</param>
+     /// <returns>Room template bound in the HUD prefab.</returns>
+-    internal BattleLaneView GetRoom()
+-    {
+-        return room;
++    internal BattleLaneView GetRoom(FightReport report)
++    {
++        return report.mode == FightMode.Random ? randomRoom : room;
+     }
+ 
+     /// <summary>Looks up the authored hero model by configuration key.</summary>
+--- a/client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleEntry.cs
++++ b/client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleEntry.cs
+@@ -31,6 +31,20 @@
+ /// <summary>Starts the unlocked first stage.</summary>
+ public sealed class ReqBattleEntryGather : UIRequestEvent { }
+ 
++/// <summary>Selects an actual discovered event on its original map cell.</summary>
++public sealed class ReqBattleRandomEvent : UIRequestEvent
++{
++    /// <summary>Actual discovery instance selected by the native raycast button.</summary>
++    public string eventId { get; set; }
++}
++
++/// <summary>Requests gathering for the actual event displayed by the original popup.</summary>
++public sealed class ReqBattleRandomGather : UIRequestEvent
++{
++    /// <summary>Actual discovery instance displayed by the originating popup.</summary>
++    public string eventId { get; set; }
++}
++
+ /// <summary>Closes exploration entry.</summary>
+ public sealed class ReqBattleEntryClose : UIRequestEvent { }
+ 
+@@ -38,6 +52,17 @@
+ [Config("Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab", WidgetLayer.dialog, cacheWidget: false)]
+ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
+ {
++    /// <summary>Original map-cell subtree for the actual single unhandled discovery.</summary>
++    [SerializeField]
++    private BattleRandomMapCellView randomEventCell;
++
++    /// <summary>Original BossEntrancePage popup authored as part of this map page.</summary>
++    [SerializeField]
++    private BattleRandomEntranceView randomEntrance;
++
++    /// <summary>Actual discovery displayed by the currently open random preview.</summary>
++    private string displayedRandomEvent;
++
+     /// <summary>Native animation clip generated from the original map transition tracks.</summary>
+     [SerializeField]
+     private Animation mapEntrance;
+@@ -121,6 +146,30 @@
+     public void InvalidateRoster(HeroCollectionEntity roster, ExploreMapHeroSnapshot[] explorers, int areaId)
+     {
+         mapRoster.Show(roster, explorers, areaId);
++    }
++
++    /// <summary>Projects actual discoveries without creating a fixed boss or a reward from a preview.</summary>
++    /// <param name="events">Detached actual discovery instances.</param>
++    public void InvalidateRandomEvents(ExploreRandomEventSave[] events)
++    {
++        var current = events.FirstOrDefault(item => item.status != ExploreRandomEventStatus.Claimed);
++        randomEventCell.Show(current, OnRandomEvent);
++        if (!string.IsNullOrEmpty(displayedRandomEvent)
++            && (current == null || current.eventId != displayedRandomEvent
++                || current.status != ExploreRandomEventStatus.Available))
++            CloseRandomEntrance();
++    }
++
++    /// <summary>Opens the original preview with the selected actual event identity and real horn balance.</summary>
++    /// <param name="current">Actual selected discovery.</param>
++    /// <param name="definition">Original configured battle.</param>
++    /// <param name="source">Original configured discovery definition.</param>
++    /// <param name="balance">Actual horn inventory, without charging.</param>
++    public void ShowRandomEntrance(ExploreRandomEventSave current, Config.BattleEntry definition,
++        Config.ExploreRandomEvent source, long balance)
++    {
++        displayedRandomEvent = current.eventId;
++        randomEntrance.Show(definition, source, balance, OnRandomGather, CloseRandomEntrance);
+     }
+ 
+     /// <summary>Maps an entry decision to the configured feedback.</summary>
+@@ -245,6 +294,7 @@
+             return true;
+         };
+         vm.DropTipVisible = false;
++        randomEntrance.gameObject.SetActive(false);
+         vm.StageClick = Send<ReqBattleEntryStage>;
+         vm.GatherClick = Send<ReqBattleEntryGather>;
+         vm.StageBackClick = button =>
+@@ -266,7 +316,8 @@
+         if (vm.Stages == null)
+             vm.Stages = new VList<VMBattleStage>();
+ 
+-        var definitions = Config.Excel.battleEntryConfig.Values.Where(row => row.AreaID == selected.AreaID).ToArray();
++        var definitions = Config.Excel.battleEntryConfig.Values.Where(row => row.AreaID == selected.AreaID
++            && row.Mode == (int)FightMode.Fixed).ToArray();
+         for (int index = 0; index < definitions.Length; index++)
+         {
+             var definition = definitions[index];
+@@ -291,6 +342,26 @@
+             vm.Stages.RemoveAt(vm.Stages.Count - 1);
+     }
+ 
++    /// <summary>Sends the native map button's actual discovery instance.</summary>
++    /// <param name="eventId">Displayed actual discovery.</param>
++    private void OnRandomEvent(string eventId)
++    {
++        Send(new ReqBattleRandomEvent { eventId = eventId });
++    }
++
++    /// <summary>Sends the popup's actual identity without retrying any business intention.</summary>
++    private void OnRandomGather()
++    {
++        Send(new ReqBattleRandomGather { eventId = displayedRandomEvent });
++    }
++
++    /// <summary>Dismisses the original preview without consuming its horn or removing the discovery.</summary>
++    private void CloseRandomEntrance()
++    {
++        displayedRandomEvent = null;
++        randomEntrance.gameObject.SetActive(false);
++    }
++
+     /// <summary>Resolves area previews through the existing product item catalogs.</summary>
+     /// <param name="id">Original item identity.</param>
+     /// <returns>Shared icon resource path.</returns>
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/BattleEntry/BattleRandomMapCellView.cs
+@@ -0,0 +1,47 @@
++using System;
++using UnityEngine;
++
++/// <summary>Projects one actual discovery into the original native MapCell subtree.</summary>
++public sealed class BattleRandomMapCellView : MonoBehaviour
++{
++    /// <summary>Original map-cell transform positioned in source map coordinates.</summary>
++    [SerializeField]
++    private RectTransform marker;
++
++    /// <summary>Original completed-event check decorations.</summary>
++    [SerializeField]
++    private GameObject[] completed;
++
++    /// <summary>Source-pixel to authored canvas-unit conversion.</summary>
++    [SerializeField]
++    private float units;
++
++    /// <summary>Displayed actual event identity, independent from the reusable battle definition.</summary>
++    private string eventId;
++
++    /// <summary>Parent Widget-owned event-selection intention.</summary>
++    private Action<string> selected;
++
++    /// <summary>Emits the actual displayed identity through the original raycast button.</summary>
++    public void Select()
++    {
++        if (!string.IsNullOrEmpty(eventId))
++            selected(eventId);
++    }
++
++    /// <summary>Projects the single unhandled discovery without changing its business state.</summary>
++    /// <param name="current">Actual current event, or null when no discovery exists.</param>
++    /// <param name="selection">Parent Widget-owned selection callback.</param>
++    internal void Show(ExploreRandomEventSave current, Action<string> selection)
++    {
++        gameObject.SetActive(current != null);
++        eventId = current?.eventId;
++        selected = selection;
++        if (current == null)
++            return;
++
++        marker.anchoredPosition = new Vector2(current.x, -current.y) * units;
++        foreach (var item in completed)
++            item.SetActive(current.status == ExploreRandomEventStatus.Reward);
++    }
++}
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/BattleEntry/BattleRandomEntranceView.cs
+@@ -0,0 +1,49 @@
++using System;
++using UnityEngine;
++using UnityEngine.UI;
++
++/// <summary>Projects the original BossEntrancePage with only the supported local cost and battle.</summary>
++public sealed class BattleRandomEntranceView : MonoBehaviour
++{
++    /// <summary>Original configured battle caption.</summary>
++    [SerializeField]
++    private Text battleName;
++
++    /// <summary>Actual horn cost and owned balance displayed on the original battle button.</summary>
++    [SerializeField]
++    private Text cost;
++
++    /// <summary>Parent Widget-owned original gather intention.</summary>
++    private Action gather;
++
++    /// <summary>Parent Widget-owned popup close intention.</summary>
++    private Action close;
++
++    /// <summary>Emits the original gather button intention without charging inventory.</summary>
++    public void Gather()
++    {
++        gather();
++    }
++
++    /// <summary>Closes the preview without changing or charging the actual event.</summary>
++    public void Close()
++    {
++        close();
++    }
++
++    /// <summary>Displays the original actual battle and manual horn cost.</summary>
++    /// <param name="definition">Actual configured random battle.</param>
++    /// <param name="source">Original exploration event definition.</param>
++    /// <param name="balance">Current real horn inventory.</param>
++    /// <param name="gathered">Parent-owned gather intention.</param>
++    /// <param name="closed">Parent-owned close intention.</param>
++    internal void Show(Config.BattleEntry definition, Config.ExploreRandomEvent source, long balance,
++        Action gathered, Action closed)
++    {
++        gather = gathered;
++        close = closed;
++        battleName.text = CommonText.Get(definition.NameTextID);
++        cost.text = string.Format(CommonText.Get(Config.Excel.TEXT_DUNGEON_COST), source.CostAmount, balance);
++        gameObject.SetActive(true);
++    }
++}

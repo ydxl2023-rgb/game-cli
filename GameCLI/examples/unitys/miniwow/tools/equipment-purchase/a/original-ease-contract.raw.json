@@ -1,0 +1,288 @@
+{
+  "source": "extracted-resources\\webdata\\Il2CppData\\Metadata\\global-metadata.dat",
+  "sha256": "7787fcadf63944d2107ffb9a71fe322445084c6399ef9a5aa79b29b1a617bc47",
+  "methodBodiesPresent": false,
+  "types": [
+    {
+      "index": 4278,
+      "name": "Bounce",
+      "namespace": "",
+      "fields": [],
+      "methods": [
+        {
+          "name": "EaseIn",
+          "parameterCount": 2,
+          "token": "0x6000463"
+        },
+        {
+          "name": "EaseOut",
+          "parameterCount": 2,
+          "token": "0x6000464"
+        },
+        {
+          "name": "EaseInOut",
+          "parameterCount": 2,
+          "token": "0x6000465"
+        }
+      ]
+    },
+    {
+      "index": 4279,
+      "name": "EaseManager",
+      "namespace": "FairyGUI",
+      "fields": [
+        {
+          "name": "_PiOver2",
+          "index": 17700,
+          "float32Value": 1.5707963705062866
+        },
+        {
+          "name": "_TwoPi",
+          "index": 17701,
+          "float32Value": 6.2831854820251465
+        }
+      ],
+      "methods": [
+        {
+          "name": "Evaluate",
+          "parameterCount": 6,
+          "token": "0x6000462"
+        }
+      ]
+    },
+    {
+      "index": 4280,
+      "name": "EaseType",
+      "namespace": "FairyGUI",
+      "fields": [
+        {
+          "name": "value__",
+          "index": 17702
+        },
+        {
+          "name": "Linear",
+          "index": 17703,
+          "int32Value": 0
+        },
+        {
+          "name": "SineIn",
+          "index": 17704,
+          "int32Value": 1
+        },
+        {
+          "name": "SineOut",
+          "index": 17705,
+          "int32Value": 2
+        },
+        {
+          "name": "SineInOut",
+          "index": 17706,
+          "int32Value": 3
+        },
+        {
+          "name": "QuadIn",
+          "index": 17707,
+          "int32Value": 4
+        },
+        {
+          "name": "QuadOut",
+          "index": 17708,
+          "int32Value": 5
+        },
+        {
+          "name": "QuadInOut",
+          "index": 17709,
+          "int32Value": 6
+        },
+        {
+          "name": "CubicIn",
+          "index": 17710,
+          "int32Value": 7
+        },
+        {
+          "name": "CubicOut",
+          "index": 17711,
+          "int32Value": 8
+        },
+        {
+          "name": "CubicInOut",
+          "index": 17712,
+          "int32Value": 9
+        },
+        {
+          "name": "QuartIn",
+          "index": 17713,
+          "int32Value": 10
+        },
+        {
+          "name": "QuartOut",
+          "index": 17714,
+          "int32Value": 11
+        },
+        {
+          "name": "QuartInOut",
+          "index": 17715,
+          "int32Value": 12
+        },
+        {
+          "name": "QuintIn",
+          "index": 17716,
+          "int32Value": 13
+        },
+        {
+          "name": "QuintOut",
+          "index": 17717,
+          "int32Value": 14
+        },
+        {
+          "name": "QuintInOut",
+          "index": 17718,
+          "int32Value": 15
+        },
+        {
+          "name": "ExpoIn",
+          "index": 17719,
+          "int32Value": 16
+        },
+        {
+          "name": "ExpoOut",
+          "index": 17720,
+          "int32Value": 17
+        },
+        {
+          "name": "ExpoInOut",
+          "index": 17721,
+          "int32Value": 18
+        },
+        {
+          "name": "CircIn",
+          "index": 17722,
+          "int32Value": 19
+        },
+        {
+          "name": "CircOut",
+          "index": 17723,
+          "int32Value": 20
+        },
+        {
+          "name": "CircInOut",
+          "index": 17724,
+          "int32Value": 21
+        },
+        {
+          "name": "ElasticIn",
+          "index": 17725,
+          "int32Value": 22
+        },
+        {
+          "name": "ElasticOut",
+          "index": 17726,
+          "int32Value": 23
+        },
+        {
+          "name": "ElasticInOut",
+          "index": 17727,
+          "int32Value": 24
+        },
+        {
+          "name": "BackIn",
+          "index": 17728,
+          "int32Value": 25
+        },
+        {
+          "name": "BackOut",
+          "index": 17729,
+          "int32Value": 26
+        },
+        {
+          "name": "BackInOut",
+          "index": 17730,
+          "int32Value": 27
+        },
+        {
+          "name": "BounceIn",
+          "index": 17731,
+          "int32Value": 28
+        },
+        {
+          "name": "BounceOut",
+          "index": 17732,
+          "int32Value": 29
+        },
+        {
+          "name": "BounceInOut",
+          "index": 17733,
+          "int32Value": 30
+        },
+        {
+          "name": "Custom",
+          "index": 17734,
+          "int32Value": 31
+        }
+      ],
+      "methods": []
+    },
+    {
+      "index": 7317,
+      "name": "Bounce",
+      "namespace": "DG.Tweening.Core.Easing",
+      "fields": [],
+      "methods": [
+        {
+          "name": "EaseIn",
+          "parameterCount": 4,
+          "token": "0x6000471"
+        },
+        {
+          "name": "EaseOut",
+          "parameterCount": 4,
+          "token": "0x6000472"
+        },
+        {
+          "name": "EaseInOut",
+          "parameterCount": 4,
+          "token": "0x6000473"
+        }
+      ]
+    },
+    {
+      "index": 7319,
+      "name": "EaseManager",
+      "namespace": "DG.Tweening.Core.Easing",
+      "fields": [
+        {
+          "name": "_PiOver2",
+          "index": 30298,
+          "float32Value": 1.5707963705062866
+        },
+        {
+          "name": "_TwoPi",
+          "index": 30299,
+          "float32Value": 6.2831854820251465
+        }
+      ],
+      "methods": [
+        {
+          "name": "Evaluate",
+          "parameterCount": 5,
+          "token": "0x6000474"
+        },
+        {
+          "name": "Evaluate",
+          "parameterCount": 6,
+          "token": "0x6000475"
+        },
+        {
+          "name": "ToEaseFunction",
+          "parameterCount": 1,
+          "token": "0x6000476"
+        },
+        {
+          "name": "IsFlashEase",
+          "parameterCount": 1,
+          "token": "0x6000477"
+        }
+      ]
+    }
+  ]
+}

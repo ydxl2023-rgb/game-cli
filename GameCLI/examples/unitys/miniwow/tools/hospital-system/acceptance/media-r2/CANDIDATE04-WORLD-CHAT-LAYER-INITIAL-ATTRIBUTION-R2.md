@@ -1,0 +1,11 @@
+# R2-P05 世界对白层覆盖医院完整页面
+
+判定：candidate04原过程/UI层级failed，必要修复。R2只读原作与目标实际方法，不修改交付。此项来自自动片实际画面，不是静态假想。运行20261209-202239-party-hospital-boundary，原源2c3b56ca4cdc4c88ada513685b673063已独立349文件hash全匹配；派生candidate04-automatic-switch-exit.mp4的2.2/20秒完整帧，两张已因开关文案细字读取，不另取帧扩预算。
+
+实际可见多个独立黑底“该补货了！”世界Chat重叠在医院左侧商品区，遮挡首几药图/详情顶部。不是医院原缺料物品泡，也不是患者倒计时UI；影片医院持续打开时反复/持续存在。待源药品白块修复后才更容易清楚看出层级问题，不能把之前正常金币/HP显示推为所有世界反馈都应穿透全屏页面。
+
+原实际链：BuildingHero.CreateChatBubble把Common/ChatCom挂UIMainView.GetBubbleLayer；BuildingGameMode.Enter的Main/MainPage以UIType.Screen打开；BuildingInteractiveModule执行医院交互以UIType.Screen打开Consumable/ConsumableShopPage。UIManager.ShowViewAwait在新Screen加入前调用HideTopView(stack)，该方法把前Main的GCom从GRoot.RemoveChild，连同其BubbleLayer/世界Chat一起隐藏，并停Main activeCamera；CloseView移除医院后重新AddChild Main。UIConsumableShopView只将实际服务者AddHero为UIConsumableHero，非等候世界Chat的容器。BuildingHeroStateHealingQueue.OnEnter Say(...,-1)说明原等待对白持久本身合理，缺陷是层级归属，不应篡改等待原因/生存时长来掩盖。
+
+目标实际：HomeHospitalWorldView.Present按每个Waiting visit一直active speech，Place投影实际世界actor位置；原生作者把HospitalWorldPresentation挂PlayerInputCanvas，未随UIHospital全屏显示隐藏该世界对白，因此外部候诊Chat盖到商品区。不要清医院业务/取消患者来隐藏，也不要改资源/原对白内容。应复用实际页面生命周期/世界投影可见边界，回主屏再按当前waiting投影；已付浮字/恢复独立时间应继续走原所有权，隐藏过程中不重复经济或恢复反馈。
+
+修复影响：本候选已签自动按钮/飞料/容量的具体观察保留；完整UI层级仍不通过。主/非主世界步行、医院收入/健康经济机制若后续完全不变可严格delta继承，但新候选必须实际医院页有多个候诊者时验证无世界Chat遮挡、关回世界后正确重现当前等待且不重复付款/HP；患者Body/倒计时和必要医院UI不被一并隐藏。R运行独占，退主修复后冻结再验。没有由R2直接修改产品。

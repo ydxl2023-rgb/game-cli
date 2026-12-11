@@ -55,6 +55,12 @@ public static class MiniwowHospitalSetup
                 BindScene();
             }
 
+            MiniwowStoryDetailsSetup.InstallHospitalDetails(!pageOnly);
+            if (!pageOnly)
+                MiniwowBuildingMarkerSetup.Apply();
+
+            MiniwowUiAdaptationSetup.ApplyHospitalLayouts(true);
+            MiniwowUiAdaptationSetup.ApplyHospitalLayouts(false);
             AssetDatabase.SaveAssets();
             File.WriteAllText(toolsPath + "bind-result.json", "{\"ok\":true}");
         }
@@ -131,13 +137,13 @@ public static class MiniwowHospitalSetup
     /// <param name="skeleton">Imported original interior.</param>
     private static void BindPage(SkeletonDataAsset skeleton)
     {
-        const string path = "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab";
+        const string path = "Assets/Data/Widgets/Hospital/UIHospital.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
         try
         {
             var nodes = root.GetComponentsInChildren<Transform>(true).ToDictionary(item => item.name);
             ConfigureGraphics(root);
-            var binding = new SerializedObject(root.GetComponent<UIHomeHospital>());
+            var binding = new SerializedObject(root.GetComponent<UIHospital>());
             binding.FindProperty("materialButton").objectReferenceValue = nodes["CraftClick"].GetComponent<Button>();
             binding.FindProperty("flyingMaterial").objectReferenceValue = nodes["FlyingMaterial"];
             binding.FindProperty("productionTarget").objectReferenceValue = nodes["ProductionTarget"];
@@ -235,7 +241,7 @@ public static class MiniwowHospitalSetup
     /// <summary>Binds the world entry controls without changing its full-stretch root.</summary>
     private static void BindEntry()
     {
-        const string path = "Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab";
+        const string path = "Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
         try
         {
@@ -249,9 +255,9 @@ public static class MiniwowHospitalSetup
             var coin = (RectTransform)nodes["Coin"];
             coin.anchorMin = bubble.anchorMin;
             coin.anchorMax = bubble.anchorMax;
-            var binding = new SerializedObject(root.GetComponent<UIHomeHospitalEntry>());
+            var binding = new SerializedObject(root.GetComponent<UIHomeBuildingEntries>());
             binding.FindProperty("bubble").objectReferenceValue = bubble;
-            binding.FindProperty("buildingTitle").objectReferenceValue = title.rectTransform;
+            binding.FindProperty("buildingTitle").objectReferenceValue = title.transform.parent;
             foreach (string name in new[] { "MerchantEntry", "ForgeEntry", "HotelEntry" })
             {
                 var entry = (RectTransform)nodes[name];
@@ -268,7 +274,7 @@ public static class MiniwowHospitalSetup
             {
                 var residentTitle = nodes[(string)residents[index]["title"]].GetComponent<Text>();
                 ConfigureTitle(residentTitle);
-                titles.GetArrayElementAtIndex(index).objectReferenceValue = residentTitle.rectTransform;
+                titles.GetArrayElementAtIndex(index).objectReferenceValue = residentTitle.transform.parent;
             }
 
             binding.FindProperty("coin").objectReferenceValue = coin;
@@ -282,68 +288,84 @@ public static class MiniwowHospitalSetup
         }
     }
 
-    /// <summary>Applies the shared original NPC title style and bottom-center pivot.</summary>
+    /// <summary>Applies the decoded original title root, child geometry and style.</summary>
     /// <param name="title">Authored text loaded from the language table.</param>
     private static void ConfigureTitle(Text title)
     {
-        title.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
-        title.rectTransform.anchorMax = title.rectTransform.anchorMin;
-        title.rectTransform.pivot = new Vector2(0.5f, 0f);
-        title.color = new Color32(75, 213, 45, 255);
-        var outline = title.GetComponent<Outline>();
-        if (!outline)
-            outline = title.gameObject.AddComponent<Outline>();
-
-        outline.effectColor = new Color32(34, 49, 22, 255);
-        outline.effectDistance = new Vector2(1f, -1f);
+        MiniwowBuildingMarkerSetup.ConfigureTitle(title);
     }
 
     /// <summary>Restores the original hospital collider and reference bindings.</summary>
     private static void BindScene()
     {
         var scenes = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"));
-        var scene = EditorSceneManager.OpenScene((string)scenes["data"]["10002"]["Path"]);
-        var nodes = scene.GetRootGameObjects()
-            .SelectMany(root => root.GetComponentsInChildren<Transform>(true)).ToArray();
-        var home = nodes.Select(node => node.GetComponent<HomeScene>()).Single(item => item);
-        var hospital = nodes.Single(node => node.name == "Hospital_60018");
-        var target = hospital.Find("Collider");
-        var collider = target.GetComponent<BoxCollider>();
-        if (!collider)
-            collider = target.gameObject.AddComponent<BoxCollider>();
-
-        var original = JObject.Parse(File.ReadAllText(
-            "../research/resource-catalog/exports/BoxCollider/d3122182dd0c8e9ab4ad_2180.json"));
-        collider.size = Vector(original["m_Size"]);
-        collider.center = Vector(original["m_Center"]);
-        collider.isTrigger = true;
-        var binding = new SerializedObject(home);
-        binding.FindProperty("hospitalAnchor").objectReferenceValue = hospital.Find("EntranceBubble");
-        binding.FindProperty("hospitalTitleAnchor").objectReferenceValue = hospital.Find("Bubble");
-        binding.FindProperty("hospitalCollider").objectReferenceValue = collider;
-        binding.FindProperty("hospitalSelection").objectReferenceValue = InstallSelection(hospital);
-        var residents = JArray.Parse(File.ReadAllText(toolsPath + "npc-entrances.json"));
-        var selections = binding.FindProperty("npcSelections");
-        selections.arraySize = residents.Count;
-        for (int index = 0; index < residents.Count; index++)
+        string path = (string)scenes["data"]["10002"]["Path"];
+        var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+        bool opened = !scene.isLoaded;
+        if (opened)
+            scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+        try
         {
-            var row = residents[index];
-            var building = nodes.Single(node => node.name == (string)row["building"]);
-            var selection = selections.GetArrayElementAtIndex(index);
-            selection.FindPropertyRelative("buildingId").intValue = int.Parse(building.name.Split('_').Last());
-            selection.FindPropertyRelative("entryAnchor").objectReferenceValue = building.Find("EntranceBubble");
-            selection.FindPropertyRelative("occupant").objectReferenceValue = nodes
-                .Single(node => node.name == (string)row["npc"]).gameObject;
-            selection.FindPropertyRelative("entrance").objectReferenceValue = building.Find("Collider");
-            selection.FindPropertyRelative("titleAnchor").objectReferenceValue = building.Find("Bubble");
-            selection.FindPropertyRelative("center").vector3Value = Vector(row["center"]);
-            selection.FindPropertyRelative("size").vector3Value = Vector(row["size"]);
-            selection.FindPropertyRelative("effect").objectReferenceValue = InstallSelection(building);
-        }
+            var nodes = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<Transform>(true)).ToArray();
+            var home = nodes.Select(node => node.GetComponent<HomeScene>()).Single(item => item);
+            var hospital = nodes.Single(node => node.name == "Hospital_60018");
+            var target = hospital.Find("Collider");
+            var collider = target.GetComponent<BoxCollider>();
+            if (!collider)
+                collider = target.gameObject.AddComponent<BoxCollider>();
 
-        binding.ApplyModifiedPropertiesWithoutUndo();
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
+            var original = JObject.Parse(File.ReadAllText(
+                "../extracted-resources/_unmapped/assets_data_scenes_building_sdc_6c9ebbdb5a4bd3e3c8f4d0cec71c420f/"
+                + "BoxCollider/2180__d3122182dd0c.json"));
+            collider.size = Vector(original["m_Size"]);
+            collider.center = Vector(original["m_Center"]);
+            collider.isTrigger = true;
+            var binding = new SerializedObject(home);
+            binding.FindProperty("hospitalAnchor").objectReferenceValue = hospital.Find("EntranceBubble");
+            binding.FindProperty("hospitalTitleAnchor").objectReferenceValue = hospital.Find("Bubble");
+            binding.FindProperty("hospitalPeopleAnchor").objectReferenceValue = hospital.Find("PeopleBubble");
+            binding.FindProperty("hospitalCollider").objectReferenceValue = collider;
+            BindInput(home, collider);
+            binding.FindProperty("hospitalSelection").objectReferenceValue = InstallSelection(hospital);
+            var residents = JArray.Parse(File.ReadAllText(toolsPath + "npc-entrances.json"));
+            var selections = binding.FindProperty("npcSelections");
+            for (int index = 0; index < residents.Count; index++)
+            {
+                var row = residents[index];
+                var building = nodes.Single(node => node.name == (string)row["building"]);
+                int buildingId = int.Parse(building.name.Split('_').Last());
+                int slot = -1;
+                for (int item = 0; item < selections.arraySize; item++)
+                {
+                    if (selections.GetArrayElementAtIndex(item).FindPropertyRelative("buildingId").intValue == buildingId)
+                        slot = item;
+                }
+
+                if (slot < 0)
+                    slot = selections.arraySize++;
+
+                var selection = selections.GetArrayElementAtIndex(slot);
+                selection.FindPropertyRelative("buildingId").intValue = buildingId;
+                selection.FindPropertyRelative("entryAnchor").objectReferenceValue = building.Find("EntranceBubble");
+                selection.FindPropertyRelative("occupant").objectReferenceValue = nodes
+                    .Single(node => node.name == (string)row["npc"]).gameObject;
+                selection.FindPropertyRelative("entrance").objectReferenceValue = building.Find("Collider");
+                selection.FindPropertyRelative("titleAnchor").objectReferenceValue = building.Find("Bubble");
+                selection.FindPropertyRelative("center").vector3Value = Vector(row["center"]);
+                selection.FindPropertyRelative("size").vector3Value = Vector(row["size"]);
+                selection.FindPropertyRelative("effect").objectReferenceValue = InstallSelection(building);
+            }
+
+            binding.ApplyModifiedPropertiesWithoutUndo();
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+        finally
+        {
+            if (opened)
+                EditorSceneManager.CloseScene(scene, true);
+        }
     }
 
     /// <summary>Restores the original ground particle at the original hospital effect anchor.</summary>
@@ -470,5 +492,15 @@ public static class MiniwowHospitalSetup
     private static Vector3 Vector(JToken token)
     {
         return new Vector3((float)token["x"], (float)token["y"], (float)token["z"]);
+    }
+
+    /// <summary>Binds the original hospital hit target to the scene's dedicated input component.</summary>
+    /// <param name="home">Explicit native Home hierarchy.</param>
+    /// <param name="collider">Verified original hospital entrance collider.</param>
+    public static void BindInput(HomeScene home, Collider collider)
+    {
+        var data = new SerializedObject(home.GetComponent<HomeSceneInput>());
+        data.FindProperty("hospitalCollider").objectReferenceValue = collider;
+        data.ApplyModifiedPropertiesWithoutUndo();
     }
 }

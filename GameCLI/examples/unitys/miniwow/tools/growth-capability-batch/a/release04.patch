@@ -1,0 +1,257 @@
+--- a/client/Assets/Scripts/Systems/Explore/ExploreHornPresentation.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreHornPresentation.cs
+@@ -54,13 +54,14 @@
+     }
+ 
+     /// <summary>Projects the existing deadline without starting a page-owned recovery timer.</summary>
+-    private void RefreshHornPage()
++    /// <returns>Whether an actual loaded popup accepted the refresh.</returns>
++    private bool RefreshHornPage()
+     {
+         if (!UISystem.GetSingleton().TryGetWidget<UIExploreHorn>(out var widget))
+-            return;
++            return false;
+ 
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+-        widget.Invalidate(home.village, DateTime.UtcNow.Ticks);
++        return widget.Invalidate(home.village, DateTime.UtcNow.Ticks);
+     }
+ 
+     /// <summary>Closes only the supply popup and any in-flight child reward.</summary>
+--- a/client/Assets/Scripts/Systems/Explore/ExploreLevelPresentation.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreLevelPresentation.cs
+@@ -59,14 +59,15 @@
+     }
+ 
+     /// <summary>Refreshes inventory and the actual current row on an already loaded popup.</summary>
+-    private void RefreshLevelPage()
++    /// <returns>Whether an actual loaded popup accepted the refresh.</returns>
++    private bool RefreshLevelPage()
+     {
+         if (!UISystem.GetSingleton().TryGetWidget<UIExploreLevel>(out var widget))
+-            return;
++            return false;
+ 
+         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+-        widget.Invalidate(explore, home.village, widget.ReadArea());
++        return widget.Invalidate(explore, home.village, widget.ReadArea());
+     }
+ 
+     /// <summary>Dismisses the level popup and any owned success overlay.</summary>
+--- a/client/Assets/Scripts/Systems/Explore/ExploreSystem.cs
++++ b/client/Assets/Scripts/Systems/Explore/ExploreSystem.cs
+@@ -226,11 +226,12 @@
+     }
+ 
+     /// <summary>Reports absolute event counts without targeting a particular task ID.</summary>
+-    private void ReportProgress()
++    /// <returns>Whether the initialized village supplied absolute observations.</returns>
++    private bool ReportProgress()
+     {
+         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+         if (!home || !home.IsInitialized())
+-            return;
++            return false;
+ 
+         var saved = home.village.Snapshot();
+         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+@@ -258,5 +259,7 @@
+ 
+             XPluginUtility.FireEvent(observation);
+         }
++
++        return true;
+     }
+ }
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreHorn.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreHorn.cs
+@@ -1,20 +1,6 @@
+ using System;
+ using Oathx.Widget;
+ using UnityEngine.UI;
+-
+-/// <summary>Opens the original horn supply popup from the actual map strength control.</summary>
+-public sealed class ReqExploreHornOpen : UIRequestEvent { }
+-
+-/// <summary>Requests one actual bundle with a stable receipt identity.</summary>
+-public sealed class ReqExploreHornBuy : UIRequestEvent
+-{
+-    /// <summary>Actual click identity used by the existing village transaction.</summary>
+-    public string purchaseId
+-    { get; set; }
+-}
+-
+-/// <summary>Closes the supply popup without changing the existing inventory or timer.</summary>
+-public sealed class ReqExploreHornClose : UIRequestEvent { }
+ 
+ /// <summary>Displays original horn supply fields from the existing exploration/village state.</summary>
+ [Config("Assets/Data/Widgets/Explore/UIExploreHorn.prefab", WidgetLayer.dialog, cacheWidget: false)]
+@@ -26,10 +12,11 @@
+     /// <summary>Projects actual inventory and the current persisted recovery deadline.</summary>
+     /// <param name="village">Existing authoritative inventory.</param>
+     /// <param name="now">Current UTC ticks.</param>
+-    public void Invalidate(HomeVillageEntity village, long now)
++    /// <returns>Whether this real popup accepted the projection.</returns>
++    public bool Invalidate(HomeVillageEntity village, long now)
+     {
+         if (!vm)
+-            return;
++            return false;
+ 
+         var setting = Config.Excel.exploreHornSettingConfig[1];
+         var saved = village.Snapshot();
+@@ -48,14 +35,17 @@
+         long minutes = Math.Max(1, (deadline - now) / TimeSpan.TicksPerMinute);
+         vm.Recovery = count >= setting.Capacity ? CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_LIMIT)
+             : string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_RECOVERY), minutes, setting.RefreshAmount);
++
++        return true;
+     }
+ 
+     /// <summary>Shows the actual committed result or localized refusal.</summary>
+     /// <param name="status">Real village transaction status.</param>
+-    public void ShowFeedback(ExploreHornStatus status)
++    /// <returns>Whether this real popup displayed the result.</returns>
++    public bool ShowFeedback(ExploreHornStatus status)
+     {
+         if (!vm)
+-            return;
++            return false;
+ 
+         int textId = status == ExploreHornStatus.Applied ? Config.Excel.TEXT_EXPLORE_HORN_SUCCESS
+             : status == ExploreHornStatus.AlreadyApplied ? Config.Excel.TEXT_EXPLORE_HORN_REPLAY
+@@ -65,6 +55,8 @@
+         vm.Feedback = string.Format(CommonText.Get(textId), Config.Excel.exploreHornSettingConfig[1].OnceBuyNum);
+         if (status == ExploreHornStatus.Applied || status == ExploreHornStatus.AlreadyApplied)
+             purchaseId = Guid.NewGuid().ToString("N");
++
++        return true;
+     }
+ 
+     /// <summary>Binds the original real buy and close intentions.</summary>
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreHornReward.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreHornReward.cs
+@@ -1,17 +1,15 @@
+ using Oathx.Widget;
+-
+-/// <summary>Dismisses the original actual-reward overlay.</summary>
+-public sealed class ReqExploreHornRewardClose : UIRequestEvent { }
+ 
+ /// <summary>Projects the original Common RewardPage after a real horn purchase.</summary>
+ [Config("Assets/Data/Widgets/Explore/UIExploreHornReward.prefab", WidgetLayer.dialog, cacheWidget: false)]
+ public sealed class UIExploreHornReward : UIWidget<VMExploreHornReward>
+ {
+     /// <summary>Displays only the actual accepted purchase bundle, without granting it again.</summary>
+-    public void Invalidate()
++    /// <returns>Whether the current reward overlay accepted the actual bundle.</returns>
++    public bool Invalidate()
+     {
+         if (!vm)
+-            return;
++            return false;
+ 
+         var setting = Config.Excel.exploreHornSettingConfig[1];
+         var reward = new VMExploreReward();
+@@ -20,6 +18,8 @@
+         var rewards = new VList<VMExploreReward>();
+         rewards.Add(reward);
+         vm.Rewards = rewards;
++
++        return true;
+     }
+ 
+     /// <summary>Binds the original background dismissal.</summary>
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs
+@@ -28,6 +28,23 @@
+ /// <summary>Closes only the original success overlay.</summary>
+ public sealed class ReqExploreLevelTipsClose : UIRequestEvent { }
+ 
++/// <summary>Opens the original horn supply popup from the actual map strength control.</summary>
++public sealed class ReqExploreHornOpen : UIRequestEvent { }
++
++/// <summary>Requests one actual bundle with a stable receipt identity.</summary>
++public sealed class ReqExploreHornBuy : UIRequestEvent
++{
++    /// <summary>Actual click identity used by the existing village transaction.</summary>
++    public string purchaseId
++    { get; set; }
++}
++
++/// <summary>Closes the supply popup without changing the existing inventory or timer.</summary>
++public sealed class ReqExploreHornClose : UIRequestEvent { }
++
++/// <summary>Dismisses the original actual-reward overlay.</summary>
++public sealed class ReqExploreHornRewardClose : UIRequestEvent { }
++
+ /// <summary>Projects original current/next levels, cost and quality weights from actual state.</summary>
+ [Config("Assets/Data/Widgets/Explore/UIExploreLevel.prefab", WidgetLayer.dialog, cacheWidget: false)]
+ public sealed class UIExploreLevel : UIWidget<VMExploreLevel>
+@@ -49,10 +66,11 @@
+     /// <param name="explore">Existing level rule owner.</param>
+     /// <param name="village">Current authoritative village aggregate.</param>
+     /// <param name="area">Original map area.</param>
+-    public void Invalidate(ExploreEntity explore, HomeVillageEntity village, int area)
++    /// <returns>Whether the current popup accepted the real state projection.</returns>
++    public bool Invalidate(ExploreEntity explore, HomeVillageEntity village, int area)
+     {
+         if (!vm)
+-            return;
++            return false;
+ 
+         var current = explore.ReadLevel(village.Snapshot(), area);
+         var next = explore.NextLevel(current);
+@@ -87,20 +105,25 @@
+                     next.QualityWeights[quality] * 100f / nextTotal) : string.Empty;
+             row.NextVisible = next != null;
+         }
++
++        return true;
+     }
+ 
+     /// <summary>Shows the real rejected transaction without inventing a level change.</summary>
+     /// <param name="status">Actual aggregate transaction status.</param>
+-    public void ShowFeedback(ExploreUpgradeStatus status)
++    /// <returns>Whether the current popup displayed the actual result.</returns>
++    public bool ShowFeedback(ExploreUpgradeStatus status)
+     {
+         if (!vm)
+-            return;
++            return false;
+ 
+         int textId = status == ExploreUpgradeStatus.MaxLevel ? Config.Excel.TEXT_EXPLORE_LEVEL_MAX
+             : status == ExploreUpgradeStatus.Insufficient ? Config.Excel.TEXT_EXPLORE_LEVEL_INSUFFICIENT
+             : status == ExploreUpgradeStatus.Stale ? Config.Excel.TEXT_EXPLORE_LEVEL_CHANGED
+             : Config.Excel.TEXT_EXPLORE_LEVEL_LIMIT;
+         vm.Feedback = CommonText.Get(textId);
++
++        return true;
+     }
+ 
+     /// <summary>Binds only player intentions; opening or closing never submits an upgrade.</summary>
+--- a/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevelTips.cs
++++ b/client/Assets/Scripts/Systems/Explore/UI/UIExploreLevelTips.cs
+@@ -7,10 +7,11 @@
+     /// <summary>Projects only the accepted transaction's actual old and new configuration rows.</summary>
+     /// <param name="previous">The genuine configuration row before the accepted commit.</param>
+     /// <param name="current">The genuine configuration row entered by the accepted commit.</param>
+-    public void Invalidate(Config.ExploreLevel previous, Config.ExploreLevel current)
++    /// <returns>Whether the current overlay accepted the actual result.</returns>
++    public bool Invalidate(Config.ExploreLevel previous, Config.ExploreLevel current)
+     {
+         if (!vm)
+-            return;
++            return false;
+ 
+         vm.Level = current.Level.ToString();
+         var qualities = new VList<VMExploreQuality>();
+@@ -39,6 +40,8 @@
+         }
+ 
+         vm.Rewards = rewards;
++
++        return true;
+     }
+ 
+     /// <summary>Binds the source background dismissal.</summary>

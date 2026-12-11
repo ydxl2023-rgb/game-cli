@@ -1,0 +1,19 @@
+--- a/examples/unitys/miniwow/client/Assets/Editor/MiniwowFixedBattleSetup.cs
++++ b/examples/unitys/miniwow/client/Assets/Editor/MiniwowFixedBattleSetup.cs
+@@ -101,6 +101,7 @@
+             ["roomGuid"] = AssetDatabase.AssetPathToGUID(roomPath),
+             ["pageGuid"] = AssetDatabase.AssetPathToGUID(pagePath)
+         };
++
+         ValidateAliases(new SerializedObject(roomAsset.GetComponent<BattleLaneView>()), input);
+         foreach (var reward in input["rewards"])
+         {
+@@ -277,6 +278,8 @@
+                 result = Install(dryRun);
+             else if (operation == "install-pool")
+                 result = InstallPool(dryRun);
++            else if (operation == "stage-list")
++                result = MiniwowBattleStageListSetup.Install(dryRun);
+             else
+                 throw new InvalidOperationException("Unsupported fixed battle setup operation: " + operation);
+ 

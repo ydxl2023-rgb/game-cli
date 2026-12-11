@@ -1,0 +1,71 @@
+{
+  "kind": "offline-protection-integrity-only",
+  "allPassed": true,
+  "checks": [
+    {
+      "name": "play-status-before.json",
+      "copiesEqual": true,
+      "shaMatches": true
+    },
+    {
+      "name": "full-native-namespace-before.json",
+      "copiesEqual": true,
+      "shaMatches": true
+    },
+    {
+      "name": "typed-before.json",
+      "copiesEqual": true,
+      "shaMatches": true
+    },
+    {
+      "name": "live-session-before.json",
+      "copiesEqual": true,
+      "shaMatches": true
+    },
+    {
+      "name": "live-runtime-before.json",
+      "copiesEqual": true,
+      "shaMatches": true
+    },
+    {
+      "name": "live-business-before.json",
+      "copiesEqual": true,
+      "shaMatches": true
+    },
+    {
+      "name": "runtime-after-normal-return.json",
+      "copiesEqual": true,
+      "shaMatches": true
+    },
+    {
+      "name": "typed-after-normal-return.json",
+      "copiesEqual": true,
+      "shaMatches": true
+    },
+    {
+      "name": "play-status-stopped.json",
+      "copiesEqual": true,
+      "shaMatches": true
+    },
+    {
+      "name": "full-native-namespace-stopped.json",
+      "copiesEqual": true,
+      "shaMatches": true
+    },
+    {
+      "name": "protection.json",
+      "copiesEqual": true,
+      "shaMatches": true
+    },
+    {
+      "name": "existing-native-business-protection",
+      "copiesEqual": true,
+      "shaMatches": true
+    }
+  ],
+  "originalLiveTypedPreserved": true,
+  "newStoppedRestoreSource": "examples\\unitys\\miniwow\\client\\Library\\GameCLI\\NextCapabilityBatch\\20261206-0857-current-user-protection",
+  "nativeValueCount": 7,
+  "nativeSha256": "7258e8615d9ae43871bf7179848094944533d258164023a324cf747f608b5eef",
+  "unityAccessed": false
+}

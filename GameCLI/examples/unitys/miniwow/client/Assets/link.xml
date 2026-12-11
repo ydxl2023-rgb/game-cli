@@ -1,0 +1,8 @@
+<linker>
+  <!-- Product tables, entities, systems and widgets are discovered through reflection. -->
+  <assembly fullname="Assembly-CSharp" preserve="all" />
+  <assembly fullname="Newtonsoft.Json">
+    <!-- JsonArrayContract creates this wrapper through reflected generic constructors. -->
+    <type fullname="Newtonsoft.Json.Utilities.CollectionWrapper`1" preserve="all" />
+  </assembly>
+</linker>

@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "scope": "Explicit current rewardItemIds/rewardSprites and named item-table contract, read only. Re-review if the product changes its presentation mechanism.",
+  "itemTable": "HomeBuildingItemConfig",
+  "idCount": 26,
+  "spriteCount": 26,
+  "requiredRewards": [
+    {
+      "itemId": 70001,
+      "slot": 0,
+      "spriteAssigned": true,
+      "captionDefinition": {
+        "ID": 70001,
+        "NameTextID": 240002,
+        "DescriptionTextID": 240003,
+        "IconSource": "ui://CommonIcon/big_gold",
+        "IconPath": "Assets/Data/Widgets/Common/Icons/big_gold.png",
+        "UseSeconds": 0
+      },
+      "tasks": [
+        60101,
+        60102,
+        60103,
+        60104,
+        60105,
+        60112,
+        60113,
+        60114,
+        60107,
+        60108,
+        60109,
+        60110,
+        60111
+      ]
+    },
+    {
+      "itemId": 77001,
+      "slot": 1,
+      "spriteAssigned": true,
+      "captionDefinition": {
+        "ID": 77001,
+        "NameTextID": 254002,
+        "DescriptionTextID": 254003,
+        "IconSource": "ui://CommonIcon/HpMaterial_1",
+        "IconPath": "Assets/Data/Widgets/Common/Icons/HpMaterial_1.png",
+        "UseSeconds": 0
+      },
+      "tasks": [
+        60102
+      ]
+    },
+    {
+      "itemId": 77011,
+      "slot": 13,
+      "spriteAssigned": true,
+      "captionDefinition": {
+        "ID": 77011,
+        "NameTextID": 254022,
+        "DescriptionTextID": 254023,
+        "IconSource": "ui://CommonIcon/ApMaterial_1",
+        "IconPath": "Assets/Data/Widgets/Common/Icons/ApMaterial_1.png",
+        "UseSeconds": 0
+      },
+      "tasks": [
+        60108
+      ]
+    },
+    {
+      "itemId": 83010,
+      "slot": 25,
+      "spriteAssigned": true,
+      "captionDefinition": {
+        "ID": 83010,
+        "NameTextID": 266020,
+        "DescriptionTextID": 266021,
+        "IconSource": "ui://CommonIcon/big_whistle",
+        "IconPath": "Assets/Data/Widgets/Common/Icons/big_whistle.png",
+        "UseSeconds": 0
+      },
+      "tasks": [
+        60106
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\TaskChapterConfig.bytes",
+      "sha256": "52c4c74529e6b9e250fb8c672fa2ab2bac457e31cbec934b3c717d7c5f28579e"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\TaskConfig.bytes",
+      "sha256": "c2163dcd9284e31534530a3e55dbd3f61287ce40e495cc9de8840eaaa8af6628"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\HomeBuildingItemConfig.bytes",
+      "sha256": "83e4f46186e2c35300526493d98350d111060895a6c4aac2e98a2e6743d84ab8"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Widgets\\Home\\UIHomeOpening.prefab",
+      "sha256": "e55b5c956aea53fe2aa472ca8d68a06be85a04e4b5a13801408493d288f32f02"
+    }
+  ]
+}

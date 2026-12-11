@@ -1,0 +1,21 @@
+{
+  "productAcceptancePassed": false,
+  "failures": [
+    {
+      "action": "Initial e2cs and CodeVerify startup",
+      "error": "Required Microsoft.NETCore.App 8.0.0 unavailable; installed runtime is 10.0.5.",
+      "resolution": "Use the installed runtime with DOTNET_ROLL_FORWARD=Major; subsequent formal exporter and checks completed."
+    },
+    {
+      "action": "Initial native purchase authoring",
+      "error": "Unsupported source map ease: 29",
+      "raw": "client/Library/GameCLI/EquipmentPurchase/setup-apply-failed-ease29.json",
+      "resolution": "Extend the existing evaluator with source-standard BounceOut and preflight all original tweens; preserve animation."
+    },
+    {
+      "action": "compile-with-ease29 request spanning domain reload",
+      "error": "The pipe closed before a complete frame was read.",
+      "resolution": "Read the latest endpoint and actual Editor compilation/Console state. Do not retry a business intention or count transport recovery as product validation."
+    }
+  ]
+}

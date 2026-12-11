@@ -1,0 +1,10 @@
+--- a/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeSystem.cs
++++ b/examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeSystem.cs
+@@ -513,6 +513,7 @@
+         if (message.result != TaskClaimResult.Claimed)
+             return;
+ 
++        XPluginUtility.FireEvent(new HomeVillageChanged());
+         var configuration = Config.Excel.taskConfig[message.taskId];
+         if (configuration.Rewards.Count == 0)
+             return;

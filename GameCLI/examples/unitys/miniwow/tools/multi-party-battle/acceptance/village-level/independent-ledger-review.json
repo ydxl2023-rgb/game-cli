@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "originalLevel2LedgerUnchangedOnReconciliation": true,
+  "results": {
+    "current-level2-recovered": {
+      "level": 2,
+      "gold": 20910,
+      "70008": 100,
+      "81001": 6,
+      "taskStatus": "Completed",
+      "taskProgress": 2,
+      "rewardReceipt": false
+    },
+    "before-real60325-manual-claim": {
+      "level": 2,
+      "gold": 20910,
+      "70008": 100,
+      "81001": 6,
+      "taskStatus": "Completed",
+      "taskProgress": 2,
+      "rewardReceipt": false
+    },
+    "after-real60325-manual-claim": {
+      "level": 2,
+      "gold": 20910,
+      "70008": 400,
+      "81001": 7,
+      "taskStatus": "Claimed",
+      "taskProgress": 2,
+      "rewardReceipt": true
+    },
+    "after-duplicate-claim": {
+      "level": 2,
+      "gold": 20910,
+      "70008": 400,
+      "81001": 7,
+      "taskStatus": "Claimed",
+      "taskProgress": 2,
+      "rewardReceipt": true
+    },
+    "current-claimed-after-full-restart": {
+      "level": 2,
+      "gold": 20910,
+      "70008": 400,
+      "81001": 7,
+      "taskStatus": "Claimed",
+      "taskProgress": 2,
+      "rewardReceipt": true
+    },
+    "legal-level1-opening": {
+      "level": 1,
+      "gold": 21210,
+      "70008": 0,
+      "81001": 3,
+      "taskStatus": "Active",
+      "taskProgress": 1,
+      "rewardReceipt": false
+    },
+    "before-real1100-upgrade": {
+      "level": 1,
+      "gold": 21210,
+      "70008": 0,
+      "81001": 3,
+      "taskStatus": "Active",
+      "taskProgress": 1,
+      "rewardReceipt": false
+    },
+    "after-real1100-upgrade": {
+      "level": 2,
+      "gold": 20110,
+      "70008": 0,
+      "81001": 3,
+      "taskStatus": "Completed",
+      "taskProgress": 2,
+      "rewardReceipt": false
+    },
+    "repeated-real-upgrade-rejected-at-level2": {
+      "level": 2,
+      "gold": 20110,
+      "70008": 0,
+      "81001": 3,
+      "taskStatus": "Completed",
+      "taskProgress": 2,
+      "rewardReceipt": false
+    },
+    "real-upgraded-completed-after-full-restart": {
+      "level": 2,
+      "gold": 20110,
+      "70008": 0,
+      "81001": 3,
+      "taskStatus": "Completed",
+      "taskProgress": 2,
+      "rewardReceipt": false
+    },
+    "gold1099-before": {
+      "level": 1,
+      "gold": 1099,
+      "70008": 0,
+      "81001": 3,
+      "taskStatus": "Active",
+      "taskProgress": 1,
+      "rewardReceipt": false
+    },
+    "gold1099-after": {
+      "level": 1,
+      "gold": 1099,
+      "70008": 0,
+      "81001": 3,
+      "taskStatus": "Active",
+      "taskProgress": 1,
+      "rewardReceipt": false
+    },
+    "prerequisite-unclaimed-before": {
+      "level": 1,
+      "gold": 21210,
+      "70008": 0,
+      "81001": 3,
+      "taskStatus": "Active",
+      "taskProgress": 1,
+      "rewardReceipt": false
+    },
+    "prerequisite-unclaimed-after": {
+      "level": 1,
+      "gold": 21210,
+      "70008": 0,
+      "81001": 3,
+      "taskStatus": "Active",
+      "taskProgress": 1,
+      "rewardReceipt": false
+    }
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "scope": "M integration and current native preparation; independent runtime acceptance is still pending",
+  "createdUtc": "2026-12-08T08:18:40.938878+00:00",
+  "manifest": {
+    "path": "client/Library/GameCLI/InnSystem/final03/manifest.json",
+    "files": 6725,
+    "sha256": "35b02fefff630af21c380aa25824a3b8f765717c6417bf66b761bfb7977cde9b"
+  },
+  "differences": "client/Library/GameCLI/InnSystem/final03/diff-from-final02.json",
+  "rawEvidenceFiles": [
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/architecture-stdout.json",
+      "bytes": 43818,
+      "sha256": "f416f6acb46691d5d74dffdad24273f76d9f0daacb884711d9d93bce2aabfda3"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/architecture.json",
+      "bytes": 43817,
+      "sha256": "a8f498643c8329c566c12cf5815002c99456e3d3aa194b36ea18163dae46f484"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/assembly-coverage-final.json",
+      "bytes": 957,
+      "sha256": "6d3060d3f1c25bec21dc0baa5adbfdd2f47724aa0a013ad2befcb6ab2331c69d"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/client/Assets/Editor/MiniwowBattleMapExplorerSetup.cs",
+      "bytes": 23355,
+      "sha256": "f739255c30f4ef8ba1b08850ada7bea1ad396258e7803b68cc423ab0ac4e779d"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/client/Assets/Editor/MiniwowBattleMapSetup.cs",
+      "bytes": 45939,
+      "sha256": "3c29bd4c57c487848aa7e08205c0252bd7551416c435c65e129cfb2e51f7c616"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/client/Assets/Editor/MiniwowBattleSceneSetup.cs",
+      "bytes": 18684,
+      "sha256": "7d2165503b2e0d14add46414a1b740a148eab89ec824a13aa929577e4aa67920"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/client/Assets/Editor/MiniwowInnSystemSetup.cs",
+      "bytes": 48106,
+      "sha256": "eda924702dff3cb885babb2f2dd09cc7a4f92461fc6678e83c56130542502702"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/client/Assets/Scripts/Systems/BattleEntry/BattleMapRosterView.cs",
+      "bytes": 6640,
+      "sha256": "71086ba54f165fa21bb140aab1a34c5456d8c3abde35f7d11cdc5eb7a2edc57e"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/client/Assets/Scripts/Systems/Home/HomeInnRuntime.cs",
+      "bytes": 6716,
+      "sha256": "4325edfb66c29274037840fb152fcdb93b72578b06a39e28cd271eb1f5fc0f5d"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs",
+      "bytes": 14052,
+      "sha256": "a7640388a0e79f9f41d4c30d606768a9235c9d5bcb96950f7fb3d159d4674ec3"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/client/Assets/Scripts/Systems/Inn/UI/UIInnDiner.cs",
+      "bytes": 2153,
+      "sha256": "935afc2ff5930c9abddda6272c8b5134c0394c11dd71c4530d6f957dd6ef4113"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/client/LocalPackages/com.oathx.widget/Runtime/Metadata/MetadataSyncFactory.cs",
+      "bytes": 52657,
+      "sha256": "8edefa323b72eab5e72137eaa19b4dd41fc54fb5e9a6cafaf3f41e943683c883"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/Home.xlsx",
+      "bytes": 7720,
+      "sha256": "5a91e9c24d27e08d2c31dcce7fce75583fb6aff4ec9ad2daf2bacbd5069398ab"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propActor.xlsx",
+      "bytes": 5397,
+      "sha256": "6e5c336d85e61ca3de492b8ba665b5bf135648d2d84908626d411f2a77b5d930"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propBlacksmith.xlsx",
+      "bytes": 11910,
+      "sha256": "37f488a4e7f89b94f3c046ab7ac0082d6b23d63285ff15eaa5decf0e3a3f62d8"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propCommonText.xlsx",
+      "bytes": 32598,
+      "sha256": "4f210d2cb120c58fdd399807d6399848fb44436b5880cca88b7e2a51b90787c6"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propExplore.xlsx",
+      "bytes": 6761,
+      "sha256": "77f22026e0dc44e0a2ff8fb803199d63b922592db559410b254b6f29b8ef07fd"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propExploreDispatch.xlsx",
+      "bytes": 6046,
+      "sha256": "543a4eea29616379e48b99afdc7a79463c6a95197d6ba12b077ca53d0b554cf9"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propFight.xlsx",
+      "bytes": 18700,
+      "sha256": "ea6e0c7171fc117672fa7114a81c68921a2eb252e7d954ceb434465ae27d4c41"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propFunctionSystem.xlsx",
+      "bytes": 4711,
+      "sha256": "86fa0863b1c5b78c96eeeb41e42d9353f77bd31bd5226bb11aa3a394a05e6a3a"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propHomeBuilding.xlsx",
+      "bytes": 98651,
+      "sha256": "3afa9d93b105bbad99ca103dadb9edb81e1e6b832dc9361f41417a9439ac5be7"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propLanguage.xlsx",
+      "bytes": 87172,
+      "sha256": "9ea2ac3499529b3e4464fbfd7111a7b9f4a7e1a02afd0320c8e68c75ef57fe28"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propOpening.xlsx",
+      "bytes": 5999,
+      "sha256": "07e974cdfe5d7a0d5d202d44f80a85849d62f9d8c442478bfa2304e71c9c1188"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propRecruit.xlsx",
+      "bytes": 8709,
+      "sha256": "6d53ed1e1e7b2d1cbf00e11e32d66876d892b4f9fbc71338eb0a3c0ea0560879"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propRecruitResult.xlsx",
+      "bytes": 5012,
+      "sha256": "0e867a249d8ee316ecba8716da19c4ae8aa0c9787315b97a5d0ced0fc989ee4d"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propScene.xlsx",
+      "bytes": 8352,
+      "sha256": "1430be12e35e82db2f031d671733bb02bd7320dc18f67308dbbba10abf011a47"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propShop.xlsx",
+      "bytes": 4795,
+      "sha256": "64f15284b8c97824ee7a1f3f9352b4b7c99460a4286ea191e8d0ce141eb2b9e2"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propTask.xlsx",
+      "bytes": 213888,
+      "sha256": "97a6ae360d7d5b4531f872172a3674d6b1b0eb57cc889bed16f2ae370dea1603"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/config/propVillage.xlsx",
+      "bytes": 10320,
+      "sha256": "143ca733196f45797fc1aded3770dda36c2402a451958267130c153f079d0dd1"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/tools/first-battle/fidelity/dispatch-source/verify.py",
+      "bytes": 2649,
+      "sha256": "81451e468099b56e85231e5e38846c48c10052c4239aa6f2b0c64973eba8ac37"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/tools/first-battle/fidelity/exact/map-explorer-assets/binding.json",
+      "bytes": 1560,
+      "sha256": "8aeb1eccf7e274e067f0db256fd3ac3acc03f334ebb643cacec26e28895bd5bc"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/tools/first-battle/fidelity/exact/prepare_map_explorer_binding.py",
+      "bytes": 1924,
+      "sha256": "d8a3a2b092bc95c2c21132ccd297d1a85c990edc58c8e0f733baf9cfefdf4382"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/tools/inn-system/a/inspect_source.py",
+      "bytes": 2450,
+      "sha256": "cbe45d308a8dd71c1ebffde5f7c3bbc496d39b292d208a74ae691e5156b8e71a"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/tools/inn-system/a/source-ui.json",
+      "bytes": 91184,
+      "sha256": "74f876dc3959718ade0a786b8dbd0b5ea37c56c82299ebb7a7d253cd05e2ea87"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/before/tools/inn-system/freeze_candidate.py",
+      "bytes": 3035,
+      "sha256": "29401adad5020dc0309924663243906dfa7dec0fb619e18c5b62e0bee4b607f2"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/code-author-final-stdout.json",
+      "bytes": 292155,
+      "sha256": "25f6e61cc2db80d9bbc68ed4ecd793e56760b6e6be85fc692ff76ff25a5a07e2"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/code-author-final.json",
+      "bytes": 292154,
+      "sha256": "4722a6d0d08228cc13477d16f1330bbbb5686bb4c36018dc006278a727c00da6"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/code-stdout.json",
+      "bytes": 292078,
+      "sha256": "68031527b4f2a7d0ada9de76c38bffef14fb091be75a29e75175cb65695b0aa5"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/code.json",
+      "bytes": 292077,
+      "sha256": "7b2d23a18d98e609ec0de2b08db674f5e5c597b74057817608d4b5ce2e41a385"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/color-merge.json",
+      "bytes": 1360,
+      "sha256": "a6a6a761b1034add4c64cf7783627f06e9e879b4b6a0b4fb9ca6fb18a95c51da"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/compile-final-observed-failure.json",
+      "bytes": 662,
+      "sha256": "114b364f059bc30f7e4eb22f4f35a9d3442662774c8ff603cb40ee6b64aa4a5b"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/compile-final.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/compile.json",
+      "bytes": 199,
+      "sha256": "8b38435e36d98f331165bfe627b55c6720fa621bbcdcb6022e50e94166645e9d"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/console-final.json",
+      "bytes": 239,
+      "sha256": "1f8f5313178d3482dcdabb8134cd73aa209d24d53341c397cf133d354fdb8d65"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/consumer138-dry.json",
+      "bytes": 1957,
+      "sha256": "0cc78ccf47dfbf5013751cdaf911e1c81b14a3278e83fc19bc5eca14c4ad9fc0"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/consumer138-write.json",
+      "bytes": 1946,
+      "sha256": "d44dc726abe4fd7244a43b9b7d061d8151c012fc824b3578b6c3fabc0b77a9cf"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/database-progress.json",
+      "bytes": 1190,
+      "sha256": "3c068c412438014b5bcacc9453db7863b031f11bcde8ea2319225cf3cb86c882"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/editor-final.json",
+      "bytes": 252,
+      "sha256": "a78abd83f0cef1c73f2824b83162b42a7e19a5926a099157893ab1890f05609f"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/export-scene-config.log",
+      "bytes": 47054,
+      "sha256": "d47e2007b31ae7baebc4551cc3c32de7790140aee557c7533dc18f7ca03a857a"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/formal-export-preservation.json",
+      "bytes": 790,
+      "sha256": "e3fa82f805a3a5c2b966f7516bb7720e6493bafaf1df6c738d563582e1d0b96a"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/preflight.json",
+      "bytes": 3985,
+      "sha256": "ab56c7e2cd15ae82c553c958fe1d7e04ee36c4d31a733c3f75fdfff11135002e"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/route-retirement-source-review.json",
+      "bytes": 3527,
+      "sha256": "12921ad4da32a67d52989acd4e276d6a4eeec05943374e8b0ba3a25f19386800"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-integration/source-merge.json",
+      "bytes": 5381,
+      "sha256": "6c6800dfc1c131405e993765ea52097bd7d427361bb0c6155933ee4f5c26f7aa"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-page01/console-after.json",
+      "bytes": 239,
+      "sha256": "44c05a234bcc74f52c8ace16a5a6380c39afa0a05baa8444d11dc512a3c71be6"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-page01/console-before.json",
+      "bytes": 239,
+      "sha256": "8a8c44e697fadc9f25f3a3a805483eff538849ddc037cbd762869bf0fc5181de"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-page01/initial-editor-status.json",
+      "bytes": 252,
+      "sha256": "f033b1704dca1463db680e1082dd5cbb5d4b56ff9c1b26cbad410390106caa5d"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-page01/page-apply.json",
+      "bytes": 11341,
+      "sha256": "c71f78c48a1cf07ab698889f23db1b8a6e74959f91d341ca036df1c987ac78f5"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-page01/page-dry.json",
+      "bytes": 11340,
+      "sha256": "25af16ad4fd599c734d0100226242106e4225cc9e3645c149246e29ca4100b96"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-page01/save.json",
+      "bytes": 341,
+      "sha256": "8dad5b78ce33dfa2560dab109cbd2736478ded65d245e593b24ef59ece950f8b"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/actual-diagnostic-conclusion.json",
+      "bytes": 521,
+      "sha256": "d504b0e70cbb8befc14b246f793e4fc85ca00f90e2d13fa185ddc72ee8eaf322"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/compile-correction-observed-failure.json",
+      "bytes": 414,
+      "sha256": "c3d773493b0ac31ca4bed1caac3fa91de7beac5b5436f5cbd0fb23d0cac18611"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/compile-preservation-correction.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/compile-preservation-diagnostic.json",
+      "bytes": 199,
+      "sha256": "77b3405947a4d0b7266e9c3156dafa63307df2b21e910ef7bda2719a10e3e44d"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/console-apply-failure.json",
+      "bytes": 860,
+      "sha256": "d034a22557a00e4b71f31acc5b6e1096a153374f59c229cc294ab2ef1baa9feb"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/console-clear-ack.txt",
+      "bytes": 2,
+      "sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/console-guard-errors-preserved.json",
+      "bytes": 239,
+      "sha256": "e2c0ca98b681e987e445ef5bd4308c164bff9381b4c9a0dae69b4a26b66d56c3"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/map-apply-diagnostic-result.txt",
+      "bytes": 454,
+      "sha256": "945b9271c762f33bef19fe1a02013753c0a465f41eef6b4c98871d9975ca4bc2"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/map-apply-failure.txt",
+      "bytes": 454,
+      "sha256": "6966bd3b0c472eb67ac764758304fb0cbae6702fe58b85f0b0fe59e81338b722"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/map-apply.json",
+      "bytes": 2681,
+      "sha256": "2fee067f6a0fa5dddf8d72fc650ca1eba0a9baa3e669ecfbc4de65131a0611f9"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/map-dry.json",
+      "bytes": 2637,
+      "sha256": "0f6d2594e28677fb7cd8f2eeb83711846d75ccc72ff363386dce4776f1f022fa"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/previous-rebuild-result.json",
+      "bytes": 2,
+      "sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/roster-preservation-corrected.json",
+      "bytes": 9734,
+      "sha256": "ba472d6ca62d55b28eed0d01edf83345e211380d0a32358568e716350a791fd1"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-map01/roster-preservation-diagnostic.json",
+      "bytes": 14164,
+      "sha256": "fd3db457f11cb41ca7c3e32372ef4814802db04ca0473af63e338de0df8e7032"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-layout01/inn-applied.json",
+      "bytes": 282,
+      "sha256": "d9d4132948168f59746d80d337863120499958a010d6b1bbb66258af16d4315b"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-layout01/inn-dry-run.json",
+      "bytes": 280,
+      "sha256": "ca8ebb270630a191b8c97c5134ad1f8f39fc637f9017c54284fa10e05b21bdf1"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-layout01/previous-inn-applied.json",
+      "bytes": 282,
+      "sha256": "d9d4132948168f59746d80d337863120499958a010d6b1bbb66258af16d4315b"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-layout01/previous-inn-dry-run.json",
+      "bytes": 280,
+      "sha256": "ca8ebb270630a191b8c97c5134ad1f8f39fc637f9017c54284fa10e05b21bdf1"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-native-readonly01/checks.json",
+      "bytes": 20399,
+      "sha256": "8f86afbb9c2882403a0153e4ac0ee3231eedb47284ac65837d8dda0e8b2a32af"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-native-readonly01/console.json",
+      "bytes": 239,
+      "sha256": "e90ba4657e68108274ecca50d786936f023d90b201555c607a176443a0fd0caa"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-native-readonly01/console.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-native-readonly01/inn-prefab-inspect.json",
+      "bytes": 87901,
+      "sha256": "61c156eea8bc71c18488429a750caa2aea312be24b9d61aecd9f552dda5cdce8"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-native-readonly01/inn-prefab-inspect.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-native-readonly01/map-prefab-inspect.json",
+      "bytes": 229269,
+      "sha256": "66f53e1b424284c6bf0814ae6f109f773d0edf83e3b60cd2c50ef7b73999d97c"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-native-readonly01/map-prefab-inspect.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-native-readonly01/run-status.json",
+      "bytes": 252,
+      "sha256": "80229f8cc64f258e46569ef49b99590210ae73f6ecba3be80602624bb1d416b6"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-native-readonly01/run-status.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-a-readonly01/checks.json",
+      "bytes": 19476,
+      "sha256": "d621fb79bddb577ace1fab0e51a7243ab607ef5ff0fd0488240d3ae4b0ec9a41"
+    },
+    {
+      "path": "client/Library/GameCLI/InnSystem/final03-a-readonly01/post-native-summary.json",
+      "bytes": 2118,
+      "sha256": "1b46a090e7b06fbb23220976f4329567f95e3effa3d4d83d210f852a63f661b4"
+    }
+  ],
+  "limitations": [
+    "Library evidence remains local and ignored, not claimed as Git-delivered.",
+    "Compile initial-request cancellations and native guard failures are retained as failures.",
+    "Current native/editor validation does not replace independent Play, dynamic media or final user-save restoration."
+  ],
+  "gitActions": false,
+  "originalOnlineServiceCalls": false,
+  "computerUse": false
+}

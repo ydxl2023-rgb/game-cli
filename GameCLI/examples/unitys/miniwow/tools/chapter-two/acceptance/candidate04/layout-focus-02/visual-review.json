@@ -1,0 +1,296 @@
+{
+  "reviewer": "/root/chapter_two_acceptance_resume",
+  "atUtc": "2026-12-03T10:49:04.406260+00:00",
+  "passed": true,
+  "candidateSha256": "38ae05b2cb677b06118f3205b3c9591138b8b75ce985c9fc2bdf3ace77e17653",
+  "finding": "R03 repaired: source-size back arrow fully visible and hit-tested within all full/safe bounds. R04 repaired: main panel stretches continuously to bottom footer at both endpoint heights. Major positions, three proportional candidates, draw cost/control and original exposed world remain coherent. Four endpoint screenshots and contact viewed; intermediate2160/2340 use geometry only per latest user scope. Existing simulated safe margins remain outside the content safe rectangle.",
+  "scope": "Layout anchors/stretch/major positions and actual pointer; not per-pixel match, Android, or eight full gameplay runs.",
+  "screens": [
+    {
+      "label": "1920-full",
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-two\\acceptance\\candidate04\\layout-focus-02\\1920-full-call.png",
+      "sha256": "7005190009fd81e18f8211c16a8c4b701ffccab559c74c9dd0fc0562838fe5be"
+    },
+    {
+      "label": "1920-safe",
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-two\\acceptance\\candidate04\\layout-focus-02\\1920-safe-call.png",
+      "sha256": "26bcc92ac9e35ea5f12fa3c5da54bd0bca171ddcb616cbc1cd23b82c1e0d9e6f"
+    },
+    {
+      "label": "2400-full",
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-two\\acceptance\\candidate04\\layout-focus-02\\2400-full-call.png",
+      "sha256": "da0abdb944835acb7d589f65d64e4674dcaf67aae484e8ea2f02b195b108b7d8"
+    },
+    {
+      "label": "2400-safe",
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-two\\acceptance\\candidate04\\layout-focus-02\\2400-safe-call.png",
+      "sha256": "30d6bf6fc8e276110e5b5f1e4d87e381f7d15cd5b270bbe739e4fbaddec8b699"
+    }
+  ],
+  "geometry": {
+    "1920-full-geometry": [
+      {
+        "name": "DrawClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/DrawClick",
+        "interactable": true,
+        "minimum": [
+          321.0,
+          301.5
+        ],
+        "maximum": [
+          765.0,
+          466.5
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "DrawClick"
+      },
+      {
+        "name": "CloseClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/CloseClick",
+        "interactable": true,
+        "minimum": [
+          2.99999237,
+          77.6999741
+        ],
+        "maximum": [
+          124.799995,
+          178.499969
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "CloseClick"
+      }
+    ],
+    "1920-safe-geometry": [
+      {
+        "name": "DrawClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/DrawClick",
+        "interactable": true,
+        "minimum": [
+          321.0,
+          285.500061
+        ],
+        "maximum": [
+          765.0,
+          450.500061
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "DrawClick"
+      },
+      {
+        "name": "CloseClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/CloseClick",
+        "interactable": true,
+        "minimum": [
+          2.99999237,
+          141.700043
+        ],
+        "maximum": [
+          124.799995,
+          242.500031
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "CloseClick"
+      }
+    ],
+    "2160-full-geometry": [
+      {
+        "name": "DrawClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/DrawClick",
+        "interactable": true,
+        "minimum": [
+          321.0,
+          421.5
+        ],
+        "maximum": [
+          765.0,
+          586.5
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "DrawClick"
+      },
+      {
+        "name": "CloseClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/CloseClick",
+        "interactable": true,
+        "minimum": [
+          2.99999237,
+          77.6999741
+        ],
+        "maximum": [
+          124.799995,
+          178.499969
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "CloseClick"
+      }
+    ],
+    "2160-safe-geometry": [
+      {
+        "name": "DrawClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/DrawClick",
+        "interactable": true,
+        "minimum": [
+          321.0,
+          405.5
+        ],
+        "maximum": [
+          765.0,
+          570.5
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "DrawClick"
+      },
+      {
+        "name": "CloseClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/CloseClick",
+        "interactable": true,
+        "minimum": [
+          2.99999237,
+          141.699982
+        ],
+        "maximum": [
+          124.799995,
+          242.499969
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "CloseClick"
+      }
+    ],
+    "2340-full-geometry": [
+      {
+        "name": "DrawClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/DrawClick",
+        "interactable": true,
+        "minimum": [
+          321.0,
+          511.5
+        ],
+        "maximum": [
+          765.0,
+          676.5
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "DrawClick"
+      },
+      {
+        "name": "CloseClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/CloseClick",
+        "interactable": true,
+        "minimum": [
+          2.99999237,
+          77.6999741
+        ],
+        "maximum": [
+          124.799995,
+          178.499969
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "CloseClick"
+      }
+    ],
+    "2340-safe-geometry": [
+      {
+        "name": "DrawClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/DrawClick",
+        "interactable": true,
+        "minimum": [
+          321.0,
+          495.5
+        ],
+        "maximum": [
+          765.0,
+          660.5
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "DrawClick"
+      },
+      {
+        "name": "CloseClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/CloseClick",
+        "interactable": true,
+        "minimum": [
+          2.99999237,
+          141.699982
+        ],
+        "maximum": [
+          124.799995,
+          242.499969
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "CloseClick"
+      }
+    ],
+    "2400-full-geometry": [
+      {
+        "name": "DrawClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/DrawClick",
+        "interactable": true,
+        "minimum": [
+          321.0,
+          541.5
+        ],
+        "maximum": [
+          765.0,
+          706.5
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "DrawClick"
+      },
+      {
+        "name": "CloseClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/CloseClick",
+        "interactable": true,
+        "minimum": [
+          2.99999237,
+          77.6999741
+        ],
+        "maximum": [
+          124.799995,
+          178.499969
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "CloseClick"
+      }
+    ],
+    "2400-safe-geometry": [
+      {
+        "name": "DrawClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/DrawClick",
+        "interactable": true,
+        "minimum": [
+          321.0,
+          525.5
+        ],
+        "maximum": [
+          765.0,
+          690.5
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "DrawClick"
+      },
+      {
+        "name": "CloseClick",
+        "path": "UISystem/dialog/UIRecruitCall/CallVisible/CloseClick",
+        "interactable": true,
+        "minimum": [
+          2.99999237,
+          141.699982
+        ],
+        "maximum": [
+          124.799995,
+          242.499969
+        ],
+        "hitOwnsCenter": true,
+        "topHit": "CloseClick"
+      }
+    ]
+  },
+  "realPointerEvidence": [
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-two\\acceptance\\candidate04\\layout-focus-02\\1920-full-real-close-restores-HUD.json",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-two\\acceptance\\candidate04\\layout-focus-02\\1920-safe-real-close-restores-HUD.json",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-two\\acceptance\\candidate04\\layout-focus-02\\2400-full-real-close-restores-HUD.json",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\chapter-two\\acceptance\\candidate04\\layout-focus-02\\2400-safe-real-close-restores-HUD.json"
+  ],
+  "previousHarnessFailure": "layout-focus-01 compared autonomous exploration state; only exploration advanced, transaction ledgers unchanged; original evidence retained.",
+  "wholeAcceptanceComplete": false
+}

@@ -1,0 +1,55 @@
+{
+  "delivery": "construction task and reward display dependencies v2",
+  "files": [
+    {
+      "path": "construction-task-v1.patch",
+      "sha256": "b931274a28eb4eb729442664ad34769a214b9676fc81e587b85c890c35b781a9"
+    },
+    {
+      "path": "candidate-v1.json",
+      "sha256": "78c1c55eef68106751be99f9bccaa0be104b5626ef8eecd2e3ecc89f26e29552"
+    },
+    {
+      "path": "source-table-request-v2.json",
+      "sha256": "79d6eba7278d8b531651ee546dd49390721f20dffd157f2d9289a663c08bf7aa"
+    },
+    {
+      "path": "resource-request-v2.json",
+      "sha256": "454cb892b6b9db93321403c3a4c58b40ec82e4d7bbfe3d56e9787accd90fc41e"
+    },
+    {
+      "path": "reward-consumer-audit-v2.json",
+      "sha256": "14c71a56bc2bdaa66411e94c87d9546a541674e687a3ad20e88e82ee9a4da6d2"
+    },
+    {
+      "path": "MECHANISM-IMPLEMENTED-v1.md",
+      "sha256": "08c6e35875a2208bd45f9b7fdef5e07d35ac4af761a24559826e2714e0d7bc52"
+    },
+    {
+      "path": "D-INTEGRATION-02-CONSUMER.md",
+      "sha256": "a8a98f782cba99ca3679fd8d193de407d19e9ce21cfcda5b16f82bc996553689"
+    },
+    {
+      "path": "task-contract-check/raw.txt",
+      "sha256": "b5b5a006a363bce1a7537289e88ad5ae52c3856f936fbaa7496e7226ebf2008f"
+    },
+    {
+      "path": "source-drift-current.json",
+      "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c"
+    },
+    {
+      "path": "additional-source-and-R-evidence-hashes.json",
+      "sha256": "321aadce589f96400141a3b209a66caab561a14989656536cb8a14abfe3d6b8e"
+    }
+  ],
+  "checks": {
+    "taskContractAssertions": 21,
+    "taskContractPassed": 21,
+    "mainGitApplyCheck": "passed",
+    "isolatedDiffCheck": "passed",
+    "mainAssetsWritten": false,
+    "UnityExecuted": false,
+    "fullCompilation": "pending M formal config export",
+    "independentAcceptance": "pending M integration and R"
+  }
+}

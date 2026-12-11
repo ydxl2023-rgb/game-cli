@@ -31,4 +31,7 @@ public partial class VMBlacksmithEntry : VM
     [Binding]
     ButtonClick selectClick;
 
+    /// <summary>Original configured equipment-quality frame for the actual recipe.</summary>
+    [Binding(typeof(SyncSprite))]
+    string itemFrame;
 }

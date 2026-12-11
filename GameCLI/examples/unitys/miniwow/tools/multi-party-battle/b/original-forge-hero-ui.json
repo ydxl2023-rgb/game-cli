@@ -1,0 +1,1826 @@
+{
+  "package": "Forge",
+  "packageId": "yn8tfz1x",
+  "version": 7,
+  "source": "extracted-resources\\assets\\data\\ui\\atlas\\forge\\forge_fui.bytes",
+  "sha256": "782bcef87bcc585a262f8f6d36dd03bdc90f2b1b6787c7a659e092788471be1b",
+  "components": [
+    {
+      "type": 3,
+      "id": "kzmr1p",
+      "name": "ShopHeroCom",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 720,
+      "height": 666,
+      "extension": 0,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "q2mybk340h",
+          "packageId": "g1d8o2bx",
+          "id": "n19_kzmr",
+          "name": "n19",
+          "x": 186,
+          "y": 18,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            150,
+            121,
+            86,
+            255
+          ]
+        },
+        {
+          "type": 0,
+          "sourceId": "q2mybk340h",
+          "packageId": "g1d8o2bx",
+          "id": "n20_kzmr",
+          "name": "n20",
+          "x": 458,
+          "y": 18,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            150,
+            121,
+            86,
+            255
+          ]
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n21_kzmr",
+          "name": "n21",
+          "x": 268,
+          "y": 0,
+          "size": [
+            184,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 30,
+          "fontColor": [
+            35,
+            26,
+            16,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "英雄当前装备"
+        },
+        {
+          "type": 0,
+          "sourceId": "q2mybk3403",
+          "packageId": "g1d8o2bx",
+          "id": "n22_kzmr",
+          "name": "n22",
+          "x": 23,
+          "y": 53,
+          "size": [
+            675,
+            605
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n51_kzmr",
+          "name": "heroList",
+          "x": 33,
+          "y": 61,
+          "size": [
+            653,
+            592
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "defaultItem": "ui://yn8tfz1xkzmr1s",
+          "listItems": []
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n52_ko5v",
+          "name": "n52",
+          "x": 193,
+          "y": 283,
+          "size": [
+            334,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 30,
+          "fontColor": [
+            194,
+            164,
+            130,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "英雄正在集结，无法交易"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "kzmr1q",
+      "name": "ShopHeroEquipment",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 92,
+      "height": 82,
+      "extension": 0,
+      "children": [
+        {
+          "type": 9,
+          "sourceId": "nve5bk349j",
+          "packageId": "g1d8o2bx",
+          "id": "n42_kzmr",
+          "name": "equipmentCom",
+          "x": -37,
+          "y": -39,
+          "scale": [
+            0.5,
+            0.5
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "kzmrz",
+          "packageId": null,
+          "id": "n43_kzmr",
+          "name": "n43",
+          "x": 50,
+          "y": 40,
+          "size": [
+            42,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "shop_icon_8"
+        },
+        {
+          "type": 0,
+          "sourceId": "kzmry",
+          "packageId": null,
+          "id": "n44_kzmr",
+          "name": "n44",
+          "x": 50,
+          "y": 40,
+          "size": [
+            42,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "shop_icon_9"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "kzmr1r",
+      "name": "DealButton",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 116,
+      "height": 61,
+      "extension": 12,
+      "pivot": [
+        0.5,
+        0.5,
+        false
+      ],
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "nve5bk3498",
+          "packageId": "g1d8o2bx",
+          "id": "n48_kzmr",
+          "name": "n48",
+          "x": 0,
+          "y": 0,
+          "size": [
+            116,
+            61
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n50_kzmr",
+          "name": "title",
+          "x": 31,
+          "y": 8,
+          "size": [
+            54,
+            35
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 25,
+          "fontColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 1,
+          "text": "交易"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "kzmr1s",
+      "name": "ShopHeroDeal",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 653,
+      "height": 161,
+      "extension": 0,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "lhvtbk33wv",
+          "packageId": "g1d8o2bx",
+          "id": "n30_kzmr",
+          "name": "n30",
+          "x": 0,
+          "y": 5,
+          "size": [
+            653,
+            153
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 9,
+          "sourceId": "kzmrbk34je",
+          "packageId": "g1d8o2bx",
+          "id": "n35_kzmr",
+          "name": "heroHead",
+          "x": 3,
+          "y": 0,
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "ql4nbk348l",
+          "packageId": "g1d8o2bx",
+          "id": "n36_kzmr",
+          "name": "n36",
+          "x": 292,
+          "y": 20,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "iefhbk33w3",
+          "packageId": "p5rgfp2d",
+          "id": "n53_i60b",
+          "name": "n53",
+          "x": 481,
+          "y": 19,
+          "size": [
+            29,
+            29
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n51_i60b",
+          "name": "nameTxt",
+          "x": 130,
+          "y": 15,
+          "size": [
+            161,
+            36
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 20,
+          "fontColor": [
+            35,
+            26,
+            16,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 1,
+          "text": null
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n37_kzmr",
+          "name": "powerTxt",
+          "x": 323,
+          "y": 15,
+          "size": [
+            154,
+            36
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 20,
+          "fontColor": [
+            35,
+            26,
+            16,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 1,
+          "text": null
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n54_i60b",
+          "name": "goldTxt",
+          "x": 512,
+          "y": 15,
+          "size": [
+            141,
+            36
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 20,
+          "fontColor": [
+            35,
+            26,
+            16,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 1,
+          "text": null
+        },
+        {
+          "type": 0,
+          "sourceId": "q2mybk3401",
+          "packageId": "g1d8o2bx",
+          "id": "n41_kzmr",
+          "name": "n41",
+          "x": 159,
+          "y": 54,
+          "size": [
+            344,
+            86
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            186,
+            161,
+            109,
+            255
+          ]
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n45_kzmr",
+          "name": "equipmentList",
+          "x": 185,
+          "y": 58,
+          "size": [
+            303,
+            82
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "defaultItem": "ui://yn8tfz1xkzmr1q",
+          "listItems": []
+        },
+        {
+          "type": 9,
+          "sourceId": "kzmr1r",
+          "packageId": null,
+          "id": "n48_kzmr",
+          "name": "dealBtn",
+          "x": 516,
+          "y": 75,
+          "size": [
+            116,
+            61
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "DealButton"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n49_fply",
+          "name": "n49",
+          "x": 528,
+          "y": 75,
+          "size": [
+            92,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 22,
+          "fontColor": [
+            33,
+            97,
+            1,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "正在取货"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n50_liwt",
+          "name": "n50",
+          "x": 528,
+          "y": 75,
+          "size": [
+            92,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 22,
+          "fontColor": [
+            149,
+            58,
+            58,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "需要补货"
+        },
+        {
+          "type": 0,
+          "sourceId": "i60bbk34jq",
+          "packageId": null,
+          "id": "n56_i60b",
+          "name": "n56",
+          "x": 159,
+          "y": 54,
+          "size": [
+            89,
+            28
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "shop_title_8"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n57_i60b",
+          "name": "n57",
+          "x": 164,
+          "y": 54,
+          "size": [
+            76,
+            26
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 18,
+          "fontColor": [
+            240,
+            221,
+            184,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": "当前装备"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "kzmr26",
+      "name": "EquipmentDealItem",
+      "sourcePath": "/Components/",
+      "file": null,
+      "exported": false,
+      "width": 596,
+      "height": 168,
+      "extension": 0,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "lhvtbk33wv",
+          "packageId": "g1d8o2bx",
+          "id": "n15_kzmr",
+          "name": "n15",
+          "x": 0,
+          "y": 0,
+          "size": [
+            596,
+            168
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "nbrxbk34d7",
+          "packageId": "g1d8o2bx",
+          "id": "n30_hj0j",
+          "name": "n30",
+          "x": 143,
+          "y": 13,
+          "size": [
+            2,
+            139
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            155,
+            130,
+            77,
+            255
+          ]
+        },
+        {
+          "type": 9,
+          "sourceId": "nve5bk349j",
+          "packageId": "g1d8o2bx",
+          "id": "n16_kzmr",
+          "name": "equipmentCom",
+          "x": -5,
+          "y": -1,
+          "scale": [
+            0.699999988079071,
+            0.699999988079071
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n17_kzmr",
+          "name": "nameTxt",
+          "x": 174,
+          "y": 12,
+          "size": [
+            148,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 24,
+          "fontColor": [
+            44,
+            34,
+            23,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 0,
+          "sourceId": "q2mybk340f",
+          "packageId": "g1d8o2bx",
+          "id": "n18_kzmr",
+          "name": "n18",
+          "x": 174,
+          "y": 51,
+          "size": [
+            262,
+            3
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            162,
+            138,
+            92,
+            255
+          ]
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n29_fxa4",
+          "name": "attrList",
+          "x": 164,
+          "y": 61,
+          "size": [
+            290,
+            92
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "defaultItem": "ui://yn8tfz1xfxa42c",
+          "listItems": []
+        },
+        {
+          "type": 5,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n31_hj0j",
+          "name": "n31",
+          "x": 164,
+          "y": 12,
+          "size": [
+            290,
+            141
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n32_hj0j",
+          "name": "affixList",
+          "x": 156,
+          "y": 16,
+          "size": [
+            301,
+            127
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "defaultItem": "ui://yn8tfz1xnc9cbk34jj",
+          "listItems": []
+        },
+        {
+          "type": 9,
+          "sourceId": "kzmr1r",
+          "packageId": null,
+          "id": "n24_kzmr",
+          "name": "dealBtn",
+          "x": 459,
+          "y": 76,
+          "size": [
+            116,
+            61
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "DealButton"
+        },
+        {
+          "type": 0,
+          "sourceId": "iefhbk33w3",
+          "packageId": "p5rgfp2d",
+          "id": "n25_kzmr",
+          "name": "n25",
+          "x": 459,
+          "y": 33,
+          "size": [
+            38,
+            38
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n26_kzmr",
+          "name": "goldTxt",
+          "x": 501,
+          "y": 36,
+          "size": [
+            64,
+            29
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 20,
+          "fontColor": [
+            176,
+            0,
+            0,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 5,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n27_kzmr",
+          "name": "n27",
+          "x": 459,
+          "y": 33,
+          "size": [
+            116,
+            104
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n28_kzmr",
+          "name": "n28",
+          "x": 468,
+          "y": 56,
+          "size": [
+            92,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 22,
+          "fontColor": [
+            113,
+            98,
+            70,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "职业不符"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n23_kzmr",
+          "name": "heroTxt",
+          "x": 446,
+          "y": 48,
+          "size": [
+            136,
+            59
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 22,
+          "fontColor": [
+            23,
+            70,
+            0,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n33_axf5",
+          "name": "n33",
+          "x": 260,
+          "y": 67,
+          "size": [
+            76,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 24,
+          "fontColor": [
+            128,
+            96,
+            59,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "无词条"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "kzmr21",
+      "name": "EquipmentDealPage",
+      "sourcePath": "/",
+      "file": null,
+      "exported": true,
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "type": 9,
+          "sourceId": "103u3d7",
+          "packageId": "g1d8o2bx",
+          "id": "n0_kzmr",
+          "name": "BlurBG",
+          "x": 0,
+          "y": 0,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 9,
+          "sourceId": "q2mybk3416",
+          "packageId": "g1d8o2bx",
+          "id": "n1_kzmr",
+          "name": "panel",
+          "x": 22,
+          "y": 146,
+          "size": [
+            676,
+            1374
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "kzmr22",
+          "packageId": null,
+          "id": "n2_kzmr",
+          "name": "n2",
+          "x": 62,
+          "y": 238,
+          "size": [
+            597,
+            536
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "hero_bg_9"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n3_kzmr",
+          "name": "heroNameTxt",
+          "x": 131,
+          "y": 274,
+          "size": [
+            124,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 30,
+          "fontColor": [
+            255,
+            248,
+            229,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 9,
+          "sourceId": "ivjbbk344d",
+          "packageId": "g1d8o2bx",
+          "id": "n4_kzmr",
+          "name": "heroLevelCom",
+          "x": 163,
+          "y": 356,
+          "scale": [
+            0.75,
+            0.75
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 9,
+          "sourceId": "kzmrbk34jg",
+          "packageId": "g1d8o2bx",
+          "id": "n6_kzmr",
+          "name": "heroTradeCom",
+          "x": 200,
+          "y": 331,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n7_kzmr",
+          "name": "heroIcon",
+          "x": 61,
+          "y": 387,
+          "size": [
+            340,
+            340
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n8_kzmr",
+          "name": "heroPowerTxt",
+          "x": 109,
+          "y": 659,
+          "size": [
+            180,
+            44
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 32,
+          "fontColor": [
+            254,
+            220,
+            62,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 0,
+          "sourceId": "kzmr16",
+          "packageId": null,
+          "id": "n9_kzmr",
+          "name": "n9",
+          "x": 107,
+          "y": 721,
+          "size": [
+            201,
+            36
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "hub_bg_2"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n13_kzmr",
+          "name": "heroGoldTxt",
+          "x": 136,
+          "y": 723,
+          "size": [
+            141,
+            31
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "FangZhengLanTing",
+          "fontSize": 20,
+          "fontColor": [
+            255,
+            248,
+            229,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 1,
+          "text": "8975k"
+        },
+        {
+          "type": 0,
+          "sourceId": "iefhbk33w3",
+          "packageId": "p5rgfp2d",
+          "id": "n12_kzmr",
+          "name": "n12",
+          "x": 90,
+          "y": 719,
+          "size": [
+            38,
+            38
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 0,
+          "sourceId": "q4ovbk34ay",
+          "packageId": "g1d8o2bx",
+          "id": "n10_kzmr",
+          "name": "n10",
+          "x": 277,
+          "y": 730,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": false,
+          "touchable": true
+        },
+        {
+          "type": 9,
+          "sourceId": "kzmr23",
+          "packageId": null,
+          "id": "n14_kzmr",
+          "name": "curEquipmentCom",
+          "x": 329,
+          "y": 272,
+          "size": [
+            314,
+            487
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "EquipmentDetailCom"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n30_fxa4",
+          "name": "n30",
+          "x": 449,
+          "y": 514,
+          "size": [
+            121,
+            53
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 39,
+          "fontColor": [
+            255,
+            248,
+            229,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "无装备"
+        },
+        {
+          "type": 9,
+          "sourceId": "nc9cbk34jh",
+          "packageId": null,
+          "id": "n33_hj0j",
+          "name": "affixBtn",
+          "x": 64,
+          "y": 796,
+          "size": [
+            128,
+            36
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "SelectButton",
+          "buttonOverrides": [
+            "词条详情",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "type": 10,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n24_kzmr",
+          "name": "dealList",
+          "x": 62,
+          "y": 849,
+          "size": [
+            596,
+            539
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "defaultItem": "ui://yn8tfz1xkzmr26",
+          "listItems": []
+        },
+        {
+          "type": 0,
+          "sourceId": "d23kbk34g5",
+          "packageId": "g1d8o2bx",
+          "id": "n26_kzmr",
+          "name": "n26",
+          "x": 153,
+          "y": 1087,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            145,
+            116,
+            83,
+            255
+          ]
+        },
+        {
+          "type": 0,
+          "sourceId": "d23kbk34g5",
+          "packageId": "g1d8o2bx",
+          "id": "n27_kzmr",
+          "name": "n27",
+          "x": 519,
+          "y": 1087,
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "color": [
+            145,
+            116,
+            83,
+            255
+          ]
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n28_kzmr",
+          "name": "n28",
+          "x": 223,
+          "y": 1047,
+          "size": [
+            274,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 30,
+          "fontColor": [
+            104,
+            79,
+            51,
+            255
+          ],
+          "textAlign": 1,
+          "verticalAlign": 0,
+          "text": "没有可供更换的装备"
+        },
+        {
+          "type": 7,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n31_fply",
+          "name": "jumpBtn",
+          "x": 278,
+          "y": 1088,
+          "size": [
+            164,
+            54
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 40,
+          "fontColor": [
+            33,
+            97,
+            1,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "前往打造"
+        },
+        {
+          "type": 5,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n29_kzmr",
+          "name": "n29",
+          "x": 153,
+          "y": 1047,
+          "size": [
+            413,
+            95
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        },
+        {
+          "type": 9,
+          "sourceId": "hj0jbk34jp",
+          "packageId": null,
+          "id": "n45_hj0j",
+          "name": "affixBox",
+          "x": 210,
+          "y": 791,
+          "size": [
+            300,
+            43
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "AffixSelectBox"
+        },
+        {
+          "type": 9,
+          "sourceId": "stj74y",
+          "packageId": "g1d8o2bx",
+          "id": "n46_hj0j",
+          "name": "cancelBtn",
+          "x": 518,
+          "y": 797,
+          "size": [
+            30,
+            31
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "buttonOverrides": [
+            null,
+            null,
+            "ui://g1d8o2bxfa6qbk34ki",
+            null
+          ]
+        },
+        {
+          "type": 5,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n47_8ty1",
+          "name": "n47",
+          "x": 22,
+          "y": 146,
+          "size": [
+            676,
+            1374
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "type": 0,
+      "id": "hdeibk34j6",
+      "name": "shop_bg_9",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 576,
+      "height": 156,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "hdeibk34j7",
+      "name": "shop_title_6",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 170,
+      "height": 59,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "hdeibk34j8",
+      "name": "shop_title_7",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 170,
+      "height": 59,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "hj0jbk34jl",
+      "name": "shop_button_3_0",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 137,
+      "height": 53,
+      "scaleOption": 1,
+      "scale9Grid": [
+        86,
+        13,
+        5,
+        26
+      ]
+    },
+    {
+      "type": 0,
+      "id": "hjkabk34ja",
+      "name": "shop_icon_13",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 97,
+      "height": 96,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "i60bbk34jq",
+      "name": "shop_title_8",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 89,
+      "height": 28,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmr16",
+      "name": "hub_bg_2",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 37,
+      "height": 36,
+      "scaleOption": 1,
+      "scale9Grid": [
+        9,
+        9,
+        18,
+        18
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmr19",
+      "name": "shop_button_2_1",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 127,
+      "height": 43,
+      "scaleOption": 1,
+      "scale9Grid": [
+        60,
+        9,
+        7,
+        20
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmr1a",
+      "name": "shop_button_2_2",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 127,
+      "height": 43,
+      "scaleOption": 1,
+      "scale9Grid": [
+        60,
+        10,
+        7,
+        20
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmr1j",
+      "name": "hub_button_4",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 86,
+      "height": 92,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmr22",
+      "name": "hero_bg_9",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 597,
+      "height": 599,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmr27",
+      "name": "common_bg_14",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 46,
+      "height": 46,
+      "scaleOption": 1,
+      "scale9Grid": [
+        17,
+        15,
+        4,
+        7
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmrg",
+      "name": "shop_button_7",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 86,
+      "height": 92,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmrh",
+      "name": "shop_button_6",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 86,
+      "height": 92,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmrj",
+      "name": "shop_button_4",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 127,
+      "height": 43,
+      "scaleOption": 1,
+      "scale9Grid": [
+        55,
+        10,
+        11,
+        20
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmrk",
+      "name": "shop_button_3",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 137,
+      "height": 53,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmrl",
+      "name": "shop_button_2",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 127,
+      "height": 43,
+      "scaleOption": 1,
+      "scale9Grid": [
+        58,
+        10,
+        35,
+        20
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmro",
+      "name": "shop_bg_7",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 97,
+      "height": 41,
+      "scaleOption": 1,
+      "scale9Grid": [
+        47,
+        9,
+        4,
+        20
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmrr",
+      "name": "shop_bg_5",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 81,
+      "height": 81,
+      "scaleOption": 1,
+      "scale9Grid": [
+        37,
+        33,
+        5,
+        6
+      ]
+    },
+    {
+      "type": 0,
+      "id": "kzmry",
+      "name": "shop_icon_9",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 42,
+      "height": 42,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "kzmrz",
+      "name": "shop_icon_8",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 42,
+      "height": 42,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "ml7jbk34jd",
+      "name": "shop_bg_11",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 328,
+      "height": 37,
+      "scaleOption": 0
+    },
+    {
+      "type": 0,
+      "id": "ml7jbk34je",
+      "name": "shop_bg_10",
+      "sourcePath": "/Images/",
+      "file": null,
+      "exported": false,
+      "width": 328,
+      "height": 37,
+      "scaleOption": 0
+    }
+  ],
+  "limits": "Base authored properties only. Relations, controller gears, transitions and viewport adaptation are not applied."
+}

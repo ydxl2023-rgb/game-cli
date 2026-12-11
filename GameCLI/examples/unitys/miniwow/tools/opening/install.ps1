@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $project = [IO.Path]::GetFullPath("$PSScriptRoot/../../client")
 $cli = "$project/Library/UnityCLI/UnityCLI.exe"
-$prefab = 'Assets/Data/Widgets/Home/UIHomeOpening.prefab'
+$prefab = 'Assets/Data/Widgets/Opening/UIHomeOpening.prefab'
 $records = [Collections.Generic.List[object]]::new()
 function Bridge([string[]]$arguments) {
     for ($attempt = 0; $attempt -lt 5; $attempt++) {

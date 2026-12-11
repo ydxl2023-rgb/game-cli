@@ -31,15 +31,19 @@ public sealed class HomeRecruitRuntime
         int index = 0;
         foreach (var definition in Config.Excel.recruitHeroConfig.Values)
         {
-            var step = Config.Excel.recruitStepConfig[definition.TaskID];
+            if (definition.ActorID == 0)
+                continue;
+
+            Config.Excel.recruitStepConfig.TryGetValue(definition.TaskID, out var step);
             bool owned = home.village.heroes.Contains(definition.ID);
-            bool available = owned || tasks.IsClaimed(step.RequiredTaskID);
-            scene.ShowActor(index++, available);
+            bool entryWalk = step != null && step.Kind == 3;
+            bool available = owned || entryWalk && tasks.IsClaimed(step.RequiredTaskID);
+            scene.ShowActor(index++, available && !home.village.IsDispatchHidden(definition.ID));
             var actor = home.FindActor(definition.ActorID);
-            if (available && actor.phase == ActorPhase.Waiting && arrivals.Add(definition.ID))
+            if (entryWalk && available && actor.phase == ActorPhase.Waiting && arrivals.Add(definition.ID))
                 XPluginUtility.FireEvent(new RecruitActorArrived { heroId = definition.ID });
 
-            if (!available || !routes.Add(definition.ActorID) || owned)
+            if (!entryWalk || !available || !routes.Add(definition.ActorID) || owned)
                 continue;
 
             var target = new Vector3(definition.EndX, definition.EndY, definition.EndZ);

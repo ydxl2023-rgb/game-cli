@@ -1,0 +1,1582 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIBattleDeployment",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "UIBattleDeployment",
+      "name": "UIBattleDeployment",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      "children": [
+        {
+          "id": "InputBlock",
+          "name": "InputBlock",
+          "element": "Image",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "children": []
+        },
+        {
+          "id": "Background",
+          "name": "Background",
+          "element": "Image",
+          "rect": {
+            "x": -270.0,
+            "y": 0.0,
+            "width": 1620.0,
+            "height": 933.0
+          },
+          "children": []
+        },
+        {
+          "id": "OwnedPanel",
+          "name": "OwnedPanel",
+          "element": "Image",
+          "rect": {
+            "x": 0.0,
+            "y": 880.5,
+            "width": 1080.0,
+            "height": 828
+          },
+          "children": []
+        },
+        {
+          "id": "Slots",
+          "name": "Slots",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 303,
+            "width": 1080,
+            "height": 568.5
+          },
+          "children": []
+        },
+        {
+          "id": "DeploymentRibbon",
+          "name": "DeploymentRibbon",
+          "element": "Image",
+          "rect": {
+            "x": 714.0,
+            "y": 166.5,
+            "width": 384.0,
+            "height": 73.5
+          },
+          "children": [],
+          "sourceFlip": 1
+        },
+        {
+          "id": "DeploymentCount",
+          "name": "DeploymentCount",
+          "element": "Text",
+          "rect": {
+            "x": 787.5,
+            "y": 180,
+            "width": 250.5,
+            "height": 43.5
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "left",
+            "color": "#FFF5E4"
+          },
+          "sourceTextFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": true,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                85,
+                46,
+                18,
+                255
+              ],
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "EquipmentCount",
+          "name": "EquipmentCount",
+          "element": "Text",
+          "rect": {
+            "x": 630,
+            "y": 232.5,
+            "width": 408,
+            "height": 39
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 25,
+            "alignment": "left",
+            "color": "#FFF5E4"
+          }
+        },
+        {
+          "id": "TradeBacking",
+          "name": "TradeBacking",
+          "element": "Image",
+          "rect": {
+            "x": 0.0,
+            "y": 810.0,
+            "width": 1080.0,
+            "height": 70.5
+          },
+          "children": [],
+          "sourceAlpha": 0.5,
+          "sourceColor": [
+            0,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "id": "TradeLabel",
+          "name": "TradeLabel",
+          "element": "Text",
+          "rect": {
+            "x": 25.5,
+            "y": 825,
+            "width": 135,
+            "height": 43.5
+          },
+          "children": [],
+          "text": {
+            "content": "职业统计:",
+            "fontSize": 30,
+            "alignment": "left",
+            "color": "#FFF5E4"
+          },
+          "sourceTextFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "OwnedFrame",
+          "name": "OwnedFrame",
+          "element": "Image",
+          "rect": {
+            "x": 30.0,
+            "y": 925.5,
+            "width": 1018.5,
+            "height": 631.5
+          },
+          "children": []
+        },
+        {
+          "id": "HeroViewport",
+          "name": "HeroViewport",
+          "element": "Container",
+          "rect": {
+            "x": 57,
+            "y": 937.5,
+            "width": 970.5,
+            "height": 612
+          },
+          "children": [
+            {
+              "id": "Heroes",
+              "name": "Heroes",
+              "element": "Container",
+              "rect": {
+                "x": 57,
+                "y": 937.5,
+                "width": 970.5,
+                "height": 612
+              },
+              "children": [
+                {
+                  "id": "HeroesContent",
+                  "name": "HeroesContent",
+                  "element": "Container",
+                  "rect": {
+                    "x": 57,
+                    "y": 937.5,
+                    "width": 970.5,
+                    "height": 612
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Feedback",
+          "name": "Feedback",
+          "element": "Text",
+          "rect": {
+            "x": 28.5,
+            "y": 1518,
+            "width": 1023,
+            "height": 40.5
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 25,
+            "alignment": "left",
+            "color": "#FFF5E4"
+          }
+        },
+        {
+          "id": "GoldRes_0",
+          "name": "GoldRes_0",
+          "element": "Image",
+          "rect": {
+            "x": 60.0,
+            "y": 48.0,
+            "width": 192.0,
+            "height": 54.0
+          },
+          "children": [],
+          "sourceColor": [
+            0,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "id": "Gold",
+          "name": "Gold",
+          "element": "Text",
+          "rect": {
+            "x": 100.5,
+            "y": 54.0,
+            "width": 133.5,
+            "height": 43.5
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "center",
+            "color": "#FFF5E4"
+          },
+          "sourceTextFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 3,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "GoldIcon",
+          "name": "GoldIcon",
+          "element": "Image",
+          "rect": {
+            "x": 33,
+            "y": 46.5,
+            "width": 57,
+            "height": 57
+          },
+          "children": []
+        },
+        {
+          "id": "GemsRes_0",
+          "name": "GemsRes_0",
+          "element": "Image",
+          "rect": {
+            "x": 303.0,
+            "y": 48.0,
+            "width": 192.0,
+            "height": 54.0
+          },
+          "children": [],
+          "sourceColor": [
+            0,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "id": "Gems",
+          "name": "Gems",
+          "element": "Text",
+          "rect": {
+            "x": 343.5,
+            "y": 54.0,
+            "width": 133.5,
+            "height": 43.5
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "center",
+            "color": "#FFF5E4"
+          },
+          "sourceTextFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 3,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "GemsIcon",
+          "name": "GemsIcon",
+          "element": "Image",
+          "rect": {
+            "x": 276,
+            "y": 46.5,
+            "width": 57,
+            "height": 57
+          },
+          "children": []
+        },
+        {
+          "id": "TankCountIcon",
+          "name": "TankCountIcon",
+          "element": "Image",
+          "rect": {
+            "x": 174,
+            "y": 820.5,
+            "width": 52.5,
+            "height": 51
+          },
+          "children": []
+        },
+        {
+          "id": "TankCount",
+          "name": "TankCount",
+          "element": "Text",
+          "rect": {
+            "x": 238.5,
+            "y": 825,
+            "width": 52.5,
+            "height": 43.5
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "left",
+            "color": "#FFF5E4"
+          },
+          "sourceTextFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "CaptainCountIcon",
+          "name": "CaptainCountIcon",
+          "element": "Image",
+          "rect": {
+            "x": 291,
+            "y": 820.5,
+            "width": 52.5,
+            "height": 51
+          },
+          "children": []
+        },
+        {
+          "id": "CaptainCount",
+          "name": "CaptainCount",
+          "element": "Text",
+          "rect": {
+            "x": 355.5,
+            "y": 825,
+            "width": 52.5,
+            "height": 43.5
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "left",
+            "color": "#FFF5E4"
+          },
+          "sourceTextFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "RangerCountIcon",
+          "name": "RangerCountIcon",
+          "element": "Image",
+          "rect": {
+            "x": 408,
+            "y": 820.5,
+            "width": 52.5,
+            "height": 51
+          },
+          "children": []
+        },
+        {
+          "id": "RangerCount",
+          "name": "RangerCount",
+          "element": "Text",
+          "rect": {
+            "x": 472.5,
+            "y": 825,
+            "width": 52.5,
+            "height": 43.5
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "left",
+            "color": "#FFF5E4"
+          },
+          "sourceTextFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "MageCountIcon",
+          "name": "MageCountIcon",
+          "element": "Image",
+          "rect": {
+            "x": 525,
+            "y": 820.5,
+            "width": 52.5,
+            "height": 51
+          },
+          "children": []
+        },
+        {
+          "id": "MageCount",
+          "name": "MageCount",
+          "element": "Text",
+          "rect": {
+            "x": 589.5,
+            "y": 825,
+            "width": 52.5,
+            "height": 43.5
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "left",
+            "color": "#FFF5E4"
+          },
+          "sourceTextFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "HealerCountIcon",
+          "name": "HealerCountIcon",
+          "element": "Image",
+          "rect": {
+            "x": 642,
+            "y": 820.5,
+            "width": 52.5,
+            "height": 51
+          },
+          "children": []
+        },
+        {
+          "id": "HealerCount",
+          "name": "HealerCount",
+          "element": "Text",
+          "rect": {
+            "x": 706.5,
+            "y": 825,
+            "width": 52.5,
+            "height": 43.5
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "left",
+            "color": "#FFF5E4"
+          },
+          "sourceTextFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "TradeTip",
+          "name": "TradeTip",
+          "element": "Text",
+          "rect": {
+            "x": 850.5,
+            "y": 825,
+            "width": 126,
+            "height": 43.5
+          },
+          "children": [],
+          "text": {
+            "content": "",
+            "fontSize": 30,
+            "alignment": "left",
+            "color": "#B00000"
+          },
+          "sourceTextFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              176,
+              0,
+              0,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "TradeTipsClick",
+          "name": "TradeTipsClick",
+          "element": "Button",
+          "rect": {
+            "x": 988.5,
+            "y": 810,
+            "width": 66,
+            "height": 70.5
+          },
+          "children": []
+        },
+        {
+          "id": "AllClick",
+          "name": "AllClick",
+          "element": "Button",
+          "rect": {
+            "x": 28.5,
+            "y": 1582.5,
+            "width": 132,
+            "height": 100.5
+          },
+          "children": [
+            {
+              "id": "AllFilter_1",
+              "name": "AllFilter_1",
+              "element": "Image",
+              "rect": {
+                "x": 57.0,
+                "y": 1591.5,
+                "width": 75.0,
+                "height": 73.5
+              },
+              "children": []
+            },
+            {
+              "id": "AllFilter_3",
+              "name": "AllFilter_3",
+              "element": "Image",
+              "rect": {
+                "x": 63.0,
+                "y": 1642.5,
+                "width": 63.0,
+                "height": 34.5
+              },
+              "children": []
+            },
+            {
+              "id": "AllFilterSelection",
+              "name": "AllFilterSelection",
+              "element": "Container",
+              "rect": {
+                "x": 28.5,
+                "y": 1582.5,
+                "width": 132,
+                "height": 100.5
+              },
+              "children": [
+                {
+                  "id": "AllSelected_0",
+                  "name": "AllSelected_0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 24.0,
+                    "y": 1554.0,
+                    "width": 142.5,
+                    "height": 151.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "AllSelected_1",
+                  "name": "AllSelected_1",
+                  "element": "Image",
+                  "rect": {
+                    "x": 57.0,
+                    "y": 1591.5,
+                    "width": 75.0,
+                    "height": 73.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "AllSelected_2",
+                  "name": "AllSelected_2",
+                  "element": "Image",
+                  "rect": {
+                    "x": 63.0,
+                    "y": 1642.5,
+                    "width": 63.0,
+                    "height": 34.5
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TankClick",
+          "name": "TankClick",
+          "element": "Button",
+          "rect": {
+            "x": 156.0,
+            "y": 1582.5,
+            "width": 132,
+            "height": 100.5
+          },
+          "children": [
+            {
+              "id": "TankFilter_1",
+              "name": "TankFilter_1",
+              "element": "Image",
+              "rect": {
+                "x": 184.5,
+                "y": 1591.5,
+                "width": 75.0,
+                "height": 73.5
+              },
+              "children": []
+            },
+            {
+              "id": "TankFilter_3",
+              "name": "TankFilter_3",
+              "element": "Image",
+              "rect": {
+                "x": 190.5,
+                "y": 1642.5,
+                "width": 63.0,
+                "height": 34.5
+              },
+              "children": []
+            },
+            {
+              "id": "TankFilterSelection",
+              "name": "TankFilterSelection",
+              "element": "Container",
+              "rect": {
+                "x": 156.0,
+                "y": 1582.5,
+                "width": 132,
+                "height": 100.5
+              },
+              "children": [
+                {
+                  "id": "TankSelected_0",
+                  "name": "TankSelected_0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 151.5,
+                    "y": 1554.0,
+                    "width": 142.5,
+                    "height": 151.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "TankSelected_1",
+                  "name": "TankSelected_1",
+                  "element": "Image",
+                  "rect": {
+                    "x": 184.5,
+                    "y": 1591.5,
+                    "width": 75.0,
+                    "height": 73.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "TankSelected_2",
+                  "name": "TankSelected_2",
+                  "element": "Image",
+                  "rect": {
+                    "x": 190.5,
+                    "y": 1642.5,
+                    "width": 63.0,
+                    "height": 34.5
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CaptainClick",
+          "name": "CaptainClick",
+          "element": "Button",
+          "rect": {
+            "x": 283.5,
+            "y": 1582.5,
+            "width": 132,
+            "height": 100.5
+          },
+          "children": [
+            {
+              "id": "CaptainFilter_1",
+              "name": "CaptainFilter_1",
+              "element": "Image",
+              "rect": {
+                "x": 312.0,
+                "y": 1591.5,
+                "width": 75.0,
+                "height": 73.5
+              },
+              "children": []
+            },
+            {
+              "id": "CaptainFilter_3",
+              "name": "CaptainFilter_3",
+              "element": "Image",
+              "rect": {
+                "x": 318.0,
+                "y": 1642.5,
+                "width": 64.5,
+                "height": 34.5
+              },
+              "children": []
+            },
+            {
+              "id": "CaptainFilterSelection",
+              "name": "CaptainFilterSelection",
+              "element": "Container",
+              "rect": {
+                "x": 283.5,
+                "y": 1582.5,
+                "width": 132,
+                "height": 100.5
+              },
+              "children": [
+                {
+                  "id": "CaptainSelected_0",
+                  "name": "CaptainSelected_0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 279.0,
+                    "y": 1554.0,
+                    "width": 142.5,
+                    "height": 151.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "CaptainSelected_1",
+                  "name": "CaptainSelected_1",
+                  "element": "Image",
+                  "rect": {
+                    "x": 312.0,
+                    "y": 1591.5,
+                    "width": 75.0,
+                    "height": 73.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "CaptainSelected_2",
+                  "name": "CaptainSelected_2",
+                  "element": "Image",
+                  "rect": {
+                    "x": 318.0,
+                    "y": 1642.5,
+                    "width": 64.5,
+                    "height": 34.5
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RangerClick",
+          "name": "RangerClick",
+          "element": "Button",
+          "rect": {
+            "x": 411.0,
+            "y": 1582.5,
+            "width": 132,
+            "height": 100.5
+          },
+          "children": [
+            {
+              "id": "RangerFilter_1",
+              "name": "RangerFilter_1",
+              "element": "Image",
+              "rect": {
+                "x": 439.5,
+                "y": 1591.5,
+                "width": 75.0,
+                "height": 73.5
+              },
+              "children": []
+            },
+            {
+              "id": "RangerFilter_3",
+              "name": "RangerFilter_3",
+              "element": "Image",
+              "rect": {
+                "x": 445.5,
+                "y": 1642.5,
+                "width": 66.0,
+                "height": 33.0
+              },
+              "children": []
+            },
+            {
+              "id": "RangerFilterSelection",
+              "name": "RangerFilterSelection",
+              "element": "Container",
+              "rect": {
+                "x": 411.0,
+                "y": 1582.5,
+                "width": 132,
+                "height": 100.5
+              },
+              "children": [
+                {
+                  "id": "RangerSelected_0",
+                  "name": "RangerSelected_0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 406.5,
+                    "y": 1554.0,
+                    "width": 142.5,
+                    "height": 151.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "RangerSelected_1",
+                  "name": "RangerSelected_1",
+                  "element": "Image",
+                  "rect": {
+                    "x": 439.5,
+                    "y": 1591.5,
+                    "width": 75.0,
+                    "height": 73.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "RangerSelected_2",
+                  "name": "RangerSelected_2",
+                  "element": "Image",
+                  "rect": {
+                    "x": 445.5,
+                    "y": 1642.5,
+                    "width": 66.0,
+                    "height": 33.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MageClick",
+          "name": "MageClick",
+          "element": "Button",
+          "rect": {
+            "x": 538.5,
+            "y": 1582.5,
+            "width": 132,
+            "height": 100.5
+          },
+          "children": [
+            {
+              "id": "MageFilter_1",
+              "name": "MageFilter_1",
+              "element": "Image",
+              "rect": {
+                "x": 567.0,
+                "y": 1591.5,
+                "width": 75.0,
+                "height": 73.5
+              },
+              "children": []
+            },
+            {
+              "id": "MageFilter_3",
+              "name": "MageFilter_3",
+              "element": "Image",
+              "rect": {
+                "x": 573.0,
+                "y": 1642.5,
+                "width": 63.0,
+                "height": 33.0
+              },
+              "children": []
+            },
+            {
+              "id": "MageFilterSelection",
+              "name": "MageFilterSelection",
+              "element": "Container",
+              "rect": {
+                "x": 538.5,
+                "y": 1582.5,
+                "width": 132,
+                "height": 100.5
+              },
+              "children": [
+                {
+                  "id": "MageSelected_0",
+                  "name": "MageSelected_0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 534.0,
+                    "y": 1554.0,
+                    "width": 142.5,
+                    "height": 151.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "MageSelected_1",
+                  "name": "MageSelected_1",
+                  "element": "Image",
+                  "rect": {
+                    "x": 567.0,
+                    "y": 1591.5,
+                    "width": 75.0,
+                    "height": 73.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "MageSelected_2",
+                  "name": "MageSelected_2",
+                  "element": "Image",
+                  "rect": {
+                    "x": 573.0,
+                    "y": 1642.5,
+                    "width": 63.0,
+                    "height": 33.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HealerClick",
+          "name": "HealerClick",
+          "element": "Button",
+          "rect": {
+            "x": 666.0,
+            "y": 1582.5,
+            "width": 132,
+            "height": 100.5
+          },
+          "children": [
+            {
+              "id": "HealerFilter_1",
+              "name": "HealerFilter_1",
+              "element": "Image",
+              "rect": {
+                "x": 694.5,
+                "y": 1591.5,
+                "width": 75.0,
+                "height": 73.5
+              },
+              "children": []
+            },
+            {
+              "id": "HealerFilter_3",
+              "name": "HealerFilter_3",
+              "element": "Image",
+              "rect": {
+                "x": 700.5,
+                "y": 1642.5,
+                "width": 63.0,
+                "height": 34.5
+              },
+              "children": []
+            },
+            {
+              "id": "HealerFilterSelection",
+              "name": "HealerFilterSelection",
+              "element": "Container",
+              "rect": {
+                "x": 666.0,
+                "y": 1582.5,
+                "width": 132,
+                "height": 100.5
+              },
+              "children": [
+                {
+                  "id": "HealerSelected_0",
+                  "name": "HealerSelected_0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 661.5,
+                    "y": 1554.0,
+                    "width": 142.5,
+                    "height": 151.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "HealerSelected_1",
+                  "name": "HealerSelected_1",
+                  "element": "Image",
+                  "rect": {
+                    "x": 694.5,
+                    "y": 1591.5,
+                    "width": 75.0,
+                    "height": 73.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "HealerSelected_2",
+                  "name": "HealerSelected_2",
+                  "element": "Image",
+                  "rect": {
+                    "x": 700.5,
+                    "y": 1642.5,
+                    "width": 63.0,
+                    "height": 34.5
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FastClick",
+          "name": "FastClick",
+          "element": "Button",
+          "rect": {
+            "x": 829.5,
+            "y": 1591.5,
+            "width": 202.5,
+            "height": 90
+          },
+          "children": [
+            {
+              "id": "Fast_0",
+              "name": "Fast_0",
+              "element": "Image",
+              "rect": {
+                "x": 829.5,
+                "y": 1591.5,
+                "width": 202.5,
+                "height": 90.0
+              },
+              "children": []
+            },
+            {
+              "id": "Fast_1",
+              "name": "Fast_1",
+              "element": "Text",
+              "rect": {
+                "x": 850.5,
+                "y": 1602.0,
+                "width": 162.0,
+                "height": 54.0
+              },
+              "children": [],
+              "text": {
+                "content": "一键上阵",
+                "fontSize": 39,
+                "alignment": "left",
+                "color": "#FDF1D0"
+              },
+              "sourceTextFormat": {
+                "font": "HanYiJingKai",
+                "size": 26,
+                "color": [
+                  253,
+                  241,
+                  208,
+                  255
+                ],
+                "align": 0,
+                "vertical": 0,
+                "lineSpacing": 3,
+                "letterSpacing": 0,
+                "ubb": false,
+                "auto": 1,
+                "underline": false,
+                "italic": false,
+                "bold": false,
+                "single": false,
+                "outline": [
+                  [
+                    89,
+                    56,
+                    29,
+                    255
+                  ],
+                  2.0
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "Footer",
+          "name": "Footer",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 1708.5,
+            "width": 1080,
+            "height": 211.5
+          },
+          "children": [
+            {
+              "id": "FooterBacking",
+              "name": "FooterBacking",
+              "element": "Image",
+              "rect": {
+                "x": 0,
+                "y": 1708.5,
+                "width": 1080,
+                "height": 211.5
+              },
+              "children": []
+            },
+            {
+              "id": "CloseClick",
+              "name": "CloseClick",
+              "element": "Button",
+              "rect": {
+                "x": 28.5,
+                "y": 1758,
+                "width": 121.5,
+                "height": 100.5
+              },
+              "children": [
+                {
+                  "id": "Back_0",
+                  "name": "Back_0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 28.5,
+                    "y": 1758.0,
+                    "width": 174.0,
+                    "height": 144.0
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DeployTab",
+              "name": "DeployTab",
+              "element": "Button",
+              "rect": {
+                "x": 177.0,
+                "y": 1714.5,
+                "width": 172.5,
+                "height": 202.5
+              },
+              "children": [
+                {
+                  "id": "DeployTab_0",
+                  "name": "DeployTab_0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 177.0,
+                    "y": 1714.5,
+                    "width": 172.5,
+                    "height": 202.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "DeployTabLabel",
+                  "name": "DeployTabLabel",
+                  "element": "Text",
+                  "rect": {
+                    "x": 186.0,
+                    "y": 1822.5,
+                    "width": 157.5,
+                    "height": 54
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "上阵",
+                    "fontSize": 39,
+                    "alignment": "left",
+                    "color": "#FFFFFF"
+                  }
+                },
+                {
+                  "id": "DeployTabIcon",
+                  "name": "DeployTabIcon",
+                  "element": "Image",
+                  "rect": {
+                    "x": 217.5,
+                    "y": 1730.14286,
+                    "width": 90,
+                    "height": 95.35714
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "HeroesTabClick",
+              "name": "HeroesTabClick",
+              "element": "Button",
+              "rect": {
+                "x": 349.5,
+                "y": 1714.5,
+                "width": 172.5,
+                "height": 202.5
+              },
+              "children": [
+                {
+                  "id": "HeroesTabClickLabel",
+                  "name": "HeroesTabClickLabel",
+                  "element": "Text",
+                  "rect": {
+                    "x": 358.5,
+                    "y": 1822.5,
+                    "width": 157.5,
+                    "height": 54
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "英雄",
+                    "fontSize": 39,
+                    "alignment": "left",
+                    "color": "#D3C29C"
+                  }
+                },
+                {
+                  "id": "HeroesTabClickIcon",
+                  "name": "HeroesTabClickIcon",
+                  "element": "Image",
+                  "rect": {
+                    "x": 390.0,
+                    "y": 1729.22093,
+                    "width": 90,
+                    "height": 96.27907
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "PetsTabClick",
+              "name": "PetsTabClick",
+              "element": "Button",
+              "rect": {
+                "x": 522.0,
+                "y": 1714.5,
+                "width": 172.5,
+                "height": 202.5
+              },
+              "children": [
+                {
+                  "id": "PetsTabClick_4",
+                  "name": "PetsTabClick_4",
+                  "element": "Image",
+                  "rect": {
+                    "x": 588.0,
+                    "y": 1749.0,
+                    "width": 40.5,
+                    "height": 58.5
+                  },
+                  "children": []
+                },
+                {
+                  "id": "PetsTabClickLabel",
+                  "name": "PetsTabClickLabel",
+                  "element": "Text",
+                  "rect": {
+                    "x": 531.0,
+                    "y": 1822.5,
+                    "width": 157.5,
+                    "height": 54
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "宠物分配",
+                    "fontSize": 39,
+                    "alignment": "left",
+                    "color": "#D3C29C"
+                  }
+                },
+                {
+                  "id": "PetsTabClickIcon",
+                  "name": "PetsTabClickIcon",
+                  "element": "Image",
+                  "rect": {
+                    "x": 562.5,
+                    "y": 1729.22093,
+                    "width": 90,
+                    "height": 96.27907
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

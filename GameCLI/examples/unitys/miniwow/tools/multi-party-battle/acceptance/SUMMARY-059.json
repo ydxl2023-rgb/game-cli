@@ -1,0 +1,269 @@
+{
+  "generatedUtc": "2026-12-04T03:44:00.839570+00:00",
+  "reviewer": "/root/r_acceptance",
+  "implementationIndependent": true,
+  "workOrder": "MW-059",
+  "candidateManifest": "client/Library/GameCLI/MultiPartyBattle/s2-recruit-candidate-01/manifest.json",
+  "candidateSha256": "fafb424adfab2ba8a251bf7007e2f0bdd99887b8239fa3f81786ddb04db91ebc",
+  "frozenFiles": 5587,
+  "identity": {
+    "schemaVersion": 1,
+    "projectId": "p-fac9bb57-0a72-4db3-9f48-7d42e95f37a3",
+    "unityProjectId": "83c29c9f-21c1-4597-9691-6707ca146fa7"
+  },
+  "passed": true,
+  "requiredCount": 6,
+  "requiredPassed": 6,
+  "requiredFailed": 0,
+  "requiredIncomplete": 0,
+  "wholeBatchRequiredCount": 33,
+  "wholeBatchCurrentlyPassed": 6,
+  "otherWorkOrdersAccepted": false,
+  "cases": [
+    {
+      "id": "R01",
+      "status": "passed",
+      "finding": "Unmodified retained natural60321 save, actual Horn pointer after declared position-only staging; two normal UI requests yield127 then143, whistle3→1/count1→3, unique receipts, natural reveal and true result clicks. Also current candidate first-call139 then normal duplicate139 verified from retained unpaid60219.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-111125-s2-two-calls/case-result.json",
+          "sha256": "c4ad9886286e516fc5a10d4a549f7c9a13ccc8760400cf82bf437fbd369bd4df"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-111125-s2-two-calls/recruit-before.json",
+          "sha256": "0fdd9f8251973a3a6dbbec27b00b770ffa465c19373be0548078eda51d7bd77f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-111125-s2-two-calls/recruit-first-committed.json",
+          "sha256": "22ab3212be1631f2b5be41d3edea9cad1fecf066f0f0a76338382da744146046"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-111125-s2-two-calls/recruit-second-committed.json",
+          "sha256": "a04fd6c8d825f94a784291effddf615030bc2ad0872e31bc26906fff3b10cbe3"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-111125-s2-two-calls/unity.jsonl",
+          "sha256": "5aeeda1a4e7068cef9885b0406abe18328894955f95ba9822df9a2a28f020368"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112839-s2-two-calls/case-result.json",
+          "sha256": "8c778dde7bdb90e8296574b7546ecee68e73bb6b10640ca83c1432c0cc57a880"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "status": "passed",
+      "finding": "Declared seed8+one-whistle fixture actually read back before operations. Real draw spends1→0/count1→2, duplicate139 gives10 pieces; acknowledged zero-stock Draw and a new token reject without ledger or PRNG mutation. Fixture changes inventory/PRNG only, not ownership/progress.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/exact-duplicate-input-provenance.json",
+          "sha256": "83b524785428573c4539f92140b4ccc498791162987c7ebb0da037aee786c4e5"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/exact-duplicate-input.json",
+          "sha256": "800c7d38cedf16a6fe3f7931d74f06004679aaad7b12b0403815ab88c570942c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/exact-duplicate-start.json",
+          "sha256": "2f37a28060c437d9627cffe08cadbf7d948979a4f72c1ff78b3cd263a473adea"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/duplicate-committed.json",
+          "sha256": "8a9b60417e17dd5353283129b30fdf6cef4d4c892659abe6f8f30c8517d8e392"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/zero-whistle-actual-draw-rejected.json",
+          "sha256": "61ea88bfb53732f0274b7075298fec31e5c514d804560ff5c68b145de051a69a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/scoped-result.json",
+          "sha256": "12ab300d699138d3a01ec13bfd5be1480f34059909f6f5271f28478eb002da60"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "status": "passed",
+      "finding": "Same accepted token and new token while pending reject; acknowledged old token never charges. A new real Draw accepts a fresh token; stale old acknowledgement cannot clear the newer pending result. Boundary token injection is marked separately from pointer evidence.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/duplicate-acknowledged.json",
+          "sha256": "61ea88bfb53732f0274b7075298fec31e5c514d804560ff5c68b145de051a69a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/new127-acknowledged.json",
+          "sha256": "bece22cab1e9425c901ee52afed3922f5d5fd10f145d54da70d0a83d638ad243"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/new-legitimate-second-committed.json",
+          "sha256": "1af6f649d6dcb7d89cffc11d99b8d56964b345013df1ddd86f52f9c94e8a6842"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/scoped-result.json",
+          "sha256": "12ab300d699138d3a01ec13bfd5be1480f34059909f6f5271f28478eb002da60"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/unity.jsonl",
+          "sha256": "6a250efdc4b84194b56e7efc1bc490e484b7ba0df8467ff53d3a3c46b8664c93"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "status": "passed",
+      "finding": "Unpaid real Close leaves transaction ledger unchanged and restores input. Committed duplicate result survives full Stop/Play with exact same pending token/result/PRNG/items. Unacknowledged result Return→Login→Home retains exact ledger; result acknowledgement clears presentation only. Legacy pending139 with no token also acknowledges without another cost.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/before-cancel.json",
+          "sha256": "0fdd9f8251973a3a6dbbec27b00b770ffa465c19373be0548078eda51d7bd77f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/after-cancel.json",
+          "sha256": "f208cb7bee172bc0c93800af5586c5b291d9912e55376ecf976f98a37e4aca5a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/duplicate-pending-full-restart.json",
+          "sha256": "0b1123a42d8b933b5472508f4e11f2086b33e95bd9b83de1c9495220cba34c94"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/duplicate-result-after-restart.png",
+          "sha256": "0d718197810b166e522f352110cca11d83ae3fdaea9c98a9b85abb59fab8fa41"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-114011-059-clean-domain-recheck/old-pending-initial.json",
+          "sha256": "9ef46a5475234f8553db0d22b60b121cddaa00d3e84b927145c3b1a9fd49259c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-114011-059-clean-domain-recheck/old-pending-acknowledged.json",
+          "sha256": "3319b72dddde3c8ab7a6c9a56a26481fa73c29a37fc0215a8d238d4929e138e6"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-114011-059-clean-domain-recheck/pending-after-return.json",
+          "sha256": "fd50c5dd00b9d8035582116d1c48850a347a91f5eb73845ad397368fb2d9b748"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-114011-059-clean-domain-recheck/observations-result.json",
+          "sha256": "17c1a8837c81d12b84e3fcaa996e78c9d951d6f455279e32944fc03079eb0ec4"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "status": "passed",
+      "finding": "Source candidates143/127/139, approved equal local weights and TranslateChip=10 are explicit local rules. Seed4 live draw creates unique127, seed8 live draw adds31139×10 while retaining one139; continuous real requests also produced143. Portrait/trade/piece icon and visible+10 match actual result; no duplicated hero instance.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/duplicate-visible-ui.json",
+          "sha256": "9a94de5df88218db46b25057ebc9d00b4cfd9753091549c9ef335662fdc17783"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/duplicate139-result.png",
+          "sha256": "f224cfe7e04a22e696b6fd94d24a16c16220a6bb76785ed8e382292a4dbc09bd"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/new127-committed.json",
+          "sha256": "fcc0f42e1a346635019d5e17b77f7cee080eb14245cbdde124ba0d091b7e8711"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/new-legitimate-second-committed.json",
+          "sha256": "1af6f649d6dcb7d89cffc11d99b8d56964b345013df1ddd86f52f9c94e8a6842"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-111125-s2-two-calls/recruit-result-first.png",
+          "sha256": "51ded062a3dc952468fae8d262d4c080d569003ab4e0fbf78f92deed4463c753"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-111125-s2-two-calls/recruit-result-second.png",
+          "sha256": "593ca82be80f9e208edc55b145a11402581e9e6329ee7cfe56edd62f8cb90f9b"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "status": "passed",
+      "finding": "Actual free129/133 via TaskClick/dialogue from serialization of retained observed60113 state; normal count stays0, call receipts empty and whistles unchanged, full restart preserves. Existing old count1, ownership, balances and reward receipts survive migration/restart; original guaranteed first139 rechecked, normal next call increments separately.",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112324-059-free-ui/free-input-origin.json",
+          "sha256": "fd7537a17ae9f067540d20892a2b2a939bcc542e70786af079a736bd5fb64181"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112324-059-free-ui/free-heroes-start.json",
+          "sha256": "1d8168079e56d4f4fe60d3f86dd181220e6a928f5e161756e574ddf4510dd0c2"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112324-059-free-ui/free-hero-129-actual.json",
+          "sha256": "b59e78cbe5c866f1213c60c9155808562d737a5e01125c07e8542b58b6228c81"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112324-059-free-ui/free-hero-133-actual.json",
+          "sha256": "1feb689dcc809e2e6d7a9ba66e1e68162de0ff32d35cfef7b6f7c791bf4085fc"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112324-059-free-ui/free-heroes-final.json",
+          "sha256": "1feb689dcc809e2e6d7a9ba66e1e68162de0ff32d35cfef7b6f7c791bf4085fc"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112324-059-free-ui/free-heroes-restart.json",
+          "sha256": "1feb689dcc809e2e6d7a9ba66e1e68162de0ff32d35cfef7b6f7c791bf4085fc"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112324-059-free-ui/scoped-result.json",
+          "sha256": "fc9acc845d3353f396fbbf40c07e21895527e011e1180f5f519267eab65f8275"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/legacy-start.json",
+          "sha256": "f208cb7bee172bc0c93800af5586c5b291d9912e55376ecf976f98a37e4aca5a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries/legacy-full-restart.json",
+          "sha256": "f208cb7bee172bc0c93800af5586c5b291d9912e55376ecf976f98a37e4aca5a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112839-s2-two-calls/case-result.json",
+          "sha256": "8c778dde7bdb90e8296574b7546ecee68e73bb6b10640ca83c1432c0cc57a880"
+        }
+      ]
+    }
+  ],
+  "uiReview": "tools/multi-party-battle/acceptance/UI-REVIEW-059.md",
+  "resourceReview": "tools/multi-party-battle/acceptance/RESOURCE-REVIEW-059.md",
+  "rawRuns": {
+    "continuous": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-111125-s2-two-calls",
+    "boundaries": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112129-059-boundaries",
+    "freeUI": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112324-059-free-ui",
+    "first": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-112839-s2-two-calls",
+    "dynamic": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-113139-059-legacy-pending-dynamic",
+    "clean": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-114011-059-clean-domain-recheck"
+  },
+  "finalIntegrity": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-114011-059-clean-domain-recheck/candidate-after.json",
+      "sha256": "221c8d75b0c8366bb7fec8590170101b0273645775879da1e9bab120bce49008"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-114011-059-clean-domain-recheck/s0-user-restored.json",
+      "sha256": "db38bbb22a410855076b46a0c1efc6a3ce4da0458639f65aec8126daa08f1eeb"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-114011-059-clean-domain-recheck/console-after-new-play-before-clear.json",
+      "sha256": "950f9c8d2fc5c391c3459a8651f4656d98e394e12b40a7bf79d159909fa8f63e"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-114011-059-clean-domain-recheck/console-before-stop.json",
+      "sha256": "8e01286dcb401c4edaf2f03eb5df46ed35b81523173fe363583925efb89f09c1"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-114011-059-clean-domain-recheck/console-after-stop.json",
+      "sha256": "fa9dad860219ee0e7b178ad8bd5ca2b8fba0b31cddbc80bf399562a8df5f1b1f"
+    }
+  ],
+  "limitations": [
+    "Position-only entry staging used for scoped recruitment UI; not final natural I01.",
+    "Free precondition reconstructs retained observed exact state into typed preferences; not new natural first chapter.",
+    "Four native previous-domain GC-handle errors preserved from dynamic observer round; not assigned a proven product cause. Same frozen candidate clean-domain repeat without external observer passes all behavioral checks and Console0 before gameplay/after gameplay/after stop.",
+    "062/063/060, multiplayer battle, full33 and finalI01 remain unaccepted.",
+    "No Git commit/push/publication; reviewer did not change product code."
+  ]
+}

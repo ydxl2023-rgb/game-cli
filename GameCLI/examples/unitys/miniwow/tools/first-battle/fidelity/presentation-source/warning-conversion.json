@@ -1,0 +1,26 @@
+{
+  "scope": "Original serialized Stage Camera, actual UIUtils source and pinned public StageCamera/GoWrapper contracts; original native engine method bodies remain unavailable",
+  "sourceReferenceHeight": 1560,
+  "sourceStageOrthographicSize": 5,
+  "nativeCanvasUnitsPerSourcePixel": 1.5,
+  "sourceSkeletonToUiScale": 156,
+  "nativeSkeletonToCanvasScale": 234,
+  "originalAnimation": "animation",
+  "originalAnimationSeconds": 1,
+  "originalBossHudDelayUiSeconds": 1.5,
+  "sourceMechanism": [
+    "UIUtils.unitsPerPixel = StageCamera.main.orthographicSize * 2 / 1560",
+    "UIUtils.ShowSpine resets position/rotation and replaces prefab scale with 1 / unitsPerPixel",
+    "Original Stage Camera initial ortho5, original StageCamera component resolved by PPtr; serialized constantSize=true",
+    "Pinned public StageCamera constantSize path retains DefaultCameraSize5; original native method body is unproven",
+    "Original bossComing zero-size graph is centered by parent relations without width fitting",
+    "Target SkeletonGraphic multiplies native skeleton vertices by canvas.referencePixelsPerUnit; divide transform scale by this actual multiplier"
+  ],
+  "evidence": [
+    "research/code-study/managed/decompiled/HotUpdate/Zombie/UIUtils.cs",
+    "tools/first-battle/fidelity/acceptance/independent-final19-native-presentation/original-stage-camera-objects.json",
+    "tools/first-battle/fidelity/acceptance/independent-final19-native-presentation/original-fairygui-type-contracts.json",
+    "tools/first-battle/fidelity/presentation-source/native-warning-poses.json",
+    "client/Assets/Plugins/Spine/Runtime/spine-unity/Components/SkeletonGraphic.cs"
+  ]
+}

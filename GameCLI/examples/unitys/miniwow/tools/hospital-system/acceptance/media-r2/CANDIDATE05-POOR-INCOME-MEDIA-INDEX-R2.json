@@ -1,0 +1,112 @@
+{
+  "candidate": "candidate05",
+  "status": "passed-income-wakeup-process-P05-still-failed",
+  "entries": [
+    {
+      "candidate": "candidate05",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-204947-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\e2288ab719874d50b1721355da41574e",
+      "verifiedSourceFiles": 225,
+      "sourceMismatches": [],
+      "frames": 222,
+      "sourceIndexSHA256": "7898236aa3ead5a16941d184345ea4b58135ea649bc69d7f5a0fa68e34180a1f",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate05-poor-income\\candidate05-poor-waiting.mp4",
+      "sha256": "2d852767fef052f17db1e030d86b4b6178d0b5d6ce90b874a00ca2593f3e7f9c",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "222"
+          }
+        ],
+        "format": {
+          "duration": "15.000000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, exact authority TSV, no gaps omitted"
+    },
+    {
+      "candidate": "candidate05",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-204947-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\be173f2d3b3c47dda27c0a113d6b6330",
+      "verifiedSourceFiles": 799,
+      "sourceMismatches": [],
+      "frames": 796,
+      "sourceIndexSHA256": "1f5c2f3765f46907c6dd2a8eca13d33e7c0424b17d0f0d8a2be67235892b8df8",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate05-poor-income\\candidate05-poor-battle.mp4",
+      "sha256": "6a24c7fed0a71869c1c3c6a5d3de3a13d8ff87e6ca0d6aa4938b9300088ba8d1",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "796"
+          }
+        ],
+        "format": {
+          "duration": "61.120000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, exact authority TSV, no gaps omitted"
+    },
+    {
+      "candidate": "candidate05",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-204947-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\8e0067838f544c5d92759cdbeb7b1cdc",
+      "verifiedSourceFiles": 144,
+      "sourceMismatches": [],
+      "frames": 141,
+      "sourceIndexSHA256": "2dd05a2340c3081d90f52eff8dfba9bd9635e4711cd6f4a71b03dccedda138cd",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate05-poor-income\\candidate05-poor-wake.mp4",
+      "sha256": "17493e842b7b86d9fc0b3fe2976a5dbd2678daf96794c3112a3deb7fe5c552b4",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "141"
+          }
+        ],
+        "format": {
+          "duration": "15.200000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, exact authority TSV, no gaps omitted"
+    }
+  ],
+  "sourceFilesVerified": 1168,
+  "scanAtlasesViewed": [
+    1,
+    3,
+    1
+  ],
+  "inspectAtlasesViewed": [
+    1,
+    1,
+    2
+  ],
+  "fullFramesViewed": {
+    "waiting": [],
+    "battle": [],
+    "wake": [
+      14.95
+    ]
+  },
+  "wholeUIDynamicSignoff": false,
+  "sameCandidateSameRunWholeChain": true,
+  "P05ActualCurrentReproduction": {
+    "segment": "waiting",
+    "seconds": "10.8..14.2",
+    "observation": "black Inn NoFood speech overlays hospital product area"
+  }
+}

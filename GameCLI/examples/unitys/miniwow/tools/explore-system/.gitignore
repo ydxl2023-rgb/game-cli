@@ -1,0 +1,23 @@
+# Reproducible downloaded/extracted references and Unity import staging.
+# Keep recovery/preparation scripts, source manifests, contracts and signoffs.
+# Formal imported resources and their .meta files live under client/Assets/.
+/world-ui/recovery/
+/world-ui/selection-inputs/
+/world-ui/preview-assets/
+/world-ui/scene-assets/
+/world-ui/supplement-assets/
+/world-ui/ui-assets/
+/graveyard/ui-assets/
+
+# Local execution payloads and raw media; retain reports and hash indexes.
+**/*-stdout.json
+**/*.jsonl
+**/workspace/
+**/local-backups/
+**/frames/
+**/video/
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.avi

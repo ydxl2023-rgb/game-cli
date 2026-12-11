@@ -1,0 +1,63 @@
+{
+  "utc": "2026-12-07T14:35:56.752590+00:00",
+  "candidateSha256": "dce61a68450a2c68904eedc6bcfee838793d6b87982c792a8a5b5937082033a0",
+  "records": [
+    {
+      "path": "client/Library/GameCLI/GrowthCapability/code-fill07.json",
+      "sha256": "e6af250372c5f3095dfd0bc63d22c4dd165c6e7f006850ea887eac41017e2aac",
+      "passed": true,
+      "policy": "oathx-code/12",
+      "policySha256": "b10a561f263ea04626872d863e123a62b394218ac9812cbd0c1803405dff6902",
+      "statistics": {
+        "files": 200,
+        "lines": 33732,
+        "blankLines": 5550,
+        "commentLines": 6023,
+        "members": 4042,
+        "documentedMembers": 4042,
+        "blankLineRate": 0.16453219494841692,
+        "commentLineRate": 0.17855448831969642,
+        "documentedMemberRate": 1
+      },
+      "sourcesRehashed": 200,
+      "sourceMismatches": [],
+      "reviewRequired": 9,
+      "allIssueSeverities": [
+        "review"
+      ],
+      "manualReview": "SOURCE-STYLE-REVIEW.md specific9site explanations plus finalC05/C06/C07 method reviews"
+    },
+    {
+      "path": "client/Library/GameCLI/GrowthCapability/architecture-fill07.json",
+      "sha256": "9dd2549a757e7c67df43b5df1cec99c269a0358fadea0f429dd2aca943a2c822",
+      "passed": true,
+      "policy": "oathx-architecture/1",
+      "policySha256": null,
+      "statistics": {
+        "files": 251,
+        "systems": 11
+      },
+      "sourcesRehashed": 251,
+      "sourceMismatches": [],
+      "reviewRequired": 0,
+      "allIssueSeverities": [],
+      "manualReview": "SOURCE-STYLE-REVIEW.md specific9site explanations plus finalC05/C06/C07 method reviews"
+    }
+  ],
+  "formalCompile": {
+    "path": "client/Library/GameCLI/GrowthCapability/horn-fill07/06-compile.json",
+    "sha256": "e3a608028643d55d9b926cb8defd2bd6c4bfd61e851e8d0775e0733bc552a88e",
+    "waited": true,
+    "isCompiling": false
+  },
+  "formalConsole": {
+    "path": "client/Library/GameCLI/GrowthCapability/horn-fill07/07-console.json",
+    "sha256": "74a25a55956de04e3ed1f84d6b4d985941786e9ce33771b3892d9f0bc2db5509",
+    "errors": 0
+  },
+  "currentOriginalPlayConsole": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-222214-party-growth-horn-fill-hero139/actual-current-Horn-fill-console.json",
+  "independentManualReviewPassed": true,
+  "notAFullSourceAudit": true,
+  "sourceDrift": "stale559/196;relevantmethods reviewed and conclusions revised;baseline notrefreshed",
+  "computerUse": false
+}

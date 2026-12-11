@@ -1,0 +1,135 @@
+{
+  "scope": "M read-only dependency aid for independent R, not current dynamic acceptance",
+  "originalRun": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-113401-party-equipment-purchase-boundary-recalling-tax",
+  "declaredExecutingBoundaryNotNaturalExplorationSource": true,
+  "rawManifestSHA256": "06121bc419805d1f45be6db6ae1f8737d683a4f729acdf169dc4ce3665f79564",
+  "videoSHA256": "aac21d80caf6d5b4a370d1fb6d4654fdb5637471e2c93c61c39c917f0708c864",
+  "files": [
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreDispatchRules.cs",
+      "currentSHA256": "b39d38722ff25075502af3f850827c4f6ad2678dbcbbb132a0e0a22548ea02f9",
+      "methods": [
+        {
+          "signature": "public bool RecallForPurchase(",
+          "sameNormalizedMethod": true,
+          "baselineSHA256": "d4a8756610c34ec4cb9c97ffd4b53149c4b501e910568c92f01d1a381dadf157",
+          "currentSHA256": "d4a8756610c34ec4cb9c97ffd4b53149c4b501e910568c92f01d1a381dadf157"
+        }
+      ],
+      "candidate03SHA256": "d7a522711fd3e4d84c60948c7ba1c1735503743a13af47dfb57985ebe71e7b0a",
+      "candidate04SHA256": "d7a522711fd3e4d84c60948c7ba1c1735503743a13af47dfb57985ebe71e7b0a",
+      "candidate03To04WholeFileIdentical": true,
+      "methodComparisonLimit": "Method text is from Git36c (mapped to04 where stated), not a recovered03 source when the03/04 whole file differs.",
+      "baseline36cExactBytesOrCRLFMatchesCandidate04": false
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "currentSHA256": "07b5e1ce5573521b60cf170a813ad3b7843b4f4ae4596ed596d11808191bf272",
+      "methods": [
+        {
+          "signature": "public bool RecallEquipmentBuyer(",
+          "sameNormalizedMethod": true,
+          "baselineSHA256": "426a12d2161bfbde6a245e119b422f9a9a3cea4a34202ce66664cb1348428c64",
+          "currentSHA256": "426a12d2161bfbde6a245e119b422f9a9a3cea4a34202ce66664cb1348428c64"
+        }
+      ],
+      "candidate03SHA256": "f04cd2f29fc26ef64acdc7d46a981ee12f6b3951092c2aa42ddc80bdb8b21cab",
+      "candidate04SHA256": "77792a65cd52931a49cdde76142677053219abbab7b00a3f7dfc369f3250fd13",
+      "candidate03To04WholeFileIdentical": false,
+      "methodComparisonLimit": "Actual03 full source recovered and exactSHA verified for the displayed method; other stored Git36 comparisons remain separately labeled.",
+      "baseline36cExactBytesOrCRLFMatchesCandidate04": true,
+      "recoveredExactCandidate03Source": {
+        "path": "tools/equipment-purchase/b/service-priority/base/HomeVillageEntity.cs",
+        "sha256": "f04cd2f29fc26ef64acdc7d46a981ee12f6b3951092c2aa42ddc80bdb8b21cab",
+        "signature": "public bool RecallEquipmentBuyer(",
+        "sameNormalizedMethod": true,
+        "oldMethodSHA256": "426a12d2161bfbde6a245e119b422f9a9a3cea4a34202ce66664cb1348428c64",
+        "currentMethodSHA256": "426a12d2161bfbde6a245e119b422f9a9a3cea4a34202ce66664cb1348428c64",
+        "methodDiff": ""
+      }
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeEquipmentPurchaseRuntime.cs",
+      "currentSHA256": "4d4c1f4afbd2fef3a7eb8c3aee52a41020cea6dec25fc50b3b65f58b6296b387",
+      "methods": [
+        {
+          "signature": "public void Recall(",
+          "sameNormalizedMethod": false,
+          "baselineSHA256": "8b035e971688544d93a16585da684e14857624feaaa9f3987f4de660cad9fa9c",
+          "currentSHA256": "5a3679e8948473c8a85b796dee4b0fc40e4d5f8372e47228f2a59571d0c200f0"
+        }
+      ],
+      "candidate03SHA256": "c03f7b2a08fef1fe5e8b3570913e433a2811495cfe59ea37a2d3f7843d15c8ec",
+      "candidate04SHA256": "e9270d324308d280859a301661168d4e9fd3096b35ec906330d778ed0557a90b",
+      "candidate03To04WholeFileIdentical": false,
+      "methodComparisonLimit": "Actual03 full source recovered and exactSHA verified for the displayed method; other stored Git36 comparisons remain separately labeled.",
+      "baseline36cExactBytesOrCRLFMatchesCandidate04": true,
+      "recoveredExactCandidate03Source": {
+        "path": "tools/equipment-purchase/b/world-hero-speed/modified/HomeEquipmentPurchaseRuntime.cs",
+        "sha256": "c03f7b2a08fef1fe5e8b3570913e433a2811495cfe59ea37a2d3f7843d15c8ec",
+        "signature": "public void Recall(",
+        "sameNormalizedMethod": false,
+        "oldMethodSHA256": "6f245d0ac4df03840959e6318742e6aa7548f8d2f9e8c2095f09bdbeb17d5f43",
+        "currentMethodSHA256": "5a3679e8948473c8a85b796dee4b0fc40e4d5f8372e47228f2a59571d0c200f0",
+        "methodDiff": "--- actual03\n+++ current03-inn\n@@ -15,8 +15,9 @@\n         {\n             if (!order.committed && routes.ContainsKey(order.heroId)\n                 && (pendingTaxes.Any(entry => entry.heroId == order.heroId)\n+                    || home.village.IsInnServing(order.heroId)\n                     || order.heroId == home.village.configuration.HeroID\n-                    && (home.village.dining || home.village.recovery != HeroRecoveryPhase.Complete)))\n+                    && home.village.recovery == HeroRecoveryPhase.Healing))\n                 Remove(home, order.heroId);\n \n             if (!order.committed)\n"
+      }
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs",
+      "currentSHA256": "26235ce37d4fad8812979b008246d738c5cebbdda323246dcb028f88709b090d",
+      "methods": [
+        {
+          "signature": "public void Present(",
+          "sameNormalizedMethod": true,
+          "baselineSHA256": "385841485d6edb05f81c5b386b59673993c1f8dd107819f345c1e7dbc1350452",
+          "currentSHA256": "385841485d6edb05f81c5b386b59673993c1f8dd107819f345c1e7dbc1350452"
+        },
+        {
+          "signature": "private PurchaseVisual CreateVisual(",
+          "sameNormalizedMethod": true,
+          "baselineSHA256": "7ac7879eb4fbd58df73ddea70c6b9d43a43b96d77ccde4077a60796530bec01b",
+          "currentSHA256": "7ac7879eb4fbd58df73ddea70c6b9d43a43b96d77ccde4077a60796530bec01b"
+        },
+        {
+          "signature": "private void Place(",
+          "sameNormalizedMethod": true,
+          "baselineSHA256": "8a6edd14de95a5cc1bca20b97ad1c2958082c94587055ecc4dfa1085585e43ab",
+          "currentSHA256": "8a6edd14de95a5cc1bca20b97ad1c2958082c94587055ecc4dfa1085585e43ab"
+        },
+        {
+          "signature": "public void Remove(",
+          "sameNormalizedMethod": true,
+          "baselineSHA256": "1e4fe79993d85516272f9b429f7603f9a2f615fe84ffb4048343adfb7fa1318a",
+          "currentSHA256": "1e4fe79993d85516272f9b429f7603f9a2f615fe84ffb4048343adfb7fa1318a"
+        },
+        {
+          "signature": "public void Clear(",
+          "sameNormalizedMethod": true,
+          "baselineSHA256": "19117da5dbab1a12640f84f0a224bdf97b51e91c9672908c163f748f203b13fa",
+          "currentSHA256": "19117da5dbab1a12640f84f0a224bdf97b51e91c9672908c163f748f203b13fa"
+        }
+      ],
+      "candidate03SHA256": "545ee4e7e140b21faef62661f24bbc16e95fa7a0c27dd51350bc30b30d648043",
+      "candidate04SHA256": "545ee4e7e140b21faef62661f24bbc16e95fa7a0c27dd51350bc30b30d648043",
+      "candidate03To04WholeFileIdentical": true,
+      "methodComparisonLimit": "Method text is from Git36c (mapped to04 where stated), not a recovered03 source when the03/04 whole file differs.",
+      "baseline36cExactBytesOrCRLFMatchesCandidate04": true
+    }
+  ],
+  "currentInnSpecificEdges": "Current final03 native handoff + real exit + paid-service priority require their own runtime evidence; do not inherit those from old recall media.",
+  "originalCandidate": {
+    "path": "client/Library/GameCLI/EquipmentPurchase/candidate03/manifest.json",
+    "sha256": "5a631dc36eda708466980263a288d8097ffb02cd6dc92a40b4f66a7c2866428a",
+    "executionContractManifestSHA256": "5a631dc36eda708466980263a288d8097ffb02cd6dc92a40b4f66a7c2866428a"
+  },
+  "laterBaselineCandidate04": {
+    "path": "client/Library/GameCLI/EquipmentPurchase/candidate04/manifest.json",
+    "sha256": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c"
+  },
+  "correction": "113401 actually used candidate03. Candidate04 is only a later dependency bridge; it is not attributed to that run.",
+  "wholeFilesExactlyEqualToOriginal03": [
+    "client/Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs",
+    "client/Assets/Scripts/Systems/Actor/ActorEntity.cs",
+    "client/Assets/Scripts/Systems/Actor/ActorShape.cs"
+  ]
+}

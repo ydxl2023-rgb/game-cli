@@ -1,0 +1,942 @@
+{
+  "scope": "BattleEntry only: inventory and proposed Battle naming; no implementation or Unity writes",
+  "baseHead": "9e0ac109c8964999ef6fad354836d6817c42ae25",
+  "collectedAt": "2026-12-08T19:04:33.758180+08:00",
+  "sourceRoot": "client/Assets/Scripts/Systems/BattleEntry",
+  "proposedRoot": "client/Assets/Scripts/Systems/Battle",
+  "sourceFiles": 39,
+  "rootFiles": 27,
+  "uiFiles": 6,
+  "vmFiles": 6,
+  "physicalLines": 9383,
+  "generatedFiles": 0,
+  "everySourceHasMeta": true,
+  "sourceDrift": {
+    "status": "stale",
+    "referenceFiles": 559,
+    "changed": 196,
+    "baselineRefreshed": false
+  },
+  "groups": [
+    {
+      "group": "流程编排",
+      "files": 1,
+      "physicalLines": 620
+    },
+    {
+      "group": "入口与地图",
+      "files": 12,
+      "physicalLines": 1438
+    },
+    {
+      "group": "阵容、集结与转场",
+      "files": 10,
+      "physicalLines": 2596
+    },
+    {
+      "group": "战斗计算、战报与运行",
+      "files": 6,
+      "physicalLines": 2099
+    },
+    {
+      "group": "战斗显示组件",
+      "files": 10,
+      "physicalLines": 2630
+    }
+  ],
+  "limitations": [
+    "Declarations and line counts are inventory, not a full code/architecture audit.",
+    "Roles were checked at the named class/method level; line count alone is not a defect.",
+    "All target paths and names are recommendations; no assets, configuration, scripts, saves or task states are changed.",
+    "No claim that the current BattleEntry inventory constitutes a complete battle-system delivery."
+  ],
+  "files": [
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleBitmapText.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleBitmapText.cs",
+      "group": "战斗显示组件",
+      "relativePath": "BattleBitmapText.cs",
+      "physicalLines": 146,
+      "sourceSha256": "28365cabf02e5f73eb2d679657b23196dd8b5c44ae318e929cfac480332f23b9",
+      "metaGuid": "0769aa0deb485284787ad2d58e38ae41",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleBitmapText",
+          "line": 7
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleBossHealthIndicator.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleBossHealthIndicator.cs",
+      "group": "战斗显示组件",
+      "relativePath": "BattleBossHealthIndicator.cs",
+      "physicalLines": 91,
+      "sourceSha256": "de25ec57f26677c02ed711568444b605c39efe8ec23400237d638fcadfe8a763",
+      "metaGuid": "abec7336f417c5c4c8cb1d61512491b6",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleBossHealthIndicator",
+          "line": 6
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleDeploymentEntity.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleDeploymentEntity.cs",
+      "group": "阵容、集结与转场",
+      "relativePath": "BattleDeploymentEntity.cs",
+      "physicalLines": 319,
+      "sourceSha256": "f5d489269a4626d492fb4e92cc36250238ab66a3cf13e59fed0abc5badb2b2fc",
+      "metaGuid": "43586f1904b5d2547adf5a48cc2810b6",
+      "topLevelDeclarations": [
+        {
+          "kind": "enum",
+          "name": "BattleDeploymentStatus",
+          "line": 6
+        },
+        {
+          "kind": "class",
+          "name": "BattleDeploymentSlot",
+          "line": 25
+        },
+        {
+          "kind": "class",
+          "name": "BattleDeploymentSave",
+          "line": 38
+        },
+        {
+          "kind": "class",
+          "name": "BattleDeploymentEntity",
+          "line": 48
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleDeploymentGrid.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleDeploymentGrid.cs",
+      "group": "阵容、集结与转场",
+      "relativePath": "BattleDeploymentGrid.cs",
+      "physicalLines": 19,
+      "sourceSha256": "15846838bcf223b350e1c4b17e05d83594b6ac8d5b207230c71f4644b118b8e0",
+      "metaGuid": "b57f0bd00af54eb48a8fe9ba32fcb16e",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleDeploymentGrid",
+          "line": 4
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleDynamicText.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleDynamicText.cs",
+      "group": "战斗显示组件",
+      "relativePath": "BattleDynamicText.cs",
+      "physicalLines": 151,
+      "sourceSha256": "fc75d47b846320db00ec5d696f5de074985bbfc0f97f2855240feaa61c6d1d57",
+      "metaGuid": "2376f55984badd94cb3109e72b3860df",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleDynamicText",
+          "line": 6
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleEffectView.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleEffectView.cs",
+      "group": "战斗显示组件",
+      "relativePath": "BattleEffectView.cs",
+      "physicalLines": 54,
+      "sourceSha256": "9eb050bb368808938df70471058a4ac72b7b811f52edb90d36a41426a4b37bcf",
+      "metaGuid": "3b3579167d3cb0243980351db38eca37",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleEffectView",
+          "line": 4
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleEntryEntity.cs",
+      "group": "入口与地图",
+      "relativePath": "BattleEntryEntity.cs",
+      "physicalLines": 206,
+      "sourceSha256": "371c2ea5499f4ec9a4f78d7f2961c242fb0164aff935c7177731323ea44a36e0",
+      "metaGuid": "bdb43e135ff92c94998de86826840684",
+      "topLevelDeclarations": [
+        {
+          "kind": "enum",
+          "name": "BattleEntryStatus",
+          "line": 6
+        },
+        {
+          "kind": "class",
+          "name": "BattleEntryEntity",
+          "line": 20
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleSystem.cs",
+      "group": "流程编排",
+      "relativePath": "BattleEntrySystem.cs",
+      "physicalLines": 620,
+      "sourceSha256": "6c32d0a3241401961b5b84d018ae1023ce33a6e6958624726ed15fbb851942b1",
+      "metaGuid": "b566f4955f949c34fa5a8822c2290922",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleEntryOpenRequested",
+          "line": 8
+        },
+        {
+          "kind": "class",
+          "name": "BattleEntrySystem",
+          "line": 11
+        }
+      ],
+      "recommendation": "建议目录迁移并重命名类型",
+      "reason": "实际订阅阵容、Gather、FightFinished、Swap/Continue和关闭，已统筹完整战斗流程"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleGatheringHealth.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleGatheringHealth.cs",
+      "group": "阵容、集结与转场",
+      "relativePath": "BattleGatheringHealth.cs",
+      "physicalLines": 19,
+      "sourceSha256": "0176800fe1c3d6b839fe92198f37c4e4ada9bb46d5501c8a644ff287ed4e01d0",
+      "metaGuid": "7a6752deb3312044cbc9b8f5f65e5294",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleGatheringHealth",
+          "line": 4
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleHealthIndicator.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleHealthIndicator.cs",
+      "group": "战斗显示组件",
+      "relativePath": "BattleHealthIndicator.cs",
+      "physicalLines": 187,
+      "sourceSha256": "f2cdb92e12e72e40208d52930ccd1b2bfbb9f3d5deebe45839564750d44bd02d",
+      "metaGuid": "ae1a32c19b3d5b94abb546656a621ef2",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleHealthIndicator",
+          "line": 6
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleLaneView.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleLaneView.cs",
+      "group": "战斗显示组件",
+      "relativePath": "BattleLaneView.cs",
+      "physicalLines": 1341,
+      "sourceSha256": "ba13e8d8d7353691dac741045ec0d3dd3510db4a4113a88c9ca8c42f86c18a4f",
+      "metaGuid": "fd83cb7c3473c2b4ebad44cb3025de6c",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleLaneAnimationNames",
+          "line": 8
+        },
+        {
+          "kind": "class",
+          "name": "BattleLaneView",
+          "line": 27
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "职责名称基本对应；仅列重点方法审查，不按行数强制拆分"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleMapCellView.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleMapCellView.cs",
+      "group": "入口与地图",
+      "relativePath": "BattleMapCellView.cs",
+      "physicalLines": 86,
+      "sourceSha256": "de04475d899866ab1d8b28b44dea606ec77d16731308be3f1627f4329418bdf1",
+      "metaGuid": "38e5acfaf6597744292c7d77f69d2e19",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleMapCellAnimationNames",
+          "line": 5
+        },
+        {
+          "kind": "class",
+          "name": "BattleMapCellView",
+          "line": 15
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleMapExplorerView.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleMapExplorerView.cs",
+      "group": "入口与地图",
+      "relativePath": "BattleMapExplorerView.cs",
+      "physicalLines": 145,
+      "sourceSha256": "48d70308aa838d52ece37af547686cce84a83a41aeadc34e8253ea5f3fd9759b",
+      "metaGuid": "f5f37213c95575647991ebbdd4a2bc51",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleMapExplorerView",
+          "line": 6
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleMapRewardView.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleMapRewardView.cs",
+      "group": "入口与地图",
+      "relativePath": "BattleMapRewardView.cs",
+      "physicalLines": 24,
+      "sourceSha256": "21bbf2b0b590819131f20402b1f91c9d944ad545a6f561cf8e2ad7bd829dbc73",
+      "metaGuid": "027b790734dae29438f78b122bebf8ba",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleMapRewardView",
+          "line": 7
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleMapRosterSelection.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleMapRosterSelection.cs",
+      "group": "入口与地图",
+      "relativePath": "BattleMapRosterSelection.cs",
+      "physicalLines": 19,
+      "sourceSha256": "472cece0713389f931b2b6bb14698000c22777385f95ebfcefa13514ea456fad",
+      "metaGuid": "592f73c2601163440b2ee39092ea3e0d",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleMapRosterSelection",
+          "line": 4
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleMapRosterView.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleMapRosterView.cs",
+      "group": "入口与地图",
+      "relativePath": "BattleMapRosterView.cs",
+      "physicalLines": 167,
+      "sourceSha256": "ba97f9a2a31f33d68c550ed7e953414ca05f8470b2b45407a89c7f64467ec5a0",
+      "metaGuid": "58f37ea7c3aba174e8f7f4965f6220ee",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleMapRosterView",
+          "line": 7
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleMemberHud.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleMemberHud.cs",
+      "group": "战斗显示组件",
+      "relativePath": "BattleMemberHud.cs",
+      "physicalLines": 215,
+      "sourceSha256": "10231037cdfcdc3922a1e923bc54968a5ebc8ccc3895bf614c06b0e5da95bf14",
+      "metaGuid": "0e9034283b5584049a263ee4eb37371e",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleMemberHud",
+          "line": 5
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleMemberMask.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleMemberMask.cs",
+      "group": "战斗显示组件",
+      "relativePath": "BattleMemberMask.cs",
+      "physicalLines": 30,
+      "sourceSha256": "67705130656a2dafdb3b021cf6b894db360f8e14982b0aca1d950dd78824827a",
+      "metaGuid": "fa32a9ec9a46e6b4aa29561069aef366",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleMemberMask",
+          "line": 6
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleNumberIndicator.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleNumberIndicator.cs",
+      "group": "战斗显示组件",
+      "relativePath": "BattleNumberIndicator.cs",
+      "physicalLines": 172,
+      "sourceSha256": "0b26a684296f3ccad3c6d62c64f4daf13202a6a9262264cc5b64fc49a81846a8",
+      "metaGuid": "6309efa7f90a7e4409938721898929ac",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleNumberIndicator",
+          "line": 5
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleNumberPresenter.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleNumberPresenter.cs",
+      "group": "战斗显示组件",
+      "relativePath": "BattleNumberPresenter.cs",
+      "physicalLines": 243,
+      "sourceSha256": "216e03cc79d15cfd97188c2bcada7ce09729536e4785425d4a4db9e3b6f9bc49",
+      "metaGuid": "f6b99b2edb553d7468cba71602b3fe05",
+      "topLevelDeclarations": [
+        {
+          "kind": "enum",
+          "name": "BattleNumberKind",
+          "line": 6
+        },
+        {
+          "kind": "class",
+          "name": "BattleNumberPresenter",
+          "line": 21
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattlePassageView.cs",
+      "group": "阵容、集结与转场",
+      "relativePath": "BattlePassageView.cs",
+      "physicalLines": 1618,
+      "sourceSha256": "76b3816549fa42095f8c71d5862cbbf8efb1b323558f66da310ff7b5eb232f24",
+      "metaGuid": "9e25748059c7e734fbe5eb930c3ff958",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattlePassageAnimationNames",
+          "line": 10
+        },
+        {
+          "kind": "class",
+          "name": "BattlePassageView",
+          "line": 32
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "职责名称基本对应；仅列重点方法审查，不按行数强制拆分"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleRandomEntranceView.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleRandomEntranceView.cs",
+      "group": "入口与地图",
+      "relativePath": "BattleRandomEntranceView.cs",
+      "physicalLines": 72,
+      "sourceSha256": "9f0b1b836c356bd12fa7b29be0c30204b69c70f37cccd7a9f7d4b61f57e0d113",
+      "metaGuid": "46e439d7118d43b46974769205df06e3",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleRandomEntranceAnimationNames",
+          "line": 6
+        },
+        {
+          "kind": "class",
+          "name": "BattleRandomEntranceView",
+          "line": 13
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/BattleRandomMapCellView.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/BattleRandomMapCellView.cs",
+      "group": "入口与地图",
+      "relativePath": "BattleRandomMapCellView.cs",
+      "physicalLines": 108,
+      "sourceSha256": "8c5e2af99f17cec4932ff85a83543a0a3da728e3514cda9477642806ed6ee247",
+      "metaGuid": "8c49bca1cd5260c449509a3d700a732a",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleRandomMapCellView",
+          "line": 6
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/FightReport.cs",
+      "group": "战斗计算、战报与运行",
+      "relativePath": "FightReport.cs",
+      "physicalLines": 585,
+      "sourceSha256": "ccc1a70b3aa798965007fdca66f76fe5e72a35bd308227e38d52dd5d0d77c841",
+      "metaGuid": "4cef13bd153263d4e830e727dbf60935",
+      "topLevelDeclarations": [
+        {
+          "kind": "enum",
+          "name": "FightMode",
+          "line": 7
+        },
+        {
+          "kind": "class",
+          "name": "FightReport",
+          "line": 17
+        },
+        {
+          "kind": "class",
+          "name": "FightReward",
+          "line": 114
+        },
+        {
+          "kind": "class",
+          "name": "FightLane",
+          "line": 124
+        },
+        {
+          "kind": "class",
+          "name": "FightParticipant",
+          "line": 193
+        },
+        {
+          "kind": "class",
+          "name": "FightEncounter",
+          "line": 248
+        },
+        {
+          "kind": "class",
+          "name": "FightRound",
+          "line": 261
+        },
+        {
+          "kind": "class",
+          "name": "FightEffect",
+          "line": 271
+        },
+        {
+          "kind": "class",
+          "name": "FightTarget",
+          "line": 281
+        },
+        {
+          "kind": "class",
+          "name": "FightResolver",
+          "line": 303
+        },
+        {
+          "kind": "class",
+          "name": "FightAction",
+          "line": 496
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "保留报告类型及序列化契约；另含FightResolver partial，后续可单独整理该实现归属"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/FightResolver.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/FightResolver.cs",
+      "group": "战斗计算、战报与运行",
+      "relativePath": "FightResolver.cs",
+      "physicalLines": 607,
+      "sourceSha256": "9578f0f377b3c428936e179e9ee078d784323b72288ff7d2ae2550842cdbd98f",
+      "metaGuid": "0455a4929cb6f7d429d9d62ed65557d5",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "FightResolver",
+          "line": 7
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "保留战斗解算命名；与FightReport内partial实现归属需一并核对"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/FightRuleSnapshot.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/FightRuleSnapshot.cs",
+      "group": "战斗计算、战报与运行",
+      "relativePath": "FightRuleSnapshot.cs",
+      "physicalLines": 169,
+      "sourceSha256": "6d0c5ff716f53197cbf88ee7fa23a0e9289829a92cb6a8e172d7477dfe49d333",
+      "metaGuid": "6e8dd1e1dd4a52f43a99241fa3659157",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "FightRuleSnapshot",
+          "line": 8
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/FightRuntime.cs",
+      "group": "战斗计算、战报与运行",
+      "relativePath": "FightRuntime.cs",
+      "physicalLines": 360,
+      "sourceSha256": "2db545cb0d1e0150516bf97eabfdb0c1b0848b946d7b4048cdbedcb1cc2ed2eb",
+      "metaGuid": "8e0c10dccad5c9e4e8005f1ff3ba92cd",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "FightClosed",
+          "line": 9
+        },
+        {
+          "kind": "class",
+          "name": "BattleAssemblyReady",
+          "line": 16
+        },
+        {
+          "kind": "class",
+          "name": "FightRuntime",
+          "line": 24
+        },
+        {
+          "kind": "class",
+          "name": "FightFinished",
+          "line": 356
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleDeployment.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/UI/UIBattleDeployment.cs",
+      "group": "阵容、集结与转场",
+      "relativePath": "UI/UIBattleDeployment.cs",
+      "physicalLines": 385,
+      "sourceSha256": "796867df2e5b3d7ee262e31a78ee1b17c278e64cebcea3b842eb8f705cc7393d",
+      "metaGuid": "2bffde194e9eb1d48803727561edc92f",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "ReqBattleDeploymentToggle",
+          "line": 8
+        },
+        {
+          "kind": "class",
+          "name": "ReqBattleDeploymentFast",
+          "line": 18
+        },
+        {
+          "kind": "class",
+          "name": "ReqBattleDeploymentClose",
+          "line": 21
+        },
+        {
+          "kind": "enum",
+          "name": "BattleDeploymentTradeFilter",
+          "line": 24
+        },
+        {
+          "kind": "class",
+          "name": "UIBattleDeployment",
+          "line": 42
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleDeploymentHero.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/UI/UIBattleDeploymentHero.cs",
+      "group": "阵容、集结与转场",
+      "relativePath": "UI/UIBattleDeploymentHero.cs",
+      "physicalLines": 4,
+      "sourceSha256": "69fa2a6faa23b7ba8a70d782827cbca56018a517c513f1f1a25e99b2bd656b83",
+      "metaGuid": "af1e5bac6676e5b4f8f00436941f4fb4",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "UIBattleDeploymentHero",
+          "line": 4
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleDeploymentSlot.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/UI/UIBattleDeploymentSlot.cs",
+      "group": "阵容、集结与转场",
+      "relativePath": "UI/UIBattleDeploymentSlot.cs",
+      "physicalLines": 26,
+      "sourceSha256": "98d5b737d4536e8d1b25e0c9ba6a8bab78470dadcf4f1c9f8b8d9e713d265dba",
+      "metaGuid": "b23c3ed88cb11ad4796cb3f8a0e1720c",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "UIBattleDeploymentSlot",
+          "line": 5
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleEntry.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/UI/UIBattleEntry.cs",
+      "group": "入口与地图",
+      "relativePath": "UI/UIBattleEntry.cs",
+      "physicalLines": 411,
+      "sourceSha256": "0cfd59e366ff636a64b810370f4331b009f05705c91415c5e2315f700fee0d11",
+      "metaGuid": "949b9350fe7d96648b393c3293ff94a2",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "BattleEntryAnimationNames",
+          "line": 8
+        },
+        {
+          "kind": "class",
+          "name": "ReqBattleEntryStage",
+          "line": 15
+        },
+        {
+          "kind": "class",
+          "name": "ReqBattleEntrySelect",
+          "line": 18
+        },
+        {
+          "kind": "class",
+          "name": "ReqBattleEntryDropTip",
+          "line": 25
+        },
+        {
+          "kind": "class",
+          "name": "ReqBattleEntryGather",
+          "line": 32
+        },
+        {
+          "kind": "class",
+          "name": "ReqBattleRandomEvent",
+          "line": 35
+        },
+        {
+          "kind": "class",
+          "name": "ReqBattleRandomGather",
+          "line": 42
+        },
+        {
+          "kind": "class",
+          "name": "ReqBattleEntryClose",
+          "line": 49
+        },
+        {
+          "kind": "class",
+          "name": "UIBattleEntry",
+          "line": 53
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleStage.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/UI/UIBattleStage.cs",
+      "group": "入口与地图",
+      "relativePath": "UI/UIBattleStage.cs",
+      "physicalLines": 32,
+      "sourceSha256": "2a648c06eb349cf0169227ad21f7c2da6cb8841b366b87bbd88674d836b86bed",
+      "metaGuid": "7f198fc43694b814b86cbfcc5e59cc55",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "UIBattleStage",
+          "line": 5
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/UI/UIFight.cs",
+      "group": "战斗计算、战报与运行",
+      "relativePath": "UI/UIFight.cs",
+      "physicalLines": 361,
+      "sourceSha256": "c32e74b4f08c5d9ce99ea8519d95f7eefb83c254edd6e9958dfa134e26fa2f56",
+      "metaGuid": "ba0ef3d84881ece448ad22658cc92e6a",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "ReqFightContinue",
+          "line": 8
+        },
+        {
+          "kind": "class",
+          "name": "ReqFightSwap",
+          "line": 11
+        },
+        {
+          "kind": "class",
+          "name": "UIFight",
+          "line": 20
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleDeployment.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/VM/VMBattleDeployment.cs",
+      "group": "阵容、集结与转场",
+      "relativePath": "VM/VMBattleDeployment.cs",
+      "physicalLines": 105,
+      "sourceSha256": "7dbe5df8a91134819dff392289fc60537309623df99fb8095a4a7df74aacba35",
+      "metaGuid": "7f784183501f160439b6d681aec581b1",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "VMBattleDeployment",
+          "line": 4
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleDeploymentHero.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/VM/VMBattleDeploymentHero.cs",
+      "group": "阵容、集结与转场",
+      "relativePath": "VM/VMBattleDeploymentHero.cs",
+      "physicalLines": 52,
+      "sourceSha256": "22eb5869bfe51d13874bf8cf5e2b33e1b9955866b00a731bd5a1c401b58885f1",
+      "metaGuid": "9565eca254b8aa34ab98d7560f60bd9f",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "VMBattleDeploymentHero",
+          "line": 4
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleDeploymentSlot.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/VM/VMBattleDeploymentSlot.cs",
+      "group": "阵容、集结与转场",
+      "relativePath": "VM/VMBattleDeploymentSlot.cs",
+      "physicalLines": 49,
+      "sourceSha256": "78808feecc5b408111449f3884f6992776c8f7249e1b568c6d59d5eaef6b1fd1",
+      "metaGuid": "c2e0e20cc9477a14e8786cc4194915b5",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "VMBattleDeploymentSlot",
+          "line": 5
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleEntry.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/VM/VMBattleEntry.cs",
+      "group": "入口与地图",
+      "relativePath": "VM/VMBattleEntry.cs",
+      "physicalLines": 121,
+      "sourceSha256": "6dfe1e33f222e5f098777dd5d2b996fbf875dca1d107d0e270eee02f9a4d98db",
+      "metaGuid": "27cf9581abe3109469dda21976c6e8c9",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "VMBattleEntry",
+          "line": 4
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleStage.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/VM/VMBattleStage.cs",
+      "group": "入口与地图",
+      "relativePath": "VM/VMBattleStage.cs",
+      "physicalLines": 47,
+      "sourceSha256": "007fba06ddb4301d754d98fe536190d890781c3e4df43557d43ebe805703ed37",
+      "metaGuid": "e6aa496c649c21c4b8655262e1d233f6",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "VMBattleStage",
+          "line": 4
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    },
+    {
+      "currentPath": "client/Assets/Scripts/Systems/BattleEntry/VM/VMFight.cs",
+      "proposedPath": "client/Assets/Scripts/Systems/Battle/VM/VMFight.cs",
+      "group": "战斗计算、战报与运行",
+      "relativePath": "VM/VMFight.cs",
+      "physicalLines": 17,
+      "sourceSha256": "7aad66f9d3abe187f7c688d7804d3a612f3070d0618b1f583e0ddeea2e6775f5",
+      "metaGuid": "0152fa31d0968c04fb02bb742f071db3",
+      "topLevelDeclarations": [
+        {
+          "kind": "class",
+          "name": "VMFight",
+          "line": 4
+        }
+      ],
+      "recommendation": "目录迁移，保留类型与文件名",
+      "reason": "名称与当前职责基本对应"
+    }
+  ]
+}

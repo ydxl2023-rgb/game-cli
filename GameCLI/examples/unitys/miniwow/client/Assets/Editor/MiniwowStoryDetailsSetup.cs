@@ -20,6 +20,35 @@ public static class MiniwowStoryDetailsSetup
         EditorApplication.update += OnUpdate;
     }
 
+    /// <summary>Restores existing hospital details after formal reconstruction without changing other systems.</summary>
+    /// <param name="includeEntry">Whether the hospital world entry was also regenerated.</param>
+    public static void InstallHospitalDetails(bool includeEntry)
+    {
+        if (includeEntry)
+            InstallHospital();
+
+        InstallPatient();
+    }
+
+    /// <summary>Refreshes configured reward artwork without rebuilding opening controls or video.</summary>
+    public static void RefreshRewardItems()
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string path = "Assets/Data/Widgets/Opening/UIHomeOpening.prefab";
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var binding = new SerializedObject(root.GetComponent<UIHomeOpening>());
+            BindRewardItems(binding);
+            binding.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
     /// <summary>Processes authoring only outside Play mode.</summary>
     private static void OnUpdate()
     {
@@ -27,10 +56,14 @@ public static class MiniwowStoryDetailsSetup
             || EditorApplication.isCompiling || EditorApplication.isUpdating)
             return;
 
+        string operation = File.ReadAllText(request).Trim();
         File.Delete(request);
         try
         {
-            Install();
+            if (operation == "rewards")
+                RefreshRewardItems();
+            else
+                Install();
             File.WriteAllText("../tools/prebattle-fidelity/details-result.json", "{\"ok\":true}");
         }
         catch (Exception exception)
@@ -71,9 +104,9 @@ public static class MiniwowStoryDetailsSetup
     /// <summary>Restores the rescued-hero presentation and existing bubble typography.</summary>
     private static void InstallOpening()
     {
-        const string path = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
+        const string path = "Assets/Data/Widgets/Opening/UIHomeOpening.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
-        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Home/Story/UIHomeStory.prefab");
+        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab");
         try
         {
             var binding = new SerializedObject(root.GetComponent<UIHomeOpening>());
@@ -85,13 +118,13 @@ public static class MiniwowStoryDetailsSetup
             if (arrowPlaceholder)
                 UnityEngine.Object.DestroyImmediate(arrowPlaceholder);
 
-            var arrowRenderer = arrow.AddComponent<HomeOperationArrow>();
+            var arrowRenderer = arrow.AddComponent<OperationArrowRenderer>();
             var arrowFields = new SerializedObject(arrowRenderer);
             arrowFields.FindProperty("effectPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(
                 "Assets/Data/Scenes/Home/Opening/Recovered/e_ui_jiantou_1.prefab");
             arrowFields.ApplyModifiedPropertiesWithoutUndo();
             arrow.GetComponent<RawImage>().material = AssetDatabase.LoadAssetAtPath<Material>(
-                "Assets/Data/Widgets/Home/Opening/GuideArrowSurface.mat");
+                "Assets/Data/Widgets/Opening/Opening/GuideArrowSurface.mat");
             binding.FindProperty("recruitButton").objectReferenceValue = recruit;
             var presentation = Move(source, root.transform, "RecruitPresentation");
             Stretch(presentation);
@@ -100,7 +133,7 @@ public static class MiniwowStoryDetailsSetup
             if (placeholder)
                 UnityEngine.Object.DestroyImmediate(placeholder);
 
-            var renderer = raw.AddComponent<HomeOperationArrow>();
+            var renderer = raw.AddComponent<OperationArrowRenderer>();
             var fields = new SerializedObject(renderer);
             fields.FindProperty("effectPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(
                 "Assets/Data/Scenes/Home/Opening/Recovered/e_chouka_2.prefab");
@@ -108,14 +141,14 @@ public static class MiniwowStoryDetailsSetup
             fields.FindProperty("resolution").vector2IntValue = new Vector2Int(720, 1560);
             fields.ApplyModifiedPropertiesWithoutUndo();
             raw.GetComponent<RawImage>().material = AssetDatabase.LoadAssetAtPath<Material>(
-                "Assets/Data/Widgets/Home/Opening/GuideArrowSurface.mat");
+                "Assets/Data/Widgets/Opening/Opening/GuideArrowSurface.mat");
             Stretch((RectTransform)raw.transform);
             var hero = presentation.Find("RecruitHero");
             var spine = hero.gameObject.AddComponent<SkeletonGraphic>();
             spine.skeletonDataAsset = AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>(
                 "Assets/Data/Scenes/Town/Spine/hero_20025/Skeleton.asset");
             spine.material = AssetDatabase.LoadAssetAtPath<Material>(
-                "Assets/Data/Widgets/Home/Opening/GuideArrowSurface.mat");
+                "Assets/Data/Widgets/Opening/Opening/GuideArrowSurface.mat");
             spine.startingAnimation = ActorAnimationNames.idle;
             spine.startingLoop = true;
             spine.allowMultipleCanvasRenderers = true;
@@ -167,20 +200,7 @@ public static class MiniwowStoryDetailsSetup
             binding.FindProperty("rewardRoot").objectReferenceValue = rewards;
             binding.FindProperty("rewardIcon").objectReferenceValue = rewardIcon;
             binding.FindProperty("rewardCaption").objectReferenceValue = rewardCaption;
-            var items = Newtonsoft.Json.JsonConvert.DeserializeObject<Config.HomeBuildingItemConfig>(
-                File.ReadAllText("Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes"));
-            var itemIds = binding.FindProperty("rewardItemIds");
-            var sprites = binding.FindProperty("rewardSprites");
-            itemIds.arraySize = items.data.Count;
-            sprites.arraySize = items.data.Count;
-            int itemIndex = 0;
-            foreach (var item in items.data.Values)
-            {
-                itemIds.GetArrayElementAtIndex(itemIndex).intValue = item.ID;
-                sprites.GetArrayElementAtIndex(itemIndex).objectReferenceValue =
-                    AssetDatabase.LoadAssetAtPath<Sprite>(item.IconPath);
-                itemIndex++;
-            }
+            BindRewardItems(binding);
 
             binding.ApplyModifiedPropertiesWithoutUndo();
             var nodes = root.GetComponentsInChildren<Transform>(true).ToDictionary(node => node.name);
@@ -220,12 +240,46 @@ public static class MiniwowStoryDetailsSetup
         }
     }
 
+    /// <summary>Binds shared item display rows and rejects incomplete delivered chapter reward artwork.</summary>
+    /// <param name="binding">The opening page's native serialized references.</param>
+    private static void BindRewardItems(SerializedObject binding)
+    {
+        var items = Newtonsoft.Json.JsonConvert.DeserializeObject<Config.HomeBuildingItemConfig>(
+            File.ReadAllText("Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes"));
+        var itemIds = binding.FindProperty("rewardItemIds");
+        var sprites = binding.FindProperty("rewardSprites");
+        itemIds.arraySize = items.data.Count;
+        sprites.arraySize = items.data.Count;
+        int itemIndex = 0;
+        foreach (var item in items.data.Values)
+        {
+            itemIds.GetArrayElementAtIndex(itemIndex).intValue = item.ID;
+            sprites.GetArrayElementAtIndex(itemIndex).objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<Sprite>(item.IconPath);
+            itemIndex++;
+        }
+
+        var chapters = Newtonsoft.Json.JsonConvert.DeserializeObject<Config.TaskChapterConfig>(
+            File.ReadAllText("Assets/Data/Jsons/Excels/TaskChapterConfig.bytes"));
+        var tasks = Newtonsoft.Json.JsonConvert.DeserializeObject<Config.TaskConfig>(
+            File.ReadAllText("Assets/Data/Jsons/Excels/TaskConfig.bytes"));
+        foreach (int taskId in chapters.data[1].TaskIDs.Concat(chapters.data[2].TaskIDs))
+        {
+            foreach (var reward in tasks.data[taskId].Rewards)
+            {
+                if (!items.data.TryGetValue(reward.Id, out var item)
+                    || !AssetDatabase.LoadAssetAtPath<Sprite>(item.IconPath))
+                    throw new InvalidOperationException("Delivered chapter reward display is missing: " + reward.Id);
+            }
+        }
+    }
+
     /// <summary>Restores repair pivot, original text colors, speech and construction progress.</summary>
     private static void InstallHospital()
     {
-        const string path = "Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab";
+        const string path = "Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
-        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Home/Story/UIHomeStory.prefab");
+        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab");
         try
         {
             var oldProgress = root.GetComponentsInChildren<Transform>(true)
@@ -253,7 +307,7 @@ public static class MiniwowStoryDetailsSetup
                 new Vector2(115.5f, -76.5f), new Vector2(85f, 48f));
             cost.color = new Color32(75, 213, 45, 255);
             cost.fontSize = 33;
-            var binding = new SerializedObject(root.GetComponent<UIHomeHospitalEntry>());
+            var binding = new SerializedObject(root.GetComponent<UIHomeBuildingEntries>());
             var patient = Move(source, root.transform, "PatientBubble");
             Slice(patient.GetComponent<Image>(), new Vector4(17f, 23f, 19f, 18f), 1.5f);
             patient.pivot = new Vector2(0.52f, 0f);
@@ -288,9 +342,9 @@ public static class MiniwowStoryDetailsSetup
     /// <summary>Places the original patient and countdown on the hospital stage.</summary>
     private static void InstallPatient()
     {
-        const string path = "Assets/Data/Widgets/Hospital/UIHomeHospital.prefab";
+        const string path = "Assets/Data/Widgets/Hospital/UIHospital.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
-        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Home/Story/UIHomeStory.prefab");
+        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab");
         try
         {
             var title = root.GetComponentsInChildren<Text>(true).Single(item => item.name == "Treatment");
@@ -327,7 +381,7 @@ public static class MiniwowStoryDetailsSetup
             var rect = (RectTransform)patient.transform;
             rect.anchoredPosition = new Vector2(820f - (x + width * 0.5f) * scale * 100f,
                 -560f - y * scale * 100f);
-            var binding = new SerializedObject(root.GetComponent<UIHomeHospital>());
+            var binding = new SerializedObject(root.GetComponent<UIHospital>());
             binding.FindProperty("treatmentProgress").objectReferenceValue = progress.gameObject;
             binding.FindProperty("treatmentFill").objectReferenceValue = fill;
             binding.ApplyModifiedPropertiesWithoutUndo();
@@ -373,7 +427,7 @@ public static class MiniwowStoryDetailsSetup
 
         const string homePath = "Assets/Data/Widgets/Home/UIHome.prefab";
         root = PrefabUtility.LoadPrefabContents(homePath);
-        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Home/Story/UIHomeStory.prefab");
+        var source = PrefabUtility.LoadPrefabContents("Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab");
         try
         {
             var task = root.GetComponentsInChildren<Transform>(true).Single(node => node.name == "TaskClick");

@@ -1,0 +1,15 @@
+--- a/client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs
++++ b/client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs
+@@ -671,10 +671,8 @@
+     public Vector3[] CalculateResidentRoute(int buildingId)
+     {
+         var resident = GetResident(buildingId);
+-        if (!NavMesh.SamplePosition(resident.GetNavigationPosition(), out var ground, 3f, NavMesh.AllAreas))
+-            return System.Array.Empty<Vector3>();
+-
+-        return CalculateRoute(ground.position);
++
++        return CalculateActorRoute(player.position, resident.GetNavigationPosition());
+     }
+ 
+     /// <summary>Tests the player's original agent radius against the original entrance collider.</summary>

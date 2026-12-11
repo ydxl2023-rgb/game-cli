@@ -1,0 +1,54 @@
+{
+  "stage": "independent read-only preparation",
+  "overallAccepted": false,
+  "unityOperated": false,
+  "userArchiveModified": false,
+  "candidateFrozen": false,
+  "externalObserverCompiled": true,
+  "coverage": "original source/target semantics and minimal actual future transaction matrix; runtime unexecuted",
+  "files": [
+    {
+      "path": "tools/recruit-starter-fix/acceptance/compile_observer.py",
+      "bytes": 2215,
+      "sha256": "acb1e12099b4ff415fd9df4edfe61a0d04e23c360627670e9648252c8a5873b6"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/development-drift.json",
+      "bytes": 13925,
+      "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/INPUT-PROVENANCE.json",
+      "bytes": 982,
+      "sha256": "299d54deae4cace0a9d7a39f664d32e057685798b8c29bb5aebb8f1242747c67"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/PLAN.md",
+      "bytes": 7658,
+      "sha256": "f65f70f8ad12a317c1a5f9b9f064d1c35a7baee9d9a4bed661515548298666f2"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/PREPARATION-COMPILE.json",
+      "bytes": 815,
+      "sha256": "d08d973991eb64ad21247051e53ac34ff02597c2b9869276b9a5ad90c9b00418"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/run_current.py",
+      "bytes": 8414,
+      "sha256": "ad7ddfd9d8dc2a21d18fdacc710f9c0b8dba01bbec13b87405c113e100d2d4c9"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/SOURCE-REVIEW.json",
+      "bytes": 6868,
+      "sha256": "077857336b9b1800b49cf738760d38890d05e8919c04ec156db8ef2ae644aee5"
+    },
+    {
+      "path": "tools/recruit-starter-fix/acceptance/StarterRecruitReviewObserver.cs",
+      "bytes": 13898,
+      "sha256": "80e37163f6b44093c15a05f2f6ceaa6dab7eb26baf6aaa87e5d0df91f2cf68c2"
+    }
+  ],
+  "rawInputMovedToLibrary": "client/Library/GameCLI/RecruitStarterFix/acceptance/current-native-derived-input-135844.json",
+  "externalCompilePreparationOnly": true,
+  "externalCompilePath": "client/Library/GameCLI/RecruitStarterFix/acceptance/observer-preparation-r02/compile.json"
+}

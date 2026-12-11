@@ -1,0 +1,40 @@
+{
+  "source": "Latest database update after final independent acceptance; prior notes/evidence appended, not replaced",
+  "before": [
+    {
+      "id": "MW-022",
+      "status": "review",
+      "definition_sha256": "93c38e0ddae3b494ddc04428f5f32eb28ec817288d5d184d363a7a20bba6f8fe"
+    },
+    {
+      "id": "MW-064",
+      "status": "in_progress",
+      "definition_sha256": "53d86773552c6a6f2495a0ced01ef4581272036ef3b540cc11bfd7623162ce50"
+    }
+  ],
+  "after": [
+    {
+      "id": "MW-064",
+      "status": "done",
+      "progress_updated_at": "2026-12-08T10:33:00.857Z"
+    },
+    {
+      "id": "MW-022",
+      "status": "done",
+      "progress_updated_at": "2026-12-08T10:33:00.857Z"
+    }
+  ],
+  "acceptance": {
+    "kind": "Independent complete inn functionality, original process/UI motion and code acceptance; exact current-user restoration",
+    "path": "tools/inn-system/acceptance/FINAL03-ACCEPTANCE-R.json",
+    "sha256": "1ebc48a26d20b140308697450952e87a5e4dfd9fc880b35928b994400369f00a",
+    "manifest": "client/Library/GameCLI/InnSystem/final03/manifest.json",
+    "manifestSha256": "35b02fefff630af21c380aa25824a3b8f765717c6417bf66b761bfb7977cde9b",
+    "evidenceIndex": "tools/inn-system/acceptance/FINAL03-INDEPENDENT-EVIDENCE-INDEX.json",
+    "evidenceIndexSha256": "04ed44e9a35bc1f0b17cf7c2c4926e3a375ed78150900f70aef966dd720cd2e9",
+    "requiredCriteria": 35
+  },
+  "mw022SeparatelyClosed": true,
+  "noNextSystemStarted": true,
+  "noGitCommitPushPublishOrOriginalServiceCalls": true
+}

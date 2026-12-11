@@ -1,0 +1,44 @@
+{
+  "candidate": "candidate04",
+  "status": "passed-subset",
+  "source": {
+    "candidate": "candidate04",
+    "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-201754-party-hospital-boundary",
+    "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\1c4e351a94414d2fac3bd5e0dbaec483",
+    "verifiedSourceFiles": 273,
+    "sourceMismatches": [],
+    "frames": 270,
+    "sourceIndexSHA256": "5498ea69139e82d460ec5cbb332d2fca2a12eeed2279cd145ba431d6e88e2e1f",
+    "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate04-presentation\\candidate04-presentation.mp4",
+    "sha256": "a87914d6a0bf6a09fec9395357a3f43e3a373b334e6302d50010fa3e72762980",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 720,
+          "height": 1280,
+          "nb_frames": "270"
+        }
+      ],
+      "format": {
+        "duration": "18.080000"
+      }
+    },
+    "orientation": "vflip only; originals preserved",
+    "timeModel": "TSV VFR, B frames disabled, exact authority TSV, no gaps omitted"
+  },
+  "scanAtlasesViewed": 1,
+  "inspectAtlasesViewed": 3,
+  "fullFramesViewed": [
+    6.4
+  ],
+  "defectsClosed": [
+    "R2-P02",
+    "H-R2-12"
+  ],
+  "sameFrameSecondPairRendered": false,
+  "sameFrameSecondPairManagedReferencesVerified": true,
+  "preservedToolInvalidRun": "20261209-201610-party-hospital-boundary",
+  "fullUIDynamicSignoff": false
+}

@@ -1,0 +1,897 @@
+{
+  "packages": {
+    "g1d8o2bx": {
+      "name": "Common",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    "p5rgfp2d": {
+      "name": "CommonIcon",
+      "sha256": "dc7e3a8f552482bea6985151c909cc7ace122b236fa511c0fd5e4273190cb83e"
+    },
+    "yn8tfz1x": {
+      "name": "Forge",
+      "sha256": "782bcef87bcc585a262f8f6d36dd03bdc90f2b1b6787c7a659e092788471be1b"
+    }
+  },
+  "components": [
+    {
+      "package": "g1d8o2bx",
+      "id": "ivjbbk344d",
+      "name": "HeroLevel",
+      "width": 70,
+      "height": 70,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n1_ivjb",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            70,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": "ui://p5rgfp2divjbbk3448",
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "0": "ui://p5rgfp2divjbbk3448",
+                "1": "ui://p5rgfp2divjbbk3449",
+                "2": "ui://p5rgfp2divjbbk344a",
+                "3": "ui://p5rgfp2divjbbk344b",
+                "4": "ui://p5rgfp2divjbbk344c",
+                "5": "ui://p5rgfp2divjbbk3447"
+              },
+              "default": null
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n2_ivjb",
+          "name": "title",
+          "x": 5,
+          "y": 16,
+          "size": [
+            60,
+            36
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "FangZhengLanTing",
+            "size": 26,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 0,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 2,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "style",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "3",
+              ""
+            ],
+            [
+              "4",
+              ""
+            ],
+            [
+              "5",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "yn8tfz1x",
+      "id": "hdeibk34j9",
+      "name": "ShopRecommendCom",
+      "width": 720,
+      "height": 156,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "hdeibk34j6",
+          "package": "yn8tfz1x",
+          "id": "n41_hdei",
+          "name": "n41",
+          "x": 0,
+          "y": 0,
+          "sourceName": "shop_bg_9",
+          "sourceSize": [
+            576,
+            156
+          ],
+          "size": [
+            720,
+            156
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "yn8tfz1x",
+          "id": "n47_hjka",
+          "name": "heroIcon",
+          "x": -21,
+          "y": 0,
+          "size": [
+            330,
+            292
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 1,
+            "vertical": 2,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "yn8tfz1x",
+          "id": "n48_xt11",
+          "name": "npcIcon",
+          "x": -44,
+          "y": -52,
+          "size": [
+            350,
+            300
+          ],
+          "scale": [
+            0.8999999761581421,
+            0.8999999761581421
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 1,
+            "vertical": 2,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "yn8tfz1x",
+          "id": "n43_hdei",
+          "name": "nameTxt",
+          "x": 201,
+          "y": 16,
+          "size": [
+            164,
+            44
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 32,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                100,
+                71,
+                109,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "yn8tfz1x",
+          "id": "n44_hdei",
+          "name": "descTxt",
+          "x": 215,
+          "y": 69,
+          "size": [
+            333,
+            80
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 6,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                100,
+                71,
+                109,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "yn8tfz1x",
+          "id": "n45_hdei",
+          "name": "n45",
+          "x": 550,
+          "y": 85,
+          "size": [
+            170,
+            59
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  6,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://yn8tfz1xhdeibk34j8",
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "0": "ui://yn8tfz1xhdeibk34j8"
+              },
+              "default": "ui://yn8tfz1xhdeibk34j7"
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "yn8tfz1x",
+          "id": "n46_hdei",
+          "name": "n46",
+          "x": 215,
+          "y": 69,
+          "size": [
+            468,
+            80
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": true,
+            "auto": 0,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                100,
+                71,
+                109,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "我没有什么可以推荐的了，[color=#ffff00]升级店铺[/color]和[color=#ffff00]英雄探索[/color]可以收集到更多的图纸，打造更高级的装备。",
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "2"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "status",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "yn8tfz1x",
+      "id": "kzmrd",
+      "name": "EquipmentShopPage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "nl422z",
+          "package": "g1d8o2bx",
+          "id": "n40_nl42",
+          "name": "panel",
+          "x": 0,
+          "y": 437,
+          "sourceName": "BuildingPanel",
+          "sourceSize": [
+            720,
+            1123
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "hdeibk34j9",
+          "package": "yn8tfz1x",
+          "id": "n41_uxwm",
+          "name": "recommendCom",
+          "x": 0,
+          "y": 597,
+          "sourceName": "ShopRecommendCom",
+          "sourceSize": [
+            720,
+            156
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "kzmr1f",
+          "package": "yn8tfz1x",
+          "id": "n19_kzmr",
+          "name": "paperCom",
+          "x": 0,
+          "y": 755,
+          "sourceName": "ShopPaperCom",
+          "sourceSize": [
+            720,
+            666
+          ],
+          "size": [
+            720,
+            666
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "kzmr1m",
+          "package": "yn8tfz1x",
+          "id": "n37_kzmr",
+          "name": "shelfCom",
+          "x": 0,
+          "y": 753,
+          "sourceName": "ShopShelfCom",
+          "sourceSize": [
+            720,
+            666
+          ],
+          "size": [
+            720,
+            666
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "kzmr1p",
+          "package": "yn8tfz1x",
+          "id": "n38_kzmr",
+          "name": "heroCom",
+          "x": 0,
+          "y": 755,
+          "sourceName": "ShopHeroCom",
+          "sourceSize": [
+            720,
+            666
+          ],
+          "size": [
+            720,
+            666
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "yn8tfz1x",
+          "id": "n33_kzmr",
+          "name": "pageList",
+          "x": 117,
+          "y": 1422,
+          "size": [
+            576,
+            138
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 0,
+            "columnGap": 0,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": true
+          },
+          "template": "ui://g1d8o2bxy54f1d",
+          "listItems": [
+            {
+              "url": null,
+              "title": "图纸",
+              "selectedTitle": null,
+              "icon": "ui://yn8tfz1xkzmrh",
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": "货架",
+              "selectedTitle": null,
+              "icon": "ui://yn8tfz1xkzmrg",
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": "交易",
+              "selectedTitle": null,
+              "icon": "ui://yn8tfz1xkzmr1j",
+              "selectedIcon": null,
+              "name": null
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "p6hibk348j",
+          "package": "g1d8o2bx",
+          "id": "n42_uxwm",
+          "name": "recommendHero",
+          "x": 355,
+          "y": 1370,
+          "sourceName": "HeroHead",
+          "sourceSize": [
+            160,
+            160
+          ],
+          "scale": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "page",
+          "autoRadio": false,
+          "pages": [
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "3",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    }
+  ]
+}

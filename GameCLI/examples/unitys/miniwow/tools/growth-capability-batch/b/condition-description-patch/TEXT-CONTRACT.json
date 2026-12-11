@@ -1,0 +1,31 @@
+{
+  "workbook": "config/propCommonText.xlsx",
+  "sheet": "CommonText",
+  "operation": "set-existing-row",
+  "key": {
+    "ID": "TEXT_BUILDING_BOSS_REQUIREMENT"
+  },
+  "values": {
+    "ID": "TEXT_BUILDING_BOSS_REQUIREMENT",
+    "NumID": 92130154,
+    "Context": "升级条件: <color=#FD2B2B>{0}{1}通关</color>"
+  },
+  "previousExportedText": "升级条件：通关 {0}",
+  "sourceWorkbookSha256": "0c2fd7c324ae25370ea7eb7b7e8cb500874537cec0adcaee353660c1d94f3cdc",
+  "actualSourceRows": [
+    [
+      "TEXT_BUILDING_BOSS_REQUIREMENT",
+      92130154,
+      "升级条件：通关 {0}"
+    ]
+  ],
+  "instructions": "M must confirm the authoritative frozen Excel source, update that source through the existing formal Excel workflow, then export normally. Preserve alias and NumID; do not edit generated C#/bytes/LanguageConfig. No Excel is changed by this B package.",
+  "existingGuildLevelTemplate": {
+    "NumID": 309150,
+    "Context": "升级条件: <color=#FD2B2B>村庄达到{0}</color>"
+  },
+  "existingChapterTaskTemplate": {
+    "NumID": 309161,
+    "Context": "升级条件: <color=#FD2B2B>完成章节任务{0}</color>"
+  }
+}

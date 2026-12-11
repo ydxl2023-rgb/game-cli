@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "miniwow-consumable-alignment-acceptance/1",
+  "reviewer": "/root/hospital_acceptance_r",
+  "signedUtc": "2026-12-10T02:43:53.728558+00:00",
+  "status": "passed",
+  "scope": "inn and hospital original recipe-list alignment only",
+  "candidate": "candidate01",
+  "manifest": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ConsumableAlignment\\candidate01\\manifest.json",
+    "sha256": "cb6f7274eb329e6ff7f31c62745d3c981e27d0e0af13095dab92d206be8f4dc4"
+  },
+  "manifestSha256": "cb6f7274eb329e6ff7f31c62745d3c981e27d0e0af13095dab92d206be8f4dc4",
+  "requiredCount": 10,
+  "passedCount": 10,
+  "actualLayoutCases": 30,
+  "openRequiredDefects": [],
+  "successfulRunCount": 4,
+  "invalidRunCount": 3,
+  "matrix": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\consumable-alignment\\acceptance\\MATRIX-R.json",
+    "sha256": "a4f9255b341a39f0bc1450d3d644e716e1ffef7323a7c6a0c899dfb636534ab5"
+  },
+  "evidenceIndex": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\consumable-alignment\\acceptance\\EVIDENCE-INDEX-R.json",
+    "sha256": "7e43afa429b6664d40762821413a0f694a9ff33c0ef592dcede54db3e9edac23"
+  },
+  "restoration": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\consumable-alignment\\acceptance\\RESTORATION-R.json",
+    "sha256": "71d9fce049647cdacf51e5744e07decb098bdd60cc6285b52ee7a6b62750ab32"
+  },
+  "independentRootAudit": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\ConsumableAlignment\\final-root-audit.json",
+    "sha256": "975d668c6c19c1c65747248b86241903e6eaba5f1d866ac6fe2a3d35429395b7"
+  },
+  "signatures": {
+    "function": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\consumable-alignment\\acceptance\\FUNCTION-SIGNOFF-R.json",
+      "sha256": "25adc3e731422985294c5c4da35e277e6fd68f83f2e9516c6087589d168da7a1"
+    },
+    "nativeUiDynamics": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\consumable-alignment\\acceptance\\media-r2\\FINAL-UI-SIGNOFF-R2.json",
+      "sha256": "e6cba9b43da51c29ee65a6fc12412ff72c35f5c0c831505bc21c59c53a1835b8"
+    },
+    "changedCodeConventions": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\consumable-alignment\\acceptance\\CODE-SIGNOFF-R.json",
+      "sha256": "ebaa8e1703f646c626910ce0ec7c4807f75ac1366835dd9bfa04ba99dfe6fe78"
+    }
+  },
+  "limits": [
+    "Full historical inn/hospital business chains were not replayed or re-signed.",
+    "Level11/51 are explicit UI boundary inputs; future herb77002x1 is declared only for two actual flight consumers.",
+    "Representative safe insets are applied to live UI; physical Screen.safeArea remains the actual full display.",
+    "Existing inn safe price/currency occlusion, selected-arrow clipping and single-flight semantics are unchanged outside this request.",
+    "Original reference integer rounding is not replaced by a runtime adapter for subpixel UGUI positions.",
+    "All failed prerequisite/observer-build evidence remains intact; no product source was edited by acceptance."
+  ]
+}

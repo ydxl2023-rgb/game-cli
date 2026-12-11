@@ -52,6 +52,41 @@ public sealed class HomeRuntime : GameRuntime
         return base.Startup();
     }
 
+    /// <summary>Starts scene initialization through the serialized scene worker.</summary>
+    protected override void OnLoadEnter()
+    {
+        RequestTransition();
+    }
+
+    /// <summary>Reports that the authored scene and actors are available.</summary>
+    protected override void OnReadyEnter()
+    {
+        opening = new HomeOpeningRuntime(context);
+        village = new HomeVillageRuntime(context);
+        recruitment = new HomeRecruitRuntime(context.GetRecruitment());
+        Debug.Log("MINIWOW_TOWN_READY");
+    }
+
+    /// <summary>Advances opening execution while the scene is ready.</summary>
+    /// <param name="deltaTime">Elapsed simulation seconds.</param>
+    protected override void OnReadyUpdate(float deltaTime)
+    {
+        opening.Tick(deltaTime);
+        village.Tick(deltaTime);
+        recruitment.Tick();
+    }
+
+    /// <summary>Stops gestures and releases owned world feedback before asynchronous scene release.</summary>
+    protected override void OnUnloadEnter()
+    {
+        village?.Release();
+        if (context)
+            context.Release();
+
+        ReleaseActors();
+        RequestTransition();
+    }
+
     /// <summary>Accepts a building interaction without changing building ownership or level.</summary>
     /// <param name="buildingId">Stable building instance identifier.</param>
     /// <returns>Whether the authored NPC route was started.</returns>
@@ -112,9 +147,10 @@ public sealed class HomeRuntime : GameRuntime
     }
 
     /// <summary>Starts hospital navigation using the existing player movement adapter.</summary>
-    public void NavigateHospital()
+    /// <param name="action">Optional guide owning the hospital's existing destination.</param>
+    public void NavigateHospital(TaskPresentationAction action = null)
     {
-        village.NavigateHospital();
+        village.NavigateHospital(action);
     }
 
     /// <summary>Starts the configured resident route for a task presentation.</summary>
@@ -136,9 +172,24 @@ public sealed class HomeRuntime : GameRuntime
 
     /// <summary>Connects the world entry to this runtime's authored scene references.</summary>
     /// <param name="widget">Initialized entry widget.</param>
-    public void BindHospitalEntry(UIHomeHospitalEntry widget)
+    public void BindHospitalEntry(UIHomeBuildingEntries widget)
     {
         widget.BindScene(context);
+    }
+
+    /// <summary>Supplies the current world's sanctuary entry projection without exposing scene fields.</summary>
+    /// <param name="widget">Initialized sanctuary entrance widget.</param>
+    public void BindGraveyardEntry(UIGraveyardEntry widget)
+    {
+        widget.BindWorld(context);
+    }
+
+    /// <summary>Frames the original sanctuary through this ready world's serialized camera owner.</summary>
+    /// <param name="visible">Whether the sanctuary page currently owns framing.</param>
+    public void FocusGraveyard(bool visible)
+    {
+        if (IsReady())
+            context.FocusGraveyard(visible);
     }
 
     /// <summary>Supplies original world mounts to the opening presentation.</summary>
@@ -184,6 +235,13 @@ public sealed class HomeRuntime : GameRuntime
             context.SetInputEnabled(enabled && IsReady());
     }
 
+    /// <summary>Binds Home-owned persistent reward projection independently of opening UI.</summary>
+    /// <param name="widget">Actual Home HUD.</param>
+    public void BindHome(UIHome widget)
+    {
+        widget.BindWorld(context);
+    }
+
     /// <summary>Routes page-owned camera framing to the current scene.</summary>
     /// <param name="buildingId">Resident identity or zero to follow the player.</param>
     public void FocusFacility(int buildingId)
@@ -191,38 +249,123 @@ public sealed class HomeRuntime : GameRuntime
         context.FocusFacility(buildingId);
     }
 
-    /// <summary>Starts scene initialization through the serialized scene worker.</summary>
-    protected override void OnLoadEnter()
+    /// <summary>Projects actual inn collection feedback through the existing Home scene.</summary>
+    /// <param name="amount">Actual credited income.</param>
+    public void ShowInnCollected(long amount)
     {
-        RequestTransition();
+        if (IsReady())
+            context.ShowInnCollected(amount);
     }
 
-    /// <summary>Reports that the authored scene and actors are available.</summary>
-    protected override void OnReadyEnter()
+    /// <summary>Projects existing facility visibility onto the scene-owned world feedback roots.</summary>
+    /// <param name="visible">Whether the Main screen currently presents world feedback.</param>
+    public void SetWorldFeedbackVisible(bool visible)
     {
-        opening = new HomeOpeningRuntime(context);
-        village = new HomeVillageRuntime(context);
-        recruitment = new HomeRecruitRuntime(context.GetRecruitment());
-        Debug.Log("MINIWOW_TOWN_READY");
+        if (IsReady())
+            context.SetWorldFeedbackVisible(visible);
     }
 
-    /// <summary>Advances opening execution while the scene is ready.</summary>
-    /// <param name="deltaTime">Elapsed simulation seconds.</param>
-    protected override void OnReadyUpdate(float deltaTime)
+    /// <summary>Keeps original revival behavior bubbles visible while their sanctuary page owns input.</summary>
+    /// <param name="visible">Whether the current facility presents sanctuary behavior.</param>
+    public void SetGraveyardFeedbackVisible(bool visible)
     {
-        opening.Tick(deltaTime);
-        village.Tick(deltaTime);
-        recruitment.Tick();
+        if (IsReady())
+            context.SetGraveyardFeedbackVisible(visible);
     }
 
-    /// <summary>Stops gestures immediately before asynchronous scene release.</summary>
-    protected override void OnUnloadEnter()
+    /// <summary>Projects the original player gold feedback for an actual hospital collection.</summary>
+    /// <param name="amount">Actual credited income.</param>
+    public void ShowHospitalCollected(long amount)
     {
-        if (context)
-            context.Release();
+        if (IsReady())
+            context.ShowHospitalCollected(amount);
+    }
 
-        ReleaseActors();
-        RequestTransition();
+    /// <summary>Clears the current hospital's scene-local routes while paid deadlines remain saved.</summary>
+    public void ReleaseHospitalRoutes()
+    {
+        if (IsReady())
+            village.ReleaseHospitalRoutes();
+    }
+
+    /// <summary>Authenticates only the ready world's current inn route attachment.</summary>
+    /// <param name="owner">Actual world route attachment carried by the notification.</param>
+    /// <returns>Whether this ready runtime owns that exact current inn world attachment.</returns>
+    public bool OwnsInnRoute(HomeInnRuntime owner)
+    {
+        return IsReady() && village != null && village.OwnsInnRoute(owner);
+    }
+
+    /// <summary>Authenticates the ready world's current hospital attachment.</summary>
+    /// <param name="owner">Actual world route owner.</param>
+    /// <returns>Whether this ready Home owns that exact patient route.</returns>
+    public bool OwnsHospitalRoute(HomeHospitalRuntime owner)
+    {
+        return IsReady() && village != null && village.OwnsHospitalRoute(owner);
+    }
+
+    /// <summary>Authenticates exploration arrivals only from this ready world's current attachment.</summary>
+    /// <param name="owner">Exact route owner carried by the actual arrival.</param>
+    /// <returns>Whether this ready world still owns that navigation attachment.</returns>
+    public bool OwnsExploreRoute(HomeExploreDispatchRuntime owner)
+    {
+        return IsReady() && village != null && village.OwnsExploreRoute(owner);
+    }
+
+    /// <summary>Authenticates the ready world's current sanctuary route owner.</summary>
+    /// <param name="owner">Exact scene attachment carried by the actual arrival.</param>
+    /// <returns>Whether the current ready world owns the attachment.</returns>
+    public bool OwnsGraveyardRoute(HomeGraveyardRuntime owner)
+    {
+        return IsReady() && village != null && village.OwnsGraveyardRoute(owner);
+    }
+
+    /// <summary>Releases scene-local sanctuary resources without discarding paid or timed business.</summary>
+    public void ReleaseGraveyardRoutes()
+    {
+        if (IsReady())
+            village.ReleaseGraveyardRoutes();
+    }
+
+    /// <summary>Attaches the live sanctuary scheduler to the current world's existing actors.</summary>
+    public void AttachGraveyardRoutes()
+    {
+        if (IsReady())
+            village.AttachGraveyardRoutes();
+    }
+
+    /// <summary>Attaches the live exploration scheduler to the current world's existing actors.</summary>
+    public void AttachExploreRoutes()
+    {
+        if (IsReady())
+            village.AttachExploreRoutes();
+    }
+
+    /// <summary>Releases current exploration movement while preserving its durable intent.</summary>
+    public void ReleaseExploreRoutes()
+    {
+        if (IsReady())
+            village.ReleaseExploreRoutes();
+    }
+
+    /// <summary>Transfers gathering camera ownership to the existing Home scene.</summary>
+    /// <param name="visible">Whether the battle entrance owns the camera.</param>
+    public void FocusGathering(bool visible)
+    {
+        context.FocusGathering(visible);
+    }
+
+    /// <summary>Reads the existing scene's deployment presentation without duplicating its state.</summary>
+    /// <returns>Whether the camp is currently used for deployment.</returns>
+    public bool IsGatheringPresented()
+    {
+        return context.IsGatheringPresented();
+    }
+
+    /// <summary>Completes the original camp camera transition without changing party data.</summary>
+    public void FinishGathering()
+    {
+        context.FinishGathering();
     }
 
     /// <summary>Resets the cross-instance gate even when domain reload is disabled.</summary>
@@ -318,7 +461,7 @@ public sealed class HomeRuntime : GameRuntime
                     context = candidate;
                 }
 
-                if (!context || !entity.InitializeActors(context.CreateActorDefinitions()))
+                if (!context || !entity.InitializeActors(context.CreateActorDefinitions(entity)))
                 {
                     Debug.LogError("MINIWOW_TOWN_BINDINGS_INVALID");
 

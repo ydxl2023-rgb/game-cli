@@ -346,9 +346,14 @@ namespace Oathx.Core
             // bundle 自动释放延迟由 XAppConfigure.bundleAutoReleaseTime 控制（默认 60s）：
             // 传 0 会在每次加载后立刻卸载 bundle 壳，下一波加载又被迫重新 LoadFromFile，
             // 造成高频卸载/重载抖动；壳本身只占少量内存，驻留换取加载平稳。
-            XRes.Initialize(source, conf.bundleAutoReleaseTime, config);
+            if (!XRes.Initialize(source, conf.bundleAutoReleaseTime, config))
+            {
+                isBreaking = true;
+                Debug.LogError("Application resource index initialization failed.");
+                yield break;
+            }
 
-            if (conf.bundleSource == AppBundleSource.Local)
+            if (conf.bundleSource == AppBundleSource.Local || !conf.hotfix)
             {
                 launcher.UpdateProgress(1.0f,
                     HotfixStatus.HotfixSucceed.ToString());

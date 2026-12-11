@@ -1,0 +1,39 @@
+{
+  "rawFailure": {
+    "path": "client\\Library\\GameCLI\\MultiPartyBattle\\member-hud-initial-native-errors.json",
+    "sha256": "bb535db5f58101479654742e3a8a59019160fe28c15a1af3ba85fc15493db70a",
+    "total": 30,
+    "uniqueMaskInstances": 15,
+    "onEnable": 15,
+    "onDisable": 15
+  },
+  "mainReadOnlyReview": {
+    "explicitCanvasRendererDependency": true,
+    "typed15MaskGuard": true,
+    "hashGuard": true,
+    "onlyAddMissing": true,
+    "nativeUIValidation": "M pending new lifecycle/Play"
+  },
+  "sourceHashes": [
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleMemberMask.cs",
+      "sha256": "67705130656a2dafdb3b021cf6b894db360f8e14982b0aca1d950dd78824827a"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowPartyBattleSetup.cs",
+      "sha256": "7a2a695d8391001a0ab25b6789efe93c4e99b08cab7718de32fee28f1ab513b4"
+    },
+    {
+      "path": "client/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Graphic.cs",
+      "sha256": "c23b303effecdb6693f791cbbe703f0c368fd92b1443934ae90d4d97c21dd9b0"
+    },
+    {
+      "path": "client/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Image.cs",
+      "sha256": "351dd72516d240f5722c55f72f8e95a0a92cf71e83358bbc922eee47bdb78502"
+    },
+    {
+      "path": "client/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Mask.cs",
+      "sha256": "03b8fc34fdbb5995767ec9bac537ae3d978f5104923699e075e599ebdfe215d3"
+    }
+  ]
+}

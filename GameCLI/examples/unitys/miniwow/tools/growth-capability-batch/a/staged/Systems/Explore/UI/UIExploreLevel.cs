@@ -1,0 +1,156 @@
+using System.Linq;
+using Oathx.Widget;
+using UnityEngine.UI;
+
+/// <summary>Requests the level popup from the real exploration map.</summary>
+public sealed class ReqExploreLevelOpen : UIRequestEvent
+{
+    /// <summary>Original area displayed by the map.</summary>
+    public int areaId
+    { get; set; }
+}
+
+/// <summary>Requests one manual transition frozen by the displayed current row.</summary>
+public sealed class ReqExploreLevelUpgrade : UIRequestEvent
+{
+    /// <summary>Original area displayed by the popup.</summary>
+    public int areaId
+    { get; set; }
+
+    /// <summary>Actual displayed current configuration identity.</summary>
+    public int currentId
+    { get; set; }
+}
+
+/// <summary>Closes the original exploration-level popup without spending anything.</summary>
+public sealed class ReqExploreLevelClose : UIRequestEvent { }
+
+/// <summary>Closes only the original success overlay.</summary>
+public sealed class ReqExploreLevelTipsClose : UIRequestEvent { }
+
+/// <summary>Opens the original horn supply popup from the actual map strength control.</summary>
+public sealed class ReqExploreHornOpen : UIRequestEvent { }
+
+/// <summary>Requests one actual bundle with a stable receipt identity.</summary>
+public sealed class ReqExploreHornBuy : UIRequestEvent
+{
+    /// <summary>Actual click identity used by the existing village transaction.</summary>
+    public string purchaseId
+    { get; set; }
+}
+
+/// <summary>Closes the supply popup without changing the existing inventory or timer.</summary>
+public sealed class ReqExploreHornClose : UIRequestEvent { }
+
+/// <summary>Dismisses the original actual-reward overlay.</summary>
+public sealed class ReqExploreHornRewardClose : UIRequestEvent { }
+
+/// <summary>Projects original current/next levels, cost and quality weights from actual state.</summary>
+[Config("Assets/Data/Widgets/Explore/UIExploreLevel.prefab", WidgetLayer.dialog, cacheWidget: false)]
+public sealed class UIExploreLevel : UIWidget<VMExploreLevel>
+{
+    /// <summary>Original current row frozen by the current real button projection.</summary>
+    private int currentId;
+
+    /// <summary>Original displayed map area.</summary>
+    private int areaId;
+
+    /// <summary>Reads the area for ordinary inventory or progress refreshes.</summary>
+    /// <returns>Original displayed area.</returns>
+    public int ReadArea()
+    {
+        return areaId;
+    }
+
+    /// <summary>Projects current inventory and both genuine configuration rows.</summary>
+    /// <param name="explore">Existing level rule owner.</param>
+    /// <param name="village">Current authoritative village aggregate.</param>
+    /// <param name="area">Original map area.</param>
+    /// <returns>Whether the current popup accepted the real state projection.</returns>
+    public bool Invalidate(ExploreEntity explore, HomeVillageEntity village, int area)
+    {
+        if (!vm)
+            return false;
+
+        var current = explore.ReadLevel(village.Snapshot(), area);
+        var next = explore.NextLevel(current);
+        areaId = area;
+        currentId = current.ID;
+        vm.CurrentLevel = current.Level.ToString();
+        vm.NextLevel = next == null ? string.Empty : next.Level.ToString();
+        vm.NextLevelVisible = next != null;
+        vm.CostIcon = Config.Excel.homeBuildingItemConfig[current.CostItemID].IconPath;
+        vm.CostFrame = Config.Excel.homeBuildingItemConfig[current.CostItemID].QualityFramePath;
+        long balance = village.Count(current.CostItemID);
+        vm.Cost = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_COST),
+            ExploreNumberText.Format(balance), current.CostAmount);
+        if (balance < current.CostAmount)
+            vm.Cost = "<color=#ff0000>" + vm.Cost + "</color>";
+        vm.Feedback = next != null && !current.AllowUpgrade
+            ? CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_LIMIT) : string.Empty;
+
+        if (vm.Probabilities == null)
+        {
+            var rows = new VList<VMExploreProbability>();
+            for (int quality = 0; quality < current.QualityWeights.Count; quality++)
+                rows.Add(new VMExploreProbability());
+
+            vm.Probabilities = rows;
+        }
+        float total = current.QualityWeights.Sum();
+        float nextTotal = next == null ? 0 : next.QualityWeights.Sum();
+        for (int quality = 0; quality < current.QualityWeights.Count; quality++)
+        {
+            var row = vm.Probabilities[quality];
+            row.CurrentProbability = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_PROBABILITY),
+                total > 0 ? current.QualityWeights[quality] * 100f / total : 0f);
+            row.NextProbability = nextTotal > 0
+                ? string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_LEVEL_PROBABILITY),
+                    next.QualityWeights[quality] * 100f / nextTotal) : string.Empty;
+            row.NextVisible = next != null;
+        }
+
+        return true;
+    }
+
+    /// <summary>Shows the real rejected transaction without inventing a level change.</summary>
+    /// <param name="status">Actual aggregate transaction status.</param>
+    /// <returns>Whether the current popup displayed the actual result.</returns>
+    public bool ShowFeedback(ExploreUpgradeStatus status)
+    {
+        if (!vm)
+            return false;
+
+        int textId = status == ExploreUpgradeStatus.MaxLevel ? Config.Excel.TEXT_EXPLORE_LEVEL_MAX
+            : status == ExploreUpgradeStatus.Insufficient ? Config.Excel.TEXT_EXPLORE_LEVEL_INSUFFICIENT
+            : status == ExploreUpgradeStatus.Stale ? Config.Excel.TEXT_EXPLORE_LEVEL_CHANGED
+            : Config.Excel.TEXT_EXPLORE_LEVEL_LIMIT;
+        var current = Config.Excel.exploreLevelConfig[currentId];
+        string itemName = CommonText.Get(Config.Excel.homeBuildingItemConfig[current.CostItemID].NameTextID);
+        vm.Feedback = string.Format(CommonText.Get(textId), itemName);
+
+        return true;
+    }
+
+    /// <summary>Binds only player intentions; opening or closing never submits an upgrade.</summary>
+    /// <returns>Whether the original controls were bound.</returns>
+    protected override bool Bind()
+    {
+        vm.CloseClick = Send<ReqExploreLevelClose>;
+        vm.UpgradeClick = OnUpgrade;
+
+        return true;
+    }
+
+    /// <summary>Freezes the current projection for the transaction's duplicate/stale check.</summary>
+    /// <param name="button">Actual raycast upgrade button.</param>
+    /// <returns>Whether the intention was sent.</returns>
+    private bool OnUpgrade(Button button)
+    {
+        return Send(new ReqExploreLevelUpgrade
+        {
+            areaId = areaId,
+            currentId = currentId
+        });
+    }
+}

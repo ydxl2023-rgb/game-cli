@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-30",
+  "tool": "ILSpy 9.1.0.7988",
+  "hostRuntime": "Microsoft.NETCore.App 10.0.5; DOTNET_ROLL_FORWARD=Major",
+  "output": "research/code-study/managed/decompiled",
+  "assemblies": [
+    {
+      "input": "hotupdate.dll",
+      "outputFolder": "HotUpdate",
+      "exitCode": 0,
+      "csFiles": 4239,
+      "log": "research\\code-study\\managed\\regenerated-20261130-HotUpdate.log"
+    },
+    {
+      "input": "mscorlib.dll",
+      "outputFolder": "mscorlib",
+      "exitCode": 0,
+      "csFiles": 1315,
+      "log": "research\\code-study\\managed\\regenerated-20261130-mscorlib.log"
+    },
+    {
+      "input": "system.dll",
+      "outputFolder": "system",
+      "exitCode": 0,
+      "csFiles": 375,
+      "log": "research\\code-study\\managed\\regenerated-20261130-system.log"
+    },
+    {
+      "input": "system.core.dll",
+      "outputFolder": "system.core",
+      "exitCode": 0,
+      "csFiles": 23,
+      "log": "research\\code-study\\managed\\regenerated-20261130-system.core.log"
+    },
+    {
+      "input": "unitask.dll",
+      "outputFolder": "unitask",
+      "exitCode": 0,
+      "csFiles": 226,
+      "log": "research\\code-study\\managed\\regenerated-20261130-unitask.log"
+    }
+  ],
+  "note": "Static decompilation only. No game code execution, recompile validation or Unity import.",
+  "validation": {
+    "assemblies": [
+      {
+        "assembly": "HotUpdate",
+        "csFiles": 4239,
+        "lines": 307421,
+        "errorDecompilingMarkers": 0,
+        "unknownResultTypeComments": 4860,
+        "fileCountMatchesHistorical": true
+      },
+      {
+        "assembly": "mscorlib",
+        "csFiles": 1315,
+        "lines": 182161,
+        "errorDecompilingMarkers": 0,
+        "unknownResultTypeComments": 0,
+        "fileCountMatchesHistorical": true
+      },
+      {
+        "assembly": "system",
+        "csFiles": 375,
+        "lines": 54298,
+        "errorDecompilingMarkers": 0,
+        "unknownResultTypeComments": 36,
+        "fileCountMatchesHistorical": true
+      },
+      {
+        "assembly": "system.core",
+        "csFiles": 23,
+        "lines": 6418,
+        "errorDecompilingMarkers": 0,
+        "unknownResultTypeComments": 0,
+        "fileCountMatchesHistorical": true
+      },
+      {
+        "assembly": "unitask",
+        "csFiles": 226,
+        "lines": 23873,
+        "errorDecompilingMarkers": 0,
+        "unknownResultTypeComments": 105,
+        "fileCountMatchesHistorical": true
+      }
+    ],
+    "battleEntryFiles": [
+      {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Battle/BattleStateMachine.cs",
+        "exists": true
+      },
+      {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Battle/BattleUtility.cs",
+        "exists": true
+      },
+      {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Battle/BattleCharacterEntity.cs",
+        "exists": true
+      },
+      {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Battle/BattleBuff.cs",
+        "exists": true
+      },
+      {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Dungeon/GroupBattleController.cs",
+        "exists": true
+      },
+      {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/DungeonProxy.cs",
+        "exists": true
+      }
+    ],
+    "historicalConfigSourceHashesCompared": 766,
+    "historicalConfigSourceHashDifferences": [],
+    "note": "Decompiler diagnostics remain in generated C#. No Unity runtime or recompilation validation."
+  }
+}

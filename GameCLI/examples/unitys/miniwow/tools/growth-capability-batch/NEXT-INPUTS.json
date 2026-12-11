@@ -1,0 +1,43 @@
+{
+  "scope": "后继工作的真实输入索引；本轮不启动后继、不替换当前用户档",
+  "freshProtectionRequired": true,
+  "candidateNotFreshSixChaptersAccepted": true,
+  "fixturesAreNotNaturalInputs": true,
+  "inputs": [
+    {
+      "key": "original-legal-start",
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261206-184623-party-dungeon-natural/337-60756-claimed-natural-preferences.json",
+      "bytes": 291353,
+      "sha256": "b2373e00a48897b89fed51726c7cd239ead2fcc9ad7dd9b6e1f97e06fbd7d425",
+      "origin": "真实101004/60756收据、83003×1；未制造绿武。"
+    },
+    {
+      "key": "hero139-first-green-weapon",
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-175625-party-growth-first-weapon-hero139/growth-legitimate-first-weapon-complete-natural-preferences.json",
+      "bytes": 291791,
+      "sha256": "86ca05814d43d069f09909db99ef85b72f72ef232284047c5f9590f293840360",
+      "origin": "139/110104真实制造交易及60860..60862手领；与125是独立起源运行，不拼材料。"
+    },
+    {
+      "key": "hero125-first-green-weapon",
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-181906-party-growth-first-weapon-hero125/growth-legitimate-first-weapon-complete-natural-preferences.json",
+      "bytes": 291791,
+      "sha256": "54ff47ee2086a85d72261f675e82be12994a54b6d3ab708354947e50e290ff35",
+      "origin": "125/110101真实制造交易及手领；不代表同档两把。"
+    },
+    {
+      "key": "natural-green-complete",
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-184220-party-growth-green-dungeon-hero139/051-60758-actual-hand-claimed-natural-preferences.json",
+      "bytes": 531993,
+      "sha256": "57e7d1eac0f0fbf719fef14bb8518408ec8366a4256cfdcf8158d6858304fb82",
+      "origin": "真实普通→绿色201002、胜利回城交税、事件手领奖及60758手领。"
+    },
+    {
+      "key": "natural-hospital-upgrade-medicine",
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-190742-party-growth-hospital-level2-service-hero139/actual-hospital-level2-and-legally-produced-medicine-natural-preferences.json",
+      "bytes": 532241,
+      "sha256": "b342170e7cbfb864fb0c4967573ad6bf242d218e25d76accb906e458020f7b54",
+      "origin": "医院1→2和合法生产药品；在仅改血量/恢复/截止的声明伤员夹具之前。"
+    }
+  ]
+}

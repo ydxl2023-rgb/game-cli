@@ -1,0 +1,398 @@
+{
+  "mechanism": "UIHeroHeadPro.SetHero -> HeroProxy.GetHeroStarAndTier -> HeroStar.tier",
+  "maxTierStar": 3,
+  "formula": {
+    "starCount": "(totalStar - 1) % MaxTierStar + 1",
+    "tier": "(totalStar - 1) / MaxTierStar + 1"
+  },
+  "heroes": [
+    {
+      "ID": 125,
+      "InitialStar": 1
+    },
+    {
+      "ID": 126,
+      "InitialStar": 1
+    },
+    {
+      "ID": 127,
+      "InitialStar": 1
+    },
+    {
+      "ID": 128,
+      "InitialStar": 2
+    },
+    {
+      "ID": 129,
+      "InitialStar": 1
+    },
+    {
+      "ID": 130,
+      "InitialStar": 1
+    },
+    {
+      "ID": 131,
+      "InitialStar": 1
+    },
+    {
+      "ID": 132,
+      "InitialStar": 2
+    },
+    {
+      "ID": 133,
+      "InitialStar": 1
+    },
+    {
+      "ID": 134,
+      "InitialStar": 1
+    },
+    {
+      "ID": 135,
+      "InitialStar": 1
+    },
+    {
+      "ID": 136,
+      "InitialStar": 2
+    },
+    {
+      "ID": 137,
+      "InitialStar": 1
+    },
+    {
+      "ID": 138,
+      "InitialStar": 1
+    },
+    {
+      "ID": 139,
+      "InitialStar": 1
+    },
+    {
+      "ID": 140,
+      "InitialStar": 2
+    },
+    {
+      "ID": 141,
+      "InitialStar": 1
+    },
+    {
+      "ID": 142,
+      "InitialStar": 1
+    },
+    {
+      "ID": 143,
+      "InitialStar": 1
+    },
+    {
+      "ID": 144,
+      "InitialStar": 2
+    },
+    {
+      "ID": 145,
+      "InitialStar": 3
+    },
+    {
+      "ID": 146,
+      "InitialStar": 3
+    },
+    {
+      "ID": 147,
+      "InitialStar": 3
+    },
+    {
+      "ID": 148,
+      "InitialStar": 3
+    },
+    {
+      "ID": 149,
+      "InitialStar": 3
+    },
+    {
+      "ID": 150,
+      "InitialStar": 3
+    },
+    {
+      "ID": 151,
+      "InitialStar": 3
+    },
+    {
+      "ID": 152,
+      "InitialStar": 3
+    },
+    {
+      "ID": 153,
+      "InitialStar": 3
+    },
+    {
+      "ID": 154,
+      "InitialStar": 3
+    },
+    {
+      "ID": 155,
+      "InitialStar": 2
+    },
+    {
+      "ID": 156,
+      "InitialStar": 2
+    },
+    {
+      "ID": 157,
+      "InitialStar": 3
+    },
+    {
+      "ID": 158,
+      "InitialStar": 3
+    },
+    {
+      "ID": 159,
+      "InitialStar": 3
+    },
+    {
+      "ID": 160,
+      "InitialStar": 3
+    },
+    {
+      "ID": 161,
+      "InitialStar": 3
+    },
+    {
+      "ID": 162,
+      "InitialStar": 3
+    },
+    {
+      "ID": 163,
+      "InitialStar": 3
+    },
+    {
+      "ID": 164,
+      "InitialStar": 3
+    },
+    {
+      "ID": 165,
+      "InitialStar": 3
+    },
+    {
+      "ID": 166,
+      "InitialStar": 3
+    },
+    {
+      "ID": 167,
+      "InitialStar": 3
+    },
+    {
+      "ID": 168,
+      "InitialStar": 3
+    },
+    {
+      "ID": 169,
+      "InitialStar": 3
+    },
+    {
+      "ID": 170,
+      "InitialStar": 3
+    },
+    {
+      "ID": 171,
+      "InitialStar": 3
+    },
+    {
+      "ID": 172,
+      "InitialStar": 2
+    },
+    {
+      "ID": 173,
+      "InitialStar": 2
+    },
+    {
+      "ID": 174,
+      "InitialStar": 2
+    },
+    {
+      "ID": 175,
+      "InitialStar": 2
+    },
+    {
+      "ID": 176,
+      "InitialStar": 2
+    },
+    {
+      "ID": 177,
+      "InitialStar": 2
+    },
+    {
+      "ID": 178,
+      "InitialStar": 2
+    },
+    {
+      "ID": 179,
+      "InitialStar": 2
+    },
+    {
+      "ID": 180,
+      "InitialStar": 2
+    },
+    {
+      "ID": 181,
+      "InitialStar": 2
+    }
+  ],
+  "assets": [
+    {
+      "tier": 1,
+      "controllerPage": "1",
+      "url": "ui://g1d8o2bxppaebk343x",
+      "source": "extracted-resources/fairygui/Common/images/common_icon_10.png",
+      "sourceSha256": "fe5afa1b6d78c4e57cb6197691d8c5ad5bfd8f389909ddf4d51d6a974323ee74",
+      "nativeSize": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "MapStarTier1.png",
+      "sha256": "47ee2d03eac23593642bd53c9848288522da36c696f1b3f9569813df55ee7055"
+    },
+    {
+      "tier": 2,
+      "controllerPage": "10",
+      "url": "ui://g1d8o2bxlg48bk34pu",
+      "source": "extracted-resources/fairygui/Common/images/common_icon_10_4.png",
+      "sourceSha256": "942640484ff266fd46f6a32df8602a78ffcc5df9dce8085148438af9bd74ae05",
+      "nativeSize": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "MapStarTier2.png",
+      "sha256": "89d4a90f68c6a3412600fad5233e54af8ff44b494827181c48c178f6d40b6918"
+    },
+    {
+      "tier": 3,
+      "controllerPage": "2",
+      "url": "ui://g1d8o2bx9l26bk344l",
+      "source": "extracted-resources/fairygui/Common/images/common_icon_10_0.png",
+      "sourceSha256": "c2bcfde39a7485523c44c57023ec87cc736251020874f6b5fe17fe1fff6730ca",
+      "nativeSize": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "MapStarTier3.png",
+      "sha256": "05130188228f81c7b050f8976d887e6bab5034a45886ef87167abfbbe946caad"
+    },
+    {
+      "tier": 4,
+      "controllerPage": "8",
+      "url": "ui://g1d8o2bxu8iybk34ca",
+      "source": "extracted-resources/fairygui/Common/images/common_icon_10_1.png",
+      "sourceSha256": "3bed49fdb0699a2660b2e295e196220be3276da3c6603288bfe2c9233342aab7",
+      "nativeSize": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "MapStarTier4.png",
+      "sha256": "89f53a729f73dceb504f4382718a63ee85f583e85781bf85bcb3ed91f042e019"
+    },
+    {
+      "tier": 5,
+      "controllerPage": "9",
+      "url": "ui://g1d8o2bxu8iybk34c9",
+      "source": "extracted-resources/fairygui/Common/images/common_icon_10_2.png",
+      "sourceSha256": "952df1cf7314fd4c7ea264994ccd778df9331161f2ec1f593c76ddd47313850d",
+      "nativeSize": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "MapStarTier5.png",
+      "sha256": "6d706e38a9f62e0957c64fd6dc44e7ae43ca8b2e8dd001184307a9c85279ddf0"
+    },
+    {
+      "tier": 6,
+      "controllerPage": "11",
+      "url": "ui://g1d8o2bxlg48bk34pv",
+      "source": "extracted-resources/fairygui/Common/images/common_icon_10_5.png",
+      "sourceSha256": "3d060ae7ae830ef9aaf50c36b23e702a7a88f0b569d0d59d9d510b7655091dbf",
+      "nativeSize": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "MapStarTier6.png",
+      "sha256": "c48c257caa80c7b273278145fbc00f8dbbe79f693ccd2adfa2a153502619f1bc"
+    },
+    {
+      "tier": 7,
+      "controllerPage": "12",
+      "url": "ui://g1d8o2bxlg48bk34pw",
+      "source": "extracted-resources/fairygui/Common/images/common_icon_10_6.png",
+      "sourceSha256": "651cea1c2bbc0c84b1380ae90fb3a31d1a9afd400cb8c804f50ce25e4e96a1ef",
+      "nativeSize": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "MapStarTier7.png",
+      "sha256": "a8889633a077190b789a24c28c6efcfb8097865ec197a1ac32149ef8702d4520"
+    },
+    {
+      "tier": 8,
+      "controllerPage": "13",
+      "url": "ui://g1d8o2bxlg48bk34px",
+      "source": "extracted-resources/fairygui/Common/images/common_icon_10_7.png",
+      "sourceSha256": "331ef36a725a1e7ed82fada4fcaeba7b18e4070ead1b40aae42c36fe5ba46488",
+      "nativeSize": [
+        40,
+        40
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "output": "MapStarTier8.png",
+      "sha256": "527875b261ccab66f30497552d969cf1e54fa9b9fa1517d4391665d8e794bae1"
+    }
+  ],
+  "starList": {
+    "position": [
+      9,
+      119
+    ],
+    "size": [
+      100,
+      40
+    ],
+    "columnGap": -12
+  },
+  "heroHeadInDispatch": {
+    "position": [
+      -5,
+      -14
+    ],
+    "scale": 0.6000000238418579,
+    "sourceSize": [
+      160,
+      160
+    ]
+  }
+}

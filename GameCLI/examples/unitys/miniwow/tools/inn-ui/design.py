@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,shutil,hashlib
 ROOT=Path(__file__).resolve().parents[2]; OUT=Path(__file__).parent
-layout=json.loads((ROOT/'tools/hospital-ui/UIHomeHospital.json').read_text(encoding='utf8'))
+layout=json.loads((ROOT/'tools/hospital-ui/UIHospital.json').read_text(encoding='utf8'))
 layout['uiName']='UIInn'; root=layout['nodes'][0];root['id']=root['name']='UIInn'
 common=json.loads((ROOT/'client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes').read_text())['data']
 lang=json.loads((ROOT/'client/Assets/Data/Jsons/Excels/LanguageConfig.bytes').read_text())['data']
@@ -34,7 +34,7 @@ root['children']=retained
 for n in traverse(root):
  if n['name'] in ['Gem','TaskText']: n['text']['color']='#F7E7C4'
  if n['name'] in ['RestLabel','RepairCost','ClaimLabel']: n['text']['color']='#392B20'
-manifest=json.loads((ROOT/'tools/hospital-ui/UIHomeHospital.materials.json').read_text())
+manifest=json.loads((ROOT/'tools/hospital-ui/UIHospital.materials.json').read_text())
 manifest['uiName']='UIInn'
 imports=[]
 for a in manifest['assets']:

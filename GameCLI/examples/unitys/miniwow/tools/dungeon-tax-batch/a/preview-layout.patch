@@ -1,0 +1,174 @@
+diff --git a/client/Assets/Editor/MiniwowRandomBattleUiSetup.cs b/client/Assets/Editor/MiniwowRandomBattleUiSetup.cs
+index 4d0ef2d..e02b70a 100644
+--- a/client/Assets/Editor/MiniwowRandomBattleUiSetup.cs
++++ b/client/Assets/Editor/MiniwowRandomBattleUiSetup.cs
+@@ -155,11 +155,13 @@ public static class MiniwowRandomBattleUiSetup
+                 Picture(name, content, row, sprites[(string)row["sourceName"]]);
+             }
+             var nameLabel = Caption("RandomBattleName", content, Child(popupSource, "Name"));
++            ApplyBattleNameStyle(nameLabel, Child(popupSource, "Name"));
+             var description = Rect("SupportedEventReward", content);
+             description.anchoredPosition = new Vector2(125, -808) * units;
+             description.sizeDelta = new Vector2(476, 113) * units;
+             var descriptionLabel = description.gameObject.AddComponent<Text>();
+             Style(descriptionLabel, 24);
++            ApplyRewardStyle(descriptionLabel, Child(popupSource, "n10"));
+             descriptionLabel.text = Text(Config.Excel.TEXT_RANDOM_DUNGEON_REWARD);
+             descriptionLabel.alignment = TextAnchor.MiddleCenter;
+             var sourceButton = source["components"].Single(item => (string)item["name"] == "CommonButtonBig");
+@@ -173,6 +175,7 @@ public static class MiniwowRandomBattleUiSetup
+             var costLabel = Caption("RandomHornCost", button, Child(sourceButton, "title"));
+             costLabel.fontSize = 30;
+             costLabel.rectTransform.sizeDelta = new Vector2(260, 100) * units;
++            ApplyCostStyle(costLabel, Child(sourceButton, "title"));
+             var entry = popup.gameObject.AddComponent<BattleRandomEntranceView>();
+             Click(button, entry.Gather);
+             var closeRow = Child(popupSource, "CloseBtn");
+@@ -274,6 +277,60 @@ public static class MiniwowRandomBattleUiSetup
+         return evidence.ToString();
+     }
+ 
++    /// <summary>Restores only the original preview layout and readable source caption styles.</summary>
++    /// <param name="dryRun">Whether to report the source correction without saving the prefab.</param>
++    /// <returns>Original position and title-format evidence for this narrow correction.</returns>
++    public static string RepairLayout(bool dryRun)
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        var source = JObject.Parse(File.ReadAllText(sourcePath));
++        var popup = source["components"].Single(item => (string)item["name"] == "BossEntrancePage");
++        var titleSource = Child(popup, "Name");
++        var asset = AssetDatabase.LoadAssetAtPath<GameObject>(page);
++        var current = asset.GetComponentsInChildren<SkeletonGraphic>(true)
++            .Single(item => item.name == "PreviewMonster90001");
++        var position = PreviewPosition();
++        var evidence = new JObject
++        {
++            ["dryRun"] = dryRun,
++            ["source"] = "UIBossEntranceView.InitBoss / UIUtils.ShowSpine / BossEntrancePage.Name",
++            ["oldPosition"] = new JArray(current.rectTransform.anchoredPosition.x,
++                current.rectTransform.anchoredPosition.y),
++            ["correctedPosition"] = new JArray(position.x, position.y),
++            ["sourceTitle"] = titleSource.DeepClone(),
++            ["sourceRewardCaption"] = Child(popup, "n10").DeepClone(),
++            ["drawOrder"] = "Boss before n20 title ribbon, then Name"
++        };
++
++        if (dryRun)
++            return evidence.ToString();
++
++        var root = PrefabUtility.LoadPrefabContents(page);
++        try
++        {
++            var graphic = root.GetComponentsInChildren<SkeletonGraphic>(true)
++                .Single(item => item.name == "PreviewMonster90001");
++            graphic.rectTransform.anchoredPosition = position;
++            var banner = graphic.transform.parent.Cast<Transform>().Single(item => item.name == "n20");
++            graphic.transform.SetSiblingIndex(banner.GetSiblingIndex());
++            var title = root.GetComponentsInChildren<Text>(true).Single(item => item.name == "RandomBattleName");
++            ApplyBattleNameStyle(title, titleSource);
++            var reward = root.GetComponentsInChildren<Text>(true).Single(item => item.name == "SupportedEventReward");
++            ApplyRewardStyle(reward, Child(popup, "n10"));
++            var buttonSource = source["components"].Single(item => (string)item["name"] == "CommonButtonBig");
++            var cost = root.GetComponentsInChildren<Text>(true).Single(item => item.name == "RandomHornCost");
++            ApplyCostStyle(cost, Child(buttonSource, "title"));
++            PrefabUtility.SaveAsPrefabAsset(root, page);
++        }
++        finally
++        {
++            PrefabUtility.UnloadPrefabContents(root);
++        }
++        AssetDatabase.SaveAssets();
++
++        return evidence.ToString();
++    }
++
+     /// <summary>Executes the existing queued authoring pattern only during exclusive edit mode.</summary>
+     private static void OnUpdate()
+     {
+@@ -293,7 +350,9 @@ public static class MiniwowRandomBattleUiSetup
+         try
+         {
+             bool preview = operation == "preview" || operation == "preview-plan";
+-            string output = preview ? RepairPreview(operation == "preview-plan") : Install(operation == "plan");
++            bool layout = operation == "layout" || operation == "layout-plan";
++            string output = layout ? RepairLayout(operation == "layout-plan")
++                : preview ? RepairPreview(operation == "preview-plan") : Install(operation == "plan");
+             File.WriteAllText(result, output);
+         }
+         catch (Exception error)
+@@ -466,11 +525,66 @@ public static class MiniwowRandomBattleUiSetup
+         return sourceScale * units / (graphic.skeletonDataAsset.scale * pixelsPerUnit);
+     }
+ 
++    /// <summary>Preserves the source graph coordinate and the actual configured upward model translation.</summary>
++    /// <returns>The original graph position plus its ShowSpine local offset in canvas units.</returns>
++    private static Vector2 PreviewPosition()
++    {
++        var source = JObject.Parse(File.ReadAllText(sourcePath));
++        var popup = source["components"].Single(item => (string)item["name"] == "BossEntrancePage");
++        var graph = Child(popup, "Boss");
++        var original = JObject.Parse(File.ReadAllText(
++            "../tools/next-capability-batch/a/material-dungeon-resource-inventory.json"));
++        float offset = (float)original["sourceBattle"]["Transform"][0];
++
++        return new Vector2((float)graph["x"], -(float)graph["y"] + offset) * units;
++    }
++
++    /// <summary>Uses the original title font, color, alignment and auto-sized single-line rectangle.</summary>
++    /// <param name="label">The actual original battle-name caption.</param>
++    /// <param name="source">Decoded BossEntrancePage.Name geometry and text format.</param>
++    private static void ApplyBattleNameStyle(Text label, JToken source)
++    {
++        var format = source["textFormat"];
++        label.font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
++        label.fontSize = Mathf.RoundToInt((float)format["size"] * units);
++        var color = format["color"];
++        label.color = new Color32((byte)color[0], (byte)color[1], (byte)color[2], (byte)color[3]);
++        label.alignment = (TextAnchor)((int)format["vertical"] * 3 + (int)format["align"]);
++        label.horizontalOverflow = HorizontalWrapMode.Overflow;
++        label.verticalOverflow = VerticalWrapMode.Overflow;
++        var fitter = label.GetComponent<ContentSizeFitter>();
++        if (!fitter)
++            fitter = label.gameObject.AddComponent<ContentSizeFitter>();
++
++        fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
++        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
++    }
++
++    /// <summary>Uses the source parchment caption contrast for the approved event-reward description.</summary>
++    /// <param name="label">The product reward description with its existing rectangle and wrapping.</param>
++    /// <param name="source">Original BossEntrancePage.n10 caption format.</param>
++    private static void ApplyRewardStyle(Text label, JToken source)
++    {
++        label.font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
++        var color = source["textFormat"]["color"];
++        label.color = new Color32((byte)color[0], (byte)color[1], (byte)color[2], (byte)color[3]);
++    }
++
++    /// <summary>Uses the source button font and white caption without expanding the combined cost text.</summary>
++    /// <param name="label">The existing combined cost and balance caption.</param>
++    /// <param name="source">Original CommonButtonBig.title format.</param>
++    private static void ApplyCostStyle(Text label, JToken source)
++    {
++        label.font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
++        var color = source["textFormat"]["color"];
++        label.color = new Color32((byte)color[0], (byte)color[1], (byte)color[2], (byte)color[3]);
++    }
++
+     /// <summary>Uses the existing source boar skeleton exclusively as the90001 entrance preview.</summary>
+     private static void AddPreview(RectTransform owner)
+     {
+         var rect = Rect("PreviewMonster90001", owner);
+-        rect.anchoredPosition = new Vector2(360, -704) * units;
++        rect.anchoredPosition = PreviewPosition();
+         var graphic = rect.gameObject.AddComponent<SkeletonGraphic>();
+         graphic.skeletonDataAsset = AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>(
+             "Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Skeleton.asset");
+@@ -482,6 +596,6 @@ public static class MiniwowRandomBattleUiSetup
+         graphic.Initialize(true);
+         float scale = PreviewScale(graphic);
+         rect.localScale = new Vector3(-scale, scale, scale);
+-        rect.SetSiblingIndex(3);
++        rect.SetSiblingIndex(2);
+     }
+ }

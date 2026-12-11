@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using System.Collections;
 using Oathx.Core;
 using Oathx.Entity;
@@ -7,6 +9,12 @@ using UnityEngine;
 /// <summary>Owns hospital interaction, production presentation and treatment scheduling.</summary>
 public sealed class HospitalSystem : RuntimeSystem
 {
+    /// <summary>Actual scene presentation currently permitted to request one hospital collection.</summary>
+    private HospitalIncomePresentationRequested incomeFlight;
+
+    /// <summary>Task guide owning the current hospital walk until arrival or cancellation.</summary>
+    private TaskPresentationAction navigation;
+
     /// <summary>Owned treatment clock, stopped with this system.</summary>
     private Coroutine treatment;
 
@@ -14,40 +22,117 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <returns>Whether subscriptions were installed.</returns>
     public override bool OnActive()
     {
-        Subscribe<ReqHomeHospitalVisit>(OnHospitalVisit);
+        Subscribe<ReqHospitalVisit>(OnHospitalVisit);
         Subscribe<HomeHospitalArrived>(OnHospitalArrived);
-        Subscribe<ReqHomeHospitalRepair>(OnHospitalRepair);
-        Subscribe<ReqHomeHospitalCraft>(OnHospitalCraft);
-        Subscribe<ReqHomeHospitalClose>(OnHospitalClose);
+        Subscribe<ReqHospitalRepair>(OnHospitalRepair);
+        Subscribe<ReqHospitalCraft>(OnHospitalCraft);
+        Subscribe<ReqHospitalClose>(OnHospitalClose);
         Subscribe<HomeMainRequested>(OnMainRequested);
-        Subscribe<ReqHomeHospitalClaim>(OnHospitalClaim);
+        Subscribe<ReqHospitalClaim>(OnHospitalClaim);
+        Subscribe<ReqHospitalUpgrade>(OnUpgrade);
+        Subscribe<ReqHospitalUpgradeGo>(OnUpgradeGo);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
+        Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
+        Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HomeSessionAvailable>(OnSessionAvailable);
         Subscribe<HomeSessionClosing>(OnSessionClosing);
-        Subscribe<HospitalPatientArrived>(OnPatientArrived);
+        Subscribe<HospitalHeroArrived>(OnPatientArrived);
+        Subscribe<ReqHospitalRefresh>(OnRefresh);
+        Subscribe<ReqHospitalAuto>(OnAutomatic);
+        Subscribe<ReqHospitalMaterialBubbleClose>(OnMaterialBubbleClose);
+        Subscribe<ReqHospitalMaterialSource>(OnMaterialSource);
+        Subscribe<HospitalIncomeEntered>(OnIncomeEntered);
+        Subscribe<HospitalIncomePresentationFinished>(OnIncomePresentationFinished);
+        Subscribe<TaskPresentationRequested>(OnPresentation);
+        Subscribe<TaskPresentationCancelled>(OnPresentationCancelled);
 
-        XPluginUtility.FireEvent(new HomeSessionRequested());
-
-        return true;
+        return InstallHospital();
     }
 
     /// <summary>Releases owned pages and treatment scheduling.</summary>
     public override void OnDetive()
     {
         UnsubscribeAll();
-        CloseHospital();
+
+        UninstallHospital();
+    }
+
+    /// <summary>Requests attachment to the actual Home lifecycle.</summary>
+    /// <returns>Whether the synchronous attachment request was accepted.</returns>
+    private bool InstallHospital()
+    {
+        XPluginUtility.FireEvent(new HomeSessionRequested());
+
+        return true;
+    }
+
+    /// <summary>Refreshes entity inputs for the current display-only selection.</summary>
+    /// <param name="message">Page refresh intention.</param>
+    private void OnRefresh(ReqHospitalRefresh message)
+    {
+        RefreshHospital();
+    }
+
+    /// <summary>Changes the persistent approved production switch through the village transaction.</summary>
+    /// <param name="message">Desired switch.</param>
+    private void OnAutomatic(ReqHospitalAuto message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var hospital = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (home.village.SetHospitalAutomatic(hospital, message.enabled, tasks))
+            XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
+    /// <summary>Forwards the displayed expectation to the existing village transaction owner.</summary>
+    /// <param name="message">Displayed building and expected level.</param>
+    private void OnUpgrade(ReqHospitalUpgrade message)
+    {
+        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested {
+            buildingId = message.buildingId,
+            expectedLevel = message.expectedLevel
+        });
+    }
+
+    /// <summary>Starts the guide configured by the displayed hospital level.</summary>
+    /// <param name="message">Displayed contextual guide identity.</param>
+    private void OnUpgradeGo(ReqHospitalUpgradeGo message)
+    {
+        XPluginUtility.FireEvent(new ContextGuideRequested { guideId = message.guideId });
     }
 
     /// <summary>Releases treatment and presentation when this system or its Home session closes.</summary>
-    private void CloseHospital()
+    private void UninstallHospital()
     {
+        incomeFlight = null;
+        if (navigation != null)
+        {
+            var action = navigation;
+            navigation = null;
+            XPluginUtility.FireEvent(new HomeResidentNavigationCancelled { action = action });
+            action.Complete(false);
+        }
+
         if (treatment != null)
+        {
             XCoroutine.StopCoroutine(treatment);
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            home.village.ResetHospitalOnlineWork();
+            var hospital = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
+            home.village.ReleaseUnpaidHospital(hospital);
+            XPluginUtility.FireEvent(new HospitalAttachmentReleased());
+        }
 
         treatment = null;
-        System.Type[] widgets = new System.Type[] { typeof(UIHomeHospital) };
+
+        System.Type[] widgets = new System.Type[]
+        {
+            typeof(UIHospital),
+            typeof(UIHospitalMaterialBubble)
+        };
+
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10006, visible = false });
     }
@@ -56,6 +141,7 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <param name="message">The initialized Home session.</param>
     private void OnHomeReady(HomeReady message)
     {
+        ReportIncome();
         StartTreatment();
     }
 
@@ -63,22 +149,139 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <param name="message">The current Home availability response.</param>
     private void OnSessionAvailable(HomeSessionAvailable message)
     {
+        ReportIncome();
         StartTreatment();
+    }
+
+    /// <summary>Accepts the existing authored hospital navigation without changing its business result.</summary>
+    /// <param name="message">Requested guide presentation.</param>
+    private void OnPresentation(TaskPresentationRequested message)
+    {
+        if (message.action.operation != TaskPresentation.Navigate)
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        int buildingId = checked((int)message.action.argument.AsNumber());
+        if (buildingId != home.village.configuration.BuildingID)
+            return;
+
+        message.accepted = true;
+        navigation = message.action;
+        XPluginUtility.FireEvent(new HospitalNavigationRequested { action = navigation });
+    }
+
+    /// <summary>Releases only the hospital guide's route when its task cancels it.</summary>
+    /// <param name="message">Cancelled guide identity.</param>
+    private void OnPresentationCancelled(TaskPresentationCancelled message)
+    {
+        if (!ReferenceEquals(navigation, message.action))
+            return;
+
+        navigation = null;
+        XPluginUtility.FireEvent(new HomeResidentNavigationCancelled { action = message.action });
+    }
+
+    /// <summary>Releases the exact hospital navigation after its actual presentation outcome.</summary>
+    /// <param name="succeeded">Actual arrival and presentation outcome.</param>
+    private void CompleteNavigation(bool succeeded)
+    {
+        if (navigation == null)
+            return;
+
+        var action = navigation;
+        navigation = null;
+        action.Complete(succeeded);
+    }
+
+    /// <summary>Collects the real service ledger after the player enters the building range.</summary>
+    /// <param name="message">Actual scene range transition.</param>
+    private void OnIncomeEntered(HospitalIncomeEntered message)
+    {
+        var runtime = RuntimeManager.GetSingleton().QueryRuntime<HomeRuntime>();
+        if (treatment == null || !runtime || !runtime.OwnsHospitalRoute(message.routeOwner))
+            return;
+
+        BeginIncomeCollection();
+    }
+
+    /// <summary>Starts one original income flight for an authenticated current player arrival.</summary>
+    private void BeginIncomeCollection()
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (incomeFlight != null || home.village.hospitalStoredRevenue <= 0)
+            return;
+
+        incomeFlight = new HospitalIncomePresentationRequested
+        {
+            amount = home.village.hospitalStoredRevenue,
+            receiptId = Guid.NewGuid().ToString("N")
+        };
+        XPluginUtility.FireEvent(incomeFlight);
+    }
+
+    /// <summary>Commits only the original collection callback still owned by this hospital session.</summary>
+    /// <param name="message">Actual completion or cancellation of the source coin presentation.</param>
+    private void OnIncomePresentationFinished(HospitalIncomePresentationFinished message)
+    {
+        if (incomeFlight == null || !ReferenceEquals(incomeFlight, message.request))
+            return;
+
+        var request = incomeFlight;
+        incomeFlight = null;
+        if (!message.succeeded)
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (!home.village.ReceiveHospitalIncome(tasks, request.amount, request.receiptId))
+            return;
+
+        ReportIncome();
+        XPluginUtility.FireEvent(new HomeVillageChanged());
+        XPluginUtility.FireEvent(new HospitalIncomeCollected { amount = request.amount });
+    }
+
+    /// <summary>Replays durable collections after a save resumes without collecting another balance.</summary>
+    private void ReportIncome()
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var state = home.village.Snapshot();
+        foreach (var product in state.hospital.crafts)
+            XPluginUtility.FireEvent(new TaskProgressReported
+            {
+                condition = Config.ETaskConditionType.CumulativeBuildItemTimes,
+                param1 = product.Key,
+                value = product.Value
+            });
+        XPluginUtility.FireEvent(new TaskProgressReported
+        {
+            condition = Config.ETaskConditionType.UseCostItem,
+            param1 = home.village.configuration.BuildingID,
+            value = state.hospital.treatments
+        });
+        XPluginUtility.FireEvent(new TaskProgressReported
+        {
+            condition = Config.ETaskConditionType.ReceiveBuildingGold,
+            param1 = home.village.configuration.BuildingID,
+            value = state.hospitalCollections
+        });
     }
 
     /// <summary>Releases session references before Home disposes its scene.</summary>
     /// <param name="message">The closing Home session.</param>
     private void OnSessionClosing(HomeSessionClosing message)
     {
-        CloseHospital();
+        UninstallHospital();
     }
 
     /// <summary>Replaces the owned clock when attaching to a ready session.</summary>
     private void StartTreatment()
     {
         if (treatment != null)
-            XCoroutine.StopCoroutine(treatment);
+            return;
 
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        home.village.ResetHospitalOnlineWork();
         treatment = XCoroutine.Run(UpdateTreatment());
     }
 
@@ -86,37 +289,69 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <param name="message">Committed shared state.</param>
     private void OnVillageChanged(HomeVillageChanged message)
     {
+        ReportIncome();
         RefreshHospital();
+    }
+
+    /// <summary>Plays the original page feedback only for an actually committed hospital upgrade.</summary>
+    /// <param name="message">Exact committed building output.</param>
+    private void OnBuildingUpgraded(HomeBuildingUpgraded message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (message.buildingId == home.village.configuration.BuildingID
+            && UISystem.GetSingleton().TryGetWidget<UIHospital>(out var page))
+            page.ShowUpgrade(true);
+    }
+
+    /// <summary>Shows an unchanged hospital after the unique transaction owner rejected an upgrade.</summary>
+    /// <param name="message">Exact rejected building identity.</param>
+    private void OnBuildingUpgradeRejected(HomeBuildingUpgradeRejected message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (message.buildingId == home.village.configuration.BuildingID
+            && UISystem.GetSingleton().TryGetWidget<UIHospital>(out var page))
+            page.ShowUpgrade(false);
     }
 
     /// <summary>Refreshes the task panel after progression or reward changes.</summary>
     /// <param name="message">Committed task state.</param>
     private void OnTaskChanged(TaskChanged message)
     {
+        ReportIncome();
         RefreshHospital();
     }
 
     /// <summary>Consumes medicine only after scene navigation reports actual patient arrival.</summary>
     /// <param name="message">The patient arrival observation.</param>
-    private void OnPatientArrived(HospitalPatientArrived message)
+    private void OnPatientArrived(HospitalHeroArrived message)
     {
+        var runtime = RuntimeManager.GetSingleton().QueryRuntime<HomeRuntime>();
+        if (treatment == null || !runtime || !runtime.OwnsHospitalRoute(message.routeOwner))
+            return;
+
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        if (home.village.BeginHealing())
-        {
-            XPluginUtility.FireEvent(new HomeVillageChanged());
+        var hospital = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (!home.village.ArriveHospital(hospital, tasks, message))
+            return;
+
+        XPluginUtility.FireEvent(new HomeVillageChanged());
+        if (message.heroId == home.village.configuration.HeroID
+            && message.phase == HospitalVisitPhase.GoingToHealing
+            && tasks.GetTrackedTask()?.configuration.ID == 60104)
             OpenHospital();
-        }
     }
 
     /// <summary>Projects shared committed data into the owned page.</summary>
     private void RefreshHospital()
     {
         var ui = UISystem.GetSingleton();
-        if (ui.TryGetWidget<UIHomeHospital>(out var hospital))
+        if (ui.TryGetWidget<UIHospital>(out var hospital))
         {
             var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
             var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-            hospital.Invalidate(home.village, tasks.GetTrackedTask(), home.Snapshot().profile.gem);
+            var entity = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
+            hospital.Invalidate(entity, home, tasks);
         }
     }
 
@@ -125,35 +360,34 @@ public sealed class HospitalSystem : RuntimeSystem
     private IEnumerator UpdateTreatment()
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var village = home.village;
+        var hospital = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         while (true)
         {
-            var task = tasks.GetTrackedTask();
-            if (village.recovery == HeroRecoveryPhase.Idle
-                && Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step)
-                && (HomeVillageAction)step.Action == HomeVillageAction.Heal
-                && village.Execute(step.ID, tasks))
-                XPluginUtility.FireEvent(new HomeVillageChanged());
-
-            if (village.recovery == HeroRecoveryPhase.Healing)
+            var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+            int[] busy = forge.CapturePurchases().Select(order => order.heroId)
+                .Concat(home.village.CapturePendingTaxes().Select(entry => entry.heroId)).Distinct().ToArray();
+            var runtime = RuntimeManager.GetSingleton().QueryRuntime<HomeRuntime>();
+            bool paused = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>() != null
+                || runtime && runtime.IsGatheringPresented();
+            bool first = tasks.GetTrackedTask()?.configuration.ID == 60104;
+            if (home.village.AdvanceHospital(hospital, tasks, busy, paused, first, out int productId))
             {
-                if (village.CompleteHealing())
-                    XPluginUtility.FireEvent(new HomeVillageChanged());
-                else
-                {
-                    RefreshHospital();
-                    XPluginUtility.FireEvent(new HomeVillageTreatmentProgress());
-                }
+                XPluginUtility.FireEvent(new HomeVillageChanged());
+                if (productId != 0 && UISystem.GetSingleton().TryGetWidget<UIHospital>(out var widget))
+                    widget.PlayProduction(productId);
             }
 
-            yield return null;
+            if (UISystem.GetSingleton().TryGetWidget<UIHospital>(out var page))
+                page.ShowTreatment(home.village);
+
+            yield return new WaitForSeconds(.1f);
         }
     }
 
     /// <summary>Starts navigation only when the hospital feature is available.</summary>
     /// <param name="message">Hospital interaction intention.</param>
-    private void OnHospitalVisit(ReqHomeHospitalVisit message)
+    private void OnHospitalVisit(ReqHospitalVisit message)
     {
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
@@ -167,6 +401,17 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <param name="message">Navigation completion.</param>
     private void OnHospitalArrived(HomeHospitalArrived message)
     {
+        if (message.action != null && !ReferenceEquals(navigation, message.action))
+            return;
+
+        if (!message.arrived)
+        {
+            CompleteNavigation(false);
+
+            return;
+        }
+
+        BeginIncomeCollection();
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var village = entity.village;
         int id = village.configuration.BuildingID;
@@ -185,11 +430,12 @@ public sealed class HospitalSystem : RuntimeSystem
             buildingId = id,
             affordable = affordable
         });
+        CompleteNavigation(true);
     }
 
     /// <summary>Commits construction after presentation while rechecking current state.</summary>
     /// <param name="message">Completed cost-flight intention.</param>
-    private void OnHospitalRepair(ReqHomeHospitalRepair message)
+    private void OnHospitalRepair(ReqHospitalRepair message)
     {
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
@@ -200,51 +446,136 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <summary>Opens or refreshes the owned hospital page after entry or treatment begins.</summary>
     private void OpenHospital()
     {
+        if (!IsActive())
+            return;
+
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10006, visible = true });
         var ui = UISystem.GetSingleton();
-        if (ui.TryGetWidget<UIHomeHospital>(out var hospital))
+        if (ui.TryGetWidget<UIHospital>(out var hospital))
             OnHospitalOpened(hospital);
         else
-            ui.OpenWidget<UIHomeHospital>(OnHospitalOpened);
+            ui.OpenWidget<UIHospital>(OnHospitalOpened);
     }
 
     /// <summary>Initializes the production page from actual village data.</summary>
     /// <param name="widget">Initialized hospital page.</param>
-    private void OnHospitalOpened(UIHomeHospital widget)
+    private void OnHospitalOpened(UIHospital widget)
     {
         if (widget)
         {
             var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
             var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-            widget.Invalidate(entity.village, tasks.GetTrackedTask(), entity.Snapshot().profile.gem);
+            var hospital = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
+            widget.Invalidate(hospital, entity, tasks);
+            CompleteNavigation(true);
         }
+        else
+            CompleteNavigation(false);
     }
 
     /// <summary>Commits a recipe before playing the original success animation.</summary>
     /// <param name="message">Material click intention.</param>
-    private void OnHospitalCraft(ReqHomeHospitalCraft message)
+    private void OnHospitalCraft(ReqHospitalCraft message)
     {
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        if (!UISystem.GetSingleton().TryGetWidget<UIHomeHospital>(out var widget))
+        if (!UISystem.GetSingleton().TryGetWidget<UIHospital>(out var widget))
             return;
 
-        if (!entity.village.Execute(HomeVillageAction.Craft, tasks))
+        var hospital = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
+        if (!entity.village.ExecuteHospital(hospital, HospitalAction.Craft, tasks, message.productId))
         {
-            widget.ShowMissingMaterial();
+            OpenMaterialBubble(widget, message.productId);
 
             return;
         }
 
         XPluginUtility.FireEvent(new HomeVillageChanged());
-        widget.PlayProduction(entity.village.configuration.BuildingID);
+        widget.PlayProduction(message.productId, manual: true);
+    }
+
+    /// <summary>Shows the original item information and its actual source without buying or using anything.</summary>
+    /// <param name="page">Current page that owns the material button.</param>
+    /// <param name="productId">Requested medicine, or zero for the historical first recipe.</param>
+    private void OpenMaterialBubble(UIHospital page, int productId)
+    {
+        if (!IsActive())
+            return;
+
+        var hospital = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var services = hospital.CaptureServices(home.village);
+        var service = productId == 0 ? services[0] : services.FirstOrDefault(item => item.productId == productId);
+        if (service == null)
+        {
+            page.ShowMissingMaterial();
+
+            return;
+        }
+
+        int materialId = service.materialId;
+        Vector2 anchor = page.ReadMaterialAnchor(service.productId);
+        var ui = UISystem.GetSingleton();
+        if (ui.TryGetWidget<UIHospitalMaterialBubble>(out var current))
+            OnMaterialLoaded(current);
+        else
+            ui.OpenWidget<UIHospitalMaterialBubble>(OnMaterialLoaded);
+
+        /// <summary>Projects fresh entity inputs after the framework-owned bubble load.</summary>
+        /// <param name="widget">Actual loaded bubble.</param>
+        void OnMaterialLoaded(UIHospitalMaterialBubble widget)
+        {
+            if (widget)
+            {
+                var currentHome = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+                var shop = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
+                var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+                widget.Invalidate(hospital, shop, currentHome.village, tasks, materialId, anchor);
+            }
+        }
+    }
+
+    /// <summary>Closes only the original material information bubble.</summary>
+    /// <param name="message">Outside-pointer or close intention.</param>
+    private void OnMaterialBubbleClose(ReqHospitalMaterialBubbleClose message)
+    {
+        System.Type[] widgets = new System.Type[]
+        {
+            typeof(UIHospitalMaterialBubble)
+        };
+
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+    }
+
+    /// <summary>Rechecks the actual merchant source before starting its existing original guide.</summary>
+    /// <param name="message">Actual displayed material identity, never an arbitrary guide identifier.</param>
+    private void OnMaterialSource(ReqHospitalMaterialSource message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIHospitalMaterialBubble>(out _))
+            return;
+
+        var hospital = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
+        var shop = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (!hospital.CanNavigateMaterialSource(shop, tasks, message.materialId))
+            return;
+
+        OnMaterialBubbleClose(new ReqHospitalMaterialBubbleClose());
+        XPluginUtility.FireEvent(new ContextGuideRequested
+        {
+            guideId = Config.Excel.homeBuildingItemConfig[message.materialId].SourceGuideID
+        });
     }
 
     /// <summary>Closes only the hospital presentation and restores current Home input.</summary>
     /// <param name="message">Return intention.</param>
-    private void OnHospitalClose(ReqHomeHospitalClose message)
+    private void OnHospitalClose(ReqHospitalClose message)
     {
-        System.Type[] widgets = new System.Type[] { typeof(UIHomeHospital) };
+        System.Type[] widgets = new System.Type[]
+        {
+            typeof(UIHospital),
+            typeof(UIHospitalMaterialBubble)
+        };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10006, visible = false });
@@ -254,16 +585,16 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <param name="message">Return-to-village intention.</param>
     private void OnMainRequested(HomeMainRequested message)
     {
-        OnHospitalClose(new ReqHomeHospitalClose());
+        OnHospitalClose(new ReqHospitalClose());
     }
 
     /// <summary>Claims an already completed task without triggering a business operation.</summary>
     /// <param name="message">Reward intention.</param>
-    private void OnHospitalClaim(ReqHomeHospitalClaim message)
+    private void OnHospitalClaim(ReqHospitalClaim message)
     {
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var task = tasks.GetTrackedTask();
-        if (task.status == TaskStatus.Completed)
+        if (task != null && task.status == TaskStatus.Completed)
             XPluginUtility.FireEvent(new TaskClaimRequested { taskId = task.configuration.ID });
     }
 

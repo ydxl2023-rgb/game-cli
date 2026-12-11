@@ -1,0 +1,39 @@
+# candidate06 最终代码规范独立签署 R3
+
+2026-12-09。**passed，限实际已审的代码规范、职责、配置与迁移静态契约。** 本签署针对candidate06，取代candidate05作为最新规范类别结论；不代功能、原过程/UI动态、实际Inspector操作或用户存档恢复。R3未参与实现、未写产品/Excel/资源、未操作Unity/Play/存档。
+
+## 完整候选与当前工具检查
+
+manifest `client/Library/GameCLI/HospitalSystem/candidate06/manifest.json` SHA256 `2f9364eef9cef7a978b19e10f417ef105e1676c488091f57e5e2fc89ccfd9b42`。独立逐6820文件+6项绝对policyDependencies核实际字节和哈希，差异0；`candidate06-manifest-check.json`。
+
+独立实算candidate05→06双manifest，严格6项：WorldSetup、HomeSystem/Runtime/Scene、医院WorldView五C#与Home.unity。Entity、经济/配置/Excel/PNG/Prefab、框架包、Inn/购装View源码和6规范依赖未变；`candidate06-delta-verification.json`。
+
+独立重跑正式code全项目237源passed、Hospital16源passed、architecture288源passed，均0error；相同规则oathx-code/13及policy SHA `0979e1f14c74ead55bda1e76f33f27a12fc348094dd4d95a56c18f6bc1822c0b`。另核两份Editor0error/1既有已接受OX015制作用查询review。冻结前6源预审与当前四份工具报告的全部源SHA逐项匹配实际文件，0 mismatch。H-R3-01/H-R3-02/H-R2-12在已修且未变相关源码上继续闭合，当前规范类别无开放阻塞项。
+
+## 共享Main反馈边界的必要性与职责
+
+candidate05只处理医院反馈组，R/R2后来证实透出的是Inn NoFood，故其运行表现不能冒称完整P05通过。candidate06把显示归属放回拥有Main/设施页的Home：沿现有facilityPages→RefreshWorldMarkerCover→Ready Runtime→Scene私有序列化worldFeedback数组，只对医院、Inn、购装三个反馈根CanvasGroup改alpha。
+
+没有新增事件、可见状态镜像、业务时钟、资源加载器或AI。没有调用SetActive(false)/Disable/Clear，不停原Tick、不删除visit/float/柜台视觉状态、不修改本人钱包/库存/收入/任务或deadline。医院WorldView撤销candidate05单组字段/API，恢复原纯反馈职责。Inn/购装View源码完全不变，故不为隐藏反馈改其经济、0.5秒提交或动画等待契约。
+
+作者从Home已有序列化hospitalView/innView/purchaseView取得各自gameObject，为这三个根原生Get/Add非交互CanvasGroup并绑定数组，不沿父链取得公共Canvas，不新增父物体、不重挂。实际共享Canvas还持有stripped摇杆，不能把它整体设置不拦射线；本次采用三个独立窄组，隔离输入。
+
+## 真实Scene字节及绑定精确复核
+
+本次已保存candidate05和06实际Home.unity字节。R3先独立核两副本SHA分别与各自manifest一致：05 `a710af2c6563c48a676fc1f0211d89eb0b192d575cee5e2f781328a88725dc90`，06 `47d3a53fa407a74af6243ba895c3ff8b83d9a8228aeaae0ada3714c9bb34413f`；06副本与当前Scene字节一致。不是构造或伪造旧Scene。
+
+`candidate06-scene-scope.json`保存精确共用record差异：5个既有记录变化——Inn根1857048052和购装根607102629分别增加CanvasGroup组件；HomeScene1998943123增加三元素worldFeedback；医院Rect1024284037更新本次原生重建的三个模板子引用；医院WorldView1024284038去旧visibility字段并更新三个模板引用。未出现其他既有record变化。
+
+原生作者本来会重克隆医院三个模板：59个旧模板record删除、59个新record生成。R3按实际GameObject层级路径、组件类型/脚本GUID身份及对应本地fileID引用映射后逐record比对，59个全部内容等价，canonical差异0；这些record全部归医院显示子树。另仅新增Inn/购装两个CanvasGroup，故不能简写成只有添加两组而忽略原生模板ID重建。
+
+最终三个组为医院1024284039/根1024284036、Inn1857048055/根1857048052、购装607102632/根607102629；均enabled1、alpha1、interactable0、blocksRaycasts0。HomeScene数组顺序和引用与native-write的三个GlobalObjectId一致；医院View不再存单组visibility。此为实际序列化Inspector绑定数据核实，不冒称R3操作过Inspector界面。
+
+公共Canvas Rect587668655/Canvas587668657、摇杆PrefabInstance2046935895及stripped Mono2046935896/Rect2046935897、InnView1857048054、购装View607102631、原医院三个点818802503/1111807680/1290337783均与05精确record字节一致。其他所有共用记录亦相同，故Actor、Inn/购装内部绑定、导航和输入父链没有这次Scene改写。R3脚本显式核stripped记录，不因缺m_GameObject跳过它。
+
+## 复用证据及静态边界
+
+此前完整200/1050源表/导出、批准六档/0秒、13图PNG/GUID/Sprite声明、语言1736旧行、单事务/健康精度/本人钱包/旧deadline/自动/动作所有权审阅均在对应依赖完全未变处复用。各阶段真实边界和失败保留于REVIEW-R3、candidate02/04/05报告；candidate04旧Scene无副本的限制仍属历史事实，本次05→06已有真实副本并已精确复核。Python报价只是预览，Native原表+Mathf原式是精确运行报价判据。
+
+已读集成方candidate06-compile/post-native-console/assembly-coverage：编译完成、错误Console0、runtime288/editor126无源晚于程序集。R3没有发起这些Unity操作，也没有签真实显示、摇杆点击、冷图/治疗链或恢复原档。R/R2仍须独立签同候选实际功能/UI与原档恢复。
+
+静态检查不加载Unity程序集，不覆盖全部反射、动态分派、活动预处理分支之外代码或运行加载。原方法阅读边界沿REVIEW-R3保留。Scene差分辅助脚本初次未处理无m_Name的stripped GameObject，报只读解析异常；已仅修验收脚本并显式单核stripped摇杆，未改产品。

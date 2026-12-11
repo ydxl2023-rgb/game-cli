@@ -55,7 +55,7 @@ story['children']=[recruit,presentation,narration,patient,construction,n('TaskCo
 (O/'story-ui.json').write_text(json.dumps(dict(schemaVersion='1',uiName='UIHomeStory',referenceResolution=dict(width=1080,height=1920),nodes=[story])))
 assets=[]
 for node,path in [('RecruitClick','Building/images/hub_button_15_1.png'),('RecruitPresentation','Hero/Imgs/zhaomu_bg_1.png'),('PatientBubble','Common/images/common_bg_13.png'),('PatientTail','Common/images/common_bg_13_1.png'),('ConstructionBackground','Building/images/guild_icon_3_1.png'),('ConstructionFill','Building/images/guild_icon_3_2.png'),('TaskCompleted','Main/Images/hub_bg_5_1.png')]:
- assets.append(dict(id=node,file='../../extracted-resources/fairygui/'+path,path='Assets/Data/Widgets/Home/Story/'+Path(path).name,usedBy=[node]))
+ assets.append(dict(id=node,file='../../extracted-resources/fairygui/'+path,path='Assets/Data/Widgets/Opening/Story/'+Path(path).name,usedBy=[node]))
 (O/'story-materials.json').write_text(json.dumps(dict(schemaVersion='1',uiName='UIHomeStory',assets=assets)))
 
 # Original Hero/NewHeroPage information layer; preserve source pixel ratios.
@@ -63,7 +63,7 @@ scale=1920/1560; offset=(1080-720*scale)/2
 bindings=[]
 def hero_image(name,path,x,y,w,h):
  node=n(name,'Image',offset+x*scale,y*scale,w*scale,h*scale);presentation['children'].append(node)
- assets.append(dict(id=name,file='../../extracted-resources/fairygui/'+path,path='Assets/Data/Widgets/Home/Story/Hero/'+Path(path).name,usedBy=[name]))
+ assets.append(dict(id=name,file='../../extracted-resources/fairygui/'+path,path='Assets/Data/Widgets/Opening/Story/Hero/'+Path(path).name,usedBy=[name]))
  return node
 def hero_text(name,id,x,y,w,h,size,color):
  node=n(name,'Text',offset+x*scale,y*scale,w*scale,h*scale);node['text']=dict(content='',fontSize=round(size*scale),alignment='center',color=color);presentation['children'].append(node);bindings.append(dict(name=name,id=id))

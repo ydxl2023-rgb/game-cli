@@ -1,0 +1,9 @@
+# candidate04 本人缺钱前段原对白独立审片 R2
+
+本报告只签有效NoGold等待前段，不签获得收入后唤醒。candidate04 manifest0aceecca72ea4a1dce683c7ef7376dff51f9b9faa1cc82354d73c67b82d01549；有效前段run20261209-203413-party-hospital-boundary，后续因外部验收断言把原自动捕鱼物品+1判漂移中断，未完成真实battle收入。该工具失败和恢复原件保留，不能当产品通过或产品缺陷。
+
+003原源9e7338ea4abf444d80edda36f0b304f5，206闭合文件独立SHA零差、203帧、17.12秒、MP4 SHA cfc80210608442f1c4cdeadaf09e25cb6de74561519108b7649a08b4e14be632。720采样/vflip/TSV VFR禁B帧、无删除时间。先scan全片图/索引，再inspect15.8–17.1图/索引；16.95秒唯一完整帧因需区分原缺药/缺钱句子。实际Main世界等待者旁清楚“我破产了，打钱！”，其他等待者旁“该补货了！”同屏可辨，医院人数0。未把医院页透出的对白签为正确层级，该现象另是R2-P05失败。
+
+本人138合法余额18，主玩家21371、已真实制作77101一份。trace首次NoGold frame224/TSV8.901809秒，visit b5217004b8f741cca686bade16dd0392，Waiting、start/end0、product0、paid0、income0、药1保留；因此本人的不足不由玩家资金代付，实际NoGold语义与主屏原反馈匹配。健康伤员为声明消费输入，非自然狩猎；本人钱没有注入。
+
+203152也是NoGold前段后外部PartyObserver旧字段迁移中断，202646因138已经真实Departing后误停Explore而仍IsAway，未形成医院visit，属于工具前提无效。均保留且不拼接成获得个人收入后的成功链。R正在新候选继续完整合法收入来源，H13后半未签。本报告不替R功能/恢复签字。

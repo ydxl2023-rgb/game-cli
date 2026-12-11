@@ -90,6 +90,15 @@ public static class MiniwowHospitalProbe
     {
         var button = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
             .Single(item => item.name == name);
+
+        return ClickButton(button);
+    }
+
+    /// <summary>Raycasts and presses an explicitly identified active button.</summary>
+    /// <param name="button">The actual authored target.</param>
+    /// <returns>Whether the button accepted the click.</returns>
+    public static bool ClickButton(Button button)
+    {
         if (!button.interactable)
             return false;
 
@@ -107,7 +116,7 @@ public static class MiniwowHospitalProbe
         EventSystem.current.RaycastAll(pointer, hits);
         if (hits.Count == 0
             || ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != button.gameObject)
-            throw new InvalidOperationException("Hospital button is obscured: " + name);
+            throw new InvalidOperationException("Hospital button is obscured: " + button.name);
 
         ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerDownHandler);
         ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerUpHandler);
@@ -163,7 +172,7 @@ public static class MiniwowHospitalProbe
         var camera = (Camera)binding.FindProperty("sceneCamera").objectReferenceValue;
         Vector2 point = camera.WorldToScreenPoint(collider.bounds.center);
 
-        return scene.BeginPointer(point, -1) && scene.EndPointer(point, -1);
+        return scene.GetComponent<HomeSceneInput>().BeginPointer(point, -1) && scene.GetComponent<HomeSceneInput>().EndPointer(point, -1);
     }
 
     /// <summary>Observes entrance visibility and original world selection without changing state.</summary>
@@ -173,7 +182,7 @@ public static class MiniwowHospitalProbe
         var scene = UnityEngine.Object.FindObjectOfType<HomeScene>();
         var binding = new UnityEditor.SerializedObject(scene);
         var selection = (GameObject)binding.FindProperty("hospitalSelection").objectReferenceValue;
-        var entry = UnityEngine.Object.FindObjectOfType<UIHomeHospitalEntry>();
+        var entry = UnityEngine.Object.FindObjectOfType<UIHomeBuildingEntries>();
         var nodes = entry.GetComponentsInChildren<Transform>(true);
 
         return JsonConvert.SerializeObject(new {
@@ -194,7 +203,7 @@ public static class MiniwowHospitalProbe
     /// <param name="visible">Whether to show the authored patient for visual inspection.</param>
     public static void PreviewPatient(bool visible)
     {
-        var widget = UnityEngine.Object.FindObjectOfType<UIHomeHospital>();
+        var widget = UnityEngine.Object.FindObjectOfType<UIHospital>();
         var patient = widget.GetComponentsInChildren<Transform>(true).Single(item => item.name == "Patient");
         patient.gameObject.SetActive(visible);
     }
@@ -207,15 +216,15 @@ public static class MiniwowHospitalProbe
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var ui = UISystem.GetSingleton();
         var texts = UnityEngine.Object.FindObjectsByType<Text>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
-            .Where(item => item.GetComponentInParent<UIHomeHospital>())
+            .Where(item => item.GetComponentInParent<UIHospital>())
             .ToDictionary(item => item.name, item => item.text);
         var data = new {
             phase = home.opening.phase.ToString(),
             task = tasks.GetTrackedTask().configuration.ID,
             taskStatus = tasks.GetTrackedTask().status.ToString(),
             village = home.village.Snapshot(),
-            hospitalOpen = ui.TryGetWidget<UIHomeHospital>(out _),
-            entryOpen = ui.TryGetWidget<UIHomeHospitalEntry>(out _),
+            hospitalOpen = ui.TryGetWidget<UIHospital>(out _),
+            entryOpen = ui.TryGetWidget<UIHomeBuildingEntries>(out _),
             texts = texts
         };
 

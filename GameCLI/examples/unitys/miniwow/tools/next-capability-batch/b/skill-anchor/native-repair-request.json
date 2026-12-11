@@ -1,0 +1,30 @@
+{
+  "scope": "M queues only after R yields Unity; this JSON is not an active worker request",
+  "sourcePatch": "tools/next-capability-batch/b/skill-anchor.patch",
+  "asset": "Assets/Data/Widgets/Recruit/UIHeroReward.prefab",
+  "requestPath": "Library/GameCLI/NextCapabilityBatch/hero-reward-setup.request",
+  "operations": [
+    "skill-layout-dry-run",
+    "skill-layout-install",
+    "skill-layout-dry-run"
+  ],
+  "expectedChangedNodes": [
+    "SkillIcon1",
+    "SkillIcon2"
+  ],
+  "preserve": [
+    "prefab .meta GUID",
+    "existing file IDs",
+    "node hierarchy",
+    "sibling shade/lock order",
+    "Metadata references",
+    "all sprites/text/model/VM/business state"
+  ],
+  "retest": [
+    "138 1080x1920 no edge skill pixels and correct locks",
+    "138 1080x2400 safe area",
+    "pending presentation full restart layout",
+    "natural close and cleanup then Console"
+  ],
+  "unchangedEvidence": "AutoUse award/duplicate/receipt/recovery semantics; retain valid existing R results"
+}

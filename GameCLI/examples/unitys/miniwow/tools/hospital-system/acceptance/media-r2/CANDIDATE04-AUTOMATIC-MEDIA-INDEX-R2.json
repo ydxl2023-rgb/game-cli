@@ -1,0 +1,79 @@
+{
+  "candidate": "candidate04",
+  "status": "passed-subset",
+  "entries": [
+    {
+      "candidate": "candidate04",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-202239-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\6c94f9bb25294cd0a2783e45fc5e95af",
+      "verifiedSourceFiles": 2557,
+      "sourceMismatches": [],
+      "frames": 2554,
+      "sourceIndexSHA256": "445168c49133da85e8146cc87af535f41cfec4186bc77026f2323298b1ee97e6",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate04-automatic\\candidate04-automatic-stock.mp4",
+      "sha256": "f29ef71aeff826710b8856dbb149d5b4e46cd63e1b0415e8c81ae909c39222fd",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "2554"
+          }
+        ],
+        "format": {
+          "duration": "190.320000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, exact authority TSV, no gaps omitted"
+    },
+    {
+      "candidate": "candidate04",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-202239-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\2c3b56ca4cdc4c88ada513685b673063",
+      "verifiedSourceFiles": 349,
+      "sourceMismatches": [],
+      "frames": 346,
+      "sourceIndexSHA256": "75b0d5a6f3a86cb796eb3c9a37b964e1471ae05d9a6311a959246009f5930590",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate04-automatic\\candidate04-automatic-switch-exit.mp4",
+      "sha256": "345424a05e2964076dab6937be1a3598c217b5fce14678736f79af3165ee8ed5",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "346"
+          }
+        ],
+        "format": {
+          "duration": "24.080000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, exact authority TSV, no gaps omitted"
+    }
+  ],
+  "scanAtlasesViewed": [
+    4,
+    1
+  ],
+  "inspectAtlasesViewed": [
+    1,
+    2
+  ],
+  "fullFramesViewed": {
+    "stock": [],
+    "switch-exit": [
+      2.2,
+      20
+    ]
+  },
+  "sourceFilesVerified": 2906,
+  "closedPageLongWaitNot59VisibleFlights": true,
+  "exitRestartVisibility": "runtime CLI/persistence evidence, outside these recorded segments",
+  "fullUIDynamicSignoff": false
+}

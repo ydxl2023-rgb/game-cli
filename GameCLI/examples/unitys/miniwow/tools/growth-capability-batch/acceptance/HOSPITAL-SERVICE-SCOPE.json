@@ -1,0 +1,163 @@
+{
+  "originalRows": [
+    {
+      "$type": "Zombie.Table.CfgBuildingLevel",
+      "ID": 60018001,
+      "Level": 1,
+      "BuildingPower": 100,
+      "ModelPath": "priest/priest",
+      "BuildingUpCost": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 280
+        }
+      ],
+      "BuildingUpNeedTime": 0,
+      "AttributeID": [],
+      "LevelUpShow": [],
+      "JumpType": 1006001,
+      "BuildingUpCondition": [],
+      "Effect": {
+        "$type": "Zombie.Table.building.CostEffect",
+        "PricePct": 0,
+        "CutCdSec": 1,
+        "PeopleNum": 3,
+        "Goods": [
+          {
+            "$type": "Zombie.Table.building.common.CraftCost",
+            "Craft": 77101,
+            "CraftPrice": 50,
+            "Cost": 77001
+          }
+        ]
+      },
+      "BuyRates": [],
+      "PopupInterfaceDelayTime": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgBuildingLevel",
+      "ID": 60018002,
+      "Level": 2,
+      "BuildingPower": 100,
+      "ModelPath": "priest/priest",
+      "BuildingUpCost": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 280
+        }
+      ],
+      "BuildingUpNeedTime": 0,
+      "AttributeID": [],
+      "LevelUpShow": [],
+      "JumpType": 1006001,
+      "BuildingUpCondition": [
+        {
+          "$type": "Zombie.Table.Common.UnlockCondition",
+          "Type": {
+            "value": 7,
+            "name": "GuildLevel"
+          },
+          "Value": 2
+        }
+      ],
+      "Effect": {
+        "$type": "Zombie.Table.building.CostEffect",
+        "PricePct": 3,
+        "CutCdSec": 1,
+        "PeopleNum": 3,
+        "Goods": [
+          {
+            "$type": "Zombie.Table.building.common.CraftCost",
+            "Craft": 77101,
+            "CraftPrice": 50,
+            "Cost": 77001
+          }
+        ]
+      },
+      "BuyRates": [],
+      "PopupInterfaceDelayTime": 0
+    }
+  ],
+  "productRows": [
+    {
+      "ID": 60018001,
+      "BuildingID": 60018,
+      "Level": 1,
+      "Power": 100,
+      "Model": "priest/priest",
+      "BuildSeconds": 0,
+      "PricePercent": 0,
+      "CutSeconds": 1,
+      "Capacity": 3,
+      "JumpGuideID": 1006001
+    },
+    {
+      "ID": 60018002,
+      "BuildingID": 60018,
+      "Level": 2,
+      "Power": 100,
+      "Model": "priest/priest",
+      "BuildSeconds": 0,
+      "PricePercent": 3,
+      "CutSeconds": 1,
+      "Capacity": 3,
+      "JumpGuideID": 1006001
+    }
+  ],
+  "upgradeServiceDelta": {
+    "PricePercent": [
+      0,
+      3
+    ],
+    "CutSeconds": [
+      1,
+      1
+    ],
+    "PeopleNumCapacity": [
+      3,
+      3
+    ]
+  },
+  "currentLevel2ActualService": {
+    "price": 52,
+    "seconds": 4,
+    "medicine": 77101,
+    "evidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-190742-party-growth-hospital-level2-service-hero139/hospital-scoped-result.json"
+  },
+  "capacitySemantics": "Original concurrent occupancy limit;both scoped levels are3. Current value is configured/displayed only,not a three-concurrent-patient runtime claim. Existing primary-only recovery owner and omitted full multihero queue remain explicit scope limitations.",
+  "B02Assessment": "Actual unique level1-to2 service delta is price0%->3%;real52 debit/revenue and4-second medicine service already verified. No newly changed capacity effect is omitted by this upgrade.",
+  "files": [
+    {
+      "path": "research/config-study/tables/tbbuildinglevel.json",
+      "sha256": "ec5cb0bb267735e70f6b992f4e8be1d0237a81f87c64840a7e3ffb20846a5a12"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/HomeBuildingLevelConfig.bytes",
+      "sha256": "67b1ef9e2b7e4a7f2f50fad93d7c87797c1adc170c9e60b02a8790be71649dde"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/ConsumableProxy.cs",
+      "sha256": "a5dda1917fd010f0a7100fb2f52620350b50c8e9f5b5ae20553b368368e0ee19"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/BuildingHeroStateHealingQueue.cs",
+      "sha256": "fa8675aabce2e69a96ff7eaabf0fb47fa2df1a548ec8d1090afb127dbf2acf57"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/BuildingEntity.cs",
+      "sha256": "9e58280f206bc125bd5df10564f4c1716b61f00db08a79e32c4a056708cb18ff"
+    },
+    {
+      "path": "client/Assets/Scripts/Common/ConsumablePagePresentation.cs",
+      "sha256": "33f95b10c133e3fd5cfe37a640ad4a802174693ee8bac8a1ac9be9cd5ec6dabe"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Hospital/UI/UIHomeHospital.cs",
+      "sha256": "a8a65a962fd42768f436c6a3a0e33d3705b6a360bc95b920ce971adc71691160"
+    }
+  ],
+  "UnityOperated": false,
+  "naturalWoundClaimed": false
+}

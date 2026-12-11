@@ -1,3 +1,4 @@
+using System.Linq;
 using Oathx.Core;
 using Oathx.Entity;
 using UnityEngine;
@@ -9,16 +10,60 @@ public sealed class HomeVillageChanged : IEvent { }
 public sealed class HomeVillageTreatmentProgress : IEvent { }
 
 /// <summary>Reports arrival at the hospital interaction point.</summary>
-public sealed class HomeHospitalArrived : IEvent { }
+public sealed class HomeHospitalArrived : IEvent
+{
+    /// <summary>Optional task guide that owns this actual hospital walk.</summary>
+    public TaskPresentationAction action
+    { get; set; }
+
+    /// <summary>Whether the owned route reached its authored hospital destination.</summary>
+    public bool arrived
+    { get; set; } = true;
+}
+
+/// <summary>Reports the player's actual entry into the hospital's authored interaction range.</summary>
+public sealed class HospitalIncomeEntered : IEvent
+{
+    /// <summary>Actual Home hospital attachment that observed this range transition.</summary>
+    public HomeHospitalRuntime routeOwner
+    { get; set; }
+}
 
 /// <summary>Executes hero navigation and recovery against the original Home navigation data.</summary>
 public sealed class HomeVillageRuntime
 {
+    /// <summary>Whether the current exploration scheduler owns world movement in this attachment.</summary>
+    private bool explorationAttached;
+
+    /// <summary>Whether the current sanctuary scheduler owns world movement and behavior bubbles.</summary>
+    private bool graveyardAttached;
+
     /// <summary>Scene references owned by HomeRuntime.</summary>
     private readonly HomeScene scene;
 
-    /// <summary>Whether this scene instance installed the persisted travel intent.</summary>
-    private bool traveling;
+    /// <summary>Actual per-hero dispatch world routes, independent from hidden or rebuilt shapes.</summary>
+    private readonly HomeExploreDispatchRuntime dispatch;
+
+    /// <summary>Actual tax point routes owned by this Home scene attachment.</summary>
+    private readonly HomeTaxRuntime tax;
+
+    /// <summary>Original purchase route and counter presentation owned by this Home attachment.</summary>
+    private readonly HomeEquipmentPurchaseRuntime purchase;
+
+    /// <summary>Original inn waiting and rest routes owned by this Home scene.</summary>
+    private readonly HomeInnRuntime inn;
+
+    /// <summary>Original per-hero hospital routes and paid service presentation.</summary>
+    private readonly HomeHospitalRuntime hospital;
+
+    /// <summary>Actual soul-sanctuary navigation and revival feedback for this world attachment.</summary>
+    private readonly HomeGraveyardRuntime graveyard;
+
+    /// <summary>Whether the player was inside the original inn collection range on the preceding tick.</summary>
+    private bool insideInn;
+
+    /// <summary>Whether the player was already inside the hospital interaction range on the preceding world tick.</summary>
+    private bool insideHospital;
 
     /// <summary>Excursion stage whose actual navigation route is installed in this scene.</summary>
     private ExplorePhase exploreRoutePhase;
@@ -40,6 +85,12 @@ public sealed class HomeVillageRuntime
     public HomeVillageRuntime(HomeScene context)
     {
         scene = context;
+        dispatch = new HomeExploreDispatchRuntime(context);
+        tax = new HomeTaxRuntime(context);
+        purchase = new HomeEquipmentPurchaseRuntime(context, tax);
+        inn = new HomeInnRuntime(context);
+        hospital = new HomeHospitalRuntime(context);
+        graveyard = new HomeGraveyardRuntime(context);
     }
 
     /// <summary>Runs navigation and time-based treatment independently of Shape visibility.</summary>
@@ -48,38 +99,119 @@ public sealed class HomeVillageRuntime
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var village = home.village;
+        inn.RetireRoutes(home);
+        hospital.RetireRoutes(home);
+        graveyard.RetireRoutes(home);
         scene.ShowVillage(home.opening, village);
         MoveToDestination(home.FindActor(scene.GetPlayerId()), elapsed);
+        bool atHospital = scene.IsPlayerAtHospital();
+        if (atHospital && !insideHospital && scene.AcceptsInput())
+            XPluginUtility.PostEvent(new HospitalIncomeEntered { routeOwner = hospital });
+
+        insideHospital = atHospital;
+        bool atInn = scene.IsPlayerAtInn();
+        if (atInn && !insideInn)
+            XPluginUtility.PostEvent(new InnIncomeEntered { routeOwner = inn });
+
+        insideInn = atInn;
         MoveExplorer(home);
-        if (village.recovery == HeroRecoveryPhase.Traveling)
-        {
-            var actor = home.FindActor(village.configuration.ActorID);
-            if (!traveling)
-            {
-                var target = new Vector3(village.configuration.HospitalX,
-                    village.configuration.HospitalY, village.configuration.HospitalZ);
-                var corners = scene.CalculateActorRoute(actor.position, target);
-                if (corners.Length == 0)
-                    throw new System.InvalidOperationException("The configured hospital route is unreachable.");
+        purchase.Recall(home);
+        if (explorationAttached)
+            dispatch.Tick(home);
+        if (graveyardAttached)
+            graveyard.Tick(home, elapsed);
+        tax.Tick(home, elapsed);
+        purchase.Tick(home, elapsed);
+        inn.Tick(home, elapsed);
+        hospital.Tick(home, elapsed);
+    }
 
-                if (!actor.FollowRoute(corners))
-                    throw new System.InvalidOperationException("The hospital visitor rejected its navigation path.");
+    /// <summary>Releases counter effects and routes before the existing Home actors are released.</summary>
+    public void Release()
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        purchase.Clear(home);
+        inn.Clear(home);
+        hospital.Clear(home);
+        dispatch.Clear(home);
+        graveyard.Clear(home);
+    }
 
-                traveling = true;
-            }
+    /// <summary>Checks the actual inn world attachment without creating a parallel session identity.</summary>
+    /// <param name="owner">World attachment carried by an actual route notification.</param>
+    /// <returns>Whether this live Home village owns that exact inn route attachment.</returns>
+    public bool OwnsInnRoute(HomeInnRuntime owner)
+    {
+        return ReferenceEquals(inn, owner);
+    }
 
-            if (actor.phase == ActorPhase.Waiting)
-                XPluginUtility.FireEvent(new HospitalPatientArrived());
-        }
+    /// <summary>Authenticates the actual hospital attachment that installed a route.</summary>
+    /// <param name="owner">Route owner carried by the arrival notification.</param>
+    /// <returns>Whether this exact Home attachment owns the notification.</returns>
+    public bool OwnsHospitalRoute(HomeHospitalRuntime owner)
+    {
+        return ReferenceEquals(hospital, owner);
+    }
 
+    /// <summary>Authenticates the actual exploration route attachment in this Home.</summary>
+    /// <param name="owner">Exact world route owner that observed arrival.</param>
+    /// <returns>Whether the current world owns that attachment.</returns>
+    public bool OwnsExploreRoute(HomeExploreDispatchRuntime owner)
+    {
+        return ReferenceEquals(dispatch, owner);
+    }
+
+    /// <summary>Authenticates the exact sanctuary world route attachment.</summary>
+    /// <param name="owner">Actual route owner carried by its arrival.</param>
+    /// <returns>Whether this world owns that exact attachment.</returns>
+    public bool OwnsGraveyardRoute(HomeGraveyardRuntime owner)
+    {
+        return ReferenceEquals(graveyard, owner);
+    }
+
+    /// <summary>Releases sanctuary routes and feedback while preserving durable revival deadlines.</summary>
+    public void ReleaseGraveyardRoutes()
+    {
+        graveyardAttached = false;
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        graveyard.Clear(home);
+    }
+
+    /// <summary>Attaches the current sanctuary scheduler to this world's existing actors.</summary>
+    public void AttachGraveyardRoutes()
+    {
+        graveyardAttached = true;
+    }
+
+    /// <summary>Attaches the current exploration scheduler to this world's existing actors.</summary>
+    public void AttachExploreRoutes()
+    {
+        explorationAttached = true;
+    }
+
+    /// <summary>Stops exploration-owned movement before the scheduler or world is released.</summary>
+    public void ReleaseExploreRoutes()
+    {
+        explorationAttached = false;
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        dispatch.Clear(home);
+    }
+
+    /// <summary>Stops this hospital attachment's movement and visual handles without changing paid results.</summary>
+    public void ReleaseHospitalRoutes()
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        hospital.Clear(home);
     }
 
     /// <summary>Requests a real player route on the recovered navigation mesh.</summary>
-    public void NavigateHospital()
+    /// <param name="action">Optional guide that owns this existing authored route.</param>
+    public void NavigateHospital(TaskPresentationAction action = null)
     {
         CancelNavigation();
         navigationRoute = scene.CalculateHospitalRoute();
         navigationCorner = 0;
+        residentAction = action;
     }
 
     /// <summary>Starts a resident route without changing the task or opening a page prematurely.</summary>
@@ -112,6 +244,8 @@ public sealed class HomeVillageRuntime
 
             XPluginUtility.FireEvent(finished);
         }
+        else if (action != null)
+            XPluginUtility.FireEvent(new HomeHospitalArrived { action = action, arrived = false });
     }
 
     /// <summary>Cancels only a route still owned by the specified external presentation.</summary>
@@ -125,29 +259,6 @@ public sealed class HomeVillageRuntime
         CancelNavigation();
 
         return true;
-    }
-
-    /// <summary>Replays absolute committed business observations after a transaction or restore.</summary>
-    /// <param name="village">Authoritative village state.</param>
-    public static void ReportProgress(HomeVillageEntity village)
-    {
-        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        foreach (var step in Config.Excel.villageTaskConfig.Values)
-        {
-            var task = Config.Excel.taskConfig[step.ID];
-
-            var observation = new TaskProgressReported {
-                condition = task.TaskConditionType,
-                param1 = task.Param1,
-                value = village.Progress((HomeVillageAction)step.Action)
-            };
-
-            XPluginUtility.FireEvent(observation);
-            if ((HomeVillageAction)step.Action == HomeVillageAction.Recruit
-                && observation.value > 0 && !village.awaitingRecruitmentConfirmation
-                && tasks.GetTask(step.ID).status == TaskStatus.Completed)
-                XPluginUtility.PostEvent(new TaskClaimRequested { taskId = step.ID });
-        }
     }
 
     /// <summary>Moves the excursion actor using the original village navigation.</summary>
@@ -225,7 +336,7 @@ public sealed class HomeVillageRuntime
             XPluginUtility.PostEvent(finished);
         }
         else if (arrived)
-            XPluginUtility.PostEvent(new HomeHospitalArrived());
+            XPluginUtility.PostEvent(new HomeHospitalArrived { action = action });
     }
 
 }

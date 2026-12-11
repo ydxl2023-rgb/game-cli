@@ -1,0 +1,140 @@
+{
+  "schema": "miniwow-explore-final-acceptance/1",
+  "reviewer": "/root/reviewer",
+  "signedAtUtc": "2026-12-10T21:11:02.050396+00:00",
+  "candidate": "candidate18",
+  "candidateManifest": "client/Library/GameCLI/ExploreSystem/candidate18/manifest.json",
+  "candidateManifestSha256": "b1cbb8236398c56fdabf604607790a4a9cf63dd114bedf70e8b0ef4335535e4d",
+  "candidateFiles": 8101,
+  "status": "passed",
+  "wholeSystemAccepted": true,
+  "requiredCriteria": 61,
+  "passedCriteria": 61,
+  "requiredOriginalClauses": 127,
+  "passedOriginalClauses": 127,
+  "failed": [],
+  "unverifiedRequired": [],
+  "blockingDefects": [],
+  "criteria": {
+    "path": "tools/explore-system/acceptance/FINAL-CRITERIA-CANDIDATE18-R.json",
+    "sha256": "b2e41158df40fa8db5e9db176b4b2a403cbbefd9e93be451a9e6bc8d9775b8a1"
+  },
+  "sourceGroups": {
+    "path": "client/Library/GameCLI/ExploreSystem/acceptance/preparation/final-candidate18-r01/FINAL-SOURCE-GROUPS-CANDIDATE18-R.json",
+    "sha256": "95b4f83cb65329ec5e25325edef6ec59e44491a574b656b380c966df6470c0b6"
+  },
+  "sourceIndex": {
+    "path": "client/Library/GameCLI/ExploreSystem/acceptance/preparation/final-candidate18-r01/FINAL-SOURCE-INDEX-CANDIDATE18-R.json",
+    "sha256": "22e7345619c56343533f4ee84db178769103182d4811831d84c8480471012dff"
+  },
+  "signatures": {
+    "functionality": {
+      "status": "passed",
+      "reviewer": "/root/reviewer",
+      "path": "tools/explore-system/acceptance/FUNCTIONAL-SIGNOFF-CANDIDATE18-R.md",
+      "sha256": "03209a556dfb4c64afe2a00774a91272de261a04ccea95414d16e4aa1945504a"
+    },
+    "originalProcessAndDynamicUI": {
+      "status": "passed",
+      "reviewer": "/root/reviewer combining independent fresh scoped media reviewers",
+      "path": "tools/explore-system/acceptance/UI-SIGNOFF-CANDIDATE18-R.md",
+      "sha256": "40edc1fd77faa6e4279532bfefc6ccac307106adac618003de320339a9d912dc"
+    },
+    "conventionsAndResponsibility": {
+      "status": "passed",
+      "reviewer": "/root/code_review16 independent static review, C02 actualCLR separately verified by R",
+      "path": "tools/explore-system/acceptance/CODE-REVIEW-CANDIDATE18.md",
+      "sha256": "573048e21e1c1b7a4a1f3052cc40bc60405b2ac339d8faf89c0e97907a317eb6",
+      "configurationPath": "tools/explore-system/acceptance/CONFIG-REVIEW-CANDIDATE18.md",
+      "configurationSha256": "d7c66be94448d2fa9cdf20534c28e230c78a4683214f44a2c0959996a2256299"
+    }
+  },
+  "sanctuarySubdelivery": {
+    "status": "passed",
+    "criteria": "R01-R08",
+    "path": "tools/explore-system/acceptance/GRAVEYARD-CANDIDATE18-SIGNOFF-R.md",
+    "sha256": "a8700d0a51a2d67b01f866109bbec5cf739c4f355ba75138cb53e20561030349"
+  },
+  "MW041": {
+    "status": "passed",
+    "required": 5,
+    "passed": 5,
+    "definitionSha256": "621af0cd75e8bde6ed12f078506581b7ef73a22f2067dc752efe2264e47a6dbc",
+    "path": "tools/explore-system/acceptance/MW041-CANDIDATE18-SIGNOFF-R.md",
+    "sha256": "95bce2da058f49dbd0384210544f909f662c1f717934f45924464b74976891e4",
+    "natural61428IssuedOrClaimed": false
+  },
+  "MW066DefinitionSha256": "070f6eea00f2009b2021f4cf700257963f29e2f2eecc40f0c78ef89116666c7e",
+  "finalProtection": {
+    "path": "client/Library/GameCLI/ExploreSystem/acceptance/preparation/final-candidate18-r01/final-latest-original-protection-and-native-exact-R.json",
+    "sha256": "701ae116e4759a30eb61082cd14077c87773b291f5adf12df6b8696e0f8c5460",
+    "soleSource": "client/Library/GameCLI/HospitalSystem/20261210-072733Z-current-user-protected/protection.json",
+    "canonicalSha256": "f021ae3ab8c68df71f03b77b498327aaa8553fae93be0edb4ff921ad0a217928",
+    "nativeValues": 7,
+    "typedValues": 3,
+    "mirrorsExact": true,
+    "liveNativeNameTypeValueExactlyEqual": true,
+    "activeBackup": false
+  },
+  "finalActualCLRAndEditor": {
+    "path": "client/Library/GameCLI/ExploreSystem/acceptance/preparation/final-candidate18-r01/final-actual-CLR-Console-and-Stopped-r01.json",
+    "sha256": "51872bb69c3c789f54d97823754d72a4373c58dbbe51dbb17c34f2c7273911a3",
+    "actualCompileCompleted": true,
+    "AssemblyCSharpSha256": "97906098936cd72c7a0f60b45128a4a232c3242e7ba19f0c37b2c6b2830e7ca5",
+    "ConsoleErrors": 0,
+    "Stopped": true,
+    "unpaused": true,
+    "transition": false
+  },
+  "database": {
+    "writtenByR": false,
+    "readonlyCapture": "client/Library/GameCLI/ExploreSystem/acceptance/preparation/final-task-database18-root-readonly-r01/capture.json",
+    "captureSha256": "1586a931adfa1cd94d72aca009c10374f9d87e119d70608f9f1b85ab65af7e38",
+    "checkCount": 66,
+    "missing": [],
+    "changed": [],
+    "dangling": [],
+    "statesBeforeRootGuardedUpdate": {
+      "MW-066": "review",
+      "MW-041": "in_progress",
+      "MW-032": "done",
+      "MW-033": "done",
+      "MW-064": "done",
+      "MW-065": "done"
+    },
+    "preserveCompleteRecords": [
+      "MW-032",
+      "MW-033",
+      "MW-064",
+      "MW-065"
+    ]
+  },
+  "matrix": {
+    "path": "tools/explore-system/acceptance/MATRIX-R.md",
+    "sha256": "93302ea56ebe74c550d85ab322e24fb150e6128284d8edec4da99a001ce3b8a3",
+    "oldExactSnapshot": "client/Library/GameCLI/ExploreSystem/acceptance/preparation/final-candidate18-r01/MATRIX-R-before-final-original.md"
+  },
+  "sourceQualificationExceptions": [
+    "R032842 unexecuted PS restart-branch edit; exactrecallbranch/Python/24tracked source and actualcallback proof; no independent prestart PS/argv snapshot, no blanket all-source-zero claim"
+  ],
+  "preservedObservationalLimits": [
+    "GDI startup-poster recordings remain failed media; no GDI fix claimed",
+    "GPU raw four-column TSV clocks authoritative; no fabricated continuous samples or exact MP4 clock",
+    "Current18 core exposedMap pixels do not show Home services; oldworldmethods/resources exact reuse plus D17 scoped correction",
+    "CurrentGrvSafe oneprofile complements older1920 full10s, not sevenprofiles/allheroes",
+    "No exhaustive JumpIn/death curves/per-hit numbers/extra fish entity requirement invented",
+    "Advanced prerequisite/level/date/HP/83004 fixtures are declared isolated mechanism inputs, not natural progression"
+  ],
+  "gitCommitPushOrPublishPerformedByR": false,
+  "completionEvidence": [
+    "tools/explore-system/acceptance/FINAL-CRITERIA-CANDIDATE18-R.json",
+    "tools/explore-system/acceptance/FUNCTIONAL-SIGNOFF-CANDIDATE18-R.md",
+    "tools/explore-system/acceptance/UI-SIGNOFF-CANDIDATE18-R.md",
+    "tools/explore-system/acceptance/CODE-REVIEW-CANDIDATE18.md",
+    "tools/explore-system/acceptance/CONFIG-REVIEW-CANDIDATE18.md",
+    "tools/explore-system/acceptance/GRAVEYARD-CANDIDATE18-SIGNOFF-R.md",
+    "tools/explore-system/acceptance/MW041-CANDIDATE18-SIGNOFF-R.md",
+    "client/Library/GameCLI/ExploreSystem/acceptance/preparation/final-candidate18-r01/final-latest-original-protection-and-native-exact-R.json",
+    "client/Library/GameCLI/ExploreSystem/acceptance/preparation/final-candidate18-r01/final-actual-CLR-Console-and-Stopped-r01.json"
+  ]
+}

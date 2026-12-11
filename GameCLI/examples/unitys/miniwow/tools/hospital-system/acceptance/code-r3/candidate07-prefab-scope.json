@@ -1,0 +1,420 @@
+{
+  "status": "passed",
+  "beforeSha256": "dfb09b56f92d6f7a5e5bc3d52e9508f82eb6c3f45d1ac7fe266e3eab87b50155",
+  "afterSha256": "4773a567f18e9adcf45c0c9b1ce13bca849bde1e39a75a0797592e0644305cba",
+  "changedCommonRecords": 12,
+  "addedRecords": 79,
+  "removedRecords": 48,
+  "decorativeRecordsUnchanged": [
+    {
+      "name": "CounterSpine",
+      "path": "UIHospital/Room/CounterSpine",
+      "records": 4
+    },
+    {
+      "name": "PageBase",
+      "path": "UIHospital/PageBase",
+      "records": 4
+    },
+    {
+      "name": "Priest",
+      "path": "UIHospital/Room/Priest",
+      "records": 4
+    },
+    {
+      "name": "RoomSpine",
+      "path": "UIHospital/Room/RoomSpine",
+      "records": 4
+    }
+  ],
+  "roomRectUnchangedExceptChildren": true,
+  "metadataFieldCount": 31,
+  "metadataFieldOrderTypesUnchanged": true,
+  "metadata": [
+    {
+      "name": "craftClick",
+      "type": "SyncClick",
+      "targets": [
+        "UIHospital/ConsumableSections/MaterialsSection/MaterialPanel/CraftClick"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/MaterialsSection/MaterialPanel/CraftClick"
+      ]
+    },
+    {
+      "name": "closeClick",
+      "type": "SyncClick",
+      "targets": [
+        "UIHospital/Footer/CloseClick"
+      ],
+      "components": [
+        "UIHospital/Footer/CloseClick"
+      ]
+    },
+    {
+      "name": "claimClick",
+      "type": "SyncClick",
+      "targets": [
+        "UIHospital/ConsumableSections/HeaderSection/TaskVisible/ClaimVisible/ClaimClick"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/HeaderSection/TaskVisible/ClaimVisible/ClaimClick"
+      ]
+    },
+    {
+      "name": "title",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/ConsumableSections/HeaderSection/Header/Title"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/HeaderSection/Header/Title"
+      ]
+    },
+    {
+      "name": "productName",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/ConsumableSections/DetailsSection/ProductDetails/ProductName"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/DetailsSection/ProductDetails/ProductName"
+      ]
+    },
+    {
+      "name": "productStock",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/ProductsVisible/ProductClick/ProductStock"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/ProductsVisible/ProductClick/ProductStock"
+      ]
+    },
+    {
+      "name": "materialStock",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/ConsumableSections/MaterialsSection/MaterialPanel/CraftClick/MaterialStock"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/MaterialsSection/MaterialPanel/CraftClick/MaterialStock"
+      ]
+    },
+    {
+      "name": "detail",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/ConsumableSections/DetailsSection/ProductDetails/Detail"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/DetailsSection/ProductDetails/Detail"
+      ]
+    },
+    {
+      "name": "gold",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/Gold"
+      ],
+      "components": [
+        "UIHospital/Gold"
+      ]
+    },
+    {
+      "name": "revenue",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/ConsumableSections/HeaderSection/Header/UpgradeAvailable/Revenue"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/HeaderSection/Header/UpgradeAvailable/Revenue"
+      ]
+    },
+    {
+      "name": "taskText",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/ConsumableSections/HeaderSection/TaskVisible/TaskText"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/HeaderSection/TaskVisible/TaskText"
+      ]
+    },
+    {
+      "name": "treatment",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/TreatmentProgress/Treatment"
+      ],
+      "components": [
+        "UIHospital/TreatmentProgress/Treatment"
+      ]
+    },
+    {
+      "name": "feedback",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/Feedback"
+      ],
+      "components": [
+        "UIHospital/Feedback"
+      ]
+    },
+    {
+      "name": "claimVisible",
+      "type": "SyncVisible",
+      "targets": [
+        "UIHospital/ConsumableSections/HeaderSection/TaskVisible/ClaimVisible"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/HeaderSection/TaskVisible/ClaimVisible"
+      ]
+    },
+    {
+      "name": "productIcon",
+      "type": "SyncSprite",
+      "targets": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/ProductsVisible/ProductClick/ProductIcon"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/ProductsVisible/ProductClick/ProductIcon"
+      ]
+    },
+    {
+      "name": "materialIcon",
+      "type": "SyncSprite",
+      "targets": [
+        "UIHospital/ConsumableSections/MaterialsSection/MaterialPanel/CraftClick/MaterialIcon"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/MaterialsSection/MaterialPanel/CraftClick/MaterialIcon"
+      ]
+    },
+    {
+      "name": "gem",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/Gem"
+      ],
+      "components": [
+        "UIHospital/Gem"
+      ]
+    },
+    {
+      "name": "priceBonus",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/ConsumableSections/BonusSection/BonusPanel/PriceBonus"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/BonusSection/BonusPanel/PriceBonus"
+      ]
+    },
+    {
+      "name": "timeBonus",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/ConsumableSections/BonusSection/BonusPanel/TimeBonus"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/BonusSection/BonusPanel/TimeBonus"
+      ]
+    },
+    {
+      "name": "capacityBonus",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/ConsumableSections/BonusSection/BonusPanel/CapacityBonus"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/BonusSection/BonusPanel/CapacityBonus"
+      ]
+    },
+    {
+      "name": "productsVisible",
+      "type": "SyncVisible",
+      "targets": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/ProductsVisible"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/ProductsVisible"
+      ]
+    },
+    {
+      "name": "emptyVisible",
+      "type": "SyncVisible",
+      "targets": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/EmptyVisible"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/EmptyVisible"
+      ]
+    },
+    {
+      "name": "taskVisible",
+      "type": "SyncVisible",
+      "targets": [
+        "UIHospital/ConsumableSections/HeaderSection/TaskVisible"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/HeaderSection/TaskVisible"
+      ]
+    },
+    {
+      "name": "transientFeedback",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/GrowthFeedback/Bar/TransientFeedback"
+      ],
+      "components": [
+        "UIHospital/GrowthFeedback/Bar/TransientFeedback"
+      ]
+    },
+    {
+      "name": "products",
+      "type": "SyncScrollRect",
+      "targets": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/ProductsVisible/Products"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/ProductsVisible/Products"
+      ]
+    },
+    {
+      "name": "materials",
+      "type": "SyncScrollRect",
+      "targets": [
+        "UIHospital/ConsumableSections/MaterialsSection/MaterialPanel/Materials"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/MaterialsSection/MaterialPanel/Materials"
+      ]
+    },
+    {
+      "name": "patients",
+      "type": "SyncScrollRect",
+      "targets": [
+        "UIHospital/ConsumableSections/RoomSection/Patients"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/RoomSection/Patients"
+      ]
+    },
+    {
+      "name": "automatic",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/Automatic"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/Automatic"
+      ]
+    },
+    {
+      "name": "autoClick",
+      "type": "SyncClick",
+      "targets": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/AutoClick"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/AutoClick"
+      ]
+    },
+    {
+      "name": "autoSelected",
+      "type": "SyncVisible",
+      "targets": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/AutoClick/AutoSelected"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/ProductsSection/ProductPanel/AutoClick/AutoSelected"
+      ]
+    },
+    {
+      "name": "waitingStatus",
+      "type": "SyncText",
+      "targets": [
+        "UIHospital/ConsumableSections/RoomSection/WaitingStatus"
+      ],
+      "components": [
+        "UIHospital/ConsumableSections/RoomSection/WaitingStatus"
+      ]
+    }
+  ],
+  "foregroundSafeAreaTargets": [
+    "UIHospital/ConsumableSections"
+  ],
+  "roomSection": {
+    "m_MinHeight": 0.0,
+    "m_PreferredHeight": 671.4074,
+    "m_FlexibleHeight": 0.352
+  },
+  "productsSection": {
+    "m_MinHeight": 314.0,
+    "m_PreferredHeight": 314.0,
+    "m_FlexibleHeight": 0.648
+  },
+  "rawCommonRecordDiffs": [
+    {
+      "fileId": 1039172098541864658,
+      "path": "UIHospital/Room",
+      "diff": "--- \n+++ \n@@ -16,8 +16,6 @@\n   - {fileID: 5094864578835741105}\n   - {fileID: 5279129958364457340}\n   - {fileID: 4257762541603295227}\n-  - {fileID: 2206920636449139716}\n-  - {fileID: 3631911290979586504}\n   m_Father: {fileID: 3467122706700254178}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n   m_AnchorMin: {x: 0, y: 0.648}\n"
+    },
+    {
+      "fileId": 213168844195205225,
+      "path": "UIHospital/ConsumableSections/BonusSection/BonusPanel",
+      "diff": "--- \n+++ \n@@ -20,10 +20,10 @@\n   - {fileID: 8854516634955123881}\n   - {fileID: 8313918512052180936}\n   - {fileID: 5771857331676644161}\n-  m_Father: {fileID: 3467122706700254178}\n+  m_Father: {fileID: 4618720477386987538}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n-  m_AnchorMin: {x: 0, y: 0.648}\n-  m_AnchorMax: {x: 0, y: 0.648}\n-  m_AnchoredPosition: {x: 31.5, y: -105}\n+  m_AnchorMin: {x: 0, y: 1}\n+  m_AnchorMax: {x: 0, y: 1}\n+  m_AnchoredPosition: {x: 31.5, y: -0}\n   m_SizeDelta: {x: 1014, y: 190}\n   m_Pivot: {x: 0, y: 1}\n"
+    },
+    {
+      "fileId": 2714395006805247778,
+      "path": "UIHospital/ConsumableSections/MaterialsSection/MaterialPanel",
+      "diff": "--- \n+++ \n@@ -13,11 +13,11 @@\n   - {fileID: 7091768827051099890}\n   - {fileID: 2947836853088812848}\n   - {fileID: 8465672941993477188}\n-  - {fileID: 2827113340446979155}\n-  m_Father: {fileID: 3467122706700254178}\n+  - {fileID: 886227450987478792}\n+  m_Father: {fileID: 5988173947054508200}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n-  m_AnchorMin: {x: 0, y: 0}\n-  m_AnchorMax: {x: 1, y: 0}\n-  m_AnchoredPosition: {x: 0, y: 260}\n+  m_AnchorMin: {x: 0, y: 1}\n+  m_AnchorMax: {x: 1, y: 1}\n+  m_AnchoredPosition: {x: 0, y: 0}\n   m_SizeDelta: {x: 0, y: 170}\n-  m_Pivot: {x: 0, y: 0}\n+  m_Pivot: {x: 0, y: 1}\n"
+    },
+    {
+      "fileId": 2760678232921261735,
+      "path": "UIHospital",
+      "diff": "--- \n+++ \n@@ -184,23 +184,23 @@\n     type: SyncScrollRect\n     name: products\n     targets:\n-    - {fileID: 4692601984647786560}\n-    components:\n-    - {fileID: 6478225011441930575}\n+    - {fileID: 7769191625259355514}\n+    components:\n+    - {fileID: 7557261434126109644}\n   - hash: -1438288758\n     type: SyncScrollRect\n     name: materials\n     targets:\n-    - {fileID: 4628629223006677329}\n-    components:\n-    - {fileID: 1309238749628939982}\n+    - {fileID: 9010717657258181494}\n+    components:\n+    - {fileID: 938123626279962145}\n   - hash: -1438288758\n     type: SyncScrollRect\n     name: patients\n     targets:\n-    - {fileID: 6535775824264410856}\n-    components:\n-    - {fileID: 4156443248502197619}\n+    - {fileID: 1798793093158047516}\n+    components:\n+    - {fileID: 4836462806337729465}\n   - hash: 550704314\n     type: SyncText\n     name: automatic\n@@ -219,14 +219,14 @@\n     type: SyncVisible\n     name: autoSelected\n     targets:\n-    - {fileID: 6232128863713676848}\n-    components:\n-    - {fileID: 2700959893861560502}\n+    - {fileID: 5439511236814561299}\n+    components:\n+    - {fileID: 3694179702112306245}\n   - hash: 550704314\n     type: SyncText\n     name: waitingStatus\n     targets:\n-    - {fileID: 1892413779771795305}\n-    components:\n-    - {fileID: 3200025116988218999}\n+    - {fileID: 3900236744329897889}\n+    components:\n+    - {fileID: 8651551654280839114}\n   classGuid: b161d88a011413e49ac435bb0cbd2be6\n"
+    },
+    {
+      "fileId": 3467122706700254178,
+      "path": "UIHospital",
+      "diff": "--- \n+++ \n@@ -13,21 +13,17 @@\n   - {fileID: 5084663945736716718}\n   - {fileID: 123147660616137178}\n   - {fileID: 1039172098541864658}\n+  - {fileID: 7207974233912319637}\n   - {fileID: 2214560230660577559}\n   - {fileID: 4624259123728070249}\n   - {fileID: 3135889697896121352}\n   - {fileID: 7396300022746440194}\n-  - {fileID: 7138602349589718039}\n-  - {fileID: 213168844195205225}\n-  - {fileID: 8766731475796536798}\n-  - {fileID: 2714395006805247778}\n   - {fileID: 6437900202916953991}\n   - {fileID: 3849773384833854859}\n   - {fileID: 782825805551858312}\n   - {fileID: 3913124141137394156}\n   - {fileID: 3579878067800363540}\n   - {fileID: 3611579535086134440}\n-  - {fileID: 3872331170115490702}\n   - {fileID: 2303441384707682745}\n   - {fileID: 471923229680370147}\n   - {fileID: 4020182947631504542}\n"
+    },
+    {
+      "fileId": 3864839012337893873,
+      "path": "UIHospital",
+      "diff": "--- \n+++ \n@@ -11,10 +11,6 @@\n   m_Name: \n   m_EditorClassIdentifier: \n   regions:\n-  - target: {fileID: 213168844195205225}\n-    minimum: {x: 0, y: 0.648}\n-    maximum: {x: 0, y: 0.648}\n-    includeBottomInset: 0\n   - target: {fileID: 3849773384833854859}\n     minimum: {x: 0.5, y: 0}\n     maximum: {x: 0.5, y: 0}\n@@ -47,10 +43,6 @@\n     minimum: {x: 0, y: 1}\n     maximum: {x: 0, y: 1}\n     includeBottomInset: 0\n-  - target: {fileID: 7138602349589718039}\n-    minimum: {x: 0, y: 0.648}\n-    maximum: {x: 0, y: 0.648}\n-    includeBottomInset: 0\n   - target: {fileID: 3611579535086134440}\n     minimum: {x: 1, y: 1}\n     maximum: {x: 1, y: 1}\n@@ -79,20 +71,12 @@\n     minimum: {x: 0.5, y: 0.5}\n     maximum: {x: 0.5, y: 0.5}\n     includeBottomInset: 0\n-  - target: {fileID: 2714395006805247778}\n-    minimum: {x: 0, y: 0}\n-    maximum: {x: 1, y: 0}\n-    includeBottomInset: 0\n-  - target: {fileID: 8766731475796536798}\n-    minimum: {x: 0, y: 0}\n-    maximum: {x: 0, y: 0.648}\n-    includeBottomInset: 0\n-  - target: {fileID: 3872331170115490702}\n-    minimum: {x: 0, y: 0.648}\n-    maximum: {x: 0, y: 0.648}\n-    includeBottomInset: 0\n   - target: {fileID: 2303441384707682745}\n     minimum: {x: 0, y: 1}\n     maximum: {x: 0, y: 1}\n     includeBottomInset: 0\n+  - target: {fileID: 7207974233912319637}\n+    minimum: {x: 0, y: 0}\n+    maximum: {x: 1, y: 1}\n+    includeBottomInset: 0\n   fullScreenRegions: []\n"
+    },
+    {
+      "fileId": 3872331170115490702,
+      "path": "UIHospital/ConsumableSections/HeaderSection/TaskVisible",
+      "diff": "--- \n+++ \n@@ -13,10 +13,10 @@\n   - {fileID: 3187200670788400885}\n   - {fileID: 3617546414396774489}\n   - {fileID: 1145412146014328539}\n-  m_Father: {fileID: 3467122706700254178}\n+  m_Father: {fileID: 174191796134878848}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n-  m_AnchorMin: {x: 0, y: 0.648}\n-  m_AnchorMax: {x: 0, y: 0.648}\n+  m_AnchorMin: {x: 0, y: 1}\n+  m_AnchorMax: {x: 0, y: 1}\n   m_AnchoredPosition: {x: 33, y: 125}\n   m_SizeDelta: {x: 467.925, y: 89.25}\n   m_Pivot: {x: 0, y: 1}\n"
+    },
+    {
+      "fileId": 5836420291460295816,
+      "path": "UIHospital/ConsumableSections/DetailsSection/ProductDetails",
+      "diff": "--- \n+++ \n@@ -12,10 +12,10 @@\n   m_Children:\n   - {fileID: 4594570195876565191}\n   - {fileID: 9007614829579305229}\n-  m_Father: {fileID: 8766731475796536798}\n+  m_Father: {fileID: 7250549357515079220}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n-  m_AnchorMin: {x: 0, y: 0}\n-  m_AnchorMax: {x: 1, y: 0}\n-  m_AnchoredPosition: {x: 0, y: -15}\n-  m_SizeDelta: {x: 0, y: 175}\n+  m_AnchorMin: {x: 0, y: 1}\n+  m_AnchorMax: {x: 0, y: 1}\n+  m_AnchoredPosition: {x: 27, y: -0}\n+  m_SizeDelta: {x: 1020, y: 175}\n   m_Pivot: {x: 0, y: 1}\n"
+    },
+    {
+      "fileId": 7138602349589718039,
+      "path": "UIHospital/ConsumableSections/HeaderSection/Header",
+      "diff": "--- \n+++ \n@@ -15,10 +15,10 @@\n   - {fileID: 3020604633459647981}\n   - {fileID: 992296132578090019}\n   - {fileID: 8451559306745547926}\n-  m_Father: {fileID: 3467122706700254178}\n+  m_Father: {fileID: 174191796134878848}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n-  m_AnchorMin: {x: 0, y: 0.648}\n-  m_AnchorMax: {x: 0, y: 0.648}\n+  m_AnchorMin: {x: 0, y: 1}\n+  m_AnchorMax: {x: 0, y: 1}\n   m_AnchoredPosition: {x: 0, y: 0}\n   m_SizeDelta: {x: 1080, y: 80}\n   m_Pivot: {x: 0, y: 1}\n"
+    },
+    {
+      "fileId": 7901718884341969394,
+      "path": "UIHospital/ConsumableSections/ProductsSection/ProductPanel/ProductsVisible",
+      "diff": "--- \n+++ \n@@ -11,7 +11,7 @@\n   m_ConstrainProportionsScale: 0\n   m_Children:\n   - {fileID: 7944308650250602654}\n-  - {fileID: 957334527275224953}\n+  - {fileID: 7087169625950977964}\n   m_Father: {fileID: 8766731475796536798}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n   m_AnchorMin: {x: 0, y: 1}\n"
+    },
+    {
+      "fileId": 8008337010196242701,
+      "path": "UIHospital/ConsumableSections/ProductsSection/ProductPanel/AutoClick",
+      "diff": "--- \n+++ \n@@ -10,7 +10,7 @@\n   m_LocalScale: {x: 1, y: 1, z: 1}\n   m_ConstrainProportionsScale: 0\n   m_Children:\n-  - {fileID: 2700959893861560502}\n+  - {fileID: 3694179702112306245}\n   m_Father: {fileID: 8766731475796536798}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n   m_AnchorMin: {x: 0, y: 1}\n"
+    },
+    {
+      "fileId": 8766731475796536798,
+      "path": "UIHospital/ConsumableSections/ProductsSection/ProductPanel",
+      "diff": "--- \n+++ \n@@ -16,11 +16,10 @@\n   - {fileID: 497501272849716780}\n   - {fileID: 753080943169918181}\n   - {fileID: 7901718884341969394}\n-  - {fileID: 5836420291460295816}\n-  m_Father: {fileID: 3467122706700254178}\n+  m_Father: {fileID: 6078962337470760174}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n   m_AnchorMin: {x: 0, y: 0}\n-  m_AnchorMax: {x: 0, y: 0.648}\n-  m_AnchoredPosition: {x: 27, y: -302}\n-  m_SizeDelta: {x: 1020, y: -922}\n+  m_AnchorMax: {x: 0, y: 1}\n+  m_AnchoredPosition: {x: 27, y: 0}\n+  m_SizeDelta: {x: 1020, y: 0}\n   m_Pivot: {x: 0, y: 1}\n"
+    }
+  ]
+}

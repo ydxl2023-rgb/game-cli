@@ -1,0 +1,60 @@
+{
+  "checkedUtc": "2026-12-06T04:25:06.253255+00:00",
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\next-capability-candidate-04\\manifest.json",
+    "sha256": "ccd2ea655262e1df631048d65612786196f871aee8c99278df6534c411d9b727",
+    "fileCount": 6225,
+    "changed": []
+  },
+  "status": {
+    "action": "status",
+    "isPlaying": false,
+    "isPaused": false,
+    "isPlayingOrWillChangePlaymode": false,
+    "respondedAtUtc": "2026-12-06T04:25:06.2424127Z"
+  },
+  "exactCurrentNamespaceMatchesRestored": true,
+  "nativeValues": 7,
+  "actualSwapAudit": {
+    "passed": true,
+    "sourceSkill": 1380101,
+    "initialStarOnly": true,
+    "originalTargetMaximum": 3,
+    "executedTargetMaximum": 3,
+    "declaredGenericParameterFixture": false,
+    "groups": [
+      {
+        "wave": 10100301,
+        "round": 1,
+        "caster": 5,
+        "livingEnemies": 3,
+        "orderedTargets": [
+          -8,
+          -10,
+          -9
+        ]
+      },
+      {
+        "wave": 10100303,
+        "round": 4,
+        "caster": 5,
+        "livingEnemies": 1,
+        "orderedTargets": [
+          -14
+        ]
+      }
+    ],
+    "targetCountsObserved": [
+      1,
+      3
+    ],
+    "naturalChapterEvidence": false,
+    "limit": "Distinct living opposing targets, original maximum3 and ordered HP are checked. Server RNG equivalence is not claimed; damage formula/playback have separate evidence."
+  },
+  "restoration": {
+    "exactNamespaceRestored": true,
+    "nativeValues": 7,
+    "soleRestorationSource": "client\\Library\\GameCLI\\NextCapabilityBatch\\20261206-0857-current-user-protection\\protection.json",
+    "activeBackup": false
+  }
+}

@@ -1,0 +1,41 @@
+--- a/GameCLI/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs
++++ b/GameCLI/examples/unitys/miniwow/client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs
+@@ -123,9 +123,24 @@
+         vm.UpgradeCost = enough ? "<color=#FFF5E4>" + cost + "</color>"
+             : "<color=#FD2B2B>" + cost + "</color>";
+         if (requirement != null)
+-            vm.UpgradeRequirement = requirement.Type == (int)HomeBuildingConditionType.PassedBoss
+-                ? string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_BOSS_REQUIREMENT), requirement.Value)
+-                : string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_TASK_REQUIREMENT), requirement.Value);
++        {
++            switch ((HomeBuildingConditionType)requirement.Type)
++            {
++                case HomeBuildingConditionType.PassedBoss:
++                    var battle = Config.Excel.battleEntryConfig[requirement.Value];
++                    vm.UpgradeRequirement = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_BOSS_REQUIREMENT),
++                        CommonText.Get(battle.TitleTextID), CommonText.Get(battle.NameTextID));
++                    break;
++                case HomeBuildingConditionType.GuildLevel:
++                    vm.UpgradeRequirement = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_REQUIREMENT),
++                        CommonText.Get(Config.Excel.homeSettlementConfig[requirement.Value].NameTextID));
++                    break;
++                case HomeBuildingConditionType.ChapterTask:
++                    vm.UpgradeRequirement = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_TASK_REQUIREMENT),
++                        Config.Excel.taskConfig[requirement.Value].Name);
++                    break;
++            }
++        }
+         vm.CatalogVisible = !vm.RepairVisible && tab != 2;
+         vm.HeroVisible = !vm.RepairVisible && tab == 2;
+         vm.Revenue = saved.blacksmith.revenue.ToString();
+--- a/GameCLI/examples/unitys/miniwow/client/Assets/Editor/MiniwowBuildingGrowthSetup.cs
++++ b/GameCLI/examples/unitys/miniwow/client/Assets/Editor/MiniwowBuildingGrowthSetup.cs
+@@ -367,7 +367,7 @@
+             var requirement = EnsureText("UpgradeRequirement", blocked, title);
+             Place(requirement.rectTransform, 463.5f, 25.5f, 417, 48);
+             requirement.fontSize = 30;
+-            requirement.color = new Color32(253, 43, 43, 255);
++            requirement.color = new Color32(255, 245, 228, 255);
+             var sourceGo = hospital.GetComponentsInChildren<Button>(true)
+                 .Single(item => item.name == "UpgradeGo");
+             var go = blocked.GetComponentsInChildren<Button>(true)

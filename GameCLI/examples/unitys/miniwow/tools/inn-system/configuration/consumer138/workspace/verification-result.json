@@ -1,0 +1,44 @@
+{
+  "source": {
+    "status": "passed",
+    "scope": "Source workbook only, not actual hero gameplay",
+    "binaryBackupIntact": true,
+    "nonTargetCellValuesExactlyPreserved": true,
+    "sourceBeforeSHA256": "543a4eea29616379e48b99afdc7a79463c6a95197d6ba12b077ca53d0b554cf9",
+    "sourceAfterSHA256": "67215513a9323d3e1ab453b8b351dac40a3671b63b5937350d99c628090d00ab",
+    "insertedRow": {
+      "ID": 138,
+      "ActorID": 12,
+      "ReturnX": -19.59,
+      "ReturnY": 35.3,
+      "ReturnZ": -5.33
+    },
+    "unchangedMaxHeroes": 6,
+    "sourceZipPartsChanged": [
+      "xl/worksheets/sheet2.xml"
+    ],
+    "packagingNote": "Whole XLSX bytes are expected to differ after one row insertion; changed ZIP parts are recorded separately from exact original cell values."
+  },
+  "export": {
+    "status": "passed",
+    "scope": "Formal exported config only; world/UI and lawful funds require independent R",
+    "heroIDs": [
+      125,
+      129,
+      133,
+      138
+    ],
+    "newHeroRow": {
+      "ID": 138,
+      "ActorID": 12,
+      "ReturnX": -19.59,
+      "ReturnY": 35.3,
+      "ReturnZ": -5.33
+    },
+    "exportedHeroConfigSHA256": "bdf83ba64d0f5ddf2285a764d5dbf753850d8fbd854b0bfc81b9858ba35d9187",
+    "generatedClassSchemaUnchanged": true,
+    "unchangedOtherExportCount": 48,
+    "MaxHeroesPreserved": 6,
+    "nativeSlotCountExpected": 6
+  }
+}

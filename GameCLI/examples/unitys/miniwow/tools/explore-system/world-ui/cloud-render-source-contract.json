@@ -1,0 +1,54 @@
+{
+  "originalReferences": [
+    {
+      "path": "extracted-resources/assets/data/spines/e_tansuo_yun_1/e_tansuo_yun_1_material.mat.json",
+      "sha256": "17a990d3c06259894e7ee29f75f3fca7f5a7da3de6646db2d9def60a2644c7c4"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UICloudView.cs",
+      "sha256": "39bebfce618373cdbff2c48175d03ecc45aa6768b3989d3332e755c827910e90"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/MTimers.cs",
+      "sha256": "1413cc9fcfe4c578cf000b4e9d0b03d090f0ed20ac85bbd570c42ab57d86bbb5"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/Utility.cs",
+      "sha256": "94b82e4136b2fa0705c67d2d58ce4715e5e712e01cc619e5a63e5589f3789f03"
+    },
+    {
+      "path": "client/Assets/Plugins/Spine/Runtime/spine-unity/Shaders/SkeletonGraphic/Spine-SkeletonGraphic.shader",
+      "sha256": "7cc8c22eaa533852d8a4536d936eacd178ee2d857d946ebc38e548f30f522c01"
+    },
+    {
+      "path": "client/Assets/Plugins/Spine/Runtime/spine-unity/Shaders/SkeletonGraphic/CGIncludes/Spine-SkeletonGraphic-NormalPass.cginc",
+      "sha256": "5ec777086df19054aa8d9c6039bdee5231c56821b493ba3ad50d9363359c85f0"
+    },
+    {
+      "path": "client/Assets/Plugins/Spine/Runtime/spine-unity/Components/SkeletonGraphic.cs",
+      "sha256": "a9c8528db36362a46ac383e1ae3ff9037de81a3ef2f397da53380a1bfbf9c965"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Explore/Models/e_tansuo_yun_1/e_tansuo_yun_1.png",
+      "sha256": "dd67733e683e8fa5d6ae20e74bfe7febd540061e3c722bf3e06029057bcf8402"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Explore/Models/e_tansuo_yun_1/e_tansuo_yun_1.atlas.txt",
+      "sha256": "3252ff4d84918536fdbffb117c24a3c1a7b4fee96cc4a585b198c5314f567de8"
+    }
+  ],
+  "originalMaterial": {
+    "shader": {
+      "fileId": 1,
+      "pathId": -4353289301882898513
+    },
+    "straightAlphaInput": 0,
+    "srcBlend": 1,
+    "dstBlend": 10,
+    "targetShaderIdentityIsDifferent": true
+  },
+  "originalProcess": "CreateEffect waits for original cloud skeleton, starts in_out, MTimers.Add1s -> Next -> Add1.667s; Utility.CurrentTime is realtime-derived milliseconds.",
+  "targetAdaptation": "Use existing Spine UI shader straight-input keyword and property only on a cloud-owned material; preserve original PNG/atlas/skeleton and shared31-model material. Align SkeletonGraphic.UnscaledTime with the existing UI unscaled presentation timer; no business changes.",
+  "rawPngDiagnostic": "Independent r06 and code_review scans find113064 alpha-zero pixels with nonzero RGB; raw encoded-channel diagnostics alone do not describe the original custom Shader. Target Gamma and actual PMA fragment equation were read.",
+  "independentDynamicStatus": "M162904 same-frame elapsed/Spine equality measured at4 samples; native frame86 cloud covered/frame87 revealed. Native frame85 cyan issue remains unclassified; independent full Cloud visual still pending."
+}

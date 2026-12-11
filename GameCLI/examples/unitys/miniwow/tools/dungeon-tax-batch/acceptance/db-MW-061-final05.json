@@ -1,0 +1,73 @@
+{
+  "id": "MW-061",
+  "title": "补齐随机副本与税金事务",
+  "milestone": "M3",
+  "priority": "P1",
+  "sort_order": 4002,
+  "depends_on": [
+    "MW-060"
+  ],
+  "original_task_ids": [
+    60330,
+    60431
+  ],
+  "definition": {
+    "id": "MW-061",
+    "scope": "复用多关卡战斗，补本阶段随机副本、门票/结果与税金领取/持久化；高级搜索与地区品质后续由MW-046扩展。",
+    "title": "补齐随机副本与税金事务",
+    "evidence": [
+      {
+        "kind": "并行工作边界、输入依赖与集成门槛，属于计划待实现时复核",
+        "path": "tools/development-tasks/PARALLEL-PLAN.md"
+      },
+      {
+        "kind": "能力覆盖与首次任务需求",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节顺序和参数",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      }
+    ],
+    "priority": "P1",
+    "workKind": "capability-increment",
+    "dependsOn": [
+      "MW-060"
+    ],
+    "milestone": "M3",
+    "sortOrder": 4002,
+    "acceptance": [
+      "读原作/目标框架实际机制并记录产品差异；复用已有实现，只补本阶段缺口。",
+      "用两组代表参数和所需业务真实结果验证，覆盖不足、重复提交、取消与重启恢复。",
+      "提交清晰的输入/输出/存档/配置契约，集成由指定执行者完成；自然章节验收由父工单负责。"
+    ],
+    "deliverables": [
+      "实现/配置/资源清单、契约及代表性验证",
+      "隔离工作区与共享文件变更清单"
+    ],
+    "parallelLane": "B-副本",
+    "firstRequired": {
+      "chapter": 4,
+      "position": 2
+    },
+    "initialStatus": "planned",
+    "openQuestions": [
+      "并行拆分基于当前职责和交付记录；实施前复核实际代码依赖、共享写入与接口，发现隐藏耦合先收敛契约。"
+    ],
+    "originalTaskIds": [
+      60330,
+      60431
+    ],
+    "effortIncludedIn": "MW-028",
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 60330
+  },
+  "definition_sha256": "57cf60d12ce1a027f44302322f94f4220947564221805933b8409c7182b982e6",
+  "status": "in_progress",
+  "assignee": "M/A/B/R",
+  "progress_notes": "\n2026-12-06 能力批次：实际方法/事件身份/模式边界和原资源准备中。发现算法、号角取消失败策略、随机波次分配、金币分账税率及未知掉落裁剪未批准，不实施；完整副本税金及自然章节尚未通过。\n2026-12-06 本批交付：原事件/材料副本/税金实际方法与接口归属已查；同版map_11相关五原包、13节点/4网格/材质/纹理/shader及既有七皮肤/Play/特效复用证据已准备。正式map_11/新怪身份/税点业务仍未接；发现、号角取消失败策略、随机波次分配、分账税率与未知掉落裁剪未批准，未实施新经济方案，061完整定义未通过。证据tools/next-capability-batch/C-PREPARATION.md与DELIVERY.md。\n2026-12-06 修订方案已经用户明确批准，替代历史notes中C未批准边界；M/A/B实际开发并完成随机事件/原五波冻结/号角提交/逐人Gold及待税/原TaxPoint和原税页接线。候选02已冻结6343文件SHA891f28a7fac3b62fe5d28f66a75a925ffe007871acdcbb8f79e639448153d379，正式代码0error/架构0issue、Unity编译与Metadata完成，尚待开发关键链和R独立多参数验收；不据静态结果标done。见tools/dungeon-tax-batch/CONTRACTS.md及MECHANISMS.md。\n2026-12-06 candidate04冻结6343文件SHA c3ca415164ada893abeb9a4538016ad5fc9151eebb058d01be4ecc5d9d86aaad。开发真实五英雄201001战斗两胜一负，Gold300=本人净额238+待税62；真实TaxPoint交税后，仅税导航故障按原GuideManager transform.position修复。155037真实续档已手领税62归零、事件20钻500金另领，原Play自然清理Console0，本次用户档7原生值恢复且Stopped/无backup。入口195→1.95及PMA材质已原生修复；code0error/9review、architecture0issue、Unity编译通过。R现持Unity独占，独立第二参数/边界/视觉/旧档验收进行中，完整定义未独立通过，状态不改done。",
+  "completion_evidence": [],
+  "created_at": "2026-12-03T11:09:30.951Z",
+  "definition_updated_at": "2026-12-03T11:09:30.951Z",
+  "progress_updated_at": "2026-12-06T08:03:30.259Z"
+}

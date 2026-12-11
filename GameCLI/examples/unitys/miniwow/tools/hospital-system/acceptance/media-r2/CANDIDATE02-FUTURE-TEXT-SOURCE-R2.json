@@ -1,0 +1,164 @@
+{
+  "candidate": "candidate02",
+  "readOnly": true,
+  "typedReader": "openpyxl data_only True read_only False; no save/export; normal reader avoids legacy dimension truncation",
+  "sourceHashesBefore": {
+    "config/propHomeBuilding.xlsx": "0134752e8eef36408eefe5f7e633905920691a9645809255870d8fa6f591c399",
+    "config/propCommonText.xlsx": "16d4ca39da5c7c9a19902de3f01c546ee6f926bb8f257ce9285858469309b8a8",
+    "config/propLanguage.xlsx": "bccac4edfc0610e7c9425f2014e09069cdeffcfde436e57c96778e2e6eb4fbbf"
+  },
+  "sourceHashesAfter": {
+    "config/propHomeBuilding.xlsx": "0134752e8eef36408eefe5f7e633905920691a9645809255870d8fa6f591c399",
+    "config/propCommonText.xlsx": "16d4ca39da5c7c9a19902de3f01c546ee6f926bb8f257ce9285858469309b8a8",
+    "config/propLanguage.xlsx": "bccac4edfc0610e7c9425f2014e09069cdeffcfde436e57c96778e2e6eb4fbbf"
+  },
+  "workbooksUnchanged": true,
+  "futureLevels": [
+    {
+      "currentLevel": 50,
+      "currentLevelID": 60018050,
+      "hasNextLevel": true,
+      "upgradeConditions": [
+        {
+          "condition": {
+            "ID": 600180511,
+            "OwnerKind": 2,
+            "OwnerID": 60018051,
+            "Type": 1,
+            "Value": 6,
+            "DescriptionTextID": 30531
+          },
+          "sourceExact": true,
+          "textKey": "1302605881",
+          "sourceCommonRowID": "TEXT_BUILDING_AREA_REQUIREMENT_6",
+          "text": "到达灰烬矿脊",
+          "sourceTextExact": true,
+          "sourceLanguageNumID": 1302605881,
+          "sourceLanguageID": "LGCommonTextContext77720",
+          "sourceLanguageDesc": "LG-CommonTextConfig-CommonText-30531-Context-777-2-0"
+        }
+      ]
+    },
+    {
+      "currentLevel": 60,
+      "currentLevelID": 60018060,
+      "hasNextLevel": true,
+      "upgradeConditions": [
+        {
+          "condition": {
+            "ID": 600180611,
+            "OwnerKind": 2,
+            "OwnerID": 60018061,
+            "Type": 1,
+            "Value": 7,
+            "DescriptionTextID": 30532
+          },
+          "sourceExact": true,
+          "textKey": "1087717381",
+          "sourceCommonRowID": "TEXT_BUILDING_AREA_REQUIREMENT_7",
+          "text": "到达风暴海岸",
+          "sourceTextExact": true,
+          "sourceLanguageNumID": 1087717381,
+          "sourceLanguageID": "LGCommonTextContext77820",
+          "sourceLanguageDesc": "LG-CommonTextConfig-CommonText-30532-Context-778-2-0"
+        }
+      ]
+    },
+    {
+      "currentLevel": 200,
+      "currentLevelID": 60018200,
+      "hasNextLevel": false,
+      "upgradeConditions": []
+    }
+  ],
+  "materials": [
+    {
+      "id": 77001,
+      "fields": {
+        "NameTextID": 254002,
+        "DescriptionTextID": 254003,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/HpMaterial_1.png",
+        "SourceGuideID": 1022001,
+        "SourceTextID": 30226,
+        "Tier": 1,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/common_bg_21.png"
+      },
+      "sourceExact": true,
+      "sourceText": "商人"
+    },
+    {
+      "id": 77002,
+      "fields": {
+        "NameTextID": 254004,
+        "DescriptionTextID": 254005,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/HpMaterial_2.png",
+        "SourceGuideID": 1022001,
+        "SourceTextID": 30226,
+        "Tier": 2,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/common_bg_22.png"
+      },
+      "sourceExact": true,
+      "sourceText": "商人"
+    },
+    {
+      "id": 77003,
+      "fields": {
+        "NameTextID": 254006,
+        "DescriptionTextID": 254007,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/HpMaterial_3.png",
+        "SourceGuideID": 1022001,
+        "SourceTextID": 30226,
+        "Tier": 3,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/common_bg_23.png"
+      },
+      "sourceExact": true,
+      "sourceText": "商人"
+    },
+    {
+      "id": 77004,
+      "fields": {
+        "NameTextID": 254008,
+        "DescriptionTextID": 254009,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/HpMaterial_4.png",
+        "SourceGuideID": 1022001,
+        "SourceTextID": 30226,
+        "Tier": 4,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/common_bg_24.png"
+      },
+      "sourceExact": true,
+      "sourceText": "商人"
+    },
+    {
+      "id": 77005,
+      "fields": {
+        "NameTextID": 254010,
+        "DescriptionTextID": 254011,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/HpMaterial_5.png",
+        "SourceGuideID": 1022001,
+        "SourceTextID": 30226,
+        "Tier": 5,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/common_bg_25.png"
+      },
+      "sourceExact": true,
+      "sourceText": "商人"
+    },
+    {
+      "id": 77006,
+      "fields": {
+        "NameTextID": 254012,
+        "DescriptionTextID": 254013,
+        "IconPath": "Assets/Data/Widgets/Common/Icons/HpMaterial_6.png",
+        "SourceGuideID": 1022001,
+        "SourceTextID": 30226,
+        "Tier": 6,
+        "QualityFramePath": "Assets/Data/Widgets/Common/Icons/common_bg_25.png"
+      },
+      "sourceExact": true,
+      "sourceText": "商人"
+    }
+  ],
+  "issues": [],
+  "passed": true,
+  "mappingContract": "CommonText source Context is localized through propLanguage.NumID; bytes Context is that numeric ID as string, not the literal Chinese source; require exported resolved text == Language CN == CommonText source Context",
+  "initialExpectationCorrection": "first check incorrectly compared source literal Context with exported language key; preserved INITIAL-EXPECTATION file, no product discrepancy"
+}

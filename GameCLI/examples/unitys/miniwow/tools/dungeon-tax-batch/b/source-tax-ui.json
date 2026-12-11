@@ -1,0 +1,2276 @@
+{
+  "packages": {
+    "g1d8o2bx": {
+      "name": "Common",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    "c07mqqbv": {
+      "name": "Tax",
+      "sha256": "81d4a638f3ef99552cd49676862f10e40819fcc6ba9ba087815b2f62192f81c5"
+    },
+    "vl61mvdh": {
+      "name": "Building",
+      "sha256": "ffe81041b7ef035f21c693b59ddc56fbf1eb46555b866089c29a5b7b62ae3561"
+    },
+    "1pyb9685": {
+      "name": "Main",
+      "sha256": "af11117d9e7d9e92566ae7724989bba9e5c92fed569cbd751dd3026526c6cf5d"
+    },
+    "p5rgfp2d": {
+      "name": "CommonIcon",
+      "sha256": "dc7e3a8f552482bea6985151c909cc7ace122b236fa511c0fd5e4273190cb83e"
+    }
+  },
+  "components": [
+    {
+      "package": "g1d8o2bx",
+      "id": "ih3sbk34gt",
+      "name": "CommonPopupMiddle",
+      "width": 677,
+      "height": 730,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "a1zxbk34cz",
+          "package": "g1d8o2bx",
+          "id": "n0_ih3s",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_bg_9_1",
+          "sourceSize": [
+            374,
+            417
+          ],
+          "size": [
+            677,
+            730
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "ih3sbk34go",
+          "package": "g1d8o2bx",
+          "id": "n2_ih3s",
+          "name": "n2",
+          "x": 134,
+          "y": 3,
+          "sourceName": "common_title_21",
+          "sourceSize": [
+            408,
+            66
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n3_ih3s",
+          "name": "title",
+          "x": 264,
+          "y": 11,
+          "size": [
+            148,
+            49
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 36,
+            "color": [
+              255,
+              217,
+              0,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                82,
+                46,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "lhvtbk33ws",
+      "name": "CommonButtonBig",
+      "width": 280,
+      "height": 111,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n8_eegh",
+          "name": "back",
+          "x": 0,
+          "y": 0,
+          "size": [
+            280,
+            111
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://g1d8o2bxq2mybk340g",
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 1,
+              "values": {
+                "0": "ui://g1d8o2bxq2mybk340g",
+                "1": "ui://g1d8o2bxq2mybk3407",
+                "2": "ui://g1d8o2bxq2mybk3408",
+                "7": "ui://g1d8o2bxq2mybk3409",
+                "3": "ui://g1d8o2bxq2mybk340a"
+              },
+              "default": null
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n4_i0tz",
+          "name": "title",
+          "x": 139,
+          "y": 50,
+          "size": [
+            210,
+            62
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 46,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 3,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                10,
+                74,
+                124,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "确定",
+          "gears": [
+            {
+              "kind": 1,
+              "controller": 2
+            },
+            {
+              "kind": 4,
+              "controller": 1,
+              "values": {
+                "0": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    10,
+                    74,
+                    124,
+                    255
+                  ]
+                ],
+                "1": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    157,
+                    83,
+                    11,
+                    255
+                  ]
+                ],
+                "2": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    125,
+                    18,
+                    18,
+                    255
+                  ]
+                ],
+                "7": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    77,
+                    108,
+                    8,
+                    255
+                  ]
+                ],
+                "3": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    106,
+                    105,
+                    96,
+                    255
+                  ]
+                ]
+              },
+              "default": null
+            },
+            {
+              "kind": 9,
+              "controller": 2
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n9_eegh",
+          "name": "icon",
+          "x": 107,
+          "y": 56,
+          "size": [
+            38,
+            38
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": 3,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 1,
+            "vertical": 1,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n10_eegh",
+          "name": "num",
+          "x": 149,
+          "y": 55,
+          "size": [
+            22,
+            39
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 28,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                10,
+                74,
+                124,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 3,
+              "pages": [
+                "1"
+              ]
+            },
+            {
+              "kind": 4,
+              "controller": 1,
+              "values": {
+                "0": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    10,
+                    74,
+                    124,
+                    255
+                  ]
+                ],
+                "1": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    157,
+                    83,
+                    11,
+                    255
+                  ]
+                ],
+                "2": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    125,
+                    18,
+                    18,
+                    255
+                  ]
+                ],
+                "7": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    77,
+                    108,
+                    8,
+                    255
+                  ]
+                ],
+                "3": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    106,
+                    105,
+                    96,
+                    255
+                  ]
+                ]
+              },
+              "default": null
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n13_z1wp",
+          "name": "numRed",
+          "x": 149,
+          "y": 55,
+          "size": [
+            22,
+            39
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 28,
+            "color": [
+              255,
+              43,
+              43,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                125,
+                18,
+                18,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 3,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n12_nve5",
+          "name": "n12",
+          "x": 107,
+          "y": 55,
+          "size": [
+            64,
+            39
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 2,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "up"
+            ],
+            [
+              "1",
+              "down"
+            ]
+          ]
+        },
+        {
+          "name": "color",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "蓝"
+            ],
+            [
+              "1",
+              "黄"
+            ],
+            [
+              "2",
+              "红"
+            ],
+            [
+              "7",
+              "绿"
+            ],
+            [
+              "3",
+              "灰"
+            ]
+          ]
+        },
+        {
+          "name": "line",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "单行"
+            ],
+            [
+              "1",
+              "两行"
+            ]
+          ]
+        },
+        {
+          "name": "enough",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "不够"
+            ],
+            [
+              "1",
+              "够"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "g1d8o2bx",
+      "id": "q2mybk3416",
+      "name": "CommonPopupBig",
+      "width": 676,
+      "height": 985,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "q2mybk3404",
+          "package": "g1d8o2bx",
+          "id": "n21_nve5",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "sourceName": "common_bg_9",
+          "sourceSize": [
+            480,
+            464
+          ],
+          "size": [
+            676,
+            889
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n22_nve5",
+          "name": "title",
+          "x": 300,
+          "y": 18,
+          "size": [
+            76,
+            49
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 36,
+            "color": [
+              255,
+              217,
+              0,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "标题",
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "stj74y",
+          "package": "g1d8o2bx",
+          "id": "n23_nve5",
+          "name": "closeBtn",
+          "x": 299,
+          "y": 900,
+          "sourceName": "CommonButton",
+          "sourceSize": [
+            200,
+            100
+          ],
+          "size": [
+            80,
+            85
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  13,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "c07mqqbv",
+      "id": "xab27",
+      "name": "TaxReportLabel",
+      "width": 555,
+      "height": 32,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n11_xab2",
+          "name": "title",
+          "x": 0,
+          "y": 0,
+          "size": [
+            470,
+            32
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": true,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": true
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "c07mqqbv",
+      "id": "xab22",
+      "name": "TaxMainPage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "103u3d7",
+          "package": "g1d8o2bx",
+          "id": "n0_xab2",
+          "name": "BlurBG",
+          "x": 0,
+          "y": 0,
+          "sourceName": "BlurBlackBG",
+          "sourceSize": [
+            720,
+            1560
+          ],
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "q2mybk3416",
+          "package": "g1d8o2bx",
+          "id": "n1_xab2",
+          "name": "panel",
+          "x": 22,
+          "y": 280,
+          "sourceName": "CommonPopupBig",
+          "sourceSize": [
+            676,
+            985
+          ],
+          "size": [
+            676,
+            1016
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "lhvtbk33ws",
+          "package": "g1d8o2bx",
+          "id": "n16_xab2",
+          "name": "receiveBtn",
+          "x": 216,
+          "y": 1042,
+          "sourceName": "CommonButtonBig",
+          "sourceSize": [
+            280,
+            111
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "stj74y",
+          "package": "g1d8o2bx",
+          "id": "n17_xab2",
+          "name": "reportBtn",
+          "x": 545,
+          "y": 1054,
+          "sourceName": "CommonButton",
+          "sourceSize": [
+            200,
+            100
+          ],
+          "size": [
+            82,
+            86
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "stj74y",
+          "package": "g1d8o2bx",
+          "id": "n19_xab2",
+          "name": "infoBtn",
+          "x": 622,
+          "y": 347,
+          "sourceName": "CommonButton",
+          "sourceSize": [
+            200,
+            100
+          ],
+          "size": [
+            36,
+            38
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "mimi9",
+          "package": "c07mqqbv",
+          "id": "n23_mimi",
+          "name": "n23",
+          "x": 65,
+          "y": 709,
+          "sourceName": "guaji_bg_4",
+          "sourceSize": [
+            500,
+            260
+          ],
+          "size": [
+            592,
+            308
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "ih3sbk34gs",
+          "package": "g1d8o2bx",
+          "id": "n25_mimi",
+          "name": "n25",
+          "x": 157,
+          "y": 829,
+          "sourceName": "common_bg_26_3",
+          "sourceSize": [
+            406,
+            59
+          ],
+          "size": [
+            406,
+            69
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n7_xab2",
+          "name": "n6",
+          "x": 289,
+          "y": 784,
+          "size": [
+            60,
+            34
+          ],
+          "pivot": [
+            1.0,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 24,
+            "color": [
+              96,
+              39,
+              6,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                209,
+                185,
+                137,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "税率:",
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n21_mimi",
+          "name": "rateTxt",
+          "x": 351,
+          "y": 784,
+          "size": [
+            59,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 24,
+            "color": [
+              32,
+              97,
+              0,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                209,
+                185,
+                137,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "iefhbk33w3",
+          "package": "p5rgfp2d",
+          "id": "n9_xab2",
+          "name": "n9",
+          "x": 337,
+          "y": 839,
+          "sourceName": "small_gold",
+          "sourceSize": [
+            48,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n10_xab2",
+          "name": "goldTxt",
+          "x": 390,
+          "y": 833,
+          "size": [
+            93,
+            54
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 40,
+            "color": [
+              79,
+              236,
+              24,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n20_mimi",
+          "name": "n20",
+          "x": 239,
+          "y": 833,
+          "size": [
+            95,
+            54
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 40,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                39,
+                19,
+                12,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "税收:",
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "mimi8",
+          "package": "c07mqqbv",
+          "id": "n22_mimi",
+          "name": "n22",
+          "x": 64,
+          "y": 390,
+          "sourceName": "guaji_bg_3",
+          "sourceSize": [
+            500,
+            261
+          ],
+          "size": [
+            593,
+            309
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "ih3sbk34gs",
+          "package": "g1d8o2bx",
+          "id": "n26_mimi",
+          "name": "n26",
+          "x": 156,
+          "y": 511,
+          "sourceName": "common_bg_26_3",
+          "sourceSize": [
+            406,
+            59
+          ],
+          "size": [
+            406,
+            69
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n27_mimi",
+          "name": "n7",
+          "x": 250,
+          "y": 466,
+          "size": [
+            108,
+            34
+          ],
+          "pivot": [
+            1.0,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 24,
+            "color": [
+              96,
+              39,
+              6,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                209,
+                185,
+                137,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "累计时间:",
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n28_mimi",
+          "name": "timeTxt",
+          "x": 360,
+          "y": 466,
+          "size": [
+            112,
+            34
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 24,
+            "color": [
+              32,
+              97,
+              0,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                209,
+                185,
+                137,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "iefhbk33w3",
+          "package": "p5rgfp2d",
+          "id": "n29_mimi",
+          "name": "n29",
+          "x": 376,
+          "y": 521,
+          "sourceName": "small_gold",
+          "sourceSize": [
+            48,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n30_mimi",
+          "name": "idleTxt",
+          "x": 429,
+          "y": 515,
+          "size": [
+            93,
+            54
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 40,
+            "color": [
+              79,
+              236,
+              24,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n31_mimi",
+          "name": "n31",
+          "x": 197,
+          "y": 515,
+          "size": [
+            175,
+            54
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 40,
+            "color": [
+              255,
+              245,
+              228,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                39,
+                19,
+                12,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "主线收益:",
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n32_mimi",
+          "name": "upTxt",
+          "x": 179,
+          "y": 592,
+          "size": [
+            361,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              96,
+              39,
+              6,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                209,
+                185,
+                137,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n34_mimi",
+          "name": "n34",
+          "x": 22,
+          "y": 280,
+          "size": [
+            676,
+            1016
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    {
+      "package": "c07mqqbv",
+      "id": "xab25",
+      "name": "TaxReportPage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "103u3d7",
+          "package": "g1d8o2bx",
+          "id": "n0_xab2",
+          "name": "BlurBG",
+          "x": 0,
+          "y": 0,
+          "sourceName": "BlurBlackBG",
+          "sourceSize": [
+            720,
+            1560
+          ],
+          "size": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "q2mybk3416",
+          "package": "g1d8o2bx",
+          "id": "n1_xab2",
+          "name": "panel",
+          "x": 22,
+          "y": 282,
+          "sourceName": "CommonPopupBig",
+          "sourceSize": [
+            676,
+            985
+          ],
+          "size": [
+            676,
+            1015
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n2_xab2",
+          "name": "n2",
+          "x": 199,
+          "y": 391,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            150,
+            121,
+            86,
+            255
+          ],
+          "flip": 1,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n3_xab2",
+          "name": "n3",
+          "x": 444,
+          "y": 391,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            150,
+            121,
+            86,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n4_xab2",
+          "name": "n4",
+          "x": 298,
+          "y": 376,
+          "size": [
+            124,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 30,
+            "color": [
+              31,
+              24,
+              13,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "缴税金额",
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "xab26",
+          "package": "c07mqqbv",
+          "id": "n5_xab2",
+          "name": "n5",
+          "x": 230,
+          "y": 437,
+          "sourceName": "cons_icon_1",
+          "sourceSize": [
+            113,
+            78
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n6_xab2",
+          "name": "goldTxt",
+          "x": 347,
+          "y": 439,
+          "size": [
+            148,
+            64
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 48,
+            "color": [
+              23,
+              70,
+              0,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n7_xab2",
+          "name": "n7",
+          "x": 199,
+          "y": 544,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            150,
+            121,
+            86,
+            255
+          ],
+          "flip": 1,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk340h",
+          "package": "g1d8o2bx",
+          "id": "n8_xab2",
+          "name": "n8",
+          "x": 444,
+          "y": 544,
+          "sourceName": "common_line_2",
+          "sourceSize": [
+            76,
+            16
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "imageColor": [
+            150,
+            121,
+            86,
+            255
+          ],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n9_xab2",
+          "name": "n9",
+          "x": 298,
+          "y": 529,
+          "size": [
+            124,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 30,
+            "color": [
+              31,
+              24,
+              13,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "缴税记录",
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "q2mybk3403",
+          "package": "g1d8o2bx",
+          "id": "n10_xab2",
+          "name": "n10",
+          "x": 67,
+          "y": 576,
+          "sourceName": "common_bg_8",
+          "sourceSize": [
+            102,
+            100
+          ],
+          "size": [
+            585,
+            546
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n12_xab2",
+          "name": "reportList",
+          "x": 89,
+          "y": 596,
+          "size": [
+            555,
+            522
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "listLayout": {
+            "layout": 0,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 4,
+            "columnGap": 0,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": false
+          },
+          "template": "ui://c07mqqbvxab27",
+          "listItems": [],
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n13_xab2",
+          "name": "n11",
+          "x": 181,
+          "y": 1132,
+          "size": [
+            357,
+            29
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              31,
+              24,
+              13,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false
+          },
+          "text": "日报只统计当日信息，每日0点重新统计",
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "c07mqqbv",
+          "id": "n14_xab2",
+          "name": "n14",
+          "x": 22,
+          "y": 282,
+          "size": [
+            676,
+            1015
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "source": "UIExploreMapView.CreateFixedBossCom / RefreshExploreMapData; Level/MapCell",
+  "target": "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab",
+  "dryRun": false,
+  "root": {
+    "source": "Level/MapCell raw block0; GComponent.ConstructFromResource",
+    "size": [
+      158,
+      248
+    ],
+    "limits": null,
+    "pivot": [
+      0.5,
+      0.9100000262260437,
+      true
+    ],
+    "location": [
+      478,
+      511
+    ],
+    "locationSource": "area1 FixedBossLocation",
+    "topLeft": [
+      399.0,
+      285.31999349594116
+    ]
+  },
+  "idleDelay": 0.5,
+  "transitions": [
+    {
+      "source": "in",
+      "clip": "Assets/Data/Widgets/BattleEntry/MapCellIn.anim",
+      "curves": 11,
+      "sourceTracks": 28,
+      "fixedTracks": 16
+    },
+    {
+      "source": "idle",
+      "clip": "Assets/Data/Widgets/BattleEntry/MapCellIdle.anim",
+      "curves": 4,
+      "sourceTracks": 25,
+      "fixedTracks": 13
+    }
+  ]
+}

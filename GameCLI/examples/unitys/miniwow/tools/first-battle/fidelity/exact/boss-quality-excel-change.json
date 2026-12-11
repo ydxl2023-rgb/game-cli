@@ -1,0 +1,56 @@
+{
+  "cliSchemaGap": "excel set row1 colK dry-run rejected: no matching data row; header-schema extension is unsupported",
+  "source": "GroupBattleController.CreateMonster skips LoadAttrBar when CfgMonster.MonsterQuality == Boss (2)",
+  "beforeSha256": "fe9a15d8a19eac5a21f9848d7c2d72c9923c5dfe17a896d89efbd3184c81abf0",
+  "afterSha256": "3a61ad784f2edebf206c54b19fae71746beb2672f9b1b7b12e269a1bbc6782a3",
+  "changes": [
+    {
+      "row": 4,
+      "modelId": 125,
+      "sourceMonsterQuality": null,
+      "isBoss": false
+    },
+    {
+      "row": 5,
+      "modelId": 129,
+      "sourceMonsterQuality": null,
+      "isBoss": false
+    },
+    {
+      "row": 6,
+      "modelId": 133,
+      "sourceMonsterQuality": null,
+      "isBoss": false
+    },
+    {
+      "row": 7,
+      "modelId": 30001,
+      "sourceMonsterQuality": 0,
+      "isBoss": false
+    },
+    {
+      "row": 8,
+      "modelId": 30005,
+      "sourceMonsterQuality": 0,
+      "isBoss": false
+    },
+    {
+      "row": 9,
+      "modelId": 30006,
+      "sourceMonsterQuality": 1,
+      "isBoss": false
+    },
+    {
+      "row": 10,
+      "modelId": 50001,
+      "sourceMonsterQuality": 2,
+      "isBoss": true
+    },
+    {
+      "row": 11,
+      "modelId": 30003,
+      "sourceMonsterQuality": 0,
+      "isBoss": false
+    }
+  ]
+}

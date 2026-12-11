@@ -309,8 +309,11 @@ namespace Oathx.Widget
                 }
                 else if (value is string path)
                 {
-                    UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, (sprite) => {
-                        c.sprite = sprite as Sprite;
+                    UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, (sprite) =>
+                    {
+                        // A closed widget can release its Image before the shared load completes.
+                        if (c)
+                            c.sprite = sprite as Sprite;
                     });
                 }
                 else
@@ -1454,24 +1457,25 @@ namespace Oathx.Widget
             return true;
         }
 
+        /// <summary>Releases the widget bound to the removed list element.</summary>
+        /// <param name="scrollRect">Existing list content owner.</param>
+        /// <param name="index">Source list index, independent of visual sibling order.</param>
+        /// <param name="element">Actual removed view model whose binding must be released.</param>
         private void Remove(ScrollRect scrollRect, int index, VM element)
         {
             if (!scrollRect.content)
                 throw new System.NullReferenceException($"Can't find content");
 
-            if (scrollRect.content.childCount > 0)
+            for (int childIndex = 0; childIndex < scrollRect.content.childCount; childIndex++)
             {
-                var child = scrollRect.content.GetChild(index);
-                if (child)
+                var child = scrollRect.content.GetChild(childIndex);
+                var widget = child.GetComponent<IWidget>();
+                if (widget && ReferenceEquals(widget.GetVM(), element))
                 {
-                    var widget = child.GetComponent<IWidget>();
-                    if (widget)
-                    {
-                        widget.Unref(element);
+                    widget.Unref(element);
+                    GameObject.Destroy(child.gameObject);
 
-                        // real destory the child
-                        GameObject.Destroy(child.gameObject);
-                    }
+                    return;
                 }
             }
         }

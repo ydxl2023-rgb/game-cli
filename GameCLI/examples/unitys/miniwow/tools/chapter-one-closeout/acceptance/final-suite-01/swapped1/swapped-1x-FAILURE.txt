@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_extended_battle.py", line 50, in observing
+    yield folder
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_extended_battle.py", line 146, in replay
+    assert final["reportUnchanged"]
+           ~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 123, in protected_case
+    yield
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_extended_battle.py", line 113, in replay
+    with self.observing(label):
+         ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_extended_battle.py", line 55, in observing
+    ended = self.external(owner, "End", str(target))
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_extended_battle.py", line 14, in external
+    return json.loads(self.call(owner, method, *arguments))
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 187, in call
+    return self.cli("call", "--invoke-type", owner, "--invoke-member", method,
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--args-json", json.dumps(arguments))["returnSummary"]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 182, in cli
+    raise RuntimeError(value or event)
+RuntimeError: {'atUtc': '2026-12-02T17:56:39.540667+00:00', 'arguments': ('call', '--invoke-type', 'AcceptanceBossHud', '--invoke-member', 'End', '--args-json', '["D:\\\\sv_client\\\\game-cli\\\\GameCLI\\\\examples\\\\unitys\\\\miniwow\\\\tools\\\\chapter-one-closeout\\\\acceptance\\\\final-suite-01\\\\swapped1\\\\swapped-1x"]'), 'exit': 1, 'stdout': '', 'stderr': 'call failed: The operation was canceled.\n'}

@@ -1,5 +1,7 @@
 # 铁匠系统接入（2026-11-27）
 
+2026-12-07纠正：下文“本地确认后直接完成交易、未接英雄走柜台”的首版描述是历史实现缺口，不是用户批准的流程差异。用户现明确不得简化原作流程；本次按原DealWithHero→GotoBuyEquipment→到达后购买/反馈/清理补回，交付与独立验收见`../equipment-purchase/`。历史证据保留，不能再用旧账本通过声明走柜台流程已通过。
+
 ## 交付范围与原作依据
 
 独立 `BlacksmithSystem`（10008）按需激活；建筑 60002 的 NPC 入口和任务导航都通过事件进入系统。原作 `UIEquipmentShopView`、`ForgeProxy`、`UIForgeView`、`UIForgingView` 和配置表是业务依据，完整源文件摘要保存在 `configuration-source.json`。`original-ui-audit.json` 记录解码的原作页面区块、尺寸和直接引用。

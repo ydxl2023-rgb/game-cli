@@ -1,0 +1,15 @@
+# candidate05 静态输入/人工风格差异复验 R2
+
+完整6820文件及6项policyDependencies独立字节/SHA零差，manifest0fbd496122bd06187465ee7dbf2fc31ee587c16a117a5060b7d5a48e4002f6d3。自算candidate04→05严格7路径：HomeSystem/HomeRuntime/HomeScene/HomeHospitalWorldView，两个医院Editor作者，Home.unity。Entity经济/Excel/PNG/Prefab/包/policy未改。CANDIDATE05-STATIC-INPUTS-R2.json为独立输入原件。
+
+实际读各新增完整方法、原facility事件入口/集合增删/RefreshWorldMarkerCover、WorldView.Present/Tick/Remove/Clear/OnDisable、作者Set/Get CanvasGroup与SerializedObject保存。既有facilityPages.Count==0直接经runtime IsReady→Scene私有hospitalView→WorldView私有序列化CanvasGroup.alpha，不新增显隐bool镜像、事件或路径搜索；不会SetActive/OnDisable.Clear、销毁visit/float、停Tick或改业务，患者Widget另属UISystem不受影响。原Main Screen HideTopView的参考机制明确。新增窄字段/直传方法有当前可见性需求，人工风格差异passed；完整UI修复覆盖仍未passed，见下方实际归属边界。
+
+原生native-dry/write已逐项读，SceneGUID e16c68617223c404ca3f8004f6872337、三原点world位置及GlobalObjectID、原Inn1857048054、heroPoints、hospitalBubble等一致；visibility1024284039实际指到hospital根1024284036上的CanvasGroup，active1/alpha1/interactable0/blocksRaycasts0。原native作者会同时重建医院三个原反馈模板再SaveScene，不能声称仅增加组和两引用。实际post-native Console0及runtime288/editor126程序集覆盖原件已读；编译/作者由主执行，非R2运行。
+
+C04完整Home原bytes未备份，内存剥新增组及两引用后SHA未复原、size差10的初次检查失败保留CANDIDATE05-SCENE-REVERSE-PROBE-INITIAL-R2.json。没有伪造或写回C04 Scene。改用真实git show HEAD Home字节保存Library只读对照并独立逐record+owner/transform父链：HEAD3121→3184，3119旧record逐byte完全相同，无删；仅旧HomeScene加四医院字段、旧PlayerInputCanvas child列表加医院根。新增63record/14GameObject全部归医院反馈根。Actor、原三点、Inn/购装、导航等旧record不变。CANDIDATE05-SCENE-SCOPE-R2.json清楚限定这是HEAD范围证明，不能冒称C04重存内部bytes已逐字复原。
+
+对白具体归属更正：C04自动原片医院无NoMedicine等待，实际Inn129/133/125/138缺食品Chat盖医院；最初将其归HospitalWorldView过早，已保留INITIAL-ATTRIBUTION并逐trace更正。C05医院alpha0的代码机制有效，但不自动覆盖原Inn来源，不据此关R2-P05。C05实际多医院缺药case里Inn大多Busy，当前医院层子项通过也不替代原截图repro。
+
+为下一最小改动实际解析PlayerInputCanvas父树：除了Equipment/Inn/Hospital三反馈根，尚有stripped Rect2046935897/Prefab2046935895，GUID190719e3d74800f439c7f0d1b3c3133b实际UIActorJoystick.prefab，parent587668655。已退主纠正“此Canvas无Joystick”的错误范围判断，记录CANDIDATE05-FEEDBACK-CANVAS-SCOPE-R2.json。不能以stripped无m_GameObject忽略真Prefab，也不能给整个Canvas禁交互损坏原Main输入；主准备三反馈根各组且不改其规则/层级/源码，待新冻结独立复验。
+
+因此本候选人工源码规范差异passed（R2，2026-12-09），完整原过程/UI动态不签，R2-P05仍待真实全部Main世界反馈边界关闭。其余不变经济/配置/飞料/解绑结论允许按精确依赖继承，既有错误和未测边界不抹除。

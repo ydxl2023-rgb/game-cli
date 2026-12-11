@@ -1,0 +1,1024 @@
+[
+  {
+    "args": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "row",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propCommonText.xlsx",
+      "--sheet",
+      "CommonText",
+      "--header-row",
+      "2",
+      "--key-field",
+      "NumID",
+      "--key",
+      "309120"
+    ],
+    "exit": 0,
+    "response": {
+      "ok": true,
+      "status": "completed",
+      "message": "excel row: 1 row(s)",
+      "data": {
+        "action": "row",
+        "filePath": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/config/propCommonText.xlsx",
+        "sheet": "CommonText",
+        "headerRow": 2,
+        "totalMatched": 1,
+        "returnedCount": 1,
+        "dryRun": false,
+        "modified": false,
+        "respondedAtUtc": "2026-12-01T19:32:32.7621650Z",
+        "tables": [],
+        "fields": [
+          {
+            "name": "ID",
+            "column": "A",
+            "index": 0
+          },
+          {
+            "name": "NumID",
+            "column": "B",
+            "index": 1
+          },
+          {
+            "name": "Context",
+            "column": "C",
+            "index": 2
+          }
+        ],
+        "rows": [
+          {
+            "excelRow": 362,
+            "dataIndex": 358,
+            "cells": [
+              {
+                "address": "A362",
+                "column": "A",
+                "field": "ID",
+                "value": "TEXT_FIGHT_KAI_SKILL"
+              },
+              {
+                "address": "B362",
+                "column": "B",
+                "field": "NumID",
+                "value": "309120"
+              },
+              {
+                "address": "C362",
+                "column": "C",
+                "field": "Context",
+                "value": "<瞬影连击>"
+              }
+            ]
+          }
+        ],
+        "cell": {
+          "address": "",
+          "column": "",
+          "field": "",
+          "value": ""
+        },
+        "issues": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "args": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "set",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propCommonText.xlsx",
+      "--sheet",
+      "CommonText",
+      "--header-row",
+      "2",
+      "--key-field",
+      "NumID",
+      "--key",
+      "309120",
+      "--field",
+      "Context",
+      "--value",
+      "瞬影连击",
+      "--dry-run"
+    ],
+    "exit": 0,
+    "response": {
+      "ok": true,
+      "status": "validated",
+      "message": "excel set: dry-run",
+      "data": {
+        "action": "set",
+        "filePath": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/config/propCommonText.xlsx",
+        "sheet": "CommonText",
+        "headerRow": 2,
+        "totalMatched": 1,
+        "returnedCount": 1,
+        "dryRun": true,
+        "modified": false,
+        "respondedAtUtc": "2026-12-01T19:32:32.8591954Z",
+        "tables": [],
+        "fields": [
+          {
+            "name": "ID",
+            "column": "A",
+            "index": 0
+          },
+          {
+            "name": "NumID",
+            "column": "B",
+            "index": 1
+          },
+          {
+            "name": "Context",
+            "column": "C",
+            "index": 2
+          }
+        ],
+        "rows": [
+          {
+            "excelRow": 362,
+            "dataIndex": 358,
+            "cells": [
+              {
+                "address": "C362",
+                "column": "C",
+                "field": "Context",
+                "value": "<瞬影连击>"
+              },
+              {
+                "address": "C362",
+                "column": "C",
+                "field": "Context",
+                "value": "瞬影连击"
+              }
+            ]
+          }
+        ],
+        "cell": {
+          "address": "C362",
+          "column": "C",
+          "field": "Context",
+          "value": "<瞬影连击>"
+        },
+        "issues": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "args": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "row",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propCommonText.xlsx",
+      "--sheet",
+      "CommonText",
+      "--header-row",
+      "2",
+      "--key-field",
+      "NumID",
+      "--key",
+      "309123"
+    ],
+    "exit": 0,
+    "response": {
+      "ok": true,
+      "status": "completed",
+      "message": "excel row: 1 row(s)",
+      "data": {
+        "action": "row",
+        "filePath": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/config/propCommonText.xlsx",
+        "sheet": "CommonText",
+        "headerRow": 2,
+        "totalMatched": 1,
+        "returnedCount": 1,
+        "dryRun": false,
+        "modified": false,
+        "respondedAtUtc": "2026-12-01T19:32:32.9481559Z",
+        "tables": [],
+        "fields": [
+          {
+            "name": "ID",
+            "column": "A",
+            "index": 0
+          },
+          {
+            "name": "NumID",
+            "column": "B",
+            "index": 1
+          },
+          {
+            "name": "Context",
+            "column": "C",
+            "index": 2
+          }
+        ],
+        "rows": [
+          {
+            "excelRow": 365,
+            "dataIndex": 361,
+            "cells": [
+              {
+                "address": "A365",
+                "column": "A",
+                "field": "ID",
+                "value": "TEXT_FIGHT_GALEN_SKILL"
+              },
+              {
+                "address": "B365",
+                "column": "B",
+                "field": "NumID",
+                "value": "309123"
+              },
+              {
+                "address": "C365",
+                "column": "C",
+                "field": "Context",
+                "value": "<沉重打击>"
+              }
+            ]
+          }
+        ],
+        "cell": {
+          "address": "",
+          "column": "",
+          "field": "",
+          "value": ""
+        },
+        "issues": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "args": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "set",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propCommonText.xlsx",
+      "--sheet",
+      "CommonText",
+      "--header-row",
+      "2",
+      "--key-field",
+      "NumID",
+      "--key",
+      "309123",
+      "--field",
+      "Context",
+      "--value",
+      "沉重打击",
+      "--dry-run"
+    ],
+    "exit": 0,
+    "response": {
+      "ok": true,
+      "status": "validated",
+      "message": "excel set: dry-run",
+      "data": {
+        "action": "set",
+        "filePath": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/config/propCommonText.xlsx",
+        "sheet": "CommonText",
+        "headerRow": 2,
+        "totalMatched": 1,
+        "returnedCount": 1,
+        "dryRun": true,
+        "modified": false,
+        "respondedAtUtc": "2026-12-01T19:32:33.0356485Z",
+        "tables": [],
+        "fields": [
+          {
+            "name": "ID",
+            "column": "A",
+            "index": 0
+          },
+          {
+            "name": "NumID",
+            "column": "B",
+            "index": 1
+          },
+          {
+            "name": "Context",
+            "column": "C",
+            "index": 2
+          }
+        ],
+        "rows": [
+          {
+            "excelRow": 365,
+            "dataIndex": 361,
+            "cells": [
+              {
+                "address": "C365",
+                "column": "C",
+                "field": "Context",
+                "value": "<沉重打击>"
+              },
+              {
+                "address": "C365",
+                "column": "C",
+                "field": "Context",
+                "value": "沉重打击"
+              }
+            ]
+          }
+        ],
+        "cell": {
+          "address": "C365",
+          "column": "C",
+          "field": "Context",
+          "value": "<沉重打击>"
+        },
+        "issues": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "args": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "row",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propCommonText.xlsx",
+      "--sheet",
+      "CommonText",
+      "--header-row",
+      "2",
+      "--key-field",
+      "NumID",
+      "--key",
+      "309124"
+    ],
+    "exit": 0,
+    "response": {
+      "ok": true,
+      "status": "completed",
+      "message": "excel row: 1 row(s)",
+      "data": {
+        "action": "row",
+        "filePath": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/config/propCommonText.xlsx",
+        "sheet": "CommonText",
+        "headerRow": 2,
+        "totalMatched": 1,
+        "returnedCount": 1,
+        "dryRun": false,
+        "modified": false,
+        "respondedAtUtc": "2026-12-01T19:32:33.1243847Z",
+        "tables": [],
+        "fields": [
+          {
+            "name": "ID",
+            "column": "A",
+            "index": 0
+          },
+          {
+            "name": "NumID",
+            "column": "B",
+            "index": 1
+          },
+          {
+            "name": "Context",
+            "column": "C",
+            "index": 2
+          }
+        ],
+        "rows": [
+          {
+            "excelRow": 366,
+            "dataIndex": 362,
+            "cells": [
+              {
+                "address": "A366",
+                "column": "A",
+                "field": "ID",
+                "value": "TEXT_FIGHT_TOBY_SKILL"
+              },
+              {
+                "address": "B366",
+                "column": "B",
+                "field": "NumID",
+                "value": "309124"
+              },
+              {
+                "address": "C366",
+                "column": "C",
+                "field": "Context",
+                "value": "<整装速射>"
+              }
+            ]
+          }
+        ],
+        "cell": {
+          "address": "",
+          "column": "",
+          "field": "",
+          "value": ""
+        },
+        "issues": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "args": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "set",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propCommonText.xlsx",
+      "--sheet",
+      "CommonText",
+      "--header-row",
+      "2",
+      "--key-field",
+      "NumID",
+      "--key",
+      "309124",
+      "--field",
+      "Context",
+      "--value",
+      "整装速射",
+      "--dry-run"
+    ],
+    "exit": 0,
+    "response": {
+      "ok": true,
+      "status": "validated",
+      "message": "excel set: dry-run",
+      "data": {
+        "action": "set",
+        "filePath": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/config/propCommonText.xlsx",
+        "sheet": "CommonText",
+        "headerRow": 2,
+        "totalMatched": 1,
+        "returnedCount": 1,
+        "dryRun": true,
+        "modified": false,
+        "respondedAtUtc": "2026-12-01T19:32:33.2131408Z",
+        "tables": [],
+        "fields": [
+          {
+            "name": "ID",
+            "column": "A",
+            "index": 0
+          },
+          {
+            "name": "NumID",
+            "column": "B",
+            "index": 1
+          },
+          {
+            "name": "Context",
+            "column": "C",
+            "index": 2
+          }
+        ],
+        "rows": [
+          {
+            "excelRow": 366,
+            "dataIndex": 362,
+            "cells": [
+              {
+                "address": "C366",
+                "column": "C",
+                "field": "Context",
+                "value": "<整装速射>"
+              },
+              {
+                "address": "C366",
+                "column": "C",
+                "field": "Context",
+                "value": "整装速射"
+              }
+            ]
+          }
+        ],
+        "cell": {
+          "address": "C366",
+          "column": "C",
+          "field": "Context",
+          "value": "<整装速射>"
+        },
+        "issues": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "args": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "insert",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propCommonText.xlsx",
+      "--sheet",
+      "CommonText",
+      "--header-row",
+      "2",
+      "--values-json",
+      "{\"ID\": \"TEXT_FIGHT_SKILL_NAME_FORMAT\", \"NumID\": 309132, \"Context\": \"<{0}>\"}",
+      "--dry-run"
+    ],
+    "exit": 0,
+    "response": {
+      "ok": true,
+      "status": "validated",
+      "message": "excel insert: dry-run",
+      "data": {
+        "action": "insert",
+        "filePath": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/config/propCommonText.xlsx",
+        "sheet": "CommonText",
+        "headerRow": 2,
+        "totalMatched": 1,
+        "returnedCount": 1,
+        "dryRun": true,
+        "modified": false,
+        "respondedAtUtc": "2026-12-01T19:32:33.3021564Z",
+        "tables": [],
+        "fields": [
+          {
+            "name": "ID",
+            "column": "A",
+            "index": 0
+          },
+          {
+            "name": "NumID",
+            "column": "B",
+            "index": 1
+          },
+          {
+            "name": "Context",
+            "column": "C",
+            "index": 2
+          }
+        ],
+        "rows": [
+          {
+            "excelRow": 379,
+            "dataIndex": 375,
+            "cells": [
+              {
+                "address": "A379",
+                "column": "A",
+                "field": "ID",
+                "value": "TEXT_FIGHT_SKILL_NAME_FORMAT"
+              },
+              {
+                "address": "B379",
+                "column": "B",
+                "field": "NumID",
+                "value": "309132"
+              },
+              {
+                "address": "C379",
+                "column": "C",
+                "field": "Context",
+                "value": "<{0}>"
+              }
+            ]
+          }
+        ],
+        "cell": {
+          "address": "",
+          "column": "",
+          "field": "",
+          "value": ""
+        },
+        "issues": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "args": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "set",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propCommonText.xlsx",
+      "--sheet",
+      "CommonText",
+      "--header-row",
+      "2",
+      "--key-field",
+      "NumID",
+      "--key",
+      "309120",
+      "--field",
+      "Context",
+      "--value",
+      "瞬影连击"
+    ],
+    "exit": 0,
+    "response": {
+      "ok": true,
+      "status": "completed",
+      "message": "excel set: updated C362",
+      "data": {
+        "action": "set",
+        "filePath": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/config/propCommonText.xlsx",
+        "sheet": "CommonText",
+        "headerRow": 2,
+        "totalMatched": 1,
+        "returnedCount": 1,
+        "dryRun": false,
+        "modified": true,
+        "respondedAtUtc": "2026-12-01T19:32:33.3890934Z",
+        "tables": [],
+        "fields": [
+          {
+            "name": "ID",
+            "column": "A",
+            "index": 0
+          },
+          {
+            "name": "NumID",
+            "column": "B",
+            "index": 1
+          },
+          {
+            "name": "Context",
+            "column": "C",
+            "index": 2
+          }
+        ],
+        "rows": [
+          {
+            "excelRow": 362,
+            "dataIndex": 358,
+            "cells": [
+              {
+                "address": "C362",
+                "column": "C",
+                "field": "Context",
+                "value": "<瞬影连击>"
+              },
+              {
+                "address": "C362",
+                "column": "C",
+                "field": "Context",
+                "value": "瞬影连击"
+              }
+            ]
+          }
+        ],
+        "cell": {
+          "address": "C362",
+          "column": "C",
+          "field": "Context",
+          "value": "<瞬影连击>"
+        },
+        "issues": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "args": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "set",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propCommonText.xlsx",
+      "--sheet",
+      "CommonText",
+      "--header-row",
+      "2",
+      "--key-field",
+      "NumID",
+      "--key",
+      "309123",
+      "--field",
+      "Context",
+      "--value",
+      "沉重打击"
+    ],
+    "exit": 0,
+    "response": {
+      "ok": true,
+      "status": "completed",
+      "message": "excel set: updated C365",
+      "data": {
+        "action": "set",
+        "filePath": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/config/propCommonText.xlsx",
+        "sheet": "CommonText",
+        "headerRow": 2,
+        "totalMatched": 1,
+        "returnedCount": 1,
+        "dryRun": false,
+        "modified": true,
+        "respondedAtUtc": "2026-12-01T19:32:33.4946600Z",
+        "tables": [],
+        "fields": [
+          {
+            "name": "ID",
+            "column": "A",
+            "index": 0
+          },
+          {
+            "name": "NumID",
+            "column": "B",
+            "index": 1
+          },
+          {
+            "name": "Context",
+            "column": "C",
+            "index": 2
+          }
+        ],
+        "rows": [
+          {
+            "excelRow": 365,
+            "dataIndex": 361,
+            "cells": [
+              {
+                "address": "C365",
+                "column": "C",
+                "field": "Context",
+                "value": "<沉重打击>"
+              },
+              {
+                "address": "C365",
+                "column": "C",
+                "field": "Context",
+                "value": "沉重打击"
+              }
+            ]
+          }
+        ],
+        "cell": {
+          "address": "C365",
+          "column": "C",
+          "field": "Context",
+          "value": "<沉重打击>"
+        },
+        "issues": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "args": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "set",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propCommonText.xlsx",
+      "--sheet",
+      "CommonText",
+      "--header-row",
+      "2",
+      "--key-field",
+      "NumID",
+      "--key",
+      "309124",
+      "--field",
+      "Context",
+      "--value",
+      "整装速射"
+    ],
+    "exit": 0,
+    "response": {
+      "ok": true,
+      "status": "completed",
+      "message": "excel set: updated C366",
+      "data": {
+        "action": "set",
+        "filePath": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/config/propCommonText.xlsx",
+        "sheet": "CommonText",
+        "headerRow": 2,
+        "totalMatched": 1,
+        "returnedCount": 1,
+        "dryRun": false,
+        "modified": true,
+        "respondedAtUtc": "2026-12-01T19:32:33.5846715Z",
+        "tables": [],
+        "fields": [
+          {
+            "name": "ID",
+            "column": "A",
+            "index": 0
+          },
+          {
+            "name": "NumID",
+            "column": "B",
+            "index": 1
+          },
+          {
+            "name": "Context",
+            "column": "C",
+            "index": 2
+          }
+        ],
+        "rows": [
+          {
+            "excelRow": 366,
+            "dataIndex": 362,
+            "cells": [
+              {
+                "address": "C366",
+                "column": "C",
+                "field": "Context",
+                "value": "<整装速射>"
+              },
+              {
+                "address": "C366",
+                "column": "C",
+                "field": "Context",
+                "value": "整装速射"
+              }
+            ]
+          }
+        ],
+        "cell": {
+          "address": "C366",
+          "column": "C",
+          "field": "Context",
+          "value": "<整装速射>"
+        },
+        "issues": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "args": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "insert",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propCommonText.xlsx",
+      "--sheet",
+      "CommonText",
+      "--header-row",
+      "2",
+      "--values-json",
+      "{\"ID\": \"TEXT_FIGHT_SKILL_NAME_FORMAT\", \"NumID\": 309132, \"Context\": \"<{0}>\"}"
+    ],
+    "exit": 0,
+    "response": {
+      "ok": true,
+      "status": "completed",
+      "message": "excel insert: appended row 379",
+      "data": {
+        "action": "insert",
+        "filePath": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/config/propCommonText.xlsx",
+        "sheet": "CommonText",
+        "headerRow": 2,
+        "totalMatched": 1,
+        "returnedCount": 1,
+        "dryRun": false,
+        "modified": true,
+        "respondedAtUtc": "2026-12-01T19:32:33.6753611Z",
+        "tables": [],
+        "fields": [
+          {
+            "name": "ID",
+            "column": "A",
+            "index": 0
+          },
+          {
+            "name": "NumID",
+            "column": "B",
+            "index": 1
+          },
+          {
+            "name": "Context",
+            "column": "C",
+            "index": 2
+          }
+        ],
+        "rows": [
+          {
+            "excelRow": 379,
+            "dataIndex": 375,
+            "cells": [
+              {
+                "address": "A379",
+                "column": "A",
+                "field": "ID",
+                "value": "TEXT_FIGHT_SKILL_NAME_FORMAT"
+              },
+              {
+                "address": "B379",
+                "column": "B",
+                "field": "NumID",
+                "value": "309132"
+              },
+              {
+                "address": "C379",
+                "column": "C",
+                "field": "Context",
+                "value": "<{0}>"
+              }
+            ]
+          }
+        ],
+        "cell": {
+          "address": "",
+          "column": "",
+          "field": "",
+          "value": ""
+        },
+        "issues": []
+      },
+      "error": {
+        "code": "",
+        "message": ""
+      }
+    },
+    "stderr": ""
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "baseHead": "9e0ac109c8964999ef6fad354836d6817c42ae25",
+  "relocatedFiles": 1016,
+  "unchangedGuids": 518,
+  "changedContent": [
+    "Assets/Scripts/Systems/Battle/BattleSystem.cs",
+    "Assets/Scripts/Systems/Battle/FightReport.cs",
+    "Assets/Scripts/Systems/Battle/UI/UIBattleDeployment.cs",
+    "Assets/Scripts/Systems/Battle/UI/UIBattleEntry.cs",
+    "Assets/Scripts/Systems/Battle/UI/UIFight.cs",
+    "Assets/Data/Widgets/Battle/UIBattleDeployment.prefab"
+  ],
+  "sourceCount": 40,
+  "resolverMethodsByteEquivalentAfterNewlineNormalization": true,
+  "legacyExtractionBoundaryOnlyRemovesTerminalBlankLines": true,
+  "remainingReportDtoAndCaptureContractUnchanged": true,
+  "otherFiveChangesExactlyExpectedTypeOrPathReplacement": true,
+  "legacyResolverOriginalBlockSha256": "3a1619e205410ab2591083c3db0d6bf48dbfea25e42cb68305f17df3519d4fe4",
+  "immutableDeploymentMaterials": [
+    {
+      "path": "tools/multi-party-battle/a/formation-design/ui-input-v6/UIBattleDeployment.materials.json",
+      "sha256": "331b5eea5714147255e59a7d3cf21cbc3ddae85ba07fc907b3091fab4e3cc31b",
+      "assetCount": 30,
+      "allAdaptedDestinationsPresent": true
+    },
+    {
+      "path": "tools/multi-party-battle/a/formation-design/ui-input-v6/UIBattleDeploymentHero.materials.json",
+      "sha256": "58d25afa50f28b650cba5133fcb77bc44cf7fa2a0d594b9fa4ba0fbcc90836d0",
+      "assetCount": 4,
+      "allAdaptedDestinationsPresent": true
+    },
+    {
+      "path": "tools/multi-party-battle/a/formation-design/ui-input-v6/UIBattleDeploymentSlot.materials.json",
+      "sha256": "a6abfb58f451d43857be7b73e68b86895afd8e0c5355f2d699f2ff9688b73a81",
+      "assetCount": 4,
+      "allAdaptedDestinationsPresent": true
+    }
+  ]
+}

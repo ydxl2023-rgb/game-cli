@@ -1,0 +1,88 @@
+{
+  "reviewer": "R independent hospital acceptance",
+  "candidate": "candidate09",
+  "status": "passed",
+  "workOrderStateMutated": false,
+  "inheritance": "Actual candidate02 main and candidate04 production processes retained through strict02-04-05-06 product deltas; domain/task/first-tier resource sources unchanged. Current06 boundaries rechecked. C06→07→09 exact deltas preserve Entity/System/task/first-tier assets. New patient-anchor Widget placement and Scroll UI have current09 actual primary, normalized3+1 and same-live-cell regression, separate from old world/quest business chain.",
+  "MW-019": {
+    "definitionSha256": "7262802762f4b69c19ffc8a608164b889f2d50d05ebd20a5bcecd73978528509",
+    "items": [
+      {
+        "criterion": "不足不能产",
+        "status": "passed",
+        "evidence": [
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/actual-current-herb-source-native-pointer.json",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-212522-party-hospital-boundary/actual-five-future-material-bubbles-and-disabled-sources.json"
+        ],
+        "finding": "原料0实际点击仅原泡；库存/累积无变化。"
+      },
+      {
+        "criterion": "正确累计一次/产物",
+        "status": "passed",
+        "evidence": [
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201415-party-hospital-boundary/independent-six-products-immediate-1to1-audit-r.json",
+          "tools/hospital-system/acceptance/media-r2/CANDIDATE04-PRESENTATION-MEDIA-R2.md"
+        ],
+        "finding": "六实际原料-1/药+1/对应crafts+1，0.5飞料与3秒条结束不再次经济提交。"
+      },
+      {
+        "criterion": "中断恢复无丢重复",
+        "status": "passed",
+        "evidence": [
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-201754-party-hospital-boundary/actual-presentation-interruption-economic-result.json",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-202239-party-hospital-boundary/actual-automatic-exit-no-catchup-result.json"
+        ],
+        "finding": "真实活跃飞料Close/4秒重开已提交物品一次保留；未提交auto Return/Stop/Play不追产。"
+      }
+    ],
+    "status": "passed",
+    "requiredCount": 3,
+    "passedCount": 3,
+    "openRequiredDefects": []
+  },
+  "MW-020": {
+    "definitionSha256": "5450e5115c31e24ee545ca8e05c0d33b1bfa167d5a61d8a3c97357f5fe204c48",
+    "items": [
+      {
+        "criterion": "可观察加伦治疗和探索",
+        "status": "passed",
+        "evidence": [
+          "tools/hospital-system/acceptance/media-r2/CANDIDATE02-MAIN-MEDIA-R2.md",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/primary-natural-first-explore-complete.json"
+        ],
+        "finding": "合法旧真实首招输入续跑；本轮修复/购草/制药/主125本人50与药1、4秒20→100、世界出院+80%，真实首旅程离村/采药/返回。不是当前候选从零开场。"
+      },
+      {
+        "criterion": "一次UseCostItem60018",
+        "status": "passed",
+        "evidence": [
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/primary-natural-actual-paid-treatment.json",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/027-actual-task-60104-hand-claim.json"
+        ],
+        "finding": "唯一visit/治疗receipt/treatments1；任务60104实际完成后手领一次，通用UseCostItem60018报告，无任务ID强制完成。"
+      },
+      {
+        "criterion": "AdventureEventTimes参数4原语义或明示本地定义",
+        "status": "passed",
+        "evidence": [
+          "research/config-study/tables/tbtask.json",
+          "research/config-study/tables/tbadventureevent.json",
+          "client/Assets/Scripts/Systems/Explore/ExploreEntity.cs",
+          "client/Assets/Scripts/Systems/Explore/ExploreSystem.cs",
+          "client/Library/GameCLI/MultiPartyBattle/acceptance/20261209-195103-party-hospital-main/029-actual-task-60105-hand-claim.json"
+        ],
+        "finding": "原事件2类型HerbPicking=4，60105条件AdventureEventTimes Param1=4 FinishValue=1；不是事件ID4。实际count[4]=1后通用观察及60105真实手领。首次固定采药/本地旅行是已交付本地定义，不外推完整服务器探索。"
+      }
+    ],
+    "status": "passed",
+    "requiredCount": 3,
+    "passedCount": 3,
+    "openRequiredDefects": []
+  },
+  "excludedClaims": [
+    "完整区域探索/地图/狩猎伤害/死亡/墓地/新地区解锁未由医院签字代替",
+    "不批量改工单状态；由集成方按两个定义各自收口"
+  ],
+  "candidateManifestSha256": "d7355a07b9f2b59d9dfcbb8354e0818e98364c4e61c66a44ab20af783b538d81",
+  "category": "legacy-definition-specific-independent-signoff"
+}

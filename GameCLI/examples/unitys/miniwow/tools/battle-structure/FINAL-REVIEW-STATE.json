@@ -1,0 +1,65 @@
+{
+  "role": "parent independent final read-only review",
+  "utc": "2026-12-08T11:54:40.019007+00:00",
+  "cli": [
+    {
+      "args": [
+        "run",
+        "status"
+      ],
+      "exit": 0,
+      "stdout": {
+        "ok": true,
+        "status": "completed",
+        "message": "editor run state changed",
+        "data": {
+          "action": "status",
+          "isPlaying": false,
+          "isPaused": false,
+          "isPlayingOrWillChangePlaymode": false,
+          "respondedAtUtc": "2026-12-08T11:54:39.8979082Z"
+        },
+        "error": {
+          "code": "",
+          "message": ""
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "args": [
+        "console",
+        "--type",
+        "error",
+        "--count",
+        "80"
+      ],
+      "exit": 0,
+      "stdout": {
+        "ok": true,
+        "status": "completed",
+        "message": "console logs",
+        "data": {
+          "totalCount": 0,
+          "totalEntries": 0,
+          "returnedCount": 0,
+          "type": "error",
+          "search": "",
+          "respondedAtUtc": "2026-12-08T11:54:39.9960471Z",
+          "entries": []
+        },
+        "error": {
+          "code": "",
+          "message": ""
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "nativeCount": 7,
+  "typedCount": 3,
+  "nativeEqual": true,
+  "typedEqual": true,
+  "namespaceCanonicalSha256": "a653acdb0d3d6956ae4b9b879275261cb99a6e76880a0d768e8e85bb2bc9e6ca",
+  "activeBackup": false
+}

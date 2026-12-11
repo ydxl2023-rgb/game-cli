@@ -1,0 +1,15 @@
+# candidate04 差异与人工风格独立复验 R2
+
+本候选静态输入/人工原作风格passed；完整UI动态尚待新增实际媒体。manifest SHA 0aceecca72ea4a1dce683c7ef7376dff51f9b9faa1cc82354d73c67b82d01549，独立逐6820文件字节/SHA及6项policyDependencies全部零差异。自行对比candidate02 manifest，严格15项：十份HpItem/HpMaterial 2..6 meta、MiniwowHospitalSystemSetup、verify_export.py、freeze_candidate.py、install-complete-ui.ps1、新增install-item-icons.ps1；无删除。不是照抄开发者delta。
+
+全部运行时C#、配置源Excel/导出bytes、原研究表、PNG、Prefab、Scene、包、规则保持相同SHA。因此CANDIDATE02-HUMAN-STYLE-R2的实际完整阅读结论在不变范围继承；CANDIDATE02主/非主两段已签原过程可以在其原报告输入限制内沿用，不重新拼成candidate04新跑全链。candidate03明确撤回，不继承其代码或失败媒体为通过依据。其HashSet缺using/旧程序集错误原件与纠正保留。
+
+新增作者完整实际读InstallItemIcons及OnUpdate分支：来源是VillageSetting当前医院BuildingID→HomeBuildingGoods全部相应六档物料/产物加Gold，HashSet只去重当前十三个真实ID，没有遍历重导全物品；导入前保PNG字节/GUID，目标现有TextureImporter Sprite/Single、禁mipmap、透明；仅实际需改者SaveAndReimport，读原生LoadAssetAtPath<Sprite>、保源校验失败明确throw。沿既有Stopped Editor身份/租约与OnUpdate显式请求机制，catch只属作者失败证据出口，未新造运行时加载器/资源框架/业务状态。using System.Collections.Generic已实际存在。
+
+导入脚本实际读完：每轮dry/write独立原件路径，不覆盖旧证据，只通过既有request显式作者队列，complete-ui先执行导入再继续原页面与物品泡作者；freeze覆盖该新增脚本。verifier新增实际meta声明Sprite/Single与PNG原资源SHA校验，并明确Native加载须单独证据；价格Python仅float32预览，原Unity表达式及1050Native证据保持，不为七处半值差改产品。
+
+十三项native dry/write原件实际逐读：金币/首档原本Sprite无改，十个高档Default→Single Sprite；全部spriteLoadable/PNG/GUID保留为true。R2又独立读磁盘十三meta均textureType8/spriteMode1、GUID逐项匹配native证据、所有PNG逐SHA等原CommonIcon源。scope-audit无范围外冻结漂移；全量manifest实际零差异同时证明先前无关meta已经恢复到candidate02字节。见CANDIDATE04-ICON-STATIC-RECHECK-R2.json。
+
+实际读final-author-compile与Console0，以及assembly-coverage126个Editor源无晚于Assembly。R2直接读取DLL并SHA1a1f4c50102e2e25c7e7cb1de84022ce8d04795a1d2b64bfcbf7f5310fae8158，mtime12:11:34.199063Z晚于作者12:11:26.666876Z。作者实际执行原件条目正确十三项，也与旧程序集宽导入差异明确。不是仅因CLI返回script compilation requested就宣称新源码生效。编译/原生作者由主执行，R2只读复核，不冒称R2运行Unity。
+
+本次增加的集中导入函数服务已证实的Load<Sprite>真实缺陷，符合现有作者生命周期/失败处理；无开放人工风格缺陷，人工原作风格签字passed（R2，2026-12-09）。静态AssetDatabase可加载不等于运行时XRes/UI实际可见，缺图关闭仍须R真实全档加载、UI媒体与Consoleclean；双活跃飞料关闭、自动、来源锁定和适配亦须新证据。完整原过程/UI动态暂不签。

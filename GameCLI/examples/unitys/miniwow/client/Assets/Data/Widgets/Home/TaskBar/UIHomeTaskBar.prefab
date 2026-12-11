@@ -317,6 +317,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4789747680500561775}
+  - component: {fileID: 5354706407542848543}
   m_Layer: 5
   m_Name: UIHomeTaskBar
   m_TagString: Untagged
@@ -344,6 +345,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &5354706407542848543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4117996441401260011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1204f7469c42f7547a76a4603ee4c2da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  regions:
+  - target: {fileID: 3740458180420388920}
+    minimum: {x: 0, y: 0}
+    maximum: {x: 0, y: 0}
 --- !u!1 &6709303757145985925
 GameObject:
   m_ObjectHideFlags: 0

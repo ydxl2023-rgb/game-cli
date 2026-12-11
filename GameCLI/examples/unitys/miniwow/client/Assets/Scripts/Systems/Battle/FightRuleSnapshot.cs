@@ -1,0 +1,186 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+
+/// <summary>Retains detached local resolution inputs for edits within one match response.</summary>
+internal sealed class FightRuleSnapshot
+{
+    /// <summary>Original fixed or random battle classification.</summary>
+    internal FightMode mode
+    { get; private set; }
+
+    /// <summary>Actual exploration event instance that owns this random attempt.</summary>
+    internal string eventId
+    { get; private set; }
+
+    /// <summary>Original exploration event definition.</summary>
+    internal int defId
+    { get; private set; }
+
+    /// <summary>Village tax percentage captured for this attempt.</summary>
+    internal int taxRate
+    { get; private set; }
+
+    /// <summary>Frozen stage outcome and reward rules.</summary>
+    internal Config.FightRule rule
+    { get; private set; }
+
+    /// <summary>Frozen lane damage, display order and pacing.</summary>
+    internal Config.FightLane[] lanes
+    { get; private set; }
+
+    /// <summary>Frozen enemy formations and health.</summary>
+    internal Config.FightWave[] waves
+    { get; private set; }
+
+    /// <summary>Frozen model attributes and action selection inputs.</summary>
+    internal IReadOnlyDictionary<int, Config.FightModel> models
+    { get; private set; }
+
+    /// <summary>Frozen hit counts used by result generation.</summary>
+    internal IReadOnlyDictionary<int, Config.FightPlay> plays
+    { get; private set; }
+
+    /// <summary>Original-unit owned attributes frozen at the same boundary as rules and playback.</summary>
+    internal IReadOnlyDictionary<int, BlacksmithAttributes> attributes
+    { get; private set; } = new Dictionary<int, BlacksmithAttributes>();
+
+    /// <summary>Copies the current product configuration exactly once at match creation.</summary>
+    /// <param name="stageId">Requested stage.</param>
+    internal FightRuleSnapshot(int stageId)
+    {
+        mode = (FightMode)Config.Excel.battleEntryConfig[stageId].Mode;
+        rule = Copy(Config.Excel.fightRuleConfig[stageId]);
+        lanes = Copy(Config.Excel.fightLaneConfig.Values.Where(row => row.StageID == stageId)
+            .OrderBy(row => row.Lane).ToArray());
+        waves = Copy(Config.Excel.fightWaveConfig.Values.Where(row => row.StageID == stageId)
+            .OrderBy(row => row.Wave).ToArray());
+        models = Copy(Config.Excel.fightModelConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        plays = Copy(Config.Excel.fightPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        if (mode == FightMode.Random)
+            FreezeRandomWaves();
+    }
+
+    /// <summary>Freezes owned attribute inputs without retaining caller-owned arrays or equipment identities.</summary>
+    /// <param name="stageId">Selected configured stage.</param>
+    /// <param name="owned">Detached original-unit attribute inputs.</param>
+    internal FightRuleSnapshot(int stageId, BlacksmithAttributes[] owned) : this(stageId)
+    {
+        attributes = Copy(owned.ToDictionary(row => row.heroId, row => row));
+    }
+
+    /// <summary>Captures the existing v3 rule and original models for a single exploration encounter.</summary>
+    /// <param name="definition">Actual original exploration event.</param>
+    /// <param name="owned">The event owner's real original-unit attributes.</param>
+    /// <param name="receiptId">Unique accepted dispatch event identity.</param>
+    internal FightRuleSnapshot(Config.ExploreDispatchEvent definition, BlacksmithAttributes owned, string receiptId)
+    {
+        mode = FightMode.Hunting;
+        eventId = receiptId;
+        defId = definition.ID;
+        rule = Copy(Config.Excel.fightRuleConfig[Config.Excel.exploreDispatchSettingConfig[1].HuntingRuleID]);
+        lanes = Array.Empty<Config.FightLane>();
+        waves = Array.Empty<Config.FightWave>();
+        models = Copy(Config.Excel.fightModelConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        plays = Copy(Config.Excel.fightPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        attributes = Copy(new Dictionary<int, BlacksmithAttributes> { { owned.heroId, owned } });
+    }
+
+    /// <summary>Captures the actual exploration event and village tax with the random encounter.</summary>
+    /// <param name="stageId">Configured random battle.</param>
+    /// <param name="owned">Actual equipment attribute inputs.</param>
+    /// <param name="randomEvent">Actual detached discovery instance.</param>
+    /// <param name="rate">Current village tax percentage.</param>
+    internal FightRuleSnapshot(int stageId, BlacksmithAttributes[] owned, ExploreRandomEventSave randomEvent,
+        int rate) : this(stageId, owned)
+    {
+        eventId = randomEvent.eventId;
+        defId = randomEvent.defId;
+        taxRate = rate;
+    }
+
+    /// <summary>Copies frozen inputs without reading subsequently installed configuration.</summary>
+    /// <param name="original">Previously captured match inputs.</param>
+    private FightRuleSnapshot(FightRuleSnapshot original)
+    {
+        mode = original.mode;
+        eventId = original.eventId;
+        defId = original.defId;
+        taxRate = original.taxRate;
+        rule = Copy(original.rule);
+        lanes = Copy(original.lanes);
+        waves = Copy(original.waves);
+        models = Copy(original.models.ToDictionary(pair => pair.Key, pair => pair.Value));
+        plays = Copy(original.plays.ToDictionary(pair => pair.Key, pair => pair.Value));
+        attributes = Copy(original.attributes.ToDictionary(pair => pair.Key, pair => pair.Value));
+    }
+
+    /// <summary>Creates independent calculation inputs for a new owner of the same attempt.</summary>
+    /// <returns>A detached copy of the original configuration snapshot.</returns>
+    internal FightRuleSnapshot Capture()
+    {
+        return new FightRuleSnapshot(this);
+    }
+
+    /// <summary>Draws each original lane and wave once before any deployment editing or playback.</summary>
+    private void FreezeRandomWaves()
+    {
+        var random = new Random(Guid.NewGuid().GetHashCode());
+        for (int index = 0; index < waves.Length; index++)
+        {
+            var wave = waves[index];
+            if (wave.MinCount <= 0 || wave.MaxCount < wave.MinCount
+                || wave.WaveRule < 1 || wave.WaveRule > 3)
+                throw new InvalidOperationException("Invalid random dungeon wave range or rule.");
+
+            var value = JObject.FromObject(wave);
+            string[] names = { nameof(wave.Monsters), nameof(wave.MiddleMonsters), nameof(wave.LowerMonsters) };
+            foreach (string name in names)
+            {
+                int count = random.Next(wave.MinCount, checked(wave.MaxCount + 1));
+                var lineup = new List<int>();
+                for (int slot = 0; slot < count; slot++)
+                {
+                    bool elite = wave.WaveRule == 3 || wave.WaveRule == 2 && slot == 0;
+                    lineup.Add(DrawMonster(elite ? wave.EliteMonsters : wave.NormalMonsters,
+                        elite ? wave.EliteWeights : wave.NormalWeights, random));
+                }
+                value[name] = JArray.FromObject(lineup);
+            }
+            waves[index] = value.ToObject<Config.FightWave>();
+        }
+    }
+
+    /// <summary>Uses original configured weights without altering any other product random stream.</summary>
+    /// <param name="pool">Original monster identities in source order.</param>
+    /// <param name="weights">Original nonnegative selection weights.</param>
+    /// <param name="random">This encounter's local draw source.</param>
+    /// <returns>One actual configured monster identity.</returns>
+    private int DrawMonster(List<int> pool, List<int> weights, Random random)
+    {
+        if (pool.Count == 0 || pool.Count != weights.Count || weights.Any(weight => weight < 0)
+            || weights.Sum() <= 0 || pool.Any(id => !models.ContainsKey(id)))
+            throw new InvalidOperationException("Invalid original random dungeon monster pool.");
+
+        int choice = random.Next(weights.Sum());
+        for (int index = 0; index < pool.Count; index++)
+        {
+            choice -= weights[index];
+            if (choice < 0)
+                return pool[index];
+        }
+
+        throw new InvalidOperationException("Random dungeon monster selection did not resolve.");
+    }
+
+    /// <summary>Uses generated JSON contracts to copy nested mutable configuration lists.</summary>
+    /// <typeparam name="T">Actual generated configuration type.</typeparam>
+    /// <param name="value">Current configuration input.</param>
+    /// <returns>Detached configuration values.</returns>
+    private static T Copy<T>(T value)
+    {
+        return JsonConvert.DeserializeObject<T>(JsonConvert.SerializeObject(value));
+    }
+}

@@ -29,7 +29,7 @@ def package(file, names):
         r.pos=end
     result=[]
     for item in items.values():
-        if item['name'] not in names:continue
+        if item['type'] != 3 or names is not None and item['name'] not in names:continue
         c=Reader(raw[item['id']]);c.strings=r.strings
         children=[]
         if c.seek(0,0):

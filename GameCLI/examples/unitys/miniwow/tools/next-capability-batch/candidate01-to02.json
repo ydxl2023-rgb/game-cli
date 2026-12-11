@@ -1,0 +1,690 @@
+{
+  "fromManifestSha256": "021c03732a7207e52618bf974d850f8dc97411d3c7845c6d13953448e9c25426",
+  "toManifestSha256": "c55ff357a5b3bbc4c7e1e1b9fb71e30a90c27ceb2ffe1e732360ecef0fa87996",
+  "changed": [
+    {
+      "path": "client/Assets/Data/Jsons/Excels/BattleEntryConfig.bytes",
+      "before": "449299b51085a2fab87842c509259e870c7ac81fb698e3b182155634eb0b392c",
+      "after": "05b35e421a14a72f76bdaf9320cb6292e33fa59f9265d0df160cbd94d461e438"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/BlacksmithHeroConfig.bytes",
+      "before": "a8a70cd6354ea9febd30ddd6797930e04e462503549fb243c88d5e009f872a1e",
+      "after": "4981e553c104a38760d852d2a3e2d72b1982e1d0e546a2d89529df2c68a649e1"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes",
+      "before": "d285018cabae74e46ac3902be48646deda2f6f655d296572cc750a0d8b3b130b",
+      "after": "7c0018f746e8192af7cca0763938e009762f1dd62020fb240b5e43d3cc04ea21"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightModelConfig.bytes",
+      "before": "d84c242e833fc4f3a3c22d77534488206e0fe6ad4ba7dcec38f91eb277b80a3a",
+      "after": "59f25ae14f41af2dda9b3a2fcb3bad82ca37c41b5a13e6cef00b58ee4c49660c"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightPlayConfig.bytes",
+      "before": "e7e853e033b3764fd8de838d330ebf2045cf3326eef07bd15982eb7a365bc0a8",
+      "after": "07d534b26971c700222bc272a8e3164769db0ed222c3195d340d0b3c19666fc4"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes",
+      "before": "4a0428d0b691bb24c7b9c5865a6011b24eeb189c37554d3d1893775b75d1eb95",
+      "after": "6de3d6f38ecef71b301e7230e484d27bfd8cc87600f65eca375b4bb2510a02f6"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/LanguageConfig.bytes",
+      "before": "bef4e391255321ccd3b7b234022605a87985fea9434fed8464077d3f253f69b9",
+      "after": "2e87b1a95c5ba3e1951e9cb813b845b11e35094c80ae46108041eee7fe8cf81a"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/RecruitHeroConfig.bytes",
+      "before": "ddfc5d207d9f952348faa19d2cbb4f3c9209d6f6e4b0e471e0980089b0d40a3d",
+      "after": "f8560ab0a701fd3b13d1fd443ce09c60563a3809bfe44931b5d551669dc255c7"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/RecruitResultConfig.bytes",
+      "before": "794b4af3ad6eecbd5a8e55f8066710ba89a12fad7fc16cdbbf9bfc5d9f32bf9e",
+      "after": "2defa8f8df4c86629909eb91699892acc7e7633679eb75bd046f47c739b4f41b"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/map_0.prefab",
+      "before": "540ffd32c7c8d5ff81cb82919e01831c1d5c9d8bf8f10dd9bb59514868138d45",
+      "after": "348bbb6e7c6d100c2225b553c60079ab4cbc8026d229979e0ba191d785fc3118"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/UIBattleDeployment.prefab",
+      "before": "5f825b9d5bf3c4b44ddb9d3dd278c8532f817afb9198ff03bee0b4f86a4b1bc6",
+      "after": "0bf001f4f8f9085aa4f9b2cdcf44eb0f4303790f0e6e9749050a3b38254fe6cc"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab",
+      "before": "633db43296b749a77f47705f389ef9b9ee74d8038ac22b8da9b6880fe90c4978",
+      "after": "748c4ad69dbb560d74d497e770c6aa35777755a8942c079ee46d614bef3c9dea"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/UIFight.prefab",
+      "before": "f9860339d4410f7f1cb49d7d824c9b28f9c116cc165330b9ce23b26f03bb8ea2",
+      "after": "e4cb8bf775f886aa3d8cf369f5ec8ce375b6f40897638fdb17b3f163e18cd5b9"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+      "before": "20e0c01cb05078c3e5e79727299370f4bde154cc9ea7ad0358160446a998f362",
+      "after": "0d28aab746a851cbcd5c8f5cc6ea51e688f51594343fc802fe8163134c335760"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowFixedBattleSetup.cs",
+      "before": "e60aa196d56fa0b29d75914482aee876653d70e05824266026f61640040ef30b",
+      "after": "6b1059cd5a247d0adee1c790c35246b395401a840d0923d4a1879e0c41d8dfa2"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/BattleEntryConfig.cs",
+      "before": "0d07156b2538f3cbf08ef1a6069d69261f717b20d755badb30f57343b7727ff0",
+      "after": "a5265bb050da45b09bfd4b76061ce244e8bfb8fbd6108ff7adf3d5e848855385"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/CommonTextConfig.cs",
+      "before": "ee59433bb01c3c2c0134b13f5b898535c0a23c0743a3b04686bc53efe20886d8",
+      "after": "372cf8cdbf8b7971c2a1756dbc9674d124e77d6466c60a49d99e509b413c6ab5"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightModelConfig.cs",
+      "before": "038a6fa673fa61676e7f5e806cc39cb32ac91f1125079155d62bff3246cc98f4",
+      "after": "518995dca6b5ce3b08ee2d8f2b1e0f7de66e40e06b00b660d6bfa40e594595b3"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/RecruitResultConfig.cs",
+      "before": "fec8e5dc3584dd347ce1d4065f5369e853b7b87e5785957132f12af91c912f93",
+      "after": "45acc59653d20024c1e7beb89b7b9bc4a10db1a910fd6cea6ab0abf7c946bf50"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/language/LanguageConfig.cs",
+      "before": "51ff96dea0830a58b1e74a9570f6ae5e0f0c414aa85d7699629b820a365016d2",
+      "after": "0d252bb6405abc1a7c89fb4820c182f9abc991dddee2c6bc3ba8b2c588c221e6"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleDeploymentEntity.cs",
+      "before": "360ede26fed041c6e622c5f3eb6c08968dfb0ae32d64c664ad0e7438bec230b5",
+      "after": "7fe145fc0ebb170176aed7d807404963e48f915c95f86d0dd78938fe0fb0b4dc"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs",
+      "before": "79ed7a5e68b04f8499a9832c7ac31f025fd31b9e194735ef0449d8420d78cef9",
+      "after": "318f5b514cad43234300331e004d9f105f85b896bf800514def30e508ce742de"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightResolver.cs",
+      "before": "4c9ec60535f28d78e282c569105e189e1c4a820be37cdebfc590a506b1fbdc82",
+      "after": "2520ee70a85e356ea41b452581b3f953a23cbf57a470a141215d53f16c306a28"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleEntry.cs",
+      "before": "4027fa11ef0a6fb63f36d2df75e6de36c17013a84ccc80d050353643d8f27325",
+      "after": "d8e0def951f164c412402eff788dc96c41430b4d855abbc8cad0188bd3d61463"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleEntry.cs",
+      "before": "098801ab132672de1656088c68ff224b699af26b2f9c4bdf54c0bdae4dde61e5",
+      "after": "e11f7352c0558597a61ca40ab6a60e977cf76b77478ecc0fad4407b885c22ac8"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+      "before": "530c2b0166eeefd26327f2ad367382c144d05c117ee98671d6ef20708e31ac66",
+      "after": "535df6c1db5de9b2b57604545447a6f5bc7f5595a29868e8430f3ed9ffd55aca"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HeroCollectionEntity.cs",
+      "before": "ff9f9d7e4d4f2226649bdbf34f870ed55a5d97e585d2ad97838ab581b9f2a65c",
+      "after": "d89d59edeb983b80edc80607de1ba8e57b5f6175d16b94367a956a9a537e5d19"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "before": "249ddc162f5c02acee3cf11f53a59d5b4adf82690c8f9673552b34f06f9a171c",
+      "after": "9712ac7182f008b4933ca647e3aaf1f9eb3614881d5f71f5d9a311e9e0c737a4"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "before": "90f3f3ec738b6b886e90f2e9cab0a85c0ca806fb578ef186a2b0bd03164db505",
+      "after": "9c1c5fdff6b98d8358d2261a5882eb7bc3d63432e2913195f33b07d680c6587d"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/UI/UIHomeOpening.Rewards.cs",
+      "before": "032aa08213c172d49ee26cc90a90ef0b6aa6d3406797e4086bccd6c9dee131bc",
+      "after": "4360fa929c3f4aa2ed27cf1c175471a491d9610386e9ceacd154968173fb8a43"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/RecruitEntity.cs",
+      "before": "1b84591bdac2894f11f9653c99caff6adad490fbc021708e263d4132c26f2339",
+      "after": "89a9da7fac5ac1e432ca99cb8277b0ce8f044a0d5937c911287a58933d48b379"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/RecruitSystem.cs",
+      "before": "3faef999bdc00b760084ac9c103430a9558053b83d5086a3a137f7be955487f8",
+      "after": "b659bfa551df61639bdb758075e9cbc916f9aa03037e9c3a5e50a67ba88e1b57"
+    },
+    {
+      "path": "config/propBlacksmith.xlsx",
+      "before": "38ab70ca4d82a7a3fa978c1a96f542dddf8d87798fb41102138572dcba160f20",
+      "after": "41f0e322883bcedba49988b9754a886cb44934ee70c4888bef78c2e357304835"
+    },
+    {
+      "path": "config/propCommonText.xlsx",
+      "before": "c8d26006880b690aee0575e94065f68f18d6f628bf81d26071f0d50e30b67ac4",
+      "after": "0562fec793b36df2c6bf32d93f770df5fcf903a2163d70fab8e0e137f8ac9397"
+    },
+    {
+      "path": "config/propFight.xlsx",
+      "before": "86b146cfece5c8d253367bc6ba82f20a9900b9f70576d81116c8c31fd318ca65",
+      "after": "90f12ae00ce8720e7f573843498b4070c8dff5ec44c6f0044f99c723a9638cbe"
+    },
+    {
+      "path": "config/propHomeBuilding.xlsx",
+      "before": "e94aa7d90c552076a76235768fa84273b2d5e12719dddeeed2f872d2d769f87e",
+      "after": "428cc37ced5d1497ae511801a4e823410b05586cb00f9f1c3d92422effea36c3"
+    },
+    {
+      "path": "config/propLanguage.xlsx",
+      "before": "e3c582a82fa866bc17bbd8af2ec1e3b9af20a4e5663e622fab175d0283fc068c",
+      "after": "cb32fe97686a80b59fffe313ec25a587fc5f35c55643cd8d3d000615026ece51"
+    },
+    {
+      "path": "config/propRecruit.xlsx",
+      "before": "c3f4391c9fb8e0377ada17381d4b37efde961e92a1f0fbdbbf81172be102d5e8",
+      "after": "72335bc284f2c1b1dc8f97303bc23b6b624b7e9155fb1f0505e0c2e84e00032b"
+    },
+    {
+      "path": "config/propRecruitResult.xlsx",
+      "before": "899e834e2d3668d057edae342baa329a613e2818ff83c2f4148ce10d97121e92",
+      "after": "0e867a249d8ee316ecba8716da19c4ae8aa0c9787315b97a5d0ced0fc989ee4d"
+    }
+  ],
+  "added": [
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038.meta",
+      "bytes": 172,
+      "sha256": "329aa79f61e29bf748bd983d38ef137e724b2a4dc29abecbfd9f05143d889aae"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038/Atlas.asset",
+      "bytes": 619,
+      "sha256": "25b03c9b76b82764433ab3c2136aad487af696d6e265b493d8dd757794801e28"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038/Atlas.asset.meta",
+      "bytes": 189,
+      "sha256": "77038bd16748a7f396f629e288a8193da51bcb11f20788f8a77f0fdf800154a8"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038/Skeleton.asset",
+      "bytes": 900,
+      "sha256": "d29707c732dc6b4e7820074db3c751837aac8e0e0b4164dbf9e088b71336b782"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038/Skeleton.asset.meta",
+      "bytes": 189,
+      "sha256": "78a79a89f5ce6420062172f16b5c9ebcfafabaef11fe78a305f4e7e521e07164"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038/Skeleton.mat",
+      "bytes": 1282,
+      "sha256": "de070afad2a17f0d697d024f4e613166210064223ade0aa935676f8925a220ab"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038/Skeleton.mat.meta",
+      "bytes": 188,
+      "sha256": "94ef4b7c56f874b48591c409a1b295df90e7db570250ed92a8614a2d3ce07b6d"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038/hero_20038.atlas.txt",
+      "bytes": 960,
+      "sha256": "142e6b4160508168600a3cad2fb606e25badcf25dc7fd50a8b60935e5ad798f2"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038/hero_20038.atlas.txt.meta",
+      "bytes": 158,
+      "sha256": "1736f72b2127cab806772f1859d88cbf075b3e2aa1a9efe30fbdf75bac419a8e"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038/hero_20038.png",
+      "bytes": 63439,
+      "sha256": "e9de80c1bf26f1bf6966d044b80f54822eaf4aad9e7ab6806b33b35c706c281f"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038/hero_20038.png.meta",
+      "bytes": 3659,
+      "sha256": "e742c7265b5a13ab9276a24c5ce05e3fa5d36cd4c87fa53d93c70faf7c33f485"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038/hero_20038.skel.bytes",
+      "bytes": 39370,
+      "sha256": "983df530486b103f75e046e3301ab734670fbdd4a8f5a3833f6a69ee4587b2ee"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/hero_20038/hero_20038.skel.bytes.meta",
+      "bytes": 158,
+      "sha256": "fc50f838403362572bdcf7f8f564c1794237cceaecb9105caa8fc3ed0fcd435b"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren.meta",
+      "bytes": 172,
+      "sha256": "f2520a926270911321d3b06b02bbfbdc2d9fca950dc71d371fe422d21f16a1a5"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Atlas.asset",
+      "bytes": 619,
+      "sha256": "d4ff71451fef7685a4a13bc2b844af1d50b3b0599883ad470329ff0146e5b6c3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Atlas.asset.meta",
+      "bytes": 189,
+      "sha256": "f8bd88911305bb69b0ced9961aabef42c9e11ab971847cbb68e73841fcf8ea2d"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Skeleton.asset",
+      "bytes": 900,
+      "sha256": "b3dc069359b848e2e4d746699920d8de5751497d94f4f438a7e2e983cf5a0a7d"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Skeleton.asset.meta",
+      "bytes": 189,
+      "sha256": "555f425040fd5aeb9fb58cc1a2c613719afa09078702ec79091adeded96b5d59"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Skeleton.mat",
+      "bytes": 1282,
+      "sha256": "8e268f70ba6826bf936f56eb7401e5b0a5e132ee5c856815f5dd5f22ad312567"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Skeleton.mat.meta",
+      "bytes": 188,
+      "sha256": "d8a2f8a35830949ec7c71e36e07f727f3560cc486af73571e759079e9f397ea5"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.atlas.txt",
+      "bytes": 853,
+      "sha256": "d59c246285a2c68db56d07ad8d90b2fdb6ea0239898a49777319384e39909246"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.atlas.txt.meta",
+      "bytes": 158,
+      "sha256": "04f5e52f44a10dbf7e4a008c1b82a088b3544e632a9e9b9d700da245cd5c6862"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.png",
+      "bytes": 86021,
+      "sha256": "dc877bb0f96ffa92c19c374782540d8a8098f36db36b9fe4eb8ccf577cdb8af7"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.png.meta",
+      "bytes": 3659,
+      "sha256": "77cd45a18c8ea0dd63fa2fb6b71f313fd11233eed21d34f4f5d7e5c39d7f4c4d"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.skel.bytes",
+      "bytes": 18626,
+      "sha256": "2b9b544750ac21ec7b28d4a51d0ca2da357d2b5da1e56d687e79ed65c492f596"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.skel.bytes.meta",
+      "bytes": 158,
+      "sha256": "4491b9e4c28a48f8b593c7c8b81c5b9f86cee0850c92435589e7a40790be3a8d"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/common_bg_13_0_native.png",
+      "bytes": 762,
+      "sha256": "e2915ce645b5c592eefde0eb80db9afddada8e5ba20d9790c477389ada25b6dd"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/common_bg_13_0_native.png.meta",
+      "bytes": 3691,
+      "sha256": "3fca74cc4faeadff28527037c46f6ec604114c06b75f6c18cad0f419b455896b"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/hero_20038_body.png",
+      "bytes": 32917,
+      "sha256": "a2f4f6b1ef1c270ea247b9caa5294020c76dd3ae5ac63137b341d2fd9a8bd927"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/hero_20038_body.png.meta",
+      "bytes": 3691,
+      "sha256": "f588970890c239ba36c08088e2b4c9e0117e6238669a5933b0291430d77121fc"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/hero_20038_half.png",
+      "bytes": 22595,
+      "sha256": "0097ffbf101c757c5defe57bddd59e1f60383c4ce4b90a963ea87281f79ae402"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/hero_20038_half.png.meta",
+      "bytes": 3691,
+      "sha256": "eb4f67eabd764fdb69d4089771bdffe6f64b0e6162694f256a96c3a9a868a50a"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/tansuo_gongguan_wz_native.png",
+      "bytes": 3541,
+      "sha256": "7e7ddd9c75e54c6203f9a079de0ef048e5f19b2532a979967a132661874373d5"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/tansuo_gongguan_wz_native.png.meta",
+      "bytes": 3691,
+      "sha256": "19194a9d7f7d7d6a22dcf2e2bdeeda289f5e3683aa0e786707df511d18321d3a"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/M_Shapes03.mat",
+      "bytes": 1674,
+      "sha256": "524e3c8d319fc724d85f31a66ea1ae33ac06cfc31b077925647f5341140d045b"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/M_Shapes03.mat.meta",
+      "bytes": 188,
+      "sha256": "7ee05ed368ae97786ab6ca30a25c3db8ddd2c5204f7606ec399896b727e6ad6d"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/T_Shapes03.png",
+      "bytes": 78907,
+      "sha256": "1e81400dd0360fcb8a6d802ec1210f3b3358842947cbef9a4c55998f74ebda30"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/T_Shapes03.png.meta",
+      "bytes": 3659,
+      "sha256": "3ddd9189d49572aefa003132b3b675c854612a4794cc6116c11d18fc3391926b"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/e_skill_fs_huoxipugong_fashe_1.prefab",
+      "bytes": 168022,
+      "sha256": "53243b64c94829c025f1dd02bf7cf3c7466883e9c4aa7c9ad9b398c63587ce42"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/e_skill_fs_huoxipugong_fashe_1.prefab.meta",
+      "bytes": 154,
+      "sha256": "93fe5842355607b11b5521140b2ae2be24ecbc49962fbbb0775e6a9b6fe1d0e7"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/e_skill_fs_huoxipugong_mingzhong_1.prefab",
+      "bytes": 223328,
+      "sha256": "018241d060e0de987a02460654b945ce85e51409ef1548ce43ac96ea753cb607"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/e_skill_fs_huoxipugong_mingzhong_1.prefab.meta",
+      "bytes": 154,
+      "sha256": "b5eca24c6920d1e93e559599a7c790c21ad308dccf29372799c36f36405fbdd2"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/e_skill_fs_huoxipugong_zidan_1.prefab",
+      "bytes": 225078,
+      "sha256": "6945c173740f6b335516d55c379427df846f433f0d9fa2278c9db2be98646f62"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/e_skill_fs_huoxipugong_zidan_1.prefab.meta",
+      "bytes": 154,
+      "sha256": "368df72c4011091b1406448620d17acbf7d0e1e0fff3f12236605b08e2221e65"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/e_skill_fs_pugong_mingzhong_1.prefab",
+      "bytes": 282702,
+      "sha256": "f03b0216cc6c42c7a0709e28cc2d2e7574332ed873438e30faa86f0d2f3c3c8c"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/e_skill_fs_pugong_mingzhong_1.prefab.meta",
+      "bytes": 154,
+      "sha256": "691703f41ad25f5d28f86df449c2c0b60fa8e5b4abc9ba2ddbf83dab597b16d9"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_mat_glow_1.mat",
+      "bytes": 1655,
+      "sha256": "b3c40640cc690e7fb004b4e62a0659e9e5927cbdf2bd00aeccd1ab1afd0ba58b"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_mat_glow_1.mat.meta",
+      "bytes": 188,
+      "sha256": "c162a5a7b1e5d7cf3de890ea601c188c9617e202c893c091dc5bb4048a4a5c51"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_tex_glow_09.png",
+      "bytes": 4328,
+      "sha256": "d9fcbb447ea0cb3ff08d05bff39b565ff1325b317aaa5c72c3e6f80e4b059cf7"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_tex_glow_09.png.meta",
+      "bytes": 3659,
+      "sha256": "6c828d1902497ee4a3f5210f6c2aae75d6b590131a79844a3f805f88e45f46ef"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/UIBattleStage.prefab",
+      "bytes": 39647,
+      "sha256": "d0e5bd329312448c353875b4c2f1b5e4813b2e3e28279f8b48481297fd2495d4"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/UIBattleStage.prefab.meta",
+      "bytes": 154,
+      "sha256": "1e440301ed972584bb7b2637876012325ab9b9ad9d3d8d4f3ce0195c9c4656ce"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10017.png",
+      "bytes": 29578,
+      "sha256": "fee412b2897ee930a30a0c4fc466e3c9ea91d5ad9bf1777d3a6720a95a632d4a"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10017.png.meta",
+      "bytes": 3691,
+      "sha256": "693490c9d11f00d82a40b11c80b06dc239833207aa61effaa4268039f50b9366"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10018.png",
+      "bytes": 25141,
+      "sha256": "717d3327a459818c60a2ed9bc250fe6a370758a2acfb04fcc3dd53997e5eca85"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10018.png.meta",
+      "bytes": 3691,
+      "sha256": "516fde51f0dfd2f96f7e9b019d3e3b2b87aa32dff178f082412923dbe7272163"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10040.png",
+      "bytes": 26307,
+      "sha256": "8a704ce5e89f1e54ac2c8f231cdf253aadebdf37d853ca325a538334fcb7e6f1"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10040.png.meta",
+      "bytes": 3691,
+      "sha256": "a1316b37c2d828673b97e34501760d8aefb0df83876ba1de6a0497f06532e2c1"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10047.png",
+      "bytes": 27769,
+      "sha256": "0a1b329c3657353baf0f750622619e35420f2b0b6269a67c5cbae958c213c4a9"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10047.png.meta",
+      "bytes": 3691,
+      "sha256": "a00a0d330c4647613dda2343d98036d4bba5967b435951cca9b014db86500def"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10052.png",
+      "bytes": 25488,
+      "sha256": "aef57bd31aa681cc0da77d18c2ff898787f2923f284c72829c199f117267c12f"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10052.png.meta",
+      "bytes": 3691,
+      "sha256": "502c1df9a95fa49bb2cc5f27cf46d1ebc0cfd2df130c8bd697f888e28f24d9ba"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10053.png",
+      "bytes": 21179,
+      "sha256": "06a7f6a0ad58df763e27fa6f34b1df65971c7db0a8f695bebf2517e77518b250"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10053.png.meta",
+      "bytes": 3691,
+      "sha256": "293d19c9a9ccdf4de9fcdae28e051303f750cdf3f9a91373e13d68d169c22135"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10055.png",
+      "bytes": 28041,
+      "sha256": "51244a73e65d81802240719f098571b1c1a4014f1243bf73536358fd97a5c4cb"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10055.png.meta",
+      "bytes": 3691,
+      "sha256": "4b7055fb84197c16f4bd7a392b260f6383366fb4f26934fee98d4f180947942a"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10070.png",
+      "bytes": 27538,
+      "sha256": "c828aa90f57da619775f6ab4a648a65c34e3e809b296d13e8d5c5aaaf4a11ad2"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10070.png.meta",
+      "bytes": 3691,
+      "sha256": "a8279d8855f5878c764cf1a3dc8985cf8cf3289303355e2f54c137feb5e46405"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10071.png",
+      "bytes": 28392,
+      "sha256": "1be8f470c99a9329b839659a8cd72145d16cac926de5064052e303c8731272a3"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10071.png.meta",
+      "bytes": 3691,
+      "sha256": "98abef6ee399a47d291f19097c7808911cc8e3de387dedea5b842da09cd7f20f"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10072.png",
+      "bytes": 21961,
+      "sha256": "6025b60961148b3de369570067b67ca020852520e1e6b90070ec0d070e92cc8f"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10072.png.meta",
+      "bytes": 3691,
+      "sha256": "11bd31dd6d349f80e768ffe1f784fc003b56db7ef1be80abdd5ac33245a5264a"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10073.png",
+      "bytes": 23677,
+      "sha256": "80b2ffc012208d695cbb20a396a1fa4c4557c09bde9e2320635ed84006041908"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/Skill_10073.png.meta",
+      "bytes": 3691,
+      "sha256": "b9979c4b336beacd7a351e78a171e3942d8221e13c8d886b46fa6cb6dab6cea4"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/hero_head_20038_native.png",
+      "bytes": 12823,
+      "sha256": "437d3cdc740902c363de1545268393c23eade7f09d06d6bbb999e5ea8dbd3d13"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/hero_head_20038_native.png.meta",
+      "bytes": 3691,
+      "sha256": "3010c77aa022786bd38e2da6828ad93cb283d1c69a2ab05baa93861fe22fbbff"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/icon_samll_item_3120038.png",
+      "bytes": 14606,
+      "sha256": "b49f63a7f5fdb8708c07775bc7ee8c850a0d577357e03b40e2fb4b65ee850f60"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/icon_samll_item_3120038.png.meta",
+      "bytes": 3691,
+      "sha256": "edeb870c9dd60394c65ac01b4a8255fa3d65e34428565a33ef463d1930148361"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Recruit/HeroReward.meta",
+      "bytes": 172,
+      "sha256": "6d9d228ba7192437fb2b156b3808d25f1197e3567c0beda5626d76e0d7e00ce0"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Recruit/HeroReward/hero_quality_epic_native.png",
+      "bytes": 26955,
+      "sha256": "edc00e7e00d6688403d17f19eaf97976b0960eff66f68f8dbea24595eb3519d5"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Recruit/HeroReward/hero_quality_epic_native.png.meta",
+      "bytes": 3691,
+      "sha256": "82c10c7a6a7d6f275b0605845663b8e086f77736d20f3fe5c0ac184df25beea7"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Recruit/UIHeroReward.prefab",
+      "bytes": 86677,
+      "sha256": "5f69445245f0ccef4ae5e81a696714d658aaf498b54c3105447c38acf26afe98"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Recruit/UIHeroReward.prefab.meta",
+      "bytes": 154,
+      "sha256": "f5d1f0c3639e15cce5b45accd3e6ae741390150248da3358e2aa54187522a7d1"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBattleStageListSetup.cs",
+      "bytes": 28703,
+      "sha256": "e8c67232a719472c1fc9f7073c14c5a2adb06771daa05dbbed3cb2190c244d80"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBattleStageListSetup.cs.meta",
+      "bytes": 243,
+      "sha256": "4e3d8ee9773f984930d8c2881ade030a40cfc078f5aeb70d41c3caf0f7d8b486"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowHeroRewardSetup.cs",
+      "bytes": 33863,
+      "sha256": "4124e252277512904273a5e3ae3053e66e60bec3482cffb677b26e8d52ac7f08"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowHeroRewardSetup.cs.meta",
+      "bytes": 243,
+      "sha256": "59122dc7871c648a1d96d5723e1275444ad501a4da52b5791c7dd1963fcee795"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowTaskRewardSetup.cs",
+      "bytes": 4278,
+      "sha256": "06756ce87620bd92ffae6a35a7f126265f1867495aa4034a4443da2d186bd68e"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowTaskRewardSetup.cs.meta",
+      "bytes": 243,
+      "sha256": "2f170c09c1b39d68b979919e6aa43d66a6c69336383a2730d206cae875c52446"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleStage.cs",
+      "bytes": 1260,
+      "sha256": "2a648c06eb349cf0169227ad21f7c2da6cb8841b366b87bbd88674d836b86bed"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleStage.cs.meta",
+      "bytes": 243,
+      "sha256": "0cbda2a318084036599e1422ec757c4264672a577a626bed627ecf236e8da137"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleStage.cs",
+      "bytes": 1429,
+      "sha256": "007fba06ddb4301d754d98fe536190d890781c3e4df43557d43ebe805703ed37"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleStage.cs.meta",
+      "bytes": 243,
+      "sha256": "1f91ca271ec01003c2f6d433504d58e9434c57467eef3713327b41043eb1f420"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/UI/UIHeroReward.cs",
+      "bytes": 5405,
+      "sha256": "6366817cad1d850e98a212047019a3e2ef2f30531cfe80e98e1778fc03fa3a21"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/UI/UIHeroReward.cs.meta",
+      "bytes": 243,
+      "sha256": "fa7dd1d632514ffb2b4ba6d36c7a969c5be76539b2467d1748b6cfe5dc47f3dd"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/VM/VMHeroReward.cs",
+      "bytes": 2854,
+      "sha256": "5f42d3b04c1022b986dbfb7c93d4dba6758beae7b23e0ef1b903e5d29b02a1b1"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/VM/VMHeroReward.cs.meta",
+      "bytes": 243,
+      "sha256": "833bf22807ef35a93ec66c7e54145f1aa6868f62852f6ffb9d7e83aa1a07c408"
+    }
+  ],
+  "removed": [],
+  "evidenceReuse": "D source dialogue texts/navigation and normal-call methods unchanged; reward catalog fixed and 138 AutoUse/observers/new battle list added. R decides per-case reuse."
+}

@@ -1,5 +1,9 @@
 # 已确认约定与检查覆盖台账
 
+2026-12-09 本轮按已讨论并获授权的方案取消 UIRequestEvent 的 createdFrame 强制要求；当前 Miniwow 没有该字段的消费者，因此不补建。保留 development 参考工程历史字段，不改其他产品；sourceKey 按实际 Widget 类型登记、每次操作新建请求和入队后载荷不变继续适用。规范落点为 [development-rules 的 UI 意图事件](../../development-rules/SKILL.md#systemwidget-与-ui-意图事件)，参考事实见 [SYSTEMS](SYSTEMS.md)。人工核对请求定义、Widget.Send/Post → DispatchRequest → UISender 链路、原载荷和同步/排队时序；现有 verify code 没有 createdFrame 专项检查，不把静态通过当作行为证明。此方案覆盖历史审查中将 Miniwow 缺少该字段列为规范缺口的结论，历史报告保持原样。
+
+2026-12-07 Miniwow用户确认：不得简化原作流程。操作、移动、到达后等待/表现、提交时点及取消清理均须按原方法实现；账本或任务数字通过不能替代过程。仅逐项明确批准的差异可偏离；历史“离线首版”描述不构成批准。规范落点为[Miniwow项目Skill](../../../../examples/unitys/miniwow/skills/miniwow-project/SKILL.md)“原作流程完整性”；验证需保留原作调用链、实际移动/表现录像、提交前后账本及取消清理证据。此条是该产品复刻要求，不把其他产品默认限定为某一游戏机制。
+
 2026-12-02 补充：用户明确禁止将控制条件与执行语句写在同一行，包括 `if (...) throw ...;` 和 `if (...) return ...;`。执行语句必须换行缩进，单语句可省略大括号。已同步 development-rules 的“空行与逻辑分组”；该项现已由 OX033 覆盖；Battle 专项脚本为历史证据，当前规则与正反例见 CodeVerify。
 
 整理日期：2026-11-25。范围为本次对话中用户对 miniwow/GameCLI 的工程、资源、代码、系统和交付要求。此表用于追踪落点，不替代具体 Skill、源码或本轮验证报告。
@@ -32,7 +36,8 @@
 |P10|MainPage 更名 UIHome.prefab，理清预制和资源引用|Home Skill、IMPLEMENTATION；原生 AssetDatabase 保留 GUID，Metadata 和配置路径一致|
 |P11|按正式资源目录、CLI 制作资产，不手写 Unity YAML|共享开发规范、unity-cli；导入 dry-run、依赖检查、运行视觉验收|
 |P12|C# 工程文件随 Unity 导入更新|框架/工具文档；检查 Unity 编译和 IDE 工程同步，不把 .csproj 当业务源文件手工维护|
-|P13|HomeSafeArea、HomeSceneCamera 放 Home/Common；场景组件放 Home/Scene|项目 Skill；这是明确产品目录例外，不推广为所有系统必须设 Scene 子目录|
+|P13|HomeSceneCamera 放 Home/Common；场景组件放 Home/Scene。2026-12-08经用户授权按职责迁移后，通用 HomeSafeArea 更名 ViewportSafeArea 放全局 Common；无Home依赖的 OperationArrowRenderer 同归全局 Common|项目 Skill；Home专属目录例外保留，不推广为所有系统必须设 Scene 子目录；迁移依据见 miniwow/tools/home-structure/DELIVERY.md|
+|P14|Miniwow适配以锚点、伸缩关系、主要位置和可交互性为准，不逐分辨率逐像素细调|2026-12-03用户确认；[产品Skill](../../../../examples/unitys/miniwow/skills/miniwow-project/SKILL.md)及[适配验收规则](../../../../examples/unitys/miniwow/research/ui-adaptation/ACCEPTANCE-RULES.md)；人工检查1920/2400含安全区的主要边界/真实点击，2160/2340快速几何核对；局部改动按差异复验，不重复各高度完整业务；越界、遮挡、断带和明显变形仍退回，轻微像素差异不阻塞。非通用Oathx产品规则，无新增自动检测声明|
 
 ## 编码、格式和工具
 
@@ -56,8 +61,9 @@
 |C16|固定反馈进入语言表，用生成ID，不使用 home.locked 等业务字符串|OX016 仅提示中文文本；键是否归属语言表、导表链与英文文案人工|
 |C17|动画名集中定义在类之前的常量类型中|新增 OX028 review 检查 SetAnimation/FindAnimation 字面量；字段默认值、其它播放 API、常量位置人工|
 |C18|场景路径读取 Scene 配置表，不使用路径常量替代查表|新增 OX027 检查 Assets/...unity 字面量；拼接路径、外部变量和实际查表人工|
-|C19|每次规则变更必须更新配置、实现、正反例和覆盖说明|RulePolicy 严格要求 OX001–OX030；缺失、未知、损坏配置失败；测试文件见 RULES.md|
+|C19|每次规则变更必须更新配置、实现、正反例和覆盖说明|RulePolicy 严格要求 OX001–OX035；缺失、未知、损坏配置失败；测试文件见 RULES.md|
 |C20|系统间禁止直接引用/缓存具体系统|verify architecture/OXA001 语义检查；反射、接口中转及未解析项人工，不只跑风格检查|
+|C21|自有类型、文件和资产按职责命名，禁止工单编号命名；Editor、长期探针、Shader 同样适用|2026-12-02 用户确认；共享开发规范“类型、文件与资产的职责命名”；OX031 整项目检查文件名及 C# 类型，独立于 --system 风格范围；第三方、生成文件、原始证据排除；其他编号格式、职责准确性、Shader 内部名和引用迁移人工复核|
 
 ## 插件、系统和运行时
 
@@ -105,7 +111,9 @@
 
 ## 自动检查的真实边界
 
-2026-12-01 用户确认，形参与成员使用不同且有意义的名字，禁止用 `this.member` 消除同名歧义。开发规范“方法与属性语法”记录示例。oathx-code/10 的 OX031 检查方法及构造函数中的同名形参访问，正反例覆盖直接赋值、转换后赋值、方法、改名形参、注释、字符串、扩展方法和 this 对象参数。嵌套局部参数作用域按规则说明人工复核。
+2026-12-01 用户确认，形参与成员使用不同且有意义的名字，禁止用 `this.member` 消除同名歧义。开发规范“方法与属性语法”记录示例。oathx-code/12 的 OX035 检查方法及构造函数中的同名形参访问，正反例覆盖直接赋值、转换后赋值、方法、改名形参、注释、字符串、扩展方法和 this 对象参数。嵌套局部参数作用域按规则说明人工复核。
+
+2026-12-08 旅店集成时修正工具覆盖：目标 GameRuntime 的 OnLoadLeave/OnReadyLeave、OnUnloadEnter/OnUnloadUpdate/OnUnloadLeave 是实际生命周期 override，沿既有生命周期优先规则排在普通 public 方法前。oathx-code/13 的 OX007 补齐这些名称；不把同名普通方法识别成生命周期。`clis/code-verify/tests/runtime_member_order.py` 覆盖20项正反例。此为既有约定的检测修复，不新增产品行为或通用状态机。
 
 风格分析器仅处理默认激活的 C# 分支和语法，不加载 Unity 程序集。OX026/OX030 仅识别直接 RuntimeSystem 子类；OX025/OX028 为保守候选。OX024 依据 DispatchEvent 方法名，若业务另有同名非应用事件 API，需人工确认并改善识别，不能静默降级整个规则。架构检查可分析源码符号，但不能保证动态/反射完整覆盖。历史文件不会因新规则自动被修复；本次应单独列出工具测试结果和 miniwow 复查结果。
 

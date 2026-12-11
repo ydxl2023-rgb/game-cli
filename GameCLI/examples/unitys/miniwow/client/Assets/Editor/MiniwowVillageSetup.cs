@@ -74,7 +74,7 @@ public static class MiniwowVillageSetup
         importer.textureType = TextureImporterType.Sprite;
         importer.spriteImportMode = SpriteImportMode.Single;
         importer.SaveAndReimport();
-        const string widgetPath = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
+        const string widgetPath = "Assets/Data/Widgets/Opening/UIHomeOpening.prefab";
         var widget = PrefabUtility.LoadPrefabContents(widgetPath);
         try
         {

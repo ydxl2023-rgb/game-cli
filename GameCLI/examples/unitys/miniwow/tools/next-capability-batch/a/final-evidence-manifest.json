@@ -1,0 +1,1879 @@
+{
+  "recordedUtc": "2026-12-06T02:43:36.730629+00:00",
+  "scope": "A delivery index only; R retains independent dynamic sign-off",
+  "candidate": {
+    "path": "client/Library/GameCLI/MultiPartyBattle/next-capability-candidate-02/manifest.json",
+    "sha256": "c55ff357a5b3bbc4c7e1e1b9fb71e30a90c27ceb2ffe1e732360ecef0fa87996",
+    "files": 6225,
+    "head": "4eee5f46c3b1438ba9f0938dac67cf5c868e773e"
+  },
+  "formalFiles": [
+    {
+      "path": "client/Assets/Data/Jsons/Excels/BattleEntryConfig.bytes",
+      "group": "formal-export",
+      "candidateSha256": "05b35e421a14a72f76bdaf9320cb6292e33fa59f9265d0df160cbd94d461e438",
+      "observedSha256": "05b35e421a14a72f76bdaf9320cb6292e33fa59f9265d0df160cbd94d461e438",
+      "matchesCandidate": true,
+      "guid": "a249806b949fcb248bddc56e9864f2b3"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/BattleEntryConfig.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "20d0a1335091346a10de82ca1ce15c446b9642b88c525ff0b90b0ac320728c0a",
+      "observedSha256": "20d0a1335091346a10de82ca1ce15c446b9642b88c525ff0b90b0ac320728c0a",
+      "matchesCandidate": true,
+      "guid": "a249806b949fcb248bddc56e9864f2b3"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes",
+      "group": "formal-export",
+      "candidateSha256": "7c0018f746e8192af7cca0763938e009762f1dd62020fb240b5e43d3cc04ea21",
+      "observedSha256": "7c0018f746e8192af7cca0763938e009762f1dd62020fb240b5e43d3cc04ea21",
+      "matchesCandidate": true,
+      "guid": "02dc002c400cb7747b1776c019b5c49d"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "17071eb249ce8933dcd7d16a727acc7c3194ed464c33de8c297cff1a17b3fba6",
+      "observedSha256": "17071eb249ce8933dcd7d16a727acc7c3194ed464c33de8c297cff1a17b3fba6",
+      "matchesCandidate": true,
+      "guid": "02dc002c400cb7747b1776c019b5c49d"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightLaneConfig.bytes",
+      "group": "formal-export",
+      "candidateSha256": "613f3d0a5e74065da977e3cc4c6087d10f57d4c10fb9494ef9b08972deef3224",
+      "observedSha256": "613f3d0a5e74065da977e3cc4c6087d10f57d4c10fb9494ef9b08972deef3224",
+      "matchesCandidate": true,
+      "guid": "e22e7eb15d5c92f4da5591238e0dd6ff"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightLaneConfig.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "5f3ef91b8504dc3ccec65d2d4afd784c3191e6848e53b3d10d843a6f5575cf0c",
+      "observedSha256": "5f3ef91b8504dc3ccec65d2d4afd784c3191e6848e53b3d10d843a6f5575cf0c",
+      "matchesCandidate": true,
+      "guid": "e22e7eb15d5c92f4da5591238e0dd6ff"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightModelConfig.bytes",
+      "group": "formal-export",
+      "candidateSha256": "59f25ae14f41af2dda9b3a2fcb3bad82ca37c41b5a13e6cef00b58ee4c49660c",
+      "observedSha256": "59f25ae14f41af2dda9b3a2fcb3bad82ca37c41b5a13e6cef00b58ee4c49660c",
+      "matchesCandidate": true,
+      "guid": "45f8932f19baf484296b5c35c5700750"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightModelConfig.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "a1d068ed5b7d4a5e1440d7e696c26d2564bbc12f6b59c1d637278ba82002537c",
+      "observedSha256": "a1d068ed5b7d4a5e1440d7e696c26d2564bbc12f6b59c1d637278ba82002537c",
+      "matchesCandidate": true,
+      "guid": "45f8932f19baf484296b5c35c5700750"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightPlayConfig.bytes",
+      "group": "formal-export",
+      "candidateSha256": "07d534b26971c700222bc272a8e3164769db0ed222c3195d340d0b3c19666fc4",
+      "observedSha256": "07d534b26971c700222bc272a8e3164769db0ed222c3195d340d0b3c19666fc4",
+      "matchesCandidate": true,
+      "guid": "6848501c674de004692e829a1672e308"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightPlayConfig.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "b50392b8e7df1e92ac7db500ed567c0fd9828ab900d232b3cb8c665cda7d9b01",
+      "observedSha256": "b50392b8e7df1e92ac7db500ed567c0fd9828ab900d232b3cb8c665cda7d9b01",
+      "matchesCandidate": true,
+      "guid": "6848501c674de004692e829a1672e308"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightRuleConfig.bytes",
+      "group": "formal-export",
+      "candidateSha256": "8c9f3293e14e71c38174c9f5c111bc878357b80f84cb99b2a5f6f79a4110b0fd",
+      "observedSha256": "8c9f3293e14e71c38174c9f5c111bc878357b80f84cb99b2a5f6f79a4110b0fd",
+      "matchesCandidate": true,
+      "guid": "f00213898cbd29049953755e319ff6ec"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightRuleConfig.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "34a64bd86d57df4a85dd97b2bac1f43f0afe8ceb8447cc5c0b167e8b7bdca657",
+      "observedSha256": "34a64bd86d57df4a85dd97b2bac1f43f0afe8ceb8447cc5c0b167e8b7bdca657",
+      "matchesCandidate": true,
+      "guid": "f00213898cbd29049953755e319ff6ec"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightWaveConfig.bytes",
+      "group": "formal-export",
+      "candidateSha256": "44f60818073270f0208fed4fbd483f4dda568083b0c9ca4bc24e79491d4182e3",
+      "observedSha256": "44f60818073270f0208fed4fbd483f4dda568083b0c9ca4bc24e79491d4182e3",
+      "matchesCandidate": true,
+      "guid": "260ffe97eb7cf574c8bf134575bc4a1f"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightWaveConfig.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "7cb65b95116d537f5c3dc56b3356829eba4581f285dfc7f75c085c3193169d13",
+      "observedSha256": "7cb65b95116d537f5c3dc56b3356829eba4581f285dfc7f75c085c3193169d13",
+      "matchesCandidate": true,
+      "guid": "260ffe97eb7cf574c8bf134575bc4a1f"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes",
+      "group": "formal-export",
+      "candidateSha256": "6de3d6f38ecef71b301e7230e484d27bfd8cc87600f65eca375b4bb2510a02f6",
+      "observedSha256": "6de3d6f38ecef71b301e7230e484d27bfd8cc87600f65eca375b4bb2510a02f6",
+      "matchesCandidate": true,
+      "guid": "667f77a171e1fe44e9d60e30ef16c290"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "7c13c2ceaf900435381cc6546cbd244dd77b693c73fe765566b4aacc70e2f2c6",
+      "observedSha256": "7c13c2ceaf900435381cc6546cbd244dd77b693c73fe765566b4aacc70e2f2c6",
+      "matchesCandidate": true,
+      "guid": "667f77a171e1fe44e9d60e30ef16c290"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/map_0.prefab",
+      "group": "original-room-page-or-reward",
+      "candidateSha256": "348bbb6e7c6d100c2225b553c60079ab4cbc8026d229979e0ba191d785fc3118",
+      "observedSha256": "348bbb6e7c6d100c2225b553c60079ab4cbc8026d229979e0ba191d785fc3118",
+      "matchesCandidate": true,
+      "guid": "ef268acd9adc01e48a536788e9def260"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/map_0.prefab.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "c293c2230bd4fbf0a8b5d692a32b4a61dd7330735a571b0db1ce9d12618eb9af",
+      "observedSha256": "c293c2230bd4fbf0a8b5d692a32b4a61dd7330735a571b0db1ce9d12618eb9af",
+      "matchesCandidate": true,
+      "guid": "ef268acd9adc01e48a536788e9def260"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu.meta",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "717d19522ee24a7799adc854e7a5804f8e0ac3747de6e8779661f14bc5230601",
+      "observedSha256": "717d19522ee24a7799adc854e7a5804f8e0ac3747de6e8779661f14bc5230601",
+      "matchesCandidate": true,
+      "guid": "4941499f52c467c4f90037a777a7e035"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Atlas.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "641d48c6d31ad814a537da566b2d1fe20c88f1882f85b97de08fad731ec5eea2",
+      "observedSha256": "641d48c6d31ad814a537da566b2d1fe20c88f1882f85b97de08fad731ec5eea2",
+      "matchesCandidate": true,
+      "guid": "900f0e388904aee4db4f30b3bf8507e3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Atlas.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "be5d3d74e351cbfd3473c8d91dc6aec3d260f7208ce9a22a0b67845a7078a822",
+      "observedSha256": "be5d3d74e351cbfd3473c8d91dc6aec3d260f7208ce9a22a0b67845a7078a822",
+      "matchesCandidate": true,
+      "guid": "900f0e388904aee4db4f30b3bf8507e3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Skeleton.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "df40e0c87a8a83a3994fac2404e3818ea33021d0eba0e6acd3d744fb3795f125",
+      "observedSha256": "df40e0c87a8a83a3994fac2404e3818ea33021d0eba0e6acd3d744fb3795f125",
+      "matchesCandidate": true,
+      "guid": "c4e35f09fba8f2b4695bdfd0a81ebe4a"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Skeleton.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "90d530ea8420aea0135c547b905fc8391226e570dc681a8f1ca73672d903afab",
+      "observedSha256": "90d530ea8420aea0135c547b905fc8391226e570dc681a8f1ca73672d903afab",
+      "matchesCandidate": true,
+      "guid": "c4e35f09fba8f2b4695bdfd0a81ebe4a"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Skeleton.mat",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "b315dcc951efe970be62dd340718652993920428a7dfbf1744ce39109df491fe",
+      "observedSha256": "b315dcc951efe970be62dd340718652993920428a7dfbf1744ce39109df491fe",
+      "matchesCandidate": true,
+      "guid": "2db04d1a9d42dbc4f9a17dbacfe0cf09"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Skeleton.mat.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "adeb64bb02ef11e3884b63a46df7091df66990d168fe41e38b3257cd4462211d",
+      "observedSha256": "adeb64bb02ef11e3884b63a46df7091df66990d168fe41e38b3257cd4462211d",
+      "matchesCandidate": true,
+      "guid": "2db04d1a9d42dbc4f9a17dbacfe0cf09"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/moster_1_yezhu.atlas.txt",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "3274b63cd79ee818020c333d43126adf9917b22b9b27dd8bca9485baba40167a",
+      "observedSha256": "3274b63cd79ee818020c333d43126adf9917b22b9b27dd8bca9485baba40167a",
+      "matchesCandidate": true,
+      "guid": "a4a3e01273c0f774c9dbed83aaffb5e3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/moster_1_yezhu.atlas.txt.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "4a11256fe426d8cda0c95eb2b1d4ddccdb56c558163ad974ffa61033ef9afc8f",
+      "observedSha256": "4a11256fe426d8cda0c95eb2b1d4ddccdb56c558163ad974ffa61033ef9afc8f",
+      "matchesCandidate": true,
+      "guid": "a4a3e01273c0f774c9dbed83aaffb5e3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/moster_1_yezhu.png",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "89f62e647baa1c9e59ebcec62b5057c080d0f29761b2566fa5b391173a5dc33a",
+      "observedSha256": "89f62e647baa1c9e59ebcec62b5057c080d0f29761b2566fa5b391173a5dc33a",
+      "matchesCandidate": true,
+      "guid": "36bd3720f4a07594995815096ff76c98"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/moster_1_yezhu.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "83eaf8ea111cb573c60c8b039cbfb308e44536f7ca7bbc05d8985979a9106628",
+      "observedSha256": "83eaf8ea111cb573c60c8b039cbfb308e44536f7ca7bbc05d8985979a9106628",
+      "matchesCandidate": true,
+      "guid": "36bd3720f4a07594995815096ff76c98"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/moster_1_yezhu.skel.bytes",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "3698106103a7bc1ed1dc18ad962aa2e35ee6550aa2b62ae8955f5d6528d03328",
+      "observedSha256": "3698106103a7bc1ed1dc18ad962aa2e35ee6550aa2b62ae8955f5d6528d03328",
+      "matchesCandidate": true,
+      "guid": "4ccaa278a835a12428d16592360457ed"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/moster_1_yezhu.skel.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "311eda97e8e34e873873a38e79fe1aaf869f2d730361445063db24d6ebd718b9",
+      "observedSha256": "311eda97e8e34e873873a38e79fe1aaf869f2d730361445063db24d6ebd718b9",
+      "matchesCandidate": true,
+      "guid": "4ccaa278a835a12428d16592360457ed"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren.meta",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "0a7fa289d08d7753834007afe752d0348a569425d9ee204a8b1499e073f91889",
+      "observedSha256": "0a7fa289d08d7753834007afe752d0348a569425d9ee204a8b1499e073f91889",
+      "matchesCandidate": true,
+      "guid": "978f3205f17412e48a8bf1dcb79f2cd1"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/Atlas.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "96c7ce9b59661a0cec499f54d48a536121a6e13cd7d2dfeb0c8cc2869d6169a0",
+      "observedSha256": "96c7ce9b59661a0cec499f54d48a536121a6e13cd7d2dfeb0c8cc2869d6169a0",
+      "matchesCandidate": true,
+      "guid": "da30607a46534d645a3d6d2cb625bc05"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/Atlas.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "b98142a815b45b8e465b8e61fe5e8ba239815234307c24ee4ee60f6928deba70",
+      "observedSha256": "b98142a815b45b8e465b8e61fe5e8ba239815234307c24ee4ee60f6928deba70",
+      "matchesCandidate": true,
+      "guid": "da30607a46534d645a3d6d2cb625bc05"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/Skeleton.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "6815f6b5cc018c212803759e656204fc67484de6475cadd52e8873c2b066d90b",
+      "observedSha256": "6815f6b5cc018c212803759e656204fc67484de6475cadd52e8873c2b066d90b",
+      "matchesCandidate": true,
+      "guid": "88d6529e3c4f6524ea4b5f5736e25ba7"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/Skeleton.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "b0e24a066ced5c81b512ef04f7db16bba1e359857b1378af556ae8a1ac7b1654",
+      "observedSha256": "b0e24a066ced5c81b512ef04f7db16bba1e359857b1378af556ae8a1ac7b1654",
+      "matchesCandidate": true,
+      "guid": "88d6529e3c4f6524ea4b5f5736e25ba7"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/Skeleton.mat",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "49480572dce4f4d7db3b3c6a5aadecb5dac08f6cfe94606e102d602e968bab37",
+      "observedSha256": "49480572dce4f4d7db3b3c6a5aadecb5dac08f6cfe94606e102d602e968bab37",
+      "matchesCandidate": true,
+      "guid": "129495b97cc81d043918542b6f627dcd"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/Skeleton.mat.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "9ec99bf16c6526d02b12eefbebd87cc2a5db4dde90e6e6565185083d1b1c603d",
+      "observedSha256": "9ec99bf16c6526d02b12eefbebd87cc2a5db4dde90e6e6565185083d1b1c603d",
+      "matchesCandidate": true,
+      "guid": "129495b97cc81d043918542b6f627dcd"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/moster_2_yuren.atlas.txt",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "4020e232fda77939a9e10326cf372e6eeadf373226f8c77eb879b958f273c06e",
+      "observedSha256": "4020e232fda77939a9e10326cf372e6eeadf373226f8c77eb879b958f273c06e",
+      "matchesCandidate": true,
+      "guid": "72b31b29dbe31fc47b2a15f1bb346b2d"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/moster_2_yuren.atlas.txt.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "9b9fc2ca0e425883d47d0ed9ed738e530dae35f5a26f8ceba6106cdcada62640",
+      "observedSha256": "9b9fc2ca0e425883d47d0ed9ed738e530dae35f5a26f8ceba6106cdcada62640",
+      "matchesCandidate": true,
+      "guid": "72b31b29dbe31fc47b2a15f1bb346b2d"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/moster_2_yuren.png",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "65c2bc15ee5fe4136db93d8e17273becbd47faf9af8334286bc1cec286cc6b56",
+      "observedSha256": "65c2bc15ee5fe4136db93d8e17273becbd47faf9af8334286bc1cec286cc6b56",
+      "matchesCandidate": true,
+      "guid": "421cb14bfa3b6f547a6f0738e9d0cfed"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/moster_2_yuren.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "a66562e88e517c68fdbdc7600170321b718051aa3203529a8f2f5f0bf16133bd",
+      "observedSha256": "a66562e88e517c68fdbdc7600170321b718051aa3203529a8f2f5f0bf16133bd",
+      "matchesCandidate": true,
+      "guid": "421cb14bfa3b6f547a6f0738e9d0cfed"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/moster_2_yuren.skel.bytes",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "24e86299b0be3001fcf44dd7c54aa40be767b9ca32e6bb312b1370860f30c892",
+      "observedSha256": "24e86299b0be3001fcf44dd7c54aa40be767b9ca32e6bb312b1370860f30c892",
+      "matchesCandidate": true,
+      "guid": "53500072b1d92ce468377dafbc819cc3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/moster_2_yuren.skel.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "25ebf05359c5a9bf31588b0c09aad3a4df152a933e1fea0c471bc026ce1e5b35",
+      "observedSha256": "25ebf05359c5a9bf31588b0c09aad3a4df152a933e1fea0c471bc026ce1e5b35",
+      "matchesCandidate": true,
+      "guid": "53500072b1d92ce468377dafbc819cc3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang.meta",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "6662b85f70bb1adf2138eca399e352d91aece81b14bd4366bebfcf27210221f4",
+      "observedSha256": "6662b85f70bb1adf2138eca399e352d91aece81b14bd4366bebfcf27210221f4",
+      "matchesCandidate": true,
+      "guid": "8142704a9f04abd48b35bc251cb3e1a4"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/Atlas.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "bbf11316a001ff5f91658c375f9d7f7e6f200b524450f8298f810005c8be8753",
+      "observedSha256": "bbf11316a001ff5f91658c375f9d7f7e6f200b524450f8298f810005c8be8753",
+      "matchesCandidate": true,
+      "guid": "3de92ee4d54dad344a3b6cdfc68ba4fd"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/Atlas.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "06410849b7502c3d7b0f4792252f02e72181d90a02ce16f21c3b9e2c68522626",
+      "observedSha256": "06410849b7502c3d7b0f4792252f02e72181d90a02ce16f21c3b9e2c68522626",
+      "matchesCandidate": true,
+      "guid": "3de92ee4d54dad344a3b6cdfc68ba4fd"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/Skeleton.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "32e0992aa87c0d4f3a29b992630c6c06b566b389cdb458a1e113d776dd1dc200",
+      "observedSha256": "32e0992aa87c0d4f3a29b992630c6c06b566b389cdb458a1e113d776dd1dc200",
+      "matchesCandidate": true,
+      "guid": "878b3dd7c99ec824c8cf586f1f3058e3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/Skeleton.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "9314f3809973471122ea7ef3659d91d281ed575c25cb2b83402fa5af4a96b662",
+      "observedSha256": "9314f3809973471122ea7ef3659d91d281ed575c25cb2b83402fa5af4a96b662",
+      "matchesCandidate": true,
+      "guid": "878b3dd7c99ec824c8cf586f1f3058e3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/Skeleton.mat",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "577152adde0eec4a11f0136c071bd2ad26aa36c9bfb1b0efbe87f9f09b0286aa",
+      "observedSha256": "577152adde0eec4a11f0136c071bd2ad26aa36c9bfb1b0efbe87f9f09b0286aa",
+      "matchesCandidate": true,
+      "guid": "2f2e775a6b4b99943911bf0e545ec107"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/Skeleton.mat.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "06fa3097668edcdbfa7a40b166853eee228307480f5ee5929d88e048e3ad3460",
+      "observedSha256": "06fa3097668edcdbfa7a40b166853eee228307480f5ee5929d88e048e3ad3460",
+      "matchesCandidate": true,
+      "guid": "2f2e775a6b4b99943911bf0e545ec107"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/moster_33_heilang.atlas.txt",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "8b21540f790625fabe9be78b814f1c9933f1a4debfbea2e5a737920840e16f71",
+      "observedSha256": "8b21540f790625fabe9be78b814f1c9933f1a4debfbea2e5a737920840e16f71",
+      "matchesCandidate": true,
+      "guid": "c3680ead30aca9449a35cc1a92f0d444"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/moster_33_heilang.atlas.txt.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "82f212857ff3fd351daf685c8c2ce2f3a185d8c6422d8eea8f70ee18469dba3d",
+      "observedSha256": "82f212857ff3fd351daf685c8c2ce2f3a185d8c6422d8eea8f70ee18469dba3d",
+      "matchesCandidate": true,
+      "guid": "c3680ead30aca9449a35cc1a92f0d444"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/moster_33_heilang.png",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "537d45660bc889f1f62354b1e8252f175b06ea076308ac7a5f14ebf72956e0ac",
+      "observedSha256": "537d45660bc889f1f62354b1e8252f175b06ea076308ac7a5f14ebf72956e0ac",
+      "matchesCandidate": true,
+      "guid": "f3bf57dedad25644283a0d3b84dab281"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/moster_33_heilang.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "d4e49427e57a439c31b7d9de8f330fa2283f87bdf6c263f85f2ac08258dc8b5b",
+      "observedSha256": "d4e49427e57a439c31b7d9de8f330fa2283f87bdf6c263f85f2ac08258dc8b5b",
+      "matchesCandidate": true,
+      "guid": "f3bf57dedad25644283a0d3b84dab281"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/moster_33_heilang.skel.bytes",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "14cad1c1691f1b72e95a1db625341737f332f4cad69bab8476aeeb77285d31b3",
+      "observedSha256": "14cad1c1691f1b72e95a1db625341737f332f4cad69bab8476aeeb77285d31b3",
+      "matchesCandidate": true,
+      "guid": "69d0ccd81e313bb4f810613caf1e0651"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/moster_33_heilang.skel.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "55efde41dc9fadb9e68735521bdd2dd373b5d3b09811790b67a39f05d483f145",
+      "observedSha256": "55efde41dc9fadb9e68735521bdd2dd373b5d3b09811790b67a39f05d483f145",
+      "matchesCandidate": true,
+      "guid": "69d0ccd81e313bb4f810613caf1e0651"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu.meta",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "1374e97cb2e3e5509b0d8b888aa79c71aec306b16802bb7ad0643cbf6465b2e1",
+      "observedSha256": "1374e97cb2e3e5509b0d8b888aa79c71aec306b16802bb7ad0643cbf6465b2e1",
+      "matchesCandidate": true,
+      "guid": "5acfb33d9bb1f6a4fb645998551a147b"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/Atlas.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "7268887d6a30d30c6d83a5ce108ee0c0114c3d6935fef9887ec68e715a907a65",
+      "observedSha256": "7268887d6a30d30c6d83a5ce108ee0c0114c3d6935fef9887ec68e715a907a65",
+      "matchesCandidate": true,
+      "guid": "2273671958fcdd04dab99667d5f8dc7b"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/Atlas.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "f1f30655a1937c95fe31975d4cb9dca3ce9e2deda7c066ecde354e30bf1c1469",
+      "observedSha256": "f1f30655a1937c95fe31975d4cb9dca3ce9e2deda7c066ecde354e30bf1c1469",
+      "matchesCandidate": true,
+      "guid": "2273671958fcdd04dab99667d5f8dc7b"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/Skeleton.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "19fe01d003282b036d7f82be531e245a9de727ccb75d93a0bfa121d59c6003db",
+      "observedSha256": "19fe01d003282b036d7f82be531e245a9de727ccb75d93a0bfa121d59c6003db",
+      "matchesCandidate": true,
+      "guid": "9654bffafef03b147bbd7fe3005fe31c"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/Skeleton.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "48960ab204d471ce9b458c62679dcd1c5943b71bb6fca5d9874af14a332c4b48",
+      "observedSha256": "48960ab204d471ce9b458c62679dcd1c5943b71bb6fca5d9874af14a332c4b48",
+      "matchesCandidate": true,
+      "guid": "9654bffafef03b147bbd7fe3005fe31c"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/Skeleton.mat",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "d8ec9ec0ae4270b3187629602580d881d8f05fc616b9cbf0d3ba5a7560a84f51",
+      "observedSha256": "d8ec9ec0ae4270b3187629602580d881d8f05fc616b9cbf0d3ba5a7560a84f51",
+      "matchesCandidate": true,
+      "guid": "859c030bbfdf54e4984e3e697615a4bf"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/Skeleton.mat.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "b8f6bdf1c11b7b5033fca6dc469939c6369fe47db955d3f095c882435e8bcf0f",
+      "observedSha256": "b8f6bdf1c11b7b5033fca6dc469939c6369fe47db955d3f095c882435e8bcf0f",
+      "matchesCandidate": true,
+      "guid": "859c030bbfdf54e4984e3e697615a4bf"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/moster_37_zhizhu.atlas.txt",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "6a5b1bdd9c2c98a83592aeb73c7189765e66b7b7b3b58088723dff092f884ad5",
+      "observedSha256": "6a5b1bdd9c2c98a83592aeb73c7189765e66b7b7b3b58088723dff092f884ad5",
+      "matchesCandidate": true,
+      "guid": "ec36c293e806ffb4988cf13f2713cde3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/moster_37_zhizhu.atlas.txt.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "45edb48385d4951b3146e13d037647e48226429a5fce8cd651484697a5e73b9e",
+      "observedSha256": "45edb48385d4951b3146e13d037647e48226429a5fce8cd651484697a5e73b9e",
+      "matchesCandidate": true,
+      "guid": "ec36c293e806ffb4988cf13f2713cde3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/moster_37_zhizhu.png",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "e8e7af155da9a73806559d8d9286b40c1c6af6961368ce86d1f95919dc123c2c",
+      "observedSha256": "e8e7af155da9a73806559d8d9286b40c1c6af6961368ce86d1f95919dc123c2c",
+      "matchesCandidate": true,
+      "guid": "8b42c27d2343dcc438e8063ccecc2817"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/moster_37_zhizhu.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "a224e6b32cdb6003d311d3a6cc3926734a0ad6ebf06e0269eb5ed4b8278644f3",
+      "observedSha256": "a224e6b32cdb6003d311d3a6cc3926734a0ad6ebf06e0269eb5ed4b8278644f3",
+      "matchesCandidate": true,
+      "guid": "8b42c27d2343dcc438e8063ccecc2817"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/moster_37_zhizhu.skel.bytes",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "7c0680085b1ad212f219476d23e48c70e127ba2d5d236c5f5a9ed4cc4bdfd2a6",
+      "observedSha256": "7c0680085b1ad212f219476d23e48c70e127ba2d5d236c5f5a9ed4cc4bdfd2a6",
+      "matchesCandidate": true,
+      "guid": "1cd4a5a4b862aef4aadf276ca9481f5d"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/moster_37_zhizhu.skel.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "d08a920f1523228615525e4f34fb404422c4025e16d786f97f547ef688f06738",
+      "observedSha256": "d08a920f1523228615525e4f34fb404422c4025e16d786f97f547ef688f06738",
+      "matchesCandidate": true,
+      "guid": "1cd4a5a4b862aef4aadf276ca9481f5d"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren.meta",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "c4a5da88246e66cc9f9443f8ba4d76fe85ffb8e5ebf1b0304da1f768b92afb2e",
+      "observedSha256": "c4a5da88246e66cc9f9443f8ba4d76fe85ffb8e5ebf1b0304da1f768b92afb2e",
+      "matchesCandidate": true,
+      "guid": "123136187aa6e814a82c972c5725c4fa"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren/Atlas.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "dfc80d190ddfaf16042b623226685ee1d3d390e942f37b28887a6f07849c0493",
+      "observedSha256": "dfc80d190ddfaf16042b623226685ee1d3d390e942f37b28887a6f07849c0493",
+      "matchesCandidate": true,
+      "guid": "7c0d5650f31af5d45862cf7e57b6c852"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren/Atlas.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "dd026d15dc475bf5a7b7a5a90adedcb0ade77ab1ade22056e4d90d9358f0d785",
+      "observedSha256": "dd026d15dc475bf5a7b7a5a90adedcb0ade77ab1ade22056e4d90d9358f0d785",
+      "matchesCandidate": true,
+      "guid": "7c0d5650f31af5d45862cf7e57b6c852"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren/Skeleton.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "52b620263654c3c04d7228585a8f05a033e553ddbf696d589ef90b4d91c92cbe",
+      "observedSha256": "52b620263654c3c04d7228585a8f05a033e553ddbf696d589ef90b4d91c92cbe",
+      "matchesCandidate": true,
+      "guid": "2e24372b7c4ea8b47aa60dd38f2573f0"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren/Skeleton.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "7cb6801b87d56b7305e672203e6411c4c4542a2b76f8af666341696ffec519a7",
+      "observedSha256": "7cb6801b87d56b7305e672203e6411c4c4542a2b76f8af666341696ffec519a7",
+      "matchesCandidate": true,
+      "guid": "2e24372b7c4ea8b47aa60dd38f2573f0"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren/Skeleton.mat",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "a74de40357dd0a899134c8c09f90e97a407708c2ea56129b1b3fd2805b9f52d1",
+      "observedSha256": "a74de40357dd0a899134c8c09f90e97a407708c2ea56129b1b3fd2805b9f52d1",
+      "matchesCandidate": true,
+      "guid": "e467a52c12380d446bc6147159c7e95c"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren/Skeleton.mat.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "9351073965e7fc3d3c8d6be89525081f783f9a3434c202543c5e07a532e667f8",
+      "observedSha256": "9351073965e7fc3d3c8d6be89525081f783f9a3434c202543c5e07a532e667f8",
+      "matchesCandidate": true,
+      "guid": "e467a52c12380d446bc6147159c7e95c"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren/moster_3_chailangren.atlas.txt",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "6d3004a20bb3252a02a59d40c97bd9519b19b7defdaf30a149370de5895dae84",
+      "observedSha256": "6d3004a20bb3252a02a59d40c97bd9519b19b7defdaf30a149370de5895dae84",
+      "matchesCandidate": true,
+      "guid": "2a4ad39c1e57f96499a8ba6a05f806c5"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren/moster_3_chailangren.atlas.txt.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "71b5200abedf364fabc852d91b35fb982ddde18da2d11880f4a3065334cb22f8",
+      "observedSha256": "71b5200abedf364fabc852d91b35fb982ddde18da2d11880f4a3065334cb22f8",
+      "matchesCandidate": true,
+      "guid": "2a4ad39c1e57f96499a8ba6a05f806c5"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren/moster_3_chailangren.png",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "8f4cdac7aa0fee156829dc51d48ee25ca62f3002b81333a2184646aa91ee5336",
+      "observedSha256": "8f4cdac7aa0fee156829dc51d48ee25ca62f3002b81333a2184646aa91ee5336",
+      "matchesCandidate": true,
+      "guid": "ad31d2f8d051f4d469c28a1fe91387a5"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren/moster_3_chailangren.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "aa1fe3bfad1d8fef98d9c942e5ebe0e11ebc6514d28779475ed156e5beb5c87f",
+      "observedSha256": "aa1fe3bfad1d8fef98d9c942e5ebe0e11ebc6514d28779475ed156e5beb5c87f",
+      "matchesCandidate": true,
+      "guid": "ad31d2f8d051f4d469c28a1fe91387a5"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren/moster_3_chailangren.skel.bytes",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "5e0668cbdbb9c3ae94d00135e172b57ec0606ac004d72f0aeb94ca5734f1e3a0",
+      "observedSha256": "5e0668cbdbb9c3ae94d00135e172b57ec0606ac004d72f0aeb94ca5734f1e3a0",
+      "matchesCandidate": true,
+      "guid": "357533c1057599d4fba37f7ac11a85fa"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_3_chailangren/moster_3_chailangren.skel.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "e7919df77de0d243b0e27d704ffc4dfbf5c8d49c5804002586f54153453d8cec",
+      "observedSha256": "e7919df77de0d243b0e27d704ffc4dfbf5c8d49c5804002586f54153453d8cec",
+      "matchesCandidate": true,
+      "guid": "357533c1057599d4fba37f7ac11a85fa"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren.meta",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "f2520a926270911321d3b06b02bbfbdc2d9fca950dc71d371fe422d21f16a1a5",
+      "observedSha256": "f2520a926270911321d3b06b02bbfbdc2d9fca950dc71d371fe422d21f16a1a5",
+      "matchesCandidate": true,
+      "guid": "37c6877e0cf1294419de140cc4fd38ff"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Atlas.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "d4ff71451fef7685a4a13bc2b844af1d50b3b0599883ad470329ff0146e5b6c3",
+      "observedSha256": "d4ff71451fef7685a4a13bc2b844af1d50b3b0599883ad470329ff0146e5b6c3",
+      "matchesCandidate": true,
+      "guid": "4eca8b349d6661a44a43bfc4a0f54b63"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Atlas.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "f8bd88911305bb69b0ced9961aabef42c9e11ab971847cbb68e73841fcf8ea2d",
+      "observedSha256": "f8bd88911305bb69b0ced9961aabef42c9e11ab971847cbb68e73841fcf8ea2d",
+      "matchesCandidate": true,
+      "guid": "4eca8b349d6661a44a43bfc4a0f54b63"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Skeleton.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "b3dc069359b848e2e4d746699920d8de5751497d94f4f438a7e2e983cf5a0a7d",
+      "observedSha256": "b3dc069359b848e2e4d746699920d8de5751497d94f4f438a7e2e983cf5a0a7d",
+      "matchesCandidate": true,
+      "guid": "de534ea9ca1721a4cb3136d68d708285"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Skeleton.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "555f425040fd5aeb9fb58cc1a2c613719afa09078702ec79091adeded96b5d59",
+      "observedSha256": "555f425040fd5aeb9fb58cc1a2c613719afa09078702ec79091adeded96b5d59",
+      "matchesCandidate": true,
+      "guid": "de534ea9ca1721a4cb3136d68d708285"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Skeleton.mat",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "8e268f70ba6826bf936f56eb7401e5b0a5e132ee5c856815f5dd5f22ad312567",
+      "observedSha256": "8e268f70ba6826bf936f56eb7401e5b0a5e132ee5c856815f5dd5f22ad312567",
+      "matchesCandidate": true,
+      "guid": "07060a40132a83e409f5d86f1eabf487"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Skeleton.mat.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "d8a2f8a35830949ec7c71e36e07f727f3560cc486af73571e759079e9f397ea5",
+      "observedSha256": "d8a2f8a35830949ec7c71e36e07f727f3560cc486af73571e759079e9f397ea5",
+      "matchesCandidate": true,
+      "guid": "07060a40132a83e409f5d86f1eabf487"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.atlas.txt",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "d59c246285a2c68db56d07ad8d90b2fdb6ea0239898a49777319384e39909246",
+      "observedSha256": "d59c246285a2c68db56d07ad8d90b2fdb6ea0239898a49777319384e39909246",
+      "matchesCandidate": true,
+      "guid": "baa22b75612254749af2c5ed5ea18325"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.atlas.txt.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "04f5e52f44a10dbf7e4a008c1b82a088b3544e632a9e9b9d700da245cd5c6862",
+      "observedSha256": "04f5e52f44a10dbf7e4a008c1b82a088b3544e632a9e9b9d700da245cd5c6862",
+      "matchesCandidate": true,
+      "guid": "baa22b75612254749af2c5ed5ea18325"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.png",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "dc877bb0f96ffa92c19c374782540d8a8098f36db36b9fe4eb8ccf577cdb8af7",
+      "observedSha256": "dc877bb0f96ffa92c19c374782540d8a8098f36db36b9fe4eb8ccf577cdb8af7",
+      "matchesCandidate": true,
+      "guid": "8fcc818e5e1d6684cbe4cdac397d1c41"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "77cd45a18c8ea0dd63fa2fb6b71f313fd11233eed21d34f4f5d7e5c39d7f4c4d",
+      "observedSha256": "77cd45a18c8ea0dd63fa2fb6b71f313fd11233eed21d34f4f5d7e5c39d7f4c4d",
+      "matchesCandidate": true,
+      "guid": "8fcc818e5e1d6684cbe4cdac397d1c41"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.skel.bytes",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "2b9b544750ac21ec7b28d4a51d0ca2da357d2b5da1e56d687e79ed65c492f596",
+      "observedSha256": "2b9b544750ac21ec7b28d4a51d0ca2da357d2b5da1e56d687e79ed65c492f596",
+      "matchesCandidate": true,
+      "guid": "d2e0894712a81414daa49d0ecb62276d"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.skel.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "4491b9e4c28a48f8b593c7c8b81c5b9f86cee0850c92435589e7a40790be3a8d",
+      "observedSha256": "4491b9e4c28a48f8b593c7c8b81c5b9f86cee0850c92435589e7a40790be3a8d",
+      "matchesCandidate": true,
+      "guid": "d2e0894712a81414daa49d0ecb62276d"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren.meta",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "94895bd15abee150c16a56c4c9bc686cfd132680bce52e7df21f6b536cd4cc9e",
+      "observedSha256": "94895bd15abee150c16a56c4c9bc686cfd132680bce52e7df21f6b536cd4cc9e",
+      "matchesCandidate": true,
+      "guid": "4b85d33c5a9f0b74f80acae3681f75e7"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/Atlas.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "30ee83161155fe6621d5115f11e5422b969de62bbe15938c3138f1b8a999fb5d",
+      "observedSha256": "30ee83161155fe6621d5115f11e5422b969de62bbe15938c3138f1b8a999fb5d",
+      "matchesCandidate": true,
+      "guid": "bb165576a54013740a72e3191aa674d5"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/Atlas.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "4a294db3a1a11df95cefa178f3fb3ee9310d7f6077f9786f3e95f32bbf6a4155",
+      "observedSha256": "4a294db3a1a11df95cefa178f3fb3ee9310d7f6077f9786f3e95f32bbf6a4155",
+      "matchesCandidate": true,
+      "guid": "bb165576a54013740a72e3191aa674d5"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/Skeleton.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "0337272f4be3419eeba55ef99e88b3eaa1f6d33969634ba5209fbaec77e827ed",
+      "observedSha256": "0337272f4be3419eeba55ef99e88b3eaa1f6d33969634ba5209fbaec77e827ed",
+      "matchesCandidate": true,
+      "guid": "a817045738e71674ead5ded8aa4c7f1d"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/Skeleton.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "e15c666856ce864576d53f38cc344f9cb8325698e1942b5ab9f445c53b56d096",
+      "observedSha256": "e15c666856ce864576d53f38cc344f9cb8325698e1942b5ab9f445c53b56d096",
+      "matchesCandidate": true,
+      "guid": "a817045738e71674ead5ded8aa4c7f1d"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/Skeleton.mat",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "fe3fa0d9ac415215f43e556b6b4ad1e587e5f00b40a9d57f834793f60a46ebbd",
+      "observedSha256": "fe3fa0d9ac415215f43e556b6b4ad1e587e5f00b40a9d57f834793f60a46ebbd",
+      "matchesCandidate": true,
+      "guid": "30967d87228c5d042b1a5075eade961f"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/Skeleton.mat.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "a2e93c04aba7558442f4f5e507b614bd3c726c5a44124da57789fcc430bb3156",
+      "observedSha256": "a2e93c04aba7558442f4f5e507b614bd3c726c5a44124da57789fcc430bb3156",
+      "matchesCandidate": true,
+      "guid": "30967d87228c5d042b1a5075eade961f"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/moster_5_chailangren.atlas.txt",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "e19b404dcf0b401822ec30c54f57e5ec511e47c4b904b17cddbd555d9f656b3f",
+      "observedSha256": "e19b404dcf0b401822ec30c54f57e5ec511e47c4b904b17cddbd555d9f656b3f",
+      "matchesCandidate": true,
+      "guid": "223dc2f71f5d65f428472332736326a3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/moster_5_chailangren.atlas.txt.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "0979443efadb63ae6c0c5a4383cfc03fd2cd693056880711594333ee2f7d9fb3",
+      "observedSha256": "0979443efadb63ae6c0c5a4383cfc03fd2cd693056880711594333ee2f7d9fb3",
+      "matchesCandidate": true,
+      "guid": "223dc2f71f5d65f428472332736326a3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/moster_5_chailangren.png",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "618037946d1df4b0a11a3875ef80a4c9e90d505c99baa156e0321892ae4c2d7f",
+      "observedSha256": "618037946d1df4b0a11a3875ef80a4c9e90d505c99baa156e0321892ae4c2d7f",
+      "matchesCandidate": true,
+      "guid": "ee4ade27da70dff419f9d3ff2630ecfb"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/moster_5_chailangren.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "b49f10b106b24642bfac87a935001cda41c671df3ae1b3a4ba3cff4788bd0a83",
+      "observedSha256": "b49f10b106b24642bfac87a935001cda41c671df3ae1b3a4ba3cff4788bd0a83",
+      "matchesCandidate": true,
+      "guid": "ee4ade27da70dff419f9d3ff2630ecfb"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/moster_5_chailangren.skel.bytes",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "250e3ab66757b5512ff27192e283335227b4466d087fe764290209387a6b21c1",
+      "observedSha256": "250e3ab66757b5512ff27192e283335227b4466d087fe764290209387a6b21c1",
+      "matchesCandidate": true,
+      "guid": "b77048c9314531b4fa3081587f86c0aa"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/moster_5_chailangren.skel.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "71049a4d6d74255d9d19becb0bda0453c14a4a6d927cb7b81c3e428fbb50e197",
+      "observedSha256": "71049a4d6d74255d9d19becb0bda0453c14a4a6d927cb7b81c3e428fbb50e197",
+      "matchesCandidate": true,
+      "guid": "b77048c9314531b4fa3081587f86c0aa"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren.meta",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "59ada46444b5f9c792e90471d3d0ef881c44eb22e64676d3e7f3cc02791d5e71",
+      "observedSha256": "59ada46444b5f9c792e90471d3d0ef881c44eb22e64676d3e7f3cc02791d5e71",
+      "matchesCandidate": true,
+      "guid": "ba63c146befabdd44930e7130c2288f7"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/Atlas.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "44c3ce12738137f1a6d4d8726ffe9681d07d2b6ed21815e1cbed977aaa5a9f4f",
+      "observedSha256": "44c3ce12738137f1a6d4d8726ffe9681d07d2b6ed21815e1cbed977aaa5a9f4f",
+      "matchesCandidate": true,
+      "guid": "984b628f179aa634b84aaba77dd899cc"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/Atlas.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "9041d95cbdb571462bf646115bc8ffcd327d62c81b44e4d9fd0b00b4af1d5a14",
+      "observedSha256": "9041d95cbdb571462bf646115bc8ffcd327d62c81b44e4d9fd0b00b4af1d5a14",
+      "matchesCandidate": true,
+      "guid": "984b628f179aa634b84aaba77dd899cc"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/Skeleton.asset",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "c7ceea187f1c0599ae499f192c1bc6b47ad7a5df3639dc23563e58dcd883a26a",
+      "observedSha256": "c7ceea187f1c0599ae499f192c1bc6b47ad7a5df3639dc23563e58dcd883a26a",
+      "matchesCandidate": true,
+      "guid": "c7412173b88d92d40ae50b2c8b60e3c0"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/Skeleton.asset.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "e5b6faad29a9d8f3444b4e7b71faca57c31d49454ac683b148fd7704c5cf0b24",
+      "observedSha256": "e5b6faad29a9d8f3444b4e7b71faca57c31d49454ac683b148fd7704c5cf0b24",
+      "matchesCandidate": true,
+      "guid": "c7412173b88d92d40ae50b2c8b60e3c0"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/Skeleton.mat",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "eb2067a23954b5baa9ed8d010d35505df51a32749c34df95ec17208aa4d34364",
+      "observedSha256": "eb2067a23954b5baa9ed8d010d35505df51a32749c34df95ec17208aa4d34364",
+      "matchesCandidate": true,
+      "guid": "ebbfdc5e447190c42bb16174d1196846"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/Skeleton.mat.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "7adb6dee8e1368822e9336a661ce89939508eff7a9240edbca6ad5341b3d55ce",
+      "observedSha256": "7adb6dee8e1368822e9336a661ce89939508eff7a9240edbca6ad5341b3d55ce",
+      "matchesCandidate": true,
+      "guid": "ebbfdc5e447190c42bb16174d1196846"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/moster_6_chailangren.atlas.txt",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "5bbc61c5f2631f13881b947cb365997cbcf137bc66cf9d162c7d7663b607abe7",
+      "observedSha256": "5bbc61c5f2631f13881b947cb365997cbcf137bc66cf9d162c7d7663b607abe7",
+      "matchesCandidate": true,
+      "guid": "ffda268f9ef5db6469a4cbba1fe942c3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/moster_6_chailangren.atlas.txt.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "b8e2cf9edb97f40656bb8939b2204b12891917a2e2fc2a5d6685d1384a21dac2",
+      "observedSha256": "b8e2cf9edb97f40656bb8939b2204b12891917a2e2fc2a5d6685d1384a21dac2",
+      "matchesCandidate": true,
+      "guid": "ffda268f9ef5db6469a4cbba1fe942c3"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/moster_6_chailangren.png",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "39d5bbc491440279639160fe9c9d0568359d88218623d7818e0b1bed00d212f9",
+      "observedSha256": "39d5bbc491440279639160fe9c9d0568359d88218623d7818e0b1bed00d212f9",
+      "matchesCandidate": true,
+      "guid": "830d6396bb1a496429ee74ecd71fa7f7"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/moster_6_chailangren.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "f3bbee91cb2e0fd155bbba76320456327233cf3475d59e14760a38ce01772750",
+      "observedSha256": "f3bbee91cb2e0fd155bbba76320456327233cf3475d59e14760a38ce01772750",
+      "matchesCandidate": true,
+      "guid": "830d6396bb1a496429ee74ecd71fa7f7"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/moster_6_chailangren.skel.bytes",
+      "group": "original-monster-asset-chain",
+      "candidateSha256": "52769b8096a9717e0880427bc80a9f318f1eacd724cea4fdfc768a5c7c0ec90c",
+      "observedSha256": "52769b8096a9717e0880427bc80a9f318f1eacd724cea4fdfc768a5c7c0ec90c",
+      "matchesCandidate": true,
+      "guid": "b504246c5f28d2d41ad81c93ea768b30"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/moster_6_chailangren.skel.bytes.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "f93b9264798fffb9284fbed1bbf81874182e2fbbfec99ee89cc8563fb6244514",
+      "observedSha256": "f93b9264798fffb9284fbed1bbf81874182e2fbbfec99ee89cc8563fb6244514",
+      "matchesCandidate": true,
+      "guid": "b504246c5f28d2d41ad81c93ea768b30"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/big_horn.png",
+      "group": "original-room-page-or-reward",
+      "candidateSha256": "6612e57b16e51cf6e0bddeb9559d56d85529855b96fae00d7c7a9c19fe3c9ce1",
+      "observedSha256": "6612e57b16e51cf6e0bddeb9559d56d85529855b96fae00d7c7a9c19fe3c9ce1",
+      "matchesCandidate": true,
+      "guid": "02725889f707fa045898612247fd6e6c"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/big_horn.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "2d6b444aee569df1531dce59c304dfee4d907b97ae9144c59cbec6e70b6ef443",
+      "observedSha256": "2d6b444aee569df1531dce59c304dfee4d907b97ae9144c59cbec6e70b6ef443",
+      "matchesCandidate": true,
+      "guid": "02725889f707fa045898612247fd6e6c"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/common_bg_13_0_native.png",
+      "group": "source-boss-list-sprite",
+      "candidateSha256": "e2915ce645b5c592eefde0eb80db9afddada8e5ba20d9790c477389ada25b6dd",
+      "observedSha256": "e2915ce645b5c592eefde0eb80db9afddada8e5ba20d9790c477389ada25b6dd",
+      "matchesCandidate": true,
+      "guid": "09c3001c4af0f754d8432c1568fcec68"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/common_bg_13_0_native.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "3fca74cc4faeadff28527037c46f6ec604114c06b75f6c18cad0f419b455896b",
+      "observedSha256": "3fca74cc4faeadff28527037c46f6ec604114c06b75f6c18cad0f419b455896b",
+      "matchesCandidate": true,
+      "guid": "09c3001c4af0f754d8432c1568fcec68"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/common_icon_16.png",
+      "group": "source-boss-list-sprite",
+      "candidateSha256": "1d17419b1d4cb346517216a4f3c64eab34312162eb3b68abbff84f5b77a5717a",
+      "observedSha256": "1d17419b1d4cb346517216a4f3c64eab34312162eb3b68abbff84f5b77a5717a",
+      "matchesCandidate": true,
+      "guid": "4a456ec0abcac4f42ae2c2b3910c64c0"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/common_icon_16.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "96369c7a103f840323a6ebd7cef6e9f7623ac28c80c739429a15c38654011151",
+      "observedSha256": "96369c7a103f840323a6ebd7cef6e9f7623ac28c80c739429a15c38654011151",
+      "matchesCandidate": true,
+      "guid": "4a456ec0abcac4f42ae2c2b3910c64c0"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/common_icon_7.png",
+      "group": "source-boss-list-sprite",
+      "candidateSha256": "6710dc346396c4f984179abff6c6ebab44bed64c991df9b9144534b6f4499bf1",
+      "observedSha256": "6710dc346396c4f984179abff6c6ebab44bed64c991df9b9144534b6f4499bf1",
+      "matchesCandidate": true,
+      "guid": "22c82a540ec44654797e0732fe3efba7"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/common_icon_7.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "e0c396cd5ed4571338da24488e74e073fc873b6b8562901bcca274590c20c966",
+      "observedSha256": "e0c396cd5ed4571338da24488e74e073fc873b6b8562901bcca274590c20c966",
+      "matchesCandidate": true,
+      "guid": "22c82a540ec44654797e0732fe3efba7"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/expl_bg_2.png",
+      "group": "source-boss-list-sprite",
+      "candidateSha256": "3062a1f2da6d0f89d5b9eabeee2bd7cb35fc783160da482cb2d4b40aadfe274c",
+      "observedSha256": "3062a1f2da6d0f89d5b9eabeee2bd7cb35fc783160da482cb2d4b40aadfe274c",
+      "matchesCandidate": true,
+      "guid": "6d7a908009c2a664f8dd5de3986ce32d"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/expl_bg_2.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "9d5eeabe04c9212c70a17536258c3b89214de9dee5365673a4efae93c607daea",
+      "observedSha256": "9d5eeabe04c9212c70a17536258c3b89214de9dee5365673a4efae93c607daea",
+      "matchesCandidate": true,
+      "guid": "6d7a908009c2a664f8dd5de3986ce32d"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/expl_bg_3.png",
+      "group": "source-boss-list-sprite",
+      "candidateSha256": "598c964ee31f7979060d8e828c8f89dd1d64b94730651541f8c774a5b95580e1",
+      "observedSha256": "598c964ee31f7979060d8e828c8f89dd1d64b94730651541f8c774a5b95580e1",
+      "matchesCandidate": true,
+      "guid": "5bd6a25788b329d4d865a067eab167dc"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/expl_bg_3.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "23b301f84bb5235ba67bb3f82ed9bd894ccfff71e1666c01a9691b066c8788b0",
+      "observedSha256": "23b301f84bb5235ba67bb3f82ed9bd894ccfff71e1666c01a9691b066c8788b0",
+      "matchesCandidate": true,
+      "guid": "5bd6a25788b329d4d865a067eab167dc"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/expl_bg_4.png",
+      "group": "source-boss-list-sprite",
+      "candidateSha256": "5dd7e4761a2bd00e76e1b763d95808c1308f80168dea183ddb74f75d63ead3ed",
+      "observedSha256": "5dd7e4761a2bd00e76e1b763d95808c1308f80168dea183ddb74f75d63ead3ed",
+      "matchesCandidate": true,
+      "guid": "14469d3c859d12845854eabfea27f86d"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/expl_bg_4.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "62306500b8a1cec6ba188538a89ca24abc7f3c3b33f7918a7c9de5d564ac9cbd",
+      "observedSha256": "62306500b8a1cec6ba188538a89ca24abc7f3c3b33f7918a7c9de5d564ac9cbd",
+      "matchesCandidate": true,
+      "guid": "14469d3c859d12845854eabfea27f86d"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/tansuo_gongguan_wz_native.png",
+      "group": "source-boss-list-sprite",
+      "candidateSha256": "7e7ddd9c75e54c6203f9a079de0ef048e5f19b2532a979967a132661874373d5",
+      "observedSha256": "7e7ddd9c75e54c6203f9a079de0ef048e5f19b2532a979967a132661874373d5",
+      "matchesCandidate": true,
+      "guid": "878894e343aa2144aab1508790a37132"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/tansuo_gongguan_wz_native.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "19194a9d7f7d7d6a22dcf2e2bdeeda289f5e3683aa0e786707df511d18321d3a",
+      "observedSha256": "19194a9d7f7d7d6a22dcf2e2bdeeda289f5e3683aa0e786707df511d18321d3a",
+      "matchesCandidate": true,
+      "guid": "878894e343aa2144aab1508790a37132"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/tansuo_liebiap_bg_2.png",
+      "group": "source-boss-list-sprite",
+      "candidateSha256": "4986ccb7193b77f908e5b822a53b2db1ae77b64a768eeffcbfee9baff1848143",
+      "observedSha256": "4986ccb7193b77f908e5b822a53b2db1ae77b64a768eeffcbfee9baff1848143",
+      "matchesCandidate": true,
+      "guid": "c4d229940d84a12448a019838322adf3"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/Images/tansuo_liebiap_bg_2.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "58d94f048ea546536038750bfc8f2d85b26bd894183e98d1c795ee18ae22725e",
+      "observedSha256": "58d94f048ea546536038750bfc8f2d85b26bd894183e98d1c795ee18ae22725e",
+      "matchesCandidate": true,
+      "guid": "c4d229940d84a12448a019838322adf3"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab",
+      "group": "original-room-page-or-reward",
+      "candidateSha256": "748c4ad69dbb560d74d497e770c6aa35777755a8942c079ee46d614bef3c9dea",
+      "observedSha256": "748c4ad69dbb560d74d497e770c6aa35777755a8942c079ee46d614bef3c9dea",
+      "matchesCandidate": true,
+      "guid": "5b233a1270a2bc64e9573a19c93355d8"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "e97910b4bd78d946d4b4e7ed08a47a5eff56bde707c593102a0bde4961d98558",
+      "observedSha256": "e97910b4bd78d946d4b4e7ed08a47a5eff56bde707c593102a0bde4961d98558",
+      "matchesCandidate": true,
+      "guid": "5b233a1270a2bc64e9573a19c93355d8"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/UIBattleStage.prefab",
+      "group": "original-room-page-or-reward",
+      "candidateSha256": "d0e5bd329312448c353875b4c2f1b5e4813b2e3e28279f8b48481297fd2495d4",
+      "observedSha256": "d0e5bd329312448c353875b4c2f1b5e4813b2e3e28279f8b48481297fd2495d4",
+      "matchesCandidate": true,
+      "guid": "3ccd2b563260f5f4c969e0a7c1ac4089"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/UIBattleStage.prefab.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "1e440301ed972584bb7b2637876012325ab9b9ad9d3d8d4f3ce0195c9c4656ce",
+      "observedSha256": "1e440301ed972584bb7b2637876012325ab9b9ad9d3d8d4f3ce0195c9c4656ce",
+      "matchesCandidate": true,
+      "guid": "3ccd2b563260f5f4c969e0a7c1ac4089"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/UIFight.prefab",
+      "group": "original-room-page-or-reward",
+      "candidateSha256": "e4cb8bf775f886aa3d8cf369f5ec8ce375b6f40897638fdb17b3f163e18cd5b9",
+      "observedSha256": "e4cb8bf775f886aa3d8cf369f5ec8ce375b6f40897638fdb17b3f163e18cd5b9",
+      "matchesCandidate": true,
+      "guid": "d898d1567ff28f34db8c35e494ff9be1"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/BattleEntry/UIFight.prefab.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "1e6318651abe5f826b3b73096dffb823693dfbadbe2f9fb5d0097ee5f383aeab",
+      "observedSha256": "1e6318651abe5f826b3b73096dffb823693dfbadbe2f9fb5d0097ee5f383aeab",
+      "matchesCandidate": true,
+      "guid": "d898d1567ff28f34db8c35e494ff9be1"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/big_cert_1.png",
+      "group": "original-room-page-or-reward",
+      "candidateSha256": "1f74ad17758704ff2875d26cefbb5fe8639098db3511f9551e3b003c3a32fc82",
+      "observedSha256": "1f74ad17758704ff2875d26cefbb5fe8639098db3511f9551e3b003c3a32fc82",
+      "matchesCandidate": true,
+      "guid": "5d7aeeee40194594b98a9572da289b37"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Common/Icons/big_cert_1.png.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "683456cbd0d1f6345a7378d39717b02115258c8d6205cf7fe068a9d7a9121dc5",
+      "observedSha256": "683456cbd0d1f6345a7378d39717b02115258c8d6205cf7fe068a9d7a9121dc5",
+      "matchesCandidate": true,
+      "guid": "5d7aeeee40194594b98a9572da289b37"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBattleStageListSetup.cs",
+      "group": "native-authoring",
+      "candidateSha256": "e8c67232a719472c1fc9f7073c14c5a2adb06771daa05dbbed3cb2190c244d80",
+      "observedSha256": "e8c67232a719472c1fc9f7073c14c5a2adb06771daa05dbbed3cb2190c244d80",
+      "matchesCandidate": true,
+      "guid": "609f162e1b55a4e47b6185ce718c0a9f"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBattleStageListSetup.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "4e3d8ee9773f984930d8c2881ade030a40cfc078f5aeb70d41c3caf0f7d8b486",
+      "observedSha256": "4e3d8ee9773f984930d8c2881ade030a40cfc078f5aeb70d41c3caf0f7d8b486",
+      "matchesCandidate": true,
+      "guid": "609f162e1b55a4e47b6185ce718c0a9f"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowFixedBattleSetup.cs",
+      "group": "native-authoring",
+      "candidateSha256": "6b1059cd5a247d0adee1c790c35246b395401a840d0923d4a1879e0c41d8dfa2",
+      "observedSha256": "6b1059cd5a247d0adee1c790c35246b395401a840d0923d4a1879e0c41d8dfa2",
+      "matchesCandidate": true,
+      "guid": "890774349f129114186a58e6b4ec61f1"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowFixedBattleSetup.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "b8e31fd44786481065e17a991c486b0589acf3bb37f61ab4558277a3d7a63dd6",
+      "observedSha256": "b8e31fd44786481065e17a991c486b0589acf3bb37f61ab4558277a3d7a63dd6",
+      "matchesCandidate": true,
+      "guid": "890774349f129114186a58e6b4ec61f1"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/BattleEntryConfig.cs",
+      "group": "formal-generated-code",
+      "candidateSha256": "a5265bb050da45b09bfd4b76061ce244e8bfb8fbd6108ff7adf3d5e848855385",
+      "observedSha256": "a5265bb050da45b09bfd4b76061ce244e8bfb8fbd6108ff7adf3d5e848855385",
+      "matchesCandidate": true,
+      "guid": "38542c9c3943a1f40904e494425bea62"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/BattleEntryConfig.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "7e3a0e3da81cfdd7059cfa0079d406f573f7a6ad4e00630b43663927a23d64bf",
+      "observedSha256": "7e3a0e3da81cfdd7059cfa0079d406f573f7a6ad4e00630b43663927a23d64bf",
+      "matchesCandidate": true,
+      "guid": "38542c9c3943a1f40904e494425bea62"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/CommonTextConfig.cs",
+      "group": "formal-generated-code",
+      "candidateSha256": "372cf8cdbf8b7971c2a1756dbc9674d124e77d6466c60a49d99e509b413c6ab5",
+      "observedSha256": "372cf8cdbf8b7971c2a1756dbc9674d124e77d6466c60a49d99e509b413c6ab5",
+      "matchesCandidate": true,
+      "guid": "4199aa74cbc69fd439c9c950226accfa"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/CommonTextConfig.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "5537a0c840fd54a81a6f8695123b10b01b9ac2b3c40bc1e5284f9578d750d2a4",
+      "observedSha256": "5537a0c840fd54a81a6f8695123b10b01b9ac2b3c40bc1e5284f9578d750d2a4",
+      "matchesCandidate": true,
+      "guid": "4199aa74cbc69fd439c9c950226accfa"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightLaneConfig.cs",
+      "group": "formal-generated-code",
+      "candidateSha256": "968e625001d35f36d10d73bff98fa2567ace4b2cb3ca74c2d0eb6e7e3e8e7f53",
+      "observedSha256": "968e625001d35f36d10d73bff98fa2567ace4b2cb3ca74c2d0eb6e7e3e8e7f53",
+      "matchesCandidate": true,
+      "guid": "2f701e85c0fa4b34fb617051505b30ee"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightLaneConfig.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "1d99bd4c2eb2737c028c103bcef8ece4f6fd988d405de9d1fe0d3c641ed894dd",
+      "observedSha256": "1d99bd4c2eb2737c028c103bcef8ece4f6fd988d405de9d1fe0d3c641ed894dd",
+      "matchesCandidate": true,
+      "guid": "2f701e85c0fa4b34fb617051505b30ee"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightModelConfig.cs",
+      "group": "formal-generated-code",
+      "candidateSha256": "518995dca6b5ce3b08ee2d8f2b1e0f7de66e40e06b00b660d6bfa40e594595b3",
+      "observedSha256": "518995dca6b5ce3b08ee2d8f2b1e0f7de66e40e06b00b660d6bfa40e594595b3",
+      "matchesCandidate": true,
+      "guid": "6725df63d2c1e8748a560c84f1fe8c23"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightModelConfig.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "9ed2345c32d2aa1484a29c77d7284b6162750fa92cb3e00e74c4f8fc85d05f4c",
+      "observedSha256": "9ed2345c32d2aa1484a29c77d7284b6162750fa92cb3e00e74c4f8fc85d05f4c",
+      "matchesCandidate": true,
+      "guid": "6725df63d2c1e8748a560c84f1fe8c23"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightPlayConfig.cs",
+      "group": "formal-generated-code",
+      "candidateSha256": "9dfb5f60db51420073eb6da22215942c157935c84f6ca82b8e164f7ee3729e71",
+      "observedSha256": "9dfb5f60db51420073eb6da22215942c157935c84f6ca82b8e164f7ee3729e71",
+      "matchesCandidate": true,
+      "guid": "7676493e20bf0b8449c4f71e03f32be3"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightPlayConfig.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "d71be74640c277558a179560b2f935593630a1bca38fc6d3059dbc0516816403",
+      "observedSha256": "d71be74640c277558a179560b2f935593630a1bca38fc6d3059dbc0516816403",
+      "matchesCandidate": true,
+      "guid": "7676493e20bf0b8449c4f71e03f32be3"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightRuleConfig.cs",
+      "group": "formal-generated-code",
+      "candidateSha256": "4304bebf4a4ffa68bafc626c1adca9413886a031ad35c750e1ec686cc5d4c260",
+      "observedSha256": "4304bebf4a4ffa68bafc626c1adca9413886a031ad35c750e1ec686cc5d4c260",
+      "matchesCandidate": true,
+      "guid": "1122fcd5cb02375418b33fc3c76fc5e2"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightRuleConfig.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "8cda841d86a4c06878e6c08bb9f56b147a444efb8da53e4127a5eb16e1380bf1",
+      "observedSha256": "8cda841d86a4c06878e6c08bb9f56b147a444efb8da53e4127a5eb16e1380bf1",
+      "matchesCandidate": true,
+      "guid": "1122fcd5cb02375418b33fc3c76fc5e2"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightWaveConfig.cs",
+      "group": "formal-generated-code",
+      "candidateSha256": "c217ea9ba57ba5e8ce8c07d7ad9009f2ad5cf73f09f00baed248a61751a82b19",
+      "observedSha256": "c217ea9ba57ba5e8ce8c07d7ad9009f2ad5cf73f09f00baed248a61751a82b19",
+      "matchesCandidate": true,
+      "guid": "b1e8a12288c058d44b9794ce7807a85e"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/FightWaveConfig.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "c79853de50ae68c93b3729fbd16a32ecf17e28690a4d7beb387fd71448c2df5e",
+      "observedSha256": "c79853de50ae68c93b3729fbd16a32ecf17e28690a4d7beb387fd71448c2df5e",
+      "matchesCandidate": true,
+      "guid": "b1e8a12288c058d44b9794ce7807a85e"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/HomeBuildingItemConfig.cs",
+      "group": "formal-generated-code",
+      "candidateSha256": "1227095b8b3045d23a4cf986c800a030432e053f1842d52ce13b84c8c87c0c86",
+      "observedSha256": "1227095b8b3045d23a4cf986c800a030432e053f1842d52ce13b84c8c87c0c86",
+      "matchesCandidate": true,
+      "guid": "cf835c1c9dd177248aca5dbc5b4cd6cf"
+    },
+    {
+      "path": "client/Assets/Scripts/Config/client/HomeBuildingItemConfig.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "89704c870e53a9242d3595ce5c41f9f5d460635062ae3de39b904a419125ff3f",
+      "observedSha256": "89704c870e53a9242d3595ce5c41f9f5d460635062ae3de39b904a419125ff3f",
+      "matchesCandidate": true,
+      "guid": "cf835c1c9dd177248aca5dbc5b4cd6cf"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleDeploymentEntity.cs",
+      "group": "runtime-or-existing-reused-mechanism",
+      "candidateSha256": "7fe145fc0ebb170176aed7d807404963e48f915c95f86d0dd78938fe0fb0b4dc",
+      "observedSha256": "7fe145fc0ebb170176aed7d807404963e48f915c95f86d0dd78938fe0fb0b4dc",
+      "matchesCandidate": true,
+      "guid": "43586f1904b5d2547adf5a48cc2810b6"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleDeploymentEntity.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "2d6c8aff53bb1bef2d917fb869cd098509a649436f1dd594fc980ef78d6b98be",
+      "observedSha256": "2d6c8aff53bb1bef2d917fb869cd098509a649436f1dd594fc980ef78d6b98be",
+      "matchesCandidate": true,
+      "guid": "43586f1904b5d2547adf5a48cc2810b6"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs",
+      "group": "runtime-or-existing-reused-mechanism",
+      "candidateSha256": "d0994bb5cde4864a0591330d7360d25358f9598bb5680d24423d9a6ecd9ff5ad",
+      "observedSha256": "d0994bb5cde4864a0591330d7360d25358f9598bb5680d24423d9a6ecd9ff5ad",
+      "matchesCandidate": true,
+      "guid": "bdb43e135ff92c94998de86826840684"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "270ace26a849be2a68fbbd7feeebed792ada579368e14133d50712a65a78bc5d",
+      "observedSha256": "270ace26a849be2a68fbbd7feeebed792ada579368e14133d50712a65a78bc5d",
+      "matchesCandidate": true,
+      "guid": "bdb43e135ff92c94998de86826840684"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs",
+      "group": "runtime-or-existing-reused-mechanism",
+      "candidateSha256": "318f5b514cad43234300331e004d9f105f85b896bf800514def30e508ce742de",
+      "observedSha256": "318f5b514cad43234300331e004d9f105f85b896bf800514def30e508ce742de",
+      "matchesCandidate": true,
+      "guid": "b566f4955f949c34fa5a8822c2290922"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "6bc21a1d70755d00426f7b6bbf04863ab4f855523621acb9975f13ef541b8251",
+      "observedSha256": "6bc21a1d70755d00426f7b6bbf04863ab4f855523621acb9975f13ef541b8251",
+      "matchesCandidate": true,
+      "guid": "b566f4955f949c34fa5a8822c2290922"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+      "group": "runtime-or-existing-reused-mechanism",
+      "candidateSha256": "ba81d7b7113a8c95cfb56e617cb68fa5628823714464149e758bee14e4795000",
+      "observedSha256": "ba81d7b7113a8c95cfb56e617cb68fa5628823714464149e758bee14e4795000",
+      "matchesCandidate": true,
+      "guid": "4cef13bd153263d4e830e727dbf60935"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "6389c8c834ea90979e3338f860721791d0d20d8500588da137004761d8eea4b5",
+      "observedSha256": "6389c8c834ea90979e3338f860721791d0d20d8500588da137004761d8eea4b5",
+      "matchesCandidate": true,
+      "guid": "4cef13bd153263d4e830e727dbf60935"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightResolver.cs",
+      "group": "runtime-or-existing-reused-mechanism",
+      "candidateSha256": "2520ee70a85e356ea41b452581b3f953a23cbf57a470a141215d53f16c306a28",
+      "observedSha256": "2520ee70a85e356ea41b452581b3f953a23cbf57a470a141215d53f16c306a28",
+      "matchesCandidate": true,
+      "guid": "0455a4929cb6f7d429d9d62ed65557d5"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightResolver.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "7678cb986a2d4a538fdaa87f0b8cec502b387cb5e3e1830843c05dade0df863f",
+      "observedSha256": "7678cb986a2d4a538fdaa87f0b8cec502b387cb5e3e1830843c05dade0df863f",
+      "matchesCandidate": true,
+      "guid": "0455a4929cb6f7d429d9d62ed65557d5"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightRuleSnapshot.cs",
+      "group": "runtime-or-existing-reused-mechanism",
+      "candidateSha256": "5b61f1e9a1c051dd5c015f7f54dc01944297c7bc30cf226f70086f50faceba12",
+      "observedSha256": "5b61f1e9a1c051dd5c015f7f54dc01944297c7bc30cf226f70086f50faceba12",
+      "matchesCandidate": true,
+      "guid": "6e8dd1e1dd4a52f43a99241fa3659157"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightRuleSnapshot.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "30d39b0e920779dbcf6cf1970340a40d26271331653d62987e47d81425e186fa",
+      "observedSha256": "30d39b0e920779dbcf6cf1970340a40d26271331653d62987e47d81425e186fa",
+      "matchesCandidate": true,
+      "guid": "6e8dd1e1dd4a52f43a99241fa3659157"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs",
+      "group": "runtime-or-existing-reused-mechanism",
+      "candidateSha256": "7b506bda597deb5682ded082bee4056c6de9ae122fba9a22e02c25000b3a21c5",
+      "observedSha256": "7b506bda597deb5682ded082bee4056c6de9ae122fba9a22e02c25000b3a21c5",
+      "matchesCandidate": true,
+      "guid": "8e0c10dccad5c9e4e8005f1ff3ba92cd"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "0fea051b1804a0f305275dfe8a4a6388abf4555e1cf9150c337d26b8de94ba69",
+      "observedSha256": "0fea051b1804a0f305275dfe8a4a6388abf4555e1cf9150c337d26b8de94ba69",
+      "matchesCandidate": true,
+      "guid": "8e0c10dccad5c9e4e8005f1ff3ba92cd"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleEntry.cs",
+      "group": "runtime-or-existing-reused-mechanism",
+      "candidateSha256": "d8e0def951f164c412402eff788dc96c41430b4d855abbc8cad0188bd3d61463",
+      "observedSha256": "d8e0def951f164c412402eff788dc96c41430b4d855abbc8cad0188bd3d61463",
+      "matchesCandidate": true,
+      "guid": "949b9350fe7d96648b393c3293ff94a2"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleEntry.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "615a825071391ffd873c04c9f8be50b4067e8465701f0635ce64f584c7ef51a9",
+      "observedSha256": "615a825071391ffd873c04c9f8be50b4067e8465701f0635ce64f584c7ef51a9",
+      "matchesCandidate": true,
+      "guid": "949b9350fe7d96648b393c3293ff94a2"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleStage.cs",
+      "group": "runtime-or-existing-reused-mechanism",
+      "candidateSha256": "2a648c06eb349cf0169227ad21f7c2da6cb8841b366b87bbd88674d836b86bed",
+      "observedSha256": "2a648c06eb349cf0169227ad21f7c2da6cb8841b366b87bbd88674d836b86bed",
+      "matchesCandidate": true,
+      "guid": "7f198fc43694b814b86cbfcc5e59cc55"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/UI/UIBattleStage.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "0cbda2a318084036599e1422ec757c4264672a577a626bed627ecf236e8da137",
+      "observedSha256": "0cbda2a318084036599e1422ec757c4264672a577a626bed627ecf236e8da137",
+      "matchesCandidate": true,
+      "guid": "7f198fc43694b814b86cbfcc5e59cc55"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleEntry.cs",
+      "group": "runtime-or-existing-reused-mechanism",
+      "candidateSha256": "e11f7352c0558597a61ca40ab6a60e977cf76b77478ecc0fad4407b885c22ac8",
+      "observedSha256": "e11f7352c0558597a61ca40ab6a60e977cf76b77478ecc0fad4407b885c22ac8",
+      "matchesCandidate": true,
+      "guid": "27cf9581abe3109469dda21976c6e8c9"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleEntry.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "ff70c3c6a3e62ac40994b2a938a32cd003b14d8bfa4607a627581789726a38ad",
+      "observedSha256": "ff70c3c6a3e62ac40994b2a938a32cd003b14d8bfa4607a627581789726a38ad",
+      "matchesCandidate": true,
+      "guid": "27cf9581abe3109469dda21976c6e8c9"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleStage.cs",
+      "group": "runtime-or-existing-reused-mechanism",
+      "candidateSha256": "007fba06ddb4301d754d98fe536190d890781c3e4df43557d43ebe805703ed37",
+      "observedSha256": "007fba06ddb4301d754d98fe536190d890781c3e4df43557d43ebe805703ed37",
+      "matchesCandidate": true,
+      "guid": "e6aa496c649c21c4b8655262e1d233f6"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/VM/VMBattleStage.cs.meta",
+      "group": "native-guid-or-importer",
+      "candidateSha256": "1f91ca271ec01003c2f6d433504d58e9434c57467eef3713327b41043eb1f420",
+      "observedSha256": "1f91ca271ec01003c2f6d433504d58e9434c57467eef3713327b41043eb1f420",
+      "matchesCandidate": true,
+      "guid": "e6aa496c649c21c4b8655262e1d233f6"
+    },
+    {
+      "path": "config/propCommonText.xlsx",
+      "group": "shared-source-excel",
+      "candidateSha256": "0562fec793b36df2c6bf32d93f770df5fcf903a2163d70fab8e0e137f8ac9397",
+      "observedSha256": "0562fec793b36df2c6bf32d93f770df5fcf903a2163d70fab8e0e137f8ac9397",
+      "matchesCandidate": true,
+      "guid": null
+    },
+    {
+      "path": "config/propFight.xlsx",
+      "group": "shared-source-excel",
+      "candidateSha256": "90f12ae00ce8720e7f573843498b4070c8dff5ec44c6f0044f99c723a9638cbe",
+      "observedSha256": "90f12ae00ce8720e7f573843498b4070c8dff5ec44c6f0044f99c723a9638cbe",
+      "matchesCandidate": true,
+      "guid": null
+    },
+    {
+      "path": "config/propHomeBuilding.xlsx",
+      "group": "shared-source-excel",
+      "candidateSha256": "428cc37ced5d1497ae511801a4e823410b05586cb00f9f1c3d92422effea36c3",
+      "observedSha256": "428cc37ced5d1497ae511801a4e823410b05586cb00f9f1c3d92422effea36c3",
+      "matchesCandidate": true,
+      "guid": null
+    },
+    {
+      "path": "config/propRecruit.xlsx",
+      "group": "shared-source-excel",
+      "candidateSha256": "72335bc284f2c1b1dc8f97303bc23b6b624b7e9155fb1f0505e0c2e84e00032b",
+      "observedSha256": "72335bc284f2c1b1dc8f97303bc23b6b624b7e9155fb1f0505e0c2e84e00032b",
+      "matchesCandidate": true,
+      "guid": null
+    }
+  ],
+  "sourceAndDevelopmentEvidence": [
+    {
+      "path": "research/chapter-two-original/DefaultPackage_106.202611191278.bytes",
+      "sha256": "eaa96b988119465bf172a0527f3317897e44348f53c03c4461aefb1d831996c7"
+    },
+    {
+      "path": "research/config-study/tables/tbbattle.json",
+      "sha256": "a081ce415888441b6b1d59815b005524e00bf97b0b7d4f079c08bd00971757b2"
+    },
+    {
+      "path": "research/config-study/tables/tbmonstergroup.json",
+      "sha256": "473489ce753db97ae2b221ea7242a5e5a6f26eee08b4bca1f35bb7359dff65ab"
+    },
+    {
+      "path": "research/config-study/tables/tbmonster.json",
+      "sha256": "56baa43d17924095bd69b5c038bb72acfe9a577e39f2508c3b97f2bafeffaf3c"
+    },
+    {
+      "path": "research/config-study/tables/tbheroskill.json",
+      "sha256": "bedda0e44ab59e8e994e98e88073c60159bab320090b2a2eedb51a6c9d330516"
+    },
+    {
+      "path": "research/config-study/tables/tbheroskilleffect.json",
+      "sha256": "f7690eab13920cada58f961c74be6f37907c5d63f98665c61490e0ce23070a6c"
+    },
+    {
+      "path": "research/config-study/tables/tbskillplay.json",
+      "sha256": "04030228038541827c2e0faec5dabb0ec802c5e959e645b8d641f7b6c86b6e38"
+    },
+    {
+      "path": "research/config-study/tables/tbitem.json",
+      "sha256": "23f16c6cf10d4aab341180a641de1807ace6a64a4045ede20e2cc6ef41d7ebbd"
+    },
+    {
+      "path": "tools/next-capability-batch/a/source-request-fixed-stages.json",
+      "sha256": "eafc032a1b3090e69640d2bf124be2b2df1847d1b83f369afd2d64f5407850dc"
+    },
+    {
+      "path": "tools/next-capability-batch/a/source-evidence-fixed-stages.json",
+      "sha256": "40d20c691b6e2ef9527b93d2291c18bb161b7433cf57e932896d8f6d619d30c4"
+    },
+    {
+      "path": "tools/next-capability-batch/a/source-request-unselected-pool.json",
+      "sha256": "d666c31865449cbd87a5291daaa493e9bc1cec6e077d846b7550907739086505"
+    },
+    {
+      "path": "tools/next-capability-batch/a/monster4-source.json",
+      "sha256": "7b939a615a698dcc742d1f1ac5c731af46acfed5cf7151b6119094346d3aa965"
+    },
+    {
+      "path": "tools/next-capability-batch/a/monster4-bounds.json",
+      "sha256": "c4841694fa2e8fe20bd98e7004e631b66aa50168c898586cf1939dfbdd537202"
+    },
+    {
+      "path": "tools/next-capability-batch/a/source-request-random-targets.json",
+      "sha256": "1e2c89b279b598e46bd0be6ce964119d12b2bd2cf14eba16df0f02a5dcc5ba83"
+    },
+    {
+      "path": "tools/next-capability-batch/a/ui/source-request-stage-list.json",
+      "sha256": "75016167ab7f1d254a5ee5be56ef09b68d7272662785d257dbe16d46c93a83be"
+    },
+    {
+      "path": "tools/next-capability-batch/a/ui/original-stage-list.json",
+      "sha256": "01c8443db104a0f149d03995a3cdd680fad94c556d395748e2315793c37fc6f7"
+    },
+    {
+      "path": "tools/next-capability-batch/a/resolver-check/results.json",
+      "sha256": "a8d74846b28a957c3eb6b239470b4ab52c0c82a9257c0b4b7416c401db1a0b2e"
+    },
+    {
+      "path": "tools/next-capability-batch/a/resolver-check/run.log",
+      "sha256": "4130ee185fcf9f9b52e394f7e8d566cf8444ec295c1d98e49a2cda97d4749301"
+    },
+    {
+      "path": "tools/next-capability-batch/a/MECHANISMS.md",
+      "sha256": "ebea7b2d850d5dc4d97891577099ba29570c8a2517c4d70a47979b6aac83cf9a"
+    },
+    {
+      "path": "tools/next-capability-batch/a/roslyn-output.json",
+      "sha256": "c1e7e7d1b0570e2728d2c960b924181182aeb0a8d5205e82d371e5486953a411"
+    },
+    {
+      "path": "tools/next-capability-batch/a/reviewed-source-hashes.json",
+      "sha256": "f2395aff4814b652402f77053e7bd1676cf7d3e2ac53fd85d84e32b6a7f6cf70"
+    },
+    {
+      "path": "tools/next-capability-batch/a/development-drift.json",
+      "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c"
+    }
+  ],
+  "nativeAuthoringReceipts": [
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/integration/20261206-091420-625221-fixed-setup.result.json",
+      "sha256": "5b7a06d049a7c6317dcac0079d532bac5e86f819c6878fd7907327fd411de8dc",
+      "ok": true,
+      "operation": "import-rewards",
+      "dryRun": true
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/integration/20261206-091422-689432-fixed-setup.result.json",
+      "sha256": "f122cf5f4f34d8131a0784036075ef75d092c74c97b40db900595d1573dbc42a",
+      "ok": true,
+      "operation": "import-rewards",
+      "dryRun": false
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/integration/20261206-094718-047582-fixed-setup.result.json",
+      "sha256": "db615b0b08d22d22fd0ddd40c38376b66676d69eb8b7de6becb56b4d7ab7f7f0",
+      "ok": true,
+      "operation": "install",
+      "dryRun": true
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/integration/20261206-094718-554812-fixed-setup.result.json",
+      "sha256": "53d5edf79dd02cf9faad7c887a0ae0c682c3138eb67bdccb4f9c726cc0ed5bd4",
+      "ok": true,
+      "operation": "install",
+      "dryRun": false
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/integration/20261206-094753-731289-fixed-setup.result.json",
+      "sha256": "d7199de3bfad1a540c8e5120397843a218944762085ee00fe419d4234e2c0c90",
+      "ok": true,
+      "operation": "install-pool",
+      "dryRun": true
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/integration/20261206-094757-399427-fixed-setup.result.json",
+      "sha256": "461c50eacf35fbbc1f32462ebc785b97944007da0b559641d154fea40bc577b1",
+      "ok": true,
+      "operation": "install-pool",
+      "dryRun": false
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/integration/20261206-094808-485513-fixed-setup.result.json",
+      "sha256": "efbb2dab7228cfe890e7885eae4152a46da4911cfa11afef8d5e3c9a9e7a1b2e",
+      "ok": true,
+      "operation": "stage-list",
+      "dryRun": true
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/integration/20261206-095413-502978-fixed-setup.result.json",
+      "sha256": "46c274af1b5975737cfb0a0f80628ee2b19b019fac37d2704e024be7a2bb0b74",
+      "ok": true,
+      "operation": "stage-list-title",
+      "dryRun": true
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/integration/20261206-095654-341901-fixed-setup.result.json",
+      "sha256": "a4af59fddfde59da869874567523bd802cbd35e94febe67be4a9d45f9c9baed7",
+      "ok": true,
+      "operation": "stage-list-title",
+      "dryRun": false
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/fixed-setup.result.json",
+      "sha256": "e5d28b12c59631ab1081385ee54a72917eb36c1eaa397158b20e373e3ab875bc",
+      "ok": true,
+      "operation": "stage-list",
+      "dryRun": true
+    }
+  ],
+  "developmentChecks": {
+    "passed": 78,
+    "total": 78,
+    "independentAcceptance": false
+  },
+  "defects": {
+    "A01": "in candidate02; R dynamic validation pending",
+    "A02": "in candidate02; R dynamic validation pending",
+    "A03": "in candidate02; formal row/page Metadata passed; R dynamic validation pending",
+    "A04": "candidate02 failed after natural 101003 loss settlement; isolated issued-task optional-query patch prepared, pending next M candidate and R retest"
+  },
+  "independentReferences": [
+    "tools/next-capability-batch/acceptance/PLAN.md",
+    "tools/next-capability-batch/DELIVERY.md",
+    "tools/next-capability-batch/DEFECTS.md"
+  ],
+  "limitations": [
+    "No R sign-off asserted by A",
+    "Unknown Drop1003/1004 remains unmapped; fixed RegularRewardPolicy0 is local approved behavior",
+    "No C economy rules or natural chapter completion claimed"
+  ],
+  "deliveryIndex": {
+    "path": "tools/next-capability-batch/a/FINAL-DELIVERY-INDEX.md",
+    "sha256": "e3d0897afe95045e582d5be083c1cf312b72570b3f9406bdb799ce41c7a7399c"
+  },
+  "representativeParameters": [
+    {
+      "stageId": 101003,
+      "waves": [
+        [
+          30015,
+          30016,
+          30017
+        ],
+        [
+          30015,
+          30020,
+          30021
+        ],
+        [
+          50003
+        ]
+      ],
+      "winsNeeded": 2,
+      "firstClearRewards": [
+        {
+          "itemId": 83008,
+          "amount": 1
+        },
+        {
+          "itemId": 70008,
+          "amount": 100
+        }
+      ],
+      "boss": {
+        "id": 50003,
+        "skillId": 8000001,
+        "skillRounds": 2,
+        "damageBps": 6300,
+        "hits": 3,
+        "lifeStealBps": 10000,
+        "lifeStealRounds": 2
+      },
+      "developmentParameters": {
+        "hpPercent": [
+          100,
+          5
+        ],
+        "ownedHeroesByLane": [
+          [
+            125,
+            143
+          ],
+          [
+            127,
+            139
+          ],
+          [
+            129,
+            133
+          ]
+        ],
+        "naturalSourceClaimed": false
+      }
+    },
+    {
+      "stageId": 101004,
+      "waves": [
+        [
+          30022,
+          30023,
+          30024
+        ],
+        [
+          30022,
+          30027,
+          30028
+        ],
+        [
+          50004
+        ]
+      ],
+      "winsNeeded": 2,
+      "firstClearRewards": [
+        {
+          "itemId": 83003,
+          "amount": 1
+        },
+        {
+          "itemId": 70008,
+          "amount": 100
+        }
+      ],
+      "boss": {
+        "id": 50004,
+        "skillId": 8000001,
+        "skillRounds": 2,
+        "damageBps": 6300,
+        "hits": 3,
+        "lifeStealBps": 10000,
+        "lifeStealRounds": 2
+      },
+      "developmentParameters": {
+        "hpPercent": [
+          100,
+          5
+        ],
+        "ownedHeroesByLane": [
+          [
+            125,
+            143
+          ],
+          [
+            127,
+            139
+          ],
+          [
+            129,
+            133
+          ]
+        ],
+        "naturalSourceClaimed": false
+      }
+    }
+  ],
+  "pendingFixes": [
+    {
+      "path": "tools/next-capability-batch/a/settlement-issued-task.patch",
+      "sha256": "78a435cf13d3234d454984aefa14d5e169ab0e97ee5a2cd79aca62663c015183",
+      "includedInCandidate02": false,
+      "evidenceIndex": "tools/next-capability-batch/a/settlement/manifest.json"
+    }
+  ]
+}

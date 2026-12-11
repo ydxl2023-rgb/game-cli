@@ -1,4 +1,4 @@
-"""Verify e2cs output against original tables, including unresolved source evidence."""
+"""Verify e2cs output, preserving raw gaps and the approved six-tier hospital and inn corrections."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -13,15 +13,53 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     manifest = json.loads((DIRECTORY/'configuration-source.json').read_text(encoding='utf-8'))
+    source_directory = ROOT/'research/config-study/tables'
+    original = [r for r in json.loads((source_directory/'tbbuildinglevel.json').read_text())
+                if r['ID']//1000 in (60017,60018)]
+    # Keep the raw negative-index evidence; both systems now have explicit, separate local approval.
+    approved_inn_recovery = {row['ID']*10+1 for row in original
+                             if row['ID']//1000 == 60017 and len(row['Effect']['Goods']) == 6}
+    assert len(approved_inn_recovery) == 150
+    approved_hospital_recovery = {row['ID']*10+1 for row in original
+                                  if row['ID']//1000 == 60018 and len(row['Effect']['Goods']) == 6}
+    assert len(approved_hospital_recovery) == 150
+    approved_recovery = approved_inn_recovery | approved_hospital_recovery
+    sanctuary = [row for row in json.loads((source_directory/'tbbuildinglevel.json').read_text())
+                 if row['ID']//1000 == 60005]
+    areas = json.loads((source_directory/'tbbattlearea.json').read_text())
+    explore_levels = json.loads((source_directory/'tbadventurerandomeventlevel.json').read_text())
+    explore_items = {item['Id'] for area in areas for item in area['RewardPreview']}
+    explore_items |= {row['UpgradeNeed']['Id'] for row in explore_levels}
+    explore_items |= {item['Id'] for row in explore_levels for item in row['Reward']}
+    item_sources = {row['Id']: row for row in json.loads((source_directory/'tbitem.json').read_text())}
+    permitted_additions = {
+        'HomeBuilding': {60005},
+        'HomeBuildingLevel': {row['ID'] for row in sanctuary},
+        'HomeBuildingCost': {row['ID']*10+index for row in sanctuary
+                             for index in range(1, len(row['BuildingUpCost'])+1)},
+        'HomeBuildingCondition': {10411} | {row['ID']*10+index for row in sanctuary
+                                          for index in range(1, len(row['BuildingUpCondition'])+1)},
+        'HomeBuildingItem': explore_items,
+    }
     actual = {}
     for source in manifest['sources']:
         assert hashlib.sha256((ROOT/source['path']).read_bytes()).hexdigest() == source['sha256'], source['path']
     for sheet in manifest['sheets']:
         data = json.loads((args.output/'json'/f'{sheet["name"]}Config.bytes').read_text(encoding='utf-8-sig'))['data']
-        assert len(data) == len(sheet['rows']), sheet['name']
+        historical_ids = {row[0] for row in sheet['rows']}
+        assert {int(identity) for identity in data} == historical_ids | permitted_additions.get(sheet['name'], set()), sheet['name']
         for row in sheet['rows']:
             exported = data[str(row[0])]
             for column, value in zip(sheet['columns'], row):
+                # Preserve the historical source manifest while comparing the current asset location.
+                if isinstance(value, str):
+                    value = value.replace('Assets/Data/Widgets/BattleEntry/', 'Assets/Data/Widgets/Battle/')
+                if (sheet['name'] == 'HomeBuildingGoods' and column[0] == 'RecoveryPercent'
+                        and row[0] in approved_recovery):
+                    assert value in (-1, 5)
+                    value = 5
+                if sheet['name'] == 'HomeBuildingItem' and column[0] == 'Tier' and row[0] in explore_items:
+                    value = item_sources[row[0]]['Tier']
                 assert exported[column[0]] == value, (sheet['name'], row[0], column[0])
         actual[sheet['name']] = data
     level = actual['HomeBuildingLevel']
@@ -32,10 +70,9 @@ def main():
         assert str(row['LevelID']) in level and str(row['MaterialID']) in items and str(row['ProductID']) in items
     for row in level.values():
         assert row['ID'] == row['BuildingID']*1000+row['Level']
-    source = ROOT/'research/config-study/tables'
-    original = [r for r in json.loads((source/'tbbuildinglevel.json').read_text()) if r['ID']//1000 in (60017,60018)]
-    assert len(level) == len(original) == 400
-    response = json.loads((source/'tbglobal.json').read_text())[0]['ResponseEffect']
+    assert len([row for row in level.values() if row['BuildingID'] in (60017, 60018)]) == len(original) == 400
+    assert len(level) == 402 + len(sanctuary)
+    response = json.loads((source_directory/'tbglobal.json').read_text())[0]['ResponseEffect']
     failures = []
     for row in original:
         goods = sorted((g for g in actual['HomeBuildingGoods'].values() if g['LevelID']==row['ID']),
@@ -47,10 +84,15 @@ def main():
             position = len(response)-len(goods)+index
             if position < 0:
                 failures.append(product['ID'])
-                assert product['RecoveryPercent']==-1
+                assert product['RecoveryPercent'] == (5 if product['ID'] in approved_recovery else -1)
             else:
                 assert product['RecoveryPercent']==response[position]
     assert sorted(failures) == sorted(r['goodsID'] for r in manifest['unresolved'])
+    # Historical manifests keep raw -1 evidence; new provenance marks only the approved local resolution.
+    for evidence in manifest['unresolved']:
+        if evidence.get('resolved'):
+            assert evidence['goodsID'] in approved_recovery
+            assert evidence['responseIndex'] == -1 and evidence['recoveryPercent'] == 5
     inn = actual['HomeBuildingGoods']['600170011']
     assert inn['RecoveryPercent']==100 and inn['ServiceBasePrice']==17
     assert inn['MaterialID']==77011 and inn['ProductID']==77111
@@ -70,8 +112,13 @@ def main():
     report = dict(exportStatus='passed',scope='configuration-only',
                   tables={name:len(rows) for name,rows in actual.items()},
                   firstLevel=dict(repairGold=280,serviceGold=50,useSeconds=4,recoveryPercent=100),
-                  unresolvedOriginalGoods=len(failures),
-                  limitation='Level 51-200 first good has negative original ResponseEffect index; not executable.')
+                  originalNegativeIndexGoods=len(failures),
+                  approvedInnRecoveryCorrections=len(approved_inn_recovery),
+                  approvedHospitalRecoveryCorrections=len(approved_hospital_recovery),
+                  unresolvedOriginalGoods=len(failures)-len(approved_recovery),
+                  limitation='Original six-tier negative-index evidence retained; hospital uses the '
+                             '2026-12-09 approved mapping, inn the 2026-12-08 mapping. '
+                             'Configuration validation is not runtime acceptance.')
     (DIRECTORY/'configuration-validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False))
 

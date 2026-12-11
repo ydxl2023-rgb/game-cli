@@ -1,0 +1,33 @@
+{
+  "candidate": "candidate05",
+  "actualParentTransform": 587668655,
+  "directChildren": [
+    {
+      "transform": 2046935897,
+      "stripped": true,
+      "prefabInstance": 2046935895,
+      "prefabGUID": "190719e3d74800f439c7f0d1b3c3133b",
+      "actualPrefab": "client/Assets/Data/Widgets/Actor/UIActorJoystick.prefab",
+      "actualInstanceParentConfirmed": true
+    },
+    {
+      "transform": 607102630,
+      "gameObject": 607102629,
+      "name": "EquipmentPurchasePresentation"
+    },
+    {
+      "transform": 1857048053,
+      "gameObject": 1857048052,
+      "name": "InnWorldPresentation"
+    },
+    {
+      "transform": 1024284037,
+      "gameObject": 1024284036,
+      "name": "HospitalWorldPresentation"
+    }
+  ],
+  "claimNoJoystickInThisSubtree": false,
+  "reviewFinding": "Existing PlayerInputCanvas contains both world feedback and serialized stripped UIActorJoystick. Do not skip stripped records when scoping a parent CanvasGroup; interactable/blocksRaycasts must preserve joystick behavior.",
+  "sourceSceneSHA256": "a710af2c6563c48a676fc1f0211d89eb0b192d575cee5e2f781328a88725dc90",
+  "reference": "Original Main BubbleLayer follows Main Screen visibility; preserve separate patient Widget and actual joystick ownership. No product writes."
+}

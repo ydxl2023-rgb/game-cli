@@ -6,7 +6,7 @@
 - `review`：保留人工复核事项，不等于已验证符合规范。
 - 配置/工具错误：退出码 2。
 
-默认检查整个 `Assets/Scripts` 手写代码，包括 GamePlugin 和 RuntimeSystem。自动生成文件及约定的 Excel 生成目录 `Assets/Scripts/Config` 排除并列入报告；不检查 LocalPackages、Editor 和第三方目录。指定 `--system` 缩小业务范围，但仍附带 GamePlugin、RuntimeSystem。全量交付使用默认范围。
+风格规则默认检查整个 `Assets/Scripts` 手写代码，包括 GamePlugin 和 RuntimeSystem。自动生成文件及约定的 Excel 生成目录 `Assets/Scripts/Config` 排除并列入报告；其他风格规则不检查 LocalPackages、Editor 和第三方目录。指定 `--system` 缩小业务风格范围，但仍附带 GamePlugin、RuntimeSystem。OX031 另行检查整项目自有 Assets 的文件名和 C# 类型，包含 Editor、探针和 Shader 文件，不受 `--system` 缩小。全量交付使用默认范围。
 
 ```text
 gamecli verify code --project <ID> [--output <新报告.json>]
@@ -71,16 +71,28 @@ Subscribe 的事件参数必须直接传入具名回调方法，命名为 On 加
 |OX029|error|VariableDeclarationSyntax 包含多个变量，含字段、局部、for|拆分后的作用域及求值顺序|
 |OX030|review|直接 RuntimeSystem 子类中名为 generation/requestedActive 的字段|其他字段名、ready 等独立业务意义、异步取消和迟到结果的实际风险|
 
-规则配置为 `rules.json`，加载器严格要求 CS_PARSE 与 OX001–OX031，未知/遗漏编号均失败。新增规则实现为 `AdditionalRules.cs`；正反例在 `code-verification.test.mjs`，包含同步/排队合法入口、条件调用、枚举、普通文本、真实 override、常量动画、独立变量和非系统 generation。不以列出的语法例子声称完整语义覆盖。
+规则配置为 `rules.json`，加载器严格要求 CS_PARSE 与 OX001–OX035，未知/遗漏编号均失败。新增规则实现为 `AdditionalRules.cs`；正反例在 `code-verification.test.mjs`，包含同步/排队合法入口、条件调用、枚举、普通文本、真实 override、常量动画、独立变量和非系统 generation。不以列出的语法例子声称完整语义覆盖。
 
-## oathx-code/10 新增检查
+## OX035：同名形参与成员（oathx-code/12）
 
-OX031 为 error。方法和构造函数内显式访问 `this.member`，且 member 与该方法的形参同名时，要求为形参换一个有业务意义的名称，并直接访问成员。包含经过转换再赋值的表达式。通过 Roslyn 语法检查，不匹配注释或字符串，不禁止作为对象传递的 `this` 或扩展方法的 `this` 参数。嵌套局部函数和 lambda 的参数作用域仍需人工核对。
+OX035 为 error。方法和构造函数内显式访问 `this.member`，且 member 与该方法的形参同名时，要求为形参换一个有业务意义的名称，并直接访问成员。包含经过转换再赋值的表达式。通过 Roslyn 语法检查，不匹配注释或字符串，不禁止作为对象传递的 `this` 或扩展方法的 `this` 参数。嵌套局部函数和 lambda 的参数作用域仍需人工核对。
+
+规则配置为 `rules.json`，加载器严格要求 CS_PARSE 与 OX001–OX035，未知/遗漏编号均失败。事件等规则实现为 `AdditionalRules.cs`，职责命名规则为 `AssetNamingAnalyzer.cs`；正反例在 `code-verification.test.mjs`。不以列出的语法例子声称完整语义覆盖。
+
+## OX031：类型、文件与资产职责命名（oathx-code/10）
+
+- `verify code` 另行遍历整项目自有 `Assets`，所有文件名和 C# 类型声明都检查，包括 Editor、长期探针、Shader、材质与预制；`--system` 不缩小这个范围。其他风格规则仍保留原有范围，不对历史 Editor 工具突然执行全部格式规则。
+- 禁止已知的工单前缀 `MW`、`TASK`、`ISSUE`、`BUG`、`TICKET` 加数字（连写或用连字符/下划线分隔，不区分大小写），以及其他全大写字母加连字符和数字的工单编号。其他编号格式和名字是否真正描述职责由人工复核；`Vector3`、`UI3DView`、`battle-4.png`、`hero_20075_01.png` 等正常技术或来源名称不因此报错。
+- C# 类型使用 Roslyn 读取 class、struct、interface、record、enum 和 delegate 声明，包含嵌套类型；启用 `UNITY_EDITOR`，不把注释、字符串或普通引用当作类型声明。其他未激活预处理分支、Shader 内部标识和引用迁移仍需人工复核。
+- 排除 `LocalPackages`、`Assets` 下的 `Plugins` / `ThirdParty` / `Third Party` / `TextMesh Pro` / `TextMeshPro`、生成 Excel 目录及生成标记源码，记录在 `namingExcluded`；这些目录可能含自有代码，应人工确认排除是否合理。不扫描产品外的历史原始证据。`.meta` 与主资产共同迁移，不重复报告名字。
+- 报告使用 `namingScope`、`namingSources` 和 `namingExcluded` 记录此独立范围，C# 内容及文件清单发生变化时要求重跑。命名不合规产生 error；本检查不修改文件、不证明 Unity GUID 或运行行为正确。
 
 完整需求落点见 [确认台账](../../skills/oathx/references/development/CONFIRMED-CONVENTIONS.md)。本版本不修改被检查源码，不自动修改 Excel、资源或第三方包。
 
 
 World lifecycle overrides (OX007): `OnStartup/OnUpdate/OnShutdown/OnActorDestroyed` and the PlayWorld preparation, loading, advancement, closing and gameplay-state callback triplets are lifecycle overrides. They precede ordinary public methods when declared with `override`. Ordinary methods with these names are not classified as lifecycle overrides. Regression fixtures: `examples/unitys/rpg3x/runs/20261204-battle-render-style/check_lifecycle_order.py`.
+
+`oathx-code/13` also recognizes the actual `GameRuntime` callbacks `OnLoadLeave`, `OnReadyLeave`, and `OnUnloadEnter/OnUnloadUpdate/OnUnloadLeave`. These overrides belong before ordinary public methods. The previous omission incorrectly reported correctly ordered Home unload cleanup and missed battle unload callbacks placed after public methods. Regression: `tests/runtime_member_order.py`, covering both valid and invalid order and ordinary methods with the same names.
 
 ## OX032–OX034：回调换行与空行（oathx-code/11）
 
@@ -91,3 +103,5 @@ World lifecycle overrides (OX007): `OnStartup/OnUpdate/OnShutdown/OnActorDestroy
 使用 Roslyn token/节点识别，字符串和注释中的符号不会当成代码。自然语言意义上的所有业务分组不能由语法推导，仍按开发 Skill 人工复核。规则表不允许将本组三条降级。原有规则和未提交改动保留。
 
 回归：先 `dotnet build GameCLI/clis/code-verify/CodeVerify.csproj -c Release`，再 `python GameCLI/clis/code-verify/tests/layout_rules.py`。20 个正反例覆盖回调、内联控制流、注释、字符串和分组边界。
+
+当前合并版本为 oathx-code/12：保留远端 OX031 资产职责命名，原本地同名参数检查改为 OX035，OX032–034 排版检查不变，避免编号冲突。

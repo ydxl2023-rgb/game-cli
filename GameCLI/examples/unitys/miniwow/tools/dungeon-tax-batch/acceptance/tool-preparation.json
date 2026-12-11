@@ -1,0 +1,49 @@
+{
+  "checkedUtc": "2026-12-06T07:53:48.789343+00:00",
+  "offlineOnly": true,
+  "unityOperated": false,
+  "pythonCompilePassed": true,
+  "files": [
+    {
+      "path": "tools/dungeon-tax-batch/acceptance/audit_random.py",
+      "sha256": "99f85f66f078b062c26fa07a9c1145590c38d3eff5bbfc1315c3dcb127f2aa24"
+    },
+    {
+      "path": "tools/dungeon-tax-batch/acceptance/compile_observer.py",
+      "sha256": "f94db53cd1107c2e63a9d6a66fdb7204abe843903d006c5672ab058743f1598d"
+    },
+    {
+      "path": "tools/dungeon-tax-batch/acceptance/DungeonTaxBoundaryObserver.cs",
+      "sha256": "aafc3861b5c07faa111b275b943a96c7064de26c3c7fb3b746ee3c6f2d1f7a85"
+    },
+    {
+      "path": "tools/dungeon-tax-batch/acceptance/DungeonTaxResourceBoundary.cs",
+      "sha256": "8d1be30e705881f5e533d6a77cb992419505e0976cb7710ae45532ca3d745217"
+    },
+    {
+      "path": "tools/dungeon-tax-batch/acceptance/DungeonTaxReviewObserver.cs",
+      "sha256": "3004f0b15cc43238d20a2d4b989dfea624dc07f57fcd8f7d36a1ed159452e8c8"
+    },
+    {
+      "path": "tools/dungeon-tax-batch/acceptance/prepare_boundary_inputs.py",
+      "sha256": "4654af2fb38b8685c916038cee86bf49bf87409a70f5cf37c84593f7a5dba749"
+    },
+    {
+      "path": "tools/dungeon-tax-batch/acceptance/run_detached_boundaries.py",
+      "sha256": "c4c2c0b1b9c6b1023c36aa073ea2c6d06e8d44c6ef288c9c2e13b2c184f37f75"
+    },
+    {
+      "path": "tools/dungeon-tax-batch/acceptance/run_development_chain.py",
+      "sha256": "d734c5947beebf5723892507146dc154ca9de287485c44db70dfaa9efab69b41"
+    },
+    {
+      "path": "tools/dungeon-tax-batch/acceptance/run_natural.py",
+      "sha256": "c45939571933de4e3e4bded8cc825ff7a2ed63714957e3a1f5db260dba125cb6"
+    }
+  ],
+  "observerCompilation": "client/Library/GameCLI/DungeonTaxBatch/acceptance/observer-preview-r10/compile.json",
+  "observerCompiled": true,
+  "previewOnly": true,
+  "productPassed": false,
+  "retainedToolFailure": "Initial dispatch-wait syntax was caught by offline Python compilation and corrected before any Unity call; original raw retained."
+}

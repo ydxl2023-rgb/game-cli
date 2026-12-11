@@ -1,0 +1,95 @@
+{
+  "id": "MW-028",
+  "title": "补齐随机副本、税金与装备交易能力并验证第四章",
+  "milestone": "M3",
+  "priority": "P1",
+  "sort_order": 280,
+  "depends_on": [
+    "MW-027",
+    "MW-061",
+    "MW-062"
+  ],
+  "original_task_ids": [
+    60432,
+    60330,
+    60431,
+    60434,
+    60435
+  ],
+  "definition": {
+    "id": "MW-028",
+    "scope": "集成对应能力子工单并完成自然章节验证；子能力在各自隔离工作区开发，本文原有范围与验收继续适用。复用现有首级铁匠与基础交易，依第四章实际任务顺序完成铁匠入口、随机副本业务、税金领取、110004法杖与110003火枪制造交易；补必要属性/计数/恢复，不重做已实现五配方或提前包揽高级搜索/词缀。",
+    "title": "补齐随机副本、税金与装备交易能力并验证第四章",
+    "evidence": [
+      {
+        "kind": "静态代码与配置研究",
+        "path": "research/config-study/PLAYER-JOURNEY.md"
+      },
+      {
+        "kind": "章节顺序与任务参数",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节原始顺序、目标与导航",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "754项任务与43类条件全量归类",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      }
+    ],
+    "priority": "P1",
+    "workKind": "chapter-integration",
+    "dependsOn": [
+      "MW-027",
+      "MW-061",
+      "MW-062"
+    ],
+    "milestone": "M3",
+    "sortOrder": 280,
+    "acceptance": [
+      "集结/副本结算/税金领取分别计数",
+      "110004和110003装备目标按任务参数验证",
+      "交易时货币、库存与英雄装备同步且可恢复",
+      "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。"
+    ],
+    "deliverables": [
+      "实现或研究记录、配置/资源引用清单",
+      "逐项验收结果及证据路径",
+      "能力已支持参数/效果与剩余缺口清单",
+      "与首次出现任务对应的实际运行证据"
+    ],
+    "initialStatus": "planned",
+    "openQuestions": [
+      "需进一步研究装备、税率、随机副本，任务不代表公式已知"
+    ],
+    "originalTaskIds": [
+      60432,
+      60330,
+      60431,
+      60434,
+      60435
+    ],
+    "developmentTasks": [
+      "MW-061",
+      "MW-062"
+    ],
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 60432
+  },
+  "definition_sha256": "f2c3d3018a91aae439d676ca6dbe916cc0d5b195f475a907885f236516f7db02",
+  "status": "in_progress",
+  "assignee": "M/A/B/R",
+  "progress_notes": "\n2026-12-06 能力批次：M已接60432原3036配置对话、修复前置及60002导航所有权，R开始独立自然前缀验证；C未决阻塞60330/60431，尚未通过第四章。能力与自然章节分开签收，不沿撤回单章停止边界。\n2026-12-06 本批交付：60432原3036对话/60002唯一导航、真实修铁匠/10010/原30铜锭15微光手领及自然清理独立通过，合法已有5哨真实抽到127，归属5→6、regularCount3→8，未挑seed/扩池/保底或赠资源。自然仍章4/60330 Active，C未决，未宣称第四章或本工单done。实际最终证据与恢复见tools/next-capability-batch/DELIVERY.md及acceptance/REPORT.md。\n2026-12-06 本批按用户批准接通随机副本和税金，保留原60432/五配方/历史进度投影；最新用户已玩到60330，重新捕获Play/typed及完整native7值双备份，没有用旧1321/0857覆盖。正在独立copy上首次真实关键链，不在第四/五章界停工，未宣称自然第四章通过。\n2026-12-06 修订批准方案已实现副本税金关键链，开发停在章4/60434 Active；60330/60431已真实手领、税与事件奖励分账。110004卖139及110003卖133仍须R同合法档连续验证，不以开发跨候选续档拼章节通过。R正在最终候选04唯一真新档续跑；启动视频/缺省键还原工具失败保留，未重建新档挑seed。",
+  "completion_evidence": [],
+  "created_at": "2026-11-26T02:36:33.515Z",
+  "definition_updated_at": "2026-12-03T11:09:30.951Z",
+  "progress_updated_at": "2026-12-06T08:03:30.259Z"
+}

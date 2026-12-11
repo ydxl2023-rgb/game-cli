@@ -1,0 +1,70 @@
+{
+  "id": "MW-031",
+  "title": "验收前六章与跨模式恢复",
+  "milestone": "M3",
+  "priority": "P1",
+  "sort_order": 310,
+  "depends_on": [
+    "MW-029"
+  ],
+  "original_task_ids": [],
+  "definition": {
+    "id": "MW-031",
+    "scope": "回归主城经营、招募、制造、战斗、奖励和退出恢复，查找循环断点。",
+    "title": "验收前六章与跨模式恢复",
+    "evidence": [
+      {
+        "kind": "静态代码与配置研究",
+        "path": "research/config-study/PLAYER-JOURNEY.md"
+      },
+      {
+        "kind": "章节顺序与任务参数",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节原始顺序、目标与导航",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "754项任务与43类条件全量归类",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      }
+    ],
+    "priority": "P1",
+    "workKind": "chapter-acceptance",
+    "dependsOn": [
+      "MW-029"
+    ],
+    "milestone": "M3",
+    "sortOrder": 310,
+    "acceptance": [
+      "新存档可连续完成前六章",
+      "关键交互和领奖前后退出无重复结算",
+      "保留缺陷清单及可复现步骤，未通过不得标完成"
+    ],
+    "deliverables": [
+      "实现或研究记录、配置/资源引用清单",
+      "逐项验收结果及证据路径",
+      "能力已支持参数/效果与剩余缺口清单",
+      "与首次出现任务对应的实际运行证据"
+    ],
+    "initialStatus": "planned",
+    "openQuestions": [
+      "不扩大到商业化和在线服务验收"
+    ],
+    "originalTaskIds": [],
+    "planningRevision": "2026-12-03-capability-order"
+  },
+  "definition_sha256": "66418492d7d5bad7ace82dfae2c927f6bc7e028bbfaf97d8af14ad02dd6dbf64",
+  "status": "planned",
+  "assignee": null,
+  "progress_notes": "\n2026-12-06 本批交付：C未决导致自然60330阻塞，未满足真正新档同最终候选连续前六章；保留planned，不把能力专项、第四章检查点、不同候选或章界fixture拼接为本工单通过。完整交付/独立证据见tools/next-capability-batch/DELIVERY.md。\n2026-12-06 R已在最终候选04建立唯一真新档155423，首次Movie无真实帧、续跑工具缺省键隔离拒绝均保留；从同一原字节续跑，不重置或选seed。最新用户档每次重新保护并逐值恢复；尚未满足新档连续前六章及关键领奖前后退出/重复进入完整定义，维持planned。",
+  "completion_evidence": [],
+  "created_at": "2026-11-26T02:36:33.515Z",
+  "definition_updated_at": "2026-12-03T10:55:03.227Z",
+  "progress_updated_at": "2026-12-06T08:03:30.259Z"
+}

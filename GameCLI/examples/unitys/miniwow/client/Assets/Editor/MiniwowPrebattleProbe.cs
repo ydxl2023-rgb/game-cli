@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -135,7 +135,7 @@ public static class MiniwowPrebattleProbe
     /// <returns>The active original resident title count.</returns>
     public static int VisibleResidentTitles()
     {
-        var widget = UnityEngine.Object.FindObjectOfType<UIHomeHospitalEntry>();
+        var widget = UnityEngine.Object.FindObjectOfType<UIHomeBuildingEntries>();
         var binding = new UnityEditor.SerializedObject(widget);
         var hospital = (RectTransform)binding.FindProperty("buildingTitle").objectReferenceValue;
         int count = hospital.gameObject.activeInHierarchy ? 1 : 0;
@@ -326,10 +326,10 @@ public static class MiniwowPrebattleProbe
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         MiniwowUiPolishProbe.SelectFixtureTask(60104);
         float deadline = Time.realtimeSinceStartup + 20f;
-        UIHomeHospital hospital = null;
+        UIHospital hospital = null;
         while (!hospital && Time.realtimeSinceStartup < deadline)
         {
-            hospital = UnityEngine.Object.FindObjectOfType<UIHomeHospital>();
+            hospital = UnityEngine.Object.FindObjectOfType<UIHospital>();
             yield return null;
         }
 
@@ -341,12 +341,12 @@ public static class MiniwowPrebattleProbe
         long medicine = home.village.Count(77101);
         long money = home.village.hero.gold;
         ScreenCapture.CaptureScreenshot("../tools/prebattle-fidelity/hospital-auto-patient.png");
-        XPluginUtility.FireEvent(new HospitalPatientArrived());
+        XPluginUtility.FireEvent(new HospitalHeroArrived());
         yield return new WaitForSecondsRealtime(0.2f);
         bool chargedOnce = home.village.Count(77101) == medicine && home.village.hero.gold == money;
-        XPluginUtility.FireEvent(new ReqHomeHospitalClose());
+        XPluginUtility.FireEvent(new ReqHospitalClose());
         yield return new WaitForSecondsRealtime(0.3f);
-        bool closed = !UnityEngine.Object.FindObjectOfType<UIHomeHospital>();
+        bool closed = !UnityEngine.Object.FindObjectOfType<UIHospital>();
         yield return new WaitForSecondsRealtime(5f);
         bool healed = home.village.hero.healthPercent == 100;
         File.WriteAllText("../tools/prebattle-fidelity/hospital-auto-result.json",
@@ -374,7 +374,7 @@ public static class MiniwowPrebattleProbe
 
         yield return new WaitForSecondsRealtime(0.8f);
         var particles = effect.GetComponentsInChildren<ParticleSystem>();
-        var widget = UnityEngine.Object.FindObjectOfType<UIHomeHospitalEntry>();
+        var widget = UnityEngine.Object.FindObjectOfType<UIHomeBuildingEntries>();
         var timer = widget.GetComponentsInChildren<Text>(true).Single(item => item.name == "ConstructionTime");
         var evidence = new {
             active = effect.gameObject.activeInHierarchy,
@@ -398,7 +398,7 @@ public static class MiniwowPrebattleProbe
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var task = tasks.GetTask(taskId);
-        var widget = UnityEngine.Object.FindObjectOfType<UIHomeOpening>();
+        var widget = UnityEngine.Object.FindObjectOfType<UIHome>();
         var root = widget.GetComponentsInChildren<Transform>(true).Single(item => item.name == "TaskRewards");
         long gold = home.village.Count(70001);
         long flowers = home.village.Count(77001);

@@ -138,6 +138,13 @@ public sealed class HomeEntity : XEntity
         base.Destroy();
     }
 
+    /// <summary>Preserves the existing aggregate-owned opening key when its rule source moves directories.</summary>
+    /// <returns>The unchanged product storage key.</returns>
+    public static string OpeningStorageKey()
+    {
+        return StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening);
+    }
+
     /// <summary>Initializes once from the exported product workbook; invalid data never falls back.</summary>
     /// <param name="json">Exported Home configuration payload.</param>
     /// <returns>Whether configuration has been initialized.</returns>
@@ -218,6 +225,13 @@ public sealed class HomeEntity : XEntity
         state.profile.energyLimit = energyLimit;
 
         return true;
+    }
+
+    /// <summary>Refreshes village currency while preserving the current energy projection.</summary>
+    public void RefreshVillageResources()
+    {
+        state.profile.gold = village.Count(village.configuration.GoldID);
+        state.profile.gem = village.Count(village.configuration.GemID);
     }
 
     /// <summary>Returns an independent snapshot so presentation cannot mutate owned state.</summary>
@@ -415,4 +429,6 @@ public sealed class HomeProfileData
     /// <summary>Local village message.</summary>
     public string chat
     { get; set; }
+
+
 }

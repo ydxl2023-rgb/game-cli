@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Linq;
 
 /// <summary>Displays authored fire effects and the current objective in the Home scene.</summary>
 public sealed class HomeOpeningScene : MonoBehaviour
@@ -34,6 +35,10 @@ public sealed class HomeOpeningScene : MonoBehaviour
     /// <summary>Original constructed forge model.</summary>
     [SerializeField]
     private GameObject blacksmithBuilt;
+
+    /// <summary>Original second-level forge model selected from the committed building level.</summary>
+    [SerializeField]
+    private GameObject blacksmithSecondLevel;
 
     /// <summary>Original unrepaired forge model.</summary>
     [SerializeField]
@@ -236,7 +241,8 @@ public sealed class HomeOpeningScene : MonoBehaviour
             resident.SetActive(village.initialRecruitmentComplete);
 
         bool forgeBuilt = village.buildings.Level(60002) > 0;
-        blacksmithBuilt.SetActive(forgeBuilt);
+        blacksmithBuilt.SetActive(forgeBuilt && village.buildings.Level(60002) == 1);
+        blacksmithSecondLevel.SetActive(village.buildings.Level(60002) >= 2);
         blacksmithInitial.SetActive(!forgeBuilt);
 
         bool innBuilt = village.buildings.Level(60017) > 0;
@@ -257,7 +263,10 @@ public sealed class HomeOpeningScene : MonoBehaviour
         }
 
         garen.gameObject.SetActive(opening.phase == HomeOpeningPhase.AwaitRecruit
-            && village.recovery != HeroRecoveryPhase.Healing && !village.dining
+            && village.recovery != HeroRecoveryPhase.Healing
+            && !village.CaptureInnVisits().Any(visit => visit.heroId == village.configuration.HeroID
+                && visit.phase == InnVisitPhase.Dining)
+            && !village.IsDispatchHidden(village.configuration.HeroID)
             && village.exploration != ExplorePhase.Traveling && village.exploration != ExplorePhase.Executing);
     }
 }

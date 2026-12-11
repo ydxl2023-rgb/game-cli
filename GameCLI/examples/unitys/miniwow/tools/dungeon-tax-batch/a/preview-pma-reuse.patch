@@ -1,0 +1,58 @@
+--- a/client/Assets/Editor/MiniwowRandomBattleUiSetup.cs
++++ b/client/Assets/Editor/MiniwowRandomBattleUiSetup.cs
+@@ -19,6 +19,9 @@
+ 
+     /// <summary>Native authoring result retained beside the request.</summary>
+     private const string result = "Library/GameCLI/NextCapabilityBatch/random-ui.result.json";
++
++    /// <summary>Already installed PMA UI material used by the accepted original inn page.</summary>
++    private const string previewMaterialPath = "Assets/Data/Widgets/Inn/Resources/e_ui_bg_hotel_1/Interior.mat";
+ 
+     /// <summary>Existing map page whose fixed bindings remain untouched.</summary>
+     private const string page = "Assets/Data/Widgets/BattleEntry/UIBattleEntry.prefab";
+@@ -243,6 +246,8 @@
+             ["preview"] = current.name,
+             ["skeleton"] = AssetDatabase.GetAssetPath(current.skeletonDataAsset),
+             ["material"] = AssetDatabase.GetAssetPath(current.material),
++            ["correctedMaterial"] = previewMaterialPath,
++            ["correctedMaterialGuid"] = AssetDatabase.AssetPathToGUID(previewMaterialPath),
+             ["oldScale"] = new JArray(current.transform.localScale.x, current.transform.localScale.y,
+                 current.transform.localScale.z),
+             ["correctedScale"] = new JArray(-scale, scale, scale)
+@@ -257,6 +262,7 @@
+             var graphic = root.GetComponentsInChildren<SkeletonGraphic>(true)
+                 .Single(item => item.name == "PreviewMonster90001");
+             graphic.transform.localScale = new Vector3(-scale, scale, scale);
++            graphic.material = ReadPreviewMaterial();
+             PrefabUtility.SaveAsPrefabAsset(root, page);
+         }
+         finally
+@@ -435,6 +441,18 @@
+         return (string)language["data"][languageId];
+     }
+ 
++    /// <summary>Reuses a verified original PMA UI material without changing it or its atlas binding.</summary>
++    /// <returns>The existing shared-compatible material; actual atlas textures remain renderer-owned.</returns>
++    private static Material ReadPreviewMaterial()
++    {
++        var material = AssetDatabase.LoadAssetAtPath<Material>(previewMaterialPath);
++        if (!material || material.shader.name != "Spine/SkeletonGraphic"
++            || material.GetFloat("_StraightAlphaInput") != 0)
++            throw new InvalidDataException("The accepted original PMA UI material is missing or incompatible.");
++
++        return material;
++    }
++
+     /// <summary>Accounts for the pixel scaling already performed by the actual SkeletonGraphic implementation.</summary>
+     /// <param name="graphic">The existing preview with its original skeleton data asset.</param>
+     /// <returns>Source1.3 multiplier mapped to this UI canvas without a duplicate100 factor.</returns>
+@@ -456,8 +474,7 @@
+         var graphic = rect.gameObject.AddComponent<SkeletonGraphic>();
+         graphic.skeletonDataAsset = AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>(
+             "Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Skeleton.asset");
+-        graphic.material = AssetDatabase.LoadAssetAtPath<Material>(
+-            "Assets/Plugins/Spine/Runtime/spine-unity/Materials/SkeletonGraphic-PMATexture/SkeletonGraphicDefault.mat");
++        graphic.material = ReadPreviewMaterial();
+         graphic.startingAnimation = BattleLaneAnimationNames.idle;
+         graphic.startingLoop = true;
+         graphic.raycastTarget = false;

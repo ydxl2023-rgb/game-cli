@@ -1,0 +1,17 @@
+# Candidate04 implementation review
+
+M，2026-12-06。候选清单6343文件，SHA256 `c3ca415164ada893abeb9a4538016ad5fc9151eebb058d01be4ecc5d9d86aaad`。本记录是实现者人工复核，不代替R独立验收。
+
+正式检查 `client/Library/GameCLI/DungeonTaxBatch/static/candidate04-code.json`：168手写运行时源，0 error、9 review；`candidate04-architecture.json`：217源、11系统，0 issue。首次工具因缺net8失败；进程内DOTNET_ROLL_FORWARD=Major后同正式命令成功，未改分析策略。Unity明确编译成功见 `NextCapabilityBatch/integration/20261206-154841-885098.json`。
+
+九项review逐项读取实际方法：GamePlugin.ReadConfigFiles的空资源表示配置加载失败；ActorEntity.Initialize的空spawn为正常拒绝；HomeEntity.InitializeActors拒绝无定义或重复安装且释放失败候选；HomeScene.Initialize拒绝缺场景绑定；TaskEntity.Claim的空receiver返回MissingRewardReceiver。BattleEntryEntity.SelectRandom允许没有可用发现并返回Locked；BattleRandomMapCellView.Show(null)隐藏单事件节点并清除选择引用。上述七项OX020有明确输入语义，不为消提示增加包装。OX017是GamePlugin未激活的条件编译分支，本次只确认当前Editor/Android定义编译；OX016是原UIHome.FormatAmount的单位“万”，本批未修改该文件，未声称完成历史本地化。
+
+在B候选01人工复核基础上，M重新读HomeVillageDungeon的RecordRandomAssembly/SettleRandomFight/SubmitHeroTax/ReceiveTax/ClaimRandomEvent：费用、净额与待税、已交税余额、领取和事件奖分别保持同一Village Snapshot/Commit边界；税源使用最后已接受的冻结assembly，唯一被杀实例按ID去重，余数按冻结槽位，零税直接submitted。随机不写固定passedStages，成功与失败路分账。旧B报告的税导航“原体积中心作为目标”结论已由实际原GuideManager.Navigation推翻；旧报告保留历史，不作为正确导航依据。
+
+导航修复只将HomeNpcSelection.GetNavigationPosition恢复为原Collider transform.position，center仍用于IsNearby。原GuideManager272–312行和1025001配置是依据；两次旧center路径为空的真实失败原样保留。候选04真实续档155037中玩家从医院附近走到(-14.6449,35.1614,16.7143)，指南进入1025002，税页打开，领62归零、税任务和事件分别手领；自然奖励清理后同Play Console0，结束Stopped、原生7值精确恢复且无活动backup。该开发续档仅证明修复，不拼接为同候选完整新档。
+
+入口修复依据目标SkeletonGraphic.UpdateMeshSingleCanvasRenderer/UpdateMeshMultipleCanvasRenderers自带像素倍率；195恢复1.95。复用已装旅店正确PMA UI材质，Spine按各submesh原atlas指定usedTexture，未改材质、第三方默认材质或其他页面。原生PrefabUtility仅修改90001的Transform和material；稳定画面及其他居民导航交R同候选实跑。
+
+正式清单差异及分组hash另存candidate04/delta-and-input-hashes.json：121个新增清单项、51项内容变化；上批另含的config/README和两个inspect.ndjson未纳入本轮xlsx清单范围，但三文件仍存在且hash与上批逐项相等，没有删除。共用bg8/bg9/line2的原spriteBorder已恢复；当前meta相对Git还新增Unity重序列化的iPhone/WebGL默认设置（overridden=0），未改变其现有Android覆盖或原GUID。small_gold从Texture导入为Sprite并禁用mip/采用Clamp，属于本轮税页真实图标使用所需差异。
+
+静态分析不加载Unity程序集，不能覆盖任意反射、接口间接调用、生成代码或全部预处理分支。Editor制作脚本不在运行时全风格检查范围，仍需人工和Unity编译；Inspector真实目视、动态布局、旧档与边界结果由R单独报告。不得把当前代码/架构通过写成MW-061/028/029/031全部通过。

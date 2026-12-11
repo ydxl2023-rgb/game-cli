@@ -1,0 +1,1103 @@
+{
+  "schemaVersion": 1,
+  "generatedUtc": "2026-12-04T11:45:23.917603+00:00",
+  "reviewer": "/root/r_static",
+  "implementationIndependent": true,
+  "scope": "Read-only source, archive and existing raw evidence review; no Unity/PlayerPrefs operation, no product edits, no shared build output.",
+  "candidate": {
+    "manifest": "client/Library/GameCLI/MultiPartyBattle/s5-party-candidate-02/manifest.json",
+    "sha256": "c58c2e86d72a57e1deb53449d7728d0a7c5d746e31fca4312723ae4ccc544aa3",
+    "files": 6091,
+    "allCurrentFilesMatched": true
+  },
+  "originalDll": {
+    "path": "research/code-study/managed/input/hotupdate.dll",
+    "sha256": "744389e4e7176fd4244b874bc4da95b0e863b04dc563b24e9c966a3dca77a415",
+    "methodsRead": "Original version binary",
+    "coverage": "selected actual methods, not whole-file or project-wide claim"
+  },
+  "sourceDrift": {
+    "status": "stale",
+    "baselineFileCount": 559,
+    "exitCode": 1,
+    "refreshedBaseline": false,
+    "raw": "client/Library/GameCLI/MultiPartyBattle/static-review-batch-02/development-source-drift.stdout.json",
+    "interpretation": "Existing reference source changes; actual selected methods re-read. Inventory is not a full source audit."
+  },
+  "sourceEvidence": [
+    {
+      "path": "research/code-study/managed/input/hotupdate.dll",
+      "sha256": "744389e4e7176fd4244b874bc4da95b0e863b04dc563b24e9c966a3dca77a415",
+      "methodsRead": "Original version binary",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/HeroProxy.cs",
+      "sha256": "4c6e02cffe120fbeeef5b703363c6b7e1cada158acee4a5e6fafd617ae9355be",
+      "methodsRead": "GroupMatchRequest; RequestDeployHero; DissolveGroup",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/DungeonProxy.cs",
+      "sha256": "00aaded4481c61ef8c74345e89907a5561e275bf0791504166c6d5880bc0cc08",
+      "methodsRead": "EnterGroupBattle; RecordProgress; FinishGroupBattle; FinishGroupBattles",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Dungeon/GroupBattleController.cs",
+      "sha256": "22bffb8c792af7b36774fa645cbc28e653e187e57e55256fbe57dab0817cc0b2",
+      "methodsRead": "PreLoad; CreateHero; ToNextAction; ToNextRound; ToNextFight; Destroy",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Battle/BattleUtility.cs",
+      "sha256": "702c4592570c27d0fb2c189d5f9196feb79d1c9781deb6e91a2a054967eae42f",
+      "methodsRead": "Init; Dispose; BattleMetaToData; ActionMetaToData",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/TaskProxy.cs",
+      "sha256": "f3ef4ff6f5a0a011f13215588b9e9e97bddddce147fc52a9a186383b682cc2b9",
+      "methodsRead": "TaskReceiveRequest; UpdateTask; RequestTaskInit",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/BuildingGameMode.cs",
+      "sha256": "277b3895589f02c19c549ffef43a4ad6bdaa34ec2d638a65c5820332a362ce27",
+      "methodsRead": "OnGatherHeroes and local GatherMove",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/BuildingHeroAI.cs",
+      "sha256": "b7900526a78d14cbe69e7373608d8647df0147bb8532a4a29c5d040104d59fd3",
+      "methodsRead": "ForceGather",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/BuildingHeroStateExplore.cs",
+      "sha256": "a4fdd3141ff04b154154c3ea6bd15334958dd37ea83024453f9fc8da089d56c9",
+      "methodsRead": "OnBreak; OnExit",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskCollectionEntity.cs",
+      "sha256": "a91227f584d4bacc25c3f790a9a7c319081340a2fecfd5102f70c72718f077bf",
+      "methodsRead": "Restore; Dispatch; GetTrackedTask; AdvanceCompletedChapter",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskSystem.cs",
+      "sha256": "d4a02ada5b8eec56685f57f8538edc118bb52d18acdf55421d31d89bfc281fe8",
+      "methodsRead": "InstallTasks; OnDispatch; OnProgress; OnClaim",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "sha256": "6c4dbdd08f0f128785e3a83d5baecb9940ed248ced9610bc17909271ac95949b",
+      "methodsRead": "constructor migration; Snapshot; SettleFight; Grant; Commit; IsDispatchHidden",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeRecruitRuntime.cs",
+      "sha256": "06da307550db6c8fbab15d7fbc32ddc96f4027f39434edb181a677292f1f7202",
+      "methodsRead": "Tick",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeRecruitScene.cs",
+      "sha256": "b4def8a8eb4ccd32a085c8b58caf609f782ac8021144d174495533c27c7c28f9",
+      "methodsRead": "ShowActor",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeExploreDispatchRuntime.cs",
+      "sha256": "6def580e82ff69b4d7010ea72f696f53a0985d9c57f8168357b2937a2eba3cb6",
+      "methodsRead": "Tick",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreSystem.cs",
+      "sha256": "3636f23176433e74852e97c99dd93960cfb39a25997ec018daeb99454170ea45",
+      "methodsRead": "OnDispatchArrived; UpdateExplore",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Explore/ExploreDispatchRules.cs",
+      "sha256": "7a220dc8057ed9627f0ba2cc45cd6e0180594babfa8f887f788270709814ec3b",
+      "methodsRead": "NeedsDispatchUpdate; AdvanceDispatches; ArriveDispatch; CaptureDispatchHeroes",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleDeploymentEntity.cs",
+      "sha256": "360ede26fed041c6e622c5f3eb6c08968dfb0ae32d64c664ad0e7438bec230b5",
+      "methodsRead": "Capture; Validate; Execute; FastDeploy; Save; Swap; IsEligible",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+      "sha256": "ba2eebb0b1449e8ded95d1ef43681fc8738cdee72dadf29165dc38613eb3618c",
+      "methodsRead": "Capture; CapturePlayback; GetMembers; FinalHealth; RemainingHealth; ResolveLegacy",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs",
+      "sha256": "39d8f65a974803d9bbff401ca686a734c8036dd660f7f912ef848b24961c2190",
+      "methodsRead": "Prepare; OnLoadUpdate; OnReadyUpdate; OnUnloadEnter/Update; OnOpened; HasFinished",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs",
+      "sha256": "79ed7a5e68b04f8499a9832c7ac31f025fd31b9e194735ef0449d8420d78cef9",
+      "methodsRead": "OnFinished; OnFightClosed; OnHomeReady; CloseEntry",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleLaneView.cs",
+      "sha256": "e3e9ee8e48f6408e662ba0b609682980d5efb92e1328f6c225feddfec065e8f8",
+      "methodsRead": "Open; ResizeViewport; Tick; Close; action cleanup; CompleteEncounter; OnDestroy",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs",
+      "sha256": "34c686ce4b2bedc12242b59a3b7483d413334e02119136955be9f1ff6fc00137",
+      "methodsRead": "Assemble source gathering ownership; StopBossHealth; ShowOutcome; OnDestroy",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/BattleNumberPresenter.cs",
+      "sha256": "ac0a2aab7ed403c74569501e996808dd3ff364912e1d6fc3ddb4ad56ed9875c3",
+      "methodsRead": "ReleaseHealth; Clear; OnDisable",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs",
+      "sha256": "5f387860380f42b9f17fa12e8bae02b3992bfeacec6773438b1d379056e21b1a",
+      "methodsRead": "FindModel; AttachIndicators; ShowResult; Bind; FitBattleViewport; LateUpdate",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/RuntimeManager.cs",
+      "sha256": "49809a3d622fe11e5e67a94b246cda29c2399efd3f1082256f853f9a89396a09",
+      "methodsRead": "CreateRuntime; DestroyRuntime; ReleaseRuntime; DestroyWhenStopped",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/GameRuntime.cs",
+      "sha256": "1c688c42e973266a81eb8d3726ade391e79af30668d231119d3e49297790c58f",
+      "methodsRead": "Startup; Shutdown; InitStateMachine; Awake; Update",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget.extension/Runtime/Scripts/UISystem.cs",
+      "sha256": "ca5ad74e067b179be1acc37b40e7a7b3ea46553d46baf354ccdf711e811ba637",
+      "methodsRead": "LoadAsyncWidget generic and Type overloads; OpenWidget<T>; CloseWidget(Type[]/Type); FinalizeCloseWidget",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Runtime/ResourceManager/UIResourceManager.cs",
+      "sha256": "b327a2c024a7792e21b4a3731956dbf63a9913567cb86cd0feb0809c0456a63b",
+      "methodsRead": "BeginLoad; LoadResource; CompleteLoad; Notify",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs",
+      "sha256": "275c571481978bfe32bb9b9f92cad8fe00c264f0316d881a831bad8d54c3a4b5",
+      "methodsRead": "GetConstructionTask; IsAvailable",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+      "sha256": "530c2b0166eeefd26327f2ad367382c144d05c117ee98671d6ef20708e31ac66",
+      "methodsRead": "ReportProgress; ReportConstructionTask",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "sha256": "13a865a2352a9f540db1501c9b387189f3899facd373a70df694e18893a732f3",
+      "methodsRead": "HomeReady handoff; OnVillageAction; RefreshOpening; OnTaskClaimed",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/UI/UIHome.cs",
+      "sha256": "0977b2c220595ea8178d3c0b037d78a942483c4b0b088ae186730d0e1cf0e4bc",
+      "methodsRead": "InvalidateOpening; Bind; OnTaskClick",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HeroCollectionEntity.cs",
+      "sha256": "ff9f9d7e4d4f2226649bdbf34f870ed55a5d97e585d2ad97838ab581b9f2a65c",
+      "methodsRead": "Restore owned heroes and personal balances",
+      "coverage": "selected actual methods, not whole-file or project-wide claim"
+    }
+  ],
+  "developmentActualMethods": [
+    {
+      "path": "examples/unitys/development/client/Assets/Scripts/Systems/Fight/FightRuntime.cs",
+      "sha256": "980421666bfd5f4a57ddbc891427c32b6be46c1b87f1cf148a28fb06dcbc4459",
+      "methodsRead": "InitStateMachine; OnLoadEnter; LoadLevelAsync"
+    },
+    {
+      "path": "examples/unitys/development/client/Assets/Scripts/Systems/Shop/ShopEntity.cs",
+      "sha256": "f919474e01a1616bbd18ad2212cfb8359d53fc81188cea05ba6272a0d9c44bc0",
+      "methodsRead": "ConfirmPurchase; CancelPurchase"
+    }
+  ],
+  "mechanismComparisons": [
+    {
+      "reference": "HeroProxy.GroupMatchRequest -> BuildingGameMode.OnGatherHeroes/GatherMove -> BuildingHeroAI.ForceGather -> BuildingHeroStateExplore.OnBreak",
+      "inputAndValidation": "Owned deployed identities; reject gathered deployment mutations; original match client requires >2 deployed; ack owns ordered groupMap.",
+      "stateAndCommit": "Successful ack updates groups/IsGathered then actual world routes force interruption; breaking exploration stops/removes its map hero.",
+      "failureCancelCleanup": "RequestDeployHero does not update on failed ack; dissolve resets gathered state; Explore.OnBreak stops actual movement.",
+      "target": "BattleDeploymentEntity.Validate/IsEligible; HomeVillage Snapshot->domain->Commit; FightRuntime owner; HomeExploreDispatchRuntime.Tick; Explore.AdvanceDispatches/ArriveDispatch.",
+      "reuseAndDifference": "Retain ordered owned/model/battle instance separation, real routes and takeover. Target local HP/hospital/rest/capacity gates remain; only explicit story journey blocks its owner. Passive suspend retires dispatchId without granting event credit; no fake arrival/recall or roster reset."
+    },
+    {
+      "reference": "BattleUtility.BattleMetaToData/ActionMetaToData; GroupBattleController.CreateHero/ToNextAction/ToNextRound/ToNextFight",
+      "inputAndValidation": "Original battle idx and cfgId are distinct; ordered fights/rounds/actions/effects retain character idx; each actual attacker gets source model and health bar.",
+      "stateAndCommit": "Previous action completion advances one next action; final route callback invokes DungeonProxy.FinishGroupBattle; it is not a village award commit at entry.",
+      "failureCancelCleanup": "Original cancellable model creation uses BattleUtility.CTS; BattleUtility.Dispose cancels/disposes token; controller destroys mapRoot.",
+      "target": "FightReport/GetMembers/CapturePlayback; FightRuntime.OpenRooms/OnReadyUpdate; BattleLaneView ordered identity dictionaries.",
+      "reuseAndDifference": "Target local v3 computation is user-approved and distinct from unavailable server formulas; display consumes frozen report. v2 singleton remains fallback. Legacy formats<4 import missing choreography only into detached playback clone; format>=4 missing choreography throws instead of silently consulting new config."
+    },
+    {
+      "reference": "DungeonProxy.RecordProgress/FinishGroupBattle/FinishGroupBattles and TaskProxy.TaskReceiveRequest",
+      "inputAndValidation": "Playback progress and final server ack are separate; task receive explicitly names IDs; success ack selects reward presentation.",
+      "stateAndCommit": "Original final ack updates actual hero outcomes and game progress; task rewards are independent receive calls.",
+      "failureCancelCleanup": "Failed final ack returns battle scene; failed task receive does not display success rewards.",
+      "target": "FightRuntime.HasFinished/CaptureFinishedReport; BattleEntrySystem.OnFinished; HomeVillage.SettleFight; TaskEntity.Claim via TaskSystem.OnClaim/HomeVillage.Grant.",
+      "reuseAndDifference": "Target authenticates same-runtime completion notice identity, copies authoritative report, and commits report+progress+rewards+attempt receipts once in one village save. Task receipts remain separate and durable. No invented server EXP/HP/gold or regular-drop content."
+    },
+    {
+      "reference": "development FightRuntime.InitStateMachine/OnLoadEnter; actual target UISystem OpenWidget/LoadAsyncWidget/CloseWidget overloads",
+      "inputAndValidation": "OpenWidget return is request acceptance; success data arrives by explicit callback. Both loading overloads compare request object in loadingMap.",
+      "stateAndCommit": "CloseWidget(Type[]) delegates to Type, which removes loadingMap entry before close; noncache UI Unref/Destroy; RuntimeManager removes old registration before Shutdown.",
+      "failureCancelCleanup": "UIResourceManager observes loader coroutine termination, delivers null once on failure; FightRuntime.OnOpened rejects old runtime and closes on null; old FightClosed checks owner, Finish checks notice identity.",
+      "target": "FightRuntime.OnUnloadEnter/Update; BattleLaneView.Close/OnDestroy; BattleNumberPresenter.Clear; UISystem.FinalizeCloseWidget.",
+      "reuseAndDifference": "Retain existing framework cancellation and ownership; no duplicate generation framework. Lane kills sequences and attack completion callbacks, releases health owners; targetTexture detached, RenderTexture.Release/Destroy; scene unload reaches Stopped. Dynamic I02 faults still unexecuted and cannot be inferred from this source path."
+    },
+    {
+      "reference": "TaskProxy.RequestTaskInit/UpdateTask/TaskReceiveRequest; development ShopEntity.ConfirmPurchase",
+      "inputAndValidation": "Original tasks restored by actual task identity; reward acknowledgement differs from receiving progress. Reference purchase revalidates selection/stock/balance/overflow before mutation.",
+      "stateAndCommit": "Target TaskCollection restores task IDs/status; chapter membership/order distinct from dispatched side tasks; HomeVillage commits full economics before projections.",
+      "failureCancelCleanup": "Repeated receipts reject extra grant; cancellation changes no paid state; current 10010 gate requires60329 Claimed + actual forgeLv>=1.",
+      "target": "TaskCollection.GetTrackedTask; Blacksmith.GetConstructionTask/ReportConstructionTask; Home UI same tracked ID for display and action.",
+      "reuseAndDifference": "10010 local dispatch timing explicitly user-approved. Completed chapter rewards retain priority, then completed nonchapter tasks, then chapter active. Side task does not enter chapterTasks or force parent chapter. 81005 remains item inventory, not invented leader progression."
+    }
+  ],
+  "verificationReuse": [
+    {
+      "report": "examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\code-s5-joint-02.json",
+      "sha256": "4c96dca877246ef3a35f5b67af3a93b9761f5fea75983909fcd03b55a3df7939",
+      "status": "passed",
+      "sourceCount": 149,
+      "sourceMismatches": [],
+      "limitations": [
+        "Syntax checks only; Unity compilation and business behavior are not verified.",
+        "Multiline initialized local boundaries, member spacing and return spacing are checked; other functional grouping, comment meaning, VM/entity null guards and framework lifecycle ownership require review.",
+        "Assets/Scripts/Config is the generated Excel directory and is excluded from project style checks; inspect excluded paths.",
+        "Only active default preprocessor branches and direct base-class declarations are analyzed.",
+        "OX031 checks owned asset filenames and C# type declarations with UNITY_EDITOR defined, including when --system is used. Known unseparated ticket prefixes MW/TASK/ISSUE/BUG/TICKET and separated ticket IDs are detected; other formats and semantic naming require review. Shader contents, third-party and generated sources are outside this naming check."
+      ],
+      "statistics": {
+        "files": 149,
+        "lines": 27532,
+        "blankLines": 4554,
+        "commentLines": 5010,
+        "members": 3360,
+        "documentedMembers": 3360,
+        "blankLineRate": 0.16540752578817375,
+        "commentLineRate": 0.18197007118988814,
+        "documentedMemberRate": 1
+      },
+      "policy": "oathx-code/10",
+      "policySha256": "7e6d5aa9c2bbc590fb9c3c1859008f72661a9144e8069b3f77dec3efec409d51",
+      "excluded": [
+        "Assets/Scripts/Config/client/ActorConfig.cs",
+        "Assets/Scripts/Config/client/BattleEntryConfig.cs",
+        "Assets/Scripts/Config/client/BlacksmithCostConfig.cs",
+        "Assets/Scripts/Config/client/BlacksmithHeroConfig.cs",
+        "Assets/Scripts/Config/client/BlacksmithMaterialConfig.cs",
+        "Assets/Scripts/Config/client/BlacksmithRecipeConfig.cs",
+        "Assets/Scripts/Config/client/BlacksmithSettingConfig.cs",
+        "Assets/Scripts/Config/client/CommonTextConfig.cs",
+        "Assets/Scripts/Config/client/ExcelEnumDefine.cs",
+        "Assets/Scripts/Config/client/ExploreDispatchEventConfig.cs",
+        "Assets/Scripts/Config/client/ExploreDispatchHeroConfig.cs",
+        "Assets/Scripts/Config/client/ExploreDispatchSettingConfig.cs",
+        "Assets/Scripts/Config/client/ExploreJourneyConfig.cs",
+        "Assets/Scripts/Config/client/FightLaneConfig.cs",
+        "Assets/Scripts/Config/client/FightModelConfig.cs",
+        "Assets/Scripts/Config/client/FightPlayConfig.cs",
+        "Assets/Scripts/Config/client/FightRuleConfig.cs",
+        "Assets/Scripts/Config/client/FightWaveConfig.cs",
+        "Assets/Scripts/Config/client/FunctionSystemConfig.cs",
+        "Assets/Scripts/Config/client/HomeBuildingConditionConfig.cs",
+        "Assets/Scripts/Config/client/HomeBuildingConfig.cs",
+        "Assets/Scripts/Config/client/HomeBuildingCostConfig.cs",
+        "Assets/Scripts/Config/client/HomeBuildingGoodsConfig.cs",
+        "Assets/Scripts/Config/client/HomeBuildingItemConfig.cs",
+        "Assets/Scripts/Config/client/HomeBuildingLevelConfig.cs",
+        "Assets/Scripts/Config/client/HomeHospitalSettingConfig.cs",
+        "Assets/Scripts/Config/client/HomeInnSettingConfig.cs",
+        "Assets/Scripts/Config/client/HomeOpeningConfig.cs",
+        "Assets/Scripts/Config/client/HomeSettlementConfig.cs",
+        "Assets/Scripts/Config/client/OpeningDialogueConfig.cs",
+        "Assets/Scripts/Config/client/OpeningRescueConfig.cs",
+        "Assets/Scripts/Config/client/RecruitDialogueConfig.cs",
+        "Assets/Scripts/Config/client/RecruitHeroConfig.cs",
+        "Assets/Scripts/Config/client/RecruitResultConfig.cs",
+        "Assets/Scripts/Config/client/RecruitStepConfig.cs",
+        "Assets/Scripts/Config/client/SceneConfig.cs",
+        "Assets/Scripts/Config/client/ShopGoodsConfig.cs",
+        "Assets/Scripts/Config/client/ShopSettingConfig.cs",
+        "Assets/Scripts/Config/client/TaskChapterConfig.cs",
+        "Assets/Scripts/Config/client/TaskConfig.cs",
+        "Assets/Scripts/Config/client/TaskGuideConfig.cs",
+        "Assets/Scripts/Config/client/TaskSettingConfig.cs",
+        "Assets/Scripts/Config/client/TaskUnlockConfig.cs",
+        "Assets/Scripts/Config/client/VillageSettingConfig.cs",
+        "Assets/Scripts/Config/client/VillageTaskConfig.cs",
+        "Assets/Scripts/Config/common/Excel.cs",
+        "Assets/Scripts/Config/language/LanguageConfig.cs"
+      ]
+    },
+    {
+      "report": "examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\architecture-s5-joint-02.json",
+      "sha256": "34425d543c28afb1f4db9546c28b8cc839f6ad0658deaecd487f2df56d4acf72",
+      "status": "passed",
+      "sourceCount": 196,
+      "sourceMismatches": [],
+      "limitations": [
+        "Source-symbol analysis without Unity assemblies; compilation and runtime behavior require separate verification.",
+        "All handwritten Assets/Scripts sources supply context; Systems/<module> defines the enforced ownership boundary. Composition outside Systems is outside this rule.",
+        "Generated code, interface indirection and arbitrary reflection/dynamic dispatch are not fully covered. Only active default preprocessor branches are analyzed."
+      ],
+      "statistics": {
+        "files": 196,
+        "systems": 11
+      },
+      "policy": "oathx-architecture/1",
+      "policySha256": null,
+      "excluded": []
+    }
+  ],
+  "priorEvidence": [
+    {
+      "summary": "SUMMARY-059.json",
+      "evidenceEntriesChecked": 41,
+      "evidenceHashMismatches": [],
+      "candidate": "s2-recruit-candidate-01",
+      "changedExistingFiles": [
+        "client/Assets/Data/Jsons/Excels/BlacksmithHeroConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/BlacksmithSettingConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/FightLaneConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/FightModelConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/FightPlayConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/FightRuleConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/FightWaveConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/HomeSettlementConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/LanguageConfig.bytes",
+        "client/Assets/Data/Scenes/FirstBattle/map_0.prefab",
+        "client/Assets/Data/Widgets/BattleEntry/UIFight.prefab",
+        "client/Assets/Data/Widgets/Blacksmith/Images/common_bg_11.png.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Images/common_bg_18.png.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Images/common_bg_6.png.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Images/common_bg_8.png.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Images/common_line_2.png.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Images/hub_bg_7.png.meta",
+        "client/Assets/Data/Widgets/Blacksmith/Images/shop_bg_1.png.meta",
+        "client/Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab",
+        "client/Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab",
+        "client/Assets/Data/Widgets/Common/Micros/UIBlacksmithEntry.prefab",
+        "client/Assets/Data/Widgets/Common/Micros/UIBlacksmithMaterial.prefab",
+        "client/Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+        "client/Assets/Editor/MiniwowOpeningEffectsSetup.cs",
+        "client/Assets/Editor/MiniwowPartyBattleSetup.cs",
+        "client/Assets/Editor/MiniwowUiAdaptationSetup.cs",
+        "client/Assets/Scripts/Config/client/BlacksmithHeroConfig.cs",
+        "client/Assets/Scripts/Config/client/BlacksmithSettingConfig.cs",
+        "client/Assets/Scripts/Config/client/CommonTextConfig.cs",
+        "client/Assets/Scripts/Config/client/FightModelConfig.cs",
+        "client/Assets/Scripts/Config/client/FightPlayConfig.cs",
+        "client/Assets/Scripts/Config/client/FightRuleConfig.cs",
+        "client/Assets/Scripts/Config/client/HomeSettlementConfig.cs",
+        "client/Assets/Scripts/Config/language/LanguageConfig.cs",
+        "client/Assets/Scripts/GamePlugin.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/BattleDeploymentEntity.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/BattleEffectView.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/BattleLaneView.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/FightRuleSnapshot.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs",
+        "client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs",
+        "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+        "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs",
+        "client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmithHero.cs",
+        "client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+        "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+        "client/Assets/Scripts/Systems/Home/UI/UIHome.cs",
+        "client/Assets/Scripts/Systems/Task/TaskCollectionEntity.cs",
+        "config/propBlacksmith.xlsx",
+        "config/propCommonText.xlsx",
+        "config/propFight.xlsx",
+        "config/propHomeBuilding.xlsx",
+        "config/propLanguage.xlsx",
+        "config/propVillage.xlsx"
+      ]
+    },
+    {
+      "summary": "SUMMARY-062.json",
+      "evidenceEntriesChecked": 32,
+      "evidenceHashMismatches": [],
+      "candidate": "s2-equipment-candidate-02",
+      "changedExistingFiles": [
+        "client/Assets/Data/Jsons/Excels/BlacksmithSettingConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/FightLaneConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/FightModelConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/FightPlayConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/FightRuleConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/FightWaveConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/HomeSettlementConfig.bytes",
+        "client/Assets/Data/Jsons/Excels/LanguageConfig.bytes",
+        "client/Assets/Data/Scenes/FirstBattle/map_0.prefab",
+        "client/Assets/Data/Widgets/BattleEntry/UIFight.prefab",
+        "client/Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+        "client/Assets/Editor/MiniwowOpeningEffectsSetup.cs",
+        "client/Assets/Editor/MiniwowPartyBattleSetup.cs",
+        "client/Assets/Scripts/Config/client/BlacksmithSettingConfig.cs",
+        "client/Assets/Scripts/Config/client/CommonTextConfig.cs",
+        "client/Assets/Scripts/Config/client/FightModelConfig.cs",
+        "client/Assets/Scripts/Config/client/FightPlayConfig.cs",
+        "client/Assets/Scripts/Config/client/FightRuleConfig.cs",
+        "client/Assets/Scripts/Config/client/HomeSettlementConfig.cs",
+        "client/Assets/Scripts/Config/language/LanguageConfig.cs",
+        "client/Assets/Scripts/GamePlugin.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/BattleDeploymentEntity.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/BattleEffectView.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/BattleEntryEntity.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/BattleEntrySystem.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/BattleLaneView.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/BattlePassageView.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/FightReport.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/FightRuleSnapshot.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/FightRuntime.cs",
+        "client/Assets/Scripts/Systems/BattleEntry/UI/UIFight.cs",
+        "client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs",
+        "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+        "client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+        "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+        "client/Assets/Scripts/Systems/Home/UI/UIHome.cs",
+        "client/Assets/Scripts/Systems/Task/TaskCollectionEntity.cs",
+        "config/propBlacksmith.xlsx",
+        "config/propCommonText.xlsx",
+        "config/propFight.xlsx",
+        "config/propHomeBuilding.xlsx",
+        "config/propLanguage.xlsx",
+        "config/propVillage.xlsx"
+      ]
+    }
+  ],
+  "chapter04UnchangedConsumers": [
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskSystem.cs",
+      "unchanged": true,
+      "sha256": "d4a02ada5b8eec56685f57f8538edc118bb52d18acdf55421d31d89bfc281fe8"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "unchanged": true,
+      "sha256": "56ff1f03647e30ee951810503e87246b17b8de8057abebb9e5c0209bb9a18eea"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskGuideRunner.cs",
+      "unchanged": true,
+      "sha256": "a0d1e3514e8051face67dcd56cac280d02fa7a87e80780347115aa1616c53c8c"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeOpeningRuntime.cs",
+      "unchanged": true,
+      "sha256": "c05b1eddbf1cc0f6c29a6cec116ba5e06da7c19f883e38e17a474f2b291e158c"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeRecruitRuntime.cs",
+      "unchanged": true,
+      "sha256": "06da307550db6c8fbab15d7fbc32ddc96f4027f39434edb181a677292f1f7202"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeRecruitScene.cs",
+      "unchanged": true,
+      "sha256": "b4def8a8eb4ccd32a085c8b58caf609f782ac8021144d174495533c27c7c28f9"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+      "unchanged": true,
+      "sha256": "4da4c2507817add5d4c00fd4b3d786899731fe42f59df057e8fa72527bf74262"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/TaskConfig.bytes",
+      "unchanged": true,
+      "sha256": "c2163dcd9284e31534530a3e55dbd3f61287ce40e495cc9de8840eaaa8af6628"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/TaskChapterConfig.bytes",
+      "unchanged": true,
+      "sha256": "0676e36a220482feb82d9da29cedb7ab05e040c04184d7f8b600b21476cd5dec"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/TaskGuideConfig.bytes",
+      "unchanged": true,
+      "sha256": "a01165d15be6370c730b96d8b3e963ee0152c284ee175e6ca4f23ddbd8e0835f"
+    }
+  ],
+  "resourceEvidence": [
+    {
+      "run": "20261204-181729-party-battle",
+      "snapshots": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-181729-party-battle/before-real-map-entry.json",
+          "sha256": "0045ee7958ff2169c80032116b3ffa4316814da17621ecc7d0455a8fe07bbee2",
+          "resources": {
+            "rooms": 0,
+            "healthBars": 0,
+            "particleSystems": 2,
+            "effects": 0,
+            "actors": 9,
+            "skeletons": 9
+          },
+          "scenes": [
+            {
+              "name": "App",
+              "path": "Assets/Scenes/App.unity",
+              "isLoaded": true,
+              "roots": 2
+            },
+            {
+              "name": "Home",
+              "path": "Assets/Scenes/Home.unity",
+              "isLoaded": true,
+              "roots": 3
+            }
+          ],
+          "cameras": [
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 0.0,
+              "target": 0
+            },
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 1.0,
+              "target": 0
+            }
+          ],
+          "rawImages": [],
+          "runtime": null,
+          "input": true,
+          "dispatchPhases": {
+            "125": 0,
+            "129": 5,
+            "133": 5
+          }
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-181729-party-battle/actual-returned-town.json",
+          "sha256": "daed00a1e74fd3522c38e4bc0f22e9bb33a9de44d9fc61aa3119947c3941cacd",
+          "resources": {
+            "rooms": 0,
+            "healthBars": 0,
+            "particleSystems": 2,
+            "effects": 0,
+            "actors": 9,
+            "skeletons": 9
+          },
+          "scenes": [
+            {
+              "name": "App",
+              "path": "Assets/Scenes/App.unity",
+              "isLoaded": true,
+              "roots": 2
+            },
+            {
+              "name": "Home",
+              "path": "Assets/Scenes/Home.unity",
+              "isLoaded": true,
+              "roots": 3
+            }
+          ],
+          "cameras": [
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 0.0,
+              "target": 0
+            },
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 1.0,
+              "target": 0
+            }
+          ],
+          "rawImages": [],
+          "runtime": null,
+          "input": true,
+          "dispatchPhases": {
+            "125": 0,
+            "129": 0,
+            "133": 0
+          }
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-181729-party-battle/actual-post-battle-full-restart.json",
+          "sha256": "60dc18393ae72e292c832b212dbda8bbdfb43f3886d6b004c7971616e8e8cb76",
+          "resources": {
+            "rooms": 0,
+            "healthBars": 0,
+            "particleSystems": 2,
+            "effects": 0,
+            "actors": 9,
+            "skeletons": 9
+          },
+          "scenes": [
+            {
+              "name": "App",
+              "path": "Assets/Scenes/App.unity",
+              "isLoaded": true,
+              "roots": 2
+            },
+            {
+              "name": "Home",
+              "path": "Assets/Scenes/Home.unity",
+              "isLoaded": true,
+              "roots": 3
+            }
+          ],
+          "cameras": [
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 0.0,
+              "target": 0
+            },
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 1.0,
+              "target": 0
+            }
+          ],
+          "rawImages": [],
+          "runtime": null,
+          "input": true,
+          "dispatchPhases": {
+            "125": 0,
+            "129": 0,
+            "133": 0
+          }
+        }
+      ]
+    },
+    {
+      "run": "20261204-183316-party-battle",
+      "snapshots": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-183316-party-battle/before-real-map-entry.json",
+          "sha256": "4b07d7eca3af819242c02da42f03d4df3a7fd6c9d08a68c454bb003fec7ef0b1",
+          "resources": {
+            "rooms": 0,
+            "healthBars": 0,
+            "particleSystems": 2,
+            "effects": 0,
+            "actors": 9,
+            "skeletons": 9
+          },
+          "scenes": [
+            {
+              "name": "App",
+              "path": "Assets/Scenes/App.unity",
+              "isLoaded": true,
+              "roots": 2
+            },
+            {
+              "name": "Home",
+              "path": "Assets/Scenes/Home.unity",
+              "isLoaded": true,
+              "roots": 3
+            }
+          ],
+          "cameras": [
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 0.0,
+              "target": 0
+            },
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 1.0,
+              "target": 0
+            }
+          ],
+          "rawImages": [],
+          "runtime": null,
+          "input": true,
+          "dispatchPhases": {
+            "125": 0,
+            "129": 5,
+            "133": 5
+          }
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-183316-party-battle/actual-returned-town.json",
+          "sha256": "7d5a8c171a6ab4de2db284665957de17e50fe687d669e7a58217cf9ab5423e01",
+          "resources": {
+            "rooms": 0,
+            "healthBars": 0,
+            "particleSystems": 2,
+            "effects": 0,
+            "actors": 7,
+            "skeletons": 7
+          },
+          "scenes": [
+            {
+              "name": "App",
+              "path": "Assets/Scenes/App.unity",
+              "isLoaded": true,
+              "roots": 2
+            },
+            {
+              "name": "Home",
+              "path": "Assets/Scenes/Home.unity",
+              "isLoaded": true,
+              "roots": 3
+            }
+          ],
+          "cameras": [
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 0.0,
+              "target": 0
+            },
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 1.0,
+              "target": 0
+            }
+          ],
+          "rawImages": [],
+          "runtime": null,
+          "input": true,
+          "dispatchPhases": {
+            "125": 0,
+            "129": 6,
+            "133": 6
+          }
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-183316-party-battle/actual-post-battle-full-restart.json",
+          "sha256": "849b0bcd55abc10040f23dbbb4f6ef9885bc84dd8748c69666c0517c0328e256",
+          "resources": {
+            "rooms": 0,
+            "healthBars": 0,
+            "particleSystems": 2,
+            "effects": 0,
+            "actors": 9,
+            "skeletons": 9
+          },
+          "scenes": [
+            {
+              "name": "App",
+              "path": "Assets/Scenes/App.unity",
+              "isLoaded": true,
+              "roots": 2
+            },
+            {
+              "name": "Home",
+              "path": "Assets/Scenes/Home.unity",
+              "isLoaded": true,
+              "roots": 3
+            }
+          ],
+          "cameras": [
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 0.0,
+              "target": 0
+            },
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 1.0,
+              "target": 0
+            }
+          ],
+          "rawImages": [],
+          "runtime": null,
+          "input": true,
+          "dispatchPhases": {
+            "125": 0,
+            "129": 0,
+            "133": 0
+          }
+        }
+      ]
+    },
+    {
+      "run": "20261204-180017-party-natural-I01-prefix",
+      "snapshots": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-180017-party-natural-I01-prefix/before-real-map-entry.json",
+          "sha256": "4bda3bbe627f6e19957964fbd35b175976abc9b2a17c8d9c0ca135e09906c8d7",
+          "resources": {
+            "rooms": 0,
+            "healthBars": 0,
+            "particleSystems": 3,
+            "effects": 0,
+            "actors": 8,
+            "skeletons": 8
+          },
+          "scenes": [
+            {
+              "name": "App",
+              "path": "Assets/Scenes/App.unity",
+              "isLoaded": true,
+              "roots": 2
+            },
+            {
+              "name": "Home",
+              "path": "Assets/Scenes/Home.unity",
+              "isLoaded": true,
+              "roots": 3
+            }
+          ],
+          "cameras": [
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 0.0,
+              "target": 0
+            },
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 1.0,
+              "target": 0
+            }
+          ],
+          "rawImages": [],
+          "runtime": null,
+          "input": true,
+          "dispatchPhases": {
+            "125": 0,
+            "129": 5,
+            "133": 4
+          }
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-180017-party-natural-I01-prefix/actual-returned-town.json",
+          "sha256": "dd9a7959394a2e5bc05d967078480165debcde4c529e06894a6d1e3b7492e447",
+          "resources": {
+            "rooms": 0,
+            "healthBars": 0,
+            "particleSystems": 3,
+            "effects": 0,
+            "actors": 9,
+            "skeletons": 9
+          },
+          "scenes": [
+            {
+              "name": "App",
+              "path": "Assets/Scenes/App.unity",
+              "isLoaded": true,
+              "roots": 2
+            },
+            {
+              "name": "Home",
+              "path": "Assets/Scenes/Home.unity",
+              "isLoaded": true,
+              "roots": 3
+            }
+          ],
+          "cameras": [
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 0.0,
+              "target": 0
+            },
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 1.0,
+              "target": 0
+            }
+          ],
+          "rawImages": [],
+          "runtime": null,
+          "input": true,
+          "dispatchPhases": {
+            "125": 0,
+            "129": 0,
+            "133": 0
+          }
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-180017-party-natural-I01-prefix/actual-post-battle-full-restart.json",
+          "sha256": "d5baecd6e842002299945ef15baa5006fadb204f49bd2af697b3f9e21928a427",
+          "resources": {
+            "rooms": 0,
+            "healthBars": 0,
+            "particleSystems": 2,
+            "effects": 0,
+            "actors": 9,
+            "skeletons": 9
+          },
+          "scenes": [
+            {
+              "name": "App",
+              "path": "Assets/Scenes/App.unity",
+              "isLoaded": true,
+              "roots": 2
+            },
+            {
+              "name": "Home",
+              "path": "Assets/Scenes/Home.unity",
+              "isLoaded": true,
+              "roots": 3
+            }
+          ],
+          "cameras": [
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 0.0,
+              "target": 0
+            },
+            {
+              "name": "Main Camera",
+              "enabled": true,
+              "depth": 1.0,
+              "target": 0
+            }
+          ],
+          "rawImages": [],
+          "runtime": null,
+          "input": true,
+          "dispatchPhases": {
+            "125": 0,
+            "129": 0,
+            "133": 0
+          }
+        }
+      ]
+    }
+  ],
+  "resourceClassification": [
+    {
+      "run": "181729",
+      "decision": "passed",
+      "finding": "Entry/returned/restart exactly match: App+Home, two cameras with no target, nine active ActorShape/SkeletonAnimation, no rooms/health/effects/rawImages, input true and no FightRuntime. Meets I03 literal normal-return/restart requirement."
+    },
+    {
+      "run": "183316",
+      "decision": "explained",
+      "finding": "Returned active9->7 aligns with actual129/133 phase6(Suspended); IsDispatchHidden includes Suspended and HomeRecruitRuntime.Tick calls ShowActor(false). FindObjectsOfType counts only active instances. Restart records both phase0 and active9. This is an identified Home presentation phase, not a battle cleanup failure or an ignored difference."
+    },
+    {
+      "run": "180017",
+      "decision": "explained",
+      "finding": "Active8->9 aligns with133 phase4(LeavingMap)->Home; same visibility owner. ParticleSystems3->2 is whole-Town active count after restart, not BattleEffectView. All battle-specific collections are0. Exact particle identity cannot be proven from aggregate samples, so do not claim every Town transient had a stable identity."
+    }
+  ],
+  "cases": [
+    {
+      "id": "I03",
+      "status": "passed",
+      "basis": "Existing candidate02 real normal-return/restart snapshots + actual ownership cleanup methods; independent evidence reuse, no new runtime executed.",
+      "notClaimed": "Does not pass I02 failure/cancellation/late callbacks; does not prove all disabled cached assets absent."
+    },
+    {
+      "id": "I04",
+      "status": "passed",
+      "offlinePortion": "passed",
+      "finding": "Current182658 actual101001 completion/return/restart plus exact six changed-consumer source delta validation and current natural/10010/P/B proof, with unchanged prior059 compatibility evidence. Complete method-level reuse map attached; no additional dynamic scenario needed.",
+      "evidence": "client/Library/GameCLI/MultiPartyBattle/static-review-batch-02/I04-impact-reuse.json"
+    },
+    {
+      "id": "I06",
+      "status": "incomplete",
+      "offlinePortion": "passed",
+      "finding": "6091 manifest file hashes match; code149 and architecture196 source hashes match; current rules hash matches retained oathx-code/10; exclusions/limitations retained.",
+      "remaining": "Final compilation/Console state and original-save protection/restoration after all runs belong to R-live; unknown current save changes cannot be overwritten by static reviewer."
+    },
+    {
+      "id": "P06",
+      "status": "incomplete",
+      "offlinePortion": "passed",
+      "finding": "GetMembers explicitly falls back to legacy hero without config; CapturePlayback deep-clones report and imports only missing legacy<4 choreography; current>=4 missing frozen play fails explicitly. Participant maxima fallback and result fallback consume historical fields. Source village keeps original lastFight and passed/claimed receipts; no historical reward recalculation in constructor.",
+      "remaining": "Real archived format3 and4 report playback through current consumers, verify input archive unchanged; both remain dynamic missing."
+    },
+    {
+      "id": "I02",
+      "status": "incomplete",
+      "offlinePortion": "passed",
+      "finding": "Current loadingMap request identity, runtime owner check, notice-reference authentication, synchronous scene-owner retirement and callbacks cleanup found in actual methods.",
+      "remaining": "Actual injected load failure, mid-play exit/quick new scene and old callbacks while new scene alive. Existing cancel results reusable; do not replay entire natural chain."
+    },
+    {
+      "id": "B05",
+      "status": "incomplete",
+      "offlinePortion": "not-executed",
+      "finding": "Not re-audited numerical skills here; R-live retains actual143/127/129 missing dynamics. No substitute static pass."
+    }
+  ],
+  "confirmedNewProductDefects": [],
+  "riskAndGaps": [
+    {
+      "severity": "evidence-gap",
+      "cases": [
+        "P06",
+        "I02"
+      ],
+      "finding": "Source paths are present, but old-report compatibility and failure/late-call correctness require the remaining actual operations already in scope."
+    },
+    {
+      "severity": "evidence-gap",
+      "cases": [
+        "U1",
+        "U4",
+        "U5",
+        "U6"
+      ],
+      "finding": "Equipment transaction business passes and unchanged confirmation-prefab bytes do not demonstrate responsive confirmation-button text fit. Current full trade UI recording/video inspection remains required; early poor-buyer overflow screenshot is not assigned to current candidate by this static report."
+    },
+    {
+      "severity": "evidence-gap",
+      "cases": [
+        "I06"
+      ],
+      "finding": "Final original-save restoration is pending current ownership/source clarification. No PlayerPrefs accessed or restored by R-static."
+    }
+  ],
+  "matrixPolicy": "Do not alter CURRENT-MATRIX. R-live owns merged final signatures. I03 and I04 independently substantiated now. No new scope, thresholds, or repeated-I01 demand.",
+  "artifacts": [
+    "client/Library/GameCLI/MultiPartyBattle/static-review-batch-02/hash-and-reuse-audit.json",
+    "client/Library/GameCLI/MultiPartyBattle/static-review-batch-02/prior-evidence-reuse.json",
+    "client/Library/GameCLI/MultiPartyBattle/static-review-batch-02/I04-impact-reuse.json"
+  ],
+  "noCommitPushPublish": true
+}

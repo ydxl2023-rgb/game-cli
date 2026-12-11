@@ -94,7 +94,7 @@ public static class MiniwowSecondRescueSetup
         var importer = (TextureImporter)AssetImporter.GetAtPath(portraitPath);
         importer.textureType = TextureImporterType.Sprite;
         importer.SaveAndReimport();
-        const string widgetPath = "Assets/Data/Widgets/Home/UIHomeOpening.prefab";
+        const string widgetPath = "Assets/Data/Widgets/Opening/UIHomeOpening.prefab";
         var widget = PrefabUtility.LoadPrefabContents(widgetPath);
         try
         {

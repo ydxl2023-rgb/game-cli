@@ -1,0 +1,47 @@
+**/local-backups/
+**/__pycache__/
+
+# Machine-specific compiler requests and generated project inventories.
+**/OfflineUnity.csproj
+**/roslyn-input.json
+**/architecture-input.json
+**/compile-inputs.json
+**/inputs.json
+
+# Integrated authoring sources live in client/Assets/Editor.
+/MiniwowConversationSetup.cs
+/MiniwowTaskRewardSetup.cs
+
+# Isolated implementation copies; retain minimal patches and evidence manifests.
+/a/*.cs
+/a/ui/*.cs
+/a/progress-replay/BattleEntrySystem.cs
+/a/settlement/BattleEntrySystem.cs
+/a/room-stage-title/FightRuntime.cs
+/a/room-stage-title/UIFight.cs
+/b/*.cs
+/b/recruit-reward-request/*.cs
+/b/skill-anchor/*.cs
+/b/ui-request-location/*.cs
+
+# Duplicate extraction previews; native imported assets remain in client/Assets.
+/a/*.png
+/a/ui/*.png
+
+# Generated offline test inputs copied from the frozen candidate.
+/a/progress-replay/check/ActualBattleObservation.cs
+/a/progress-replay/check/ActualTaskObservation.cs
+/a/progress-replay/check/ExcelEnumDefine.cs
+/a/progress-replay/check/Task*.cs
+/a/progress-replay/check/Task*.json
+/a/resolver-check/Fight*.cs
+/a/resolver-check/Baseline.cs
+/a/resolver-check/Config.cs
+/a/resolver-check/*.json
+!/a/resolver-check/results.json
+/a/room-stage-title/archive-check/Fight*.cs
+/a/room-stage-title/archive-check/Baseline.cs
+/a/room-stage-title/archive-check/Config.cs
+/a/room-stage-title/archive-check/arguments.json
+/a/ui/compile-check/BattleEntryConfig.cs
+/a/ui/compile-check/DiagnosticExcel.cs

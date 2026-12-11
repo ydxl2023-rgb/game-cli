@@ -1,0 +1,92 @@
+{
+  "utc": "2026-12-04T07:41:42.662212+00:00",
+  "candidate": "s4-party-candidate-01",
+  "unityExclusiveOwner": "R",
+  "developmentMilestonePassed": true,
+  "independentAcceptedBaseCases": 12,
+  "requiredBaseCases": 33,
+  "finalNaturalI01Passed": false,
+  "MW-059": "done",
+  "MW-062": "done",
+  "MW-060": "review",
+  "MW-063": "review",
+  "files": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/s4-party-candidate-01/manifest.json",
+      "sha256": "e541a2bf68a7e73e1dada81bf5d76000d025985c7ab292273eabdc572e4603b6"
+    },
+    {
+      "path": "tools/multi-party-battle/equipment02-to-party01.json",
+      "sha256": "20e261b8c9531b27fd2a97e009900c2ebec215bfb545c5eef98093064a32838f"
+    },
+    {
+      "path": "tools/multi-party-battle/CONTRACTS.md",
+      "sha256": "ef7811427a7a0a6e80e4d6aecaae573efd4df48b554ed5915bc4d55b46456587"
+    },
+    {
+      "path": "tools/multi-party-battle/INTEGRATION.md",
+      "sha256": "bdea166d95f25833e25cf4c55f250052ebbcb9a86c9e18a026baee1f3a49e2b8"
+    },
+    {
+      "path": "tools/multi-party-battle/RESOURCE-MAP-recruit.json",
+      "sha256": "dae8e4e5924542b957daa7eb4c70bfca061a00c8b0151b1995ee296b6b21d0d6"
+    },
+    {
+      "path": "tools/multi-party-battle/RESOURCE-MAP-equipment.json",
+      "sha256": "a576658ebb570bf03ca3fe52cebea18d6b94d3c5eb2df7b31f34a6a0c5fce6f8"
+    },
+    {
+      "path": "tools/multi-party-battle/RESOURCE-MAP-deployment.json",
+      "sha256": "59421048c2e742204a58f652d5253f0df4b69f9c8953edab86aae9f8eaee6299"
+    },
+    {
+      "path": "tools/multi-party-battle/RESOURCE-MAP-battle.json",
+      "sha256": "a3016efef4d61d73d431c3ba2771ab561a15e42a7528061cc85713620a360b1f"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/code-s4-joint-07.json",
+      "sha256": "72f644cf0b47ab267a4949534eac57d2aa5ae83ed77b7d6fc771f3f3cef83363"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/architecture-s4-joint-03.json",
+      "sha256": "cac4ab9af7a14c13ac2bcceae6131f0dd49acf1056644238adb28e2aea0ef483"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/native-battle-audit.json",
+      "sha256": "ffc17df25fe58f252852e03708da53456658770bd76e90858920fbe9fd33ace2"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/native-reward-preview.json",
+      "sha256": "92cb50edf670aea44d2fc7b5e01e6e7375bbf68161718e167a653a901e5bf6b7"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/native-reward-repair.json",
+      "sha256": "21680035543f2bc83684eda2378784532a47fbe6c8f34b06b30d7545f214d54a"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/native-reward-audit.json",
+      "sha256": "d5418df6c058da1587d006d215d4c2c0b2365994c0bb89a05f5200adaace5b62"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/development/20261204-153409-party/result.json",
+      "sha256": "26ba42ef0269ba25e31e751032c27ebba9debda0f60680d920c2fbadffbbf90a"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/development/20261204-153409-party/victory-reward-audit.json",
+      "sha256": "13435f74e567d4d7a99f5de7dce2e80790129651fb430f4959117949c5bbcb78"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/development/20261204-153409-party/s0-user-restored.json",
+      "sha256": "db38bbb22a410855076b46a0c1efc6a3ce4da0458639f65aec8126daa08f1eeb"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/documentation-baseline-addition.json",
+      "sha256": "fbc5cae4a1c999846467ece41315db83a81d8e48b68456981ad3aa01a95cef88"
+    }
+  ],
+  "limits": [
+    "Original .NET/source drift not refreshed; static checks retain coverage limits.",
+    "M smoke uses map system boundary; final natural chain must be independently run.",
+    "No Git commit, push or publish."
+  ]
+}

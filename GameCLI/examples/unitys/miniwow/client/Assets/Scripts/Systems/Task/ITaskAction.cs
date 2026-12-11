@@ -115,12 +115,12 @@ public sealed class TaskPresentationAction : ITaskAction
     { get; private set; }
 
     /// <summary>Creates a request without retaining temporary expression argument views.</summary>
-    /// <param name="operation">Presentation operation.</param>
-    /// <param name="argument">Copied parameter value.</param>
-    public TaskPresentationAction(TaskPresentation operation, ExpressionValue argument)
+    /// <param name="requestedOperation">Presentation operation.</param>
+    /// <param name="presentationArgument">Copied parameter value.</param>
+    public TaskPresentationAction(TaskPresentation requestedOperation, ExpressionValue presentationArgument)
     {
-        this.operation = operation;
-        this.argument = argument;
+        operation = requestedOperation;
+        argument = presentationArgument;
     }
 
     /// <summary>Publishes the action handle to the presentation owner.</summary>

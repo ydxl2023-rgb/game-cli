@@ -1,0 +1,204 @@
+{
+  "scope": "Closed actual condition six-viewport grid; safe-area overrides are simulated,not physical-device measurements",
+  "run": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139",
+  "realPointerMethod": "MiniwowChapterProbe.ClickButton checks effective IsInteractable and EventSystem foremost IPointerClickHandler before one pointerClick",
+  "pointerMethodSource": {
+    "path": "client/Assets/Editor/MiniwowChapterProbe.cs",
+    "sha256": "e43e2eaceaa273ec4793bf6122bbe9efe399e16ec6cae262ae029160da3a695c"
+  },
+  "calls": [
+    {
+      "utc": "2026-12-07T12:53:57.841788+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "MiniwowChapterProbe",
+        "--invoke-member",
+        "ClickButton",
+        "--args-json",
+        "[\"ForgeClick\"]"
+      ],
+      "actualReturn": "True"
+    },
+    {
+      "utc": "2026-12-07T12:53:59.747193+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "EquipmentReviewObserver",
+        "--invoke-member",
+        "ApplySafeArea",
+        "--args-json",
+        "[true]"
+      ],
+      "actualReturn": "[0.0,0.0333333351,1.0,0.9166667]"
+    },
+    {
+      "utc": "2026-12-07T12:53:59.889351+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "MiniwowChapterProbe",
+        "--invoke-member",
+        "ClickButton",
+        "--args-json",
+        "[\"ForgeClick\"]"
+      ],
+      "actualReturn": "True"
+    },
+    {
+      "utc": "2026-12-07T12:54:01.880701+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "EquipmentReviewObserver",
+        "--invoke-member",
+        "ApplySafeArea",
+        "--args-json",
+        "[false]"
+      ],
+      "actualReturn": "[0.0,0.0,1.0,1.0]"
+    },
+    {
+      "utc": "2026-12-07T12:54:02.016462+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "MiniwowChapterProbe",
+        "--invoke-member",
+        "ClickButton",
+        "--args-json",
+        "[\"ForgeClick\"]"
+      ],
+      "actualReturn": "True"
+    },
+    {
+      "utc": "2026-12-07T12:54:03.771111+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "EquipmentReviewObserver",
+        "--invoke-member",
+        "ApplySafeArea",
+        "--args-json",
+        "[true]"
+      ],
+      "actualReturn": "[0.0,0.0266666673,1.0,0.933333337]"
+    },
+    {
+      "utc": "2026-12-07T12:54:04.137875+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "MiniwowChapterProbe",
+        "--invoke-member",
+        "ClickButton",
+        "--args-json",
+        "[\"ForgeClick\"]"
+      ],
+      "actualReturn": "True"
+    },
+    {
+      "utc": "2026-12-07T12:54:06.095953+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "EquipmentReviewObserver",
+        "--invoke-member",
+        "ApplySafeArea",
+        "--args-json",
+        "[false]"
+      ],
+      "actualReturn": "[0.0,0.0,1.0,1.0]"
+    },
+    {
+      "utc": "2026-12-07T12:54:06.218962+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "MiniwowChapterProbe",
+        "--invoke-member",
+        "ClickButton",
+        "--args-json",
+        "[\"ForgeClick\"]"
+      ],
+      "actualReturn": "True"
+    },
+    {
+      "utc": "2026-12-07T12:54:07.857758+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "EquipmentReviewObserver",
+        "--invoke-member",
+        "ApplySafeArea",
+        "--args-json",
+        "[false]"
+      ],
+      "actualReturn": "[0.0,0.0,1.0,1.0]"
+    },
+    {
+      "utc": "2026-12-07T12:54:08.001167+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "MiniwowChapterProbe",
+        "--invoke-member",
+        "ClickButton",
+        "--args-json",
+        "[\"ForgeClick\"]"
+      ],
+      "actualReturn": "True"
+    },
+    {
+      "utc": "2026-12-07T12:54:10.169658+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "EquipmentReviewObserver",
+        "--invoke-member",
+        "ApplySafeArea",
+        "--args-json",
+        "[false]"
+      ],
+      "actualReturn": "[0.0,0.0,1.0,1.0]"
+    },
+    {
+      "utc": "2026-12-07T12:57:44.392572+00:00",
+      "args": [
+        "call",
+        "--invoke-type",
+        "MiniwowChapterProbe",
+        "--invoke-member",
+        "ClickButton",
+        "--args-json",
+        "[\"ForgeClick\"]"
+      ],
+      "actualReturn": "True"
+    }
+  ],
+  "nativeGeometryFiles": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/006-actual-original-condition-geometry-1920-safe.json",
+      "sha256": "aac4b610d624b7c20cebd0af9649f3dbe40618b74d7af4f69b88c0bc1f3a0f23"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/009-actual-original-condition-geometry-2400-full.json",
+      "sha256": "2a9fd9a11fddec3f93d1704ee23f573fab3624b70f2f741e9eb962ef0e3cc16c"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/012-actual-original-condition-geometry-2400-safe.json",
+      "sha256": "34533217a32b8a127855be0530c27713fdc7cf5b73935c006ba1b0e7877734a9"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/015-actual-original-condition-geometry-2160-full.json",
+      "sha256": "cd2f685f25c490730e7d529d9373bbff9bd2d6304caa27d05ff7469f8b888fe4"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/018-actual-original-condition-geometry-2340-full.json",
+      "sha256": "01f8875e0b34355300adb52a4fdc0428b780af2d32269710a6690bd54d0f0bce"
+    }
+  ],
+  "ComputerUse": false,
+  "UnityOperatedByThisIndex": false
+}

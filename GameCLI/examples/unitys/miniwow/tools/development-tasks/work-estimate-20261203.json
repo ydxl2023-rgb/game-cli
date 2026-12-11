@@ -1,0 +1,347 @@
+{
+  "asOf": "2026-12-03",
+  "estimateKind": "planning judgment, not measured task throughput",
+  "unit": "有效工程工时（实现/原资源接入/调试/范围相符验证）；不是模型运行钟表时间",
+  "scope": "现有本地产品规则下114章主线可玩；首章已签收范围复用，旧M0～M2剩余通用化缺口分摊到对应能力增量",
+  "taskDefinitionSHA256": "8bffcbd1304e650339789140367f1a81a1e004444d065e1341e16812830649af",
+  "phases": [
+    {
+      "name": "第二至六章能力与验收",
+      "tasks": [
+        "MW-026",
+        "MW-027",
+        "MW-028",
+        "MW-029",
+        "MW-030",
+        "MW-031"
+      ],
+      "lowHours": 62,
+      "highHours": 116
+    },
+    {
+      "name": "第七至十四章能力与内容",
+      "tasks": [
+        "MW-032",
+        "MW-033",
+        "MW-034",
+        "MW-035",
+        "MW-036",
+        "MW-037",
+        "MW-038",
+        "MW-039",
+        "MW-040",
+        "MW-041",
+        "MW-054"
+      ],
+      "lowHours": 105,
+      "highHours": 200
+    },
+    {
+      "name": "第十五至二十六章新模式",
+      "tasks": [
+        "MW-042",
+        "MW-043",
+        "MW-044",
+        "MW-045",
+        "MW-046",
+        "MW-047",
+        "MW-055"
+      ],
+      "lowHours": 76,
+      "highHours": 152
+    },
+    {
+      "name": "第二十七至四十章领地与内容",
+      "tasks": [
+        "MW-048",
+        "MW-049",
+        "MW-050",
+        "MW-056"
+      ],
+      "lowHours": 76,
+      "highHours": 152
+    },
+    {
+      "name": "第四十一至113章打造与批量内容",
+      "tasks": [
+        "MW-051",
+        "MW-052"
+      ],
+      "lowHours": 40,
+      "highHours": 80
+    },
+    {
+      "name": "第114章与最终整合验收",
+      "tasks": [
+        "MW-053",
+        "MW-057"
+      ],
+      "lowHours": 36,
+      "highHours": 64
+    }
+  ],
+  "baseHours": [
+    395,
+    764
+  ],
+  "contingencyRate": 0.2,
+  "hoursIncludingContingency": [
+    474.0,
+    916.8
+  ],
+  "calendarScenario": {
+    "effectiveHoursPerWeek": 40,
+    "weeksRoundedUp": [
+      12,
+      23
+    ],
+    "note": "只有持续投入40个有效工时/周时适用；AI连续执行效率须由后续实际工单校准，不能直接按24小时运行折算。"
+  },
+  "assumptions": [
+    "继续复用当前Oathx/CLI、现有系统和已提取原作资源。",
+    "采用已确认的本地规则；未取得原服公式的地方补证/明确产品差异。",
+    "UI按锚点、伸缩和代表屏幕检查，按改动范围复验。",
+    "重复数值/章节批量处理；能力工单覆盖代表内容，内容批次不重复计整套系统开发。",
+    "资源缺失、参考规则冲突和回归返工由20%余量先作预算；重大新增模式或资产重制另估。"
+  ],
+  "exclusions": [
+    "原作线上后端、真人匹配和在线社交服务",
+    "真实支付/商业化全链路",
+    "全部主线之外的宠物、书籍、遗物和运营系统",
+    "全资产重新制作、全VFX像素一致、全面设备兼容与上架认证"
+  ],
+  "recalibration": "MW-027～029完成后，用新增能力、原资源接入和验收的真实有效耗时分别校准，不把当前参考研究/文档时间当成实现吞吐。",
+  "tasks": [
+    {
+      "id": "MW-026",
+      "title": "实现第二章收入和常规招募",
+      "lowHours": 4,
+      "highHours": 8
+    },
+    {
+      "id": "MW-027",
+      "title": "补齐村庄升级、重复招募与多关卡能力并验证第三章",
+      "lowHours": 12,
+      "highHours": 24
+    },
+    {
+      "id": "MW-028",
+      "title": "补齐随机副本、税金与装备交易能力并验证第四章",
+      "lowHours": 20,
+      "highHours": 36
+    },
+    {
+      "id": "MW-029",
+      "title": "补齐装备人数、阵容扩容与关卡配置能力并验证第五至六章",
+      "lowHours": 16,
+      "highHours": 28
+    },
+    {
+      "id": "MW-030",
+      "title": "维护按任务首次出现排序的能力清单与内容批次",
+      "lowHours": 2,
+      "highHours": 4
+    },
+    {
+      "id": "MW-031",
+      "title": "验收前六章与跨模式恢复",
+      "lowHours": 8,
+      "highHours": 16
+    },
+    {
+      "id": "MW-032",
+      "title": "补齐区域探索经验与等级能力",
+      "lowHours": 20,
+      "highHours": 36
+    },
+    {
+      "id": "MW-033",
+      "title": "补齐建筑通用升级与绿品制造交易",
+      "lowHours": 16,
+      "highHours": 28
+    },
+    {
+      "id": "MW-034",
+      "title": "接入裁缝与首饰及装备部位扩展",
+      "lowHours": 12,
+      "highHours": 24
+    },
+    {
+      "id": "MW-035",
+      "title": "补齐英雄升星与技能属性变化",
+      "lowHours": 12,
+      "highHours": 24
+    },
+    {
+      "id": "MW-036",
+      "title": "接入礼包查看入口与真实页面",
+      "lowHours": 3,
+      "highHours": 6
+    },
+    {
+      "id": "MW-037",
+      "title": "接入每日任务页面与入口",
+      "lowHours": 6,
+      "highHours": 12
+    },
+    {
+      "id": "MW-038",
+      "title": "补齐集市免费商品与限购刷新",
+      "lowHours": 4,
+      "highHours": 8
+    },
+    {
+      "id": "MW-039",
+      "title": "接入七日签到与周期奖励",
+      "lowHours": 6,
+      "highHours": 10
+    },
+    {
+      "id": "MW-040",
+      "title": "接入成长试炼与进度奖励",
+      "lowHours": 6,
+      "highHours": 12
+    },
+    {
+      "id": "MW-041",
+      "title": "补齐探索区域切换与开放关系",
+      "lowHours": 8,
+      "highHours": 16
+    },
+    {
+      "id": "MW-042",
+      "title": "接入竞技场挑战与累计次数",
+      "lowHours": 16,
+      "highHours": 32
+    },
+    {
+      "id": "MW-043",
+      "title": "接入圣印塔逐层挑战",
+      "lowHours": 12,
+      "highHours": 24
+    },
+    {
+      "id": "MW-044",
+      "title": "接入圣印装配与属性生效",
+      "lowHours": 12,
+      "highHours": 24
+    },
+    {
+      "id": "MW-045",
+      "title": "补齐圣印强化与消耗规则",
+      "lowHours": 6,
+      "highHours": 12
+    },
+    {
+      "id": "MW-046",
+      "title": "扩展区域品质副本并接入搜索",
+      "lowHours": 8,
+      "highHours": 16
+    },
+    {
+      "id": "MW-047",
+      "title": "接入圣印塔扫荡资格与结算",
+      "lowHours": 6,
+      "highHours": 12
+    },
+    {
+      "id": "MW-048",
+      "title": "接入领地资源点与首次采集",
+      "lowHours": 20,
+      "highHours": 40
+    },
+    {
+      "id": "MW-049",
+      "title": "扩展领地采集并接入秘境与战役",
+      "lowHours": 20,
+      "highHours": 40
+    },
+    {
+      "id": "MW-050",
+      "title": "接入领地祝福与抢夺",
+      "lowHours": 16,
+      "highHours": 32
+    },
+    {
+      "id": "MW-051",
+      "title": "核对并接入中后期打造机制",
+      "lowHours": 8,
+      "highHours": 16
+    },
+    {
+      "id": "MW-052",
+      "title": "分批配置并验收第四十一至113章内容",
+      "lowHours": 32,
+      "highHours": 64
+    },
+    {
+      "id": "MW-053",
+      "title": "接入末章助威及独立次数口径",
+      "lowHours": 12,
+      "highHours": 24
+    },
+    {
+      "id": "MW-054",
+      "title": "配置并验收第七至十四章内容",
+      "lowHours": 12,
+      "highHours": 24
+    },
+    {
+      "id": "MW-055",
+      "title": "配置并验收第十五至二十六章内容",
+      "lowHours": 16,
+      "highHours": 32
+    },
+    {
+      "id": "MW-056",
+      "title": "配置并验收第二十七至四十章内容",
+      "lowHours": 20,
+      "highHours": 40
+    },
+    {
+      "id": "MW-057",
+      "title": "验收全主线能力覆盖与最终章界",
+      "lowHours": 24,
+      "highHours": 40
+    }
+  ],
+  "parallelScenarios": [
+    {
+      "effectiveSeats": 1,
+      "capacityHoursPerWeek": 40,
+      "capacityAllowance": 1,
+      "estimatedWeeks": [
+        12,
+        23
+      ]
+    },
+    {
+      "effectiveSeats": 2,
+      "capacityHoursPerWeek": 80,
+      "capacityAllowance": 0.85,
+      "estimatedWeeks": [
+        7,
+        14
+      ]
+    },
+    {
+      "effectiveSeats": 3,
+      "capacityHoursPerWeek": 120,
+      "capacityAllowance": 0.75,
+      "estimatedWeeks": [
+        6,
+        11
+      ]
+    }
+  ],
+  "parallelEstimateBasis": "按总有效工时474～916.8，考虑接口/集成/共享Editor排队的计划容量系数折算；系数为预算假设，并非实测提速或承诺。",
+  "parallelChildEffortIncludedIn": {
+    "MW-058": "MW-027",
+    "MW-059": "MW-027",
+    "MW-060": "MW-027",
+    "MW-061": "MW-028",
+    "MW-062": "MW-028",
+    "MW-063": "MW-029"
+  },
+  "taskDefinitionSHA256AfterParallelRevision": "0d87f0cedf7e3fa0c736087559ff0b64b5ace4a0ef895f163dae1a40c60eb7c0"
+}

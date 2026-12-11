@@ -1,0 +1,44 @@
+{
+  "candidate": "063-v5-unity-null",
+  "files": [
+    {
+      "source": "D:\\sv_client\\miniwow-mw-a\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Editor\\MiniwowBattleDeploymentSetup.cs",
+      "target": "client/Assets/Editor/MiniwowBattleDeploymentSetup.cs",
+      "sha256": "810ea7bffc9b96a3333568cf8fbb60203d540cb25087e4bd1131718724bdced0",
+      "baselineSha256": "c974bed016e493c44bd5890e0d177df026df1a1ef41aa7514588f7828ef32df8"
+    }
+  ],
+  "changes": [
+    {
+      "variable": "ui",
+      "get": "root.GetComponent<UIBattleDeployment>()",
+      "add": "root.AddComponent<UIBattleDeployment>()"
+    },
+    {
+      "variable": "surface",
+      "get": "viewport.GetComponent<Image>()",
+      "add": "viewport.AddComponent<Image>()"
+    },
+    {
+      "variable": "grid",
+      "get": "viewport.GetComponent<FancyGridScrollView>()",
+      "add": "viewport.AddComponent<FancyGridScrollView>()"
+    },
+    {
+      "variable": "outline",
+      "get": "target.GetComponent<Outline>()",
+      "add": "target.gameObject.AddComponent<Outline>()"
+    },
+    {
+      "variable": "button",
+      "get": "root.GetComponent<Button>()",
+      "add": "root.AddComponent<Button>()"
+    },
+    {
+      "variable": "surface",
+      "get": "root.GetComponent<Image>()",
+      "add": "root.AddComponent<Image>()"
+    }
+  ],
+  "scope": "Six Unity GetComponent ?? AddComponent acquisitions only; nullable/JToken coalescing, all runtime business code and all59 resource inputs unchanged."
+}

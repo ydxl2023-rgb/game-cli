@@ -1,0 +1,177 @@
+{
+  "source": "extracted-resources/webdata/Il2CppData/Metadata/global-metadata.dat",
+  "sha256": "7787fcadf63944d2107ffb9a71fe322445084c6399ef9a5aa79b29b1a617bc47",
+  "metadataVersion": 31,
+  "typesCount": 8728,
+  "imagesCount": 76,
+  "methodBodiesPresent": false,
+  "types": [
+    {
+      "index": 8191,
+      "name": "BezierCurveData",
+      "namespace": "",
+      "assembly": "Zombie.Framework.dll",
+      "fields": [
+        {
+          "name": "name",
+          "typeIndex": 19856,
+          "token": "0x4000002"
+        },
+        {
+          "name": "length",
+          "typeIndex": 19472,
+          "token": "0x4000003"
+        },
+        {
+          "name": "step",
+          "typeIndex": 19472,
+          "token": "0x4000004"
+        },
+        {
+          "name": "points",
+          "typeIndex": 12019,
+          "token": "0x4000005"
+        }
+      ],
+      "methods": [
+        {
+          "name": ".ctor",
+          "parameterCount": 0,
+          "token": "0x6000002"
+        }
+      ]
+    },
+    {
+      "index": 8220,
+      "name": "CurveSampler",
+      "namespace": "Zombie",
+      "assembly": "Zombie.Framework.dll",
+      "fields": [
+        {
+          "name": "preDir",
+          "typeIndex": 21297,
+          "token": "0x4000068"
+        },
+        {
+          "name": "curDir",
+          "typeIndex": 21297,
+          "token": "0x4000069"
+        },
+        {
+          "name": "percent",
+          "typeIndex": 19469,
+          "token": "0x400006a"
+        },
+        {
+          "name": "finished",
+          "typeIndex": 13175,
+          "token": "0x400006b"
+        }
+      ],
+      "methods": [
+        {
+          "name": ".ctor",
+          "parameterCount": 0,
+          "token": "0x6000075"
+        },
+        {
+          "name": "Reset",
+          "parameterCount": 0,
+          "token": "0x6000076"
+        },
+        {
+          "name": "JumpPercentForTick",
+          "parameterCount": 1,
+          "token": "0x6000077"
+        },
+        {
+          "name": "Tick",
+          "parameterCount": 3,
+          "token": "0x6000078"
+        },
+        {
+          "name": "Sample",
+          "parameterCount": 4,
+          "token": "0x6000079"
+        },
+        {
+          "name": "SmoothSample",
+          "parameterCount": 5,
+          "token": "0x600007a"
+        }
+      ]
+    },
+    {
+      "index": 8221,
+      "name": "SecondBezierCurve",
+      "namespace": "Zombie",
+      "assembly": "Zombie.Framework.dll",
+      "fields": [
+        {
+          "name": "p0",
+          "typeIndex": 21297,
+          "token": "0x400006c"
+        },
+        {
+          "name": "p1",
+          "typeIndex": 21297,
+          "token": "0x400006d"
+        },
+        {
+          "name": "p2",
+          "typeIndex": 21297,
+          "token": "0x400006e"
+        },
+        {
+          "name": "percent",
+          "typeIndex": 19469,
+          "token": "0x400006f"
+        },
+        {
+          "name": "finished",
+          "typeIndex": 13175,
+          "token": "0x4000070"
+        }
+      ],
+      "methods": [
+        {
+          "name": ".ctor",
+          "parameterCount": 0,
+          "token": "0x600007b"
+        },
+        {
+          "name": "Reset",
+          "parameterCount": 0,
+          "token": "0x600007c"
+        },
+        {
+          "name": "SetPoints",
+          "parameterCount": 3,
+          "token": "0x600007d"
+        },
+        {
+          "name": "JumpPercentForTick",
+          "parameterCount": 1,
+          "token": "0x600007e"
+        },
+        {
+          "name": "Tick",
+          "parameterCount": 2,
+          "token": "0x600007f"
+        },
+        {
+          "name": "Sample",
+          "parameterCount": 1,
+          "token": "0x6000080"
+        }
+      ]
+    }
+  ],
+  "managedInputs": [
+    "hotupdate.dll",
+    "mscorlib.dll",
+    "system.core.dll",
+    "system.dll",
+    "unitask.dll"
+  ]
+}

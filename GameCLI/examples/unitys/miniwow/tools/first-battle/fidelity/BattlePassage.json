@@ -1,0 +1,3560 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIBattlePassage",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 2400
+  },
+  "nodes": [
+    {
+      "id": "UIBattlePassage",
+      "name": "UIBattlePassage",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 2400
+      },
+      "children": [
+        {
+          "id": "Gather",
+          "name": "Gather",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 2400
+          },
+          "children": [
+            {
+              "id": "Circle1",
+              "name": "Circle1",
+              "element": "Image",
+              "rect": {
+                "x": 277.5,
+                "y": 910.5,
+                "width": 375.0,
+                "height": 195.0
+              },
+              "children": []
+            },
+            {
+              "id": "CircleLabel1",
+              "name": "CircleLabel1",
+              "element": "Image",
+              "rect": {
+                "x": 410,
+                "y": 1003,
+                "width": 110,
+                "height": 45
+              },
+              "children": []
+            },
+            {
+              "id": "HeroAnchor1",
+              "name": "HeroAnchor1",
+              "element": "Container",
+              "rect": {
+                "x": 393,
+                "y": 1040,
+                "width": 2,
+                "height": 2
+              },
+              "children": []
+            },
+            {
+              "id": "Circle2",
+              "name": "Circle2",
+              "element": "Image",
+              "rect": {
+                "x": 54.5,
+                "y": 1077.5,
+                "width": 375.0,
+                "height": 195.0
+              },
+              "children": []
+            },
+            {
+              "id": "CircleLabel2",
+              "name": "CircleLabel2",
+              "element": "Image",
+              "rect": {
+                "x": 187,
+                "y": 1170,
+                "width": 110,
+                "height": 45
+              },
+              "children": []
+            },
+            {
+              "id": "HeroAnchor2",
+              "name": "HeroAnchor2",
+              "element": "Container",
+              "rect": {
+                "x": 170,
+                "y": 1207,
+                "width": 2,
+                "height": 2
+              },
+              "children": []
+            },
+            {
+              "id": "Circle3",
+              "name": "Circle3",
+              "element": "Image",
+              "rect": {
+                "x": 447.5,
+                "y": 1077.5,
+                "width": 375.0,
+                "height": 195.0
+              },
+              "children": []
+            },
+            {
+              "id": "CircleLabel3",
+              "name": "CircleLabel3",
+              "element": "Image",
+              "rect": {
+                "x": 580,
+                "y": 1170,
+                "width": 110,
+                "height": 45
+              },
+              "children": []
+            },
+            {
+              "id": "HeroAnchor3",
+              "name": "HeroAnchor3",
+              "element": "Container",
+              "rect": {
+                "x": 563,
+                "y": 1207,
+                "width": 2,
+                "height": 2
+              },
+              "children": []
+            },
+            {
+              "id": "Portal",
+              "name": "Portal",
+              "element": "Image",
+              "rect": {
+                "x": 585.0,
+                "y": 612.0,
+                "width": 531.0,
+                "height": 615.0
+              },
+              "children": []
+            },
+            {
+              "id": "PortalNameBacking",
+              "name": "PortalNameBacking",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 753.0,
+                "y": 619.5,
+                "width": 192.0,
+                "height": 60.0
+              }
+            },
+            {
+              "id": "PortalName",
+              "name": "PortalName",
+              "element": "Text",
+              "rect": {
+                "x": 753.0,
+                "y": 619.5,
+                "width": 192.0,
+                "height": 60.0
+              },
+              "children": [],
+              "text": {
+                "content": "传送门",
+                "fontSize": 40,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "GatherPanel",
+              "name": "GatherPanel",
+              "element": "Container",
+              "rect": {
+                "x": 0.0,
+                "y": 1533.0,
+                "width": 1080.0,
+                "height": 867.0
+              },
+              "children": [
+                {
+                  "id": "GatherBacking",
+                  "name": "GatherBacking",
+                  "element": "Image",
+                  "rect": {
+                    "x": 0.0,
+                    "y": 1533.0,
+                    "width": 1080.0,
+                    "height": 867.0
+                  },
+                  "children": []
+                },
+                {
+                  "id": "GatherStatus",
+                  "name": "GatherStatus",
+                  "element": "Text",
+                  "rect": {
+                    "x": 279.0,
+                    "y": 1570.5,
+                    "width": 540.0,
+                    "height": 51.0
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 36,
+                    "color": "#221004",
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "id": "DepartClick",
+                  "name": "DepartClick",
+                  "element": "Button",
+                  "rect": {
+                    "x": 282.0,
+                    "y": 2089.5,
+                    "width": 514.5,
+                    "height": 264.0
+                  },
+                  "children": []
+                },
+                {
+                  "id": "GatherBack",
+                  "name": "GatherBack",
+                  "element": "Button",
+                  "rect": {
+                    "x": 30.0,
+                    "y": 2196.0,
+                    "width": 174.0,
+                    "height": 144.0
+                  },
+                  "children": []
+                },
+                {
+                  "id": "GatherTeamGroup0",
+                  "name": "GatherTeamGroup0",
+                  "element": "Container",
+                  "children": [
+                    {
+                      "id": "GatherCard0",
+                      "name": "GatherCard0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 33.0,
+                        "y": 1675.5,
+                        "width": 328.5,
+                        "height": 270.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "GatherHeader0",
+                      "name": "GatherHeader0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 33.0,
+                        "y": 1636.5,
+                        "width": 328.5,
+                        "height": 93.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "GatherTeam0",
+                      "name": "GatherTeam0",
+                      "element": "Text",
+                      "rect": {
+                        "x": 139.5,
+                        "y": 1644.0,
+                        "width": 121.5,
+                        "height": 63.0
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 45,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    },
+                    {
+                      "id": "GatherProfessionCell0_0",
+                      "name": "GatherProfessionCell0_0",
+                      "element": "Button",
+                      "rect": {
+                        "x": 33.0,
+                        "y": 1951.5,
+                        "width": 105.0,
+                        "height": 49.5
+                      },
+                      "children": [
+                        {
+                          "id": "GatherProfessionText0_0",
+                          "name": "GatherProfessionText0_0",
+                          "element": "Text",
+                          "children": [],
+                          "rect": {
+                            "x": 33.0,
+                            "y": 1951.5,
+                            "width": 105.0,
+                            "height": 49.5
+                          },
+                          "text": {
+                            "content": "坦克",
+                            "fontSize": 30,
+                            "color": "#602706",
+                            "alignment": "center"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "GatherProfessionCell0_1",
+                      "name": "GatherProfessionCell0_1",
+                      "element": "Button",
+                      "rect": {
+                        "x": 144.0,
+                        "y": 1951.5,
+                        "width": 105.0,
+                        "height": 49.5
+                      },
+                      "children": [
+                        {
+                          "id": "GatherProfessionText0_1",
+                          "name": "GatherProfessionText0_1",
+                          "element": "Text",
+                          "children": [],
+                          "rect": {
+                            "x": 144.0,
+                            "y": 1951.5,
+                            "width": 105.0,
+                            "height": 49.5
+                          },
+                          "text": {
+                            "content": "输出",
+                            "fontSize": 30,
+                            "color": "#602706",
+                            "alignment": "center"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "GatherProfessionCell0_2",
+                      "name": "GatherProfessionCell0_2",
+                      "element": "Button",
+                      "rect": {
+                        "x": 255.0,
+                        "y": 1951.5,
+                        "width": 105.0,
+                        "height": 49.5
+                      },
+                      "children": [
+                        {
+                          "id": "GatherProfessionText0_2",
+                          "name": "GatherProfessionText0_2",
+                          "element": "Text",
+                          "children": [],
+                          "rect": {
+                            "x": 255.0,
+                            "y": 1951.5,
+                            "width": 105.0,
+                            "height": 49.5
+                          },
+                          "text": {
+                            "content": "治疗",
+                            "fontSize": 30,
+                            "color": "#602706",
+                            "alignment": "center"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "GatherRoles0",
+                      "name": "GatherRoles0",
+                      "element": "Text",
+                      "rect": {
+                        "x": 33.0,
+                        "y": 1951.5,
+                        "width": 328.5,
+                        "height": 49.5
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 33,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    },
+                    {
+                      "id": "Slot0_0",
+                      "name": "Slot0_0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 57.0,
+                        "y": 1747.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot0_1",
+                      "name": "Slot0_1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 156.0,
+                        "y": 1747.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot0_2",
+                      "name": "Slot0_2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 253.5,
+                        "y": 1747.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot0_3",
+                      "name": "Slot0_3",
+                      "element": "Image",
+                      "rect": {
+                        "x": 102.0,
+                        "y": 1843.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot0_4",
+                      "name": "Slot0_4",
+                      "element": "Image",
+                      "rect": {
+                        "x": 205.5,
+                        "y": 1843.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot0_5",
+                      "name": "Slot0_5",
+                      "element": "Image",
+                      "rect": {
+                        "x": 290,
+                        "y": 1841,
+                        "width": 0,
+                        "height": 0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "GatherPowerGlow0",
+                      "name": "GatherPowerGlow0",
+                      "element": "Image",
+                      "children": [],
+                      "rect": {
+                        "x": -4.5,
+                        "y": 1989.0,
+                        "width": 405.0,
+                        "height": 97.5
+                      }
+                    },
+                    {
+                      "id": "GatherPowerIcon0",
+                      "name": "GatherPowerIcon0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 109.5,
+                        "y": 2020.5,
+                        "width": 43.5,
+                        "height": 42.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "GatherPower0",
+                      "name": "GatherPower0",
+                      "element": "Text",
+                      "rect": {
+                        "x": 160.5,
+                        "y": 2005.5,
+                        "width": 130.5,
+                        "height": 63.0
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 45,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    },
+                    {
+                      "id": "GatherHeadIcon0",
+                      "name": "GatherHeadIcon0",
+                      "element": "Container",
+                      "children": [
+                        {
+                          "id": "GatherHeadFrame0",
+                          "name": "GatherHeadFrame0",
+                          "element": "Image",
+                          "children": [],
+                          "rect": {
+                            "x": 51.0,
+                            "y": 1741.5,
+                            "width": 96.0,
+                            "height": 96.0
+                          }
+                        },
+                        {
+                          "id": "Member0",
+                          "name": "Member0",
+                          "element": "Image",
+                          "rect": {
+                            "x": 51.0,
+                            "y": 1741.5,
+                            "width": 96.0,
+                            "height": 96.0
+                          },
+                          "children": []
+                        }
+                      ],
+                      "rect": {
+                        "x": 51.0,
+                        "y": 1741.5,
+                        "width": 96.0,
+                        "height": 96.0
+                      }
+                    },
+                    {
+                      "id": "GatherLevelShield0",
+                      "name": "GatherLevelShield0",
+                      "element": "Image",
+                      "children": [],
+                      "rect": {
+                        "x": 109.5,
+                        "y": 1798.5,
+                        "width": 34.5,
+                        "height": 34.5
+                      }
+                    },
+                    {
+                      "id": "GatherLevel0",
+                      "name": "GatherLevel0",
+                      "element": "Text",
+                      "children": [],
+                      "rect": {
+                        "x": 100.5,
+                        "y": 1795.5,
+                        "width": 54.0,
+                        "height": 36.0
+                      },
+                      "text": {
+                        "content": "1",
+                        "fontSize": 24,
+                        "color": "#FFFFFF",
+                        "alignment": "center"
+                      }
+                    }
+                  ],
+                  "rect": {
+                    "x": 33.0,
+                    "y": 1636.5,
+                    "width": 328.5,
+                    "height": 444.0
+                  }
+                },
+                {
+                  "id": "GatherTeamGroup1",
+                  "name": "GatherTeamGroup1",
+                  "element": "Container",
+                  "children": [
+                    {
+                      "id": "GatherCard1",
+                      "name": "GatherCard1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 379.5,
+                        "y": 1675.5,
+                        "width": 328.5,
+                        "height": 270.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "GatherHeader1",
+                      "name": "GatherHeader1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 379.5,
+                        "y": 1636.5,
+                        "width": 328.5,
+                        "height": 93.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "GatherTeam1",
+                      "name": "GatherTeam1",
+                      "element": "Text",
+                      "rect": {
+                        "x": 486.0,
+                        "y": 1644.0,
+                        "width": 121.5,
+                        "height": 63.0
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 45,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    },
+                    {
+                      "id": "GatherProfessionCell1_0",
+                      "name": "GatherProfessionCell1_0",
+                      "element": "Button",
+                      "rect": {
+                        "x": 379.5,
+                        "y": 1951.5,
+                        "width": 105.0,
+                        "height": 49.5
+                      },
+                      "children": [
+                        {
+                          "id": "GatherProfessionText1_0",
+                          "name": "GatherProfessionText1_0",
+                          "element": "Text",
+                          "children": [],
+                          "rect": {
+                            "x": 379.5,
+                            "y": 1951.5,
+                            "width": 105.0,
+                            "height": 49.5
+                          },
+                          "text": {
+                            "content": "坦克",
+                            "fontSize": 30,
+                            "color": "#602706",
+                            "alignment": "center"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "GatherProfessionCell1_1",
+                      "name": "GatherProfessionCell1_1",
+                      "element": "Button",
+                      "rect": {
+                        "x": 490.5,
+                        "y": 1951.5,
+                        "width": 105.0,
+                        "height": 49.5
+                      },
+                      "children": [
+                        {
+                          "id": "GatherProfessionText1_1",
+                          "name": "GatherProfessionText1_1",
+                          "element": "Text",
+                          "children": [],
+                          "rect": {
+                            "x": 490.5,
+                            "y": 1951.5,
+                            "width": 105.0,
+                            "height": 49.5
+                          },
+                          "text": {
+                            "content": "输出",
+                            "fontSize": 30,
+                            "color": "#602706",
+                            "alignment": "center"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "GatherProfessionCell1_2",
+                      "name": "GatherProfessionCell1_2",
+                      "element": "Button",
+                      "rect": {
+                        "x": 601.5,
+                        "y": 1951.5,
+                        "width": 105.0,
+                        "height": 49.5
+                      },
+                      "children": [
+                        {
+                          "id": "GatherProfessionText1_2",
+                          "name": "GatherProfessionText1_2",
+                          "element": "Text",
+                          "children": [],
+                          "rect": {
+                            "x": 601.5,
+                            "y": 1951.5,
+                            "width": 105.0,
+                            "height": 49.5
+                          },
+                          "text": {
+                            "content": "治疗",
+                            "fontSize": 30,
+                            "color": "#602706",
+                            "alignment": "center"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "GatherRoles1",
+                      "name": "GatherRoles1",
+                      "element": "Text",
+                      "rect": {
+                        "x": 379.5,
+                        "y": 1951.5,
+                        "width": 328.5,
+                        "height": 49.5
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 33,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    },
+                    {
+                      "id": "Slot1_0",
+                      "name": "Slot1_0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 403.5,
+                        "y": 1747.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot1_1",
+                      "name": "Slot1_1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 502.5,
+                        "y": 1747.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot1_2",
+                      "name": "Slot1_2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 600.0,
+                        "y": 1747.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot1_3",
+                      "name": "Slot1_3",
+                      "element": "Image",
+                      "rect": {
+                        "x": 448.5,
+                        "y": 1843.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot1_4",
+                      "name": "Slot1_4",
+                      "element": "Image",
+                      "rect": {
+                        "x": 552.0,
+                        "y": 1843.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot1_5",
+                      "name": "Slot1_5",
+                      "element": "Image",
+                      "rect": {
+                        "x": 640,
+                        "y": 1841,
+                        "width": 0,
+                        "height": 0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "GatherPowerGlow1",
+                      "name": "GatherPowerGlow1",
+                      "element": "Image",
+                      "children": [],
+                      "rect": {
+                        "x": 342.0,
+                        "y": 1989.0,
+                        "width": 405.0,
+                        "height": 97.5
+                      }
+                    },
+                    {
+                      "id": "GatherPowerIcon1",
+                      "name": "GatherPowerIcon1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 456.0,
+                        "y": 2020.5,
+                        "width": 43.5,
+                        "height": 42.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "GatherPower1",
+                      "name": "GatherPower1",
+                      "element": "Text",
+                      "rect": {
+                        "x": 507.0,
+                        "y": 2005.5,
+                        "width": 130.5,
+                        "height": 63.0
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 45,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    },
+                    {
+                      "id": "GatherHeadIcon1",
+                      "name": "GatherHeadIcon1",
+                      "element": "Container",
+                      "children": [
+                        {
+                          "id": "GatherHeadFrame1",
+                          "name": "GatherHeadFrame1",
+                          "element": "Image",
+                          "children": [],
+                          "rect": {
+                            "x": 397.5,
+                            "y": 1741.5,
+                            "width": 96.0,
+                            "height": 96.0
+                          }
+                        },
+                        {
+                          "id": "Member1",
+                          "name": "Member1",
+                          "element": "Image",
+                          "rect": {
+                            "x": 397.5,
+                            "y": 1741.5,
+                            "width": 96.0,
+                            "height": 96.0
+                          },
+                          "children": []
+                        }
+                      ],
+                      "rect": {
+                        "x": 397.5,
+                        "y": 1741.5,
+                        "width": 96.0,
+                        "height": 96.0
+                      }
+                    },
+                    {
+                      "id": "GatherLevelShield1",
+                      "name": "GatherLevelShield1",
+                      "element": "Image",
+                      "children": [],
+                      "rect": {
+                        "x": 456.0,
+                        "y": 1798.5,
+                        "width": 34.5,
+                        "height": 34.5
+                      }
+                    },
+                    {
+                      "id": "GatherLevel1",
+                      "name": "GatherLevel1",
+                      "element": "Text",
+                      "children": [],
+                      "rect": {
+                        "x": 447.0,
+                        "y": 1795.5,
+                        "width": 54.0,
+                        "height": 36.0
+                      },
+                      "text": {
+                        "content": "1",
+                        "fontSize": 24,
+                        "color": "#FFFFFF",
+                        "alignment": "center"
+                      }
+                    }
+                  ],
+                  "rect": {
+                    "x": 379.5,
+                    "y": 1636.5,
+                    "width": 328.5,
+                    "height": 444.0
+                  }
+                },
+                {
+                  "id": "GatherTeamGroup2",
+                  "name": "GatherTeamGroup2",
+                  "element": "Container",
+                  "children": [
+                    {
+                      "id": "GatherCard2",
+                      "name": "GatherCard2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 724.5,
+                        "y": 1675.5,
+                        "width": 328.5,
+                        "height": 270.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "GatherHeader2",
+                      "name": "GatherHeader2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 724.5,
+                        "y": 1636.5,
+                        "width": 328.5,
+                        "height": 93.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "GatherTeam2",
+                      "name": "GatherTeam2",
+                      "element": "Text",
+                      "rect": {
+                        "x": 831.0,
+                        "y": 1644.0,
+                        "width": 121.5,
+                        "height": 63.0
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 45,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    },
+                    {
+                      "id": "GatherProfessionCell2_0",
+                      "name": "GatherProfessionCell2_0",
+                      "element": "Button",
+                      "rect": {
+                        "x": 724.5,
+                        "y": 1951.5,
+                        "width": 105.0,
+                        "height": 49.5
+                      },
+                      "children": [
+                        {
+                          "id": "GatherProfessionText2_0",
+                          "name": "GatherProfessionText2_0",
+                          "element": "Text",
+                          "children": [],
+                          "rect": {
+                            "x": 724.5,
+                            "y": 1951.5,
+                            "width": 105.0,
+                            "height": 49.5
+                          },
+                          "text": {
+                            "content": "坦克",
+                            "fontSize": 30,
+                            "color": "#602706",
+                            "alignment": "center"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "GatherProfessionCell2_1",
+                      "name": "GatherProfessionCell2_1",
+                      "element": "Button",
+                      "rect": {
+                        "x": 835.5,
+                        "y": 1951.5,
+                        "width": 105.0,
+                        "height": 49.5
+                      },
+                      "children": [
+                        {
+                          "id": "GatherProfessionText2_1",
+                          "name": "GatherProfessionText2_1",
+                          "element": "Text",
+                          "children": [],
+                          "rect": {
+                            "x": 835.5,
+                            "y": 1951.5,
+                            "width": 105.0,
+                            "height": 49.5
+                          },
+                          "text": {
+                            "content": "输出",
+                            "fontSize": 30,
+                            "color": "#602706",
+                            "alignment": "center"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "GatherProfessionCell2_2",
+                      "name": "GatherProfessionCell2_2",
+                      "element": "Button",
+                      "rect": {
+                        "x": 946.5,
+                        "y": 1951.5,
+                        "width": 105.0,
+                        "height": 49.5
+                      },
+                      "children": [
+                        {
+                          "id": "GatherProfessionText2_2",
+                          "name": "GatherProfessionText2_2",
+                          "element": "Text",
+                          "children": [],
+                          "rect": {
+                            "x": 946.5,
+                            "y": 1951.5,
+                            "width": 105.0,
+                            "height": 49.5
+                          },
+                          "text": {
+                            "content": "治疗",
+                            "fontSize": 30,
+                            "color": "#602706",
+                            "alignment": "center"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "GatherRoles2",
+                      "name": "GatherRoles2",
+                      "element": "Text",
+                      "rect": {
+                        "x": 724.5,
+                        "y": 1951.5,
+                        "width": 328.5,
+                        "height": 49.5
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 33,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    },
+                    {
+                      "id": "Slot2_0",
+                      "name": "Slot2_0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 748.5,
+                        "y": 1747.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot2_1",
+                      "name": "Slot2_1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 847.5,
+                        "y": 1747.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot2_2",
+                      "name": "Slot2_2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 945.0,
+                        "y": 1747.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot2_3",
+                      "name": "Slot2_3",
+                      "element": "Image",
+                      "rect": {
+                        "x": 793.5,
+                        "y": 1843.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot2_4",
+                      "name": "Slot2_4",
+                      "element": "Image",
+                      "rect": {
+                        "x": 897.0,
+                        "y": 1843.5,
+                        "width": 85.5,
+                        "height": 85.5
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "Slot2_5",
+                      "name": "Slot2_5",
+                      "element": "Image",
+                      "rect": {
+                        "x": 990,
+                        "y": 1841,
+                        "width": 0,
+                        "height": 0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "GatherPowerGlow2",
+                      "name": "GatherPowerGlow2",
+                      "element": "Image",
+                      "children": [],
+                      "rect": {
+                        "x": 687.0,
+                        "y": 1989.0,
+                        "width": 405.0,
+                        "height": 97.5
+                      }
+                    },
+                    {
+                      "id": "GatherPowerIcon2",
+                      "name": "GatherPowerIcon2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 801.0,
+                        "y": 2020.5,
+                        "width": 43.5,
+                        "height": 42.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "GatherPower2",
+                      "name": "GatherPower2",
+                      "element": "Text",
+                      "rect": {
+                        "x": 852.0,
+                        "y": 2005.5,
+                        "width": 130.5,
+                        "height": 63.0
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 45,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    },
+                    {
+                      "id": "GatherHeadIcon2",
+                      "name": "GatherHeadIcon2",
+                      "element": "Container",
+                      "children": [
+                        {
+                          "id": "GatherHeadFrame2",
+                          "name": "GatherHeadFrame2",
+                          "element": "Image",
+                          "children": [],
+                          "rect": {
+                            "x": 742.5,
+                            "y": 1741.5,
+                            "width": 96.0,
+                            "height": 96.0
+                          }
+                        },
+                        {
+                          "id": "Member2",
+                          "name": "Member2",
+                          "element": "Image",
+                          "rect": {
+                            "x": 742.5,
+                            "y": 1741.5,
+                            "width": 96.0,
+                            "height": 96.0
+                          },
+                          "children": []
+                        }
+                      ],
+                      "rect": {
+                        "x": 742.5,
+                        "y": 1741.5,
+                        "width": 96.0,
+                        "height": 96.0
+                      }
+                    },
+                    {
+                      "id": "GatherLevelShield2",
+                      "name": "GatherLevelShield2",
+                      "element": "Image",
+                      "children": [],
+                      "rect": {
+                        "x": 801.0,
+                        "y": 1798.5,
+                        "width": 34.5,
+                        "height": 34.5
+                      }
+                    },
+                    {
+                      "id": "GatherLevel2",
+                      "name": "GatherLevel2",
+                      "element": "Text",
+                      "children": [],
+                      "rect": {
+                        "x": 792.0,
+                        "y": 1795.5,
+                        "width": 54.0,
+                        "height": 36.0
+                      },
+                      "text": {
+                        "content": "1",
+                        "fontSize": 24,
+                        "color": "#FFFFFF",
+                        "alignment": "center"
+                      }
+                    }
+                  ],
+                  "rect": {
+                    "x": 724.5,
+                    "y": 1636.5,
+                    "width": 328.5,
+                    "height": 444.0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "MageAnchor",
+              "name": "MageAnchor",
+              "element": "Container",
+              "rect": {
+                "x": 1070,
+                "y": 940,
+                "width": 2,
+                "height": 2
+              },
+              "children": []
+            },
+            {
+              "id": "HeroOperation",
+              "name": "HeroOperation",
+              "element": "Container",
+              "children": [
+                {
+                  "id": "HeroOperationClose",
+                  "name": "HeroOperationClose",
+                  "element": "Button",
+                  "children": [],
+                  "rect": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1080.0,
+                    "height": 2400.0
+                  }
+                },
+                {
+                  "id": "HeroOperation_n0",
+                  "name": "HeroOperation_n0",
+                  "element": "Image",
+                  "children": [],
+                  "rect": {
+                    "x": 30.0,
+                    "y": 676.5,
+                    "width": 1018.5,
+                    "height": 787.5
+                  }
+                },
+                {
+                  "id": "HeroOperation_n5",
+                  "name": "HeroOperation_n5",
+                  "element": "Image",
+                  "children": [],
+                  "rect": {
+                    "x": 763.5,
+                    "y": 720.0,
+                    "width": 261.0,
+                    "height": 58.5
+                  }
+                },
+                {
+                  "id": "HeroOperation_n4",
+                  "name": "HeroOperation_n4",
+                  "element": "Image",
+                  "children": [],
+                  "rect": {
+                    "x": 802.5,
+                    "y": 729.0,
+                    "width": 43.5,
+                    "height": 42.0
+                  }
+                },
+                {
+                  "id": "OperatedPortrait",
+                  "name": "OperatedPortrait",
+                  "element": "Image",
+                  "children": [],
+                  "rect": {
+                    "x": 57.0,
+                    "y": 609.0,
+                    "width": 192.0,
+                    "height": 192.0
+                  }
+                },
+                {
+                  "id": "OperatedName",
+                  "name": "OperatedName",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 264.0,
+                    "y": 705.0,
+                    "width": 222.0,
+                    "height": 73.5
+                  },
+                  "text": {
+                    "content": "",
+                    "fontSize": 54,
+                    "color": "#FFFFFF",
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "id": "OperatedPower",
+                  "name": "OperatedPower",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 847.5,
+                    "y": 715.5,
+                    "width": 177.0,
+                    "height": 58.5
+                  },
+                  "text": {
+                    "content": "",
+                    "fontSize": 42,
+                    "color": "#FFFFFF",
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "id": "OperatedLevel",
+                  "name": "OperatedLevel",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 199.5,
+                    "y": 756.0,
+                    "width": 105.0,
+                    "height": 105.0
+                  },
+                  "text": {
+                    "content": "",
+                    "fontSize": 24,
+                    "color": "#FFFFFF",
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "id": "OperatedHealth",
+                  "name": "OperatedHealth",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 100.5,
+                    "y": 807.0,
+                    "width": 913.5,
+                    "height": 60.0
+                  },
+                  "text": {
+                    "content": "",
+                    "fontSize": 36,
+                    "color": "#E3D7B6",
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "id": "HeroSwap",
+                  "name": "HeroSwap",
+                  "element": "Button",
+                  "children": [
+                    {
+                      "id": "HeroSwapLabel",
+                      "name": "HeroSwapLabel",
+                      "element": "Text",
+                      "children": [],
+                      "rect": {
+                        "x": 685.5,
+                        "y": 1290.0,
+                        "width": 213.0,
+                        "height": 78.225
+                      },
+                      "text": {
+                        "content": "交换",
+                        "fontSize": 60,
+                        "color": "#FFFFFF",
+                        "alignment": "center"
+                      }
+                    }
+                  ],
+                  "rect": {
+                    "x": 655.5,
+                    "y": 1275.0,
+                    "width": 273.0,
+                    "height": 108.225
+                  }
+                },
+                {
+                  "id": "HeroReplace",
+                  "name": "HeroReplace",
+                  "element": "Button",
+                  "children": [
+                    {
+                      "id": "HeroReplaceLabel",
+                      "name": "HeroReplaceLabel",
+                      "element": "Text",
+                      "children": [],
+                      "rect": {
+                        "x": 391.5,
+                        "y": 1290.0,
+                        "width": 213.0,
+                        "height": 78.225
+                      },
+                      "text": {
+                        "content": "替换",
+                        "fontSize": 60,
+                        "color": "#FFFFFF",
+                        "alignment": "center"
+                      }
+                    }
+                  ],
+                  "rect": {
+                    "x": 361.5,
+                    "y": 1275.0,
+                    "width": 273.0,
+                    "height": 108.225
+                  }
+                }
+              ],
+              "rect": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1080.0,
+                "height": 2400.0
+              }
+            }
+          ]
+        },
+        {
+          "id": "LaneOverlays",
+          "name": "LaneOverlays",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 2400
+          },
+          "children": [
+            {
+              "id": "LaneOverlay0",
+              "name": "LaneOverlay0",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 315,
+                "width": 1080,
+                "height": 570
+              },
+              "children": [
+                {
+                  "id": "BossHud0",
+                  "name": "BossHud0",
+                  "element": "Container",
+                  "rect": {
+                    "x": 246,
+                    "y": 346,
+                    "width": 639,
+                    "height": 114
+                  },
+                  "children": [
+                    {
+                      "id": "BossTrack0",
+                      "name": "BossTrack0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 337,
+                        "y": 380,
+                        "width": 548,
+                        "height": 46
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "BossFill0",
+                      "name": "BossFill0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 340,
+                        "y": 384,
+                        "width": 540,
+                        "height": 35
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "BossFace0",
+                      "name": "BossFace0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 246,
+                        "y": 336,
+                        "width": 102,
+                        "height": 114
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "BossPortrait0",
+                      "name": "BossPortrait0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 254,
+                        "y": 358,
+                        "width": 78,
+                        "height": 78
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "BossName0",
+                      "name": "BossName0",
+                      "element": "Text",
+                      "rect": {
+                        "x": 320,
+                        "y": 338,
+                        "width": 380,
+                        "height": 40
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 24,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "Warning0",
+                  "name": "Warning0",
+                  "element": "Container",
+                  "rect": {
+                    "x": 0,
+                    "y": 495,
+                    "width": 1080,
+                    "height": 210
+                  },
+                  "children": [
+                    {
+                      "id": "RedStrip0",
+                      "name": "RedStrip0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 0,
+                        "y": 304,
+                        "width": 1080,
+                        "height": 162
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "WarningText0",
+                      "name": "WarningText0",
+                      "element": "Text",
+                      "rect": {
+                        "x": 100,
+                        "y": 315,
+                        "width": 880,
+                        "height": 128
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 70,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "LaneEnd0",
+                  "name": "LaneEnd0",
+                  "element": "Container",
+                  "rect": {
+                    "x": 0,
+                    "y": 315,
+                    "width": 1080,
+                    "height": 570
+                  },
+                  "children": [
+                    {
+                      "id": "Shade0",
+                      "name": "Shade0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 0,
+                        "y": 315,
+                        "width": 1080,
+                        "height": 570
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "ResultSeal0",
+                      "name": "ResultSeal0",
+                      "element": "Image",
+                      "rect": {
+                        "x": 251,
+                        "y": 519,
+                        "width": 579,
+                        "height": 123
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "LaneOverlay1",
+              "name": "LaneOverlay1",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 915,
+                "width": 1080,
+                "height": 570
+              },
+              "children": [
+                {
+                  "id": "BossHud1",
+                  "name": "BossHud1",
+                  "element": "Container",
+                  "rect": {
+                    "x": 246,
+                    "y": 946,
+                    "width": 639,
+                    "height": 114
+                  },
+                  "children": [
+                    {
+                      "id": "BossTrack1",
+                      "name": "BossTrack1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 337,
+                        "y": 980,
+                        "width": 548,
+                        "height": 46
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "BossFill1",
+                      "name": "BossFill1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 340,
+                        "y": 984,
+                        "width": 540,
+                        "height": 35
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "BossFace1",
+                      "name": "BossFace1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 246,
+                        "y": 936,
+                        "width": 102,
+                        "height": 114
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "BossPortrait1",
+                      "name": "BossPortrait1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 254,
+                        "y": 958,
+                        "width": 78,
+                        "height": 78
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "BossName1",
+                      "name": "BossName1",
+                      "element": "Text",
+                      "rect": {
+                        "x": 320,
+                        "y": 938,
+                        "width": 380,
+                        "height": 40
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 24,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "Warning1",
+                  "name": "Warning1",
+                  "element": "Container",
+                  "rect": {
+                    "x": 0,
+                    "y": 1095,
+                    "width": 1080,
+                    "height": 210
+                  },
+                  "children": [
+                    {
+                      "id": "RedStrip1",
+                      "name": "RedStrip1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 0,
+                        "y": 820,
+                        "width": 1080,
+                        "height": 162
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "WarningText1",
+                      "name": "WarningText1",
+                      "element": "Text",
+                      "rect": {
+                        "x": 100,
+                        "y": 831,
+                        "width": 880,
+                        "height": 128
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 70,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "LaneEnd1",
+                  "name": "LaneEnd1",
+                  "element": "Container",
+                  "rect": {
+                    "x": 0,
+                    "y": 915,
+                    "width": 1080,
+                    "height": 570
+                  },
+                  "children": [
+                    {
+                      "id": "Shade1",
+                      "name": "Shade1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 0,
+                        "y": 915,
+                        "width": 1080,
+                        "height": 570
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "ResultSeal1",
+                      "name": "ResultSeal1",
+                      "element": "Image",
+                      "rect": {
+                        "x": 251,
+                        "y": 1119,
+                        "width": 579,
+                        "height": 123
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "LaneOverlay2",
+              "name": "LaneOverlay2",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 1515,
+                "width": 1080,
+                "height": 570
+              },
+              "children": [
+                {
+                  "id": "BossHud2",
+                  "name": "BossHud2",
+                  "element": "Container",
+                  "rect": {
+                    "x": 246,
+                    "y": 1546,
+                    "width": 639,
+                    "height": 114
+                  },
+                  "children": [
+                    {
+                      "id": "BossTrack2",
+                      "name": "BossTrack2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 337,
+                        "y": 1580,
+                        "width": 548,
+                        "height": 46
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "BossFill2",
+                      "name": "BossFill2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 340,
+                        "y": 1584,
+                        "width": 540,
+                        "height": 35
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "BossFace2",
+                      "name": "BossFace2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 246,
+                        "y": 1536,
+                        "width": 102,
+                        "height": 114
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "BossPortrait2",
+                      "name": "BossPortrait2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 254,
+                        "y": 1558,
+                        "width": 78,
+                        "height": 78
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "BossName2",
+                      "name": "BossName2",
+                      "element": "Text",
+                      "rect": {
+                        "x": 320,
+                        "y": 1538,
+                        "width": 380,
+                        "height": 40
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 24,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "Warning2",
+                  "name": "Warning2",
+                  "element": "Container",
+                  "rect": {
+                    "x": 0,
+                    "y": 1695,
+                    "width": 1080,
+                    "height": 210
+                  },
+                  "children": [
+                    {
+                      "id": "RedStrip2",
+                      "name": "RedStrip2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 0,
+                        "y": 1336,
+                        "width": 1080,
+                        "height": 162
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "WarningText2",
+                      "name": "WarningText2",
+                      "element": "Text",
+                      "rect": {
+                        "x": 100,
+                        "y": 1347,
+                        "width": 880,
+                        "height": 128
+                      },
+                      "children": [],
+                      "text": {
+                        "content": "",
+                        "fontSize": 70,
+                        "color": "#FFEDC6",
+                        "alignment": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "LaneEnd2",
+                  "name": "LaneEnd2",
+                  "element": "Container",
+                  "rect": {
+                    "x": 0,
+                    "y": 1515,
+                    "width": 1080,
+                    "height": 570
+                  },
+                  "children": [
+                    {
+                      "id": "Shade2",
+                      "name": "Shade2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 0,
+                        "y": 1515,
+                        "width": 1080,
+                        "height": 570
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "ResultSeal2",
+                      "name": "ResultSeal2",
+                      "element": "Image",
+                      "rect": {
+                        "x": 251,
+                        "y": 1719,
+                        "width": 579,
+                        "height": 123
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "RouteDetail0",
+              "name": "RouteDetail0",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 373,
+                "width": 260,
+                "height": 90
+              },
+              "children": [
+                {
+                  "id": "RoutePortrait0",
+                  "name": "RoutePortrait0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 12,
+                    "y": 375,
+                    "width": 74,
+                    "height": 74
+                  },
+                  "children": []
+                },
+                {
+                  "id": "RouteName0",
+                  "name": "RouteName0",
+                  "element": "Text",
+                  "rect": {
+                    "x": 90,
+                    "y": 373,
+                    "width": 170,
+                    "height": 32
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 26,
+                    "color": "#FFF0D6",
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "id": "RouteHealthBack0",
+                  "name": "RouteHealthBack0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 90,
+                    "y": 413,
+                    "width": 150,
+                    "height": 20
+                  },
+                  "children": []
+                },
+                {
+                  "id": "RouteHealth0",
+                  "name": "RouteHealth0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 93,
+                    "y": 416,
+                    "width": 144,
+                    "height": 14
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "RouteDetail1",
+              "name": "RouteDetail1",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 973,
+                "width": 260,
+                "height": 90
+              },
+              "children": [
+                {
+                  "id": "RoutePortrait1",
+                  "name": "RoutePortrait1",
+                  "element": "Image",
+                  "rect": {
+                    "x": 12,
+                    "y": 975,
+                    "width": 74,
+                    "height": 74
+                  },
+                  "children": []
+                },
+                {
+                  "id": "RouteName1",
+                  "name": "RouteName1",
+                  "element": "Text",
+                  "rect": {
+                    "x": 90,
+                    "y": 973,
+                    "width": 170,
+                    "height": 32
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 26,
+                    "color": "#FFF0D6",
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "id": "RouteHealthBack1",
+                  "name": "RouteHealthBack1",
+                  "element": "Image",
+                  "rect": {
+                    "x": 90,
+                    "y": 1013,
+                    "width": 150,
+                    "height": 20
+                  },
+                  "children": []
+                },
+                {
+                  "id": "RouteHealth1",
+                  "name": "RouteHealth1",
+                  "element": "Image",
+                  "rect": {
+                    "x": 93,
+                    "y": 1016,
+                    "width": 144,
+                    "height": 14
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "RouteDetail2",
+              "name": "RouteDetail2",
+              "element": "Container",
+              "rect": {
+                "x": 0,
+                "y": 1573,
+                "width": 260,
+                "height": 90
+              },
+              "children": [
+                {
+                  "id": "RoutePortrait2",
+                  "name": "RoutePortrait2",
+                  "element": "Image",
+                  "rect": {
+                    "x": 12,
+                    "y": 1575,
+                    "width": 74,
+                    "height": 74
+                  },
+                  "children": []
+                },
+                {
+                  "id": "RouteName2",
+                  "name": "RouteName2",
+                  "element": "Text",
+                  "rect": {
+                    "x": 90,
+                    "y": 1573,
+                    "width": 170,
+                    "height": 32
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "",
+                    "fontSize": 26,
+                    "color": "#FFF0D6",
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "id": "RouteHealthBack2",
+                  "name": "RouteHealthBack2",
+                  "element": "Image",
+                  "rect": {
+                    "x": 90,
+                    "y": 1613,
+                    "width": 150,
+                    "height": 20
+                  },
+                  "children": []
+                },
+                {
+                  "id": "RouteHealth2",
+                  "name": "RouteHealth2",
+                  "element": "Image",
+                  "rect": {
+                    "x": 93,
+                    "y": 1616,
+                    "width": 144,
+                    "height": 14
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DetailToggle",
+              "name": "DetailToggle",
+              "element": "Button",
+              "rect": {
+                "x": -20,
+                "y": 2040,
+                "width": 90,
+                "height": 100
+              },
+              "children": [
+                {
+                  "id": "DetailArrow",
+                  "name": "DetailArrow",
+                  "element": "Image",
+                  "rect": {
+                    "x": 0,
+                    "y": 2070,
+                    "width": 35,
+                    "height": 40
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OutcomeDetails",
+          "name": "OutcomeDetails",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 2400
+          },
+          "children": [
+            {
+              "id": "Scroll",
+              "name": "Scroll",
+              "element": "Image",
+              "rect": {
+                "x": 89.475,
+                "y": 176.8875,
+                "width": 919.05,
+                "height": 208.725
+              },
+              "children": []
+            },
+            {
+              "id": "ClearTask",
+              "name": "ClearTask",
+              "element": "Text",
+              "rect": {
+                "x": 277.5,
+                "y": 214.5,
+                "width": 525.0,
+                "height": 123.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "TitleRibbon",
+              "name": "TitleRibbon",
+              "element": "Image",
+              "rect": {
+                "x": 0.0,
+                "y": 414.0,
+                "width": 1080.0,
+                "height": 187.5
+              },
+              "children": []
+            },
+            {
+              "id": "GroupSeal",
+              "name": "GroupSeal",
+              "element": "Image",
+              "rect": {
+                "x": 412.5,
+                "y": 450.0,
+                "width": 253.5,
+                "height": 64.5
+              },
+              "children": []
+            },
+            {
+              "id": "CardSeal0",
+              "name": "CardSeal0",
+              "element": "Image",
+              "rect": {
+                "x": -7.5,
+                "y": 856.5,
+                "width": 405.0,
+                "height": 85.5
+              },
+              "children": []
+            },
+            {
+              "id": "StatsClick0",
+              "name": "StatsClick0",
+              "element": "Button",
+              "rect": {
+                "x": 286.5,
+                "y": 936.0,
+                "width": 66.0,
+                "height": 70.5
+              },
+              "children": []
+            },
+            {
+              "id": "ResultTeam0",
+              "name": "ResultTeam0",
+              "element": "Text",
+              "rect": {
+                "x": 81.0,
+                "y": 969.0,
+                "width": 226.5,
+                "height": 63.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 45,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "ResultProfessionCell0_0",
+              "name": "ResultProfessionCell0_0",
+              "element": "Image",
+              "rect": {
+                "x": 40.5,
+                "y": 1291.5,
+                "width": 99.0,
+                "height": 49.5
+              },
+              "children": [
+                {
+                  "id": "ResultProfessionText0_0",
+                  "name": "ResultProfessionText0_0",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 46.5,
+                    "y": 1294.5,
+                    "width": 85.5,
+                    "height": 43.5
+                  },
+                  "text": {
+                    "content": "坦克",
+                    "fontSize": 30,
+                    "color": "#602706",
+                    "alignment": "center"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ResultProfessionCell0_1",
+              "name": "ResultProfessionCell0_1",
+              "element": "Image",
+              "rect": {
+                "x": 144.0,
+                "y": 1291.5,
+                "width": 99.0,
+                "height": 49.5
+              },
+              "children": [
+                {
+                  "id": "ResultProfessionText0_1",
+                  "name": "ResultProfessionText0_1",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 150.0,
+                    "y": 1294.5,
+                    "width": 85.5,
+                    "height": 43.5
+                  },
+                  "text": {
+                    "content": "输出",
+                    "fontSize": 30,
+                    "color": "#602706",
+                    "alignment": "center"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ResultProfessionCell0_2",
+              "name": "ResultProfessionCell0_2",
+              "element": "Image",
+              "rect": {
+                "x": 247.5,
+                "y": 1291.5,
+                "width": 99.0,
+                "height": 49.5
+              },
+              "children": [
+                {
+                  "id": "ResultProfessionText0_2",
+                  "name": "ResultProfessionText0_2",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 253.5,
+                    "y": 1294.5,
+                    "width": 85.5,
+                    "height": 43.5
+                  },
+                  "text": {
+                    "content": "治疗",
+                    "fontSize": 30,
+                    "color": "#602706",
+                    "alignment": "center"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ResultRoles0",
+              "name": "ResultRoles0",
+              "element": "Text",
+              "rect": {
+                "x": 28.5,
+                "y": 1291.5,
+                "width": 330.0,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 33,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "ResultSlot0_0",
+              "name": "ResultSlot0_0",
+              "element": "Image",
+              "rect": {
+                "x": 43.5,
+                "y": 1060.5,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultSlot0_1",
+              "name": "ResultSlot0_1",
+              "element": "Image",
+              "rect": {
+                "x": 142.5,
+                "y": 1060.5,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultSlot0_2",
+              "name": "ResultSlot0_2",
+              "element": "Image",
+              "rect": {
+                "x": 241.5,
+                "y": 1060.5,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultSlot0_3",
+              "name": "ResultSlot0_3",
+              "element": "Image",
+              "rect": {
+                "x": 88.5,
+                "y": 1158.0,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultSlot0_4",
+              "name": "ResultSlot0_4",
+              "element": "Image",
+              "rect": {
+                "x": 192.0,
+                "y": 1158.0,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultHeadFrame0",
+              "name": "ResultHeadFrame0",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 43.5,
+                "y": 1060.5,
+                "width": 96.0,
+                "height": 96.0
+              }
+            },
+            {
+              "id": "ResultMember0",
+              "name": "ResultMember0",
+              "element": "Image",
+              "rect": {
+                "x": 43.5,
+                "y": 1060.5,
+                "width": 96.0,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultPowerGlow0",
+              "name": "ResultPowerGlow0",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": -7.5,
+                "y": 1350.0,
+                "width": 405.0,
+                "height": 97.5
+              }
+            },
+            {
+              "id": "ResultPowerGlow1",
+              "name": "ResultPowerGlow1",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 339.0,
+                "y": 1350.0,
+                "width": 405.0,
+                "height": 97.5
+              }
+            },
+            {
+              "id": "ResultPowerGlow2",
+              "name": "ResultPowerGlow2",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 685.5,
+                "y": 1350.0,
+                "width": 405.0,
+                "height": 97.5
+              }
+            },
+            {
+              "id": "ResultPowerIcon0",
+              "name": "ResultPowerIcon0",
+              "element": "Image",
+              "rect": {
+                "x": 100.5,
+                "y": 1375.5,
+                "width": 43.5,
+                "height": 42.0
+              },
+              "children": []
+            },
+            {
+              "id": "Power0",
+              "name": "Power0",
+              "element": "Text",
+              "rect": {
+                "x": 151.5,
+                "y": 1360.5,
+                "width": 130.5,
+                "height": 63.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 45,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "CardSeal1",
+              "name": "CardSeal1",
+              "element": "Image",
+              "rect": {
+                "x": 339.0,
+                "y": 856.5,
+                "width": 405.0,
+                "height": 85.5
+              },
+              "children": []
+            },
+            {
+              "id": "StatsClick1",
+              "name": "StatsClick1",
+              "element": "Button",
+              "rect": {
+                "x": 633.0,
+                "y": 936.0,
+                "width": 66.0,
+                "height": 70.5
+              },
+              "children": []
+            },
+            {
+              "id": "ResultTeam1",
+              "name": "ResultTeam1",
+              "element": "Text",
+              "rect": {
+                "x": 427.5,
+                "y": 969.0,
+                "width": 226.5,
+                "height": 63.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 45,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "ResultProfessionCell1_0",
+              "name": "ResultProfessionCell1_0",
+              "element": "Image",
+              "rect": {
+                "x": 387.0,
+                "y": 1291.5,
+                "width": 99.0,
+                "height": 49.5
+              },
+              "children": [
+                {
+                  "id": "ResultProfessionText1_0",
+                  "name": "ResultProfessionText1_0",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 393.0,
+                    "y": 1294.5,
+                    "width": 85.5,
+                    "height": 43.5
+                  },
+                  "text": {
+                    "content": "坦克",
+                    "fontSize": 30,
+                    "color": "#602706",
+                    "alignment": "center"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ResultProfessionCell1_1",
+              "name": "ResultProfessionCell1_1",
+              "element": "Image",
+              "rect": {
+                "x": 490.5,
+                "y": 1291.5,
+                "width": 99.0,
+                "height": 49.5
+              },
+              "children": [
+                {
+                  "id": "ResultProfessionText1_1",
+                  "name": "ResultProfessionText1_1",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 496.5,
+                    "y": 1294.5,
+                    "width": 85.5,
+                    "height": 43.5
+                  },
+                  "text": {
+                    "content": "输出",
+                    "fontSize": 30,
+                    "color": "#602706",
+                    "alignment": "center"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ResultProfessionCell1_2",
+              "name": "ResultProfessionCell1_2",
+              "element": "Image",
+              "rect": {
+                "x": 594.0,
+                "y": 1291.5,
+                "width": 99.0,
+                "height": 49.5
+              },
+              "children": [
+                {
+                  "id": "ResultProfessionText1_2",
+                  "name": "ResultProfessionText1_2",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 600.0,
+                    "y": 1294.5,
+                    "width": 85.5,
+                    "height": 43.5
+                  },
+                  "text": {
+                    "content": "治疗",
+                    "fontSize": 30,
+                    "color": "#602706",
+                    "alignment": "center"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ResultRoles1",
+              "name": "ResultRoles1",
+              "element": "Text",
+              "rect": {
+                "x": 375.0,
+                "y": 1291.5,
+                "width": 330.0,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 33,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "ResultSlot1_0",
+              "name": "ResultSlot1_0",
+              "element": "Image",
+              "rect": {
+                "x": 390.0,
+                "y": 1060.5,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultSlot1_1",
+              "name": "ResultSlot1_1",
+              "element": "Image",
+              "rect": {
+                "x": 489.0,
+                "y": 1060.5,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultSlot1_2",
+              "name": "ResultSlot1_2",
+              "element": "Image",
+              "rect": {
+                "x": 588.0,
+                "y": 1060.5,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultSlot1_3",
+              "name": "ResultSlot1_3",
+              "element": "Image",
+              "rect": {
+                "x": 435.0,
+                "y": 1158.0,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultSlot1_4",
+              "name": "ResultSlot1_4",
+              "element": "Image",
+              "rect": {
+                "x": 538.5,
+                "y": 1158.0,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultHeadFrame1",
+              "name": "ResultHeadFrame1",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 390.0,
+                "y": 1060.5,
+                "width": 96.0,
+                "height": 96.0
+              }
+            },
+            {
+              "id": "ResultMember1",
+              "name": "ResultMember1",
+              "element": "Image",
+              "rect": {
+                "x": 390.0,
+                "y": 1060.5,
+                "width": 96.0,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultPowerIcon1",
+              "name": "ResultPowerIcon1",
+              "element": "Image",
+              "rect": {
+                "x": 447.0,
+                "y": 1375.5,
+                "width": 43.5,
+                "height": 42.0
+              },
+              "children": []
+            },
+            {
+              "id": "Power1",
+              "name": "Power1",
+              "element": "Text",
+              "rect": {
+                "x": 498.0,
+                "y": 1360.5,
+                "width": 130.5,
+                "height": 63.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 45,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "CardSeal2",
+              "name": "CardSeal2",
+              "element": "Image",
+              "rect": {
+                "x": 685.5,
+                "y": 856.5,
+                "width": 405.0,
+                "height": 85.5
+              },
+              "children": []
+            },
+            {
+              "id": "StatsClick2",
+              "name": "StatsClick2",
+              "element": "Button",
+              "rect": {
+                "x": 979.5,
+                "y": 936.0,
+                "width": 66.0,
+                "height": 70.5
+              },
+              "children": []
+            },
+            {
+              "id": "ResultTeam2",
+              "name": "ResultTeam2",
+              "element": "Text",
+              "rect": {
+                "x": 774.0,
+                "y": 969.0,
+                "width": 226.5,
+                "height": 63.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 45,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "ResultProfessionCell2_0",
+              "name": "ResultProfessionCell2_0",
+              "element": "Image",
+              "rect": {
+                "x": 733.5,
+                "y": 1291.5,
+                "width": 99.0,
+                "height": 49.5
+              },
+              "children": [
+                {
+                  "id": "ResultProfessionText2_0",
+                  "name": "ResultProfessionText2_0",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 739.5,
+                    "y": 1294.5,
+                    "width": 85.5,
+                    "height": 43.5
+                  },
+                  "text": {
+                    "content": "坦克",
+                    "fontSize": 30,
+                    "color": "#602706",
+                    "alignment": "center"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ResultProfessionCell2_1",
+              "name": "ResultProfessionCell2_1",
+              "element": "Image",
+              "rect": {
+                "x": 837.0,
+                "y": 1291.5,
+                "width": 99.0,
+                "height": 49.5
+              },
+              "children": [
+                {
+                  "id": "ResultProfessionText2_1",
+                  "name": "ResultProfessionText2_1",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 843.0,
+                    "y": 1294.5,
+                    "width": 85.5,
+                    "height": 43.5
+                  },
+                  "text": {
+                    "content": "输出",
+                    "fontSize": 30,
+                    "color": "#602706",
+                    "alignment": "center"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ResultProfessionCell2_2",
+              "name": "ResultProfessionCell2_2",
+              "element": "Image",
+              "rect": {
+                "x": 940.5,
+                "y": 1291.5,
+                "width": 99.0,
+                "height": 49.5
+              },
+              "children": [
+                {
+                  "id": "ResultProfessionText2_2",
+                  "name": "ResultProfessionText2_2",
+                  "element": "Text",
+                  "children": [],
+                  "rect": {
+                    "x": 946.5,
+                    "y": 1294.5,
+                    "width": 85.5,
+                    "height": 43.5
+                  },
+                  "text": {
+                    "content": "治疗",
+                    "fontSize": 30,
+                    "color": "#602706",
+                    "alignment": "center"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ResultRoles2",
+              "name": "ResultRoles2",
+              "element": "Text",
+              "rect": {
+                "x": 721.5,
+                "y": 1291.5,
+                "width": 330.0,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 33,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "ResultSlot2_0",
+              "name": "ResultSlot2_0",
+              "element": "Image",
+              "rect": {
+                "x": 736.5,
+                "y": 1060.5,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultSlot2_1",
+              "name": "ResultSlot2_1",
+              "element": "Image",
+              "rect": {
+                "x": 835.5,
+                "y": 1060.5,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultSlot2_2",
+              "name": "ResultSlot2_2",
+              "element": "Image",
+              "rect": {
+                "x": 934.5,
+                "y": 1060.5,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultSlot2_3",
+              "name": "ResultSlot2_3",
+              "element": "Image",
+              "rect": {
+                "x": 781.5,
+                "y": 1158.0,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultSlot2_4",
+              "name": "ResultSlot2_4",
+              "element": "Image",
+              "rect": {
+                "x": 885.0,
+                "y": 1158.0,
+                "width": 103.5,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultHeadFrame2",
+              "name": "ResultHeadFrame2",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 736.5,
+                "y": 1060.5,
+                "width": 96.0,
+                "height": 96.0
+              }
+            },
+            {
+              "id": "ResultMember2",
+              "name": "ResultMember2",
+              "element": "Image",
+              "rect": {
+                "x": 736.5,
+                "y": 1060.5,
+                "width": 96.0,
+                "height": 96.0
+              },
+              "children": []
+            },
+            {
+              "id": "ResultPowerIcon2",
+              "name": "ResultPowerIcon2",
+              "element": "Image",
+              "rect": {
+                "x": 793.5,
+                "y": 1375.5,
+                "width": 43.5,
+                "height": 42.0
+              },
+              "children": []
+            },
+            {
+              "id": "Power2",
+              "name": "Power2",
+              "element": "Text",
+              "rect": {
+                "x": 844.5,
+                "y": 1360.5,
+                "width": 130.5,
+                "height": 63.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 45,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "RewardBacking",
+              "name": "RewardBacking",
+              "element": "Image",
+              "rect": {
+                "x": 49.5,
+                "y": 1618.5,
+                "width": 976.5,
+                "height": 208.5
+              },
+              "children": []
+            },
+            {
+              "id": "RewardDivider",
+              "name": "RewardDivider",
+              "element": "Image",
+              "rect": {
+                "x": 177,
+                "y": 1627.5,
+                "width": 16.5,
+                "height": 192
+              },
+              "children": []
+            },
+            {
+              "id": "ResultStage",
+              "name": "ResultStage",
+              "element": "Text",
+              "rect": {
+                "x": 409.5,
+                "y": 559.5,
+                "width": 264.0,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "RewardCaption",
+              "name": "RewardCaption",
+              "element": "Text",
+              "rect": {
+                "x": 82.5,
+                "y": 1680.0,
+                "width": 79.5,
+                "height": 96.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 33,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "RewardItem",
+              "name": "RewardItem",
+              "element": "Image",
+              "rect": {
+                "x": 243.0,
+                "y": 1650.0,
+                "width": 138.60000000000002,
+                "height": 141.3
+              },
+              "children": [
+                {
+                  "id": "Whistle",
+                  "name": "Whistle",
+                  "element": "Image",
+                  "rect": {
+                    "x": 243.0,
+                    "y": 1650.0,
+                    "width": 138.60000000000002,
+                    "height": 141.3
+                  },
+                  "children": []
+                },
+                {
+                  "id": "RewardQuantity",
+                  "name": "RewardQuantity",
+                  "element": "Text",
+                  "rect": {
+                    "x": 257.4,
+                    "y": 1742.6999999999998,
+                    "width": 109.80000000000001,
+                    "height": 37.8
+                  },
+                  "children": [],
+                  "text": {
+                    "content": "3",
+                    "fontSize": 27,
+                    "color": "#FFFFFF",
+                    "alignment": "right"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ResultLevelShield0",
+              "name": "ResultLevelShield0",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 100.5,
+                "y": 1116.0,
+                "width": 34.5,
+                "height": 34.5
+              }
+            },
+            {
+              "id": "ResultLevel0",
+              "name": "ResultLevel0",
+              "element": "Text",
+              "children": [],
+              "rect": {
+                "x": 93.0,
+                "y": 1113.0,
+                "width": 54.0,
+                "height": 36.0
+              },
+              "text": {
+                "content": "1",
+                "fontSize": 24,
+                "color": "#FFFFFF",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "ResultLevelShield1",
+              "name": "ResultLevelShield1",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 447.0,
+                "y": 1116.0,
+                "width": 34.5,
+                "height": 34.5
+              }
+            },
+            {
+              "id": "ResultLevel1",
+              "name": "ResultLevel1",
+              "element": "Text",
+              "children": [],
+              "rect": {
+                "x": 439.5,
+                "y": 1113.0,
+                "width": 54.0,
+                "height": 36.0
+              },
+              "text": {
+                "content": "1",
+                "fontSize": 24,
+                "color": "#FFFFFF",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "ResultLevelShield2",
+              "name": "ResultLevelShield2",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 793.5,
+                "y": 1116.0,
+                "width": 34.5,
+                "height": 34.5
+              }
+            },
+            {
+              "id": "ResultLevel2",
+              "name": "ResultLevel2",
+              "element": "Text",
+              "children": [],
+              "rect": {
+                "x": 786.0,
+                "y": 1113.0,
+                "width": 54.0,
+                "height": 36.0
+              },
+              "text": {
+                "content": "1",
+                "fontSize": 24,
+                "color": "#FFFFFF",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "QuestBadge",
+              "name": "QuestBadge",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 135.0,
+                "y": 208.875,
+                "width": 147.0,
+                "height": 141.75
+              }
+            },
+            {
+              "id": "QuestIcon",
+              "name": "QuestIcon",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 142.5,
+                "y": 214.5,
+                "width": 129.0,
+                "height": 138.0
+              }
+            },
+            {
+              "id": "QuestCheck",
+              "name": "QuestCheck",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 880.5,
+                "y": 252.0,
+                "width": 70.5,
+                "height": 58.5
+              }
+            }
+          ]
+        },
+        {
+          "id": "Statistics",
+          "name": "Statistics",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 2400
+          },
+          "children": [
+            {
+              "id": "StatsBacking",
+              "name": "StatsBacking",
+              "element": "Image",
+              "rect": {
+                "x": 160,
+                "y": 700,
+                "width": 760,
+                "height": 900
+              },
+              "children": []
+            },
+            {
+              "id": "StatsText",
+              "name": "StatsText",
+              "element": "Text",
+              "rect": {
+                "x": 210,
+                "y": 780,
+                "width": 660,
+                "height": 640
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 42,
+                "color": "#FFEDC6",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "StatsClose",
+              "name": "StatsClose",
+              "element": "Button",
+              "rect": {
+                "x": 490,
+                "y": 1620,
+                "width": 100,
+                "height": 100
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "AlternativeSprites",
+          "name": "AlternativeSprites",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          },
+          "children": [
+            {
+              "id": "Alternate0",
+              "name": "Alternate0",
+              "element": "Image",
+              "rect": {
+                "x": -3000,
+                "y": -3000,
+                "width": 1,
+                "height": 1
+              },
+              "children": []
+            },
+            {
+              "id": "Alternate1",
+              "name": "Alternate1",
+              "element": "Image",
+              "rect": {
+                "x": -3000,
+                "y": -3000,
+                "width": 1,
+                "height": 1
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ReturnLoading",
+          "name": "ReturnLoading",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 2400
+          },
+          "children": [
+            {
+              "id": "LoadingBlack",
+              "name": "LoadingBlack",
+              "element": "Image",
+              "children": [],
+              "rect": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1080.0,
+                "height": 2400.0
+              }
+            },
+            {
+              "id": "ReturnArt",
+              "name": "ReturnArt",
+              "element": "Image",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 2400
+              },
+              "children": []
+            },
+            {
+              "id": "LoadingLabel",
+              "name": "LoadingLabel",
+              "element": "Text",
+              "rect": {
+                "x": 258.0,
+                "y": 1914.0,
+                "width": 562.5,
+                "height": 238.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 60,
+                "color": "#FFFFFF",
+                "alignment": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "Iris",
+          "name": "Iris",
+          "element": "Image",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 2400
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

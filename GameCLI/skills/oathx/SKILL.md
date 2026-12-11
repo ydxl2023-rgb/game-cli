@@ -28,10 +28,16 @@ description: 整理和使用 com.oathx.* Unity 框架的开发规范，按框架
 | system/loading | Loading：[开发](system/loading/development/SKILL.md) / [验收](system/loading/acceptance/SKILL.md) |
 | system/master | Master：[开发](system/master/development/SKILL.md) / [验收](system/master/acceptance/SKILL.md) |
 | system/actor | Actor 角色基础：[开发](system/actor/development/SKILL.md) / [验收](system/actor/acceptance/SKILL.md) |
+| system/battle | 战报驱动的战斗：[开发](system/battle/development/SKILL.md) / [验收](system/battle/acceptance/SKILL.md) |
 | system/home | Home：[开发](system/home/development/SKILL.md) / [验收](system/home/acceptance/SKILL.md) |
 | system/function | Function：[开发](system/function/development/SKILL.md) / [验收](system/function/acceptance/SKILL.md) |
 | system/red-dot | RedDot：[开发](system/red-dot/development/SKILL.md) / [验收](system/red-dot/acceptance/SKILL.md) |
 | system/shop | Shop：[开发](system/shop/development/SKILL.md) / [验收](system/shop/acceptance/SKILL.md) |
+| system/inn | Inn：[开发](system/inn/development/SKILL.md) / [验收](system/inn/acceptance/SKILL.md) |
+| system/hospital | Hospital：[开发](system/hospital/development/SKILL.md) / [验收](system/hospital/acceptance/SKILL.md) |
+| system/explore | Exploration：[开发](system/explore/development/SKILL.md) / [验收](system/explore/acceptance/SKILL.md) |
+| system/graveyard | Soul sanctuary：[开发](system/graveyard/development/SKILL.md) / [验收](system/graveyard/acceptance/SKILL.md) |
+| system/tax | Tax：[开发](system/tax/development/SKILL.md) / [验收](system/tax/acceptance/SKILL.md) |
 | system/notice | Notice：[开发](system/notice/development/SKILL.md) / [验收](system/notice/acceptance/SKILL.md) |
 | system/mail | Mail：[开发](system/mail/development/SKILL.md) / [验收](system/mail/acceptance/SKILL.md) |
 | system/settings | Settings：[开发](system/settings/development/SKILL.md) / [验收](system/settings/acceptance/SKILL.md) |

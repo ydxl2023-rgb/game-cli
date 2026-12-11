@@ -1,0 +1,104 @@
+{
+  "candidate": "candidate02",
+  "reviewer": "R2",
+  "wholeSystemAccepted": false,
+  "scopedMainMediaPassed": true,
+  "report": "CANDIDATE02-MAIN-MEDIA-R2.md",
+  "videos": [
+    {
+      "candidate": "candidate02",
+      "label": "candidate02-main-collection",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\d82e59ec96f243f9a1a65f904c04ebed",
+      "sourceIndexSHA256": "9e05ebd1a832f286ce6a0387cb9ba03126af1d1026a554cf55be99ad6961b6bd",
+      "verifiedSourceFiles": 240,
+      "sourceMismatches": [],
+      "frames": 237,
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate02-main\\candidate02-main-collection.mp4",
+      "sha256": "649472c932d8610f6d838316f0d0c3806cd257f1017866afef9931663f91ee2e",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "237"
+          }
+        ],
+        "format": {
+          "duration": "12.040000"
+        }
+      },
+      "orientation": "vflip only; original preserved",
+      "timeModel": "existing TSV VFR concat, B frames disabled, exact time remains TSV; no omitted gaps"
+    },
+    {
+      "candidate": "candidate02",
+      "label": "candidate02-main-heal-explore",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\611e9ae4836e471c8767cfdbc70e189f",
+      "sourceIndexSHA256": "dc8cef2999b36d5652dd2dcd0da7ca4fac6f0acefd5b1d2bec88af8ed360c396",
+      "verifiedSourceFiles": 539,
+      "sourceMismatches": [],
+      "frames": 536,
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate02-main\\candidate02-main-heal-explore.mp4",
+      "sha256": "fadad6fff3356acf12f546ac6a4576ead277721a0348eef3d48fe15929e4c0d7",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "536"
+          }
+        ],
+        "format": {
+          "duration": "26.920000"
+        }
+      },
+      "orientation": "vflip only; original preserved",
+      "timeModel": "existing TSV VFR concat, B frames disabled, exact time remains TSV; no omitted gaps"
+    },
+    {
+      "candidate": "candidate02",
+      "label": "candidate02-main-production",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\51f86766d19b40589fb9d9b6d5b79601",
+      "sourceIndexSHA256": "0be899093910a64f406b2b889eea4539cb84edac9da9fa05fe83e015b5cab01e",
+      "verifiedSourceFiles": 369,
+      "sourceMismatches": [],
+      "frames": 366,
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate02-main\\candidate02-main-production.mp4",
+      "sha256": "7caa46b4a9e26c7126b14a9b62bbeb3dadea11fc737173efe28886b6a777c260",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "366"
+          }
+        ],
+        "format": {
+          "duration": "18.720000"
+        }
+      },
+      "orientation": "vflip only; original preserved",
+      "timeModel": "existing TSV VFR concat, B frames disabled, exact time remains TSV; no omitted gaps"
+    }
+  ],
+  "atlasesViewed": {
+    "production": 2,
+    "heal-explore": 2,
+    "collection": 2
+  },
+  "fullFramesViewed": {
+    "heal-explore": [
+      4.75
+    ],
+    "collection": [
+      10.65
+    ]
+  },
+  "apiValuesKeptSeparateFromVisuals": true
+}

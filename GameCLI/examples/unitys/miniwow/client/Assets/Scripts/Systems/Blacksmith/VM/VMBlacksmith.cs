@@ -3,6 +3,10 @@ using Oathx.Widget;
 /// <summary>Bindings for the forge presentation.</summary>
 public partial class VMBlacksmith : VM
 {
+    /// <summary>Committed input level displayed by the original building panel.</summary>
+    public int displayedLevel
+    { get; set; }
+
     /// <summary>Displays or submits entries.</summary>
     [Binding(typeof(SyncScrollRect))]
     VList<VMBlacksmithEntry> entries;
@@ -22,14 +26,6 @@ public partial class VMBlacksmith : VM
     /// <summary>Displays or submits repairText.</summary>
     [Binding(typeof(SyncText))]
     string repairText;
-
-    /// <summary>Displays or submits heroText.</summary>
-    [Binding(typeof(SyncText))]
-    string heroText;
-
-    /// <summary>Displays or submits equipmentText.</summary>
-    [Binding(typeof(SyncText))]
-    string equipmentText;
 
     /// <summary>Displays or submits revenue.</summary>
     [Binding(typeof(SyncText))]
@@ -71,4 +67,43 @@ public partial class VMBlacksmith : VM
     [Binding]
     ButtonClick collectClick;
 
+    /// <summary>Original vertical ShopHeroCom list of actual owned buyers.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMBlacksmithHero> heroes;
+
+    /// <summary>Original building title including its actual committed level.</summary>
+    [Binding(typeof(SyncText))]
+    string buildingTitle;
+
+    /// <summary>Whether another configured forge level exists.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool upgradeVisible;
+
+    /// <summary>Original cost and upgrade control shown when prerequisites are met.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool upgradeAvailable;
+
+    /// <summary>Original requirement region shown when prerequisites are unmet.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool upgradeRequirementVisible;
+
+    /// <summary>Actual next-level cost from the existing shared building source table.</summary>
+    [Binding(typeof(SyncText))]
+    string upgradeCost;
+
+    /// <summary>First actual unmet requirement of the displayed next level.</summary>
+    [Binding(typeof(SyncText))]
+    string upgradeRequirement;
+
+    /// <summary>Requests upgrading the displayed current level.</summary>
+    [Binding]
+    ButtonClick upgradeClick;
+
+    /// <summary>Follows the original current-level contextual guide when an upgrade requirement is unmet.</summary>
+    [Binding]
+    ButtonClick upgradeGo;
+
+    /// <summary>Actual refusal text shown by the original transient TipsBar presentation.</summary>
+    [Binding(typeof(SyncText))]
+    string transientFeedback;
 }

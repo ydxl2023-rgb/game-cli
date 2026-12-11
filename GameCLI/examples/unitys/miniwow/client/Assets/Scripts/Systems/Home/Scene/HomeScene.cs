@@ -1,11 +1,14 @@
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.EventSystems;
 using System.Collections.Generic;
 
 /// <summary>Owns serialized scene references and routes pointer intent to HomeRuntime.</summary>
 public sealed class HomeScene : MonoBehaviour
 {
+    /// <summary>Scene-owned pointer sampling and interaction projection.</summary>
+    [SerializeField]
+    private HomeSceneInput sceneInput;
+
     /// <summary>Original recruitment presentation owned by this scene.</summary>
     [SerializeField]
     private HomeRecruitScene recruitment;
@@ -18,9 +21,78 @@ public sealed class HomeScene : MonoBehaviour
     [SerializeField]
     private Transform hospitalAnchor;
 
+    /// <summary>Original HealingWaitPoint bound through native scene authoring.</summary>
+    [SerializeField]
+    private Transform hospitalWaitPoint;
+
+    /// <summary>Original HealingPoint used for payment arrival and discharge.</summary>
+    [SerializeField]
+    private Transform hospitalHealingPoint;
+
+    /// <summary>Original InHealingPoint occupied by hidden paid patients.</summary>
+    [SerializeField]
+    private Transform hospitalInHealingPoint;
+
+    /// <summary>Hospital-owned original speech, income and health recovery feedback.</summary>
+    [SerializeField]
+    private HomeHospitalWorldView hospitalView;
+
+    /// <summary>Original soul-sanctuary points, behavior bubbles and revival feedback.</summary>
+    [SerializeField]
+    private HomeGraveyardWorldView graveyardView;
+
+    /// <summary>Original fifteen-position discharge sequence.</summary>
+    private int hospitalExitIndex;
+
+    /// <summary>Original hero waiting point in front of the inn.</summary>
+    [SerializeField]
+    private Transform innWaitPoint;
+
+    /// <summary>Original hero arrival and exit point at the inn.</summary>
+    [SerializeField]
+    private Transform innRestPoint;
+
+    /// <summary>Original building income mount for the inn.</summary>
+    [SerializeField]
+    private Transform innPeopleAnchor;
+
+    /// <summary>Original inn waiting and recovery feedback.</summary>
+    [SerializeField]
+    private HomeInnWorldView innView;
+
+    /// <summary>Current paid-dining actor identities projected from the existing village.</summary>
+    private readonly HashSet<int> innDiningActors = new HashSet<int>();
+
+    /// <summary>Original fifteen-position hotel exit offset sequence.</summary>
+    private int innExitIndex;
+
+    /// <summary>Original TaxPoint1 and TaxPoint2 destinations, bound through native scene authoring.</summary>
+    [SerializeField]
+    private Transform[] taxPoints;
+
+    /// <summary>Original counter purchase effects owned by this Home scene.</summary>
+    [SerializeField]
+    private HomeEquipmentPurchaseView purchaseView;
+
+    /// <summary>Existing world feedback roots sharing the original Main screen visibility boundary.</summary>
+    [SerializeField]
+    private CanvasGroup[] worldFeedback;
+
+    /// <summary>Original Point_60002 counter destination.</summary>
+    [SerializeField]
+    private Transform equipmentCounter;
+
+    /// <summary>Original smith title point used by income and facing feedback.</summary>
+    [SerializeField]
+    private Transform blacksmithTitlePoint;
+
     /// <summary>Original building tips point used by its NPC title.</summary>
     [SerializeField]
     private Transform hospitalTitleAnchor;
+
+    /// <summary>Original PeopleBubble scene mount shared by patient and stored-income indicators.</summary>
+    [SerializeField]
+    private Transform hospitalPeopleAnchor;
 
     /// <summary>Original hospital pointer collider.</summary>
     [SerializeField]
@@ -38,9 +110,6 @@ public sealed class HomeScene : MonoBehaviour
     [SerializeField]
     private int playerId;
 
-    /// <summary>Fixed-position joystick presentation.</summary>
-    [SerializeField]
-    private ActorJoystick joystick;
 
     /// <summary>Original recovered town navigation data.</summary>
     [SerializeField]
@@ -59,14 +128,36 @@ public sealed class HomeScene : MonoBehaviour
     /// <summary>Validated configuration for input projection and camera smoothing.</summary>
     private Config.Actor playerConfig;
 
-    /// <summary>Camera offset established once when binding the player.</summary>
-    private Vector3 cameraOffset;
 
-    /// <summary>Optional facility framing while an interior page owns the camera.</summary>
-    private Vector3? facilityCameraPosition;
 
-    /// <summary>Whether an accepted gesture owns the joystick.</summary>
-    private bool gestureActive;
+
+    /// <summary>Original scene-authored party circle centers.</summary>
+    [SerializeField]
+    private Transform[] gatheringPoints;
+
+    /// <summary>Original destination behind the battle portal.</summary>
+    [SerializeField]
+    private Transform gatheringEntrance;
+
+    /// <summary>Original arrival mount on the portal side of town.</summary>
+    [SerializeField]
+    private Transform gatheringTransfer;
+
+    /// <summary>Original scene mount of the portal caster.</summary>
+    [SerializeField]
+    private Transform gatheringMage;
+
+    /// <summary>Original world anchor projected by the screen-focus transition.</summary>
+    [SerializeField]
+    private Transform gatheringScreenFocus;
+
+    /// <summary>Whether group-battle deployment currently owns party rendering.</summary>
+    private bool gatheringPresentation;
+
+
+
+
+
 
     /// <summary>Camera used for scene raycasts.</summary>
     [SerializeField]
@@ -82,41 +173,17 @@ public sealed class HomeScene : MonoBehaviour
 
     /// <summary>Explicit authoring bindings for logical actors and their views.</summary>
     [SerializeField]
-    private TownActorBinding[] actors;
+    private HomeActorBinding[] actors;
 
-    /// <summary>Stable building instance identifier from the recovered building table.</summary>
-    [SerializeField]
-    private int buildingId;
 
-    /// <summary>Authored building entrance hit target.</summary>
-    [SerializeField]
-    private Collider buildingCollider;
 
-    /// <summary>Authored visitor hit target.</summary>
-    [SerializeField]
-    private Collider visitorCollider;
 
-    /// <summary>Pointer movement threshold in pixels at the portrait design width.</summary>
-    [SerializeField]
-    private float clickThreshold = 12f;
 
-    /// <summary>The runtime that explicitly initialized this scene instance.</summary>
-    private HomeRuntime owner;
 
-    /// <summary>Initial position of the accepted pointer gesture.</summary>
-    private Vector2 pressPosition;
 
-    /// <summary>Whether a pointer gesture remains eligible to click.</summary>
-    private bool pressed;
 
-    /// <summary>Whether the current Home presentation permits scene gestures.</summary>
-    private bool inputEnabled;
 
-    /// <summary>Identity of the only accepted touch or mouse gesture.</summary>
-    private int pointerId;
 
-    /// <summary>Reusable UI hit list, preventing clicks through modal pages.</summary>
-    private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
 
     /// <summary>Returns authored recruitment presentation to its runtime owner.</summary>
     /// <returns>Scene-local recruitment mounts and shapes.</returns>
@@ -125,22 +192,202 @@ public sealed class HomeScene : MonoBehaviour
         return recruitment;
     }
 
-    /// <summary>Frames a resident in the upper page viewport or resumes player following.</summary>
-    /// <param name="buildingId">Resident identity, or zero to restore player following.</param>
+    /// <summary>Reads the native purchase projection without exposing its bound transforms.</summary>
+    /// <returns>Scene-owned original purchase effects.</returns>
+    public HomeEquipmentPurchaseView GetPurchaseView()
+    {
+        return purchaseView;
+    }
+
+    /// <summary>Reads this scene's original hospital feedback attachment.</summary>
+    /// <returns>Serialized original hospital presentation.</returns>
+    public HomeHospitalWorldView GetHospitalView()
+    {
+        return hospitalView;
+    }
+
+    /// <summary>Returns this scene's serialized sanctuary presentation owner.</summary>
+    /// <returns>Original-point presentation bound by native authoring.</returns>
+    public HomeGraveyardWorldView GetGraveyardView()
+    {
+        return graveyardView;
+    }
+
+    /// <summary>Hands camera framing to the original sanctuary or resumes player following.</summary>
+    /// <param name="visible">Whether the initialized sanctuary page owns framing.</param>
+    public void FocusGraveyard(bool visible)
+    {
+        cameraControls.FocusGraveyard(visible);
+    }
+
+    /// <summary>Follows the Main screen's existing facility cover without disabling feedback time.</summary>
+    /// <param name="visible">Whether Main owns the visible world presentation.</param>
+    public void SetWorldFeedbackVisible(bool visible)
+    {
+        foreach (var group in worldFeedback)
+            group.alpha = visible ? 1 : 0;
+    }
+
+    /// <summary>Projects the original sanctuary's behavior layer independently of entrance bubbles.</summary>
+    /// <param name="visible">Whether the sanctuary can show its current revival behavior.</param>
+    public void SetGraveyardFeedbackVisible(bool visible)
+    {
+        graveyardView.SetFeedbackVisible(visible);
+    }
+
+    /// <summary>Displays original player money feedback after a real hospital collection.</summary>
+    /// <param name="amount">Actual credited gold.</param>
+    public void ShowHospitalCollected(long amount)
+    {
+        hospitalView.ShowCollection(amount);
+    }
+
+    /// <summary>Calculates real navigation to the original hospital wait or payment point.</summary>
+    /// <param name="origin">Actual existing patient position.</param>
+    /// <param name="waiting">Whether this visit is approaching the waiting point.</param>
+    /// <returns>Reachable complete native corners.</returns>
+    public Vector3[] CalculateHospitalPatientRoute(Vector3 origin, bool waiting)
+    {
+        var point = waiting ? hospitalWaitPoint : hospitalHealingPoint;
+        if (!point)
+            return System.Array.Empty<Vector3>();
+
+        Vector2 offset = waiting ? UnityEngine.Random.insideUnitCircle * 2f : Vector2.zero;
+
+        return CalculateActorRoute(origin, point.position + new Vector3(offset.x, 0, offset.y));
+    }
+
+    /// <summary>Reads the original hospital payment and discharge mount.</summary>
+    /// <returns>Original HealingPoint world position.</returns>
+    public Vector3 GetHospitalHealingPosition()
+    {
+        return hospitalHealingPoint.position;
+    }
+
+    /// <summary>Places a paid, hidden patient at the original interior point.</summary>
+    /// <returns>Original interior position with the original radius.</returns>
+    public Vector3 GetHospitalInHealingPosition()
+    {
+        Vector2 offset = UnityEngine.Random.insideUnitCircle * 1.5f;
+
+        return hospitalInHealingPoint.position + new Vector3(offset.x, 0, offset.y);
+    }
+
+    /// <summary>Uses the original hospital-specific rotated fifteen-position discharge offsets.</summary>
+    /// <returns>Original HealingPoint plus its hospital exit offset.</returns>
+    public Vector3 GetHospitalExitPosition()
+    {
+        int index = hospitalExitIndex++ % 15;
+        float x = (index % 3 - 2) * .5f + UnityEngine.Random.Range(-.1f, .1f);
+        float z = -(index / 3) * .5f + UnityEngine.Random.Range(-.2f, .2f);
+
+        return hospitalHealingPoint.position + Quaternion.Euler(0, 45f, 0) * new Vector3(x, 0, z);
+    }
+
+    /// <summary>Reads the original scene-owned inn feedback.</summary>
+    /// <returns>World feedback belonging to this Home scene.</returns>
+    public HomeInnWorldView GetInnView()
+    {
+        return innView;
+    }
+
+    /// <summary>Calculates the actual hero route to an original inn point.</summary>
+    /// <param name="origin">Existing actor position.</param>
+    /// <param name="waiting">Whether the visitor is approaching the original wait point.</param>
+    /// <returns>Complete original navigation corners.</returns>
+    public Vector3[] CalculateInnRoute(Vector3 origin, bool waiting)
+    {
+        var point = waiting ? innWaitPoint : innRestPoint;
+        if (!point)
+            return System.Array.Empty<Vector3>();
+
+        Vector2 offset = waiting ? UnityEngine.Random.insideUnitCircle * 2f : Vector2.zero;
+
+        return CalculateActorRoute(origin, point.position + new Vector3(offset.x, 0, offset.y));
+    }
+
+    /// <summary>Returns the original hotel exit offset after actual paid recovery.</summary>
+    /// <returns>RestPoint plus BaseBuildingController.GetExecuteHeroOffsetPos's hotel offset.</returns>
+    public Vector3 GetInnExitPosition()
+    {
+        int index = innExitIndex++ % 15;
+        float x = (index % 3 - 2) * .5f + UnityEngine.Random.Range(-.1f, .1f);
+        float z = index / 3 * .5f + UnityEngine.Random.Range(-.2f, .2f);
+
+        return innRestPoint.position + new Vector3(x, 0, z);
+    }
+
+    /// <summary>Calculates the real counter route on the original navigation mesh.</summary>
+    /// <param name="origin">Existing hero's logical world position.</param>
+    /// <returns>Reachable native corners, or empty when the original binding is unavailable.</returns>
+    public Vector3[] CalculateEquipmentCounterRoute(Vector3 origin)
+    {
+        return equipmentCounter ? CalculateActorRoute(origin, equipmentCounter.position) : new Vector3[0];
+    }
+
+    /// <summary>Faces the original smith building after actual counter arrival.</summary>
+    /// <param name="actor">Actual buyer at the counter.</param>
+    public void FaceEquipmentCounter(ActorEntity actor)
+    {
+        actor.Face(blacksmithTitlePoint.position);
+    }
+
+    /// <summary>Frames the selected resident or resumes the original player follow.</summary>
+    /// <param name="buildingId">Original resident identity, or zero for player follow.</param>
     public void FocusFacility(int buildingId)
     {
-        if (buildingId == 0)
+        cameraControls.FocusFacility(buildingId == 0
+            ? (Vector3?)null : GetResident(buildingId).GetNavigationPosition());
+    }
+
+    /// <summary>Reads the existing camp presentation state independently of scene input permission.</summary>
+    /// <returns>Whether deployment currently owns camp framing.</returns>
+    public bool IsGatheringPresented()
+    {
+        return gatheringPresentation;
+    }
+
+    /// <summary>Frames the original camp gathering point while the battle entrance owns the view.</summary>
+    /// <param name="visible">Whether gathering owns the camera.</param>
+    public void FocusGathering(bool visible)
+    {
+        if (visible && purchaseView)
+            purchaseView.Clear();
+
+        gatheringPresentation = visible;
+        foreach (var binding in actors)
+            binding.ShowOutsideGathering(!visible, visitorId, innDiningActors);
+
+        if (!visible)
         {
-            facilityCameraPosition = null;
+            cameraControls.EndGathering();
 
             return;
         }
 
-        var resident = GetResident(buildingId);
-        Vector3 focus = resident.GetNavigationPosition();
-        float depth = sceneCamera.WorldToViewportPoint(focus).z;
-        Vector3 framed = sceneCamera.ViewportToWorldPoint(new Vector3(0.5f, 0.84f, depth));
-        facilityCameraPosition = sceneCamera.transform.parent.position + focus - framed;
+        Vector3 readyCameraPosition = cameraControls.FocusGathering();
+        var points = new Vector3[gatheringPoints.Length];
+        for (int index = 0; index < points.Length; index++)
+            points[index] = gatheringPoints[index].position;
+
+        Oathx.Core.XPluginUtility.FireEvent(new BattleGatheringSceneAvailable {
+            camera = sceneCamera,
+            points = points,
+            entrance = gatheringEntrance.position,
+            transfer = gatheringTransfer.position,
+            caster = gatheringMage.localToWorldMatrix,
+            screenFocus = gatheringScreenFocus.position,
+            readyCameraPosition = readyCameraPosition
+        });
+    }
+
+    /// <summary>Uses the original ready focus after the last hero reaches its gathering point.</summary>
+    public void FinishGathering()
+    {
+        if (!gatheringPresentation)
+            return;
+
+        cameraControls.FinishGathering();
     }
 
     /// <summary>Validates scene bindings and initializes the scene visitor.</summary>
@@ -153,14 +400,19 @@ public sealed class HomeScene : MonoBehaviour
             || !entity
             || !sceneCamera
             || !cameraControls
-            || !buildingCollider
-            || !visitorCollider
-            || buildingId <= 0
+            || !sceneInput
+            || !gatheringEntrance
+            || !gatheringTransfer
+            || !gatheringMage
+            || !gatheringScreenFocus
+            || gatheringPoints == null
+            || gatheringPoints.Length != 3
+            || System.Array.Exists(gatheringPoints, point => !point)
             || !entity.FindActor(visitorId)
             || actors == null)
             return false;
 
-        foreach (TownActorBinding binding in actors)
+        foreach (HomeActorBinding binding in actors)
         {
             if (binding == null || !binding.Bind(entity))
             {
@@ -174,29 +426,24 @@ public sealed class HomeScene : MonoBehaviour
         playerConfig = Config.Excel.propActorById(Config.Excel.ACTOR_TOWN_PLAYER);
         if (!player
             || !ActorConfiguration.Valid(playerConfig)
-            || !joystick
-            || !joystick.Initialize(playerConfig.JoystickRadius, playerConfig.JoystickSourceWidth)
-            || !sceneCamera.transform.parent)
+            || !sceneCamera.transform.parent
+            || !sceneInput.Bind(system, playerConfig)
+            || !cameraControls.Bind(player, playerConfig))
         {
             Release();
 
             return false;
         }
 
-        Vector3 focus = player.position + Vector3.up * 3f;
-        Vector3 forward = sceneCamera.transform.forward;
-        Vector3 handlePosition = focus - forward * (focus.y / forward.y);
-        cameraOffset = handlePosition - player.position;
-        sceneCamera.transform.parent.position = handlePosition;
-        owner = system;
         SetInputEnabled(false);
 
         return true;
     }
 
     /// <summary>Copies authored spawn values without retaining scene references in entities.</summary>
+    /// <param name="home">Current initialized Home data owner.</param>
     /// <returns>Detached definitions, or null for invalid bindings.</returns>
-    public ActorSpawn[] CreateActorDefinitions()
+    public ActorSpawn[] CreateActorDefinitions(HomeEntity home)
     {
         if (actors == null)
             return null;
@@ -214,8 +461,9 @@ public sealed class HomeScene : MonoBehaviour
             return null;
 
         var definitions = new ActorSpawn[actors.Length];
-        var home = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var village = home.village;
+        var dispatched = village.CaptureDispatches();
+        var innVisits = village.CaptureInnVisits();
         for (int index = 0; index < actors.Length; index++)
         {
             ActorSpawn spawn = actors[index]?.CreateDefinition();
@@ -247,18 +495,8 @@ public sealed class HomeScene : MonoBehaviour
             if (spawn.actorId == village.configuration.ActorID)
             {
                 spawn.configId = village.configuration.HeroID;
-                if (village.recovery >= HeroRecoveryPhase.Healing)
+                if (village.TryGetRecoveryPosition(spawn.actorId, out var target))
                 {
-                    var target = new Vector3(village.configuration.HospitalX,
-                        village.configuration.HospitalY, village.configuration.HospitalZ);
-                    if (village.exploration == ExplorePhase.Traveling
-                        || village.exploration == ExplorePhase.Executing
-                        || village.exploration == ExplorePhase.Returning)
-                    {
-                        var journey = Config.Excel.exploreJourneyConfig[village.journeyId];
-                        target = new Vector3(journey.ExitX, journey.ExitY, journey.ExitZ);
-                    }
-
                     var filter = new NavMeshQueryFilter {
                         agentTypeID = config.AgentTypeId,
                         areaMask = NavMesh.AllAreas
@@ -274,10 +512,39 @@ public sealed class HomeScene : MonoBehaviour
 
             foreach (var recruit in Config.Excel.recruitHeroConfig.Values)
             {
-                if (spawn.actorId == recruit.ActorID && village.heroes.Contains(recruit.ID))
-                    spawn.route = new[] { new Vector3(recruit.EndX, recruit.EndY, recruit.EndZ) };
+                if (village.TryGetRecruitPosition(spawn.actorId, recruit.ID, out var recruitPosition))
+                    spawn.route = new[] { recruitPosition };
             }
 
+            foreach (var hero in dispatched)
+            {
+                if (!village.TryGetDispatchPosition(spawn.actorId, hero, out var target))
+                    continue;
+
+                var filter = new NavMeshQueryFilter
+                {
+                    agentTypeID = config.AgentTypeId,
+                    areaMask = NavMesh.AllAreas
+                };
+
+                if (!NavMesh.SamplePosition(target, out var exit, 3f, filter))
+                    throw new System.InvalidOperationException(
+                        "A restored dispatch exit is outside original navigation.");
+
+                spawn.route = new[] { exit.position };
+            }
+            foreach (var visit in innVisits)
+            {
+                if (!village.ShouldRestoreAtInn(spawn.actorId, visit))
+                    continue;
+
+                if (!innRestPoint
+                    || !NavMesh.SamplePosition(innRestPoint.position, out var innPoint, 3f, NavMesh.AllAreas))
+                    throw new System.InvalidOperationException(
+                        "Paid inn restoration requires the original reachable RestPoint.");
+
+                spawn.route = new[] { innPoint.position };
+            }
             definitions[index] = spawn;
         }
 
@@ -317,14 +584,38 @@ public sealed class HomeScene : MonoBehaviour
         return path.corners;
     }
 
+    /// <summary>Calculates a real hero route to one of the two original tax anchors.</summary>
+    /// <param name="origin">Current authoritative hero position.</param>
+    /// <param name="slot">Frozen participant slot used to choose the original destination.</param>
+    /// <returns>Native route corners, or an empty array when the binding or route is unavailable.</returns>
+    public Vector3[] CalculateTaxRoute(Vector3 origin, int slot)
+    {
+        if (taxPoints == null || taxPoints.Length != 2)
+            return System.Array.Empty<Vector3>();
+
+        var target = taxPoints[Mathf.Abs(slot % taxPoints.Length)];
+        if (!target)
+            return System.Array.Empty<Vector3>();
+
+        return CalculateActorRoute(origin, target.position);
+    }
+
     /// <summary>Projects committed village state and disables the superseded prototype visitor interaction.</summary>
     /// <param name="opening">Original rescue presentation phase.</param>
     /// <param name="village">Committed building and hero state.</param>
     public void ShowVillage(HomeOpening opening, HomeVillageEntity village)
     {
         openingScene.ShowVillage(opening, village);
-        buildingCollider.enabled = false;
-        visitorCollider.enabled = false;
+        innDiningActors.Clear();
+        foreach (var visit in village.CaptureInnVisits())
+            if (visit.phase == InnVisitPhase.Dining)
+                innDiningActors.Add(visit.heroId == village.configuration.HeroID
+                    ? village.configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID);
+        foreach (var visit in village.CaptureHospitalVisits())
+            if (visit.phase == HospitalVisitPhase.Healing)
+                innDiningActors.Add(visit.heroId == village.configuration.HeroID
+                    ? village.configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID);
+        sceneInput.HidePrototypeTargets();
     }
 
     /// <summary>Projects opening progress into serialized scene presentation.</summary>
@@ -416,98 +707,22 @@ public sealed class HomeScene : MonoBehaviour
     public void Release()
     {
         SetInputEnabled(false);
-        owner = null;
+        if (sceneInput)
+            sceneInput.Release();
+        if (cameraControls)
+            cameraControls.Release();
         player = null;
         if (playerNavigation)
             playerNavigation.enabled = false;
         if (actors != null)
         {
-            foreach (TownActorBinding binding in actors)
+            foreach (HomeActorBinding binding in actors)
                 binding?.Unbind();
         }
     }
 
-    /// <summary>Begins a pointer gesture only outside blocking UI.</summary>
-    /// <param name="position">Screen position.</param>
-    /// <param name="id">Mouse or touch identifier.</param>
-    /// <returns>Whether the gesture was accepted.</returns>
-    public bool BeginPointer(Vector2 position, int id)
-    {
-        if (gestureActive)
-            return false;
 
-        pressed = inputEnabled
-            && owner != null
-            && owner.IsReady()
-            && sceneCamera.pixelRect.Contains(position)
-            && !IsBlocked(position);
-        pressPosition = position;
-        pointerId = id;
 
-        gestureActive = pressed;
-        if (gestureActive)
-            joystick.Begin(position);
-
-        return pressed;
-    }
-
-    /// <summary>Cancels click eligibility after dragging beyond the threshold.</summary>
-    /// <param name="position">Current screen position.</param>
-    public void MovePointer(Vector2 position)
-    {
-        if (!gestureActive)
-            return;
-
-        if (!inputEnabled)
-        {
-            CancelPointer();
-
-            return;
-        }
-
-        Vector2 intent = joystick.Move(position);
-        Vector3 forward = Vector3.ProjectOnPlane(sceneCamera.transform.forward, Vector3.up).normalized;
-        Vector3 right = Vector3.ProjectOnPlane(sceneCamera.transform.right, Vector3.up).normalized;
-        owner.SetPlayerInput(forward * intent.y + right * (intent.x * playerConfig.HorizontalScale));
-
-        float threshold = clickThreshold * Screen.width / 1080f;
-        if ((position - pressPosition).sqrMagnitude > threshold * threshold)
-            pressed = false;
-    }
-
-    /// <summary>Ends a valid gesture and dispatches its authored scene target.</summary>
-    /// <param name="position">Release screen position.</param>
-    /// <param name="id">Mouse or touch identifier.</param>
-    /// <returns>Whether an interaction was accepted by the system.</returns>
-    public bool EndPointer(Vector2 position, int id)
-    {
-        if (id != pointerId)
-            return false;
-
-        MovePointer(position);
-        bool accepted = pressed && inputEnabled && id == pointerId && owner != null && owner.IsReady();
-        CancelPointer();
-        if (!accepted || !sceneCamera.pixelRect.Contains(position) || IsBlocked(position))
-            return false;
-
-        Ray ray = sceneCamera.ScreenPointToRay(position);
-        if (hospitalCollider.Raycast(ray, out _, sceneCamera.farClipPlane))
-        {
-            Oathx.Core.XPluginUtility.PostEvent(new ReqHomeHospitalVisit());
-
-            return true;
-        }
-
-        bool hitBuilding = buildingCollider.Raycast(ray, out RaycastHit buildingHit, sceneCamera.farClipPlane);
-        bool hitVisitor = visitorCollider.Raycast(ray, out RaycastHit visitorHit, sceneCamera.farClipPlane);
-        if (hitVisitor && (!hitBuilding || visitorHit.distance < buildingHit.distance))
-            return owner.ReturnNpc(visitorId);
-
-        if (hitBuilding)
-            return owner.VisitBuilding(buildingId);
-
-        return false;
-    }
 
     /// <summary>Routes the player to the entrance separately from the visiting hero's resting point.</summary>
     /// <returns>Navigation corners to the authored hospital entrance.</returns>
@@ -521,6 +736,15 @@ public sealed class HomeScene : MonoBehaviour
     /// <returns>A complete route, or an empty array when no reachable entrance exists.</returns>
     public Vector3[] CalculateResidentRoute(int buildingId)
     {
+        if (buildingId == 60005)
+        {
+            if (!graveyardView || !NavMesh.SamplePosition(graveyardView.GetNavigationPosition(),
+                out var entrance, 3f, NavMesh.AllAreas))
+                return System.Array.Empty<Vector3>();
+
+            return CalculateRoute(entrance.position);
+        }
+
         var resident = GetResident(buildingId);
         if (!NavMesh.SamplePosition(resident.GetNavigationPosition(), out var ground, 3f, NavMesh.AllAreas))
             return System.Array.Empty<Vector3>();
@@ -559,6 +783,35 @@ public sealed class HomeScene : MonoBehaviour
         return sceneCamera.WorldToScreenPoint(hospitalTitleAnchor.position + Vector3.down * 0.5f);
     }
 
+    /// <summary>Projects the original patient mount and independent stored-income offset.</summary>
+    /// <param name="revenue">Whether to apply the original income offset.</param>
+    /// <returns>Screen position including scene-camera depth.</returns>
+    public Vector3 GetHospitalPeopleScreenPoint(bool revenue)
+    {
+        Vector3 position = hospitalPeopleAnchor.position;
+        if (revenue)
+            position += Vector3.up * 1.5f;
+
+        return sceneCamera.WorldToScreenPoint(position);
+    }
+
+    /// <summary>Projects original inn people and pending-income markers.</summary>
+    /// <param name="revenue">Whether to apply the original income offset.</param>
+    /// <returns>Actual camera projection of the original mount.</returns>
+    public Vector3 GetInnPeopleScreenPoint(bool revenue)
+    {
+        Vector3 position = innPeopleAnchor.position + (revenue ? Vector3.up * 1.5f : Vector3.zero);
+
+        return sceneCamera.WorldToScreenPoint(position);
+    }
+
+    /// <summary>Displays the original player money float after a successful collection callback.</summary>
+    /// <param name="amount">Actual frozen collected income.</param>
+    public void ShowInnCollected(long amount)
+    {
+        innView.ShowCollection(amount);
+    }
+
     /// <summary>Projects a restored resident's original title mount.</summary>
     /// <param name="index">Resident index in the authored scene bindings.</param>
     /// <returns>The screen position including camera depth.</returns>
@@ -592,7 +845,7 @@ public sealed class HomeScene : MonoBehaviour
     {
         var resident = GetResident(buildingId);
 
-        return inputEnabled && resident.IsVisible()
+        return sceneInput.AcceptsInput() && resident.IsVisible()
             && resident.IsNearby(player.position, playerConfig.AgentRadius, playerConfig.AgentHeight);
     }
 
@@ -603,36 +856,70 @@ public sealed class HomeScene : MonoBehaviour
         return sceneCamera.WorldToScreenPoint(player.position);
     }
 
-    /// <summary>Stops both camera and interaction gestures behind full-page presentation.</summary>
-    /// <param name="value">Whether scene gestures are enabled.</param>
+    /// <summary>Projects the original BuildingPlayer collection arc between its authored world points.</summary>
+    /// <param name="progress">Normalized original quarter-second coin progress.</param>
+    /// <returns>The current world arc projected by the existing Home camera.</returns>
+    public Vector3 GetHospitalIncomeFlightScreenPoint(float progress)
+    {
+        Vector3 start = hospitalPeopleAnchor.position + Vector3.up * 1.5f;
+        Vector3 end = player.position + Vector3.up;
+        Vector3 control = (start + end) * .5f + Vector3.up * 2;
+        Vector3 point = (1 - progress) * (1 - progress) * start
+            + 2 * (1 - progress) * progress * control + progress * progress * end;
+
+        return sceneCamera.WorldToScreenPoint(point);
+    }
+
+    /// <summary>Tests the original inn interaction range without opening its page.</summary>
+    /// <returns>Whether the player is inside the original inn collection range.</returns>
+    public bool IsPlayerAtInn()
+    {
+        var resident = GetResident(60017);
+
+        return resident.IsNearby(player.position, playerConfig.AgentRadius, playerConfig.AgentHeight);
+    }
+
+    /// <summary>Tests the sanctuary entrance using the bound player's actual configuration and source volume.</summary>
+    /// <returns>Whether the player overlaps the original sanctuary entrance while input is available.</returns>
+    public bool IsPlayerAtGraveyard()
+    {
+        return graveyardView && graveyardView.IsEntryNearby(player.position,
+            playerConfig.AgentRadius, playerConfig.AgentHeight, AcceptsInput());
+    }
+
+    /// <summary>Projects the original inn income arc toward the real player.</summary>
+    /// <param name="progress">Original quarter-second flight progress.</param>
+    /// <returns>The native camera projection.</returns>
+    public Vector3 GetInnIncomeFlightScreenPoint(float progress)
+    {
+        Vector3 start = innPeopleAnchor.position + Vector3.up * 1.5f;
+        Vector3 end = player.position + Vector3.up;
+        Vector3 control = (start + end) * .5f + Vector3.up * 2;
+        Vector3 point = (1 - progress) * (1 - progress) * start
+            + 2 * (1 - progress) * progress * control + progress * progress * end;
+
+        return sceneCamera.WorldToScreenPoint(point);
+    }
+
+    /// <summary>Changes scene input and entrance projection permission together.</summary>
+    /// <param name="value">Whether the current Home page accepts scene input.</param>
     public void SetInputEnabled(bool value)
     {
-        CancelPointer();
-        inputEnabled = value;
-
+        if (sceneInput)
+            sceneInput.SetInputEnabled(value);
         if (!value)
         {
             foreach (var selection in npcSelections)
                 selection.Hide();
         }
-
-        if (joystick)
-            joystick.SetVisible(value);
-
-        if (cameraControls)
-            cameraControls.enabled = false;
     }
 
-    /// <summary>Stops logical input and releases the captured pointer.</summary>
-    public void CancelPointer()
-    {
-        pressed = false;
-        gestureActive = false;
-        if (owner != null)
-            owner.SetPlayerInput(Vector3.zero);
 
-        if (joystick)
-            joystick.ResetInput();
+    /// <summary>Queries the scene's bound input owner for world interaction eligibility.</summary>
+    /// <returns>Whether the current scene input component accepts interactions.</returns>
+    public bool AcceptsInput()
+    {
+        return sceneInput && sceneInput.AcceptsInput();
     }
 
     /// <summary>Returns the authored playable actor identity.</summary>
@@ -642,56 +929,8 @@ public sealed class HomeScene : MonoBehaviour
         return playerId;
     }
 
-    /// <summary>Reports whether this scene accepts new movement intent.</summary>
-    /// <returns>Whether interaction is enabled.</returns>
-    public bool AcceptsInput()
-    {
-        return inputEnabled && isActiveAndEnabled;
-    }
 
-    /// <summary>Samples one pointer and rejects multitouch or canceled gestures.</summary>
-    private void Update()
-    {
-        if (owner == null)
-            return;
 
-        if (Input.touchCount > 0)
-        {
-            Touch touch = Input.GetTouch(0);
-            if (Input.touchCount > 1 || touch.phase == TouchPhase.Canceled)
-                CancelPointer();
-            else if (gestureActive && touch.fingerId != pointerId)
-                CancelPointer();
-            else if (touch.phase == TouchPhase.Began)
-                BeginPointer(touch.position, touch.fingerId);
-            else if (touch.phase == TouchPhase.Moved || touch.phase == TouchPhase.Stationary)
-                MovePointer(touch.position);
-            else if (touch.phase == TouchPhase.Ended)
-                EndPointer(touch.position, touch.fingerId);
-
-            return;
-        }
-
-        if (gestureActive && pointerId >= 0)
-            CancelPointer();
-
-        if (Input.GetMouseButtonDown(0))
-            BeginPointer(Input.mousePosition, -1);
-
-        if (Input.GetMouseButton(0))
-            MovePointer(Input.mousePosition);
-
-        if (Input.GetMouseButtonUp(0))
-            EndPointer(Input.mousePosition, -1);
-    }
-
-    /// <summary>Cancels pending gestures when focus leaves the application.</summary>
-    /// <param name="focused">Whether the application has focus.</param>
-    private void OnApplicationFocus(bool focused)
-    {
-        if (!focused)
-            CancelPointer();
-    }
 
     /// <summary>Tracks logical position even when the player's Shape is hidden.</summary>
     private void LateUpdate()
@@ -699,23 +938,16 @@ public sealed class HomeScene : MonoBehaviour
         if (!player || player.phase == ActorPhase.Stopped || !sceneCamera || playerConfig == null)
             return;
 
-        Transform handle = sceneCamera.transform.parent;
-        handle.position = Vector3.Lerp(
-            handle.position,
-            facilityCameraPosition ?? player.position + cameraOffset,
-            1f - Mathf.Exp(-playerConfig.FollowRate * Time.deltaTime));
-        joystick.Follow(player.position, sceneCamera);
+        foreach (var binding in actors)
+            binding.ShowOutsideGathering(!gatheringPresentation, visitorId, innDiningActors);
+
+        cameraControls.Tick(Time.deltaTime, gatheringPresentation);
+        sceneInput.Follow(player.position);
         foreach (var selection in npcSelections)
-            selection.Refresh(player.position, playerConfig.AgentRadius, playerConfig.AgentHeight, inputEnabled);
+            selection.Refresh(player.position, playerConfig.AgentRadius, playerConfig.AgentHeight,
+                sceneInput.AcceptsInput());
     }
 
-    /// <summary>Cancels captured movement when the application is suspended.</summary>
-    /// <param name="paused">Whether the application is suspended.</param>
-    private void OnApplicationPause(bool paused)
-    {
-        if (paused)
-            CancelPointer();
-    }
 
     /// <summary>Removes only this scene's owned navigation registration.</summary>
     private void OnDestroy()
@@ -744,26 +976,11 @@ public sealed class HomeScene : MonoBehaviour
         throw new System.InvalidOperationException("Missing resident binding: " + buildingId);
     }
 
-    /// <summary>Tests current graphic raycasts instead of relying on stale pointer hover state.</summary>
-    /// <param name="position">Screen position to test.</param>
-    /// <returns>Whether any active UI graphic blocks this pointer.</returns>
-    private bool IsBlocked(Vector2 position)
-    {
-        if (!EventSystem.current)
-            return false;
-
-        uiHits.Clear();
-        var pointer = new PointerEventData(EventSystem.current) { position = position };
-
-        EventSystem.current.RaycastAll(pointer, uiHits);
-
-        return uiHits.Count > 0;
-    }
 }
 
 /// <summary>Converts scene authoring into detached actor data and binds its view.</summary>
 [System.Serializable]
-public sealed class TownActorBinding
+public sealed class HomeActorBinding
 {
     /// <summary>Stable actor instance identity.</summary>
     [SerializeField]
@@ -820,6 +1037,16 @@ public sealed class TownActorBinding
     public bool Bind(HomeEntity entity)
     {
         return shape && shape.Bind(entity.FindActor(actorId));
+    }
+
+    /// <summary>Gives party rendering to deployment while preserving native actor updates.</summary>
+    /// <param name="visible">Whether the world presentation owns the party.</param>
+    /// <param name="gatheringActorId">The original visitor instance representing the first hero.</param>
+    /// <param name="diningActors">Actual paid inn occupants hidden until their recovery commits.</param>
+    public void ShowOutsideGathering(bool visible, int gatheringActorId, ISet<int> diningActors)
+    {
+        if (actorId == gatheringActorId || Config.Excel.fightModelConfig.ContainsKey(configId))
+            shape.SetPresentationVisible(visible && !diningActors.Contains(actorId));
     }
 
     /// <summary>Clears only the presentation binding.</summary>

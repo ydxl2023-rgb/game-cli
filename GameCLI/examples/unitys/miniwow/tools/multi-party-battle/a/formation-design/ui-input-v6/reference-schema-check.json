@@ -1,0 +1,61 @@
+{
+  "candidate": "063-v6-reference-schema",
+  "changes": [
+    {
+      "file": "UIBattleDeployment.json",
+      "before": {
+        "width": 1080,
+        "height": 1920
+      },
+      "after": {
+        "width": 1080,
+        "height": 1920
+      },
+      "authoredRootRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      "nodesUnchanged": true
+    },
+    {
+      "file": "UIBattleDeploymentHero.json",
+      "before": {
+        "width": 231,
+        "height": 397.5
+      },
+      "after": {
+        "width": 231,
+        "height": 398
+      },
+      "authoredRootRect": {
+        "x": 0,
+        "y": 0,
+        "width": 231,
+        "height": 397.5
+      },
+      "nodesUnchanged": true
+    },
+    {
+      "file": "UIBattleDeploymentSlot.json",
+      "before": {
+        "width": 199.5,
+        "height": 175.5
+      },
+      "after": {
+        "width": 200,
+        "height": 176
+      },
+      "authoredRootRect": {
+        "x": 0,
+        "y": 0,
+        "width": 199.5,
+        "height": 175.5
+      },
+      "nodesUnchanged": true
+    }
+  ],
+  "preserved": "All nodes/root rects, materials, all59 source objects/10reuse/49new resources, bindings and business inputs unchanged.",
+  "targetApi": "UnityCliWebVisualUguiPrefabService.WebVisualResolution.width/height are int. BuildPrefab stretches root with zero sizeDelta; native BindCell restores authored float dimensions from nodes[0].rect."
+}

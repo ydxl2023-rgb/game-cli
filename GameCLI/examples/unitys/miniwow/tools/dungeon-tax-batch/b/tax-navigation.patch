@@ -1,0 +1,209 @@
+--- /dev/null
++++ b/client/Assets/Scripts/Systems/Home/HomeTaxRuntime.cs
+@@ -0,0 +1,142 @@
++using System.Collections.Generic;
++using Oathx.Core;
++using UnityEngine;
++
++/// <summary>Reports the actual arrival of an owned hero and its pending tax receipt.</summary>
++public sealed class HomeHeroTaxArrived : IEvent
++{
++    /// <summary>Owned hero that reached an original tax point.</summary>
++    public int heroId
++    { get; set; }
++
++    /// <summary>Frozen income entry whose tax may now be submitted.</summary>
++    public string receiptId
++    { get; set; }
++}
++
++/// <summary>Projects pending tax receipts onto the existing Home actors and original navigation.</summary>
++public sealed class HomeTaxRuntime
++{
++    /// <summary>Scene-local movement and arrival presentation for one pending tax receipt.</summary>
++    private sealed class TaxRoute
++    {
++        /// <summary>Income receipt that owns the installed route.</summary>
++        public string receiptId;
++
++        /// <summary>Existing logical actor following the route.</summary>
++        public int actorId;
++
++        /// <summary>Actual reachable endpoint on the original navigation mesh.</summary>
++        public Vector3 destination;
++
++        /// <summary>Elapsed original arrival presentation before the submit request.</summary>
++        public float arrivedSeconds;
++    }
++
++    /// <summary>Existing scene references and native navigation adapter.</summary>
++    private readonly HomeScene scene;
++
++    /// <summary>Routes owned only by this scene attachment, keyed by hero identity.</summary>
++    private readonly Dictionary<int, TaxRoute> routes = new Dictionary<int, TaxRoute>();
++
++    /// <summary>Attaches tax movement to the existing scene lifecycle.</summary>
++    /// <param name="context">Ready Home scene with the original tax point bindings.</param>
++    public HomeTaxRuntime(HomeScene context)
++    {
++        scene = context;
++    }
++
++    /// <summary>Moves only available Home heroes and submits after actual endpoint arrival.</summary>
++    /// <param name="home">Authoritative village and actor collection.</param>
++    /// <param name="elapsed">Elapsed Home simulation time.</param>
++    public void Tick(HomeEntity home, float elapsed)
++    {
++        if (scene.IsGatheringPresented() || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
++        {
++            StopRoutes(home);
++
++            return;
++        }
++
++        var pending = home.village.CapturePendingTaxes();
++        var active = new HashSet<int>();
++        var dispatches = home.village.CaptureDispatches();
++        foreach (var entry in pending)
++        {
++            if (!active.Add(entry.heroId))
++                continue;
++
++            bool atHome = true;
++            foreach (var dispatch in dispatches)
++                if (dispatch.heroId == entry.heroId && dispatch.phase != ExploreDispatchPhase.Home)
++                    atHome = false;
++
++            if (!atHome)
++            {
++                routes.Remove(entry.heroId);
++
++                continue;
++            }
++
++            int actorId = entry.heroId == home.village.configuration.HeroID
++                ? home.village.configuration.ActorID
++                : Config.Excel.recruitHeroConfig[entry.heroId].ActorID;
++            var actor = home.FindActor(actorId);
++            if (!actor)
++                continue;
++
++            if (!routes.TryGetValue(entry.heroId, out var route) || route.receiptId != entry.receiptId)
++            {
++                var corners = scene.CalculateTaxRoute(actor.position, entry.slot);
++                if (corners.Length == 0 || !actor.FollowRoute(corners))
++                    throw new System.InvalidOperationException("An owned hero cannot reach its original tax point.");
++
++                route = new TaxRoute
++                {
++                    receiptId = entry.receiptId,
++                    actorId = actorId,
++                    destination = corners[corners.Length - 1]
++                };
++
++                routes[entry.heroId] = route;
++            }
++
++            if (actor.phase != ActorPhase.Waiting
++                || (actor.position - route.destination).sqrMagnitude > 0.04f)
++                continue;
++
++            route.arrivedSeconds += elapsed;
++            if (route.arrivedSeconds < 0.5f)
++                continue;
++
++            var arrived = new HomeHeroTaxArrived
++            {
++                heroId = entry.heroId,
++                receiptId = route.receiptId
++            };
++
++            XPluginUtility.FireEvent(arrived);
++        }
++
++        var retired = new List<int>();
++        foreach (int heroId in routes.Keys)
++            if (!active.Contains(heroId))
++                retired.Add(heroId);
++        foreach (int heroId in retired)
++            routes.Remove(heroId);
++    }
++
++    /// <summary>Stops only routes this tax presentation owns when gathering or battle takes over.</summary>
++    /// <param name="home">Current actor collection.</param>
++    private void StopRoutes(HomeEntity home)
++    {
++        foreach (var route in routes.Values)
++        {
++            var actor = home.FindActor(route.actorId);
++            if (actor)
++                actor.FollowRoute(new[] { actor.position });
++        }
++
++        routes.Clear();
++    }
++}
+--- a/client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs
++++ b/client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs
+@@ -32,6 +32,9 @@
+     /// <summary>Actual per-hero dispatch world routes, independent from hidden or rebuilt shapes.</summary>
+     private readonly HomeExploreDispatchRuntime dispatch;
+ 
++    /// <summary>Actual tax point routes owned by this Home scene attachment.</summary>
++    private readonly HomeTaxRuntime tax;
++
+     /// <summary>Whether this scene instance installed the persisted travel intent.</summary>
+     private bool traveling;
+ 
+@@ -59,6 +62,7 @@
+     {
+         scene = context;
+         dispatch = new HomeExploreDispatchRuntime(context);
++        tax = new HomeTaxRuntime(context);
+     }
+ 
+     /// <summary>Runs navigation and time-based treatment independently of Shape visibility.</summary>
+@@ -76,6 +80,7 @@
+         insideHospital = atHospital;
+         MoveExplorer(home);
+         dispatch.Tick(home);
++        tax.Tick(home, elapsed);
+         if (village.recovery == HeroRecoveryPhase.Traveling)
+         {
+             var actor = home.FindActor(village.configuration.ActorID);
+--- a/client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs
++++ b/client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs
+@@ -17,6 +17,10 @@
+     /// <summary>Original hospital interaction anchor.</summary>
+     [SerializeField]
+     private Transform hospitalAnchor;
++
++    /// <summary>Original TaxPoint1 and TaxPoint2 destinations, bound through native scene authoring.</summary>
++    [SerializeField]
++    private Transform[] taxPoints;
+ 
+     /// <summary>Original building tips point used by its NPC title.</summary>
+     [SerializeField]
+@@ -446,6 +450,22 @@
+         return path.corners;
+     }
+ 
++    /// <summary>Calculates a real hero route to one of the two original tax anchors.</summary>
++    /// <param name="origin">Current authoritative hero position.</param>
++    /// <param name="slot">Frozen participant slot used to choose the original destination.</param>
++    /// <returns>Native route corners, or an empty array when the binding or route is unavailable.</returns>
++    public Vector3[] CalculateTaxRoute(Vector3 origin, int slot)
++    {
++        if (taxPoints == null || taxPoints.Length != 2)
++            return System.Array.Empty<Vector3>();
++
++        var target = taxPoints[Mathf.Abs(slot % taxPoints.Length)];
++        if (!target)
++            return System.Array.Empty<Vector3>();
++
++        return CalculateActorRoute(origin, target.position);
++    }
++
+     /// <summary>Projects committed village state and disables the superseded prototype visitor interaction.</summary>
+     /// <param name="opening">Original rescue presentation phase.</param>
+     /// <param name="village">Committed building and hero state.</param>

@@ -1,0 +1,90 @@
+{
+  "generatedUtc": "2026-12-04T09:06:47.005751+00:00",
+  "reviewer": "/root/r_acceptance",
+  "candidate01Sha256": "e541a2bf68a7e73e1dada81bf5d76000d025985c7ab292273eabdc572e4603b6",
+  "unityOperated": false,
+  "productModified": false,
+  "mismatches": [
+    {
+      "modelId": 129,
+      "field": "SkillAddAttack",
+      "cell": "S5",
+      "sourceValue": "True",
+      "sourceCellType": "s",
+      "formalExport": false,
+      "actualFrozenRuntime": false
+    },
+    {
+      "modelId": 127,
+      "field": "SkillAddAttack",
+      "cell": "S12",
+      "sourceValue": "True",
+      "sourceCellType": "s",
+      "formalExport": false,
+      "actualFrozenRuntime": false
+    },
+    {
+      "modelId": 143,
+      "field": "SkillHeals",
+      "cell": "R14",
+      "sourceValue": "True",
+      "sourceCellType": "s",
+      "formalExport": false,
+      "actualFrozenRuntime": false
+    },
+    {
+      "modelId": 30013,
+      "field": "IsElite",
+      "cell": "M18",
+      "sourceValue": "True",
+      "sourceCellType": "s",
+      "formalExport": false,
+      "actualFrozenRuntime": false
+    },
+    {
+      "modelId": 30014,
+      "field": "IsElite",
+      "cell": "M19",
+      "sourceValue": "True",
+      "sourceCellType": "s",
+      "formalExport": false,
+      "actualFrozenRuntime": false
+    },
+    {
+      "modelId": 50002,
+      "field": "IsBoss",
+      "cell": "K20",
+      "sourceValue": "True",
+      "sourceCellType": "s",
+      "formalExport": false,
+      "actualFrozenRuntime": false
+    }
+  ],
+  "files": [
+    {
+      "path": "config/propFight.xlsx",
+      "sha256": "1a468a1ff2a1dae341e4003999fc20c4d78555a9ba5d020cc99c3524b638afe5"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightModelConfig.bytes",
+      "sha256": "6847a881417ce39204120eb6a66d6104210deceacc88c12a9828217b726051f9"
+    },
+    {
+      "path": "tools/multi-party-battle/b/source-table-request-060.json",
+      "sha256": "97f9cd8bad9915b266d770ac3ceb3b559a6bf3854357d1500a2cbe28ee4308d4"
+    },
+    {
+      "path": "tools/multi-party-battle/b/resolver-check/FightModel.json",
+      "sha256": "40aeefef4b1c46c3a61febca0d604a974c3c74ee5a90991a535eec6daf378228"
+    },
+    {
+      "path": "tools/e2cs/Utility.cs",
+      "sha256": "3f997e0b9c000382ee7033835b67e47ced541f7a8e63d28b02de64b5008d2540"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261204-162835-party-natural-I01-prefix/actual-frozen-inputs.json",
+      "sha256": "bb4e7e8f94edafe0637d4592863f48395704355049be4b9eceb42df33173539f"
+    }
+  ],
+  "exporterMechanism": "tools/e2cs/Utility.cs TryParseNumber: string cells resolve constants or int.TryParse, otherwise0; CellType.Boolean yields1/0. Text True is not a native Boolean cell or numeric1."
+}

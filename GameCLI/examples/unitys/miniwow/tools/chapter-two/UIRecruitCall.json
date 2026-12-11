@@ -1,0 +1,1401 @@
+{
+  "schemaVersion": "1",
+  "uiName": "UIRecruitCall",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "UIRecruitCall",
+      "name": "UIRecruitCall",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      "children": [
+        {
+          "id": "CallVisible",
+          "name": "CallVisible",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "children": [
+            {
+              "id": "Call_n35",
+              "name": "Call_n35",
+              "element": "Image",
+              "rect": {
+                "x": 772.5,
+                "y": 378.5,
+                "width": 342.0,
+                "height": 372.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_n37",
+              "name": "Call_n37",
+              "element": "Image",
+              "rect": {
+                "x": 144.0,
+                "y": 309.5,
+                "width": 639.0,
+                "height": 237.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_n38",
+              "name": "Call_n38",
+              "element": "Text",
+              "rect": {
+                "x": 232.5,
+                "y": 395.0,
+                "width": 501.0,
+                "height": 48.0
+              },
+              "children": [],
+              "text": {
+                "content": "少量钻石即可将强力英雄带回家！",
+                "fontSize": 33.0,
+                "color": "#fff5e4ff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_n51",
+              "name": "Call_n51",
+              "element": "Image",
+              "rect": {
+                "x": 0.0,
+                "y": 738.5,
+                "width": 1080.0,
+                "height": 1064.5
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_n52",
+              "name": "Call_n52",
+              "element": "Image",
+              "rect": {
+                "x": 0.0,
+                "y": 1711.5,
+                "width": 1080.0,
+                "height": 208.5
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_backBtn_n1",
+              "name": "Call_backBtn_n1",
+              "element": "Image",
+              "rect": {
+                "x": 3.0,
+                "y": 1831.5,
+                "width": 174.0,
+                "height": 144.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_n2",
+              "name": "Call_n2",
+              "element": "Image",
+              "rect": {
+                "x": -127.5,
+                "y": 678.5,
+                "width": 972.0,
+                "height": 100.5
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_expBar_n0",
+              "name": "Call_expBar_n0",
+              "element": "Image",
+              "rect": {
+                "x": 118.5,
+                "y": 704.0,
+                "width": 544.5,
+                "height": 36.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_expBar_bar",
+              "name": "Call_expBar_bar",
+              "element": "Image",
+              "rect": {
+                "x": 118.5,
+                "y": 704.0,
+                "width": 0,
+                "height": 36.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_expBar_title",
+              "name": "Call_expBar_title",
+              "element": "Text",
+              "rect": {
+                "x": 118.5,
+                "y": 699.5,
+                "width": 544.5,
+                "height": 43.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30.0,
+                "color": "#ffffffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_lvLabel_n3",
+              "name": "Call_lvLabel_n3",
+              "element": "Image",
+              "rect": {
+                "x": 87.0,
+                "y": 717.5,
+                "width": 135.0,
+                "height": 96.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_lvLabel_title",
+              "name": "Call_lvLabel_title",
+              "element": "Text",
+              "rect": {
+                "x": 96.0,
+                "y": 734.0,
+                "width": 118.5,
+                "height": 72.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30.0,
+                "color": "#ffffffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_n6",
+              "name": "Call_n6",
+              "element": "Image",
+              "rect": {
+                "x": 27.0,
+                "y": 795.5,
+                "width": 1024.5,
+                "height": 874.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_invalidLabel_n10",
+              "name": "Call_invalidLabel_n10",
+              "element": "Image",
+              "rect": {
+                "x": 226.5,
+                "y": 627.0,
+                "width": 625.5,
+                "height": 69.0
+              },
+              "children": [],
+              "style": {
+                "color": "#000000ff",
+                "alpha": 0.5,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_invalidLabel_title",
+              "name": "Call_invalidLabel_title",
+              "element": "Text",
+              "rect": {
+                "x": 226.5,
+                "y": 631.5,
+                "width": 624.0,
+                "height": 60.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 33.0,
+                "color": "#fff5e4ff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_heroSpine_0_n0",
+              "name": "Call_heroSpine_0_n0",
+              "element": "Image",
+              "rect": {
+                "x": 42.0,
+                "y": 1072.5,
+                "width": 316.5,
+                "height": 186.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_heroSpine_0_heroGraph",
+              "name": "Call_heroSpine_0_heroGraph",
+              "element": "Container",
+              "rect": {
+                "x": 196.5,
+                "y": 1129.5,
+                "width": 1,
+                "height": 1
+              },
+              "children": []
+            },
+            {
+              "id": "Call_heroSpine_0_trade_tradeIcon",
+              "name": "Call_heroSpine_0_trade_tradeIcon",
+              "element": "Image",
+              "rect": {
+                "x": 60.0,
+                "y": 1053.0,
+                "width": 75.0,
+                "height": 73.5
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_heroSpine_0_n2",
+              "name": "Call_heroSpine_0_n2",
+              "element": "Image",
+              "rect": {
+                "x": 55.5,
+                "y": 1153.5,
+                "width": 289.5,
+                "height": 55.5
+              },
+              "children": [],
+              "style": {
+                "color": "#000000ff",
+                "alpha": 0.5,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "FirstName",
+              "name": "FirstName",
+              "element": "Text",
+              "rect": {
+                "x": 103.5,
+                "y": 1150.5,
+                "width": 186.0,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36.0,
+                "color": "#01d0ffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_heroSpine_0_probTxt",
+              "name": "Call_heroSpine_0_probTxt",
+              "element": "Text",
+              "rect": {
+                "x": 145.5,
+                "y": 1207.5,
+                "width": 108.0,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36.0,
+                "color": "#ffffffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_heroSpine_1_n0",
+              "name": "Call_heroSpine_1_n0",
+              "element": "Image",
+              "rect": {
+                "x": 382.5,
+                "y": 1072.5,
+                "width": 316.5,
+                "height": 186.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_heroSpine_1_heroGraph",
+              "name": "Call_heroSpine_1_heroGraph",
+              "element": "Container",
+              "rect": {
+                "x": 537.0,
+                "y": 1129.5,
+                "width": 1,
+                "height": 1
+              },
+              "children": []
+            },
+            {
+              "id": "Call_heroSpine_1_trade_tradeIcon",
+              "name": "Call_heroSpine_1_trade_tradeIcon",
+              "element": "Image",
+              "rect": {
+                "x": 400.5,
+                "y": 1053.0,
+                "width": 75.0,
+                "height": 73.5
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_heroSpine_1_n2",
+              "name": "Call_heroSpine_1_n2",
+              "element": "Image",
+              "rect": {
+                "x": 396.0,
+                "y": 1153.5,
+                "width": 289.5,
+                "height": 55.5
+              },
+              "children": [],
+              "style": {
+                "color": "#000000ff",
+                "alpha": 0.5,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "SecondName",
+              "name": "SecondName",
+              "element": "Text",
+              "rect": {
+                "x": 444.0,
+                "y": 1150.5,
+                "width": 186.0,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36.0,
+                "color": "#01d0ffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_heroSpine_1_probTxt",
+              "name": "Call_heroSpine_1_probTxt",
+              "element": "Text",
+              "rect": {
+                "x": 486.0,
+                "y": 1207.5,
+                "width": 108.0,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36.0,
+                "color": "#ffffffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_heroSpine_2_n0",
+              "name": "Call_heroSpine_2_n0",
+              "element": "Image",
+              "rect": {
+                "x": 721.5,
+                "y": 1072.5,
+                "width": 316.5,
+                "height": 186.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_heroSpine_2_heroGraph",
+              "name": "Call_heroSpine_2_heroGraph",
+              "element": "Container",
+              "rect": {
+                "x": 876.0,
+                "y": 1129.5,
+                "width": 1,
+                "height": 1
+              },
+              "children": []
+            },
+            {
+              "id": "Call_heroSpine_2_trade_tradeIcon",
+              "name": "Call_heroSpine_2_trade_tradeIcon",
+              "element": "Image",
+              "rect": {
+                "x": 739.5,
+                "y": 1053.0,
+                "width": 75.0,
+                "height": 73.5
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_heroSpine_2_n2",
+              "name": "Call_heroSpine_2_n2",
+              "element": "Image",
+              "rect": {
+                "x": 735.0,
+                "y": 1153.5,
+                "width": 289.5,
+                "height": 55.5
+              },
+              "children": [],
+              "style": {
+                "color": "#000000ff",
+                "alpha": 0.5,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "ThirdName",
+              "name": "ThirdName",
+              "element": "Text",
+              "rect": {
+                "x": 783.0,
+                "y": 1150.5,
+                "width": 186.0,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36.0,
+                "color": "#01d0ffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_heroSpine_2_probTxt",
+              "name": "Call_heroSpine_2_probTxt",
+              "element": "Text",
+              "rect": {
+                "x": 825.0,
+                "y": 1207.5,
+                "width": 108.0,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36.0,
+                "color": "#ffffffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_multiplyBtn_n23",
+              "name": "Call_multiplyBtn_n23",
+              "element": "Image",
+              "rect": {
+                "x": 49.5,
+                "y": 1506.0,
+                "width": 0.0,
+                "height": 0.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_multiplyBtn_n25",
+              "name": "Call_multiplyBtn_n25",
+              "element": "Text",
+              "rect": {
+                "x": 111.0,
+                "y": 1497.0,
+                "width": 166.5,
+                "height": 63.0
+              },
+              "children": [],
+              "text": {
+                "content": "3倍招募",
+                "fontSize": 45.0,
+                "color": "#fff5e4ff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Cost",
+              "name": "Cost",
+              "element": "Text",
+              "rect": {
+                "x": 561.0,
+                "y": 1390.5,
+                "width": 28.5,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36.0,
+                "color": "#ffffffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_firstCallBtn_n28",
+              "name": "Call_firstCallBtn_n28",
+              "element": "Image",
+              "rect": {
+                "x": 321.0,
+                "y": 1453.5,
+                "width": 444.0,
+                "height": 165.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_firstCallBtn_n29",
+              "name": "Call_firstCallBtn_n29",
+              "element": "Text",
+              "rect": {
+                "x": 477.0,
+                "y": 1485.0,
+                "width": 126.0,
+                "height": 81.0
+              },
+              "children": [],
+              "text": {
+                "content": "招募",
+                "fontSize": 60.0,
+                "color": "#ffffffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_refreshBtn_n30",
+              "name": "Call_refreshBtn_n30",
+              "element": "Image",
+              "rect": {
+                "x": 813.0,
+                "y": 1488.0,
+                "width": 213.0,
+                "height": 90.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Call_refreshBtn_n31",
+              "name": "Call_refreshBtn_n31",
+              "element": "Text",
+              "rect": {
+                "x": 840.0,
+                "y": 1498.5,
+                "width": 162.0,
+                "height": 54.0
+              },
+              "children": [],
+              "text": {
+                "content": "刷新英雄",
+                "fontSize": 39.0,
+                "color": "#ffffffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Call_doorGraph",
+              "name": "Call_doorGraph",
+              "element": "Container",
+              "rect": {
+                "x": 465.0,
+                "y": 1069.5,
+                "width": 150.0,
+                "height": 150.0
+              },
+              "children": []
+            },
+            {
+              "id": "TaskBacking",
+              "name": "TaskBacking",
+              "element": "Image",
+              "rect": {
+                "x": 0.0,
+                "y": 560.0,
+                "width": 550.5,
+                "height": 105.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "RecruitTask_n41",
+              "name": "RecruitTask_n41",
+              "element": "Image",
+              "rect": {
+                "x": 25.5,
+                "y": 579.5,
+                "width": 54.0,
+                "height": 58.5
+              },
+              "children": [],
+              "style": {
+                "color": "#a5926fff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "RecruitTask_title",
+              "name": "RecruitTask_title",
+              "element": "Text",
+              "rect": {
+                "x": 94.5,
+                "y": 587.0,
+                "width": 426.0,
+                "height": 43.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30.0,
+                "color": "#27130cff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "TaskCheck",
+              "name": "TaskCheck",
+              "element": "Image",
+              "rect": {
+                "x": 39,
+                "y": 599,
+                "width": 55.5,
+                "height": 46.5
+              },
+              "children": []
+            },
+            {
+              "id": "TaskText",
+              "name": "TaskText",
+              "element": "Text",
+              "rect": {
+                "x": 50,
+                "y": 575,
+                "width": 460,
+                "height": 75
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30,
+                "color": "#392b20",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "CloseClick",
+              "name": "CloseClick",
+              "element": "Button",
+              "rect": {
+                "x": 3,
+                "y": 1741.5,
+                "width": 121.8,
+                "height": 100.8
+              },
+              "children": []
+            },
+            {
+              "id": "DrawClick",
+              "name": "DrawClick",
+              "element": "Button",
+              "rect": {
+                "x": 321,
+                "y": 1453.5,
+                "width": 444,
+                "height": 165
+              },
+              "children": []
+            },
+            {
+              "id": "UnavailableClick",
+              "name": "UnavailableClick",
+              "element": "Button",
+              "rect": {
+                "x": 800,
+                "y": 1488,
+                "width": 213,
+                "height": 90
+              },
+              "children": []
+            },
+            {
+              "id": "MultipleClick",
+              "name": "MultipleClick",
+              "element": "Button",
+              "rect": {
+                "x": 49.5,
+                "y": 1497,
+                "width": 228,
+                "height": 63
+              },
+              "children": []
+            },
+            {
+              "id": "LevelClick",
+              "name": "LevelClick",
+              "element": "Button",
+              "rect": {
+                "x": 681,
+                "y": 687.5,
+                "width": 66,
+                "height": 70.5
+              },
+              "children": []
+            },
+            {
+              "id": "InfoClick",
+              "name": "InfoClick",
+              "element": "Button",
+              "rect": {
+                "x": 52.5,
+                "y": 630,
+                "width": 66,
+                "height": 70.5
+              },
+              "children": []
+            },
+            {
+              "id": "Whistles",
+              "name": "Whistles",
+              "element": "Text",
+              "rect": {
+                "x": 90,
+                "y": 165,
+                "width": 180,
+                "height": 60
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 32,
+                "color": "#fff5e4",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Diamonds",
+              "name": "Diamonds",
+              "element": "Text",
+              "rect": {
+                "x": 330,
+                "y": 165,
+                "width": 180,
+                "height": 60
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 32,
+                "color": "#fff5e4",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Feedback",
+              "name": "Feedback",
+              "element": "Text",
+              "rect": {
+                "x": 100,
+                "y": 1640,
+                "width": 880,
+                "height": 60
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 28,
+                "color": "#fff5e4",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "CallCostIcon",
+              "name": "CallCostIcon",
+              "element": "Image",
+              "rect": {
+                "x": 489,
+                "y": 1389,
+                "width": 57,
+                "height": 57
+              },
+              "children": []
+            },
+            {
+              "id": "WhistleIcon",
+              "name": "WhistleIcon",
+              "element": "Image",
+              "rect": {
+                "x": 35,
+                "y": 165,
+                "width": 60,
+                "height": 60
+              },
+              "children": []
+            },
+            {
+              "id": "DiamondIcon",
+              "name": "DiamondIcon",
+              "element": "Image",
+              "rect": {
+                "x": 285,
+                "y": 165,
+                "width": 60,
+                "height": 60
+              },
+              "children": []
+            },
+            {
+              "id": "DoorInputMask",
+              "name": "DoorInputMask",
+              "element": "Image",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 1920
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "CallingVisible",
+          "name": "CallingVisible",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "children": [
+            {
+              "id": "CallingSkipClick",
+              "name": "CallingSkipClick",
+              "element": "Button",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 1920
+              },
+              "children": []
+            },
+            {
+              "id": "CallingCard0",
+              "name": "CallingCard0",
+              "element": "Container",
+              "rect": {
+                "x": 30.75,
+                "y": 659.97,
+                "width": 331.5,
+                "height": 613.5
+              },
+              "children": [
+                {
+                  "id": "CallingBacking0",
+                  "name": "CallingBacking0",
+                  "element": "Image",
+                  "rect": {
+                    "x": 38.25,
+                    "y": 659.97,
+                    "width": 316.5,
+                    "height": 613.5
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "CallingCard1",
+              "name": "CallingCard1",
+              "element": "Container",
+              "rect": {
+                "x": 374.25,
+                "y": 659.97,
+                "width": 331.5,
+                "height": 613.5
+              },
+              "children": [
+                {
+                  "id": "CallingBacking1",
+                  "name": "CallingBacking1",
+                  "element": "Image",
+                  "rect": {
+                    "x": 381.75,
+                    "y": 659.97,
+                    "width": 316.5,
+                    "height": 613.5
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "CallingCard2",
+              "name": "CallingCard2",
+              "element": "Container",
+              "rect": {
+                "x": 714.75,
+                "y": 659.97,
+                "width": 331.5,
+                "height": 613.5
+              },
+              "children": [
+                {
+                  "id": "CallingBacking2",
+                  "name": "CallingBacking2",
+                  "element": "Image",
+                  "rect": {
+                    "x": 722.25,
+                    "y": 659.97,
+                    "width": 316.5,
+                    "height": 613.5
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "CallingBackEffects",
+              "name": "CallingBackEffects",
+              "element": "Image",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 1920
+              },
+              "children": []
+            },
+            {
+              "id": "CallingPortrait0",
+              "name": "CallingPortrait0",
+              "element": "Image",
+              "rect": {
+                "x": 65.55,
+                "y": 896.22,
+                "width": 260.4,
+                "height": 298.2
+              },
+              "children": []
+            },
+            {
+              "id": "CallingPortrait1",
+              "name": "CallingPortrait1",
+              "element": "Image",
+              "rect": {
+                "x": 366.0,
+                "y": 887.8199999999999,
+                "width": 346.49999999999994,
+                "height": 306.59999999999997
+              },
+              "children": []
+            },
+            {
+              "id": "CallingPortrait2",
+              "name": "CallingPortrait2",
+              "element": "Image",
+              "rect": {
+                "x": 706.5,
+                "y": 887.8199999999999,
+                "width": 346.49999999999994,
+                "height": 306.59999999999997
+              },
+              "children": []
+            },
+            {
+              "id": "CallingEffects",
+              "name": "CallingEffects",
+              "element": "Image",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 1920
+              },
+              "children": []
+            },
+            {
+              "id": "CallingSkipCaption",
+              "name": "CallingSkipCaption",
+              "element": "Text",
+              "rect": {
+                "x": 250,
+                "y": 1620,
+                "width": 580,
+                "height": 60
+              },
+              "children": [],
+              "text": {
+                "content": "点击空白处跳过招募动画",
+                "fontSize": 36,
+                "color": "#fff5e4",
+                "alignment": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ResultVisible",
+          "name": "ResultVisible",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "children": [
+            {
+              "id": "Result_n0_n15",
+              "name": "Result_n0_n15",
+              "element": "Image",
+              "rect": {
+                "x": 0.0,
+                "y": 624.0,
+                "width": 1080.0,
+                "height": 615.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Result_n0_n16",
+              "name": "Result_n0_n16",
+              "element": "Image",
+              "rect": {
+                "x": 0.0,
+                "y": 627.0,
+                "width": 1080.0,
+                "height": 424.5
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Result_n0_n14",
+              "name": "Result_n0_n14",
+              "element": "Image",
+              "rect": {
+                "x": 1.5,
+                "y": 564.0,
+                "width": 1077.0,
+                "height": 130.5
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "Result_trade_tradeIcon",
+              "name": "Result_trade_tradeIcon",
+              "element": "Image",
+              "rect": {
+                "x": 475.5,
+                "y": 799.5,
+                "width": 75.0,
+                "height": 73.5
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "ResultName",
+              "name": "ResultName",
+              "element": "Text",
+              "rect": {
+                "x": 573.0,
+                "y": 790.5,
+                "width": 330.0,
+                "height": 73.5
+              },
+              "children": [],
+              "text": {
+                "content": "火刃氏族剑圣",
+                "fontSize": 54.0,
+                "color": "#01d0ffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Result_pieceBar_n0",
+              "name": "Result_pieceBar_n0",
+              "element": "Image",
+              "rect": {
+                "x": 513.0,
+                "y": 1038.0,
+                "width": 385.5,
+                "height": 37.5
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "ResultProgress",
+              "name": "ResultProgress",
+              "element": "Image",
+              "rect": {
+                "x": 513.0,
+                "y": 1038.0,
+                "width": 385.5,
+                "height": 37.5
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "ResultPieces",
+              "name": "ResultPieces",
+              "element": "Text",
+              "rect": {
+                "x": 513.0,
+                "y": 1035.0,
+                "width": 385.5,
+                "height": 43.5
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 30.0,
+                "color": "#ffffffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Result_pieceTxt",
+              "name": "Result_pieceTxt",
+              "element": "Text",
+              "rect": {
+                "x": 909.0,
+                "y": 1029.0,
+                "width": 76.5,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "",
+                "fontSize": 36.0,
+                "color": "#4fec18ff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Result_n10",
+              "name": "Result_n10",
+              "element": "Text",
+              "rect": {
+                "x": 375.0,
+                "y": 1786.5,
+                "width": 330.0,
+                "height": 51.0
+              },
+              "children": [],
+              "text": {
+                "content": "点击任意处关闭界面",
+                "fontSize": 36.0,
+                "color": "#9c9b8eff",
+                "alignment": "center"
+              }
+            },
+            {
+              "id": "Result_Star0_icon",
+              "name": "Result_Star0_icon",
+              "element": "Image",
+              "rect": {
+                "x": 484.5,
+                "y": 907.5,
+                "width": 60.0,
+                "height": 60.0
+              },
+              "children": [],
+              "style": {
+                "color": "#ffffffff",
+                "alpha": 1.0,
+                "opacity": 1
+              }
+            },
+            {
+              "id": "ResultPieceIcon",
+              "name": "ResultPieceIcon",
+              "element": "Image",
+              "rect": {
+                "x": 454.5,
+                "y": 999,
+                "width": 115.5,
+                "height": 117
+              },
+              "children": []
+            },
+            {
+              "id": "ResultPortrait",
+              "name": "ResultPortrait",
+              "element": "Image",
+              "rect": {
+                "x": 18,
+                "y": 709.5,
+                "width": 486,
+                "height": 486
+              },
+              "children": []
+            },
+            {
+              "id": "ResultCloseClick",
+              "name": "ResultCloseClick",
+              "element": "Button",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1080,
+                "height": 1920
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

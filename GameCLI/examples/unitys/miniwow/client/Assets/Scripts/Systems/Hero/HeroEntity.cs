@@ -1,0 +1,167 @@
+using Oathx.Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+/// <summary>Persistent hero identity and local recovery data, separate from scene actors.</summary>
+public sealed class HeroEntity : XEntity
+{
+    /// <summary>Hero configuration ID; zero means no hero has been recruited.</summary>
+    public int configurationId
+    { get; private set; }
+
+    /// <summary>Original configured starting stars; local star-upgrade transactions are not implemented.</summary>
+    public int initialStar
+    { get; private set; }
+
+    /// <summary>Display-only percentage derived from original-unit health.</summary>
+    public int healthPercent
+    { get; private set; }
+
+    /// <summary>Unique committed integer health in original attribute units.</summary>
+    public long health
+    { get; private set; }
+
+    /// <summary>Current original-unit maximum from actual hero and equipped attributes.</summary>
+    public long maxHealth
+    { get; private set; }
+
+    /// <summary>Personal currency used to pay for treatment.</summary>
+    public long gold
+    { get; private set; }
+
+    /// <summary>Persistent hospital operation.</summary>
+    public HeroRecoveryPhase recovery
+    { get; private set; }
+
+    /// <summary>UTC deadline retained across runtime recreation.</summary>
+    private long healingEndTicks;
+
+    /// <summary>Remaining configured recovery time.</summary>
+    public float remainingSeconds
+    {
+        get {
+            return (float)Math.Max(0,
+                (healingEndTicks - DateTime.UtcNow.Ticks) / (double)TimeSpan.TicksPerSecond);
+        }
+    }
+
+    /// <summary>Restores detached committed recovery data.</summary>
+    /// <param name="saved">Committed hero recovery data.</param>
+    /// <param name="heroId">Owned identity, or zero for the primary hero.</param>
+    public HeroEntity(HomeVillageSave saved, int heroId = 0)
+    {
+        Restore(saved, heroId);
+    }
+
+    /// <summary>Reads the unique original-unit integer health for one owned hero.</summary>
+    /// <param name="saved">Committed or detached village aggregate.</param>
+    /// <param name="heroId">Actual owned hero identity.</param>
+    /// <returns>Actual health, including zero for a dead or absent hero.</returns>
+    public static long ReadHealth(HomeVillageSave saved, int heroId)
+    {
+        long maximum = ReadMaxHealth(saved, heroId);
+        if (maximum == 0)
+            return 0;
+
+        if (saved.healthPoints != null && saved.healthPoints.TryGetValue(heroId, out long current))
+            return Math.Max(0, Math.Min(maximum, current));
+
+        int percent = heroId == saved.heroId ? saved.healthPercent
+            : saved.recruit.health.TryGetValue(heroId, out int legacy)
+                ? legacy : Config.Excel.recruitHeroConfig[heroId].InitialHealthPercent;
+
+        return Math.Min(maximum, checked((maximum * Math.Max(0, percent) + 99) / 100));
+    }
+
+    /// <summary>Reads the original-unit maximum through the existing equipment attribute contract.</summary>
+    /// <param name="saved">Committed or detached village.</param>
+    /// <param name="heroId">Actual owned identity.</param>
+    /// <returns>Maximum health, or zero for an unowned identity.</returns>
+    public static long ReadMaxHealth(HomeVillageSave saved, int heroId)
+    {
+        if (heroId <= 0 || heroId != saved.heroId && !saved.recruit.heroes.Contains(heroId))
+            return 0;
+
+        var attributes = BlacksmithEntity.CaptureAttributes(saved, heroId);
+
+        return checked((long)attributes.baseHealth + attributes.equipmentHealth);
+    }
+
+    /// <summary>Projects a display percentage without ever writing it back to health.</summary>
+    /// <param name="saved">Committed or detached village.</param>
+    /// <param name="heroId">Actual owned identity.</param>
+    /// <returns>Ceiling percentage for display, retaining zero for death.</returns>
+    public static int ReadHealthPercent(HomeVillageSave saved, int heroId)
+    {
+        long maximum = ReadMaxHealth(saved, heroId);
+
+        return maximum == 0 ? 0 : (int)((ReadHealth(saved, heroId) * 100 + maximum - 1) / maximum);
+    }
+
+    /// <summary>Migrates each missing owner once and caps actual health after equipment changes.</summary>
+    /// <param name="next">Detached transaction or initial loaded aggregate.</param>
+    /// <returns>Whether a health entry was created or capped.</returns>
+    internal static bool MigrateHealth(HomeVillageSave next)
+    {
+        if (next.healthPoints == null)
+            next.healthPoints = new Dictionary<int, long>();
+
+        bool changed = false;
+        foreach (int id in next.recruit.heroes.Concat(new[] { next.heroId }).Where(id => id > 0).Distinct())
+        {
+            long actual = ReadHealth(next, id);
+            if (!next.healthPoints.TryGetValue(id, out long stored) || stored != actual)
+            {
+                next.healthPoints[id] = actual;
+                changed = true;
+            }
+        }
+
+        return changed;
+    }
+
+    /// <summary>Applies a frozen medicine percentage to maximum original-unit health using ceiling.</summary>
+    /// <param name="next">Detached candidate committed with payment and service receipts.</param>
+    /// <param name="heroId">Actual living owner.</param>
+    /// <param name="percent">Frozen positive medicine effect.</param>
+    /// <returns>Actual original-unit health recovered after the maximum limit.</returns>
+    internal static long RecoverHealth(HomeVillageSave next, int heroId, int percent)
+    {
+        long before = ReadHealth(next, heroId);
+        if (before <= 0 || percent <= 0)
+            return 0;
+
+        long maximum = ReadMaxHealth(next, heroId);
+        long after = Math.Min(maximum, checked(before + (maximum * percent + 99) / 100));
+        next.healthPoints[heroId] = after;
+
+        return after - before;
+    }
+
+    /// <summary>Applies committed data while preserving the owned hero entity instance.</summary>
+    /// <param name="saved">Committed transaction state.</param>
+    /// <param name="heroId">Owned identity, or zero for the primary hero.</param>
+    internal void Restore(HomeVillageSave saved, int heroId = 0)
+    {
+        configurationId = heroId == 0 ? saved.heroId : heroId;
+        initialStar = configurationId == 0 ? 0 : Config.Excel.blacksmithHeroConfig[configurationId].InitialStar;
+        health = ReadHealth(saved, configurationId);
+        maxHealth = ReadMaxHealth(saved, configurationId);
+        healthPercent = ReadHealthPercent(saved, configurationId);
+        gold = HomeVillageEntity.ReadHeroGold(saved, configurationId);
+        recovery = configurationId == saved.heroId ? saved.recovery : HeroRecoveryPhase.Idle;
+        healingEndTicks = configurationId == saved.heroId ? saved.healingEndTicks : 0;
+        if (saved.hospital != null && saved.hospital.visits.TryGetValue(configurationId, out var visit))
+        {
+            if (visit.phase == HospitalVisitPhase.Healing)
+                recovery = HeroRecoveryPhase.Healing;
+            else if (visit.phase == HospitalVisitPhase.Leaving || visit.phase == HospitalVisitPhase.Complete
+                && visit.endTicks > 0)
+                recovery = HeroRecoveryPhase.Complete;
+            else if (visit.phase != HospitalVisitPhase.Complete)
+                recovery = HeroRecoveryPhase.Traveling;
+            healingEndTicks = visit.endTicks;
+        }
+    }
+}

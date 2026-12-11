@@ -1,0 +1,435 @@
+{
+  "source": "extracted-resources\\assets\\data\\ui\\atlas\\common\\common_fui.bytes",
+  "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202",
+  "version": 7,
+  "component": "GoldLabel/ws012n",
+  "componentSha256": "c36b389948f5f868cc29603780f1b7203a6ebf1e949eb3889e48ea1bf5ee4195",
+  "titleGearColor": {
+    "controller": 0,
+    "states": [
+      {
+        "page": "0",
+        "color": [
+          253,
+          43,
+          43,
+          255
+        ],
+        "stroke": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    ],
+    "default": {
+      "color": [
+        255,
+        245,
+        228,
+        255
+      ],
+      "stroke": [
+        0,
+        0,
+        0,
+        255
+      ]
+    }
+  },
+  "semantics": "UIBuildingPanel.Refresh selects enough index 0 for insufficient and 1 for sufficient; page 0 uses FD2B2B, other page uses default FFF5E4.",
+  "layout": [
+    {
+      "type": 3,
+      "id": "ws012n",
+      "name": "GoldLabel",
+      "sourcePath": "/Components/BuildingPanel/",
+      "file": null,
+      "exported": false,
+      "width": 142,
+      "height": 48,
+      "extension": 11,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "fr4hbk34ci",
+          "packageId": null,
+          "id": "n8_kzmr",
+          "name": "n8",
+          "x": 24,
+          "y": 7,
+          "size": [
+            118,
+            36
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "hub_bg_2"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n9_kzmr",
+          "name": "title",
+          "x": 54,
+          "y": 7,
+          "size": [
+            86,
+            36
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 22,
+          "fontColor": [
+            253,
+            43,
+            43,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 1,
+          "text": null
+        },
+        {
+          "type": 4,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n10_kzmr",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            48,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "loaderUrl": "ui://p5rgfp2diefhbk33w3"
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "id": "nl422z",
+      "name": "BuildingPanel",
+      "sourcePath": "/Components/BuildingPanel/",
+      "file": null,
+      "exported": true,
+      "width": 720,
+      "height": 1123,
+      "extension": 0,
+      "children": [
+        {
+          "type": 0,
+          "sourceId": "ws012l",
+          "packageId": null,
+          "id": "n0_kzmr",
+          "name": "n0",
+          "x": 0,
+          "y": 85,
+          "size": [
+            720,
+            65
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "shop_bg_1"
+        },
+        {
+          "type": 0,
+          "sourceId": "f9yhbk3431",
+          "packageId": null,
+          "id": "n43_myuk",
+          "name": "n43",
+          "x": 0,
+          "y": 149,
+          "size": [
+            720,
+            835
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "common_bg_18"
+        },
+        {
+          "type": 0,
+          "sourceId": "f7wjbk342b",
+          "packageId": null,
+          "id": "n44_f7wj",
+          "name": "n44",
+          "x": 0,
+          "y": 150,
+          "size": [
+            720,
+            835
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "goldshop_bg_10"
+        },
+        {
+          "type": 0,
+          "sourceId": "flsg1geiuwc",
+          "packageId": null,
+          "id": "n42_myuk",
+          "name": "n42",
+          "x": 0,
+          "y": 984,
+          "size": [
+            720,
+            139
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "hub_bg_7"
+        },
+        {
+          "type": 0,
+          "sourceId": "ichk1geiuw1",
+          "packageId": null,
+          "id": "n38_ichk",
+          "name": "n38",
+          "x": 0,
+          "y": 89,
+          "size": [
+            296,
+            63
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "common_title_27"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n39_ichk",
+          "name": "title",
+          "x": 16,
+          "y": 90,
+          "size": [
+            188,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": "HanYiJingKai",
+          "fontSize": 36,
+          "fontColor": [
+            255,
+            217,
+            0,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": null
+        },
+        {
+          "type": 9,
+          "sourceId": "ws012n",
+          "packageId": null,
+          "id": "n8_kzmr",
+          "name": "goldLabel",
+          "x": 403,
+          "y": 94,
+          "size": [
+            142,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "GoldLabel"
+        },
+        {
+          "type": 9,
+          "sourceId": "ws012p",
+          "packageId": null,
+          "id": "n11_kzmr",
+          "name": "upgradeBtn",
+          "x": 555,
+          "y": 77,
+          "size": [
+            159,
+            83
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "UpgradeButton"
+        },
+        {
+          "type": 6,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n34_kzmr",
+          "name": "conditionTxt",
+          "x": 309,
+          "y": 102,
+          "size": [
+            278,
+            32
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "font": null,
+          "fontSize": 22,
+          "fontColor": [
+            255,
+            245,
+            228,
+            255
+          ],
+          "textAlign": 0,
+          "verticalAlign": 0,
+          "text": "升级条件:  通关地下城3-24"
+        },
+        {
+          "type": 9,
+          "sourceId": "ws012r",
+          "packageId": null,
+          "id": "n36_kzmr",
+          "name": "goBtn",
+          "x": 605,
+          "y": 89,
+          "size": [
+            90,
+            56
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "GoButton"
+        },
+        {
+          "type": 9,
+          "sourceId": "kjuqbk33x2",
+          "packageId": null,
+          "id": "n28_kzmr",
+          "name": "backBtn",
+          "x": 1,
+          "y": 1003,
+          "size": [
+            116,
+            96
+          ],
+          "scale": [
+            0.75,
+            0.75
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "BackButton"
+        },
+        {
+          "type": 3,
+          "sourceId": null,
+          "packageId": null,
+          "id": "n37_gbgy",
+          "name": "upgradeEffect",
+          "x": 0,
+          "y": 111,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false
+        },
+        {
+          "type": 9,
+          "sourceId": "ichk1geiuw4",
+          "packageId": null,
+          "id": "n40_ichk",
+          "name": "taskCom",
+          "x": 22,
+          "y": 0,
+          "size": [
+            367,
+            70
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "sourceName": "TaskCom"
+        }
+      ]
+    }
+  ],
+  "background": {
+    "source": "extracted-resources\\fairygui\\Common\\images\\hub_bg_2.png",
+    "sha256": "8cb1403e04a1aeacca185ac51c29934b4a009985ba15e954120fec5e9cf66cf2",
+    "destination": "Assets/Data/Widgets/Common/Icons/hub_bg_2.png",
+    "dimensions": [
+      37,
+      36
+    ],
+    "sourceScale9Grid": [
+      9,
+      0,
+      8,
+      36
+    ],
+    "unityBorder": [
+      9,
+      0,
+      20,
+      0
+    ]
+  },
+  "coin": {
+    "source": "extracted-resources\\fairygui\\CommonIcon\\small_gold.png",
+    "sha256": "5f87b0a72f39dfeb5a4a06e0b0be06e4b14a5aa2b71332033f43a545f121a55d",
+    "existingDestination": "Assets/Data/Widgets/Common/Icons/small_gold.png",
+    "originalSize": [
+      48,
+      48
+    ],
+    "offset": [
+      0,
+      1
+    ],
+    "packedSize": [
+      48,
+      47
+    ],
+    "hospitalImageNote": "Reuse the existing Image component structure, but replace its big_gold Sprite with this exact original small_gold Sprite."
+  },
+  "scope": "Forge new upgrade cost region only. No hospital, configuration, user save, Unity or VM definition writes."
+}

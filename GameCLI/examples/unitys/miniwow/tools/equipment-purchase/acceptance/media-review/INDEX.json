@@ -1,0 +1,1382 @@
+{
+  "reviewer": "R-media",
+  "status": "assigned-media-scope-complete",
+  "unityOrProductWrites": false,
+  "fullFramesExtracted": 0,
+  "cases": [
+    {
+      "label": "c03-arrival-cancel",
+      "candidate": "03",
+      "run": "20261207-112440-party-equipment-purchase-boundary-arrival-cancel",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-112440-party-equipment-purchase-boundary-arrival-cancel\\real-arrival-window-cancel-raw-manifest.json",
+        "sha256": "0d78b2e1217a174864b47622a0ef4ae26b4ae5f1c90ed8c904c7ca436a13c07c"
+      },
+      "video": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-arrival-cancel\\review.mp4",
+        "sha256": "92982415dcffecff7e85dfc40e678b75699dc235b3be41d393d0cea5bcfee9d0"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-arrival-cancel\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-arrival-cancel\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\6a98666a24fc4000a3b60528e9ba89e5",
+        "sourceManifestSha256": "0d78b2e1217a174864b47622a0ef4ae26b4ae5f1c90ed8c904c7ca436a13c07c",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 59,
+        "seconds": 4.84789276,
+        "sha256": "92982415dcffecff7e85dfc40e678b75699dc235b3be41d393d0cea5bcfee9d0"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-arrival-cancel\\scan.json",
+        "sha256": "85272bd0effd3655b509dd42ea22860fddc73d7d45af6eab481071a14571bb68"
+      },
+      "metadata": {
+        "duration_seconds": 4.92,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 11.905,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c03-arrival-cancel\\quick\\timeline-atlas-01.jpg",
+          "sha256": "6ef7845c84ba1101ba32578d49d85e2127550c840a9a5c5220df91c8259278eb",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c03-arrival-cancel\\quick\\timeline-atlas-01.txt",
+            "sha256": "882ca5ab728131f0d86f64764186f83b30f9b6b8825b257e01907ee0ee14d9f1"
+          }
+        }
+      ],
+      "inspect": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-arrival-cancel\\inspect.json",
+        "sha256": "8a09932bc5db16f284a8b2e650233c95980ec7ea47bc3656d531e3a125ae01bf"
+      },
+      "readEventAtlas": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c03-arrival-cancel\\quick\\event-atlas-0000750-0004500ms.jpg",
+        "sha256": "791f62514db75070022e86748c05c068b295f15a774e0f4bfd490e954678ad89",
+        "textIndex": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c03-arrival-cancel\\quick\\event-atlas-0000750-0004500ms.txt",
+          "sha256": "4181001fa66140c8b91ecd6270048f806cd41580ff9b687a550063209d4fd1fa"
+        },
+        "startSeconds": 0.75,
+        "endSeconds": 4.5
+      }
+    },
+    {
+      "label": "c03-returning-tax",
+      "candidate": "03",
+      "run": "20261207-112934-party-equipment-purchase-boundary-returning-tax",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-112934-party-equipment-purchase-boundary-returning-tax\\returning-tax-real-queue-raw-manifest.json",
+        "sha256": "b0e0aec7a4fa4309bcfd6169ce226ef7c1b6d8649b336c4afb49368755425360"
+      },
+      "video": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-returning-tax\\review.mp4",
+        "sha256": "d5f9339bab42d8e08a7f2ae72bf0553b881f59c81241b85b83604ec012fc9d1e"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-returning-tax\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-returning-tax\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\87bf6ed4577e45239509922c29328ae9",
+        "sourceManifestSha256": "b0e0aec7a4fa4309bcfd6169ce226ef7c1b6d8649b336c4afb49368755425360",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 354,
+        "seconds": 22.468811,
+        "sha256": "d5f9339bab42d8e08a7f2ae72bf0553b881f59c81241b85b83604ec012fc9d1e"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-returning-tax\\scan.json",
+        "sha256": "e19ca6b27285d24e3bea93cf190d471c74c5eb2cbe8ba59dd0d2ecc07c1ee939"
+      },
+      "metadata": {
+        "duration_seconds": 22.52,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 15.764,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c03-returning-tax\\quick\\timeline-atlas-01.jpg",
+          "sha256": "8e38d3f92bcc437c2d5c9c687e25b007bb6627c775ef1088c91f7d5dda31b36d",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c03-returning-tax\\quick\\timeline-atlas-01.txt",
+            "sha256": "c10c78df48cf6ec351d6c8efbc159ca0f1cc68f843bbc9bffaeadf81cbd196e7"
+          }
+        }
+      ],
+      "inspect": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-returning-tax\\inspect.json",
+        "sha256": "9dcb5d7aef63df560e0be23cbd233130435ffc195ffbe6f5c61a8876bdd19c61"
+      },
+      "readEventAtlas": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c03-returning-tax\\quick\\event-atlas-0011000-0017200ms.jpg",
+        "sha256": "2bdffe31ed9e335cec1983d7afc04f05a3a4f7b62b5bc2915dd48b9db731e9d3",
+        "textIndex": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c03-returning-tax\\quick\\event-atlas-0011000-0017200ms.txt",
+          "sha256": "122c07c006738b20f6e50b7265725ca9a651b781775238197c819442b3a53df6"
+        },
+        "startSeconds": 11.0,
+        "endSeconds": 17.2
+      }
+    },
+    {
+      "label": "c03-recalling-tax",
+      "candidate": "03",
+      "run": "20261207-113401-party-equipment-purchase-boundary-recalling-tax",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-113401-party-equipment-purchase-boundary-recalling-tax\\recalling-tax-real-queue-raw-manifest.json",
+        "sha256": "06121bc419805d1f45be6db6ae1f8737d683a4f729acdf169dc4ce3665f79564"
+      },
+      "video": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-recalling-tax\\review.mp4",
+        "sha256": "aac21d80caf6d5b4a370d1fb6d4654fdb5637471e2c93c61c39c917f0708c864"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-recalling-tax\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-recalling-tax\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\bf996259cba84083aac828246197d71f",
+        "sourceManifestSha256": "06121bc419805d1f45be6db6ae1f8737d683a4f729acdf169dc4ce3665f79564",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 219,
+        "seconds": 12.8225021,
+        "sha256": "aac21d80caf6d5b4a370d1fb6d4654fdb5637471e2c93c61c39c917f0708c864"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-recalling-tax\\scan.json",
+        "sha256": "e19ded3cee71180ee073c714ec1e67b98eb82609cde8d34d7e8b128771841424"
+      },
+      "metadata": {
+        "duration_seconds": 12.88,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 17.081,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c03-recalling-tax\\quick\\timeline-atlas-01.jpg",
+          "sha256": "f18eb91944a01484e587c9329e21b1f02579e53b1bf524c4f8293c9741ebd539",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c03-recalling-tax\\quick\\timeline-atlas-01.txt",
+            "sha256": "004386eaec260901a09b3588370ec5ee272ab43c0e16709275176fbb62a80644"
+          }
+        }
+      ],
+      "inspect": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c03-recalling-tax\\inspect.json",
+        "sha256": "207280f4f48c4298b137f6d85a092ab60c10b5b4fe6be5698cabc7c0594588cd"
+      },
+      "readEventAtlas": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c03-recalling-tax\\quick\\event-atlas-0006000-0012880ms.jpg",
+        "sha256": "52826a108c9b6d64fce5f241d1c7cb2fcc21346db48a9bfd9d661b2341e44a2c",
+        "textIndex": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c03-recalling-tax\\quick\\event-atlas-0006000-0012880ms.txt",
+          "sha256": "1e3fba5a81aa86b95529c2881bd396110e24d8ec1cbd4e78b5c3e92985022655"
+        },
+        "startSeconds": 6.0,
+        "endSeconds": 12.88
+      }
+    },
+    {
+      "label": "c04-rest-hold",
+      "candidate": "04",
+      "run": "20261207-115619-party-equipment-purchase-boundary-rest-tax",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-115619-party-equipment-purchase-boundary-rest-tax\\actual-rest-priority-over-tax-raw-manifest.json",
+        "sha256": "3b7ed843ddba92b33a59b03fa240aed35849403201ad5ebcaf9c559290817b19"
+      },
+      "video": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-rest-hold\\review.mp4",
+        "sha256": "c01e04beffad94afa88f809b1450226a7dfb1cf7a913c337c01a7a7f073badd9"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-rest-hold\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-rest-hold\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\3c34d26ba527430db245074f3f0d2aeb",
+        "sourceManifestSha256": "3b7ed843ddba92b33a59b03fa240aed35849403201ad5ebcaf9c559290817b19",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 47,
+        "seconds": 3.13330078,
+        "sha256": "c01e04beffad94afa88f809b1450226a7dfb1cf7a913c337c01a7a7f073badd9"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-rest-hold\\scan.json",
+        "sha256": "41e67dcc1cf490eb104605a8fc74e10af51f999031371ac6a4848b4b9a13bc70"
+      },
+      "metadata": {
+        "duration_seconds": 3.2,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 14.815,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-rest-hold\\quick\\timeline-atlas-01.jpg",
+          "sha256": "d6336c2dd5d63cee15953825f74b989ae7b6bbbfa05d45fd79a502753eba3dc5",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-rest-hold\\quick\\timeline-atlas-01.txt",
+            "sha256": "c804ab1fb76cd116a9bfe672a67db1a8c5f74f09dc63b992226a4e1dcd229753"
+          }
+        }
+      ]
+    },
+    {
+      "label": "c04-rest-resume",
+      "candidate": "04",
+      "run": "20261207-115619-party-equipment-purchase-boundary-rest-tax",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-115619-party-equipment-purchase-boundary-rest-tax\\actual-rest-completion-tax-and-counter-resumption-raw-manifest.json",
+        "sha256": "de2da500b47673a414609b174c10ffb6b7782bb6af83aad500a9a21715144cbd"
+      },
+      "video": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-rest-resume\\review.mp4",
+        "sha256": "42362f1f484c86abcef8a471ae55047465a22966f8753da4dc9b1aa80a4740e9"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-rest-resume\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-rest-resume\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\dbe64c06365f4e63b637a4f42ae60ad3",
+        "sourceManifestSha256": "de2da500b47673a414609b174c10ffb6b7782bb6af83aad500a9a21715144cbd",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 207,
+        "seconds": 11.483017,
+        "sha256": "42362f1f484c86abcef8a471ae55047465a22966f8753da4dc9b1aa80a4740e9"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-rest-resume\\scan.json",
+        "sha256": "2c50742e41f0a243f95f64856f54212d4e392080eb23a512a9a9ac2d5497ce84"
+      },
+      "metadata": {
+        "duration_seconds": 11.52,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 17.993,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-rest-resume\\quick\\timeline-atlas-01.jpg",
+          "sha256": "4ea09f94703ddd57cb2a028867acaae5d540d1fcf23a2a4530db2a9e7a6b9ae5",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-rest-resume\\quick\\timeline-atlas-01.txt",
+            "sha256": "85a76c1825ef8100d3d06317f6d8b96a64498491599e2f3f31841764db4a2bf0"
+          }
+        }
+      ]
+    },
+    {
+      "label": "c04-tax-force",
+      "candidate": "04",
+      "run": "20261207-120317-party-equipment-purchase-boundary-tax-force",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-120317-party-equipment-purchase-boundary-tax-force\\tax-force-real-queue-raw-manifest.json",
+        "sha256": "bed7a3fa73f618611be6cfe18068ee6be875518890d49d280c47ef5cba788238"
+      },
+      "video": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-tax-force\\review.mp4",
+        "sha256": "20e91dcf9e00a42671d7f7493c0a533c1cd059d4fca2def597a6c47d7d29e64f"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-tax-force\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-tax-force\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\7a3c2ecc8ea74d108f4f424393483d26",
+        "sourceManifestSha256": "bed7a3fa73f618611be6cfe18068ee6be875518890d49d280c47ef5cba788238",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 433,
+        "seconds": 23.52929,
+        "sha256": "20e91dcf9e00a42671d7f7493c0a533c1cd059d4fca2def597a6c47d7d29e64f"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-tax-force\\scan.json",
+        "sha256": "fdda5224e66487fcd0c184ce78b39661e74f70a8d18051e069deee5bcb853629"
+      },
+      "metadata": {
+        "duration_seconds": 23.6,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 18.39,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-tax-force\\quick\\timeline-atlas-01.jpg",
+          "sha256": "73a31db22d3abb11c616d9a2ea6c5c54adac5038c77cbcbeaa8998f8e5c9a182",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-tax-force\\quick\\timeline-atlas-01.txt",
+            "sha256": "2c10b0ac735ab2f5151b2b25cf2bf3bb5258e7af863baba98090e1fee9ac2608"
+          }
+        }
+      ],
+      "inspect": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-tax-force\\inspect.json",
+        "sha256": "9618b9dbe552f0100e7d3a9b8bf71d06362f4992a9e479f57251c67296cd64bd"
+      },
+      "readEventAtlas": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-tax-force\\quick\\event-atlas-0014200-0019800ms.jpg",
+        "sha256": "c327168f311855e69ecb2c3cb4e0644576270f7e3c297732ae88c685a7952f6a",
+        "textIndex": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-tax-force\\quick\\event-atlas-0014200-0019800ms.txt",
+          "sha256": "5560757c60fd28bff4c09e2bc658fff0637ddd3e1b727f01fa3c1a17dcc68ecb"
+        },
+        "startSeconds": 14.2,
+        "endSeconds": 19.8
+      }
+    },
+    {
+      "label": "c04-hospital-priority",
+      "candidate": "04",
+      "run": "20261207-120854-party-equipment-purchase-hospital-priority",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-120854-party-equipment-purchase-hospital-priority\\actual-tax-buy-priority-and-hospital-resumption-raw-manifest.json",
+        "sha256": "1701f59ad555629e02e389011a6e97fddf6e3c4fd5a36028257b5977481f10b4"
+      },
+      "video": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-hospital-priority\\review.mp4",
+        "sha256": "fdf715a0024d9b66b2563825edf88ee7786d8e6a36cdaeb2c370112527599c6f"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-hospital-priority\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-hospital-priority\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\ac82f914f6534d2d8530e16d37904263",
+        "sourceManifestSha256": "1701f59ad555629e02e389011a6e97fddf6e3c4fd5a36028257b5977481f10b4",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 477,
+        "seconds": 28.1481628,
+        "sha256": "fdf715a0024d9b66b2563825edf88ee7786d8e6a36cdaeb2c370112527599c6f"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-hospital-priority\\scan.json",
+        "sha256": "8b835de45f1aaf3464bf183a9252263c114e3470a94f90599adf8d1cf04105cd"
+      },
+      "metadata": {
+        "duration_seconds": 28.2,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 15.955,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-hospital-priority\\quick\\timeline-atlas-01.jpg",
+          "sha256": "f8ddd4f2e464083c79237c45a878a58a1de82c5d998ea195396122bc241cd8ad",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-hospital-priority\\quick\\timeline-atlas-01.txt",
+            "sha256": "3ba859f556aa109d0d0cb969d852520dc18fa4a7dcf0babd269ce04a9decfe99"
+          }
+        }
+      ],
+      "inspect": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-hospital-priority\\inspect.json",
+        "sha256": "d5f7ca1a016684a33802d15408785525ef8710b81cdabd312ed4f04da6907fc8"
+      },
+      "readEventAtlas": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-hospital-priority\\quick\\event-atlas-0020000-0025000ms.jpg",
+        "sha256": "7856e7c77be4cbf6872613e9bdaef2f86e55feae0c114a7b122fd3943be231e2",
+        "textIndex": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-hospital-priority\\quick\\event-atlas-0020000-0025000ms.txt",
+          "sha256": "5a0f164455a063253f61845058d4a1e9fa0acfb757aac42925b9d6c4af195448"
+        },
+        "startSeconds": 20.0,
+        "endSeconds": 25.0
+      }
+    },
+    {
+      "label": "c04-model-hide-cancellation",
+      "candidate": "04",
+      "run": "20261207-124957-party-equipment-purchase-display-contention",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-124957-party-equipment-purchase-display-contention\\declared-original-model-child-hide-and-native-order-cancellation-raw-manifest.json",
+        "sha256": "346854cf284053886f86b6b034fdf1027ed23554a865ae82c9ee58c54b94003f"
+      },
+      "video": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-model-hide-cancellation\\review.mp4",
+        "sha256": "d0bf8e827011a9824d63f714014f4fb3fcbc164a828718324db85ce68d1ea967"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-model-hide-cancellation\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-model-hide-cancellation\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\a6e9f185b1da4cdd98cb23d780e67bf5",
+        "sourceManifestSha256": "346854cf284053886f86b6b034fdf1027ed23554a865ae82c9ee58c54b94003f",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 71,
+        "seconds": 5.636505,
+        "sha256": "d0bf8e827011a9824d63f714014f4fb3fcbc164a828718324db85ce68d1ea967"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-model-hide-cancellation\\scan.json",
+        "sha256": "20b0b219760d132a1c624a92686608b08d5ce27e287a758db29ccbf9ac8fd70e"
+      },
+      "metadata": {
+        "duration_seconds": 5.68,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 12.676,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-model-hide-cancellation\\quick\\timeline-atlas-01.jpg",
+          "sha256": "bf40c885ccf64d03b03ecb6c52145350baa461af24198f9a2d311081ab4ad6d9",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-model-hide-cancellation\\quick\\timeline-atlas-01.txt",
+            "sha256": "f2d26e1d0248c25a0e377f260fefc18d4c7f66b20e242e5706a4ce04f7177b32"
+          }
+        }
+      ]
+    },
+    {
+      "label": "c04-viewport-1920-full",
+      "candidate": "04",
+      "run": "20261207-123534-party-equipment-purchase-boundary-viewports",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\native-pointers-and-declared-caption-1920-full-raw-manifest.json",
+        "sha256": "9c299218044295d9c2df901a5c2d40d9b4857dc82bd5342c26ba0364a324ee03"
+      },
+      "video": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-1920-full\\review.mp4",
+        "sha256": "197a27e00c2cd72d0588d48be1f77ee71e500aa05e693707ff587bd6e71dd518"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-1920-full\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-1920-full\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\edb5920643e945d28683ef3b22c79b2b",
+        "sourceManifestSha256": "9c299218044295d9c2df901a5c2d40d9b4857dc82bd5342c26ba0364a324ee03",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 27,
+        "seconds": 3.56026459,
+        "sha256": "197a27e00c2cd72d0588d48be1f77ee71e500aa05e693707ff587bd6e71dd518"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-1920-full\\scan.json",
+        "sha256": "21717230704dd4ea178ad7d1350f25ca673f78d33da8670e46883031b616689f"
+      },
+      "metadata": {
+        "duration_seconds": 3.64,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 7.692,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-viewport-1920-full\\quick\\timeline-atlas-01.jpg",
+          "sha256": "77c1dcc6c1e6274127e6b1bbe761d86c72bf38f84ca885ce7dac7251891b5c3b",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-viewport-1920-full\\quick\\timeline-atlas-01.txt",
+            "sha256": "8ba8ad974c7f7c3a53eed81c84de8236c312edee99ed1f25d84572afcfd82aca"
+          }
+        }
+      ]
+    },
+    {
+      "label": "c04-viewport-1920-safe",
+      "candidate": "04",
+      "run": "20261207-123534-party-equipment-purchase-boundary-viewports",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\native-pointers-and-declared-caption-1920-safe-raw-manifest.json",
+        "sha256": "42a64ef43993e48148d8ba60d1cd92166a27a1c6c9add1436c06092359af11c8"
+      },
+      "video": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-1920-safe\\review.mp4",
+        "sha256": "c3d28686d48fe00d5fa47acfa1b86023814186855f44b6d988b59baecf05d695"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-1920-safe\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-1920-safe\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\2a948bc6e18a48a597545fce188b1956",
+        "sourceManifestSha256": "42a64ef43993e48148d8ba60d1cd92166a27a1c6c9add1436c06092359af11c8",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 28,
+        "seconds": 1.51668549,
+        "sha256": "c3d28686d48fe00d5fa47acfa1b86023814186855f44b6d988b59baecf05d695"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-1920-safe\\scan.json",
+        "sha256": "9573d23d3681e79c4761fd0a9c37ce9f6259337f355c93bbf476d722157180b0"
+      },
+      "metadata": {
+        "duration_seconds": 1.6,
+        "width": 720,
+        "height": 1280,
+        "frame_rate": 18.125,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-viewport-1920-safe\\quick\\timeline-atlas-01.jpg",
+          "sha256": "40dde61d7a2558cc094be05edb9b48ee8915432f3d2861c999be09bfc075c9f6",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-viewport-1920-safe\\quick\\timeline-atlas-01.txt",
+            "sha256": "d79e0f9ea0c4acfcc5720bc7b29cbf57e6ed7a010ed0ee12adec4055ae1eb15b"
+          }
+        }
+      ]
+    },
+    {
+      "label": "c04-viewport-2400-full",
+      "candidate": "04",
+      "run": "20261207-123534-party-equipment-purchase-boundary-viewports",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\native-pointers-and-declared-caption-2400-full-raw-manifest.json",
+        "sha256": "46cbf3d16fe16afc700c901daa80ac9a642937f9ce41d9a7ebbde5eca742bd09"
+      },
+      "video": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-2400-full\\review.mp4",
+        "sha256": "891410aff026be19e9ba60e4ef14118ce6fa7de25298cda4c551e9d00841e222"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-2400-full\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-2400-full\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\da39fee1792749e5abd70ba6b3b563e2",
+        "sourceManifestSha256": "46cbf3d16fe16afc700c901daa80ac9a642937f9ce41d9a7ebbde5eca742bd09",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 30,
+        "seconds": 1.61140442,
+        "sha256": "891410aff026be19e9ba60e4ef14118ce6fa7de25298cda4c551e9d00841e222"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-2400-full\\scan.json",
+        "sha256": "e113d7a933f7536155f85ac155ec3ad3452da3b08602ad733a61fe8517dbe741"
+      },
+      "metadata": {
+        "duration_seconds": 1.68,
+        "width": 720,
+        "height": 1600,
+        "frame_rate": 18.452,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-viewport-2400-full\\quick\\timeline-atlas-01.jpg",
+          "sha256": "88284e1e0996987f5f82ec770830fcaf4b73c7edbb483e0e3af843688e63e8d9",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-viewport-2400-full\\quick\\timeline-atlas-01.txt",
+            "sha256": "69e480893142cd887437501228c93a04bf3379204335e534236e95512c2d04a2"
+          }
+        }
+      ]
+    },
+    {
+      "label": "c04-viewport-2400-safe",
+      "candidate": "04",
+      "run": "20261207-123534-party-equipment-purchase-boundary-viewports",
+      "sourceManifest": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\native-pointers-and-declared-caption-2400-safe-raw-manifest.json",
+        "sha256": "445783ced2da3ad82c5871bcad378f12afbf8cecc2e12996a9c44287bcd406ce"
+      },
+      "video": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-2400-safe\\review.mp4",
+        "sha256": "263c1a2ad82d5d2f2c45b3cd0d95e6a31d0e3bb29c0a24142622d385fcdbc4a1"
+      },
+      "encoding": {
+        "command": [
+          "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+          "-hide_banner",
+          "-n",
+          "-safe",
+          "0",
+          "-f",
+          "concat",
+          "-i",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-2400-safe\\actual-timestamps.concat.txt",
+          "-vf",
+          "vflip",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-2400-safe\\review.mp4"
+        ],
+        "exit": 0,
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\9aafbc9cb44949b096bb151de0e63eb4",
+        "sourceManifestSha256": "445783ced2da3ad82c5871bcad378f12afbf8cecc2e12996a9c44287bcd406ce",
+        "sourceFramesUnchanged": true,
+        "viewingOnlyVerticalFlip": true,
+        "actualTimestamps": true,
+        "frames": 25,
+        "seconds": 1.60495,
+        "sha256": "263c1a2ad82d5d2f2c45b3cd0d95e6a31d0e3bb29c0a24142622d385fcdbc4a1"
+      },
+      "scan": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\independent-media\\c04-viewport-2400-safe\\scan.json",
+        "sha256": "e40df8c1d3f3b2c0bbe4dbd6bb335645362b9d6224a99647d98a8361902a1ad3"
+      },
+      "metadata": {
+        "duration_seconds": 1.64,
+        "width": 720,
+        "height": 1600,
+        "frame_rate": 15.854,
+        "codec": "h264"
+      },
+      "readTimelineAtlases": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-viewport-2400-safe\\quick\\timeline-atlas-01.jpg",
+          "sha256": "8417d46cb6a9e99c04dfabc10ca2824e046f5729e415f9bb2de293c57dd95632",
+          "textIndex": {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\.ai-debug\\video-analysis\\equipment-purchase-rmedia-c04-viewport-2400-safe\\quick\\timeline-atlas-01.txt",
+            "sha256": "aca52d918d0fc964f632916a78dd8b8bf3a22bb79044c758a310a31723a5c095"
+          }
+        }
+      ]
+    }
+  ],
+  "candidateManifests": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\candidate03\\manifest.json",
+      "sha256": "5a631dc36eda708466980263a288d8097ffb02cd6dc92a40b4f66a7c2866428a"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EquipmentPurchase\\candidate04\\manifest.json",
+      "sha256": "bc8b2ebaa92f93acd8c2ca9764b6892fb23bd4a928d7924449dda7a7ae458d9c"
+    }
+  ],
+  "nativeViewportImages": [
+    {
+      "label": "1920-full",
+      "readNativeImage": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\actual-original-caption-1920-full.png",
+        "sha256": "3bc7dbe5fdd81a24d67de4c70d11917123bdb2c876d7b17adcbd538905ca31d9"
+      },
+      "pngWidth": 1080,
+      "pngHeight": 1920,
+      "readGeometry": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\actual-native-attribute-geometry-1920-full.json",
+        "sha256": "2c38f1dbd79a16df0a36beba2db84d0e293161825337005d542cadd5a204f789"
+      },
+      "geometry": {
+        "declaredVisualFixture": true,
+        "saleOrChapterClaimed": false,
+        "frame": 579,
+        "width": 1080,
+        "height": 1920,
+        "text": "攻击 96→187\n生命 480→802\n护甲 40→40",
+        "fontSize": 39,
+        "preferredHeight": 147.0,
+        "rectHeight": 168.0,
+        "minimum": [
+          700.6039,
+          745.6251
+        ],
+        "maximum": [
+          1015.60388,
+          913.6251
+        ],
+        "worldMount": [
+          -2.06,
+          37.7,
+          26.14
+        ]
+      },
+      "readSafeAreaResponse": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\native-safe-area-1920-full.json",
+        "sha256": "2181de2daf6d32ec6b0b4a908694744852cd4adfc8154ad70b1fd5f55276d07a"
+      },
+      "normalizedSafeAreaResponse": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "scope": "Declared visual fixture using original template and earlier real caption; no new sale or chapter claim",
+      "clickScope": "Actual original Forge/Close pointers audited by R"
+    },
+    {
+      "label": "1920-safe",
+      "readNativeImage": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\actual-original-caption-1920-safe.png",
+        "sha256": "89daaa12b5833a38247d6641ec39a349d93814eed5bcebe1dbadcf29d56c3349"
+      },
+      "pngWidth": 1080,
+      "pngHeight": 1920,
+      "readGeometry": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\actual-native-attribute-geometry-1920-safe.json",
+        "sha256": "ff1e2ff16e2ed1b85a03dbc9df3016a9c9fcba710520981ff2353764f254c53d"
+      },
+      "geometry": {
+        "declaredVisualFixture": true,
+        "saleOrChapterClaimed": false,
+        "frame": 673,
+        "width": 1080,
+        "height": 1920,
+        "text": "攻击 96→187\n生命 480→802\n护甲 40→40",
+        "fontSize": 39,
+        "preferredHeight": 147.0,
+        "rectHeight": 168.0,
+        "minimum": [
+          700.60376,
+          745.625061
+        ],
+        "maximum": [
+          1015.60376,
+          913.625061
+        ],
+        "worldMount": [
+          -2.06,
+          37.7,
+          26.14
+        ]
+      },
+      "readSafeAreaResponse": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\native-safe-area-1920-safe.json",
+        "sha256": "29891409a0384b6d784b847048f589ef47e46f34fc2e2d42969cda2b99b3fc52"
+      },
+      "normalizedSafeAreaResponse": [
+        0.0,
+        0.0333333351,
+        1.0,
+        0.9166667
+      ],
+      "scope": "Declared visual fixture using original template and earlier real caption; no new sale or chapter claim",
+      "clickScope": "Actual original Forge/Close pointers audited by R"
+    },
+    {
+      "label": "2400-full",
+      "readNativeImage": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\actual-original-caption-2400-full.png",
+        "sha256": "0b0e02acf8b6278a57d46a5ea20160246309971af6dc191b0073c4330c675750"
+      },
+      "pngWidth": 1080,
+      "pngHeight": 2400,
+      "readGeometry": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\actual-native-attribute-geometry-2400-full.json",
+        "sha256": "e99130e351ee5619ded228f6eda9a69cf2625a9b5f2b24897d8acf95665e5f43"
+      },
+      "geometry": {
+        "declaredVisualFixture": true,
+        "saleOrChapterClaimed": false,
+        "frame": 788,
+        "width": 1080,
+        "height": 2400,
+        "text": "攻击 96→187\n生命 480→802\n护甲 40→40",
+        "fontSize": 39,
+        "preferredHeight": 147.0,
+        "rectHeight": 168.0,
+        "minimum": [
+          709.254639,
+          988.28125
+        ],
+        "maximum": [
+          1024.25464,
+          1156.28125
+        ],
+        "worldMount": [
+          -2.06,
+          37.7,
+          26.14
+        ]
+      },
+      "readSafeAreaResponse": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\native-safe-area-2400-full.json",
+        "sha256": "2181de2daf6d32ec6b0b4a908694744852cd4adfc8154ad70b1fd5f55276d07a"
+      },
+      "normalizedSafeAreaResponse": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "scope": "Declared visual fixture using original template and earlier real caption; no new sale or chapter claim",
+      "clickScope": "Actual original Forge/Close pointers audited by R"
+    },
+    {
+      "label": "2400-safe",
+      "readNativeImage": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\actual-original-caption-2400-safe.png",
+        "sha256": "f4773133f60ae007422ba56de2fa01d5a6a170d85c2cf36efc92200005b358d7"
+      },
+      "pngWidth": 1080,
+      "pngHeight": 2400,
+      "readGeometry": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\actual-native-attribute-geometry-2400-safe.json",
+        "sha256": "cdd4522d81d34a8669f365cc2d68008470f34591679b9c9633947df7e1654952"
+      },
+      "geometry": {
+        "declaredVisualFixture": true,
+        "saleOrChapterClaimed": false,
+        "frame": 882,
+        "width": 1080,
+        "height": 2400,
+        "text": "攻击 96→187\n生命 480→802\n护甲 40→40",
+        "fontSize": 39,
+        "preferredHeight": 147.0,
+        "rectHeight": 168.0,
+        "minimum": [
+          709.254639,
+          988.28125
+        ],
+        "maximum": [
+          1024.25464,
+          1156.28125
+        ],
+        "worldMount": [
+          -2.06,
+          37.7,
+          26.14
+        ]
+      },
+      "readSafeAreaResponse": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\native-safe-area-2400-safe.json",
+        "sha256": "f2fe312cfb31b1814de4419e15dba9e2574753bb895af6c18cd4c6fcb8f8c499"
+      },
+      "normalizedSafeAreaResponse": [
+        0.0,
+        0.0266666673,
+        1.0,
+        0.933333337
+      ],
+      "scope": "Declared visual fixture using original template and earlier real caption; no new sale or chapter claim",
+      "clickScope": "Actual original Forge/Close pointers audited by R"
+    },
+    {
+      "label": "2160-full",
+      "readNativeImage": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\actual-original-caption-2160-full.png",
+        "sha256": "e7d7957aa7aabfdecb05f3dc3ae815f03f70bb84ed308b93887519e5486c9c53"
+      },
+      "pngWidth": 1080,
+      "pngHeight": 2160,
+      "readGeometry": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\actual-native-attribute-geometry-2160-full.json",
+        "sha256": "2b9138fc234046dd643252e0389eaae4269f8ed5e39fd0613c956addea5d999e"
+      },
+      "geometry": {
+        "declaredVisualFixture": true,
+        "saleOrChapterClaimed": false,
+        "frame": 979,
+        "width": 1080,
+        "height": 2160,
+        "text": "攻击 96→187\n生命 480→802\n护甲 40→40",
+        "fontSize": 39,
+        "preferredHeight": 147.0,
+        "rectHeight": 168.0,
+        "minimum": [
+          704.9294,
+          866.953247
+        ],
+        "maximum": [
+          1019.92938,
+          1034.95325
+        ],
+        "worldMount": [
+          -2.06,
+          37.7,
+          26.14
+        ]
+      },
+      "readSafeAreaResponse": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\native-safe-area-2160-full.json",
+        "sha256": "2181de2daf6d32ec6b0b4a908694744852cd4adfc8154ad70b1fd5f55276d07a"
+      },
+      "normalizedSafeAreaResponse": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "scope": "Declared visual fixture using original template and earlier real caption; no new sale or chapter claim",
+      "clickScope": "Static geometry only; no click claim"
+    },
+    {
+      "label": "2340-full",
+      "readNativeImage": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\actual-original-caption-2340-full.png",
+        "sha256": "f8cb154b83dcdf40ec881811ac9329397e9aec0b953944886fb88953d70d4877"
+      },
+      "pngWidth": 1080,
+      "pngHeight": 2340,
+      "readGeometry": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\actual-native-attribute-geometry-2340-full.json",
+        "sha256": "1141c8bdf8485ea655f9e57faac34c41a523d515e44ff9ae720eea12123d3656"
+      },
+      "geometry": {
+        "declaredVisualFixture": true,
+        "saleOrChapterClaimed": false,
+        "frame": 1048,
+        "width": 1080,
+        "height": 2340,
+        "text": "攻击 96→187\n生命 480→802\n护甲 40→40",
+        "fontSize": 39,
+        "preferredHeight": 147.0,
+        "rectHeight": 168.0,
+        "minimum": [
+          708.1737,
+          957.948853
+        ],
+        "maximum": [
+          1023.17371,
+          1125.94885
+        ],
+        "worldMount": [
+          -2.06,
+          37.7,
+          26.14
+        ]
+      },
+      "readSafeAreaResponse": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\native-safe-area-2340-full.json",
+        "sha256": "2181de2daf6d32ec6b0b4a908694744852cd4adfc8154ad70b1fd5f55276d07a"
+      },
+      "normalizedSafeAreaResponse": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "scope": "Declared visual fixture using original template and earlier real caption; no new sale or chapter claim",
+      "clickScope": "Static geometry only; no click claim"
+    }
+  ],
+  "viewportRelatedAuditEvidence": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\viewports-scoped-result.json",
+      "sha256": "0c62c1059e20664f06b49315d88e50a3a8b221caae738937ea8e73fae690dc52"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\scoped-result.json",
+      "sha256": "4eab7608be5ea3d59497d2be358e914e6415d4a532a2f35c08d49d81fa180ed3"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\geometry-fixture-original-real-caption-source.json",
+      "sha256": "c69ed1e38782d6ffbed1a0dae49d79d9e38cb309b06ad74e3fe33ef5a4ea56d0"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\restoration-summary.json",
+      "sha256": "85381fe93cd4f8c669c72078dcfef5cd15f22791af8b80bc2e41aa37b7e1e07f"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-123534-party-equipment-purchase-boundary-viewports\\candidate-after.json",
+      "sha256": "d6ec689d88117f84233fef23bb9d466ceb8a4a63cb9ba413c03ad434c65bb635"
+    }
+  ],
+  "preservedToolFailure": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-122908-party-equipment-purchase-boundary-viewports\\failure.json",
+    "sha256": "b46a9d80bdb479dcb89e8511d29f4f7d917bf96735b7a7a7864ee67de244f7b9"
+  },
+  "lastRunRelatedAuditEvidence": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-124957-party-equipment-purchase-display-contention\\display-and-contention-scoped-result.json",
+      "sha256": "6f43f3224f17fa398b64c6aa4b65e96b2690aa03bf1696498a5cac769fc6d19f"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-124957-party-equipment-purchase-display-contention\\model-hide-real-frames.jsonl",
+      "sha256": "211462ed4a1959b3cfd389335f8b03cbaf7b4bb83fc26aa0c84164d9a58f0fc9"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-124957-party-equipment-purchase-display-contention\\restoration-summary.json",
+      "sha256": "85381fe93cd4f8c669c72078dcfef5cd15f22791af8b80bc2e41aa37b7e1e07f"
+    }
+  ],
+  "readCurrentCanvasSnapshot": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-124957-party-equipment-purchase-display-contention\\actual-current-native-canvas-configuration.json",
+    "sha256": "87422eb46cd6e3e601af2159805373adbd78d6d94ca05c9a7e986d9979fb5bc0",
+    "screen": [
+      1080,
+      1920
+    ],
+    "canvases": [
+      {
+        "name": "topmost",
+        "reference": [
+          1080.0,
+          1920.0
+        ],
+        "mode": "MatchWidthOrHeight",
+        "match": 0.0
+      },
+      {
+        "name": "mask",
+        "reference": [
+          1080.0,
+          1920.0
+        ],
+        "mode": "MatchWidthOrHeight",
+        "match": 0.0
+      },
+      {
+        "name": "LaunchCanvas",
+        "reference": [
+          1080.0,
+          1920.0
+        ],
+        "mode": "MatchWidthOrHeight",
+        "match": 0.0
+      },
+      {
+        "name": "center",
+        "reference": [
+          1080.0,
+          1920.0
+        ],
+        "mode": "MatchWidthOrHeight",
+        "match": 0.0
+      },
+      {
+        "name": "dialog",
+        "reference": [
+          1080.0,
+          1920.0
+        ],
+        "mode": "MatchWidthOrHeight",
+        "match": 0.0
+      },
+      {
+        "name": "background",
+        "reference": [
+          1080.0,
+          1920.0
+        ],
+        "mode": "MatchWidthOrHeight",
+        "match": 0.0
+      },
+      {
+        "name": "PlayerInputCanvas",
+        "reference": [
+          1080.0,
+          1920.0
+        ],
+        "mode": "MatchWidthOrHeight",
+        "match": 0.0
+      }
+    ],
+    "scope": "Only this sampling instant; not retrospective per-size sampling for run123534"
+  },
+  "limitations": [
+    "Business and exact ledger/route assertions belong to R acceptance, not pixel inspection.",
+    "Rest videos show UIInn and occlude world routes; some other routes are partly off camera.",
+    "Earlier and 1920 viewport videos are 720x1280; 2400 viewport videos are 720x1600. Six native PNGs preserve 1080-wide viewport visual evidence.",
+    "Safe cases declare simulated safety margins, not physical device safeArea. Native safe-area response files contain ApplySafeArea normalized anchor arrays, not CanvasScaler measurements; no per-viewport CanvasScaler sampling is claimed. Screen and raycast evidence is independently audited by R.",
+    "2160/2340 cover static geometry only. Viewport fixture does not certify a fresh purchase or natural chapter progression.",
+    "No Unity Inspector session was performed by R-media."
+  ]
+}

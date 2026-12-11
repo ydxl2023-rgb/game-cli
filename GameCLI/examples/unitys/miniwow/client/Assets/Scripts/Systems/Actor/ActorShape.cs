@@ -92,7 +92,17 @@ public class ActorShape : XActionStateMachine
         ClearOrBlockState(null);
 
         if (animationView && animationView.AnimationState != null)
+        {
+            animationView.AnimationState.TimeScale = 1f;
             animationView.AnimationState.ClearTracks();
+        }
+    }
+
+    /// <summary>Transfers rendering ownership without stopping the actor's logical state.</summary>
+    /// <param name="visible">Whether this world presentation currently owns the actor image.</param>
+    public void SetPresentationVisible(bool visible)
+    {
+        animationView.GetComponent<MeshRenderer>().enabled = visible;
     }
 
     /// <summary>Refreshes rendering from the latest authoritative entity state.</summary>
@@ -113,6 +123,11 @@ public class ActorShape : XActionStateMachine
 
         if (actor.phase == ActorPhase.Stopped)
             return false;
+
+        if (!actor.carryingResource && (actor.phase == ActorPhase.Moving || actor.phase == ActorPhase.Returning))
+            RefreshMovingAnimation();
+        else
+            animationView.AnimationState.TimeScale = 1f;
 
         transform.position = actor.position;
         float facing = Vector3.Dot(sceneCamera.transform.right, actor.direction);
@@ -168,13 +183,26 @@ public class ActorShape : XActionStateMachine
     /// <summary>Starts locomotion, retaining idle for residents without a walk animation.</summary>
     private void EnterMoving()
     {
-        string animation = string.IsNullOrEmpty(walkAnimation) ? idleAnimation : walkAnimation;
-        animationView.AnimationState.SetAnimation(0, animation, true);
+        RefreshMovingAnimation();
+    }
+
+    /// <summary>Updates the original route gait and speed without restarting an unchanged animation.</summary>
+    private void RefreshMovingAnimation()
+    {
+        float multiplier = actor.routeSpeedMultiplier;
+        string animation = multiplier >= 1.5f ? ActorAnimationNames.run
+            : string.IsNullOrEmpty(walkAnimation) ? idleAnimation : walkAnimation;
+        var current = animationView.AnimationState.GetCurrent(0);
+        if (current == null || current.Animation.Name != animation)
+            animationView.AnimationState.SetAnimation(0, animation, true);
+
+        animationView.AnimationState.TimeScale = multiplier >= 1.5f ? multiplier / 1.5f : multiplier;
     }
 
     /// <summary>Stops presentation when the owning entity has been released.</summary>
     private void EnterStopped()
     {
+        animationView.AnimationState.TimeScale = 1f;
         animationView.AnimationState.ClearTracks();
     }
 

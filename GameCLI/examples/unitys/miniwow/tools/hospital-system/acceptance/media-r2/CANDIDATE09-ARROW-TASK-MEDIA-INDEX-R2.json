@@ -1,0 +1,967 @@
+{
+  "candidate": "candidate09",
+  "manifestSha256": "d7355a07b9f2b59d9dfcbb8354e0818e98364c4e61c66a44ab20af783b538d81",
+  "status": "passed-scoped",
+  "closed": [
+    "H-R2-14",
+    "H-R2-15",
+    "H-R2-16"
+  ],
+  "finalUIStillPending": [
+    "same-cell resize",
+    "single/seven waiting scroll",
+    "current multi-patient UI"
+  ],
+  "sources": [
+    {
+      "candidate": "candidate09",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-223233-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\01feec7a1aa84d78a25603c71a8e063a",
+      "sourceManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-223233-party-hospital-boundary\\003-safe_adaptation-actual-native-operations-raw-manifest.json",
+      "verifiedSourceFiles": 710,
+      "sourceMismatches": [],
+      "frames": 707,
+      "sourceIndexSHA256": "878bd6ba429b2d0e0b5d9e8b23834baad8eb2738ef9903985ea2e812976a52f6",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate09\\candidate09-safe-regression.mp4",
+      "sha256": "270864fbde46daf012f96adf42f02e6b247d3c8e2ac6837ea76657e37d25b470",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "707"
+          }
+        ],
+        "format": {
+          "duration": "54.880000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, no gaps omitted",
+      "scanAtlasCount": 2,
+      "inspectedSpans": [
+        [
+          29.2,
+          32.2
+        ],
+        [
+          37.2,
+          40.1
+        ],
+        [
+          50.3,
+          53.4
+        ]
+      ],
+      "nativePNGViewed": "049-actual-inset-hospital-1920.png"
+    },
+    {
+      "candidate": "candidate09",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-223356-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\34a9ae4341b74f03af24dc01681c7fbf",
+      "sourceManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-223356-party-hospital-boundary\\003-header_patient-actual-native-operations-raw-manifest.json",
+      "verifiedSourceFiles": 792,
+      "sourceMismatches": [],
+      "frames": 789,
+      "sourceIndexSHA256": "a523d6aa332c8ac6b31da2764a4c9f08edd398ce52ed3d4937bde17a70ffca21",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate09\\candidate09-header-regression.mp4",
+      "sha256": "d089469d3827515f3dca4b234e823b1a7e4cb0ad16cf7b53953a82f915ff6fa8",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "789"
+          }
+        ],
+        "format": {
+          "duration": "45.920000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, no gaps omitted",
+      "scanAtlasCount": 2,
+      "inspectedSpans": [
+        [
+          25.7,
+          28.3
+        ],
+        [
+          32.3,
+          34.8
+        ],
+        [
+          42.7,
+          45.5
+        ]
+      ],
+      "nativePNGViewed": "076-actual-inset-hospital-2400.png"
+    },
+    {
+      "candidate": "candidate09",
+      "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-223514-party-hospital-boundary",
+      "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\ffc5784e82ec4abbb7728db1431bd7fc",
+      "sourceManifest": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-223514-party-hospital-boundary\\003-low_left_patient-actual-native-operations-raw-manifest.json",
+      "verifiedSourceFiles": 1097,
+      "sourceMismatches": [],
+      "frames": 1094,
+      "sourceIndexSHA256": "5e8ab1a9c96d9dd171151b4378aaccbe569b56e222472019ad15e7d9c900275d",
+      "video": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\media-r2\\candidate09\\candidate09-low-left.mp4",
+      "sha256": "1fe215525283a8662f6a9c495385f1329d8e4107fe16e53db7ecaefec2d22bdb",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "nb_frames": "1094"
+          }
+        ],
+        "format": {
+          "duration": "59.280000"
+        }
+      },
+      "orientation": "vflip only; originals preserved",
+      "timeModel": "TSV VFR, B frames disabled, no gaps omitted",
+      "scanAtlasCount": 2,
+      "inspectedSpans": [
+        [
+          55.2,
+          59.2
+        ]
+      ],
+      "nativePNGViewed": "actual-natural-low-left-patient-task-inset1920.png"
+    }
+  ],
+  "independentlyVerifiedHighestProductGeometry": [
+    {
+      "file": "examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-223233-party-hospital-boundary\\034-actual-full-screen-complete-products-1920.json",
+      "viewport": [
+        27.0,
+        620.0,
+        1047.0,
+        923.0
+      ],
+      "cell": {
+        "productId": 77106,
+        "cellBounds": [
+          847.5,
+          659.0,
+          1032.0,
+          923.0
+        ],
+        "texts": [
+          {
+            "name": "Price",
+            "text": "3712",
+            "active": true,
+            "bounds": [
+              901.5,
+              677.0,
+              1015.5,
+              726.5
+            ]
+          },
+          {
+            "name": "Stock",
+            "text": "3",
+            "active": true,
+            "bounds": [
+              862.5,
+              744.5,
+              1017.0,
+              795.5
+            ]
+          }
+        ],
+        "images": [
+          {
+            "name": "Select",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              847.5,
+              659.0,
+              1032.0,
+              923.0
+            ]
+          },
+          {
+            "name": "Frame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              859.5,
+              746.0,
+              1021.5,
+              908.0
+            ]
+          },
+          {
+            "name": "Icon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              841.5,
+              723.5,
+              1038.0,
+              923.0
+            ]
+          },
+          {
+            "name": "PriceBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              865.5,
+              679.1,
+              1020.3,
+              723.5
+            ]
+          },
+          {
+            "name": "Currency",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              847.5,
+              673.4,
+              905.1,
+              731.0
+            ]
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              928.5,
+              620.0,
+              966.0,
+              654.5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-223233-party-hospital-boundary\\043-actual-inset-complete-product-price-stock-image-bounds.json",
+      "viewport": [
+        27.0,
+        684.0,
+        1047.0,
+        987.0
+      ],
+      "cell": {
+        "productId": 77106,
+        "cellBounds": [
+          847.5,
+          723.0,
+          1032.0,
+          987.0
+        ],
+        "texts": [
+          {
+            "name": "Price",
+            "text": "3712",
+            "active": true,
+            "bounds": [
+              901.5,
+              741.0,
+              1015.5,
+              790.5
+            ]
+          },
+          {
+            "name": "Stock",
+            "text": "3",
+            "active": true,
+            "bounds": [
+              862.5,
+              808.5,
+              1017.0,
+              859.5
+            ]
+          }
+        ],
+        "images": [
+          {
+            "name": "Select",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              847.5,
+              723.0,
+              1032.0,
+              987.0
+            ]
+          },
+          {
+            "name": "Frame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              859.5,
+              810.0,
+              1021.5,
+              972.0
+            ]
+          },
+          {
+            "name": "Icon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              841.5,
+              787.5,
+              1038.0,
+              987.0
+            ]
+          },
+          {
+            "name": "PriceBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              865.5,
+              743.1,
+              1020.3,
+              787.5
+            ]
+          },
+          {
+            "name": "Currency",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              847.5,
+              737.4,
+              905.1,
+              795.0
+            ]
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              928.5,
+              684.0,
+              966.0,
+              718.5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-223233-party-hospital-boundary\\061-actual-full-screen-complete-products-2400.json",
+      "viewport": [
+        27.0,
+        900.199951,
+        1047.0,
+        1203.2
+      ],
+      "cell": {
+        "productId": 77106,
+        "cellBounds": [
+          847.5,
+          939.199951,
+          1032.0,
+          1203.2
+        ],
+        "texts": [
+          {
+            "name": "Price",
+            "text": "3712",
+            "active": true,
+            "bounds": [
+              901.5,
+              957.199951,
+              1015.5,
+              1006.69995
+            ]
+          },
+          {
+            "name": "Stock",
+            "text": "3",
+            "active": true,
+            "bounds": [
+              862.5,
+              1024.7,
+              1017.0,
+              1075.7
+            ]
+          }
+        ],
+        "images": [
+          {
+            "name": "Select",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              847.5,
+              939.199951,
+              1032.0,
+              1203.2
+            ]
+          },
+          {
+            "name": "Frame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              859.5,
+              1026.2,
+              1021.5,
+              1188.2
+            ]
+          },
+          {
+            "name": "Icon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              841.5,
+              1003.69995,
+              1038.0,
+              1203.2
+            ]
+          },
+          {
+            "name": "PriceBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              865.5,
+              959.2999,
+              1020.3,
+              1003.69995
+            ]
+          },
+          {
+            "name": "Currency",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              847.5,
+              953.6,
+              905.1,
+              1011.19995
+            ]
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              928.5,
+              900.199951,
+              966.0,
+              934.699951
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-223233-party-hospital-boundary\\070-actual-inset-complete-product-price-stock-image-bounds.json",
+      "viewport": [
+        27.0,
+        860.52,
+        1047.0,
+        1163.52
+      ],
+      "cell": {
+        "productId": 77106,
+        "cellBounds": [
+          847.5,
+          899.52,
+          1032.0,
+          1163.52
+        ],
+        "texts": [
+          {
+            "name": "Price",
+            "text": "3712",
+            "active": true,
+            "bounds": [
+              901.5,
+              917.52,
+              1015.5,
+              967.02
+            ]
+          },
+          {
+            "name": "Stock",
+            "text": "3",
+            "active": true,
+            "bounds": [
+              862.5,
+              985.02,
+              1017.0,
+              1036.02
+            ]
+          }
+        ],
+        "images": [
+          {
+            "name": "Select",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              847.5,
+              899.52,
+              1032.0,
+              1163.52
+            ]
+          },
+          {
+            "name": "Frame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              859.5,
+              986.52,
+              1021.5,
+              1148.52
+            ]
+          },
+          {
+            "name": "Icon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              841.5,
+              964.02,
+              1038.0,
+              1163.52
+            ]
+          },
+          {
+            "name": "PriceBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              865.5,
+              919.62,
+              1020.3,
+              964.02
+            ]
+          },
+          {
+            "name": "Currency",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              847.5,
+              913.920044,
+              905.1,
+              971.52
+            ]
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              928.5,
+              860.52,
+              966.0,
+              895.02
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-223233-party-hospital-boundary\\089-actual-full-screen-complete-products-1920.json",
+      "viewport": [
+        27.0,
+        620.0,
+        1047.0,
+        923.0
+      ],
+      "cell": {
+        "productId": 77106,
+        "cellBounds": [
+          847.5,
+          659.0,
+          1032.0,
+          923.0
+        ],
+        "texts": [
+          {
+            "name": "Price",
+            "text": "3712",
+            "active": true,
+            "bounds": [
+              901.5,
+              677.0,
+              1015.5,
+              726.5
+            ]
+          },
+          {
+            "name": "Stock",
+            "text": "2",
+            "active": true,
+            "bounds": [
+              862.5,
+              744.5,
+              1017.0,
+              795.5
+            ]
+          }
+        ],
+        "images": [
+          {
+            "name": "Select",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              847.5,
+              659.0,
+              1032.0,
+              923.0
+            ]
+          },
+          {
+            "name": "Frame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              859.5,
+              746.0,
+              1021.5,
+              908.0
+            ]
+          },
+          {
+            "name": "Icon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              841.5,
+              723.5,
+              1038.0,
+              923.0
+            ]
+          },
+          {
+            "name": "PriceBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              865.5,
+              679.1,
+              1020.3,
+              723.5
+            ]
+          },
+          {
+            "name": "Currency",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              847.5,
+              673.4,
+              905.1,
+              731.0
+            ]
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              928.5,
+              620.0,
+              966.0,
+              654.5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-223233-party-hospital-boundary\\098-actual-inset-complete-product-price-stock-image-bounds.json",
+      "viewport": [
+        27.0,
+        620.0,
+        1047.0,
+        923.0
+      ],
+      "cell": {
+        "productId": 77106,
+        "cellBounds": [
+          847.5,
+          659.0,
+          1032.0,
+          923.0
+        ],
+        "texts": [
+          {
+            "name": "Price",
+            "text": "3712",
+            "active": true,
+            "bounds": [
+              901.5,
+              677.0,
+              1015.5,
+              726.5
+            ]
+          },
+          {
+            "name": "Stock",
+            "text": "2",
+            "active": true,
+            "bounds": [
+              862.5,
+              744.5,
+              1017.0,
+              795.5
+            ]
+          }
+        ],
+        "images": [
+          {
+            "name": "Select",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              847.5,
+              659.0,
+              1032.0,
+              923.0
+            ]
+          },
+          {
+            "name": "Frame",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              859.5,
+              746.0,
+              1021.5,
+              908.0
+            ]
+          },
+          {
+            "name": "Icon",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              841.5,
+              723.5,
+              1038.0,
+              923.0
+            ]
+          },
+          {
+            "name": "PriceBack",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              865.5,
+              679.1,
+              1020.3,
+              723.5
+            ]
+          },
+          {
+            "name": "Currency",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              847.5,
+              673.4,
+              905.1,
+              731.0
+            ]
+          },
+          {
+            "name": "Arrow",
+            "enabled": true,
+            "active": true,
+            "cull": false,
+            "bounds": [
+              928.5,
+              620.0,
+              966.0,
+              654.5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "naturalLowLeft": {
+    "frame": 3225,
+    "width": 1080,
+    "height": 1920,
+    "TaskVisible": true,
+    "TaskText": "生产微效药剂 (1/1)",
+    "cells": [
+      {
+        "heroId": 125,
+        "Countdown": "3s",
+        "Progress": 0.72891885,
+        "instance": -1367504,
+        "anchoredPosition": [
+          0.0,
+          0.0
+        ],
+        "anchorMin": [
+          0.006756544,
+          0.149348021
+        ],
+        "anchorMax": [
+          0.006756544,
+          0.149348021
+        ],
+        "normalizedFloorPosition": [
+          0.006756544,
+          0.149348021
+        ],
+        "floorSize": [
+          831.0,
+          59.1864624
+        ],
+        "masks": [
+          {
+            "name": "RoomSection",
+            "type": "RectMask2D",
+            "bounds": [
+              0.0,
+              1338.99988,
+              1080.0,
+              1824.00012
+            ]
+          }
+        ],
+        "texts": [
+          {
+            "name": "Countdown",
+            "text": "3s",
+            "active": true,
+            "bounds": [
+              52.1146851,
+              1477.33936,
+              208.114685,
+              1514.83936
+            ]
+          }
+        ],
+        "images": [
+          {
+            "name": "Body",
+            "enabled": true,
+            "active": true,
+            "bounds": [
+              14.9146805,
+              1500.73938,
+              245.3147,
+              1746.43933
+            ]
+          },
+          {
+            "name": "Progress",
+            "enabled": true,
+            "active": true,
+            "bounds": [
+              52.1146851,
+              1477.33936,
+              208.114685,
+              1514.83936
+            ]
+          },
+          {
+            "name": "Fill",
+            "enabled": true,
+            "active": true,
+            "bounds": [
+              52.1146965,
+              1477.33936,
+              165.826035,
+              1514.83936
+            ]
+          }
+        ]
+      }
+    ],
+    "taskObstacles": [
+      {
+        "name": "ClaimClick",
+        "bounds": [
+          33.0,
+          1374.75,
+          500.925,
+          1464.0
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "name": "RoomSection",
+        "active": true,
+        "bounds": [
+          0.0,
+          1338.99988,
+          1080.0,
+          1824.00012
+        ]
+      },
+      {
+        "name": "Header",
+        "active": true,
+        "bounds": [
+          0.0,
+          1259.0,
+          1080.0,
+          1339.0
+        ]
+      }
+    ]
+  }
+}

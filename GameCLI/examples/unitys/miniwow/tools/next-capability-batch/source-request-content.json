@@ -1,0 +1,173 @@
+{
+  "addColumns": [
+    {
+      "file": "config/propRecruit.xlsx",
+      "sheet": "RecruitStep",
+      "fields": [
+        {
+          "name": "RequiredBuildingLevel",
+          "type": "int",
+          "comment": "Constructed facility level required by this interaction"
+        }
+      ]
+    }
+  ],
+  "mergeRows": [
+    {
+      "file": "config/propRecruit.xlsx",
+      "sheet": "RecruitStep",
+      "rows": [
+        {
+          "ID": 60106,
+          "RequiredBuildingLevel": 0
+        },
+        {
+          "ID": 60112,
+          "RequiredBuildingLevel": 0
+        },
+        {
+          "ID": 60113,
+          "RequiredBuildingLevel": 0
+        },
+        {
+          "ID": 60114,
+          "RequiredBuildingLevel": 0
+        },
+        {
+          "ID": 60217,
+          "RequiredBuildingLevel": 0
+        },
+        {
+          "ID": 60218,
+          "RequiredBuildingLevel": 0
+        },
+        {
+          "ID": 60219,
+          "RequiredBuildingLevel": 0
+        },
+        {
+          "ID": 60321,
+          "RequiredBuildingLevel": 0
+        },
+        {
+          "ID": 60432,
+          "Kind": 1,
+          "BuildingID": 60002,
+          "RequiredTaskID": 60329,
+          "DialogueGroupID": 3036,
+          "HeroID": 0,
+          "CostItemID": 0,
+          "CostCount": 0,
+          "AutoClaim": 0,
+          "RequiredBuildingLevel": 1
+        },
+        {
+          "ID": 60644,
+          "Kind": 1,
+          "BuildingID": 60004,
+          "RequiredTaskID": 60651,
+          "DialogueGroupID": 3041,
+          "HeroID": 0,
+          "CostItemID": 0,
+          "CostCount": 0,
+          "AutoClaim": 0,
+          "RequiredBuildingLevel": 0
+        }
+      ]
+    },
+    {
+      "file": "config/propRecruit.xlsx",
+      "sheet": "RecruitDialogue",
+      "rows": [
+        {
+          "ID": 3036001,
+          "GroupID": 3036,
+          "Direction": 0,
+          "PortraitPath": "Assets/Data/Widgets/Recruit/Portraits/Conversation_forgingtable.png",
+          "SpeakerTextID": 309500,
+          "ContentTextID": 309501
+        },
+        {
+          "ID": 3036002,
+          "GroupID": 3036,
+          "Direction": 0,
+          "PortraitPath": "Assets/Data/Widgets/Recruit/Portraits/Conversation_forgingtable.png",
+          "SpeakerTextID": 309502,
+          "ContentTextID": 309503
+        },
+        {
+          "ID": 3041001,
+          "GroupID": 3041,
+          "Direction": 0,
+          "PortraitPath": "Assets/Data/Widgets/Recruit/Portraits/Conversation_doghouse_1.png",
+          "SpeakerTextID": 309504,
+          "ContentTextID": 309505
+        },
+        {
+          "ID": 3041002,
+          "GroupID": 3041,
+          "Direction": 0,
+          "PortraitPath": "Assets/Data/Widgets/Recruit/Portraits/Conversation_doghouse_1.png",
+          "SpeakerTextID": 309506,
+          "ContentTextID": 309507
+        }
+      ]
+    },
+    {
+      "file": "config/propTask.xlsx",
+      "sheet": "TaskChapter",
+      "rows": [
+        {
+          "ID": 4,
+          "NextChapterID": 5
+        },
+        {
+          "ID": 5,
+          "NextChapterID": 6
+        }
+      ]
+    }
+  ],
+  "lang": [
+    {
+      "ID": "TEXT_CONVERSATION_3036001_SPEAKERTEXTID",
+      "NumID": 309500,
+      "Context": "铁匠"
+    },
+    {
+      "ID": "TEXT_CONVERSATION_3036001_CONTENTTEXTID",
+      "NumID": 309501,
+      "Context": "炉子是修好了，可光有炉火打不出装备。铜锭、部件、金币，哪一样都少不了。"
+    },
+    {
+      "ID": "TEXT_CONVERSATION_3036002_SPEAKERTEXTID",
+      "NumID": 309502,
+      "Context": "铁匠"
+    },
+    {
+      "ID": "TEXT_CONVERSATION_3036002_CONTENTTEXTID",
+      "NumID": 309503,
+      "Context": "村外那些怪物抢走了不少物资，顺路还能挣些金币回来。带人出去打一趟吧。带点材料回来，我就给你开第一炉。"
+    },
+    {
+      "ID": "TEXT_CONVERSATION_3041001_SPEAKERTEXTID",
+      "NumID": 309504,
+      "Context": "狮鹫管理员"
+    },
+    {
+      "ID": "TEXT_CONVERSATION_3041001_CONTENTTEXTID",
+      "NumID": 309505,
+      "Context": "狮鹫哨还能响，说明你们运气不坏。每次吹响它，我都能放出急召信使。"
+    },
+    {
+      "ID": "TEXT_CONVERSATION_3041002_SPEAKERTEXTID",
+      "NumID": 309506,
+      "Context": "狮鹫管理员"
+    },
+    {
+      "ID": "TEXT_CONVERSATION_3041002_CONTENTTEXTID",
+      "NumID": 309507,
+      "Context": "信使会带回三名愿意支援斯坦恩村的人。但谁先踏进村门，就得看命运和狮鹫的眼光了。"
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "scope": "Inn MapId condition text; no area unlock state or gameplay acceptance",
+  "files": {
+    "HomeBuildingCondition": "propHomeBuilding.xlsx",
+    "CommonText": "propCommonText.xlsx"
+  },
+  "appendColumns": {
+    "HomeBuildingCondition": [
+      [
+        "DescriptionTextID",
+        "int"
+      ]
+    ]
+  },
+  "sheets": {
+    "HomeBuildingCondition": [
+      {
+        "ID": 600170511,
+        "DescriptionTextID": 30531
+      },
+      {
+        "ID": 600170611,
+        "DescriptionTextID": 30532
+      },
+      {
+        "ID": 600170711,
+        "DescriptionTextID": 30533
+      },
+      {
+        "ID": 600170811,
+        "DescriptionTextID": 30534
+      },
+      {
+        "ID": 600170911,
+        "DescriptionTextID": 30535
+      },
+      {
+        "ID": 600171011,
+        "DescriptionTextID": 30536
+      },
+      {
+        "ID": 600171111,
+        "DescriptionTextID": 30537
+      },
+      {
+        "ID": 600171211,
+        "DescriptionTextID": 30538
+      },
+      {
+        "ID": 600171311,
+        "DescriptionTextID": 30539
+      },
+      {
+        "ID": 600171411,
+        "DescriptionTextID": 30540
+      },
+      {
+        "ID": 600171511,
+        "DescriptionTextID": 30541
+      },
+      {
+        "ID": 600171611,
+        "DescriptionTextID": 30542
+      },
+      {
+        "ID": 600171711,
+        "DescriptionTextID": 30543
+      },
+      {
+        "ID": 600171811,
+        "DescriptionTextID": 30544
+      },
+      {
+        "ID": 600171911,
+        "DescriptionTextID": 30545
+      }
+    ],
+    "CommonText": [
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_6",
+        "NumID": 30531,
+        "Context": "到达灰烬矿脊"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_7",
+        "NumID": 30532,
+        "Context": "到达风暴海岸"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_8",
+        "NumID": 30533,
+        "Context": "到达赤沙荒原"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_9",
+        "NumID": 30534,
+        "Context": "到达冰霜高地"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_10",
+        "NumID": 30535,
+        "Context": "到达巨魔台地"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_11",
+        "NumID": 30536,
+        "Context": "到达月影废墟"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_12",
+        "NumID": 30537,
+        "Context": "到达断矛峡谷"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_13",
+        "NumID": 30538,
+        "Context": "到达黑铁堡垒"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_14",
+        "NumID": 30539,
+        "Context": "到达迷雾群岛"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_15",
+        "NumID": 30540,
+        "Context": "到达龙骨荒丘"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_16",
+        "NumID": 30541,
+        "Context": "到达风暴尖塔"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_17",
+        "NumID": 30542,
+        "Context": "到达熔火裂谷"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_18",
+        "NumID": 30543,
+        "Context": "到达永夜冰原"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_19",
+        "NumID": 30544,
+        "Context": "到达星陨荒庭"
+      },
+      {
+        "ID": "TEXT_BUILDING_AREA_REQUIREMENT_20",
+        "NumID": 30545,
+        "Context": "到达世界之门"
+      }
+    ]
+  },
+  "sourceReferences": [
+    {
+      "conditionID": 600170511,
+      "targetLevel": 51,
+      "conditionType": 1,
+      "areaID": 6,
+      "originalAreaName": "灰烬矿脊",
+      "descriptionTextID": 30531,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_6",
+      "description": "到达灰烬矿脊"
+    },
+    {
+      "conditionID": 600170611,
+      "targetLevel": 61,
+      "conditionType": 1,
+      "areaID": 7,
+      "originalAreaName": "风暴海岸",
+      "descriptionTextID": 30532,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_7",
+      "description": "到达风暴海岸"
+    },
+    {
+      "conditionID": 600170711,
+      "targetLevel": 71,
+      "conditionType": 1,
+      "areaID": 8,
+      "originalAreaName": "赤沙荒原",
+      "descriptionTextID": 30533,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_8",
+      "description": "到达赤沙荒原"
+    },
+    {
+      "conditionID": 600170811,
+      "targetLevel": 81,
+      "conditionType": 1,
+      "areaID": 9,
+      "originalAreaName": "冰霜高地",
+      "descriptionTextID": 30534,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_9",
+      "description": "到达冰霜高地"
+    },
+    {
+      "conditionID": 600170911,
+      "targetLevel": 91,
+      "conditionType": 1,
+      "areaID": 10,
+      "originalAreaName": "巨魔台地",
+      "descriptionTextID": 30535,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_10",
+      "description": "到达巨魔台地"
+    },
+    {
+      "conditionID": 600171011,
+      "targetLevel": 101,
+      "conditionType": 1,
+      "areaID": 11,
+      "originalAreaName": "月影废墟",
+      "descriptionTextID": 30536,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_11",
+      "description": "到达月影废墟"
+    },
+    {
+      "conditionID": 600171111,
+      "targetLevel": 111,
+      "conditionType": 1,
+      "areaID": 12,
+      "originalAreaName": "断矛峡谷",
+      "descriptionTextID": 30537,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_12",
+      "description": "到达断矛峡谷"
+    },
+    {
+      "conditionID": 600171211,
+      "targetLevel": 121,
+      "conditionType": 1,
+      "areaID": 13,
+      "originalAreaName": "黑铁堡垒",
+      "descriptionTextID": 30538,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_13",
+      "description": "到达黑铁堡垒"
+    },
+    {
+      "conditionID": 600171311,
+      "targetLevel": 131,
+      "conditionType": 1,
+      "areaID": 14,
+      "originalAreaName": "迷雾群岛",
+      "descriptionTextID": 30539,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_14",
+      "description": "到达迷雾群岛"
+    },
+    {
+      "conditionID": 600171411,
+      "targetLevel": 141,
+      "conditionType": 1,
+      "areaID": 15,
+      "originalAreaName": "龙骨荒丘",
+      "descriptionTextID": 30540,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_15",
+      "description": "到达龙骨荒丘"
+    },
+    {
+      "conditionID": 600171511,
+      "targetLevel": 151,
+      "conditionType": 1,
+      "areaID": 16,
+      "originalAreaName": "风暴尖塔",
+      "descriptionTextID": 30541,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_16",
+      "description": "到达风暴尖塔"
+    },
+    {
+      "conditionID": 600171611,
+      "targetLevel": 161,
+      "conditionType": 1,
+      "areaID": 17,
+      "originalAreaName": "熔火裂谷",
+      "descriptionTextID": 30542,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_17",
+      "description": "到达熔火裂谷"
+    },
+    {
+      "conditionID": 600171711,
+      "targetLevel": 171,
+      "conditionType": 1,
+      "areaID": 18,
+      "originalAreaName": "永夜冰原",
+      "descriptionTextID": 30543,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_18",
+      "description": "到达永夜冰原"
+    },
+    {
+      "conditionID": 600171811,
+      "targetLevel": 181,
+      "conditionType": 1,
+      "areaID": 19,
+      "originalAreaName": "星陨荒庭",
+      "descriptionTextID": 30544,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_19",
+      "description": "到达星陨荒庭"
+    },
+    {
+      "conditionID": 600171911,
+      "targetLevel": 191,
+      "conditionType": 1,
+      "areaID": 20,
+      "originalAreaName": "世界之门",
+      "descriptionTextID": 30545,
+      "descriptionAlias": "TEXT_BUILDING_AREA_REQUIREMENT_20",
+      "description": "到达世界之门"
+    }
+  ],
+  "sources": [
+    {
+      "path": "research/config-study/tables/tbbattlearea.json",
+      "sha256": "af384bb7d18efb76f0e442b85737b04bb90910d4bcc871e1be413f1a0bfce1da"
+    },
+    {
+      "path": "research/config-study/tables/tbbuildinglevel.json",
+      "sha256": "ec5cb0bb267735e70f6b992f4e8be1d0237a81f87c64840a7e3ffb20846a5a12"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/PlayerProxy.cs",
+      "sha256": "e6c8691c968e57d31c813cd53d75aa24cd1b1498a5917cf504de0de7e77d1c6e"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/LevelProxy.cs",
+      "sha256": "782dcf801125e69a3a1b300b4e8f2b572f23f5d5156884a570c5ad2f0e2ddd85"
+    }
+  ]
+}

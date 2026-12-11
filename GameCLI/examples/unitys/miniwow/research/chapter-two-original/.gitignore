@@ -1,0 +1,13 @@
+# Duplicate native texture/material exports are reproducible and remain local.
+/calling/dependencies/*
+!/calling/dependencies/Mesh_Cylinder001_*.obj
+/calling/effect-inventory-before-shader.json
+/calling/Video*.cs.txt
+
+# Superseded manifest downloaded during source investigation.
+/DefaultPackage_106.202611271075.bytes
+
+# Whistle authoring consumes original-effect-tree.json; keep that required input.
+/whistle/Texture2D_*.png
+/whistle/Material_*.json
+/whistle/Mesh_*.obj

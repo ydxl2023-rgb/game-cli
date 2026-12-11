@@ -1,0 +1,25 @@
+{
+  "candidate": "candidate05",
+  "status": "passed-head-scope-with-explicit-candidate04-limit",
+  "headSceneSource": "actual git show HEAD bytes saved read-only derivation in Library",
+  "headSceneSHA256": "c16a648a72079573bcf798cbb4a02f255e94ca977cac072f17455ced447a3c2c",
+  "currentSceneSHA256": "a710af2c6563c48a676fc1f0211d89eb0b192d575cee5e2f781328a88725dc90",
+  "oldRecords": 3121,
+  "currentRecords": 3184,
+  "oldRecordsByteIdentical": 3119,
+  "oldRecordsRemoved": 0,
+  "changedOldRecords": [
+    {
+      "id": "1998943123",
+      "diff": "--- \n+++ \n@@ -14,6 +14,10 @@\n   recruitment: {fileID: 1998943126}\n   openingScene: {fileID: 1998943125}\n   hospitalAnchor: {fileID: 658876160}\n+  hospitalWaitPoint: {fileID: 818802503}\n+  hospitalHealingPoint: {fileID: 1111807680}\n+  hospitalInHealingPoint: {fileID: 1290337783}\n+  hospitalView: {fileID: 1024284038}\n   innWaitPoint: {fileID: 1338001321}\n   innRestPoint: {fileID: 2135454838}\n   innPeopleAnchor: {fileID: 1409591604}\n"
+    },
+    {
+      "id": "587668655",
+      "diff": "--- \n+++ \n@@ -13,6 +13,7 @@\n   - {fileID: 2046935897}\n   - {fileID: 607102630}\n   - {fileID: 1857048053}\n+  - {fileID: 1024284037}\n   m_Father: {fileID: 1998943124}\n   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n   m_AnchorMin: {x: 0, y: 0}\n"
+    }
+  ],
+  "newRecords": 63,
+  "newGameObjects": 14,
+  "allNewComponentsOwnedByHospitalDescendants": true,
+  "limit": "No candidate04 full Scene byte backup. Exact reverse-new-group reconstruction leaves10bytes unexplained because native author reclones hospital templates. Do not claim candidate04 Scene differs onlythree places or alloldbytes identical. HEAD comparison proves unrelated existing records/Actor/Inn/navigation unchanged, not exact candidate04 internal reserialization."
+}

@@ -1,11 +1,19 @@
 using System.Linq;
-using Oathx.Core;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>Displays the original shared consumable card, details and production progress.</summary>
 public sealed class ConsumablePagePresentation : MonoBehaviour
 {
+    /// <summary>Original affordability glow whose surface follows this page's visible lifetime.</summary>
+    [SerializeField]
+    private BuildingUpgradeEffect upgradeGlow;
+
+    /// <summary>Original one-shot successful-upgrade presentation.</summary>
+    [SerializeField]
+    private BuildingUpgradeEffect upgradeEffect;
+
     /// <summary>Original selectable product card.</summary>
     [SerializeField]
     private Button product;
@@ -49,6 +57,12 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
     /// <summary>Displayed building configuration, independent of any task identity.</summary>
     private Config.HomeBuildingLevel buildingLevel;
 
+    /// <summary>Owning page's callback for the displayed contextual guide.</summary>
+    private Action<int> upgradeGoRequested;
+
+    /// <summary>Owning page's callback for the displayed building and expected level.</summary>
+    private Action<int, int> upgradeRequested;
+
     /// <summary>Original consumable help button.</summary>
     [SerializeField]
     private Button information;
@@ -76,6 +90,15 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
     /// <summary>Original horizontal progress image.</summary>
     [SerializeField]
     private Image fill;
+
+    /// <summary>Replaces the owning page's two upgrade intentions without registering more button listeners.</summary>
+    /// <param name="onUpgradeGo">Displayed guide identity callback, or null when unbinding.</param>
+    /// <param name="onUpgrade">Displayed building and expected level callback, or null when unbinding.</param>
+    public void BindActions(Action<int> onUpgradeGo, Action<int, int> onUpgrade)
+    {
+        upgradeGoRequested = onUpgradeGo;
+        upgradeRequested = onUpgrade;
+    }
 
     /// <summary>Projects existing configuration without changing production or inventory.</summary>
     /// <param name="levelId">Current original building level ID.</param>
@@ -111,6 +134,12 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
         fill.fillAmount = Mathf.Clamp01(fraction);
     }
 
+    /// <summary>Displays original details selected by an actual consumable list cell.</summary>
+    public void SelectProduct()
+    {
+        details.SetActive(true);
+    }
+
     /// <summary>Projects the next level's actual requirement and original contextual guide.</summary>
     /// <param name="village">Authoritative village data.</param>
     /// <param name="tasks">Actual task receipts.</param>
@@ -119,12 +148,17 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
         Config.HomeBuildingLevel level)
     {
         buildingLevel = level;
-        var requirement = village.buildings.GetUpgradeRequirement(level.BuildingID, village.settlementLevel, tasks);
+        var requirement = village.GetBuildingUpgradeRequirement(level.BuildingID, tasks);
         bool blocked = requirement != null;
         upgradeAvailable.SetActive(!blocked && Config.Excel.homeBuildingLevelConfig.ContainsKey(level.ID + 1));
         upgradeRequirement.gameObject.SetActive(blocked);
         upgradeGo.gameObject.SetActive(blocked);
         upgradeButton.interactable = true;
+        if (upgradeGlow)
+            upgradeGlow.gameObject.SetActive(!blocked
+                && Config.Excel.homeBuildingLevelConfig.ContainsKey(level.ID + 1)
+                && Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == level.ID + 1)
+                    .All(row => village.Count(row.ItemID) >= row.Amount));
         goLabel.text = CommonText.Get(Config.Excel.TEXT_BUILDING_GO);
         if (!blocked)
             return;
@@ -132,9 +166,18 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
         if ((HomeBuildingConditionType)requirement.Type == HomeBuildingConditionType.GuildLevel)
             upgradeRequirement.text = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_REQUIREMENT),
                 CommonText.Get(Config.Excel.homeSettlementConfig[requirement.Value].NameTextID));
+        else if ((HomeBuildingConditionType)requirement.Type == HomeBuildingConditionType.MapId)
+            upgradeRequirement.text = CommonText.Get(requirement.DescriptionTextID);
         else
             upgradeRequirement.text = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_TASK_REQUIREMENT),
                 Config.Excel.taskConfig[requirement.Value].Name);
+    }
+
+    /// <summary>Plays the original successful-upgrade effect without changing its already committed result.</summary>
+    public void PlayUpgrade()
+    {
+        if (upgradeEffect)
+            upgradeEffect.Play();
     }
 
     /// <summary>Installs the product selection interaction.</summary>
@@ -180,15 +223,15 @@ public sealed class ConsumablePagePresentation : MonoBehaviour
         informationPanel.SetActive(false);
     }
 
-    /// <summary>Starts the original guide chain configured by the displayed building level.</summary>
+    /// <summary>Reports the original guide identity configured by the displayed building level.</summary>
     private void OnUpgradeGo()
     {
-        XPluginUtility.FireEvent(new ContextGuideRequested { guideId = buildingLevel.JumpGuideID });
+        upgradeGoRequested?.Invoke(buildingLevel.JumpGuideID);
     }
 
-    /// <summary>Requests an atomic building transaction without mutating state in the view.</summary>
+    /// <summary>Reports the displayed building and expected level without dispatching business events.</summary>
     private void OnUpgradeClick()
     {
-        XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested { buildingId = buildingLevel.BuildingID });
+        upgradeRequested?.Invoke(buildingLevel.BuildingID, buildingLevel.Level);
     }
 }

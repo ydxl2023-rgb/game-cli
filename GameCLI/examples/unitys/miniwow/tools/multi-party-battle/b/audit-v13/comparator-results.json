@@ -1,0 +1,470 @@
+[
+  {
+    "name": "ef_pre_gw_biaoqiang_zd_01/transform/Glow actual UV",
+    "actual": true,
+    "expected": true,
+    "normalizations": [
+      {
+        "path": "root/frameOverTime/maxCurve/m_Curve/0/tangentMode",
+        "kind": "absentSourceTangentModeToEditorZero",
+        "actual": 0,
+        "reason": "The Editor adds a zero tangent mode to an otherwise identical original curve key."
+      },
+      {
+        "path": "root/frameOverTime/maxCurve/m_Curve/1/tangentMode",
+        "kind": "absentSourceTangentModeToEditorZero",
+        "actual": 0,
+        "reason": "The Editor adds a zero tangent mode to an otherwise identical original curve key."
+      },
+      {
+        "path": "root/sprites/0/sprite",
+        "kind": "zeroPPtrToZeroInstance",
+        "reason": "The original null asset pointer and native null instance have the same identity.",
+        "expected": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "actual": {
+          "instanceID": 0
+        }
+      }
+    ]
+  },
+  {
+    "name": "ef_pre_gw_biaoqiang_zd_01/transform/Glow actual custom",
+    "actual": true,
+    "expected": true,
+    "normalizations": [
+      {
+        "path": "ef_pre_gw_biaoqiang_zd_01/transform/Glow/CustomDataModule/colorLabel0",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Color",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_biaoqiang_zd_01/transform/Glow/CustomDataModule/vectorLabel0_0",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "X",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_biaoqiang_zd_01/transform/Glow/CustomDataModule/vectorLabel0_1",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Y",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_biaoqiang_zd_01/transform/Glow/CustomDataModule/vectorLabel0_2",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Z",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_biaoqiang_zd_01/transform/Glow/CustomDataModule/vectorLabel0_3",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "W",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_biaoqiang_zd_01/transform/Glow/CustomDataModule/colorLabel1",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Color",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_biaoqiang_zd_01/transform/Glow/CustomDataModule/vectorLabel1_0",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "X",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_biaoqiang_zd_01/transform/Glow/CustomDataModule/vectorLabel1_1",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Y",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_biaoqiang_zd_01/transform/Glow/CustomDataModule/vectorLabel1_2",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Z",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_biaoqiang_zd_01/transform/Glow/CustomDataModule/vectorLabel1_3",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "W",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      }
+    ]
+  },
+  {
+    "name": "ef_pre_gw_gongjian_zd_01/transform/Glow actual UV",
+    "actual": true,
+    "expected": true,
+    "normalizations": [
+      {
+        "path": "root/frameOverTime/maxCurve/m_Curve/0/tangentMode",
+        "kind": "absentSourceTangentModeToEditorZero",
+        "actual": 0,
+        "reason": "The Editor adds a zero tangent mode to an otherwise identical original curve key."
+      },
+      {
+        "path": "root/frameOverTime/maxCurve/m_Curve/1/tangentMode",
+        "kind": "absentSourceTangentModeToEditorZero",
+        "actual": 0,
+        "reason": "The Editor adds a zero tangent mode to an otherwise identical original curve key."
+      },
+      {
+        "path": "root/sprites/0/sprite",
+        "kind": "zeroPPtrToZeroInstance",
+        "reason": "The original null asset pointer and native null instance have the same identity.",
+        "expected": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "actual": {
+          "instanceID": 0
+        }
+      }
+    ]
+  },
+  {
+    "name": "ef_pre_gw_gongjian_zd_01/transform/Glow actual custom",
+    "actual": true,
+    "expected": true,
+    "normalizations": [
+      {
+        "path": "ef_pre_gw_gongjian_zd_01/transform/Glow/CustomDataModule/colorLabel0",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Color",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_gongjian_zd_01/transform/Glow/CustomDataModule/vectorLabel0_0",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "X",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_gongjian_zd_01/transform/Glow/CustomDataModule/vectorLabel0_1",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Y",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_gongjian_zd_01/transform/Glow/CustomDataModule/vectorLabel0_2",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Z",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_gongjian_zd_01/transform/Glow/CustomDataModule/vectorLabel0_3",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "W",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_gongjian_zd_01/transform/Glow/CustomDataModule/colorLabel1",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Color",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_gongjian_zd_01/transform/Glow/CustomDataModule/vectorLabel1_0",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "X",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_gongjian_zd_01/transform/Glow/CustomDataModule/vectorLabel1_1",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Y",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_gongjian_zd_01/transform/Glow/CustomDataModule/vectorLabel1_2",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Z",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_gongjian_zd_01/transform/Glow/CustomDataModule/vectorLabel1_3",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "W",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      }
+    ]
+  },
+  {
+    "name": "ef_pre_gw_zhua_hit_01/transform/daoguang (3) actual UV",
+    "actual": true,
+    "expected": true,
+    "normalizations": [
+      {
+        "path": "root/frameOverTime/maxCurve/m_Curve/0/tangentMode",
+        "kind": "absentSourceTangentModeToEditorZero",
+        "actual": 0,
+        "reason": "The Editor adds a zero tangent mode to an otherwise identical original curve key."
+      },
+      {
+        "path": "root/frameOverTime/maxCurve/m_Curve/1/tangentMode",
+        "kind": "absentSourceTangentModeToEditorZero",
+        "actual": 0,
+        "reason": "The Editor adds a zero tangent mode to an otherwise identical original curve key."
+      },
+      {
+        "path": "root/sprites/0/sprite",
+        "kind": "zeroPPtrToZeroInstance",
+        "reason": "The original null asset pointer and native null instance have the same identity.",
+        "expected": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "actual": {
+          "instanceID": 0
+        }
+      }
+    ]
+  },
+  {
+    "name": "ef_pre_gw_zhua_hit_01/transform/daoguang (3) actual custom",
+    "actual": true,
+    "expected": true,
+    "normalizations": [
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/colorLabel0",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Color",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/vectorLabel0_0",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "X",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/vectorLabel0_1",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Y",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/vectorLabel0_2",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Z",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/vectorLabel0_3",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "W",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/colorLabel1",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Color",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/vectorLabel1_0",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "X",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/vectorLabel1_1",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Y",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/vectorLabel1_2",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Z",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/vectorLabel1_3",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "W",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      },
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/vector0_0/maxCurve/m_Curve/0/tangentMode",
+        "kind": "absentSourceTangentModeToEditorZero",
+        "actual": 0,
+        "reason": "The Editor adds a zero tangent mode to an otherwise identical original curve key."
+      },
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/vector0_0/maxCurve/m_Curve/1/tangentMode",
+        "kind": "absentSourceTangentModeToEditorZero",
+        "actual": 0,
+        "reason": "The Editor adds a zero tangent mode to an otherwise identical original curve key."
+      },
+      {
+        "path": "ef_pre_gw_zhua_hit_01/transform/daoguang (3)/CustomDataModule/vector0_0/maxCurve/m_Curve/2/tangentMode",
+        "kind": "absentSourceTangentModeToEditorZero",
+        "actual": 0,
+        "reason": "The Editor adds a zero tangent mode to an otherwise identical original curve key."
+      }
+    ]
+  },
+  {
+    "name": "zero pointer representation",
+    "actual": true,
+    "expected": true,
+    "normalizations": [
+      {
+        "path": "root",
+        "kind": "zeroPPtrToZeroInstance",
+        "reason": "The original null asset pointer and native null instance have the same identity.",
+        "expected": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "actual": {
+          "instanceID": 0
+        }
+      }
+    ]
+  },
+  {
+    "name": "nonzero native instance",
+    "actual": false,
+    "expected": false,
+    "normalizations": []
+  },
+  {
+    "name": "nonzero original path",
+    "actual": false,
+    "expected": false,
+    "normalizations": []
+  },
+  {
+    "name": "nonzero original file",
+    "actual": false,
+    "expected": false,
+    "normalizations": []
+  },
+  {
+    "name": "unexpected pointer field",
+    "actual": false,
+    "expected": false,
+    "normalizations": []
+  },
+  {
+    "name": "Editor zero tangent default",
+    "actual": true,
+    "expected": true,
+    "normalizations": [
+      {
+        "path": "root/tangentMode",
+        "kind": "absentSourceTangentModeToEditorZero",
+        "actual": 0,
+        "reason": "The Editor adds a zero tangent mode to an otherwise identical original curve key."
+      }
+    ]
+  },
+  {
+    "name": "nonzero tangent rejected",
+    "actual": false,
+    "expected": false,
+    "normalizations": []
+  },
+  {
+    "name": "unrelated extra default rejected",
+    "actual": false,
+    "expected": false,
+    "normalizations": [
+      {
+        "path": "root/tangentMode",
+        "kind": "absentSourceTangentModeToEditorZero",
+        "actual": 0,
+        "reason": "The Editor adds a zero tangent mode to an otherwise identical original curve key."
+      }
+    ]
+  },
+  {
+    "name": "curve value change rejected",
+    "actual": false,
+    "expected": false,
+    "normalizations": [
+      {
+        "path": "root/tangentMode",
+        "kind": "absentSourceTangentModeToEditorZero",
+        "actual": 0,
+        "reason": "The Editor adds a zero tangent mode to an otherwise identical original curve key."
+      }
+    ]
+  },
+  {
+    "name": "noncurve tangent default rejected",
+    "actual": false,
+    "expected": false,
+    "normalizations": []
+  },
+  {
+    "name": "missing required field rejected",
+    "actual": false,
+    "expected": false,
+    "normalizations": []
+  },
+  {
+    "name": "changed version rejected",
+    "actual": false,
+    "expected": false,
+    "normalizations": []
+  },
+  {
+    "name": "exact Editor color label",
+    "actual": true,
+    "expected": true,
+    "normalizations": [
+      {
+        "path": "root/CustomDataModule/colorLabel0",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "Color",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      }
+    ]
+  },
+  {
+    "name": "exact Editor vector label",
+    "actual": true,
+    "expected": true,
+    "normalizations": [
+      {
+        "path": "root/CustomDataModule/vectorLabel1_3",
+        "kind": "absentSourceInspectorLabelToEditorDefault",
+        "actual": "W",
+        "reason": "This exact default labels an Inspector control and is not particle custom data."
+      }
+    ]
+  },
+  {
+    "name": "changed Editor color label rejected",
+    "actual": false,
+    "expected": false,
+    "normalizations": []
+  },
+  {
+    "name": "changed Editor vector label rejected",
+    "actual": false,
+    "expected": false,
+    "normalizations": []
+  },
+  {
+    "name": "unknown label field rejected",
+    "actual": false,
+    "expected": false,
+    "normalizations": []
+  },
+  {
+    "name": "nonmodule label rejected",
+    "actual": false,
+    "expected": false,
+    "normalizations": []
+  }
+]

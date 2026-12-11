@@ -15,6 +15,12 @@ if (input.Mode == "architecture")
     return;
 }
 var policy = RulePolicy.Load();
+if (input.Mode == "naming")
+{
+    Console.WriteLine(JsonSerializer.Serialize(new { issues = AssetNamingAnalyzer.Analyze(input.Files).Select(policy.Apply) },
+        new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase }));
+    return;
+}
 var issues = new List<Issue>();
 int lines = 0, blanks = 0, comments = 0, members = 0, documented = 0;
 foreach (var file in input.Files)
@@ -178,6 +184,7 @@ foreach (var file in input.Files)
                     MethodDeclarationSyntax m when m.Modifiers.Any(SyntaxKind.OverrideKeyword) && new[]{"OnActive","OnDetive","Install","Uninstall","Startup","Shutdown","Update","Awake","Start","OnEnable","OnDisable","OnDestroy","OnValidate","OnCanvasHierarchyChanged","OnTransformParentChanged","OnRectTransformDimensionsChange","Reset",
                         "OnStartup","OnUpdate","OnShutdown","OnActorDestroyed","PrepareActors","BeginLoad","Advance","BeginClose",
                         "OnLoadEnter","OnLoadUpdate","OnLoadExit","OnReadyEnter","OnReadyUpdate","OnReadyExit",
+                        "OnLoadLeave","OnReadyLeave","OnUnloadEnter","OnUnloadUpdate","OnUnloadLeave",
                         "OnFightEnter","OnFightUpdate","OnFightExit","OnDeadEnter","OnDeadUpdate","OnDeadExit",
                         "OnResetEnter","OnResetUpdate","OnResetExit","OnOverEnter","OnOverUpdate","OnOverExit"}.Contains(m.Identifier.ValueText) => 2,
                     MethodDeclarationSyntax m when m.Modifiers.Any(SyntaxKind.PublicKeyword) => 3,

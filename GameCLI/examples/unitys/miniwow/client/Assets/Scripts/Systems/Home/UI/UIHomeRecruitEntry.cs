@@ -1,5 +1,3 @@
-using Oathx.Core;
-using Oathx.Entity;
 using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,11 +17,31 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <summary>Presentation supplied by the scene owner.</summary>
     private HomeRecruitScene scene;
 
+    /// <summary>Current Home state supplied when this overlay opens.</summary>
+    private HomeEntity home;
+
+    /// <summary>Current task prerequisites supplied by the Home system.</summary>
+    private TaskCollectionEntity tasks;
+
+    /// <summary>Current recruitment rules supplied by the Home system.</summary>
+    private RecruitEntity recruit;
+
     /// <summary>Receives scene projection without hierarchy searches.</summary>
     /// <param name="context">Current recruitment scene.</param>
     public void BindScene(HomeRecruitScene context)
     {
         scene = context;
+    }
+
+    /// <summary>Retains live entity inputs for this overlay's world projection.</summary>
+    /// <param name="homeEntity">Current Home state and actor identities.</param>
+    /// <param name="taskCollection">Current task prerequisites.</param>
+    /// <param name="recruitEntity">Current recruitment rules.</param>
+    public void BindEntities(HomeEntity homeEntity, TaskCollectionEntity taskCollection, RecruitEntity recruitEntity)
+    {
+        home = homeEntity;
+        tasks = taskCollection;
+        recruit = recruitEntity;
     }
 
     /// <summary>Binds explicit interaction callbacks.</summary>
@@ -43,23 +61,21 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <summary>Projects available bubbles after camera movement.</summary>
     private void LateUpdate()
     {
-        if (!scene)
+        if (!vm || !scene)
             return;
 
-        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (!scene.CanInteract())
+        {
+            foreach (var bubble in bubbles)
+                bubble.gameObject.SetActive(false);
+
+            return;
+        }
+
         var canvas = GetComponentInParent<Canvas>();
         for (int index = 0; index < steps.Length; index++)
         {
-            var step = Config.Excel.recruitStepConfig[steps[index]];
-            bool visible = scene.CanInteract() && tasks.IsClaimed(step.RequiredTaskID)
-                && !home.village.HasRecruitmentReceipt(step.ID);
-            if ((RecruitStepKind)step.Kind == RecruitStepKind.Receive)
-            {
-                var definition = Config.Excel.recruitHeroConfig[step.HeroID];
-                var actor = home.FindActor(definition.ActorID);
-                visible &= actor.phase == ActorPhase.Waiting;
-            }
+            bool visible = home.village.CanShowRecruitWorldEntry(recruit, steps[index], index < 2, tasks, home);
 
             Vector3 point = scene.GetScreenPoint(index);
             bubbles[index].gameObject.SetActive(visible && point.z > 0);
@@ -78,9 +94,7 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <returns>Whether the explicit click was accepted.</returns>
     private bool OnBrother(Button button)
     {
-        OpenStep(0);
-
-        return true;
+        return OpenStep(0);
     }
 
     /// <summary>Opens the paid horn interaction.</summary>
@@ -88,9 +102,7 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <returns>Whether the explicit click was accepted.</returns>
     private bool OnHorn(Button button)
     {
-        OpenStep(1);
-
-        return true;
+        return OpenStep(1);
     }
 
     /// <summary>Opens the first free hero conversation.</summary>
@@ -98,9 +110,7 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <returns>Whether the explicit click was accepted.</returns>
     private bool OnFirst(Button button)
     {
-        OpenStep(2);
-
-        return true;
+        return OpenStep(2);
     }
 
     /// <summary>Opens the second free hero conversation.</summary>
@@ -108,16 +118,16 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
     /// <returns>Whether the explicit click was accepted.</returns>
     private bool OnSecond(Button button)
     {
-        OpenStep(3);
-
-        return true;
+        return OpenStep(3);
     }
 
     /// <summary>Dispatches the configured destination without changing business state.</summary>
     /// <param name="index">Authored interaction slot.</param>
-    private void OpenStep(int index)
+    /// <returns>Whether the sender accepted the request, independently of the business result.</returns>
+    private bool OpenStep(int index)
     {
         var step = Config.Excel.recruitStepConfig[steps[index]];
-        XPluginUtility.FireEvent(new RecruitOpenRequested { buildingId = step.BuildingID });
+
+        return Send(new ReqHomeRecruit { buildingId = step.BuildingID });
     }
 }

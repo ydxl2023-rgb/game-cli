@@ -123,4 +123,44 @@ public partial class VMInn : VM
     [Binding(typeof(SyncVisible))]
     bool taskVisible;
 
+    /// <summary>All available products in original Goods order.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMInnItem> products;
+
+    /// <summary>All available raw materials in the same recipe order.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMInnItem> materials;
+
+    /// <summary>Actual paid heroes displayed in the original room.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMInnDiner> diners;
+
+    /// <summary>Owned hero identities for the existing manual arrange adaptation.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMInnHero> heroes;
+
+    /// <summary>Persistent automatic production choice.</summary>
+    [Binding(typeof(SyncText))]
+    string automatic;
+
+    /// <summary>Opens the original automatic production switch.</summary>
+    [Binding]
+    ButtonClick autoClick;
+
+    /// <summary>Closes only the manual service selector.</summary>
+    [Binding]
+    ButtonClick heroesCloseClick;
+
+    /// <summary>Whether the local manual service selector is shown.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool heroesVisible;
+
+    /// <summary>Actual material artwork for the committed batch flight.</summary>
+    [Binding(typeof(SyncSprite))]
+    string flyingIcon;
+
+    /// <summary>Original automatic-production selected checkmark.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool autoSelected;
+
 }

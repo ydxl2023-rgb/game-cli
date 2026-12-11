@@ -201,11 +201,11 @@ public static class MiniwowTownProbe
         Camera camera = (Camera)data.FindProperty("sceneCamera").objectReferenceValue;
         Collider collider = (Collider)data.FindProperty(target == "building" ? "buildingCollider" : "visitorCollider").objectReferenceValue;
         Vector2 point = camera.WorldToScreenPoint(collider.bounds.center);
-        bool began = scene.BeginPointer(point, -1);
+        bool began = scene.GetComponent<HomeSceneInput>().BeginPointer(point, -1);
         if (drag)
-            scene.MovePointer(point + Vector2.right * 100f);
+            scene.GetComponent<HomeSceneInput>().MovePointer(point + Vector2.right * 100f);
 
-        bool accepted = scene.EndPointer(point, -1);
+        bool accepted = scene.GetComponent<HomeSceneInput>().EndPointer(point, -1);
 
         return JsonConvert.SerializeObject(new {
             began,

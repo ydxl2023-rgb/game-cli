@@ -2132,6 +2132,1747 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext49720 = 1986314165;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-319001-Context-498-2-0
+        /// 需要三名可出战的英雄
+        /// </summary>
+        public const int LGCommonTextContext49820 = 1705161669;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319002-Context-499-2-0
+        /// 第{0}路 · 第{1}回合
+        /// {2}
+        /// 英雄生命 {3}　敌方生命 {4}
+        /// </summary>
+        public const int LGCommonTextContext49920 = 1509404155;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319003-Context-500-2-0
+        /// 胜利 · 赢下 {0}/{1} 路
+        /// </summary>
+        public const int LGCommonTextContext50020 = 654421013;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319004-Context-501-2-0
+        /// 战败 · 赢下 {0}/{1} 路
+        /// </summary>
+        public const int LGCommonTextContext50120 = 1010794087;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319005-Context-502-2-0
+        /// 返回主城
+        /// </summary>
+        public const int LGCommonTextContext50220 = 1738831093;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319006-Context-503-2-0
+        /// 跳过战报
+        /// </summary>
+        public const int LGCommonTextContext50320 = 1532626499;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319011-Context-504-2-0
+        /// 加伦 对 野猪
+        /// </summary>
+        public const int LGCommonTextContext50420 = 1694150738;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319012-Context-505-2-0
+        /// 凯 对 豺狼弓箭手
+        /// </summary>
+        public const int LGCommonTextContext50520 = 1960058608;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319013-Context-506-2-0
+        /// 托比 对 豺狼人霍尔
+        /// </summary>
+        public const int LGCommonTextContext50620 = 456460974;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319020-Context-507-2-0
+        /// 队{0}
+        /// </summary>
+        public const int LGCommonTextContext50720 = 1829876823;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319022-Context-509-2-0
+        /// 集结通关需至少赢下两路战斗
+        /// </summary>
+        public const int LGCommonTextContext50920 = 781370319;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319023-Context-510-2-0
+        /// 第{0}波
+        /// </summary>
+        public const int LGCommonTextContext51020 = 1930816810;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319025-Context-512-2-0
+        /// 队{0}
+        /// {1}
+        /// 
+        /// 伤害  {2}
+        /// 剩余生命  {3}
+        /// </summary>
+        public const int LGCommonTextContext51220 = 1443354014;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319026-Context-513-2-0
+        /// 通关
+        /// </summary>
+        public const int LGCommonTextContext51320 = 1135744068;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319027-Context-514-2-0
+        /// 战败
+        /// </summary>
+        public const int LGCommonTextContext51420 = 489638602;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319100-Context-515-2-0
+        /// 成员集结中…
+        /// </summary>
+        public const int LGCommonTextContext51520 = 1867723245;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319101-Context-516-2-0
+        /// 冲冲冲
+        /// </summary>
+        public const int LGCommonTextContext51620 = 999623075;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319102-Context-517-2-0
+        /// 首领来袭
+        /// </summary>
+        public const int LGCommonTextContext51720 = 1185870677;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319103-Context-518-2-0
+        /// 豺狼人霍尔
+        /// </summary>
+        public const int LGCommonTextContext51820 = 290341167;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319104-Context-519-2-0
+        /// 怒火连斩
+        /// </summary>
+        public const int LGCommonTextContext51920 = 1049521701;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319105-Context-520-2-0
+        /// 闪避
+        /// </summary>
+        public const int LGCommonTextContext52020 = 1919013062;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319106-Context-521-2-0
+        /// 任务成功
+        /// </summary>
+        public const int LGCommonTextContext52120 = 77893456;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319107-Context-522-2-0
+        /// 任务失败
+        /// </summary>
+        public const int LGCommonTextContext52220 = 972476122;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319109-Context-524-2-0
+        /// 载入中...
+        /// </summary>
+        public const int LGCommonTextContext52420 = 1724793238;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319110-Context-525-2-0
+        /// 通关奖励
+        /// </summary>
+        public const int LGCommonTextContext52520 = 1553748263;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319111-Context-526-2-0
+        /// 队伍{0}
+        /// </summary>
+        public const int LGCommonTextContext52620 = 1700499425;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319112-Context-527-2-0
+        /// 通关霍尔山1.山脚
+        /// </summary>
+        public const int LGCommonTextContext52720 = 1621203307;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319113-Context-528-2-0
+        /// 任务奖励
+        /// </summary>
+        public const int LGCommonTextContext52820 = 1364221209;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319114-Context-529-2-0
+        /// 成员集结完成，准备出发
+        /// </summary>
+        public const int LGCommonTextContext52920 = 1523833871;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319120-Context-530-2-0
+        /// &lt;瞬影连击&gt;
+        /// </summary>
+        public const int LGCommonTextContext53020 = 868501570;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319121-Context-531-2-0
+        /// 连击率提升
+        /// </summary>
+        public const int LGCommonTextContext53120 = 473164170;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319122-Context-532-2-0
+        /// {0}坦克  {1}输出  0治疗
+        /// </summary>
+        public const int LGCommonTextContext53220 = 1551677778;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319123-Context-533-2-0
+        /// &lt;沉重打击&gt;
+        /// </summary>
+        public const int LGCommonTextContext53320 = 1674337386;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319124-Context-534-2-0
+        /// &lt;整装速射&gt;
+        /// </summary>
+        public const int LGCommonTextContext53420 = 2071917290;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319125-Context-535-2-0
+        /// 新生平原
+        /// </summary>
+        public const int LGCommonTextContext53520 = 1072589234;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319127-Context-537-2-0
+        /// 斯坦恩村临时守备令
+        /// </summary>
+        public const int LGCommonTextContext53720 = 881634578;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319128-Context-538-2-0
+        /// ——斯坦恩村临时守备令
+        /// </summary>
+        public const int LGCommonTextContext53820 = 272406418;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319201-Context-541-2-0
+        /// 点击英雄编辑队伍  剩余：&lt;color=#FFE34D&gt;{0}次&lt;/color&gt;
+        /// </summary>
+        public const int LGCommonTextContext54120 = 1079674030;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319202-Context-542-2-0
+        /// 交换
+        /// </summary>
+        public const int LGCommonTextContext54220 = 436722154;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319203-Context-543-2-0
+        /// 替换
+        /// </summary>
+        public const int LGCommonTextContext54320 = 1545376786;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319204-Context-544-2-0
+        /// 生命：{0}%
+        /// </summary>
+        public const int LGCommonTextContext54420 = 2134998814;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319205-Context-545-2-0
+        /// 没有行动次数
+        /// </summary>
+        public const int LGCommonTextContext54520 = 93900326;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319131-Context-546-2-0
+        /// {0}级
+        /// </summary>
+        public const int LGCommonTextContext54620 = 1402246381;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319133-Context-548-2-0
+        /// 瞬影连击
+        /// </summary>
+        public const int LGCommonTextContext54820 = 659446573;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319135-Context-550-2-0
+        /// 整装速射
+        /// </summary>
+        public const int LGCommonTextContext55020 = 1007819858;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-319206-Context-551-2-0
+        /// 人数: {0}
+        /// </summary>
+        public const int LGCommonTextContext55120 = 1884388370;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-266020-Context-552-2-0
+        /// 残破的狮鹫哨
+        /// </summary>
+        public const int LGCommonTextContext55220 = 1101346926;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-266021-Context-553-2-0
+        /// 用于招募英雄的道具
+        /// </summary>
+        public const int LGCommonTextContext55320 = 1318864658;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16064003-Context-581-2-0
+        /// 霍尔山越往深处越危险。只靠现在的人手，恐怕撑不到山顶。狮鹫哨还能再响一次。把最后一次急召用在刀刃上。
+        /// </summary>
+        public const int LGCommonTextContext58120 = 766785262;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066003-Context-583-2-0
+        /// 嚯，这次回信的都是硬茬。他们愿意来，但老手从不白跑一趟。
+        /// </summary>
+        public const int LGCommonTextContext58320 = 1198790462;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-308020-Context-587-2-0
+        /// 2.旧山道
+        /// </summary>
+        public const int LGCommonTextContext58720 = 1414894269;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-308021-Context-588-2-0
+        /// 招募  {0}
+        /// </summary>
+        public const int LGCommonTextContext58820 = 1923611267;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-308022-Context-589-2-0
+        /// 狮鹫哨不足
+        /// </summary>
+        public const int LGCommonTextContext58920 = 1244414205;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-308023-Context-590-2-0
+        /// 本章首次招募已完成
+        /// </summary>
+        public const int LGCommonTextContext59020 = 1441186680;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-308024-Context-591-2-0
+        /// 该招募方式尚未开放
+        /// </summary>
+        public const int LGCommonTextContext59120 = 1575065054;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-308025-Context-592-2-0
+        /// 获得英雄：{0}
+        /// </summary>
+        public const int LGCommonTextContext59220 = 716505044;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-262002-Context-594-2-0
+        /// 狮鹫哨
+        /// </summary>
+        public const int LGCommonTextContext59420 = 1970302732;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066004-Context-596-2-0
+        /// 本次招募未能完成，请确认当前招募状态后重试。
+        /// </summary>
+        public const int LGCommonTextContext59620 = 2063108957;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30643-Context-599-2-0
+        /// 我没有什么可以推荐的了，&lt;color=#ffff00&gt;升级店铺&lt;/color&gt;和&lt;color=#ffff00&gt;英雄探索&lt;/color&gt;可以收集到更多的图纸，打造更高级的装备。
+        /// </summary>
+        public const int LGCommonTextContext59920 = 256700407;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066007-Context-601-2-0
+        /// 狂怒反击
+        /// </summary>
+        public const int LGCommonTextContext60120 = 1520431421;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066008-Context-602-2-0
+        /// 奥能静默
+        /// </summary>
+        public const int LGCommonTextContext60220 = 272840077;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066009-Context-603-2-0
+        /// 圣光惠泽
+        /// </summary>
+        public const int LGCommonTextContext60320 = 79198085;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30660-Context-604-2-0
+        /// 已上阵英雄 {0} / {1}
+        /// </summary>
+        public const int LGCommonTextContext60420 = 1319973395;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30661-Context-605-2-0
+        /// 上阵人数已满
+        /// </summary>
+        public const int LGCommonTextContext60520 = 1302967787;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30662-Context-606-2-0
+        /// 英雄当前状态无法上阵
+        /// </summary>
+        public const int LGCommonTextContext60620 = 1239519199;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30663-Context-607-2-0
+        /// 已集结，无法变更上阵英雄
+        /// </summary>
+        public const int LGCommonTextContext60720 = 1129657695;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30664-Context-608-2-0
+        /// 英雄尚未获得
+        /// </summary>
+        public const int LGCommonTextContext60820 = 915604915;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30665-Context-609-2-0
+        /// 阵容无效，请重新上阵
+        /// </summary>
+        public const int LGCommonTextContext60920 = 853482395;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30666-Context-610-2-0
+        /// 村庄{0}级
+        /// </summary>
+        public const int LGCommonTextContext61020 = 1539363192;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30667-Context-611-2-0
+        /// 已装备 {0} 人 · {1} 件
+        /// </summary>
+        public const int LGCommonTextContext61120 = 1756815588;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30668-Context-612-2-0
+        /// 该功能暂未开放
+        /// </summary>
+        public const int LGCommonTextContext61220 = 2112120660;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30669-Context-613-2-0
+        /// 搭配均衡
+        /// </summary>
+        public const int LGCommonTextContext61320 = 980487768;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30670-Context-614-2-0
+        /// 承伤偏少
+        /// </summary>
+        public const int LGCommonTextContext61420 = 1709623679;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30671-Context-615-2-0
+        /// 治疗偏少
+        /// </summary>
+        public const int LGCommonTextContext61520 = 336275499;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30672-Context-616-2-0
+        /// 群伤偏少
+        /// </summary>
+        public const int LGCommonTextContext61620 = 777641663;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30673-Context-617-2-0
+        /// 输出偏少
+        /// </summary>
+        public const int LGCommonTextContext61720 = 1746781395;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30674-Context-618-2-0
+        /// 刺杀偏少
+        /// </summary>
+        public const int LGCommonTextContext61820 = 1755188791;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066011-Context-620-2-0
+        /// 打造10级白品武器的材料，蕴含微弱魔法能量的晶体碎片，产自低阶魔物巢穴，微光可附着于武器表面，为基础武器增添一丝杀伤力。
+        /// </summary>
+        public const int LGCommonTextContext62020 = 432102531;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066012-Context-621-2-0
+        /// 会长经验
+        /// </summary>
+        public const int LGCommonTextContext62120 = 2114284225;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066014-Context-623-2-0
+        /// 副本号角
+        /// </summary>
+        public const int LGCommonTextContext62320 = 2025511417;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16066015-Context-624-2-0
+        /// 在探索地图中的副本玩法中使用，用于发起副本集结时消耗
+        /// </summary>
+        public const int LGCommonTextContext62420 = 402829795;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16074003-Context-626-2-0
+        /// 别灰心。营火还小，留不住太多人。等斯坦恩村重新站稳脚跟，会有更多人愿意为它拔剑。
+        /// </summary>
+        public const int LGCommonTextContext62620 = 149823255;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-240016-Context-627-2-0
+        /// 永恒晶钻
+        /// </summary>
+        public const int LGCommonTextContext62720 = 1628363822;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-240017-Context-628-2-0
+        /// 萃取永恒之井最纯净的奥术能量凝结而成，稀有资源
+        /// </summary>
+        public const int LGCommonTextContext62820 = 1541494912;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309400-Context-629-2-0
+        /// 霍尔山3.碎石坡通关
+        /// </summary>
+        public const int LGCommonTextContext62920 = 1657032519;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309401-Context-630-2-0
+        /// 霍尔山4.林间岔路通关
+        /// </summary>
+        public const int LGCommonTextContext63020 = 1412964382;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309402-Context-631-2-0
+        /// 致命矿井2.旧矿栈道通关
+        /// </summary>
+        public const int LGCommonTextContext63120 = 1636669104;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309403-Context-632-2-0
+        /// 致命矿井6.毒蛛矿层通关
+        /// </summary>
+        public const int LGCommonTextContext63220 = 767513246;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309404-Context-633-2-0
+        /// 致命矿井10.塌方深井通关
+        /// </summary>
+        public const int LGCommonTextContext63320 = 1709280756;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309405-Context-634-2-0
+        /// 月影湖4.荧火浅滩通关
+        /// </summary>
+        public const int LGCommonTextContext63420 = 1828393214;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309406-Context-635-2-0
+        /// 月影湖12.破网滩涂通关
+        /// </summary>
+        public const int LGCommonTextContext63520 = 84608176;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309407-Context-636-2-0
+        /// 月影湖20.鱼人集结通关
+        /// </summary>
+        public const int LGCommonTextContext63620 = 1884165566;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309408-Context-637-2-0
+        /// 巨骸裂谷4.古木哨点通关
+        /// </summary>
+        public const int LGCommonTextContext63720 = 1993499884;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309409-Context-638-2-0
+        /// 巨骸裂谷12.藤叶暗径通关
+        /// </summary>
+        public const int LGCommonTextContext63820 = 788594686;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309410-Context-639-2-0
+        /// 巨骸裂谷20.雨林集结通关
+        /// </summary>
+        public const int LGCommonTextContext63920 = 750985795;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309411-Context-640-2-0
+        /// 血色庭院4.乌鸦栅门通关
+        /// </summary>
+        public const int LGCommonTextContext64020 = 2065611768;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309412-Context-641-2-0
+        /// 血色庭院12.破旗广场通关
+        /// </summary>
+        public const int LGCommonTextContext64120 = 1389002354;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309413-Context-642-2-0
+        /// 血色庭院20.庭院集结通关
+        /// </summary>
+        public const int LGCommonTextContext64220 = 1598433924;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309414-Context-643-2-0
+        /// 焚骨矿窟10.荒脊集结通关
+        /// </summary>
+        public const int LGCommonTextContext64320 = 1032966786;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309415-Context-644-2-0
+        /// 焚骨矿窟20.矿窟集结通关
+        /// </summary>
+        public const int LGCommonTextContext64420 = 1037519552;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309416-Context-645-2-0
+        /// 焚骨矿窟30.矿脊集结通关
+        /// </summary>
+        public const int LGCommonTextContext64520 = 1325813282;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309417-Context-646-2-0
+        /// 怒涛海崖20.海窟集结通关
+        /// </summary>
+        public const int LGCommonTextContext64620 = 1505245684;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309418-Context-647-2-0
+        /// 怒涛海崖40.风暴集结通关
+        /// </summary>
+        public const int LGCommonTextContext64720 = 1972461922;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309419-Context-648-2-0
+        /// 赤沙荒原20.部落集结通关
+        /// </summary>
+        public const int LGCommonTextContext64820 = 196677032;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309420-Context-649-2-0
+        /// 赤沙荒原40.赤沙集结通关
+        /// </summary>
+        public const int LGCommonTextContext64920 = 260732883;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309421-Context-650-2-0
+        /// 冰霜高地20.冰湖集结通关
+        /// </summary>
+        public const int LGCommonTextContext65020 = 1806842910;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309422-Context-651-2-0
+        /// 冰霜高地40.冰霜集结通关
+        /// </summary>
+        public const int LGCommonTextContext65120 = 883038124;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309423-Context-652-2-0
+        /// 巨魔台地20.村寨集结通关
+        /// </summary>
+        public const int LGCommonTextContext65220 = 1158680270;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309424-Context-653-2-0
+        /// 巨魔台地40.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext65320 = 295961992;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309425-Context-654-2-0
+        /// 月影废墟20.村寨集结通关
+        /// </summary>
+        public const int LGCommonTextContext65420 = 612600758;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309426-Context-655-2-0
+        /// 月影废墟40.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext65520 = 460720252;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309427-Context-656-2-0
+        /// 断矛峡谷20.村寨集结通关
+        /// </summary>
+        public const int LGCommonTextContext65620 = 2139395158;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309428-Context-657-2-0
+        /// 断矛峡谷40.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext65720 = 1394446400;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309429-Context-658-2-0
+        /// 黑铁堡垒20.村寨集结通关
+        /// </summary>
+        public const int LGCommonTextContext65820 = 58399790;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309430-Context-659-2-0
+        /// 黑铁堡垒50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext65920 = 5187487;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309431-Context-660-2-0
+        /// 迷雾群岛50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext66020 = 96448180;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309432-Context-661-2-0
+        /// 龙骨荒丘50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext66120 = 975574722;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309433-Context-662-2-0
+        /// 风暴尖塔50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext66220 = 1773489008;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309434-Context-663-2-0
+        /// 熔火裂谷50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext66320 = 1687696866;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309435-Context-664-2-0
+        /// 永夜冰原50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext66420 = 681602860;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309436-Context-665-2-0
+        /// 星陨荒庭50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext66520 = 521256746;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16074004-Context-666-2-0
+        /// 3.碎石坡
+        /// </summary>
+        public const int LGCommonTextContext66620 = 1354111546;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16074005-Context-667-2-0
+        /// 4.林间岔路
+        /// </summary>
+        public const int LGCommonTextContext66720 = 683965774;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309501-Context-669-2-0
+        /// 炉子是修好了，可光有炉火打不出装备。铜锭、部件、金币，哪一样都少不了。
+        /// </summary>
+        public const int LGCommonTextContext66920 = 926044811;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309503-Context-671-2-0
+        /// 村外那些怪物抢走了不少物资，顺路还能挣些金币回来。带人出去打一趟吧。带点材料回来，我就给你开第一炉。
+        /// </summary>
+        public const int LGCommonTextContext67120 = 2011732420;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309505-Context-673-2-0
+        /// 狮鹫哨还能响，说明你们运气不坏。每次吹响它，我都能放出急召信使。
+        /// </summary>
+        public const int LGCommonTextContext67320 = 743993904;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-309507-Context-675-2-0
+        /// 信使会带回三名愿意支援斯坦恩村的人。但谁先踏进村门，就得看命运和狮鹫的眼光了。
+        /// </summary>
+        public const int LGCommonTextContext67520 = 1515867860;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16074006-Context-676-2-0
+        /// 从本层开始，{0}掉落概率提升。
+        /// </summary>
+        public const int LGCommonTextContext67620 = 1181529913;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16074007-Context-677-2-0
+        /// 新生之证
+        /// </summary>
+        public const int LGCommonTextContext67720 = 1152965185;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16074008-Context-678-2-0
+        /// 开拓新生平原的证明，通关霍尔山集结获取。用于提升新生平原地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext67820 = 1648861609;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-9071301-Context-681-2-0
+        /// {0}星解锁
+        /// </summary>
+        public const int LGCommonTextContext68120 = 739728408;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-91970102-Context-683-2-0
+        /// 愈战愈勇
+        /// </summary>
+        public const int LGCommonTextContext68320 = 1856976734;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92090102-Context-687-2-0
+        /// 奥能蓄守
+        /// </summary>
+        public const int LGCommonTextContext68720 = 1897947452;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92090103-Context-688-2-0
+        /// 法力澎湃
+        /// </summary>
+        public const int LGCommonTextContext68820 = 729956494;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-9071323-Context-689-2-0
+        /// 法师
+        /// </summary>
+        public const int LGCommonTextContext68920 = 1577559864;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130102-Context-691-2-0
+        /// 救赎之誓
+        /// </summary>
+        public const int LGCommonTextContext69120 = 1039814592;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130103-Context-692-2-0
+        /// 生命赐福
+        /// </summary>
+        public const int LGCommonTextContext69220 = 359345106;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92080101-Context-694-2-0
+        /// 法术散射
+        /// </summary>
+        public const int LGCommonTextContext69420 = 189291582;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92080102-Context-695-2-0
+        /// 术式聚能
+        /// </summary>
+        public const int LGCommonTextContext69520 = 601583388;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130104-Context-698-2-0
+        /// 黑嚎兽栏-普通
+        /// </summary>
+        public const int LGCommonTextContext69820 = 1110322677;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130105-Context-699-2-0
+        /// 消耗副本号角 ×{0}
+        /// </summary>
+        public const int LGCommonTextContext69920 = 2060901841;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130106-Context-700-2-0
+        /// 探索事件奖励：20钻石、500金币（胜利后手动领取）
+        /// </summary>
+        public const int LGCommonTextContext70020 = 943101533;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130107-Context-701-2-0
+        /// 获胜路怪物金币分给参战英雄，回村交税
+        /// </summary>
+        public const int LGCommonTextContext70120 = 1737968749;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130108-Context-702-2-0
+        /// 副本号角不足
+        /// </summary>
+        public const int LGCommonTextContext70220 = 1642425845;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130109-Context-703-2-0
+        /// 村庄收入
+        /// </summary>
+        public const int LGCommonTextContext70320 = 1488671277;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130111-Context-705-2-0
+        /// {0} 在集结战斗中收获金币 {1}，净收益 {2}，缴纳税金 {3}
+        /// </summary>
+        public const int LGCommonTextContext70520 = 210920446;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130112-Context-706-2-0
+        /// {0} 在集结战斗中收获金币 {1}，净收益 {2}，待交税金 {3}
+        /// </summary>
+        public const int LGCommonTextContext70620 = 137953394;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130113-Context-707-2-0
+        /// 消耗{0}，持有{1}
+        /// </summary>
+        public const int LGCommonTextContext70720 = 1612195930;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130115-Context-709-2-0
+        /// 英雄正在前往柜台购买装备
+        /// </summary>
+        public const int LGCommonTextContext70920 = 988042998;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130116-Context-710-2-0
+        /// 英雄或装备正在交易中
+        /// </summary>
+        public const int LGCommonTextContext71020 = 391291713;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130117-Context-711-2-0
+        /// 攻击 {0}→{1}
+        /// 生命 {2}→{3}
+        /// 护甲 {4}→{5}
+        /// </summary>
+        public const int LGCommonTextContext71120 = 1564601821;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130118-Context-712-2-0
+        /// 这才是像样的装备！
+        /// </summary>
+        public const int LGCommonTextContext71220 = 5703301;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130119-Context-713-2-0
+        /// 暂时无法前往铁匠柜台，请稍后重试
+        /// </summary>
+        public const int LGCommonTextContext71320 = 1315268073;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710101-Context-714-2-0
+        /// 铁刃大剑
+        /// </summary>
+        public const int LGCommonTextContext71420 = 877720206;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710102-Context-715-2-0
+        /// 锋锐匕首
+        /// </summary>
+        public const int LGCommonTextContext71520 = 1555392740;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710103-Context-716-2-0
+        /// 硬木火枪
+        /// </summary>
+        public const int LGCommonTextContext71620 = 1619481166;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710104-Context-717-2-0
+        /// 藤蔓法杖
+        /// </summary>
+        public const int LGCommonTextContext71720 = 248284888;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710105-Context-718-2-0
+        /// 灵语魔导书
+        /// </summary>
+        public const int LGCommonTextContext71820 = 579504926;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-876005-Context-719-2-0
+        /// 坚硬的兽爪
+        /// </summary>
+        public const int LGCommonTextContext71920 = 931970065;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130120-Context-720-2-0
+        /// 探索等级
+        /// </summary>
+        public const int LGCommonTextContext72020 = 1664694827;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130122-Context-722-2-0
+        /// 当前等级
+        /// </summary>
+        public const int LGCommonTextContext72220 = 1103711407;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130123-Context-723-2-0
+        /// 下级等级
+        /// </summary>
+        public const int LGCommonTextContext72320 = 298657987;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130125-Context-725-2-0
+        /// 升级
+        /// </summary>
+        public const int LGCommonTextContext72520 = 1458993639;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130126-Context-726-2-0
+        /// 本阶段暂未开放更高探索等级
+        /// </summary>
+        public const int LGCommonTextContext72620 = 1836636439;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130127-Context-727-2-0
+        /// 已经升级到最高等级
+        /// </summary>
+        public const int LGCommonTextContext72720 = 1919945827;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130128-Context-728-2-0
+        /// {0}不足！
+        /// </summary>
+        public const int LGCommonTextContext72820 = 721072731;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130129-Context-729-2-0
+        /// 探索等级已变化，请重试
+        /// </summary>
+        public const int LGCommonTextContext72920 = 94734895;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130130-Context-730-2-0
+        /// 探索等级提升
+        /// </summary>
+        public const int LGCommonTextContext73020 = 462597123;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130132-Context-732-2-0
+        /// 新解锁
+        /// </summary>
+        public const int LGCommonTextContext73220 = 275140715;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130133-Context-733-2-0
+        /// 概率提升
+        /// </summary>
+        public const int LGCommonTextContext73320 = 294771979;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130134-Context-734-2-0
+        /// 获得奖励
+        /// </summary>
+        public const int LGCommonTextContext73420 = 1866873315;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130137-Context-737-2-0
+        /// 普通
+        /// </summary>
+        public const int LGCommonTextContext73720 = 823389323;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130138-Context-738-2-0
+        /// 绿色
+        /// </summary>
+        public const int LGCommonTextContext73820 = 590640131;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130139-Context-739-2-0
+        /// 蓝色
+        /// </summary>
+        public const int LGCommonTextContext73920 = 1524100419;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130140-Context-740-2-0
+        /// 紫色
+        /// </summary>
+        public const int LGCommonTextContext74020 = 165010823;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130141-Context-741-2-0
+        /// 橙色
+        /// </summary>
+        public const int LGCommonTextContext74120 = 298975975;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130142-Context-742-2-0
+        /// 黑嚎兽栏-困难
+        /// </summary>
+        public const int LGCommonTextContext74220 = 1151424443;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130143-Context-743-2-0
+        /// 探索事件奖励：40钻石、1000金币（胜利后手动领取）
+        /// </summary>
+        public const int LGCommonTextContext74320 = 1909962635;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130144-Context-744-2-0
+        /// {0}已达上限
+        /// </summary>
+        public const int LGCommonTextContext74420 = 920767151;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130145-Context-745-2-0
+        /// 购买次数不足
+        /// </summary>
+        public const int LGCommonTextContext74520 = 96051967;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130146-Context-746-2-0
+        /// {0}不足
+        /// </summary>
+        public const int LGCommonTextContext74620 = 1862289643;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130149-Context-749-2-0
+        /// 每日限购:{0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext74920 = 406067719;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130150-Context-750-2-0
+        /// {0}分钟后，会恢复{1}个{2}
+        /// </summary>
+        public const int LGCommonTextContext75020 = 1919669511;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130151-Context-751-2-0
+        /// 已购买{0}个{1}
+        /// </summary>
+        public const int LGCommonTextContext75120 = 71318443;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130152-Context-752-2-0
+        /// {0}购买已结算，请勿重复领取
+        /// </summary>
+        public const int LGCommonTextContext75220 = 972669551;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130153-Context-753-2-0
+        /// {0}级 铁匠铺
+        /// </summary>
+        public const int LGCommonTextContext75320 = 2059474995;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130154-Context-754-2-0
+        /// 升级条件: &lt;color=#FD2B2B&gt;{0}{1}通关&lt;/color&gt;
+        /// </summary>
+        public const int LGCommonTextContext75420 = 53678071;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130155-Context-755-2-0
+        /// 升级未完成，请检查升级条件、金币和当前等级
+        /// </summary>
+        public const int LGCommonTextContext75520 = 1825983699;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130156-Context-756-2-0
+        /// 建筑升级完成
+        /// </summary>
+        public const int LGCommonTextContext75620 = 1594128959;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-252011-Context-757-2-0
+        /// 打造10级绿品武器的材料，凶猛野兽的利爪经风干硬化后坚锐无比，常被用于武器尖端或护手，增强武器的撕裂伤害与耐用性。
+        /// </summary>
+        public const int LGCommonTextContext75720 = 1603554314;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130157-Context-758-2-0
+        /// {0}万
+        /// </summary>
+        public const int LGCommonTextContext75820 = 1200893498;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130158-Context-759-2-0
+        /// {0}亿
+        /// </summary>
+        public const int LGCommonTextContext75920 = 828762572;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130159-Context-760-2-0
+        /// {0}兆
+        /// </summary>
+        public const int LGCommonTextContext76020 = 1152618119;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30515-Context-761-2-0
+        /// 自动生产：已开启
+        /// </summary>
+        public const int LGCommonTextContext76120 = 343860412;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30516-Context-762-2-0
+        /// 自动生产：已关闭
+        /// </summary>
+        public const int LGCommonTextContext76220 = 287905876;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30517-Context-763-2-0
+        /// {0}正在等候用餐
+        /// </summary>
+        public const int LGCommonTextContext76320 = 2061399336;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30518-Context-764-2-0
+        /// {0}正在前往旅店
+        /// </summary>
+        public const int LGCommonTextContext76420 = 504606912;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30519-Context-765-2-0
+        /// {0}用餐中，剩余{1:0.0}秒
+        /// </summary>
+        public const int LGCommonTextContext76520 = 90786836;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30520-Context-766-2-0
+        /// {0}已完成用餐
+        /// </summary>
+        public const int LGCommonTextContext76620 = 894264121;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30521-Context-767-2-0
+        /// {0} · 行动力 {1}/{2} · 本人金币 {3}
+        /// </summary>
+        public const int LGCommonTextContext76720 = 168661685;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30522-Context-768-2-0
+        /// 领取旅店收入
+        /// </summary>
+        public const int LGCommonTextContext76820 = 1680952433;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30523-Context-769-2-0
+        /// 取消等候
+        /// </summary>
+        public const int LGCommonTextContext76920 = 2143171661;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30524-Context-770-2-0
+        /// 行动力 +{0}
+        /// </summary>
+        public const int LGCommonTextContext77020 = 1436806398;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30525-Context-771-2-0
+        /// 吃完快出来啊！要饿死了！
+        /// </summary>
+        public const int LGCommonTextContext77120 = 252308350;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30526-Context-772-2-0
+        /// 该补货了！
+        /// </summary>
+        public const int LGCommonTextContext77220 = 1387272686;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30527-Context-773-2-0
+        /// 我破产了，打钱！
+        /// </summary>
+        public const int LGCommonTextContext77320 = 1830807478;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30528-Context-774-2-0
+        /// 旅馆快开门吧！
+        /// </summary>
+        public const int LGCommonTextContext77420 = 1764675622;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30529-Context-775-2-0
+        /// 旅店收入 {0}
+        /// </summary>
+        public const int LGCommonTextContext77520 = 132271238;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30530-Context-776-2-0
+        /// {0}已恢复行动力
+        /// </summary>
+        public const int LGCommonTextContext77620 = 368281137;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30531-Context-777-2-0
+        /// 到达灰烬矿脊
+        /// </summary>
+        public const int LGCommonTextContext77720 = 1302605881;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30532-Context-778-2-0
+        /// 到达风暴海岸
+        /// </summary>
+        public const int LGCommonTextContext77820 = 1087717381;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30533-Context-779-2-0
+        /// 到达赤沙荒原
+        /// </summary>
+        public const int LGCommonTextContext77920 = 550205573;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30534-Context-780-2-0
+        /// 到达冰霜高地
+        /// </summary>
+        public const int LGCommonTextContext78020 = 1342184568;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30535-Context-781-2-0
+        /// 到达巨魔台地
+        /// </summary>
+        public const int LGCommonTextContext78120 = 2037633440;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30536-Context-782-2-0
+        /// 到达月影废墟
+        /// </summary>
+        public const int LGCommonTextContext78220 = 698881148;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30537-Context-783-2-0
+        /// 到达断矛峡谷
+        /// </summary>
+        public const int LGCommonTextContext78320 = 656046204;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30538-Context-784-2-0
+        /// 到达黑铁堡垒
+        /// </summary>
+        public const int LGCommonTextContext78420 = 1163076872;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30539-Context-785-2-0
+        /// 到达迷雾群岛
+        /// </summary>
+        public const int LGCommonTextContext78520 = 704552736;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30540-Context-786-2-0
+        /// 到达龙骨荒丘
+        /// </summary>
+        public const int LGCommonTextContext78620 = 1340388141;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30541-Context-787-2-0
+        /// 到达风暴尖塔
+        /// </summary>
+        public const int LGCommonTextContext78720 = 1517816869;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30542-Context-788-2-0
+        /// 到达熔火裂谷
+        /// </summary>
+        public const int LGCommonTextContext78820 = 1603587453;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30543-Context-789-2-0
+        /// 到达永夜冰原
+        /// </summary>
+        public const int LGCommonTextContext78920 = 1032130877;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30544-Context-790-2-0
+        /// 到达星陨荒庭
+        /// </summary>
+        public const int LGCommonTextContext79020 = 1324815898;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-30545-Context-791-2-0
+        /// 到达世界之门
+        /// </summary>
+        public const int LGCommonTextContext79120 = 584693518;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130160-Context-792-2-0
+        /// 自动生产：开启
+        /// </summary>
+        public const int LGCommonTextContext79220 = 775367342;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130161-Context-793-2-0
+        /// 自动生产：关闭
+        /// </summary>
+        public const int LGCommonTextContext79320 = 1464900346;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130162-Context-794-2-0
+        /// 里面的人快点啊！疼死啦！
+        /// </summary>
+        public const int LGCommonTextContext79420 = 137697874;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130165-Context-797-2-0
+        /// 当前无法治疗
+        /// </summary>
+        public const int LGCommonTextContext79720 = 1525420202;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130167-Context-799-2-0
+        /// 原料不足或配方尚未开放
+        /// </summary>
+        public const int LGCommonTextContext79920 = 219160758;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130169-Context-801-2-0
+        /// 拥有数量：{0}
+        /// </summary>
+        public const int LGCommonTextContext80120 = 548236616;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130170-Context-802-2-0
+        /// 该品质副本的搜索、战斗与掉落尚未交付
+        /// </summary>
+        public const int LGCommonTextContext80220 = 1826643679;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130171-Context-803-2-0
+        /// {0}解锁
+        /// </summary>
+        public const int LGCommonTextContext80320 = 443351799;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130172-Context-804-2-0
+        /// {0}后解锁
+        /// </summary>
+        public const int LGCommonTextContext80420 = 566575823;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130174-Context-806-2-0
+        /// 探索中
+        /// </summary>
+        public const int LGCommonTextContext80620 = 431192487;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130175-Context-807-2-0
+        /// 已通关
+        /// </summary>
+        public const int LGCommonTextContext80720 = 25176991;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130177-Context-809-2-0
+        /// 行动力：{0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext80920 = 1527573303;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130179-Context-811-2-0
+        /// 西部旷野
+        /// </summary>
+        public const int LGCommonTextContext81120 = 1351764900;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130180-Context-812-2-0
+        /// 幽暗沼泽
+        /// </summary>
+        public const int LGCommonTextContext81220 = 562053745;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130181-Context-813-2-0
+        /// 环形山脉
+        /// </summary>
+        public const int LGCommonTextContext81320 = 1976842605;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130182-Context-814-2-0
+        /// 埋骨林地
+        /// </summary>
+        public const int LGCommonTextContext81420 = 1223931653;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130183-Context-815-2-0
+        /// 灰烬矿脊
+        /// </summary>
+        public const int LGCommonTextContext81520 = 1600736993;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130184-Context-816-2-0
+        /// 风暴海岸
+        /// </summary>
+        public const int LGCommonTextContext81620 = 987686601;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130185-Context-817-2-0
+        /// 赤沙荒原
+        /// </summary>
+        public const int LGCommonTextContext81720 = 576104813;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130186-Context-818-2-0
+        /// 冰霜高地
+        /// </summary>
+        public const int LGCommonTextContext81820 = 211039349;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130187-Context-819-2-0
+        /// 巨魔台地
+        /// </summary>
+        public const int LGCommonTextContext81920 = 876055593;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130188-Context-820-2-0
+        /// 月影废墟
+        /// </summary>
+        public const int LGCommonTextContext82020 = 577103868;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130189-Context-821-2-0
+        /// 断矛峡谷
+        /// </summary>
+        public const int LGCommonTextContext82120 = 1808686144;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130190-Context-822-2-0
+        /// 黑铁堡垒
+        /// </summary>
+        public const int LGCommonTextContext82220 = 1568662587;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130191-Context-823-2-0
+        /// 迷雾群岛
+        /// </summary>
+        public const int LGCommonTextContext82320 = 947625415;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130192-Context-824-2-0
+        /// 龙骨荒丘
+        /// </summary>
+        public const int LGCommonTextContext82420 = 2103013179;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130193-Context-825-2-0
+        /// 风暴尖塔
+        /// </summary>
+        public const int LGCommonTextContext82520 = 690771103;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130194-Context-826-2-0
+        /// 熔火裂谷
+        /// </summary>
+        public const int LGCommonTextContext82620 = 1642973595;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130195-Context-827-2-0
+        /// 永夜冰原
+        /// </summary>
+        public const int LGCommonTextContext82720 = 1138169583;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130196-Context-828-2-0
+        /// 星陨荒庭
+        /// </summary>
+        public const int LGCommonTextContext82820 = 164688043;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130197-Context-829-2-0
+        /// 世界之门
+        /// </summary>
+        public const int LGCommonTextContext82920 = 1040908727;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130198-Context-830-2-0
+        /// 东部大陆
+        /// </summary>
+        public const int LGCommonTextContext83020 = 690538700;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130199-Context-831-2-0
+        /// 世界边境
+        /// </summary>
+        public const int LGCommonTextContext83120 = 667024868;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130200-Context-832-2-0
+        /// 古代遗迹
+        /// </summary>
+        public const int LGCommonTextContext83220 = 580868070;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130201-Context-833-2-0
+        /// 元素灾变
+        /// </summary>
+        public const int LGCommonTextContext83320 = 799984222;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130202-Context-834-2-0
+        /// 银锭
+        /// </summary>
+        public const int LGCommonTextContext83420 = 1789669658;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130203-Context-835-2-0
+        /// 打造20级装备的基础材料，比铜锭稀有的深层矿山金属，质地坚硬且带净化属性，常与其他矿石搭配提升成品品质。
+        /// </summary>
+        public const int LGCommonTextContext83520 = 1290451618;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130204-Context-836-2-0
+        /// 青铜锭
+        /// </summary>
+        public const int LGCommonTextContext83620 = 950159742;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130205-Context-837-2-0
+        /// 打造30级装备的基础材料，由铜与锡熔炼而成的合金锭，质地坚硬且延展性好，广泛应用于各类三阶物品制作。
+        /// </summary>
+        public const int LGCommonTextContext83720 = 113404246;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130206-Context-838-2-0
+        /// 金锭
+        /// </summary>
+        public const int LGCommonTextContext83820 = 1031933674;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130207-Context-839-2-0
+        /// 打造40级装备的基础材料，由深层金矿熔炼而成的金锭，质地柔软且延展性好，广泛应用于各类四阶物品制作。
+        /// </summary>
+        public const int LGCommonTextContext83920 = 1119696386;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130208-Context-840-2-0
+        /// 秘银锭
+        /// </summary>
+        public const int LGCommonTextContext84020 = 669735203;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130209-Context-841-2-0
+        /// 打造50级装备的基础材料，由深层秘银矿熔炼而成的锭块，质地坚硬且轻盈，自带魔法传导属性，是高阶物品的核心基础材料。
+        /// </summary>
+        public const int LGCommonTextContext84120 = 485875371;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130210-Context-842-2-0
+        /// 源质锭
+        /// </summary>
+        public const int LGCommonTextContext84220 = 1797917456;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130211-Context-843-2-0
+        /// 打造60级装备的基础材料，由源质矿脉熔炼而成的锭块，蕴含元素之力，是打造六十级装备的核心基础材料。
+        /// </summary>
+        public const int LGCommonTextContext84320 = 749588728;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130212-Context-844-2-0
+        /// 西部之证
+        /// </summary>
+        public const int LGCommonTextContext84420 = 1775701872;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130213-Context-845-2-0
+        /// 开拓西部旷野的证明，通关致命矿井集结获取。用于提升西部旷野地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext84520 = 1090415384;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130214-Context-846-2-0
+        /// 幽暗之证
+        /// </summary>
+        public const int LGCommonTextContext84620 = 2000989416;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130215-Context-847-2-0
+        /// 开拓幽暗沼泽的证明，通关月影湖集结获取。用于提升幽暗沼泽地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext84720 = 205345200;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130216-Context-848-2-0
+        /// 环形之证
+        /// </summary>
+        public const int LGCommonTextContext84820 = 1707133256;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130217-Context-849-2-0
+        /// 开拓环形山脉的证明，通关巨骸裂谷集结获取。用于提升环形山脉地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext84920 = 306965168;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130218-Context-850-2-0
+        /// 埋骨之证
+        /// </summary>
+        public const int LGCommonTextContext85020 = 1782051571;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130219-Context-851-2-0
+        /// 开拓埋骨林地的证明，通关血色庭院集结获取。用于提升埋骨林地地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext85120 = 838785711;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130220-Context-852-2-0
+        /// 灰烬之证
+        /// </summary>
+        public const int LGCommonTextContext85220 = 1392184962;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130221-Context-853-2-0
+        /// 开拓灰烬矿脊的证明，通关灰烬矿脊集结获取。用于提升灰烬矿脊地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext85320 = 1436132710;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130222-Context-854-2-0
+        /// 海岸之证
+        /// </summary>
+        public const int LGCommonTextContext85420 = 1839597486;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130223-Context-855-2-0
+        /// 开拓风暴海岸的证明，通关风暴海岸集结获取。用于提升风暴海岸地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext85520 = 133345530;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130224-Context-856-2-0
+        /// 赤沙之证
+        /// </summary>
+        public const int LGCommonTextContext85620 = 618398178;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130225-Context-857-2-0
+        /// 开拓赤沙荒原的证明，通关赤沙荒原集结获取。用于提升赤沙荒原地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext85720 = 325998622;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130226-Context-858-2-0
+        /// 冰霜之证
+        /// </summary>
+        public const int LGCommonTextContext85820 = 1791267382;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130227-Context-859-2-0
+        /// 开拓冰霜高地的证明，通关冰霜高地集结获取。用于提升冰霜高地地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext85920 = 44245450;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130228-Context-860-2-0
+        /// 巨魔之证
+        /// </summary>
+        public const int LGCommonTextContext86020 = 1900316763;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130229-Context-861-2-0
+        /// 开拓巨魔台地的证明，通关巨魔台地集结获取。用于提升巨魔台地地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext86120 = 1083789303;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130230-Context-862-2-0
+        /// 月影之证
+        /// </summary>
+        public const int LGCommonTextContext86220 = 277516192;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130231-Context-863-2-0
+        /// 开拓月影废墟的证明，通关月影废墟集结获取。用于提升月影废墟地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext86320 = 1232166892;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130232-Context-864-2-0
+        /// 断矛之证
+        /// </summary>
+        public const int LGCommonTextContext86420 = 2124171120;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130233-Context-865-2-0
+        /// 开拓断矛峡谷的证明，通关断矛峡谷集结获取。用于提升断矛峡谷地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext86520 = 377287484;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130234-Context-866-2-0
+        /// 黑铁之证
+        /// </summary>
+        public const int LGCommonTextContext86620 = 380531256;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130235-Context-867-2-0
+        /// 开拓黑铁堡垒的证明，通关黑铁堡垒集结获取。用于提升黑铁堡垒地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext86720 = 1410378780;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130236-Context-868-2-0
+        /// 迷雾之证
+        /// </summary>
+        public const int LGCommonTextContext86820 = 1917873096;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130237-Context-869-2-0
+        /// 开拓迷雾群岛的证明，通关迷雾群岛集结获取。用于提升迷雾群岛地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext86920 = 470368684;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130238-Context-870-2-0
+        /// 龙骨之证
+        /// </summary>
+        public const int LGCommonTextContext87020 = 139003955;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130239-Context-871-2-0
+        /// 开拓龙骨荒丘的证明，通关龙骨荒丘集结获取。用于提升龙骨荒丘地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext87120 = 1183204403;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130240-Context-872-2-0
+        /// 尖塔之证
+        /// </summary>
+        public const int LGCommonTextContext87220 = 650302014;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130241-Context-873-2-0
+        /// 开拓风暴尖塔的证明，通关风暴尖塔集结获取。用于提升风暴尖塔地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext87320 = 1174216670;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130242-Context-874-2-0
+        /// 熔火之证
+        /// </summary>
+        public const int LGCommonTextContext87420 = 1113703994;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130243-Context-875-2-0
+        /// 开拓熔火裂谷的证明，通关熔火裂谷集结获取。用于提升熔火裂谷地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext87520 = 1621057634;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130244-Context-876-2-0
+        /// 永夜之证
+        /// </summary>
+        public const int LGCommonTextContext87620 = 1416889606;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130245-Context-877-2-0
+        /// 开拓永夜冰原的证明，通关永夜冰原集结获取。用于提升永夜冰原地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext87720 = 1133356790;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130246-Context-878-2-0
+        /// 星陨之证
+        /// </summary>
+        public const int LGCommonTextContext87820 = 738494890;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130247-Context-879-2-0
+        /// 开拓星陨荒庭的证明，通关星陨荒庭集结获取。用于提升星陨荒庭地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext87920 = 1683189538;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130248-Context-880-2-0
+        /// 世界之证
+        /// </summary>
+        public const int LGCommonTextContext88020 = 824093363;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130249-Context-881-2-0
+        /// 开拓世界之门的证明，通关世界之门集结获取。用于提升世界之门地图的探索等级，提升地图出现稀有副本的概率
+        /// </summary>
+        public const int LGCommonTextContext88120 = 230352883;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130250-Context-882-2-0
+        /// 灵魂圣所
+        /// </summary>
+        public const int LGCommonTextContext88220 = 2140077728;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130251-Context-883-2-0
+        /// 灵魂医者
+        /// </summary>
+        public const int LGCommonTextContext88320 = 602623080;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130252-Context-884-2-0
+        /// 排队中...
+        /// </summary>
+        public const int LGCommonTextContext88420 = 154065072;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130253-Context-885-2-0
+        /// 暂无英雄
+        /// </summary>
+        public const int LGCommonTextContext88520 = 794769280;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130254-Context-886-2-0
+        /// 加速复活
+        /// </summary>
+        public const int LGCommonTextContext88620 = 1172316696;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130255-Context-887-2-0
+        /// 建造
+        /// </summary>
+        public const int LGCommonTextContext88720 = 1114199072;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130256-Context-888-2-0
+        /// 复活时间：{0}秒
+        /// </summary>
+        public const int LGCommonTextContext88820 = 1898181160;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130257-Context-889-2-0
+        /// 复活人数：{0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext88920 = 2131811176;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130259-Context-891-2-0
+        /// 当前复活状态已改变
+        /// </summary>
+        public const int LGCommonTextContext89120 = 719526879;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130260-Context-892-2-0
+        /// {0}级灵魂圣所
+        /// </summary>
+        public const int LGCommonTextContext89220 = 1433914594;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130261-Context-893-2-0
+        /// 复活完成
+        /// </summary>
+        public const int LGCommonTextContext89320 = 1942845254;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130262-Context-894-2-0
+        /// 领取主线任务奖励后开放
+        /// </summary>
+        public const int LGCommonTextContext89420 = 262271014;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130263-Context-895-2-0
+        /// 村庄达到临时营地II
+        /// </summary>
+        public const int LGCommonTextContext89520 = 1894899818;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130264-Context-896-2-0
+        /// 村庄达到初级村庄I
+        /// </summary>
+        public const int LGCommonTextContext89620 = 708424322;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130265-Context-897-2-0
+        /// 村庄达到初级村庄III
+        /// </summary>
+        public const int LGCommonTextContext89720 = 171870302;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130266-Context-898-2-0
+        /// 村庄达到中级村庄II
+        /// </summary>
+        public const int LGCommonTextContext89820 = 1683327294;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130267-Context-899-2-0
+        /// 村庄达到高级村庄I
+        /// </summary>
+        public const int LGCommonTextContext89920 = 2105614682;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130268-Context-900-2-0
+        /// 村庄达到高级村庄III
+        /// </summary>
+        public const int LGCommonTextContext90020 = 1152377110;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130269-Context-901-2-0
+        /// 村庄达到高级村庄VI
+        /// </summary>
+        public const int LGCommonTextContext90120 = 542519966;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130270-Context-902-2-0
+        /// 村庄达到无畏要塞I
+        /// </summary>
+        public const int LGCommonTextContext90220 = 202277365;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130271-Context-903-2-0
+        /// 墓地说明
+        /// </summary>
+        public const int LGCommonTextContext90320 = 1212762421;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130272-Context-904-2-0
+        /// 1、英雄在遭遇致命伤害时会变成死亡状态；
+        /// 2、死亡状态下英雄会自己来到灵魂医者处进行复活；
+        /// 3、复活需要等待一定时间；
+        /// 4、消耗金币可进行快速复活。
+        /// </summary>
+        public const int LGCommonTextContext90420 = 2079135637;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130274-Context-906-2-0
+        /// 点击切换到最新地图
+        /// </summary>
+        public const int LGCommonTextContext90620 = 269473685;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130275-Context-907-2-0
+        /// 通关{0}后可查看
+        /// </summary>
+        public const int LGCommonTextContext90720 = 1091486197;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130277-Context-909-2-0
+        /// 奖励预览
+        /// </summary>
+        public const int LGCommonTextContext90920 = 2078713165;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130278-Context-910-2-0
+        /// 拥有数量: {0}
+        /// </summary>
+        public const int LGCommonTextContext91020 = 529209714;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130279-Context-911-2-0
+        /// 霍尔山12.山顶集结地通关
+        /// </summary>
+        public const int LGCommonTextContext91120 = 866562238;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130280-Context-912-2-0
+        /// 致命矿井12.矿底集结通关
+        /// </summary>
+        public const int LGCommonTextContext91220 = 31245395;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130281-Context-913-2-0
+        /// 月影湖30.月湖集结通关
+        /// </summary>
+        public const int LGCommonTextContext91320 = 71961319;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130282-Context-914-2-0
+        /// 巨骸裂谷30.巨骨集结通关
+        /// </summary>
+        public const int LGCommonTextContext91420 = 111900735;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130283-Context-915-2-0
+        /// 血色庭院30.血色集结通关
+        /// </summary>
+        public const int LGCommonTextContext91520 = 1450976915;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130289-Context-921-2-0
+        /// 月影废墟50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext92120 = 1021359162;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130290-Context-922-2-0
+        /// 断矛峡谷50.台地集结通关
+        /// </summary>
+        public const int LGCommonTextContext92220 = 1558636413;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130298-Context-930-2-0
+        /// 未到解锁时间
+        /// </summary>
+        public const int LGCommonTextContext93020 = 114450026;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130299-Context-931-2-0
+        /// {0}天
+        /// </summary>
+        public const int LGCommonTextContext93120 = 344511474;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130300-Context-932-2-0
+        /// {0}小时
+        /// </summary>
+        public const int LGCommonTextContext93220 = 1619380838;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130301-Context-933-2-0
+        /// {0}分钟
+        /// </summary>
+        public const int LGCommonTextContext93320 = 1616599470;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130302-Context-934-2-0
+        /// {0}秒
+        /// </summary>
+        public const int LGCommonTextContext93420 = 726885410;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130303-Context-935-2-0
+        /// 复活耗时（秒）
+        /// </summary>
+        public const int LGCommonTextContext93520 = 1722666314;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>
@@ -3686,11 +5427,6 @@ namespace Config
         /// 等待他们享用炸鱼
         /// </summary>
         public const int LGTaskDescription42230 = 477403408;
-        /// <summary>
-        /// LG-TaskConfig-Task-60111-Description-423-3-0
-        /// 通关霍尔山1.山脚
-        /// </summary>
-        public const int LGTaskDescription42330 = 187923604;
         /// <summary>
         /// LG-TaskConfig-Task-60212-Description-424-3-0
         /// 领取医院收入
@@ -6706,11 +8442,6 @@ namespace Config
         /// {0}个章节任务后解锁
         /// </summary>
         public const int LGTaskDescription116030 = 579809684;
-        /// <summary>
-        /// LG-TaskConfig-Task-70002-Name-1161-2-0
-        /// 探索等级
-        /// </summary>
-        public const int LGTaskName116120 = 1735780834;
         /// <summary>
         /// LG-TaskConfig-Task-70003-Name-1162-2-0
         /// 日常任务

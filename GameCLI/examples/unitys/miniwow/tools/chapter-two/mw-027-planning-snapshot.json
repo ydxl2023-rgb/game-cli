@@ -1,0 +1,64 @@
+{
+  "id": "MW-027",
+  "title": "实现第三章村庄升级与旧山道通关",
+  "milestone": "M3",
+  "priority": "P2",
+  "sort_order": 270,
+  "depends_on": [
+    "MW-026"
+  ],
+  "original_task_ids": [
+    60321,
+    60325,
+    60327,
+    60329
+  ],
+  "definition": {
+    "id": "MW-027",
+    "scope": "村庄等级2、累计招募3、关卡101002、通关奖励及铁匠开放。",
+    "title": "实现第三章村庄升级与旧山道通关",
+    "evidence": [
+      {
+        "kind": "静态代码与配置研究",
+        "path": "research/config-study/PLAYER-JOURNEY.md"
+      },
+      {
+        "kind": "章节顺序与任务参数",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      }
+    ],
+    "priority": "P2",
+    "dependsOn": [
+      "MW-026"
+    ],
+    "milestone": "M3",
+    "sortOrder": 270,
+    "acceptance": [
+      "升级成本与等级只在业务实体变更",
+      "累计招募目标3不是要求额外招募3次",
+      "通关领奖与装备系统入口条件一致"
+    ],
+    "deliverables": [
+      "实现或研究记录、配置/资源引用清单",
+      "逐项验收结果及证据路径"
+    ],
+    "initialStatus": "planned",
+    "openQuestions": [
+      "等级条件与累计统计由配置和消费证据确认"
+    ],
+    "originalTaskIds": [
+      60321,
+      60325,
+      60327,
+      60329
+    ]
+  },
+  "definition_sha256": "7b9b0b5ac42a6fc5a6d871cb5cf6690641fa527ac2698cfc631786667c47f047",
+  "status": "planned",
+  "assignee": null,
+  "progress_notes": "",
+  "completion_evidence": [],
+  "created_at": "2026-11-26T02:36:33.515Z",
+  "definition_updated_at": "2026-11-26T02:36:33.515Z",
+  "progress_updated_at": "2026-11-26T02:36:33.515Z"
+}

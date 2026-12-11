@@ -1,0 +1,1613 @@
+{
+  "source": {
+    "path": "extracted-resources/assets/data/ui/atlas/main/main_fui.bytes",
+    "sha256": "af11117d9e7d9e92566ae7724989bba9e5c92fed569cbd751dd3026526c6cf5d",
+    "componentId": "878fbk34bz",
+    "transition": "in",
+    "originalComponentsSha256": "348466bc3c2b6371b2c90e197940bbc844471f655dec610e5fa9905cbbe74b3b"
+  },
+  "mechanism": "Use native AnimationClip/Animator authoring via AssetDatabase; no runtime timers or animation-complete event injections. UISystem restarts an Open state when found. Preserve one-shot entry and independent continuously rotating decorations.",
+  "unityClipName": "HomeSettlementUpgradeOpen",
+  "unityStateName": "Open",
+  "sourceUnits": 1.5,
+  "root": "UIHomeSettlementUpgrade",
+  "content": "ResultContent",
+  "backgroundClose": "ResultCloseClick",
+  "bindings": [
+    {
+      "sourceName": "n0",
+      "targetPath": "ResultContent/n0",
+      "sourceRect": {
+        "x": 0,
+        "y": 56,
+        "size": [
+          712,
+          685
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 1,
+          "name": "n0",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 5,
+          "time": 0.0,
+          "target": 1,
+          "name": "n0",
+          "label": null,
+          "duration": 10.0,
+          "ease": 0,
+          "repeat": -1,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 360.0,
+          "path": []
+        },
+        {
+          "kind": 2,
+          "time": 0.0,
+          "target": 1,
+          "name": "n0",
+          "label": null,
+          "value": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "kind": 4,
+          "time": 0.75,
+          "target": 1,
+          "name": "n0",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 2,
+          "time": 0.75,
+          "target": 1,
+          "name": "n0",
+          "label": null,
+          "duration": 0.25,
+          "ease": 26,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": [
+            0.0,
+            0.0
+          ],
+          "to": [
+            1.0,
+            1.0
+          ],
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "n24",
+      "targetPath": "ResultContent/n24",
+      "sourceRect": {
+        "x": 138,
+        "y": 417,
+        "size": [
+          22,
+          22
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 2,
+          "name": "n24",
+          "label": null,
+          "duration": 1.25,
+          "ease": 5,
+          "repeat": -1,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 0.0,
+          "path": []
+        },
+        {
+          "kind": 5,
+          "time": 0.0,
+          "target": 2,
+          "name": "n24",
+          "label": null,
+          "duration": 1.0,
+          "ease": 5,
+          "repeat": -1,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 180.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 1.25,
+          "target": 2,
+          "name": "n24",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 1.5,
+          "target": 2,
+          "name": "n24",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 1.0,
+          "to": 0.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "n25",
+      "targetPath": "ResultContent/n25",
+      "sourceRect": {
+        "x": 178,
+        "y": 398,
+        "size": [
+          28,
+          28
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 3,
+          "name": "n25",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 5,
+          "time": 0.0,
+          "target": 3,
+          "name": "n25",
+          "label": null,
+          "duration": 1.0,
+          "ease": 5,
+          "repeat": -1,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 180.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.25,
+          "target": 3,
+          "name": "n25",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.5,
+          "target": 3,
+          "name": "n25",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 1.0,
+          "to": 0.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "n26",
+      "targetPath": "ResultContent/n26",
+      "sourceRect": {
+        "x": 209,
+        "y": 358,
+        "size": [
+          22,
+          22
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 4,
+          "name": "n26",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 5,
+          "time": 0.0,
+          "target": 4,
+          "name": "n26",
+          "label": null,
+          "duration": 1.0,
+          "ease": 5,
+          "repeat": -1,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 180.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 1.6666667461395264,
+          "target": 4,
+          "name": "n26",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 1.9166667461395264,
+          "target": 4,
+          "name": "n26",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 1.0,
+          "to": 0.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "n27",
+      "targetPath": "ResultContent/n27",
+      "sourceRect": {
+        "x": 220,
+        "y": 345,
+        "size": [
+          38,
+          38
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 5,
+          "name": "n27",
+          "label": null,
+          "value": 1.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 5,
+          "name": "n27",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 5,
+          "time": 0.0,
+          "target": 5,
+          "name": "n27",
+          "label": null,
+          "duration": 1.0,
+          "ease": 5,
+          "repeat": -1,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 180.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.875,
+          "target": 5,
+          "name": "n27",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 3.125,
+          "target": 5,
+          "name": "n27",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 1.0,
+          "to": 0.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "n28",
+      "targetPath": "ResultContent/n28",
+      "sourceRect": {
+        "x": 237,
+        "y": 425,
+        "size": [
+          50,
+          50
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 6,
+          "name": "n28",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 6,
+          "name": "n28",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 5,
+          "time": 0.0,
+          "target": 6,
+          "name": "n28",
+          "label": null,
+          "duration": 1.0,
+          "ease": 5,
+          "repeat": -1,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 180.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 3.0,
+          "target": 6,
+          "name": "n28",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 3.25,
+          "target": 6,
+          "name": "n28",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 1.0,
+          "to": 0.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "n29",
+      "targetPath": "ResultContent/n29",
+      "sourceRect": {
+        "x": 455,
+        "y": 326,
+        "size": [
+          50,
+          50
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 7,
+          "name": "n29",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 7,
+          "name": "n29",
+          "label": null,
+          "value": 1.0
+        },
+        {
+          "kind": 5,
+          "time": 0.0,
+          "target": 7,
+          "name": "n29",
+          "label": null,
+          "duration": 1.0,
+          "ease": 5,
+          "repeat": -1,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 180.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 1.7083333730697632,
+          "target": 7,
+          "name": "n29",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 1.9583333730697632,
+          "target": 7,
+          "name": "n29",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 1.0,
+          "to": 0.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "n30",
+      "targetPath": "ResultContent/n30",
+      "sourceRect": {
+        "x": 450,
+        "y": 417,
+        "size": [
+          40,
+          40
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 8,
+          "name": "n30",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 8,
+          "name": "n30",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 5,
+          "time": 0.0,
+          "target": 8,
+          "name": "n30",
+          "label": null,
+          "duration": 1.0,
+          "ease": 5,
+          "repeat": -1,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 180.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 3.25,
+          "target": 8,
+          "name": "n30",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 3.5,
+          "target": 8,
+          "name": "n30",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 1.0,
+          "to": 0.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "n31",
+      "targetPath": "ResultContent/n31",
+      "sourceRect": {
+        "x": 496,
+        "y": 389,
+        "size": [
+          32,
+          32
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 9,
+          "name": "n31",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 9,
+          "name": "n31",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 5,
+          "time": 0.0,
+          "target": 9,
+          "name": "n31",
+          "label": null,
+          "duration": 1.0,
+          "ease": 5,
+          "repeat": -1,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 180.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.625,
+          "target": 9,
+          "name": "n31",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.875,
+          "target": 9,
+          "name": "n31",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 1.0,
+          "to": 0.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "n32",
+      "targetPath": "ResultContent/n32",
+      "sourceRect": {
+        "x": 520,
+        "y": 417,
+        "size": [
+          40,
+          40
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 10,
+          "name": "n32",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 10,
+          "name": "n32",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 5,
+          "time": 0.0,
+          "target": 10,
+          "name": "n32",
+          "label": null,
+          "duration": 1.0,
+          "ease": 5,
+          "repeat": -1,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 180.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 1.875,
+          "target": 10,
+          "name": "n32",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.125,
+          "target": 10,
+          "name": "n32",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 1.0,
+          "to": 0.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "n33",
+      "targetPath": "ResultContent/n33",
+      "sourceRect": {
+        "x": 563,
+        "y": 421,
+        "size": [
+          22,
+          22
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 11,
+          "name": "n33",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 11,
+          "name": "n33",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 5,
+          "time": 0.0,
+          "target": 11,
+          "name": "n33",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 5,
+          "time": 0.0,
+          "target": 11,
+          "name": "n33",
+          "label": null,
+          "duration": 1.0,
+          "ease": 5,
+          "repeat": -1,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 180.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.4166667461395264,
+          "target": 11,
+          "name": "n33",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 4,
+          "time": 2.6666667461395264,
+          "target": 11,
+          "name": "n33",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 1.0,
+          "to": 0.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "rankIcon",
+      "targetPath": "ResultContent/Rank",
+      "sourceRect": {
+        "x": 255,
+        "y": 286,
+        "size": [
+          212,
+          212
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 12,
+          "name": "rankIcon",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 0,
+          "time": 0.0,
+          "target": 12,
+          "name": "rankIcon",
+          "label": null,
+          "value": {
+            "xEnabled": false,
+            "yEnabled": true,
+            "x": 0.0,
+            "y": 474.0,
+            "percent": false
+          }
+        },
+        {
+          "kind": 4,
+          "time": 0.5416666865348816,
+          "target": 12,
+          "name": "rankIcon",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 0,
+          "time": 0.5416666865348816,
+          "target": 12,
+          "name": "rankIcon",
+          "label": null,
+          "duration": 0.25,
+          "ease": 26,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": {
+            "xEnabled": false,
+            "yEnabled": true,
+            "x": 0.0,
+            "y": 522.0,
+            "percent": false
+          },
+          "to": {
+            "xEnabled": false,
+            "yEnabled": true,
+            "x": 0.0,
+            "y": 286.0,
+            "percent": false
+          },
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "levelIcon",
+      "targetPath": "ResultContent/Level",
+      "sourceRect": {
+        "x": 309,
+        "y": 350,
+        "size": [
+          105,
+          92
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 8,
+          "time": 0.0,
+          "target": 13,
+          "name": "levelIcon",
+          "label": null,
+          "value": false
+        },
+        {
+          "kind": 2,
+          "time": 0.7916666865348816,
+          "target": 13,
+          "name": "levelIcon",
+          "label": null,
+          "duration": 0.125,
+          "ease": 29,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": [
+            1.5,
+            1.5
+          ],
+          "to": [
+            1.0,
+            1.0
+          ],
+          "path": []
+        },
+        {
+          "kind": 8,
+          "time": 0.7916666865348816,
+          "target": 13,
+          "name": "levelIcon",
+          "label": null,
+          "value": true
+        }
+      ]
+    },
+    {
+      "sourceName": "n35",
+      "targetPath": "ResultContent/RewardPanel",
+      "sourceRect": {
+        "x": 0,
+        "y": 491,
+        "size": [
+          720,
+          577
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 10,
+          "time": 0.0,
+          "target": 14,
+          "name": "n35",
+          "label": null,
+          "value": {
+            "transition": "in",
+            "times": 1
+          }
+        }
+      ]
+    },
+    {
+      "sourceName": "n6",
+      "targetPath": "ResultContent/n6",
+      "sourceRect": {
+        "x": 201,
+        "y": 621,
+        "size": [
+          76,
+          16
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 15,
+          "name": "n6",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 15,
+          "name": "n6",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.25,
+          "target": 15,
+          "name": "n6",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "n7",
+      "targetPath": "ResultContent/n7",
+      "sourceRect": {
+        "x": 442,
+        "y": 621,
+        "size": [
+          76,
+          16
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 16,
+          "name": "n7",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 16,
+          "name": "n7",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.25,
+          "target": 16,
+          "name": "n7",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "n8",
+      "targetPath": "ResultContent/UnlockTitle",
+      "sourceRect": {
+        "x": 298,
+        "y": 607,
+        "size": [
+          124,
+          42
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 17,
+          "name": "n8",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 17,
+          "name": "n8",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.25,
+          "target": 17,
+          "name": "n8",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "iconList",
+      "targetPath": "ResultContent/BenefitList",
+      "sourceRect": {
+        "x": 74,
+        "y": 660,
+        "size": [
+          572,
+          200
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 18,
+          "name": "iconList",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.3333333432674408,
+          "target": 18,
+          "name": "iconList",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceName": "descList",
+      "targetPath": "ResultContent/DescriptionList",
+      "sourceRect": {
+        "x": 34,
+        "y": 864,
+        "size": [
+          651,
+          175
+        ]
+      },
+      "channelMapping": {
+        "kind0": "RectTransform.anchoredPosition delta from static sourceRect; X +(sourceX-staticX)*1.5, Y -(sourceY-staticY)*1.5; disabled axes keep base",
+        "kind2": "Transform.localScale.x/y; preserve original pivot without moving static rect",
+        "kind4": "CanvasGroup.alpha; multiply by kind8 visibility when both affect same target",
+        "kind5": "Transform.localEulerAnglesRaw.z with sign inverted for FGUI clockwise-to-Unity conversion; repeat=-1 is separate looping decoration",
+        "kind8": "CanvasGroup.alpha 0/1, compose with alpha; avoid GameObject disable interrupting its animator",
+        "kind10": "Nested source component in transition begins synchronously at time0"
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 19,
+          "name": "descList",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 0,
+          "time": 0.0,
+          "target": 19,
+          "name": "descList",
+          "label": null,
+          "value": {
+            "xEnabled": true,
+            "yEnabled": true,
+            "x": 34.0,
+            "y": 934.0,
+            "percent": false
+          }
+        },
+        {
+          "kind": 4,
+          "time": 0.4583333432674408,
+          "target": 19,
+          "name": "descList",
+          "label": null,
+          "duration": 0.2916666865348816,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 0,
+          "time": 0.4583333432674408,
+          "target": 19,
+          "name": "descList",
+          "label": null,
+          "duration": 0.2916666865348816,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": {
+            "xEnabled": true,
+            "yEnabled": true,
+            "x": 34.0,
+            "y": 934.0,
+            "percent": false
+          },
+          "to": {
+            "xEnabled": true,
+            "yEnabled": true,
+            "x": 34.0,
+            "y": 893.0,
+            "percent": false
+          },
+          "path": []
+        }
+      ]
+    }
+  ],
+  "nested": [
+    {
+      "sourceComponent": "RewardPanel",
+      "sourceName": "n15",
+      "targetPath": "ResultContent/RewardPanel/Rewardn15",
+      "sourceRect": {
+        "x": 0,
+        "y": 55,
+        "size": [
+          720,
+          410
+        ]
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 0,
+          "name": "n15",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0833333358168602,
+          "target": 0,
+          "name": "n15",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceComponent": "RewardPanel",
+      "sourceName": "n16",
+      "targetPath": "ResultContent/RewardPanel/Rewardn16",
+      "sourceRect": {
+        "x": 0,
+        "y": 57,
+        "size": [
+          720,
+          283
+        ]
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 1,
+          "name": "n16",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 4,
+          "time": 0.0833333358168602,
+          "target": 1,
+          "name": "n16",
+          "label": null,
+          "duration": 0.25,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceComponent": "RewardPanel",
+      "sourceName": "n14",
+      "targetPath": "ResultContent/RewardPanel/Rewardn14",
+      "sourceRect": {
+        "x": 1,
+        "y": 15,
+        "size": [
+          718,
+          87
+        ]
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 2,
+          "name": "n14",
+          "label": null,
+          "duration": 0.2916666865348816,
+          "ease": 5,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 2,
+          "time": 0.0,
+          "target": 2,
+          "name": "n14",
+          "label": null,
+          "duration": 0.2916666865348816,
+          "ease": 26,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": [
+            0.10000000149011612,
+            1.0
+          ],
+          "to": [
+            1.0,
+            1.0
+          ],
+          "path": []
+        }
+      ]
+    },
+    {
+      "sourceComponent": "RewardPanel",
+      "sourceName": "title",
+      "targetPath": "ResultContent/RewardPanel/Rewardtitle",
+      "sourceRect": {
+        "x": 277,
+        "y": 34,
+        "size": [
+          166,
+          41
+        ]
+      },
+      "tracks": [
+        {
+          "kind": 4,
+          "time": 0.0,
+          "target": 3,
+          "name": "title",
+          "label": null,
+          "value": 0.0
+        },
+        {
+          "kind": 2,
+          "time": 0.0,
+          "target": 3,
+          "name": "title",
+          "label": null,
+          "value": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "kind": 4,
+          "time": 0.2083333432674408,
+          "target": 3,
+          "name": "title",
+          "label": null,
+          "duration": 0.2083333432674408,
+          "ease": 29,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": 0.0,
+          "to": 1.0,
+          "path": []
+        },
+        {
+          "kind": 2,
+          "time": 0.2083333432674408,
+          "target": 3,
+          "name": "title",
+          "label": null,
+          "duration": 0.3333333432674408,
+          "ease": 26,
+          "repeat": 0,
+          "yoyo": false,
+          "endLabel": null,
+          "from": [
+            0.0,
+            0.0
+          ],
+          "to": [
+            1.0,
+            1.0
+          ],
+          "path": []
+        }
+      ]
+    }
+  ],
+  "setupRequirements": [
+    "ResultContent centered within the actual canvas: source height1560 at1.5 units=2340; reference1080x1920 centered offsetY=-210. Full-screen ResultCloseClick stretches with canvas. CloseHint follows bottom/safe-area.",
+    "All result decorative Graphic.raycastTarget=false, including dynamic Rank/Level and captions; only ResultCloseClick receives the original background click.",
+    "Keep original pivot center for rotating Pres_bg_11 and guild_icon_0 stars, adjusting anchoredPosition to preserve static rect; compose source Y tracks as deltas from the generated base position.",
+    "Add CanvasGroup to alpha targets; keep its alpha animated separately from VM SyncVisible on Benefit3Visible.",
+    "Entry alpha/position/scale must not loop. Infinite rotation tracks require separate per-decoration clips, not looping the whole entry. Nested RewardPanel/in begins at time0.",
+    "Empty DescriptionList remains empty at level2/3 because source UnlockDesc=[]; its motion is invisible and does not require fake content."
+  ],
+  "easing": {
+    "0": "Linear t",
+    "5": "QuadOut 1-(1-t)^2",
+    "26": "BackOut 1+2.70158*(t-1)^3+1.70158*(t-1)^2",
+    "29": "BounceOut, read actual FairyGUI EaseManager function before baking; not ElasticOut",
+    "sourceRequired": "Original decompiled FairyGUI/Tween/EaseManager.cs actual branch cases; do not replace with Unity default smooth curves."
+  }
+}

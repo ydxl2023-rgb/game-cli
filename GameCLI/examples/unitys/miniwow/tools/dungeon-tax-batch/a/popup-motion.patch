@@ -1,0 +1,78 @@
+--- a/client/Assets/Scripts/Systems/BattleEntry/BattleRandomEntranceView.cs
++++ b/client/Assets/Scripts/Systems/BattleEntry/BattleRandomEntranceView.cs
+@@ -2,9 +2,20 @@
+ using UnityEngine;
+ using UnityEngine.UI;
+ 
++/// <summary>Original BossEntrancePage native transition names.</summary>
++public static class BattleRandomEntranceAnimationNames
++{
++    /// <summary>Source popup entrance and original gather/close button bounce.</summary>
++    public const string entrance = "RandomBossEntranceIn";
++}
++
+ /// <summary>Projects the original BossEntrancePage with only the supported local cost and battle.</summary>
+ public sealed class BattleRandomEntranceView : MonoBehaviour
+ {
++    /// <summary>Original popup fade and button-scale tracks.</summary>
++    [SerializeField]
++    private Animation motion;
++
+     /// <summary>Original configured battle caption.</summary>
+     [SerializeField]
+     private Text battleName;
+@@ -45,5 +56,6 @@
+         battleName.text = CommonText.Get(definition.NameTextID);
+         cost.text = string.Format(CommonText.Get(Config.Excel.TEXT_DUNGEON_COST), source.CostAmount, balance);
+         gameObject.SetActive(true);
++        motion.Play(BattleRandomEntranceAnimationNames.entrance, PlayMode.StopAll);
+     }
+ }
+--- a/client/Assets/Editor/MiniwowRandomBattleUiSetup.cs
++++ b/client/Assets/Editor/MiniwowRandomBattleUiSetup.cs
+@@ -133,7 +133,12 @@
+             popup.anchorMax = Vector2.one;
+             popup.offsetMin = Vector2.zero;
+             popup.offsetMax = Vector2.zero;
+-            var dim = popup.gameObject.AddComponent<Image>();
++            var dimRoot = Rect("OriginalBlurBacking", popup);
++            dimRoot.anchorMin = Vector2.zero;
++            dimRoot.anchorMax = Vector2.one;
++            dimRoot.offsetMin = Vector2.zero;
++            dimRoot.offsetMax = Vector2.zero;
++            var dim = dimRoot.gameObject.AddComponent<Image>();
+             dim.color = new Color(0, 0, 0, .65f);
+             dim.raycastTarget = true;
+             var content = Rect("OriginalBossEntranceContent", popup);
+@@ -175,7 +180,31 @@
+             Picture("Backing", close, closeImage, sprites[(string)closeImage["sourceName"]]);
+             Click(close, entry.Close);
+             AddPreview(content);
++            var popupTargets = new Dictionary<string, RectTransform>
++            {
++                ["BlurBG"] = dimRoot,
++                ["BattleBtn"] = button,
++                ["CloseBtn"] = close
++            };
++
++            var popupClip = MiniwowBattleMapCellSetup.BuildClip(BattleRandomEntranceAnimationNames.entrance,
++                popupSource["transitions"].Single(item => (string)item["name"] == "in"),
++                popupTargets, popup, popupSource);
++            string popupClipPath = folder + BattleRandomEntranceAnimationNames.entrance + ".anim";
++            var installedPopupClip = AssetDatabase.LoadAssetAtPath<AnimationClip>(popupClipPath);
++            if (installedPopupClip)
++            {
++                EditorUtility.CopySerialized(popupClip, installedPopupClip);
++                Object.DestroyImmediate(popupClip);
++                popupClip = installedPopupClip;
++            }
++            else
++                AssetDatabase.CreateAsset(popupClip, popupClipPath);
++            var popupMotion = popup.gameObject.AddComponent<Animation>();
++            popupMotion.playAutomatically = false;
++            popupMotion.AddClip(popupClip, BattleRandomEntranceAnimationNames.entrance);
+             var entryFields = new SerializedObject(entry);
++            entryFields.FindProperty("motion").objectReferenceValue = popupMotion;
+             entryFields.FindProperty("battleName").objectReferenceValue = nameLabel;
+             entryFields.FindProperty("cost").objectReferenceValue = costLabel;
+             entryFields.ApplyModifiedPropertiesWithoutUndo();

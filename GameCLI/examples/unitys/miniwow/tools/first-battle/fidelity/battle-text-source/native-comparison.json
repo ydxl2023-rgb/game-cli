@@ -1,0 +1,98 @@
+{
+  "status": "passed-native-channel-and-size-audit-only",
+  "inputSha256": "99a73e16f04bee891ebe81574a8ff7f92a33f03e7844d0c234f12e254a151a5c",
+  "components": [
+    {
+      "name": "BattleText_Damage",
+      "actualSamples": 1001,
+      "maximumAbsoluteChannelError": {
+        "x": 0,
+        "y": 1.608672563691016e-05,
+        "scale": 1.5080932824762527e-07,
+        "alpha": 2.7073242114816765e-07
+      },
+      "sizes": [
+        {
+          "value": "-1",
+          "size": [
+            69.0,
+            51.0
+          ]
+        },
+        {
+          "value": "-24",
+          "size": [
+            97.5,
+            51.0
+          ]
+        },
+        {
+          "value": "-888",
+          "size": [
+            126.0,
+            51.0
+          ]
+        },
+        {
+          "value": "+42",
+          "size": [
+            97.5,
+            51.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BattleText_Heal",
+      "actualSamples": 1001,
+      "maximumAbsoluteChannelError": {
+        "x": 2.289999999760539e-05,
+        "y": 1.578669433399682e-05,
+        "scale": 1.590384615113294e-07,
+        "alpha": 2.6074675885112697e-07
+      },
+      "sizes": [
+        {
+          "value": "-1",
+          "size": [
+            69.0,
+            51.0
+          ]
+        },
+        {
+          "value": "-24",
+          "size": [
+            97.5,
+            51.0
+          ]
+        },
+        {
+          "value": "-888",
+          "size": [
+            126.0,
+            51.0
+          ]
+        },
+        {
+          "value": "+42",
+          "size": [
+            97.5,
+            51.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BattleText_Common",
+      "actualSamples": 1001,
+      "maximumAbsoluteChannelError": {
+        "x": 1.6381893743755427e-06,
+        "y": 0.00012183985532665531,
+        "scale": 1.236328155407307e-07,
+        "alpha": 1.30791258046159e-07
+      },
+      "sizes": []
+    }
+  ],
+  "limits": "This does not prove runtime layout, clock, glyph rendering, or source video equality."
+}

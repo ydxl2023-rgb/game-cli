@@ -67,6 +67,18 @@ namespace Config
         public int JumpGuideID { get; private set; }
 
         /// <summary>
+        /// ReviveSeconds
+        /// </summary>
+        [JsonProperty]
+        public int ReviveSeconds { get; private set; }
+
+        /// <summary>
+        /// ReviveHealthPercent
+        /// </summary>
+        [JsonProperty]
+        public int ReviveHealthPercent { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeBuildingLevel exists)

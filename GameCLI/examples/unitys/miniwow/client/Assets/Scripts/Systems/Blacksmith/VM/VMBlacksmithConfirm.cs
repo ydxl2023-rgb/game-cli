@@ -47,4 +47,27 @@ public partial class VMBlacksmithConfirm : VM
     [Binding]
     ButtonClick cancelClick;
 
+    /// <summary>Localized title matching the actual pending transaction.</summary>
+    [Binding(typeof(SyncText))]
+    string popupTitle;
+
+    /// <summary>Original formula inputs shown only for a manufacturing transaction.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool forgeVisible;
+
+    /// <summary>Actual buyer identity, wallet and price shown only for an equipment sale.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool saleVisible;
+
+    /// <summary>Original configured equipment-quality frame for the actual recipe.</summary>
+    [Binding(typeof(SyncSprite))]
+    string resultFrame;
+
+    /// <summary>Original configured quality-controller frame for the selected formula.</summary>
+    [Binding(typeof(SyncSprite))]
+    string paperFrame;
+
+    /// <summary>Actual refusal text shown by the original transient TipsBar presentation.</summary>
+    [Binding(typeof(SyncText))]
+    string transientFeedback;
 }

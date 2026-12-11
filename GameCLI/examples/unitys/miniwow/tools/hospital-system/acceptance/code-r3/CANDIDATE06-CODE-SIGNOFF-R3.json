@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "miniwow-hospital-code-signoff/1",
+  "reviewer": "/root/hospital_code_r3",
+  "candidate": "candidate06",
+  "candidateManifestSha256": "2f9364eef9cef7a978b19e10f417ef105e1676c488091f57e5e2fc89ccfd9b42",
+  "signedUtc": "2026-12-09T13:00:24.656319+00:00",
+  "category": "code-conventions-and-reviewed-static-contracts",
+  "status": "passed",
+  "closedDefects": [
+    "H-R3-01",
+    "H-R3-02",
+    "H-R2-12 (static lifecycle contract)"
+  ],
+  "functionalitySigned": false,
+  "originalProcessAndUiDynamicsSigned": false,
+  "unityOrArchiveOperations": false,
+  "productWrites": false,
+  "evidence": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate06-manifest-check.json",
+      "sha256": "36538591fc942b626d0301b25cf3a72c02836af3b7905a7b3b3e140483bd36e9"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate06-delta-verification.json",
+      "sha256": "d5926aeb5acd0e25dd5412af4ff3f6fb605b62364ef6334fe7a827387d365d53"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate06-scene-scope.json",
+      "sha256": "ee8c9faa1da3b1f5c1c29c3f236e139a9616036742bb1a17f40831a4507f908d"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate06-code.json",
+      "sha256": "e5fe073c243f83fd0dfa4e2550465f3b20093e72a1a7118dd34dc0702a5a7521"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate06-hospital-code.json",
+      "sha256": "d1816f3e77b1521f62b5e167dd90f391b5bf8f9f7782cbf10248f1f449b70eb9"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate06-architecture.json",
+      "sha256": "c5959dcc864ae52699b2d87877677749ccf305b7e89453dd4543f4ea1ee5499a"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\candidate06-editor-author-style.json",
+      "sha256": "2a083388608af3f58172c6cfa19d491e4037ff0d7be2bfd229108f9694ea55d4"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hospital-system\\acceptance\\code-r3\\CANDIDATE06-CODE-SIGNOFF-R3.md",
+      "sha256": "ab2daef5d6fea4259b4f1268f689417ba92b4f24cd233e93b42a5e9d677a701c"
+    }
+  ],
+  "limits": [
+    "Actual method reading and static tool coverage boundaries remain as documented.",
+    "Current06 Scene is compared to actual05 frozen bytes; 59 regenerated hospital records compared after local ID identity mapping.",
+    "R3 did not execute Unity compile, function/UI/media/Inspector actions or archive restoration."
+  ]
+}

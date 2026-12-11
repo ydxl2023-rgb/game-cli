@@ -1,0 +1,88 @@
+--- a/examples/unitys/miniwow/client/Assets/Editor/MiniwowHeroRewardSetup.cs
++++ b/examples/unitys/miniwow/client/Assets/Editor/MiniwowHeroRewardSetup.cs
+@@ -154,6 +154,8 @@
+                 var frame = (RectTransform)nodes["SkillFrame" + index];
+                 var firstFrame = (RectTransform)nodes["SkillFrame0"];
+                 var target = (RectTransform)icon.transform;
++                target.anchorMin = frame.anchorMin;
++                target.anchorMax = frame.anchorMax;
+                 target.anchoredPosition += frame.anchoredPosition - firstFrame.anchoredPosition;
+                 icon.transform.SetSiblingIndex(nodes["SkillShade" + index].GetSiblingIndex());
+             }
+@@ -232,6 +234,65 @@
+         return new { sourcePath, targetPath, guid = AssetDatabase.AssetPathToGUID(targetPath), metadata = result };
+     }
+ 
++    /// <summary>Repairs only cloned skill-icon anchors in the existing native reward prefab.</summary>
++    /// <param name="dryRun">Whether to report the exact rectangle changes without saving.</param>
++    /// <returns>The original GUID and native rectangle changes for the two cloned skill icons.</returns>
++    public static object RepairSkillLayout(bool dryRun)
++    {
++        MiniwowAndroidBuildSetup.RequireIdentity();
++        string guid = AssetDatabase.AssetPathToGUID(targetPath);
++        var root = PrefabUtility.LoadPrefabContents(targetPath);
++        try
++        {
++            var nodes = root.GetComponentsInChildren<RectTransform>(true);
++            var firstIcon = nodes.Single(node => node.name == "SkillIcon0");
++            var firstFrame = nodes.Single(node => node.name == "SkillFrame0");
++            Vector2 iconOffset = firstIcon.anchoredPosition - firstFrame.anchoredPosition;
++            var changes = new JArray();
++            for (int index = 1; index < 3; index++)
++            {
++                var icon = nodes.Single(node => node.name == "SkillIcon" + index);
++                var frame = nodes.Single(node => node.name == "SkillFrame" + index);
++                var shade = nodes.Single(node => node.name == "SkillShade" + index);
++                if (icon.parent != frame.parent || icon.parent != shade.parent
++                    || icon.GetSiblingIndex() >= shade.GetSiblingIndex())
++                    throw new InvalidOperationException("Original skill icon/shade hierarchy changed: " + index);
++
++                Vector2 position = frame.anchoredPosition + iconOffset;
++                if (icon.anchorMin == frame.anchorMin && icon.anchorMax == frame.anchorMax
++                    && (icon.anchoredPosition - position).sqrMagnitude < .0001f)
++                    continue;
++
++                changes.Add(new JObject
++                {
++                    ["name"] = icon.name,
++                    ["anchorMinBefore"] = new JArray(icon.anchorMin.x, icon.anchorMin.y),
++                    ["anchorMaxBefore"] = new JArray(icon.anchorMax.x, icon.anchorMax.y),
++                    ["positionBefore"] = new JArray(icon.anchoredPosition.x, icon.anchoredPosition.y),
++                    ["anchorMinAfter"] = new JArray(frame.anchorMin.x, frame.anchorMin.y),
++                    ["anchorMaxAfter"] = new JArray(frame.anchorMax.x, frame.anchorMax.y),
++                    ["positionAfter"] = new JArray(position.x, position.y)
++                });
++
++                if (!dryRun)
++                {
++                    icon.anchorMin = frame.anchorMin;
++                    icon.anchorMax = frame.anchorMax;
++                    icon.anchoredPosition = position;
++                }
++            }
++
++            if (!dryRun && changes.Count > 0)
++                PrefabUtility.SaveAsPrefabAsset(root, targetPath);
++
++            return new { targetPath, guid, dryRun, changes };
++        }
++        finally
++        {
++            PrefabUtility.UnloadPrefabContents(root);
++        }
++    }
++
+     /// <summary>Appends the source-identified hero to existing deployment, gathering and battle bindings.</summary>
+     /// <param name="dryRun">Whether only the exact resource inputs are inspected.</param>
+     /// <returns>The source identity and affected existing native assets.</returns>
+@@ -616,6 +677,10 @@
+                 result = InstallEffects(true);
+             else if (operation == "effects-install")
+                 result = InstallEffects(false);
++            else if (operation == "skill-layout-dry-run")
++                result = RepairSkillLayout(true);
++            else if (operation == "skill-layout-install")
++                result = RepairSkillLayout(false);
+             else if (operation == "assets-dry-run")
+                 result = InstallAssets(true);
+             else if (operation == "assets-install")

@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "checks": 23,
+  "implementation": "linked actual RecruitEntity.cs",
+  "limits": "framework and task prerequisites stubbed; no Unity, UI, persistent aggregate commit or independent acceptance",
+  "results": [
+    {
+      "passed": true,
+      "description": "guaranteed first139 charges exactly once"
+    },
+    {
+      "passed": true,
+      "description": "first result saves a runtime-seeded stream and actual new ownership"
+    },
+    {
+      "passed": true,
+      "description": "pending result and duplicate transaction reject without mutation"
+    },
+    {
+      "passed": true,
+      "description": "representative seed4 actual result, cost and cumulative count"
+    },
+    {
+      "passed": true,
+      "description": "new versus duplicate preserves unique ownership"
+    },
+    {
+      "passed": true,
+      "description": "duplicate139 grants own31139 x10; first acquisition grants no fragments"
+    },
+    {
+      "passed": true,
+      "description": "old accepted identity remains rejected after presentation acknowledgement"
+    },
+    {
+      "passed": true,
+      "description": "new operation after acknowledgement charges once and advances saved stream"
+    },
+    {
+      "passed": true,
+      "description": "serialized pending result, receipt, count and PRNG roundtrip unchanged"
+    },
+    {
+      "passed": true,
+      "description": "representative seed8 actual result, cost and cumulative count"
+    },
+    {
+      "passed": true,
+      "description": "new versus duplicate preserves unique ownership"
+    },
+    {
+      "passed": true,
+      "description": "duplicate139 grants own31139 x10; first acquisition grants no fragments"
+    },
+    {
+      "passed": true,
+      "description": "old accepted identity remains rejected after presentation acknowledgement"
+    },
+    {
+      "passed": true,
+      "description": "new operation after acknowledgement charges once and advances saved stream"
+    },
+    {
+      "passed": true,
+      "description": "serialized pending result, receipt, count and PRNG roundtrip unchanged"
+    },
+    {
+      "passed": true,
+      "description": "insufficient81001 rejects despite story83010 without advancing stream"
+    },
+    {
+      "passed": true,
+      "description": "fragment overflow rejects the whole candidate including cost and PRNG"
+    },
+    {
+      "passed": true,
+      "description": "count overflow rejects without mutation"
+    },
+    {
+      "passed": true,
+      "description": "invalid guaranteed first owning139 cannot create duplicate or partial cost"
+    },
+    {
+      "passed": true,
+      "description": "old pending first-call save gets additive defaults without rewriting ownership/count"
+    },
+    {
+      "passed": true,
+      "description": "old pending save rejects new charge while result awaits acknowledgement"
+    },
+    {
+      "passed": true,
+      "description": "regular reentry remains available after first-call task is no longer active"
+    },
+    {
+      "passed": true,
+      "description": "missing prerequisite rejects even when count exists"
+    }
+  ]
+}

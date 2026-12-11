@@ -1,0 +1,367 @@
+{
+  "purpose": "D03 restore original PassedBoss condition description using source-backed names only; no additional battles or chapter business",
+  "addColumns": [
+    {
+      "file": "config/propVillage.xlsx",
+      "sheet": "HomeSettlement",
+      "fields": [
+        {
+          "name": "RequiredBossConditionTextID",
+          "type": "int",
+          "comment": "Original SceneName plus BattleName and completion suffix as one localized condition"
+        }
+      ]
+    }
+  ],
+  "mergeRows": [
+    {
+      "file": "config/propVillage.xlsx",
+      "sheet": "HomeSettlement",
+      "rows": [
+        {
+          "ID": 1,
+          "RequiredBossConditionTextID": 0
+        },
+        {
+          "ID": 2,
+          "RequiredBossConditionTextID": 0
+        },
+        {
+          "ID": 3,
+          "RequiredBossConditionTextID": 309400
+        },
+        {
+          "ID": 4,
+          "RequiredBossConditionTextID": 309401
+        },
+        {
+          "ID": 5,
+          "RequiredBossConditionTextID": 309402
+        },
+        {
+          "ID": 6,
+          "RequiredBossConditionTextID": 309403
+        },
+        {
+          "ID": 7,
+          "RequiredBossConditionTextID": 309404
+        },
+        {
+          "ID": 8,
+          "RequiredBossConditionTextID": 309405
+        },
+        {
+          "ID": 9,
+          "RequiredBossConditionTextID": 309406
+        },
+        {
+          "ID": 10,
+          "RequiredBossConditionTextID": 309407
+        },
+        {
+          "ID": 11,
+          "RequiredBossConditionTextID": 309408
+        },
+        {
+          "ID": 12,
+          "RequiredBossConditionTextID": 309409
+        },
+        {
+          "ID": 13,
+          "RequiredBossConditionTextID": 309410
+        },
+        {
+          "ID": 14,
+          "RequiredBossConditionTextID": 309411
+        },
+        {
+          "ID": 15,
+          "RequiredBossConditionTextID": 309412
+        },
+        {
+          "ID": 16,
+          "RequiredBossConditionTextID": 309413
+        },
+        {
+          "ID": 17,
+          "RequiredBossConditionTextID": 309414
+        },
+        {
+          "ID": 18,
+          "RequiredBossConditionTextID": 309415
+        },
+        {
+          "ID": 19,
+          "RequiredBossConditionTextID": 309416
+        },
+        {
+          "ID": 20,
+          "RequiredBossConditionTextID": 309417
+        },
+        {
+          "ID": 21,
+          "RequiredBossConditionTextID": 309418
+        },
+        {
+          "ID": 22,
+          "RequiredBossConditionTextID": 309419
+        },
+        {
+          "ID": 23,
+          "RequiredBossConditionTextID": 309420
+        },
+        {
+          "ID": 24,
+          "RequiredBossConditionTextID": 309421
+        },
+        {
+          "ID": 25,
+          "RequiredBossConditionTextID": 309422
+        },
+        {
+          "ID": 26,
+          "RequiredBossConditionTextID": 309423
+        },
+        {
+          "ID": 27,
+          "RequiredBossConditionTextID": 309424
+        },
+        {
+          "ID": 28,
+          "RequiredBossConditionTextID": 309425
+        },
+        {
+          "ID": 29,
+          "RequiredBossConditionTextID": 309426
+        },
+        {
+          "ID": 30,
+          "RequiredBossConditionTextID": 309427
+        },
+        {
+          "ID": 31,
+          "RequiredBossConditionTextID": 309428
+        },
+        {
+          "ID": 32,
+          "RequiredBossConditionTextID": 309429
+        },
+        {
+          "ID": 33,
+          "RequiredBossConditionTextID": 309430
+        },
+        {
+          "ID": 34,
+          "RequiredBossConditionTextID": 309431
+        },
+        {
+          "ID": 35,
+          "RequiredBossConditionTextID": 309432
+        },
+        {
+          "ID": 36,
+          "RequiredBossConditionTextID": 309433
+        },
+        {
+          "ID": 37,
+          "RequiredBossConditionTextID": 309434
+        },
+        {
+          "ID": 38,
+          "RequiredBossConditionTextID": 309435
+        },
+        {
+          "ID": 39,
+          "RequiredBossConditionTextID": 309436
+        }
+      ]
+    }
+  ],
+  "lang": [
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_101003",
+      "NumID": 309400,
+      "Context": "霍尔山3.碎石坡通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_101004",
+      "NumID": 309401,
+      "Context": "霍尔山4.林间岔路通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_102002",
+      "NumID": 309402,
+      "Context": "致命矿井2.旧矿栈道通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_102006",
+      "NumID": 309403,
+      "Context": "致命矿井6.毒蛛矿层通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_102010",
+      "NumID": 309404,
+      "Context": "致命矿井10.塌方深井通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_103004",
+      "NumID": 309405,
+      "Context": "月影湖4.荧火浅滩通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_103012",
+      "NumID": 309406,
+      "Context": "月影湖12.破网滩涂通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_103020",
+      "NumID": 309407,
+      "Context": "月影湖20.鱼人集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_104004",
+      "NumID": 309408,
+      "Context": "巨骸裂谷4.古木哨点通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_104012",
+      "NumID": 309409,
+      "Context": "巨骸裂谷12.藤叶暗径通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_104020",
+      "NumID": 309410,
+      "Context": "巨骸裂谷20.雨林集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_105004",
+      "NumID": 309411,
+      "Context": "血色庭院4.乌鸦栅门通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_105012",
+      "NumID": 309412,
+      "Context": "血色庭院12.破旗广场通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_105020",
+      "NumID": 309413,
+      "Context": "血色庭院20.庭院集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_106010",
+      "NumID": 309414,
+      "Context": "焚骨矿窟10.荒脊集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_106020",
+      "NumID": 309415,
+      "Context": "焚骨矿窟20.矿窟集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_106030",
+      "NumID": 309416,
+      "Context": "焚骨矿窟30.矿脊集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_107020",
+      "NumID": 309417,
+      "Context": "怒涛海崖20.海窟集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_107040",
+      "NumID": 309418,
+      "Context": "怒涛海崖40.风暴集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_108020",
+      "NumID": 309419,
+      "Context": "赤沙荒原20.部落集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_108040",
+      "NumID": 309420,
+      "Context": "赤沙荒原40.赤沙集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_109020",
+      "NumID": 309421,
+      "Context": "冰霜高地20.冰湖集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_109040",
+      "NumID": 309422,
+      "Context": "冰霜高地40.冰霜集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_110020",
+      "NumID": 309423,
+      "Context": "巨魔台地20.村寨集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_110040",
+      "NumID": 309424,
+      "Context": "巨魔台地40.台地集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_111020",
+      "NumID": 309425,
+      "Context": "月影废墟20.村寨集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_111040",
+      "NumID": 309426,
+      "Context": "月影废墟40.台地集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_112020",
+      "NumID": 309427,
+      "Context": "断矛峡谷20.村寨集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_112040",
+      "NumID": 309428,
+      "Context": "断矛峡谷40.台地集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_113020",
+      "NumID": 309429,
+      "Context": "黑铁堡垒20.村寨集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_113050",
+      "NumID": 309430,
+      "Context": "黑铁堡垒50.台地集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_114050",
+      "NumID": 309431,
+      "Context": "迷雾群岛50.台地集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_115050",
+      "NumID": 309432,
+      "Context": "龙骨荒丘50.台地集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_116050",
+      "NumID": 309433,
+      "Context": "风暴尖塔50.台地集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_117050",
+      "NumID": 309434,
+      "Context": "熔火裂谷50.台地集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_118050",
+      "NumID": 309435,
+      "Context": "永夜冰原50.台地集结通关"
+    },
+    {
+      "ID": "TEXT_SETTLEMENT_BOSS_CONDITION_119050",
+      "NumID": 309436,
+      "Context": "星陨荒庭50.台地集结通关"
+    }
+  ]
+}

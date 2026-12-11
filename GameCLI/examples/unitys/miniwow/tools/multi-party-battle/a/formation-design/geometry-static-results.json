@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "check": "59-source-item-identity-native-padding-hash-and-border",
+      "passed": true,
+      "count": 59
+    },
+    {
+      "check": "UIBattleDeployment-unique-native-node-identities",
+      "passed": true,
+      "count": 93
+    },
+    {
+      "check": "UIBattleDeploymentSlot-unique-native-node-identities",
+      "passed": true,
+      "count": 22
+    },
+    {
+      "check": "UIBattleDeploymentHero-unique-native-node-identities",
+      "passed": true,
+      "count": 20
+    },
+    {
+      "check": "HeroLevel-root-pivot-is-serialized-anchor",
+      "passed": true,
+      "pivot": [
+        0.5,
+        0.5,
+        true
+      ]
+    },
+    {
+      "check": "middle-viewport-source-anchor-geometry-1920",
+      "passed": true,
+      "viewport": {
+        "top": 937.5,
+        "bottom": 1549.5,
+        "height": 612.0
+      },
+      "footerTop": 1708.5
+    },
+    {
+      "check": "middle-viewport-source-anchor-geometry-2160",
+      "passed": true,
+      "viewport": {
+        "top": 937.5,
+        "bottom": 1789.5,
+        "height": 852.0
+      },
+      "footerTop": 1948.5
+    },
+    {
+      "check": "middle-viewport-source-anchor-geometry-2340",
+      "passed": true,
+      "viewport": {
+        "top": 937.5,
+        "bottom": 1969.5,
+        "height": 1032.0
+      },
+      "footerTop": 2128.5
+    },
+    {
+      "check": "middle-viewport-source-anchor-geometry-2400",
+      "passed": true,
+      "viewport": {
+        "top": 937.5,
+        "bottom": 2029.5,
+        "height": 1092.0
+      },
+      "footerTop": 2188.5
+    }
+  ],
+  "limits": "Offline source-coordinate checks only; no native Editor screenshot, raycast, safe-area or lifecycle pass."
+}

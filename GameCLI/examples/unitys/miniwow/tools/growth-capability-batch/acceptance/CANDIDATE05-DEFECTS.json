@@ -1,0 +1,21 @@
+{
+  "candidateSha256": "1dd534c064a9a129a0e14bb23ee5b8bdffa12b60babe15c0bce799d515b355dc",
+  "productAcceptancePassed": false,
+  "defects": [
+    {
+      "id": "UI05-01",
+      "state": "open",
+      "scope": "all current GrowthPopupBackdrop static backgrounds",
+      "symptom": "Snapshot background vertically inverted behind upright foreground. Underlying bottom area-switch text appears inverted at viewport top.",
+      "evidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-213331-party-growth-presentation-hero139/008-actual-level-insufficient.png",
+      "confirmedBy": "R direct native screenshot review;additional read-only graphics API/actual uvRect observation pending",
+      "acceptedSubsystems": "Four real resource refusals, one-line full-width topmost Tips and original-duration automatic cleanup, Close/Return cleanup retain their scoped evidence."
+    }
+  ],
+  "reviewerToolIssue": {
+    "run": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-213331-party-growth-presentation-hero139",
+    "assertion": "Expected local Canvas and GraphicRaycaster on Top Forge roots;actual roots inherit layer components.",
+    "productDefect": false,
+    "correction": "Read exact ancestor component identities and enabled/active states before/after result. Current Popup parents with real local components retain original checks."
+  }
+}

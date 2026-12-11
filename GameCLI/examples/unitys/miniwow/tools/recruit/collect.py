@@ -24,10 +24,15 @@ sheet('RecruitStep', [['ID','int'],['Kind','int'],['BuildingID','int'],['Require
     [60106,1,60021,60105,3028,0,0,0,0],
     [60112,2,60004,60106,3029,0,83010,1,1],
     [60113,3,60004,60112,3031,129,0,0,1],
-    [60114,3,60004,60113,3030,133,0,0,1]])
+    [60114,3,60004,60113,3030,133,0,0,1],
+    [60217,1,60021,60212,3032,0,0,0,0],
+    [60321,1,60021,60220,3037,0,0,0,0],
+    [60218,4,60004,60217,3029,0,0,0,1],
+    [60219,5,60004,60218,3033,read('tbglobal')[0]['HeroCallFirst']['DrawHero'],
+        read('tbglobal')[0]['HeroCallBase']['NeedItem'],read('tbglobal')[0]['HeroCallBase']['NeedNum'],0]])
 dialogues = []
 for row in read('tbconversation'):
-    if row['GroupID'] not in [3028,3029,3030,3031]:
+    if row['GroupID'] not in [3028,3029,3030,3031,3032,3033,3037]:
         continue
     speaker = 10000000 + row['ID'] * 2
     content = speaker + 1
@@ -50,6 +55,15 @@ for hero_id, actor, task, end in [(129,6,60113,[-24.15,35.3,38.49]),(133,7,60114
 sheet('RecruitHero', [['ID','int'],['ActorID','int'],['TaskID','int'],['NameTextID','int'],['Model','string'],
     ['SkeletonPath','string'],['StartX','float'],['StartY','float'],['StartZ','float'],
     ['EndX','float'],['EndY','float'],['EndZ','float'],['InitialHealthPercent','int'],['InitialGold','int']], hero_rows)
+for hero_id in read('tbglobal')[0]['HeroCallFirst']['Pool']:
+    hero = heroes[hero_id]
+    model = hero['FightModel'][0].split('/')[0]
+    text_id = 307000 + hero_id
+    languages.append([text_id,'TEXT_RECRUIT_HERO_' + str(hero_id),hero['Name']])
+    # No introductory world actor is created for a normal-call candidate.
+    hero_rows.append([hero_id,0,60219,text_id,model,
+        'Assets/Data/Scenes/Town/Spine/' + model + '/Skeleton.asset',
+        0,0,0,0,0,0,100,500000])
 battle = next(row for row in read('tbbattle') if row['ID'] == 101001)
 area = next(row for row in read('tbbattlearea') if row['ID'] == battle['AreaId'])
 feature = next(row for row in read('tbfeatureunlock') if row['ID']['value'] == 1011)
@@ -57,6 +71,9 @@ sheet('BattleEntry', [['ID','int'],['AreaID','int'],['RequiredTaskID','int'],['T
     ['RecommendPower','int'],['TitleTextID','int'],['NameTextID','int'],['DescriptionTextID','int']],
     [[battle['ID'],battle['AreaId'],feature['UnlockNeedCondition'][0]['Value'],60111,battle['RecommendPower'],
       308001,308002,308003]])
+second = next(row for row in read('tbbattle') if row['ID'] == 101002)
+sheets[-1]['rows'].append([second['ID'],second['AreaId'],feature['UnlockNeedCondition'][0]['Value'],
+    60220,second['RecommendPower'],308001,308020,308003])
 languages.extend([[308001,'TEXT_BATTLE_ENTRY_TITLE',battle['SceneName']],
     [308002,'TEXT_BATTLE_ENTRY_NAME',battle['BattleName']],
     [308003,'TEXT_BATTLE_ENTRY_DESCRIPTION',area['AreaDesc']],
@@ -68,8 +85,16 @@ languages.extend([[308001,'TEXT_BATTLE_ENTRY_TITLE',battle['SceneName']],
     [308010,'TEXT_RECRUIT_TALK','对话'],[308011,'TEXT_RECRUIT_RECEIVE','招募'],
     [308012,'TEXT_RECRUIT_HORN','吹响哨子'],[308013,'TEXT_RECRUIT_MISSING','需要残破的狮鹫哨'],
     [308014,'TEXT_RECRUIT_NEXT','点击继续'],[308015,'TEXT_RECRUIT_RETRY','重试'],
-    [308016,'TEXT_RECRUIT_BROTHER','兄弟雷恩'],[308017,'TEXT_RECRUIT_HORN_NPC','狮鹫管理员']])
-sources = [TABLES / (name + '.json') for name in ['tbtask','tbconversation','tbhero','tbbattle','tbbattlearea','tbfeatureunlock']]
+    [308016,'TEXT_RECRUIT_BROTHER','兄弟雷恩'],[308017,'TEXT_RECRUIT_HORN_NPC','狮鹫管理员'],
+    [308020,'TEXT_BATTLE_OLD_ROAD_NAME',second['BattleName']],
+    [308021,'TEXT_RECRUIT_CALL_COST','招募  {0}'],
+    [308022,'TEXT_RECRUIT_CALL_MISSING','狮鹫哨不足'],
+    [308023,'TEXT_RECRUIT_CALL_FIRST_COMPLETE','本章首次招募已完成'],
+    [308024,'TEXT_RECRUIT_CALL_UNAVAILABLE','该招募方式尚未开放'],
+    [308025,'TEXT_RECRUIT_CALL_RESULT','获得英雄：{0}'],
+    [308026,'TEXT_RECRUIT_PIECES','{0}/{1}']])
+sources = [TABLES / (name + '.json') for name in ['tbtask','tbconversation','tbhero','tbherostar','tbitem',
+    'tbbattle','tbbattlearea','tbfeatureunlock','tbglobal']]
 source = dict(sheets=sheets,languages=languages,
     sources=[dict(path=p.relative_to(ROOT).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sources],
     adaptations=['New recruits use the existing local normalized health and starting hero currency model.',

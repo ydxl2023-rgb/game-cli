@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "preparedAtUtc": "2026-12-08T06:44:10.453677+00:00",
+  "scope": "One existing hero 138 as a necessary representative inn service consumer; not a complete exploration system",
+  "workbook": "config/propExploreDispatch.xlsx",
+  "sheet": "ExploreDispatchHero",
+  "operation": "insert",
+  "proposedRow": {
+    "ID": 138,
+    "ActorID": 12,
+    "ReturnX": -19.59,
+    "ReturnY": 35.3,
+    "ReturnZ": -5.33
+  },
+  "existingHeroIDs": [
+    125,
+    129,
+    133
+  ],
+  "expectedHeroIDsAfter": [
+    125,
+    129,
+    133,
+    138
+  ],
+  "expectedSourceRowCount": 7,
+  "baselineSourceSHA256": "543a4eea29616379e48b99afdc7a79463c6a95197d6ba12b077ca53d0b554cf9",
+  "recruitSource": {
+    "path": "config/propRecruit.xlsx",
+    "sha256": "6d53ed1e1e7b2d1cbf00e11e32d66876d892b4f9fbc71338eb0a3c0ea0560879",
+    "rowID": 138,
+    "fieldMapping": {
+      "ActorID": "ActorID",
+      "ReturnX": "EndX",
+      "ReturnY": "EndY",
+      "ReturnZ": "EndZ"
+    },
+    "InitialGold": 0
+  },
+  "preserve": {
+    "MaxHeroes": 6,
+    "nativeMapSlotCount": 6,
+    "InitialPower": 5,
+    "noSettingEdits": true,
+    "noWalletOrInventoryOrSeedEdits": true,
+    "noAdditionalHero139": true,
+    "noChapterConfiguration": true,
+    "soleNativeStamina": "existing dispatch.stamina and staminaCapacity",
+    "solePersonalWallet": "existing heroGoldById[138]",
+    "schemaUnchanged": true,
+    "oldSourceValuesUnchanged": true
+  },
+  "lawfulLowGoldEvidence": {
+    "path": "tools/dungeon-tax-batch/acceptance/NATURAL-C05-LEDGER.json",
+    "sha256": "f2ac0880c31215feff53a5729e5b54757cae4f936b26ea159f78bd0e913fe37f",
+    "actualNetParts": [
+      63,
+      68
+    ],
+    "actualNet": 131,
+    "actualWeaponPayment": 113,
+    "actualPersonalGold": 18,
+    "initialGold": 0,
+    "level11FirstFoodPrice": 22,
+    "grantOrFixtureWalletEditAllowed": false,
+    "limitation": "This preserved historical legal-input evidence must be rechecked against the input actually used by R; this plan changes no save."
+  },
+  "requiredCompanion": "A supplies only the existing map identity dictionary entry for 138; six native slots remain unchanged",
+  "baselineFormalExports": {
+    "ActorConfig.bytes": {
+      "sha256": "2c6827879b39e1986b6acc3b4f9d37ef65a38c1d6f1658becef0cd78af62ead9",
+      "bytes": 519
+    },
+    "BattleEntryConfig.bytes": {
+      "sha256": "733e325168ae3cd5cbba88a8498af39badcfc8f03451fff9823337a73fc1abca",
+      "bytes": 3306
+    },
+    "BlacksmithCostConfig.bytes": {
+      "sha256": "1152d7979dc506b214a0364b8d03e559f6283de59aef3dc66afc3cac06a174e4",
+      "bytes": 3616
+    },
+    "BlacksmithHeroConfig.bytes": {
+      "sha256": "96f2b096f08f3faf14a98a295dee1c10153d0fd743bc4378d867dbe6ccea3f6f",
+      "bytes": 30082
+    },
+    "BlacksmithMaterialConfig.bytes": {
+      "sha256": "cc81591f9c11e7ee1cb9d8e16da19469d87ad4e3224202d484fab912fcf26fff",
+      "bytes": 638
+    },
+    "BlacksmithRecipeConfig.bytes": {
+      "sha256": "9a8f7f91043e6e3cae8ecada69f00c754344b20f530cff9f4d6f210590e5fa7d",
+      "bytes": 4409
+    },
+    "BlacksmithSettingConfig.bytes": {
+      "sha256": "72151dab01994c063c18f0c2a745a11b86324eca1848d649d40899702545cad3",
+      "bytes": 420
+    },
+    "CommonTextConfig.bytes": {
+      "sha256": "a986bdc4694d272ff0c2880a036d33423527066d0b258a7f26cec52a8a374e83",
+      "bytes": 76510
+    },
+    "ExploreDispatchEventConfig.bytes": {
+      "sha256": "4af373c2d1b1015bf3d4c52becca58899fb9bca6a2ecdf16dec9249c018f387f",
+      "bytes": 626
+    },
+    "ExploreDispatchHeroConfig.bytes": {
+      "sha256": "8fc881601572cad0ce1d576ddfb39d14c4e9cde5750597b27e3f9b068a71220a",
+      "bytes": 466
+    },
+    "ExploreDispatchSettingConfig.bytes": {
+      "sha256": "ba8a7aa59566697c606e6ff9e98859fc513d5cb15501940224916d73a25e13cd",
+      "bytes": 502
+    },
+    "ExploreHornSettingConfig.bytes": {
+      "sha256": "42c26c1f1a1a2210110667b65129dba952d58d4e664025c31f7001fe27930139",
+      "bytes": 337
+    },
+    "ExploreJourneyConfig.bytes": {
+      "sha256": "91e0635906a868601d8e4d44739045eb6145b07e5b7f9e97394a1f08b4b544ea",
+      "bytes": 359
+    },
+    "ExploreLevelConfig.bytes": {
+      "sha256": "9ed40e8a7620562042dc23741115fc54dd0ab272770b5f0d4d8b7c72460c2d6c",
+      "bytes": 1225
+    },
+    "ExploreRandomEventConfig.bytes": {
+      "sha256": "c567dceff83b4328564b5d1318e37f5aa9d0094ff80dacbe3be0c9bcb0cdb281",
+      "bytes": 851
+    },
+    "FightLaneConfig.bytes": {
+      "sha256": "0c96c97423a336f3878639e8d630603cf8cab9e832322b05378fbf576b04db83",
+      "bytes": 5884
+    },
+    "FightModelConfig.bytes": {
+      "sha256": "7b02773adaecedac9dc46ed43f2b8951e6a1311203965fd932e50684fa313bf4",
+      "bytes": 40101
+    },
+    "FightPlayConfig.bytes": {
+      "sha256": "07d534b26971c700222bc272a8e3164769db0ed222c3195d340d0b3c19666fc4",
+      "bytes": 15327
+    },
+    "FightRuleConfig.bytes": {
+      "sha256": "d9870666413ce907fde609d9dcf243cf585123d747351f1ade970e413c0276c9",
+      "bytes": 3156
+    },
+    "FightWaveConfig.bytes": {
+      "sha256": "967b59e2433073a39894ef48c75313221874f543c9dce6f159f01063c29da29a",
+      "bytes": 13310
+    },
+    "FunctionSystemConfig.bytes": {
+      "sha256": "8165ecbda7d5ca0df2380a558a28a83f7449e72dc5d3f05ba7fb7225500e467f",
+      "bytes": 1731
+    },
+    "HomeBuildingConditionConfig.bytes": {
+      "sha256": "e581635d9dbd4698834565e8f78cfc3807e757001ebe1d8790adfd3f641fa483",
+      "bytes": 7476
+    },
+    "HomeBuildingConfig.bytes": {
+      "sha256": "ca89c57162e4fa03e401ed0f30db2be593afc518dcdd71aa3d7caf2c9b256b40",
+      "bytes": 782
+    },
+    "HomeBuildingCostConfig.bytes": {
+      "sha256": "130c937129c0dcb53e1d0b657991f99373bd83c5414f2985630c75349dca5f74",
+      "bytes": 50930
+    },
+    "HomeBuildingGoodsConfig.bytes": {
+      "sha256": "24df4c77b3f28d934b60e245944c2a18b0d458b6a76276067547391ce4d8f0ba",
+      "bytes": 450679
+    },
+    "HomeBuildingItemConfig.bytes": {
+      "sha256": "b866d1595cfc863412f21e659454fbe3ccd69a1c2be6a0307aa33d1dcedf3ba8",
+      "bytes": 11046
+    },
+    "HomeBuildingLevelConfig.bytes": {
+      "sha256": "67b1ef9e2b7e4a7f2f50fad93d7c87797c1adc170c9e60b02a8790be71649dde",
+      "bytes": 112626
+    },
+    "HomeHospitalSettingConfig.bytes": {
+      "sha256": "20d0d2038f844fc48b3969cb14f9d07c9c61522cbc84149d790c0d9b109458b2",
+      "bytes": 161
+    },
+    "HomeInnSettingConfig.bytes": {
+      "sha256": "e2bf33f506bac84cbf0593dbaf76590e2c0d8ba1554f1bf69a56799bb336a00f",
+      "bytes": 304
+    },
+    "HomeOpeningConfig.bytes": {
+      "sha256": "12b51f962794e6371e281125082e44cc1dc72193bbe6300a09ca65035b14800d",
+      "bytes": 866
+    },
+    "HomeSettlementConfig.bytes": {
+      "sha256": "9a16d1bb196adecdc554d6ee1143b8a4321112d1388bd5f91d33167d8bdf9781",
+      "bytes": 31328
+    },
+    "HomeTaxSettingConfig.bytes": {
+      "sha256": "71e0038363e6a47f71460428732cef69cc100f3d55ef47f79afc74eec685db53",
+      "bytes": 131
+    },
+    "LanguageConfig.bytes": {
+      "sha256": "9db832aa9c9fb2f0d240378f665003b1321ce30ef3b4a454c01a1683d178b247",
+      "bytes": 92191
+    },
+    "OpeningDialogueConfig.bytes": {
+      "sha256": "84314f11f4aad70bf84e6ee2c36e20c1c44b23364319777228bfa1306697d6f8",
+      "bytes": 366
+    },
+    "OpeningRescueConfig.bytes": {
+      "sha256": "dbe5ccea146f8a77ca8451d232ea8bdf88f0f42707430273b85213ca9e1337b4",
+      "bytes": 2141
+    },
+    "RecruitDialogueConfig.bytes": {
+      "sha256": "b715a4cc3e3d821b8162157da6ce80ce54b37a4cf5bae5644f29e70f6ed3a0b7",
+      "bytes": 3089
+    },
+    "RecruitHeroConfig.bytes": {
+      "sha256": "669ca6d8de1bd983301fa9177ae2ef61511225550a0ec6b329dfcf74ec0a99e0",
+      "bytes": 2640
+    },
+    "RecruitResultConfig.bytes": {
+      "sha256": "2defa8f8df4c86629909eb91699892acc7e7633679eb75bd046f47c739b4f41b",
+      "bytes": 3670
+    },
+    "RecruitStepConfig.bytes": {
+      "sha256": "0efeb10d169cd9e856da1e48dbd67b99c6b958a6bd2e40866fb848c4384e5f42",
+      "bytes": 2847
+    },
+    "SceneConfig.bytes": {
+      "sha256": "ace7c94e06ba789e16e386fd98dbe0ee971e28eb1ca3abfc9f2b3ea1a817f978",
+      "bytes": 414
+    },
+    "ShopGoodsConfig.bytes": {
+      "sha256": "bf11b5e244c7ee8e3e606195b53050d0e412309e2ea1a2d8b8c4051a93907ff5",
+      "bytes": 1046
+    },
+    "ShopSettingConfig.bytes": {
+      "sha256": "5d12f4291e9ceffb24789a72b767d1b02a27c4051006369f449c13ad6e282127",
+      "bytes": 173
+    },
+    "TaskChapterConfig.bytes": {
+      "sha256": "aa38292487fb941c244781c1a8afc92b412eeb57cdcd5c2991c8d173a1056e8f",
+      "bytes": 25017
+    },
+    "TaskConfig.bytes": {
+      "sha256": "42e18f09658f8df579323690bbf4413dc3e6dd35d6a5b47745eeda6186911a94",
+      "bytes": 1140723
+    },
+    "TaskGuideConfig.bytes": {
+      "sha256": "a01165d15be6370c730b96d8b3e963ee0152c284ee175e6ca4f23ddbd8e0835f",
+      "bytes": 536565
+    },
+    "TaskSettingConfig.bytes": {
+      "sha256": "5a0834cc89160dbad50c9369a7df5044a8a50878b1fb869bec05d2b4d702e6fd",
+      "bytes": 279
+    },
+    "TaskUnlockConfig.bytes": {
+      "sha256": "289f6946100baf280f025ac7a8f0025594307f834360dc8fcce367d25c4c441d",
+      "bytes": 2631
+    },
+    "VillageSettingConfig.bytes": {
+      "sha256": "2cb6642d84677452d9a27282955b48ae3c0e633a4dfe4bd678ff151e72bf3d89",
+      "bytes": 459
+    },
+    "VillageTaskConfig.bytes": {
+      "sha256": "04c5a3c64e1c967809415167e50f3dea7931e54299a6fd711154d18a2cb0ce24",
+      "bytes": 973
+    }
+  },
+  "generatedClass": {
+    "path": "client/Assets/Scripts/Config/client/ExploreDispatchHeroConfig.cs",
+    "sha256": "e8d12d7c457f710523fb462e8c63199e425398fc7420f1fff7bd2a9769e9ad68",
+    "expectedByteIdenticalAfterExport": true
+  },
+  "execution": {
+    "dryRunCommand": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "insert",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propExploreDispatch.xlsx",
+      "--sheet",
+      "ExploreDispatchHero",
+      "--header-row",
+      "2",
+      "--values-json",
+      "{\"ID\":138,\"ActorID\":12,\"ReturnX\":-19.59,\"ReturnY\":35.3,\"ReturnZ\":-5.33}",
+      "--dry-run"
+    ],
+    "applyCommand": [
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\UnityCLI\\UnityCLI.exe",
+      "--project",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client",
+      "--format",
+      "json",
+      "excel",
+      "insert",
+      "--file",
+      "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\config\\propExploreDispatch.xlsx",
+      "--sheet",
+      "ExploreDispatchHero",
+      "--header-row",
+      "2",
+      "--values-json",
+      "{\"ID\":138,\"ActorID\":12,\"ReturnX\":-19.59,\"ReturnY\":35.3,\"ReturnZ\":-5.33}"
+    ],
+    "operatedBy": "M only after R returns the shared Editor; B executed neither command"
+  }
+}

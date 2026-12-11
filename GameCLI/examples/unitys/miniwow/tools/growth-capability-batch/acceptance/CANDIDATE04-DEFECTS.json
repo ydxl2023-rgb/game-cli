@@ -1,0 +1,271 @@
+{
+  "candidate": {
+    "sha256": "bce0e99bbfaf1ef2f77c0e61ce88645231da32aaabf091b80a6905e017ebd0af",
+    "files": 6786
+  },
+  "productAcceptancePassed": false,
+  "productDefects": [
+    {
+      "id": "MEDIA-04",
+      "scope": "actual level and horn insufficient TipsBar width/visible layout",
+      "expected": "Source full-width horizontal TipsBar with original background and readable one-line content",
+      "actual": "Native PNGs show vertical characters/no horizontal bar; actual native Text rect width0, xMin=xMax540 and7/8 generated lines",
+      "geometry": [
+        {
+          "page": "UIExploreLevel",
+          "field": {
+            "name": "TransientFeedback",
+            "text": "新生之证不足！",
+            "active": true,
+            "fontSize": 33,
+            "font": "fangzhenglanting",
+            "resizeTextForBestFit": false,
+            "resizeTextMinSize": 10,
+            "resizeTextMaxSize": 40,
+            "generatedFontSize": 33,
+            "generatedVisibleCharacters": 7,
+            "generatedLines": 8,
+            "preferredHeight": 284.0,
+            "preferredWidth": 231.0,
+            "bounds": {
+              "minimum": [
+                540.0,
+                912.0
+              ],
+              "maximum": [
+                540.0,
+                1006.5
+              ],
+              "anchorMin": [
+                0.0,
+                0.0
+              ],
+              "anchorMax": [
+                1.0,
+                1.0
+              ]
+            },
+            "rect": [
+              0.0,
+              94.5
+            ]
+          },
+          "evidence": {
+            "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/027-actual-level-insufficient-after-actual-refusal.json",
+            "sha256": "743fcf6df5cfc877aa0cf12211c338297b5e7744b0c0ba5a1a19651a21bcb2da"
+          }
+        },
+        {
+          "page": "UIExploreHorn",
+          "field": {
+            "name": "TransientFeedback",
+            "text": "永恒晶钻不足",
+            "active": true,
+            "fontSize": 33,
+            "font": "fangzhenglanting",
+            "resizeTextForBestFit": false,
+            "resizeTextMinSize": 10,
+            "resizeTextMaxSize": 40,
+            "generatedFontSize": 33,
+            "generatedVisibleCharacters": 6,
+            "generatedLines": 7,
+            "preferredHeight": 246.0,
+            "preferredWidth": 198.0,
+            "bounds": {
+              "minimum": [
+                540.0,
+                912.0
+              ],
+              "maximum": [
+                540.0,
+                1006.5
+              ],
+              "anchorMin": [
+                0.0,
+                0.0
+              ],
+              "anchorMax": [
+                1.0,
+                1.0
+              ]
+            },
+            "rect": [
+              0.0,
+              94.5
+            ]
+          },
+          "evidence": {
+            "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/036-actual-horn-insufficient-after-actual-refusal.json",
+            "sha256": "7fb0d855b1e32e55019ce9a86ba51fa1d2599884f5feda3c9106e7fd78ea609c"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/028-actual-level-insufficient.png",
+          "sha256": "0c8a1ddff9aa54e9807fc7fd3977768be60963bd2bea1076bedadebad1f3eb4c"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/037-actual-horn-insufficient.png",
+          "sha256": "89e5a24c95316f88badc652f231ee6ef09b540b620c54b8feb4d30a98b84a868"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/022-actual-insufficient-level-horn-forge-hospital-feedback-raw-manifest.json",
+          "sha256": "2b408f4e120ba6da87fe3f2b65f79f98c6c3283a2d1761ea096feebd9fd81fa0"
+        }
+      ]
+    },
+    {
+      "id": "R-C04-TIPS-LAYER",
+      "scope": "actual forge insufficient TipsBar layer",
+      "expectedSortOrder": 503,
+      "actualFirst": {
+        "frame": 412,
+        "expectedSortOrder": 503,
+        "owners": [
+          {
+            "instance": -5281594,
+            "name": "GrowthFeedback",
+            "page": "UIBlacksmith",
+            "active": true,
+            "activeSelf": true,
+            "animatorEnabled": true,
+            "speed": 1.0,
+            "normalizedTime": 0.107676804,
+            "length": 2.0,
+            "controller": "GrowthFeedback",
+            "canvases": [
+              {
+                "overrideSorting": false,
+                "sortingOrder": 2,
+                "enabled": true
+              }
+            ],
+            "graphics": [
+              {
+                "name": "Backing",
+                "raycastTarget": false,
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  0.7
+                ],
+                "text": null
+              },
+              {
+                "name": "TransientFeedback",
+                "raycastTarget": false,
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "text": "升级未完成，请检查升级条件、金币和当前等级"
+              }
+            ]
+          }
+        ]
+      },
+      "actualLast": {
+        "frame": 511,
+        "expectedSortOrder": 503,
+        "owners": [
+          {
+            "instance": -5281594,
+            "name": "GrowthFeedback",
+            "page": "UIBlacksmith",
+            "active": false,
+            "activeSelf": false,
+            "animatorEnabled": false,
+            "speed": 1.0,
+            "normalizedTime": 0.0,
+            "length": 0.0,
+            "controller": "GrowthFeedback",
+            "canvases": [
+              {
+                "overrideSorting": false,
+                "sortingOrder": 503,
+                "enabled": true
+              }
+            ],
+            "graphics": [
+              {
+                "name": "Backing",
+                "raycastTarget": false,
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  0.0
+                ],
+                "text": null
+              },
+              {
+                "name": "TransientFeedback",
+                "raycastTarget": false,
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  0.0
+                ],
+                "text": "升级未完成，请检查升级条件、金币和当前等级"
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "failed original Top+499 sorting contract;2-second completion itself now genuinely observed",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-210209-party-growth-presentation-hero139/actual-forge-insufficient1100-real-feedback-lifecycle.json",
+          "sha256": "e18a77368ecf5bb47e1fed89813c7a668b32e7073ea21d30e6cf7a713e980bb3"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-210209-party-growth-presentation-hero139/005-actual-forge-insufficient1100.png",
+          "sha256": "33dedeb240e06e065b724edfa4e90c97da1cccab3174b96566d9ce7fcdf746ee"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-210209-party-growth-presentation-hero139/002-actual-forge-hospital-refusal-completion-raw-manifest.json",
+          "sha256": "ec1740a2888dc0cd457047d4c5757434f98cff5054a3bf0beb537d2ae4ec6688"
+        }
+      ]
+    }
+  ],
+  "notProductDefects": [
+    {
+      "run": "204310",
+      "issue": "External duplicate capture helper used cache-only GetWidget for noncached page;fixed to actual TryGetWidget"
+    },
+    {
+      "run": "205126",
+      "issue": "Reviewer assumed90frames means post-hide;observed Animator1.007 before next Mono.Update. Fixed to wait actual inactive owner. Kept separate from genuine vertical layout failure."
+    }
+  ],
+  "retainedPassedScopes": [
+    "C04 full named condition visible at1920/2400 full/safe and2160/2340 geometric snapshots",
+    "Actual level/horn refusal economy remained unchanged",
+    "Actual repeated level refusal then normalClose removed tip",
+    "Forge actual2sec transition ended/inactive observed in210209",
+    "Prior valid two-weapon/green/hospital/exploration evidence unchanged by C04"
+  ],
+  "remaining": [
+    "FivePopup actual bounds/static-background visual and borrowed-parent/RT cleanup",
+    "Hospital/green manufacturing Tips actual UI",
+    "Tip normalReturn cleanup",
+    "All five pending capture close actual lifecycle",
+    "Actual CustomEditor Layout/Repaint/metadata stability (tool prepared,not executed)"
+  ],
+  "restoration": {
+    "run": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-210209-party-growth-presentation-hero139",
+    "exact2025Protection": true,
+    "nativeValues": 7,
+    "activeBackup": false,
+    "stoppedUnpaused": true,
+    "candidateChanged": []
+  },
+  "lease": "released to M for confirmed UI fixes",
+  "computerUse": false
+}

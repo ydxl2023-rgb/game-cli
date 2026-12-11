@@ -70,6 +70,14 @@ description: GameCLI Unity C# 开发强制规范。编写、修改或审查本�
 
 rpg3x 已确认目录例外：世界集成统一放 `Systems/World/`，公共基类 `PlayWorld.cs`，每种世界一个子目录如 `World/Home/`；System/Entity 留在所属系统目录。取消 IPlayWorld，保留 PlayWorld。新增世界沿用该目录结构。
 
+## 类型、文件与资产的职责命名
+
+- 自有类型、源码文件和资产按稳定的业务或工具职责命名，禁止用工单编号作为前缀或名称主体，例如 `MW024BattleNumberProbe`、`TASK-123-Health.shader`。工单编号用于任务记录、提交说明、历史证据和报告目录。
+- 本规则同时覆盖运行时代码、`Assets/Editor` 制作/检查/采集工具、长期保留的测试探针和 Shader 等正式资产；不能因处于 Editor、名称含 Probe 或暂未发布而保留工单命名。临时工具完成后清理或归档，转为长期工具时按职责命名。
+- C# 文件名与主要类型名一致，重命名同步更新构造函数、代码引用、反射/CLI 类型字符串、制作与回归脚本及当前使用文档。禁止保留旧工单名的兼容包装类。Unity 资产通过 AssetDatabase/UnityCLI 移动，保留 `.meta` GUID，并核对材质、预制和动态加载引用。
+- 第三方、自动生成源码和不可改写的原包资源保留来源命名；历史原始日志、截图、哈希清单与源码快照保留原样，当前可执行脚本必须更新。不能通过添加自动生成标记或挪入第三方目录规避检查。
+- `verify code` 的 OX031 在整项目自有 Assets 范围检查文件名和 C# 类型声明，包含 Editor、探针及 Shader 文件，指定 `--system` 仍执行。已知工单前缀、排除项和预处理分支边界见[规则说明](../../../clis/code-verify/RULES.md)；是否准确描述职责、其他工单格式及 Shader 内部标识由人工复核。
+
 ## 字段与序列化
 
 - 业务系统之间禁止直接引用具体系统类型，包括字段、属性、局部变量、参数、泛型加载/查询、类型转换和实例/静态方法调用。不得以“使用时查询”或辅助方法包装绕过隔离；跨系统通过约定事件通信，系统装配和加载卸载由统一管理层负责。
@@ -232,7 +240,7 @@ UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
 - `Active()` 负责每次打开时的入场动画、默认页签等展示复位。`Invalidate(entity)` 负责随后可重复执行的数据刷新。两者都应避免重复注册按钮。
 - 需要业务处理的操作用具有业务语义的强类型 `IEvent`，优先通过 `UIWidget.Send` 同步派发，监听器在调用返回前执行。需要延后处理时显式使用 `Post` 入队，监听器在事件循环处理队列时执行。同步监听器如需卸载自身所属系统，通过排队的生命周期请求交由 Master 处理。应用通过 `new ResourceConfigure(adapter)` 向 `UISystem.Startup` 注入 `UISender`，发送端通过 `UIResourceManager.GetSingleton().GetSender()` 读取当前接口，由适配器转交业务事件总线；System 在打开窗口前 `Subscribe<T>`，在 `OnDetive` 先 `UnsubscribeAll()`，空一行再关闭窗口。纯显示交互可在 Widget 内完成。
 - **本系统所有由 UI 发起的业务请求事件类型统一定义在主 UI 源文件**，例如商城主页面、商品卡、购买弹窗的请求均声明于 `Shop/UI/UIShop.cs`。UI 业务请求统一采用 PascalCase 的 `Req<系统名><动作>`，动作使用动词或动宾短语，例如 `ReqShopClose`、`ReqShopSelectProduct`、`ReqShopConfirmPurchase`。声明、发送和订阅使用同一类型，载荷只含处理该操作所需的业务 ID 或值。列表点击在视图将行索引转换成所展示记录的 ID。不要携带 VM、Widget、sender 或回调。领域通知仍由其业务模块定义。
-- UI 请求继承共享的 `UIRequestEvent`（`Systems/Common/UI/UIRequestEvent.cs`）。每次操作新建请求。无参数按钮可直接绑定 `vm.CloseClick = Send<ReqShopClose>;`，带参数操作使用 `Send(new ReqShopSelectProduct { productId = id })`。统一入口按实际 Widget 类型填写 `sourceKey`。基类在创建时记录本地 `Time.frameCount` 到 `createdFrame`，反序列化时保留原值。入队后保持载荷不变。独立交付系统时包含此公共源码依赖，复用工程中已有定义。
+- UI 请求继承共享的 `UIRequestEvent`（`Systems/Common/UI/UIRequestEvent.cs`）。每次操作新建请求。无参数按钮可直接绑定 `vm.CloseClick = Send<ReqShopClose>;`，带参数操作使用 `Send(new ReqShopSelectProduct { productId = id })`。统一入口按实际 Widget 类型填写 `sourceKey`。`createdFrame` 不再是必需字段；没有实际消费者时不补建帧信息。入队后保持载荷不变。独立交付系统时包含此公共源码依赖，复用工程中已有定义。
 - 实体变更后，System 向已打开的 Widget 调用强类型 `Invalidate(entity)`。Widget 将实体投影为文本、列表、图标及状态；重复刷新同一状态不会二次订阅、提交业务、打开页面或重播入场动画。没有业务实体的纯展示控件保留其显示 API。
 - 验收覆盖按钮经事件触发业务、同一状态连续刷新、关闭再打开只响应一次。检查 System 和子窗口同时满足规则。
 

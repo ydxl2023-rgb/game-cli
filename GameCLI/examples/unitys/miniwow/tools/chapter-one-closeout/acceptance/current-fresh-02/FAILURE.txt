@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 268, in scenario
+    self.route()
+    ~~~~~~~~~~^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 161, in route
+    self.claim(60001)
+    ~~~~~~~~~~^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 86, in claim
+    self.click("TaskClick")
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_chapter.py", line 27, in click
+    self.wait(lambda: self.press(name), "visible hit-tested " + name, timeout=45)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\chapter-one-closeout\acceptance\run_battle.py", line 184, in wait
+    raise RuntimeError("Timed out: " + description)
+RuntimeError: Timed out: visible hit-tested TaskClick

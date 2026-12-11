@@ -1,0 +1,3176 @@
+{
+  "scope": "Bounded offline C original input preparation only; no runtime, formal scene or economy implementation",
+  "inputs": [
+    {
+      "path": "research/config-study/tables/tbbattle.json",
+      "sha256": "a081ce415888441b6b1d59815b005524e00bf97b0b7d4f079c08bd00971757b2"
+    },
+    {
+      "path": "research/config-study/tables/tbmonster.json",
+      "sha256": "56baa43d17924095bd69b5c038bb72acfe9a577e39f2508c3b97f2bafeffaf3c"
+    },
+    {
+      "path": "research/config-study/tables/tbmonstergroup.json",
+      "sha256": "473489ce753db97ae2b221ea7242a5e5a6f26eee08b4bca1f35bb7359dff65ab"
+    },
+    {
+      "path": "research/config-study/tables/tbskillplay.json",
+      "sha256": "04030228038541827c2e0faec5dabb0ec802c5e959e645b8d641f7b6c86b6e38"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightModelConfig.bytes",
+      "sha256": "59f25ae14f41af2dda9b3a2fcb3bad82ca37c41b5a13e6cef00b58ee4c49660c"
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/FightPlayConfig.bytes",
+      "sha256": "07d534b26971c700222bc272a8e3164769db0ed222c3195d340d0b3c19666fc4"
+    },
+    {
+      "path": "client/Assets/Data/Scenes/FirstBattle/map_0.prefab",
+      "sha256": "348bbb6e7c6d100c2225b553c60079ab4cbc8026d229979e0ba191d785fc3118"
+    }
+  ],
+  "bundles": [
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/recovery/research/downloaded-bundles/assets_data_models_room_1f784f05c2a5d9f6ab0f664b90332c36.bundle",
+      "sha256": "dd87d1504c1cccc8cdde1d0aa9ff1d59f6ca0644d2fab47a4f4321445636e1f6",
+      "bytes": 80694,
+      "url": "https://res-xqsccc.hy11g.com/WeChat_106_Release/StreamingAssets/assets_data_models_room_1f784f05c2a5d9f6ab0f664b90332c36.bundle",
+      "manifestSha256": "eaa96b988119465bf172a0527f3317897e44348f53c03c4461aefb1d831996c7",
+      "md5": "1f784f05c2a5d9f6ab0f664b90332c36",
+      "crc": "d447a1d3",
+      "unityCrc": 64794795,
+      "expectedBytes": 80694
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/recovery/research/downloaded-bundles/assets_data_models_room_material_57a8ca212bc066b0abaa28944e6af372.bundle",
+      "sha256": "ac0582048c018034579c343d735a4628e44c2483a87e145348f85ce9290e8939",
+      "bytes": 5302,
+      "url": "https://res-xqsccc.hy11g.com/WeChat_106_Release/StreamingAssets/assets_data_models_room_material_57a8ca212bc066b0abaa28944e6af372.bundle",
+      "manifestSha256": "eaa96b988119465bf172a0527f3317897e44348f53c03c4461aefb1d831996c7",
+      "md5": "57a8ca212bc066b0abaa28944e6af372",
+      "crc": "39935d64",
+      "unityCrc": 751399192,
+      "expectedBytes": 5302
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/recovery/research/downloaded-bundles/assets_data_models_room_mesh_07194afbe3b0de88ae3c1970d2278619.bundle",
+      "sha256": "ae0c67cb787c7b270db9de0d7fa4dffbcf44a14f7cee95b6d67d987b1dd2fa69",
+      "bytes": 104337,
+      "url": "https://res-xqsccc.hy11g.com/WeChat_106_Release/StreamingAssets/assets_data_models_room_mesh_07194afbe3b0de88ae3c1970d2278619.bundle",
+      "manifestSha256": "eaa96b988119465bf172a0527f3317897e44348f53c03c4461aefb1d831996c7",
+      "md5": "07194afbe3b0de88ae3c1970d2278619",
+      "crc": "d8f2030f",
+      "unityCrc": 4292250083,
+      "expectedBytes": 104337
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/recovery/research/downloaded-bundles/assets_data_models_room_textures_46ee476e3c6e3138363d5bf028fbad98.bundle",
+      "sha256": "ad4dcaa572ada1dff6f63aedbcac44ad8353f50e062aed29e5325fbaeb7cfda5",
+      "bytes": 5607911,
+      "url": "https://res-xqsccc.hy11g.com/WeChat_106_Release/StreamingAssets/assets_data_models_room_textures_46ee476e3c6e3138363d5bf028fbad98.bundle",
+      "manifestSha256": "eaa96b988119465bf172a0527f3317897e44348f53c03c4461aefb1d831996c7",
+      "md5": "46ee476e3c6e3138363d5bf028fbad98",
+      "crc": "e750e3f8",
+      "unityCrc": 3486576306,
+      "expectedBytes": 5607911
+    },
+    {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/recovery/research/downloaded-bundles/unityshaders_a2b76bb03c63e5a4a0d4eb242a8bea75.bundle",
+      "sha256": "a1a947bd5f339ba8959ed3a3e2a21ab6606c35d219edbe2ea388dc6f6b89a4cb",
+      "bytes": 80350,
+      "url": "https://res-xqsccc.hy11g.com/WeChat_106_Release/StreamingAssets/unityshaders_a2b76bb03c63e5a4a0d4eb242a8bea75.bundle",
+      "manifestSha256": "eaa96b988119465bf172a0527f3317897e44348f53c03c4461aefb1d831996c7",
+      "md5": "a2b76bb03c63e5a4a0d4eb242a8bea75",
+      "crc": "c9df1228",
+      "unityCrc": 594312969,
+      "expectedBytes": 80350
+    }
+  ],
+  "root": {
+    "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+    "pathId": "-8767128742864266561",
+    "type": "GameObject",
+    "rawInput": {
+      "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--8767128742864266561.serialized.bin",
+      "sha256": "b156ca80488c7625cb94ded39497c0f6ac417a96b4431c607684b0955d0330e5"
+    },
+    "container": "assets/data/models/room/map_11.prefab"
+  },
+  "nodes": [
+    {
+      "path": "/map_11",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "-8767128742864266561",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--8767128742864266561.serialized.bin",
+          "sha256": "b156ca80488c7625cb94ded39497c0f6ac417a96b4431c607684b0955d0330e5"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "-4576345590670338120",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--4576345590670338120.serialized.bin",
+          "sha256": "20de88dde57b627e1f62c8e59366a82f51ecca43a5a734b367f8e92caeaf6508"
+        }
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "active": true,
+      "components": []
+    },
+    {
+      "path": "/map_11/rooms",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "977603104324195588",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-977603104324195588.serialized.bin",
+          "sha256": "c9132e99caa220390c816199c313517a67b4178237698e39a76c9f9cb4cf11cd"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "1089436997022285148",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-1089436997022285148.serialized.bin",
+          "sha256": "b6791920a23085a440832e7171ade8cf306e77db79ec89f3ededf9ccc2b22168"
+        }
+      },
+      "position": {
+        "x": 0.0,
+        "y": -0.20000000298023224,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "active": true,
+      "components": []
+    },
+    {
+      "path": "/map_11/rooms/0",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "-5602491845584391719",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--5602491845584391719.serialized.bin",
+          "sha256": "0ed726bb03f57fe05cb30ed6bd9042ed30138598412597a6d8bd4eedbf9470e5"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "-2623878778317290724",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--2623878778317290724.serialized.bin",
+          "sha256": "66848e43b344e312170755b27c08e778c37d1f061f3fe4686d1336112099f9f6"
+        }
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "active": true,
+      "components": []
+    },
+    {
+      "path": "/map_11/rooms/0/Object007",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "3384345252535712999",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-3384345252535712999.serialized.bin",
+          "sha256": "22db6efe7b8227226324156fa9564d2ad32b36be19ce718dc6902e5e85d7d63c"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "-2043627319305422411",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--2043627319305422411.serialized.bin",
+          "sha256": "17134ae77548f1aebb8e46357bfc94c075ffd3a3fcbb31d708e3b9234634e907"
+        }
+      },
+      "position": {
+        "x": 92.5999984741211,
+        "y": -1.4050999879837036,
+        "z": -0.6000000238418579
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": 1.0,
+        "z": -0.0,
+        "w": 0.0
+      },
+      "scale": {
+        "x": 2.0,
+        "y": 2.2897253036499023,
+        "z": 2.0
+      },
+      "active": true,
+      "components": [
+        {
+          "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+          "pathId": "-6096257304620269712",
+          "type": "MeshFilter",
+          "rawInput": {
+            "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--6096257304620269712.serialized.bin",
+            "sha256": "640797803331fcfc89def53264febd4c6e7ff669a8a68a0f936c76cc6c5e5187"
+          },
+          "mesh": {
+            "cab": "CAB-e520fd971e9eb52947f5e3e1badb1c62",
+            "pathId": "-5537321161920152863",
+            "name": "Object007"
+          }
+        },
+        {
+          "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+          "pathId": "2621932080168452824",
+          "type": "MeshRenderer",
+          "rawInput": {
+            "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-2621932080168452824.serialized.bin",
+            "sha256": "da8b498b69e4ace7efdd895ca6fcdec0df43ae6d0b3ab278184e279e576e6512"
+          },
+          "renderState": {
+            "m_Enabled": true,
+            "m_CastShadows": 1,
+            "m_ReceiveShadows": 1,
+            "m_SortingLayerID": 0,
+            "m_SortingOrder": 0
+          },
+          "materials": [
+            {
+              "cab": "CAB-2def7b5cf28f403deb7cb81488f3b0c6",
+              "pathId": "-6926401812868125129",
+              "type": "Material",
+              "rawInput": {
+                "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-2def7b5cf28f403deb7cb81488f3b0c6--6926401812868125129.serialized.bin",
+                "sha256": "98a5fb849b55ad9e8fc32967ba19544deffc59d67821a7a0d2a5c083243a695b"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/map_11/rooms/0/Object006",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "5301125496677156851",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-5301125496677156851.serialized.bin",
+          "sha256": "e7fa3be8eb84dc07bd55a245866a2ae5558875c735e8c6052e3d18bc48b1d770"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "4828006241590855072",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-4828006241590855072.serialized.bin",
+          "sha256": "cdba574d5fc12387c78a83b83f4a01b4f30fa37c58e1022bb4d6e29d4dd14793"
+        }
+      },
+      "position": {
+        "x": 92.5999984741211,
+        "y": -2.2955000400543213,
+        "z": -14.100000381469727
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": 1.0,
+        "z": -0.0,
+        "w": 0.0
+      },
+      "scale": {
+        "x": 2.0,
+        "y": 2.2897253036499023,
+        "z": 2.0
+      },
+      "active": true,
+      "components": [
+        {
+          "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+          "pathId": "-8794032879970747029",
+          "type": "MeshFilter",
+          "rawInput": {
+            "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--8794032879970747029.serialized.bin",
+            "sha256": "250ae832a71731e3d4410c9a6e9438d20c749ab52f5590508206700302ce4aaf"
+          },
+          "mesh": {
+            "cab": "CAB-e520fd971e9eb52947f5e3e1badb1c62",
+            "pathId": "5253101240187204616",
+            "name": "Object006"
+          }
+        },
+        {
+          "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+          "pathId": "2787853615746016592",
+          "type": "MeshRenderer",
+          "rawInput": {
+            "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-2787853615746016592.serialized.bin",
+            "sha256": "1d54bb2b55cbe9dd3559c8dee6584726b15267ef07847ebb3b0e4201842042bd"
+          },
+          "renderState": {
+            "m_Enabled": true,
+            "m_CastShadows": 1,
+            "m_ReceiveShadows": 1,
+            "m_SortingLayerID": 0,
+            "m_SortingOrder": 15
+          },
+          "materials": [
+            {
+              "cab": "CAB-2def7b5cf28f403deb7cb81488f3b0c6",
+              "pathId": "-6926401812868125129",
+              "type": "Material",
+              "rawInput": {
+                "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-2def7b5cf28f403deb7cb81488f3b0c6--6926401812868125129.serialized.bin",
+                "sha256": "98a5fb849b55ad9e8fc32967ba19544deffc59d67821a7a0d2a5c083243a695b"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/map_11/rooms/1",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "-5759698744438900996",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--5759698744438900996.serialized.bin",
+          "sha256": "6cbda9bdef2dcf264e3917e565fb19d4d0ba44e246db8d2f348090bef1c3c390"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "1783885890802632724",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-1783885890802632724.serialized.bin",
+          "sha256": "b7c40ad4bc55eb3501b699ff9554fc4fb2b97e67f65ecd95ed6ab4b88e51cbab"
+        }
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "active": true,
+      "components": []
+    },
+    {
+      "path": "/map_11/rooms/1/Object008",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "1552186663778435765",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-1552186663778435765.serialized.bin",
+          "sha256": "dcce05bd29868f49f2368c3ea435dfc344a2266802ac61edb7e250962ac8d6b1"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "-6309395666893789565",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--6309395666893789565.serialized.bin",
+          "sha256": "7193de854a7c1f06e5d3ad46d2289f58cd91f004d20bc918245abeb17c8ef276"
+        }
+      },
+      "position": {
+        "x": 92.52999877929688,
+        "y": 1.2474000453948975,
+        "z": 2.950000047683716
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": 1.0,
+        "z": -0.0,
+        "w": 0.0
+      },
+      "scale": {
+        "x": 1.9983999729156494,
+        "y": 2.2897253036499023,
+        "z": 2.0
+      },
+      "active": true,
+      "components": [
+        {
+          "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+          "pathId": "8685518057296790244",
+          "type": "MeshFilter",
+          "rawInput": {
+            "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-8685518057296790244.serialized.bin",
+            "sha256": "ab5401f3c14f88bbee1c943d2e0ea6732c826119dac23764b9184bb280b865da"
+          },
+          "mesh": {
+            "cab": "CAB-e520fd971e9eb52947f5e3e1badb1c62",
+            "pathId": "6385558822297126167",
+            "name": "Object008"
+          }
+        },
+        {
+          "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+          "pathId": "1646342209193339599",
+          "type": "MeshRenderer",
+          "rawInput": {
+            "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-1646342209193339599.serialized.bin",
+            "sha256": "d990520a8ca21ed1e4204bc146114180ce3392961a3ff0115b54c7633f58de6f"
+          },
+          "renderState": {
+            "m_Enabled": true,
+            "m_CastShadows": 1,
+            "m_ReceiveShadows": 1,
+            "m_SortingLayerID": 0,
+            "m_SortingOrder": 0
+          },
+          "materials": [
+            {
+              "cab": "CAB-2def7b5cf28f403deb7cb81488f3b0c6",
+              "pathId": "-6926401812868125129",
+              "type": "Material",
+              "rawInput": {
+                "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-2def7b5cf28f403deb7cb81488f3b0c6--6926401812868125129.serialized.bin",
+                "sha256": "98a5fb849b55ad9e8fc32967ba19544deffc59d67821a7a0d2a5c083243a695b"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/map_11/rooms/2",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "-182311432707049547",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--182311432707049547.serialized.bin",
+          "sha256": "aa3a829f6b3d8fee3129f76386e08fbe714ec1930daba25c89df97adb2942e74"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "789616010423806267",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-789616010423806267.serialized.bin",
+          "sha256": "d217ea13a09b4559c9b434ca30954745e92c60535cc045c3f2e6ece05828aa68"
+        }
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "active": true,
+      "components": []
+    },
+    {
+      "path": "/map_11/rooms/2/Object009",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "7562160189310579023",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-7562160189310579023.serialized.bin",
+          "sha256": "1095c05d4c8d7af3b7306f11e4f5601c2d0258fcc66310c8be35b279230d9a35"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "3613617377268908916",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-3613617377268908916.serialized.bin",
+          "sha256": "972aa7d8a889724d0807cf19fc0c35ea23b8043bfb52a1424e397cd68cb3474d"
+        }
+      },
+      "position": {
+        "x": 92.48999786376953,
+        "y": 1.4387999773025513,
+        "z": 8.020000457763672
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": 1.0,
+        "z": -0.0,
+        "w": 0.0
+      },
+      "scale": {
+        "x": 1.9975999593734741,
+        "y": 2.2897253036499023,
+        "z": 2.0
+      },
+      "active": true,
+      "components": [
+        {
+          "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+          "pathId": "8762428326184640186",
+          "type": "MeshFilter",
+          "rawInput": {
+            "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-8762428326184640186.serialized.bin",
+            "sha256": "1db3b363f2280f8d980f98b47925374b4fd8539c16dcea6d896a605f79e69eef"
+          },
+          "mesh": {
+            "cab": "CAB-e520fd971e9eb52947f5e3e1badb1c62",
+            "pathId": "-8408750729357377586",
+            "name": "Object009"
+          }
+        },
+        {
+          "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+          "pathId": "2865802078040240046",
+          "type": "MeshRenderer",
+          "rawInput": {
+            "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-2865802078040240046.serialized.bin",
+            "sha256": "3c3b08eb99930bf7f18e8291d870b62853006966a46377a68c69d8a971ee8e36"
+          },
+          "renderState": {
+            "m_Enabled": true,
+            "m_CastShadows": 1,
+            "m_ReceiveShadows": 1,
+            "m_SortingLayerID": 0,
+            "m_SortingOrder": 0
+          },
+          "materials": [
+            {
+              "cab": "CAB-2def7b5cf28f403deb7cb81488f3b0c6",
+              "pathId": "-6926401812868125129",
+              "type": "Material",
+              "rawInput": {
+                "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-2def7b5cf28f403deb7cb81488f3b0c6--6926401812868125129.serialized.bin",
+                "sha256": "98a5fb849b55ad9e8fc32967ba19544deffc59d67821a7a0d2a5c083243a695b"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/map_11/up",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "-6041002114586990840",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--6041002114586990840.serialized.bin",
+          "sha256": "fba6bcead10707f6c9e31a688f6a315358e732756703ac533c9f27f481fa3138"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "3030579564430068123",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-3030579564430068123.serialized.bin",
+          "sha256": "18769d3b8f403d5d6d7804023e3eab7904a103e316c70576f83834fd3c0a658f"
+        }
+      },
+      "position": {
+        "x": 0.0,
+        "y": 2.446000099182129,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "active": true,
+      "components": []
+    },
+    {
+      "path": "/map_11/down",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "3829551318033393351",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-3829551318033393351.serialized.bin",
+          "sha256": "4ff7469cc73543c7156a44ae20d3df76a21d6626fbce3d4264d27e0a522e5709"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "-9039514949421360790",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--9039514949421360790.serialized.bin",
+          "sha256": "7f7d73a5cb4610b83b7ae75f6083d19220a5ebe9d63c4d5b6b1248681e8bd1f2"
+        }
+      },
+      "position": {
+        "x": 0.0,
+        "y": -2.4549999237060547,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "active": true,
+      "components": []
+    },
+    {
+      "path": "/map_11/team_0",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "7345857904777019349",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-7345857904777019349.serialized.bin",
+          "sha256": "241cdfb4dddca421b1ba7b4cfe67f36f6c5ea49ae8faabb3de79701ae0d941f0"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "-8900383612792962056",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663--8900383612792962056.serialized.bin",
+          "sha256": "321651ef17c03e240ee77b61a0d88f4249c86ad9c4165c120f417074065ca5cd"
+        }
+      },
+      "position": {
+        "x": -5.199999809265137,
+        "y": -1.7799999713897705,
+        "z": -1.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "active": true,
+      "components": []
+    },
+    {
+      "path": "/map_11/team_1",
+      "gameObject": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "9168478146538279388",
+        "type": "GameObject",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-9168478146538279388.serialized.bin",
+          "sha256": "8826195bed72c8522df061d96dfe18cb2cc9e3655b0610ec79353d4f3d718ec7"
+        }
+      },
+      "transform": {
+        "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+        "pathId": "6559989826888139509",
+        "type": "Transform",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e41b3ed289630a6e36617ff06162c663-6559989826888139509.serialized.bin",
+          "sha256": "7670cb190c452a58f9720bfb82dc6d459599deaaa53cd8f0ce580693ae7bd4a7"
+        }
+      },
+      "position": {
+        "x": -3.200000047683716,
+        "y": -1.7799999713897705,
+        "z": -1.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": 1.0,
+        "z": -0.0,
+        "w": 0.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "active": true,
+      "components": []
+    }
+  ],
+  "meshes": [
+    {
+      "cab": "CAB-e520fd971e9eb52947f5e3e1badb1c62",
+      "pathId": "-5537321161920152863",
+      "type": "Mesh",
+      "rawInput": {
+        "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e520fd971e9eb52947f5e3e1badb1c62--5537321161920152863.serialized.bin",
+        "sha256": "dcdb51bd9d7998371a9a6d0dabd3423db96067276ed78cf0596df63b5c991fd7"
+      },
+      "name": "Object007",
+      "vertexCount": 4,
+      "subMeshCount": 1,
+      "localBounds": {
+        "m_Center": {
+          "x": 25.622608184814453,
+          "y": 0.7158029079437256,
+          "z": 0.0
+        },
+        "m_Extent": {
+          "x": 25.622604370117188,
+          "y": 1.1645656824111938,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "cab": "CAB-e520fd971e9eb52947f5e3e1badb1c62",
+      "pathId": "5253101240187204616",
+      "type": "Mesh",
+      "rawInput": {
+        "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e520fd971e9eb52947f5e3e1badb1c62-5253101240187204616.serialized.bin",
+        "sha256": "ab4ea73fb3fb60178d2068e8ebe01274d9a00ed1845ed3bec61e1627f532bb77"
+      },
+      "name": "Object006",
+      "vertexCount": 4,
+      "subMeshCount": 1,
+      "localBounds": {
+        "m_Center": {
+          "x": 25.622608184814453,
+          "y": 0.2743740677833557,
+          "z": 0.0
+        },
+        "m_Extent": {
+          "x": 25.622604370117188,
+          "y": 0.33483976125717163,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "cab": "CAB-e520fd971e9eb52947f5e3e1badb1c62",
+      "pathId": "6385558822297126167",
+      "type": "Mesh",
+      "rawInput": {
+        "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e520fd971e9eb52947f5e3e1badb1c62-6385558822297126167.serialized.bin",
+        "sha256": "ca97381ce7287e9fa3f397b3e49fc8669beb05ff6a010f51defd0d23d21c1e96"
+      },
+      "name": "Object008",
+      "vertexCount": 4,
+      "subMeshCount": 1,
+      "localBounds": {
+        "m_Center": {
+          "x": 25.622608184814453,
+          "y": 0.24187162518501282,
+          "z": 0.0
+        },
+        "m_Extent": {
+          "x": 25.622604370117188,
+          "y": 0.46268340945243835,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "cab": "CAB-e520fd971e9eb52947f5e3e1badb1c62",
+      "pathId": "-8408750729357377586",
+      "type": "Mesh",
+      "rawInput": {
+        "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-e520fd971e9eb52947f5e3e1badb1c62--8408750729357377586.serialized.bin",
+        "sha256": "6203473e2d7117e4c67e5eb96f8f89a5282576cd5381ff5730cd01f3caf32c6c"
+      },
+      "name": "Object009",
+      "vertexCount": 4,
+      "subMeshCount": 1,
+      "localBounds": {
+        "m_Center": {
+          "x": 25.622608184814453,
+          "y": 0.08895570039749146,
+          "z": 0.0
+        },
+        "m_Extent": {
+          "x": 25.622604370117188,
+          "y": 0.6159930229187012,
+          "z": 0.0
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "cab": "CAB-2def7b5cf28f403deb7cb81488f3b0c6",
+      "pathId": "-6926401812868125129",
+      "type": "Material",
+      "rawInput": {
+        "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-2def7b5cf28f403deb7cb81488f3b0c6--6926401812868125129.serialized.bin",
+        "sha256": "98a5fb849b55ad9e8fc32967ba19544deffc59d67821a7a0d2a5c083243a695b"
+      },
+      "name": "battle-9",
+      "source": {
+        "m_Name": "battle-9",
+        "m_Shader": {
+          "m_FileID": 1,
+          "m_PathID": 1675720262821590351
+        },
+        "m_ValidKeywords": [
+          "_LIT_UNLIT"
+        ],
+        "m_InvalidKeywords": [
+          "__ZWRITE_ON"
+        ],
+        "m_LightmapFlags": 4,
+        "m_EnableInstancingVariants": false,
+        "m_DoubleSidedGI": true,
+        "m_CustomRenderQueue": 3000,
+        "stringTagMap": [
+          [
+            "RenderType",
+            "Transparent"
+          ]
+        ],
+        "disabledShaderPasses": [],
+        "m_SavedProperties": {
+          "m_TexEnvs": [
+            [
+              "_AnimMap",
+              {
+                "m_Texture": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "m_Scale": {
+                  "x": 1.0,
+                  "y": 1.0
+                },
+                "m_Offset": {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              }
+            ],
+            [
+              "_BaseMap",
+              {
+                "m_Texture": {
+                  "m_FileID": 2,
+                  "m_PathID": 5912878297220092523
+                },
+                "m_Scale": {
+                  "x": 1.0,
+                  "y": 1.0
+                },
+                "m_Offset": {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              }
+            ],
+            [
+              "_BumpMap",
+              {
+                "m_Texture": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "m_Scale": {
+                  "x": 1.0,
+                  "y": 1.0
+                },
+                "m_Offset": {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              }
+            ],
+            [
+              "_ClosedLightNightMap",
+              {
+                "m_Texture": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "m_Scale": {
+                  "x": 1.0,
+                  "y": 1.0
+                },
+                "m_Offset": {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              }
+            ],
+            [
+              "_DissolveNoiseTex",
+              {
+                "m_Texture": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "m_Scale": {
+                  "x": 1.0,
+                  "y": 1.0
+                },
+                "m_Offset": {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              }
+            ],
+            [
+              "_MainTex",
+              {
+                "m_Texture": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "m_Scale": {
+                  "x": 1.0,
+                  "y": 0.9900000095367432
+                },
+                "m_Offset": {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              }
+            ],
+            [
+              "_NightMap",
+              {
+                "m_Texture": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "m_Scale": {
+                  "x": 1.0,
+                  "y": 1.0
+                },
+                "m_Offset": {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              }
+            ],
+            [
+              "_OpenedLightNightMap",
+              {
+                "m_Texture": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "m_Scale": {
+                  "x": 1.0,
+                  "y": 1.0
+                },
+                "m_Offset": {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              }
+            ],
+            [
+              "_RampTex",
+              {
+                "m_Texture": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "m_Scale": {
+                  "x": 1.0,
+                  "y": 1.0
+                },
+                "m_Offset": {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              }
+            ]
+          ],
+          "m_Ints": [],
+          "m_Floats": [
+            [
+              "_AnimFrame",
+              0.0
+            ],
+            [
+              "_BumpScale",
+              1.0
+            ],
+            [
+              "_ColorMask",
+              15.0
+            ],
+            [
+              "_ColorMaskA",
+              1.0
+            ],
+            [
+              "_ColorMaskB",
+              1.0
+            ],
+            [
+              "_ColorMaskG",
+              1.0
+            ],
+            [
+              "_ColorMaskR",
+              1.0
+            ],
+            [
+              "_Cull",
+              2.0
+            ],
+            [
+              "_Cutoff",
+              0.5
+            ],
+            [
+              "_DetailNormalMapScale",
+              1.0
+            ],
+            [
+              "_DissolveEdge",
+              0.20000000298023224
+            ],
+            [
+              "_DissolveValue",
+              1.0
+            ],
+            [
+              "_DissolveWidth",
+              1.4199999570846558
+            ],
+            [
+              "_DstAlphaBlend",
+              1.0
+            ],
+            [
+              "_DstBlend",
+              0.0
+            ],
+            [
+              "_DstColorBlend",
+              10.0
+            ],
+            [
+              "_EnableDayNight",
+              0.0
+            ],
+            [
+              "_EnableDissolve",
+              0.0
+            ],
+            [
+              "_EnableEnvLight",
+              0.0
+            ],
+            [
+              "_EnableFog",
+              0.0
+            ],
+            [
+              "_EnableGPUSkin",
+              0.0
+            ],
+            [
+              "_EnableScreenShadow",
+              0.0
+            ],
+            [
+              "_EnableStencil",
+              0.0
+            ],
+            [
+              "_EnableSwing",
+              0.0
+            ],
+            [
+              "_Glitter",
+              0.0
+            ],
+            [
+              "_GlossMapScale",
+              1.0
+            ],
+            [
+              "_Glossiness",
+              0.5
+            ],
+            [
+              "_GlossyReflections",
+              1.0
+            ],
+            [
+              "_GroundHeight",
+              0.0010000000474974513
+            ],
+            [
+              "_LitType",
+              1.0
+            ],
+            [
+              "_Metallic",
+              0.0
+            ],
+            [
+              "_Mode",
+              0.0
+            ],
+            [
+              "_NightAmount",
+              0.0
+            ],
+            [
+              "_OcclusionStrength",
+              1.0
+            ],
+            [
+              "_OutlineWidth",
+              0.0
+            ],
+            [
+              "_Parallax",
+              0.019999999552965164
+            ],
+            [
+              "_QueueOffset",
+              0.0
+            ],
+            [
+              "_SmoothnessTextureChannel",
+              0.0
+            ],
+            [
+              "_SpecularHighlights",
+              1.0
+            ],
+            [
+              "_SrcAlphaBlend",
+              0.0
+            ],
+            [
+              "_SrcBlend",
+              1.0
+            ],
+            [
+              "_SrcColorBlend",
+              5.0
+            ],
+            [
+              "_StencilComp",
+              8.0
+            ],
+            [
+              "_StencilFail",
+              0.0
+            ],
+            [
+              "_StencilID",
+              0.0
+            ],
+            [
+              "_StencilPass",
+              0.0
+            ],
+            [
+              "_StencilReadMask",
+              255.0
+            ],
+            [
+              "_StencilWriteMask",
+              255.0
+            ],
+            [
+              "_StencilZFail",
+              0.0
+            ],
+            [
+              "_Surface",
+              2.0
+            ],
+            [
+              "_SwingFrequency",
+              0.0
+            ],
+            [
+              "_SwingStrength",
+              0.0
+            ],
+            [
+              "_UVSec",
+              0.0
+            ],
+            [
+              "_ZTest",
+              4.0
+            ],
+            [
+              "_ZWrite",
+              0.0
+            ],
+            [
+              "__DstAlphaBlend",
+              1.0
+            ],
+            [
+              "__DstColorBlend",
+              10.0
+            ],
+            [
+              "__SrcAlphaBlend",
+              0.0
+            ],
+            [
+              "__SrcColorBlend",
+              5.0
+            ],
+            [
+              "__StencilComp",
+              8.0
+            ],
+            [
+              "__StencilFail",
+              0.0
+            ],
+            [
+              "__StencilID",
+              0.0
+            ],
+            [
+              "__StencilPass",
+              0.0
+            ],
+            [
+              "__StencilReadMask",
+              255.0
+            ],
+            [
+              "__StencilWriteMask",
+              255.0
+            ],
+            [
+              "__StencilZFail",
+              0.0
+            ],
+            [
+              "__ZWrite",
+              1.0
+            ]
+          ],
+          "m_Colors": [
+            [
+              "_Color",
+              {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              }
+            ],
+            [
+              "_DissolveColor",
+              {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              }
+            ],
+            [
+              "_EmissionColor",
+              {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              }
+            ],
+            [
+              "_OutlineColor",
+              {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              }
+            ],
+            [
+              "_ShadowColor",
+              {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              }
+            ],
+            [
+              "_ShadowDirection",
+              {
+                "r": -1.0,
+                "g": -1.0,
+                "b": -1.0,
+                "a": 1.0
+              }
+            ]
+          ]
+        },
+        "m_BuildTextureStacks": []
+      },
+      "shader": {
+        "cab": "CAB-b58404befc9f38f1a4ac4acc500b4281",
+        "pathId": "1675720262821590351",
+        "type": "Shader",
+        "rawInput": {
+          "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-b58404befc9f38f1a4ac4acc500b4281-1675720262821590351.serialized.bin",
+          "sha256": "8366374da6a1e9c646307f2b8558bfc42e04a9d272cc4f341eabd42dc6229b32"
+        }
+      },
+      "textures": [
+        {
+          "property": "_BaseMap",
+          "cab": "CAB-397ac9d0c0664b9c4288410d89914f53",
+          "pathId": "5912878297220092523",
+          "name": "rm5",
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "cab": "CAB-397ac9d0c0664b9c4288410d89914f53",
+      "pathId": "5912878297220092523",
+      "type": "Texture2D",
+      "rawInput": {
+        "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-397ac9d0c0664b9c4288410d89914f53-5912878297220092523.serialized.bin",
+        "sha256": "44e66cac44b65e197caf433fe71773df74e9655e1f8011a192a30c945f91eacc"
+      },
+      "name": "rm5",
+      "width": 1024,
+      "height": 1024,
+      "textureFormat": 51,
+      "mipCount": 1,
+      "colorSpace": 1,
+      "sampler": {
+        "m_FilterMode": 1,
+        "m_Aniso": 1,
+        "m_MipBias": 0.0,
+        "m_WrapU": 0,
+        "m_WrapV": 0,
+        "m_WrapW": 0
+      },
+      "existingOriginalImage": {
+        "path": "extracted-resources/assets/data/models/room/textures/rm5.png",
+        "sha256": "0d163d786bd00633e59d8e9e1951c578a2453ef168fd300d3b902dfb9d13d566"
+      },
+      "installedCandidates": []
+    }
+  ],
+  "shaders": [
+    {
+      "cab": "CAB-b58404befc9f38f1a4ac4acc500b4281",
+      "pathId": "1675720262821590351",
+      "type": "Shader",
+      "rawInput": {
+        "path": "client/Library/GameCLI/NextCapabilityBatch/c-resource-preparation/selected-original-inputs/CAB-b58404befc9f38f1a4ac4acc500b4281-1675720262821590351.serialized.bin",
+        "sha256": "8366374da6a1e9c646307f2b8558bfc42e04a9d272cc4f341eabd42dc6229b32"
+      },
+      "name": "Zombie/UberShader",
+      "originalExistingJson": {
+        "path": "extracted-resources/assets/data/shaders/uberlit.shader.json",
+        "sha256": "dc411ddaaafbc0bbfa11d405e662cb92006e776cd6131d6770268fbbe468e995"
+      },
+      "parsedFormMatchesExisting": false,
+      "jsonNormalizedParsedFormMatchesExisting": true,
+      "parsedFormRepresentationNote": "UnityPy exposes two shader tag pairs as tuples; the stored JSON exposes them as arrays. JSON normalization compares the same serialized values.",
+      "compressedBlobMatchesExisting": true,
+      "existingProgramProof": {
+        "path": "tools/first-battle/fidelity/exact/source-map-shader/index.json",
+        "sha256": "4248a11c95b6fc4e5333d49cb7947c9d26a5652c2aa237d7f592f819c7d8fad6"
+      },
+      "sameKeywordsAsExistingMapPort": true,
+      "reuseCandidate": {
+        "path": "client/Assets/Data/Scenes/FirstBattle/Effects/SourceMapUnlit.shader",
+        "sha256": "21ce46d218522c540169f36641748c5787bdf6cdfe1e525a62fbbe75969f7f8e"
+      },
+      "reuseCandidateGuid": "cda2ca1050076324ab1f4fbd4bba5cea",
+      "claim": "Static same original shader/program path only; map_11 material uniforms/render state and dynamic output not accepted."
+    }
+  ],
+  "sourceBattle": {
+    "$type": "Zombie.Table.CfgBattle",
+    "ID": 201001,
+    "MainLevels": "",
+    "Sequence": 0,
+    "BattleValue": 0,
+    "Boss": true,
+    "Scene": "map_11",
+    "SceneName": "黑嚎兽栏-普通",
+    "BattleName": "黑嚎兽栏-普通",
+    "SceneIcon": "Background/map_2",
+    "TaskTips": "稀有材料一般由精英怪掉落",
+    "BattleDrop": {
+      "$type": "Zombie.Table.Common.Drop",
+      "DropID": 1007,
+      "Num": 3
+    },
+    "Reward": [],
+    "MonsterQualityDrop": {
+      "Normal": {
+        "$type": "Zombie.Table.Common.Drop",
+        "DropID": 1001,
+        "Num": 1
+      },
+      "Elite": {
+        "$type": "Zombie.Table.Common.Drop",
+        "DropID": 2001,
+        "Num": 1
+      }
+    },
+    "RewardPreview": [
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 70039,
+        "Num": 10000
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76001,
+        "Num": 10000
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76002,
+        "Num": 3333
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76003,
+        "Num": 3333
+      },
+      {
+        "$type": "Zombie.Table.item.IdValue",
+        "Id": 76004,
+        "Num": 3333
+      }
+    ],
+    "MonsterShow": 90001,
+    "Transform": [
+      58.95,
+      1.3
+    ],
+    "NormalMonsterGroup": [
+      10013
+    ],
+    "EliteMonsterGroup": [
+      20013
+    ],
+    "WaveRule": [
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 1,
+        "Rule": {
+          "value": 1,
+          "name": "Normal"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 3,
+          "Max": 5
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 2,
+        "Rule": {
+          "value": 1,
+          "name": "Normal"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 3,
+          "Max": 5
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 3,
+        "Rule": {
+          "value": 2,
+          "name": "NormalAndElite"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 3,
+          "Max": 5
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 4,
+        "Rule": {
+          "value": 3,
+          "name": "Elite"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 2,
+          "Max": 4
+        }
+      },
+      {
+        "$type": "Zombie.Table.battle.WaveMonster",
+        "Wave": 5,
+        "Rule": {
+          "value": 3,
+          "name": "Elite"
+        },
+        "Num": {
+          "$type": "Zombie.Table.ValueRange",
+          "Min": 2,
+          "Max": 4
+        }
+      }
+    ],
+    "BossMonster": [],
+    "BattleQualityType": {
+      "value": 0,
+      "name": "Ordinary"
+    },
+    "RecommendPower": 809,
+    "AreaId": 1,
+    "BattleGroupCost": {
+      "$type": "Zombie.Table.item.IdValue",
+      "Id": 83008,
+      "Num": 1
+    },
+    "DropTips": 0,
+    "PassedNeedWinTeamNum": 0,
+    "FailTips": []
+  },
+  "monsters": [
+    {
+      "id": 30085,
+      "sourceModel": [
+        "moster_1_yezhu/moster_1_yezhu"
+      ],
+      "sourceAttackPlayId": 30001,
+      "sourceSkillIds": [],
+      "previewOnly": false,
+      "identityRegisteredInFightModel": false,
+      "identityRegisteredInCurrentRoom": false,
+      "installedExactSkin": true,
+      "existingAliases": [
+        30001,
+        30008,
+        30015,
+        30022
+      ],
+      "originalPayloads": [
+        {
+          "path": "extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.atlas.txt",
+          "sha256": "5648d93a5cbcc4ebda19837c986c09da17c775fbdf7c552b352f0fbcc32affc4"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.skel.bytes",
+          "sha256": "3698106103a7bc1ed1dc18ad962aa2e35ee6550aa2b62ae8955f5d6528d03328"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.png",
+          "sha256": "89f62e647baa1c9e59ebcec62b5057c080d0f29761b2566fa5b391173a5dc33a"
+        }
+      ],
+      "installedChain": [
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Atlas.asset",
+          "sha256": "641d48c6d31ad814a537da566b2d1fe20c88f1882f85b97de08fad731ec5eea2",
+          "guid": "900f0e388904aee4db4f30b3bf8507e3"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/moster_1_yezhu.atlas.txt",
+          "sha256": "3274b63cd79ee818020c333d43126adf9917b22b9b27dd8bca9485baba40167a",
+          "guid": "a4a3e01273c0f774c9dbed83aaffb5e3"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/moster_1_yezhu.png",
+          "sha256": "89f62e647baa1c9e59ebcec62b5057c080d0f29761b2566fa5b391173a5dc33a",
+          "guid": "36bd3720f4a07594995815096ff76c98"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/moster_1_yezhu.skel.bytes",
+          "sha256": "3698106103a7bc1ed1dc18ad962aa2e35ee6550aa2b62ae8955f5d6528d03328",
+          "guid": "4ccaa278a835a12428d16592360457ed"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Skeleton.asset",
+          "sha256": "df40e0c87a8a83a3994fac2404e3818ea33021d0eba0e6acd3d744fb3795f125",
+          "guid": "c4e35f09fba8f2b4695bdfd0a81ebe4a"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Skeleton.mat",
+          "sha256": "b315dcc951efe970be62dd340718652993920428a7dfbf1744ce39109df491fe",
+          "guid": "2db04d1a9d42dbc4f9a17dbacfe0cf09"
+        }
+      ]
+    },
+    {
+      "id": 30086,
+      "sourceModel": [
+        "moster_2_yuren/moster_2_yuren"
+      ],
+      "sourceAttackPlayId": 30002,
+      "sourceSkillIds": [],
+      "previewOnly": false,
+      "identityRegisteredInFightModel": false,
+      "identityRegisteredInCurrentRoom": false,
+      "installedExactSkin": true,
+      "existingAliases": [
+        30009,
+        30016,
+        30023
+      ],
+      "originalPayloads": [
+        {
+          "path": "extracted-resources/assets/data/spines/moster_2_yuren/moster_2_yuren.atlas.txt",
+          "sha256": "4020e232fda77939a9e10326cf372e6eeadf373226f8c77eb879b958f273c06e"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_2_yuren/moster_2_yuren.skel.bytes",
+          "sha256": "24e86299b0be3001fcf44dd7c54aa40be767b9ca32e6bb312b1370860f30c892"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_2_yuren/moster_2_yuren.png",
+          "sha256": "65c2bc15ee5fe4136db93d8e17273becbd47faf9af8334286bc1cec286cc6b56"
+        }
+      ],
+      "installedChain": [
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/Atlas.asset",
+          "sha256": "96c7ce9b59661a0cec499f54d48a536121a6e13cd7d2dfeb0c8cc2869d6169a0",
+          "guid": "da30607a46534d645a3d6d2cb625bc05"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/moster_2_yuren.atlas.txt",
+          "sha256": "4020e232fda77939a9e10326cf372e6eeadf373226f8c77eb879b958f273c06e",
+          "guid": "72b31b29dbe31fc47b2a15f1bb346b2d"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/moster_2_yuren.png",
+          "sha256": "65c2bc15ee5fe4136db93d8e17273becbd47faf9af8334286bc1cec286cc6b56",
+          "guid": "421cb14bfa3b6f547a6f0738e9d0cfed"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/moster_2_yuren.skel.bytes",
+          "sha256": "24e86299b0be3001fcf44dd7c54aa40be767b9ca32e6bb312b1370860f30c892",
+          "guid": "53500072b1d92ce468377dafbc819cc3"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/Skeleton.asset",
+          "sha256": "6815f6b5cc018c212803759e656204fc67484de6475cadd52e8873c2b066d90b",
+          "guid": "88d6529e3c4f6524ea4b5f5736e25ba7"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_2_yuren/Skeleton.mat",
+          "sha256": "49480572dce4f4d7db3b3c6a5aadecb5dac08f6cfe94606e102d602e968bab37",
+          "guid": "129495b97cc81d043918542b6f627dcd"
+        }
+      ]
+    },
+    {
+      "id": 30087,
+      "sourceModel": [
+        "moster_37_zhizhu/moster_37_zhizhu"
+      ],
+      "sourceAttackPlayId": 30026,
+      "sourceSkillIds": [],
+      "previewOnly": false,
+      "identityRegisteredInFightModel": false,
+      "identityRegisteredInCurrentRoom": false,
+      "installedExactSkin": true,
+      "existingAliases": [
+        30003,
+        30010,
+        30017,
+        30024
+      ],
+      "originalPayloads": [
+        {
+          "path": "extracted-resources/assets/data/spines/moster_37_zhizhu/moster_37_zhizhu.atlas.txt",
+          "sha256": "6a5b1bdd9c2c98a83592aeb73c7189765e66b7b7b3b58088723dff092f884ad5"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_37_zhizhu/moster_37_zhizhu.skel.bytes",
+          "sha256": "7c0680085b1ad212f219476d23e48c70e127ba2d5d236c5f5a9ed4cc4bdfd2a6"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_37_zhizhu/moster_37_zhizhu.png",
+          "sha256": "e8e7af155da9a73806559d8d9286b40c1c6af6961368ce86d1f95919dc123c2c"
+        }
+      ],
+      "installedChain": [
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/Atlas.asset",
+          "sha256": "7268887d6a30d30c6d83a5ce108ee0c0114c3d6935fef9887ec68e715a907a65",
+          "guid": "2273671958fcdd04dab99667d5f8dc7b"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/moster_37_zhizhu.atlas.txt",
+          "sha256": "6a5b1bdd9c2c98a83592aeb73c7189765e66b7b7b3b58088723dff092f884ad5",
+          "guid": "ec36c293e806ffb4988cf13f2713cde3"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/moster_37_zhizhu.png",
+          "sha256": "e8e7af155da9a73806559d8d9286b40c1c6af6961368ce86d1f95919dc123c2c",
+          "guid": "8b42c27d2343dcc438e8063ccecc2817"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/moster_37_zhizhu.skel.bytes",
+          "sha256": "7c0680085b1ad212f219476d23e48c70e127ba2d5d236c5f5a9ed4cc4bdfd2a6",
+          "guid": "1cd4a5a4b862aef4aadf276ca9481f5d"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/Skeleton.asset",
+          "sha256": "19fe01d003282b036d7f82be531e245a9de727ccb75d93a0bfa121d59c6003db",
+          "guid": "9654bffafef03b147bbd7fe3005fe31c"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_37_zhizhu/Skeleton.mat",
+          "sha256": "d8ec9ec0ae4270b3187629602580d881d8f05fc616b9cbf0d3ba5a7560a84f51",
+          "guid": "859c030bbfdf54e4984e3e697615a4bf"
+        }
+      ]
+    },
+    {
+      "id": 30088,
+      "sourceModel": [
+        "moster_4_chailangren/moster_4_chailangren"
+      ],
+      "sourceAttackPlayId": 30004,
+      "sourceSkillIds": [],
+      "previewOnly": false,
+      "identityRegisteredInFightModel": false,
+      "identityRegisteredInCurrentRoom": false,
+      "installedExactSkin": true,
+      "existingAliases": [
+        30018,
+        30025
+      ],
+      "originalPayloads": [
+        {
+          "path": "extracted-resources/assets/data/spines/moster_4_chailangren/moster_4_chailangren.atlas.txt",
+          "sha256": "d59c246285a2c68db56d07ad8d90b2fdb6ea0239898a49777319384e39909246"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_4_chailangren/moster_4_chailangren.skel.bytes",
+          "sha256": "2b9b544750ac21ec7b28d4a51d0ca2da357d2b5da1e56d687e79ed65c492f596"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_4_chailangren/moster_4_chailangren.png",
+          "sha256": "dc877bb0f96ffa92c19c374782540d8a8098f36db36b9fe4eb8ccf577cdb8af7"
+        }
+      ],
+      "installedChain": [
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Atlas.asset",
+          "sha256": "d4ff71451fef7685a4a13bc2b844af1d50b3b0599883ad470329ff0146e5b6c3",
+          "guid": "4eca8b349d6661a44a43bfc4a0f54b63"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.atlas.txt",
+          "sha256": "d59c246285a2c68db56d07ad8d90b2fdb6ea0239898a49777319384e39909246",
+          "guid": "baa22b75612254749af2c5ed5ea18325"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.png",
+          "sha256": "dc877bb0f96ffa92c19c374782540d8a8098f36db36b9fe4eb8ccf577cdb8af7",
+          "guid": "8fcc818e5e1d6684cbe4cdac397d1c41"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/moster_4_chailangren.skel.bytes",
+          "sha256": "2b9b544750ac21ec7b28d4a51d0ca2da357d2b5da1e56d687e79ed65c492f596",
+          "guid": "d2e0894712a81414daa49d0ecb62276d"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Skeleton.asset",
+          "sha256": "b3dc069359b848e2e4d746699920d8de5751497d94f4f438a7e2e983cf5a0a7d",
+          "guid": "de534ea9ca1721a4cb3136d68d708285"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_4_chailangren/Skeleton.mat",
+          "sha256": "8e268f70ba6826bf936f56eb7401e5b0a5e132ee5c856815f5dd5f22ad312567",
+          "guid": "07060a40132a83e409f5d86f1eabf487"
+        }
+      ]
+    },
+    {
+      "id": 30089,
+      "sourceModel": [
+        "moster_33_heilang/moster_33_heilang"
+      ],
+      "sourceAttackPlayId": 30030,
+      "sourceSkillIds": [],
+      "previewOnly": false,
+      "identityRegisteredInFightModel": false,
+      "identityRegisteredInCurrentRoom": false,
+      "installedExactSkin": true,
+      "existingAliases": [
+        30005,
+        30019,
+        30026
+      ],
+      "originalPayloads": [
+        {
+          "path": "extracted-resources/assets/data/spines/moster_33_heilang/moster_33_heilang.atlas.txt",
+          "sha256": "daeef9dbd8ff2d5d1321851036127a7dc0c05a6afb82afc97cc483ea1385b2bb"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_33_heilang/moster_33_heilang.skel.bytes",
+          "sha256": "14cad1c1691f1b72e95a1db625341737f332f4cad69bab8476aeeb77285d31b3"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_33_heilang/moster_33_heilang.png",
+          "sha256": "537d45660bc889f1f62354b1e8252f175b06ea076308ac7a5f14ebf72956e0ac"
+        }
+      ],
+      "installedChain": [
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/Atlas.asset",
+          "sha256": "bbf11316a001ff5f91658c375f9d7f7e6f200b524450f8298f810005c8be8753",
+          "guid": "3de92ee4d54dad344a3b6cdfc68ba4fd"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/moster_33_heilang.atlas.txt",
+          "sha256": "8b21540f790625fabe9be78b814f1c9933f1a4debfbea2e5a737920840e16f71",
+          "guid": "c3680ead30aca9449a35cc1a92f0d444"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/moster_33_heilang.png",
+          "sha256": "537d45660bc889f1f62354b1e8252f175b06ea076308ac7a5f14ebf72956e0ac",
+          "guid": "f3bf57dedad25644283a0d3b84dab281"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/moster_33_heilang.skel.bytes",
+          "sha256": "14cad1c1691f1b72e95a1db625341737f332f4cad69bab8476aeeb77285d31b3",
+          "guid": "69d0ccd81e313bb4f810613caf1e0651"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/Skeleton.asset",
+          "sha256": "32e0992aa87c0d4f3a29b992630c6c06b566b389cdb458a1e113d776dd1dc200",
+          "guid": "878b3dd7c99ec824c8cf586f1f3058e3"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_33_heilang/Skeleton.mat",
+          "sha256": "577152adde0eec4a11f0136c071bd2ad26aa36c9bfb1b0efbe87f9f09b0286aa",
+          "guid": "2f2e775a6b4b99943911bf0e545ec107"
+        }
+      ]
+    },
+    {
+      "id": 30090,
+      "sourceModel": [
+        "moster_5_chailangren/moster_5_chailangren"
+      ],
+      "sourceAttackPlayId": 30044,
+      "sourceSkillIds": [],
+      "previewOnly": false,
+      "identityRegisteredInFightModel": false,
+      "identityRegisteredInCurrentRoom": false,
+      "installedExactSkin": true,
+      "existingAliases": [
+        30006,
+        30013,
+        30020,
+        30027
+      ],
+      "originalPayloads": [
+        {
+          "path": "extracted-resources/assets/data/spines/moster_5_chailangren/moster_5_chailangren.atlas.txt",
+          "sha256": "9043b111fb1c67e1515eb953ca79c62c8970ad5813453c0941b2df4087306014"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_5_chailangren/moster_5_chailangren.skel.bytes",
+          "sha256": "250e3ab66757b5512ff27192e283335227b4466d087fe764290209387a6b21c1"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_5_chailangren/moster_5_chailangren.png",
+          "sha256": "618037946d1df4b0a11a3875ef80a4c9e90d505c99baa156e0321892ae4c2d7f"
+        }
+      ],
+      "installedChain": [
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/Atlas.asset",
+          "sha256": "30ee83161155fe6621d5115f11e5422b969de62bbe15938c3138f1b8a999fb5d",
+          "guid": "bb165576a54013740a72e3191aa674d5"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/moster_5_chailangren.atlas.txt",
+          "sha256": "e19b404dcf0b401822ec30c54f57e5ec511e47c4b904b17cddbd555d9f656b3f",
+          "guid": "223dc2f71f5d65f428472332736326a3"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/moster_5_chailangren.png",
+          "sha256": "618037946d1df4b0a11a3875ef80a4c9e90d505c99baa156e0321892ae4c2d7f",
+          "guid": "ee4ade27da70dff419f9d3ff2630ecfb"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/moster_5_chailangren.skel.bytes",
+          "sha256": "250e3ab66757b5512ff27192e283335227b4466d087fe764290209387a6b21c1",
+          "guid": "b77048c9314531b4fa3081587f86c0aa"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/Skeleton.asset",
+          "sha256": "0337272f4be3419eeba55ef99e88b3eaa1f6d33969634ba5209fbaec77e827ed",
+          "guid": "a817045738e71674ead5ded8aa4c7f1d"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_5_chailangren/Skeleton.mat",
+          "sha256": "fe3fa0d9ac415215f43e556b6b4ad1e587e5f00b40a9d57f834793f60a46ebbd",
+          "guid": "30967d87228c5d042b1a5075eade961f"
+        }
+      ]
+    },
+    {
+      "id": 30091,
+      "sourceModel": [
+        "moster_6_chailangren/moster_6_chailangren"
+      ],
+      "sourceAttackPlayId": 30045,
+      "sourceSkillIds": [],
+      "previewOnly": false,
+      "identityRegisteredInFightModel": false,
+      "identityRegisteredInCurrentRoom": false,
+      "installedExactSkin": true,
+      "existingAliases": [
+        30014,
+        30021,
+        30028
+      ],
+      "originalPayloads": [
+        {
+          "path": "extracted-resources/assets/data/spines/moster_6_chailangren/moster_6_chailangren.atlas.txt",
+          "sha256": "5bbc61c5f2631f13881b947cb365997cbcf137bc66cf9d162c7d7663b607abe7"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_6_chailangren/moster_6_chailangren.skel.bytes",
+          "sha256": "52769b8096a9717e0880427bc80a9f318f1eacd724cea4fdfc768a5c7c0ec90c"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_6_chailangren/moster_6_chailangren.png",
+          "sha256": "39d5bbc491440279639160fe9c9d0568359d88218623d7818e0b1bed00d212f9"
+        }
+      ],
+      "installedChain": [
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/Atlas.asset",
+          "sha256": "44c3ce12738137f1a6d4d8726ffe9681d07d2b6ed21815e1cbed977aaa5a9f4f",
+          "guid": "984b628f179aa634b84aaba77dd899cc"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/moster_6_chailangren.atlas.txt",
+          "sha256": "5bbc61c5f2631f13881b947cb365997cbcf137bc66cf9d162c7d7663b607abe7",
+          "guid": "ffda268f9ef5db6469a4cbba1fe942c3"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/moster_6_chailangren.png",
+          "sha256": "39d5bbc491440279639160fe9c9d0568359d88218623d7818e0b1bed00d212f9",
+          "guid": "830d6396bb1a496429ee74ecd71fa7f7"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/moster_6_chailangren.skel.bytes",
+          "sha256": "52769b8096a9717e0880427bc80a9f318f1eacd724cea4fdfc768a5c7c0ec90c",
+          "guid": "b504246c5f28d2d41ad81c93ea768b30"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/Skeleton.asset",
+          "sha256": "c7ceea187f1c0599ae499f192c1bc6b47ad7a5df3639dc23563e58dcd883a26a",
+          "guid": "c7412173b88d92d40ae50b2c8b60e3c0"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_6_chailangren/Skeleton.mat",
+          "sha256": "eb2067a23954b5baa9ed8d010d35505df51a32749c34df95ec17208aa4d34364",
+          "guid": "ebbfdc5e447190c42bb16174d1196846"
+        }
+      ]
+    },
+    {
+      "id": 90001,
+      "sourceModel": [
+        "moster_1_yezhu/moster_1_yezhu"
+      ],
+      "sourceAttackPlayId": 30044,
+      "sourceSkillIds": [],
+      "previewOnly": true,
+      "identityRegisteredInFightModel": false,
+      "identityRegisteredInCurrentRoom": false,
+      "installedExactSkin": true,
+      "existingAliases": [
+        30001,
+        30008,
+        30015,
+        30022
+      ],
+      "originalPayloads": [
+        {
+          "path": "extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.atlas.txt",
+          "sha256": "5648d93a5cbcc4ebda19837c986c09da17c775fbdf7c552b352f0fbcc32affc4"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.skel.bytes",
+          "sha256": "3698106103a7bc1ed1dc18ad962aa2e35ee6550aa2b62ae8955f5d6528d03328"
+        },
+        {
+          "path": "extracted-resources/assets/data/spines/moster_1_yezhu/moster_1_yezhu.png",
+          "sha256": "89f62e647baa1c9e59ebcec62b5057c080d0f29761b2566fa5b391173a5dc33a"
+        }
+      ],
+      "installedChain": [
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Atlas.asset",
+          "sha256": "641d48c6d31ad814a537da566b2d1fe20c88f1882f85b97de08fad731ec5eea2",
+          "guid": "900f0e388904aee4db4f30b3bf8507e3"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/moster_1_yezhu.atlas.txt",
+          "sha256": "3274b63cd79ee818020c333d43126adf9917b22b9b27dd8bca9485baba40167a",
+          "guid": "a4a3e01273c0f774c9dbed83aaffb5e3"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/moster_1_yezhu.png",
+          "sha256": "89f62e647baa1c9e59ebcec62b5057c080d0f29761b2566fa5b391173a5dc33a",
+          "guid": "36bd3720f4a07594995815096ff76c98"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/moster_1_yezhu.skel.bytes",
+          "sha256": "3698106103a7bc1ed1dc18ad962aa2e35ee6550aa2b62ae8955f5d6528d03328",
+          "guid": "4ccaa278a835a12428d16592360457ed"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Skeleton.asset",
+          "sha256": "df40e0c87a8a83a3994fac2404e3818ea33021d0eba0e6acd3d744fb3795f125",
+          "guid": "c4e35f09fba8f2b4695bdfd0a81ebe4a"
+        },
+        {
+          "path": "client/Assets/Data/Scenes/FirstBattle/moster_1_yezhu/Skeleton.mat",
+          "sha256": "b315dcc951efe970be62dd340718652993920428a7dfbf1744ce39109df491fe",
+          "guid": "2db04d1a9d42dbc4f9a17dbacfe0cf09"
+        }
+      ]
+    }
+  ],
+  "plays": [
+    {
+      "id": 30001,
+      "source": {
+        "$type": "Zombie.Table.CfgSkillPlay",
+        "ID": 30001,
+        "Animations": [
+          {
+            "$type": "Zombie.Table.Play.Animation",
+            "Name": "attack",
+            "Time": 0.4
+          }
+        ],
+        "Particles": [],
+        "ParticlePoint": "",
+        "Sounds": [],
+        "HideModel": null,
+        "HitTimes": [
+          0.1
+        ],
+        "DamageTimes": 0,
+        "HitPosition": {
+          "value": 0,
+          "name": "Character"
+        },
+        "HitPoint": {
+          "value": 1,
+          "name": "Center"
+        },
+        "HitParticle": {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "ef_pre_gw_chilun_hit_01",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        "AdditionalTime": 0.3,
+        "FireBullet": false,
+        "BulletParam": null
+      },
+      "formal": {
+        "ID": 30001,
+        "Clip": "attack",
+        "Duration": 0.4,
+        "HitTimes": [
+          0.1
+        ],
+        "DamageDelay": 0.0,
+        "AdditionalTime": 0.3,
+        "CastDelay": 0.0,
+        "Projectile": 0,
+        "NameTextID": 0,
+        "BulletDelay": 0.0,
+        "BulletMoveTime": 0.0,
+        "BulletStartX": 0.0,
+        "BulletStartY": 0.0,
+        "BulletStartZ": 0.0,
+        "BulletEndX": 0.0,
+        "BulletEndY": 0.0,
+        "BulletEndZ": 0.0,
+        "HitX": 0.0,
+        "HitY": 0.0,
+        "HitZ": 0.0,
+        "HitAtFeet": false,
+        "SourceCastDelay": 0.0,
+        "SourceCastX": 0.0,
+        "SourceCastY": 0.0,
+        "SourceCastZ": 0.0
+      },
+      "registeredSourceEffects": true,
+      "effects": {
+        "sourceCastEffects": {
+          "reference": {
+            "fileID": 0
+          },
+          "target": null
+        },
+        "sourceHitEffects": {
+          "reference": {
+            "fileID": 1135569222613090366,
+            "guid": "29ce1809201d30f49817099ed4723cfb",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_chilun_hit_01.prefab",
+            "sha256": "85c5041f981d8fec66fa3ec591c0805a18693ee30d2c5123a0a418c3e1400687"
+          }
+        },
+        "sourceProjectileEffects": {
+          "reference": {
+            "fileID": 0
+          },
+          "target": null
+        }
+      }
+    },
+    {
+      "id": 30002,
+      "source": {
+        "$type": "Zombie.Table.CfgSkillPlay",
+        "ID": 30002,
+        "Animations": [
+          {
+            "$type": "Zombie.Table.Play.Animation",
+            "Name": "attack",
+            "Time": 0.4
+          }
+        ],
+        "Particles": [],
+        "ParticlePoint": "",
+        "Sounds": [],
+        "HideModel": null,
+        "HitTimes": [
+          0.25
+        ],
+        "DamageTimes": 0,
+        "HitPosition": {
+          "value": 0,
+          "name": "Character"
+        },
+        "HitPoint": {
+          "value": 1,
+          "name": "Center"
+        },
+        "HitParticle": {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "ef_pre_gw_biaoqiang_hit_01",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        "AdditionalTime": 0.3,
+        "FireBullet": true,
+        "BulletParam": {
+          "$type": "Zombie.Table.Play.NormalBulletParam",
+          "MoveTime": 0.333,
+          "TotalTime": 0.2,
+          "Particle": "ef_pre_gw_biaoqiang_zd_01",
+          "FireTime": [
+            0
+          ],
+          "StartOffset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0.3,
+            "Z": 0
+          },
+          "EndOffset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        }
+      },
+      "formal": {
+        "ID": 30002,
+        "Clip": "attack",
+        "Duration": 0.4,
+        "HitTimes": [
+          0.25
+        ],
+        "DamageDelay": 0.0,
+        "AdditionalTime": 0.3,
+        "CastDelay": 0.0,
+        "Projectile": 1,
+        "NameTextID": 0,
+        "BulletDelay": 0.0,
+        "BulletMoveTime": 0.333,
+        "BulletStartX": 0.0,
+        "BulletStartY": 0.3,
+        "BulletStartZ": 0.0,
+        "BulletEndX": 0.0,
+        "BulletEndY": 0.0,
+        "BulletEndZ": 0.0,
+        "HitX": 0.0,
+        "HitY": 0.0,
+        "HitZ": 0.0,
+        "HitAtFeet": false,
+        "SourceCastDelay": 0.0,
+        "SourceCastX": 0.0,
+        "SourceCastY": 0.0,
+        "SourceCastZ": 0.0
+      },
+      "registeredSourceEffects": true,
+      "effects": {
+        "sourceCastEffects": {
+          "reference": {
+            "fileID": 0
+          },
+          "target": null
+        },
+        "sourceHitEffects": {
+          "reference": {
+            "fileID": 1051214106785323873,
+            "guid": "699ded5d78b5a864489130ab03cec4e5",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_biaoqiang_hit_01.prefab",
+            "sha256": "f152700b1766d143048e90e2844fd6433738e3a8f6e4b0fa79d97f87c8511cc3"
+          }
+        },
+        "sourceProjectileEffects": {
+          "reference": {
+            "fileID": 7666498136936946015,
+            "guid": "38a71b2ff10dfc040868286407a810d6",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_biaoqiang_zd_01.prefab",
+            "sha256": "5c452b0f74084c7514b2986593f956752fb504a14ab14ab3888aaad915107806"
+          }
+        }
+      }
+    },
+    {
+      "id": 30004,
+      "source": {
+        "$type": "Zombie.Table.CfgSkillPlay",
+        "ID": 30004,
+        "Animations": [
+          {
+            "$type": "Zombie.Table.Play.Animation",
+            "Name": "attack",
+            "Time": 0.4
+          }
+        ],
+        "Particles": [
+          {
+            "$type": "Zombie.Table.Play.Particle",
+            "Name": "ef_pre_gw_daoguang_01",
+            "Delay": 0,
+            "Offset": {
+              "$type": "Zombie.Table.V3",
+              "X": 0,
+              "Y": -0.2,
+              "Z": 0
+            }
+          }
+        ],
+        "ParticlePoint": "",
+        "Sounds": [],
+        "HideModel": null,
+        "HitTimes": [
+          0.1
+        ],
+        "DamageTimes": 0,
+        "HitPosition": {
+          "value": 0,
+          "name": "Character"
+        },
+        "HitPoint": {
+          "value": 1,
+          "name": "Center"
+        },
+        "HitParticle": {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "ef_pre_gw_chilun_hit_01",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        "AdditionalTime": 0.3,
+        "FireBullet": false,
+        "BulletParam": null
+      },
+      "formal": {
+        "ID": 30004,
+        "Clip": "attack",
+        "Duration": 0.4,
+        "HitTimes": [
+          0.1
+        ],
+        "DamageDelay": 0.0,
+        "AdditionalTime": 0.3,
+        "CastDelay": 0.1,
+        "Projectile": 0,
+        "NameTextID": 0,
+        "BulletDelay": 0.0,
+        "BulletMoveTime": 0.0,
+        "BulletStartX": 0.0,
+        "BulletStartY": 0.0,
+        "BulletStartZ": 0.0,
+        "BulletEndX": 0.0,
+        "BulletEndY": 0.0,
+        "BulletEndZ": 0.0,
+        "HitX": 0.0,
+        "HitY": 0.0,
+        "HitZ": 0.0,
+        "HitAtFeet": false,
+        "SourceCastDelay": 0.0,
+        "SourceCastX": 0.0,
+        "SourceCastY": -0.2,
+        "SourceCastZ": 0.0
+      },
+      "registeredSourceEffects": true,
+      "effects": {
+        "sourceCastEffects": {
+          "reference": {
+            "fileID": 4166508710456388486,
+            "guid": "70dfa89e2b787ee4984b2ada7325169f",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_daoguang_01.prefab",
+            "sha256": "9a396c027a288a365714a7d3f177beae69776d3bca8668618c637fbf6529eb12"
+          }
+        },
+        "sourceHitEffects": {
+          "reference": {
+            "fileID": 1135569222613090366,
+            "guid": "29ce1809201d30f49817099ed4723cfb",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_chilun_hit_01.prefab",
+            "sha256": "85c5041f981d8fec66fa3ec591c0805a18693ee30d2c5123a0a418c3e1400687"
+          }
+        },
+        "sourceProjectileEffects": {
+          "reference": {
+            "fileID": 0
+          },
+          "target": null
+        }
+      }
+    },
+    {
+      "id": 30026,
+      "source": {
+        "$type": "Zombie.Table.CfgSkillPlay",
+        "ID": 30026,
+        "Animations": [
+          {
+            "$type": "Zombie.Table.Play.Animation",
+            "Name": "attack",
+            "Time": 0.333
+          }
+        ],
+        "Particles": [
+          {
+            "$type": "Zombie.Table.Play.Particle",
+            "Name": "ef_pre_gw_daoguang_01",
+            "Delay": 0.1,
+            "Offset": {
+              "$type": "Zombie.Table.V3",
+              "X": -0.432,
+              "Y": -0.13,
+              "Z": 0
+            }
+          }
+        ],
+        "ParticlePoint": "",
+        "Sounds": [],
+        "HideModel": null,
+        "HitTimes": [
+          0.1
+        ],
+        "DamageTimes": 0,
+        "HitPosition": {
+          "value": 0,
+          "name": "Character"
+        },
+        "HitPoint": {
+          "value": 1,
+          "name": "Center"
+        },
+        "HitParticle": {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "ef_pre_gw_chilun_hit_01",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        "AdditionalTime": 0.3,
+        "FireBullet": false,
+        "BulletParam": null
+      },
+      "formal": {
+        "ID": 30026,
+        "Clip": "attack",
+        "Duration": 0.333,
+        "HitTimes": [
+          0.1
+        ],
+        "DamageDelay": 0.0,
+        "AdditionalTime": 0.3,
+        "CastDelay": 0.1,
+        "Projectile": 0,
+        "NameTextID": 0,
+        "BulletDelay": 0.0,
+        "BulletMoveTime": 0.0,
+        "BulletStartX": 0.0,
+        "BulletStartY": 0.0,
+        "BulletStartZ": 0.0,
+        "BulletEndX": 0.0,
+        "BulletEndY": 0.0,
+        "BulletEndZ": 0.0,
+        "HitX": 0.0,
+        "HitY": 0.0,
+        "HitZ": 0.0,
+        "HitAtFeet": false,
+        "SourceCastDelay": 0.1,
+        "SourceCastX": -0.432,
+        "SourceCastY": -0.13,
+        "SourceCastZ": 0.0
+      },
+      "registeredSourceEffects": true,
+      "effects": {
+        "sourceCastEffects": {
+          "reference": {
+            "fileID": 4166508710456388486,
+            "guid": "70dfa89e2b787ee4984b2ada7325169f",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_daoguang_01.prefab",
+            "sha256": "9a396c027a288a365714a7d3f177beae69776d3bca8668618c637fbf6529eb12"
+          }
+        },
+        "sourceHitEffects": {
+          "reference": {
+            "fileID": 1135569222613090366,
+            "guid": "29ce1809201d30f49817099ed4723cfb",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_chilun_hit_01.prefab",
+            "sha256": "85c5041f981d8fec66fa3ec591c0805a18693ee30d2c5123a0a418c3e1400687"
+          }
+        },
+        "sourceProjectileEffects": {
+          "reference": {
+            "fileID": 0
+          },
+          "target": null
+        }
+      }
+    },
+    {
+      "id": 30030,
+      "source": {
+        "$type": "Zombie.Table.CfgSkillPlay",
+        "ID": 30030,
+        "Animations": [
+          {
+            "$type": "Zombie.Table.Play.Animation",
+            "Name": "attack",
+            "Time": 0.5
+          }
+        ],
+        "Particles": [
+          {
+            "$type": "Zombie.Table.Play.Particle",
+            "Name": "ef_pre_gw_daoguang_01",
+            "Delay": 0.15,
+            "Offset": {
+              "$type": "Zombie.Table.V3",
+              "X": -0.432,
+              "Y": -0.13,
+              "Z": 0
+            }
+          }
+        ],
+        "ParticlePoint": "",
+        "Sounds": [],
+        "HideModel": null,
+        "HitTimes": [
+          0.1
+        ],
+        "DamageTimes": 0,
+        "HitPosition": {
+          "value": 0,
+          "name": "Character"
+        },
+        "HitPoint": {
+          "value": 1,
+          "name": "Center"
+        },
+        "HitParticle": {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "ef_pre_gw_zhua_hit_01",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        "AdditionalTime": 0.3,
+        "FireBullet": false,
+        "BulletParam": null
+      },
+      "formal": {
+        "ID": 30030,
+        "Clip": "attack",
+        "Duration": 0.5,
+        "HitTimes": [
+          0.1
+        ],
+        "DamageDelay": 0.0,
+        "AdditionalTime": 0.3,
+        "CastDelay": 0.15,
+        "Projectile": 0,
+        "NameTextID": 0,
+        "BulletDelay": 0.0,
+        "BulletMoveTime": 0.0,
+        "BulletStartX": 0.0,
+        "BulletStartY": 0.0,
+        "BulletStartZ": 0.0,
+        "BulletEndX": 0.0,
+        "BulletEndY": 0.0,
+        "BulletEndZ": 0.0,
+        "HitX": 0.0,
+        "HitY": 0.0,
+        "HitZ": 0.0,
+        "HitAtFeet": false,
+        "SourceCastDelay": 0.15,
+        "SourceCastX": -0.432,
+        "SourceCastY": -0.13,
+        "SourceCastZ": 0.0
+      },
+      "registeredSourceEffects": true,
+      "effects": {
+        "sourceCastEffects": {
+          "reference": {
+            "fileID": 4166508710456388486,
+            "guid": "70dfa89e2b787ee4984b2ada7325169f",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_daoguang_01.prefab",
+            "sha256": "9a396c027a288a365714a7d3f177beae69776d3bca8668618c637fbf6529eb12"
+          }
+        },
+        "sourceHitEffects": {
+          "reference": {
+            "fileID": 9014831165021135368,
+            "guid": "7acefa2378fffbc408b895b6b2d34d01",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_zhua_hit_01.prefab",
+            "sha256": "709595f9255fd5e0249d0154b180d1dd09d652b0fc5a67a8a39f67318466e234"
+          }
+        },
+        "sourceProjectileEffects": {
+          "reference": {
+            "fileID": 0
+          },
+          "target": null
+        }
+      }
+    },
+    {
+      "id": 30044,
+      "source": {
+        "$type": "Zombie.Table.CfgSkillPlay",
+        "ID": 30044,
+        "Animations": [
+          {
+            "$type": "Zombie.Table.Play.Animation",
+            "Name": "attack",
+            "Time": 0.4
+          }
+        ],
+        "Particles": [],
+        "ParticlePoint": "",
+        "Sounds": [],
+        "HideModel": null,
+        "HitTimes": [
+          0.6
+        ],
+        "DamageTimes": 0,
+        "HitPosition": {
+          "value": 0,
+          "name": "Character"
+        },
+        "HitPoint": {
+          "value": 1,
+          "name": "Center"
+        },
+        "HitParticle": {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "ef_pre_gw_gongjian_hit_01",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        "AdditionalTime": 0.3,
+        "FireBullet": true,
+        "BulletParam": {
+          "$type": "Zombie.Table.Play.CurveBulletParam",
+          "MoveTime": 0.4,
+          "PointH": 0.2,
+          "PointV": 0.3,
+          "Rotate": true,
+          "Particle": "ef_pre_gw_gongjian_zd_01",
+          "FireTime": [
+            0.3
+          ],
+          "StartOffset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "EndOffset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        }
+      },
+      "formal": {
+        "ID": 30044,
+        "Clip": "attack",
+        "Duration": 0.4,
+        "HitTimes": [
+          0.6
+        ],
+        "DamageDelay": 0.0,
+        "AdditionalTime": 0.3,
+        "CastDelay": 0.0,
+        "Projectile": 1,
+        "NameTextID": 0,
+        "BulletDelay": 0.3,
+        "BulletMoveTime": 0.4,
+        "BulletStartX": 0.0,
+        "BulletStartY": 0.0,
+        "BulletStartZ": 0.0,
+        "BulletEndX": 0.0,
+        "BulletEndY": 0.0,
+        "BulletEndZ": 0.0,
+        "HitX": 0.0,
+        "HitY": 0.0,
+        "HitZ": 0.0,
+        "HitAtFeet": false,
+        "SourceCastDelay": 0.0,
+        "SourceCastX": 0.0,
+        "SourceCastY": 0.0,
+        "SourceCastZ": 0.0
+      },
+      "registeredSourceEffects": true,
+      "effects": {
+        "sourceCastEffects": {
+          "reference": {
+            "fileID": 0
+          },
+          "target": null
+        },
+        "sourceHitEffects": {
+          "reference": {
+            "fileID": 4172957195901808576,
+            "guid": "47e113dc933f59d4686ef3eb4ffae53d",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_gongjian_hit_01.prefab",
+            "sha256": "c29a41d57bd88f8b09ff90882173a59103f644cb8f194555a336a2edc182c97c"
+          }
+        },
+        "sourceProjectileEffects": {
+          "reference": {
+            "fileID": 5495102107378640819,
+            "guid": "bede1232722db4844ad947863d98a030",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_gongjian_zd_01.prefab",
+            "sha256": "4012e6903d273fd719f0d173214d543ca07ea530f6ec319279389c3a44fc42b6"
+          }
+        }
+      }
+    },
+    {
+      "id": 30045,
+      "source": {
+        "$type": "Zombie.Table.CfgSkillPlay",
+        "ID": 30045,
+        "Animations": [
+          {
+            "$type": "Zombie.Table.Play.Animation",
+            "Name": "attack",
+            "Time": 0.467
+          }
+        ],
+        "Particles": [],
+        "ParticlePoint": "",
+        "Sounds": [],
+        "HideModel": null,
+        "HitTimes": [
+          0.333
+        ],
+        "DamageTimes": 0,
+        "HitPosition": {
+          "value": 0,
+          "name": "Character"
+        },
+        "HitPoint": {
+          "value": 1,
+          "name": "Center"
+        },
+        "HitParticle": {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "ef_pre_gw_dangong_hit_01",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        "AdditionalTime": 0.3,
+        "FireBullet": true,
+        "BulletParam": {
+          "$type": "Zombie.Table.Play.NormalBulletParam",
+          "MoveTime": 0.333,
+          "TotalTime": 0.2,
+          "Particle": "ef_pre_gw_gongjian_zd_01",
+          "FireTime": [
+            0
+          ],
+          "StartOffset": {
+            "$type": "Zombie.Table.V3",
+            "X": -0.5,
+            "Y": 0.7,
+            "Z": 0
+          },
+          "EndOffset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        }
+      },
+      "formal": {
+        "ID": 30045,
+        "Clip": "attack",
+        "Duration": 0.467,
+        "HitTimes": [
+          0.333
+        ],
+        "DamageDelay": 0.0,
+        "AdditionalTime": 0.3,
+        "CastDelay": 0.0,
+        "Projectile": 1,
+        "NameTextID": 0,
+        "BulletDelay": 0.0,
+        "BulletMoveTime": 0.333,
+        "BulletStartX": -0.5,
+        "BulletStartY": 0.7,
+        "BulletStartZ": 0.0,
+        "BulletEndX": 0.0,
+        "BulletEndY": 0.0,
+        "BulletEndZ": 0.0,
+        "HitX": 0.0,
+        "HitY": 0.0,
+        "HitZ": 0.0,
+        "HitAtFeet": false,
+        "SourceCastDelay": 0.0,
+        "SourceCastX": 0.0,
+        "SourceCastY": 0.0,
+        "SourceCastZ": 0.0
+      },
+      "registeredSourceEffects": true,
+      "effects": {
+        "sourceCastEffects": {
+          "reference": {
+            "fileID": 0
+          },
+          "target": null
+        },
+        "sourceHitEffects": {
+          "reference": {
+            "fileID": 8652161226268392951,
+            "guid": "3338fb36ef6bef44e8beb158af28ce81",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_dangong_hit_01.prefab",
+            "sha256": "9e194f12f2844d2414620f39289b89efdd54fa9b6703197784ecfe6a0664cd26"
+          }
+        },
+        "sourceProjectileEffects": {
+          "reference": {
+            "fileID": 5495102107378640819,
+            "guid": "bede1232722db4844ad947863d98a030",
+            "type": 3
+          },
+          "target": {
+            "path": "client/Assets/Data/Widgets/BattleEntry/RecoveredSkills/ef_pre_gw_gongjian_zd_01.prefab",
+            "sha256": "4012e6903d273fd719f0d173214d543ca07ea530f6ec319279389c3a44fc42b6"
+          }
+        }
+      }
+    }
+  ],
+  "taxPoints": [
+    {
+      "name": "TaxPoint1",
+      "sceneGuid": "e16c68617223c404ca3f8004f6872337",
+      "gameObjectLocalFileId": "968805433",
+      "transformLocalFileId": "968805434",
+      "path": "/RecoveredBuildingScene/RoadPoint/TaxPoint1",
+      "localPosition": {
+        "x": -14.86,
+        "y": 35.3,
+        "z": 11.44
+      },
+      "ancestors": [
+        {
+          "path": "/RecoveredBuildingScene/RoadPoint",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        {
+          "path": "/RecoveredBuildingScene",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        }
+      ],
+      "originalNode": {
+        "id": "878",
+        "sourceGameObjectId": "472",
+        "name": "TaxPoint1",
+        "active": true,
+        "layer": 0,
+        "parent": "1326",
+        "position": {
+          "x": -14.859999656677246,
+          "y": 35.29999923706055,
+          "z": 11.4399995803833
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "omittedComponents": []
+      },
+      "originalScene": {
+        "path": "tools/main-scene/scene.json",
+        "sha256": "2ee42ba4f4e64dcfddea8df668b1be45d4a032f7c328c1d374f71b6dbbaa3c0a"
+      },
+      "incomingReferences": [
+        {
+          "localFileId": "968805433",
+          "classId": 1,
+          "references": [
+            "- component: {fileID: 968805434}"
+          ]
+        },
+        {
+          "localFileId": "1695164346",
+          "classId": 4,
+          "references": [
+            "- {fileID: 968805434}"
+          ]
+        }
+      ],
+      "hasSerializedMonoBehaviourReference": false
+    },
+    {
+      "name": "TaxPoint2",
+      "sceneGuid": "e16c68617223c404ca3f8004f6872337",
+      "gameObjectLocalFileId": "1415543276",
+      "transformLocalFileId": "1415543277",
+      "path": "/RecoveredBuildingScene/RoadPoint/TaxPoint2",
+      "localPosition": {
+        "x": -19.79,
+        "y": 35.3,
+        "z": 16.78
+      },
+      "ancestors": [
+        {
+          "path": "/RecoveredBuildingScene/RoadPoint",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        {
+          "path": "/RecoveredBuildingScene",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        }
+      ],
+      "originalNode": {
+        "id": "1119",
+        "sourceGameObjectId": "534",
+        "name": "TaxPoint2",
+        "active": true,
+        "layer": 0,
+        "parent": "1326",
+        "position": {
+          "x": -19.790000915527344,
+          "y": 35.29999923706055,
+          "z": 16.780000686645508
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "omittedComponents": []
+      },
+      "originalScene": {
+        "path": "tools/main-scene/scene.json",
+        "sha256": "2ee42ba4f4e64dcfddea8df668b1be45d4a032f7c328c1d374f71b6dbbaa3c0a"
+      },
+      "incomingReferences": [
+        {
+          "localFileId": "1415543276",
+          "classId": 1,
+          "references": [
+            "- component: {fileID: 1415543277}"
+          ]
+        },
+        {
+          "localFileId": "1695164346",
+          "classId": 4,
+          "references": [
+            "- {fileID: 1415543277}"
+          ]
+        }
+      ],
+      "hasSerializedMonoBehaviourReference": false
+    }
+  ],
+  "homeScene": {
+    "path": "client/Assets/Scenes/Home.unity",
+    "sha256": "19e33a9f9037a278286f1285f1b44345d5dd41bc24b9dcdeefca3861bd5f5feb"
+  },
+  "homeSceneMeta": {
+    "path": "client/Assets/Scenes/Home.unity.meta",
+    "sha256": "e123046e2115bd61929f23eb80c8d17cdc0a38e36a429f11bf9fe4ed5f0d98f2"
+  },
+  "restrictions": [
+    "No Unity operation or formal Assets/config write",
+    "Resource existence and static shader path are not 201001 runtime acceptance",
+    "No discovery/expiry/ticket commit/refund/wave allocation/gold distribution/tax rate/unknown Drop policy inferred"
+  ]
+}

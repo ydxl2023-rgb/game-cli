@@ -111,6 +111,8 @@ public static class MiniwowBlacksmithSetup
                     }
                 }
                 rect.localScale = Vector3.one;
+                if (root.name == "UIBlacksmithEntry")
+                    MiniwowBlacksmithCatalogSetup.ConfigureRow(root);
             }
             else
             {
@@ -226,6 +228,7 @@ public static class MiniwowBlacksmithSetup
         var template = (GameObject)PrefabUtility.InstantiatePrefab(asset, viewport);
         template.name = "EntryTemplate";
         template.SetActive(false);
+        MiniwowBlacksmithCatalogSetup.Configure(root);
         var gold = nodes["Gold"].GetComponent<Text>();
         gold.color = new Color32(247, 231, 196, 255);
         nodes["Title"].GetComponent<Text>().color = new Color32(255, 220, 0, 255);

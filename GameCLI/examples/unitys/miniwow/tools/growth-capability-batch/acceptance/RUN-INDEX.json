@@ -1,0 +1,482 @@
+{
+  "closedRuns": [
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-173959-party-growth-first-weapon-hero139",
+      "scope": "C01 real exploration manual upgrade/60757, then forge disabled",
+      "verdict": "product-blocker-preserved",
+      "candidateSha256": "fc762cd7e5751a69efeb929591a6c7a54ba4098591f0a3360eecb3bb54b7a1b1",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": []
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-175625-party-growth-first-weapon-hero139",
+      "scope": "C02 retained exploration source; real139/110104 first weapon,19 detached boundaries and restart",
+      "verdict": "scoped-pass",
+      "candidateSha256": "44d61040069a51f7bc66572eaf0985807de2e73358bf75c398d1883829d74401",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": []
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-180538-party-growth-first-weapon-hero125",
+      "scope": "C02 Login raycast before any growth business",
+      "verdict": "tool-startup-failure",
+      "candidateSha256": "44d61040069a51f7bc66572eaf0985807de2e73358bf75c398d1883829d74401",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": []
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-181126-party-growth-first-weapon-hero125",
+      "scope": "C02 external Home snapshot atLogin before any growth business",
+      "verdict": "tool-startup-failure",
+      "candidateSha256": "44d61040069a51f7bc66572eaf0985807de2e73358bf75c398d1883829d74401",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": []
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-181906-party-growth-first-weapon-hero125",
+      "scope": "C02 independent337 source; actual125/110101 first weapon and restart",
+      "verdict": "scoped-pass",
+      "candidateSha256": "44d61040069a51f7bc66572eaf0985807de2e73358bf75c398d1883829d74401",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": []
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-183129-party-growth-green-dungeon-hero139",
+      "scope": "C02 actual ordinary victory/hero tax; old external volume-center navigation failed",
+      "verdict": "tool-navigation-failure-retained-real-checkpoint",
+      "candidateSha256": "44d61040069a51f7bc66572eaf0985807de2e73358bf75c398d1883829d74401",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": []
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-184220-party-growth-green-dungeon-hero139",
+      "scope": "C02 retained real ordinary outcome -> horn/meal -> natural green201002 five waves, return/tax/event reward/60758; actual continuous loop3 commits/60energy; later old generic close helper left UIInn open",
+      "verdict": "scoped-green-and-loop-success-then-tool-close-navigation-failure",
+      "candidateSha256": "44d61040069a51f7bc66572eaf0985807de2e73358bf75c398d1883829d74401",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": [],
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-184220-party-growth-green-dungeon-hero139/continuous-exploration-independent-audit.json",
+          "sha256": "8f6fc15bc0776a28cd68e4e1169e193aaab8331c3dd51d201c3e943d633e7fc9"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-184220-party-growth-green-dungeon-hero139/031-original-wave-groups-and-identity-audit.json",
+          "sha256": "c59b5ebe7e97ccb4f640db6fe31725d619145a5d5412566441e2bbe2fcd05b65"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-184220-party-growth-green-dungeon-hero139/034-actual-random-income-and-pending-tax-audit.json",
+          "sha256": "c59b5ebe7e97ccb4f640db6fe31725d619145a5d5412566441e2bbe2fcd05b65"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-184220-party-growth-green-dungeon-hero139/051-60758-actual-hand-claimed-checkpoint-origin.json",
+          "sha256": "f147fa8b6aefb0abf0ed6513430e388002eb87f92d604bd7c68f6ef7b2130978"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-184220-party-growth-green-dungeon-hero139/failure.json",
+          "sha256": "77480165126b5b61551fb92e1a62d1e79ded039ec68e06c209aca0304db8a2df"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-184220-party-growth-green-dungeon-hero139/input-provenance.json",
+          "sha256": "3612e1b7c6e3ddbbf7bb3123e51ee57ac19c83ae25d755db60265b36396decab"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-185832-party-growth-retained-green-loop-hero139",
+      "scope": "C02 retained actual paid meal source; restart legitimately settled3 events/60energy before observation; invalid reviewer assertion energy>0 failed",
+      "verdict": "tool-invalid-startup-assertion-retained-actual-restart-state",
+      "candidateSha256": "44d61040069a51f7bc66572eaf0985807de2e73358bf75c398d1883829d74401",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": [],
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-185832-party-growth-retained-green-loop-hero139/failure.json",
+          "sha256": "43b748823c1f03264bdb82054550e3f07af0a9f3b7cf1728dd91d4f33bb9f430"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-185832-party-growth-retained-green-loop-hero139/002-retained-real-green-and-paid-next-meal-input.json",
+          "sha256": "d5511a3b134ea46dac2d21024af868d9833b516b2806b3e08d66e8e5f9a51481"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-185832-party-growth-retained-green-loop-hero139/failure-real-operations-preserved-checkpoint-origin.json",
+          "sha256": "402382e85ec463a87601932955d69a579c31cfb06a6b1dc89c1849774d85f6fe"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-190742-party-growth-hospital-level2-service-hero139",
+      "scope": "C02 actual specific Inn close,100diamonds->1horn,repeat event1/20energy,hospital1->2/cost280,real medicine; declared wound-only boundary actual52coin/4s service and restart",
+      "verdict": "scoped-functional-pass-with-declared-patient-boundary-and-C02-condition-text-defect",
+      "candidateSha256": "44d61040069a51f7bc66572eaf0985807de2e73358bf75c398d1883829d74401",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": [],
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-190742-party-growth-hospital-level2-service-hero139/hospital-scoped-result.json",
+          "sha256": "3012d0bc79cf368bc799dec73c4cceda49eeb35e311056eaa955ae5d293bf520"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-190742-party-growth-hospital-level2-service-hero139/continuous-repeat-independent-audit.json",
+          "sha256": "b8617688bde135e32a34fa55abae6b29834d32bcb9017263b559307c546f5ab7"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-190742-party-growth-hospital-level2-service-hero139/declared-patient-fixture-origin.json",
+          "sha256": "6cf6bbe6e49c978ac6aad0918a2090ae4eb5c10706d019d727c14073969e9c3a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-190742-party-growth-hospital-level2-service-hero139/actual-player-condition-description-review.json",
+          "sha256": "d0567fdb4b41d82be5c36a42fb6d13b1b28f0dd8646410e970eea1c2b92906c8"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-190742-party-growth-hospital-level2-service-hero139/019-actual-original-price-horn-purchase-checkpoint-origin.json",
+          "sha256": "bc206bdc5d512542355afe1eeee29787e0bead53b937bad3d7c5b059a3dc0875"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-193421-party-growth-current-exploration-interruption-hero139",
+      "scope": "C03 actual Executing precommit normalReturn,no early debit/count/yield;fullStop/Play resumes5 events/100energy;old departure rejected;4legacy archive roundtrips and5detached dispatch checks",
+      "verdict": "scoped-functional-pass-C03-interruption-and-compatibility",
+      "candidateSha256": "9ac53835bf6a51fc55ac00fd9539c00f1cdfb9150e740ab96bd9b31ff0a86b4c",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": [],
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-193421-party-growth-current-exploration-interruption-hero139/current-exploration-interruption-scoped-result.json",
+          "sha256": "3821ae8c1d5c98f5d42a8149535561c6bd50e878d47632062aa257be12448e32"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-193421-party-growth-current-exploration-interruption-hero139/actual-same-frame-executing-Return.json",
+          "sha256": "bab89679bb659416ae711d7b909c62ad94e0b1cd5ed4f792000ceb9258e73e83"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-193421-party-growth-current-exploration-interruption-hero139/actual-restarted-execution-count-yield-and-energy-audit.json",
+          "sha256": "5fb3683c5e77b40abc5d95ec949de2142584f04bf1a34c5677a4ab3f37ed913f"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-193421-party-growth-current-exploration-interruption-hero139/actual-retired-world-arrival-rejected-after-restart.json",
+          "sha256": "b03fd79f082a4853096e50e98843a403098addbfd5defe61dc38ffff57f44394"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-193421-party-growth-current-exploration-interruption-hero139/declared-recorded-dispatch-deadline-replay-and-recall-boundaries.json",
+          "sha256": "e7626091e5ee0f7d09a7051f510b2c36d2d51b38f705a54194df2ba092aca52b"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-193421-party-growth-current-exploration-interruption-hero139/current-legacy-report-compatibility-0.json",
+          "sha256": "8edb13a70a513734ca2d60247e5bc89b63d7e545b5b2988d6c54ede076681cf4"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-193421-party-growth-current-exploration-interruption-hero139/current-legacy-report-compatibility-1.json",
+          "sha256": "4bdcb05823fdbab79e1a426b93b46f5d8b48c9ef1736ed992cc9af03b662de15"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-193421-party-growth-current-exploration-interruption-hero139/current-legacy-report-compatibility-2.json",
+          "sha256": "e31bfa99fe08a1477875ea1027357083d81505139b3b6ca846472ad4a35f7d00"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-193421-party-growth-current-exploration-interruption-hero139/current-legacy-report-compatibility-3.json",
+          "sha256": "51238dc8568ff0a982b7085b14526dd6ad2db8dda5799f27e86196e2267235e6"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-195318-party-growth-current-presentation-boundaries-hero139",
+      "scope": "C03 original protected user unmet-boss condition projection/real rejection only;declared resource-zero fixture installed then restart;user physically stopped ComputerUse, M terminated runner;no resource-negative/result/viewport/Inspector test completed",
+      "verdict": "cancelled-by-human-computer-use-stop-incomplete-UI-visible-condition-clipping",
+      "candidateSha256": "9ac53835bf6a51fc55ac00fd9539c00f1cdfb9150e740ab96bd9b31ff0a86b4c",
+      "conditionNameProjection": "correct-original-names-but-not-visibly-readable",
+      "conditionVisibleVerdict": "failed-visible-clipping",
+      "conditionEvidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-195318-party-growth-current-presentation-boundaries-hero139/003-current-original-named-condition.json",
+          "sha256": "6c8d60b01c138ccd99d4e9edba5d0034bb009b04b97831ce3569e836b4359eb5"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-195318-party-growth-current-presentation-boundaries-hero139/004-current-original-named-condition.png",
+          "sha256": "5ff08c4dd6da3597303882acd2c8c393e25323fd8898a3ea8ae6ac564cea7025"
+        }
+      ],
+      "bossNegativeDomainCheck": "acceptedfalse-live-and-preferences-unchanged",
+      "resourceFixture": "reduced70001/70008/83003to0-only;installed-not-tested;not-user-recovery-source",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": [],
+      "safeRecoveryPath": "client/Library/GameCLI/GrowthCapability/escape-safety/r01",
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-195318-party-growth-current-presentation-boundaries-hero139/actual-authoritative-unmet-boss-rejection.json",
+          "sha256": "b2ac44bf2a6d2c1afba668e11791712b12eb5b10f226e85a2d6f7c5ea9c1274a"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-195318-party-growth-current-presentation-boundaries-hero139/declared-resource-boundary-origin.json",
+          "sha256": "a3018fde2b858730fc4544ec1ad5364e50cc431dedaa2a90369d93bc193f7cc9"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-195318-party-growth-current-presentation-boundaries-hero139/input-provenance.json",
+          "sha256": "7c3b206d7279353f860bf053bf097b6f8a39475a3fc60e139c15c6f4cdc49c16"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-195318-party-growth-current-presentation-boundaries-hero139/002-actual-current-user-original-named-boss-condition-raw-manifest.json",
+          "sha256": "5538d13bdea0b622830c362ca33ff12f5c575e33aea250e2f1f3275f3ce7ac8f"
+        },
+        {
+          "path": "client/Library/GameCLI/GrowthCapability/escape-safety/r01/scope.json",
+          "sha256": "545e29a5fdf361912e483ab2982f6b6039ef26eb5e68b0a12ba72ccde2745bb8"
+        },
+        {
+          "path": "client/Library/GameCLI/GrowthCapability/escape-safety/r01/forensic-login-runtime.json",
+          "sha256": "a31b5628949c81bfa96b22c6233839627363ff5cb54d1939d3daf049aa5751e0"
+        },
+        {
+          "path": "client/Library/GameCLI/GrowthCapability/escape-safety/r01/verified-active-original-backup.json",
+          "sha256": "e281b5a78c7555e5adf41f57c611d6608f207717e0a03fbdfedfcb3eea361166"
+        },
+        {
+          "path": "client/Library/GameCLI/GrowthCapability/escape-safety/r01/safety-recovery-result.json",
+          "sha256": "bb329dc9f9d5f6028e24ac4a1041ff989209aa4a9a9abb05fdd4c7aad9f12c02"
+        },
+        {
+          "path": "client/Library/GameCLI/GrowthCapability/escape-safety/r01/candidate-after.json",
+          "sha256": "a7174e096d8e39e61ffe953a4f351d345290746054f0892a305ae875492eecde"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-204310-party-growth-presentation-hero139",
+      "scope": "C04 actual1920 original named condition/native screenshot and unmethBoss domain rejection;resource0 fixture installed/map+level actual backdrop ready/pixels read;external DuplicatePrepare used cache-only GetWidget on noncached page and failed before rejection input",
+      "verdict": "tool-interface-failure-no-product-failure;condition1920-independently-media-passed",
+      "candidateSha256": "bce0e99bbfaf1ef2f77c0e61ce88645231da32aaabf091b80a6905e017ebd0af",
+      "candidateChanged": [],
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "activeBackup": false,
+      "stoppedUnpaused": true,
+      "evidence": [
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-204310-party-growth-presentation-hero139/failure.json",
+          "sha256": "2fc3645db2a1eced49df76ecba39a4201425bc3d9b542aa5bd689e23b0a4d514"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-204310-party-growth-presentation-hero139/restoration-summary.json",
+          "sha256": "db64ed68da51245204e1669624dca0c89e10cc7c7fc386616e2fedc818340f86"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-204310-party-growth-presentation-hero139/candidate-after.json",
+          "sha256": "a67477deb85a4576b3fe9d9c76482c9604dbadc6b9e712a6b31fd4d916f6b662"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-204310-party-growth-presentation-hero139/003-current-original-named-condition.json",
+          "sha256": "890c2a79b1782e663665e06c7a98f04445e42e3c516bfc92c55949bd6804f7c1"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-204310-party-growth-presentation-hero139/004-current-original-named-condition.png",
+          "sha256": "39385abba41716335aa03b144ebb137624d47f2dce73b9733ed7dbde0640c88b"
+        },
+        {
+          "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-204310-party-growth-presentation-hero139/actual-level-resource-zero-backdrop.json",
+          "sha256": "93b518351b7d8735ab8c9c2349f814fe25223cb15f731235dce0aa873f7b88f4"
+        }
+      ]
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139",
+      "scope": "C04 six-view original condition passed;level/horn real refusals and normalClose/2sec completion;forge90-frame assertion before nextUpdate caused tool stop;native level/horn width0 now confirmed product UI defect",
+      "verdict": "tool-premature-frame-assertion;MEDIA04-confirmed-vertical-Tips-product-defect",
+      "candidateSha256": "bce0e99bbfaf1ef2f77c0e61ce88645231da32aaabf091b80a6905e017ebd0af",
+      "candidateChanged": [],
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "activeBackup": false,
+      "stoppedUnpaused": true,
+      "restorationEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/restoration-summary.json",
+      "failureEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-205126-party-growth-presentation-hero139/failure.json"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-210209-party-growth-presentation-hero139",
+      "scope": "SameC04 retained declared resource0 actual-refusal source;actual forge shortage transaction unchanged and2sec owner completion;active Canvas overridefalse/order2 vs503 fails;hospital/result/Inspector not reached",
+      "verdict": "confirmed-product-Tips-layer-contract-failure",
+      "candidateSha256": "bce0e99bbfaf1ef2f77c0e61ce88645231da32aaabf091b80a6905e017ebd0af",
+      "candidateChanged": [],
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "activeBackup": false,
+      "stoppedUnpaused": true,
+      "restorationEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-210209-party-growth-presentation-hero139/restoration-summary.json",
+      "failureEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-210209-party-growth-presentation-hero139/failure.json"
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-213331-party-growth-presentation-hero139",
+      "scope": "C05 four actual refusal Tips and Close/Return cleanup; first viewport level/horn exact restore and static RT; result continuation stopped by incorrect reviewer local-Canvas assumption",
+      "verdict": "scoped-evidence-preserved;product-RT-upside-down;reviewer-assertion-corrected",
+      "candidateSha256": "1dd534c064a9a129a0e14bb23ee5b8bdffa12b60babe15c0bce799d515b355dc",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": []
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-214636-party-growth-native-inspector-hero139",
+      "scope": "C05 real native registered CustomEditor Layout/Repaint on9 formal-prefab unsaved previews,42 original/stale hash cases;Login only,no economy",
+      "verdict": "scoped-pass",
+      "candidateSha256": "1dd534c064a9a129a0e14bb23ee5b8bdffa12b60babe15c0bce799d515b355dc",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": []
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-215039-party-growth-popup-tail-hero139",
+      "scope": "C05 six viewport5Popup/native parent and inheritedTop-layer exact states/staticRT/duplicate capture/green shortage/five same-frame pendingClose/normalReturn/formal9prefab/Console",
+      "verdict": "scoped-pass-except-confirmed-UI05-01-inverted-snapshot-background",
+      "candidateSha256": "1dd534c064a9a129a0e14bb23ee5b8bdffa12b60babe15c0bce799d515b355dc",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": []
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-220759-party-growth-orientation-hero139",
+      "scope": "C06 affected orientation5Popup1920full/2400safe/actualUV/API/staticRT/Topstate/Close/readyReturn/reopen;read-only naturalSlider additional geometry",
+      "verdict": "orientation-runtime-passed-media-pending;UI06-01-slider-overflow-confirmed",
+      "candidateSha256": "0b1f0476eaa620dea7a7cc655f2082ec4410b2b76f5487dc1b7731a39adbd04f",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": []
+    },
+    {
+      "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-222214-party-growth-horn-fill-hero139",
+      "scope": "C07 actual4/20 Horn fill/sixview geometry/four endpoint-safe clips/declaredUI0,.2,1 restored/unchanged economy/formal refs/Console/latest namespace",
+      "verdict": "scoped-pass;final-media-pass-currentC07",
+      "candidateSha256": "dce61a68450a2c68904eedc6bcfee838793d6b87982c792a8a5b5937082033a0",
+      "exactProtectedNamespaceRestored": true,
+      "nativeValues": 7,
+      "stoppedUnpaused": true,
+      "activeBackup": false,
+      "candidateChanged": []
+    }
+  ],
+  "twoWeaponRunsShareNoGrantedResources": true,
+  "chaptersOrRemaining21ItemsClaimed": false,
+  "utc": "2026-12-07T14:41:06.823678+00:00",
+  "productAcceptancePassed": true,
+  "functionalStatus": "passed-MW032-and-MW033-defined-batch-scope",
+  "uiMotionStatus": "passed-MEDIA01-through05-current-incremental-evidence",
+  "codeStyleStatus": "passed-current-static-and-independent-specific-source-review",
+  "activeRun": null,
+  "activeRunNotSigned": false,
+  "unityLease": "M-safe-final-review-after-R-complete",
+  "workState": "Independent acceptance complete;M may close only MW032/MW033,no nextbatch started",
+  "computerUse": false,
+  "candidate": {
+    "manifest": "client/Library/GameCLI/GrowthCapability/candidate07/manifest.json",
+    "sha256": "dce61a68450a2c68904eedc6bcfee838793d6b87982c792a8a5b5937082033a0",
+    "files": 6790,
+    "status": "independently-accepted"
+  },
+  "historicalCandidates": {
+    "candidate03": {
+      "manifest": "client/Library/GameCLI/GrowthCapability/candidate03/manifest.json",
+      "sha256": "9ac53835bf6a51fc55ac00fd9539c00f1cdfb9150e740ab96bd9b31ff0a86b4c",
+      "files": 6764,
+      "deltaEvidence": {
+        "path": "client/Library/GameCLI/GrowthCapability/candidate03/delta-from02.json",
+        "sha256": "44030375e3f0dd9b6a2dd49b00cbe2a57336a173638140930cd55509b9b607cc"
+      },
+      "reuse": "C02 economy/building/exploration/fight/equipment transaction dependencies unchanged;reuse exact scoped success only,never count changed popup/condition UI as passed"
+    },
+    "candidate04": {
+      "manifest": "client/Library/GameCLI/GrowthCapability/candidate04/manifest.json",
+      "sha256": "bce0e99bbfaf1ef2f77c0e61ce88645231da32aaabf091b80a6905e017ebd0af",
+      "files": 6786,
+      "deltaFrom03": "18changed/22added/0removed,condition-fit/original-TipsBar-only;economy-rules-unchanged"
+    }
+  },
+  "latestSafeRestoration": {
+    "utc": "2026-12-07T14:37:01.333260+00:00",
+    "candidateSha256": "dce61a68450a2c68904eedc6bcfee838793d6b87982c792a8a5b5937082033a0",
+    "sourceProtection": "client/Library/GameCLI/GrowthCapability/20261207-2221-candidate07-current-user-protected/protection.json",
+    "capturedUtc": "2026-12-07T14:20:41.684572+00:00",
+    "fullNativeValues": 7,
+    "exactNamespaceValuesRestored": true,
+    "protectedNamespaceFileSha256": "65d232fc2fc434950abc93dbda811719bb35d9015cacdfdf7ec6d5ac354dcfc1",
+    "restoredNamespaceFileSha256": "64557014f989c01dfbdd92819167bd84fe1b3b4212e397d5c46227be2bfcec33",
+    "protectedCanonicalNamespaceSha256": "f7fed530cbe0424d3f206ddacbb231cd0376085932d32993cb9b56d0f7c5cf14",
+    "restoredCanonicalNamespaceSha256": "f7fed530cbe0424d3f206ddacbb231cd0376085932d32993cb9b56d0f7c5cf14",
+    "canonicalHashEqual": true,
+    "namespaceExportSerialization": "Backup andrunner JSON formatting differs;allnative names/types/values match exactly,canonicalUTF8 object hashes equal",
+    "dualArchiveSha256": "a926602595aa51ac9b0634287a5e719570d5cb3a15b7647b7d3c19781a52dccf",
+    "bothArchiveCopiesVerified": true,
+    "activeBackup": false,
+    "stoppedUnpaused": true,
+    "candidateUnchanged": true,
+    "evidenceRoot": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-222214-party-growth-horn-fill-hero139",
+    "computerUse": false,
+    "liveNativeReadUtc": "2026-12-07T14:37:25.695769+00:00",
+    "finalLiveNamespaceEvidence": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261207-222214-party-growth-horn-fill-hero139/final-live-native-namespace.json",
+    "finalLiveNamespaceExact": true,
+    "finalLiveCanonicalNamespaceSha256": "f7fed530cbe0424d3f206ddacbb231cd0376085932d32993cb9b56d0f7c5cf14"
+  },
+  "remaining": [],
+  "mediaReview": {
+    "report": "tools/growth-capability-batch/acceptance/media-independent/REPORT.md",
+    "latestSourceOfTruth": "tools/growth-capability-batch/acceptance/media-independent/INDEX.json",
+    "indexSha256": "a6aa790ad399205f8e35c86b9adec5829c2ace8b84a3af66de21ff077635f33d",
+    "overallPassed": true,
+    "cases": 38,
+    "rawFrames": 9741,
+    "referencedFilesRehashed": 440,
+    "hashMismatches": 0,
+    "allVideoSourceFramesUnchanged": true
+  },
+  "openDefects": [],
+  "candidate05": {
+    "manifest": "client/Library/GameCLI/GrowthCapability/candidate05/manifest.json",
+    "sha256": "1dd534c064a9a129a0e14bb23ee5b8bdffa12b60babe15c0bce799d515b355dc",
+    "files": 6788,
+    "status": "closed;orientation repair pending"
+  },
+  "candidate06": {
+    "manifest": "client/Library/GameCLI/GrowthCapability/candidate06/manifest.json",
+    "sha256": "0b1f0476eaa620dea7a7cc655f2082ec4410b2b76f5487dc1b7731a39adbd04f",
+    "files": 6789,
+    "status": "ClosedC06;one new confirmed Horn fill geometry defect,repair pending"
+  }
+}

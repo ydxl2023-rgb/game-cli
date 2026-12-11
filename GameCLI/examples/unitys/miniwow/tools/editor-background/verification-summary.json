@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-04",
+  "environment": "Windows Unity 2022.3.61f1 Editor / DX11",
+  "passed": true,
+  "scope": "Editor environment/tooling regression; not independent chapter acceptance",
+  "baseline": {
+    "runtimeBackground": true,
+    "nativeEditorActive": false,
+    "lastFrame": 0
+  },
+  "noThrottling": {
+    "lastFrame": 0,
+    "originalPreferencesRestored": true
+  },
+  "automaticGuard": {
+    "calls": 1,
+    "activationSeconds": 0.20040310034528375,
+    "wasStalled": false,
+    "foregroundRestored": true,
+    "backgroundFrames": [
+      19,
+      35,
+      50,
+      65,
+      81,
+      96,
+      157,
+      172
+    ],
+    "naturalMovieCompletion": true,
+    "noAdditionalHornCharge": true
+  },
+  "userRestored": true,
+  "nativeRestoration": {
+    "verified": true,
+    "archiveSha256": "283e6690989d7b927027a67d8a6726177b38b3ae389b041e06a6f6e8117d0746"
+  },
+  "sourceSha256": {
+    "tools/editor-background/video_startup.py": "700382a794e76eca8b62ec9c25b8a38e6ca9e8ba10c07dad6b050d76f0356f38",
+    "tools/editor-background/verify.py": "f085182d2e9d5eb74b50ac631d8df9beedc3909f0d878f06addfa4a6eb6994e1",
+    "tools/chapter-one-closeout/session.py": "09b00434242338cf6ee7e8db20d8927a0887ba929a012adda1a9e96d4a22d4ef"
+  },
+  "rawEvidence": {
+    "baseline": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EditorBackground\\20261204-100732\\baseline-02",
+    "noThrottling": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EditorBackground\\20261204-100732\\no-throttle",
+    "controlledFocusCycle": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EditorBackground\\20261204-100732\\focus-cycle-02",
+    "automaticVerification": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\EditorBackground\\20261204-102048-verify"
+  },
+  "productRuntimeOrAssetChanges": false,
+  "globalNoThrottlingChangeRetained": false
+}

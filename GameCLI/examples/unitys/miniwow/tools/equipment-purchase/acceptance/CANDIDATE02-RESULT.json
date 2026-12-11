@@ -1,0 +1,121 @@
+{
+  "candidateSha256": "c757095757c275f6f22cdd16c77edb1b519a704371da1a741a48a962e750c8dd",
+  "candidateFiles": 6373,
+  "overallAccepted": false,
+  "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-110928-party-equipment-purchase-boundary-walking-cancel",
+  "assertedScopes": [
+    "actual deployment cancels uncommitted order with economy unchanged",
+    "new purchaseId for same actual hero and exact gun instance",
+    "newB .513608 real arrival delay and atomic personal113 transaction",
+    "natural2s order retirement and6s view cleanup",
+    "samePlay immediate Console0",
+    "no mandatory success Home modal",
+    "1080 original3-line attribute text visibly complete"
+  ],
+  "newB": {
+    "trace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-110928-party-equipment-purchase-boundary-walking-cancel\\newB-real-frames.jsonl",
+    "sha256": "2fc8061f09352b93fb7f417c12a5640985c4d3bf4dc925f14422fc83b2b5d7ca",
+    "hero": 133,
+    "equipmentId": 2,
+    "recipeId": 110003,
+    "price": 113,
+    "purchaseId": "f3165471031943af926bba872f2c1252",
+    "outcome": "success",
+    "samples": 350,
+    "reservationFrame": 715,
+    "scope": "real-frame owner/economy evidence only; provenance, media and full case verdict separate",
+    "arrivalFrame": 771,
+    "commitFrame": 787,
+    "ownerSecondsAtCommit": 0.513608,
+    "retiredFrame": 861,
+    "personalGoldBefore": 500072,
+    "personalGoldAfter": 499959,
+    "actorId": 7,
+    "destination": [
+      -2.06,
+      35.1613922,
+      26.14
+    ],
+    "assertionsPassed": true,
+    "productAcceptancePassed": false
+  },
+  "cancelledOrder": {
+    "purchaseId": "11d1b34567a7446b8b7ef4802f264020",
+    "equipmentId": 2,
+    "heroId": 133,
+    "recipeId": 110003,
+    "price": 113,
+    "committed": false
+  },
+  "restoration": {
+    "exactNamespaceRestored": true,
+    "nativeValues": 7,
+    "soleRestorationSource": "client\\Library\\GameCLI\\EquipmentPurchase\\20261207-current-user-protected\\protection.json",
+    "activeBackup": false
+  },
+  "statusAfterCleanup": {
+    "action": "status",
+    "isPlaying": false,
+    "isPaused": false,
+    "isPlayingOrWillChangePlaymode": false,
+    "respondedAtUtc": "2026-12-07T03:16:18.6006374Z"
+  },
+  "toolFailures": [
+    "After actual Stop/Play, existing Login helper delivered ClickStart before top raycast ready; rejected, not repeated.",
+    "Post-domain cleanup tried unloaded external observer; original recovery still completed, further final-status write skipped; separate read-only final status provesStopped."
+  ],
+  "retainedPostcommitCheckpoint": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261207-110928-party-equipment-purchase-boundary-walking-cancel\\fixture-preferences.json",
+    "sha256": "a1b9e25b17398da2aeec5972d5cb2fc3197776b06c6109b43ab41556d1f28537",
+    "provenance": "Actual CapturePreferences in existing protected cleanup after genuine newB transaction; bytes not reconstructed or edited. Existing filename fixture-preferences is tool naming, not synthetic creation."
+  },
+  "remaining": [
+    "Movement actual base3.2/Spine run times/1.5 fix under M integration;02 cannot pass this source fidelity item.",
+    "Postcommit Home reentry after full restart needs exact checkpoint continuation; trade must not repeat.",
+    "Final Returning/Recalling/tax/cancellation/insufficient/viewports remain pending."
+  ],
+  "media": {
+    "command": [
+      "D:\\sv_client\\game-cli\\GameCLI\\.codex\\skills\\analyze-video\\bin\\ffmpeg.exe",
+      "-hide_banner",
+      "-n",
+      "-safe",
+      "0",
+      "-f",
+      "concat",
+      "-i",
+      "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\media-candidate02-newB133\\actual-timestamps.concat.txt",
+      "-vf",
+      "vflip",
+      "-fps_mode",
+      "vfr",
+      "-c:v",
+      "libx264",
+      "-threads",
+      "2",
+      "-preset",
+      "fast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      "client\\Library\\GameCLI\\EquipmentPurchase\\acceptance\\media-candidate02-newB133\\review.mp4"
+    ],
+    "exit": 0,
+    "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\MW024Visual\\05b0332df070454290ffb8366db3c05b",
+    "sourceManifestSha256": "f1f672034148a3c787296c165e6dd7ca15e83e54e6f46c36dacb86d2c4c5b83e",
+    "sourceFramesUnchanged": true,
+    "viewingOnlyVerticalFlip": true,
+    "actualTimestamps": true,
+    "frames": 212,
+    "seconds": 13.9458923,
+    "sha256": "328ee10423a3d1c73b7ebc55e9cdd4c4aba4c6e50fca2fd31d1763d7add0d557"
+  },
+  "visualEvidence": [
+    "D:/sv_client/game-cli/.ai-debug/video-analysis/equipment-purchase-c02-newB/quick/timeline-atlas-01.jpg",
+    "D:/sv_client/game-cli/.ai-debug/video-analysis/equipment-purchase-c02-newB/quick/event-atlas-0007300-0009400ms.jpg"
+  ],
+  "sourceReviewCorrection": "Base movement speed is3.2 from actual BuildingHero.MoveHero, not current configuredTownActor4; matched multiplier alone is insufficient."
+}

@@ -1,0 +1,17 @@
+# Final19 independent defects — live review
+
+Frozen candidate3048files / SHA256 `21a86c46ee8bac0946c2845c84342f8364b1ffdb19104f2710f8fdeb02daa386`. Reviewer does not repair delivery. Root retains freeze until explicit handback.
+
+## D19-01 — Gathering incorrectly hides original world building labels
+
+Status: **failed**, source and actual-state confirmation. This blocks complete prebattle visual acceptance.
+
+Actual protected case `old-s-abs-2x-cfg` records the same constructed hospital and same title object before/during real gathering. At town frame230: `acceptsInput=true`, `available=true`, `built=true`, BuildingName id−2754336 text `牧师` is self-active/visible. At actual gathering frame407: `acceptsInput=false`, `available=true`, `built=true`, the same title is self-inactive/invisible despite its projected screen position remaining valid. `buildings[60018]=1` in both. Files `old-s-abs-2x-cfg-world-labels-town.json` and `old-s-abs-2x-cfg-world-labels-gathering.json` retain full state. This case later failed the harness's premature ContinueClick during a loading overlay; that later control timing failure does not invalidate its earlier actual gathering observations. Both failures and final restore/Stop/guard/hash results are retained.
+
+Current `UIHomeHospitalEntry.LateUpdate` computes `visible = available && scene.AcceptsInput() && screen.z > 0` and applies it to `buildingTitle`. `HomeScene.IsNpcTitleVisible` similarly gates titles on `inputEnabled`. The source `UIGatherHeroView.OnShow` sends EnablePlayerMove(false), OutMainUI(All), HideMainUIBubble, but `UIMainView` handles the latter by hiding only EntranceBubbleLayer. `BaseBuildingController.CreateTitleBubble/CreatePeopleBubble/CreateResTipsBubble` create their untouchable world components on the separate BubbleLayer. Original reference full frames251.155/252.218 visibly retain the hospital title and people indicator while gathering. Root's independently extracted original full frames are under `tools/first-battle/fidelity/goal-progress19/video-review/`; source/resource decoding and mechanism notes are in root's non-frozen `GATHER-WORLD-MARKERS.md` and `original-world-markers.json`.
+
+Required correction: preserve original projected, untouchable building title/people/resource components independently of interaction enablement. Recheck original component geometry/pivots and original scene anchors through real town→gather→return. Preserve accurate input gating for interactive entrances.
+
+State boundary: these protected cases have `hospitalRevenue=0`. The original video's50coins must not be inserted as a production constant. Resource bubble should follow actual stored revenue and unlock state. Test an explicitly documented revenue-positive input separately. Current VM has no people/store resource binding; verify and implement the original required views using actual state rather than claiming identical world UI.
+
+Non-defects established during review: the short red bars under gathering heroes also exist in original251.155/252.218. The visible lower blonde figure is TownPlayer/OriginalPlayerVisual (`role_01.skel`), separate from the exactly3NativeGathering heroes; source disables player movement and does not hide that player. Its starting position must be matched/explained, not deleted to force a screenshot match. Different task-green-check animation phases are not by themselves layout defects.

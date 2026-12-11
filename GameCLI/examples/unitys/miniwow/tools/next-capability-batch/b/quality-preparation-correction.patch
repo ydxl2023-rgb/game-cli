@@ -1,0 +1,25 @@
+--- a/examples/unitys/miniwow/tools/next-capability-batch/b/prepare_inputs.py
++++ b/examples/unitys/miniwow/tools/next-capability-batch/b/prepare_inputs.py
+@@ -72,7 +72,8 @@
+         languages.append({"ID": "TEXT_HERO_REWARD_TRADE_" + str(trade), "NumID": tradeTextID,
+                           "Context": {0: "盾战", 3: "法师", 4: "牧师"}[trade]})
+     result.update(RewardTradeTextID=tradeTextID, RewardQualityIconPath=
+-                  "Assets/Data/Widgets/Recruit/HeroReward/card_2_" + str(sourceHero["HeroQuality"]["value"]) + ".png",
++                  "Assets/Data/Widgets/Recruit/HeroReward/hero_quality_"
++                  + sourceHero["HeroQuality"]["name"].lower() + "_native.png",
+                   RewardSkillTextIDs=textIDs, RewardSkillIconPaths=[
+                       "Assets/Data/Widgets/Recruit/HeroReward/" + skill["Icon"].split("/")[-1] + ".png"
+                       for skill in skills], RewardSkillUnlockStars=[
+--- a/examples/unitys/miniwow/tools/next-capability-batch/b/prepare_reward_assets.py
++++ b/examples/unitys/miniwow/tools/next-capability-batch/b/prepare_reward_assets.py
+@@ -42,7 +42,9 @@
+ 
+ for row in results:
+     qualityName = Path(row["RewardQualityIconPath"]).name
+-    quality = next(sources.rglob(qualityName))
++    # Original NewHeroPage quality controller page2 uses GearIcon.default d23kbk34da.
++    assert qualityName == "hero_quality_epic_native.png", qualityName
++    quality = sources / "Hero/Imgs/card_3_0.png"
+     stage(quality, row["RewardQualityIconPath"])
+     for index, target in enumerate(row["RewardSkillIconPaths"]):
+         source = next(sources.rglob(Path(target).name.removeprefix("Skill_")))

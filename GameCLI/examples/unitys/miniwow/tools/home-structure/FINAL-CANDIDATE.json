@@ -1,0 +1,2150 @@
+{
+  "schema": "miniwow-home-responsibility-migration/1",
+  "baseHead": "331c4d7323f36adce9079f8161f034f0f283d06b",
+  "frozenAtUtc": "2026-12-08T15:07:18.460533+00:00",
+  "formalChanges": [
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Jsons/Excels/FunctionSystemConfig.bytes",
+      "status": "present",
+      "sha256": "926a1d3c7d29be3d1579e16204ee97931b7eb98c3f2839574acb6ddc50597333"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Jsons/Excels/HomeOpeningConfig.bytes",
+      "status": "present",
+      "sha256": "1818575a14eddf79a9865c9c9bfa9a06a9b2448feb77dac70cbeeb4a85349f94"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/Conversation_priest_2.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/Conversation_priest_2.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/GuideArrow.anim",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/GuideArrow.anim.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/GuideArrow.controller",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/GuideArrow.controller.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/GuideArrowSurface.mat",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/GuideArrowSurface.mat.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/UIClearOperation.prefab",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/UIClearOperation.prefab.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/button.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/button.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/common_icon_5_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/common_icon_5_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/conversation_auction_2.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/conversation_auction_2.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/conversation_hero_20025_2.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/conversation_hero_20025_2.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/conversation_hotel_2.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/conversation_hotel_2.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/conversation_priest.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/conversation_priest.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/dialogue.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/dialogue.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/guild_icon_3_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/guild_icon_3_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/guild_icon_3_2.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/guild_icon_3_2.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_bg_20.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_bg_20.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_bg_23.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_bg_23.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_bg_4.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_bg_4.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_bg_4_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_bg_4_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_button_15_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_button_15_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_line_2.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_line_2.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_title_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/hub_title_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/startVideo.mp4",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/startVideo.mp4.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/start_game.wav",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Opening/start_game.wav.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/10016.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/10016.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/card_2_0.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/card_2_0.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/common_icon_10.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/common_icon_10.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/common_icon_16.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/common_icon_16.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/common_title_14.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/common_title_14.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/common_title_20.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/common_title_20.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/skill_bg_0_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/skill_bg_0_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/skill_bg_2.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/skill_bg_2.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/zhiye_01.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Hero/zhiye_01.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/00.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/00.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/01.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/01.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/02.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/02.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/03.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/03.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/04.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/04.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/05.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/05.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/06.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/06.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/07.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/07.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/08.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/08.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/09.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/Power/09.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/UIHomeStory.prefab",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/UIHomeStory.prefab.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/common_bg_13.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/common_bg_13.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/common_bg_13_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/common_bg_13_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/guild_icon_3_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/guild_icon_3_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/guild_icon_3_2.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/guild_icon_3_2.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/hub_bg_5_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/hub_bg_5_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/hub_button_15_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/hub_button_15_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/zhaomu_bg_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Story/zhaomu_bg_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Tax.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Tax/Images.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Tax/Images/cons_button_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Tax/Images/cons_button_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Tax/Images/cons_icon_1.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Tax/Images/cons_icon_1.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Tax/Images/guaji_bg_4.png",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Tax/Images/guaji_bg_4.png.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Tax/UIHomeTaxRecord.prefab",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/Tax/UIHomeTaxRecord.prefab.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/UIHome.prefab",
+      "status": "present",
+      "sha256": "3a9989a7ad1082259bb33e00021721f31ef0f6cc22341fc97b069b9987553f1c"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab",
+      "status": "present",
+      "sha256": "707c0c25bd8ddbcf699930c1965ffb767ac33aed35dc04922f4ff0c93908e8b9"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab.meta",
+      "status": "present",
+      "sha256": "6fcbe3b4fec54a6dadb60bdf19f4d6cbb78b6f5dca02b3c7bc9bc07cd0745215"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/UIHomeHospitalEntry.prefab.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/UIHomeOpening.prefab.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/UIHomeTax.prefab",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/UIHomeTax.prefab.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/UIHomeTaxReport.prefab",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Home/UIHomeTaxReport.prefab.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening.meta",
+      "status": "present",
+      "sha256": "1121b09212fc3ac434fa9b577b4ec769341030454afacb879f12a2c632acd0ae"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening.meta",
+      "status": "present",
+      "sha256": "1fc77349138938ab560884c5a3b772c733a41cf00dcebc644023694d4bd5c415"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/Conversation_priest_2.png",
+      "status": "present",
+      "sha256": "4fc28c6652712fd7d330f9f2bb4a6fa5886e523220db7f325fc36403ecb3d9db"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/Conversation_priest_2.png.meta",
+      "status": "present",
+      "sha256": "5b46a9f909f90027f8a6f6ddaf335a903a5b69e064af40c1a0839c59c37dfedf"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/GuideArrow.anim",
+      "status": "present",
+      "sha256": "bf40a7e94b84ebe92ab50f73850105f533cc9d5fb867857dd3172070d36cc409"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/GuideArrow.anim.meta",
+      "status": "present",
+      "sha256": "d92a6d110908c94d3637a9ab8d608b4905ff4bafa3751d32bad9174e8bf63897"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/GuideArrow.controller",
+      "status": "present",
+      "sha256": "b56786bfe9652fd410f595bdf05e31e8f8f4b20becd09bd62c45fe49609252ab"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/GuideArrow.controller.meta",
+      "status": "present",
+      "sha256": "6709d497e0e53c0eab954e4c9c1e8b5eec2f9e61a553ba7838bb2d7b69f33161"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/GuideArrowSurface.mat",
+      "status": "present",
+      "sha256": "34f3fb9accd26044669bd80924e605aa3885208cf30329de787c4118a4cb5ac0"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/GuideArrowSurface.mat.meta",
+      "status": "present",
+      "sha256": "ecf165264bd4199bdb07d705130a4edad2fa5ff9540ded60c320c9b2137bca55"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/UIClearOperation.prefab",
+      "status": "present",
+      "sha256": "9be387c6928617ad36cb79b6e54a2440fa823dc02202a3ee35a44b1dfc72274d"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/UIClearOperation.prefab.meta",
+      "status": "present",
+      "sha256": "fdd5b5a19ee1b223fea8a47899b4099037753790e1107fd1099783faea1bb612"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/button.png",
+      "status": "present",
+      "sha256": "bb7742c60dc573daaafc4c748bd36490f444a3356176074d6174d4294bc9000d"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/button.png.meta",
+      "status": "present",
+      "sha256": "07a1da41e4f9f14e87e9d667ca07058423369d6862135d05c75d03eefb7df003"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/common_icon_5_1.png",
+      "status": "present",
+      "sha256": "412d348097e6a9f867fd5351a179f3a12c390597133f48aa19a23fe74342ad72"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/common_icon_5_1.png.meta",
+      "status": "present",
+      "sha256": "356cc9e76657e4b5580f79f177466043f535f366e235ad1d5eef3142160946c8"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/conversation_auction_2.png",
+      "status": "present",
+      "sha256": "fd73ab213a4dd3ba32a3a6f749e7c5fb8cd9bc44d92ead1dab423a154718baa7"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/conversation_auction_2.png.meta",
+      "status": "present",
+      "sha256": "b1e3690b33600847416bce32da611238b359b69973c9385f02da8e23e8a39981"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/conversation_hero_20025_2.png",
+      "status": "present",
+      "sha256": "7c5b7095fd1a0779a2a1c7d0b7679b024ab1ef67520ef4319746d0929dc416ff"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/conversation_hero_20025_2.png.meta",
+      "status": "present",
+      "sha256": "818388713ee44b4af0772d7cb9787647ad9c94fff26e5513c1767e9cf5d00861"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/conversation_hotel_2.png",
+      "status": "present",
+      "sha256": "4528b976bb02b5e92a7d4fa816d958b851a64d43c323877684f92cc28eb950dc"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/conversation_hotel_2.png.meta",
+      "status": "present",
+      "sha256": "c5c5963ecfe964715e04aa78768ef79649205f4c9cfa30546f19c40a71c2178e"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/conversation_priest.png",
+      "status": "present",
+      "sha256": "6f572550c165e6f8f4983f13bdf4e6499c0cf2f94406a5d2f03824babcf1431a"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/conversation_priest.png.meta",
+      "status": "present",
+      "sha256": "1fc74284f840cec9e1724b71e77a1828c1e13ca10d72feb9b4deae86c5db353a"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/dialogue.png",
+      "status": "present",
+      "sha256": "23c51687cba40b6bd1c96c5a21a84bffbe38b902adef9632b0de628b8112b7aa"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/dialogue.png.meta",
+      "status": "present",
+      "sha256": "ec6644f67ba1c684664803d90efd6efabb640bec3bc4bf32ceaf19c2aa301666"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/guild_icon_3_1.png",
+      "status": "present",
+      "sha256": "532833861eba6af163b9eacb9d7d0f091a6815161dba7a7261309507dd2ecdeb"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/guild_icon_3_1.png.meta",
+      "status": "present",
+      "sha256": "c855fb20078de1b23f65b595fa32fa70b9481bbf57c5ab47b4c4cf03d7689460"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/guild_icon_3_2.png",
+      "status": "present",
+      "sha256": "ef1fe901d2bf843693faa72c298cfa8d1fe7f5decc2d5cf2a5896fe940fd97a7"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/guild_icon_3_2.png.meta",
+      "status": "present",
+      "sha256": "519579c115490edcf48033474d0e0f4bb458544c91a2a7889c0a258cac12b4a8"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_bg_20.png",
+      "status": "present",
+      "sha256": "2dc9b3ef29a5d1117599b7ae324a5dcf46564f5a3d45624c4a81a92d50756839"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_bg_20.png.meta",
+      "status": "present",
+      "sha256": "77cd71ea9dbd768bdbf697804008980ef04b23934e4365a37d2976a134b69366"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_bg_23.png",
+      "status": "present",
+      "sha256": "bb7742c60dc573daaafc4c748bd36490f444a3356176074d6174d4294bc9000d"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_bg_23.png.meta",
+      "status": "present",
+      "sha256": "84881a17673f33284a776be04e2d1679a480adf6070b241db12254412910345e"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_bg_4.png",
+      "status": "present",
+      "sha256": "2ee1ef89e2a04fbd028b24a6c5a5f45f4b0bfbd74c22f9bcd6f289af1e0326b1"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_bg_4.png.meta",
+      "status": "present",
+      "sha256": "ec65c469a852a166ff97c3bcf248a751312496fd88cc7f4ce6e3bad2d3a779e2"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_bg_4_1.png",
+      "status": "present",
+      "sha256": "48f416e69d05f7cdf1326b155021d24803b3355265258b294f83f42f747729df"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_bg_4_1.png.meta",
+      "status": "present",
+      "sha256": "04fffa7953cbf3050dfde1b9fa18c6f967f2c6dd2352975ea789771036b09f2c"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_button_15_1.png",
+      "status": "present",
+      "sha256": "c404c43c58848bf3d88b6da528fb63177c532f54d0d6b8b1aff1f4796979067d"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_button_15_1.png.meta",
+      "status": "present",
+      "sha256": "b0ff8d59f73f539f267b4a568e829c8d782b3ab2ff6e5e88370bc9dda0c07349"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_line_2.png",
+      "status": "present",
+      "sha256": "fa0d9da9ed79d7352259543ca1e06930af0087d84765e451a0c77aea29f4d356"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_line_2.png.meta",
+      "status": "present",
+      "sha256": "1d9850b7bca04ea3d44aa83a460ecccfa6b1887ecafe17586b52b3fdb816ece2"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_title_1.png",
+      "status": "present",
+      "sha256": "42c4c3f5b40bce49bcc733f1bd024c6a50ae153d5e77bf3f2d6dcd7bc8c816ed"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/hub_title_1.png.meta",
+      "status": "present",
+      "sha256": "86b0130e42dd6679201458feb35570cc19a6de9108bfbea16f6fb0564586bff7"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/startVideo.mp4",
+      "status": "present",
+      "sha256": "ffa12ccb5e7eb43102348b8a86c7ea236a323d6d94418aeb4565b94dc007be13"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/startVideo.mp4.meta",
+      "status": "present",
+      "sha256": "feccbd6d1a763a5f70f07453ed60ded6a53b236c74daffb9f49e97ca87bceba2"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/start_game.wav",
+      "status": "present",
+      "sha256": "628f93e75ad21fa21aadcf2a0b0527a7f91ef82fe18a371ae3cc82ad4aa268cf"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Opening/start_game.wav.meta",
+      "status": "present",
+      "sha256": "0e2d0c4f35e84c8f16ec0be137d2c370b57c7e3004c3ccd86f45877b425a37e3"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story.meta",
+      "status": "present",
+      "sha256": "dbaa88c922ff260056547fa7bbf61945058a7a7881d281e32797d21422dc86b8"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero.meta",
+      "status": "present",
+      "sha256": "a37d76f665867f1cb9a10e6fbfab103f19b12f2e020c40fde026b5bf912e5578"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/10016.png",
+      "status": "present",
+      "sha256": "783821f28f723ef0b61bb300efb915a0efb52d4283eca030f2c4a436c2e05f61"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/10016.png.meta",
+      "status": "present",
+      "sha256": "811ee414e3dd175d870579825ef606cab495bae34a9a7d5e6a93aaea4dda27eb"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/card_2_0.png",
+      "status": "present",
+      "sha256": "c7f0f2ceae293a244300f9823111f7f852f6da61349d55b6dbf591e16b02d726"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/card_2_0.png.meta",
+      "status": "present",
+      "sha256": "25a9da7c0f7007fa02ba5457c2e2f7bf8c4b3660d6558e97f17b46ab9c670557"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/common_icon_10.png",
+      "status": "present",
+      "sha256": "fe5afa1b6d78c4e57cb6197691d8c5ad5bfd8f389909ddf4d51d6a974323ee74"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/common_icon_10.png.meta",
+      "status": "present",
+      "sha256": "47e2f2b1ec9e7b790e22e523286351dfef35765b6c14c2e8908465482fc1a993"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/common_icon_16.png",
+      "status": "present",
+      "sha256": "1d17419b1d4cb346517216a4f3c64eab34312162eb3b68abbff84f5b77a5717a"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/common_icon_16.png.meta",
+      "status": "present",
+      "sha256": "d6457c1aa7707142be82d3b4c677da8c7f083d60cce1e509f271ff6d71913faf"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/common_title_14.png",
+      "status": "present",
+      "sha256": "b1c2404a2f3e01f8c6e40213f20b4ce183d07129e764f8d797e64c07919dc8d0"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/common_title_14.png.meta",
+      "status": "present",
+      "sha256": "363464568491df785bb44e543c71cf1f7de09b39daaad4b54e62341c797e5dd5"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/common_title_20.png",
+      "status": "present",
+      "sha256": "874d051ab000a5e971250854699761852ee46fc1ae55bbad41b5b61baceb6ec5"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/common_title_20.png.meta",
+      "status": "present",
+      "sha256": "b5d74e35f8bb9e508c5eac7fd51024d268048802ab9a49243f9e940036c65609"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/skill_bg_0_1.png",
+      "status": "present",
+      "sha256": "4f688a698f993adc0ce3ba1a9cf9f0d36d1dbab641c45588ea1252ae7470bbac"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/skill_bg_0_1.png.meta",
+      "status": "present",
+      "sha256": "ec00edf7cee5d64248b973145c8e728c6da729b853054d539eaf0ce40f755431"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/skill_bg_2.png",
+      "status": "present",
+      "sha256": "fe807c98b2d6ff20023f2dc454fcccd7752e95525dc0074277245edeb8981415"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/skill_bg_2.png.meta",
+      "status": "present",
+      "sha256": "79318a0789223f06d0867e34a1d2e1f7ae4a8d924ee6e4988f89f57ab7b0669b"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/zhiye_01.png",
+      "status": "present",
+      "sha256": "625a562fcba4dad68be9428742e9fa7e09daa7d79a3c44c249752879dd3230f2"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Hero/zhiye_01.png.meta",
+      "status": "present",
+      "sha256": "39b45b9680600e1627fac2d56b19b1bd5018196ee40311c2f8d7d70ab0a86461"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power.meta",
+      "status": "present",
+      "sha256": "fb936cbdce41bf99b9d7eb9de08138fccf44a6c0387d91095f280d638088b50d"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/00.png",
+      "status": "present",
+      "sha256": "76c80bc5ca715a56035c82a70fdb7de09a00379f1895695fe25c0fefb3830786"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/00.png.meta",
+      "status": "present",
+      "sha256": "5602bb7e9594bb1d6ef77413f49508f51d1f908cf966872a0f9f06abb428f750"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/01.png",
+      "status": "present",
+      "sha256": "69a124cddcf93fd617c6b1b03bc2529ed1e15b4a0eb7dddbbfc8f25655e0a29b"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/01.png.meta",
+      "status": "present",
+      "sha256": "11677036bd2ddf82cb354bafb9657881493e9b741e9d34faf4e82949c60773ec"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/02.png",
+      "status": "present",
+      "sha256": "50bb46cd9f32aa9cc8992b461feed12320dd24b82d5a09fdbf84b65ef522ba16"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/02.png.meta",
+      "status": "present",
+      "sha256": "58c3a510010cb0b1a0e8081545e3e8e214b34e7018b9c1f293318e15b94a25ef"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/03.png",
+      "status": "present",
+      "sha256": "255598f31ae5234dfb5d85611301ecc41981f43c1def28521b0838ea48f2bd8f"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/03.png.meta",
+      "status": "present",
+      "sha256": "71665ceda42dfec0f7e694904183a45883af7a0fb28f9d48ee02c4bce74fa578"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/04.png",
+      "status": "present",
+      "sha256": "e5e7dcd0fa0ac8516bdd0aa4da85c7a0a88225ffd39cbd57992e59de8c3910e6"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/04.png.meta",
+      "status": "present",
+      "sha256": "66db8fe66d1b6db2846e99604efc48cd280c3417328e717529fa94bac427b38e"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/05.png",
+      "status": "present",
+      "sha256": "a811bba47c0046776776bf56f5025e5d4a0f5a5ca11ae843753fb9b2df084cbc"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/05.png.meta",
+      "status": "present",
+      "sha256": "f435f0e1af0697789e35cafbe6c642267c61c23983d02ce8b72d10f4df58e0a9"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/06.png",
+      "status": "present",
+      "sha256": "e9f9ba35c1d8825967f3d280f27e0cb8168a420bbfcd0c8109a1ea21b121f425"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/06.png.meta",
+      "status": "present",
+      "sha256": "acc2be3703d89649d4c7b49026afdf1a26d9d09ea767782f00ac3038d60ba06b"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/07.png",
+      "status": "present",
+      "sha256": "4e704d9b6cce3f5eee7fbf285b9e4e64d2d18f2a46b325fdfffa44ca0811bf50"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/07.png.meta",
+      "status": "present",
+      "sha256": "a6acf8df39642cf5b3444f28110c69d70841f46f5ef3c519965758c3519c4228"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/08.png",
+      "status": "present",
+      "sha256": "664414cb2fc97ea78f3fa0219ca353bbf64619e673a09de4bae2b8c5ae4bd060"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/08.png.meta",
+      "status": "present",
+      "sha256": "aae7ccb3042570fff14c63cab77135a34cf6e254093f2d5359a9f73cdb25bb3a"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/09.png",
+      "status": "present",
+      "sha256": "70d3d5696e020c34e449c705a7024b0fd45a330cc406d5af6f7e9215bd450a5a"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/Power/09.png.meta",
+      "status": "present",
+      "sha256": "3e14ffdec92fda12c623d70ae219feb3b122bd558e129e2054c7c6313168586b"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab",
+      "status": "present",
+      "sha256": "0087b3695cc0bb9b4e69c534d6c88ed1f8bcfdbf393c1fa12b67c0e1c83997d7"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/UIHomeStory.prefab.meta",
+      "status": "present",
+      "sha256": "a8c407dd2e839b27aedb30ec67d5b742f22747c89e323c08277e7737ba48c723"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/common_bg_13.png",
+      "status": "present",
+      "sha256": "eafb84f99b1c2fcf93f5e2a97fcf66c52c7bb587291d332250ecd8e856ad1d12"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/common_bg_13.png.meta",
+      "status": "present",
+      "sha256": "77ff222c270d86c32f8655f1f3aa14138c3ee7a833fc1df1fbeda6090cbeeb08"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/common_bg_13_1.png",
+      "status": "present",
+      "sha256": "4326e3bd7a9c2d88b545ab33d81c258bef3d3d10fd5347d7a00e0e73cbea33a3"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/common_bg_13_1.png.meta",
+      "status": "present",
+      "sha256": "bb91340a04496dd640782a6c0584381c352b4fa60fe14afaf364f73e40c6959a"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/guild_icon_3_1.png",
+      "status": "present",
+      "sha256": "532833861eba6af163b9eacb9d7d0f091a6815161dba7a7261309507dd2ecdeb"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/guild_icon_3_1.png.meta",
+      "status": "present",
+      "sha256": "e0b169157cfc708cfad103f4384f0f7a262468400a482554f70ef6c102f2bb2c"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/guild_icon_3_2.png",
+      "status": "present",
+      "sha256": "ef1fe901d2bf843693faa72c298cfa8d1fe7f5decc2d5cf2a5896fe940fd97a7"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/guild_icon_3_2.png.meta",
+      "status": "present",
+      "sha256": "850449c066fbbbe2460c29bfec9319b01809419cd9b4579a32e2ae462167aa87"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/hub_bg_5_1.png",
+      "status": "present",
+      "sha256": "959f36135415376aedd9f8aa67e9d4c281b6fbce2ea48f6e488a8576ed411458"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/hub_bg_5_1.png.meta",
+      "status": "present",
+      "sha256": "f01f417c547b5860d80a50dd8e8689ca3a9a8dd034a2e49ed85feda73fe915c5"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/hub_button_15_1.png",
+      "status": "present",
+      "sha256": "c404c43c58848bf3d88b6da528fb63177c532f54d0d6b8b1aff1f4796979067d"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/hub_button_15_1.png.meta",
+      "status": "present",
+      "sha256": "ee840ee07ffff817e8455889fe31bd063cb39875f2ef00debe075c735b25240d"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/zhaomu_bg_1.png",
+      "status": "present",
+      "sha256": "af6cd561908070d771978bd937fcc229f0cef806cbff4ebe92f094b6f1ec4df0"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/Story/zhaomu_bg_1.png.meta",
+      "status": "present",
+      "sha256": "597110c7da7e3a06066628878dfa84270c0daf648884b5f94823335672fc9ea8"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/UIHomeOpening.prefab",
+      "status": "present",
+      "sha256": "c2523b8b68b9a9317d9b957382ea1f95035657168074e99617414c0579411f87"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Opening/UIHomeOpening.prefab.meta",
+      "status": "present",
+      "sha256": "1c7a70b556e88224c5bdec2ff40db9403752f6766a43b8a8f3c4a367b580b86a"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax.meta",
+      "status": "present",
+      "sha256": "58aaa4227e7926ae5772b71e2ee191f79a90eada61ec2abea7321580fa9c9347"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/Tax.meta",
+      "status": "present",
+      "sha256": "55c27f34f265353395e5075c3debb26960f3efb1b91cb4aa00f83ec4dfdd8e5f"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/Tax/Images.meta",
+      "status": "present",
+      "sha256": "c77c967f5bd1996cb16756120ad2380ac4d5d8ff680b0e6f9a1a4460a27c439e"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/Tax/Images/cons_button_1.png",
+      "status": "present",
+      "sha256": "8ed2b12ac9a62bae9488dac62305eb9450783c67d157cb96cbbac15ec669d665"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/Tax/Images/cons_button_1.png.meta",
+      "status": "present",
+      "sha256": "31383f20a8ae7668bb73e98494c910a1c6de4ba8fbdc23c8f623f60fcbff19bb"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/Tax/Images/cons_icon_1.png",
+      "status": "present",
+      "sha256": "56c67f028cc015e06ef5be95c30f11bb86daa3bd5c30923125d7f23aed8c1117"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/Tax/Images/cons_icon_1.png.meta",
+      "status": "present",
+      "sha256": "5b42681bda91639f831ab6d40b8610b7facc95d4e51824f0fe3378cb9a41426f"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/Tax/Images/guaji_bg_4.png",
+      "status": "present",
+      "sha256": "d8054aa63621c2a7190c9e6f97e4ecedcb02076ef0a29c4418669ac993b01109"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/Tax/Images/guaji_bg_4.png.meta",
+      "status": "present",
+      "sha256": "935f100f31c63dec93b15bbc0b1a747d7b8ff58bd41c3ac71fa8f2b525e39b9b"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/Tax/UIHomeTaxRecord.prefab",
+      "status": "present",
+      "sha256": "bf61d920fac25400af033db3c7011fe68fc3f98fcd9ffd61ecb707b9ee8d6549"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/Tax/UIHomeTaxRecord.prefab.meta",
+      "status": "present",
+      "sha256": "1956423a576fe3d8728f249919f5e1d44911049d6e8845c61812078cbfd26acc"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/UIHomeTax.prefab",
+      "status": "present",
+      "sha256": "d82cbda41a9884fce7d889009e7e6e5e84bb6237386a7810b94042526cd7604e"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/UIHomeTax.prefab.meta",
+      "status": "present",
+      "sha256": "c7674d2d5fd8f32491c9e70fbc7f3c9e90c1c2dcb4d5ec05ec22b8c5e152f4da"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/UIHomeTaxReport.prefab",
+      "status": "present",
+      "sha256": "6a568a6e7a85f378fca770e0fa50303cda4180ea5b2f83a7024f49ba022023c8"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Data/Widgets/Tax/UIHomeTaxReport.prefab.meta",
+      "status": "present",
+      "sha256": "9ed3136d07f90f7ccd559134603b87ad5f44b9fc2ace50309b3d01af11bd7a18"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowBuildingMarkerSetup.cs",
+      "status": "present",
+      "sha256": "4ed98cea01e0f73e08dfb12d6858a1d22b7ddd0ad8e355b3545b95fdf4d8e0fd"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowChapterProbe.cs",
+      "status": "present",
+      "sha256": "33b913e7832ca979abd85d06f99e0949c11a4ec4ff378ed71a62b9bbf46b27c9"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowEquipmentPurchaseSetup.cs",
+      "status": "present",
+      "sha256": "ee7e04851cd1ed1cae15591f40d2681e877b52b323e8274bca3374a81b3eadd7"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowExploreLevelSetup.cs",
+      "status": "present",
+      "sha256": "b310ef4fe7091a86e24c175f78920cd41451e2a3489ed5c252965bb19c6e0cde"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowGrowthBattleSetup.cs",
+      "status": "present",
+      "sha256": "649ae7cf0222f638e46ad9721451b5bfe10ddf7bd346fcd30eac6a11d10ae425"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowHeroRewardSetup.cs",
+      "status": "present",
+      "sha256": "645aa1cb7c2c051349fc1d3059354ae8ce3eddf683ee828621aebdad26f34b04"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowHospitalProbe.cs",
+      "status": "present",
+      "sha256": "66b3043be125fb325421c6e7d8da9d7ccfbaa20f1b6c203965b1e16eae10b369"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowHospitalSetup.cs",
+      "status": "present",
+      "sha256": "84f13dcbe2b40036f9cc1fbb043067694da08f230dbe91d326849423d82ffc88"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowInnSystemSetup.cs",
+      "status": "present",
+      "sha256": "598c34a4517195b670ab99b3949a97a40c5021cdaf84ab4f80d5c633dc7adb7d"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowOpeningSetup.cs",
+      "status": "present",
+      "sha256": "e49c99f89ffd85dceea5247e9c50f83843fa9e8ad104d90ab0d4f3b5c6188cc7"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowPartyBattleSetup.cs",
+      "status": "present",
+      "sha256": "85977b9ad49f60c1ee5957df291ecc75bf75e5c35ab3c814fef64cf4c07e80b9"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowPrebattleProbe.cs",
+      "status": "present",
+      "sha256": "568535765405a7e0ebd51ac17fc31983c8fd76600fd0bc4cf11836a767302bdc"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowPrebattleSetup.cs",
+      "status": "present",
+      "sha256": "3c1b02dd8b79025c81d61e8987e69fac08102cc21fa0a3baa2956f0041dadb6a"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowSecondRescueSetup.cs",
+      "status": "present",
+      "sha256": "8025fb24c2d8df66a63eacc5d86e95f6083c292e6dfe0179285a151767d36ec0"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowStoryDetailsSetup.cs",
+      "status": "present",
+      "sha256": "475f2efd60f102399cdb8b2d9105f3c1de4c16438a9fd71a9a43c367a963b9c6"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowTaskRewardSetup.cs",
+      "status": "present",
+      "sha256": "9f21cb76b58cb84aa18162d6276fd312aa29b60cd6a9cd41c987526b6d1e43b3"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowTaxSetup.cs",
+      "status": "present",
+      "sha256": "72315eb058099f91417c61759ce47e755533e47958079c68337f9423b4514202"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowThirdRescueSetup.cs",
+      "status": "present",
+      "sha256": "69a7625066b9287683f93b44866d93610d70b45ce428a08ba7d5785b734677f3"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowUiAdaptationSetup.cs",
+      "status": "present",
+      "sha256": "8e989e5a176eeb4715ef2325c0cc0554a0904239eb46abffac632d249d1c16be"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Editor/MiniwowVillageSetup.cs",
+      "status": "present",
+      "sha256": "2f7b5d61b6081bcabe48ee513e0775b66b6aa88f7fe7bff575c111f7e32d87ce"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Common/OperationArrowRenderer.cs",
+      "status": "present",
+      "sha256": "f62047e7ef684d33d44e42b679c7628a4f7c523cd5a743cb481b4fbf1d4fa129"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Common/OperationArrowRenderer.cs.meta",
+      "status": "present",
+      "sha256": "fab02f2fa84eaa1ff6295ddf1f286fefcc46eaa0585c34bcc386b6d53376f6c0"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Common/ViewportSafeArea.cs",
+      "status": "present",
+      "sha256": "440386ff12c22922bf65aac1ade6af44201b03075aee683ac47d7c1c0bbd0e50"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Common/ViewportSafeArea.cs.meta",
+      "status": "present",
+      "sha256": "2d797f30ed05efb04c6faa98f02773ed7bba5911998e63749c5eeb4c1354fd1a"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Building.meta",
+      "status": "present",
+      "sha256": "947c5dc2c9857fe76cfdf8cc6b0212caabcece4aac6b4959a313fab9a2707d6a"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Building/BuildingEntity.cs",
+      "status": "present",
+      "sha256": "37d81f9da1af48102b40845798692e2f7878b49ea8e319901dbd7070c453f1ff"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Building/BuildingEntity.cs.meta",
+      "status": "present",
+      "sha256": "423fdb7b9d0cf27ad109338f89bfc0c7a96742e62b1b99a3a699e82c8f4cbe24"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Building/BuildingService.cs",
+      "status": "present",
+      "sha256": "87ecb938c56de3a9ca2a2f64c55b741db8d5d4aa1f8688df6babcbf00261e118"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Building/BuildingService.cs.meta",
+      "status": "present",
+      "sha256": "4a0f746bc858d62c6503902e93ae67bd66459ea530595e65c459e86ce25b3ceb"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Hero.meta",
+      "status": "present",
+      "sha256": "89fb9bc045fbad059b6ec243fdefdfcca69ce12b8e2491d19838dee0c7bb16b4"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Hero/HeroCollectionEntity.cs",
+      "status": "present",
+      "sha256": "b01c1b29cadd6557d8fd78d1d6e3321f5efb1f9c662bf20c63371b39a6f35130"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Hero/HeroCollectionEntity.cs.meta",
+      "status": "present",
+      "sha256": "47401df119ee0618c701529c93d30c3bfd958e06c72d195234ec47d055a4a7eb"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Hero/HeroEntity.cs",
+      "status": "present",
+      "sha256": "fb27854ac177822d843673883dc904cebe813c4584ae9796813812a070c5707c"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Hero/HeroEntity.cs.meta",
+      "status": "present",
+      "sha256": "0e71d40e2d8cdfc33654e70950470d8e3db1d382a281750841e963783fdcf7ab"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/BuildingEntity.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/BuildingEntity.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Common/HomeOperationArrow.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Common/HomeOperationArrow.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Common/HomeSafeArea.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Common/HomeSafeArea.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HeroCollectionEntity.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HeroCollectionEntity.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HeroEntity.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HeroEntity.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeEntity.cs",
+      "status": "present",
+      "sha256": "69374c5bf5abf1c0c6b9cc1b1a135863725c034398c0b3242e776f72e589b865"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeOpening.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeOpening.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeRuntime.cs",
+      "status": "present",
+      "sha256": "aec8de428ac79e8678c4688fe663542fe4b291de5cc47e41380158b104614a37"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeSystem.Tax.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeSystem.Tax.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "status": "present",
+      "sha256": "e6b3c9c96356680df7ca7c077afa31e5078cbca394638bb7fee10a23f8807c6e"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeVillageDungeon.cs",
+      "status": "present",
+      "sha256": "dca427bf7e4072261e98854afdae8048addedc22eac0acfe835bcc4017e2e704"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "status": "present",
+      "sha256": "02e35fcbdf55f63f8b8b14ad76bbf643de4643ebc6621049e4a83d171661f8f8"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs",
+      "status": "present",
+      "sha256": "03a3ad1d6783ee88d109659c293d5d2abd0e7a6194e37833883efb8d94f300b0"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Scene/HomeRewardView.cs",
+      "status": "present",
+      "sha256": "9c4ae3a06086ca57468f4b93c6764174a6ed27b3816db640c1ff05f9ea248238"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Scene/HomeRewardView.cs.meta",
+      "status": "present",
+      "sha256": "84d5a3021dcd3f07213784ccdb2251b1064613a4305c97e8a5a8364df33c03df"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+      "status": "present",
+      "sha256": "89b337cd526931b0aff829522bfd03cdb25c1db808039abe6ba320fbed29d8d9"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHome.cs",
+      "status": "present",
+      "sha256": "2e3ef91c4ec9c2f6eb85233babec47c15acbefc077a2564ca5f94e8bbc4904d8"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs",
+      "status": "present",
+      "sha256": "bbf3bde524abec64437a78545988f7e66d8a552552f985866f11d4ea1434e5d5"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs.meta",
+      "status": "present",
+      "sha256": "a8134b35bad710b7f5b0ac68065a6b8eb1dfdfb981d22f18523d0fa06ca4f58e"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeHospitalEntry.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeHospitalEntry.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeOpening.Dialogue.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeOpening.Dialogue.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeOpening.Resources.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeOpening.Resources.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeOpening.Rewards.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeOpening.Rewards.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeOpening.Story.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeOpening.Story.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeOpening.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeOpening.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeRecruitEntry.cs",
+      "status": "present",
+      "sha256": "87932d7496f6f0def3b56f6a8b9b6c6b982a22fa43a3afd152e219d7b9dd25be"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeTax.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeTax.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeTaxRecord.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeTaxRecord.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeTaxReport.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/UI/UIHomeTaxReport.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/VM/VMHomeBuildingEntries.cs",
+      "status": "present",
+      "sha256": "7eebef72f4ae20e61e2dcd0e3dfe99ae506b9909c32efbc943dd3bd5a7265a9e"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/VM/VMHomeBuildingEntries.cs.meta",
+      "status": "present",
+      "sha256": "040dfb1625b1b720cd3c04115db1a9d80db5c692139e13154194eace80e729fa"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/VM/VMHomeHospitalEntry.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/VM/VMHomeHospitalEntry.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/VM/VMHomeOpening.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/VM/VMHomeOpening.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/VM/VMHomeTax.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/VM/VMHomeTax.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/VM/VMHomeTaxRecord.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/VM/VMHomeTaxRecord.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/VM/VMHomeTaxReport.cs",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Home/VM/VMHomeTaxReport.cs.meta",
+      "status": "deleted",
+      "sha256": null
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Hospital/HospitalEntity.cs",
+      "status": "present",
+      "sha256": "656a5a9a4e1eb66073c93c04e7264d4e48d042c3bd666ebfa99479d4fca68cc2"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Hospital/HospitalEntity.cs.meta",
+      "status": "present",
+      "sha256": "5c3d20ce0aeeccd2f306f4af2646677eb1cbf5b097bc8cab384c70ae0fe9370f"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Inn/InnEntity.cs",
+      "status": "present",
+      "sha256": "aff2a797d42ff52edecdeb18bb160093878ac5eccee22c2632893977b4a4196b"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Inn/UI/UIInn.cs",
+      "status": "present",
+      "sha256": "80c35aec03eb2911d3279b44e768c3b89a11ee578f5e857cfc3441b9ce759aef"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Master/MasterSystem.cs",
+      "status": "present",
+      "sha256": "192f201144e488f3cd5116fc82bb0875f63bf9ac730c4e835a138e8e96e75a17"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening.meta",
+      "status": "present",
+      "sha256": "ad4c87e0a306827fe32debd94f2a85421ac5d9d407d160f43bcac7f1754e719a"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/HomeOpening.cs",
+      "status": "present",
+      "sha256": "f6d9521c9eed8970c6db42bbef48f3c0845f8dedd71f6ae05e395dfe7e7743ab"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/HomeOpening.cs.meta",
+      "status": "present",
+      "sha256": "e23bb3b36ffae51caf29a3b1d689b79ba5ba699bcb7b38ba368ae2e6bf2b0d65"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/UI.meta",
+      "status": "present",
+      "sha256": "a950706675628e766407fd70c54a68e5ea304891ac2a790ccc160055da053b37"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Dialogue.cs",
+      "status": "present",
+      "sha256": "0cc19481463071629f1aca327e4b135aba9754c4963baeda3c111bb61688aa66"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Dialogue.cs.meta",
+      "status": "present",
+      "sha256": "af14c6be46799a8c7c139b4e5c342de832d8550effed5944cd937cad20b2c547"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Resources.cs",
+      "status": "present",
+      "sha256": "91aeccce002ddd990bd73cf04318f2be8879776db8d15847c634b7e8d6fa37de"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Resources.cs.meta",
+      "status": "present",
+      "sha256": "85c92b1f0ca002e17163030fb4dec5bd63b8412ac8a3b235bd0af15b5109f2f3"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Story.cs",
+      "status": "present",
+      "sha256": "2648c75f4e6b4c2af67deb237743f6bcc8d867d47aee41b89ab6aae014db2e96"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Story.cs.meta",
+      "status": "present",
+      "sha256": "3ae1d5c560d12106301bbbbc4803d57f6ffcddbdc7d5141abb450e7f3ae5f4e6"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/UI/UIHomeOpening.cs",
+      "status": "present",
+      "sha256": "88b46a750928be87238255b99cab7386cc5ea8a557d7f82141c720a844c45a88"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/UI/UIHomeOpening.cs.meta",
+      "status": "present",
+      "sha256": "30fb9f3e163dac55761c1b8fc74765c8633d56fb5c484839d0543ae500f6b04f"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/VM.meta",
+      "status": "present",
+      "sha256": "16522f6ffd17691cfc5d5a46fe7996796831f9626c6595c3ddbedae5a9f8660e"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/VM/VMHomeOpening.cs",
+      "status": "present",
+      "sha256": "e03e2a5a9ae850940abcce27129d7bd7e39e03447f196e9537443aabad885761"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Opening/VM/VMHomeOpening.cs.meta",
+      "status": "present",
+      "sha256": "32a092752c26bbf57b431754bc157cfbb3703c12f92260ce7ffd059fca29a24c"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/RecruitEntity.Rewards.cs",
+      "status": "present",
+      "sha256": "6a50c56256c7cece5986edb220829e72b4a335e15f92d3146052cb9e780044cf"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/RecruitEntity.Rewards.cs.meta",
+      "status": "present",
+      "sha256": "70911b4d8b9ef394585ac54966f4fc60a4f316957381b78cb4ee0b747c894e75"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Recruit/RecruitEntity.cs",
+      "status": "present",
+      "sha256": "219809c3311c59b738e1de1f5f117722e9d95e146cd223412b90594c7fc9f8b5"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Task/VillageTaskObservations.cs",
+      "status": "present",
+      "sha256": "c74aedb69346b984c060650360b834f3952e8d9ef59ee3d7a2337b0f5cb15254"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Task/VillageTaskObservations.cs.meta",
+      "status": "present",
+      "sha256": "bb9ccac718fdaa5e40803a29120370ab7c2219d5f11d3ce240a285a4e88e2632"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax.meta",
+      "status": "present",
+      "sha256": "975c5d24b3ff59e5e854f4303e663b0abb01f459c01783f4cec8e598cbc14c71"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/TaxEntity.cs",
+      "status": "present",
+      "sha256": "d8c1538ecd9e4c229dce050d9e7b1d4b4f0efcee7a1089b983b105964d0aaa77"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/TaxEntity.cs.meta",
+      "status": "present",
+      "sha256": "71f85a0e3fa175d49846b70ee2a74142faadf033984f77f0043260f80b73363f"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/TaxSave.cs",
+      "status": "present",
+      "sha256": "30378b8fb3d21fe7a97b226e7f36808d24ccef2d57671b34b11965f6d7485fe2"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/TaxSave.cs.meta",
+      "status": "present",
+      "sha256": "d406a12ef2ff564f4816566622f82e3887f1ac355d54733bf3ed42785a02a9ee"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/TaxSystem.cs",
+      "status": "present",
+      "sha256": "c480543d5d20b1845bb0f924d39337ae369f07513688709779e88266aa2ca618"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/TaxSystem.cs.meta",
+      "status": "present",
+      "sha256": "bda135488af735013ebf000438293ea56ad15ab55804d395e09e5f7c1f4b29b6"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/UI.meta",
+      "status": "present",
+      "sha256": "6bfa5e8b9456d81dac95423e014644701c80978ebb8192cda22266ad047c581f"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/UI/UIHomeTax.cs",
+      "status": "present",
+      "sha256": "8580d9c394c07c5814ee18234f40bb9dc6b8e4a5904606863a26e74d59cf649f"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/UI/UIHomeTax.cs.meta",
+      "status": "present",
+      "sha256": "4c116dea1e56240095a3dc1ecec916ca8749d32761eaddda3fdfef8453a9a38a"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/UI/UIHomeTaxRecord.cs",
+      "status": "present",
+      "sha256": "83af864cc530ebbc3bf6b01e242957a491d28f321969c7e35d3888b0d2d44e45"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/UI/UIHomeTaxRecord.cs.meta",
+      "status": "present",
+      "sha256": "ce638801042da014f71345beebbb16ccdd7038e7711f516130ce693bd831b6a9"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/UI/UIHomeTaxReport.cs",
+      "status": "present",
+      "sha256": "919c727df23c4ae1516731f793dc2e31a97c23181c7d92adf127287f75a2dc4d"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/UI/UIHomeTaxReport.cs.meta",
+      "status": "present",
+      "sha256": "e5310aea0bb92bc1eec4bece13629b5c5ed9d34b7270f2c2c56eaf88a7d469f4"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/VM.meta",
+      "status": "present",
+      "sha256": "f6d73997dea5022ac0897f858342e8208a903db6dbafca4016f1e38e66dc8b01"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/VM/VMHomeTax.cs",
+      "status": "present",
+      "sha256": "a459744379c17dab752fba981f650c5fdcfc5cdd3e0920558c4aa3b414fec28f"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/VM/VMHomeTax.cs.meta",
+      "status": "present",
+      "sha256": "480d04075cdc31024e3c96f523cc6ac58de230f6b0bfa5588573a10062fa15e5"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/VM/VMHomeTaxRecord.cs",
+      "status": "present",
+      "sha256": "43c47a3e893e5159d1235b0940e8b11607408ee86264d4ec427d19060514960d"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/VM/VMHomeTaxRecord.cs.meta",
+      "status": "present",
+      "sha256": "9e3a0f2065c50993641fe24194a62a9bef640feb0ba7a980307ead8ab4b747bb"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/VM/VMHomeTaxReport.cs",
+      "status": "present",
+      "sha256": "98b4e940b0fac5c24374ccd3f3e992757033c5aca723f06ac36b10b14857785f"
+    },
+    {
+      "path": "examples/unitys/miniwow/client/Assets/Scripts/Systems/Tax/VM/VMHomeTaxReport.cs.meta",
+      "status": "present",
+      "sha256": "dc96d17208685902c3eaa4eda108169ade1a3440113841096288a7449a3a2715"
+    },
+    {
+      "path": "examples/unitys/miniwow/config/propFunctionSystem.xlsx",
+      "status": "present",
+      "sha256": "3c93075669c438f4b8e85ba3c5a1b9f68c909e8a0c0abfa2cd4d5de0a1b9ce66"
+    },
+    {
+      "path": "examples/unitys/miniwow/config/propLanguage.xlsx",
+      "status": "present",
+      "sha256": "15e86ee7120d9528501d3ad511a68721d8dd4bea2b363215cc2fe73b985da031"
+    },
+    {
+      "path": "examples/unitys/miniwow/config/propOpening.xlsx",
+      "status": "present",
+      "sha256": "da651fb1fe4e699b88bd033d79f6de8bffa32fefaad335fdf3b3ba2c1b4970e3"
+    },
+    {
+      "path": "examples/unitys/miniwow/skills/miniwow-project/SKILL.md",
+      "status": "present",
+      "sha256": "d35f598bdddb35aa49eeb99d8160f6c66e2d7ee6ef86065d9ff51a125785ab86"
+    },
+    {
+      "path": "examples/unitys/miniwow/skills/miniwow-project/references/runtime-conventions.md",
+      "status": "present",
+      "sha256": "10802dffee91fe454bbc1a720df53725c3e4a110b046a059ab2a5487e2356b7b"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/chapter-one-closeout/acceptance/audit_reward_bindings.py",
+      "status": "present",
+      "sha256": "734594f1abe4af76d587b05f029de765bfcdcfb10b8cb8a7fd5477f4506c7555"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/dungeon-tax-batch/acceptance/run_page_boundaries.py",
+      "status": "present",
+      "sha256": "4af06d179f3e13480ad64aa91db55a7ba4e8f7ab5b54a486114a63d5ea8c57f7"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/dungeon-tax-batch/b/build_tax_inputs.py",
+      "status": "present",
+      "sha256": "5ddbbc60f6e15cc3a8f916c9a86dee3aecd535e55c183f29b66652f80b44c519"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/first-battle/fidelity/goal-progress19/decode_world_markers.py",
+      "status": "present",
+      "sha256": "37b439a3dc85462bb5de5369e6800fab4d1fcd1fb2d5df3e8711efeadfd41849"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/growth-capability-batch/b/prepare_core.py",
+      "status": "present",
+      "sha256": "91e84118d8911cc725108c67c2688703986f16882340bdeb5c5d65702ac61f52"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/multi-party-battle/b/material-source-study/build_requests_v2.py",
+      "status": "present",
+      "sha256": "1c960c00c2f609298ea67b844fb4f1f86fb92358964b956c6e8ff2526b0287ca"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/multi-party-battle/b/material-source-study/collect_evidence.py",
+      "status": "present",
+      "sha256": "16abc16876f36504f97f59988c9dc34628390f570ca52befafeb5b91aefd2e80"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/next-capability-batch/b/prepare_patches.py",
+      "status": "present",
+      "sha256": "aa25e80cfb25dc875d1e6c1a250e11477659429c714c56d910df2b130e622794"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/next-capability-batch/b/prepare_skill_anchor_patch.py",
+      "status": "present",
+      "sha256": "9c621aeabf7da94c5b844898fcd4ec6da7e901d5bef8f627a11ce7f03fc1ad4f"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/opening/design.py",
+      "status": "present",
+      "sha256": "d0a479e0140e4b6a73d826ae3b03c49f17b9966edffd3fd56cac80eceefa3330"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/opening/index_resources.py",
+      "status": "present",
+      "sha256": "330c61b3652ba4ed13c7fad8b6636b021a5b041ae1d3321ff9c417254a84b518"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/opening/install.ps1",
+      "status": "present",
+      "sha256": "21a755afa1eeed9d6c75acd6deb3c0c42cc0d7aab8ac19b131d6cb57c7798f98"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/opening/prepare-audio.py",
+      "status": "present",
+      "sha256": "78d85404db5cac00aa12f04008d48f92d0402d987d709ab19324fd3f93a92674"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/prebattle-fidelity/build-details.py",
+      "status": "present",
+      "sha256": "6572ced330345615532e814d99fa5233db5b3ea3de984a87c3e1cc62223529c2"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/prebattle-fidelity/clear-layout.py",
+      "status": "present",
+      "sha256": "651165d32d133c33cddd09bcaf3477a16b45806fb4a9138001ce51a0e8749626"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/prebattle-fidelity/extract-power.py",
+      "status": "present",
+      "sha256": "755c9997311215ec82e1ba1ed8fbd8b312ba5743f87a4feeec31ab5cc5d96c8a"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/prebattle-fidelity/install-clear.ps1",
+      "status": "present",
+      "sha256": "e1e90fe38be6483a06f87848534453ceb3fca7d85a83f9df091bf893d5b8e674"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/prebattle-fidelity/install-details.ps1",
+      "status": "present",
+      "sha256": "ccaaf19e8dbccc21c48d1bb33b075787b1a8e3d9dc8d87e05dce19f7e91c99be"
+    },
+    {
+      "path": "examples/unitys/miniwow/tools/task-config/validation.json",
+      "status": "present",
+      "sha256": "39c145b0b475fd7372503d0b8b9a9d587c21e07f2ae2bf7be5037d710b704909"
+    },
+    {
+      "path": "skills/oathx/SKILL.md",
+      "status": "present",
+      "sha256": "7990a7578ce8fe6f73dba1e70fefeab1af8f00e9761da14de33526a16da7aa21"
+    },
+    {
+      "path": "skills/oathx/references/development/CONFIRMED-CONVENTIONS.md",
+      "status": "present",
+      "sha256": "936f09516694481bc1dead0f6dd42ccf29746480d82f27a9f5100d961e9399ef"
+    },
+    {
+      "path": "skills/oathx/system/tax/acceptance/SKILL.md",
+      "status": "present",
+      "sha256": "a14240afd0925c66cf60175a7e90515e2da148541e93231d7bf9fc7d5b4024e4"
+    },
+    {
+      "path": "skills/oathx/system/tax/development/SKILL.md",
+      "status": "present",
+      "sha256": "b885772efc640d7971f1f9bc829f0cee9d75330caa5c704e6fcaf0417d576602"
+    }
+  ],
+  "sourceChecks": [
+    {
+      "report": "candidate2-code.json",
+      "sha256": "9d2a6c399b99172765d32c12a384ffd0f699f7b8c7f23056f35b97aa02afbad9",
+      "sourceCount": 216,
+      "allSourceHashesCurrent": true
+    },
+    {
+      "report": "candidate2-architecture.json",
+      "sha256": "b8b3841449b3fd74f01f31ffb1e06da12e3fce79e9244b50cdcab710a09af269",
+      "sourceCount": 267,
+      "allSourceHashesCurrent": true
+    }
+  ],
+  "deliveryInputs": [
+    {
+      "path": "tools\\home-structure\\DELIVERY.md",
+      "sha256": "66c6bd2a9e6ca2d0f36c2b3f363917e321abcf3df8e4d65cace0cbc53a57fdcc"
+    },
+    {
+      "path": "tools\\home-structure\\MECHANISMS.md",
+      "sha256": "7e26870bbb0065437ea7027facceac9d0cca45d4d69e06d629cec421367b36a1"
+    },
+    {
+      "path": "tools\\home-structure\\SOURCE-CONTRACT-AUDIT.json",
+      "sha256": "39cd4a21af30009f267df2a454414e8abdde5522e1d4abd2a4849d132b3861c6"
+    },
+    {
+      "path": "tools\\home-structure\\FINAL-FILE-MAPPING.csv",
+      "sha256": "0c3641891063319f969340bcedbfbb218ab6959cab2963af587fdb910d2c4b12"
+    },
+    {
+      "path": "tools\\home-structure\\USER-RESTORATION.json",
+      "sha256": "2b17d25d64bdbe2361fa2ca43fba483a3dd2c232fdb6bf4127d7a01cc34df101"
+    },
+    {
+      "path": "tools\\home-structure\\MEDIA-INDEX.json",
+      "sha256": "19b6539f82628b65c0bba86f7e9339f2cd1db957f9b6120ff354c44e70dec2af"
+    }
+  ],
+  "restoration": {
+    "exactNativeRestored": true,
+    "nativeCount": 7,
+    "typedCount": 3,
+    "namespaceCanonicalSha256": "a653acdb0d3d6956ae4b9b879275261cb99a6e76880a0d768e8e85bb2bc9e6ca",
+    "stopped": {
+      "action": "status",
+      "isPlaying": false,
+      "isPaused": false,
+      "isPlayingOrWillChangePlaymode": false,
+      "respondedAtUtc": "2026-12-08T14:58:29.5983700Z"
+    },
+    "consoleErrorCount": 0,
+    "activeBackup": false,
+    "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HomeStructure\\20261208-135749Z-user-protected",
+    "nativePerValueEqual": {
+      "UnityGraphicsQuality_h1669003810": true,
+      "unity.player_session_count_h922449978": true,
+      "unity.player_sessionid_h1351336811": true,
+      "unity.cloud_userid_h2665564582": true,
+      "home.homeentity.village_h2293210690": true,
+      "home.homeentity.opening_h2535396298": true,
+      "task.taskcollectionentity.chapterid_h666833084": true
+    }
+  },
+  "unityLease": "returned to parent final independent reviewer",
+  "notPerformed": [
+    "Git commit/push",
+    "computer use",
+    "original service calls",
+    "next directory/system implementation"
+  ],
+  "independentAcceptance": "parent reviewer pending"
+}

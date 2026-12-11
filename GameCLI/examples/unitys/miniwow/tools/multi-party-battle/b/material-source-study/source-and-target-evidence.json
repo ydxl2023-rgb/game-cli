@@ -1,0 +1,1185 @@
+{
+  "scope": "Read-only proposal; no implementation or Unity execution",
+  "sourceTask": [
+    {
+      "$type": "Zombie.Table.CfgTask",
+      "TaskID": 10010,
+      "TaskName": "建造铁匠铺",
+      "Icon": "ui://Common/shichao_icon_01",
+      "TaskDescription": "建造铁匠铺",
+      "FinishConditionType": {
+        "value": 2,
+        "name": "BuildingUpLevelTo"
+      },
+      "FinishConditionValues": {
+        "$type": "Zombie.Table.task.OneParamCondition",
+        "Param1": 60002
+      },
+      "FinishValue": 1,
+      "ShowTips": false,
+      "JumpType": 1000001,
+      "Reward": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 10
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 81005,
+          "Num": 100
+        }
+      ],
+      "QuestValue": 0,
+      "BuildingType": {
+        "value": 1,
+        "name": "Horn"
+      },
+      "NPCTalkID": 0,
+      "Priority": 0,
+      "TipsDelayTime": 0,
+      "GuideConversationDelayTime": 0,
+      "GuideConversationID": 0
+    }
+  ],
+  "sourceItems": [
+    {
+      "$type": "Zombie.Table.CfgItem",
+      "Id": 81005,
+      "Name": "会长经验",
+      "Icon": "ui://CommonIcon/big_exp",
+      "SmallIcon": "ui://CommonIcon/small_exp",
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "Display": false,
+      "Tag": "",
+      "Tier": 0,
+      "Star": 0,
+      "Tips": "",
+      "ItemType": {
+        "value": 99,
+        "name": "Base"
+      },
+      "ShowType": {
+        "value": 99,
+        "name": "Base"
+      },
+      "LimitLevel": 0,
+      "ShowAble": false,
+      "UseAble": false,
+      "MultiUseAble": false,
+      "UseEffect": {
+        "$type": "Zombie.Table.item.NoEffect"
+      },
+      "Desc": "",
+      "Loglevel": 0,
+      "RemainingDate": null,
+      "RemainingTime": 0,
+      "GainType": "",
+      "Notice": false,
+      "Sort": 0,
+      "Price": 0,
+      "Goldprice": null,
+      "SellAble": false,
+      "AutoUse": false,
+      "Jump": [],
+      "BuyoutPrice": 100,
+      "Decompose": [],
+      "CraftTarget": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgItem",
+      "Id": 76001,
+      "Name": "铜锭",
+      "Icon": "ui://CommonIcon/material_76001",
+      "SmallIcon": "ui://CommonIcon/material_76001",
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "Display": false,
+      "Tag": "",
+      "Tier": 1,
+      "Star": 0,
+      "Tips": "",
+      "ItemType": {
+        "value": 9,
+        "name": "Material"
+      },
+      "ShowType": {
+        "value": 9,
+        "name": "Material"
+      },
+      "LimitLevel": 0,
+      "ShowAble": false,
+      "UseAble": false,
+      "MultiUseAble": false,
+      "UseEffect": {
+        "$type": "Zombie.Table.item.NoEffect"
+      },
+      "Desc": "打造10级装备的基础材料，由最基础的金属矿石熔炼而成，广泛分布于新手区域矿山，质地柔软易加工，是初学者制作各类基础物品的必备之物。",
+      "Loglevel": 0,
+      "RemainingDate": null,
+      "RemainingTime": 0,
+      "GainType": "",
+      "Notice": false,
+      "Sort": 0,
+      "Price": 0,
+      "Goldprice": null,
+      "SellAble": false,
+      "AutoUse": false,
+      "Jump": [
+        {
+          "$type": "Zombie.Table.JumpInfo",
+          "Id": 1022001,
+          "Desc": "商人"
+        },
+        {
+          "$type": "Zombie.Table.JumpInfo",
+          "Id": 1000017,
+          "Desc": "副本获取"
+        }
+      ],
+      "BuyoutPrice": 10,
+      "Decompose": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 100
+        }
+      ],
+      "CraftTarget": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgItem",
+      "Id": 76002,
+      "Name": "微光碎片",
+      "Icon": "ui://CommonIcon/material_76002",
+      "SmallIcon": "ui://CommonIcon/material_76002",
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "Display": true,
+      "Tag": "",
+      "Tier": 1,
+      "Star": 0,
+      "Tips": "",
+      "ItemType": {
+        "value": 9,
+        "name": "Material"
+      },
+      "ShowType": {
+        "value": 9,
+        "name": "Material"
+      },
+      "LimitLevel": 0,
+      "ShowAble": false,
+      "UseAble": false,
+      "MultiUseAble": false,
+      "UseEffect": {
+        "$type": "Zombie.Table.item.NoEffect"
+      },
+      "Desc": "打造10级白品武器的材料，蕴含微弱魔法能量的晶体碎片，产自低阶魔物巢穴，微光可附着于武器表面，为基础武器增添一丝杀伤力。",
+      "Loglevel": 0,
+      "RemainingDate": null,
+      "RemainingTime": 0,
+      "GainType": "",
+      "Notice": false,
+      "Sort": 0,
+      "Price": 0,
+      "Goldprice": null,
+      "SellAble": false,
+      "AutoUse": false,
+      "Jump": [
+        {
+          "$type": "Zombie.Table.JumpInfo",
+          "Id": 1000017,
+          "Desc": "副本获取"
+        }
+      ],
+      "BuyoutPrice": 100,
+      "Decompose": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 100
+        }
+      ],
+      "CraftTarget": 0
+    }
+  ],
+  "sourceForgeRecipes": [
+    {
+      "$type": "Zombie.Table.CfgHeroEquip",
+      "ID": 110001,
+      "EquipmentName": "学徒大剑",
+      "FormulaName": "学徒大剑",
+      "FormulaCost": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 12
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 5
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 67
+        }
+      ],
+      "ShowType": {
+        "value": 16,
+        "name": "Formula"
+      },
+      "EquipmentDescription": "词缀效果\n[color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]",
+      "Price": 113,
+      "AuctionPrice": 1000,
+      "EquipmentDisassembly": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 4
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 1
+        }
+      ],
+      "OrnamentType": null,
+      "EquipmentType": {
+        "value": 1,
+        "name": "Weapon"
+      },
+      "Icon": "ui://EquipmentIcon/Equipment_110001",
+      "Trade": {
+        "value": 0,
+        "name": "Tank"
+      },
+      "Tier": 1,
+      "Star": 1,
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "QualityParam": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 0,
+          "Num": 120
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 1,
+          "Num": 190
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 2,
+          "Num": 400
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 3,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 4,
+          "Num": 40
+        }
+      ],
+      "NewSkillStar": [],
+      "InitLib": [],
+      "UpgradeLib": []
+    },
+    {
+      "$type": "Zombie.Table.CfgHeroEquip",
+      "ID": 110002,
+      "EquipmentName": "学徒匕首",
+      "FormulaName": "学徒匕首",
+      "FormulaCost": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 12
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 5
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 67
+        }
+      ],
+      "ShowType": {
+        "value": 16,
+        "name": "Formula"
+      },
+      "EquipmentDescription": "词缀效果\n[color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]",
+      "Price": 113,
+      "AuctionPrice": 1000,
+      "EquipmentDisassembly": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 4
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 1
+        }
+      ],
+      "OrnamentType": null,
+      "EquipmentType": {
+        "value": 1,
+        "name": "Weapon"
+      },
+      "Icon": "ui://EquipmentIcon/Equipment_110002",
+      "Trade": {
+        "value": 1,
+        "name": "Captain"
+      },
+      "Tier": 1,
+      "Star": 1,
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "QualityParam": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 0,
+          "Num": 120
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 1,
+          "Num": 190
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 2,
+          "Num": 400
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 3,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 4,
+          "Num": 40
+        }
+      ],
+      "NewSkillStar": [],
+      "InitLib": [],
+      "UpgradeLib": []
+    },
+    {
+      "$type": "Zombie.Table.CfgHeroEquip",
+      "ID": 110003,
+      "EquipmentName": "学徒火枪",
+      "FormulaName": "学徒火枪",
+      "FormulaCost": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 12
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 5
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 67
+        }
+      ],
+      "ShowType": {
+        "value": 16,
+        "name": "Formula"
+      },
+      "EquipmentDescription": "词缀效果\n[color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]",
+      "Price": 113,
+      "AuctionPrice": 1000,
+      "EquipmentDisassembly": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 4
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 1
+        }
+      ],
+      "OrnamentType": null,
+      "EquipmentType": {
+        "value": 1,
+        "name": "Weapon"
+      },
+      "Icon": "ui://EquipmentIcon/Equipment_110003",
+      "Trade": {
+        "value": 2,
+        "name": "Ranger"
+      },
+      "Tier": 1,
+      "Star": 1,
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "QualityParam": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 0,
+          "Num": 120
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 1,
+          "Num": 190
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 2,
+          "Num": 400
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 3,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 4,
+          "Num": 40
+        }
+      ],
+      "NewSkillStar": [],
+      "InitLib": [],
+      "UpgradeLib": []
+    },
+    {
+      "$type": "Zombie.Table.CfgHeroEquip",
+      "ID": 110004,
+      "EquipmentName": "学徒橡木法杖",
+      "FormulaName": "学徒橡木法杖",
+      "FormulaCost": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 12
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 5
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 67
+        }
+      ],
+      "ShowType": {
+        "value": 16,
+        "name": "Formula"
+      },
+      "EquipmentDescription": "词缀效果\n[color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]",
+      "Price": 113,
+      "AuctionPrice": 1000,
+      "EquipmentDisassembly": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 4
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 1
+        }
+      ],
+      "OrnamentType": null,
+      "EquipmentType": {
+        "value": 1,
+        "name": "Weapon"
+      },
+      "Icon": "ui://EquipmentIcon/Equipment_110004",
+      "Trade": {
+        "value": 3,
+        "name": "Mage"
+      },
+      "Tier": 1,
+      "Star": 1,
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "QualityParam": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 0,
+          "Num": 120
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 1,
+          "Num": 190
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 2,
+          "Num": 400
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 3,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 4,
+          "Num": 40
+        }
+      ],
+      "NewSkillStar": [],
+      "InitLib": [],
+      "UpgradeLib": []
+    },
+    {
+      "$type": "Zombie.Table.CfgHeroEquip",
+      "ID": 110005,
+      "EquipmentName": "学徒魔导书",
+      "FormulaName": "学徒魔导书",
+      "FormulaCost": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 12
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 5
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 70001,
+          "Num": 67
+        }
+      ],
+      "ShowType": {
+        "value": 16,
+        "name": "Formula"
+      },
+      "EquipmentDescription": "词缀效果\n[color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]",
+      "Price": 113,
+      "AuctionPrice": 1000,
+      "EquipmentDisassembly": [
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76001,
+          "Num": 4
+        },
+        {
+          "$type": "Zombie.Table.item.IdValue",
+          "Id": 76002,
+          "Num": 1
+        }
+      ],
+      "OrnamentType": null,
+      "EquipmentType": {
+        "value": 1,
+        "name": "Weapon"
+      },
+      "Icon": "ui://EquipmentIcon/Equipment_110005",
+      "Trade": {
+        "value": 4,
+        "name": "Healer"
+      },
+      "Tier": 1,
+      "Star": 1,
+      "Quality": {
+        "value": 0,
+        "name": "Ordinary"
+      },
+      "QualityParam": [
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 0,
+          "Num": 120
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 1,
+          "Num": 190
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 2,
+          "Num": 400
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 3,
+          "Num": 100
+        },
+        {
+          "$type": "Zombie.Table.NormalWeight",
+          "Id": 4,
+          "Num": 40
+        }
+      ],
+      "NewSkillStar": [],
+      "InitLib": [],
+      "UpgradeLib": []
+    }
+  ],
+  "sourceShop": {
+    "rowCount": 258,
+    "rowsWith76002Anywhere": []
+  },
+  "targetTask": {
+    "ID": 10010,
+    "NumID": 10010,
+    "Name": "112235031",
+    "Description": "112235031",
+    "Icon": "ui://Common/shichao_icon_01",
+    "TaskConditionType": 12,
+    "SourceConditionType": 2,
+    "TaskConditionShape": 3,
+    "Param1": 60002,
+    "Param2": 0,
+    "Param3": 0,
+    "ConditionItems": [],
+    "FinishValue": 1,
+    "ShowTips": false,
+    "GuideID": 1000001,
+    "Rewards": [
+      {
+        "Id": 76002,
+        "Num": 10
+      },
+      {
+        "Id": 81005,
+        "Num": 100
+      }
+    ],
+    "QuestValue": 0,
+    "TaskBuildingType": 7,
+    "SourceBuildingType": 1,
+    "NPCTalkID": 0,
+    "Priority": 0,
+    "TipsDelayTime": 0,
+    "GuideConversationDelayTime": 0,
+    "GuideConversationID": 0
+  },
+  "targetChapter3": {
+    "ID": 3,
+    "NumID": 3,
+    "TaskIDs": [
+      60321,
+      60325,
+      60327,
+      60329
+    ],
+    "NextChapterID": 0
+  },
+  "targetChapterMembership10010": [],
+  "targetDisplayRows": {
+    "76002": null,
+    "81005": null
+  },
+  "workbooks": [
+    {
+      "file": "config/propBlacksmith.xlsx",
+      "sheet": "BlacksmithSetting",
+      "headers": [
+        "ID",
+        "RequiredTaskID",
+        "RepairCurrencyID",
+        "RepairCost",
+        "MaxQuantity",
+        "ForgeSeconds",
+        "AttributeVersion"
+      ],
+      "rows": [
+        [
+          60002,
+          60329,
+          70001,
+          1100,
+          10,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "config/propHomeBuilding.xlsx",
+      "sheet": "HomeBuildingItem",
+      "headers": [
+        "ID",
+        "NameTextID",
+        "DescriptionTextID",
+        "IconSource",
+        "IconPath",
+        "UseSeconds"
+      ],
+      "rows": []
+    },
+    {
+      "file": "config/propTask.xlsx",
+      "sheet": "Task",
+      "headers": [
+        "ID",
+        "NumID",
+        "Name",
+        "Description",
+        "Icon",
+        "TaskConditionType",
+        "SourceConditionType",
+        "TaskConditionShape",
+        "Param1",
+        "Param2",
+        "Param3",
+        "ConditionItems",
+        "FinishValue",
+        "ShowTips",
+        "GuideID",
+        "Rewards",
+        "QuestValue",
+        "TaskBuildingType",
+        "SourceBuildingType",
+        "NPCTalkID",
+        "Priority",
+        "TipsDelayTime",
+        "GuideConversationDelayTime",
+        "GuideConversationID",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rows": [
+        [
+          10010,
+          10010,
+          "建造铁匠铺",
+          "建造铁匠铺",
+          "ui://Common/shichao_icon_01",
+          "BuildingUpLevelTo",
+          2,
+          "OneParamCondition",
+          60002,
+          0,
+          0,
+          null,
+          1,
+          false,
+          1000001,
+          "{76002,10},{81005,100}",
+          0,
+          "Horn",
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          60325,
+          60325,
+          "3-2",
+          "使村庄等级达到临时营地II",
+          "ui://Common/shichao_icon_01",
+          "GuildLevelTo",
+          58,
+          "EmptyCondition",
+          0,
+          0,
+          0,
+          null,
+          2,
+          true,
+          1006001,
+          "{70008,300},{81001,1}",
+          0,
+          "None",
+          0,
+          0,
+          0,
+          0,
+          0,
+          8026001,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          60329,
+          60329,
+          "3-4",
+          "通关霍尔山2.旧山道",
+          "ui://Common/shichao_icon_01",
+          "PassedBattleId",
+          89,
+          "OneParamCondition",
+          101002,
+          0,
+          0,
+          null,
+          1,
+          true,
+          1004005,
+          "{70001,800},{83008,3}",
+          0,
+          "Explore",
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "itemId": 76002,
+      "source": {
+        "id": "d93824b868896774b35f247681b75bf8cacae66a951435993d82b43e6f35cd3b",
+        "source_id": "7cdf5f08bcf1820afae829b8128c50b12d53f31029e9453df5959fc2f8533241",
+        "parent_asset_id": "02d01ec36ccd3b1a50e557b58ccf8d79c101c5f735ba10a59ee2d46aaa316b7f",
+        "type": "FairyGUIItem",
+        "name": "material_76002",
+        "status": "exported",
+        "errors": [],
+        "references": [
+          {
+            "asset_id": "02d01ec36ccd3b1a50e557b58ccf8d79c101c5f735ba10a59ee2d46aaa316b7f"
+          },
+          {
+            "asset_id": "6f086a9c1895b52612e8ec236ec886ab6a4e89d8accf457ac022fb96c17c75c3"
+          }
+        ],
+        "system_guess": "CommonIcon",
+        "purpose_guess": "FairyGUI declared package item; business use needs review",
+        "confidence": "declared_ui_metadata",
+        "evidence": [
+          "FGUI string/item/sprite tables",
+          "https://github.com/fairygui/FairyGUI-unity/blob/master/Assets/Scripts/UI/UIPackage.cs"
+        ],
+        "package_name": "CommonIcon",
+        "package_id": "p5rgfp2d",
+        "ui_url": "ui://p5rgfp2duxwmbk34l8",
+        "metadata": {
+          "type": 0,
+          "id": "uxwmbk34l8",
+          "name": "material_76002",
+          "source_path": "/material/",
+          "file": null,
+          "exported": true,
+          "width": 154,
+          "height": 157
+        },
+        "sprite": {
+          "item_id": "uxwmbk34l8",
+          "atlas_id": "atlas2",
+          "rect": [
+            1944,
+            752,
+            97,
+            105
+          ],
+          "rotated": false,
+          "offset": [
+            28,
+            25
+          ],
+          "original_size": [
+            154,
+            157
+          ]
+        },
+        "limitations": [
+          "Component hierarchy, controllers and transitions are not decoded.",
+          "Item branches and resolution variants are not decoded.",
+          "PNG is the exact packed atlas rectangle; trimming is not padded and rotated rectangles are not unrotated."
+        ],
+        "atlas_texture_asset_id": "6f086a9c1895b52612e8ec236ec886ab6a4e89d8accf457ac022fb96c17c75c3",
+        "crop_orientation": "upright"
+      },
+      "sourcePng": {
+        "path": "extracted-resources/fairygui/CommonIcon/material/material_76002.png",
+        "exists": true,
+        "sha256": "56f77831db37425b6e99e32cedab374fd49201afbc150012be9192599efa5965"
+      },
+      "targetPng": {
+        "path": "client/Assets/Data/Widgets/Common/Icons/material_76002.png",
+        "exists": true,
+        "sha256": "56f77831db37425b6e99e32cedab374fd49201afbc150012be9192599efa5965"
+      },
+      "targetGuid": "531c577a1121a1340841bc658fc572e1"
+    },
+    {
+      "itemId": 81005,
+      "source": {
+        "id": "ca40bebdd9cbfdc488d045b4c94110411a79b42da2c24cea5c07ff9ad7b5a140",
+        "source_id": "7cdf5f08bcf1820afae829b8128c50b12d53f31029e9453df5959fc2f8533241",
+        "parent_asset_id": "02d01ec36ccd3b1a50e557b58ccf8d79c101c5f735ba10a59ee2d46aaa316b7f",
+        "type": "FairyGUIItem",
+        "name": "big_exp",
+        "status": "exported",
+        "errors": [],
+        "references": [
+          {
+            "asset_id": "02d01ec36ccd3b1a50e557b58ccf8d79c101c5f735ba10a59ee2d46aaa316b7f"
+          },
+          {
+            "asset_id": "9e7ffbad0391351a86af3383273998c85a78670665872caafeb0824459df1107"
+          }
+        ],
+        "system_guess": "CommonIcon",
+        "purpose_guess": "FairyGUI declared package item; business use needs review",
+        "confidence": "declared_ui_metadata",
+        "evidence": [
+          "FGUI string/item/sprite tables",
+          "https://github.com/fairygui/FairyGUI-unity/blob/master/Assets/Scripts/UI/UIPackage.cs"
+        ],
+        "package_name": "CommonIcon",
+        "package_id": "p5rgfp2d",
+        "ui_url": "ui://p5rgfp2dnve5bk349p",
+        "metadata": {
+          "type": 0,
+          "id": "nve5bk349p",
+          "name": "big_exp",
+          "source_path": "/",
+          "file": null,
+          "exported": true,
+          "width": 154,
+          "height": 157
+        },
+        "sprite": {
+          "item_id": "nve5bk349p",
+          "atlas_id": "atlas0",
+          "rect": [
+            1563,
+            1472,
+            104,
+            100
+          ],
+          "rotated": false,
+          "offset": [
+            25,
+            27
+          ],
+          "original_size": [
+            154,
+            157
+          ]
+        },
+        "limitations": [
+          "Component hierarchy, controllers and transitions are not decoded.",
+          "Item branches and resolution variants are not decoded.",
+          "PNG is the exact packed atlas rectangle; trimming is not padded and rotated rectangles are not unrotated."
+        ],
+        "atlas_texture_asset_id": "9e7ffbad0391351a86af3383273998c85a78670665872caafeb0824459df1107",
+        "crop_orientation": "upright"
+      },
+      "sourcePng": {
+        "path": "extracted-resources/fairygui/CommonIcon/big_exp.png",
+        "exists": true,
+        "sha256": "76a08ae33279457b820006b5105bb56fbdfe13bfeaaba1b812ffbbd0c3572ab2"
+      },
+      "targetPng": {
+        "path": "client/Assets/Data/Widgets/Common/Icons/big_exp.png",
+        "exists": false,
+        "sha256": null
+      },
+      "targetGuid": null
+    }
+  ],
+  "hashes": [
+    {
+      "path": "research/config-study/tables/tbtask.json",
+      "exists": true,
+      "sha256": "7d53a8e02a33ef2cc97bee2ab2cb8a26ba5208edf107d114531f5b108624a4a7"
+    },
+    {
+      "path": "research/config-study/tables/tbitem.json",
+      "exists": true,
+      "sha256": "23f16c6cf10d4aab341180a641de1807ace6a64a4045ede20e2cc6ef41d7ebbd"
+    },
+    {
+      "path": "research/config-study/tables/tbshop.json",
+      "exists": true,
+      "sha256": "b7a59d1a0a4639a77e092eddbea5647ee8e2f3a53c2fedd3ba6d9cb7476c29bf"
+    },
+    {
+      "path": "research/config-study/tables/tbheroequip.json",
+      "exists": true,
+      "sha256": "43c866b59e7a2c1b186cb8ab97fd24b7a5e1155e72e0e98b78a15ae9a61f54e9"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/TaskProxy.cs",
+      "exists": true,
+      "sha256": "f3ef4ff6f5a0a011f13215588b9e9e97bddddce147fc52a9a186383b682cc2b9"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIForgeView.cs",
+      "exists": true,
+      "sha256": "f743ef12014280d963ee80c171fc74b0e1c6e916a2f3c8d68917b6e7509542eb"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/ForgeProxy.cs",
+      "exists": true,
+      "sha256": "65925798f8767dddd33e3e135da6205f1b21acc7ccb66420591c60962213715e"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UITradeMarketView.cs",
+      "exists": true,
+      "sha256": "a9fedf29f2b67aa4fc6164443976c36e2c9db2f3db881e0b4c1ba7cf2b6030bd"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/ShopProxy.cs",
+      "exists": true,
+      "sha256": "5015d403c760782d1b396e028557bb076b6e9efe462dc341c605d4aff7c8e2f3"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIShopBuyView.cs",
+      "exists": true,
+      "sha256": "afcc6ce8cab86e85af2d0a0092e8637dcd99f4b18e7cf1787c8030ed8fa2d52e"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskCollectionEntity.cs",
+      "exists": true,
+      "sha256": "d7d5e06ae7d5fa38d46b5d08fcc659663e6fbf3957fab2f16de915ecc0a44ca8"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "exists": true,
+      "sha256": "56ff1f03647e30ee951810503e87246b17b8de8057abebb9e5c0209bb9a18eea"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskSystem.cs",
+      "exists": true,
+      "sha256": "d4a02ada5b8eec56685f57f8538edc118bb52d18acdf55421d31d89bfc281fe8"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/TaskEvents.cs",
+      "exists": true,
+      "sha256": "6adac5944d448f589cde2d681ead31394c72e0a0d112cd3121b5f99bc78079a8"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "exists": true,
+      "sha256": "6c4dbdd08f0f128785e3a83d5baecb9940ed248ced9610bc17909271ac95949b"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs",
+      "exists": true,
+      "sha256": "7f33b5bb8050655984549fd53c8d68a00ea17bce20b822071433530a233ad002"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "exists": true,
+      "sha256": "13a865a2352a9f540db1501c9b387189f3899facd373a70df694e18893a732f3"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/UI/UIHomeOpening.Rewards.cs",
+      "exists": true,
+      "sha256": "032aa08213c172d49ee26cc90a90ef0b6aa6d3406797e4086bccd6c9dee131bc"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+      "exists": true,
+      "sha256": "6ca2323a90f29a4508e9e10eda2a1a37c61a109d4b14dffe048e476c19278f19"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs",
+      "exists": true,
+      "sha256": "f03c04c511a7c6e26c7d62133d8ec4a16ee21c6d889c77d41a28d975e10be742"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowStoryDetailsSetup.cs",
+      "exists": true,
+      "sha256": "9c512f0478834c9388b824fa5406e70ab6e140d1c061c2ae3dae893e3b607cd6"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.core/Runtime/XPluginManager.cs",
+      "exists": true,
+      "sha256": "ded7ad0d56b0e957643f7e7f361f19d7d54fca77955e8968ca0e44c8ce40ff54"
+    },
+    {
+      "path": "config/propBlacksmith.xlsx",
+      "exists": true,
+      "sha256": "0cf39b52912daf811427b0cdf5096f7ee24f32c7c7a664c20bf654eb91579833"
+    },
+    {
+      "path": "config/propHomeBuilding.xlsx",
+      "exists": true,
+      "sha256": "8fb409fb291d213077ab263edbb279f82f6b13b365e084aceaae1194462f67c3"
+    },
+    {
+      "path": "config/propTask.xlsx",
+      "exists": true,
+      "sha256": "b341c7ba90dc080a1335c9e7d3c1fc6a8f2bf10f8a155455a42ffa594268673c"
+    },
+    {
+      "path": "config/propCommonText.xlsx",
+      "exists": true,
+      "sha256": "93e87b5d3078804452268ecf4fb9b6874d6c4d52031b17098d9fe0d72a986b6e"
+    },
+    {
+      "path": "client/Assets/Data/Widgets/Home/UIHomeOpening.prefab",
+      "exists": true,
+      "sha256": "5234daacac1319607f341b7b11a19d47cf013ae003d1ba340c710fc3acd6bad6"
+    }
+  ]
+}

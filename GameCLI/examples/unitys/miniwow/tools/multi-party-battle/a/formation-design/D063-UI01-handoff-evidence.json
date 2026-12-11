@@ -1,0 +1,42 @@
+{
+  "candidate": "D063-UI01-isolated-resize",
+  "artifacts": {
+    "D063-UI01-RESIZE-PROPOSAL.md": {
+      "sha256": "2836475616c645e3c62ed9d6e5fc488346dbfc1447faec5705145c1864fb1579",
+      "bytes": 8867
+    },
+    "D063-UI01-future-authoring.patch": {
+      "sha256": "f75d5e2775129af0c653b493c4ae366ebfb133b943c06e29a8c2eac8fbc98f8b",
+      "bytes": 658
+    },
+    "D063-UI01-source-geometry.json": {
+      "sha256": "5dc74ed90c594f01a98487be80fa2bb875564d81a8f58622a1bda61f219d9287",
+      "bytes": 764
+    },
+    "D063-UI01-source-hashes.json": {
+      "sha256": "b503a021b524d67b2225e483d267a90c1d350a8076ffdf7ac3233365913c774f",
+      "bytes": 3707
+    },
+    "candidate-D063-UI01-files.json": {
+      "sha256": "768d5cf164ab3c683cfda549fedcf3228c2a656fbd7680f877f34c20315506a0",
+      "bytes": 1270
+    },
+    "compile-resize/build-raw.txt": {
+      "sha256": "7888143723825436e2293ecb2cd1ba75203fc6452d258cf99540cc9e0b78eab9",
+      "bytes": 9512
+    },
+    "compile-resize/inputs.json": {
+      "sha256": "76950f8538a71cb2a43cedf5836c015da6f9af168455cef1402630651a26c349",
+      "bytes": 63819
+    },
+    "source-drift-resize.json": {
+      "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c",
+      "bytes": 13925
+    }
+  },
+  "rDiagnostic": {
+    "path": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261204-160019-party-resize-settle-diagnostic\\diagnostic-result.json",
+    "sha256": "ad2547482d8eb91f4289a9681fc56dbe8e485d5265dec1d42c74a1b90c468593"
+  },
+  "limits": "No shared Unity/main Assets/config operation; compile and geometry-source equality are not native runtime/UI acceptance."
+}

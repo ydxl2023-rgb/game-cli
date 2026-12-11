@@ -8,7 +8,7 @@ resources=json.loads((root/'tools/opening/resources.json').read_text(encoding='u
 for item in json.loads((root/'tools/opening/materials.json').read_text(encoding='utf-8'))['assets']:
     source=(root/'tools/opening'/item['file']).resolve().relative_to(root).as_posix()
     resources.append(dict(source=source,destination=item['path'],use='UI nodes: '+', '.join(item['usedBy'])))
-resources.append(dict(source='extracted-resources/assets/data/audios/music/start_game.0.m4a',destination='Assets/Data/Widgets/Home/Opening/start_game.wav',use='Original separate music; ffmpeg PCM conversion, movie has no audio track'))
+resources.append(dict(source='extracted-resources/assets/data/audios/music/start_game.0.m4a',destination='Assets/Data/Widgets/Opening/Opening/start_game.wav',use='Original separate music; ffmpeg PCM conversion, movie has no audio track'))
 records={}
 for resource in resources:
     source=resource['source'].replace('\\','/')
