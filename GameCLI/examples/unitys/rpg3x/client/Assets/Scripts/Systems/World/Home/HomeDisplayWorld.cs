@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -57,6 +57,23 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// Runtime walkable grid presentation.
     /// </summary>
     private HomeGridView gridView;
+
+    /// <summary>
+    /// Scene-owned navigation display settings.
+    /// </summary>
+    private HomeSceneBindings sceneBindings;
+
+    /// <summary>
+    /// Whether the scene requests navigation debug rendering.
+    /// </summary>
+    public bool showNavigation
+    {
+        get
+        {
+            return sceneBindings && sceneBindings.navigationVisible;
+        }
+    }
+
 
     /// <summary>Scene lighting driven only by received world time.</summary>
     private HomeDaylight daylight;
@@ -131,6 +148,10 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             npc.Dispose();
 
         facilityNpcs.Clear();
+        foreach (var arrival in npcArrivals)
+            UnityEngine.Object.Destroy(arrival.gameObject);
+
+        npcArrivals.Clear();
         foreach (var name in npcNames.Values)
             name.Dispose();
 
@@ -175,6 +196,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         {
             daylight?.Update(deltaTime);
             UpdateFacilityRepairs(deltaTime);
+            UpdateNpcArrivals(deltaTime);
             foreach (var npc in facilityNpcs.Values)
             {
                 if (npc.transform.gameObject.activeSelf)
@@ -183,7 +205,23 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         }
 
         if (state == DisplayWorldState.Running && TryGetView(actorId, out var view))
-            gridView?.Update(view.position);
+            gridView?.Update(view.position, showNavigation);
+    }
+
+    /// <summary>Show arrivals for newly spawned monsters after their complete pose is applied.</summary>
+    /// <param name="frame">Ordered logical commands, including initial restoration.</param>
+    public override void Apply(FightFrame frame)
+    {
+        base.Apply(frame);
+        if (frame.tick > 0)
+        {
+            foreach (var command in frame.commands)
+            {
+                if (command.op == RenderOp.Spawn && monsterTemplates.ContainsKey(command.actorType)
+                    && TryGetView(command.actorId, out var view))
+                    PlayArrival(view.gameObject);
+            }
+        }
     }
 
     /// <summary>Load a replacement appearance under the existing world owner.</summary>
@@ -220,12 +258,14 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// <param name="controls">Authored directional control template.</param>
     /// <param name="parent">Scene-owned presentation parent.</param>
     /// <param name="camera">Loaded Home camera controller.</param>
+    /// <param name="bindings">Scene navigation display settings.</param>
     internal void InstallSceneResources(GridMapAsset navigation, GameObject controls,
-        Transform parent, HomeCamera camera)
+        Transform parent, HomeCamera camera, HomeSceneBindings bindings)
     {
         if (!navigation || !controls)
             throw new InvalidOperationException("Home presentation assets are missing.");
 
+        sceneBindings = bindings;
         camera.GetComponent<Camera>().GetUniversalAdditionalCameraData().requiresColorTexture = true;
 
         root = new GameObject("HomeActors");
@@ -355,7 +395,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
         var map = navigation.CreateMap();
         gridView = new HomeGridView(map, root.transform);
-        gridView.Update(hero.transform.position);
+        gridView.Update(hero.transform.position, showNavigation);
         PrepareBuildings();
         yield return PrepareFacilities(camera.GetComponent<Camera>());
         if (state != DisplayWorldState.Loading)

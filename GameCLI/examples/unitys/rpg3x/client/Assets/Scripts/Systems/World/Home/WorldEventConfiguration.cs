@@ -60,7 +60,8 @@ public static class WorldEventConfiguration
                         canBlock = Config.Excel.characterConfig[characterId].Equips
                             .Any(id => Config.Excel.itemConfig[id].PartSubType == UnitEquipmentParts.shield),
                         skills = BuildSkills(characterId, template(characterId)),
-                        thinkTime = GetThinkTime(characterId),
+                        thinkTime = ToFixed(GetAI(characterId).ThinkTime[0]),
+                        detectionRadius = ToFixed(GetAI(characterId).DetectionRadius),
                         properties = Enum.GetValues(typeof(UnitProperty)).Cast<UnitProperty>()
                             .ToDictionary(property => (int)property,
                                 property => ToFixed(unit.GetPropertyValue(property)))
@@ -79,6 +80,8 @@ public static class WorldEventConfiguration
                 count = value.Count,
                 campId = value.CampId,
                 position = new F64Vector3D(ToFixed(value.X), f64.Zero, ToFixed(value.Z)),
+                points = JsonConvert.DeserializeObject<float[][]>(value.Points)
+                    .Select(point => new F64Vector3D(ToFixed(point[0]), f64.Zero, ToFixed(point[1]))).ToArray(),
                 spacing = ToFixed(value.Spacing)
             });
         }
@@ -178,14 +181,14 @@ public static class WorldEventConfiguration
 
     /// <summary>Resolve the character AI row or the configured default row.</summary>
     /// <param name="characterId">Original character identity.</param>
-    /// <returns>Fixed decision interval.</returns>
-    private static f64 GetThinkTime(int characterId)
+    /// <returns>Authored AI settings shared by hero and monster setup.</returns>
+    public static Config.AI GetAI(int characterId)
     {
         var reference = Config.Excel.characterConfig[characterId].AI;
         int id = string.IsNullOrWhiteSpace(reference) ? 0 : int.Parse(reference, CultureInfo.InvariantCulture);
         var ai = id == 0 ? Config.Excel.aIConfig.Values.OrderBy(row => row.ID).First() : Config.Excel.aIConfig[id];
 
-        return ToFixed(ai.ThinkTime[0]);
+        return ai;
     }
 
     /// <summary>Prepare original skills with the matching weapon timelines.</summary>

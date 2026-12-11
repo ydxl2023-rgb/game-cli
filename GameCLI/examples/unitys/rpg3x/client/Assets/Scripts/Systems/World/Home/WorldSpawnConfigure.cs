@@ -25,6 +25,10 @@ public sealed class WorldSpawnConfigure
     public F64Vector3D position
     { get; set; }
 
+    /// <summary>Authored approach points sampled once per wave.</summary>
+    public IReadOnlyList<F64Vector3D> points
+    { get; set; }
+
     /// <summary>Spacing along the world X axis.</summary>
     public f64 spacing
     { get; set; }
@@ -44,6 +48,10 @@ public sealed class WorldSpawnCandidate
 
     /// <summary>Whether configured equipment includes a shield.</summary>
     public bool canBlock
+    { get; set; }
+
+    /// <summary>Maximum planar distance for acquiring and retaining targets.</summary>
+    public f64 detectionRadius
     { get; set; }
 
     /// <summary>Fixed decision interval from the AI table.</summary>

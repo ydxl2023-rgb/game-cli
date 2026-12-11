@@ -1,0 +1,7 @@
+# 最大索敌范围
+
+复用propAI.xlsx现有DetectionRadius，单位为Unity世界XZ平面距离。不新增同义字段。默认AI1设8；角色10001–10005与21001/22001/23001/24001/25001分别绑定同ID的独立AI行，均初设8。修改某角色范围时编辑其AI行DetectionRadius，propCharacter.AI保持引用。
+
+WorldEventConfiguration.GetAI统一解析角色AI引用，主角按HeroEntity.configurationId、怪物按各WorldSpawnCandidate传入定点半径。Select、缓存目标和无缓存自动目标回退均限制半径；超出后Chase失败并由原行为树Exit停止路径。建筑按最近边缘计距。玩家手动移动、怪物Approach入城、已发射效果命中不受新半径限制；索敌与技能射程是两项独立约束。
+
+Unity隔离SQL验证PASS ALL：远处波次不会让主角移动/施法，8单位边界可选、9单位拒绝并丢失追击，主角和怪物参数各自生效。测试半径动态改12/5/10仅存在探针内存，最终表仍为8。Console0错误；CodeVerify/architecture无issues，独立审查通过。源Excel及导出比对证据runs/20261211-three-hour-config/detection-validation.json；运行证据runs/20261211-detection-radius。未做Player构建。

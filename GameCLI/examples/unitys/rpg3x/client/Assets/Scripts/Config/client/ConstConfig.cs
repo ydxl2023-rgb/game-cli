@@ -115,6 +115,7 @@ namespace Config
         public const int CONST_SKILL_TIMELINE_CATALOG = 90005;
         public const int CONST_FACILITY_REPAIR_WIDGET = 90006;
         public const int CONST_FACILITY_NPC_NAME_WIDGET = 90007;
+        public const int CONST_FACILITY_NPC_ARRIVAL_EFFECT = 90008;
         /// <summary>
         /// config ConstConfig table
         /// </summary>

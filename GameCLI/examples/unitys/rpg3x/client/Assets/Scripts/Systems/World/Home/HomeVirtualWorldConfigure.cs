@@ -16,6 +16,10 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
     public WorldEventConfigure[] events
     { get; set; } = System.Array.Empty<WorldEventConfigure>();
 
+    /// <summary>NPC approach locations used before monster combat begins.</summary>
+    public F64Vector3D[] entryPoints
+    { get; set; } = System.Array.Empty<F64Vector3D>();
+
     /// <summary>Detached spawn groups.</summary>
     public WorldSpawnConfigure[] spawnGroups
     { get; set; } = System.Array.Empty<WorldSpawnConfigure>();
@@ -69,6 +73,10 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
     /// <summary>Player skill metadata shared by effects and direct strikes.</summary>
     public Dictionary<int, WorldSkillConfigure> skills
     { get; set; } = new Dictionary<int, WorldSkillConfigure>();
+
+    /// <summary>Maximum planar distance for acquiring and retaining targets.</summary>
+    public f64 detectionRadius
+    { get; set; }
 
     /// <summary>Whether the resolved player equipment includes a shield.</summary>
     public bool canBlock

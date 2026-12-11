@@ -80,9 +80,15 @@ public sealed class HomeGridView : IDisposable
     /// Refresh only when the actor enters another cell; never draw the full map.
     /// </summary>
     /// <param name="position">Displayed actor position.</param>
+    /// <param name="visible">Whether navigation debugging is enabled.</param>
     /// <returns>Whether the patch changed.</returns>
-    public bool Update(Vector3 position)
+    public bool Update(Vector3 position, bool visible = true)
     {
+        root.SetActive(visible);
+
+        if (!visible)
+            return false;
+
         int x = Mathf.FloorToInt((position.x - map.origin.X.Float) / map.cellSize.Float);
         int z = Mathf.FloorToInt((position.z - map.origin.Z.Float) / map.cellSize.Float);
         if (x == column && z == row)

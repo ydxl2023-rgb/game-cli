@@ -1125,6 +1125,10 @@ namespace Oathx.Battle
         /// <param name="effect">effect input.</param>
         private void ApplyAttribute(IActor entity, IActor caster, long source, BattleEffectDefinition effect)
         {
+            // Buildings do not own movement or other unit-only attributes.
+            if (entity is BuildingActor && !entity.TryGetProperty(effect.propertyId, out _))
+                return;
+
             var amount = Evaluate(entity, caster, effect.value);
             if (timerDepth > 0 && effect.propertyId < 500)
             {

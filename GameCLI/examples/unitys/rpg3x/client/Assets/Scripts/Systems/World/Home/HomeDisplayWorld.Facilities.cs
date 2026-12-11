@@ -19,6 +19,12 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Captions following the configured facility NPCs.</summary>
     private readonly Dictionary<int, NpcNameView> npcNames = new Dictionary<int, NpcNameView>();
 
+    /// <summary>One-shot NPC and monster arrival effects currently playing.</summary>
+    private readonly List<NpcArrivalView> npcArrivals = new List<NpcArrivalView>();
+
+    /// <summary>Shared arrival effect loaded with the world.</summary>
+    private GameObject npcArrivalTemplate;
+
     /// <summary>Shared noninteractive name prefab.</summary>
     private GameObject npcNameTemplate;
 
@@ -75,7 +81,11 @@ public sealed partial class HomeDisplayWorld
                 unlocked = repair.isComplete;
             }
 
-            pair.Value.transform.gameObject.SetActive(unlocked);
+            var npc = pair.Value.transform.gameObject;
+            if (unlocked && npcArrivals.Any(arrival => arrival.IsWaitingFor(npc)))
+                unlocked = false;
+
+            npc.SetActive(unlocked);
         }
     }
 
@@ -84,6 +94,9 @@ public sealed partial class HomeDisplayWorld
     {
         base.Run();
         daylight?.SetPaused(false);
+        foreach (var arrival in npcArrivals)
+            arrival.SetPaused(false);
+
         foreach (var repair in facilityRepairs.Values)
             repair.SetPaused(false);
 
@@ -96,6 +109,9 @@ public sealed partial class HomeDisplayWorld
     {
         base.Pause();
         daylight?.SetPaused(true);
+        foreach (var arrival in npcArrivals)
+            arrival.SetPaused(true);
+
         if (repairWidget)
             repairWidget.SetActive(false);
         foreach (var repair in facilityRepairs.Values)
@@ -190,6 +206,11 @@ public sealed partial class HomeDisplayWorld
         if (state != DisplayWorldState.Loading)
             yield break;
 
+        var arrivalPath = Config.Excel.propConstById(Config.Excel.CONST_FACILITY_NPC_ARRIVAL_EFFECT).Value;
+        yield return XRes.LoadAsync<GameObject>(arrivalPath, value => npcArrivalTemplate = (GameObject)value);
+        if (state != DisplayWorldState.Loading)
+            yield break;
+
         var widgetPath = Config.Excel.propConstById(Config.Excel.CONST_FACILITY_REPAIR_WIDGET).Value;
         yield return XRes.LoadAsync<GameObject>(widgetPath, value => repairWidgetTemplate = (GameObject)value);
         if (state != DisplayWorldState.Loading)
@@ -274,7 +295,35 @@ public sealed partial class HomeDisplayWorld
             {
                 pair.Value.Update(deltaTime);
                 if (pair.Value.isComplete)
-                    facilityNpcs[pair.Key].transform.gameObject.SetActive(true);
+                {
+                    PlayArrival(facilityNpcs[pair.Key].transform.gameObject);
+                }
+            }
+        }
+    }
+
+    /// <summary>Start the shared appearance burst at a prepared character.</summary>
+    /// <param name="target">NPC or monster whose position has been applied.</param>
+    private void PlayArrival(GameObject target)
+    {
+        var effect = UnityEngine.Object.Instantiate(npcArrivalTemplate, root.transform, false);
+        var arrival = effect.GetComponent<NpcArrivalView>();
+        arrival.Begin(target);
+        arrival.SetPaused(state != DisplayWorldState.Running);
+        npcArrivals.Add(arrival);
+    }
+
+    /// <summary>Reveal NPCs and release finished arrival effects.</summary>
+    /// <param name="deltaTime">Running presentation duration.</param>
+    private void UpdateNpcArrivals(float deltaTime)
+    {
+        for (int index = npcArrivals.Count - 1; index >= 0; index--)
+        {
+            var arrival = npcArrivals[index];
+            if (!arrival.Advance(deltaTime))
+            {
+                UnityEngine.Object.Destroy(arrival.gameObject);
+                npcArrivals.RemoveAt(index);
             }
         }
     }

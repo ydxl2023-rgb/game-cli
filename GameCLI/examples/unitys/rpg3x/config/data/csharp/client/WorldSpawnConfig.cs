@@ -55,6 +55,12 @@ namespace Config
         public float Spacing { get; private set; }
 
         /// <summary>
+        /// Points
+        /// </summary>
+        [JsonProperty]
+        public string Points { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (WorldSpawn exists)
