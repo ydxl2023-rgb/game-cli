@@ -818,6 +818,10 @@ public sealed class WorldEventCheckpoint
 /// <summary>Minimal persistent state for a surviving spawned actor.</summary>
 public sealed class WorldMonsterCheckpoint
 {
+    /// <summary>Whether village entry was completed before combat.</summary>
+    public bool hasEnteredVillage
+    { get; set; }
+
     /// <summary>Stable identity of the spawned logical actor.</summary>
     public int actorId
     { get; set; }

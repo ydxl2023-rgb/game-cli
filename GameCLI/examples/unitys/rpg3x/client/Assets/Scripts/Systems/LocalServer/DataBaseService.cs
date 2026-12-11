@@ -144,8 +144,9 @@ public sealed class DataBaseService : IDisposable
                     value.buildingId, value.hpRaw);
 
             foreach (var value in checkpoint.monsters)
-                session.Execute("INSERT INTO world_monsters VALUES(?,?,?,?,?,?,?,?)", checkpoint.worldId,
-                    value.actorId, value.characterId, value.campId, value.xRaw, value.yRaw, value.zRaw, value.hpRaw);
+                session.Execute("INSERT INTO world_monsters VALUES(?,?,?,?,?,?,?,?,?)", checkpoint.worldId,
+                    value.actorId, value.characterId, value.campId, value.xRaw, value.yRaw, value.zRaw, value.hpRaw,
+                    value.hasEnteredVillage);
         });
     }
 
@@ -363,6 +364,13 @@ public sealed class DataBaseService : IDisposable
             + "y_raw INTEGER NOT NULL,z_raw INTEGER NOT NULL,hp_raw INTEGER NOT NULL,PRIMARY KEY(world_id,actor_id))");
     }
 
+    /// <summary>Preserve whether an invader has completed its village approach.</summary>
+    /// <param name="session">Atomic schema migration transaction.</param>
+    private static void UpgradeMonsterArrival(ISqlSession session)
+    {
+        session.Execute("ALTER TABLE world_monsters ADD COLUMN entered_village INTEGER NOT NULL DEFAULT 0");
+    }
+
     /// <summary>Read the current Home checkpoint with its event receipts and monsters.</summary>
     /// <param name="session">Consistent login transaction.</param>
     /// <returns>Saved Home state, or null for a new profile.</returns>
@@ -414,7 +422,8 @@ public sealed class DataBaseService : IDisposable
                 xRaw = value.GetInt64("x_raw"),
                 yRaw = value.GetInt64("y_raw"),
                 zRaw = value.GetInt64("z_raw"),
-                hpRaw = value.GetInt64("hp_raw")
+                hpRaw = value.GetInt64("hp_raw"),
+                hasEnteredVillage = value.GetInt64("entered_village") != 0
             });
         }
 
@@ -514,7 +523,7 @@ public sealed class DataBaseService : IDisposable
         database = SqlDatabase.Open(databasePath);
         try
         {
-            if (database.schemaVersion > 9)
+            if (database.schemaVersion > 10)
                 throw new InvalidOperationException("Unsupported future local server schema.");
 
             database.Migrate(1, CreateSchema);
@@ -526,6 +535,7 @@ public sealed class DataBaseService : IDisposable
             database.Migrate(7, CreateBuildingSchema);
             database.Migrate(8, UpgradeDamageRandom);
             database.Migrate(9, CreateFacilitySchema);
+            database.Migrate(10, UpgradeMonsterArrival);
         }
         catch
         {

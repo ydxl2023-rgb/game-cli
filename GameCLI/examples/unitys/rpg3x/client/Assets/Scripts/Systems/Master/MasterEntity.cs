@@ -405,7 +405,8 @@ public sealed class MasterEntity : XEntity
                 xRaw = value.xRaw,
                 yRaw = value.yRaw,
                 zRaw = value.zRaw,
-                hpRaw = value.hpRaw
+                hpRaw = value.hpRaw,
+                hasEnteredVillage = value.hasEnteredVillage
             });
         }
 

@@ -18,10 +18,11 @@ namespace Oathx.Battle
         /// <param name="chase">Advance pursuit until range is reached or the target is lost.</param>
         /// <param name="cast">Start the selected logical skill.</param>
         /// <param name="stop">Cancel owned movement.</param>
+        /// <param name="approach">Optional entry route completed before combat selection.</param>
         /// <returns>An actor-owned decision agent.</returns>
         public static BehaviorAIAgent Create(IActor actor, Func<bool> canAct, Func<bool> isCasting,
             Func<bool> select, Func<bool> inRange, Func<f64, BehaviorStatus> chase,
-            Func<BehaviorStatus> cast, Action stop)
+            Func<BehaviorStatus> cast, Action stop, Func<f64, BehaviorStatus> approach = null)
         {
             var conditions = new Dictionary<string, Func<bool>>
             {
@@ -50,6 +51,7 @@ namespace Oathx.Battle
                         return BehaviorStatus.Failure;
                     }
                 },
+                { "Approach", approach ?? (delta => BehaviorStatus.Success) },
                 { "Chase", chase },
                 { "Cast", delta => cast() }
             };
@@ -78,7 +80,7 @@ namespace Oathx.Battle
                 });
             }
 
-            foreach (string type in new[] { "Stop", "Select", "Chase", "Cast" })
+            foreach (string type in new[] { "Stop", "Select", "Chase", "Cast", "Approach" })
             {
                 service.RegisterLeaf(new BehaviorLeafDescriptor
                 {
@@ -110,8 +112,10 @@ namespace Oathx.Battle
                     Node("casting", BehaviorNodeKind.Sequence, null, 260, 240, "castingGuard", "waitCast"),
                     Node("castingGuard", BehaviorNodeKind.Condition, "IsCasting", 520, 240),
                     Node("waitCast", BehaviorNodeKind.Action, "Stop", 520, 360),
-                    Node("combat", BehaviorNodeKind.Sequence, null, 260, 480, "combatGuard", "select", "engage"),
+                    Node("combat", BehaviorNodeKind.Sequence, null, 260, 480,
+                        "combatGuard", "approach", "select", "engage"),
                     Node("combatGuard", BehaviorNodeKind.Condition, "CanDecide", 520, 480),
+                    Node("approach", BehaviorNodeKind.Action, "Approach", 520, 540),
                     Node("select", BehaviorNodeKind.Action, "Select", 520, 600),
                     Node("engage", BehaviorNodeKind.Selector, null, 520, 720, "attack", "chase"),
                     Node("attack", BehaviorNodeKind.Sequence, null, 780, 720, "range", "cast"),

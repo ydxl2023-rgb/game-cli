@@ -172,7 +172,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             clusterSize = 32,
             wallPenalty = f64.Zero,
             smoothPaths = true,
-            shortcutLookAhead = 0
+            // Bound shared-crowd swept reservations while several invasion routes converge.
+            shortcutLookAhead = 8
         });
         if (!navigation.TryAddAgent(actorId, spawn, speed))
             throw new InvalidOperationException("Configured Home spawn is not walkable.");
@@ -361,25 +362,41 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         var setting = (HomeVirtualWorldConfigure)configure;
         var group = setting.spawnGroups.Single(value => value.id == groupId);
         var points = new List<F64Vector3D>();
-        try
+        var random = new WorldSpawnRandom(spawnRandom.state);
+        var origins = group.points == null || group.points.Count == 0
+            ? new[] { group.position } : group.points;
+        var order = random.Select(Enumerable.Range(0, origins.Count).ToArray(), origins.Count);
+        foreach (int originIndex in order)
         {
-            for (int index = 0; index < group.count; index++)
+            points.Clear();
+            try
             {
-                var requested = new F64Vector3D(group.position.X + group.spacing * f64.FromInt(index),
-                    group.position.Y, group.position.Z);
-                if (!TryReserveMonsterSpawn(int.MinValue + index, requested, out var point))
-                    return false;
+                for (int index = 0; index < group.count; index++)
+                {
+                    var origin = origins[originIndex];
+                    var requested = new F64Vector3D(origin.X + group.spacing * f64.FromInt(index),
+                        origin.Y, origin.Z);
+                    if (!TryReserveMonsterSpawn(int.MinValue + index, requested, out var point))
+                        break;
 
-                points.Add(point);
+                    points.Add(point);
+                }
             }
-        }
-        finally
-        {
-            for (int index = 0; index < points.Count; index++)
-                navigation.RemoveAgent(int.MinValue + index);
+            finally
+            {
+                for (int index = 0; index < points.Count; index++)
+                    navigation.RemoveAgent(int.MinValue + index);
+            }
+
+            if (points.Count == group.count)
+                break;
         }
 
-        var selected = spawnRandom.Select(group.candidates.Select(value => value.characterId).ToArray(), group.count);
+        if (points.Count != group.count)
+            return false;
+
+        var selected = random.Select(group.candidates.Select(value => value.characterId).ToArray(), group.count);
+        spawnRandom = random;
         for (int index = 0; index < points.Count; index++)
         {
             int characterId = selected[index];
@@ -427,7 +444,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
                 xRaw = point.RawX,
                 yRaw = point.RawY,
                 zRaw = point.RawZ,
-                hpRaw = hp.Raw
+                hpRaw = hp.Raw,
+                hasEnteredVillage = monsterControls[pair.Key].hasEnteredVillage
             });
         }
 
@@ -671,6 +689,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
                 EmitCommand(RenderCommand.CreatePose(saved.actorId, point, F64Vector3D.Zero));
                 monsters.Add(saved.actorId, saved.characterId);
                 InstallMonsterAI(monster, saved.characterId);
+                monsterControls[saved.actorId].hasEnteredVillage = saved.hasEnteredVillage;
             }
         }
 

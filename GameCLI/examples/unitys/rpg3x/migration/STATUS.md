@@ -780,3 +780,31 @@ Unity编辑/Undo/Redo/实际同步/并发编辑/保存重开/预览清理PASS AL
 
 
 
+
+## 2026-12-11：修复完成后的 NPC 显形 — self-tested
+
+单段青白闪现接入修复完工，0.2 秒显示 NPC、0.9 秒清理；4 层24粒子，无新实时灯光。配置90008指向独立特效预制。暂停、刷新、防重播和重登录检查PASS ALL。详见modules/facility-repair/NPC-ARRIVAL.md，证据runs/20261211-npc-arrival。未提交推送。
+
+## 2026-12-11：每三小时随机刷怪 — self-tested
+
+WorldEvent 每天八个时点（00:30起每隔3游戏小时），保留ID1的06:30；原铁匠铺解锁及敌人少于6条件不变。每波从五职业随机3只。Excel源与导出同步，实际调度器跨两天/恢复/跳过及随机选择测试PASS ALL，Unity导入编译通过、Console无错误。证据runs/20261211-three-hour-spawn与runs/20261211-three-hour-config。未提交推送。
+
+## 2026-12-11：周边随机入侵与怪物显形 — self-tested
+
+WorldSpawn新增Points，八个外围点经Unity导航逐点验证；每波确定性随机选点、失败换点，原三小时/三怪/职业池与解锁条件保持。新Spawn帧播放共享NPC显形，初始读档不播，目标销毁安全清理。修正粒子速度曲线模式报错。隔离SQL场景测试PASS ALL，48个怪物主动向村内目标移动；控制台0错误。CodeVerify无错误，独立审查及随机单元测试通过。见modules/world-events/RANDOM-APPROACH.md、runs/20261211-monster-arrival。未做Player构建、未提交推送。
+
+## 2026-12-11：入侵先到NPC周边再攻击 — self-tested
+
+行为树新增Approach阶段，Facility站位提供逻辑落点、可达/动态占用检查、停滞轮换，Home平滑预约范围改8。hasEnteredVillage通过DTO/复制/SQL10保存恢复；旧怪补入城。实际8方向24怪全部抵达，抵达前无施法、之后进入战斗，旧SQL迁移与双状态重登PASS ALL。发现并修复建筑缺移动速度属性时减速Buff异常，效果器回归和独立行为树测试通过。代码无错误，Unity Console无错误。详见modules/monster-ai/VILLAGE-APPROACH.md及runs/20261211-monster-rally；未做Player构建，未提交推送。
+
+## 2026-12-11：角色最大索敌范围 — self-tested
+
+接入已有AI.DetectionRadius，默认8Unity单位，十个英雄/怪物角色独立AI行及Character引用。半径约束Select、缓存目标及fallback，超出停止追击；手动移动、入城与已飞行弹道不受影响。Unity远处刷怪主角不动/不施法、边界、丢失追击及独立配置测试PASS ALL，代码架构检查和独立审查通过。详见modules/monster-ai/DETECTION-RADIUS.md，证据runs/20261211-detection-radius。未提交推送。
+
+## 2026-12-11：怪物就近入城 — self-tested
+
+取消ID轮转NPC；首次按实际可达path.cost选择最近落点，正常行进锁定，停滞优先同NPC换侧，耗尽后才换附近NPC。全阻挡重试可恢复旧候选。8方向最低成本独立对照、24怪并发全部入城、攻击门控及双状态存档恢复PASS ALL。CodeVerify/架构无issues，Unity Console无错误；证据runs/20261211-nearest-entry。技能目标语义、DetectionRadius、寻路库未改。未提交推送。
+
+## 2026-12-11：寻路线显示开关 — implementing
+
+HomeSceneBindings 新增 Show Navigation，默认关闭运行时网格和路线；Inspector 可切换。关闭时跳过网格几何更新与路线复制，寻路逻辑不变。Unity 编译、控制台与 CodeVerify 检查通过；未执行 Play Mode 视觉验收。证据 runs/20261211-navigation-display。未提交推送。

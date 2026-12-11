@@ -275,19 +275,29 @@ public sealed partial class HomeWorld : PlayWorld
         }
 
         displayWorld.Update(deltaTime, (float)(accumulated / step));
-        logic.CopyMovePath(pathPoints);
 
-        if (presentation.TryGetView(setting.actorId, out var view))
+        if (presentation.showNavigation)
         {
-            if (pathView == null)
-                pathView = new HomePathView(view.parent);
+            logic.CopyMovePath(pathPoints);
 
-            pathView.Update(pathPoints, view.position);
+            if (presentation.TryGetView(setting.actorId, out var view))
+            {
+                if (pathView == null)
+                    pathView = new HomePathView(view.parent);
+
+                pathView.Update(pathPoints, view.position);
+            }
+            else
+            {
+                pathPoints.Clear();
+                pathView?.Update(pathPoints, Vector3.zero);
+            }
         }
-        else
+        else if (pathView != null)
         {
+            pathView.Dispose();
+            pathView = null;
             pathPoints.Clear();
-            pathView?.Update(pathPoints, Vector3.zero);
         }
     }
 
@@ -450,6 +460,7 @@ public sealed partial class HomeWorld : PlayWorld
             actorId = setting.actorId,
             campId = setting.campId,
             canBlock = weaponPreviews[weaponIndex].avatar.canBlock,
+            detectionRadius = ToFixed(WorldEventConfiguration.GetAI(hero.configurationId).DetectionRadius),
             time = new WorldTimeConfigure
             {
                 realMinutesPerDay = ToFixed(setting.realMinutesPerDay),
@@ -463,6 +474,9 @@ public sealed partial class HomeWorld : PlayWorld
             spawnGroups = WorldEventConfiguration.BuildSpawnGroups(presentation.GetMonsterTemplate),
             checkpoint = master.homeWorld,
             buildings = presentation.buildings.ToArray(),
+            entryPoints = Config.Excel.facilityConfig.Values.OrderBy(value => value.ID)
+                .Select(value => new F64Vector3D(f64.FromFloat(value.X), f64.FromFloat(value.Y),
+                    f64.FromFloat(value.Z))).ToArray(),
             map = map,
             spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw),
             speed = ToFixed(hero.GetPropertyValue(UnitProperty.Speed))
